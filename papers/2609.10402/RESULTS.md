@@ -53,7 +53,7 @@ Each row below names the Lean declarations for one result of the [arXiv v2 paper
 | Corollary 25 | `ConnectedCover.principal_uniform`, `ConnectedCover.principal_uniform_numeric` | Uniform in the group. |
 | Corollary 27 | `Height.cup_power_bound` | Mod-two singular cohomology. |
 | Corollary 28 | `Geometry.special_orthogonal_verified`, `Geometry.special_orthogonal_estimates` | The second gives `Estimates 1` for both $D$ and $n-1$, where $D\ge n-1$ is the largest $h$ with $w^h\ne0$. |
-| Theorem 29 | `Algorithms.TapeMachine.FaceWords.theorem29_height_verified`, `Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_verified` | See below. |
+| Theorem 29 | `Algorithms.TapeMachine.FaceWords.theorem29_height_verified`, `Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_verified`, `Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_classes`, `Algorithms.TapeMachine.OrderedFaces.represents_unique` | See below. |
 
 **Corollaries 8 and 26.** Each statement bounds the number of vertices of any finite simplicial complex homotopy equivalent to the space.
 
@@ -83,7 +83,7 @@ Several of these proofs differ from the paper:
 **Theorem 29.** Programs are finite instruction trees for a machine with finitely many binary stacks ([StackSyntax.lean](TopologicalFLM/StackSyntax.lean)). Every push, pop, read and loop step costs one unit. `Executes` bounds the measured count by $\exp(c\,(\log L)^3)$, where $L$ is the bit length of the encoded input. The input is a list of faces generating $K$ and, for the first part, the involution.
 
 - **Part 1.** The output is the largest $h$ with $w_1^h\neq0$, where $w_1$ is the class of the double cover $|K|\to|K|/\tau$ in singular cohomology.
-- **Part 2.** The output gives the cup-length of $A_r$ and its dimensions and structure constants with respect to some graded basis of singular cohomology. The statement does not say which classes form that basis. When $A_r$ is all of $H^*$, the same output describes all of $H^*$.
+- **Part 2.** The output gives the cup-length of $A_r$ and its dimensions and structure constants with respect to a graded basis of singular cohomology. When $A_r$ is all of $H^*$, the same output describes all of $H^*$. `theorem29_algebra_classes` also says which classes form the basis (`NamesClasses`). The output lists the faces of a skeleton of $K$, and each printed basis column expands to a face cochain. The basis class is represented by a singular cocycle whose values on the affine simplices of the listed faces equal that cochain up to a coboundary. By `represents_unique`, this determines the class.
 
 ## Section 5: combinatorial and geometric applications
 

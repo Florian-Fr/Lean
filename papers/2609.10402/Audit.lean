@@ -432,6 +432,18 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_verified
 
+#check TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_classes
+
+/-- info: 'TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_classes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_classes
+
+#check TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.represents_unique
+
+/-- info: 'TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.represents_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.represents_unique
+
 /-! ## Section 5: combinatorial and geometric applications -/
 
 /-! ### Theorem 30 -/
