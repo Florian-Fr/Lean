@@ -5254,3 +5254,176 @@ info: 'TopologicalFLM.Geometry.FlagBorel.staircase_monomial_ne_zero' depends on 
 /-- info: 'TopologicalFLM.Geometry.flagBlockHyperplane_connected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopologicalFLM.Geometry.flagBlockHyperplane_connected
+
+#check TopologicalFLM.Geometry.LineProjection.homotopic_projected
+#print axioms TopologicalFLM.Geometry.LineProjection.homotopic_projected
+
+/-- info: 'TopologicalFLM.Geometry.LineProjection.homotopic_projected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.LineProjection.homotopic_projected
+
+#check TopologicalFLM.Geometry.IntegralCup.zero_of_open_cover
+#print axioms TopologicalFLM.Geometry.IntegralCup.zero_of_open_cover
+
+/-- info: 'TopologicalFLM.Geometry.IntegralCup.zero_of_open_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.IntegralCup.zero_of_open_cover
+
+#check TopologicalFLM.Geometry.IntegralCup.cartesian_top
+#print axioms TopologicalFLM.Geometry.IntegralCup.cartesian_top
+
+/-- info: 'TopologicalFLM.Geometry.IntegralCup.cartesian_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.IntegralCup.cartesian_top
+
+#check TopologicalFLM.Geometry.LineCut.homotopic_along
+#print axioms TopologicalFLM.Geometry.LineCut.homotopic_along
+
+/-- info: 'TopologicalFLM.Geometry.LineCut.homotopic_along' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.LineCut.homotopic_along
+
+#check TopologicalFLM.Geometry.LineConfigurations.cut_monomial
+#print axioms TopologicalFLM.Geometry.LineConfigurations.cut_monomial
+
+/-- info: 'TopologicalFLM.Geometry.LineConfigurations.cut_monomial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.LineConfigurations.cut_monomial
+
+#check TopologicalFLM.Geometry.LineConfigurations.staircase_infinite_order
+#print axioms TopologicalFLM.Geometry.LineConfigurations.staircase_infinite_order
+
+/-- info: 'TopologicalFLM.Geometry.LineConfigurations.staircase_infinite_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.LineConfigurations.staircase_infinite_order
+
+#check TopologicalFLM.Geometry.LineConfigurations.orthogonalLinesFlags
+#print axioms TopologicalFLM.Geometry.LineConfigurations.orthogonalLinesFlags
+
+/-- info: 'TopologicalFLM.Geometry.LineConfigurations.orthogonalLinesFlags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.LineConfigurations.orthogonalLinesFlags
+
+#check TopologicalFLM.Geometry.IntegralCup.pure_power_of_word
+#print axioms TopologicalFLM.Geometry.IntegralCup.pure_power_of_word
+
+/-- info: 'TopologicalFLM.Geometry.IntegralCup.pure_power_of_word' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.IntegralCup.pure_power_of_word
+
+#check TopologicalFLM.Geometry.orthogonal_partial_flag_vertices
+#print axioms TopologicalFLM.Geometry.orthogonal_partial_flag_vertices
+
+/-- info: 'TopologicalFLM.Geometry.orthogonal_partial_flag_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.orthogonal_partial_flag_vertices
+
+#check TopologicalFLM.Geometry.full_flag_staircase
+#print axioms TopologicalFLM.Geometry.full_flag_staircase
+
+/-- info: 'TopologicalFLM.Geometry.full_flag_staircase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.full_flag_staircase
+
+#check TopologicalFLM.Geometry.full_flag_top_power
+#print axioms TopologicalFLM.Geometry.full_flag_top_power
+
+/-- info: 'TopologicalFLM.Geometry.full_flag_top_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.full_flag_top_power
+
+#check TopologicalFLM.Geometry.flags_vertices_verified
+#print axioms TopologicalFLM.Geometry.flags_vertices_verified
+
+/-- info: 'TopologicalFLM.Geometry.flags_vertices_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.flags_vertices_verified
+
+#check TopologicalFLM.Geometry.orthogonalLinesIncidence
+#print axioms TopologicalFLM.Geometry.orthogonalLinesIncidence
+
+/-- info: 'TopologicalFLM.Geometry.orthogonalLinesIncidence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.orthogonalLinesIncidence
+
+#check TopologicalFLM.Geometry.line_hyperplane_flag_vertices
+#print axioms TopologicalFLM.Geometry.line_hyperplane_flag_vertices
+
+/-- info: 'TopologicalFLM.Geometry.line_hyperplane_flag_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.line_hyperplane_flag_vertices
+
+#check TopologicalFLM.Geometry.UnitaryFlags.quotientOrthogonalLines
+#print axioms TopologicalFLM.Geometry.UnitaryFlags.quotientOrthogonalLines
+
+/-- info: 'TopologicalFLM.Geometry.UnitaryFlags.quotientOrthogonalLines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.UnitaryFlags.quotientOrthogonalLines
+
+#check TopologicalFLM.Geometry.UnitaryFlags.unitary_torus_quotient_vertices
+#print axioms TopologicalFLM.Geometry.UnitaryFlags.unitary_torus_quotient_vertices
+
+/-- info: 'TopologicalFLM.Geometry.UnitaryFlags.unitary_torus_quotient_vertices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.UnitaryFlags.unitary_torus_quotient_vertices
+
+#check TopologicalFLM.Geometry.UnitaryFlags.general_linear_flag_quotient_vertices
+#print axioms TopologicalFLM.Geometry.UnitaryFlags.general_linear_flag_quotient_vertices
+
+/-- info: 'TopologicalFLM.Geometry.UnitaryFlags.general_linear_flag_quotient_vertices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.UnitaryFlags.general_linear_flag_quotient_vertices
+
+#check TopologicalFLM.Geometry.IntegralCup.change_cup
+#print axioms TopologicalFLM.Geometry.IntegralCup.change_cup
+
+/-- info: 'TopologicalFLM.Geometry.IntegralCup.change_cup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.IntegralCup.change_cup
+
+#check TopologicalFLM.Geometry.IntegralCup.polarization_word
+#print axioms TopologicalFLM.Geometry.IntegralCup.polarization_word
+
+/-- info: 'TopologicalFLM.Geometry.IntegralCup.polarization_word' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.IntegralCup.polarization_word
+
+#check TopologicalFLM.Geometry.LineConfigurations.staircase_detected
+#print axioms TopologicalFLM.Geometry.LineConfigurations.staircase_detected
+
+/-- info: 'TopologicalFLM.Geometry.LineConfigurations.staircase_detected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.LineConfigurations.staircase_detected
+
+#check TopologicalFLM.Geometry.orthogonal_flag_powers
+#print axioms TopologicalFLM.Geometry.orthogonal_flag_powers
+
+/-- info: 'TopologicalFLM.Geometry.orthogonal_flag_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.orthogonal_flag_powers
+
+#check TopologicalFLM.Geometry.full_flag_powers
+#print axioms TopologicalFLM.Geometry.full_flag_powers
+
+/-- info: 'TopologicalFLM.Geometry.full_flag_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.full_flag_powers
+
+#check TopologicalFLM.Geometry.flag_input_verified
+#print axioms TopologicalFLM.Geometry.flag_input_verified
+
+/-- info: 'TopologicalFLM.Geometry.flag_input_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.flag_input_verified

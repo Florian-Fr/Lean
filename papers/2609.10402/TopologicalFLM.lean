@@ -155,3 +155,6 @@ public import TopologicalFLM.SpecialUnitaryBlocks
 public import TopologicalFLM.FlagCupLength
 public import TopologicalFLM.SymplecticVolume
 public import TopologicalFLM.RealGrassmannDetection
+public import TopologicalFLM.FlagCoefficientPowers
+public import TopologicalFLM.LineHyperplaneFlags
+public import TopologicalFLM.UnitaryTorusFlags
