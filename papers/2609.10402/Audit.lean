@@ -5791,3 +5791,59 @@ info: 'TopologicalFLM.Geometry.FlagBorel.staircase_monomial_ne_zero' depends on 
 /-- info: 'TopologicalFLM.Geometry.real_grassmannian_vertices_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Geometry.real_grassmannian_vertices_verified
+
+#check TopologicalFLM.Geometry.smooth_singular_open_comparison
+#print axioms TopologicalFLM.Geometry.smooth_singular_open_comparison
+
+/-- info: 'TopologicalFLM.Geometry.smooth_singular_open_comparison' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.smooth_singular_open_comparison
+
+#check TopologicalFLM.Geometry.smooth_singular_chain_comparison
+#print axioms TopologicalFLM.Geometry.smooth_singular_chain_comparison
+
+/-- info: 'TopologicalFLM.Geometry.smooth_singular_chain_comparison' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.smooth_singular_chain_comparison
+
+#check TopologicalFLM.Geometry.smooth_singular_cochain_comparison
+#print axioms TopologicalFLM.Geometry.smooth_singular_cochain_comparison
+
+/-- info: 'TopologicalFLM.Geometry.smooth_singular_cochain_comparison' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.smooth_singular_cochain_comparison
+
+#check TopologicalFLM.Geometry.realSmoothRestriction
+#print axioms TopologicalFLM.Geometry.realSmoothRestriction
+
+/-- info: 'TopologicalFLM.Geometry.realSmoothRestriction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.realSmoothRestriction
+
+#check TopologicalFLM.Geometry.deRhamToSingular
+#print axioms TopologicalFLM.Geometry.deRhamToSingular
+
+/-- info: 'TopologicalFLM.Geometry.deRhamToSingular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.deRhamToSingular
+
+#check TopologicalFLM.Geometry.deRhamToSingular_restrict
+#print axioms TopologicalFLM.Geometry.deRhamToSingular_restrict
+
+/-- info: 'TopologicalFLM.Geometry.deRhamToSingular_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.deRhamToSingular_restrict
+
+#check TopologicalFLM.Geometry.deRhamToSingular_eq_zero_iff
+#print axioms TopologicalFLM.Geometry.deRhamToSingular_eq_zero_iff
+
+/-- info: 'TopologicalFLM.Geometry.deRhamToSingular_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.deRhamToSingular_eq_zero_iff
+
+#check TopologicalFLM.Geometry.symplectic_vertices_of_integrated_power
+#print axioms TopologicalFLM.Geometry.symplectic_vertices_of_integrated_power
+
+/-- info: 'TopologicalFLM.Geometry.symplectic_vertices_of_integrated_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.symplectic_vertices_of_integrated_power
