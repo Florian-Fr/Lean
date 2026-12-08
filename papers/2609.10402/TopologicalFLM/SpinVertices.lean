@@ -39,34 +39,54 @@ theorem spin_reflection_coindex (d : ℕ) :
   change (f (-x)).val = (spinSign (d+1) * f x).val
   simp [f, spinSign, coe_spinReflectionPair, coe_neg_sphere, _root_.CliffordAlgebra.spinGroup.coe_negOne]
 
+/-- The compact Spin projection in matrix coordinates. -/
+def spinProj (n : ℕ) [NeZero n] : realCliffordSpinGroupZero n →ₜ* SO n :=
+  let e := (QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm n).symm
+  ⟨e.toMulEquiv.toMonoidHom.comp (realCliffordSpinDoubleCoverZero n).rightHom,
+    e.continuous.comp (continuous_realCliffordSpinDoubleCoverZero_rightHom n)⟩
+
+/-- The nonidentity deck transformation of the compact Spin cover. -/
+@[expose] def spinFlip (n : ℕ) [NeZero n] : C(realCliffordSpinGroupZero n, realCliffordSpinGroupZero n) :=
+  ⟨fun x => spinSign n * x, continuous_const.mul continuous_id⟩
+
+theorem spinFlip_involutive (n : ℕ) [NeZero n] : Function.Involutive (spinFlip n) :=
+  fun x => (mul_assoc _ _ _).symm.trans (by rw [_root_.CliffordAlgebra.spinGroup.negOne_mul_self, one_mul])
+
+/-- The two integer units act by the identity and the central sign in Spin(n). -/
+abbrev spinSigns (n : ℕ) [NeZero n] : MulAction ℤˣ (realCliffordSpinGroupZero n) :=
+  OrbitCover.signs (spinFlip n) (spinFlip_involutive n)
+
+/-- The compact Spin projection is the principal double cover of matrix SO(n). -/
+theorem spin_principal (n : ℕ) [NeZero n] :
+    letI := spinSigns n
+    IsQuotientCoveringMap (spinProj n).toContinuousMap ℤˣ := by
+  let := spinSigns n
+  let Q := realCliffordForm n 0
+  let S := realCliffordSpinDoubleCoverZero n
+  let e := (QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm n).symm
+  apply principal_of_involution _ (spinFlip n) (spinFlip_involutive n)
+  · intro x hx
+    change spinSign n * x = x at hx
+    exact _root_.CliffordAlgebra.spinGroup.negOne_ne_one Q _ (mul_right_cancel
+      (show spinSign n * x = 1 * x by simpa only [one_mul] using hx))
+  · exact e.surjective.comp S.rightHom_surjective
+  · intro x y
+    change e (S.rightHom x) = e (S.rightHom y) ↔ x = y ∨ x = spinSign n * y
+    rw [e.injective.eq_iff, show S.rightHom = spinToSpecialOrthogonal Q from realCliffordSpinDoubleCoverZero_rightHom n]
+    refine ⟨eq_or_eq_negOne_mul_of_spinToSpecialOrthogonal_eq Q (nondegenerate_realCliffordForm n 0) x y, ?_⟩
+    rintro (rfl | rfl)
+    · rfl
+    · rw [map_mul, show spinToSpecialOrthogonal Q (spinSign n) = 1 from
+        _root_.CliffordAlgebra.spinGroup.negOne_mem_ker_spinToSpecialOrthogonal Q _, one_mul]
+
 /-- A lower coindex bound on the Spin cover passes to any simplicial homotopy
 model of the corresponding special orthogonal group. -/
 theorem spin_cover_vertices {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
     (n : ℕ) [NeZero n] {d : ℕ}
     (hd : CoindexGE (fun g : realCliffordSpinGroupZero n => spinSign n * g) d)
     (e : ContinuousMap.HomotopyEquiv K.Realization (SO n)) : Bound d 2 (Fintype.card V) := by
-  let Q := realCliffordForm n 0
-  let S := realCliffordSpinDoubleCoverZero n
-  let p : C(realCliffordSpinGroupZero n, _) := ⟨S.rightHom, continuous_realCliffordSpinDoubleCoverZero_rightHom n⟩
-  let τ : C(realCliffordSpinGroupZero n, _) := ⟨fun x => spinSign n * x,
-    continuous_const.mul continuous_id⟩
-  let eqv := (QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm n).toHomeomorph
-  apply vertices_of_sphere_in_double_cover p τ _ _ S.rightHom_surjective _
-    hd K (e.trans eqv.toHomotopyEquiv)
-  · intro x
-    exact (mul_assoc _ _ _).symm.trans (by rw [_root_.CliffordAlgebra.spinGroup.negOne_mul_self, one_mul])
-  · intro x hx
-    change spinSign n * x = x at hx
-    exact _root_.CliffordAlgebra.spinGroup.negOne_ne_one Q _ ((mul_right_cancel_iff).mp
-      (show spinSign n * x = 1 * x by simpa only [one_mul] using hx))
-  · intro x y
-    change S.rightHom x = S.rightHom y ↔ x = y ∨ x = spinSign n * y
-    rw [show S.rightHom = spinToSpecialOrthogonal Q from realCliffordSpinDoubleCoverZero_rightHom n]
-    refine ⟨eq_or_eq_negOne_mul_of_spinToSpecialOrthogonal_eq Q (nondegenerate_realCliffordForm n 0) x y, ?_⟩
-    rintro (rfl | rfl)
-    · rfl
-    · rw [map_mul, show spinToSpecialOrthogonal Q (spinSign n) = 1 from
-        _root_.CliffordAlgebra.spinGroup.negOne_mem_ker_spinToSpecialOrthogonal Q _, one_mul]
+  let := spinSigns n
+  exact vertices_of_coindex (spin_principal n) hd K e
 
 /-- The n−1 estimate of (34) in every positive rank. -/
 theorem special_orthogonal_spin_vertices {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)

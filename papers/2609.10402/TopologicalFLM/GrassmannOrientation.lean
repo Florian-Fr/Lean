@@ -80,18 +80,29 @@ theorem grassmann_orientation_coindex (a d : ℕ) :
   change (Matrix.diagonal fun i : Fin (a+1) => if i = Fin.last a then (-1 : ℝ) else 1).det < 0
   simp
 
+/-- The sheet action on the orientation cover of a real Grassmannian. -/
+abbrev grassmannOrientationSigns (r : ℕ+) (n : ℕ) : MulAction ℤˣ (finiteOrientedGrassmannian r n) :=
+  OrbitCover.signs VectorBundleOrientationCover.deck VectorBundleOrientationCover.deck_deck
+
+/-- Forgetting the orientation of a positive-rank plane is a principal double cover. -/
+theorem grassmann_orientation_principal (r : ℕ+) (n : ℕ) :
+    letI := grassmannOrientationSigns r n
+    IsQuotientCoveringMap (finiteOrientedGrassmannian.forget (r := r) (N := n)) ℤˣ := by
+  let := grassmannOrientationSigns r n
+  let p := finiteOrientedGrassmannian.forget (r := r) (N := n)
+  apply principal_of_involution p ⟨_, VectorBundleOrientationCover.deck.continuous⟩
+    VectorBundleOrientationCover.deck_deck VectorBundleOrientationCover.deck_ne_self
+    (VectorBundleOrientationCover.surjective_proj (by simp))
+  intro x y
+  exact ⟨VectorBundleOrientationCover.eq_or_eq_deck (by simp), fun h => h.elim (congrArg p)
+    (fun h' => (congrArg p h').trans (VectorBundleOrientationCover.proj_deck y))⟩
+
 private theorem vertices_corank {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
     (a d : ℕ) (e : ContinuousMap.HomotopyEquiv K.Realization (RGr (a+1) (a+(d+1)))) :
     Bound d 2 (Fintype.card V) := by
   let r : ℕ+ := ⟨a+1, by omega⟩
-  let p : C(finiteOrientedGrassmannian r (a+(d+1)), _) := finiteOrientedGrassmannian.forget
-  apply vertices_of_sphere_in_double_cover p ⟨_, VectorBundleOrientationCover.deck.continuous⟩
-    VectorBundleOrientationCover.deck_deck VectorBundleOrientationCover.deck_ne_self
-    (VectorBundleOrientationCover.surjective_proj (by simp))
-    _ (grassmann_orientation_coindex a d) K e
-  intro x y
-  exact ⟨VectorBundleOrientationCover.eq_or_eq_deck (by simp), fun h => h.elim (congrArg p)
-    (fun h' => (congrArg p h').trans (VectorBundleOrientationCover.proj_deck y))⟩
+  let := grassmannOrientationSigns r (a+(d+1))
+  exact vertices_of_coindex (grassmann_orientation_principal r (a+(d+1))) (grassmann_orientation_coindex a d) K e
 
 /-- Every finite simplicial homotopy model of a real Grassmannian with positive
 rank and corank has at least `exp(sqrt(max k (n-k))/2)/2` vertices. -/

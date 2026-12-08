@@ -4928,3 +4928,157 @@ info: 'TopologicalFLM.Geometry.FlagBorel.staircase_monomial_ne_zero' depends on 
 /-- info: 'TopologicalFLM.Geometry.complexGrassmannDegreeTwo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopologicalFLM.Geometry.complexGrassmannDegreeTwo
+
+#check TopologicalFLM.CoindexGE.of_le
+#print axioms TopologicalFLM.CoindexGE.of_le
+
+/-- info: 'TopologicalFLM.CoindexGE.of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.CoindexGE.of_le
+
+#check TopologicalFLM.Geometry.principal_of_involution
+#print axioms TopologicalFLM.Geometry.principal_of_involution
+
+/-- info: 'TopologicalFLM.Geometry.principal_of_involution' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.principal_of_involution
+
+#check TopologicalFLM.Geometry.vertices_of_coindex
+#print axioms TopologicalFLM.Geometry.vertices_of_coindex
+
+/-- info: 'TopologicalFLM.Geometry.vertices_of_coindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.vertices_of_coindex
+
+#check TopologicalFLM.Height.cupAction_power
+#print axioms TopologicalFLM.Height.cupAction_power
+
+/-- info: 'TopologicalFLM.Height.cupAction_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Height.cupAction_power
+
+#check TopologicalFLM.Height.external_cup_ne_zero
+#print axioms TopologicalFLM.Height.external_cup_ne_zero
+
+/-- info: 'TopologicalFLM.Height.external_cup_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Height.external_cup_ne_zero
+
+#check TopologicalFLM.Height.binomial_product_power
+#print axioms TopologicalFLM.Height.binomial_product_power
+
+/-- info: 'TopologicalFLM.Height.binomial_product_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Height.binomial_product_power
+
+#check TopologicalFLM.Height.DoubleCover.w₁_product_pullback
+#print axioms TopologicalFLM.Height.DoubleCover.w₁_product_pullback
+
+/-- info: 'TopologicalFLM.Height.DoubleCover.w₁_product_pullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Height.DoubleCover.w₁_product_pullback
+
+#check TopologicalFLM.Geometry.ModTwoCover.field_sheet_powers
+#print axioms TopologicalFLM.Geometry.ModTwoCover.field_sheet_powers
+
+/-- info: 'TopologicalFLM.Geometry.ModTwoCover.field_sheet_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.ModTwoCover.field_sheet_powers
+
+#check TopologicalFLM.Geometry.antipodal_power_iff
+#print axioms TopologicalFLM.Geometry.antipodal_power_iff
+
+/-- info: 'TopologicalFLM.Geometry.antipodal_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.antipodal_power_iff
+
+#check TopologicalFLM.Geometry.projective_test_map
+#print axioms TopologicalFLM.Geometry.projective_test_map
+
+/-- info: 'TopologicalFLM.Geometry.projective_test_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.projective_test_map
+
+#check TopologicalFLM.Geometry.cover_power_of_coindex
+#print axioms TopologicalFLM.Geometry.cover_power_of_coindex
+
+/-- info: 'TopologicalFLM.Geometry.cover_power_of_coindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.cover_power_of_coindex
+
+#check TopologicalFLM.Geometry.grassmann_orientation_principal
+#print axioms TopologicalFLM.Geometry.grassmann_orientation_principal
+
+/-- info: 'TopologicalFLM.Geometry.grassmann_orientation_principal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.grassmann_orientation_principal
+
+#check TopologicalFLM.Geometry.grassmann_orientation_powers
+#print axioms TopologicalFLM.Geometry.grassmann_orientation_powers
+
+/-- info: 'TopologicalFLM.Geometry.grassmann_orientation_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.grassmann_orientation_powers
+
+#check TopologicalFLM.Geometry.real_grassmannian_degree_one_powers
+#print axioms TopologicalFLM.Geometry.real_grassmannian_degree_one_powers
+
+/-- info: 'TopologicalFLM.Geometry.real_grassmannian_degree_one_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_grassmannian_degree_one_powers
+
+#check TopologicalFLM.Geometry.real_grassmannian_scaled_of_rank
+#print axioms TopologicalFLM.Geometry.real_grassmannian_scaled_of_rank
+
+/-- info: 'TopologicalFLM.Geometry.real_grassmannian_scaled_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_grassmannian_scaled_of_rank
+
+#check TopologicalFLM.Geometry.real_grassmannian_bounded_rank
+#print axioms TopologicalFLM.Geometry.real_grassmannian_bounded_rank
+
+/-- info: 'TopologicalFLM.Geometry.real_grassmannian_bounded_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_grassmannian_bounded_rank
+
+#check TopologicalFLM.Geometry.spin_principal
+#print axioms TopologicalFLM.Geometry.spin_principal
+
+/-- info: 'TopologicalFLM.Geometry.spin_principal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.spin_principal
+
+#check TopologicalFLM.Geometry.spin_product_test
+#print axioms TopologicalFLM.Geometry.spin_product_test
+
+/-- info: 'TopologicalFLM.Geometry.spin_product_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.spin_product_test
+
+#check TopologicalFLM.Geometry.spin_top_power
+#print axioms TopologicalFLM.Geometry.spin_top_power
+
+/-- info: 'TopologicalFLM.Geometry.spin_top_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.spin_top_power
+
+#check TopologicalFLM.Geometry.orthogonal_input_verified
+#print axioms TopologicalFLM.Geometry.orthogonal_input_verified
+
+/-- info: 'TopologicalFLM.Geometry.orthogonal_input_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.orthogonal_input_verified
+
+#check TopologicalFLM.Geometry.special_orthogonal_spin_bound
+#print axioms TopologicalFLM.Geometry.special_orthogonal_spin_bound
+
+/-- info: 'TopologicalFLM.Geometry.special_orthogonal_spin_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_orthogonal_spin_bound
+
+#check TopologicalFLM.Geometry.special_orthogonal_verified
+#print axioms TopologicalFLM.Geometry.special_orthogonal_verified
+
+/-- info: 'TopologicalFLM.Geometry.special_orthogonal_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_orthogonal_verified

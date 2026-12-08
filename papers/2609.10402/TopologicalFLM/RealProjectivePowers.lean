@@ -19,7 +19,7 @@ private theorem antipodalCover (d : ℕ) : IsQuotientCoveringMap (projection d) 
 def realProjectiveGenerator (d : ℕ) : Class (RP d) (ZMod 2) 1 :=
   ModTwoCover.sheetClass (antipodalCover d) (Height.DoubleCover.chosenLabel (antipodalCover d))
 
-private theorem sphere_vanishing (d i : ℕ) (hi : 0 < i) (hd : i < d) :
+theorem sphere_vanishing (d i : ℕ) (hi : 0 < i) (hd : i < d) :
     Subsingleton (Class (Sphere d) (ZMod 2) i) := by
   obtain ⟨q,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi.ne'
   let e : TopCat.sphere.{0} d ≃ₜ Sphere d := Homeomorph.ulift

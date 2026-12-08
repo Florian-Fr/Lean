@@ -69,7 +69,7 @@ theorem Generated.ring_mul {R : Type} [CommRing R] {x : H X (ModuleCat.of ℤ R)
     (hx : Generated X r _ p x) (hy : Generated X r _ q y) : Generated X r _ (p+q) (cup (multiplication R) rfl x y) :=
   hx.mul (multiplication R) rfl hy
 
-theorem pull_ne (e : ContinuousMap.HomotopyEquiv X Y) {x : H Y M d} (h : x ≠ 0) : pull e.toFun M d x ≠ 0 := by
+theorem pull_ne {S : Type} [CommRing S] {M : ModuleCat.{0} S} (e : ContinuousMap.HomotopyEquiv X Y) {x : H Y M d} (h : x ≠ 0) : pull e.toFun M d x ≠ 0 := by
   intro he
   have hg := pull_comp e.invFun e.toFun M d x
   rw [he,map_zero,pull_homotopic e.right_inv] at hg

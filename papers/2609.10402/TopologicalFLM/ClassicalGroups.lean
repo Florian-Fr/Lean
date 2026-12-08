@@ -29,7 +29,7 @@ theorem height_map (a : Height.H Y 1) (f : C(X,Y)) (l) :
     exact (TopCat.singularCup_naturality (TopCat.ofHom f) Height.F (λ_ Height.R).inv (λ_ Height.R).hom
       1 (l+1) (l+1+1) _ a (Height.power a l)).symm
 
-/-- Corollary 28 with both explicit inequalities. -/
+/-- Both explicit inequalities in (34) from the indicated degree-one power. -/
 theorem special_orthogonal (h : OrthogonalInput) (n) (hn : 2 ≤ n) (e : HomotopyEquiv K.Realization (SO n)) :
     Real.exp (Real.sqrt (maxPow n-1:ℕ)/2)/2 ≤ (Fintype.card V:ℝ) ∧
     Real.exp (Real.sqrt (n-1:ℕ)/2)/2 ≤ Real.exp (Real.sqrt (maxPow n-1:ℕ)/2)/2 := by
@@ -39,10 +39,7 @@ theorem special_orthogonal (h : OrthogonalInput) (n) (hn : 2 ≤ n) (e : Homotop
   have hl : l+1=maxPow n-1 := by unfold l;omega
   have hh : Height.power (pull e.toFun Height.R 1 a) l ≠ 0 := by
     rw [←height_map]
-    intro h'
-    have hg := pull_comp e.invFun e.toFun Height.R (l+1) (Height.power a l)
-    rw [h',map_zero,pull_homotopic e.right_inv] at hg
-    exact ha l (by omega) (by simpa [pull] using hg)
+    exact pull_ne e (ha l (by omega))
   have hb := (Height.cup_power_bound K _ _ hh).2
   rw [hl,Nat.card_eq_fintype_card] at hb
   exact ⟨hb,by gcongr⟩

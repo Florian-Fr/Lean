@@ -148,3 +148,5 @@ public import TopologicalFLM.GrassmannOrientation
 public import TopologicalFLM.SpinVertices
 public import TopologicalFLM.UnitaryLowDegrees
 public import TopologicalFLM.GrassmannDegreeTwo
+public import TopologicalFLM.GrassmannHeight
+public import TopologicalFLM.SpinHeight

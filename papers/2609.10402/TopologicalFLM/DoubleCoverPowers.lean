@@ -24,7 +24,7 @@ abbrev values (X : Type) [TopologicalSpace X] (n : ℕ) := cochainValuesEquiv �
 variable {X : Type} [TopologicalSpace X] {n : ℕ}
 
 /-- In characteristic two the alternating coboundary is the sum of the face values. -/
-def delta (a : Values X n) (s : Simplex X (n+1)) : Bit := ∑ i, a ((Sing X).δ i s)
+@[expose] def delta (a : Values X n) (s : Simplex X (n+1)) : Bit := ∑ i, a ((Sing X).δ i s)
 
 private theorem sign_smul (i : ℕ) (x : Bit) : (-1 : ℤ)^i • x = x := by
   rw [zsmul_eq_mul]
@@ -60,7 +60,7 @@ private theorem cycleValue_cycleOf (a : Values X n) (ha : ∀ s, delta a s = 0) 
   refine (congrArg (values X n) ((Complex X).iCycles_moduleCatCyclesMk n _ _ _ _)).trans
     ((values X n).apply_symm_apply a)
 
-private theorem exact_iff (z : (Complex X).cycles (n+1)) :
+theorem exact_iff (z : (Complex X).cycles (n+1)) :
     (Complex X).homologyπ _ z = 0 ↔ ∃ b : Values X n, delta b = cycleValue z := by
   rw [(Complex X).moduleCat_homologyπ_eq_zero_iff (m := n) (by simp)]
   have he (b : (Complex X).X n) : cycleValue ((Complex X).toCycles n (n+1) b) =
@@ -89,7 +89,10 @@ def sheetCycle : (Complex B).cycles 1 :=
       map_zero, Pi.zero_apply, delta] using h)
 
 /-- The characteristic class of a double cover in the coefficients used by the vertex estimates. -/
-def sheetClass : Class B Bit 1 := (Complex B).homologyπ 1 (sheetCycle hp l)
+@[expose] def sheetClass : Class B Bit 1 := (Complex B).homologyπ 1 (sheetCycle hp l)
+
+theorem sheetCycle_value : cycleValue (sheetCycle hp l) = Height.DoubleCover.parity hp l :=
+  cycleValue_cycleOf _ _
 
 private theorem sheetValue (s : Simplex E 1) :
     cycleValue (sheetCycle hp l) ((singMap p).app _ s) =
@@ -143,16 +146,16 @@ private theorem transfer_delta (v : Values E n) : delta (transfer hp v) = transf
   rw [transfer_lift]
   simp only [delta, ← project_face, transfer_lift, flip_face, Finset.sum_add_distrib]
 
-private def productCycle (z : (Complex B).cycles n) : (Complex B).cycles (n+1) :=
+@[expose] def productCycle (z : (Complex B).cycles n) : (Complex B).cycles (n+1) :=
   TauCeti.ChainComplex.cupCycles ℤ ((TopCat.of B).alexanderWhitneyDiagonal (λ_ integers).inv)
     (multiplication Bit) n 1 (n+1) rfl z (sheetCycle hp l)
 
-private theorem productClass (z : (Complex B).cycles n) :
+theorem productClass (z : (Complex B).cycles n) :
     (Complex B).homologyπ _ (productCycle hp l z) =
       cup (multiplication Bit) rfl ((Complex B).homologyπ _ z) (sheetClass hp l) :=
   ((TopCat.of B).singularCup_homologyπ ℤ (λ_ integers).inv (multiplication Bit) n 1 _ rfl _ _).symm
 
-private theorem cup_value (φ : ((Sing X).chainComplex integers).X n ⟶ co Bit)
+theorem cup_value (φ : ((Sing X).chainComplex integers).X n ⟶ co Bit)
     (ψ : ((Sing X).chainComplex integers).X 1 ⟶ co Bit) (s : Simplex X (n+1)) :
     values X _ (TauCeti.ChainComplex.cupCochain ℤ
       ((TopCat.of X).alexanderWhitneyDiagonal (λ_ integers).inv) (multiplication Bit)
