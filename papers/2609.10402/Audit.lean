@@ -352,6 +352,12 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Geometry.cohomologically_symplectic
 
+#check TopologicalFLM.Geometry.symplectic_vertices
+
+/-- info: 'TopologicalFLM.Geometry.symplectic_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.symplectic_vertices
+
 #check TopologicalFLM.Geometry.closed_surface_vertices
 
 /-- info: 'TopologicalFLM.Geometry.closed_surface_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -764,6 +770,14 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Geometry.DeRham.integration_bijective
 
+/-! ### Integration takes wedge products to cup products -/
+
+#check TopologicalFLM.Geometry.deRhamToSingular_wedge
+
+/-- info: 'TopologicalFLM.Geometry.deRhamToSingular_wedge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.deRhamToSingular_wedge
+
 /-! ## Conditional results: the hypotheses are named in each statement -/
 
 /-! ### (51) and the 1.321^d example, assuming the Kabatiansky–Levenshtein bound -/
@@ -785,17 +799,3 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 /-- info: 'TopologicalFLM.Rips.two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Rips.two_thirds
-
-/-! ### Closed symplectic manifolds, assuming integration takes the cup power to the wedge power -/
-
-#check TopologicalFLM.Geometry.symplectic_top_deRham_ne_zero
-
-/-- info: 'TopologicalFLM.Geometry.symplectic_top_deRham_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Geometry.symplectic_top_deRham_ne_zero
-
-#check TopologicalFLM.Geometry.symplectic_vertices_of_integrated_power
-
-/-- info: 'TopologicalFLM.Geometry.symplectic_vertices_of_integrated_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Geometry.symplectic_vertices_of_integrated_power

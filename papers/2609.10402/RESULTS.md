@@ -64,6 +64,7 @@ Each row below names the Lean declarations for one result of the [arXiv v2 paper
 | real Grassmannians $\mathrm{Gr}(k,n)$ | `Geometry.real_grassmannian_vertices_verified` | $k(n-k)\le\frac94C_4\log^2N$, and the matching exponential form. Valid for all $k\le n$. |
 | complex Grassmannians, complete complex flags | `Geometry.complex_grassmannian_vertices_verified`, `Geometry.flags_vertices_verified` | `Estimates 2` in the real dimension |
 | a class $u\in H^2(X;\mathbb R)$ with $u^m\ne0$ | `Geometry.cohomologically_symplectic` | `Estimates 2 (2m)` |
+| closed symplectic manifolds $(X^{2m},\omega)$ | `Geometry.symplectic_vertices` | `Estimates 2 (2m)` |
 | closed surfaces | `Geometry.closed_surface_vertices` | `Estimates 2 2` |
 | closed aspherical manifolds | `Postnikov.aspherical` | `Estimates 1` in the dimension. Holds for compact Hausdorff topological manifolds whose higher homotopy groups vanish. |
 | $S^d/\Gamma$ | `ConnectedCover.spherical_uniform` | `Estimates 1 d`, uniform in $\Gamma$ |
@@ -78,6 +79,7 @@ Several of these proofs differ from the paper:
 - Complex Grassmannians and flags use Plücker and staircase classes instead of the Fubini–Study form.
 - The unitary groups use natural cup-one squares instead of Steenrod squares and the Wu formula.
 - $\mathrm{SO}(n)$ uses the Spin double cover.
+- Closed symplectic manifolds use $[\omega^m]\neq0$ in de Rham cohomology, transported to singular cohomology by de Rham's theorem and the product compatibility below.
 - Unordered configuration spaces use the ordering cover instead of braid groups.
 
 **Theorem 29.** Programs are finite instruction trees for a machine with finitely many binary stacks ([StackSyntax.lean](TopologicalFLM/StackSyntax.lean)). Every push, pop, read and loop step costs one unit. `Executes` bounds the measured count by $\exp(c\,(\log L)^3)$, where $L$ is the bit length of the encoded input. The input is a list of faces generating $K$ and, for the first part, the involution.
@@ -110,15 +112,13 @@ Several of these proofs differ from the paper:
 - `signed_contacts`: in Corollary 34, one can ask for both same-sign and opposite-sign contacts.
 - `Ball.equilateral_and_lone` also gives $d_\infty\ge d/(1040\log^2(2N))$.
 - `Geometry.DeRham.integration_bijective`: de Rham's theorem. On a finite-dimensional, Hausdorff, second-countable manifold, integration over smooth simplices identifies de Rham cohomology with real smooth singular cohomology in every degree; `Geometry.DeRham.quasiIso_deRhamIntegration` states it on the level of complexes.
+- `Geometry.deRhamToSingular_wedge`: this identification takes the wedge product to the cup product. The proof uses acyclic models on the standard simplex.
 
 ## Conditional results
 
 These statements name their additional hypotheses explicitly.
 
 - (51) and the $1.321^d$ example: `Rips.fixed_angle`, `Rips.exponential_gap`, `Rips.two_thirds`. They assume the Kabatiansky–Levenshtein bound as `Rips.CodeInput`.
-- Closed symplectic manifolds of dimension at least four. `Geometry.symplectic_top_deRham_ne_zero` proves that $[\omega^m]\ne0$ in de Rham cohomology, and by de Rham's theorem its integration class is nonzero. `Geometry.symplectic_vertices_of_integrated_power` derives the vertex bound from one further hypothesis: integration over smooth simplices carries the $m$-th cup power of $[\omega]$ to $[\omega^m]$.
-
-  Surfaces and complex projective spaces, Grassmannians and flags are proved unconditionally above.
 
 ## Not formalized
 

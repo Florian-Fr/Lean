@@ -166,3 +166,7 @@ public import TopologicalFLM.UnitaryVertices
 public import TopologicalFLM.RealGrassmannVertices
 public import TopologicalFLM.DeRhamSingularComparison
 public import TopologicalFLM.DeRhamTheorem
+public import TopologicalFLM.AcyclicModels
+public import TopologicalFLM.SimplexForms
+public import TopologicalFLM.CochainValues
+public import TopologicalFLM.WedgeIntegration
