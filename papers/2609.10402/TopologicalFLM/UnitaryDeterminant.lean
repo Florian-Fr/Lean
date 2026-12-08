@@ -93,17 +93,6 @@ def unitaryDetHomeomorph {n : ℕ} (i : Fin n) : Unitary n ≃ₜ Circle × SU n
 @[simp] theorem unitaryDetHomeomorph_snd {n : ℕ} (i : Fin n) (g : Unitary n) :
     (unitaryDetHomeomorph i g).2 = specialUnitaryRetraction i g := by rfl
 
-/-- Wu generators for `SU(n)` pull back to Wu generators on `U(n)` in indices `j ≥ 2`. -/
-theorem unitary_of_special_unitary_wu {n : ℕ} (i : Fin n) (t : Wu (SU n) n) :
-    Nonempty (Wu (Unitary n) n) := by
-  apply pull_wu t (specialUnitaryRetraction i)
-  intro j hj hn hz
-  have h := pull_comp (suInclusion n) (specialUnitaryRetraction i) _ _ (t.x j)
-  rw [hz, map_zero] at h
-  rw [show (specialUnitaryRetraction i).comp (suInclusion n) = ContinuousMap.id _ from
-    ContinuousMap.ext (specialPart_inclusion i)] at h
-  exact t.nonzero j hj hn (by simpa [pull] using h)
-
 /-- The homeomorphism from `SU(2)` to the Euclidean unit 3-sphere through unit quaternions. -/
 def specialUnitaryTwoSphere : SU 2 ≃ₜ Examples.Sphere 3 :=
   Quaternion.unitaryContinuousMulEquivSpecialUnitaryGroup.symm.toHomeomorph.trans

@@ -25,14 +25,6 @@ theorem sheet_index : IndexInput t (sheetClass t) := by
   exact power_zero_of_index t.principal_cover (sheetClass t)
     (pull_class_zero _ (chosenLabel t.principal_cover)) hd hn
 
-/-- The algorithm with Gaussian elimination and its canonical class requires only the
-cochain comparison on the orbit simplices. -/
-theorem height_sheet [Fintype V] (c : ComparisonInput t (sheetClass t))
-    (fs : Facets V) (hp : Presents K fs) (L : ℕ) (hn : 2 ≤ Fintype.card V)
-    (hl : Fintype.card V ≤ L) (hf : Fits fs L) :
-    Maximum (PowerNonzero t (sheetClass t)) (compute t.s gaussian fs L) :=
-  height_with_elimination t _ c (sheet_index t) fs hp L hn hl hf
-
 /-- The order convention used by the program to label vertices on the two sheets. -/
 def vertexBit (v : V) : Height.F := BinaryElimination.bit (decide (v < t.s v))
 

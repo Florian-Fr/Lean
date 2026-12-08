@@ -60,26 +60,6 @@ def iso (l : ℕ) : Class X ℚ (s*l) ≃+ Class Y ℚ (t*l) where
 
 theorem iso_coord (l) (x : Class X ℚ (s*l)) : P.coord l (iso C P l x) = C.coord l x :=
   (C.matches P l x).choose_spec
-theorem iso_mul (i j) (x : Class X ℚ (s*i)) (y : Class X ℚ (s*j)) :
-    iso C P (i+j) (cup (multiplication ℚ) (Nat.mul_add ..).symm x y) =
-    cup (multiplication ℚ) (Nat.mul_add ..).symm (iso C P i x) (iso C P j y) := by
-  apply P.inj
-  rw [iso_coord,C.mul,P.mul,iso_coord,iso_coord]
-
-theorem iso_first : iso C P 1 (posPower c 0) = posPower p 0 := by
-  apply P.inj
-  rw [iso_coord,C.generator,P.generator]
-
-def double {c : Class X ℚ 2} {p : Class Y ℚ 4} (C : Chart X a b 2 c) (P : Chart Y a b 4 p) :
-    Doubling X Y c p where
-  phi l := iso C P (l+1)
-  inj l := (iso C P (l+1)).injective
-  zero l := map_zero (iso C P (l+1))
-  first := iso_first C P
-  step l x := by
-    have hh := iso_mul C P (l+1) 1 x (posPower c 0)
-    rw [iso_first] at hh
-    simpa [posPower] using hh
 
 theorem Chart.power2 {c : Class X ℚ 2} (C : Chart X a b 2 c) (v : Class X ℚ 2) (l) :
     C.coord (l+1) (posPower v l) = C.coord 1 v ^ (l+1) := by

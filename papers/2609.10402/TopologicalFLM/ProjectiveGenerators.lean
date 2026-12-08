@@ -76,8 +76,6 @@ theorem quaternion_cohomology_through_top (n : ℕ) :
 theorem quaternion_power_generators (n : ℕ) : IntegralPowerGenerators (QuaternionicProjectiveSpace n) 4 n :=
   (quaternion_cohomology_through_top n).1
 
-theorem complex_integral_powers : ComplexInput := fun n => (complex_power_generators n).hasPower
-
 theorem quaternion_integral_powers : QuaternionInput := fun n => (quaternion_power_generators n).hasPower
 
 /-- Corollary 26 for finite complexes homotopy equivalent to quaternionic projective space. -/

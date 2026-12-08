@@ -49,9 +49,4 @@ theorem real_projective_power_ne_zero_iff (d j : ℕ) :
       (isPathConnected_sphere hrank 0 zero_le_one)
     exact ModTwoCover.sheet_powers (antipodalCover d) _ (sphere_vanishing d) j hj
 
-/-- The top power required for the real rank-one Grassmannian application. -/
-theorem real_projective_powers (d : ℕ) : HasPower (RP d) (ZMod 2) 1 d := by
-  rintro j rfl
-  exact ⟨_, (real_projective_power_ne_zero_iff (j+1) j).2 (Nat.lt_succ_self j)⟩
-
 end TopologicalFLM.Geometry

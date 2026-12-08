@@ -43,17 +43,4 @@ theorem power_zero_of_exact [Finite V] (n : ℕ) (h : Exact t.s K (n+1)) :
 theorem sheet_formula [Finite V] : FormulaInput t (sheetClass t) :=
   fun n => ⟨exact_of_power_zero t n,power_zero_of_exact t n⟩
 
-/-- The executable on a facet presentation computes the largest nonzero power of the cover class. -/
-theorem exact_height [Fintype V] (fs : Facets V) (hp : Presents K fs) (L : ℕ)
-    (hn : 2 ≤ Fintype.card V) (hl : Fintype.card V ≤ L) (hf : fs.length ≤ L) :
-    Maximum (PowerNonzero t (sheetClass t)) (compute t.s gaussian fs L) :=
-  height t (sheetClass t) (sheet_formula t) (sheet_index t) gaussian gaussian_correct fs hp L hn hl hf
-
-theorem exact_height_work [Fintype V] (fs : Facets V) (hp : Presents K fs) (L : ℕ)
-    (hn : 2 ≤ Fintype.card V) (hl : Fintype.card V ≤ L) (hf : Fits fs L) :
-    Maximum (PowerNonzero t (sheetClass t)) (compute t.s gaussian fs L) ∧
-      ∀ k, (heightWork t.s fs L k : ℝ) ≤ Real.exp ((296*(4*k+2))*Real.log (L:ℝ)^3) :=
-  height_quasipolynomial t (sheetClass t) (sheet_formula t) (sheet_index t) gaussian gaussian_correct
-    fs hp L hn hl hf
-
 end TopologicalFLM.Algorithms.Sheets

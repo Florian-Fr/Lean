@@ -2,7 +2,6 @@ import TopologicalFLM.FacetBetti
 import TopologicalFLM.CompleteFaceTable
 import TopologicalFLM.FaceWordCost
 import TopologicalFLM.FacetAlgorithms
-import TopologicalFLM.AlgorithmTheorem
 import TopologicalFLM.SheetElimination
 import TopologicalFLM.RealProjectivePowers
 import TopologicalFLM.GrassmannTopPower

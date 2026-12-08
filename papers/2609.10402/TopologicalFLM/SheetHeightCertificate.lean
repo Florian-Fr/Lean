@@ -81,24 +81,4 @@ theorem exact_of_power_zero (n : ℕ) (hz : power (sheetClass t) n = 0) :
   change valC S (n+1) ((Cx S).d n (n+1) u) _ = valC S (n+1) ((Cx S).iCycles (n+1) z) _
   rw [← hu, HomologicalComplex.moduleCat_iCycles_toCycles_apply]
 
-/-- An inconsistent sheet system certifies a nonzero positive power in singular cohomology. -/
-theorem nonzero_of_failed_system (fs : Facets V) (hp : Presents K fs) {n D : ℕ} (hn : n+1 ≤ D)
-    (h : gaussian (system t.s (expand fs D) (n+1)) ≠ true) : power (sheetClass t) n ≠ 0 := by
-  intro hz
-  apply h
-  exact (gaussian_correct _).2 ((exact_iff t.s K fs hp (n+1) D hn).2 (exact_of_power_zero t n hz))
-
-/-- Every positive exponent returned by the executable height program is certified unconditionally. -/
-theorem computed_power_nonzero (fs : Facets V) (hp : Presents K fs) (L : ℕ) :
-    PowerNonzero t (sheetClass t) (compute t.s gaussian fs L) := by
-  let P (n : ℕ) := gaussian (system t.s (expand fs (depth 8 L)) n) ≠ true
-  change PowerNonzero t (sheetClass t) (Nat.findGreatest P (depth 8 L))
-  generalize he : Nat.findGreatest P (depth 8 L) = k
-  cases k with
-  | zero => trivial
-  | succ n =>
-    apply nonzero_of_failed_system t fs hp (D := depth 8 L)
-    · exact he ▸ Nat.findGreatest_le (P := P) _
-    · exact Nat.findGreatest_of_ne_zero he (Nat.succ_ne_zero _)
-
 end TopologicalFLM.Algorithms.Sheets

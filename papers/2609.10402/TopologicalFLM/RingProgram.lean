@@ -12,13 +12,6 @@ variable {F C : Type} [Field F]
 variable {A : Table F} {o : Ops F C} {D r : ℕ}
 
 variable {V : Type} [DecidableEq V] [Fintype V] (K : AbstractSimplicialComplex V)
-abbrev Oracle (V F C : Type) := Finset (Finset V) → Ops F C
-/-- The ordinary expanded-face oracle is used only once. -/
-def access (oracle : Oracle V F C) (fs : Facets V) (r L : ℕ) := oracle (expand fs (depth (coeff r) L))
-def ringGrid (oracle : Oracle V F C) (fs : Facets V) (r L : ℕ) := (access oracle fs r L).answer r (depth (coeff r) L)
-def OrdinaryInput (oracle : Oracle V F C) :=
-  ∀ (J : AbstractSimplicialComplex V) (faces : Finset (Finset V)), (∀ a,a ∈ faces ↔ a ∈ J) →
-    ∀ (u : HF F J.Realization 0), (coho u).Unital → ∀ D,Nonempty (Reads (coho u) (oracle faces) D)
 
 theorem Hom.truncation {B : Table F} (t : A.Hom B) (h : A.Truncates r D)
     (hi : ∀ d,Function.Surjective (t.induced r 1 d)) : B.Truncates r D := by
@@ -58,10 +51,4 @@ variable (u : HF F K.Realization 0)
 /-- The usual unit law for the restriction of the degree-zero constant 1. -/
 def UnitInput := ∀ n,(coho (restrict (inclusion K n) F 0 u)).Unital
 
-theorem ring_algorithm (oracle : Oracle V F C) (ho : OrdinaryInput oracle) (hu : UnitInput K u)
-    (fs : Facets V) (hs : Presents K fs) (r L : ℕ) (hr : 0 < r) (hn : 2 ≤ Fintype.card V) (hl : Fintype.card V ≤ L) :
-    Presentation (skeletalMap K u (depth (coeff r) L)) r (depth (coeff r) L) (access oracle fs r L) (ringGrid oracle fs r L) := by
-  obtain ⟨hb,hg⟩ := enough r _ _ hn hl
-  obtain ⟨w⟩ := ho _ _ (expand_spec K fs hs (depth (coeff r) L)) _ (hu _) (depth (coeff r) L)
-  exact present _ (ring_reduction K u r L hn hl) (hu _) w (hr.trans_le hg) (fun d hd => truncation K u r hn d (hb.trans_lt hd))
 end TopologicalFLM.Algorithms

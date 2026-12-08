@@ -53,12 +53,8 @@ theorem power_bound [Nonempty X] (e : HomotopyEquiv K.Realization X) (hp : 0 < p
     obtain ⟨x,hx⟩ := h l rfl
     exact homotopy_generated_bound K (nodes K (by positivity) (pull_ne e hx)) e (gen_power x l) hx
 
-/-- Hatcher, Algebraic Topology, Thm. 3.12 and Cor. 3.16, restricted to the top powers. -/
-def ComplexInput := ∀ n,HasPower (ComplexProjectiveSpace n) ℤ 2 n
 def QuaternionInput := ∀ n,HasPower (QuaternionicProjectiveSpace n) ℤ 4 n
 
-theorem complex_projective (h : ComplexInput) (n) (e : HomotopyEquiv K.Realization (ComplexProjectiveSpace n)) :
-    Estimates 2 (2*n) (Fintype.card V) := power_bound K e (by decide) (h n)
 theorem quaternion_projective (h : QuaternionInput) (n) (e : HomotopyEquiv K.Realization (QuaternionicProjectiveSpace n)) :
     Estimates 4 (4*n) (Fintype.card V) := power_bound K e (by decide) (h n)
 

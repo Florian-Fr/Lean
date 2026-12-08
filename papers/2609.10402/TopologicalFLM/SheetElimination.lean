@@ -124,17 +124,4 @@ private theorem mem_equationList {V : Type} [LinearOrder V] {es : Finset (Equati
 /-- Gaussian elimination specialized to the simplex-orbit equations used by the height algorithm. -/
 def gaussian {V : Type} [LinearOrder V] : Solver V := fun es => BinaryElimination.testList (equationList es)
 
-theorem gaussian_correct {V : Type} [LinearOrder V] : EliminationInput (gaussian (V := V)) := by
-  intro es
-  simp only [gaussian, BinaryElimination.testList_correct, mem_equationList, Solvable, Satisfies]
-
-/-- The height computation with a concrete solver. The two remaining hypotheses identify
-its sheet class in singular cohomology and bound its height by the mapping index. -/
-theorem height_with_elimination {V : Type} [LinearOrder V] [Fintype V] {K : AbstractSimplicialComplex V}
-    (t : Involution K) (w : Height.H (QuotientSpace t) 1) (c : ComparisonInput t w) (ind : IndexInput t w)
-    (fs : Facets V) (hp : Presents K fs) (L : ℕ) (hn : 2 ≤ Fintype.card V)
-    (hl : Fintype.card V ≤ L) (hf : Fits fs L) :
-    Maximum (PowerNonzero t w) (compute t.s gaussian fs L) :=
-  (height_algorithm t w c ind gaussian gaussian_correct fs hp L hn hl hf).1
-
 end TopologicalFLM.Algorithms.Sheets

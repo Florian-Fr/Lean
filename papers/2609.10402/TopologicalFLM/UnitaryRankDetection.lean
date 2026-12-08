@@ -101,15 +101,4 @@ theorem dyadic_base : ∃ θ : DegreeThreeOperation (degree (seq 0)), θ.Detecte
 
 end DegreeThreeOperation
 
-/-- The classical Wu calculation restricted to a single special unitary
-rank supplies exactly the operation required by the dyadic test. -/
-theorem Wu.dyadic_rank_test (a : ℕ) (w : Wu (SU (seq a)) (seq a)) :
-    ∃ θ : DegreeThreeOperation (degree (seq a)), θ.Detected (SU (seq a)) := by
-  let θ : DegreeThreeOperation (degree (seq a)) :=
-    ⟨fun Y _ z => w.iterate Y z a,fun f z => w.iterate_map f z a⟩
-  refine ⟨θ,w.x (seq 0),?_⟩
-  change w.iterate _ (w.x _) a ≠ 0
-  rw [w.iterate_eq a le_rfl]
-  exact w.nonzero _ (seq_ge a) le_rfl
-
 end TopologicalFLM.Geometry

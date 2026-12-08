@@ -36,12 +36,4 @@ theorem cd_of_aspherical_local (X : Type) [TopologicalSpace X] [CWType X] [PathC
     (hp.isCoveringMap.pullbackHomotopyEquiv e).contractibleSpace
   exact cd_of_contractible_cover (Pull.quotient hp e.toFun) h
 
-/-- The general dimension result only needs homotopy invariance and cellular vanishing of
-the direct local cochain complex. -/
-theorem LocalInput.of_homotopy_cellular
-    (h : ∀ (X : Type) [TopologicalSpace X] (f : C(X,X)), f.Homotopic (ContinuousMap.id X) →
-      ∀ (L : Local X) n, Function.Injective (LocalCoefficientSystem.cohomologyPullback (TopCat.ofHom f) L n))
-    (c : ∀ d (Z : Sampling.FiniteModel.{0} d), LocalLE Z.set d) : LocalInput :=
-  ⟨h,c,cd_of_aspherical_local⟩
-
 end TopologicalFLM.Geometry

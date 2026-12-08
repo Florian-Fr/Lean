@@ -100,16 +100,4 @@ theorem Chart.top_power (C : Chart X a b s c) (l : ℕ) (h : a*b = l+1) : posPow
   rw [hz, map_zero, ← h] at hc
   exact first_pow_ne_zero a b hc.symm
 
-/-- The Plücker hyperplane class is the negative of the tautological first Chern class. -/
-theorem Chart.plucker {c : Class X ℚ 2} (C : Chart X a b 2 c) (l : ℕ) (h : a*b = l+1) :
-    posPower (-c) l ≠ 0 := by
-  intro hz
-  have hc := C.power2 (-c) l
-  rw [hz, map_zero, map_neg] at hc
-  have hg : C.coord 1 c = first a b := C.generator
-  rw [hg, ← h] at hc
-  rcases Nat.even_or_odd (a*b) with he | ho
-  · exact first_pow_ne_zero a b ((he.neg_pow _).symm.trans hc.symm)
-  · exact first_pow_ne_zero a b (neg_eq_zero.mp ((ho.neg_pow (first a b)).symm.trans hc.symm))
-
 end TopologicalFLM.Geometry.Borel

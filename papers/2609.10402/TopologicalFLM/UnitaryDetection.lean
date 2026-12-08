@@ -3,9 +3,8 @@ module
 public import TopologicalFLM.UnitaryStability
 public import TauCeti.AlgebraicTopology.Cohomology.Sphere.Product
 
-/-! A degree-three generator on the unitary group comes from the special
-unitary group. Naturality then detects its full chain of Steenrod iterates
-on the special unitary group. -/
+/-! Degree-three classes on the unitary group come from the special unitary
+group, and the two maps between the groups identify degree-three cohomology. -/
 
 public section
 noncomputable section
@@ -51,26 +50,5 @@ theorem unitary_retraction_bijective_degree_three {n : ℕ} (i : Fin n) (M : Mod
   have hy := pull_comp (suInclusion n) (specialUnitaryRetraction i) M 3 y
   rw [comp] at hx hy
   simpa [pull] using hx.trans ((congrArg (pull (suInclusion n) M 3) h).trans hy.symm)
-
-/-- Both degrees in the unitary detection argument hold on the special unitary group
-using the Wu data of the unitary group alone. -/
-theorem special_unitary_from_unitary_wu {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
-    {n : ℕ} (t : Wu (Unitary n) n) (hn : 2 ≤ n) (e : HomotopyEquiv K.Realization (SU n)) :
-    Estimates 3 (degree (seq (Nat.log 2 (n-1)))) (Fintype.card V) ∧ Estimates 3 n (Fintype.card V) := by
-  let i : Fin n := ⟨0, by omega⟩
-  obtain ⟨y, hy⟩ := unitary_degree_three_from_special i (co (ZMod 2)) (t.x (seq 0))
-  apply Wu.detect_iterate K t y hn _ e
-  intro hz
-  let m := Nat.log 2 (n-1)
-  have h := t.iterate_map (specialUnitaryRetraction i) y m
-  change pull (specialUnitaryRetraction i) _ (degree (seq 0)) y = t.x (seq 0) at hy
-  rw [hy, t.iterate_eq m (seq_log_le hn), hz, map_zero] at h
-  exact t.nonzero _ (seq_ge m) (seq_log_le hn) h.symm
-
-/-- The unitary Chern suspension data alone imply the special unitary vertex estimate. -/
-theorem special_unitary_from_unitary_chern {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
-    {n : ℕ} (s : SuspensionData (Unitary n) n) (hn : 2 ≤ n)
-    (e : HomotopyEquiv K.Realization (SU n)) : Estimates 3 n (Fintype.card V) :=
-  (special_unitary_from_unitary_wu K s.toWu hn e).2
 
 end TopologicalFLM.Geometry

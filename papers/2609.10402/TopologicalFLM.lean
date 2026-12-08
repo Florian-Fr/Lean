@@ -49,8 +49,6 @@ public import TopologicalFLM.ClosureOutput
 public import TopologicalFLM.FacetAction
 public import TopologicalFLM.HeightProgram
 public import TopologicalFLM.RingProgram
-public import TopologicalFLM.OperationCounts
-public import TopologicalFLM.AlgorithmTheorem
 public import TopologicalFLM.LocalVariance
 public import TopologicalFLM.LocalMorse
 public import TopologicalFLM.LocalSampling

@@ -1,6 +1,7 @@
 module
 
-public import TopologicalFLM.AlgorithmTheorem
+public import TopologicalFLM.RingProgram
+public import TopologicalFLM.HeightProgram
 
 @[expose] public section
 noncomputable section
@@ -65,10 +66,4 @@ theorem comparison (c : ComparisonInput t w) : FormulaInput t w := by
   · exact congrArg g ((key_eq _ t.ss).mpr (.inr rfl))
   simpa [Satisfies,equation,List.map_map,Function.comp_def,boundary] using hg _ ha h
 
-theorem height_algorithm [Fintype V] (c : ComparisonInput t w) (ind : IndexInput t w)
-    (test : Solver V) (elim : EliminationInput test) (fs : Facets V) (hp : Presents K fs) (L)
-    (hn : 2 ≤ Fintype.card V) (hl : Fintype.card V ≤ L) (hf : Fits fs L) :
-    Maximum (PowerNonzero t w) (compute t.s test fs L) ∧
-    ∀ k,(heightWork t.s fs L k:ℝ) ≤ Real.exp ((296*(4*k+2))*Real.log (L:ℝ)^3) :=
-  height_quasipolynomial t w (comparison t w c) ind test elim fs hp L hn hl hf
 end TopologicalFLM.Algorithms.Sheets
