@@ -74,6 +74,8 @@ public import TopologicalFLM.FreeCells
 public import TopologicalFLM.GeometricGenerators
 public import TopologicalFLM.GrassmannPresentation
 public import TopologicalFLM.GrassmannWhitney
+public import TopologicalFLM.FlagPresentation
+public import TopologicalFLM.FlagRankTwo
 public import TopologicalFLM.MatrixCells
 public import TopologicalFLM.NormalFaces
 public import TopologicalFLM.OriginalTable

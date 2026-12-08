@@ -5,6 +5,8 @@ import TopologicalFLM.FacetAlgorithms
 import TopologicalFLM.AlgorithmTheorem
 import TopologicalFLM.SheetElimination
 import TopologicalFLM.RealProjectivePowers
+import TopologicalFLM.GrassmannTopPower
+import TopologicalFLM.FlagTopPower
 
 open TopologicalFLM.Algorithms
 open TopologicalFLM.Algorithms.Sheets
@@ -212,5 +214,10 @@ example : posPower (realProjectiveGenerator 3) 2 ≠ 0 :=
 
 example : posPower (realProjectiveGenerator 3) 3 = 0 :=
   not_ne_iff.mp (mt (real_projective_power_ne_zero_iff 3 3).1 (by decide))
+
+example : Borel.first 2 2 ^ 4 ≠ 0 := Borel.first_pow_ne_zero 2 2
+
+example : ∃ c : Fin 4 → ℚ, (FlagBorel.proj 4 (∑ i, c i • MvPolynomial.X i)) ^ 6 ≠ 0 :=
+  FlagBorel.exists_linear_top_power 4
 
 end

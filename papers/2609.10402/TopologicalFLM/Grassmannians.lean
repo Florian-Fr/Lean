@@ -69,14 +69,23 @@ theorem even_power (t : GrassmannInput) (a b l : ℕ) (hl : a*b=l+1) :
   apply t.hyperplane a b l hl
   exact f.inj l ((f.transport l).trans (he.trans (f.zero l).symm))
 
-theorem grassmann_power (t : GrassmannInput) (k n a b u v l : ℕ) (hu : u ≤ v)
-    (hk : k = 2*a+u) (hn : n = (2*a+2*b)+v) (hl : a*b=l+1) : posPower (t.p k n) l ≠ 0 := by
+/-- Restriction to the even-rank, even-corank Grassmannian detects the power
+of any stable degree-four class. -/
+theorem grassmann_power_of_even {p : ∀ k n, Class (RGr k n) ℚ 4}
+    (stable : ∀ k n u v (W : RGr u v), pull (includePlane k n u v W) _ _ (p (k+u) (n+v)) = p k n)
+    (k n a b u v l : ℕ) (hu : u ≤ v)
+    (hk : k = 2*a+u) (hn : n = (2*a+2*b)+v)
+    (evenPower : posPower (p (2*a) (2*a+2*b)) l ≠ 0) : posPower (p k n) l ≠ 0 := by
   subst k;subst n
   obtain ⟨W⟩ : Nonempty (RGr u v) := finiteGrassmannian.nonempty_iff_le.mpr hu
   intro he
-  have hm := power_map (t.p (2*a+u) (2*a+2*b+v)) (includePlane (2*a) (2*a+2*b) u v W) l
-  rw [t.stable,he,map_zero] at hm
-  exact even_power t a b l hl hm.symm
+  have hm := power_map (p (2*a+u) (2*a+2*b+v)) (includePlane (2*a) (2*a+2*b) u v W) l
+  rw [stable,he,map_zero] at hm
+  exact evenPower hm.symm
+
+theorem grassmann_power (t : GrassmannInput) (k n a b u v l : ℕ) (hu : u ≤ v)
+    (hk : k = 2*a+u) (hn : n = (2*a+2*b)+v) (hl : a*b=l+1) : posPower (t.p k n) l ≠ 0 :=
+  grassmann_power_of_even t.stable k n a b u v l hu hk hn (even_power t a b l hl)
 
 def Scaled (C : ℝ) (d N : ℕ) := (d:ℝ) ≤ C*Real.log (N:ℝ)^2 ∧ Real.exp (Real.sqrt ((d:ℝ)/C)) ≤ N
 theorem rescale {r d N D : ℕ} (h : Estimates r d N) {C : ℝ} (hc : 0 < C) (hD : (D:ℝ)*constant r ≤ d*C) :
@@ -85,27 +94,34 @@ theorem rescale {r d N D : ℕ} (h : Estimates r d N) {C : ℝ} (hc : 0 < C) (hD
   refine ⟨?_,(Real.exp_le_exp.mpr (Real.sqrt_le_sqrt hratio)).trans h.2⟩
   rw [mul_comm];exact (div_le_iff₀ hc).mp (hratio.trans ((div_le_iff₀ (constant_pos r)).mpr (by rw [mul_comm];exact h.1)))
 
-theorem real_grassmannian (t : GrassmannInput) (k n) (hk : k ≤ n) (e : HomotopyEquiv K.Realization (RGr k n)) :
+/-- The vertex estimate uses one rational power in the target Grassmannian,
+together with the verified projective cases. -/
+theorem real_grassmannian_of_power (k n) (hk : k ≤ n)
+    (power : HasPower (RGr k n) ℚ 4 ((k/2)*((n-k)/2))) (e : HomotopyEquiv K.Realization (RGr k n)) :
     Scaled (9/4*constant 4) (k*(n-k)) (Fintype.card V) := by
   have : Nonempty (RGr k n) := finiteGrassmannian.nonempty_iff_le.mpr hk
   have hc := constant_pos 4
   by_cases h0 : k*(n-k)=0
   · rw [h0];exact rescale (estimate_zero K 4 e) (by positivity) (by simp)
   by_cases h1 : k=1 ∨ n-k=1
-  · have h := power_bound K e (by decide) (t.lines k n hk h1)
+  · have h := power_bound K e (by decide) (real_grassmannian_line_powers k n hk h1)
     rw [one_mul] at h
     exact rescale h (by positivity) (mul_le_mul_of_nonneg_left (by norm_num [constant_eq,Nat.factorial]) (by positivity))
   let a := k/2
   let b := (n-k)/2
-  have ht : HasPower (RGr k n) ℚ 4 (a*b) := fun l hl => ⟨_,grassmann_power t k n a b (k%2) (k%2+(n-k)%2) l
-    (by omega) (by unfold a;omega) (by unfold a b;omega) hl⟩
   have hk' : k ≠ 0 := fun he => h0 (by simp [he])
   have hn' : n-k ≠ 0 := fun he => h0 (by simp [he])
   have hp : k*(n-k) ≤ 9*(a*b) := calc
     _ ≤ (3*a)*(3*b) := Nat.mul_le_mul (by unfold a;omega) (by unfold b;omega)
     _ = _ := by ring
-  apply rescale (power_bound K e (by decide) ht) (by positivity)
+  apply rescale (power_bound K e (by decide) power) (by positivity)
   have hh := mul_le_mul_of_nonneg_right (show (↑(k*(n-k)):ℝ) ≤ 9*(a*b:ℕ) by exact_mod_cast hp) hc.le
   push_cast at hh ⊢
   linarith
+
+theorem real_grassmannian (t : GrassmannInput) (k n) (hk : k ≤ n) (e : HomotopyEquiv K.Realization (RGr k n)) :
+    Scaled (9/4*constant 4) (k*(n-k)) (Fintype.card V) :=
+  real_grassmannian_of_power K k n hk (fun l hl => ⟨_, grassmann_power t k n (k/2) ((n-k)/2)
+    (k%2) (k%2+(n-k)%2) l (by omega) (by omega) (by omega) hl⟩) e
+
 end TopologicalFLM.Geometry

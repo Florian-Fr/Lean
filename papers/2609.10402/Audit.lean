@@ -4554,3 +4554,126 @@ info: 'TopologicalFLM.Geometry.real_grassmannian_projective_vertices' depends on
 /-- info: 'TopologicalFLM.Geometry.real_projective_positive_classes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopologicalFLM.Geometry.real_projective_positive_classes
+
+#check TopologicalFLM.Geometry.Borel.rectangle_coeff_pos
+#print axioms TopologicalFLM.Geometry.Borel.rectangle_coeff_pos
+
+/-- info: 'TopologicalFLM.Geometry.Borel.rectangle_coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.Borel.rectangle_coeff_pos
+
+#check TopologicalFLM.Geometry.Borel.first_pow_ne_zero
+#print axioms TopologicalFLM.Geometry.Borel.first_pow_ne_zero
+
+/-- info: 'TopologicalFLM.Geometry.Borel.first_pow_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.Borel.first_pow_ne_zero
+
+#check TopologicalFLM.Geometry.Borel.first_pow_ne_zero_of_le
+#print axioms TopologicalFLM.Geometry.Borel.first_pow_ne_zero_of_le
+
+/-- info: 'TopologicalFLM.Geometry.Borel.first_pow_ne_zero_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.Borel.first_pow_ne_zero_of_le
+
+#check TopologicalFLM.Geometry.Borel.Chart.coord_power
+#print axioms TopologicalFLM.Geometry.Borel.Chart.coord_power
+
+/-- info: 'TopologicalFLM.Geometry.Borel.Chart.coord_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.Borel.Chart.coord_power
+
+#check TopologicalFLM.Geometry.Borel.Chart.top_power
+#print axioms TopologicalFLM.Geometry.Borel.Chart.top_power
+
+/-- info: 'TopologicalFLM.Geometry.Borel.Chart.top_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.Borel.Chart.top_power
+
+#check TopologicalFLM.Geometry.Borel.Chart.plucker
+#print axioms TopologicalFLM.Geometry.Borel.Chart.plucker
+
+/-- info: 'TopologicalFLM.Geometry.Borel.Chart.plucker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.Borel.Chart.plucker
+
+#check TopologicalFLM.Geometry.BorelData.plucker
+#print axioms TopologicalFLM.Geometry.BorelData.plucker
+
+/-- info: 'TopologicalFLM.Geometry.BorelData.plucker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.BorelData.plucker
+
+#check TopologicalFLM.Geometry.BorelData.ofCharts
+#print axioms TopologicalFLM.Geometry.BorelData.ofCharts
+
+/-- info: 'TopologicalFLM.Geometry.BorelData.ofCharts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.BorelData.ofCharts
+
+#check TopologicalFLM.Geometry.complex_grassmannian_of_chart
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_of_chart
+
+/-- info: 'TopologicalFLM.Geometry.complex_grassmannian_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_of_chart
+
+#check TopologicalFLM.Geometry.real_grassmannian_of_chart
+#print axioms TopologicalFLM.Geometry.real_grassmannian_of_chart
+
+/-- info: 'TopologicalFLM.Geometry.real_grassmannian_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_grassmannian_of_chart
+
+#check TopologicalFLM.Geometry.FlagBorel.staircase_monomial_ne_zero
+#print axioms TopologicalFLM.Geometry.FlagBorel.staircase_monomial_ne_zero
+
+/--
+info: 'TopologicalFLM.Geometry.FlagBorel.staircase_monomial_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.FlagBorel.staircase_monomial_ne_zero
+
+#check TopologicalFLM.Geometry.FlagBorel.exists_linear_top_power
+#print axioms TopologicalFLM.Geometry.FlagBorel.exists_linear_top_power
+
+/-- info: 'TopologicalFLM.Geometry.FlagBorel.exists_linear_top_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.FlagBorel.exists_linear_top_power
+
+#check TopologicalFLM.Geometry.flags_nonempty
+#print axioms TopologicalFLM.Geometry.flags_nonempty
+
+/-- info: 'TopologicalFLM.Geometry.flags_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.flags_nonempty
+
+#check TopologicalFLM.Geometry.FlagBorel.Chart.top_power
+#print axioms TopologicalFLM.Geometry.FlagBorel.Chart.top_power
+
+/-- info: 'TopologicalFLM.Geometry.FlagBorel.Chart.top_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.FlagBorel.Chart.top_power
+
+#check TopologicalFLM.Geometry.flags_of_chart
+#print axioms TopologicalFLM.Geometry.flags_of_chart
+
+/-- info: 'TopologicalFLM.Geometry.flags_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.flags_of_chart
+
+#check TopologicalFLM.Geometry.flagsTwoHomeomorph
+#print axioms TopologicalFLM.Geometry.flagsTwoHomeomorph
+
+/-- info: 'TopologicalFLM.Geometry.flagsTwoHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.flagsTwoHomeomorph
+
+#check TopologicalFLM.Geometry.flags_two_vertices
+#print axioms TopologicalFLM.Geometry.flags_two_vertices
+
+/-- info: 'TopologicalFLM.Geometry.flags_two_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.flags_two_vertices
