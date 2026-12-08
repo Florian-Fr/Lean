@@ -87,6 +87,53 @@ theorem quotient_map [FiniteDimensional ℝ X] {d : ℕ} (hd : finrank ℝ X = d
 theorem quotient_space (S : Submodule ℝ (L1 N)) [IsClosed (S : Set (L1 N))]
     {d : ℕ} (hd : finrank ℝ (L1 N ⧸ S) = d+1) : Conclusion (L1 N ⧸ S) d N :=
   quotient_map hd S.mkQ ⟨fun x => Submodule.Quotient.norm_mk_le S x,fun x _ h => Submodule.Quotient.norm_mk_lt x h⟩
+theorem finrank_L1 : finrank ℝ (L1 N) = N := by
+  convert (WithLp.linearEquiv 1 ℝ (Fin N → ℝ)).finrank_eq
+  simp
+
+theorem one_le_of_quotient (S : Submodule ℝ (L1 N)) {d : ℕ} (hd : finrank ℝ (L1 N ⧸ S) = d+1) :
+    1 ≤ N := by
+  have := Submodule.finrank_quotient_le S
+  rw [finrank_L1, hd] at this
+  omega
+
+/-- The upper half of the Θ(log² N) statement in the introduction: a quotient of
+ℓ₁^N of dimension d+1 containing no isometric ℓ₁² has d ≤ 4 log²(2N). -/
+theorem quotient_no_pair (S : Submodule ℝ (L1 N)) [IsClosed (S : Set (L1 N))] {d : ℕ}
+    (hd : finrank ℝ (L1 N ⧸ S) = d+1) (h : ∀ x y : L1 N ⧸ S, ¬ PairOne x y) :
+    (d : ℝ) ≤ 4*Real.log (2*(N : ℝ))^2 := by
+  obtain ⟨k,l,u,w,hk,-,hp,-⟩ := quotient_space S hd
+  have hN : (1 : ℝ) ≤ N := by exact_mod_cast one_le_of_quotient S hd
+  have hL : 0 < Real.log (2*(N : ℝ)) := Real.log_pos (by linarith)
+  have hk1 : k ≤ 1 := by
+    by_contra! h2
+    exact h _ _ (hp ⟨0,by omega⟩ ⟨1,by omega⟩ (by simp [Fin.ext_iff]))
+  have : (d : ℝ)/(4*Real.log (2*(N : ℝ))^2) ≤ 1 := hk.trans (by exact_mod_cast hk1)
+  rwa [div_le_one (by positivity)] at this
+
+/-- Theorem 36 for quotients of ℓ₁^N with N ≤ (d+1)^A: an isometric ℓ₁^l spanned by
+vertices of the unit ball, with l of order d/log² d for fixed A. The paper states
+d/log³ d. -/
+theorem quotient_polynomial (S : Submodule ℝ (L1 N)) [IsClosed (S : Set (L1 N))] {d : ℕ}
+    (hd : finrank ℝ (L1 N ⧸ S) = d+1) (h1 : 1 ≤ d) {A : ℝ}
+    (hN : (N : ℝ) ≤ ((d : ℝ)+1)^A) :
+    ∃ l : ℕ, ∃ w : Fin l → L1 N ⧸ S, (∀ j, w j ∈ ballVertices (L1 N ⧸ S)) ∧ LOne w ∧
+      (d : ℝ)/(1040*((A+1)*Real.log ((d : ℝ)+1))^2) ≤ l := by
+  obtain ⟨k,l,u,w,-,-,-,-,hw,hl,hb,-⟩ := quotient_space S hd
+  refine ⟨l,w,hw,hl,le_trans ?_ hb⟩
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast one_le_of_quotient S hd
+  have hD : (2 : ℝ) ≤ (d : ℝ)+1 := by
+    have : (1 : ℝ) ≤ d := by exact_mod_cast h1
+    linarith
+  have hL : 0 < Real.log (2*(N : ℝ)) := Real.log_pos (by linarith)
+  have hlog : Real.log (2*(N : ℝ)) ≤ (A+1)*Real.log ((d : ℝ)+1) := by
+    rw [Real.log_mul (by norm_num) (by linarith)]
+    have h2 : Real.log 2 ≤ Real.log ((d : ℝ)+1) := Real.log_le_log (by norm_num) hD
+    have h3 : Real.log N ≤ A*Real.log ((d : ℝ)+1) :=
+      (Real.log_le_log (by linarith) hN).trans_eq (Real.log_rpow (by linarith) A)
+    linarith
+  exact div_le_div_of_nonneg_left (by positivity) (by positivity) (by gcongr)
+
 end Ball
 
 end TopologicalFLM

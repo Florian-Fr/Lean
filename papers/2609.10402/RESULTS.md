@@ -17,7 +17,8 @@ Each row below names the Lean declarations for one result of the [arXiv v2 paper
 | Paper | Lean | Notes |
 | --- | --- | --- |
 | Theorem 2 | `topologicalFLM`, `topologicalFLM_index` | Finite CW complexes are Mathlib's `CWComplex`. Strong regularity, cells permuted by $\tau$, vertices (0-cells) and facets (inclusion-maximal closed cells) are defined in [Cells.lean](TopologicalFLM/Cells.lean). |
-| Remark 3 | `Ball.classical_flm` | Stated for a normed space whose unit ball is $\mathrm{conv}(\pm u_j)$. Here $v$ is twice the number of generators $u_j$. |
+| Theorem 2, simplicial form | `Simplicial.simplicialFLM` | A finite simplicial complex with a free simplicial involution. Here $v$ is the number of vertices and $f$ the number of maximal faces. |
+| Remark 3 | `Ball.classical_flm`, `Ball.classical_flm_vertices` | Stated for a normed space whose unit ball is $\mathrm{conv}(\pm u_j)$, with $v$ twice the number of generators $u_j$. `Ball.classical_flm_vertices` assumes only that the unit ball has finitely many extreme points, and then $v$ is their number. |
 | Borsuk–Ulam | `index_sphere` | The antipodal $d$-sphere has index $d$. |
 | Lemma 10, Remark 11 | `EquivariantMorse.superlevel_cw`, `EquivariantMorse.superlevel_index` | For invariant $C^2$ functions and any finite group acting freely on the superlevel set. |
 | Theorem 12 | `matrixBound`, `matrixBound_index` | |
@@ -47,10 +48,11 @@ Each row below names the Lean declarations for one result of the [arXiv v2 paper
 | Lemma 22 | `Sampling.sampling_factor`, `EquivariantMorse.sampling_cw` | The first is the trivial group case with the paper's dimension bound. The second is the equivariant case with a dimension bound at most the paper's. |
 | Corollary 23 | `Postnikov.detection`, `Postnikov.detection_skeleton`, `Postnikov.detection_class` | |
 | Corollary 24 | `Postnikov.cohomology_surj`, `Postnikov.generated_bound` | Products over a ring $R$ are cup products with the multiplication of $R$ as coefficient pairing. |
+| (28) and essentiality | `Postnikov.postnikov_factor`, `Postnikov.essential_vertices` | (28) is Theorem 7 with $r=1$. `Postnikov.Essential` is topological $d$-essentiality for a map to any CW complex. |
 | Natural operations | `Postnikov.natural_operation` | |
 | Corollary 25 | `ConnectedCover.principal_uniform`, `ConnectedCover.principal_uniform_numeric` | Uniform in the group. |
 | Corollary 27 | `Height.cup_power_bound` | Mod-two singular cohomology. |
-| Corollary 28 | `Geometry.special_orthogonal_verified` | |
+| Corollary 28 | `Geometry.special_orthogonal_verified`, `Geometry.special_orthogonal_estimates` | The second gives `Estimates 1` for both $D$ and $n-1$, where $D\ge n-1$ is the largest $h$ with $w^h\ne0$. |
 | Theorem 29 | `Algorithms.TapeMachine.FaceWords.theorem29_height_verified`, `Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_verified` | See below. |
 
 **Corollaries 8 and 26.** Each statement bounds the number of vertices of any finite simplicial complex homotopy equivalent to the space.
@@ -66,7 +68,7 @@ Each row below names the Lean declarations for one result of the [arXiv v2 paper
 | closed aspherical manifolds | `Postnikov.aspherical` | `Estimates 1` in the dimension. Holds for compact Hausdorff topological manifolds whose higher homotopy groups vanish. |
 | $S^d/\Gamma$ | `ConnectedCover.spherical_uniform` | `Estimates 1 d`, uniform in $\Gamma$ |
 | $\prod S^{d_i}$ with $1\le d_i\le r$ | `Postnikov.sphere_product` | `Estimates r` $(\sum d_i)$ |
-| $\mathrm{SO}(n)$ | `Geometry.special_orthogonal_verified` | Corollary 28 |
+| $\mathrm{SO}(n)$ | `Geometry.special_orthogonal_verified`, `Geometry.special_orthogonal_estimates` | Corollary 28; `Estimates 1 (n-1)` |
 | $\mathrm U(n)$, $\mathrm{SU}(n)$ | `Geometry.unitary_vertices_verified` | `Estimates 3 n` |
 | $\mathrm{Conf}_n(\mathbb R^q)$, $\mathrm{Conf}_n(\mathbb R^2)/\mathfrak S_n$ | `Geometry.ordered`, `Geometry.unordered` | `Estimates (q-1) ((q-1)(n-1))`, `Estimates 1 (n-1)` |
 
@@ -89,12 +91,14 @@ Several of these proofs differ from the paper:
 | --- | --- | --- |
 | Theorem 30 | `Sign.shattering_bound`, `Sign.vc_paper_bound`, `Flag.complex_bound` | (36) holds with $C=8320$. Entries other than $\pm1$ are stars. |
 | Corollary 31 | `Sign.total_bound`, `Sign.fixed_vc` | (39) holds with the explicit constant $2\cdot6^{d_\infty}+32d_\infty$. |
-| Section 5.3 | `Sign.vc_both`, `Sign.spherical_both`, `Sign.equivalent_questions` | |
+| Section 5.3 | `Sign.vc_both`, `Sign.spherical_both`, `Sign.equivalent_questions`, `Sign.coindex_vc_bound`, `Sign.coindex_fixed_vc` | The last two bound the coindex, which is at most the index. |
 | Corollary 32 | `Box.index_bound`, `Box.chromatic_bound` | |
+| Box complexes | `Box.coloring_index`, `Box.index_le_colors`, `Box.clique_coindex`, `Box.cliqueNum_coindex` | $\chi(G)\ge\operatorname{ind}\lvert B_0(G)\rvert+1$ and $\omega(G)-1\le\operatorname{coind}\lvert B_0(G)\rvert$. |
 | Corollary 33 | `antipodal_vertices` | |
 | Corollary 34 | `antipodal_contacts` | |
-| Lemma 35 | `Ball.facet_index`, `Ball.one_le_vc`, `Ball.vc_realized`, `Ball.pair_shattered_iff` | The columns may be any family $u$ with $\mathrm{conv}(\pm u)$ the unit ball. |
+| Lemma 35 | `Ball.facet_index`, `Ball.one_le_vc`, `Ball.vc_realized`, `Ball.pair_shattered_iff`, `Ball.lone_vertices` | The columns may be any family $u$ with $\mathrm{conv}(\pm u)$ the unit ball. `Ball.lone_vertices` takes the isometric $\ell_1^s$ to be spanned by vertices of the ball. |
 | Theorem 36 | `Ball.equilateral_and_lone`, `Ball.quotient_map`, `Ball.quotient_space` | (47) holds with $c=1/2080$. |
+| Quotients of $\ell_1^N$ | `Ball.quotient_no_pair`, `Ball.quotient_polynomial` | The first is the upper half of the $\Theta(\log^2N)$ statement in the introduction. The second gives $\ell_1^l$ with $l\ge d/(1040((A+1)\log(d+1))^2)$ when $N\le(d+1)^A$. This is stronger than the paper's $d/\log^3d$. |
 | Corollary 37 | `Rips.antipodal_sample`, `Rips.whole_sphere` | Holds for $0\le r<\pi$. |
 | Covering bound and (50) | `Rips.index_le_covering`, `Rips.covering_log_rate`, `Rips.fixed_angle_covering`, `Rips.covering_log_rate_pi_six` | |
 | Comparison of exponents | `Rips.rate_comparison`, `Rips.fixed_angle_cap`, `Rips.exponential_gap_cap`, `Rips.two_thirds_cap` | Without the Kabatiansky–Levenshtein bound, the spherical-cap estimate still gives an exponential gain. At $r=2\pi/3$ it gives $a^d$ for every $a>\sqrt2$. |
@@ -120,9 +124,8 @@ These statements name their additional hypotheses explicitly.
 ## Not formalized
 
 - The Steenrod-square example after Corollary 24.
-- Display (28) and topological essentiality.
-- The cited inequalities $\omega(G)-1\le\operatorname{coind}|B_0(G)|$ and $\chi(G)\ge\operatorname{ind}|B_0(G)|+1$.
+- Remark 3 for a centrally symmetric polytope in $\mathbb R^d$ given by its vertices, without first making it the unit ball of a norm.
 - The Adams–Bush–Frick lower bound.
 - The hardness of approximation remark.
-- The $\Theta(\log^2N)$ statement about quotients of $\ell_1^N$ in the introduction.
-- The remaining consequences stated in prose in Sections 5.3 and 5.5.
+- The lower half of the $\Theta(\log^2N)$ statement, which needs an explicit quotient.
+- The remaining consequences stated in prose in Section 5.5.

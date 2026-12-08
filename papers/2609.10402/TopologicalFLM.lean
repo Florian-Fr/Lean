@@ -6,6 +6,7 @@ public import TopologicalFLM.Examples
 public import TopologicalFLM.Bounds
 public import TopologicalFLM.HomotopyProjective
 public import TopologicalFLM.Graphs
+public import TopologicalFLM.BoxComplex
 public import TopologicalFLM.Total
 public import TopologicalFLM.Equilateral
 public import TopologicalFLM.Rips
@@ -38,6 +39,8 @@ public import TopologicalFLM.FixedAngle
 public import TopologicalFLM.OrbitPotential
 public import TopologicalFLM.OrbitMatrix
 public import TopologicalFLM.SimplicialModel
+public import TopologicalFLM.SimplicialFLM
+public import TopologicalFLM.BallVertices
 public import TopologicalFLM.FaceExpansion
 public import TopologicalFLM.AlgorithmBudget
 public import TopologicalFLM.SkeletalRestriction

@@ -20,6 +20,14 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.topologicalFLM_index
 
+/-! ### Theorem 2 for a free simplicial involution, with facets as the cover -/
+
+#check TopologicalFLM.Simplicial.simplicialFLM
+
+/-- info: 'TopologicalFLM.Simplicial.simplicialFLM' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Simplicial.simplicialFLM
+
 /-! ### Remark 3 (classical FLM) -/
 
 #check TopologicalFLM.Ball.classical_flm
@@ -27,6 +35,12 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 /-- info: 'TopologicalFLM.Ball.classical_flm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Ball.classical_flm
+
+#check TopologicalFLM.Ball.classical_flm_vertices
+
+/-- info: 'TopologicalFLM.Ball.classical_flm_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Ball.classical_flm_vertices
 
 /-! ### Borsuk–Ulam: the index of the antipodal sphere -/
 
@@ -264,6 +278,14 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Postnikov.generated_bound
 
+/-! ### Topologically essential maps -/
+
+#check TopologicalFLM.Postnikov.essential_vertices
+
+/-- info: 'TopologicalFLM.Postnikov.essential_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Postnikov.essential_vertices
+
 /-! ### Natural cohomology operations -/
 
 #check TopologicalFLM.Postnikov.natural_operation
@@ -390,6 +412,12 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Geometry.special_orthogonal_verified
 
+#check TopologicalFLM.Geometry.special_orthogonal_estimates
+
+/-- info: 'TopologicalFLM.Geometry.special_orthogonal_estimates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.special_orthogonal_estimates
+
 /-! ### Theorem 29 -/
 
 #check TopologicalFLM.Algorithms.TapeMachine.FaceWords.theorem29_height_verified
@@ -460,6 +488,18 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Sign.equivalent_questions
 
+#check TopologicalFLM.Sign.coindex_vc_bound
+
+/-- info: 'TopologicalFLM.Sign.coindex_vc_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Sign.coindex_vc_bound
+
+#check TopologicalFLM.Sign.coindex_fixed_vc
+
+/-- info: 'TopologicalFLM.Sign.coindex_fixed_vc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Sign.coindex_fixed_vc
+
 /-! ### Corollary 32 -/
 
 #check TopologicalFLM.Box.index_bound
@@ -473,6 +513,32 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 /-- info: 'TopologicalFLM.Box.chromatic_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Box.chromatic_bound
+
+/-! ### Section 5.4: box complexes, colourings and cliques -/
+
+#check TopologicalFLM.Box.coloring_index
+
+/-- info: 'TopologicalFLM.Box.coloring_index' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Box.coloring_index
+
+#check TopologicalFLM.Box.index_le_colors
+
+/-- info: 'TopologicalFLM.Box.index_le_colors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Box.index_le_colors
+
+#check TopologicalFLM.Box.clique_coindex
+
+/-- info: 'TopologicalFLM.Box.clique_coindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Box.clique_coindex
+
+#check TopologicalFLM.Box.cliqueNum_coindex
+
+/-- info: 'TopologicalFLM.Box.cliqueNum_coindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Box.cliqueNum_coindex
 
 /-! ### Corollary 33 -/
 
@@ -516,6 +582,12 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Ball.pair_shattered_iff
 
+#check TopologicalFLM.Ball.lone_vertices
+
+/-- info: 'TopologicalFLM.Ball.lone_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Ball.lone_vertices
+
 /-! ### Theorem 36 -/
 
 #check TopologicalFLM.Ball.equilateral_and_lone
@@ -535,6 +607,20 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 /-- info: 'TopologicalFLM.Ball.quotient_space' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Ball.quotient_space
+
+/-! ### Section 5.5: quotients of the ℓ1 ball -/
+
+#check TopologicalFLM.Ball.quotient_no_pair
+
+/-- info: 'TopologicalFLM.Ball.quotient_no_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Ball.quotient_no_pair
+
+#check TopologicalFLM.Ball.quotient_polynomial
+
+/-- info: 'TopologicalFLM.Ball.quotient_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Ball.quotient_polynomial
 
 /-! ### Corollary 37 -/
 

@@ -118,4 +118,11 @@ theorem special_orthogonal_verified {V : Type} [Fintype V] (K : AbstractSimplici
     Real.exp (Real.sqrt (n-1 : ℕ)/2)/2 ≤ Real.exp (Real.sqrt (maxPow n-1 : ℕ)/2)/2 :=
   special_orthogonal K orthogonal_input_verified n hn e
 
+/-- Corollary 8 for SO(n) with D = n - 1, through Corollary 24 with r = 1. -/
+theorem special_orthogonal_estimates {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
+    (n : ℕ) (hn : 2 ≤ n) (e : ContinuousMap.HomotopyEquiv K.Realization (SO n)) :
+    Postnikov.Estimates 1 (maxPow n - 1) (Fintype.card V) ∧
+    Postnikov.Estimates 1 (n - 1) (Fintype.card V) :=
+  special_orthogonal_estimates_of_inputs K orthogonal_input_verified n hn e
+
 end TopologicalFLM.Geometry

@@ -2,6 +2,7 @@ module
 
 public import TopologicalFLM.Refined
 public import TopologicalFLM.Sphere
+public import TopologicalFLM.VCBound
 
 @[expose] public section
 noncomputable section
@@ -83,4 +84,19 @@ theorem equivalent_questions : VCControls (fun _ _ _ A => SphericalGE A) ↔
   intro h k
   obtain ⟨b,hb⟩ := h k
   exact ⟨b,fun I J _ _ A ht hk d hd => hb I J A ht hk d (spherical_le A hd)⟩
+
+/-- Section 5.3: since the coindex is at most the index, the partial-matrix
+VC bound also bounds the coindex. -/
+theorem coindex_vc_bound [Nonempty J] {d : ℕ} (h : CoindexGE (neg A) d) :
+    (d : ℝ) ≤ 1040 * (vc A : ℝ) * Real.log (2*(Fintype.card J : ℝ))^2 :=
+  WithTop.coe_le_coe.mp (h.le_index.trans (vc_bound A))
+
+/-- Section 5.3: for total matrices of fixed VC dimension, equation (39)
+also bounds the coindex. -/
+theorem coindex_fixed_vc [Nonempty I] [Nonempty J] (ht : Total A) (hd : 0 < vc A)
+    (hn : 2 ≤ Fintype.card J) {d : ℕ} (h : CoindexGE (neg A) d) :
+    (d : ℝ) ≤ (2*6^(vc A)+32*(vc A : ℝ)) *
+      Real.log (2*(Fintype.card J : ℝ)) ^ (2*(vc A : ℝ)/((vc A : ℝ)+1)) :=
+  WithTop.coe_le_coe.mp (h.le_index.trans (fixed_vc A ht hd hn))
+
 end TopologicalFLM.Sign

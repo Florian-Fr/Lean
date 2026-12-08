@@ -61,6 +61,24 @@ theorem persist (a : H X 1) {n m : ℕ} (hn : power a n = 0) (hl : n ≤ m) : po
   | base => exact hn
   | succ k _ ih => rw [power,ih,map_zero]
 
+/-- A complex with at most one vertex has no nonzero degree-one class:
+its single open star covers it and is contractible. -/
+theorem two_le_card {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
+    (a : H K.Realization 1) (h : a ≠ 0) : 2 ≤ Fintype.card V := by
+  classical
+  by_contra! hc
+  rcases isEmpty_or_nonempty V with e|hne
+  · have : IsEmpty K.Realization := ⟨fun x => isEmptyElim (Stars.covered K x).choose⟩
+    have : Subsingleton (H K.Realization 1) := ModuleCat.subsingleton_of_isZero
+      (isZero_singularCohomology_of_isEmpty R F R (TopCat.of K.Realization) 1)
+    exact h (Subsingleton.elim _ _)
+  obtain ⟨i⟩ := hne
+  have hall (j : V) : j = i := Fintype.card_le_one_iff.mp (by omega) j i
+  have := Stars.single K i
+  exact h (power_zero a 0 (fun _ => ⟨Stars.star K i,Stars.open_star K i⟩)
+    (fun x => ⟨0,by obtain ⟨j,hj⟩ := Stars.covered K x; rw [hall j] at hj; exact hj⟩)
+    (fun _ => res_contractible (Stars.star K i) a))
+
 /-- Corollary 27. The nonzero cup power has degree h = n+1. -/
 theorem cup_power_bound {V : Type} [Finite V] (K : AbstractSimplicialComplex V)
     (a : H K.Realization 1) (n : ℕ) (h : power a n ≠ 0) :
