@@ -15,17 +15,17 @@ attribute [local instance 1500] ModuleCat.instLinear
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
-def powerClass (a : IH X 2) : (j : ℕ) → IH X (2*j)
+def powerClass {p : ℕ} (a : IH X p) : (j : ℕ) → IH X (p*j)
   | 0 => (_root_.TopCat.of X).singularCohomologyZeroOne (k := ℤ)
-  | j+1 => prod (by omega) a (powerClass a j)
+  | j+1 => prod (by rw [Nat.mul_succ,Nat.add_comm]) a (powerClass a j)
 
-theorem act_powerClass (a : IH X 2) (j : ℕ) : act (powerClass a j) = act a ^ j := by
+theorem act_powerClass {p : ℕ} (a : IH X p) (j : ℕ) : act (powerClass a j) = act a ^ j := by
   induction j with
   | zero => exact act_unit
   | succ j ih => rw [powerClass, act_prod, ih, pow_succ']
 
-theorem powerClass_map (f : C(X,Y)) (a : IH Y 2) (j : ℕ) :
-    pull f integers _ (powerClass a j) = powerClass (pull f integers 2 a) j := by
+theorem powerClass_map {p : ℕ} (f : C(X,Y)) (a : IH Y p) (j : ℕ) :
+    pull f integers _ (powerClass a j) = powerClass (pull f integers p a) j := by
   induction j with
   | zero => exact singularCohomologyMap_singularCohomologyZeroOne (k := ℤ) (_root_.TopCat.ofHom f)
   | succ j ih => simp only [powerClass, prod, natural_cup, ih]; rfl

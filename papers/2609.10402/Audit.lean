@@ -5693,3 +5693,101 @@ info: 'TopologicalFLM.Geometry.FlagBorel.staircase_monomial_ne_zero' depends on 
 /-- info: 'TopologicalFLM.Geometry.unitary_vertices_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Geometry.unitary_vertices_verified
+
+#check TopologicalFLM.Geometry.Borel.power_sum_rectangle_coeff_pos
+#print axioms TopologicalFLM.Geometry.Borel.power_sum_rectangle_coeff_pos
+
+/-- info: 'TopologicalFLM.Geometry.Borel.power_sum_rectangle_coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.Borel.power_sum_rectangle_coeff_pos
+
+#check TopologicalFLM.Geometry.Borel.power_sum_rectangle_evaluation
+#print axioms TopologicalFLM.Geometry.Borel.power_sum_rectangle_evaluation
+
+/-- info: 'TopologicalFLM.Geometry.Borel.power_sum_rectangle_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.Borel.power_sum_rectangle_evaluation
+
+#check TopologicalFLM.Geometry.LineConfigurations.flag_power_sum_detected
+#print axioms TopologicalFLM.Geometry.LineConfigurations.flag_power_sum_detected
+
+/-- info: 'TopologicalFLM.Geometry.LineConfigurations.flag_power_sum_detected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.LineConfigurations.flag_power_sum_detected
+
+#check TopologicalFLM.Geometry.CircleSlant.mul
+#print axioms TopologicalFLM.Geometry.CircleSlant.mul
+
+/-- info: 'TopologicalFLM.Geometry.CircleSlant.mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CircleSlant.mul
+
+#check TopologicalFLM.Geometry.LineRotation.bott_slant_nonzero
+#print axioms TopologicalFLM.Geometry.LineRotation.bott_slant_nonzero
+
+/-- info: 'TopologicalFLM.Geometry.LineRotation.bott_slant_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.LineRotation.bott_slant_nonzero
+
+#check TopologicalFLM.Geometry.LineRotation.bott_slant_power
+#print axioms TopologicalFLM.Geometry.LineRotation.bott_slant_power
+
+/-- info: 'TopologicalFLM.Geometry.LineRotation.bott_slant_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.LineRotation.bott_slant_power
+
+#check TopologicalFLM.Geometry.PlaneMatrix.descend
+#print axioms TopologicalFLM.Geometry.PlaneMatrix.descend
+
+/-- info: 'TopologicalFLM.Geometry.PlaneMatrix.descend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.PlaneMatrix.descend
+
+#check TopologicalFLM.Geometry.PlaneMatrix.split_real_rotation
+#print axioms TopologicalFLM.Geometry.PlaneMatrix.split_real_rotation
+
+/-- info: 'TopologicalFLM.Geometry.PlaneMatrix.split_real_rotation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.PlaneMatrix.split_real_rotation
+
+#check TopologicalFLM.Geometry.Isotropic.real_flag_test
+#print axioms TopologicalFLM.Geometry.Isotropic.real_flag_test
+
+/-- info: 'TopologicalFLM.Geometry.Isotropic.real_flag_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.Isotropic.real_flag_test
+
+#check TopologicalFLM.Geometry.projective_generator_data
+#print axioms TopologicalFLM.Geometry.projective_generator_data
+
+/-- info: 'TopologicalFLM.Geometry.projective_generator_data' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.projective_generator_data
+
+#check TopologicalFLM.Geometry.Isotropic.real_grassmannian_flag_power
+#print axioms TopologicalFLM.Geometry.Isotropic.real_grassmannian_flag_power
+
+/-- info: 'TopologicalFLM.Geometry.Isotropic.real_grassmannian_flag_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.Isotropic.real_grassmannian_flag_power
+
+#check TopologicalFLM.Geometry.real_grassmannian_degree_four_power
+#print axioms TopologicalFLM.Geometry.real_grassmannian_degree_four_power
+
+/-- info: 'TopologicalFLM.Geometry.real_grassmannian_degree_four_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.real_grassmannian_degree_four_power
+
+#check TopologicalFLM.Geometry.real_grassmannian_degree_four_powers
+#print axioms TopologicalFLM.Geometry.real_grassmannian_degree_four_powers
+
+/-- info: 'TopologicalFLM.Geometry.real_grassmannian_degree_four_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.real_grassmannian_degree_four_powers
+
+#check TopologicalFLM.Geometry.real_grassmannian_vertices_verified
+#print axioms TopologicalFLM.Geometry.real_grassmannian_vertices_verified
+
+/-- info: 'TopologicalFLM.Geometry.real_grassmannian_vertices_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.real_grassmannian_vertices_verified
