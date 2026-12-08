@@ -95,28 +95,38 @@ theorem Wu.iterate_map {n} (t : Wu X n) {A B : Type} [TopologicalSpace A] [Topol
   | zero => rfl
   | succ m ih => rw [iterate,natural,ih,iterate]
 
-theorem wu_detection {n} (t : Wu X n) (hn : 2 ≤ n) (e : HomotopyEquiv K.Realization X) :
+theorem seq_log_le {n : ℕ} (hn : 2 ≤ n) : seq (Nat.log 2 (n-1)) ≤ n := by
+  have h : 2 ^ Nat.log 2 (n-1) ≤ n-1 := Nat.pow_log_le_self _ (by omega)
+  unfold seq
+  omega
+
+/-- A nonzero iterate on any space detects the vertex bound for that space. -/
+theorem Wu.detect_iterate {n} (t : Wu X n) (a : Odd Y (seq 0)) (hn : 2 ≤ n)
+    (high : t.iterate Y a (Nat.log 2 (n-1)) ≠ 0) (e : HomotopyEquiv K.Realization Y) :
     Estimates 3 (degree (seq (Nat.log 2 (n-1)))) (Fintype.card V) ∧ Estimates 3 n (Fintype.card V) := by
   let m := Nat.log 2 (n-1)
-  have hm : seq m ≤ n := by
-    have h : 2^m ≤ n-1 := Nat.pow_log_le_self _ (by omega)
-    unfold seq;omega
   have hd : n ≤ degree (seq m) := by
     have h : n-1 < 2^(m+1) := Nat.lt_pow_succ_log_self (by decide) _
     rw [pow_succ] at h
     unfold degree seq;omega
-  have he := pull_ne e (t.nonzero _ (seq_ge m) hm)
+  have he := pull_ne e high
   have hN := nodes K (by omega : 0 < degree (seq m)) he
   obtain ⟨Z,j,_,_,hj⟩ := cohomology_surj K (r := 3) hN
   let M := co (ZMod 2)
-  obtain ⟨z,hz⟩ := hj ℤ _ M (degree (seq 0)) (by decide) (pull e.toFun _ _ (t.x (seq 0)))
+  obtain ⟨z,hz⟩ := hj ℤ _ M (degree (seq 0)) (by decide) (pull e.toFun _ _ a)
   have hb : degree (seq m) ≤ dimension 3 (Fintype.card V) := by
     by_contra! h
     have := vanishes Z M h
     have hzero : t.iterate Z.set z m = 0 := Subsingleton.elim _ _
     apply he
-    rw [←t.iterate_eq m hm,t.iterate_map,←hz,←t.iterate_map,hzero,map_zero]
+    rw [t.iterate_map,←hz,←t.iterate_map,hzero,map_zero]
   exact ⟨estimates hN hb,estimates hN (hd.trans hb)⟩
+
+theorem wu_detection {n} (t : Wu X n) (hn : 2 ≤ n) (e : HomotopyEquiv K.Realization X) :
+    Estimates 3 (degree (seq (Nat.log 2 (n-1)))) (Fintype.card V) ∧ Estimates 3 n (Fintype.card V) := by
+  apply Wu.detect_iterate K t (t.x (seq 0)) hn _ e
+  rw [t.iterate_eq _ (seq_log_le hn)]
+  exact t.nonzero _ (seq_ge _) (seq_log_le hn)
 
 theorem unitary (h : UnitaryInput) (n) (hn : 2 ≤ n) (e : HomotopyEquiv K.Realization (Unitary n)) :
     Estimates 3 n (Fintype.card V) := (wu_detection K (h n).some hn e).2

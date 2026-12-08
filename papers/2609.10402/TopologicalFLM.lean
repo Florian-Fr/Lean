@@ -144,3 +144,7 @@ public import TopologicalFLM.FiniteMeasureCover
 public import TopologicalFLM.RipsCoverIndex
 public import TopologicalFLM.ProjectiveCoveringRate
 public import TopologicalFLM.RealProjectiveGenerators
+public import TopologicalFLM.GrassmannOrientation
+public import TopologicalFLM.SpinVertices
+public import TopologicalFLM.UnitaryLowDegrees
+public import TopologicalFLM.GrassmannDegreeTwo

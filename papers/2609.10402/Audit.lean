@@ -4677,3 +4677,254 @@ info: 'TopologicalFLM.Geometry.FlagBorel.staircase_monomial_ne_zero' depends on 
 /-- info: 'TopologicalFLM.Geometry.flags_two_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopologicalFLM.Geometry.flags_two_vertices
+
+#check TopologicalFLM.Geometry.vertices_of_sphere_in_double_cover
+#print axioms TopologicalFLM.Geometry.vertices_of_sphere_in_double_cover
+
+/-- info: 'TopologicalFLM.Geometry.vertices_of_sphere_in_double_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.vertices_of_sphere_in_double_cover
+
+#check TopologicalFLM.Geometry.grassmann_orientation_coindex
+#print axioms TopologicalFLM.Geometry.grassmann_orientation_coindex
+
+/-- info: 'TopologicalFLM.Geometry.grassmann_orientation_coindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.grassmann_orientation_coindex
+
+#check TopologicalFLM.Geometry.real_grassmannian_orientation_vertices
+#print axioms TopologicalFLM.Geometry.real_grassmannian_orientation_vertices
+
+/-- info: 'TopologicalFLM.Geometry.real_grassmannian_orientation_vertices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_grassmannian_orientation_vertices
+
+#check TopologicalFLM.Geometry.spin_reflection_coindex
+#print axioms TopologicalFLM.Geometry.spin_reflection_coindex
+
+/-- info: 'TopologicalFLM.Geometry.spin_reflection_coindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.spin_reflection_coindex
+
+#check TopologicalFLM.Geometry.spin_cover_vertices
+#print axioms TopologicalFLM.Geometry.spin_cover_vertices
+
+/-- info: 'TopologicalFLM.Geometry.spin_cover_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.spin_cover_vertices
+
+#check TopologicalFLM.Geometry.special_orthogonal_spin_vertices
+#print axioms TopologicalFLM.Geometry.special_orthogonal_spin_vertices
+
+/-- info: 'TopologicalFLM.Geometry.special_orthogonal_spin_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_orthogonal_spin_vertices
+
+#check TopologicalFLM.Geometry.special_orthogonal_three_vertices
+#print axioms TopologicalFLM.Geometry.special_orthogonal_three_vertices
+
+/-- info: 'TopologicalFLM.Geometry.special_orthogonal_three_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_orthogonal_three_vertices
+
+#check TopologicalFLM.Geometry.special_orthogonal_pow_two_vertices
+#print axioms TopologicalFLM.Geometry.special_orthogonal_pow_two_vertices
+
+/-- info: 'TopologicalFLM.Geometry.special_orthogonal_pow_two_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_orthogonal_pow_two_vertices
+
+#check TopologicalFLM.Geometry.unitaryDetHomeomorph
+#print axioms TopologicalFLM.Geometry.unitaryDetHomeomorph
+
+/-- info: 'TopologicalFLM.Geometry.unitaryDetHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.unitaryDetHomeomorph
+
+#check TopologicalFLM.Geometry.unitary_of_special_unitary_wu
+#print axioms TopologicalFLM.Geometry.unitary_of_special_unitary_wu
+
+/-- info: 'TopologicalFLM.Geometry.unitary_of_special_unitary_wu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.unitary_of_special_unitary_wu
+
+#check TopologicalFLM.Geometry.special_unitary_two_vertices
+#print axioms TopologicalFLM.Geometry.special_unitary_two_vertices
+
+/-- info: 'TopologicalFLM.Geometry.special_unitary_two_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_unitary_two_vertices
+
+#check TopologicalFLM.Geometry.unitary_two_vertices
+#print axioms TopologicalFLM.Geometry.unitary_two_vertices
+
+/-- info: 'TopologicalFLM.Geometry.unitary_two_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.unitary_two_vertices
+
+#check TopologicalFLM.Geometry.unitary_block_connected
+#print axioms TopologicalFLM.Geometry.unitary_block_connected
+
+/-- info: 'TopologicalFLM.Geometry.unitary_block_connected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.unitary_block_connected
+
+#check TopologicalFLM.Geometry.unitary_degree_two_vanishes
+#print axioms TopologicalFLM.Geometry.unitary_degree_two_vanishes
+
+/-- info: 'TopologicalFLM.Geometry.unitary_degree_two_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.unitary_degree_two_vanishes
+
+#check TopologicalFLM.Geometry.special_unitary_degree_two_vanishes
+#print axioms TopologicalFLM.Geometry.special_unitary_degree_two_vanishes
+
+/-- info: 'TopologicalFLM.Geometry.special_unitary_degree_two_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_unitary_degree_two_vanishes
+
+#check TopologicalFLM.Geometry.unitary_retraction_bijective_degree_three
+#print axioms TopologicalFLM.Geometry.unitary_retraction_bijective_degree_three
+
+/-- info: 'TopologicalFLM.Geometry.unitary_retraction_bijective_degree_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.unitary_retraction_bijective_degree_three
+
+#check TopologicalFLM.Geometry.special_unitary_from_unitary_wu
+#print axioms TopologicalFLM.Geometry.special_unitary_from_unitary_wu
+
+/-- info: 'TopologicalFLM.Geometry.special_unitary_from_unitary_wu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_unitary_from_unitary_wu
+
+#check TopologicalFLM.Geometry.special_unitary_from_unitary_chern
+#print axioms TopologicalFLM.Geometry.special_unitary_from_unitary_chern
+
+/-- info: 'TopologicalFLM.Geometry.special_unitary_from_unitary_chern' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_unitary_from_unitary_chern
+
+#check TopologicalFLM.Geometry.unitary_degree_three
+#print axioms TopologicalFLM.Geometry.unitary_degree_three
+
+/-- info: 'TopologicalFLM.Geometry.unitary_degree_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.unitary_degree_three
+
+#check TopologicalFLM.Geometry.special_unitary_degree_three
+#print axioms TopologicalFLM.Geometry.special_unitary_degree_three
+
+/-- info: 'TopologicalFLM.Geometry.special_unitary_degree_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_unitary_degree_three
+
+#check TopologicalFLM.Geometry.special_unitary_three_vertices
+#print axioms TopologicalFLM.Geometry.special_unitary_three_vertices
+
+/-- info: 'TopologicalFLM.Geometry.special_unitary_three_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_unitary_three_vertices
+
+#check TopologicalFLM.Geometry.unitary_four_vertices
+#print axioms TopologicalFLM.Geometry.unitary_four_vertices
+
+/-- info: 'TopologicalFLM.Geometry.unitary_four_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.unitary_four_vertices
+
+#check TopologicalFLM.Geometry.complex_frame_forget_serre
+#print axioms TopologicalFLM.Geometry.complex_frame_forget_serre
+
+/-- info: 'TopologicalFLM.Geometry.complex_frame_forget_serre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complex_frame_forget_serre
+
+#check TopologicalFLM.Geometry.complex_frame_forget_connected
+#print axioms TopologicalFLM.Geometry.complex_frame_forget_connected
+
+/-- info: 'TopologicalFLM.Geometry.complex_frame_forget_connected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complex_frame_forget_connected
+
+#check TopologicalFLM.Geometry.complex_stiefel_homotopy_vanishes
+#print axioms TopologicalFLM.Geometry.complex_stiefel_homotopy_vanishes
+
+/-- info: 'TopologicalFLM.Geometry.complex_stiefel_homotopy_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complex_stiefel_homotopy_vanishes
+
+#check TopologicalFLM.Geometry.unitary_blocks_connected
+#print axioms TopologicalFLM.Geometry.unitary_blocks_connected
+
+/-- info: 'TopologicalFLM.Geometry.unitary_blocks_connected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.unitary_blocks_connected
+
+#check TopologicalFLM.Geometry.grassmannFrameHomeomorph
+#print axioms TopologicalFLM.Geometry.grassmannFrameHomeomorph
+
+/-- info: 'TopologicalFLM.Geometry.grassmannFrameHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.grassmannFrameHomeomorph
+
+#check TopologicalFLM.Geometry.grassmann_frame_serre
+#print axioms TopologicalFLM.Geometry.grassmann_frame_serre
+
+/-- info: 'TopologicalFLM.Geometry.grassmann_frame_serre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.grassmann_frame_serre
+
+#check TopologicalFLM.Geometry.grassmannFrameFiber
+#print axioms TopologicalFLM.Geometry.grassmannFrameFiber
+
+/-- info: 'TopologicalFLM.Geometry.grassmannFrameFiber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.grassmannFrameFiber
+
+#check TopologicalFLM.Geometry.complex_grassmannian_simply_connected
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_simply_connected
+
+/-- info: 'TopologicalFLM.Geometry.complex_grassmannian_simply_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_simply_connected
+
+#check TopologicalFLM.Geometry.complexGrassmannBoundary
+#print axioms TopologicalFLM.Geometry.complexGrassmannBoundary
+
+/-- info: 'TopologicalFLM.Geometry.complexGrassmannBoundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complexGrassmannBoundary
+
+#check TopologicalFLM.Geometry.unitaryPiOne
+#print axioms TopologicalFLM.Geometry.unitaryPiOne
+
+/-- info: 'TopologicalFLM.Geometry.unitaryPiOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.unitaryPiOne
+
+#check TopologicalFLM.Geometry.complexGrassmannPiTwo
+#print axioms TopologicalFLM.Geometry.complexGrassmannPiTwo
+
+/-- info: 'TopologicalFLM.Geometry.complexGrassmannPiTwo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complexGrassmannPiTwo
+
+#check TopologicalFLM.Geometry.complexGrassmannHomologyTwo
+#print axioms TopologicalFLM.Geometry.complexGrassmannHomologyTwo
+
+/-- info: 'TopologicalFLM.Geometry.complexGrassmannHomologyTwo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complexGrassmannHomologyTwo
+
+#check TopologicalFLM.Geometry.complexGrassmannDegreeTwo
+#print axioms TopologicalFLM.Geometry.complexGrassmannDegreeTwo
+
+/-- info: 'TopologicalFLM.Geometry.complexGrassmannDegreeTwo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complexGrassmannDegreeTwo
