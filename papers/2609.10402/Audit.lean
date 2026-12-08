@@ -5427,3 +5427,129 @@ info: 'TopologicalFLM.Geometry.FlagBorel.staircase_monomial_ne_zero' depends on 
 /-- info: 'TopologicalFLM.Geometry.flag_input_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopologicalFLM.Geometry.flag_input_verified
+
+#check TopologicalFLM.Geometry.Borel.rectangle_evaluation
+#print axioms TopologicalFLM.Geometry.Borel.rectangle_evaluation
+
+/-- info: 'TopologicalFLM.Geometry.Borel.rectangle_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.Borel.rectangle_evaluation
+
+#check TopologicalFLM.Geometry.LineConfigurations.cut_difference
+#print axioms TopologicalFLM.Geometry.LineConfigurations.cut_difference
+
+/-- info: 'TopologicalFLM.Geometry.LineConfigurations.cut_difference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.LineConfigurations.cut_difference
+
+#check TopologicalFLM.Geometry.LineConfigurations.vandermonde_annihilates
+#print axioms TopologicalFLM.Geometry.LineConfigurations.vandermonde_annihilates
+
+/-- info: 'TopologicalFLM.Geometry.LineConfigurations.vandermonde_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.LineConfigurations.vandermonde_annihilates
+
+#check TopologicalFLM.Geometry.LineConfigurations.root_sum_detected
+#print axioms TopologicalFLM.Geometry.LineConfigurations.root_sum_detected
+
+/-- info: 'TopologicalFLM.Geometry.LineConfigurations.root_sum_detected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.LineConfigurations.root_sum_detected
+
+#check TopologicalFLM.Geometry.degree_two_axis_sum
+#print axioms TopologicalFLM.Geometry.degree_two_axis_sum
+
+/-- info: 'TopologicalFLM.Geometry.degree_two_axis_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.degree_two_axis_sum
+
+#check TopologicalFLM.Geometry.Segre.plucker_root_sum
+#print axioms TopologicalFLM.Geometry.Segre.plucker_root_sum
+
+/-- info: 'TopologicalFLM.Geometry.Segre.plucker_root_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.Segre.plucker_root_sum
+
+#check TopologicalFLM.Geometry.complex_plucker_top_detected
+#print axioms TopologicalFLM.Geometry.complex_plucker_top_detected
+
+/-- info: 'TopologicalFLM.Geometry.complex_plucker_top_detected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.complex_plucker_top_detected
+
+#check TopologicalFLM.Geometry.plucker_hyperplane_generator
+#print axioms TopologicalFLM.Geometry.plucker_hyperplane_generator
+
+/-- info: 'TopologicalFLM.Geometry.plucker_hyperplane_generator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.plucker_hyperplane_generator
+
+#check TopologicalFLM.Geometry.plucker_generator_powers
+#print axioms TopologicalFLM.Geometry.plucker_generator_powers
+
+/-- info: 'TopologicalFLM.Geometry.plucker_generator_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.plucker_generator_powers
+
+#check TopologicalFLM.Geometry.plucker_characteristic_zero
+#print axioms TopologicalFLM.Geometry.plucker_characteristic_zero
+
+/-- info: 'TopologicalFLM.Geometry.plucker_characteristic_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.plucker_characteristic_zero
+
+#check TopologicalFLM.Geometry.complex_grassmannian_powers
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_powers
+
+/-- info: 'TopologicalFLM.Geometry.complex_grassmannian_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_powers
+
+#check TopologicalFLM.Geometry.complex_grassmannian_input_verified
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_input_verified
+
+/-- info: 'TopologicalFLM.Geometry.complex_grassmannian_input_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_input_verified
+
+#check TopologicalFLM.Geometry.complex_grassmannian_vertices_verified
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_vertices_verified
+
+/-- info: 'TopologicalFLM.Geometry.complex_grassmannian_vertices_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_vertices_verified
+
+#check TopologicalFLM.Geometry.DegreeThreeOperation.special_unitary_block_test
+#print axioms TopologicalFLM.Geometry.DegreeThreeOperation.special_unitary_block_test
+
+/-- info: 'TopologicalFLM.Geometry.DegreeThreeOperation.special_unitary_block_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.DegreeThreeOperation.special_unitary_block_test
+
+#check TopologicalFLM.Geometry.DegreeThreeOperation.unitary_iff_special
+#print axioms TopologicalFLM.Geometry.DegreeThreeOperation.unitary_iff_special
+
+/-- info: 'TopologicalFLM.Geometry.DegreeThreeOperation.unitary_iff_special' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.DegreeThreeOperation.unitary_iff_special
+
+#check TopologicalFLM.Geometry.DegreeThreeOperation.dyadic_unitary_vertices
+#print axioms TopologicalFLM.Geometry.DegreeThreeOperation.dyadic_unitary_vertices
+
+/-- info: 'TopologicalFLM.Geometry.DegreeThreeOperation.dyadic_unitary_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.DegreeThreeOperation.dyadic_unitary_vertices
+
+#check TopologicalFLM.Geometry.DegreeThreeOperation.dyadic_base
+#print axioms TopologicalFLM.Geometry.DegreeThreeOperation.dyadic_base
+
+/-- info: 'TopologicalFLM.Geometry.DegreeThreeOperation.dyadic_base' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.DegreeThreeOperation.dyadic_base
+
+#check TopologicalFLM.Geometry.Wu.dyadic_rank_test
+#print axioms TopologicalFLM.Geometry.Wu.dyadic_rank_test
+
+/-- info: 'TopologicalFLM.Geometry.Wu.dyadic_rank_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.Wu.dyadic_rank_test

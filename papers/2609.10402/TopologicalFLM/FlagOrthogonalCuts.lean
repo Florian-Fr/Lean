@@ -10,11 +10,15 @@ cup product to the resulting incidence space. -/
 public section
 noncomputable section
 namespace TopologicalFLM.Geometry.LineConfigurations
-open CategoryTheory ContinuousMap Postnikov IntegralCup
+open CategoryTheory MonoidalCategory ContinuousMap Postnikov IntegralCup
 open scoped InnerProductSpace
 
 abbrev Config (N m : ℕ) (R : Fin m → Fin m → Prop) :=
   {p : Fin m → ComplexLines N // ∀ i j, R i j → (p j).submodule ≤ (p i).submoduleᗮ}
+
+/-- The inclusion of an incidence space into the Cartesian product of lines. -/
+@[expose] def forget (N m : ℕ) (R : Fin m → Fin m → Prop) :
+    C(Config N m R, Fin m → ComplexLines N) := ⟨Subtype.val,continuous_subtype_val⟩
 
 variable {N m : ℕ} {R S : Fin m → Fin m → Prop}
 @[expose] def line (i : Fin m) : C(Config N m R,ComplexLines N) :=
@@ -67,6 +71,32 @@ private theorem cut_coordinate (hij : i ≠ j) (outgoing : ∀ v, ¬ R j v)
       ext z : 1
       exact Function.update_of_ne hk _ _
     rw [h]
+
+/-- A class on the Cartesian product that vanishes after imposing the new
+orthogonality condition is annihilated, on the old incidence space, by the
+difference of the two coordinate classes. -/
+theorem cut_difference {M : Coeff} (x : IH (ComplexLines N) 2) {q : ℕ}
+    (z : H (Fin m → ComplexLines N) M q)
+    (hij : i ≠ j) (outgoing : ∀ v, ¬ R j v) (neighbors : ∀ u, R u j → R u i)
+    (edges : ∀ u v, S u v → R u v ∨ u=i ∧ v=j)
+    (hz : pull (forget N m S) M q z = 0) :
+    cup (λ_ M).hom rfl
+      (cls R x j - cls R x i) (pull (forget N m R) M q z) = 0 := by
+  let A := line (N := N) (R := R) i
+  let B := line (N := N) (R := R) j
+  let U := LineCut.across A B
+  let V := LineCut.along A B
+  let f := cutMap (N := N) i j hij outgoing neighbors edges
+  have hom : ((forget N m R).comp (subtypeVal U)).Homotopic
+      ((forget N m S).comp f) := by
+    convert Homotopic.pi (cut_coordinate i j hij outgoing neighbors edges) using 1 <;> rfl
+  apply zero_of_open_cover (LineCut.isOpen_along A B) (LineCut.isOpen_across A B)
+    ((Set.union_comm _ _).trans (LineCut.covers A B))
+  · rw [map_sub]
+    apply sub_eq_zero.mpr
+    change pull _ integers 2 (pull B integers 2 x) = pull _ integers 2 (pull A integers 2 x)
+    rw [←pull_comp, ←pull_comp, pull_homotopic (LineCut.homotopic_along A B)]
+  · rw [←pull_comp, pull_homotopic hom, pull_comp, hz, map_zero]
 
 /-- The old monomial loses one pivot factor when the new orthogonality
 condition is imposed. Nilpotence on the other coordinate kills the error term. -/

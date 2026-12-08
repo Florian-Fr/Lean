@@ -112,6 +112,15 @@ private theorem continuous_prefixPlane (k : ℕ) (hk : k ≤ m) :
   apply h.isEmbedding.isInducing.continuous_iff.2
   simpa only [Function.comp_def,euclidean_prefixPlane] using continuous_prefix (N := N) k hk
 
+/-- Forget the order and decomposition of the lines and retain their span. -/
+def spanPlane (N m : ℕ) : C(OrthogonalLines N m, CGr m N) :=
+  ⟨fun p => prefixPlane p m le_rfl, continuous_prefixPlane m le_rfl⟩
+
+theorem toEuclidean_spanPlane (p : OrthogonalLines N m) :
+    (spanPlane N m p).toEuclidean = ⨆ i, (p.val i).submodule := by
+  change (prefixPlane p m le_rfl).toEuclidean = _
+  simp [euclidean_prefixPlane,partialSpan]
+
 /-- Take the successive spans of an ordered tuple of orthogonal lines. -/
 def spans (m : ℕ) : C(OrthogonalLines (m+1) m, Flags (m+1)) :=
   ⟨fun p => ⟨fun i => prefixPlane p i.val (by omega), fun i j hij => Submodule.map_mono (prefix_mono p hij)⟩,

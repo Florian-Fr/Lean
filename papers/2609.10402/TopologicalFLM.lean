@@ -158,3 +158,5 @@ public import TopologicalFLM.RealGrassmannDetection
 public import TopologicalFLM.FlagCoefficientPowers
 public import TopologicalFLM.LineHyperplaneFlags
 public import TopologicalFLM.UnitaryTorusFlags
+public import TopologicalFLM.GrassmannPluckerPowers
+public import TopologicalFLM.UnitaryRankDetection
