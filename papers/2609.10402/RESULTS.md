@@ -1,44 +1,128 @@
 # Result map
 
-Names below refer to the [arXiv v2 paper](https://arxiv.org/abs/2609.10402v2); use result names if numbering differs between renderings.
+Each row below names the Lean declarations for one result of the [arXiv v2 paper](https://arxiv.org/abs/2609.10402v2). All names are in the `TopologicalFLM` namespace. [Audit.lean](Audit.lean) prints every listed statement and checks that it depends only on `propext`, `Classical.choice` and `Quot.sound`. Run `#check` on a name to see its exact hypotheses.
 
-## Checked proofs
+## Conventions
 
-| Result | Lean source |
-| --- | --- |
-| Topological FLM index inequality | [Bounds.lean](TopologicalFLM/Bounds.lean), `topologicalFLM_index` |
-| Real projective-space triangulations, lower and upper bounds | [Projective.lean](TopologicalFLM/Projective.lean), [ProjectiveUpper.lean](TopologicalFLM/ProjectiveUpper.lean) |
-| Mod-two cohomology of $\mathbb{RP}^d$. The antipodal class $w$ has $w^j$ as the unique nonzero class in degrees $1\le j\le d$, and all higher groups vanish. | [RealProjectivePowers.lean](TopologicalFLM/RealProjectivePowers.lean), [RealProjectiveGenerators.lean](TopologicalFLM/RealProjectiveGenerators.lean) |
-| Grassmannian duality over $\mathbb R$ and $\mathbb C$, and vertex bounds for lines and hyperplanes | [GrassmannDuality.lean](TopologicalFLM/GrassmannDuality.lean), [GrassmannProjective.lean](TopologicalFLM/GrassmannProjective.lean), [FaceProductsAndLines.lean](TopologicalFLM/FaceProductsAndLines.lean) |
-| Both real Grassmannian vertex inequalities hold for every $0\le k\le n$, with the paper's constant. If $h=\lfloor k/2\rfloor\lfloor(n-k)/4\rfloor>0$, there is an integral degree-four class whose $h$-th power has infinite order. The orientation cover also gives one mod-two class with nonzero powers through $\max(k,n-k)$ for $0<k<n$. | [RealGrassmannVertices.lean](TopologicalFLM/RealGrassmannVertices.lean), [RealGrassmannPower.lean](TopologicalFLM/RealGrassmannPower.lean), [GrassmannHeight.lean](TopologicalFLM/GrassmannHeight.lean) |
-| The complex Stiefel manifold of $k$-frames in $\mathbb C^n$ is $2(n-k)$-connected. For $0<k<n$, the frame fibration gives $\pi_1(G_k)=0$, $\pi_2(G_k)\cong H_2(G_k;\mathbb Z)\cong\mathbb Z$, and $H^2(G_k;M)\cong M$ for any abelian $M$. | [ComplexStiefel.lean](TopologicalFLM/ComplexStiefel.lean), [GrassmannHomotopy.lean](TopologicalFLM/GrassmannHomotopy.lean), [GrassmannDegreeTwo.lean](TopologicalFLM/GrassmannDegreeTwo.lean) |
-| For $0<r<n$, a single map from $\mathbb{RP}^{\max(r,n-r)}$ to $G_r(\mathbb R^n)$ induces an injection on mod-two homology in every degree. | [RealGrassmannDetection.lean](TopologicalFLM/RealGrassmannDetection.lean) |
-| The inclusion $G_r(\mathbb C^n)\to G_r(\mathbb C^N)$ is $2(n-r)+1$-connected for $r<n<N$. A projective test detects integral powers of one degree-two class through exponent $\max(r,n-r)$ for $0<r<n$, yielding the vertex estimate in degree $2\max(r,n-r)$. | [GrassmannStability.lean](TopologicalFLM/GrassmannStability.lean), [GrassmannProjectiveDetection.lean](TopologicalFLM/GrassmannProjectiveDetection.lean) |
-| For $0<r<n$, the pullback of either integral hyperplane generator along the Plücker embedding of $G_r(\mathbb C^n)$ has powers of infinite order through $r(n-r)$. Its top power survives over every characteristic-zero coefficient ring. The vertex estimate uses the full real dimension $2r(n-r)$ for every $0\le r\le n$. | [GrassmannPluckerPowers.lean](TopologicalFLM/GrassmannPluckerPowers.lean), [GrassmannPluckerPullback.lean](TopologicalFLM/GrassmannPluckerPullback.lean), [GrassmannRootSum.lean](TopologicalFLM/GrassmannRootSum.lean) |
-| Both inequalities in (34) for every $\mathrm{SO}(n)$, $n\ge 2$. The Spin class has a nonzero power of degree $2^{\lceil\log_2 n\rceil}-1$, detected on a product of two real projective spaces. | [SpinHeight.lean](TopologicalFLM/SpinHeight.lean), `special_orthogonal_verified` |
-| In ranks $n\ge2$, $H^2(U(n);M)=H^2(SU(n);M)=0$ and both third cohomology groups are isomorphic to $M$ for every abelian group $M$. Degree three on $SU(n)$ and its product with the determinant class on $U(n)$ give unconditional vertex estimates. | [UnitaryStability.lean](TopologicalFLM/UnitaryStability.lean), [UnitaryLowDegrees.lean](TopologicalFLM/UnitaryLowDegrees.lean) |
-| For $U(n)$ and $SU(n)$, $n\ge2$, both vertex inequalities hold in degree $D=2^{a+1}+1$ and in degree $n$, where $a=\lfloor\log_2(n-1)\rfloor$. Iterated cup-one squares of the degree-three generator are detected by the mod-two hyperplane powers on $\mathbb{CP}^{n-1}$. | [UnitaryVertices.lean](TopologicalFLM/UnitaryVertices.lean), [CupOneIterates.lean](TopologicalFLM/CupOneIterates.lean), [UnitarySphereHomology.lean](TopologicalFLM/UnitarySphereHomology.lean) |
-| On the full flag manifold of $\mathbb C^n$, one integral degree-two class has a top power of infinite order at exponent $n(n-1)/2$. The top-power bound holds over every characteristic-zero commutative ring, and the full-dimensional vertex estimate holds in every rank. | [FlagManifoldBound.lean](TopologicalFLM/FlagManifoldBound.lean), [FlagCoefficientPowers.lean](TopologicalFLM/FlagCoefficientPowers.lean) |
-| The inclusion $SU(m)\to SU(m+r)$ is $2m$-connected for $m>0$. For every abelian group $M$ and $n\ge 2$, $H^4(SU(n);M)=0$ and $H^4(U(n);M)\cong M$. | [SpecialUnitaryBlocks.lean](TopologicalFLM/SpecialUnitaryBlocks.lean) |
-| For $m$ ordered orthogonal lines in $\mathbb C^N$ with $m\le N$, the degree-two vertex estimate holds in real dimension $m(2N-m-1)$. The staircase of line classes survives every injective change of integral coefficients. For the line–hyperplane incidence variety in $\mathbb C^N$ the degree is $4N-6$ for $N\ge 2$. | [FlagStaircase.lean](TopologicalFLM/FlagStaircase.lean), [LineHyperplaneFlags.lean](TopologicalFLM/LineHyperplaneFlags.lean) |
-| The column lines identify $U(n)/T^n$ with the space of $n$ ordered orthogonal lines. Both $U(n)/T^n$ and $GL_n(\mathbb C)/B$, for the upper triangular subgroup $B$, satisfy the vertex estimate in degree $n(n-1)$. | [UnitaryTorusFlags.lean](TopologicalFLM/UnitaryTorusFlags.lean) |
-| In rank two the full flag manifold is the complex projective line. In every rank, a product of $\lfloor n/2\rfloor$ integral degree-two classes pairs to one with an explicit product cycle. | [FlagRankTwo.lean](TopologicalFLM/FlagRankTwo.lean), [FlagCupLength.lean](TopologicalFLM/FlagCupLength.lean) |
-| Smooth singular chains compute ordinary singular homology on second-countable locally compact Hausdorff smooth manifolds, including manifolds with corners. Restriction to smooth simplices identifies real cohomology in every degree, and integration of differential forms defines an additive map to ordinary real singular cohomology. | [SmoothSingularComparison.lean](TopologicalFLM/SmoothSingularComparison.lean), [DeRhamSingularComparison.lean](TopologicalFLM/DeRhamSingularComparison.lean) |
-| On a closed nonempty symplectic $2m$-manifold with $m>0$, the symplectic volume is positive and the class of the top wedge power is nonzero in ordinary de Rham cohomology. The vertex estimate for closed surfaces follows directly from mod-two top homology. | [SymplecticVolume.lean](TopologicalFLM/SymplecticVolume.lean) |
-| Rational Grassmannian Borel ring, $c_1^j\ne 0$ for $0\le j\le ab$ in rank $a$ and corank $b$ | [GrassmannTopPower.lean](TopologicalFLM/GrassmannTopPower.lean), `first_pow_ne_zero_of_le` |
-| Rational full-flag coinvariant ring, a linear form has nonzero power of degree $n(n-1)/2$ | [FlagTopPower.lean](TopologicalFLM/FlagTopPower.lean), `exists_linear_top_power` |
-| Low-dimensional Postnikov factorization | [PostnikovFactor.lean](TopologicalFLM/PostnikovFactor.lean), `postnikov_factor` |
-| Complex and quaternionic projective-space vertex bounds | [ComplexProjectiveBound.lean](TopologicalFLM/ComplexProjectiveBound.lean), [ProjectiveGenerators.lean](TopologicalFLM/ProjectiveGenerators.lean) |
-| Exact Stiefel–Whitney height; cohomology algebra and cup length | [VerifiedHeightMachine.lean](TopologicalFLM/VerifiedHeightMachine.lean), [VerifiedSingularAlgebra.lean](TopologicalFLM/VerifiedSingularAlgebra.lean) |
-| Sharper VC bound for partial sign matrices | [VCBound.lean](TopologicalFLM/VCBound.lean), `Sign.vc_bound` |
-| Projective covering numbers $d^{-1}\log C_d(t)\to-\log\sin t$ for $0<t\le\pi/2$, and the direct Rips index bound (50) | [ProjectiveCoveringRate.lean](TopologicalFLM/ProjectiveCoveringRate.lean), `covering_log_rate`, `fixed_angle_covering` |
-| Fixed-angle Rips index bound by cap estimates | [RipsCapRate.lean](TopologicalFLM/RipsCapRate.lean), `fixed_angle_cap` |
+- **Index.** `IndexLE τ d` says there is a continuous map to the unit sphere of $\mathbb R^{d+1}$ that commutes with the involutions. `index τ` takes values in the reals extended by $+\infty$, and the empty space has index $-1$. `CoindexGE τ d` gives an equivariant map from $S^d$.
+- **Simplicial complexes.** A finite simplicial complex is Mathlib's `AbstractSimplicialComplex V`. Every element of `V` is a vertex, so `Fintype.card V` is the number of vertices $N$. `K.Realization` is the geometric realization from Tau Ceti.
+  - A triangulation of $X$ is a homeomorphism `K.Realization ≃ₜ X`.
+  - Lower bounds on the covering type $\mathrm{ct}(X)$ are stated for every `ContinuousMap.HomotopyEquiv K.Realization X`.
+- **Truncated targets.** `Truncated.IsType T r` says that every homotopy group of $T$ in degree above $r$ vanishes at every basepoint. It does not require $T$ to be a CW complex.
+- **The vertex estimate.** `Postnikov.Estimates r d N` states both $d\le C_r\log^2 N$ and $\exp\sqrt{d/C_r}\le N$, with $C_r=2(r+2)(r+1)\bigl(2^{r+3}(r+2)!\bigr)^2\le(2(r+2))^{2r+8}$ (`Postnikov.constant_eq`, `Postnikov.constant_bound`). This constant is $2^{O(r\log r)}$. It differs from the constant in the paper because Lemma 21 is proved with a different $\varepsilon_r$. Corollary 25 has $C_1=110592$.
+- **Universes and indexing.** Several statements quantify over types in `Type`, which loses nothing for the mathematics. In Theorem 36 the Lean $d$ is the paper's $d-1$.
 
-## Checked deductions with explicit literature inputs
+## Section 2: the topological FLM inequality
 
-- [Spherical-code rate](TopologicalFLM/FixedAngle.lean): `fixed_angle` takes the Kabatiansky–Levenshtein bound as an argument (`CodeInput`).
-- The alternative proof via powers of the rational Pontryagin class takes the Whitney-sum data and the even-rank Borel chart as inputs. See [GrassmannWhitney.lean](TopologicalFLM/GrassmannWhitney.lean).
-- For a closed symplectic $2m$-manifold, the estimate follows once integration on smooth simplices detects top degree and the $m$-th singular cup power of the integrated symplectic class agrees with the integral of its top wedge. See [DeRhamSingularComparison.lean](TopologicalFLM/DeRhamSingularComparison.lean).
-- The [unordered configuration-space bound](TopologicalFLM/ConfigurationQuotients.lean) has a checked proof via the ordering cover. Its alternative braid-group proof still uses literature inputs.
+| Paper | Lean | Notes |
+| --- | --- | --- |
+| Theorem 2 | `topologicalFLM`, `topologicalFLM_index` | Finite CW complexes are Mathlib's `CWComplex`. Strong regularity, cells permuted by $\tau$, vertices (0-cells) and facets (inclusion-maximal closed cells) are defined in [Cells.lean](TopologicalFLM/Cells.lean). |
+| Remark 3 | `Ball.classical_flm` | Stated for a normed space whose unit ball is $\mathrm{conv}(\pm u_j)$. Here $v$ is twice the number of generators $u_j$. |
+| Borsuk–Ulam | `index_sphere` | The antipodal $d$-sphere has index $d$. |
+| Lemma 10, Remark 11 | `EquivariantMorse.superlevel_cw_unconditional`, `EquivariantMorse.superlevel_index_unconditional` | For invariant $C^2$ functions and any finite group acting freely on the superlevel set. |
+| Theorem 12 | `matrixBound`, `matrixBound_index` | |
+| Remark 13 | `Hemispheres.regular_example` | |
+| Remark 14 | `Information.entropic_flm`, `Information.radius_bounds` | The bound $4\rho^{-2}\mathcal I(P)\mathcal I(Q)$, without the slack parameters. The interpretation as channel capacity is not formalized. |
 
-[Audit.lean](Audit.lean) lists the checked declarations. Use `#check` on a declaration to see its exact hypotheses.
+## Section 3: projective space triangulations
+
+| Paper | Lean | Notes |
+| --- | --- | --- |
+| Corollary 4 | `projective_triangulation` | Here $\mathbb{RP}^d$ is the quotient of $S^d$ by $\pm1$. The proof uses a cover by open vertex stars, not the enlarged complex $L$. |
+| Theorem 5 | `projective_triangulation_upper` | |
+| Remark 6 | `projective_good_cover_lower`, `projective_good_cover_upper`, `projective_cover` | The lower bound needs only contractible members with connected pairwise overlaps. |
+| Remark 15 | `ConnectedCover.spherical_explicit_unconditional` | For every free action of a nontrivial finite group on $S^d$. The bound is stated for complexes homotopy equivalent to the quotient. |
+| Lemma 16 | `Radial.polytope_quotient` | |
+| Lemma 17 | `Exchange.Family.triangulation` | |
+| Lemmas 18, 19 | `Cographs.maximal_meet`, `Cographs.weak_exchange` | |
+| Bound (20) | `Exchange.small` | The cograph families appear through their clique and independent-set families. |
+
+## Section 4: low-dimensional factorization and vertex bounds
+
+| Paper | Lean | Notes |
+| --- | --- | --- |
+| Theorem 7 | `Postnikov.postnikov_factor`, `Postnikov.universal_factor` | The Postnikov section is constructed. One map $j$ factors maps into every truncated target, not only CW $r$-types. |
+| Lemma 20 | `Truncated.precomposition` | |
+| Lemma 21 | `Neighborhood.neighborhood_extension` | |
+| Lemma 22 | `Sampling.sampling_factor`, `EquivariantMorse.sampling_cw_unconditional` | The first is the trivial group case with the paper's dimension bound. The second is the equivariant case with a dimension bound at most the paper's. |
+| Corollary 23 | `Postnikov.detection`, `Postnikov.detection_skeleton`, `Postnikov.detection_class` | |
+| Corollary 24 | `Postnikov.cohomology_surj`, `Postnikov.generated_bound` | Products over a ring $R$ are cup products with the multiplication of $R$ as coefficient pairing. |
+| Natural operations | `Postnikov.natural_operation` | |
+| Corollary 25 | `ConnectedCover.principal_uniform_unconditional`, `ConnectedCover.principal_uniform_numeric` | Uniform in the group. |
+| Corollary 27 | `Height.cup_power_bound` | Mod-two singular cohomology. |
+| Corollary 28 | `Geometry.special_orthogonal_verified` | |
+| Theorem 29 | `Algorithms.TapeMachine.FaceWords.theorem29_height_verified`, `Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_verified` | See below. |
+
+**Corollaries 8 and 26.** Each statement bounds the number of vertices of any finite simplicial complex homotopy equivalent to the space.
+
+| Space | Lean | Bound |
+| --- | --- | --- |
+| $\mathbb{RP}^d$ | `projective_homotopy_triangulation` | $N\ge\frac12\exp(\sqrt d/2)$ |
+| $\mathbb{CP}^n$, $\mathbb{HP}^n$ | `Geometry.complex_projective_unconditional`, `Geometry.quaternion_projective_unconditional` | `Estimates 2 (2n)`, `Estimates 4 (4n)` |
+| real Grassmannians $\mathrm{Gr}(k,n)$ | `Geometry.real_grassmannian_vertices_verified` | $k(n-k)\le\frac94C_4\log^2N$, and the matching exponential form. Valid for all $k\le n$. |
+| complex Grassmannians, complete complex flags | `Geometry.complex_grassmannian_vertices_verified`, `Geometry.flags_vertices_verified` | `Estimates 2` in the real dimension |
+| a class $u\in H^2(X;\mathbb R)$ with $u^m\ne0$ | `Geometry.cohomologically_symplectic` | `Estimates 2 (2m)` |
+| closed surfaces | `Geometry.closed_surface_vertices` | `Estimates 2 2` |
+| closed aspherical manifolds | `Postnikov.aspherical` | `Estimates 1` in the dimension. Holds for compact Hausdorff topological manifolds whose higher homotopy groups vanish. |
+| $S^d/\Gamma$ | `ConnectedCover.spherical_uniform_unconditional` | `Estimates 1 d`, uniform in $\Gamma$ |
+| $\prod S^{d_i}$ with $1\le d_i\le r$ | `Postnikov.sphere_product` | `Estimates r` $(\sum d_i)$ |
+| $\mathrm{SO}(n)$ | `Geometry.special_orthogonal_verified` | Corollary 28 |
+| $\mathrm U(n)$, $\mathrm{SU}(n)$ | `Geometry.unitary_vertices_verified` | `Estimates 3 n` |
+| $\mathrm{Conf}_n(\mathbb R^q)$, $\mathrm{Conf}_n(\mathbb R^2)/\mathfrak S_n$ | `Geometry.ordered`, `Geometry.unordered_unconditional` | `Estimates (q-1) ((q-1)(n-1))`, `Estimates 1 (n-1)` |
+
+Several of these proofs differ from the paper:
+
+- Real Grassmannians do not use $p_1(\gamma)^{ab}\neq0$.
+- Complex Grassmannians and flags use Plücker and staircase classes instead of the Fubini–Study form.
+- The unitary groups use natural cup-one squares instead of Steenrod squares and the Wu formula.
+- $\mathrm{SO}(n)$ uses the Spin double cover.
+- Unordered configuration spaces use the ordering cover instead of braid groups.
+
+**Theorem 29.** Programs are finite instruction trees for a machine with finitely many binary stacks ([StackSyntax.lean](TopologicalFLM/StackSyntax.lean)). Every push, pop, read and loop step costs one unit. `Executes` bounds the measured count by $\exp(c\,(\log L)^3)$, where $L$ is the bit length of the encoded input. The input is a list of faces generating $K$ and, for the first part, the involution.
+
+- **Part 1.** The output is the largest $h$ with $w_1^h\neq0$, where $w_1$ is the class of the double cover $|K|\to|K|/\tau$ in singular cohomology.
+- **Part 2.** The output gives the cup-length of $A_r$ and its dimensions and structure constants with respect to some graded basis of singular cohomology. The statement does not say which classes form that basis. When $A_r$ is all of $H^*$, the same output describes all of $H^*$.
+
+## Section 5: combinatorial and geometric applications
+
+| Paper | Lean | Notes |
+| --- | --- | --- |
+| Theorem 30 | `Sign.shattering_bound`, `Sign.vc_paper_bound`, `Flag.complex_bound` | (36) holds with $C=8320$. Entries other than $\pm1$ are stars. |
+| Corollary 31 | `Sign.total_bound`, `Sign.fixed_vc` | (39) holds with the explicit constant $2\cdot6^{d_\infty}+32d_\infty$. |
+| Section 5.3 | `Sign.vc_both`, `Sign.spherical_both`, `Sign.equivalent_questions` | |
+| Corollary 32 | `Box.index_bound`, `Box.chromatic_bound` | |
+| Corollary 33 | `antipodal_vertices` | |
+| Corollary 34 | `antipodal_contacts` | |
+| Lemma 35 | `Ball.facet_index`, `Ball.one_le_vc`, `Ball.vc_realized`, `Ball.pair_shattered_iff` | The columns may be any family $u$ with $\mathrm{conv}(\pm u)$ the unit ball. |
+| Theorem 36 | `Ball.equilateral_and_lone`, `Ball.quotient_map`, `Ball.quotient_space` | (47) holds with $c=1/2080$. |
+| Corollary 37 | `Rips.antipodal_sample`, `Rips.whole_sphere` | Holds for $0\le r<\pi$. |
+| Covering bound and (50) | `Rips.index_le_covering`, `Rips.covering_log_rate`, `Rips.fixed_angle_covering`, `Rips.covering_log_rate_pi_six` | |
+| Comparison of exponents | `Rips.rate_comparison`, `Rips.fixed_angle_cap`, `Rips.exponential_gap_cap`, `Rips.two_thirds_cap` | Without the Kabatiansky–Levenshtein bound, the spherical-cap estimate still gives an exponential gain. At $r=2\pi/3$ it gives $a^d$ for every $a>\sqrt2$. |
+| (52), (53), the polynomial whole-sphere bound, $C_d\ge2^{d/2}$ | `Rips.packing_welch`, `Rips.near_sample`, `Rips.near_whole`, `Rips.covering_sine`, `Rips.covering_exponential` | The whole-sphere bound is $\frac{256}{39}(d+1)^3\log^2(258(d+1))$. |
+
+## Beyond the paper
+
+- `Sign.vc_bound`: $\operatorname{ind}|S(A)|\le1040\,d_\infty(A)\log^2(2N)$ for every partial sign matrix. The paper proves the linear dependence on $d_\infty$ only for total matrices.
+- `signed_contacts`: in Corollary 34, one can ask for both same-sign and opposite-sign contacts.
+- `Ball.equilateral_and_lone` also gives $d_\infty\ge d/(1040\log^2(2N))$.
+
+## Conditional results
+
+These statements name their additional hypotheses explicitly.
+
+- (51) and the $1.321^d$ example: `Rips.fixed_angle`, `Rips.exponential_gap`, `Rips.two_thirds`. They assume the Kabatiansky–Levenshtein bound as `Rips.CodeInput`.
+- Closed symplectic manifolds of dimension at least four. `Geometry.symplectic_top_deRham_ne_zero` proves that $[\omega^m]\ne0$ in de Rham cohomology. `Geometry.symplectic_vertices_of_integrated_power` derives the vertex bound from two further hypotheses:
+  - integration over smooth simplices is injective in top degree;
+  - it carries the $m$-th cup power of $[\omega]$ to $[\omega^m]$.
+
+  Surfaces and complex projective spaces, Grassmannians and flags are proved unconditionally above.
+
+## Not formalized
+
+- The Steenrod-square example after Corollary 24.
+- Display (28) and topological essentiality.
+- The cited inequalities $\omega(G)-1\le\operatorname{coind}|B_0(G)|$ and $\chi(G)\ge\operatorname{ind}|B_0(G)|+1$.
+- The Adams–Bush–Frick lower bound.
+- The hardness of approximation remark.
+- The $\Theta(\log^2N)$ statement about quotients of $\ell_1^N$ in the introduction.
+- The remaining consequences stated in prose in Sections 5.3 and 5.5.
