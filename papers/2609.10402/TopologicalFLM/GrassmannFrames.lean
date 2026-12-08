@@ -92,6 +92,11 @@ def grassmannFrameHomeomorph (r n : ℕ) : GrassFrameBundle r n ≃ₜ finiteOrt
     (by simpa only [Set.preimage_univ] using hp.isCompact_preimage isCompact_univ)
   exact (continuous_ambientFrame r n).homeoOfEquivCompactToT2 (f := Equiv.ofBijective _ (ambientFrame_bijective r n))
 
+/-- The columns of a tautological frame span its base plane. -/
+theorem grassmannFrameHomeomorph_span {r n : ℕ} (p : GrassFrameBundle r n) :
+    frameSpan ((grassmannFrameHomeomorph r n) p).toFullRankFrame = p.proj :=
+  ambientFrame_span p
+
 /-- Projection of the tautological orthonormal frame bundle is a Serre fibration. -/
 theorem grassmann_frame_serre (r n : ℕ) :
     TauCeti.TopCat.serreFibrations (_root_.TopCat.ofHom ⟨OrthonormalFrameBundle.proj, OrthonormalFrameBundle.continuous_proj⟩ :

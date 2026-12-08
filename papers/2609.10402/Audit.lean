@@ -5082,3 +5082,175 @@ info: 'TopologicalFLM.Geometry.FlagBorel.staircase_monomial_ne_zero' depends on 
 /-- info: 'TopologicalFLM.Geometry.special_orthogonal_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopologicalFLM.Geometry.special_orthogonal_verified
+
+#check TopologicalFLM.Geometry.grassmannIsometricMap_toEuclidean
+#print axioms TopologicalFLM.Geometry.grassmannIsometricMap_toEuclidean
+
+/-- info: 'TopologicalFLM.Geometry.grassmannIsometricMap_toEuclidean' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.grassmannIsometricMap_toEuclidean
+
+#check TopologicalFLM.Geometry.complex_grassmannian_inclusion_connected
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_inclusion_connected
+
+/-- info: 'TopologicalFLM.Geometry.complex_grassmannian_inclusion_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_inclusion_connected
+
+#check TopologicalFLM.Geometry.complex_grassmannian_projective_test
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_projective_test
+
+/-- info: 'TopologicalFLM.Geometry.complex_grassmannian_projective_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_projective_test
+
+#check TopologicalFLM.Geometry.complex_grassmannian_detected_generators
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_detected_generators
+
+/-- info: 'TopologicalFLM.Geometry.complex_grassmannian_detected_generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_detected_generators
+
+#check TopologicalFLM.Geometry.complex_grassmannian_degree_two_powers
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_degree_two_powers
+
+/-- info: 'TopologicalFLM.Geometry.complex_grassmannian_degree_two_powers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_degree_two_powers
+
+#check TopologicalFLM.Geometry.complex_grassmannian_projective_height_vertices
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_projective_height_vertices
+
+/-- info: 'TopologicalFLM.Geometry.complex_grassmannian_projective_height_vertices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_projective_height_vertices
+
+#check TopologicalFLM.Geometry.exists_flag_blocks
+#print axioms TopologicalFLM.Geometry.exists_flag_blocks
+
+/-- info: 'TopologicalFLM.Geometry.exists_flag_blocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.exists_flag_blocks
+
+#check TopologicalFLM.Geometry.flags_integral_cup_length
+#print axioms TopologicalFLM.Geometry.flags_integral_cup_length
+
+/-- info: 'TopologicalFLM.Geometry.flags_integral_cup_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.flags_integral_cup_length
+
+#check TopologicalFLM.Geometry.flags_cup_length_vertices
+#print axioms TopologicalFLM.Geometry.flags_cup_length_vertices
+
+/-- info: 'TopologicalFLM.Geometry.flags_cup_length_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.flags_cup_length_vertices
+
+#check TopologicalFLM.Geometry.special_unitary_blocks_connected
+#print axioms TopologicalFLM.Geometry.special_unitary_blocks_connected
+
+/-- info: 'TopologicalFLM.Geometry.special_unitary_blocks_connected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_unitary_blocks_connected
+
+#check TopologicalFLM.Geometry.special_unitary_block_cohomology
+#print axioms TopologicalFLM.Geometry.special_unitary_block_cohomology
+
+/-- info: 'TopologicalFLM.Geometry.special_unitary_block_cohomology' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_unitary_block_cohomology
+
+#check TopologicalFLM.Geometry.special_unitary_degree_four_vanishes
+#print axioms TopologicalFLM.Geometry.special_unitary_degree_four_vanishes
+
+/-- info: 'TopologicalFLM.Geometry.special_unitary_degree_four_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.special_unitary_degree_four_vanishes
+
+#check TopologicalFLM.Geometry.unitary_degree_four
+#print axioms TopologicalFLM.Geometry.unitary_degree_four
+
+/-- info: 'TopologicalFLM.Geometry.unitary_degree_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.unitary_degree_four
+
+#check TopologicalFLM.Geometry.symplectic_volume_pos
+#print axioms TopologicalFLM.Geometry.symplectic_volume_pos
+
+/-- info: 'TopologicalFLM.Geometry.symplectic_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.symplectic_volume_pos
+
+#check TopologicalFLM.Geometry.symplectic_top_wedge_not_exact
+#print axioms TopologicalFLM.Geometry.symplectic_top_wedge_not_exact
+
+/-- info: 'TopologicalFLM.Geometry.symplectic_top_wedge_not_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.symplectic_top_wedge_not_exact
+
+#check TopologicalFLM.Geometry.symplectic_top_deRham_ne_zero
+#print axioms TopologicalFLM.Geometry.symplectic_top_deRham_ne_zero
+
+/-- info: 'TopologicalFLM.Geometry.symplectic_top_deRham_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.symplectic_top_deRham_ne_zero
+
+#check TopologicalFLM.Geometry.symplectic_singular_powers
+#print axioms TopologicalFLM.Geometry.symplectic_singular_powers
+
+/-- info: 'TopologicalFLM.Geometry.symplectic_singular_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.symplectic_singular_powers
+
+#check TopologicalFLM.Geometry.symplectic_vertices_of_deRham_comparison
+#print axioms TopologicalFLM.Geometry.symplectic_vertices_of_deRham_comparison
+
+/-- info: 'TopologicalFLM.Geometry.symplectic_vertices_of_deRham_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.symplectic_vertices_of_deRham_comparison
+
+#check TopologicalFLM.Geometry.closed_surface_vertices
+#print axioms TopologicalFLM.Geometry.closed_surface_vertices
+
+/-- info: 'TopologicalFLM.Geometry.closed_surface_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.closed_surface_vertices
+
+#check TopologicalFLM.Geometry.real_grassmannian_projective_restriction
+#print axioms TopologicalFLM.Geometry.real_grassmannian_projective_restriction
+
+/-- info: 'TopologicalFLM.Geometry.real_grassmannian_projective_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_grassmannian_projective_restriction
+
+#check TopologicalFLM.Geometry.real_grassmannian_projective_homology
+#print axioms TopologicalFLM.Geometry.real_grassmannian_projective_homology
+
+/-- info: 'TopologicalFLM.Geometry.real_grassmannian_projective_homology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_grassmannian_projective_homology
+
+#check TopologicalFLM.Geometry.flagBlockHyperplane_connected
+#print axioms TopologicalFLM.Geometry.flagBlockHyperplane_connected
+
+/-- info: 'TopologicalFLM.Geometry.flagBlockHyperplane_connected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.flagBlockHyperplane_connected

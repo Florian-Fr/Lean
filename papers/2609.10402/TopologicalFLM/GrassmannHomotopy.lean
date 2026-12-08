@@ -33,7 +33,8 @@ def grassmannFrameFiber {r n : ℕ} (b : CGr r n) : (grassmannFrameProjection r 
     (F := Fin r → ℂ) (E := finiteGrassmannian.Tautological ℂ r n) (by simp) b
   exact (t.choose.preimageSingletonHomeomorph t.choose_spec.1).trans (operatorUnitary r).symm
 
-private theorem frame_groups_vanish {r n : ℕ} (hr : r ≤ n) (p : GrassFrameBundle r n) {M : Type*} [Finite M]
+/-- Homotopy groups of the total tautological frame bundle vanish in the Stiefel stable range. -/
+theorem grassmannFrame_groups_vanish {r n : ℕ} (hr : r ≤ n) (p : GrassFrameBundle r n) {M : Type*} [Finite M]
     (h : Nat.card M ≤ 2*(n-r)) : Subsingleton (HomotopyGroup M (GrassFrameBundle r n) p) := by
   let f := grassmannFrameHomeomorph r n
   have := complex_stiefel_homotopy_vanishes hr h (f p)
@@ -45,14 +46,14 @@ theorem complex_grassmannian_simply_connected {r n : ℕ} (h : r < n) : SimplyCo
   have surj : Function.Surjective p := fun b => ⟨_, ((grassmannFrameFiber b).symm 1).property⟩
   let f := (grassmannFrameHomeomorph r n).symm (finiteOrthonormalFrame.standard ℂ h.le)
   have : PathConnectedSpace (GrassFrameBundle r n) :=
-    (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero f).2 (frame_groups_vanish h.le f (by simp))
+    (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero f).2 (grassmannFrame_groups_vanish h.le f (by simp))
   refine simplyConnectedSpace_iff_forall_subsingleton_fundamentalGroup.2
     ⟨surj.pathConnectedSpace p.hom.continuous, fun b => ?_⟩
   let e := (grassmannFrameFiber b).symm 1
   have : PathConnectedSpace (p.fiber b) := (grassmannFrameFiber b).symm.surjective.pathConnectedSpace
     (grassmannFrameFiber b).symm.continuous
   have := (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero e).1 inferInstance
-  have := frame_groups_vanish h.le e.val (M := Option (Fin 0)) (by simp; omega)
+  have := grassmannFrame_groups_vanish h.le e.val (M := Option (Fin 0)) (by simp; omega)
   have hs := TauCeti.TopCat.surjective_homotopyGroupMap_of_subsingleton (N := Fin 0) (grassmann_frame_serre r n) (e := e)
   exact (homotopyGroupEquivFundamentalGroupOfUnique (Option (Fin 0))).subsingleton_congr.1 hs.subsingleton
 
@@ -64,9 +65,9 @@ def complexGrassmannBoundary {r n : ℕ} (b : CGr r n) (M : Type*) [Fintype M] [
   let φ := grassmannFrameFiber b
   let e := φ.symm 1
   have hp := grassmann_frame_serre r n
-  have ht := frame_groups_vanish (by omega : r ≤ n) e.val (M := Option M) (by
+  have ht := grassmannFrame_groups_vanish (by omega : r ≤ n) e.val (M := Option M) (by
     simp only [Nat.card_eq_fintype_card, Fintype.card_option] at hk ⊢; omega)
-  have hf := frame_groups_vanish (by omega : r ≤ n) e.val hk.le
+  have hf := grassmannFrame_groups_vanish (by omega : r ≤ n) e.val hk.le
   let δ := TauCeti.TopCat.fibrationBoundaryHom (N := M) hp e
   have coeδ : ⇑δ = TauCeti.TopCat.fibrationBoundary (N := M) hp e :=
     TauCeti.TopCat.coe_fibrationBoundaryHom hp e

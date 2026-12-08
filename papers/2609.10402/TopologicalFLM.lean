@@ -150,3 +150,8 @@ public import TopologicalFLM.UnitaryLowDegrees
 public import TopologicalFLM.GrassmannDegreeTwo
 public import TopologicalFLM.GrassmannHeight
 public import TopologicalFLM.SpinHeight
+public import TopologicalFLM.GrassmannProjectiveDetection
+public import TopologicalFLM.SpecialUnitaryBlocks
+public import TopologicalFLM.FlagCupLength
+public import TopologicalFLM.SymplecticVolume
+public import TopologicalFLM.RealGrassmannDetection
