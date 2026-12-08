@@ -109,15 +109,14 @@ Several of these proofs differ from the paper:
 - `Sign.vc_bound`: $\operatorname{ind}|S(A)|\le1040\,d_\infty(A)\log^2(2N)$ for every partial sign matrix. The paper proves the linear dependence on $d_\infty$ only for total matrices.
 - `signed_contacts`: in Corollary 34, one can ask for both same-sign and opposite-sign contacts.
 - `Ball.equilateral_and_lone` also gives $d_\infty\ge d/(1040\log^2(2N))$.
+- `Geometry.DeRham.integration_bijective`: de Rham's theorem. On a finite-dimensional, Hausdorff, second-countable manifold, integration over smooth simplices identifies de Rham cohomology with real smooth singular cohomology in every degree; `Geometry.DeRham.quasiIso_deRhamIntegration` states it on the level of complexes.
 
 ## Conditional results
 
 These statements name their additional hypotheses explicitly.
 
 - (51) and the $1.321^d$ example: `Rips.fixed_angle`, `Rips.exponential_gap`, `Rips.two_thirds`. They assume the Kabatiansky–Levenshtein bound as `Rips.CodeInput`.
-- Closed symplectic manifolds of dimension at least four. `Geometry.symplectic_top_deRham_ne_zero` proves that $[\omega^m]\ne0$ in de Rham cohomology. `Geometry.symplectic_vertices_of_integrated_power` derives the vertex bound from two further hypotheses:
-  - integration over smooth simplices is injective in top degree;
-  - it carries the $m$-th cup power of $[\omega]$ to $[\omega^m]$.
+- Closed symplectic manifolds of dimension at least four. `Geometry.symplectic_top_deRham_ne_zero` proves that $[\omega^m]\ne0$ in de Rham cohomology, and by de Rham's theorem its integration class is nonzero. `Geometry.symplectic_vertices_of_integrated_power` derives the vertex bound from one further hypothesis: integration over smooth simplices carries the $m$-th cup power of $[\omega]$ to $[\omega^m]$.
 
   Surfaces and complex projective spaces, Grassmannians and flags are proved unconditionally above.
 

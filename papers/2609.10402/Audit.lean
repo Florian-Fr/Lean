@@ -750,6 +750,20 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.signed_contacts
 
+/-! ### De Rham's theorem for smooth singular cochains -/
+
+#check TopologicalFLM.Geometry.DeRham.quasiIso_deRhamIntegration
+
+/-- info: 'TopologicalFLM.Geometry.DeRham.quasiIso_deRhamIntegration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.DeRham.quasiIso_deRhamIntegration
+
+#check TopologicalFLM.Geometry.DeRham.integration_bijective
+
+/-- info: 'TopologicalFLM.Geometry.DeRham.integration_bijective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.DeRham.integration_bijective
+
 /-! ## Conditional results: the hypotheses are named in each statement -/
 
 /-! ### (51) and the 1.321^d example, assuming the Kabatiansky–Levenshtein bound -/
@@ -772,7 +786,7 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Rips.two_thirds
 
-/-! ### Closed symplectic manifolds, assuming the de Rham comparison in top degree -/
+/-! ### Closed symplectic manifolds, assuming integration takes the cup power to the wedge power -/
 
 #check TopologicalFLM.Geometry.symplectic_top_deRham_ne_zero
 

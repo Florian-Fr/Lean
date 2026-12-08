@@ -165,3 +165,4 @@ public import TopologicalFLM.UnitaryRankDetection
 public import TopologicalFLM.UnitaryVertices
 public import TopologicalFLM.RealGrassmannVertices
 public import TopologicalFLM.DeRhamSingularComparison
+public import TopologicalFLM.DeRhamTheorem

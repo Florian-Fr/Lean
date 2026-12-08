@@ -22,10 +22,12 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpa
   (I : ModelWithCorners ℝ E H) {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {A : Type*} [Category A] [Abelian A] [HasCoproducts.{0} A] (R : A)
 
-private theorem chart_contraction (x : M) (C : Set E) (U : Opens M) (hc : Convex ℝ C)
+/-- A nonempty convex piece of a chart domain contracts smoothly to a point. -/
+theorem exists_chart_contraction (x : M) (C : Set E) (U : Opens M) (hc : Convex ℝ C)
     (ht : C ∩ range I ⊆ (extChartAt I x).target)
     (hu : (U : Set M) = (chartAt H x).source ∩ extChartAt I x ⁻¹' C) (hne : (U : Set M).Nonempty) :
-    QuasiIso (SSet.chainComplexMap (smoothSingularSubcomplex I U).ι R) := by
+    ∃ F : ℝ × U → U, ContMDiff (𝓘(ℝ).prod I) I ∞ F ∧ ∃ b : U,
+      (∀ y, F (0, y) = y) ∧ ∀ y, F (1, y) = b := by
   obtain ⟨a,ha⟩ := hne
   let e := extChartAt I x
   have mem (y : U) : (y : M) ∈ (chartAt H x).source ∧ e y ∈ C := by
@@ -50,7 +52,8 @@ private theorem chart_contraction (x : M) (C : Set E) (U : Opens M) (hc : Convex
     rw [e.right_inv (ht (inSet p))]
     exact (inSet p).1
   let F (p : ℝ × U) : U := ⟨e.symm (v p),inU p⟩
-  apply quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_contraction R (F := F) _ b
+  refine ⟨F, ?_, b, ?_, ?_⟩
+  rotate_left
   · intro y
     apply Subtype.ext
     change e.symm (c+(1-Real.smoothTransition 0) • (e y-c)) = _
@@ -67,6 +70,13 @@ private theorem chart_contraction (x : M) (C : Set E) (U : Opens M) (hc : Convex
     exact (contMDiffOn_extChartAt_symm x).comp_contMDiff
       (contMDiff_const.add ((contMDiff_const.sub hψ).smul ((he.comp contMDiff_snd).sub contMDiff_const)))
       (fun p => ht (inSet p))
+
+private theorem chart_contraction (x : M) (C : Set E) (U : Opens M) (hc : Convex ℝ C)
+    (ht : C ∩ range I ⊆ (extChartAt I x).target)
+    (hu : (U : Set M) = (chartAt H x).source ∩ extChartAt I x ⁻¹' C) (hne : (U : Set M).Nonempty) :
+    QuasiIso (SSet.chainComplexMap (smoothSingularSubcomplex I U).ι R) := by
+  obtain ⟨F, hF, b, h₀, h₁⟩ := exists_chart_contraction I x C U hc ht hu hne
+  exact quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_contraction R hF b h₀ h₁
 
 variable [T2Space M] [LocallyCompactSpace M] [SecondCountableTopology M]
   [HasExactColimitsOfShape (Discrete ℕ) A]

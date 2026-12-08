@@ -3,6 +3,7 @@ module
 public import TopologicalFLM.SmoothSingularComparison
 public import TopologicalFLM.SymplecticVolume
 public import TauCeti.Geometry.Manifold.SmoothSingular.DeRham
+import TopologicalFLM.DeRhamTheorem
 import TauCeti.AlgebraicTopology.SimplicialSet.Cochains.IntegralComparison
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
@@ -86,12 +87,11 @@ section Symplectic
 variable {j : ℕ} {X V : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X] [Nonempty X]
   [ChartedSpace (Eu (j+1)) X] [IsManifold 𝓘(ℝ,Eu (j+1)) ∞ X] [Fintype V]
 
-/-- For the vertex estimate it suffices to detect top degree by integration on smooth
-simplices and identify the single cup power of the symplectic form with its top wedge. -/
+/-- For the vertex estimate it suffices to identify the single cup power of the symplectic
+form with its top wedge. Integration detects the top class by de Rham's theorem. -/
 theorem symplectic_vertices_of_integrated_power (K : AbstractSimplicialComplex V)
     (σ : SmoothTwoForm 𝓘(ℝ,Eu (j+1)) X) (h : σ.IsSymplectic)
-    (e : ContinuousMap.HomotopyEquiv K.Realization X)
-    (detects : Function.Injective (deRhamCohomology.integration 𝓘(ℝ,Eu (j+1)) X (2*(j+1)))) :
+    (e : ContinuousMap.HomotopyEquiv K.Realization X) :
     letI : SecondCountableTopology X := ChartedSpace.secondCountable_of_sigmaCompact (Eu (j+1)) X
     let J := 𝓘(ℝ,Eu (j+1))
     let a := deRhamCohomology.mk J 2 ⟨σ,(mem_closedForms _ _).2 ((SmoothForm.isClosed_def _).1 h.isClosed)⟩
@@ -107,7 +107,7 @@ theorem symplectic_vertices_of_integrated_power (K : AbstractSimplicialComplex V
   refine ⟨deRhamToSingular J X 2 a, fun hz => ?_⟩
   rw [power,deRhamToSingular_eq_zero_iff] at hz
   exact symplectic_top_deRham_ne_zero (Nat.succ_pos _) h.isNondegenerate
-    (detects (hz.trans (map_zero _).symm))
+    ((DeRham.integration_bijective J _).1 (hz.trans (map_zero _).symm))
 
 end Symplectic
 end TopologicalFLM.Geometry
