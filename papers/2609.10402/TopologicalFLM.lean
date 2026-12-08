@@ -160,3 +160,4 @@ public import TopologicalFLM.LineHyperplaneFlags
 public import TopologicalFLM.UnitaryTorusFlags
 public import TopologicalFLM.GrassmannPluckerPowers
 public import TopologicalFLM.UnitaryRankDetection
+public import TopologicalFLM.UnitaryVertices

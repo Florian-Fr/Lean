@@ -5553,3 +5553,143 @@ info: 'TopologicalFLM.Geometry.FlagBorel.staircase_monomial_ne_zero' depends on 
 /-- info: 'TopologicalFLM.Geometry.Wu.dyadic_rank_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Geometry.Wu.dyadic_rank_test
+
+#check TopologicalFLM.Geometry.CupOne.d_cupOne
+#print axioms TopologicalFLM.Geometry.CupOne.d_cupOne
+
+/-- info: 'TopologicalFLM.Geometry.CupOne.d_cupOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CupOne.d_cupOne
+
+#check TopologicalFLM.Geometry.CupOne.square_classOf
+#print axioms TopologicalFLM.Geometry.CupOne.square_classOf
+
+/-- info: 'TopologicalFLM.Geometry.CupOne.square_classOf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CupOne.square_classOf
+
+#check TopologicalFLM.Geometry.CupOne.square_natural
+#print axioms TopologicalFLM.Geometry.CupOne.square_natural
+
+/-- info: 'TopologicalFLM.Geometry.CupOne.square_natural' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CupOne.square_natural
+
+#check TopologicalFLM.Geometry.CupOne.CylinderPrimitive.endpoint_next
+#print axioms TopologicalFLM.Geometry.CupOne.CylinderPrimitive.endpoint_next
+
+/-- info: 'TopologicalFLM.Geometry.CupOne.CylinderPrimitive.endpoint_next' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CupOne.CylinderPrimitive.endpoint_next
+
+#check TopologicalFLM.Geometry.CupOne.exists_primitive
+#print axioms TopologicalFLM.Geometry.CupOne.exists_primitive
+
+/-- info: 'TopologicalFLM.Geometry.CupOne.exists_primitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CupOne.exists_primitive
+
+#check TopologicalFLM.Geometry.CupOne.CylinderPrimitive.endpoint_congr
+#print axioms TopologicalFLM.Geometry.CupOne.CylinderPrimitive.endpoint_congr
+
+/-- info: 'TopologicalFLM.Geometry.CupOne.CylinderPrimitive.endpoint_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CupOne.CylinderPrimitive.endpoint_congr
+
+#check TopologicalFLM.Geometry.CupOne.circle_product_primitive
+#print axioms TopologicalFLM.Geometry.CupOne.circle_product_primitive
+
+/-- info: 'TopologicalFLM.Geometry.CupOne.circle_product_primitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CupOne.circle_product_primitive
+
+#check TopologicalFLM.Geometry.reduce_mod_two_zero_iff
+#print axioms TopologicalFLM.Geometry.reduce_mod_two_zero_iff
+
+/-- info: 'TopologicalFLM.Geometry.reduce_mod_two_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.reduce_mod_two_zero_iff
+
+#check TopologicalFLM.Geometry.projective_mod_two_powers
+#print axioms TopologicalFLM.Geometry.projective_mod_two_powers
+
+/-- info: 'TopologicalFLM.Geometry.projective_mod_two_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.projective_mod_two_powers
+
+#check TopologicalFLM.Geometry.CupOne.projective_detection
+#print axioms TopologicalFLM.Geometry.CupOne.projective_detection
+
+/-- info: 'TopologicalFLM.Geometry.CupOne.projective_detection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CupOne.projective_detection
+
+#check TopologicalFLM.Geometry.LineRotation.rotation_block
+#print axioms TopologicalFLM.Geometry.LineRotation.rotation_block
+
+/-- info: 'TopologicalFLM.Geometry.LineRotation.rotation_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.LineRotation.rotation_block
+
+#check TopologicalFLM.Geometry.LineRotation.unique_line_rotation
+#print axioms TopologicalFLM.Geometry.LineRotation.unique_line_rotation
+
+/-- info: 'TopologicalFLM.Geometry.LineRotation.unique_line_rotation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.LineRotation.unique_line_rotation
+
+#check TopologicalFLM.Geometry.LineRotation.orbitPunctured
+#print axioms TopologicalFLM.Geometry.LineRotation.orbitPunctured
+
+/-- info: 'TopologicalFLM.Geometry.LineRotation.orbitPunctured' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.LineRotation.orbitPunctured
+
+#check TopologicalFLM.Geometry.LineRotation.orbit_top_homology
+#print axioms TopologicalFLM.Geometry.LineRotation.orbit_top_homology
+
+/-- info: 'TopologicalFLM.Geometry.LineRotation.orbit_top_homology' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.LineRotation.orbit_top_homology
+
+#check TopologicalFLM.Geometry.LineRotation.evaluation_top_surjective
+#print axioms TopologicalFLM.Geometry.LineRotation.evaluation_top_surjective
+
+/-- info: 'TopologicalFLM.Geometry.LineRotation.evaluation_top_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.LineRotation.evaluation_top_surjective
+
+#check TopologicalFLM.Geometry.LineRotation.bott_pull_nonzero
+#print axioms TopologicalFLM.Geometry.LineRotation.bott_pull_nonzero
+
+/-- info: 'TopologicalFLM.Geometry.LineRotation.bott_pull_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.LineRotation.bott_pull_nonzero
+
+#check TopologicalFLM.Geometry.unitary_bott_bottom
+#print axioms TopologicalFLM.Geometry.unitary_bott_bottom
+
+/-- info: 'TopologicalFLM.Geometry.unitary_bott_bottom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.unitary_bott_bottom
+
+#check TopologicalFLM.Geometry.special_unitary_three_sq_two
+#print axioms TopologicalFLM.Geometry.special_unitary_three_sq_two
+
+/-- info: 'TopologicalFLM.Geometry.special_unitary_three_sq_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.special_unitary_three_sq_two
+
+#check TopologicalFLM.Geometry.unitary_generator_squares
+#print axioms TopologicalFLM.Geometry.unitary_generator_squares
+
+/-- info: 'TopologicalFLM.Geometry.unitary_generator_squares' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.unitary_generator_squares
+
+#check TopologicalFLM.Geometry.unitary_vertices_verified
+#print axioms TopologicalFLM.Geometry.unitary_vertices_verified
+
+/-- info: 'TopologicalFLM.Geometry.unitary_vertices_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.unitary_vertices_verified
