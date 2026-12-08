@@ -46,9 +46,10 @@ theorem cap_card (T : Finset (S d)) {c h : ℝ} (hc : c ≤ 1) (hh : 0 < h) (hse
   apply (mul_le_mul_iff_right₀ hpos).mp
   nlinarith only [hu, pow_le_pow_left₀ (mul_nonneg hpos.le hh.le) hl 2]
 
-private def solidCap (x : S d) (h : ℝ) : Set (E d) := closedBall 0 1 ∩ {v | h ≤ ⟪x.val,v⟫}
+/-- The part of the closed unit ball above height `h` in direction `x`. -/
+def solidCap (x : S d) (h : ℝ) : Set (E d) := closedBall 0 1 ∩ {v | h ≤ ⟪x.val,v⟫}
 
-private theorem measurable_solidCap (x : S d) (h : ℝ) : MeasurableSet (solidCap x h) :=
+theorem measurable_solidCap (x : S d) (h : ℝ) : MeasurableSet (solidCap x h) :=
   measurableSet_closedBall.inter (measurableSet_le measurable_const (by fun_prop))
 
 private theorem sum_cap_measure (T : Finset (S d)) {c h : ℝ} (hc : c ≤ 1) (hh : 0 < h) (hsep : c < h^2)
@@ -78,7 +79,7 @@ private theorem sum_cap_measure (T : Finset (S d)) {c h : ℝ} (hc : c ≤ 1) (h
 
 /-- The volume of a cylinder contained in a solid cap, relative to a cylinder enclosing the
 unit ball. Their transverse sections scale in dimension `d`. -/
-private theorem cylinder_ratio (x : S d) {a h k : ℝ} (ha : 0 < a) (hh : 0 < h) (hhk : h < k)
+theorem cylinder_ratio (x : S d) {a h k : ℝ} (ha : 0 < a) (hh : 0 < h) (hhk : h < k)
     (hr : a^2+k^2 ≤ 1) :
     (k-h)*a^d*volume.real (closedBall (0 : E d) 1) ≤ 2*volume.real (solidCap x h) := by
   let U (r : ℝ) := closedBall (0 : Y d) r

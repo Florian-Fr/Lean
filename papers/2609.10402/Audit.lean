@@ -4385,3 +4385,73 @@ import TopologicalFLM
  Quot.sound] -/
 #guard_msgs in
 #print axioms TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_verified
+
+#check TopologicalFLM.Covering.exists_hitting_sample
+#print axioms TopologicalFLM.Covering.exists_hitting_sample
+
+/-- info: 'TopologicalFLM.Covering.exists_hitting_sample' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Covering.exists_hitting_sample
+
+#check TopologicalFLM.Covering.missing_bound
+#print axioms TopologicalFLM.Covering.missing_bound
+
+/-- info: 'TopologicalFLM.Covering.missing_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Covering.missing_bound
+
+#check TopologicalFLM.Rips.cylinder_ratio
+#print axioms TopologicalFLM.Rips.cylinder_ratio
+
+/-- info: 'TopologicalFLM.Rips.cylinder_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Rips.cylinder_ratio
+
+#check TopologicalFLM.Flag.indexLE_of_signed_labels
+#print axioms TopologicalFLM.Flag.indexLE_of_signed_labels
+
+/-- info: 'TopologicalFLM.Flag.indexLE_of_signed_labels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Flag.indexLE_of_signed_labels
+
+#check TopologicalFLM.Rips.index_le_covering
+#print axioms TopologicalFLM.Rips.index_le_covering
+
+/-- info: 'TopologicalFLM.Rips.index_le_covering' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Rips.index_le_covering
+
+#check TopologicalFLM.Rips.covering_cylinder_bound
+#print axioms TopologicalFLM.Rips.covering_cylinder_bound
+
+/-- info: 'TopologicalFLM.Rips.covering_cylinder_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Rips.covering_cylinder_bound
+
+#check TopologicalFLM.Rips.covering_eventually_le_exp
+#print axioms TopologicalFLM.Rips.covering_eventually_le_exp
+
+/-- info: 'TopologicalFLM.Rips.covering_eventually_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Rips.covering_eventually_le_exp
+
+#check TopologicalFLM.Rips.covering_log_rate
+#print axioms TopologicalFLM.Rips.covering_log_rate
+
+/-- info: 'TopologicalFLM.Rips.covering_log_rate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Rips.covering_log_rate
+
+#check TopologicalFLM.Rips.covering_log_rate_pi_six
+#print axioms TopologicalFLM.Rips.covering_log_rate_pi_six
+
+/-- info: 'TopologicalFLM.Rips.covering_log_rate_pi_six' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Rips.covering_log_rate_pi_six
+
+#check TopologicalFLM.Rips.fixed_angle_covering
+#print axioms TopologicalFLM.Rips.fixed_angle_covering
+
+/-- info: 'TopologicalFLM.Rips.fixed_angle_covering' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Rips.fixed_angle_covering

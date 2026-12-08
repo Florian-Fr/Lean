@@ -138,3 +138,6 @@ public import TopologicalFLM.SingularFaceIsomorphism
 public import TopologicalFLM.SmallAffineFaces
 public import TopologicalFLM.SmallAffineHomotopy
 public import TopologicalFLM.VerifiedSingularAlgebra
+public import TopologicalFLM.FiniteMeasureCover
+public import TopologicalFLM.RipsCoverIndex
+public import TopologicalFLM.ProjectiveCoveringRate
