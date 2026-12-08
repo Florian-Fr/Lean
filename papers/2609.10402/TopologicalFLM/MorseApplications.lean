@@ -17,33 +17,33 @@ variable {G E M : Type} [Group G] [Fintype G]
 local notation "I" => 𝓘(ℝ,E)
 
 /-- Lemma 10, including the finite free equivariant CW model. -/
-theorem superlevel_cw_unconditional
+theorem superlevel_cw
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) 2 f) (hi : ∀ (t : G) x,f (t • x) = f x)
     {a b : ℝ} (hab : a < b) (hc : IsCompact {x | a ≤ f x}) (hfree : FreeOn G {x | a ≤ f x})
     {d} (hd : ∀ x ∈ criticalPoints I f, a ≤ f x → finrank ℝ E ≤ d + manifoldMorseIndex I f x) :
     CellBand G M {x | b ≤ f x} {x | a ≤ f x} d :=
-  superlevel_cw fine_morse_density f hf hi hab hc hfree hd
+  superlevel_cw_of_inputs fine_morse_density f hf hi hab hc hfree hd
 
 /-- The involution index conclusion of Remark 11. -/
-theorem superlevel_index_unconditional
+theorem superlevel_index
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) 2 f) (hi : ∀ (t : G) x,f (t • x) = f x)
     {a b : ℝ} (hab : a < b) (hc : IsCompact {x | a ≤ f x}) (hfree : FreeOn G {x | a ≤ f x})
     {d} (hd : ∀ x ∈ criticalPoints I f, a ≤ f x → finrank ℝ E ≤ d + manifoldMorseIndex I f x)
     (g : G) (hg : g ≠ 1) (hgg : g*g=1) :
     IndexLE (atLevel g f hi b) d :=
-  superlevel_index fine_morse_density f hf hi hab hc hfree hd g hg hgg
+  superlevel_index_of_inputs fine_morse_density f hf hi hab hc hfree hd g hg hgg
 
 open Sampling Permutations
 open scoped Permutations
 variable {Γ J : Type} [Group Γ] [Fintype Γ] [Fintype J] [MulAction Γ J]
 /-- Lemma 22 for all finite groups with the localized variance bound. -/
-theorem sampling_cw_unconditional
+theorem sampling_cw
     (hN : 2 ≤ Fintype.card J) {n : ℕ} (hn : 1 ≤ n) {b : Kernel J} (hb : Unit b)
     (hi : KernelInv Γ b) {ε : ℝ} (hε : 0 < ε) (hfree : FreeOn Γ (region n b ε)) :
     letI := (stable_zero hi n).act
     letI := (stable_region hi n ε).act
     CellFactors Γ (Sampling.inclusion n b hε) ⌊localBound n ε (Fintype.card J)⌋₊ :=
-  sampling_cw fine_morse_density hN hn hb hi hε hfree
+  sampling_cw_of_inputs fine_morse_density hN hn hb hi hε hfree
 
 end TopologicalFLM.EquivariantMorse
 
@@ -55,17 +55,17 @@ variable {Γ I J : Type} [Group Γ] [Fintype Γ] [Fintype I] [Fintype J]
 variable {ρ : ℝ} {X : Type} [TopologicalSpace X] [MulAction Γ X]
 
 /-- The equivariant matrix theorem with a finite free CW target. -/
-theorem matrix_cells_unconditional (hρ : 0 < ρ)
+theorem matrix_cells (hρ : 0 < ρ)
     (hi : A.Invariant Γ) (hs : A.Separates Γ) (p : C(X,J → ℝ)) (hp : Equivariant Γ p)
     (hmem : ∀ x,p x ∈ A.region ρ) :
     MapsToCells Γ X (targetDim (Fintype.card I) (Fintype.card J) ρ) :=
-  matrix_cells A fine_morse_density hρ hi hs p hp hmem
+  matrix_cells_of_inputs A fine_morse_density hρ hi hs p hp hmem
 
 variable (K : AbstractSimplicialComplex J) [MulAction Γ K.Realization]
 /-- The equivariant simplicial bound in terms of vertices and covering faces. -/
-theorem simplicial_cells_unconditional (B : Carrier K Γ I) :
+theorem simplicial_cells (B : Carrier K Γ I) :
     MapsToCells Γ K.Realization ⌊4*Real.log (Fintype.card J)*Real.log (Fintype.card I)⌋₊ :=
-  simplicial_cells K fine_morse_density B
+  simplicial_cells_of_inputs K fine_morse_density B
 
 end TopologicalFLM.GroupMatrix
 
@@ -75,13 +75,13 @@ variable {G V B Y : Type} [Group G] [Fintype G] [Nontrivial G] [Fintype V]
   (K : AbstractSimplicialComplex V) [TopologicalSpace B] [MetricSpace Y] [MulAction G Y]
 
 /-- The explicit sheet-dependent bound for a principal cover whose base is homotopy dominated by a finite complex. -/
-theorem explicit_dominated_unconditional {p : C(Y,B)} (hp : IsQuotientCoveringMap p G) {d : ℕ} (hd : ConnectedBelow Y d)
+theorem explicit_dominated {p : C(Y,B)} (hp : IsQuotientCoveringMap p G) {d : ℕ} (hd : ConnectedBelow Y d)
     (a : C(B,K.Realization)) (b : C(K.Realization,B)) (hab : (ContinuousMap.id B).Homotopic (b.comp a)) :
     Bound d (Fintype.card G) (Fintype.card V) :=
-  explicit_dominated K fine_morse_density covers_lift finite_dold hp hd a b hab
+  explicit_dominated_of_inputs K fine_morse_density covers_lift finite_dold hp hd a b hab
 
 /-- Remark 15 for every nontrivial finite group acting freely on a sphere. -/
-theorem spherical_explicit_unconditional (d : ℕ)
+theorem spherical_explicit (d : ℕ)
     [MulAction G (Sphere d)] [ContinuousConstSMul G (Sphere d)]
     (free : ∀ (g : G) (x : Sphere d), g • x = x → g = 1)
     (e : HomotopyEquiv K.Realization (Quotient (MulAction.orbitRel G (Sphere d)))) :

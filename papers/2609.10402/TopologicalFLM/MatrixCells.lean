@@ -17,7 +17,7 @@ variable {X : Type} [TopologicalSpace X] [MulAction Γ X]
 def MapsToCells (Γ X : Type) [Group Γ] [TopologicalSpace X] [MulAction Γ X] (d : ℕ) :=
   ∃ (T : Type) (_ : TopologicalSpace T) (_ : MulAction Γ T), FreeCells Γ T d ∧ ∃ j : C(X,T),Equivariant Γ j
 
-theorem matrix_cells (density : DensityInput) (hρ : 0 < ρ)
+theorem matrix_cells_of_inputs (density : DensityInput) (hρ : 0 < ρ)
     (hi : A.Invariant Γ) (hs : A.Separates Γ) (p : C(X,J → ℝ)) (hp : Equivariant Γ p)
     (hmem : ∀ x,p x ∈ A.region ρ) :
     MapsToCells Γ X (targetDim (Fintype.card I) (Fintype.card J) ρ) := by
@@ -25,7 +25,7 @@ theorem matrix_cells (density : DensityInput) (hρ : 0 < ρ)
   exact ⟨W.total,W.top,W.act,W.cells,j,hj⟩
 
 variable (K : AbstractSimplicialComplex J) [MulAction Γ K.Realization]
-theorem simplicial_cells (density : DensityInput) (B : Carrier K Γ I) :
+theorem simplicial_cells_of_inputs (density : DensityInput) (B : Carrier K Γ I) :
     MapsToCells Γ K.Realization ⌊4*Real.log (Fintype.card J)*Real.log (Fintype.card I)⌋₊ := by
   obtain ⟨W,j,hj⟩ := simplicial_model K density covers_lift B
   exact ⟨W.total,W.top,W.act,W.cells,j,hj⟩

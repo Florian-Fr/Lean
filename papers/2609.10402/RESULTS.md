@@ -19,7 +19,7 @@ Each row below names the Lean declarations for one result of the [arXiv v2 paper
 | Theorem 2 | `topologicalFLM`, `topologicalFLM_index` | Finite CW complexes are Mathlib's `CWComplex`. Strong regularity, cells permuted by $\tau$, vertices (0-cells) and facets (inclusion-maximal closed cells) are defined in [Cells.lean](TopologicalFLM/Cells.lean). |
 | Remark 3 | `Ball.classical_flm` | Stated for a normed space whose unit ball is $\mathrm{conv}(\pm u_j)$. Here $v$ is twice the number of generators $u_j$. |
 | Borsuk–Ulam | `index_sphere` | The antipodal $d$-sphere has index $d$. |
-| Lemma 10, Remark 11 | `EquivariantMorse.superlevel_cw_unconditional`, `EquivariantMorse.superlevel_index_unconditional` | For invariant $C^2$ functions and any finite group acting freely on the superlevel set. |
+| Lemma 10, Remark 11 | `EquivariantMorse.superlevel_cw`, `EquivariantMorse.superlevel_index` | For invariant $C^2$ functions and any finite group acting freely on the superlevel set. |
 | Theorem 12 | `matrixBound`, `matrixBound_index` | |
 | Remark 13 | `Hemispheres.regular_example` | |
 | Remark 14 | `Information.entropic_flm`, `Information.radius_bounds` | The bound $4\rho^{-2}\mathcal I(P)\mathcal I(Q)$, without the slack parameters. The interpretation as channel capacity is not formalized. |
@@ -31,7 +31,7 @@ Each row below names the Lean declarations for one result of the [arXiv v2 paper
 | Corollary 4 | `projective_triangulation` | Here $\mathbb{RP}^d$ is the quotient of $S^d$ by $\pm1$. The proof uses a cover by open vertex stars, not the enlarged complex $L$. |
 | Theorem 5 | `projective_triangulation_upper` | |
 | Remark 6 | `projective_good_cover_lower`, `projective_good_cover_upper`, `projective_cover` | The lower bound needs only contractible members with connected pairwise overlaps. |
-| Remark 15 | `ConnectedCover.spherical_explicit_unconditional` | For every free action of a nontrivial finite group on $S^d$. The bound is stated for complexes homotopy equivalent to the quotient. |
+| Remark 15 | `ConnectedCover.spherical_explicit` | For every free action of a nontrivial finite group on $S^d$. The bound is stated for complexes homotopy equivalent to the quotient. |
 | Lemma 16 | `Radial.polytope_quotient` | |
 | Lemma 17 | `Exchange.Family.triangulation` | |
 | Lemmas 18, 19 | `Cographs.maximal_meet`, `Cographs.weak_exchange` | |
@@ -44,11 +44,11 @@ Each row below names the Lean declarations for one result of the [arXiv v2 paper
 | Theorem 7 | `Postnikov.postnikov_factor`, `Postnikov.universal_factor` | The Postnikov section is constructed. One map $j$ factors maps into every truncated target, not only CW $r$-types. |
 | Lemma 20 | `Truncated.precomposition` | |
 | Lemma 21 | `Neighborhood.neighborhood_extension` | |
-| Lemma 22 | `Sampling.sampling_factor`, `EquivariantMorse.sampling_cw_unconditional` | The first is the trivial group case with the paper's dimension bound. The second is the equivariant case with a dimension bound at most the paper's. |
+| Lemma 22 | `Sampling.sampling_factor`, `EquivariantMorse.sampling_cw` | The first is the trivial group case with the paper's dimension bound. The second is the equivariant case with a dimension bound at most the paper's. |
 | Corollary 23 | `Postnikov.detection`, `Postnikov.detection_skeleton`, `Postnikov.detection_class` | |
 | Corollary 24 | `Postnikov.cohomology_surj`, `Postnikov.generated_bound` | Products over a ring $R$ are cup products with the multiplication of $R$ as coefficient pairing. |
 | Natural operations | `Postnikov.natural_operation` | |
-| Corollary 25 | `ConnectedCover.principal_uniform_unconditional`, `ConnectedCover.principal_uniform_numeric` | Uniform in the group. |
+| Corollary 25 | `ConnectedCover.principal_uniform`, `ConnectedCover.principal_uniform_numeric` | Uniform in the group. |
 | Corollary 27 | `Height.cup_power_bound` | Mod-two singular cohomology. |
 | Corollary 28 | `Geometry.special_orthogonal_verified` | |
 | Theorem 29 | `Algorithms.TapeMachine.FaceWords.theorem29_height_verified`, `Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_verified` | See below. |
@@ -58,17 +58,17 @@ Each row below names the Lean declarations for one result of the [arXiv v2 paper
 | Space | Lean | Bound |
 | --- | --- | --- |
 | $\mathbb{RP}^d$ | `projective_homotopy_triangulation` | $N\ge\frac12\exp(\sqrt d/2)$ |
-| $\mathbb{CP}^n$, $\mathbb{HP}^n$ | `Geometry.complex_projective_unconditional`, `Geometry.quaternion_projective_unconditional` | `Estimates 2 (2n)`, `Estimates 4 (4n)` |
+| $\mathbb{CP}^n$, $\mathbb{HP}^n$ | `Geometry.complex_projective`, `Geometry.quaternion_projective` | `Estimates 2 (2n)`, `Estimates 4 (4n)` |
 | real Grassmannians $\mathrm{Gr}(k,n)$ | `Geometry.real_grassmannian_vertices_verified` | $k(n-k)\le\frac94C_4\log^2N$, and the matching exponential form. Valid for all $k\le n$. |
 | complex Grassmannians, complete complex flags | `Geometry.complex_grassmannian_vertices_verified`, `Geometry.flags_vertices_verified` | `Estimates 2` in the real dimension |
 | a class $u\in H^2(X;\mathbb R)$ with $u^m\ne0$ | `Geometry.cohomologically_symplectic` | `Estimates 2 (2m)` |
 | closed surfaces | `Geometry.closed_surface_vertices` | `Estimates 2 2` |
 | closed aspherical manifolds | `Postnikov.aspherical` | `Estimates 1` in the dimension. Holds for compact Hausdorff topological manifolds whose higher homotopy groups vanish. |
-| $S^d/\Gamma$ | `ConnectedCover.spherical_uniform_unconditional` | `Estimates 1 d`, uniform in $\Gamma$ |
+| $S^d/\Gamma$ | `ConnectedCover.spherical_uniform` | `Estimates 1 d`, uniform in $\Gamma$ |
 | $\prod S^{d_i}$ with $1\le d_i\le r$ | `Postnikov.sphere_product` | `Estimates r` $(\sum d_i)$ |
 | $\mathrm{SO}(n)$ | `Geometry.special_orthogonal_verified` | Corollary 28 |
 | $\mathrm U(n)$, $\mathrm{SU}(n)$ | `Geometry.unitary_vertices_verified` | `Estimates 3 n` |
-| $\mathrm{Conf}_n(\mathbb R^q)$, $\mathrm{Conf}_n(\mathbb R^2)/\mathfrak S_n$ | `Geometry.ordered`, `Geometry.unordered_unconditional` | `Estimates (q-1) ((q-1)(n-1))`, `Estimates 1 (n-1)` |
+| $\mathrm{Conf}_n(\mathbb R^q)$, $\mathrm{Conf}_n(\mathbb R^2)/\mathfrak S_n$ | `Geometry.ordered`, `Geometry.unordered` | `Estimates (q-1) ((q-1)(n-1))`, `Estimates 1 (n-1)` |
 
 Several of these proofs differ from the paper:
 

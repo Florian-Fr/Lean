@@ -29,7 +29,7 @@ theorem complex_grassmannian_lines {V : Type} [Fintype V] (K : AbstractSimplicia
     Estimates 2 (2 * n) (Fintype.card V) := by
   let lines := (ComplexProjectiveSpace.homeomorphProjectivization n).trans
     (finiteGrassmannian.projectivizationHomeomorph ℂ (n + 1))
-  exact complex_projective_unconditional K n (e.trans lines.symm.toHomotopyEquiv)
+  exact complex_projective K n (e.trans lines.symm.toHomotopyEquiv)
 
 /-- The complex projective-space vertex bound for hyperplanes in every dimension. -/
 theorem complex_grassmannian_hyperplanes {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)

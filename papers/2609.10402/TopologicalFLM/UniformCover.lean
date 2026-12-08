@@ -77,7 +77,7 @@ def ClassificationInput := ∀ (G : Type) [Group G] [Fintype G], Classifies G
 
 variable [Fintype G] [Nontrivial G]
 /-- Corollary 25, allowing domination of the base by the realization. -/
-theorem uniform_dominated (cl : ClassificationInput) (dold : DoldInput) {p : C(E,B)}
+theorem uniform_dominated_of_inputs (cl : ClassificationInput) (dold : DoldInput) {p : C(E,B)}
     (hp : IsQuotientCoveringMap p G) {d : ℕ} (hd : ConnectedBelow E d) (hd' : 0 < d)
     (a : C(B,K.Realization)) (b : C(K.Realization,B)) (hab : (ContinuousMap.id B).Homotopic (b.comp a)) :
     Estimates 1 d (Fintype.card V) := by
@@ -105,12 +105,12 @@ theorem uniform_dominated (cl : ClassificationInput) (dold : DoldInput) {p : C(E
   obtain ⟨Z,j,_,hj⟩ := universal_factor K 1 hn
   exact estimates hn (hdim _ Z j hj)
 
-theorem principal_uniform (cl : ClassificationInput) (dold : DoldInput) {p : C(E,K.Realization)}
+theorem principal_uniform_of_inputs (cl : ClassificationInput) (dold : DoldInput) {p : C(E,K.Realization)}
     (hp : IsQuotientCoveringMap p G) {d : ℕ} (hd : ConnectedBelow E d) (hd' : 0 < d) :
     Estimates 1 d (Fintype.card V) :=
-  uniform_dominated K cl dold hp hd hd' (ContinuousMap.id _) (ContinuousMap.id _) (Homotopic.refl _)
+  uniform_dominated_of_inputs K cl dold hp hd hd' (ContinuousMap.id _) (ContinuousMap.id _) (Homotopic.refl _)
 
-theorem spherical_uniform (cl : ClassificationInput) (dold : DoldInput) (d : ℕ)
+theorem spherical_uniform_of_inputs (cl : ClassificationInput) (dold : DoldInput) (d : ℕ)
     [MulAction G (Sphere d)] [ContinuousConstSMul G (Sphere d)]
     (free : ∀ (t : G) (x : Sphere d), t • x = x → t = 1)
     (e : HomotopyEquiv K.Realization (Quotient (MulAction.orbitRel G (Sphere d)))) :
@@ -126,6 +126,6 @@ theorem spherical_uniform (cl : ClassificationInput) (dold : DoldInput) (d : ℕ
     have := constant_pos 1
     simp only [Estimates,Nat.cast_zero,zero_div,Real.sqrt_zero,Real.exp_zero]
     exact ⟨by positivity,by exact_mod_cast (show 1 ≤ Fintype.card V from Fintype.card_pos)⟩
-  | succ m => exact uniform_dominated K cl dold hp (sphere_connectivity m) (by omega)
+  | succ m => exact uniform_dominated_of_inputs K cl dold hp (sphere_connectivity m) (by omega)
                 e.invFun e.toFun e.right_inv.symm
 end TopologicalFLM.ConnectedCover

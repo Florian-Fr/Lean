@@ -55,7 +55,7 @@ theorem power_bound [Nonempty X] (e : HomotopyEquiv K.Realization X) (hp : 0 < p
 
 def QuaternionInput := ∀ n,HasPower (QuaternionicProjectiveSpace n) ℤ 4 n
 
-theorem quaternion_projective (h : QuaternionInput) (n) (e : HomotopyEquiv K.Realization (QuaternionicProjectiveSpace n)) :
+theorem quaternion_projective_of_inputs (h : QuaternionInput) (n) (e : HomotopyEquiv K.Realization (QuaternionicProjectiveSpace n)) :
     Estimates 4 (4*n) (Fintype.card V) := power_bound K e (by decide) (h n)
 
 /-- General form of the cohomologically symplectic application. -/

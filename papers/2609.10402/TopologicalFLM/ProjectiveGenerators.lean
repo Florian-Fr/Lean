@@ -79,8 +79,8 @@ theorem quaternion_power_generators (n : ℕ) : IntegralPowerGenerators (Quatern
 theorem quaternion_integral_powers : QuaternionInput := fun n => (quaternion_power_generators n).hasPower
 
 /-- Corollary 26 for finite complexes homotopy equivalent to quaternionic projective space. -/
-theorem quaternion_projective_unconditional {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
+theorem quaternion_projective {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
     (n : ℕ) (e : ContinuousMap.HomotopyEquiv K.Realization (QuaternionicProjectiveSpace n)) :
-    Estimates 4 (4*n) (Fintype.card V) := quaternion_projective K quaternion_integral_powers n e
+    Estimates 4 (4*n) (Fintype.card V) := quaternion_projective_of_inputs K quaternion_integral_powers n e
 
 end TopologicalFLM.Geometry

@@ -38,17 +38,17 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 
 /-! ### Lemma 10 and Remark 11 -/
 
-#check TopologicalFLM.EquivariantMorse.superlevel_cw_unconditional
+#check TopologicalFLM.EquivariantMorse.superlevel_cw
 
-/-- info: 'TopologicalFLM.EquivariantMorse.superlevel_cw_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopologicalFLM.EquivariantMorse.superlevel_cw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.EquivariantMorse.superlevel_cw_unconditional
+#print axioms TopologicalFLM.EquivariantMorse.superlevel_cw
 
-#check TopologicalFLM.EquivariantMorse.superlevel_index_unconditional
+#check TopologicalFLM.EquivariantMorse.superlevel_index
 
-/-- info: 'TopologicalFLM.EquivariantMorse.superlevel_index_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopologicalFLM.EquivariantMorse.superlevel_index' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.EquivariantMorse.superlevel_index_unconditional
+#print axioms TopologicalFLM.EquivariantMorse.superlevel_index
 
 /-! ### Theorem 12 -/
 
@@ -126,11 +126,11 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 
 /-! ### Remark 15 -/
 
-#check TopologicalFLM.ConnectedCover.spherical_explicit_unconditional
+#check TopologicalFLM.ConnectedCover.spherical_explicit
 
-/-- info: 'TopologicalFLM.ConnectedCover.spherical_explicit_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopologicalFLM.ConnectedCover.spherical_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.ConnectedCover.spherical_explicit_unconditional
+#print axioms TopologicalFLM.ConnectedCover.spherical_explicit
 
 /-! ### Lemma 16 -/
 
@@ -224,11 +224,11 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Sampling.sampling_factor
 
-#check TopologicalFLM.EquivariantMorse.sampling_cw_unconditional
+#check TopologicalFLM.EquivariantMorse.sampling_cw
 
-/-- info: 'TopologicalFLM.EquivariantMorse.sampling_cw_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopologicalFLM.EquivariantMorse.sampling_cw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.EquivariantMorse.sampling_cw_unconditional
+#print axioms TopologicalFLM.EquivariantMorse.sampling_cw
 
 /-! ### Corollary 23 -/
 
@@ -274,11 +274,11 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 
 /-! ### Corollary 25 -/
 
-#check TopologicalFLM.ConnectedCover.principal_uniform_unconditional
+#check TopologicalFLM.ConnectedCover.principal_uniform
 
-/-- info: 'TopologicalFLM.ConnectedCover.principal_uniform_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopologicalFLM.ConnectedCover.principal_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.ConnectedCover.principal_uniform_unconditional
+#print axioms TopologicalFLM.ConnectedCover.principal_uniform
 
 #check TopologicalFLM.ConnectedCover.principal_uniform_numeric
 
@@ -294,17 +294,17 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.projective_homotopy_triangulation
 
-#check TopologicalFLM.Geometry.complex_projective_unconditional
+#check TopologicalFLM.Geometry.complex_projective
 
-/-- info: 'TopologicalFLM.Geometry.complex_projective_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopologicalFLM.Geometry.complex_projective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Geometry.complex_projective_unconditional
+#print axioms TopologicalFLM.Geometry.complex_projective
 
-#check TopologicalFLM.Geometry.quaternion_projective_unconditional
+#check TopologicalFLM.Geometry.quaternion_projective
 
-/-- info: 'TopologicalFLM.Geometry.quaternion_projective_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopologicalFLM.Geometry.quaternion_projective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Geometry.quaternion_projective_unconditional
+#print axioms TopologicalFLM.Geometry.quaternion_projective
 
 #check TopologicalFLM.Geometry.real_grassmannian_vertices_verified
 
@@ -342,11 +342,11 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Postnikov.aspherical
 
-#check TopologicalFLM.ConnectedCover.spherical_uniform_unconditional
+#check TopologicalFLM.ConnectedCover.spherical_uniform
 
-/-- info: 'TopologicalFLM.ConnectedCover.spherical_uniform_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopologicalFLM.ConnectedCover.spherical_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.ConnectedCover.spherical_uniform_unconditional
+#print axioms TopologicalFLM.ConnectedCover.spherical_uniform
 
 #check TopologicalFLM.Postnikov.sphere_product
 
@@ -368,11 +368,11 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Geometry.ordered
 
-#check TopologicalFLM.Geometry.unordered_unconditional
+#check TopologicalFLM.Geometry.unordered
 
-/-- info: 'TopologicalFLM.Geometry.unordered_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopologicalFLM.Geometry.unordered' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Geometry.unordered_unconditional
+#print axioms TopologicalFLM.Geometry.unordered
 
 /-! ### Corollary 27 -/
 

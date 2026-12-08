@@ -99,7 +99,7 @@ theorem cd_of_cw_domination [CWComplex (univ : Set B)] [CWComplex (univ : Set D)
 
 /-- The fundamental group of an aspherical homotopy triangulation on `N` vertices has
 integral cohomological dimension at most the dimension in the Postnikov factorization. -/
-theorem cohomological_dimension_unconditional {V X : Type} [Fintype V] [TopologicalSpace X]
+theorem cohomological_dimension {V X : Type} [Fintype V] [TopologicalSpace X]
     [PathConnectedSpace X] (K : AbstractSimplicialComplex V) (e : HomotopyEquiv K.Realization X)
     (ht : Truncated.IsType X 1) (x : X) :
     CdLE (FundamentalGroup X x) (Postnikov.dimension 1 (Fintype.card V)) := by

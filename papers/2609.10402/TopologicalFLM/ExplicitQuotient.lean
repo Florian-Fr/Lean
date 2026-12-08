@@ -80,7 +80,7 @@ theorem principal_model (density : DensityInput) (lift : CoverLiftInput) (hp : I
   exact h
 
 variable {V Y : Type} [Fintype V] (K : AbstractSimplicialComplex V) [MetricSpace Y] [MulAction G Y]
-theorem explicit_dominated (density : DensityInput) (lift : CoverLiftInput) (dold : DoldInput)
+theorem explicit_dominated_of_inputs (density : DensityInput) (lift : CoverLiftInput) (dold : DoldInput)
     {p : C(Y,B)} (hp : IsQuotientCoveringMap p G) {d : ℕ} (hd : ConnectedBelow Y d)
     (a : C(B,K.Realization)) (b : C(K.Realization,B)) (hab : (ContinuousMap.id B).Homotopic (b.comp a)) :
     Bound d (Fintype.card G) (Fintype.card V) := by
@@ -99,7 +99,7 @@ theorem explicit_dominated (density : DensityInput) (lift : CoverLiftInput) (dol
   exact bound Fintype.card_pos Fintype.card_pos ((Nat.cast_le.mpr h).trans (Nat.floor_le (by positivity)))
 
 /-- Remark 15 for every nontrivial finite group. -/
-theorem spherical_explicit (density : DensityInput) (lift : CoverLiftInput) (dold : DoldInput) (d : ℕ)
+theorem spherical_explicit_of_inputs (density : DensityInput) (lift : CoverLiftInput) (dold : DoldInput) (d : ℕ)
     [MulAction G (Sphere d)] [ContinuousConstSMul G (Sphere d)]
     (free : ∀ (t : G) (x : Sphere d), t • x = x → t = 1)
     (e : HomotopyEquiv K.Realization (Quotient (MulAction.orbitRel G (Sphere d)))) :
@@ -113,6 +113,6 @@ theorem spherical_explicit (density : DensityInput) (lift : CoverLiftInput) (dol
     obtain ⟨i,_⟩ := Stars.covered K (e.invFun (p x))
     have : Nonempty V := ⟨i⟩
     exact bound Fintype.card_pos Fintype.card_pos (by simp; positivity)
-  | succ m => exact explicit_dominated K density lift dold hp (sphere_connectivity m)
+  | succ m => exact explicit_dominated_of_inputs K density lift dold hp (sphere_connectivity m)
                 e.invFun e.toFun e.right_inv.symm
 end TopologicalFLM.ConnectedCover

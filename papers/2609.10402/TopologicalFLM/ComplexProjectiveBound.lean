@@ -24,7 +24,7 @@ theorem complex_projective_gap (n k : ℕ) (hk : 2 < k) (hd : k ≤ 2*n) (x : Co
 
 /-- The complex projective bound of Corollary 26, obtained from the Hopf fibration
 and additive integral cohomology. -/
-theorem complex_projective_unconditional {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
+theorem complex_projective {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
     (n : ℕ) (e : HomotopyEquiv K.Realization (ComplexProjectiveSpace n)) :
     Estimates 2 (2*n) (Fintype.card V) := by
   cases n with

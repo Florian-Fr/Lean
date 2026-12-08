@@ -59,12 +59,12 @@ theorem local_dimension_iff_group (X : Type) [TopologicalSpace X] [CWType X] [Pa
 
 /-- All integral local systems on an aspherical homotopy triangulation satisfy the
 same cohomological dimension bound as its fundamental group. -/
-theorem local_dimension_unconditional {V X : Type} [Fintype V] [TopologicalSpace X] [PathConnectedSpace X]
+theorem local_dimension {V X : Type} [Fintype V] [TopologicalSpace X] [PathConnectedSpace X]
     (K : AbstractSimplicialComplex V) (e : HomotopyEquiv K.Realization X) (ht : Truncated.IsType X 1) :
     LocalLE X (Postnikov.dimension 1 (Fintype.card V)) := by
   have := Postnikov.cw K
   have := e.symm.cwType
   let x := Classical.arbitrary X
-  exact (local_dimension_iff_group X ht x _).2 (cohomological_dimension_unconditional K e ht x)
+  exact (local_dimension_iff_group X ht x _).2 (cohomological_dimension K e ht x)
 
 end TopologicalFLM.Geometry

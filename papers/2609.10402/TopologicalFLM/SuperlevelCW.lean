@@ -19,7 +19,7 @@ variable [ContMDiffConstSMul 𝓘(ℝ,E) ∞ G M]
 def CellBand (G M : Type) [Group G] [TopologicalSpace M] [MulAction G M] (S T : Set M) (d : ℕ) :=
   ∃ (W : Set M) (h : Stable G W), S ⊆ W ∧ W ⊆ T ∧ letI := h.act; HasFreeCW G W d
 
-theorem superlevel_cw (density : DensityInput)
+theorem superlevel_cw_of_inputs (density : DensityInput)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) 2 f) (hi : ∀ (t : G) x,f (t • x) = f x)
     {a b : ℝ} (hab : a < b) (hc : IsCompact {x | a ≤ f x}) (hfree : FreeOn G {x | a ≤ f x})
     {d} (hd : ∀ x ∈ criticalPoints I f, a ≤ f x → finrank ℝ E ≤ d + manifoldMorseIndex I f x) :
@@ -30,13 +30,13 @@ theorem superlevel_cw (density : DensityInput)
 
 def atLevel (g : G) (f : M → ℝ) (hi : ∀ (t : G) x,f (t • x) = f x) (b : ℝ) :
     {x // b ≤ f x} → {x // b ≤ f x} := fun x => ⟨g • x.val,by rw [hi];exact x.2⟩
-theorem superlevel_index (density : DensityInput)
+theorem superlevel_index_of_inputs (density : DensityInput)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) 2 f) (hi : ∀ (t : G) x,f (t • x) = f x)
     {a b : ℝ} (hab : a < b) (hc : IsCompact {x | a ≤ f x}) (hfree : FreeOn G {x | a ≤ f x})
     {d} (hd : ∀ x ∈ criticalPoints I f, a ≤ f x → finrank ℝ E ≤ d + manifoldMorseIndex I f x)
     (g : G) (hg : g ≠ 1) (hgg : g*g=1) :
     IndexLE (atLevel g f hi b) d := by
-  obtain ⟨W,h,h₁,_,Y,_,_,hy,j,_,hj,_⟩ := superlevel_cw density f hf hi hab hc hfree hd
+  obtain ⟨W,h,h₁,_,Y,_,_,hy,j,_,hj,_⟩ := superlevel_cw_of_inputs density f hf hi hab hc hfree hd
   let _ := h.act
   have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace E M
   let _ := TopologicalSpace.metrizableSpaceMetric M
@@ -49,7 +49,7 @@ theorem superlevel_index (density : DensityInput)
 open Sampling Permutations
 open scoped Permutations
 variable {Γ J : Type} [Group Γ] [Fintype Γ] [Fintype J] [MulAction Γ J]
-theorem sampling_cw (density : DensityInput)
+theorem sampling_cw_of_inputs (density : DensityInput)
     (hN : 2 ≤ Fintype.card J) {n : ℕ} (hn : 1 ≤ n) {b : Kernel J} (hb : Unit b)
     (hi : KernelInv Γ b) {ε : ℝ} (hε : 0 < ε) (hfree : FreeOn Γ (region n b ε)) :
     letI := (stable_zero hi n).act

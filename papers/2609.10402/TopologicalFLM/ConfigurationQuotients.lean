@@ -79,7 +79,7 @@ theorem unordered_euclidean {V : Type} [Fintype V] (K : AbstractSimplicialComple
     (Nat.mul_pos (by omega) (by omega)) (g.map (read d m)) (pull_retract _ _ (retract d m) hx)
 
 /-- The planar braid-space application of §4.5. -/
-theorem unordered_unconditional {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
+theorem unordered {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
     (n : ℕ) (hn : 2 ≤ n) (e : HomotopyEquiv K.Realization (Unordered n)) :
     Estimates 1 (n-1) (Fintype.card V) := by
   simpa using unordered_euclidean K 2 n (by decide) hn e
