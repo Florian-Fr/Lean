@@ -31,4 +31,10 @@ theorem complex_grassmannian_lines {V : Type} [Fintype V] (K : AbstractSimplicia
     (finiteGrassmannian.projectivizationHomeomorph ℂ (n + 1))
   exact complex_projective_unconditional K n (e.trans lines.symm.toHomotopyEquiv)
 
+/-- The complex projective-space vertex bound for hyperplanes in every dimension. -/
+theorem complex_grassmannian_hyperplanes {V : Type} [Fintype V] (K : AbstractSimplicialComplex V)
+    (n : ℕ) (e : HomotopyEquiv K.Realization (CGr n (n+1))) :
+    Estimates 2 (2*n) (Fintype.card V) :=
+  complex_grassmannian_lines K n (e.trans (grassmannDuality ℂ rfl).toHomotopyEquiv)
+
 end TopologicalFLM.Geometry

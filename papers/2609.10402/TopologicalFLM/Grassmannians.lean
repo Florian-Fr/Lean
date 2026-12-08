@@ -1,6 +1,6 @@
 module
 
-public import TopologicalFLM.GeometricPowers
+public import TopologicalFLM.GrassmannProjective
 public import TauCeti.Topology.Grassmannian.DirectSum
 
 @[expose] public section
@@ -52,14 +52,15 @@ theorem Doubling.transport {c : Class X ℚ 2} {p : Class Y ℚ 4} (t : Doubling
   | succ l ih => rw [posPower,posPower,t.step,ih]
 
 /-- Classical inputs [17,43], naturality and stability of Pontryagin classes,
-and the projective space cohomology at rank or corank one. -/
+and the checked projective-space calculation at rank or corank one. -/
 structure GrassmannInput where
   p (k n : ℕ) : Class (RGr k n) ℚ 4
   c (k n : ℕ) : Class (CGr k n) ℚ 2
   hyperplane (a b l : ℕ) : a*b=l+1 → posPower (c a (a+b)) l ≠ 0
   doubling (a b : ℕ) : Nonempty (Doubling _ _ (c a (a+b)) (p (2*a) (2*a+2*b)))
   stable (k n u v : ℕ) (W : RGr u v) : pull (includePlane k n u v W) _ _ (p (k+u) (n+v)) = p k n
-  lines (k n : ℕ) : k ≤ n → (k=1 ∨ n-k=1) → HasPower (RGr k n) (ZMod 2) 1 (k*(n-k))
+  lines (k n : ℕ) : k ≤ n → (k=1 ∨ n-k=1) → HasPower (RGr k n) (ZMod 2) 1 (k*(n-k)) :=
+    real_grassmannian_line_powers k n
 
 theorem even_power (t : GrassmannInput) (a b l : ℕ) (hl : a*b=l+1) :
     posPower (t.p (2*a) (2*a+2*b)) l ≠ 0 := by

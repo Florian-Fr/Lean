@@ -4455,3 +4455,102 @@ import TopologicalFLM
 /-- info: 'TopologicalFLM.Rips.fixed_angle_covering' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopologicalFLM.Rips.fixed_angle_covering
+
+#check TopologicalFLM.Geometry.ModTwoCover.eq_zero_of_cup_sheet_eq_zero
+#print axioms TopologicalFLM.Geometry.ModTwoCover.eq_zero_of_cup_sheet_eq_zero
+
+/--
+info: 'TopologicalFLM.Geometry.ModTwoCover.eq_zero_of_cup_sheet_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.ModTwoCover.eq_zero_of_cup_sheet_eq_zero
+
+#check TopologicalFLM.Geometry.ModTwoCover.sheetClass_ne_zero
+#print axioms TopologicalFLM.Geometry.ModTwoCover.sheetClass_ne_zero
+
+/-- info: 'TopologicalFLM.Geometry.ModTwoCover.sheetClass_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.ModTwoCover.sheetClass_ne_zero
+
+#check TopologicalFLM.Geometry.ModTwoCover.sheet_powers
+#print axioms TopologicalFLM.Geometry.ModTwoCover.sheet_powers
+
+/-- info: 'TopologicalFLM.Geometry.ModTwoCover.sheet_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.ModTwoCover.sheet_powers
+
+#check TopologicalFLM.Geometry.real_projective_power_ne_zero_iff
+#print axioms TopologicalFLM.Geometry.real_projective_power_ne_zero_iff
+
+/-- info: 'TopologicalFLM.Geometry.real_projective_power_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_projective_power_ne_zero_iff
+
+#check TopologicalFLM.Geometry.real_projective_powers
+#print axioms TopologicalFLM.Geometry.real_projective_powers
+
+/-- info: 'TopologicalFLM.Geometry.real_projective_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_projective_powers
+
+#check TopologicalFLM.Geometry.grassmannDuality
+#print axioms TopologicalFLM.Geometry.grassmannDuality
+
+/-- info: 'TopologicalFLM.Geometry.grassmannDuality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.grassmannDuality
+
+#check TopologicalFLM.Geometry.real_grassmannian_line_powers
+#print axioms TopologicalFLM.Geometry.real_grassmannian_line_powers
+
+/-- info: 'TopologicalFLM.Geometry.real_grassmannian_line_powers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_grassmannian_line_powers
+
+#check TopologicalFLM.Geometry.real_grassmannian_projective_vertices
+#print axioms TopologicalFLM.Geometry.real_grassmannian_projective_vertices
+
+/--
+info: 'TopologicalFLM.Geometry.real_grassmannian_projective_vertices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_grassmannian_projective_vertices
+
+#check TopologicalFLM.Geometry.complex_grassmannian_hyperplanes
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_hyperplanes
+
+/-- info: 'TopologicalFLM.Geometry.complex_grassmannian_hyperplanes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.complex_grassmannian_hyperplanes
+
+#check TopologicalFLM.Geometry.BorelData.ofRational
+#print axioms TopologicalFLM.Geometry.BorelData.ofRational
+
+/-- info: 'TopologicalFLM.Geometry.BorelData.ofRational' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.BorelData.ofRational
+
+#check TopologicalFLM.Geometry.modTwoCohomologyEquiv
+#print axioms TopologicalFLM.Geometry.modTwoCohomologyEquiv
+
+/-- info: 'TopologicalFLM.Geometry.modTwoCohomologyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.modTwoCohomologyEquiv
+
+#check TopologicalFLM.Geometry.real_projective_cohomology_card
+#print axioms TopologicalFLM.Geometry.real_projective_cohomology_card
+
+/-- info: 'TopologicalFLM.Geometry.real_projective_cohomology_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_projective_cohomology_card
+
+#check TopologicalFLM.Geometry.real_projective_positive_classes
+#print axioms TopologicalFLM.Geometry.real_projective_positive_classes
+
+/-- info: 'TopologicalFLM.Geometry.real_projective_positive_classes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopologicalFLM.Geometry.real_projective_positive_classes

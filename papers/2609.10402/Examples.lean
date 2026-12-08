@@ -4,6 +4,7 @@ import TopologicalFLM.FaceWordCost
 import TopologicalFLM.FacetAlgorithms
 import TopologicalFLM.AlgorithmTheorem
 import TopologicalFLM.SheetElimination
+import TopologicalFLM.RealProjectivePowers
 
 open TopologicalFLM.Algorithms
 open TopologicalFLM.Algorithms.Sheets
@@ -198,3 +199,18 @@ def printedProducts (F : Type) [Field F] [DecidableEq F] (s : Facets ℕ) (a b :
 #guard printedProducts (ZMod 3) torus 1 1 == [[[0],[1]],[[2],[0]]]
 
 end FiniteFieldFaceTests
+
+section
+
+open TopologicalFLM.Geometry
+
+example : realProjectiveGenerator 0 = 0 := by
+  simpa [posPower] using not_ne_iff.mp (mt (real_projective_power_ne_zero_iff 0 0).1 (by decide))
+
+example : posPower (realProjectiveGenerator 3) 2 ≠ 0 :=
+  (real_projective_power_ne_zero_iff 3 2).2 (by decide)
+
+example : posPower (realProjectiveGenerator 3) 3 = 0 :=
+  not_ne_iff.mp (mt (real_projective_power_ne_zero_iff 3 3).1 (by decide))
+
+end

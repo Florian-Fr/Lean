@@ -141,3 +141,4 @@ public import TopologicalFLM.VerifiedSingularAlgebra
 public import TopologicalFLM.FiniteMeasureCover
 public import TopologicalFLM.RipsCoverIndex
 public import TopologicalFLM.ProjectiveCoveringRate
+public import TopologicalFLM.RealProjectiveGenerators
