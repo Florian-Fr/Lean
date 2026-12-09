@@ -18,7 +18,7 @@ Each row below names the Lean declarations for one result of the [arXiv v2 paper
 | --- | --- | --- |
 | Theorem 2 | `topologicalFLM`, `topologicalFLM_index` | Finite CW complexes are Mathlib's `CWComplex`. Strong regularity, cells permuted by $\tau$, vertices (0-cells) and facets (inclusion-maximal closed cells) are defined in [Cells.lean](TopologicalFLM/Cells.lean). |
 | Theorem 2, simplicial form | `Simplicial.simplicialFLM` | A finite simplicial complex with a free simplicial involution. Here $v$ is the number of vertices and $f$ the number of maximal faces. |
-| Remark 3 | `Ball.classical_flm`, `Ball.classical_flm_vertices` | Stated for a normed space whose unit ball is $\mathrm{conv}(\pm u_j)$, with $v$ twice the number of generators $u_j$. `Ball.classical_flm_vertices` assumes only that the unit ball has finitely many extreme points, and then $v$ is their number. |
+| Remark 3 | `Ball.classical_flm`, `Ball.classical_flm_vertices`, `Ball.polytope_flm` | `Ball.classical_flm` is stated for a normed space whose unit ball is $\mathrm{conv}(\pm u_j)$, with $v$ twice the number of generators $u_j$. `Ball.classical_flm_vertices` assumes only that the unit ball has finitely many extreme points, and then $v$ is their number. `Ball.polytope_flm` is the remark for a centrally symmetric polytope $P$ in dimension $d+1$ with $0$ in its interior. Here $v$ is the number of vertices of $P$, and $f$ the number of its facets, each recorded by the vertices on which a linear functional attains its maximum $1$. The proof makes $P$ the unit ball of its gauge norm and does not compute $\operatorname{ind}\partial P$. |
 | Borsuk–Ulam | `index_sphere` | The antipodal $d$-sphere has index $d$. |
 | Lemma 10, Remark 11 | `EquivariantMorse.superlevel_cw`, `EquivariantMorse.superlevel_index` | For invariant $C^2$ functions and any finite group acting freely on the superlevel set. |
 | Theorem 12 | `matrixBound`, `matrixBound_index` | |
@@ -99,9 +99,10 @@ Several of these proofs differ from the paper:
 | Corollary 33 | `antipodal_vertices` | |
 | Corollary 34 | `antipodal_contacts` | |
 | Lemma 35 | `Ball.facet_index`, `Ball.one_le_vc`, `Ball.vc_realized`, `Ball.pair_shattered_iff`, `Ball.lone_vertices` | The columns may be any family $u$ with $\mathrm{conv}(\pm u)$ the unit ball. `Ball.lone_vertices` takes the isometric $\ell_1^s$ to be spanned by vertices of the ball. |
-| Theorem 36 | `Ball.equilateral_and_lone`, `Ball.quotient_map`, `Ball.quotient_space` | (47) holds with $c=1/2080$. |
-| Quotients of $\ell_1^N$ | `Ball.quotient_no_pair`, `Ball.quotient_polynomial` | The first is the upper half of the $\Theta(\log^2N)$ statement in the introduction. The second gives $\ell_1^l$ with $l\ge d/(1040((A+1)\log(d+1))^2)$ when $N\le(d+1)^A$. This is stronger than the paper's $d/\log^3d$. |
+| Theorem 36 | `Ball.equilateral_and_lone`, `Ball.equilateral_set`, `Ball.quotient_map`, `Ball.quotient_space` | (47) holds with $c=1/2080$. `Ball.equilateral_set` gives the centrally symmetric set of vertices with pairwise distance $2$ and at least $d/(2\log^2(2N))$ elements. |
+| Quotients of $\ell_1^N$ | `Ball.polyBall_quotNorm`, `Ball.quotient_no_pair`, `Ball.quotient_polynomial`, `Ball.no_pair_theta`, `Exchange.no_pair` | `Ball.polyBall_quotNorm` is the converse in Section 5.5: a unit ball $\mathrm{conv}(\pm v_1,\dots,\pm v_n)$ with $n\le N$ is a quotient of $\ell_1^N$. `Ball.quotient_no_pair` is the upper half of the $\Theta(\log^2N)$ statement in the introduction. `Ball.quotient_polynomial` gives $\ell_1^l$ with $l\ge d/(1040((A+1)\log(d+1))^2)$ when $N\le(d+1)^A$. This is stronger than the paper's $d/\log^3d$. `Ball.no_pair_theta` states both halves: some quotient of dimension at least $\log^2N/(100\log^22)-1$ contains no isometric $\ell_1^2$, and every such quotient has dimension at most $4\log^2(2N)+1$. The lower half uses the polytope (12) from the proof of Lemma 17 for the families of Theorem 5; `Exchange.no_pair` shows that its gauge norm contains no isometric $\ell_1^2$. The paper does not spell out this step. |
 | Corollary 37 | `Rips.antipodal_sample`, `Rips.whole_sphere` | Holds for $0\le r<\pi$. |
+| Adams–Bush–Frick lower bound | `Rips.packing_coindex`, `Rips.packing_covering_sandwich` | $P_d(\pi-r)-1\le\operatorname{coind}\lvert\mathrm{VR}(S^d,r)\rvert$ for $0\le r<\pi$, proved directly: lifts of a projective packing span a cross-polytope in the Rips complex. The second name combines it with the covering bound. |
 | Covering bound and (50) | `Rips.index_le_covering`, `Rips.covering_log_rate`, `Rips.fixed_angle_covering`, `Rips.covering_log_rate_pi_six` | |
 | Comparison of exponents | `Rips.rate_comparison`, `Rips.fixed_angle_cap`, `Rips.exponential_gap_cap`, `Rips.two_thirds_cap` | Without the Kabatiansky–Levenshtein bound, the spherical-cap estimate still gives an exponential gain. At $r=2\pi/3$ it gives $a^d$ for every $a>\sqrt2$. |
 | (52), (53), the polynomial whole-sphere bound, $C_d\ge2^{d/2}$ | `Rips.packing_welch`, `Rips.near_sample`, `Rips.near_whole`, `Rips.covering_sine`, `Rips.covering_exponential` | The whole-sphere bound is $\frac{256}{39}(d+1)^3\log^2(258(d+1))$. |
@@ -123,8 +124,4 @@ These statements name their additional hypotheses explicitly.
 ## Not formalized
 
 - The Steenrod-square example after Corollary 24.
-- Remark 3 for a centrally symmetric polytope in $\mathbb R^d$ given by its vertices, without first making it the unit ball of a norm.
-- The Adams–Bush–Frick lower bound.
 - The hardness of approximation remark.
-- The lower half of the $\Theta(\log^2N)$ statement, which needs an explicit quotient.
-- The remaining consequences stated in prose in Section 5.5.

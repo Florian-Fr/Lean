@@ -170,3 +170,7 @@ public import TopologicalFLM.AcyclicModels
 public import TopologicalFLM.SimplexForms
 public import TopologicalFLM.CochainValues
 public import TopologicalFLM.WedgeIntegration
+public import TopologicalFLM.QuotientConverse
+public import TopologicalFLM.RipsCoindex
+public import TopologicalFLM.PolytopeFLM
+public import TopologicalFLM.ExchangePolytope

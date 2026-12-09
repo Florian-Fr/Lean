@@ -42,6 +42,12 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Ball.classical_flm_vertices
 
+#check TopologicalFLM.Ball.polytope_flm
+
+/-- info: 'TopologicalFLM.Ball.polytope_flm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Ball.polytope_flm
+
 /-! ### Borsuk–Ulam: the index of the antipodal sphere -/
 
 #check TopologicalFLM.index_sphere
@@ -614,6 +620,12 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Ball.equilateral_and_lone
 
+#check TopologicalFLM.Ball.equilateral_set
+
+/-- info: 'TopologicalFLM.Ball.equilateral_set' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Ball.equilateral_set
+
 #check TopologicalFLM.Ball.quotient_map
 
 /-- info: 'TopologicalFLM.Ball.quotient_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -628,6 +640,12 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 
 /-! ### Section 5.5: quotients of the ℓ1 ball -/
 
+#check TopologicalFLM.Ball.polyBall_quotNorm
+
+/-- info: 'TopologicalFLM.Ball.polyBall_quotNorm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Ball.polyBall_quotNorm
+
 #check TopologicalFLM.Ball.quotient_no_pair
 
 /-- info: 'TopologicalFLM.Ball.quotient_no_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -639,6 +657,18 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 /-- info: 'TopologicalFLM.Ball.quotient_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Ball.quotient_polynomial
+
+#check TopologicalFLM.Ball.no_pair_theta
+
+/-- info: 'TopologicalFLM.Ball.no_pair_theta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Ball.no_pair_theta
+
+#check TopologicalFLM.Exchange.no_pair
+
+/-- info: 'TopologicalFLM.Exchange.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Exchange.no_pair
 
 /-! ### Corollary 37 -/
 
@@ -653,6 +683,20 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 /-- info: 'TopologicalFLM.Rips.whole_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Rips.whole_sphere
+
+/-! ### Section 5.6: the Adams–Bush–Frick lower bound -/
+
+#check TopologicalFLM.Rips.packing_coindex
+
+/-- info: 'TopologicalFLM.Rips.packing_coindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Rips.packing_coindex
+
+#check TopologicalFLM.Rips.packing_covering_sandwich
+
+/-- info: 'TopologicalFLM.Rips.packing_covering_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Rips.packing_covering_sandwich
 
 /-! ### Section 5.6: covering bounds and (50) -/
 
