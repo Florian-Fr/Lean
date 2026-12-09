@@ -300,6 +300,38 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Postnikov.natural_operation
 
+/-! ### The Steenrod-square example after Corollary 24 -/
+
+#check TopologicalFLM.Postnikov.steenrod_bound
+
+/-- info: 'TopologicalFLM.Postnikov.steenrod_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Postnikov.steenrod_bound
+
+#check TopologicalFLM.Geometry.CupOne.sq_natural
+
+/-- info: 'TopologicalFLM.Geometry.CupOne.sq_natural' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CupOne.sq_natural
+
+#check TopologicalFLM.Geometry.CupOne.sq_self
+
+/-- info: 'TopologicalFLM.Geometry.CupOne.sq_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CupOne.sq_self
+
+#check TopologicalFLM.Geometry.CupOne.sq_eq_zero_of_lt
+
+/-- info: 'TopologicalFLM.Geometry.CupOne.sq_eq_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CupOne.sq_eq_zero_of_lt
+
+#check TopologicalFLM.Geometry.CupOne.sq_eq_cupIWith
+
+/-- info: 'TopologicalFLM.Geometry.CupOne.sq_eq_cupIWith' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Geometry.CupOne.sq_eq_cupIWith
+
 /-! ### Corollary 25 -/
 
 #check TopologicalFLM.ConnectedCover.principal_uniform

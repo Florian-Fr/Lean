@@ -50,6 +50,7 @@ Each row below names the Lean declarations for one result of the [arXiv v2 paper
 | Corollary 24 | `Postnikov.cohomology_surj`, `Postnikov.generated_bound` | Products over a ring $R$ are cup products with the multiplication of $R$ as coefficient pairing. |
 | (28) and essentiality | `Postnikov.postnikov_factor`, `Postnikov.essential_vertices` | (28) is Theorem 7 with $r=1$. `Postnikov.Essential` is topological $d$-essentiality for a map to any CW complex. |
 | Natural operations | `Postnikov.natural_operation` | |
+| Steenrod-square example | `Postnikov.steenrod_bound`, `Geometry.CupOne.sq_natural`, `Geometry.CupOne.sq_self`, `Geometry.CupOne.sq_eq_zero_of_lt`, `Geometry.CupOne.sq_eq_cupIWith` | `sqs [i₁, …, i_t]` is $\mathrm{Sq}^{i_1}\cdots\mathrm{Sq}^{i_t}$, and the bound allows $0\le q\le r$. `Geometry.CupOne.sq i` is Steenrod's definition: the class of $a\cup_{q-i}a$, with cup-$i$ products from higher diagonals built with the cone contraction of the standard simplices. The other names show that $\mathrm{Sq}^i$ is natural, that $\mathrm{Sq}^q x=x\smile x$, that $\mathrm{Sq}^i=0$ on $H^q$ for $i>q$, and that every system of higher diagonals gives the same squares. |
 | Corollary 25 | `ConnectedCover.principal_uniform`, `ConnectedCover.principal_uniform_numeric` | Uniform in the group. |
 | Corollary 27 | `Height.cup_power_bound` | Mod-two singular cohomology. |
 | Corollary 28 | `Geometry.special_orthogonal_verified`, `Geometry.special_orthogonal_estimates` | The second gives `Estimates 1` for both $D$ and $n-1$, where $D\ge n-1$ is the largest $h$ with $w^h\ne0$. |
@@ -119,5 +120,4 @@ Several of these proofs differ from the paper:
 
 ## Not formalized
 
-- The Steenrod-square example after Corollary 24.
 - The hardness of approximation remark.

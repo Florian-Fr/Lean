@@ -177,3 +177,6 @@ public import TopologicalFLM.ExchangePolytope
 public import TopologicalFLM.ZonalHarmonic
 public import TopologicalFLM.DelsarteBound
 public import TopologicalFLM.KabatianskyLevenshtein
+public import TopologicalFLM.SteenrodDiagonals
+public import TopologicalFLM.SteenrodCochains
+public import TopologicalFLM.SteenrodSquares
