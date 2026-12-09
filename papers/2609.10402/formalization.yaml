@@ -1,0 +1,89 @@
+# formalization.yaml (v0.2): metadata for this formalization project.
+# [required] fields should be filled; everything else is optional.
+
+version: "v0.2"
+
+# project - the formalization itself (not the source).
+project:
+  name: "Topological FLM in Lean 4"   # [required]
+  authors:                            # [required] who did the formalization
+    - "AI coding agents (the Lean code under TopologicalFLM/)"
+    - "Florian Frick (direction and maintenance)"
+  license: "Apache-2.0"               # [required]
+
+# sources - what was formalized.
+sources:                              # [required] list of sources
+  - title: "A Topological Figiel–Lindenstrauss–Milman Theorem and its Applications"   # [required]
+    authors: ["Florian Frick", "Kaave Hosseini", "Eric Myzelev", "Arya Narnapatti", "Aliaksei Vasileuski"]   # [required]
+    id: "arXiv:2609.10402v2"          # [required]
+    type: "paper"
+    author_contacted: "yes"           # a paper author maintains this repository
+    prior_work: >
+      Built on Mathlib and Tau Ceti (pinned in lake-manifest.json). Some files are
+      verbatim copies of PaperLib sources from google-deepmind/formal-papers; see NOTICE.
+
+# how it was produced
+automation:
+  method: "agent-driven"              # [required] agents wrote the Lean code; a human chose the targets and reviewed the reader-facing summaries
+  models: []                          # not recorded here
+  framework: "OpenAI Codex, Claude Code"
+  notes: >
+    The Lean development was written by coding agents. A human set the scope, decided
+    which results to formalize and how to state the remaining gaps, and approved merges.
+
+# project status
+status:
+  scope: >
+    The paper's results, listed row by row in RESULTS.md. One step is not formalized:
+    the complexity theory in the hardness remark of the introduction (Zuckerman's
+    NP-hardness of approximating the clique number, and running times). The inequality
+    that carries that reduction is formalized (Box.clique_approximation).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:                             # checked by Audit.lean for every listed endpoint
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:                       # all names in the TopologicalFLM namespace; full list in RESULTS.md and endpoints.txt
+    - { source: "Theorem 2", lean: ["topologicalFLM", "topologicalFLM_index"] }
+    - { source: "Corollary 4", lean: ["projective_triangulation"] }
+    - { source: "Theorem 5", lean: ["projective_triangulation_upper"] }
+    - { source: "Theorem 7", lean: ["Postnikov.postnikov_factor", "Postnikov.universal_factor"] }
+    - { source: "Theorem 12", lean: ["matrixBound", "matrixBound_index"] }
+    - { source: "Corollary 24", lean: ["Postnikov.cohomology_surj", "Postnikov.generated_bound"] }
+    - { source: "Steenrod-square example after Corollary 24", lean: ["Postnikov.steenrod_bound"] }
+    - { source: "Corollary 25", lean: ["ConnectedCover.principal_uniform"] }
+    - { source: "Theorem 29", lean: ["Algorithms.TapeMachine.FaceWords.theorem29_height_verified", "Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_verified"] }
+    - { source: "Theorem 30", lean: ["Sign.shattering_bound", "Flag.complex_bound"] }
+    - { source: "Corollary 32", lean: ["Box.index_bound", "Box.chromatic_bound"] }
+    - { source: "Theorem 36", lean: ["Ball.equilateral_and_lone", "Ball.quotient_space"] }
+    - { source: "Corollary 37", lean: ["Rips.antipodal_sample", "Rips.whole_sphere"] }
+    - { source: "Kabatiansky–Levenshtein bound [44]", lean: ["Rips.kabatiansky_levenshtein"] }
+
+# fidelity
+fidelity:
+  divergences: >
+    Some proofs differ from the paper's (listed in RESULTS.md, Section 4): for example,
+    the unitary groups use natural cup-one squares, SO(n) uses the Spin double cover, and
+    closed symplectic manifolds go through de Rham's theorem. The vertex-estimate constant
+    C_r differs from the paper's because Lemma 21 is proved with a different epsilon_r.
+    Some statements are stronger than the paper's; see "Beyond the paper" in RESULTS.md.
+    Not formalized: the complexity-theory step of the hardness remark.
+
+# review status
+review:
+  status: "agent-reviewed"            # [required]
+  reviewers:
+    - "AI coding agents (statements checked against the paper)"
+  notes: >
+    Statements were checked against the paper by agents; the Lean code has not been
+    reviewed line by line by a human. Machine checks: scripts/verify.sh (build, axiom
+    audit, examples, kernel replay of every module with leanchecker) and
+    scripts/check-export.sh (independent check of the endpoints with Nanoda). The axiom
+    audit does not discharge hypotheses in a theorem's signature.
+
+# alignment - how source statements map to formal declarations.
+alignment:
+  note: "RESULTS.md maps each result of the paper to Lean declarations; Audit.lean prints every listed statement."
+  result_map: "RESULTS.md"
+  endpoints: "endpoints.txt"
