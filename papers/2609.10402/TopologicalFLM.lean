@@ -180,3 +180,4 @@ public import TopologicalFLM.KabatianskyLevenshtein
 public import TopologicalFLM.SteenrodDiagonals
 public import TopologicalFLM.SteenrodCochains
 public import TopologicalFLM.SteenrodSquares
+public import TopologicalFLM.CliqueApproximation

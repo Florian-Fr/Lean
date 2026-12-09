@@ -97,6 +97,7 @@ Several of these proofs differ from the paper:
 | Section 5.3 | `Sign.vc_both`, `Sign.spherical_both`, `Sign.equivalent_questions`, `Sign.coindex_vc_bound`, `Sign.coindex_fixed_vc` | The last two bound the coindex, which is at most the index. |
 | Corollary 32 | `Box.index_bound`, `Box.chromatic_bound` | |
 | Box complexes | `Box.coloring_index`, `Box.index_le_colors`, `Box.clique_coindex`, `Box.cliqueNum_coindex` | $\chi(G)\ge\operatorname{ind}\lvert B_0(G)\rvert+1$ and $\omega(G)-1\le\operatorname{coind}\lvert B_0(G)\rvert$. |
+| Hardness remark (introduction) | `Box.clique_approximation`, `Box.clique_approximation_index`, `Box.clique_approximation_coindex` | Let $0<\varepsilon\le1$ and let $n$ be large. If $a\le\operatorname{ind}\lvert B_0(G)\rvert$ and $\operatorname{coind}\lvert B_0(G)\rvert\le n^{1-\varepsilon}a$, then $b=\max(1,a/(4\log^2(2n)))$ satisfies $b\le\omega(G)\le n^{1-\varepsilon/2}b$. So an $n^{1-\varepsilon}$-approximation of the coindex or the index, or of anything between them, gives an $n^{1-\varepsilon/2}$-approximation of $\omega(G)$. The NP-hardness itself is not formalized; see below. |
 | Corollary 33 | `antipodal_vertices` | |
 | Corollary 34 | `antipodal_contacts` | |
 | Lemma 35 | `Ball.facet_index`, `Ball.one_le_vc`, `Ball.vc_realized`, `Ball.pair_shattered_iff`, `Ball.lone_vertices` | The columns may be any family $u$ with $\mathrm{conv}(\pm u)$ the unit ball. `Ball.lone_vertices` takes the isometric $\ell_1^s$ to be spanned by vertices of the ball. |
@@ -120,4 +121,4 @@ Several of these proofs differ from the paper:
 
 ## Not formalized
 
-- The hardness of approximation remark.
+- Complexity theory in the hardness remark: Zuckerman's theorem that approximating $\omega$ within $n^{1-\varepsilon}$ is NP-hard, and the running time of the reduction. The inequality that carries the reduction is `Box.clique_approximation`.

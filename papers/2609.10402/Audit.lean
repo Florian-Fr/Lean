@@ -596,6 +596,26 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Box.cliqueNum_coindex
 
+/-! ### The hardness remark in the introduction -/
+
+#check TopologicalFLM.Box.clique_approximation
+
+/-- info: 'TopologicalFLM.Box.clique_approximation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Box.clique_approximation
+
+#check TopologicalFLM.Box.clique_approximation_index
+
+/-- info: 'TopologicalFLM.Box.clique_approximation_index' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Box.clique_approximation_index
+
+#check TopologicalFLM.Box.clique_approximation_coindex
+
+/-- info: 'TopologicalFLM.Box.clique_approximation_coindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Box.clique_approximation_coindex
+
 /-! ### Corollary 33 -/
 
 #check TopologicalFLM.antipodal_vertices
