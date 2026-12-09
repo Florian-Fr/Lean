@@ -58,10 +58,10 @@ theorem numeric_rate : klRate (sin (π/3)) < log (1.321:ℝ) := by
   have := mul_le_mul (show a-1 ≤ 0.07736 by linarith) ht' (log_nonneg hb.1) (by norm_num)
   linarith [lower]
 
-theorem two_thirds (kl : CodeInput) :
+theorem two_thirds :
     ∀ᶠ d : ℕ in atTop, index (action (whole d) (r := 2*π/3) (by linarith [pi_pos]) (by linarith [pi_pos])) ≤
       ↑((1.321:ℝ)^d) := by
-  have h := fixed_angle kl (r := 2*π/3) (by linarith [pi_pos]) (by linarith [pi_pos])
+  have h := fixed_angle (r := 2*π/3) (by linarith [pi_pos]) (by linarith [pi_pos])
     (log 1.321) (by rw [show π-2*π/3=π/3 by ring];exact numeric_rate)
   filter_upwards [h] with d hd
   rwa [mul_comm (log 1.321),exp_nat_mul,exp_log (by norm_num)] at hd

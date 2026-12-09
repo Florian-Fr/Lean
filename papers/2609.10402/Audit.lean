@@ -724,6 +724,46 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Rips.covering_log_rate_pi_six
 
+/-! ### Section 5.6: the Kabatiansky–Levenshtein bound [44] -/
+
+#check TopologicalFLM.Zonal.sphere_lp
+
+/-- info: 'TopologicalFLM.Zonal.sphere_lp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Zonal.sphere_lp
+
+#check TopologicalFLM.Rips.kabatiansky_levenshtein
+
+/-- info: 'TopologicalFLM.Rips.kabatiansky_levenshtein' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Rips.kabatiansky_levenshtein
+
+#check TopologicalFLM.Rips.codeInput
+
+/-- info: 'TopologicalFLM.Rips.codeInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Rips.codeInput
+
+/-! ### Section 5.6: (51) and the 1.321^d example -/
+
+#check TopologicalFLM.Rips.fixed_angle
+
+/-- info: 'TopologicalFLM.Rips.fixed_angle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Rips.fixed_angle
+
+#check TopologicalFLM.Rips.exponential_gap
+
+/-- info: 'TopologicalFLM.Rips.exponential_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Rips.exponential_gap
+
+#check TopologicalFLM.Rips.two_thirds
+
+/-- info: 'TopologicalFLM.Rips.two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Rips.two_thirds
+
 /-! ### Section 5.6: comparison of exponents -/
 
 #check TopologicalFLM.Rips.rate_comparison
@@ -821,25 +861,3 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 /-- info: 'TopologicalFLM.Geometry.deRhamToSingular_wedge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Geometry.deRhamToSingular_wedge
-
-/-! ## Conditional results: the hypotheses are named in each statement -/
-
-/-! ### (51) and the 1.321^d example, assuming the Kabatiansky–Levenshtein bound -/
-
-#check TopologicalFLM.Rips.fixed_angle
-
-/-- info: 'TopologicalFLM.Rips.fixed_angle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Rips.fixed_angle
-
-#check TopologicalFLM.Rips.exponential_gap
-
-/-- info: 'TopologicalFLM.Rips.exponential_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Rips.exponential_gap
-
-#check TopologicalFLM.Rips.two_thirds
-
-/-- info: 'TopologicalFLM.Rips.two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Rips.two_thirds

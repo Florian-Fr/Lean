@@ -1,6 +1,7 @@
 module
 
 public import TopologicalFLM.RipsRate
+public import TopologicalFLM.KabatianskyLevenshtein
 public import TopologicalFLM.RipsPolynomial
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
@@ -17,21 +18,13 @@ def Code (δ : ℝ) {d : ℕ} (T : Finset (S d)) := ∀ x ∈ T,∀ y ∈ T,x �
 def CodeInput := ∀ δ : ℝ,0 < δ → δ < π/2 → ∀ b > klRate (sin δ),∀ᶠ d : ℕ in atTop,
   ∀ T : Finset (S d),Code δ T → (T.card:ℝ) ≤ exp (b*d)
 
-theorem smaller {t b : ℝ} (ht : 0 < t) (ht' : t < π/2) (hb : klRate (sin t) < b) :
-    ∃ s,0 < s ∧ s < t ∧ klRate (sin s) < b := by
-  have hp := sin_pos_of_pos_of_lt_pi ht (by linarith [pi_pos])
-  have h₁ : sin t < 1 := lt_of_lt_of_eq (sin_lt_sin_of_lt_of_le_pi_div_two (by linarith [pi_pos]) le_rfl ht') sin_pi_div_two
-  have hq : (1-sin t)/(1+sin t) < 1 := (div_lt_one (by positivity)).mpr (by linarith)
-  have hf : ContinuousAt (fun x => klRate (sin x)) t := by
-    unfold klRate binEntropy;fun_prop (disch := positivity)
-  have he := hf.eventually_lt continuousAt_const hb
-  obtain ⟨s,hs,hs',hs''⟩ := ((show ∀ᶠ x : ℝ in 𝓝[<] t,x < t from self_mem_nhdsWithin).and
-    (((lt_mem_nhds ht).and he).filter_mono nhdsWithin_le_nhds)).exists
-  exact ⟨s,hs',hs,hs''⟩
+/-- The Kabatiansky–Levenshtein bound, from the linear programming bound
+`Zonal.sphere_lp` (see `kabatiansky_levenshtein`). -/
+theorem codeInput : CodeInput := fun _ h0 h1 _ hb => kabatiansky_levenshtein h0 h1 hb
 
-theorem code_transfer (kl : CodeInput) {s b : ℝ} (hs : 0 < s) (hs' : s < π/2) (hb : klRate (sin s) < b) :
+theorem code_transfer {s b : ℝ} (hs : 0 < s) (hs' : s < π/2) (hb : klRate (sin s) < b) :
     ∀ᶠ d : ℕ in atTop,∀ t ≥ s,(packing d t:ℝ) ≤ exp (b*d) := by
-  filter_upwards [kl s hs hs' b hb] with d h t ht
+  filter_upwards [codeInput s hs hs' b hb] with d h t ht
   obtain ⟨C,hC,he⟩ := packing_attained d (hs.trans_le ht)
   have hc : Code s (C.image rep) := by
     rintro _ hx _ hy hn
@@ -41,10 +34,10 @@ theorem code_transfer (kl : CodeInput) {s b : ℝ} (hs : 0 < s) (hs' : s < π/2)
   have hinj : Function.Injective (@rep d) := Function.LeftInverse.injective (fun x => rep_proj x)
   simpa only [card_image_of_injective _ hinj,he] using h _ hc
 
-theorem moving_code (kl : CodeInput) {t b : ℝ} (ht : 0 < t) (ht' : t < π/2) (hb : klRate (sin t) < b)
+theorem moving_code {t b : ℝ} (ht : 0 < t) (ht' : t < π/2) (hb : klRate (sin t) < b)
     (u : ℕ → ℝ) (hu : Tendsto u atTop (𝓝 t)) : ∀ᶠ d : ℕ in atTop,(packing d (u d):ℝ) ≤ exp (b*d) := by
   obtain ⟨s,hs,hst,hb'⟩ := smaller ht ht' hb
-  filter_upwards [code_transfer kl hs (hst.trans ht') hb',hu.eventually (lt_mem_nhds hst)] with d hd he
+  filter_upwards [code_transfer hs (hst.trans ht') hb',hu.eventually (lt_mem_nhds hst)] with d hd he
   exact hd _ he.le
 
 theorem log_cover {ε : ℝ} (he : 0 < ε) (d : ℕ) (hd : 1 ≤ d) :
@@ -72,7 +65,7 @@ theorem log_subexp {ε b : ℝ} (he : 0 < ε) (hb : 0 < b) :
 
 /-- Equation (51), in the equivalent eventual upper rate formulation. We
 fix a mesh for each slack in the rate before sending dimension to infinity. -/
-theorem fixed_angle (kl : CodeInput) {r : ℝ} (h : π/2 < r) (hr : r < π) :
+theorem fixed_angle {r : ℝ} (h : π/2 < r) (hr : r < π) :
     Rate r hr (by linarith [pi_pos]) (klRate (sin (π-r))) := by
   intro b hb
   obtain ⟨c,hc,hc'⟩ := exists_between hb
@@ -80,7 +73,7 @@ theorem fixed_angle (kl : CodeInput) {r : ℝ} (h : π/2 < r) (hr : r < π) :
   let ε := (π-r-s)/2
   have he : 0 < ε := by unfold ε;linarith
   have heq : π-r-2*ε=s := by unfold ε;ring
-  filter_upwards [code_transfer kl hs (by linarith) ht,log_subexp he (sub_pos.mpr hc')] with d hd hl
+  filter_upwards [code_transfer hs (by linarith) ht,log_subexp he (sub_pos.mpr hc')] with d hd hl
   have hv := whole_sphere d hr (by linarith [pi_pos]) he (by linarith)
   rw [show packing d (π-r-2*ε)=packing d s from congrArg (packing d) heq] at hv
   refine hv.trans (WithTop.coe_le_coe.mpr ?_)
@@ -90,7 +83,7 @@ theorem fixed_angle (kl : CodeInput) {r : ℝ} (h : π/2 < r) (hr : r < π) :
     _ = _ := by rw [←exp_add];congr 1;ring
 
 /-- An exponential separation from the direct covering number itself. -/
-theorem exponential_gap (kl : CodeInput) {r : ℝ} (h : π/2 < r) (hr : r < π) :
+theorem exponential_gap {r : ℝ} (h : π/2 < r) (hr : r < π) :
     ∃ δ : ℝ,0 < δ ∧ ∀ᶠ d : ℕ in atTop,index (action (whole d) hr (by linarith [pi_pos])) ≤
       ↑(exp (-δ*d)*(covering d ((π-r)/2):ℝ)) := by
   obtain ⟨b,hb,hb'⟩ := exists_between (rate_comparison h hr)
@@ -99,7 +92,7 @@ theorem exponential_gap (kl : CodeInput) {r : ℝ} (h : π/2 < r) (hr : r < π) 
   have ht' : t < π/2 := by unfold t;linarith [pi_pos]
   have hp := sin_pos_of_pos_of_lt_pi ht (by linarith [pi_pos])
   refine ⟨-log (sin t)-b,sub_pos.mpr hb',?_⟩
-  filter_upwards [fixed_angle kl h hr b hb] with d hd
+  filter_upwards [fixed_angle h hr b hb] with d hd
   refine hd.trans (WithTop.coe_le_coe.mpr ?_)
   have hc := covering_sine d ht ht'.le
   calc

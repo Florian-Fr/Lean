@@ -174,3 +174,6 @@ public import TopologicalFLM.QuotientConverse
 public import TopologicalFLM.RipsCoindex
 public import TopologicalFLM.PolytopeFLM
 public import TopologicalFLM.ExchangePolytope
+public import TopologicalFLM.ZonalHarmonic
+public import TopologicalFLM.DelsarteBound
+public import TopologicalFLM.KabatianskyLevenshtein

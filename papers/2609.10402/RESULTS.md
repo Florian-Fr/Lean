@@ -104,7 +104,9 @@ Several of these proofs differ from the paper:
 | Corollary 37 | `Rips.antipodal_sample`, `Rips.whole_sphere` | Holds for $0\le r<\pi$. |
 | Adams–Bush–Frick lower bound | `Rips.packing_coindex`, `Rips.packing_covering_sandwich` | $P_d(\pi-r)-1\le\operatorname{coind}\lvert\mathrm{VR}(S^d,r)\rvert$ for $0\le r<\pi$, proved directly: lifts of a projective packing span a cross-polytope in the Rips complex. The second name combines it with the covering bound. |
 | Covering bound and (50) | `Rips.index_le_covering`, `Rips.covering_log_rate`, `Rips.fixed_angle_covering`, `Rips.covering_log_rate_pi_six` | |
-| Comparison of exponents | `Rips.rate_comparison`, `Rips.fixed_angle_cap`, `Rips.exponential_gap_cap`, `Rips.two_thirds_cap` | Without the Kabatiansky–Levenshtein bound, the spherical-cap estimate still gives an exponential gain. At $r=2\pi/3$ it gives $a^d$ for every $a>\sqrt2$. |
+| Kabatiansky–Levenshtein bound [44] | `Zonal.sphere_lp`, `Rips.kabatiansky_levenshtein`, `Rips.codeInput` | Proved through the Delsarte linear programming bound `Zonal.sphere_lp`. Zonal harmonics are explicit polynomials, so the Gegenbauer kernel is a Gram matrix without integration over the sphere. The test function comes from the Gegenbauer recurrence. |
+| (51), the $1.321^d$ example | `Rips.fixed_angle`, `Rips.exponential_gap`, `Rips.two_thirds` | (51) is stated as an eventual rate: for every $b$ above the exponent, the index is at most $e^{bd}$ for large $d$. |
+| Comparison of exponents | `Rips.rate_comparison`, `Rips.fixed_angle_cap`, `Rips.exponential_gap_cap`, `Rips.two_thirds_cap` | The spherical-cap estimate alone, without the Kabatiansky–Levenshtein bound, also gives an exponential gain. At $r=2\pi/3$ it gives $a^d$ for every $a>\sqrt2$. |
 | (52), (53), the polynomial whole-sphere bound, $C_d\ge2^{d/2}$ | `Rips.packing_welch`, `Rips.near_sample`, `Rips.near_whole`, `Rips.covering_sine`, `Rips.covering_exponential` | The whole-sphere bound is $\frac{256}{39}(d+1)^3\log^2(258(d+1))$. |
 
 ## Beyond the paper
@@ -114,12 +116,6 @@ Several of these proofs differ from the paper:
 - `Ball.equilateral_and_lone` also gives $d_\infty\ge d/(1040\log^2(2N))$.
 - `Geometry.DeRham.integration_bijective`: de Rham's theorem. On a finite-dimensional, Hausdorff, second-countable manifold, integration over smooth simplices identifies de Rham cohomology with real smooth singular cohomology in every degree; `Geometry.DeRham.quasiIso_deRhamIntegration` states it on the level of complexes.
 - `Geometry.deRhamToSingular_wedge`: this identification takes the wedge product to the cup product. The proof uses acyclic models on the standard simplex.
-
-## Conditional results
-
-These statements name their additional hypotheses explicitly.
-
-- (51) and the $1.321^d$ example: `Rips.fixed_angle`, `Rips.exponential_gap`, `Rips.two_thirds`. They assume the Kabatiansky–Levenshtein bound as `Rips.CodeInput`.
 
 ## Not formalized
 
