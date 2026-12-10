@@ -1,0 +1,285 @@
+module
+
+public import AdmissiblePrescribable.Basic.Action
+
+@[expose] public section
+
+/-!
+# The staircase decomposition `Θ` (Blueprint Lemma 4.2)
+
+For `A : Fin r → Fin (N + 1) → ℝ` put `ℓ_i(v) = ∑_{u < v} A i u` and `u_i(v) = ∑_{u ≤ v} A i u`,
+and for `w : Fin r → Fin (N + 1)`
+`Θ(A)(w) = (min_i u_i(w i) - max_i ℓ_i(w i))₊`.
+For `A ≥ 0` with all row sums equal to `T` these are the coordinates of `A` in the staircase
+triangulation of a product of simplices: the `w` with `Θ(A)(w) > 0` form a chain, and
+`∑_w Θ(A)(w) = T`.
+
+The formula is global: `Θ` is defined and continuous on the whole ambient space. For `r = 0` we
+put `Θ = 0`.
+
+The sum formula (d) is proved with Lebesgue measure: `Θ(A)(w)` is the length of the cell
+`E_w = ⋂_i [ℓ_i(w i), u_i(w i))`, and the cells tile `[0, T)`.
+-/
+
+noncomputable section
+
+open Finset MeasureTheory
+
+namespace AdmissiblePrescribable
+
+variable {r N : ℕ}
+
+/-- The lower partial sum `ℓ(v) = ∑_{u < v} a u` of a row `a` (Blueprint Lemma 4.2). -/
+def stairLo (a : Fin (N + 1) → ℝ) (v : Fin (N + 1)) : ℝ :=
+  ∑ u ∈ Iio v, a u
+
+/-- The upper partial sum `u(v) = ∑_{u ≤ v} a u` of a row `a` (Blueprint Lemma 4.2). -/
+def stairUp (a : Fin (N + 1) → ℝ) (v : Fin (N + 1)) : ℝ :=
+  ∑ u ∈ Iic v, a u
+
+/-- `Θ(A)(w) = (min_i u_i(w i) - max_i ℓ_i(w i))₊`, and `0` if `r = 0` (Blueprint Lemma 4.2). -/
+def Theta (A : Fin r → Fin (N + 1) → ℝ) (w : Fin r → Fin (N + 1)) : ℝ :=
+  if h : (univ : Finset (Fin r)).Nonempty then
+    max (univ.inf' h (fun i => stairUp (A i) (w i)) -
+      univ.sup' h (fun i => stairLo (A i) (w i))) 0
+  else 0
+
+/-- The cell `E_w = ⋂_i [ℓ_i(w i), u_i(w i))` (Blueprint Lemma 4.2). -/
+def stairCell (A : Fin r → Fin (N + 1) → ℝ) (w : Fin r → Fin (N + 1)) : Set ℝ :=
+  ⋂ i, Set.Ico (stairLo (A i) (w i)) (stairUp (A i) (w i))
+
+/-! ### Partial sums of one row -/
+
+section Row
+
+variable {a : Fin (N + 1) → ℝ} {v v' : Fin (N + 1)} {c : ℝ}
+
+theorem stairUp_eq_stairLo_add (a : Fin (N + 1) → ℝ) (v : Fin (N + 1)) :
+    stairUp a v = stairLo a v + a v := by
+  rw [stairUp, stairLo, ← insert_Iio, sum_insert notMem_Iio_self, add_comm]
+
+theorem stairLo_nonneg (ha : ∀ v, 0 ≤ a v) (v : Fin (N + 1)) : 0 ≤ stairLo a v :=
+  sum_nonneg fun u _ => ha u
+
+theorem stairUp_le_sum (ha : ∀ v, 0 ≤ a v) (v : Fin (N + 1)) : stairUp a v ≤ ∑ u, a u :=
+  sum_le_sum_of_subset_of_nonneg (subset_univ _) fun u _ _ => ha u
+
+theorem stairUp_last (a : Fin (N + 1) → ℝ) : stairUp a (Fin.last N) = ∑ u, a u := by
+  rw [stairUp]
+  congr 1
+  ext u
+  simp [Fin.le_last]
+
+/-- For `a ≥ 0` the intervals `[ℓ(v), u(v))` are ordered: `v < v'` implies `u(v) ≤ ℓ(v')`. -/
+theorem stairUp_le_stairLo (ha : ∀ v, 0 ≤ a v) (h : v < v') : stairUp a v ≤ stairLo a v' :=
+  sum_le_sum_of_subset_of_nonneg (fun _ hu => mem_Iio.2 ((mem_Iic.1 hu).trans_lt h))
+    fun u _ _ => ha u
+
+/-- For `a ≥ 0` the intervals `[ℓ(v), u(v))` are pairwise disjoint. -/
+theorem eq_of_mem_stair (ha : ∀ v, 0 ≤ a v) (hv : c ∈ Set.Ico (stairLo a v) (stairUp a v))
+    (hv' : c ∈ Set.Ico (stairLo a v') (stairUp a v')) : v = v' := by
+  rcases lt_trichotomy v v' with h | h | h
+  · exact absurd ((hv.2.trans_le (stairUp_le_stairLo ha h)).trans_le hv'.1) (lt_irrefl c)
+  · exact h
+  · exact absurd ((hv'.2.trans_le (stairUp_le_stairLo ha h)).trans_le hv.1) (lt_irrefl c)
+
+/-- The intervals `[ℓ(v), u(v))` cover `[0, ∑ a)`. -/
+theorem exists_mem_stair (hc : c ∈ Set.Ico 0 (∑ u, a u)) :
+    ∃ v, c ∈ Set.Ico (stairLo a v) (stairUp a v) := by
+  set s := univ.filter (fun v => c < stairUp a v)
+  have hs : s.Nonempty := ⟨Fin.last N, by simpa [s, stairUp_last] using hc.2⟩
+  refine ⟨s.min' hs, ?_, (mem_filter.1 (s.min'_mem hs)).2⟩
+  by_contra hlt
+  replace hlt := lt_of_not_ge hlt
+  have hne : (Iio (s.min' hs)).Nonempty := by
+    by_contra h0
+    rw [not_nonempty_iff_eq_empty] at h0
+    rw [stairLo, h0, sum_empty] at hlt
+    exact hlt.not_ge hc.1
+  set u := (Iio (s.min' hs)).max' hne
+  have hu : u < s.min' hs := mem_Iio.1 ((Iio (s.min' hs)).max'_mem hne)
+  have hIic : Iic u = Iio (s.min' hs) := by
+    ext x
+    simp only [mem_Iic, mem_Iio]
+    exact ⟨fun hx => hx.trans_lt hu, fun hx => (Iio (s.min' hs)).le_max' x (mem_Iio.2 hx)⟩
+  have hus : u ∈ s := mem_filter.2 ⟨mem_univ _, by rw [stairUp, hIic]; exact hlt⟩
+  exact (s.min'_le u hus).not_gt hu
+
+end Row
+
+/-! ### `Θ` as the length of the cell `E_w` -/
+
+section Cell
+
+variable {A : Fin r → Fin (N + 1) → ℝ} {w w' : Fin r → Fin (N + 1)} {c : ℝ}
+
+theorem mem_stairCell : c ∈ stairCell A w ↔
+    ∀ i, stairLo (A i) (w i) ≤ c ∧ c < stairUp (A i) (w i) := by
+  simp [stairCell]
+
+theorem stairCell_eq_Ico (h : (univ : Finset (Fin r)).Nonempty) :
+    stairCell A w = Set.Ico (univ.sup' h (fun i => stairLo (A i) (w i)))
+      (univ.inf' h (fun i => stairUp (A i) (w i))) := by
+  ext c
+  simp only [mem_stairCell, Set.mem_Ico, sup'_le_iff, lt_inf'_iff, mem_univ, true_imp_iff]
+  exact forall_and
+
+theorem Theta_of_nonempty (h : (univ : Finset (Fin r)).Nonempty) :
+    Theta A w = max (univ.inf' h (fun i => stairUp (A i) (w i)) -
+      univ.sup' h (fun i => stairLo (A i) (w i))) 0 := by
+  simp [Theta, h]
+
+theorem Theta_eq_volume (hr : 0 < r) : Theta A w = volume.real (stairCell A w) := by
+  have h : (univ : Finset (Fin r)).Nonempty := ⟨⟨0, hr⟩, mem_univ _⟩
+  rw [Theta_of_nonempty h, stairCell_eq_Ico h, Real.volume_real_Ico]
+
+theorem Theta_nonneg : 0 ≤ Theta A w := by
+  unfold Theta
+  split_ifs
+  · exact le_max_right _ _
+  · exact le_rfl
+
+/-- For `r ≥ 1`, `Θ(A)(w) > 0` iff the cell `E_w` is nonempty. -/
+theorem Theta_pos_iff (hr : 0 < r) : 0 < Theta A w ↔ (stairCell A w).Nonempty := by
+  rw [Theta_eq_volume hr, stairCell_eq_Ico ⟨⟨0, hr⟩, mem_univ _⟩, Real.volume_real_Ico,
+    Set.nonempty_Ico, lt_max_iff, sub_pos]
+  simp
+
+theorem nonempty_of_Theta_pos (h : 0 < Theta A w) : (univ : Finset (Fin r)).Nonempty := by
+  by_contra h'
+  simp [Theta, h'] at h
+
+theorem stairCell_nonempty_of_Theta_pos (h : 0 < Theta A w) : (stairCell A w).Nonempty := by
+  have hr := nonempty_of_Theta_pos h
+  exact (Theta_pos_iff (Fin.pos_iff_nonempty.2 ⟨hr.choose⟩)).1 h
+
+end Cell
+
+/-! ### (a) Continuity, homogeneity, equivariance -/
+
+theorem continuous_stairLo (i : Fin r) (v : Fin (N + 1)) :
+    Continuous fun A : Fin r → Fin (N + 1) → ℝ => stairLo (A i) v :=
+  continuous_finsetSum _ fun u _ => (continuous_apply u).comp (continuous_apply i)
+
+theorem continuous_stairUp (i : Fin r) (v : Fin (N + 1)) :
+    Continuous fun A : Fin r → Fin (N + 1) → ℝ => stairUp (A i) v :=
+  continuous_finsetSum _ fun u _ => (continuous_apply u).comp (continuous_apply i)
+
+/-- Blueprint Lemma 4.2(a): `Θ(·)(w)` is continuous. -/
+theorem continuous_Theta (w : Fin r → Fin (N + 1)) :
+    Continuous fun A : Fin r → Fin (N + 1) → ℝ => Theta A w := by
+  unfold Theta
+  split_ifs with h
+  · exact ((Continuous.finset_inf'_apply h fun i _ => continuous_stairUp i (w i)).sub
+      (Continuous.finset_sup'_apply h fun i _ => continuous_stairLo i (w i))).max
+      continuous_const
+  · exact continuous_const
+
+theorem stairLo_smul (c : ℝ) (a : Fin (N + 1) → ℝ) (v : Fin (N + 1)) :
+    stairLo (c • a) v = c * stairLo a v := by
+  simp [stairLo, mul_sum]
+
+theorem stairUp_smul (c : ℝ) (a : Fin (N + 1) → ℝ) (v : Fin (N + 1)) :
+    stairUp (c • a) v = c * stairUp a v := by
+  simp [stairUp, mul_sum]
+
+/-- Blueprint Lemma 4.2(a): `Θ` is positively homogeneous. -/
+theorem Theta_smul {c : ℝ} (hc : 0 ≤ c) (A : Fin r → Fin (N + 1) → ℝ)
+    (w : Fin r → Fin (N + 1)) : Theta (c • A) w = c * Theta A w := by
+  unfold Theta
+  split_ifs with h
+  · have e1 : univ.inf' h (fun i => c * stairUp (A i) (w i)) =
+        c * univ.inf' h (fun i => stairUp (A i) (w i)) :=
+      (apply_inf'_eq_inf'_comp h (c * ·) fun x y => mul_min_of_nonneg x y hc).symm
+    have e2 : univ.sup' h (fun i => c * stairLo (A i) (w i)) =
+        c * univ.sup' h (fun i => stairLo (A i) (w i)) :=
+      (apply_sup'_eq_sup'_comp h (c * ·) fun x y => mul_max_of_nonneg x y hc).symm
+    simp only [Pi.smul_apply, stairLo_smul, stairUp_smul]
+    rw [e1, e2, ← mul_sub, mul_max_of_nonneg _ _ hc, mul_zero]
+  · simp
+
+private theorem inf'_univ_perm {α : Type*} [LinearOrder α]
+    (h : (univ : Finset (Fin r)).Nonempty) (π : Equiv.Perm (Fin r)) (g : Fin r → α) :
+    univ.inf' h (fun i => g (π.symm i)) = univ.inf' h g := by
+  refine eq_of_forall_le_iff fun c => ?_
+  simp only [le_inf'_iff, mem_univ, true_imp_iff]
+  exact (π.forall_congr_left (p := fun i => c ≤ g i)).symm
+
+private theorem sup'_univ_perm {α : Type*} [LinearOrder α]
+    (h : (univ : Finset (Fin r)).Nonempty) (π : Equiv.Perm (Fin r)) (g : Fin r → α) :
+    univ.sup' h (fun i => g (π.symm i)) = univ.sup' h g := by
+  refine eq_of_forall_ge_iff fun c => ?_
+  simp only [sup'_le_iff, mem_univ, true_imp_iff]
+  exact (π.forall_congr_left (p := fun i => g i ≤ c)).symm
+
+/-- Blueprint Lemma 4.2(a): `Θ` is equivariant, `Θ(π • A)(π • w) = Θ(A)(w)`. -/
+theorem Theta_tupAct (π : Equiv.Perm (Fin r)) (A : Fin r → Fin (N + 1) → ℝ)
+    (w : Fin r → Fin (N + 1)) : Theta (tupAct π A) (tupAct π w) = Theta A w := by
+  unfold Theta
+  split_ifs with h
+  · simp only [tupAct_apply]
+    rw [inf'_univ_perm h π (fun i => stairUp (A i) (w i)),
+      sup'_univ_perm h π (fun i => stairLo (A i) (w i))]
+  · rfl
+
+/-! ### (b), (c), (d) -/
+
+variable {A : Fin r → Fin (N + 1) → ℝ} {w w' : Fin r → Fin (N + 1)}
+
+/-- Blueprint Lemma 4.2(b): `Θ(A)(w) > 0` implies `A i (w i) > 0` for all `i` (for every `A`). -/
+theorem pos_of_Theta_pos (h : 0 < Theta A w) (i : Fin r) : 0 < A i (w i) := by
+  obtain ⟨c, hc⟩ := stairCell_nonempty_of_Theta_pos h
+  have := mem_stairCell.1 hc i
+  have := this.1.trans_lt this.2
+  rwa [stairUp_eq_stairLo_add, lt_add_iff_pos_right] at this
+
+theorem le_of_mem_stairCell (hA : ∀ i v, 0 ≤ A i v) {c c' : ℝ} (hc : c ∈ stairCell A w)
+    (hc' : c' ∈ stairCell A w') (hcc' : c ≤ c') : w ≤ w' := by
+  intro i
+  by_contra hlt
+  replace hlt := lt_of_not_ge hlt
+  have h1 := (mem_stairCell.1 hc i).1
+  have h2 := (mem_stairCell.1 hc' i).2
+  exact (((stairUp_le_stairLo (hA i) hlt).trans h1).trans hcc').not_gt h2
+
+/-- Blueprint Lemma 4.2(c): for `A ≥ 0`, the `w` with `Θ(A)(w) > 0` form a chain for the
+componentwise order. -/
+theorem isChain_Theta_pos (hA : ∀ i v, 0 ≤ A i v) :
+    IsChain (· ≤ ·) {w : Fin r → Fin (N + 1) | 0 < Theta A w} := by
+  intro w hw w' hw' _
+  obtain ⟨c, hc⟩ := stairCell_nonempty_of_Theta_pos hw
+  obtain ⟨c', hc'⟩ := stairCell_nonempty_of_Theta_pos hw'
+  rcases le_total c c' with h | h
+  · exact Or.inl (le_of_mem_stairCell hA hc hc' h)
+  · exact Or.inr (le_of_mem_stairCell hA hc' hc h)
+
+/-- Blueprint Lemma 4.2(d): if `A ≥ 0` and every row sums to `T`, then `∑_w Θ(A)(w) = T`. -/
+theorem sum_Theta (hr : 0 < r) (hA : ∀ i v, 0 ≤ A i v) {T : ℝ} (hT : ∀ i, ∑ v, A i v = T) :
+    ∑ w, Theta A w = T := by
+  have hne : (univ : Finset (Fin r)).Nonempty := ⟨⟨0, hr⟩, mem_univ _⟩
+  simp_rw [Theta_eq_volume hr]
+  rw [← measureReal_biUnion_finset (f := stairCell A) (h := fun w _ => by
+    rw [stairCell_eq_Ico hne]; exact measure_Ico_lt_top.ne)]
+  · have hU : (⋃ w ∈ (univ : Finset (Fin r → Fin (N + 1))), stairCell A w) = Set.Ico 0 T := by
+      ext c
+      simp only [mem_univ, Set.iUnion_true, Set.mem_iUnion, Set.mem_Ico]
+      constructor
+      · rintro ⟨w, hc⟩
+        have hc0 := mem_stairCell.1 hc ⟨0, hr⟩
+        exact ⟨(stairLo_nonneg (hA _) _).trans hc0.1,
+          hc0.2.trans_le ((stairUp_le_sum (hA _) _).trans (hT _).le)⟩
+      · rintro ⟨hc0, hcT⟩
+        choose w hw using fun i => exists_mem_stair (a := A i) ⟨hc0, (hT i).symm ▸ hcT⟩
+        exact ⟨w, mem_stairCell.2 hw⟩
+    have hT0 : 0 ≤ T := hT ⟨0, hr⟩ ▸ sum_nonneg fun v _ => hA _ v
+    rw [hU, Real.volume_real_Ico_of_le hT0, sub_zero]
+  · intro w _ w' _ hww'
+    refine Set.disjoint_left.2 fun c hc hc' => hww' (funext fun i => ?_)
+    exact eq_of_mem_stair (hA i) (mem_stairCell.1 hc i) (mem_stairCell.1 hc' i)
+  · intro w _
+    rw [stairCell_eq_Ico hne]
+    exact measurableSet_Ico
+
+end AdmissiblePrescribable
+
+end

@@ -1,0 +1,248 @@
+\documentclass[11pt]{amsart}
+
+
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sym}{\mathfrak{S}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\DeclareMathOperator{\sk}{\mathrm{sk}}
+\DeclareMathOperator{\relint}{\mathrm{relint}}
+\DeclareMathOperator{\interior}{\mathrm{int}}
+\DeclareMathOperator{\hocolim}{\mathrm{hocolim}}
+\DeclareMathOperator{\colim}{\mathrm{colim}}
+\DeclareMathOperator{\SI}{\mathrm{SI}}
+\DeclareMathOperator{\supp}{\mathrm{supp}}
+\DeclareMathOperator{\linspan}{\mathrm{span}}
+\DeclareMathOperator{\pr}{\mathrm{pr}}
+\DeclareMathOperator{\sign}{\mathrm{sgn}}
+\newcommand{\deletedProd}[2]{(#1)^{\times #2}_{\Delta}}
+
+\newtheorem*{lemmaGP}{Equivariant general position}
+
+\title[Lean routes for arXiv:2612.02152]{Proofs of \emph{The admissible-prescribable conjecture} that the Lean formalization carries out differently}
+\date{10 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+The Lean formalization of arXiv:2612.02152 proves five of the paper's results by a route that differs substantially from the paper's proof. Three of the changes replace homotopy theory or PL topology that Mathlib lacks by explicit constructions. One change shortens the proof of Theorem~8.4 and strengthens its statement. The proof of Theorem~6.1 is changed because several of its steps need more detail than the results it cites provide as stated. We found no statement of the paper to be false, once a general position PL-map is understood in the standard sense (Section~\ref{sec:6.1}).
+\end{abstract}
+
+\maketitle
+
+\section{Scope and summary}
+
+We compare the paper as posted~\cite{BFS} with the Lean formalization in this repository. Its \lean{README.md} lists the formal statements, and \lean{docs/blueprint.md} is the blueprint of Theorem~1.3 that the Lean proof follows. The results that the paper cites, such as the theorems of P\'or, Volovikov and Avvakumov--Karasev--Skopenkov, are also formalized, in the forms the paper uses, except one case of a theorem of Skopenkov; this note does not discuss them.
+
+We say that a step of a proof \emph{needs more detail} when its justification, as written, does not follow directly from the results the paper cites. Table~\ref{tab:summary} lists the five changes and their reasons.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}XXp{2.9cm}@{}}
+\toprule
+Result & Paper's route & Lean route & Reason \\
+\midrule
+Lemma 3.4 & relative equivariant obstruction theory & a piecewise-linear map with generic equivariant vertex values & Mathlib coverage \\
+Theorem 3.1 and the ``if'' part of Theorem 1.3 & projection lemma, cofinality and homotopy classes of maps & one explicit $\Sym_r$-map $\Psi$ from $\Pi$ to the model of $\hocolim(G)$ & Mathlib coverage \\
+Lemma 5.1 & auxiliary spheres and pipes, evaluation at a top cell & a homotopy with exactly one transverse crossing, evaluation at $\mu$ & Mathlib coverage \\
+Theorem 6.1 & surgeries anchored at points $x'$, $y'$ near $x$, $y$ & surgeries anchored at $x$ and $y$ in every step & steps that need more detail \\
+Theorem 8.4 & a counterexample from Theorem 7.2, then its test map & Theorem 3.1 and Lemma 2.3 & a shorter route with weaker hypotheses \\
+\bottomrule
+\end{tabularx}
+\caption{The five changes of route.}
+\label{tab:summary}
+\end{table}
+
+Section~\ref{sec:6.1} explains the steps of the proof of Theorem~6.1 that need more detail. The other four sections explain constructions that the paper could also use.
+
+\section{Lemma 3.4. A piecewise-linear map instead of obstruction theory}\label{sec:3.4}
+
+Recall the notation of Section~3 of the paper. The tuple $d_1\le\dots\le d_r$ takes the distinct values $k_1<\dots<k_m$ with multiplicities $n_1,\dots,n_m$, and $s=n_2+\dots+n_m=r-n_1$. Lemma~3.4 asserts that if $rk_1+s<(r-1)d$, then there is an $\Sym_r$-map $\hocolim G\to S(W_r^{\oplus d})$.
+
+The paper identifies $\hocolim G$ with the join $G(\hat 1)*\Delta(Q_{\prec\hat 1})$, where $G(\hat 1)=\deletedProd{\sk_{k_1}(\Delta_N)}{r}$. This join has dimension at most $rk_1+s<(r-1)d$. Relative equivariant obstruction theory~\cite[Sec.~II.3]{tD} then reduces the problem to the non-free part, which lies in $\Delta(Q_{\prec\hat 1})$. There the affine map $\varphi\mapsto(\varphi(1),\dots,\varphi(r))$ misses the diagonal.
+
+The Lean proof constructs the map directly. It works with a concrete model $\cH=X*Y$ of the join inside a real vector space. Here $X$ is the deleted product $\deletedProd{\sk_{k_1}(\Delta_N)}{r}\subseteq(\R^{N+1})^r$ and $Y$ is the geometric realization of the order complex of $Q_{\prec\hat 1}$. A point of $\cH$ is a pair $(A,B)$ with $A=(1-t)x$ and $B=ty$ for some $x\in X$, $y\in Y$ and $t\in[0,1]$.
+
+The first ingredient is a coordinate system on $X$ that plays the role of a triangulation. For $x\in X$, $i\in[r]$ and a vertex $v\in\{0,\dots,N\}$, let $\ell_i(v)=\sum_{u<v}x_{i,u}$ and $u_i(v)=\sum_{u\le v}x_{i,u}$. For $w\in\{0,\dots,N\}^r$ set
+\begin{equation}\label{eq:staircase}
+\Theta(x)(w)=\Bigl(\min_i u_i(w_i)-\max_i \ell_i(w_i)\Bigr)_+ .
+\end{equation}
+Each $x_i$ divides $[0,1)$ into consecutive intervals of lengths $x_{i,0},\dots,x_{i,N}$, and $\Theta(x)(w)$ is the length of the set of $c\in[0,1)$ whose interval in coordinate $i$ is the one labelled $w_i$, for every~$i$. So $\Theta(x)$ is a probability vector. Its support is a chain $c$ in the componentwise order on $\{0,\dots,N\}^r$. The projection $c_i$ of $c$ to coordinate $i$ lies in $\supp x_i$. Hence the projections $c_1,\dots,c_r$ are pairwise disjoint and $|c_i|\le k_1+1$. These chains are the simplices of the staircase triangulation of a product of simplices, and $\Theta$ is continuous and equivariant. The Lean proof never needs $\Theta$ to be a homeomorphism.
+
+The second ingredient chooses the values at the vertices.
+
+\begin{lemmaGP}
+Let a finite group $\Gamma$ act linearly on a real vector space $V$ of dimension $n$ and freely on a finite set $U$. Let $\mathcal C$ be a finite family of pairs $(c,L)$, where $c\subseteq U$ meets each orbit at most once, $L\le V$ is a subspace and $|c|+\dim L\le n$. Then there is a $\Gamma$-equivariant $f\colon U\to V$ such that $f(c)$ is linearly independent modulo $L$ for every $(c,L)\in\mathcal C$.
+\end{lemmaGP}
+
+The proof chooses $f$ on one orbit representative at a time, avoiding a finite union of proper subspaces. Apply the lemma with $V=W_r^{\oplus d}$, so $n=(r-1)d$, and with $U$ the tuples in $\{0,\dots,N\}^r$ with distinct entries. The pairs are $(c,L_\tau)$, where $c$ is a chain as above and $L_\tau$ is spanned by the vectors $\hat g(\varphi)=\pr(\varphi(1),\dots,\varphi(r))$ for $\varphi$ in a chain $\tau$ of $Q_{\prec\hat 1}$. Here $\pr\colon\R^r\to W_r$ is the orthogonal projection and $\hat g(\varphi)$ is applied in one summand of $W_r^{\oplus d}$. A chain $c$ meets each orbit at most once, because two comparable tuples with the same multiset of entries are equal. The hypothesis of Lemma~3.4 enters exactly here. Each step of a chain $c$ increases some coordinate, so $|c|\le 1+\sum_i(|c_i|-1)\le rk_1+1$. A chain of $Q_{\prec\hat 1}$ has at most $s$ elements, so
+\[
+|c|+\dim L_\tau\le rk_1+1+s\le (r-1)d .
+\]
+The map is
+\[
+\Phi(A,B)=\sum_{w}\Theta(A)(w)\,f(w)+\sum_{\varphi\in Q_{\prec\hat 1}}B_\varphi\,\hat g(\varphi).
+\]
+Suppose $\Phi(A,B)=0$, with $\Theta(A)$ supported on $c$ and $B$ on $\tau$. The first sum then lies in $L_\tau$, and independence modulo $L_\tau$ forces $\Theta(A)=0$, so $t=1$. The remaining equation $\sum_\varphi y_\varphi\hat g(\varphi)=0$ is impossible by the paper's own argument, since along a chain some coordinate equals $1$ and another equals $2$. Hence $\Phi$ maps $\cH$ to $W_r^{\oplus d}\setminus\{0\}$. The Lean statement is \lean{exists\_srMap\_caseA}.
+
+\emph{Reason for the change.} Mathlib has neither equivariant obstruction theory nor CW structures on these spaces. The explicit map needs only that a real vector space is not a finite union of proper subspaces. The dimension inequality that drives obstruction theory reappears as the inequality $|c|+\dim L_\tau\le(r-1)d$, cell by cell. The paper's proof is complete here.
+
+\section{Theorem 3.1 and the ``if'' part of Theorem 1.3. An explicit map from \texorpdfstring{$\Pi$}{Pi} to \texorpdfstring{$\hocolim(G)$}{hocolim(G)}}\label{sec:3.1}
+
+The paper passes between $\Pi_{N,r}^{d_1,\dots,d_r}=\colim F$ and $\hocolim G$ through homotopy colimits. By the equivariant projection lemma~\cite[Lem.~2.1]{SW}, the projection $\hocolim F\to\colim F$ is an $\Sym_r$-homotopy equivalence, so it induces a bijection of $\Sym_r$-homotopy classes of maps into $S(W_r^{\oplus d})$~\cite[Prop.~II.2.6]{tD}. The retraction $t(\varphi)=\min\{\varphi,2\}$ gives maps $\hocolim F\to\hocolim t^*G\to\hocolim G$, the second by the cofinality theorem~\cite[Thm.~XI.9.2]{BK}. Theorem~3.1 composes these with Lemma~3.4. The ``if'' part of Theorem~1.3 uses the same chain of maps. A map $\hocolim G\to S(W_r^{\oplus d})$ would give a map on $\Pi$. After the tuple is lowered to a balanced one, Lemma~2.3 and the constraint map of Lemma~8.2 turn it into a map that Özaydin's theorem~\cite[Thm.~4.2]{Oz} excludes.
+
+Both arguments use only the existence of some $\Sym_r$-map $\Psi\colon\Pi\to\hocolim G$. The Lean proof writes one down. For $z\in\R^{N+1}$ with $z\ge 0$ let
+\[
+\rho_k(z)=\max\Bigl(\{0\}\cup\bigl\{\min_{v\in T}z_v : |T|=k+2\bigr\}\Bigr),\qquad P_k(z)_v=\bigl(z_v-\rho_k(z)\bigr)_+ .
+\]
+The number $\rho_k(z)$ is the $(k+2)$-nd largest coordinate of $z$. It vanishes exactly when $z$ lies in the $k$-skeleton, and $P_k(z)$ has at most $k+1$ positive coordinates, so $P_k$ pushes $z$ into the $k$-skeleton. For a vector $\rho\in\R^r_{\ge0}$ and a nonempty $S\subseteq[r]$ let
+\[
+\lambda_S(\rho)=|S|\Bigl(\min_{v\in S}\rho_v-\max\bigl(\{0\}\cup\{\rho_v:v\notin S\}\bigr)\Bigr)_+ .
+\]
+Up to the factor $\sum_v\rho_v$, these are the barycentric coordinates of $\rho$ in the barycentric subdivision of the coordinate simplex. They are positive only on a chain of superlevel sets of $\rho$, and they sum to $\sum_v\rho_v$.
+
+For $x\in\Pi$ put $\rho_i=\rho_{k_1}(x_i)$, $R=\sum_i\rho_i$, $\varepsilon=1/(2(N+1))$ and $D_i=\sum_v P_{k_1}(x_i)_v$. Then $\Psi(x)=(A,B)$ with
+\[
+A_i=\Bigl(1-\frac{R}{\varepsilon}\Bigr)_+\frac{P_{k_1}(x_i)}{\max(D_i,\varepsilon)},\qquad
+B_\varphi=\frac{\lambda_{\varphi^{-1}(2)}(\rho)}{\max(R,\varepsilon)}\quad(\varphi\in Q_{\prec\hat1}).
+\]
+A point whose factors all lie in the $k_1$-skeleton has $R=0$ and goes to $X$. As factors leave the $k_1$-skeleton, the weight $t=\min(1,R/\varepsilon)$ moves to $Y$, onto the simplex of the chain of superlevel sets of $\rho$. Two facts place $\Psi(x)$ in $\cH$. First, $\rho_i>0$ only when $|\supp x_i|\ge k_1+2$, which happens for at most $s=r-n_1$ indices, so every superlevel set $S$ has $|S|\le s$ and equals $\varphi^{-1}(2)$ for a unique $\varphi\in Q_{\prec\hat 1}$. Second, if $t<1$ then each $\rho_i<\varepsilon$. Some coordinate of $x_i$ is at least $1/(N+1)=2\varepsilon$, so $D_i>\varepsilon$, and $A=(1-t)x'$ with $x'_i=P_{k_1}(x_i)/D_i$ in the $k_1$-skeleton. Continuity and equivariance hold term by term.
+
+Theorem~3.1 (\lean{theorem\_3\_1}) is the map $\Phi$ of Section~\ref{sec:3.4} composed with $\Psi$. For the ``if'' part of Theorem~1.3, a map $\cH\to W_r^{\oplus d}\setminus\{0\}$ composed with $\Psi$ gives a map on $\Pi$, and the proof continues as in the paper.
+
+\emph{Reason for the change.} Mathlib has no homotopy colimits, no cofinality theorem and no projection lemma. Since only a map is used, one closed formula replaces all three. As a by-product, the Lean form of Theorem~3.1 holds for unsorted tuples and without $d\ge 2$. The paper's proof is complete here.
+
+\section{Lemma 5.1. One transverse crossing instead of spheres and pipes}\label{sec:5.1}
+
+Lemma~5.1 changes the obstruction cocycle of a general position PL-map $f\colon K\to\R^d$ by $\varepsilon\,\delta c_\mu$ for a codimension-one cell $\mu=\mu_1\times\dots\times\mu_r$ of $\Pi$. Let $m_k=\dim\mu_k$, so $\sum_k m_k=(r-1)d-1$.
+
+The paper builds, at a generic point of $f(\relint\mu_1)$, a disk $B$ transverse to $f(\mu_1)$ and spheres $S_2,\dots,S_r$ with $S_2\cap\dots\cap S_r=\partial B$. It pipes each $S_j$ to $f(\mu_j)$, following~\cite[proof of Lem.~43]{MW}, and keeps track of the homotopy $H$ from $f$ to $g$. By tom Dieck's Lemma~II.3.14~\cite{tD} and~\cite[Lem.~41(b)]{MW}, $\varphi_f-\varphi_g=\delta\,d(f,H,g)$ with $d(f,H,g)(\tau)=H^{\times r}(I\times\tau)\cdot D_r(\R^d)$. The homotopy is localized near the cones $K_{\ge\mu_k}$, so $d(f,H,g)$ is a multiple $b\,c_\mu$. The paper finds $b=\varepsilon$ by evaluating $\varphi_g-\varphi_f$ at a top cell $\sigma_1\times\mu_2\times\dots\times\mu_r$, which requires the set of extendable factors and the coboundary formula for $\delta c_\mu$.
+
+The Lean proof replaces both the construction and the evaluation. It moves one bump on each $\mu_k$ so that $H^{\times r}$ meets the diagonal on $I\times\mu$ exactly once, transversally and with a prescribed sign, and nowhere on the other cells of dimension less than $(r-1)d$. It then reads $d(f,H,g)(\mu)$ off that single crossing. Let $y_k$ be the barycenter of $\mu_k$ and $T_k$ the tangent space of $\mu_k$. The construction uses linear maps $B_k\colon\R^{N+1}\to\R^d$ and linear functionals $\gamma_1,\dots,\gamma_r$ on $\R^d$ with three properties. The only linear relation among the $\gamma_k$ is $\sum_k\gamma_k=0$, each $\gamma_k\circ B_k$ vanishes on $T_k$, and the $B_k$ are robustly transverse, that is, $\|B_ku_k-\zeta\|\le\delta$ for all $k$ with $u_k\in T_k$ forces $\|u_k\|\le C\delta$. A coordinate model exists because the codimensions $c_k=d-m_k\ge 2$ satisfy $\sum_k c_k=d+1$. After a linear change of coordinates in the target, $\sum_k\gamma_k(f(y_k))<0$, so there is a target point $z^*$ with $\gamma_k(z^*-f(y_k))>0$ for every $k$. Put $Q_k=z^*-f(y_k)$.
+
+Near $y_k$ the homotopy first replaces $f$ by the affine map $L_k(p)=f(y_k)+\Lambda B_k(p-y_k)$, with a scale factor $\Lambda>0$. It then adds a bump $\phi_k w_k$ whose tip travels from $f(y_k)$ towards $z^*$, where $\phi_k$ is a tent function of $p$ with a plateau around $y_k$. The tip on $\mu_1$ stops short of $z^*$, and in the last phase it is pushed across $z^*$ in a direction $v_1$ with $\gamma_1(v_1)=1$, with a parameter $s$ running from $-s_0$ to $s_0$. At a coincidence $H(x_1)=\dots=H(x_r)$ with $x_k\in\mu_k$ near $y_k$, the terms $\gamma_k(\Lambda B_k(x_k-y_k))$ vanish. Applying $\gamma_k$ to the $k$-th value and summing over $k$ therefore gives
+\begin{equation}\label{eq:crossing}
+\sum_k\phi_k(x_k)\,\gamma_k(w_k)=\sum_k\gamma_k(Q_k),\qquad\text{where every }\gamma_k(Q_k)>0 .
+\end{equation}
+Before the last phase, $0\le\gamma_k(w_k)\le\gamma_k(Q_k)$ with strict inequality for $k=1$, so \eqref{eq:crossing} has no solution. In the last phase, \eqref{eq:crossing} reads $\phi_1 s=\sum_k(1-\phi_k)\gamma_k(Q_k)$. So $s\ge0$, and since $s\le s_0$ is small, every $1-\phi_k$ is small. Robust transversality then puts every $x_k$ on the plateau of its bump, where $\phi_k=1$, so $s=0$ and $x_k=y_k$. This is the single crossing. It is transverse, and reflecting one edge of one $B_k$ reverses its sign. A separate margin argument shows that only cells in the orbit of $\mu$ meet the diagonal during the homotopy. So $d(f,H,g)=e(\mu)\,c_\mu$, and choosing the sign gives $\varphi_g=\varphi_f+\varepsilon\,\delta c_\mu$. The Lean statements are \lean{fingerConstruction} and \lean{fingerMove\_of\_dc\_pl}.
+
+The identity~\eqref{eq:crossing} explains why the bumps are not simply translated to a common point. A plain translation creates extra crossings in the sloped parts of the bumps. The functional $\sum_k\gamma_k$ excludes them because the only relation among the $\gamma_k$ involves all $r$ factors at once. In coordinate models whose normal spaces are coordinate subspaces the relations do not have this form, and such extra crossings occur.
+
+\emph{Reason for the change.} Mathlib has no PL spheres, pipes, regular neighbourhoods or PL extension into balls. The crossing construction needs only continuous maps, tent functions, linear algebra and one final PL approximation. It uses a stronger form of tom Dieck's lemma. The paper needs the formula $d(f,H,g)(\tau)=H^{\times r}(I\times\tau)\cdot D_r(\R^d)$ only on cells where $H^{\times r}$ misses the diagonal, where it gives $d(f,H,g)(\tau)=0$. The Lean statement \lean{DifferenceCochainInput} also evaluates it on a cell $\tau$ where $H^{\times r}$ meets the diagonal in finitely many transverse affine crossings. There it equals $\kappa(\tau)$ times the sum of their signs, where $\kappa(\tau)=\pm1$ depends only on $K$ and $\tau$. This is \cite[Lem.~41(b)]{MW} combined with the definition of a transverse intersection number. The formalization proves it (\lean{differenceCochainInput}), by a generic equivariant PL approximation of the homotopy and local degrees.
+
+Only one step of the paper's proof needs more detail; it is asserted without argument. The map $g$ is called a general position PL-map, but the extension over $\overline W_j$ in Step~2 is not chosen in general position. This is easily repaired. Step~3 already uses that $g^{\times r}$ misses the diagonal on the codimension-one skeleton of $\Pi$, and then a small perturbation puts $g$ in general position without changing $\varphi_g$. The Lean proof ends with such a perturbation.
+
+\section{Theorem 6.1. Surgeries anchored at the intersection points}\label{sec:6.1}
+
+\subsection{The paper's argument}
+Let $x,y\in f(\sigma_1)\cap\dots\cap f(\sigma_r)$ have opposite $r$-intersection signs. The paper builds maps $f=f_1,\dots,f_r$ and balls $B_i\subseteq f_i(\relint\sigma_1)\cap\dots\cap f_i(\relint\sigma_i)$ of dimension $q_i=\sum_{j\le i}d_j-(i-1)d$ with $x,y\in\interior B_i$. For $2\le i\le r-1$, Step~1 chooses points $x'\ne x$ and $y'\ne y$ near $x$ and $y$ in $B_{i-1}\cap f_{i-1}(\sigma_i)$. It joins them by a path $\lambda_+$ in $f_{i-1}(\relint\sigma_i)$ and a path $\lambda_-$ in $B_{i-1}$, fills $\lambda_+\cup\lambda_-$ by a 2-disk $D$, and takes a regular neighbourhood $U(D)$ that misses $x$ and $y$. The preimage $f_{i-1}^{-1}(U(D))$ is described in three parts. They are a neighbourhood $U_i$ of the path $\theta_+=f_{i-1}^{-1}(\lambda_+)\cap\relint\sigma_i$, neighbourhoods of the paths $f_{i-1}^{-1}(\lambda_-)\cap\relint\sigma_j$ for $j<i$, and small balls around points $p_j$ where the interior of $D$ meets $f_{i-1}(K)$. The surgery Lemma~6.2(i)~\cite[Lem.~2.1]{AMSW} is applied to $f_{i-1}|_{U_i}$ and the inclusion of $B_{i-1}\cap U(D)$. Then $B_i$ is a regular neighbourhood of a path from $x$ through $x'$ and $y'$ to $y$. Step~2 sets $x'=x$ and $y'=y$ and applies Lemma~6.2(ii) to remove $x$ and $y$.
+
+\subsection{Steps that need more detail}
+We list the steps whose justification the cited results do not provide as stated, labelled D0--D7. Most of them also occur in the proof of~\cite[Lem.~2.2]{AMSW}, which the paper adapts. None of them makes the theorem doubtful, and Section~\ref{sec:routeC} supplies the details for each of them.
+
+\emph{D0, the path from $x$ to $x'$.} Step~1 concludes that $x$ and $x'$ lie in one path component of $f_i(\sigma_i)\cap B_{i-1}$ ``by our assumptions''. The assumption concerns $f_{i-1}$. For $f_{i-1}$, the point $x'$ lies in a ball $N_x\cap B_{i-1}\cap f_{i-1}(\sigma_i)$ that also contains $x$. Since $x'\in D\subseteq U(D)$ and $x\notin U(D)$, a path from $x$ to $x'$ in that ball enters $U(D)$, where $f_i$ differs from $f_{i-1}$ on $U_i$. Lemma~6.2(i) keeps $f_{i-1}$ only on some neighbourhood of the preimage of $x'$, of unspecified size. The new sheet $f_i(U_i)$ may therefore cut every such path inside $U(D)$, and then $B_i$ need not reach $x$.
+
+\emph{D1, general position after the surgery.} Lemma~6.2(i) gives a map $f'\colon B^p\to B^d$ in general position as a map of the ball. It says nothing about $f'$ relative to the other parts of $f_{i-1}^{-1}(U(D))$, that is, the cones $K_{\ge\sigma_j}$ for $j<i$ and the balls around the $p_j$. The assertion that $f_i\colon K\to\R^d$ is a general position PL-map is therefore not justified. For $r=3$, $d=6$ and $(d_1,d_2,d_3)=(4,4,4)$ the new $4$-dimensional sheet may lie inside the image of a $4$-ball around some $p_j$ on an open set. A later perturbation that restores general position could then destroy the ball $B_i$.
+
+\emph{D3, the points $p_j$ when $d_1=d-2$.} The paper treats $B_{i-1}\cap U(D)$ as a regular neighbourhood of $\lambda_-$ in $B_{i-1}$. This fails when the interior of $D$ meets $B_{i-1}$. The paper allows points $p_j$ in top faces of dimension $d_r=d-2$ with $f_{i-1}(p_j)$ in the interior of $D$. For $i=2$ and $d_1=d-2$, the face $\sigma_1$ is such a face, and some $f_1(p_j)$ may lie in $B_1$. Since $d_1\le\dots\le d_r\le d-2$ and $\sum_jd_j=(r-1)d$, this case is exactly $d_1=\dots=d_r=d-2$ with $d=2r$, for example $(4,4,4)$ with $d=6$. Then $B_1\cap U(D)$ has a component around $f_1(p_j)$ besides the neighbourhood of $\lambda_-$. So the inclusion of $B_1\cap U(D)$ is not a proper embedding of a ball, and Lemma~6.2(i) does not apply. The ball around $p_j$ also lies in $K_{\ge\sigma_1}$, against the three-part description of the preimage.
+
+\emph{D2, orientations in Step 2.} Step~2 deduces from~\cite[Lem.~27(c)--(d)]{MW} that $x$ and $y$ have opposite 2-intersection signs as points of $B_{r-1}\cap f_{r-1}(\sigma_r)$. That lemma relates the $r$-intersection sign at a point to the 2-intersection sign of $f(\sigma_r)$ with the intersection $f(\sigma_1)\cap\dots\cap f(\sigma_{r-1})$, oriented locally at that point. Lemma~6.2(ii) needs the signs with respect to one orientation of the ball $B_{r-1}$. The deduction therefore also needs the orientation of $B_{r-1}$ to agree with the local intersection orientation at both $x$ and $y$, or to disagree at both. The paper does not argue this. It would follow if $B_{r-1}$ coincided with the intersection near a connected set of points containing $x$ and $y$. That property is the subject of D7.
+
+\emph{D7, the count in Step 2.} The proof of property (b$'$) treats a point $z\in U(D)\setminus B_{r-1}$ by asserting that for some $i<r$ the set $f_r^{-1}(U(D))\cap K_{\ge\sigma_i}$ is missing from the preimage of $z$ or contributes a point of a proper superface of $\sigma_i$. This is the inclusion
+\[
+f_{r-1}(\relint\sigma_1)\cap\dots\cap f_{r-1}(\relint\sigma_{r-1})\cap U(D)\subseteq B_{r-1}.
+\]
+Both sides have dimension $d-d_r$, so a dimension count does not give it. Lemma~6.2(i) produces $B_{r-1}$ as a ball inside the intersection, but it does not say that the ball is open in the intersection, and the intersection may have further pieces in $U(D)$.
+
+\emph{D6, general position in Step 2.} The map of Lemma~6.2(ii) is not asserted to be in general position relative to the rest of $K$, as in D1. The final map $f_r$ is nevertheless called a general position PL-map.
+
+\emph{D5, extension in general position.} Step~1 extends $f_i$ over $\overline V_i$ into $U(D)$ and states that the extension ``can be chosen to be in general position''. This is a relative general position statement of the kind proved in~\cite[Ch.~5]{RS}, which needs a non-degeneracy hypothesis on the fixed part, but no source is cited.
+
+A further point, D4, is that the map of Lemma~6.2(ii) need not take the interior of the ball into the interior of $U(D)$. It does not affect the argument, because that map lands in $U(D)$.
+
+\subsection{The Lean route}\label{sec:routeC}
+The Lean proof (\lean{globalDisjunctionStmt\_of\_inputs}, applied to the proved inputs of Table~\ref{tab:inputs}) uses in every step the choice that the paper makes in Step~2. It anchors each surgery at $x$ and $y$ themselves, so $U(D)$ contains $x$ and $y$ and no point $x'$ is needed. This removes D0, because $B_i$ is the ball produced by the surgery at step~$i$ and no balls are glued. The base case takes for $B_1$ the image of a thin tube around a path in $\relint\sigma_1$, on which $f$ is injective.
+
+Anchoring at $x$ creates a new difficulty, which the paper avoids in Step~1 by keeping $U(D)$ away from $x$. Near $x$ all $r$ sheets meet $U(D)$. The sheets $f(\sigma_j)$ for $j\ne i$ are unchanged near $x$, and their common intersection is an affine plane $L^{(i)}$ of dimension $d-d_i$ through $x$. Steps with $2\le i\le r-1$ occur only for $r\ge3$, and then $d_i\ge(r-1)d-(r-1)(d-2)=2r-2\ge4$ because the other entries are at most $d-2$. So $\dim L^{(i)}\le d-4$. A point where the new $i$-th sheet meets $L^{(i)}$ would be a new $r$-fold point, and general position does not exclude it, since $d_i+\dim L^{(i)}=d$. The form C1$\flat$ of the surgery lemma that the proof uses therefore lets the new sheet meet a prescribed polyhedron $Q$ of dimension at most $d-3$ only in $x$ and $y$ (clause~6 in Table~\ref{tab:inputs}), and the proof applies it to $L^{(i)}\cap U(D)$. The construction of~\cite{AMSW} has this property because its surgery is supported near an arc in the second sheet and a $2$-disk, both in general position, and $2+(d-3)<d$; the formalization proves it. A new preimage of $x$ or $y$ would be an $(r+1)$-fold point, and general position relative to the background excludes it.
+
+Each step then proceeds as follows. Generic two-segment paths join the preimages of $x$ and $y$ in $\relint\sigma_i$ and in the parameter cube of $B_{i-1}$. They avoid the self-intersection set of $f_{i-1}$ and the non-clean points of $B_{i-1}$, which have codimension at least $2$. Explicit PL tubes around these paths carry parametrizations with the same orientation at both ends. The disk $D$ is the cone over the two image paths from a generic apex. The regular neighbourhood $U(D)$ is chosen so that its preimages under the two tube parametrizations are balls. The surgery is applied to the part of $B_{i-1}$ parametrized by the tube around $\lambda_-$, instead of to all of $B_{i-1}\cap U(D)$, which removes D3. The surgery lemma C1$\flat$ then produces $B_i$, together with four properties. The new sheet is in general position relative to the rest (D1); C1$\flat$ gives this on a polyhedron, and a relative general position approximation (C5) completes it at the use site. The ball is affine near $x$ and $y$ with equal intersection orientations there (D2). The ball is open in the intersection away from self-intersection points (D7). The new sheet meets $L^{(i)}\cap U(D)$ only in $x$ and $y$. An extension lemma (C4$'$) then extends the new map over the rest of $f_{i-1}^{-1}(U(D))\cap K_{\ge\sigma_i}$ in general position (D5). The count of the paper, properties (b) and (b$'$), is formalized as \lean{no\_interPts\_step} and \lean{no\_interPts\_final}, and $d\ge5$ enters in the latter as in the paper. In step $r$, the Whitney lemma in the form C2$\flat$ removes $x$ and $y$, and a final relative general position approximation (C5), small compared with the distance of the remaining coincidences, restores general position (D6).
+
+The Lean statement (\lean{GlobalDisjunctionStmt}) is a point form of Theorem~6.1. The coincidences of the final map $f'$ on the cells of dimension $(r-1)d$, with their signs and their image points in $\R^d$, are those of $f$, except $x$ and $y$, and $f'=f$ outside the cones $K_{\ge\sigma_i}$. The counting form used in Section~7 (\lean{GlobalDisjunction}) is derived from it. The hypothesis $\lfloor d/2\rfloor\le d_1$ is not needed. The paper uses it only to see that the cones $K_{\ge\sigma_i}$ and $K_{\ge\sigma_j}$ are disjoint for $i\ne j$, and this already follows from $d_i\le d-2$ and $\sum_id_i=(r-1)d$.
+
+\subsection{The inputs of the proof}
+Table~\ref{tab:inputs} lists the PL results that the Lean proof of Theorem~6.1 uses. Each is a statement in its own right in the formalization, and each is proved there. C1$\flat$ and C2$\flat$ are forms of Lemma~6.2 at the place where the proof applies it: the sheets are PL maps of cubes, the ball $U(D)$ is the sublevel set of a PL function $h$, and the hypotheses are those that hold at that place. The general statement of Lemma~6.2 is not formalized.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.3cm}p{2.6cm}X@{}}
+\toprule
+Input & Source & Form used, and Lean proof \\
+\midrule
+C1$\flat$ \lean{SurgeryCone} & \cite[Lem.~2.1(a)]{AMSW}, the paper's Lemma 6.2(i) & Two PL sheets $F\colon I^p\to\R^d$, $G\colon I^q\to\R^d$, injective and affine near $x$, $y$, meeting over $\{h\le0\}$ only near $x$ and $y$, with a Whitney circle that spans a cone in $\{h<0\}$. The new sheet $F'$ agrees with $F$ near the boundary and near the preimages of $x$, $y$ (clause 1), meets $G$ in an embedded $k$-ball $\delta(I^k)\subseteq\{h<0\}$ (2), is in general position relative to a background on a polyhedron (3$\flat$), the ball is affine near $x$, $y$ with equal intersection orientations (4) and open in the intersection off self-intersection points (5), and $F'$ meets a given polyhedron $Q$ of dimension $\le d-3$ only in $x$, $y$ (6). Proved: \lean{surgeryCone}. \\
+C2$\flat$ \lean{WhitneyCone} & \cite[Lem.~2.1(b)]{AMSW}, the paper's Lemma 6.2(ii) & The Whitney trick for two sheets affine near $x$, $y$ with opposite 2-intersection signs, inside a sublevel ball. Proved: \lean{whitneyCone}. \\
+C3(b) \lean{RegNbhdConeInput} & \cite[Cor.~3.27]{RS} & A regular neighbourhood of a cone disk, as the sublevel set of a PL function whose preimages under the given PL maps are balls. Proved: \lean{regNbhdConeInput}. \\
+C4$'$ \lean{GPExtendInput} & \cite[Ch.~5]{RS} & Extension of a PL map into a PL ball, in general position when the fixed part is non-degenerate and in general position. Proved: \lean{gpExtendInput}. \\
+C5 \lean{GPApproxRelInput} & \cite[Ch.~5]{RS} & Approximation in general position relative to a polyhedron on which the map is non-degenerate. Proved: \lean{gpApproxRelInput}. \\
+\bottomrule
+\end{tabularx}
+\caption{The inputs of the Lean proof of Theorem 6.1, all proved in the formalization.}
+\label{tab:inputs}
+\end{table}
+
+\emph{Reason for the change.} Steps D0--D3 and D5--D7 of the written argument need more detail. Anchoring at $x$ and $y$ follows the paper's own Step~2 and supplies it. It needs Lemma~6.2 in the stronger forms of Table~\ref{tab:inputs}, which the formalization proves. Mathlib coverage is a secondary reason: regular neighbourhoods and relative general position are proved only for the polyhedra that occur.
+
+\emph{The notion of general position.} The paper does not define a general position PL-map. A weak notion that constrains only $r$-fold coincidences on cells of $\Pi$ does not suffice: with it the point form of Theorem~6.1 is false. Take $r=2$, $d=6$, $d_1=d_2=3$ and three disjoint $3$-simplices whose images pass through one point, with the image of the second simplex bent to meet the first again with the opposite sign. The weak notion allows this triple point. Removing both coincidences of the first two simplices while keeping, at that point, the coincidences of each of them with the third is impossible, because the first two would still coincide there. The standard notion, which bounds the dimension of every set of $m$-fold points, excludes the triple point, and the proof uses it where it says that $f_{i-1}^{-1}(x)$ consists of exactly $r$ points. The Lean statement uses the standard notion (\lean{IsStrongGP}).
+
+\section{Theorem 8.4. The equivariant map from Theorem 3.1}\label{sec:8.4}
+
+Theorem~8.4 asserts, for a prime power $r$ and an unbalanced tuple with $\lfloor d/2\rfloor\le d_1\le\dots\le d_r\le d-2$, $d_r\ge3$ and $\sum_id_i=(r-1)d$, that the chessboard complex $\Sigma_{N+1,r}^{d_1+1,\dots,d_r+1}$ is not $m$-connected for $m=(r-1)(d+1)-1$, and not shellable when $N\ge m+1$. The paper takes a map $f\colon\Delta_N\to\R^d$ from Theorem~7.2 and uses its test map $\Sigma\to S(W_r^{\oplus(d+1)})$. Volovikov's theorem~\cite{Vo} for the regular $(\Z/p)^n\le\Sym_r$ then excludes $m$-connectivity, and Kozlov's theorem~\cite[Thm.~12.3(2)]{Ko} excludes shellability.
+
+The Lean proof (\lean{theorem\_8\_4\_unbalanced}) obtains the map on $\Sigma$ without $f$. For an unbalanced tuple, $\widehat d_i=\min\{d_i,d_1+1\}\le d_i$ with strict inequality for $i=r$, so $\sum_i\widehat d_i<\sum_id_i=(r-1)d$. Theorem~3.1 then gives an $\Sym_r$-map $\Pi_{N,r}^{d_1,\dots,d_r}\to S(W_r^{\oplus d})$, and Lemma~2.3 lifts it to an $\Sym_r$-map $\Sigma\to W_r^{\oplus(d+1)}\setminus\{0\}$. Volovikov's and Kozlov's theorems finish as in the paper. Both are proved in the formalization (Volovikov's theorem as \lean{Volovikov.volovikovInput}; Kozlov's in the vendored PaperLib library). The paper's own proof of Theorem~7.2 starts from the same map on $\Pi$ supplied by Theorem~3.1. It converts that map into $f$ by Theorem~7.1, and the proof of Theorem~8.4 converts $f$ back into a map on $\Sigma$. The Lean proof omits this round trip.
+
+\emph{Reason for the change.} The change neither supplies missing detail nor is a matter of library coverage. The shortcut makes Theorem~8.4 independent of Sections~5--7 and gives a stronger statement. It holds for every prime power $r$, every $N$ and every unbalanced tuple with $\sum_id_i=(r-1)d$, without $\lfloor d/2\rfloor\le d_1$, $d_r\le d-2$ or $d_r\ge3$, which enter only through Theorem~7.2. It does not use Lemma~5.1 or Theorem~6.1. The paper's step from a counterexample to the chessboard complex is also formalized, as \lean{theorem\_8\_4}, with the counterexample as a hypothesis.
+
+\begin{thebibliography}{AMSW21}
+
+\bibitem[AMSW21]{AMSW}
+S.~Avvakumov, I.~Mabillard, A.~B.~Skopenkov and U.~Wagner, \emph{Eliminating higher-multiplicity intersections. III. Codimension~2}, Israel J. Math. \textbf{245} (2021), no.~2, 501--534.
+
+\bibitem[BFS26]{BFS}
+P.~V.~M. Blagojevi\'c, F.~Frick and N.~Sadovek, \emph{The admissible-prescribable conjecture}, arXiv:2612.02152v1, 2026.
+
+\bibitem[BK72]{BK}
+A.~K. Bousfield and D.~M. Kan, \emph{Homotopy limits, completions and localizations}, Lecture Notes in Math., vol.~304, Springer, 1972.
+
+\bibitem[Ko08]{Ko}
+D.~Kozlov, \emph{Combinatorial algebraic topology}, Algorithms Comput. Math., vol.~21, Springer, 2008.
+
+\bibitem[MW15]{MW}
+I.~Mabillard and U.~Wagner, \emph{Eliminating higher-multiplicity intersections, I. A Whitney trick for Tverberg-type problems}, arXiv:1508.02349, 2015.
+
+\bibitem[Öz87]{Oz}
+M.~Özaydin, \emph{Equivariant maps for the symmetric group}, preprint, University of Wisconsin--Madison, 1987.
+
+\bibitem[RS72]{RS}
+C.~P. Rourke and B.~J. Sanderson, \emph{Introduction to piecewise-linear topology}, Ergeb. Math. Grenzgeb., vol.~69, Springer, 1972.
+
+\bibitem[SW97]{SW}
+S.~Sundaram and V.~Welker, \emph{Group actions on arrangements of linear subspaces and applications to configuration spaces}, Trans. Amer. Math. Soc. \textbf{349} (1997), no.~4, 1389--1420.
+
+\bibitem[tD87]{tD}
+T.~tom Dieck, \emph{Transformation groups}, De Gruyter Stud. Math., vol.~8, Walter de Gruyter, 1987.
+
+\bibitem[Vo96]{Vo}
+A.~Yu. Volovikov, \emph{On a topological generalization of the Tverberg theorem}, Math. Notes \textbf{59} (1996), no.~3, 324--326.
+
+\end{thebibliography}
+
+\end{document}
