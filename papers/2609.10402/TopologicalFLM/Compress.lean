@@ -1,28 +1,18 @@
 module
 
 public import TopologicalFLM.Projective
+public import TopComb.Cohomology.ModTwo.Basic
 
 @[expose] public section
 
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Height
+open TopComb.Height
 open TopologicalSpace
-abbrev F := ZMod 2
-theorem bit (x : F) : x = 0 ∨ x = 1 := (show ∀ x : ZMod 2, x = 0 ∨ x = 1 by decide) x
-def sign (x : F) : ℝ := if x = 0 then 1 else -1
-@[simp] theorem abs_sign (x : F) : |sign x| = 1 := by unfold sign; split_ifs <;> norm_num
-@[simp] theorem square (x : F) : sign x * sign x = 1 := by unfold sign; split_ifs <;> norm_num
-theorem negate {x y : F} (h : x ≠ y) : sign x = -sign y := by
-  rcases bit x with rfl|rfl <;> rcases bit y with rfl|rfl <;> simp_all [sign]
-def adjust (x : F) (t : ℝ) := if 0 < t then x else x+1
-theorem adjust_flip (x y : F) (h : x ≠ y) {t : ℝ} (ht : t ≠ 0) : adjust x t = adjust y (-t) := by
-  have eq : ∀ a b : F, a ≠ b → a = b+1 := by decide
-  rcases lt_or_gt_of_ne ht with ht|ht
-  · simpa [adjust,ht,ht.not_gt] using (eq _ _ h.symm).symm
-  simpa [adjust,ht,ht.not_gt] using eq _ _ h
 
 variable {V : Type*} [Fintype V] [Nonempty V] (K : AbstractSimplicialComplex V)
 abbrev D (V : Type*) [Fintype V] := targetDim (2*Fintype.card V) (2*Fintype.card V) 1

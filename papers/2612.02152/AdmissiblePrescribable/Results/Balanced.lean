@@ -1,8 +1,8 @@
 module
 
 public import AdmissiblePrescribable.If.Main
-public import AdmissiblePrescribable.Prime.Ozaydin
-public import AdmissiblePrescribable.Prescribable.TestMap
+public import TopComb.Prime.Ozaydin
+public import TopComb.Prescribable.TestMap
 public import Mathlib.Data.Fin.Tuple.Sort
 
 @[expose] public section
@@ -40,6 +40,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r d : ℕ}
 
@@ -70,7 +71,7 @@ a common point.
 
 Superseded by `Final.theorem_8_1` (`Results/Final.lean`), the final form. -/
 theorem theorem_8_1 (hpp : IsPrimePow r) (oz : OzaydinInput r (d + 1)) {dd : Fin r → ℕ}
-    (hbal : Balanced dd) (hsum : ∑ i, dd i = (r - 1) * d) :
+    (hbal : TopComb.Balanced dd) (hsum : ∑ i, dd i = (r - 1) * d) :
     TopPrescribableAt r d ((r - 1) * (d + 2)) dd := by
   refine topPrescribableAt_of_le_sum_dhat ?_ hpp oz
   rw [Finset.sum_congr rfl fun i _ => dhat_eq_self_of_balanced hbal i]
@@ -80,7 +81,7 @@ theorem theorem_8_1 (hpp : IsPrimePow r) (oz : OzaydinInput r (d + 1)) {dd : Fin
 
 Superseded by `Final.theorem_8_1` (`Results/Final.lean`), the final form. -/
 theorem theorem_8_1_of_le (hpp : IsPrimePow r) (oz : OzaydinInput r (d + 1)) {dd : Fin r → ℕ}
-    (hbal : Balanced dd) (hsum : (r - 1) * d ≤ ∑ i, dd i) :
+    (hbal : TopComb.Balanced dd) (hsum : (r - 1) * d ≤ ∑ i, dd i) :
     TopPrescribableAt r d ((r - 1) * (d + 2)) dd := by
   refine topPrescribableAt_of_le_sum_dhat ?_ hpp oz
   rwa [Finset.sum_congr rfl fun i _ => dhat_eq_self_of_balanced hbal i]
@@ -88,7 +89,7 @@ theorem theorem_8_1_of_le (hpp : IsPrimePow r) (oz : OzaydinInput r (d + 1)) {dd
 /-- **Theorem 8.1 for prime `r`, unconditional**: (OZ) is proved for primes.
 
 Superseded by `Final.theorem_8_1` (`Results/Final.lean`), the final form. -/
-theorem theorem_8_1_prime {p : ℕ} (hp : p.Prime) {dd : Fin p → ℕ} (hbal : Balanced dd)
+theorem theorem_8_1_prime {p : ℕ} (hp : p.Prime) {dd : Fin p → ℕ} (hbal : TopComb.Balanced dd)
     (hsum : ∑ i, dd i = (p - 1) * d) : TopPrescribableAt p d ((p - 1) * (d + 2)) dd :=
   theorem_8_1 hp.isPrimePow (ozaydinInput_of_prime hp (d + 1)) hbal hsum
 
@@ -121,7 +122,7 @@ theorem corollary_8_3 (hdr : d ≤ r) :
     TopPrescribable r d (fun i : Fin r => if (i : ℕ) < d then d - 1 else d) := by
   obtain ⟨q, hrq, hq⟩ := Nat.exists_infinite_primes r
   set dd' : Fin q → ℕ := fun j => if (j : ℕ) < d then d - 1 else d with hdd'
-  have hbal : Balanced dd' := by
+  have hbal : TopComb.Balanced dd' := by
     intro i j
     simp only [hdd']
     split_ifs <;> omega

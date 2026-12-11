@@ -1,12 +1,15 @@
 module
 
-public import TopologicalFLM.ConnectedModel
+public import TopComb.CW.FiniteModel
 public import TopologicalFLM.NeighborhoodExtension
+public import TopologicalFLM.SampleLaw
+public import TopologicalFLM.SamplingFactor
 
 @[expose] public section
 noncomputable section
 open Finset
 namespace TopologicalFLM.Postnikov
+open TopComb
 
 open Sampling ContinuousMap Topology
 universe u v

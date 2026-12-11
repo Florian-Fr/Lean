@@ -1,10 +1,15 @@
 module
 
 public import TopologicalFLM.FreeModels
+public import TopologicalFLM.SampleBarrier
+public import TopologicalFLM.SampleDimension
+public import TopologicalFLM.SampleLaw
+public import TopologicalFLM.SamplingFactor
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Permutations
+open TopComb
 
 open Set Topology Finset TauCeti ConnectedCover EquivariantMorse Sampling
 open scoped Manifold ContDiff

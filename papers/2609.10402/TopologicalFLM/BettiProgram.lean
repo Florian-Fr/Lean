@@ -6,6 +6,7 @@ public import TopologicalFLM.FaceDimensionComparison
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 open FieldMatrix TapeMachine.Bound
 variable {F : Type} [Field F] [DecidableEq F]

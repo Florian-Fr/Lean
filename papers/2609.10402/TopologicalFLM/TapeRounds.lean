@@ -5,6 +5,7 @@ public import TopologicalFLM.TapePools
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 open Function TapeMachine.Bound
 variable {F : Type} [Fintype F] [Wire F] (t : LinearKit F)

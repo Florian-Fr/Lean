@@ -6,6 +6,7 @@ public import TopologicalFLM.Information
 noncomputable section
 open Finset
 namespace TopologicalFLM.Information
+open TopComb
 
 open TauCeti Module
 variable {I J : Type*} [Fintype I] [Fintype J] (μ : I → ℝ) (ν : J → ℝ)

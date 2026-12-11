@@ -1,16 +1,17 @@
 module
 
 public import AdmissiblePrescribable.Results.Transverse
-public import AdmissiblePrescribable.CoreLemma.Main
+public import TopComb.CoreLemma.Main
+public import TopComb.PLApprox.Unconditional
 
 @[expose] public section
 
 /-!
 # The Core Lemma: `PLApproxInput` is a theorem
 
-`transverseInput d : TransverseInput d` is `CoreLemma.coreLemma_dense d` (`CoreLemma/Main.lean`).
-With `plApprox_of_transverse` (`PLApprox/StrongM.lean`) this proves `PLApproxInput r d`:
-`plApproxInput r d`.
+`transverseInput d : TransverseInput d` is `CoreLemma.coreLemma_dense d`
+(`TopComb/CoreLemma/Main.lean`). With `plApprox_of_transverse` (`TopComb/PLApprox/StrongM.lean`)
+this proves `PLApproxInput r d`: `plApproxInput r d`.
 
 Consequences, with no PL-approximation hypothesis:
 * Lemma 5.1 (`FingerMove r d`) is unconditional: `fingerMove_unconditional`;
@@ -18,25 +19,15 @@ Consequences, with no PL-approximation hypothesis:
 * Theorems 7.1 and 1.6 (b) need only C1♭, C4′, C5: `theorem_7_1_C`, `theorem_1_6_b_C`.
 
 C4′, C5 and C1♭ are proved too (`gpExtendInput`, `gpApproxRelInput`, `surgeryCone`).
+
+`transverseInput`, `plApproxInput` and `fingerMove_unconditional` are in the library
+(`TopComb/PLApprox/Unconditional.lean`); this file keeps the consequences for the paper.
 -/
 
 open Finset
 
 namespace AdmissiblePrescribable
-
-/-- **The Core Lemma** (`TransverseInput d`). -/
-theorem transverseInput (d : ℕ) : TransverseInput d :=
-  CoreLemma.coreLemma_dense d
-
-/-- **PL approximation in strong general position** (`PLApproxInput r d`). -/
-theorem plApproxInput (r d : ℕ) : PLApproxInput r d :=
-  plApprox_of_transverse (transverseInput d)
-
-/-- **Lemma 5.1** [paper] (`FingerMove`), unconditional.
-
-Superseded by `Final.lemma_5_1` (`Results/Final.lean`), the final form. -/
-theorem fingerMove_unconditional (r d : ℕ) : FingerMove r d :=
-  fingerMove_of_transverse (transverseInput d)
+open TopComb
 
 /-- `Codim2Inputs` from the PL inputs C1♭, C4′, C5 alone. -/
 theorem Codim2Inputs.of_C {r d : ℕ} (surgery : SurgeryCone d)

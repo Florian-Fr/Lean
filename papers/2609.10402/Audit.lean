@@ -2,7 +2,12 @@ import TopologicalFLM
 
 /-! Statements of the paper's results, grouped as in the paper, with a guard on their
 transitive axioms. See RESULTS.md for the correspondence and conventions. The guard
-does not discharge hypotheses in a statement; `#check` shows them. -/
+does not discharge hypotheses in a statement; `#check` shows them.
+
+The general part of this formalization is in the shared library `TopComb` (`../../lib`). The
+results of the paper that are proved there (names `TopComb.*`, 19 of them) are printed here too;
+their axiom guards are in `../../lib/Audit/` (`Index.lean`, `Cohomology.lean`,
+`SphericalCodes.lean`), which `../../lib/scripts/verify.sh` runs. -/
 
 /-! ## Section 2: the topological FLM inequality -/
 
@@ -50,11 +55,7 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 
 /-! ### Borsuk–Ulam: the index of the antipodal sphere -/
 
-#check TopologicalFLM.index_sphere
-
-/-- info: 'TopologicalFLM.index_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.index_sphere
+#check TopComb.index_sphere  -- in lib; axiom guard in ../../lib/Audit/
 
 /-! ### Lemma 10 and Remark 11 -/
 
@@ -222,11 +223,7 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 
 /-! ### Lemma 20 -/
 
-#check TopologicalFLM.Truncated.precomposition
-
-/-- info: 'TopologicalFLM.Truncated.precomposition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Truncated.precomposition
+#check TopComb.Truncated.precomposition  -- in lib; axiom guard in ../../lib/Audit/
 
 /-! ### Lemma 21 -/
 
@@ -308,29 +305,13 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Postnikov.steenrod_bound
 
-#check TopologicalFLM.Geometry.CupOne.sq_natural
+#check TopComb.Geometry.CupOne.sq_natural  -- in lib; axiom guard in ../../lib/Audit/
 
-/-- info: 'TopologicalFLM.Geometry.CupOne.sq_natural' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Geometry.CupOne.sq_natural
+#check TopComb.Geometry.CupOne.sq_self  -- in lib; axiom guard in ../../lib/Audit/
 
-#check TopologicalFLM.Geometry.CupOne.sq_self
+#check TopComb.Geometry.CupOne.sq_eq_zero_of_lt  -- in lib; axiom guard in ../../lib/Audit/
 
-/-- info: 'TopologicalFLM.Geometry.CupOne.sq_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Geometry.CupOne.sq_self
-
-#check TopologicalFLM.Geometry.CupOne.sq_eq_zero_of_lt
-
-/-- info: 'TopologicalFLM.Geometry.CupOne.sq_eq_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Geometry.CupOne.sq_eq_zero_of_lt
-
-#check TopologicalFLM.Geometry.CupOne.sq_eq_cupIWith
-
-/-- info: 'TopologicalFLM.Geometry.CupOne.sq_eq_cupIWith' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Geometry.CupOne.sq_eq_cupIWith
+#check TopComb.Geometry.CupOne.sq_eq_cupIWith  -- in lib; axiom guard in ../../lib/Audit/
 
 /-! ### Corollary 25 -/
 
@@ -572,29 +553,13 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 
 /-! ### Section 5.4: box complexes, colourings and cliques -/
 
-#check TopologicalFLM.Box.coloring_index
+#check TopComb.BoxComplex.coloring_index  -- in lib; axiom guard in ../../lib/Audit/
 
-/-- info: 'TopologicalFLM.Box.coloring_index' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Box.coloring_index
+#check TopComb.BoxComplex.index_le_colors  -- in lib; axiom guard in ../../lib/Audit/
 
-#check TopologicalFLM.Box.index_le_colors
+#check TopComb.BoxComplex.clique_coindex  -- in lib; axiom guard in ../../lib/Audit/
 
-/-- info: 'TopologicalFLM.Box.index_le_colors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Box.index_le_colors
-
-#check TopologicalFLM.Box.clique_coindex
-
-/-- info: 'TopologicalFLM.Box.clique_coindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Box.clique_coindex
-
-#check TopologicalFLM.Box.cliqueNum_coindex
-
-/-- info: 'TopologicalFLM.Box.cliqueNum_coindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Box.cliqueNum_coindex
+#check TopComb.BoxComplex.cliqueNum_coindex  -- in lib; axiom guard in ../../lib/Audit/
 
 /-! ### The hardness remark in the introduction -/
 
@@ -738,25 +703,13 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 
 /-! ### Section 5.6: the Adams–Bush–Frick lower bound -/
 
-#check TopologicalFLM.Rips.packing_coindex
+#check TopComb.Rips.packing_coindex  -- in lib; axiom guard in ../../lib/Audit/
 
-/-- info: 'TopologicalFLM.Rips.packing_coindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Rips.packing_coindex
-
-#check TopologicalFLM.Rips.packing_covering_sandwich
-
-/-- info: 'TopologicalFLM.Rips.packing_covering_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Rips.packing_covering_sandwich
+#check TopComb.Rips.packing_covering_sandwich  -- in lib; axiom guard in ../../lib/Audit/
 
 /-! ### Section 5.6: covering bounds and (50) -/
 
-#check TopologicalFLM.Rips.index_le_covering
-
-/-- info: 'TopologicalFLM.Rips.index_le_covering' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Rips.index_le_covering
+#check TopComb.Rips.index_le_covering  -- in lib; axiom guard in ../../lib/Audit/
 
 #check TopologicalFLM.Rips.covering_log_rate
 
@@ -778,23 +731,11 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 
 /-! ### Section 5.6: the Kabatiansky–Levenshtein bound [44] -/
 
-#check TopologicalFLM.Zonal.sphere_lp
+#check TopComb.Zonal.sphere_lp  -- in lib; axiom guard in ../../lib/Audit/
 
-/-- info: 'TopologicalFLM.Zonal.sphere_lp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Zonal.sphere_lp
+#check TopComb.Rips.kabatiansky_levenshtein  -- in lib; axiom guard in ../../lib/Audit/
 
-#check TopologicalFLM.Rips.kabatiansky_levenshtein
-
-/-- info: 'TopologicalFLM.Rips.kabatiansky_levenshtein' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Rips.kabatiansky_levenshtein
-
-#check TopologicalFLM.Rips.codeInput
-
-/-- info: 'TopologicalFLM.Rips.codeInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Rips.codeInput
+#check TopComb.Rips.codeInput  -- in lib; axiom guard in ../../lib/Audit/
 
 /-! ### Section 5.6: (51) and the 1.321^d example -/
 
@@ -894,22 +835,11 @@ does not discharge hypotheses in a statement; `#check` shows them. -/
 
 /-! ### De Rham's theorem for smooth singular cochains -/
 
-#check TopologicalFLM.Geometry.DeRham.quasiIso_deRhamIntegration
+#check TopComb.Geometry.DeRham.quasiIso_deRhamIntegration  -- in lib; axiom guard in ../../lib/Audit/
 
-/-- info: 'TopologicalFLM.Geometry.DeRham.quasiIso_deRhamIntegration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Geometry.DeRham.quasiIso_deRhamIntegration
-
-#check TopologicalFLM.Geometry.DeRham.integration_bijective
-
-/-- info: 'TopologicalFLM.Geometry.DeRham.integration_bijective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Geometry.DeRham.integration_bijective
+#check TopComb.Geometry.DeRham.integration_bijective  -- in lib; axiom guard in ../../lib/Audit/
 
 /-! ### Integration takes wedge products to cup products -/
 
-#check TopologicalFLM.Geometry.deRhamToSingular_wedge
+#check TopComb.Geometry.deRhamToSingular_wedge  -- in lib; axiom guard in ../../lib/Audit/
 
-/-- info: 'TopologicalFLM.Geometry.deRhamToSingular_wedge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopologicalFLM.Geometry.deRhamToSingular_wedge

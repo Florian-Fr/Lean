@@ -1,6 +1,6 @@
 module
 
-public import TopologicalFLM.PostnikovSection
+public import TopComb.Homotopy.PostnikovSection
 public import TopologicalFLM.UniversalFactor
 public import TauCeti.AlgebraicTopology.Homotopy.CWApproximation.Sigma
 
@@ -8,34 +8,16 @@ public import TauCeti.AlgebraicTopology.Homotopy.CWApproximation.Sigma
 noncomputable section
 open Finset
 namespace TopologicalFLM.Postnikov
+open TopComb TopComb.Postnikov
 
 open Sampling TauCeti ContinuousMap Topology
 open scoped Topology.Homotopy
 universe u v
 variable (r : ℕ) (X : Type u) [TopologicalSpace X]
-/-- A CW Postnikov section, also for spaces with several components. -/
-abbrev sectionCW := sigmaCWApproximation (P r (TopCat.of X))
 variable [CWType X]
-def sectionMap : C(X,sectionCW r X) :=
-  ((isWeakHomotopyEquivalence_sigmaCWApproximationMap (P r (TopCat.of X))).exists_comp_homotopic
-    (eta r (TopCat.of X)).hom).choose
 variable [T2Space X]
-theorem section_connected : (sectionMap r X).IsNConnected (r+1) := by
-  let h := isWeakHomotopyEquivalence_sigmaCWApproximationMap (P r (TopCat.of X))
-  apply h.isNConnected_comp_iff.mp
-  exact (connected r (TopCat.of X)).of_homotopic (h.exists_comp_homotopic (eta r (TopCat.of X)).hom).choose_spec.symm
-omit [CWType X] in
-theorem section_truncated : Truncated.IsType (sectionCW r X) r := by
-  intro n hn y
-  let B := P r (TopCat.of X)
-  have := truncated r (TopCat.of X) n hn (sigmaCWApproximationMap B y)
-  exact ((isWeakHomotopyEquivalence_sigmaCWApproximationMap B).bijective n y).1.subsingleton
 
 variable {V : Type u} [Fintype V] (K : AbstractSimplicialComplex V)
-theorem cw : CWType K.Realization := by
-  let _ : LinearOrder V := LinearOrder.lift' (Fintype.equivFin V) (Fintype.equivFin V).injective
-  let _ := K.realizationCWComplex
-  infer_instance
 attribute [local instance] cw
 /-- Theorem 7. The Postnikov map is (r+1)-connected and its CW target
 has vanishing higher homotopy groups. The same j works for every r-type. -/

@@ -7,6 +7,7 @@ public import TopologicalFLM.Isometric
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Ball
 open Module Signed

@@ -8,6 +8,7 @@ public import TopologicalFLM.Resample
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Sign
 open Signed Finset Function

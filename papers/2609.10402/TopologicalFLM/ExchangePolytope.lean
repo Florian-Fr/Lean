@@ -14,6 +14,7 @@ the introduction: some quotient of ℓ₁^N of dimension of order log² N has no
 noncomputable section
 open Set Topology Finset
 namespace TopologicalFLM
+open TopComb
 
 namespace Exchange
 open Ball Signed Module Metric

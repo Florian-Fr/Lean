@@ -3,9 +3,9 @@ import TopologicalFLM.CompleteFaceTable
 import TopologicalFLM.FaceWordCost
 import TopologicalFLM.FacetAlgorithms
 import TopologicalFLM.SheetElimination
-import TopologicalFLM.RealProjectivePowers
-import TopologicalFLM.GrassmannTopPower
-import TopologicalFLM.FlagTopPower
+import TopComb.Cohomology.Projective.Real
+import TopComb.Cohomology.Grassmann.TopPower
+import TopComb.Cohomology.Flags.TopPower
 
 open TopologicalFLM.Algorithms
 open TopologicalFLM.Algorithms.Sheets
@@ -203,7 +203,7 @@ end FiniteFieldFaceTests
 
 section
 
-open TopologicalFLM.Geometry
+open TopComb.Geometry
 
 example : realProjectiveGenerator 0 = 0 := by
   simpa [posPower] using not_ne_iff.mp (mt (real_projective_power_ne_zero_iff 0 0).1 (by decide))

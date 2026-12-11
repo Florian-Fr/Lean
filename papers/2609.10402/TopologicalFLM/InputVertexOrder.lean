@@ -6,6 +6,7 @@ public import TopologicalFLM.RelabelFaceAlgebra
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 variable {V : Type} [dec : DecidableEq V] {K : AbstractSimplicialComplex V}
 

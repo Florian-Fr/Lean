@@ -4,6 +4,7 @@ public import TopologicalFLM.FieldCoordinates
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 open FieldMatrix
 variable {A F : Type} [Field F]
 

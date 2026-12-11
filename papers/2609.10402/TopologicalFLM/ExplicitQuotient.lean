@@ -5,6 +5,7 @@ public import TopologicalFLM.OrbitTest
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.ConnectedCover
+open TopComb TopComb.ConnectedCover
 
 open Set Topology Finset EquivariantMorse ContinuousMap Examples
 variable {G I E B : Type} [Group G] [Fintype G] [Nontrivial G] [TopologicalSpace E] [TopologicalSpace B]

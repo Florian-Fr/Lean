@@ -1,6 +1,7 @@
 module
 
 public import TopologicalFLM.Bounds
+public import TopComb.Index.FlagComplex
 
 @[expose] public section
 
@@ -18,20 +19,10 @@ with equivariant continuous probability coordinates supported on cliques.
 noncomputable section
 open Finset
 namespace TopologicalFLM.Flag
+open TopComb TopComb.FlagComplex
 variable {V : Type*} [Fintype V]
 
-structure Data (V : Type*) where
-  R : V → V → Prop
-  s : Equiv.Perm V
-  ss : Function.Involutive s
-  symm : ∀ x y, R x y → R y x
-  swap : ∀ x y, R (s x) y ↔ R x (s y)
-  noPair : ∀ x, ¬ R x (s x)
-
 variable (G : Data V) {k : ℕ}
-
-def RankLE (k : ℕ) := ∀ C : Finset V,
-  (∀ x ∈ C, ∀ y ∈ C, x ≠ y → G.R x y ∧ G.R x (G.s y)) → C.card ≤ k
 
 def score (c : Fin k → V) (x : V) : ℝ := by
   classical
@@ -144,17 +135,6 @@ theorem flag_bound [Nontrivial V] (hk : 0 < k) (hr : RankLE G k)
   refine (Nat.floor_le (by positivity)).trans_eq ?_
   ring
 
-/-- The barycentric realization of the clique complex with reflexive adjacency R. -/
-def points : Set (V → ℝ) := {p | p ∈ simplex V ∧ ∀ i j, p i ≠ 0 → p j ≠ 0 → G.R i j}
-
-def flip (p : points G) : points G := by
-  refine ⟨p.val ∘ G.s, ⟨fun i => p.property.1.1 _, ?_⟩, ?_⟩
-  · exact (Equiv.sum_comp G.s p.val).trans p.property.1.2
-  · intro i j hi hj
-    have h := (G.swap i (G.s j)).mp (p.property.2 _ _ hi hj)
-    rw [G.ss] at h
-    exact h
-
 /-- The flag inequality with any bound on the number of pairs in an induced crosspolytope. -/
 theorem realization_bound [Nontrivial V] (hk : 0 < k) (hr : RankLE G k) :
     index (flip G) ≤ ↑(4 * (k : ℝ) * Real.log (Fintype.card V)^2 : ℝ) :=
@@ -162,4 +142,3 @@ theorem realization_bound [Nontrivial V] (hk : 0 < k) (hr : RankLE G k) :
     (fun p => p.property.1) (fun _ => rfl) (fun p => p.property.2)
 
 end TopologicalFLM.Flag
-

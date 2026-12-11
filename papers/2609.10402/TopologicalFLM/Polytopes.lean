@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Convex.KreinMilman
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 open Module
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]

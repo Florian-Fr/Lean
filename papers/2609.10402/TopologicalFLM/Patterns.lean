@@ -8,6 +8,7 @@ public import TopologicalFLM.SauerShelah
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Sign
 open Finset

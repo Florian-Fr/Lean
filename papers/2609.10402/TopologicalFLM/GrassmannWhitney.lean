@@ -1,11 +1,14 @@
 module
 
-public import TopologicalFLM.GrassmannTopPower
+public import TopComb.Cohomology.Grassmann.TopPower
 public import TauCeti.Topology.Grassmannian.Projectivization
+public import TopologicalFLM.Detection
+public import TopologicalFLM.GeometricPowers
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Geometry
+open TopComb TopComb.Geometry
 
 open CategoryTheory TauCeti Topology Postnikov ContinuousMap
 variable {V X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [Fintype V] (K : AbstractSimplicialComplex V)

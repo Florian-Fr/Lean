@@ -7,6 +7,7 @@ public import TopologicalFLM.Rank
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Sign
 open Signed
@@ -23,7 +24,7 @@ theorem hit_flip (a : Label I) (x : Label J) : hit A (flip I a) (flip J x) ↔ h
 
 def pair (x y : Label J) := ∃ a, hit A a x ∧ hit A a y
 
-def graph : Flag.Data (Label J) where
+def graph : FlagComplex.Data (Label J) where
   R := pair A
   s := flip J
   ss := twice

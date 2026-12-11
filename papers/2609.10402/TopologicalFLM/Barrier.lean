@@ -15,6 +15,7 @@ on the closed simplex. The product of the coordinates must be positive.
 noncomputable section
 open Set Finset Filter Topology
 namespace TopologicalFLM
+open TopComb
 variable {I J : Type*} [Fintype I] [Fintype J]
 
 def interiorSimplex (K : Type*) [Fintype K] : Set (K → ℝ) :=

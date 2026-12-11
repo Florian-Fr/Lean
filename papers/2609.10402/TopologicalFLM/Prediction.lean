@@ -7,6 +7,7 @@ public import TopologicalFLM.Resample
 noncomputable section
 open Finset
 namespace TopologicalFLM.Sign
+open TopComb
 
 open OneInclusion Function
 variable {I J T : Type*} [Fintype I] [Fintype J] [Fintype T] [DecidableEq T]

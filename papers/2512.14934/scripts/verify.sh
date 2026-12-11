@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Build the paper, audit its axioms, and replay its proof modules.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+unset LEAN_PATH
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+lake env lean --version
+lake build OptimalBrouwer
+lake env lean -DwarningAsError=true Audit.lean
+(
+  cd ../../lib
+  lake env lean -DwarningAsError=true Audit/WeightedVariance.lean
+)
+while IFS= read -r module; do
+  lake env leanchecker -v "$module"
+done < <(find OptimalBrouwer -name '*.lean' | sed -e 's/\.lean$//' -e 's|/|.|g' | sort)
+lake env leanchecker -v TopComb.Convex.WeightedVariance
+# Tau Ceti modules used for Brouwer and geometric realizations.
+lake env leanchecker -v TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
+lake env leanchecker -v TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
+echo "OptimalBrouwer verification passed."

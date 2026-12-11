@@ -7,6 +7,7 @@ public import TopologicalFLM.ExchangeComplex
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Exchange
 open Examples NormedSpace

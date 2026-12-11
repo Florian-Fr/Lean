@@ -1,12 +1,13 @@
 module
 
-public import TopologicalFLM.VertexComponents
+public import TopComb.Simplicial.VertexComponents
 public import TopologicalFLM.FaceZeroValues
 
 @[expose] public section
 noncomputable section
 
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 open CategoryTheory TauCeti FieldMatrix VertexComponents
 attribute [local instance 1500] ModuleCat.instLinear

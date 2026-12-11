@@ -6,6 +6,7 @@ public import TopologicalFLM.PostnikovFactor
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Postnikov
+open TopComb TopComb.Postnikov
 open Sampling ContinuousMap Topology
 universe u v
 variable {V : Type u} [Fintype V] (K : AbstractSimplicialComplex V)

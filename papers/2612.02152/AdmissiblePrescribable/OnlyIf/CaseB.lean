@@ -1,7 +1,7 @@
 module
 
 public import AdmissiblePrescribable.OnlyIf.StaircaseComplex
-public import AdmissiblePrescribable.Basic.Continuity
+public import TopComb.Basic.Continuity
 
 @[expose] public section
 
@@ -29,6 +29,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r d N : ℕ}
 

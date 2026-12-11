@@ -5,6 +5,7 @@ public import TopologicalFLM.CrossScore
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Sampling
+open TopComb
 
 open TauCeti Topology Finset
 open scoped Classical

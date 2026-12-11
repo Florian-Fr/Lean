@@ -6,6 +6,7 @@ public import TopologicalFLM.CohomologyUnit
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 open CategoryTheory MonoidalCategory TauCeti FieldMatrix
 open Height (Sing)
 attribute [local instance 1500] ModuleCat.instLinear

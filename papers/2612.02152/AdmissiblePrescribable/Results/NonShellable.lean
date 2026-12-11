@@ -1,12 +1,13 @@
 module
 
-public import AdmissiblePrescribable.Prime.Volovikov
-public import AdmissiblePrescribable.Prime.Regular
-public import AdmissiblePrescribable.Spaces.Chessboard
+public import TopComb.Prime.Volovikov
+public import TopComb.Prime.Regular
+public import TopComb.Spaces.Chessboard
 public import AdmissiblePrescribable.Results.Codim3
-public import AdmissiblePrescribable.If.JoinLift
+public import TopComb.Spaces.JoinLift
 public import PaperLib.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
 public import PaperLib.AlgebraicTopology.Sphere.MooreBouquet
+public import TopComb.Volovikov.Ozaydin
 
 @[expose] public section
 
@@ -47,6 +48,7 @@ open Finset
 open scoped ContinuousMap
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r d : ℕ}
 
@@ -60,39 +62,6 @@ theorem exists_srMap_SigmaSet_of_not_topPrescribableAt (hr : 1 ≤ r) {N : ℕ} 
   push Not at h
   obtain ⟨f, hf, hno⟩ := h
   exact exists_srMap_Sigma_of_Pi hr (isSrMap_testPi hf hno)
-
-/-- `(n+1)`-connectivity below in PaperLib's `IsConnBelow` sense is `n`-connectedness. -/
-theorem isConnBelow_succ_iff_isNConnected {n : ℕ} {X : Type*} [TopologicalSpace X] :
-    TopologicalSpace.IsConnBelow (n + 1) X ↔ TopologicalSpace.IsNConnected n X := by
-  rw [TopologicalSpace.isConnBelow_iff, TopologicalSpace.isNConnected_iff]
-  exact and_congr Iff.rfl ⟨fun h k hk x ↦ h x k (Nat.lt_succ_of_le hk),
-    fun h x k hk ↦ h k (Nat.lt_succ_iff.mp hk) x⟩
-
-/-- `n`-connectedness is invariant under homotopy equivalence. -/
-theorem isNConnected_of_homotopyEquiv {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (e : X ≃ₕ Y) {n : ℕ} (h : TopologicalSpace.IsNConnected n Y) :
-    TopologicalSpace.IsNConnected n X :=
-  isConnBelow_succ_iff_isNConnected.1
-    ((TopologicalSpace.IsConnBelow.homotopyEquiv_iff e (n + 1)).2
-      (isConnBelow_succ_iff_isNConnected.2 h))
-
-/-- **Kozlov** [Thm. 12.3(2)]: the realization of a shellable `(k+1)`-dimensional complex is
-homotopy equivalent to a bouquet of `(k+1)`-spheres (PaperLib), hence `k`-connected. -/
-theorem isNConnected_of_isShellable {ι : Type} [Nonempty ι] (K : AbstractSimplicialComplex ι)
-    {k : ℕ} (h : K.IsShellable (k + 1)) : TopologicalSpace.IsNConnected k K.Realization := by
-  obtain ⟨m, F, hF, hK⟩ := AbstractSimplicialComplex.isShellable_iff.1 h
-  have hm : 0 < m := by
-    rcases Nat.eq_zero_or_pos m with rfl | hm
-    · obtain ⟨v⟩ := ‹Nonempty ι›
-      have h2 : ({v} : Finset ι) ∈ K.toPreAbstractSimplicialComplex := K.singleton_mem v
-      rw [hK, PreAbstractSimplicialComplex.mem_ofFacets_iff] at h2
-      exact h2.2.choose.elim0
-    · exact hm
-  have hb := TopCat.isNConnected_sphereBouquet
-    (PaperLib.PreAbstractSimplicialComplex.spanningFacetCount F) (d := k + 1) (by omega)
-  rw [Nat.add_sub_cancel] at hb
-  exact isNConnected_of_homotopyEquiv
-    (PaperLib.AbstractSimplicialComplex.realizationHomotopyEquivSphereBouquet K hm hF hK) hb
 
 /-- **Theorem 8.4**, connectivity, from any `𝔖_r`-map `Σ_{N+1,r}^{d₁+1,…,d_r+1} → W_r^{⊕(d+1)} ∖ 0`:
 then `Σ` is not `m`-connected, `m = (r-1)(d+1) - 1`, in both models. -/
@@ -157,7 +126,7 @@ theorem not_isShellable_sigmaCx_of_not_isNConnected (hr2 : 2 ≤ r) {N : ℕ} {d
   let w : Σ _ : Fin (N + 1), Fin r := ⟨0, ⟨0, by omega⟩⟩
   have hw : ({w} : Finset (Σ _ : Fin (N + 1), Fin r)) ∈ sigmaCx r N dd :=
     (sigmaCx r N dd).singleton_mem w
-  obtain ⟨τ, hτ, -, hτc⟩ := exists_superset_card_eq hw (k := (r - 1) * (d + 1) + 1)
+  obtain ⟨τ, hτ, -, hτc⟩ := TopComb.exists_superset_card_eq hw (k := (r - 1) * (d + 1) + 1)
     (by rw [Finset.card_singleton]; omega) (by omega) hs
   obtain ⟨M, F, hF, hK⟩ := AbstractSimplicialComplex.isShellable_iff.1 hsh
   have hτ' : τ ∈ (sigmaCx r N dd).toPreAbstractSimplicialComplex := hτ
@@ -232,7 +201,7 @@ gives an `𝔖_r`-map `Π → S(W_r^{⊕d})`; the paper's proof then goes throug
 
 Superseded by `Final.theorem_8_4_unbalanced` (`Results/Final.lean`), the final form. -/
 theorem theorem_8_4_unbalanced (hr : IsPrimePow r) (vol : VolovikovInput r (d + 1))
-    {dd : Fin r → ℕ} (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ Balanced dd) (N : ℕ) :
+    {dd : Fin r → ℕ} (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ TopComb.Balanced dd) (N : ℕ) :
     ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (sigmaCx r N dd).Realization ∧
       ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (SigmaSet r N dd) ∧
       ((r - 1) * (d + 1) ≤ N →
@@ -249,7 +218,7 @@ theorem is replaced by Dold's (`volovikovInput_prime`).
 
 Superseded by `Final.theorem_8_4_unbalanced` (`Results/Final.lean`), the final form. -/
 theorem theorem_8_4_unbalanced_prime (hr : r.Prime) {dd : Fin r → ℕ}
-    (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ Balanced dd) (N : ℕ) :
+    (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ TopComb.Balanced dd) (N : ℕ) :
     ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (sigmaCx r N dd).Realization ∧
       ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (SigmaSet r N dd) ∧
       ((r - 1) * (d + 1) ≤ N →
@@ -265,7 +234,7 @@ no `MWInput`; kept as a check that the paper's route via the counterexample also
 Superseded by `Final.theorem_8_4_unbalanced` (`Results/Final.lean`), the final form. -/
 theorem theorem_8_4_codim3 (mw : MWInput r d) (hr : IsPrimePow r) (vol : VolovikovInput r (d + 1))
     (hd : 2 ≤ d) {dd : Fin r → ℕ} (hdd : ∀ i, 2 ≤ dd i ∧ (r + 1) * dd i + 3 ≤ r * d)
-    (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ Balanced dd) (N : ℕ) :
+    (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ TopComb.Balanced dd) (N : ℕ) :
     ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (sigmaCx r N dd).Realization ∧
       ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (SigmaSet r N dd) ∧
       ((r - 1) * (d + 1) ≤ N →
@@ -283,7 +252,7 @@ theorem theorem_8_4_codim3 (mw : MWInput r d) (hr : IsPrimePow r) (vol : Volovik
 Superseded by `Final.theorem_8_4_unbalanced` (`Results/Final.lean`), the final form. -/
 theorem theorem_8_4_codim3_prime (mw : MWInput r d) (hr : r.Prime) (hd : 2 ≤ d)
     {dd : Fin r → ℕ} (hdd : ∀ i, 2 ≤ dd i ∧ (r + 1) * dd i + 3 ≤ r * d)
-    (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ Balanced dd) (N : ℕ) :
+    (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ TopComb.Balanced dd) (N : ℕ) :
     ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (sigmaCx r N dd).Realization ∧
       ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (SigmaSet r N dd) ∧
       ((r - 1) * (d + 1) ≤ N →

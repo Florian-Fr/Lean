@@ -7,6 +7,7 @@ public import TopologicalFLM.TupleDifferential
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 open CategoryTheory MonoidalCategory TauCeti
 open scoped Simplicial
 open Height (Sing)

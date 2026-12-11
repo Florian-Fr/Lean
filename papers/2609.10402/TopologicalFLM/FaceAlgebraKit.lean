@@ -6,6 +6,7 @@ public import TopologicalFLM.FullFacePresentation
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 open FieldMatrix
 variable {F A : Type} [Field F] [DecidableEq F] [DecidableEq A]
 

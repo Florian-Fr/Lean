@@ -6,6 +6,7 @@ public import TopologicalFLM.SampleDimension
 noncomputable section
 open Finset
 namespace TopologicalFLM.Sampling
+open TopComb
 open TauCeti Topology
 open scoped Classical
 variable {V J : Type*} [Fintype V]

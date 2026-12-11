@@ -6,6 +6,7 @@ public import TopologicalFLM.Bounds
 noncomputable section
 open Finset
 namespace TopologicalFLM.Information
+open TopComb
 
 open Set Topology
 variable {I : Type*} [Fintype I]

@@ -6,6 +6,7 @@ public import TopologicalFLM.TuplePrimitives
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets.Rounding
+open TopComb
 
 open CategoryTheory TauCeti Height Height.DoubleCover
 open scoped Simplicial

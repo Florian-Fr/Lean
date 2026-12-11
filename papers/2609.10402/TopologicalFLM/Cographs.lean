@@ -7,6 +7,7 @@ public import TopologicalFLM.CographFamilies
 noncomputable section
 open Set
 namespace TopologicalFLM
+open TopComb
 namespace Cographs
 variable {V : Type*} [DecidableEq V]
 

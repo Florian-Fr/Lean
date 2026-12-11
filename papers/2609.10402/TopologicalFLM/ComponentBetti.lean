@@ -5,6 +5,7 @@ public import TopologicalFLM.DegreeZeroComparison
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 open CategoryTheory TauCeti VertexComponents FieldMatrix
 attribute [local instance 1500] ModuleCat.instLinear

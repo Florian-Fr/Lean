@@ -8,6 +8,7 @@ public import TopologicalFLM.BinaryRoutines
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 open Module
 variable {F : Type} [Wire F] (t : LinearKit F)

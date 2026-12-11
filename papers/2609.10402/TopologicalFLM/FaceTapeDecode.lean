@@ -4,6 +4,7 @@ public import TopologicalFLM.FaceListTape
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FieldMatrix
+open TopComb
 open Function TapeMachine.Bound
 
 def rawTail (x : Label) : Label := ⟨(split x.bits).2⟩

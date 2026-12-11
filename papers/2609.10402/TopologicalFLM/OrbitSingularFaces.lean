@@ -7,6 +7,7 @@ public import TopologicalFLM.SheetSigns
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets
+open TopComb
 
 open CategoryTheory Height Height.DoubleCover
 open scoped Simplicial

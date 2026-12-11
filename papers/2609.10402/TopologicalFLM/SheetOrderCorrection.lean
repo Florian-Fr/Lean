@@ -5,6 +5,7 @@ public import TopologicalFLM.OrbitTuplePullback
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets.Tuples
+open TopComb
 
 open Height
 variable {V : Type} [LinearOrder V] {K : AbstractSimplicialComplex V} (t : Involution K)

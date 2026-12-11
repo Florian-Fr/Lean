@@ -6,6 +6,7 @@ public import TopologicalFLM.TapeTable
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 open Function TapeMachine.Bound
 variable {F : Type} [Field F] [Fintype F] [Wire F]
 

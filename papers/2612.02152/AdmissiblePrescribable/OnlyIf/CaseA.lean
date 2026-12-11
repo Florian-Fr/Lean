@@ -1,7 +1,7 @@
 module
 
 public import AdmissiblePrescribable.OnlyIf.StaircaseComplex
-public import AdmissiblePrescribable.LinAlg.GeneralPosition
+public import TopComb.LinAlg.GeneralPosition
 
 @[expose] public section
 
@@ -24,6 +24,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r d N : ℕ}
 

@@ -1,6 +1,7 @@
 module
 
 public import TopologicalFLM.Matrix
+public import TopComb.Index.Basic
 
 @[expose] public section
 
@@ -14,29 +15,9 @@ comparison with a logarithmic upper bound. Finite values are integral.
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 variable {X : Type*} [TopologicalSpace X]
-
-/-- The least sphere dimension admitting a continuous equivariant map.
-The empty space has index −1 and absence of any such map gives index +∞. -/
-def index (τ : X → X) : WithTop ℝ := by
-  classical
-  exact if Nonempty X then
-    if h : ∃ d, IndexLE τ d then ↑(Nat.find h : ℝ) else ⊤
-  else ↑(-1 : ℝ)
-
-theorem index_empty [IsEmpty X] (τ : X → X) : index τ = ↑(-1 : ℝ) := by
-  simp [index, not_nonempty_iff.mpr inferInstance]
-
-theorem IndexLE.index_le {τ : X → X} {d : ℕ} (h : IndexLE τ d) {r : ℝ} (hr : (d : ℝ) ≤ r) :
-    index τ ≤ (r : WithTop ℝ) := by
-  classical
-  have he : ∃ k, IndexLE τ k := ⟨d, h⟩
-  by_cases hx : Nonempty X
-  · rw [index, ite_eq_left hx, dite_eq_left he, WithTop.coe_le_coe]
-    exact le_trans (by exact_mod_cast Nat.find_min' he h) hr
-  · rw [index, ite_eq_right hx, WithTop.coe_le_coe]
-    exact le_trans (by linarith [Nat.cast_nonneg (α := ℝ) d]) hr
 
 /-- Theorem 2 with the numerical index and the real upper bound. -/
 theorem topologicalFLM_index [T2Space X] [Nonempty X]

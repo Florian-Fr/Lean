@@ -2,10 +2,15 @@ module
 
 public import TopologicalFLM.MorseBand
 public import TopologicalFLM.PermutationSimplex
+public import TopologicalFLM.SampleBarrier
+public import TopologicalFLM.SampleDimension
+public import TopologicalFLM.SampleLaw
+public import TopologicalFLM.SamplingFactor
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Sampling
+open TopComb TopComb.Sampling
 
 open Set Topology Finset TauCeti ConnectedCover EquivariantMorse Sampling
 open scoped Manifold ContDiff

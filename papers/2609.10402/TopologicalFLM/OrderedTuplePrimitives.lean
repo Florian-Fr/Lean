@@ -4,6 +4,7 @@ public import TopologicalFLM.FaceCellWords
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 variable {V F : Type} [LinearOrder V] [Field F] {K : AbstractSimplicialComplex V}
 

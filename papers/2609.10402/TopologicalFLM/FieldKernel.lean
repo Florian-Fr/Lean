@@ -4,6 +4,7 @@ public import TopologicalFLM.FiniteFieldTape
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FieldMatrix
+open TopComb
 open Function
 
 variable {F : Type} [Field F]

@@ -5,6 +5,7 @@ public import TopologicalFLM.TapeEquality
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 open Function TapeMachine.Bound
 variable {A : Type} [Wire A] [DecidableEq A] (e : Faithful A) (a : A) (ha : enc a = [])

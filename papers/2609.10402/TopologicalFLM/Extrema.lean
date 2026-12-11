@@ -8,6 +8,7 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 open Module Examples
 variable {I D : Type*} [Fintype I] [Nonempty I] [AddCommGroup D] [Module ℝ D] [FiniteDimensional ℝ D]

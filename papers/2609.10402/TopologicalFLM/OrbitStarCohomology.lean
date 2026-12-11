@@ -8,6 +8,7 @@ public import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets.FaceStars
+open TopComb
 
 open Set Topology CategoryTheory CategoryTheory.Limits TauCeti Height
 open FaceOrder (rank)

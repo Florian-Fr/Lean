@@ -7,6 +7,7 @@ public import TopologicalFLM.ProjectiveUpper
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 /-- Every nonempty intersection of a nonempty finite subfamily is contractible. -/
 def GoodCover {V X : Type*} [TopologicalSpace X] (U : V → Set X) :=

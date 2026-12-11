@@ -5,6 +5,7 @@ import all TopologicalFLM.SheetElimination
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.BinaryMatrix
+open TopComb
 
 open Function TapeMachine.Bound BinaryElimination
 variable {A : Type} [DecidableEq A]

@@ -1,10 +1,13 @@
 module
 
 public import TopologicalFLM.EquivariantSampling
+public import TopologicalFLM.SampleLaw
+public import TopologicalFLM.SamplingFactor
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.OrbitTest
+open TopComb
 
 open Set Topology Finset TauCeti ConnectedCover EquivariantMorse Sampling Permutations
 open scoped Classical Permutations

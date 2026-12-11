@@ -1,21 +1,21 @@
 module
 
-public import TopologicalFLM.Welch
+public import TopComb.SphericalCodes.Welch
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import TopComb.SphericalCodes.NearOrthogonal
+public import TopologicalFLM.Rips
 
 @[expose] public section
 
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Rips
+open TopComb.Rips
 open Examples
 variable {d : ℕ} {r : ℝ}
-theorem cosθ (x y : S d) : Real.cos (θ x y) = inner ℝ x.val y.val := by
-  rw [angle_formula]
-  have hh : |inner ℝ x.val y.val| ≤ 1 := by simpa using abs_real_inner_le_norm x.val y.val
-  exact Real.cos_arccos (abs_le.mp hh).1 (abs_le.mp hh).2
 
 /-- Equation (52). -/
 theorem packing_welch (hr : r < Real.pi) (ha : ((d : ℝ)+1)*(-Real.cos r)^2 < 1) :

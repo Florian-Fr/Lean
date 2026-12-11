@@ -4,6 +4,7 @@ public import TopologicalFLM.FaceAlgebraKit
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 open FieldMatrix
 variable {F U V : Type} [Field F] [DecidableEq F] [DecidableEq U] [DecidableEq V]
 variable (e : U → V) (he : Function.Injective e)

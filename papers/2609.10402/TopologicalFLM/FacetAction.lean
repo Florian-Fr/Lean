@@ -6,6 +6,7 @@ public import TopologicalFLM.Main
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms
+open TopComb
 
 open Finset
 variable {V : Type} [DecidableEq V] {K : AbstractSimplicialComplex V}

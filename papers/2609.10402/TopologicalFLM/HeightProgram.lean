@@ -7,6 +7,7 @@ public import TopologicalFLM.CupPowers
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms
+open TopComb
 
 open Finset
 namespace Sheets

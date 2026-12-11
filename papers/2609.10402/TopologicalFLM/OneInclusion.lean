@@ -7,6 +7,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 noncomputable section
 open Finset
 namespace TopologicalFLM.OneInclusion
+open TopComb
 
 variable {T : Type*} [DecidableEq T]
 abbrev W (T : Type*) := Finset T → ℝ

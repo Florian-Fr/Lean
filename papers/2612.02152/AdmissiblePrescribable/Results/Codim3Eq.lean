@@ -31,6 +31,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r d : ℕ}
 

@@ -6,7 +6,7 @@ refer to this blueprint.
 
 This document gives every proof needed for the Lean formalization of Theorem 1.3, and the Lean
 proof follows it. Comments in the Lean code cite it as "Blueprint". The formal statements are
-listed in the repository's README.
+listed in the package README (`../README.md`).
 
 ---
 
@@ -40,8 +40,8 @@ Theorem 1.3 from (OZ) and (AKS), and the proof of (OZ) for primes (Appendix C).
   diagonal. It is used only in the "only if" direction, when $r$ is not a prime power.
 
 For every **prime** $r=p$, (OZ) is proved in Appendix C. The proof uses Dold's theorem and
-join connectivity from DeepMind's PaperLib, plus an explicit radial map. For prime $r$, (AKS) is
-vacuous. The theorem is therefore unconditional for all primes $r$.
+join connectivity from DeepMind's PaperLib, plus an explicit radial map. Prime powers $p^k$ with
+$k\ge2$ use Volovikov's theorem, whose proof is outside this blueprint.
 
 For $r=2$ there is also the elementary route of Appendix B, via Borsuk–Ulam. It is not
 formalized, since Appendix C covers $r=2$.
@@ -383,7 +383,7 @@ Hence
 $\sum_{S\ne\varnothing}|S|\mu(I_S)=\sum_{S}\sum_{v\in S}\mu(I_S)=\sum_v\sum_{S\ni v}\mu(I_S)
 =\sum_v\mu\big(\bigcup_{S\ni v}I_S\big)=\sum_v z_v$. ∎
 
-*Combinatorial alternative for (d), if the measure theory is inconvenient.* Let
+*A combinatorial proof of (d), not used in the formalization.* Let
 $c_1>\dots>c_p>0$ be the distinct positive values and $c_{p+1}:=0$. Then $\lambda_S>0$ iff
 $S=U^{(j)}:=\lbrace z\ge c_j\rbrace$ for some $j$, and then $\lambda_S=|U^{(j)}|(c_j-c_{j+1})$.
 Summing over $j$ and exchanging the order of summation telescopes to $\sum_v z_v$.
@@ -482,9 +482,8 @@ We choose the values inductively. Let $(P_j)$ say: for every $(c,L)\in\mathcal C
 $f(c\cap O_{\le j})$ is independent modulo $L$, where $O_{\le j}:=O_1\cup\dots\cup O_j$. This
 depends only on $f(u_1),\dots,f(u_j)$. $(P_0)$ is trivial.
 
-(Correction found during formalization: an earlier version required this only for $c\subseteq
-O_{\le j}$. The step below applies $(P_j)$ to $c'$, which need not belong to $\mathcal C$, since
-$\mathcal C$ is not closed under subsets. The strengthened $(P_j)$ fixes this.)
+($(P_j)$ is required for every $c$, not only for $c\subseteq O_{\le j}$: the step below applies it
+to $c'$, which need not belong to $\mathcal C$, since $\mathcal C$ is not closed under subsets.)
 
 Given $(P_j)$, consider the pairs $(c,L)$ with $c\cap O_{j+1}\ne\varnothing$. Then
 $c\cap O_{j+1}=\lbrace\gamma_cu_{j+1}\rbrace$ is a single point. Put
@@ -819,15 +818,13 @@ $W\setminus0$.
 * (⇒) Contrapositive. If $\sum\widehat d_i<(r-1)d$, use Prop. 6.5. Otherwise $r$ is not a
   prime power, so use Prop. 7.1. ∎
 
-**Corollary 9.2 ($r=2$, unconditional).** For $r=2$ the conclusion holds with no hypotheses
-beyond $d\ge3$, $0\le d_1\le d_2\le d$, $N\ge2(d+2)$. (OZ$_{2,d+1}$) holds by Appendix B, and
-(AKS$_2$) is vacuous.
+**Corollary 9.3 ($r=p$ prime).** For every prime $r$ the conclusion holds with no hypotheses
+beyond those of the theorem: (OZ$_{p,d+1}$) holds by Appendix C, and (AKS$_p$) is vacuous.
 
-**Corollary 9.3 ($r=p$ prime, unconditional).** For every prime $r$ the conclusion holds with no
-hypotheses beyond those of the theorem. (OZ$_{p,d+1}$) holds by Appendix C, and (AKS$_p$) is
-vacuous. Corollary 9.2 is the case $p=2$.
+(OZ) for all prime powers and (AKS) are also proved in the formalization (`ozaydinInput`,
+`AKS.aksInput`), so Theorem 1.3 holds for every $r$ (`Final.theorem_1_3`).
 
-**Bonus (cheap): [paper, Theorem 8.1] modulo (OZ).** Let $r$ be a prime power, $d'$ balanced with
+**[paper, Theorem 8.1] from (OZ).** Let $r$ be a prime power, $d'$ balanced with
 $\sum d'_i=(r-1)d$, and $f:\Delta_{(r-1)(d+2)}\to\mathbb R^d$ continuous. Then some $r$ points in
 pairwise disjoint faces of dimensions $\le d'_i$ have a common image.
 
@@ -898,9 +895,9 @@ Let $D\ge1$ and $M:=D+1$. Suppose $H:J_M\to W_2^{\oplus(D+1)}\setminus0$ is an $
 
 ## Appendix C. (OZ) for every prime $r=p$ via Dold's theorem
 
-This appendix makes the theorem unconditional for every prime $r$. For prime $r$ Case B is
-vacuous, so (AKS) is not needed either. It uses two theorems proved in DeepMind's PaperLib
-(`google-deepmind/formal-papers` at commit `e40841e`), which this project vendors unmodified.
+This appendix proves (OZ$_{p,D}$) for every prime $p$ (with Case B vacuous for prime $r$, this
+gives Corollary 9.3). It uses two theorems proved in DeepMind's PaperLib
+(`google-deepmind/formal-papers` at commit `e40841e3`), which the library vendors unmodified.
 
 * **(SD)** `AbstractSimplicialComplex.isEmpty_equivariantMap_realization`
   (`PaperLib/Topology/BorsukUlam/SimplicialDold.lean`). Let $G$ be a nontrivial finite group,
@@ -925,9 +922,9 @@ labels by $g\cdot(v,i)=(v,g(i))$. By (JC) with $n=M+1$, `IsConnBelow M X`.
 The map $\iota:X\to J_M$, $\iota(x)_{i,v}:=x_{(v,i)}$, is linear. Its image lies in $J_M$: the
 entries sum to $1$, and $v\in\operatorname{supp}z_i\cap\operatorname{supp}z_{i'}$ would give two
 nonzero entries at $v$. It is $C_p$-equivariant:
-$\iota(g\cdot x)_{i,v}=x_{(v,g^{-1}i)}=\iota(x)_{g^{-1}i,v}=(g\cdot\iota(x))_{i,v}$. Check the
-convention of TauCeti's realization action, $(g\cdot x)_w=x_{g^{-1}w}$, once against
-`realizationMulAction`.
+$\iota(g\cdot x)_{i,v}=x_{(v,g^{-1}i)}=\iota(x)_{g^{-1}i,v}=(g\cdot\iota(x))_{i,v}$. This is the
+convention of PaperLib's realization action, $(g\cdot x)_w=x_{g^{-1}w}$
+(`realizationMulAction_smul_val`).
 
 **C.2 Target complex.** $K$ has vertex set $[D+1]\times[p]$, with blocks $j$ and labels $i$. Its
 faces are the nonempty $\sigma$ such that every block slice

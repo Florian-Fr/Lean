@@ -4,6 +4,7 @@ public import TopologicalFLM.FaceWordSystems
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FaceWords
+open TopComb
 
 open BinaryMatrix
 variable {E A : Type} [Wire E] [Wire A] [DecidableEq A]

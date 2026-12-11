@@ -6,6 +6,7 @@ public import TopologicalFLM.TupleDifferential
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets.Rounding
+open TopComb
 
 open Set Topology Height Height.DoubleCover CategoryTheory TauCeti Convexity
 open scoped Simplicial

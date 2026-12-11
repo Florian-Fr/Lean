@@ -1,11 +1,14 @@
 module
 
 public import TopologicalFLM.FreeModels
-public import TopologicalFLM.MorseStability
+public import TopComb.Morse.Stability
+public import TopComb.Morse.Quotient
+public import TopologicalFLM.OrdinaryMorse
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.EquivariantMorse
+open TopComb TopComb.EquivariantMorse
 
 open Set Topology TopologicalSpace Module TauCeti ConnectedCover
 open scoped Manifold ContDiff
@@ -35,15 +38,6 @@ theorem base_band (density : DensityInput) (f : M → ℝ) (hf : ContMDiff I �
   change f x ≤ a at hx
   change g x ≤ c
   linarith [(abs_lt.mp (hclose x)).2,hh.1]
-
-omit [FiniteDimensional ℝ E] [T2Space M] [SecondCountableTopology M] in
-theorem inertia_comp {Y : Type} [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℝ,E) ∞ Y]
-    {p : M → Y} (hl : IsLocalDiffeomorph I I ∞ p) (f : Y → ℝ) (x : M)
-    (hf : ContMDiffAt I 𝓘(ℝ) 2 f (p x)) (hx : p x ∈ criticalPoints I f) (d) :
-    Inertia (E := E) (f ∘ p) x d ↔ Inertia (E := E) f (p x) d := by
-  have hneg : p x ∈ criticalPoints I (-f) := by simpa using hx
-  unfold Inertia
-  rw [show -(f ∘ p) = (-f) ∘ p from rfl,(hl x).manifoldMorseIndex_comp (by simp) (f := -f) hf.neg hneg]
 
 theorem free_band (density : DensityInput) (lift : CoverLiftInput)
     [ContMDiffConstSMul 𝓘(ℝ,E) ∞ G M] [IsCancelSMul G M]

@@ -4,6 +4,7 @@ public import TopologicalFLM.FieldKernel
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FieldMatrix
+open TopComb
 variable {F : Type} [Field F]
 
 def column (d : ℕ) (s : Columns F) (j : Fin s.length) := read d (s.get j)

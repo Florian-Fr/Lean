@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Convex.Strict.Extreme
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Ball
 open Module Metric Signed Examples

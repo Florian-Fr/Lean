@@ -6,6 +6,7 @@ public import TopologicalFLM.EquivariantSampling
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Sampling
+open TopComb TopComb.Sampling
 open Set Topology Finset TauCeti ConnectedCover EquivariantMorse Sampling
 open scoped Manifold ContDiff
 variable {Γ J : Type} [Group Γ] [Fintype Γ] [Fintype J] [MulAction Γ J]

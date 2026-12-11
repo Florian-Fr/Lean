@@ -4,6 +4,7 @@ public import TopologicalFLM.FaceWordCost
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FieldMatrix
+open TopComb
 open Function TapeMachine.Bound
 variable {A B E : Type} [Wire A] [Wire B] [Wire E]
 

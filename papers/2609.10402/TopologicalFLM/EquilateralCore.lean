@@ -8,6 +8,7 @@ public import TopologicalFLM.VCBound
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Ball
 open Module Metric Signed

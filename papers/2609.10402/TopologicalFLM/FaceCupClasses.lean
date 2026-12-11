@@ -4,6 +4,7 @@ public import TopologicalFLM.FaceCupTable
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 open FieldMatrix
 variable {A F : Type} [DecidableEq A] [Field F] {fs : List (List A)}
 

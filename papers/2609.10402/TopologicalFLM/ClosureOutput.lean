@@ -6,6 +6,7 @@ public import TopologicalFLM.GeneratedRestriction
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms
+open TopComb
 
 open Table
 variable {F C : Type} [Field F]

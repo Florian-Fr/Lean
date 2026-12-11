@@ -1,6 +1,7 @@
 module
 
-public import AdmissiblePrescribable.Spaces.Join
+public import TopComb.Spaces.Join
+public import AdmissiblePrescribable.Spaces.Model
 
 @[expose] public section
 
@@ -18,6 +19,7 @@ noncomputable section
 open unitInterval
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {E₁ E₂ : Type*} [AddCommGroup E₁] [Module ℝ E₁] [AddCommGroup E₂] [Module ℝ E₂]
 

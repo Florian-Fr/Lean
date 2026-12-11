@@ -8,6 +8,7 @@ public import TopologicalFLM.Sphere
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 open Examples Signed
 namespace Sign

@@ -3,12 +3,13 @@ module
 public import TopologicalFLM.FaceCellWords
 public import TauCeti.AlgebraicTopology.SimplicialComplex.ChainComplex
 public import Mathlib.LinearAlgebra.Finsupp.LSum
-import all TauCeti.AlgebraicTopology.SimplicialComplex.ChainComplex
 import all TauCeti.Algebra.Homology.LinearYoneda
+import all TauCeti.AlgebraicTopology.SimplicialComplex.ChainComplex
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 open CategoryTheory MonoidalCategory TauCeti FieldMatrix AbstractSimplicialComplex
 attribute [local instance 1500] ModuleCat.instLinear

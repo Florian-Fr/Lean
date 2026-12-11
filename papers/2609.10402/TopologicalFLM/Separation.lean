@@ -15,6 +15,7 @@ The barrier is zero in the first comparison on the closed simplex.
 noncomputable section
 open Finset Set Filter Topology
 namespace TopologicalFLM
+open TopComb
 variable {I J : Type*} [Fintype I] [Fintype J]
 
 theorem entropy_bounds [Nonempty J] {p : J → ℝ} (hp : p ∈ simplex J) :

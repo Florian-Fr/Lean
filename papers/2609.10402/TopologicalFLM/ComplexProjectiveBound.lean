@@ -8,6 +8,7 @@ public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Exact
 noncomputable section
 
 namespace TopologicalFLM.Geometry
+open TopComb TopComb.Geometry
 
 open TauCeti Topology ContinuousMap Postnikov
 open scoped Topology.Homotopy

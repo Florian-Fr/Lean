@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Embedding dimensions of simplicial complexes on few vertices in Lean"
+  description: >-
+    The forbidden-set characterization of sphere embeddings, bounds obtained from matchings
+    and face counts, inscribed convex realizations, the spherical and Euclidean Fáry theorems,
+    and the missing-edge criterion for a linear embedding of a triangulated sphere.
+  authors:
+    - "AI coding agents under the direction of Florian Frick"
+  responsible_maintainers:
+    - "Florian Frick"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Embedding dimensions of simplicial complexes on few vertices"
+    authors:
+      - "Florian Frick"
+      - "Mirabel Hu"
+      - "Verity Scheel"
+      - "Steven Simon"
+    id: "arXiv:2109.04855"
+    type: "article"
+    location: "Version 2, Sections 1–3. Theorems 1–4, 6, 7 and 9, Lemmas 5 and 8, and Corollary 12."
+    relationship: "formalizes"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "../../lib"
+    relationship: "builds-on"
+    note: >-
+      TopComb provides simplex realizations, continuous extensions, and the prime-power
+      topological Tverberg theorem and van Kampen–Flores theorem.
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+classification:
+  arxiv: ["math.CO"]
+
+status:
+  scope: >-
+    All numbered theorem, lemma, and corollary statements, including the four quoted theorems
+    of van Kampen–Flores, Sarkaria, topological Radon, and Erdős–Ko–Rado. The package also
+    treats the sharpness examples after Theorems 1 and 3. Problem 10 and the nonpolytopality
+    of the specific seven-vertex ball in Remark 11 are outside the proved results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - {declaration: FewVertices.thm1, file: FewVertices/Characterization.lean, sorry_count: 0}
+    - {declaration: FewVertices.thm2, file: FewVertices/Obstruction.lean, sorry_count: 0}
+    - {declaration: FewVertices.thm3, file: FewVertices/Extremal.lean, sorry_count: 0}
+    - {declaration: FewVertices.thm4_sphere, file: FewVertices/Characterization.lean, sorry_count: 0}
+    - {declaration: FewVertices.thm4_euclid, file: FewVertices/Fary.lean, sorry_count: 0}
+    - {declaration: FewVertices.lemma5, file: FewVertices/Obstruction.lean, sorry_count: 0}
+    - {declaration: FewVertices.thm6_chromatic, file: FewVertices/Obstruction.lean, sorry_count: 0}
+    - {declaration: FewVertices.thm7, file: FewVertices/Obstruction.lean, sorry_count: 0}
+    - {declaration: FewVertices.lemma8, file: FewVertices/Characterization.lean, sorry_count: 0}
+    - {declaration: FewVertices.lemma8_inscribed, file: FewVertices/MatchingPolytope.lean, sorry_count: 0}
+    - {declaration: FewVertices.lemma8_inscribed_all_labels, file: FewVertices/MatchingPolytope.lean, sorry_count: 0}
+    - {declaration: FewVertices.lemma8_rank_zero, file: FewVertices/MatchingPolytope.lean, sorry_count: 0}
+    - {declaration: FewVertices.exists_inscribed_blocks, file: FewVertices/Inscribed.lean, sorry_count: 0}
+    - {declaration: FewVertices.erdos_ko_rado_of_topological, file: FewVertices/Extremal.lean, sorry_count: 0}
+    - {declaration: FewVertices.cor12, file: FewVertices/SphereMissingEdge.lean, sorry_count: 0}
+    - {declaration: FewVertices.thm1_tight_partition, file: FewVertices/Sharpness.lean, sorry_count: 0}
+    - {declaration: FewVertices.thm1_tight_simplexBoundary, file: FewVertices/Sharpness.lean, sorry_count: 0}
+    - {declaration: FewVertices.thm3_sharp, file: FewVertices/Extremal.lean, sorry_count: 0}
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build, an
+        axiom audit and a kernel replay.
+  notes: "The Lean code was written by AI coding agents under the direction of Florian Frick."
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements were compared with arXiv version 2. Audit.lean checks transitive axioms
+    and scripts/verify.sh independently replays each paper module through the kernel.
+
+fidelity:
+  divergences: >-
+    Theorem 3 assumes k >= 1, as the paper implicitly does: faces are nonempty, and with k = 0
+    the hypothesis would hold for the full simplex, which does not embed (thm3_zero_counterexample).
+    This convention is confirmed by the author. Theorem 6 is stated with the paper's reading of the
+    chromatic bound, F a union of k intersecting families (thm6); the forms with Mathlib's chromatic
+    number and colorability (thm6_chromatic, thm6_colorable) also assume that the empty set is not
+    forbidden, because Mathlib's graphs have no loops. Lemma 8, in the version confirmed by the
+    author, gives an inscribed polytope that may have extra vertices, with exactly the n labels as
+    vertices when some nonempty maximum matching has no singleton blocks; in positive rank the empty
+    and singleton-only matchings can require an auxiliary vertex; in rank zero the realization is
+    empty.
+
+alignment:
+  namespace: "FewVertices"
+  statements:
+    - {source: "Theorem 1", lean: thm1, module: FewVertices/Characterization.lean, status: proved}
+    - {source: "Theorem 1, sharpness for a partition", lean: thm1_tight_partition, module: FewVertices/Sharpness.lean, status: proved}
+    - {source: "Theorem 1, sharpness for the simplex boundary", lean: thm1_tight_simplexBoundary, module: FewVertices/Sharpness.lean, status: proved}
+    - {source: "Theorem 2, van Kampen–Flores (quoted)", lean: thm2, module: FewVertices/Obstruction.lean, status: proved}
+    - {source: "Theorem 2, full-simplex corollary", lean: thm2_full, module: FewVertices/Obstruction.lean, status: proved}
+    - {source: "Theorem 2, spherical deduction from Lemma 5", lean: vanKampen_sphere_collision, module: FewVertices/Sharpness.lean, status: proved}
+    - {source: "Theorem 3", lean: thm3, module: FewVertices/Extremal.lean, status: proved}
+    - {source: "Theorems 1, 3 and 9, equivalence of the extremal bounds", lean: topological_erdos_ko_rado_iff, module: FewVertices/Extremal.lean, status: proved}
+    - {source: "Theorem 3, equality example", lean: thm3_sharp, module: FewVertices/Extremal.lean, status: proved}
+    - {source: "Theorem 4, sphere", lean: thm4_sphere, module: FewVertices/Characterization.lean, status: proved}
+    - {source: "Theorem 4, Euclidean space", lean: thm4_euclid, module: FewVertices/Fary.lean, status: proved}
+    - {source: "Lemma 5", lean: lemma5, module: FewVertices/Obstruction.lean, status: proved}
+    - {source: "Theorem 6, Sarkaria (quoted)", lean: thm6_chromatic, module: FewVertices/Obstruction.lean, status: proved}
+    - {source: "Theorem 6, cover by intersecting classes", lean: thm6, module: FewVertices/Obstruction.lean, status: proved}
+    - {source: "Theorem 7, topological Radon (quoted)", lean: thm7, module: FewVertices/Obstruction.lean, status: proved}
+    - {source: "Lemma 8, geodesic embedding", lean: lemma8, module: FewVertices/Characterization.lean, status: proved}
+    - {source: "Lemma 8, inscribed polytope for a maximum matching", lean: lemma8_inscribed, module: FewVertices/MatchingPolytope.lean, status: proved}
+    - {source: "Lemma 8, all original vertices for a nonempty matching without singleton blocks", lean: lemma8_inscribed_all_labels, module: FewVertices/MatchingPolytope.lean, status: proved}
+    - {source: "Lemma 8, rank-zero realization", lean: lemma8_rank_zero, module: FewVertices/MatchingPolytope.lean, status: proved}
+    - {source: "Lemma 8, inscribed polytope for disjoint blocks", lean: exists_inscribed_blocks, module: FewVertices/Inscribed.lean, status: proved}
+    - {source: "Theorem 9, Erdős–Ko–Rado (quoted)", lean: erdos_ko_rado_of_topological, module: FewVertices/Extremal.lean, status: proved}
+    - {source: "Problem 10", status: open, note: "The paper asks about d+4 and d+5 labels."}
+    - {source: "Remark 11", status: out-of-scope, note: "Nonpolytopality of the specified seven-vertex 3-ball."}
+    - {source: "Corollary 12", lean: cor12, module: FewVertices/SphereMissingEdge.lean, status: proved}

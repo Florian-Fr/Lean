@@ -6,6 +6,7 @@ public import TopologicalFLM.FacetAlgorithms
 noncomputable section
 
 namespace TopologicalFLM.Algorithms
+open TopComb
 
 open CategoryTheory MonoidalCategory TauCeti
 attribute [local instance 1500] ModuleCat.instLinear

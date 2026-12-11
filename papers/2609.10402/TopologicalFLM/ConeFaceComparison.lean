@@ -8,6 +8,7 @@ public import TauCeti.AlgebraicTopology.Singular.Contractible
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 open CategoryTheory TauCeti
 variable {F V : Type} [Field F] [LinearOrder V] {K : AbstractSimplicialComplex V} {v : V}

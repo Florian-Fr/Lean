@@ -3,26 +3,27 @@ module
 public import AdmissiblePrescribable.OnlyIf.CaseA
 public import AdmissiblePrescribable.OnlyIf.CaseB
 public import AdmissiblePrescribable.If.Main
-public import AdmissiblePrescribable.Prime.Ozaydin
+public import TopComb.Prime.Ozaydin
 
 @[expose] public section
 
 /-!
 # Theorem 1.3 of arXiv:2612.02152
 
-The statements of the main theorem and its unconditional prime case (Blueprint Thm. 9.1,
-Cor. 9.2, Cor. 9.3). All definitions are in `AdmissiblePrescribable/Statement.lean`.
+The statements of the main theorem and its prime case (Blueprint Thm. 9.1, Cor. 9.3). All
+definitions are in `AdmissiblePrescribable/Statement.lean`.
 
 `theorem_1_3` is proved from Blueprint Props. 6.5, 7.1 and 8.5, with (OZ) and (AKS) as
 hypotheses. `theorem_1_3_prime` discharges (OZ) by `ozaydinInput_of_prime` (Blueprint App. C, via
 the simplicial Dold theorem of the vendored PaperLib); (AKS) is vacuous for primes.
 
-Both inputs are proved for every `r`: (OZ) is `ozaydinInput` (`Results/Volovikov.lean`, from
-Volovikov's theorem) and (AKS) is `AKS.aksInput` (`AKS/General.lean`). `Final.theorem_1_3` and
-`Final.theorem_1_3_bk` (`Results/Final.lean`) state Theorem 1.3 without them.
+Both inputs are proved for every `r`: (OZ) is `ozaydinInput` (`TopComb/Volovikov/Ozaydin.lean`, from
+Volovikov's theorem) and (AKS) is `AKS.aksInput` (`TopComb/AKS/General.lean`). `Final.theorem_1_3`
+and `Final.theorem_1_3_bk` (`Results/Final.lean`) state Theorem 1.3 without them.
 -/
 
 namespace AdmissiblePrescribable
+open TopComb
 
 /-- **Theorem 1.3** [paper], Blueprint Thm. 9.1. Let `r ≥ 2`, `d ≥ 3`,
 `0 ≤ d₁ ≤ ⋯ ≤ d_r ≤ d`, and `N ≥ r(d + 2)`. Assume the literature inputs (OZ) and (AKS). Then

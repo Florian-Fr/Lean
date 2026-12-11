@@ -8,6 +8,7 @@ public import TopologicalFLM.ExchangeTriangulation
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Exchange
 open Finset

@@ -6,6 +6,7 @@ public import TopologicalFLM.VerifiedSingularAlgebra
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms
+open TopComb
 
 open Table Module
 section Generic

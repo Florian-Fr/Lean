@@ -1,7 +1,7 @@
 module
 
 public import TopologicalFLM.Graphs
-public import TopologicalFLM.BoxComplex
+public import TopComb.Index.BoxComplex
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
@@ -11,7 +11,7 @@ For a graph `G` on `n` vertices the paper proves
 
 `ω(G) - 1 ≤ coind |B₀(G)| ≤ ind |B₀(G)| ≤ 4 ω(G) log²(2n)`
 
-(`Box.cliqueNum_coindex`, `CoindexGE.le_index`, `Box.index_bound`). The introduction then
+(`BoxComplex.cliqueNum_coindex`, `CoindexGE.le_index`, `Box.index_bound`). The introduction then
 remarks that approximating `ω` within `n^{1-ε}` is NP-hard for every `ε ∈ (0, 1)`
 (Zuckerman), so the same holds for `coind |B₀(G)|` and `ind |B₀(G)|`.
 
@@ -34,6 +34,7 @@ noncomputable section
 open Filter Asymptotics
 
 namespace TopologicalFLM.Box
+open TopComb TopComb.BoxComplex
 
 /-- For each `ε > 0`, eventually `4 log²(2n) + 1 ≤ n^{ε/2}`. -/
 theorem eventually_log_sq_le {ε : ℝ} (hε : 0 < ε) :

@@ -5,6 +5,7 @@ public import TopologicalFLM.PrintedAlgebra
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms
+open TopComb
 
 open Table
 variable {F : Type} [Field F] {A : Table F} {r k d : ℕ}

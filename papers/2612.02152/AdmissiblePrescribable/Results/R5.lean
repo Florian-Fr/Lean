@@ -1,14 +1,14 @@
 module
 
 public import AdmissiblePrescribable.Results.CoreLemma
-public import AdmissiblePrescribable.PLGen.C5
+public import TopComb.PLGen.C5
 
 @[expose] public section
 
 /-!
 # C5 proved: Theorems 7.1 and 1.6 (b) from C1♭ and C4′
 
-`gpApproxRelInput d : GPApproxRelInput d` (`PLGen/C5.lean`) proves C5 from the relative Core
+`gpApproxRelInput d : GPApproxRelInput d` (`TopComb/PLGen/C5.lean`) proves C5 from the relative Core
 Lemma (`RelCore/`). The theorems of `Results/CoreLemma.lean` therefore need only C1♭
 (`SurgeryCone`) and C4′ (`GPExtendInput`): `Codim2Inputs.of_C124`, `theorem_7_1_C124`,
 `theorem_1_6_b_C124`. (C2♭ is proved too, `whitneyCone`, and is not a hypothesis.)
@@ -17,10 +17,7 @@ Lemma (`RelCore/`). The theorems of `Results/CoreLemma.lean` therefore need only
 open Finset
 
 namespace AdmissiblePrescribable
-
-/-- **C5** (relative general-position approximation), proved. -/
-theorem gpApproxRelInput (d : ℕ) : GPApproxRelInput d :=
-  PLGen.gpApproxRelInput d
+open TopComb
 
 /-- `Codim2Inputs` from C1♭ (`SurgeryCone`) and C4′ (`GPExtendInput`). -/
 theorem Codim2Inputs.of_C124 {r d : ℕ} (surgery : SurgeryCone d)

@@ -7,6 +7,7 @@ public import TopologicalFLM.Sign
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Sign
 open Signed

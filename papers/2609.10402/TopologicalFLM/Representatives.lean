@@ -7,8 +7,10 @@ public import TopologicalFLM.Rank
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Signed
+open TopComb.Signed
 variable {X : Type*} [InvolutiveNeg X]
 def join (P : Finset X) : Label ↥P → X := Sum.elim Subtype.val (fun i => -i.val)
 

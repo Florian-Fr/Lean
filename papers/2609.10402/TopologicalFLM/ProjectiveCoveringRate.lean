@@ -1,13 +1,15 @@
 module
 
-public import TopologicalFLM.FiniteMeasureCover
-public import TopologicalFLM.RipsCoverIndex
-public import TopologicalFLM.SphericalCapCode
+public import TopComb.SphericalCodes.HittingSample
+public import TopComb.Rips.CoverIndex
+public import TopComb.SphericalCodes.Caps
+public import TopologicalFLM.RipsExponential
 
 @[expose] public section
 noncomputable section
 
 namespace TopologicalFLM.Rips
+open TopComb TopComb.Rips
 
 open Examples MeasureTheory Metric Set Real Filter Topology
 open scoped RealInnerProductSpace

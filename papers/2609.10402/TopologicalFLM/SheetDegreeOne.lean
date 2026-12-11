@@ -1,11 +1,12 @@
 module
 
 public import TopologicalFLM.SheetHeightCertificate
-public import TopologicalFLM.Stars
+public import TopComb.Simplicial.Stars
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets
+open TopComb
 
 open Height Topology CategoryTheory
 variable {V : Type} [LinearOrder V] {K : AbstractSimplicialComplex V} (t : Involution K)

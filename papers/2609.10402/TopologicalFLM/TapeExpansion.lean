@@ -7,6 +7,7 @@ public import TopologicalFLM.AlgorithmBudget
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 open TapeMachine.Bound Function
 abbrev Raw := Facets Label

@@ -1,0 +1,228 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A nonlinear Lazarev-Lieb theorem in Lean"
+  description: >-
+    Lean 4 / Mathlib proofs of all main results of Florian Frick and Matt Superdock,
+    A nonlinear Lazarev-Lieb theorem: L2-orthogonality via motion planning,
+    arXiv:1906.04417v2, including the Hobby-Rice theorem (Theorem 1.1). Covered results include the
+    abstract lifted motion-planning theorem, the nonlinear and linear Lazarev-Lieb
+    bounds, the sharper real coefficient bound, the forcing family, and the
+    coindex bounds. The general motion-planning machinery is in the shared
+    library TopComb. All proofs use only the standard Lean axioms.
+  authors:
+    - "AI coding agents under the direction of Florian Frick"
+  responsible_maintainers:
+    - "Florian Frick"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A nonlinear Lazarev-Lieb theorem: L2-orthogonality via motion planning"
+    authors:
+      - "Florian Frick"
+      - "Matt Superdock"
+    id: "arXiv:1906.04417"
+    type: "article"
+    location: >-
+      Theorems 1.1, 1.2, 1.3, 3.5, 5.1, 6.1, 6.2, Corollaries 1.4, 3.6 and
+      Definitions 3.2-3.4, with the supporting constructions used in their proofs.
+      Definition 3.1 is motivation only, and Propositions 2.1-2.4 (the paper's own
+      auxiliary results) are not formalized.
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Florian Frick requested and directs this formalization. This does not claim
+      that he has reviewed the resulting code or that the other author endorses it.
+
+related_formalizations:
+  - id: "../../lib"
+    relationship: "builds-on"
+    note: >-
+      TopComb is required by path. It provides TopComb.MotionPlanning and
+      TopComb.HobbyRice, the spheres and coindex (TopComb.Examples.Sphere,
+      TopComb.CoindexGE) and the vendored
+      PaperLib.Combinatorics.Configuration.BorsukUlam theorem in lib/Vendor.
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: "Pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842; Lean v4.36.0."
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+    note: >-
+      The shared library's pinned dependency at
+      d91980bdc255e6e50506be147ad9bcb88eb9fcc0. The proof modules use Mathlib, the
+      vendored PaperLib Borsuk-Ulam theorem and, through TopComb.Index (spheres,
+      coindex), TauCeti.
+
+status:
+  scope: >-
+    All main results are proved: Theorems 1.1, 1.2, 1.3, 3.5, 5.1, 6.1, 6.2 and
+    Corollaries 1.4, 3.6. The Hobby-Rice theorem (Theorem 1.1) includes an explicit
+    sign-change bound and integrability of the weighted products; its proof is
+    general and lives in TopComb.HobbyRice.
+    Definitions 3.2-3.4 are formalized; Definition 3.1 is motivation only.
+    Propositions 2.1-2.4 are the paper's own auxiliary results; the Lean proof of
+    Corollary 1.4 avoids them, so they are not formalized. The closing
+    homotopy-type question is not asserted as a theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "NonlinearLL.theorem_1_1"
+      file: "NonlinearLL/HobbyRice.lean"
+      sorry_count: 0
+    - declaration: "TopComb.hobby_rice"
+      file: "../../lib/TopComb/HobbyRice/Theorem.lean"
+      sorry_count: 0
+    - declaration: "TopComb.hobby_rice_sign"
+      file: "../../lib/TopComb/HobbyRice/Theorem.lean"
+      sorry_count: 0
+    - declaration: "TopComb.exists_signed_integral_partition"
+      file: "../../lib/TopComb/HobbyRice/Cuts.lean"
+      sorry_count: 0
+    - declaration: "NonlinearLL.lazarev_lieb_unbounded"
+      file: "NonlinearLL/Main.lean"
+      sorry_count: 0
+    - declaration: "NonlinearLL.exists_zero_w11_le"
+      file: "NonlinearLL/Main.lean"
+      sorry_count: 0
+    - declaration: "NonlinearLL.exists_zero_w11_le_finrank"
+      file: "NonlinearLL/Main.lean"
+      sorry_count: 0
+    - declaration: "NonlinearLL.lazarev_lieb"
+      file: "NonlinearLL/Main.lean"
+      sorry_count: 0
+    - declaration: "TopComb.MotionPlanning.exists_equivariant_sphere_map"
+      file: "../../lib/TopComb/MotionPlanning/Theorem.lean"
+      sorry_count: 0
+    - declaration: "TopComb.MotionPlanning.exists_equivariant_sphere_map_of_full"
+      file: "../../lib/TopComb/MotionPlanning/Theorem.lean"
+      sorry_count: 0
+    - declaration: "NonlinearLL.real_lazarev_lieb"
+      file: "NonlinearLL/RealImprovement.lean"
+      sorry_count: 0
+    - declaration: "NonlinearLL.exists_forcing_family"
+      file: "NonlinearLL/Forcing.lean"
+      sorry_count: 0
+    - declaration: "NonlinearLL.coindex_Yn"
+      file: "NonlinearLL/Coindex.lean"
+      sorry_count: 0
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "ChatGPT multi-agent coding"
+      tool_setup: >-
+        Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs
+        the build, the package and library axiom audits, and a kernel replay of the
+        package modules and the library's motion-planning and Hobby-Rice modules.
+  notes: "The Lean code was written by AI coding agents under the direction of Florian Frick."
+
+fidelity:
+  divergences: >-
+    Conventions confirmed by the author: Theorems 5.1 and 6.1 assume n >= 1, as the
+    paper implicitly does (for n = 0 every h has W11 norm at least 1, and a constant h
+    has norm exactly 1); Theorem 3.5 and Corollary 3.6 assume Y nonempty, as the paper
+    implicitly does (for Y and Z empty the hypotheses hold vacuously but there is no map
+    from S^n to Z), so both Lean theorems take an initial point y0 : Y.
+    Encodings: SmoothCircleMap uses smooth representatives R -> C of unit modulus on [0,1],
+    with the exact L1 pseudometric on that interval; L1 data are IntervalIntegrable functions
+    on [0,1]. w11 uses the integral of the norm and of the norm of derivWithin on [0,1].
+    Coindex is expressed by sphere maps (TopComb.CoindexGE): existence of an equivariant map
+    from S^n and nonexistence from S^(2n), not as an extended-integer supremum.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Independent agents checked the main statements, dimensions, constants,
+    smoothness, L1 topology, absence of hidden hypotheses, and both quantitative
+    bounds against the paper. Audit.lean, lib/Audit/MotionPlanning.lean and
+    lib/Audit/HobbyRice.lean guard the transitive axioms of the public results.
+    scripts/verify.sh builds the package with warnings as errors and replays all
+    29 paper, motion-planning and Hobby-Rice modules through
+    Lean's kernel. verification.txt records a run. No human review is claimed.
+
+alignment:
+  namespace: "NonlinearLL"
+  statements:
+    - source: "Theorem 1.1 (Hobby-Rice, cited)"
+      lean: "theorem_1_1 (from TopComb.hobby_rice_sign), TopComb.hobby_rice"
+      module: "NonlinearLL/HobbyRice.lean, ../../lib/TopComb/HobbyRice/Theorem.lean"
+      status: "proved"
+      note: >-
+        The proof is general and lives in the shared library TopComb.HobbyRice.
+        Both the monotone-counter formulation (TopComb.hobby_rice) and the
+        explicit measurable sign function with at most n sign changes
+        (TopComb.hobby_rice_sign) are proved, for every n >= 0; theorem_1_1 restates
+        the latter in the paper package.
+    - source: "Theorem 1.2 (Lazarev-Lieb, cited)"
+      lean: "lazarev_lieb_unbounded"
+      module: "NonlinearLL/Main.lean"
+      status: "proved"
+    - source: "Theorem 1.3"
+      lean: "exists_zero_w11_le, exists_zero_w11_le_finrank"
+      module: "NonlinearLL/Main.lean"
+      status: "proved"
+    - source: "Corollary 1.4"
+      lean: "lazarev_lieb"
+      module: "NonlinearLL/Main.lean"
+      status: "proved"
+    - source: "Definition 3.1 (motion planning algorithm)"
+      lean: ""
+      module: ""
+      status: "not-formalized"
+      note: "Motivation only; the theorems use the lifted version, Definition 3.2."
+    - source: "Definition 3.2 (lifted motion planning algorithm)"
+      lean: "TopComb.MotionPlanning.LiftedMPA"
+      module: "../../lib/TopComb/MotionPlanning/Basic.lean"
+      status: "defined"
+      note: "Uncurried: continuity on (0,1] x {(y0,y1) related} x [0,1]."
+    - source: "Definition 3.3 (full lifted motion planning algorithm)"
+      lean: "TopComb.MotionPlanning.exists_equivariant_sphere_map_of_full"
+      module: "../../lib/TopComb/MotionPlanning/Theorem.lean"
+      status: "defined"
+      note: "A full planner is a LiftedMPA for the trivial relation fun _ _ => True."
+    - source: "Definition 3.4 (positive points)"
+      lean: "TopComb.MotionPlanning.IsPositive"
+      module: "../../lib/TopComb/MotionPlanning/Geometry.lean"
+      status: "defined"
+    - source: "Theorem 3.5"
+      lean: "TopComb.MotionPlanning.exists_equivariant_sphere_map"
+      module: "../../lib/TopComb/MotionPlanning/Theorem.lean"
+      status: "proved"
+      note: "Y nonempty (an initial point y0), as the paper implicitly assumes; a convention confirmed by the author."
+    - source: "Corollary 3.6"
+      lean: "TopComb.MotionPlanning.exists_equivariant_sphere_map_of_full"
+      module: "../../lib/TopComb/MotionPlanning/Theorem.lean"
+      status: "proved"
+      note: "Y nonempty (an initial point y0), as the paper implicitly assumes; a convention confirmed by the author."
+    - source: "Theorem 5.1"
+      lean: "real_lazarev_lieb"
+      module: "NonlinearLL/RealImprovement.lean"
+      status: "proved"
+      note: "n >= 1, as the paper implicitly assumes; a convention confirmed by the author."
+    - source: "Theorem 6.1"
+      lean: "exists_forcing_family"
+      module: "NonlinearLL/Forcing.lean"
+      status: "proved"
+      note: "n >= 1, as the paper implicitly assumes; a convention confirmed by the author."
+    - source: "Theorem 6.2"
+      lean: "coindex_Yn"
+      module: "NonlinearLL/Coindex.lean"
+      status: "proved"
+    - source: "Propositions 2.1-2.4"
+      lean: ""
+      module: ""
+      status: "not-formalized"
+      note: >-
+        The paper's own auxiliary results on the topologies and measures of
+        Section 2. The Lean proof of Corollary 1.4 avoids them: it proves the
+        L1-continuity of h -> integral of f h directly (uniformContinuous_pairing).
+    - source: "Closing homotopy-type question"
+      lean: ""
+      module: ""
+      status: "open"
+
+acknowledgements: >-
+  This formalization builds on Mathlib, the vendored PaperLib Borsuk-Ulam proof,
+  and the shared TopComb library in this repository.

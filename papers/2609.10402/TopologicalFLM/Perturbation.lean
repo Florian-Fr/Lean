@@ -1,7 +1,7 @@
 module
 
 public import TopologicalFLM.Directional
-public import TopologicalFLM.MorseGenericity
+public import PaperLib.Geometry.Manifold.Transversality.MorseGenericity
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Tactic.Linarith
 

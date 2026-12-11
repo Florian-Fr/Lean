@@ -7,6 +7,7 @@ public import TopologicalFLM.SamplingFactor
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Sampling
+open TopComb TopComb.Sampling
 open TauCeti Topology Finset
 open scoped Classical
 

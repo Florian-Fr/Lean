@@ -1,89 +1,232 @@
-# formalization.yaml (v0.2): metadata for this formalization project.
-# [required] fields should be filled; everything else is optional.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
 
-version: "v0.2"
-
-# project - the formalization itself (not the source).
 project:
-  name: "Topological FLM in Lean 4"   # [required]
-  authors:                            # [required] who did the formalization
-    - "AI coding agents (the Lean code under TopologicalFLM/)"
-    - "Florian Frick (direction and maintenance)"
-  license: "Apache-2.0"               # [required]
+  name: "Topological FLM in Lean 4"
+  description: >-
+    A Lean 4 / Mathlib formalization of Frick, Hosseini, Myzelev, Narnapatti, Vasileuski, "A
+    Topological Figiel-Lindenstrauss-Milman Theorem and its Applications" (arXiv:2609.10402v2):
+    the topological FLM inequality (Theorem 2, its simplicial form and Theorem 12), projective
+    space triangulations (Section 3), the low-dimensional factorization through Postnikov sections
+    and the vertex bounds (Section 4, Theorems 7 and 29, Corollaries 8 and 23-28), and the
+    combinatorial and geometric applications of Section 5. The results are listed row by row in
+    RESULTS.md. All of them are proved without sorry from the standard axioms. The general part of
+    the formalization (the Z/2-index and Borsuk-Ulam, double covers, flag and box complexes,
+    Vietoris-Rips complexes of spheres, singular and mod-2 cohomology, Steenrod squares, de Rham's
+    theorem, truncated types and Postnikov sections, the cohomology of projective spaces,
+    Grassmannians, flag manifolds and the classical groups, covering spaces and Dold's theorem for
+    finite groups, Morse theory, spherical codes) is the shared library TopComb in ../../lib,
+    which this package requires.
+  authors:
+    - "AI coding agents under the direction of Florian Frick"
+  responsible_maintainers:
+    - "Florian Frick"
+  license: "Apache-2.0"
 
-# sources - what was formalized.
-sources:                              # [required] list of sources
-  - title: "A Topological Figiel–Lindenstrauss–Milman Theorem and its Applications"   # [required]
-    authors: ["Florian Frick", "Kaave Hosseini", "Eric Myzelev", "Arya Narnapatti", "Aliaksei Vasileuski"]   # [required]
-    id: "arXiv:2609.10402v2"          # [required]
-    type: "paper"
-    author_contacted: "yes"           # a paper author maintains this repository
-    prior_work: >
-      Built on Mathlib and Tau Ceti (pinned in lake-manifest.json). Some files are
-      verbatim copies of PaperLib sources from google-deepmind/formal-papers; see NOTICE.
+sources:
+  - title: "A Topological Figiel–Lindenstrauss–Milman Theorem and its Applications"
+    authors:
+      - "Florian Frick"
+      - "Kaave Hosseini"
+      - "Eric Myzelev"
+      - "Arya Narnapatti"
+      - "Aliaksei Vasileuski"
+    id: "arXiv:2609.10402v2"
+    type: "article"
+    location: >-
+      the paper's results, row by row in RESULTS.md; not formalized: the complexity theory in the
+      hardness remark of the introduction
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "A paper author maintains this repository."
 
-# how it was produced
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+    note: >-
+      Eight library modules used by this formalization adapt TauCeti proofs. See NOTICE.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+    note: >-
+      PaperLib/Combinatorics/Configuration/BorsukUlam.lean and
+      PaperLib/Geometry/Manifold/Transversality/MorseGenericity.lean are vendored unmodified under
+      ../../lib/Vendor/PaperLib (commit e40841e3, the same files as at 91adefe6); one theorem is
+      extracted from PaperLib's Sauer-Shelah file (TopologicalFLM/SauerShelah.lean). See NOTICE.
+  - id: "../../lib"
+    relationship: "builds-on"
+    note: >-
+      The shared library TopComb (namespace TopComb), required by path; it holds the general part
+      of this formalization.
+  - id: "https://github.com/Florian-Fr/Lean"
+    relationship: "other"
+    note: >-
+      An earlier release of this formalization that does not use the library (papers/2609.10402,
+      commit 0a85d7b).
+
 automation:
-  method: "agent-driven"              # [required] agents wrote the Lean code; a human chose the targets and reviewed the reader-facing summaries
-  models: []                          # not recorded here
-  framework: "OpenAI Codex, Claude Code"
-  notes: >
-    The Lean development was written by coding agents. A human set the scope, decided
-    which results to formalize and how to state the remaining gaps, and approved merges.
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex, Claude Code"
+      tool_setup: >-
+        Lean 4 and Lake with the Mathlib cache; scripts/verify.sh runs the build, an axiom audit,
+        the computational examples and a kernel replay, and scripts/check-export.sh checks the
+        endpoints with Nanoda.
+      prompting_notes: >-
+        A human set the scope and decided which results to formalize and how to state them.
+  notes: "The Lean code was written by AI coding agents under the direction of Florian Frick."
 
-# project status
 status:
-  scope: >
-    The paper's results, listed row by row in RESULTS.md. One step is not formalized:
-    the complexity theory in the hardness remark of the introduction (Zuckerman's
-    NP-hardness of approximating the clique number, and running times). The inequality
-    that carries that reduction is formalized (Box.clique_approximation).
+  scope: >-
+    The paper's results, listed row by row in RESULTS.md. One step is not formalized: the
+    complexity theory in the hardness remark of the introduction (Zuckerman's NP-hardness of
+    approximating the clique number, and running times). The inequality that carries that
+    reduction is formalized (Box.clique_approximation).
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms:                             # checked by Audit.lean for every listed endpoint
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
-  main_results:                       # all names in the TopologicalFLM namespace; full list in RESULTS.md and endpoints.txt
-    - { source: "Theorem 2", lean: ["topologicalFLM", "topologicalFLM_index"] }
-    - { source: "Corollary 4", lean: ["projective_triangulation"] }
-    - { source: "Theorem 5", lean: ["projective_triangulation_upper"] }
-    - { source: "Theorem 7", lean: ["Postnikov.postnikov_factor", "Postnikov.universal_factor"] }
-    - { source: "Theorem 12", lean: ["matrixBound", "matrixBound_index"] }
-    - { source: "Corollary 24", lean: ["Postnikov.cohomology_surj", "Postnikov.generated_bound"] }
-    - { source: "Steenrod-square example after Corollary 24", lean: ["Postnikov.steenrod_bound"] }
-    - { source: "Corollary 25", lean: ["ConnectedCover.principal_uniform"] }
-    - { source: "Theorem 29", lean: ["Algorithms.TapeMachine.FaceWords.theorem29_height_verified", "Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_verified"] }
-    - { source: "Theorem 30", lean: ["Sign.shattering_bound", "Flag.complex_bound"] }
-    - { source: "Corollary 32", lean: ["Box.index_bound", "Box.chromatic_bound"] }
-    - { source: "Theorem 36", lean: ["Ball.equilateral_and_lone", "Ball.quotient_space"] }
-    - { source: "Corollary 37", lean: ["Rips.antipodal_sample", "Rips.whole_sphere"] }
-    - { source: "Kabatiansky–Levenshtein bound [44]", lean: ["Rips.kabatiansky_levenshtein"] }
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    # Theorem 2
+    - declaration: "TopologicalFLM.topologicalFLM"
+      file: "TopologicalFLM/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Theorem 2
+    - declaration: "TopologicalFLM.topologicalFLM_index"
+      file: "TopologicalFLM/Bounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Corollary 4
+    - declaration: "TopologicalFLM.projective_triangulation"
+      file: "TopologicalFLM/Projective.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Theorem 5
+    - declaration: "TopologicalFLM.projective_triangulation_upper"
+      file: "TopologicalFLM/ProjectiveUpper.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Theorem 7
+    - declaration: "TopologicalFLM.Postnikov.postnikov_factor"
+      file: "TopologicalFLM/PostnikovFactor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Theorem 7
+    - declaration: "TopologicalFLM.Postnikov.universal_factor"
+      file: "TopologicalFLM/UniversalFactor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Theorem 12
+    - declaration: "TopologicalFLM.matrixBound"
+      file: "TopologicalFLM/Matrix.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Theorem 12
+    - declaration: "TopologicalFLM.matrixBound_index"
+      file: "TopologicalFLM/Bounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Corollary 24
+    - declaration: "TopologicalFLM.Postnikov.cohomology_surj"
+      file: "TopologicalFLM/CohomologyFactor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Corollary 24
+    - declaration: "TopologicalFLM.Postnikov.generated_bound"
+      file: "TopologicalFLM/GeneratedClasses.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Steenrod-square example after Corollary 24
+    - declaration: "TopologicalFLM.Postnikov.steenrod_bound"
+      file: "TopologicalFLM/SteenrodSquares.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Corollary 25
+    - declaration: "TopologicalFLM.ConnectedCover.principal_uniform"
+      file: "TopologicalFLM/FiniteGroupObstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Theorem 29
+    - declaration: "TopologicalFLM.Algorithms.TapeMachine.FaceWords.theorem29_height_verified"
+      file: "TopologicalFLM/VerifiedHeightMachine.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Theorem 29
+    - declaration: "TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_verified"
+      file: "TopologicalFLM/VerifiedSingularAlgebra.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Theorem 30
+    - declaration: "TopologicalFLM.Sign.shattering_bound"
+      file: "TopologicalFLM/PairShattering.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Theorem 30
+    - declaration: "TopologicalFLM.Flag.complex_bound"
+      file: "TopologicalFLM/FlagComplex.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Corollary 32
+    - declaration: "TopologicalFLM.Box.index_bound"
+      file: "TopologicalFLM/Graphs.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Corollary 32
+    - declaration: "TopologicalFLM.Box.chromatic_bound"
+      file: "TopologicalFLM/Graphs.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Theorem 36
+    - declaration: "TopologicalFLM.Ball.equilateral_and_lone"
+      file: "TopologicalFLM/Equilateral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Theorem 36
+    - declaration: "TopologicalFLM.Ball.quotient_space"
+      file: "TopologicalFLM/LOneQuotient.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Corollary 37
+    - declaration: "TopologicalFLM.Rips.antipodal_sample"
+      file: "TopologicalFLM/Rips.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Corollary 37
+    - declaration: "TopologicalFLM.Rips.whole_sphere"
+      file: "TopologicalFLM/Rips.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    # Kabatiansky-Levenshtein bound [44]
+    - declaration: "TopComb.Rips.kabatiansky_levenshtein"
+      file: "../../lib/TopComb/SphericalCodes/KabatianskyLevenshtein.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
 
-# fidelity
 fidelity:
-  divergences: >
-    Some proofs differ from the paper's (listed in RESULTS.md, Section 4): for example,
-    the unitary groups use natural cup-one squares, SO(n) uses the Spin double cover, and
-    closed symplectic manifolds go through de Rham's theorem. The vertex-estimate constant
-    C_r differs from the paper's because Lemma 21 is proved with a different epsilon_r.
-    Some statements are stronger than the paper's; see "Beyond the paper" in RESULTS.md.
-    Not formalized: the complexity-theory step of the hardness remark.
+  divergences: >-
+    RESULTS.md records the differences row by row. The vertex estimates of Section 4
+    (Postnikov.Estimates) use the explicit constant C_r = 2(r+2)(r+1)(2^(r+3)(r+2)!)^2, which is
+    2^O(r log r), where the paper has C_r = 2^O(r^2), because Lemma 21 is proved with a different
+    epsilon_r. In Theorem 36 the Lean d is the paper's d - 1. Some statements are stronger than the
+    paper's; see "Beyond the paper" in RESULTS.md. Not formalized: the complexity-theory step of
+    the hardness remark.
 
-# review status
 review:
-  status: "agent-reviewed"            # [required]
+  status: "agent-reviewed"
   reviewers:
     - "AI coding agents (statements checked against the paper)"
-  notes: >
-    Statements were checked against the paper by agents; the Lean code has not been
-    reviewed line by line by a human. Machine checks: scripts/verify.sh (build, axiom
-    audit, examples, kernel replay of every module with leanchecker) and
-    scripts/check-export.sh (independent check of the endpoints with Nanoda). The axiom
-    audit does not discharge hypotheses in a theorem's signature.
+  notes: >-
+    Statements were checked against the paper by agents; the Lean code has not been reviewed line
+    by line by a human. Machine checks: scripts/verify.sh (build, axiom audit, examples, kernel
+    replay of every module of this package with leanchecker), ../../lib/scripts/verify.sh (the
+    same for the library, including the guards of the results proved there) and
+    scripts/check-export.sh (independent check of the endpoints with Nanoda). The axiom audit does
+    not discharge hypotheses in a theorem's signature.
 
-# alignment - how source statements map to formal declarations.
 alignment:
-  note: "RESULTS.md maps each result of the paper to Lean declarations; Audit.lean prints every listed statement."
+  note: >-
+    RESULTS.md maps each result of the paper to Lean declarations; Audit.lean prints every listed
+    statement (names TopComb.* are in the shared library).
   result_map: "RESULTS.md"
   endpoints: "endpoints.txt"

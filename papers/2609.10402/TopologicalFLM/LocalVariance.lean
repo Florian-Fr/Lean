@@ -5,6 +5,7 @@ public import TopologicalFLM.SampleDimension
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Sampling
+open TopComb
 
 open TauCeti Topology Finset Module
 open scoped Classical

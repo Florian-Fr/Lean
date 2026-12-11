@@ -1,12 +1,13 @@
 module
 
-public import TopologicalFLM.SheetCupFormula
+public import TopComb.Cohomology.DoubleCover.SheetCup
 public import TopologicalFLM.FacetAction
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Realization
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets
+open TopComb
 
 open CategoryTheory Convexity AbstractSimplicialComplex Height Height.DoubleCover
 open scoped Simplicial

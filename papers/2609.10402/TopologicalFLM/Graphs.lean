@@ -3,33 +3,21 @@ module
 public import TopologicalFLM.Rank
 public import TopologicalFLM.Sphere
 public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import TopComb.Index.BoxComplex
 
 @[expose] public section
 
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Box
+open TopComb.BoxComplex
 variable {V : Type*} (G : SimpleGraph V)
 open Signed
-/-- B₀ allows either shore to be empty. -/
-def compatible : Label V → Label V → Prop
-  | .inl _, .inl _ => True
-  | .inr _, .inr _ => True
-  | .inl i, .inr j => G.Adj i j
-  | .inr i, .inl j => G.Adj i j
-
-def graph : Flag.Data (Label V) where
-  R := compatible G
-  s := flip V
-  ss := twice
-  symm := by rintro (a|a) (b|b) h <;> first | exact True.intro | exact G.adj_symm h
-  swap := by rintro (a|a) (b|b) <;> rfl
-  noPair := by rintro (a|a) <;> exact G.loopless.irrefl _
 
 variable [Fintype V] [Nonempty V]
-abbrev involution := Flag.flip (graph G)
 
 /-- Corollary 32, equation (40). -/
 theorem index_bound : index (involution G) ≤ ↑(4 * (G.cliqueNum : ℝ) * Real.log (2*(Fintype.card V : ℝ))^2 : ℝ) := by

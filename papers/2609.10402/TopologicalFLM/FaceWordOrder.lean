@@ -5,6 +5,7 @@ public import TopologicalFLM.BitMatrixCorrect
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FaceWords
+open TopComb
 
 variable {A : Type} [DecidableEq A]
 def number (s : A → A) (vs : List A) (a : A) := min (vs.idxOf a) (vs.idxOf (s a))

@@ -1,7 +1,7 @@
 module
 
-public import AdmissiblePrescribable.Prime.Ozaydin
-public import AdmissiblePrescribable.Prescribable.Inputs
+public import TopComb.Prime.Ozaydin
+public import TopComb.Prescribable.Inputs
 public import PaperLib.Geometry.Convex.Tverberg
 
 @[expose] public section
@@ -22,12 +22,12 @@ An affine map `[r]^{*(n+1)} → ℝ^d` is determined by its vertex images `p i v
   Carathéodory, PaperLib's `Convex.colorful_caratheodory_fintype`).
 * `theorem_9_4` (Soberón): `r` points with equal barycentric coordinates in pairwise disjoint
   faces with the same image (an orbit from 9.5).
-* `lemma_9_6_cyclic` (in `Prime/Ozaydin.lean`): the case of Dold's theorem used here: a
+* `lemma_9_6_cyclic` (in `TopComb/Prime/Ozaydin.lean`): the case of Dold's theorem used here: a
   `ℤ/p`-map `J p n → W_p^{⊕d}` has a zero if `p` is prime and `(p-1)d ≤ n`. It is also the core of
   `ozaydinInput_of_prime`.
 * `theorem_9_7`: for `r` prime the same holds for continuous maps.
 * `theorem_9_8`: for composite `r ≥ 4` and `d ≥ 3` it fails for continuous maps (given Özaydin's
-  `ℤ/r`-map, `OzaydinCyclicInput`; proved: `ozaydinCyclicInput`, `Cyclic/Map.lean`).
+  `ℤ/r`-map, `OzaydinCyclicInput`; proved: `ozaydinCyclicInput`, `TopComb/Cyclic/Map.lean`).
 -/
 
 noncomputable section
@@ -35,6 +35,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r d n : ℕ}
 

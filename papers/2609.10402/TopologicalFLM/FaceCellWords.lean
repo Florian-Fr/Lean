@@ -7,6 +7,7 @@ public import Mathlib.Data.List.Sort
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 open AbstractSimplicialComplex FieldMatrix
 variable {V : Type} [LinearOrder V] {K : AbstractSimplicialComplex V}

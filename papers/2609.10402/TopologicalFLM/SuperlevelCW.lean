@@ -1,11 +1,22 @@
 module
 
-public import TopologicalFLM.CellIndex
-public import TopologicalFLM.EquivariantLift
+public import TopComb.Covering.CellIndex
+public import TopComb.Covering.EquivariantLift
+public import TopComb.Morse.SuperlevelCW
+public import TopComb.Morse.Band
+public import TopComb.Morse.Stability
+public import TopologicalFLM.FreeCells
+public import TopologicalFLM.LocalEquivariant
+public import TopologicalFLM.LocalSampling
+public import TopologicalFLM.MorseBand
+public import TopologicalFLM.PermutationSimplex
+public import TopologicalFLM.SampleLaw
+public import TopologicalFLM.SamplingFactor
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.EquivariantMorse
+open TopComb TopComb.EquivariantMorse
 open Set Topology TopologicalSpace Module TauCeti ConnectedCover
 open scoped Manifold ContDiff
 variable {G E M : Type} [Group G] [Fintype G]
@@ -16,9 +27,6 @@ local notation "I" => 𝓘(ℝ,E)
 
 variable [ContMDiffConstSMul 𝓘(ℝ,E) ∞ G M]
 
-def CellBand (G M : Type) [Group G] [TopologicalSpace M] [MulAction G M] (S T : Set M) (d : ℕ) :=
-  ∃ (W : Set M) (h : Stable G W), S ⊆ W ∧ W ⊆ T ∧ letI := h.act; HasFreeCW G W d
-
 theorem superlevel_cw_of_inputs (density : DensityInput)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) 2 f) (hi : ∀ (t : G) x,f (t • x) = f x)
     {a b : ℝ} (hab : a < b) (hc : IsCompact {x | a ≤ f x}) (hfree : FreeOn G {x | a ≤ f x})
@@ -28,8 +36,6 @@ theorem superlevel_cw_of_inputs (density : DensityInput)
   let _ := h.act
   exact ⟨W,h,h₁,h₂,h₃.freeCW⟩
 
-def atLevel (g : G) (f : M → ℝ) (hi : ∀ (t : G) x,f (t • x) = f x) (b : ℝ) :
-    {x // b ≤ f x} → {x // b ≤ f x} := fun x => ⟨g • x.val,by rw [hi];exact x.2⟩
 theorem superlevel_index_of_inputs (density : DensityInput)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) 2 f) (hi : ∀ (t : G) x,f (t • x) = f x)
     {a b : ℝ} (hab : a < b) (hc : IsCompact {x | a ≤ f x}) (hfree : FreeOn G {x | a ≤ f x})

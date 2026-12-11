@@ -5,6 +5,7 @@ public import TopologicalFLM.AlgorithmBudget
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms
+open TopComb
 
 open Postnikov CategoryTheory MonoidalCategory TauCeti Topology
 attribute [local instance 1500] ModuleCat.instLinear

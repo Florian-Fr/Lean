@@ -6,6 +6,7 @@ public import TopologicalFLM.Theorem29
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 open Sheets
 /-- The routine from earlier literature is only needed on a list of

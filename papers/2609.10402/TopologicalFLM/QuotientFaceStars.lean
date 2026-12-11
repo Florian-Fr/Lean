@@ -1,11 +1,12 @@
 module
 
 public import TopologicalFLM.OrbitFaceOrder
-public import TopologicalFLM.Stars
+public import TopComb.Simplicial.Stars
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets.FaceStars
+open TopComb
 
 open Set Topology AbstractSimplicialComplex TauCeti.SetLike
 open FaceOrder (rank)

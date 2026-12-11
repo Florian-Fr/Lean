@@ -5,6 +5,7 @@ public import TopologicalFLM.TapeRing
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 variable {A B C : Type} [Wire A] [Wire B] [Wire C]
 def Faithful (A : Type) [Wire A] := Function.Injective (enc (A := A))

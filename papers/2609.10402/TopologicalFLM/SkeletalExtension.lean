@@ -1,13 +1,14 @@
 module
 
 public import TopologicalFLM.Failure
-public import TopologicalFLM.Truncated
+public import TopComb.Homotopy.Truncated
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
 
 @[expose] public section
 noncomputable section
 open Finset
 namespace TopologicalFLM.Neighborhood
+open TopComb
 open AbstractSimplicialComplex TauCeti.SetLike Topology
 open scoped Classical
 variable {I V : Type*} [Fintype V] (K : AbstractSimplicialComplex V)

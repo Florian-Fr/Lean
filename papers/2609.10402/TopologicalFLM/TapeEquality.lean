@@ -5,6 +5,7 @@ public import TopologicalFLM.FaithfulOutput
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 open Function TapeMachine.Bound
 def head (x : Label) := decide (x.bits.head? = some true)

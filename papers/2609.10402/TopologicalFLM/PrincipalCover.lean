@@ -3,26 +3,17 @@ module
 public import TopologicalFLM.Projective
 public import Mathlib.Topology.Covering.Quotient
 public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import TopComb.Covering.Principal
 
 @[expose] public section
 noncomputable section
 open Finset
 namespace TopologicalFLM.ConnectedCover
+open TopComb TopComb.ConnectedCover
 
 open Set Topology
 variable {E B I G : Type*} [TopologicalSpace B] [TopologicalSpace E] [Group G] [MulAction G E]
 variable {p : C(E,B)} {τ : C(E,E)}
-theorem section_over (hp : IsQuotientCoveringMap p G) (U : Set B) [ContractibleSpace U] :
-    ∃ l : C(U,E), ∀ x, p (l x) = x.val := by
-  obtain ⟨b, ⟨H⟩⟩ := id_nullhomotopic U
-  obtain ⟨e,he⟩ := hp.surjective b
-  let K : C(unitInterval × U, B) := ⟨fun z => (H.symm z).val, continuous_subtype_val.comp H.symm.continuous⟩
-  have h0 : ∀ x, K (0,x) = p e := fun x => (congrArg Subtype.val (H.symm.apply_zero x)).trans he.symm
-  let L := hp.isCoveringMap.liftHomotopy K (ContinuousMap.const U e) h0
-  refine ⟨⟨fun x => L (1,x), by fun_prop⟩, fun x => ?_⟩
-  exact (congrFun (hp.isCoveringMap.liftHomotopy_lifts K (ContinuousMap.const U e) h0) (1,x)).trans
-    (congrArg Subtype.val (H.symm.apply_one x))
-
 
 theorem sections [Fintype I] [Nontrivial I] [NormalSpace E] (hp : IsCoveringMap p)
     (hi : Function.Involutive τ) (deck : ∀ x, p (τ x) = p x) (free : ∀ x, τ x ≠ x)
@@ -67,14 +58,14 @@ theorem sections [Fintype I] [Nontrivial I] [NormalSpace E] (hp : IsCoveringMap 
   have rev (i) (x : E) (hx : x ∈ S (s i)) : τ x ∈ S i := by
     have hr := he (s i) x hx
     rwa [hs] at hr
-  let A : Flag.Data I :=
+  let A : FlagComplex.Data I :=
     { R := fun i j => ∃ x, x ∈ S i ∧ x ∈ S j
       s := s
       ss := hs
       symm := fun _ _ ⟨x,h,k⟩ => ⟨x,k,h⟩
       swap := fun i j => ⟨fun ⟨x,h,k⟩ => ⟨τ x,rev i x h,he j x k⟩,fun ⟨x,h,k⟩ => ⟨τ x,he i x h,rev j x k⟩⟩
       noPair := fun i ⟨x,h,k⟩ => dis i x h (rev i x k) }
-  have rank : Flag.RankLE A 1 := by
+  have rank : FlagComplex.RankLE A 1 := by
     intro C hC
     apply Finset.card_le_one.mpr
     intro a ha b hb
@@ -84,9 +75,6 @@ theorem sections [Fintype I] [Nontrivial I] [NormalSpace E] (hp : IsCoveringMap 
   simpa using Flag.open_bound A hi S so hc he (fun _ _ x h k => ⟨x,h,k⟩) Nat.zero_lt_one rank
 
 variable [Fintype G]
-omit [Fintype G] in
-def action (hp : IsQuotientCoveringMap p G) (t : G) : C(E,E) :=
-  ⟨fun x => t • x,hp.continuous_const_smul t⟩
 
 theorem principal [Fintype I] [Nonempty I] [NormalSpace E] (hp : IsQuotientCoveringMap p G)
     (t : G) (ht : t*t = 1) (ht' : t ≠ 1)

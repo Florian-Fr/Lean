@@ -7,6 +7,7 @@ public import TopologicalFLM.RingProgram
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 open Function TapeMachine.Bound
 abbrev Col (F : Type) := List F

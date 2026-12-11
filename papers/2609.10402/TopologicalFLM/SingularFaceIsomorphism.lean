@@ -7,6 +7,7 @@ public import TopologicalFLM.PositiveFaceDetection
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 open CategoryTheory TauCeti AffineRounding
 attribute [local instance 1500] ModuleCat.instLinear

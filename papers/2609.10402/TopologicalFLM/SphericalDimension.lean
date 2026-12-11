@@ -7,6 +7,7 @@ public import TopologicalFLM.VCBound
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Sign
+open TopComb
 
 open Signed Examples
 open scoped Classical

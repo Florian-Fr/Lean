@@ -8,6 +8,7 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Sample
 open Finset Function

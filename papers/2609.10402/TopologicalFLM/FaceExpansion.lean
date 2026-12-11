@@ -6,6 +6,7 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Skeleton
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms
+open TopComb
 
 open Postnikov Finset
 variable {V : Type} [DecidableEq V]

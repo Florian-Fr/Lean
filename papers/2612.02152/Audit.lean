@@ -1,3 +1,9 @@
+module
+
+-- A `module`, so that only the public part of each imported module is mapped: as a plain file,
+-- with the library's LML development in its import closure, it exceeds the default memory-map
+-- limit (`vm.max_map_count` 65530). `#print axioms` still sees every proof.
+
 import AdmissiblePrescribable
 
 /-! # Axiom audit
@@ -6,26 +12,35 @@ Prints the final statements and checks that every one of them, and the main inte
 depends on no axioms beyond `propext`, `Classical.choice` and `Quot.sound` (in particular on no
 `sorryAx`). Run with `lake env lean -DwarningAsError=true Audit.lean`.
 
-To read the statements one needs the definitions in `AdmissiblePrescribable/Statement.lean` and
-`AdmissiblePrescribable/Prescribable/Defs.lean`; the chessboard complex `sigmaCx`
-(`Spaces/Chessboard.lean`, Theorem 8.4); the paper's Bousfield–Kan model `HocolimG` of
+To read the statements one needs the definitions in `AdmissiblePrescribable/Statement.lean` and,
+in the library (`../../lib`, namespace `TopComb`), `TopComb/Basic/Defs.lean` and
+`TopComb/Prescribable/Defs.lean`; the chessboard complex `sigmaCx`
+(`TopComb/Spaces/Chessboard.lean`, Theorem 8.4); the paper's Bousfield–Kan model `HocolimG` of
 `hocolim(G)` with its action `bkAct` (`Spaces/BKModel.lean`, the `_bk` form of Theorem 1.3); the
-input statements in `Prescribable/Inputs.lean` and `PL/Inputs.lean` (`MWPosInput` is the only one
-that is not proved; `MWInput` is the statement of [paper, Thm. 4.3, ⇐]); and, for the
-codimension-2 results, the definitions in `PL/` (cells, `twist`, `cobdry`, `IsGP`, `IsStrongGP`,
-`localSign`, `phi`) and the statements `FingerMove`, `GlobalDisjunction` (`PL/Moves.lean`) and
-`GlobalDisjunctionStmt` (`PLTop/Disjunction.lean`) of Lemma 5.1 and Theorem 6.1.
+input statements in `TopComb/Prescribable/Inputs.lean` and `TopComb/PL/Inputs.lean` (all proved;
+`MWPosInput` by the library's `TopComb.mwPosInput`, `MWInput` is the statement of [paper, Thm. 4.3,
+⇐]); and, for
+the codimension-2 results, the definitions in `TopComb/PL/` (cells, `twist`, `cobdry`, `IsGP`,
+`IsStrongGP`, `localSign`, `phi`) and the statements `FingerMove`, `GlobalDisjunction`
+(`TopComb/PL/Moves.lean`) and `GlobalDisjunctionStmt` (`TopComb/PLTop/Disjunction.lean`) of
+Lemma 5.1 and Theorem 6.1.
 
 After the final results come the main intermediate results. Some intermediate forms take inputs
-as hypotheses that are proved elsewhere in the project; the comments say so. -/
+as hypotheses that are proved elsewhere in the project; the comments say so. The guards of the
+library's results (the literature results, the PL topology of Lemma 5.1 and Theorem 6.1, …) are
+in the library's `Audit.lean`. -/
 
--- The final results (`Results/Final.lean`), one per result of the paper. The only hypothesis
--- that is not proved is `MWPosInput r d`, in the general codimension-3 forms.
+-- The final results (`Results/Final.lean`, and `MWPos/LMLFinal.lean` for the general
+-- codimension-3 forms and `mwInput`), one per result of the paper, all unconditional.
+-- `Results/Final.lean` cannot import the library's proof of `MWPosInput` (memory-map limit), so
+-- it states those forms with the hypothesis `MWPosInput r d` (`*_of_mwPosInput`);
+-- `MWPos/LMLFinal.lean` discharges it.
 #check AdmissiblePrescribable.Final.theorem_6_1
 #check AdmissiblePrescribable.Final.theorem_6_1_stmt
 #check AdmissiblePrescribable.Final.lemma_5_1
 #check AdmissiblePrescribable.Final.corollary_5_2
 #check AdmissiblePrescribable.Final.mwInput
+#check AdmissiblePrescribable.Final.mwInput_of_mwPosInput
 #check AdmissiblePrescribable.Final.theorem_1_3
 #check AdmissiblePrescribable.Final.theorem_1_3_bk
 #check AdmissiblePrescribable.Final.theorem_1_5
@@ -33,9 +48,11 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 #check AdmissiblePrescribable.Final.theorem_4_1
 #check AdmissiblePrescribable.Final.theorem_4_2
 #check AdmissiblePrescribable.Final.theorem_4_3
+#check AdmissiblePrescribable.Final.theorem_4_3_of_mwPosInput
 #check AdmissiblePrescribable.Final.theorem_4_3_eq
 #check AdmissiblePrescribable.Final.theorem_4_3_onlyIf
 #check AdmissiblePrescribable.Final.theorem_1_6_a
+#check AdmissiblePrescribable.Final.theorem_1_6_a_of_mwPosInput
 #check AdmissiblePrescribable.Final.theorem_1_6_a_eq
 #check AdmissiblePrescribable.Final.theorem_7_1
 #check AdmissiblePrescribable.Final.theorem_1_6_b
@@ -44,10 +61,12 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 #check AdmissiblePrescribable.Final.theorem_1_2_i
 #check AdmissiblePrescribable.Final.theorem_1_2_ii_a_dhat
 #check AdmissiblePrescribable.Final.theorem_1_2_ii_a
+#check AdmissiblePrescribable.Final.theorem_1_2_ii_a_of_mwPosInput
 #check AdmissiblePrescribable.Final.theorem_1_2_ii_a_eq
 #check AdmissiblePrescribable.Final.theorem_1_2_ii_b
 #check AdmissiblePrescribable.Final.theorem_1_4_a_dhat
 #check AdmissiblePrescribable.Final.theorem_1_4_a
+#check AdmissiblePrescribable.Final.theorem_1_4_a_of_mwPosInput
 #check AdmissiblePrescribable.Final.theorem_1_4_a_eq
 #check AdmissiblePrescribable.Final.theorem_1_4_b
 #check AdmissiblePrescribable.Final.not_topAPConjecture_3_8
@@ -89,6 +108,10 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Final.mwInput
 
+/-- info: 'AdmissiblePrescribable.Final.mwInput_of_mwPosInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.mwInput_of_mwPosInput
+
 /-- info: 'AdmissiblePrescribable.Final.theorem_1_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Final.theorem_1_3
@@ -117,6 +140,10 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Final.theorem_4_3
 
+/-- info: 'AdmissiblePrescribable.Final.theorem_4_3_of_mwPosInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.theorem_4_3_of_mwPosInput
+
 /-- info: 'AdmissiblePrescribable.Final.theorem_4_3_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Final.theorem_4_3_eq
@@ -128,6 +155,10 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 /-- info: 'AdmissiblePrescribable.Final.theorem_1_6_a' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Final.theorem_1_6_a
+
+/-- info: 'AdmissiblePrescribable.Final.theorem_1_6_a_of_mwPosInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.theorem_1_6_a_of_mwPosInput
 
 /-- info: 'AdmissiblePrescribable.Final.theorem_1_6_a_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -161,6 +192,10 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Final.theorem_1_2_ii_a
 
+/-- info: 'AdmissiblePrescribable.Final.theorem_1_2_ii_a_of_mwPosInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.theorem_1_2_ii_a_of_mwPosInput
+
 /-- info: 'AdmissiblePrescribable.Final.theorem_1_2_ii_a_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Final.theorem_1_2_ii_a_eq
@@ -176,6 +211,10 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 /-- info: 'AdmissiblePrescribable.Final.theorem_1_4_a' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Final.theorem_1_4_a
+
+/-- info: 'AdmissiblePrescribable.Final.theorem_1_4_a_of_mwPosInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.theorem_1_4_a_of_mwPosInput
 
 /-- info: 'AdmissiblePrescribable.Final.theorem_1_4_a_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -273,13 +312,6 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_3_prime
 
--- (OZ) for primes (Blueprint App. C).
-#check AdmissiblePrescribable.ozaydinInput_of_prime
-
-/-- info: 'AdmissiblePrescribable.ozaydinInput_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.ozaydinInput_of_prime
-
 -- Prop. 6.5 (Case A).
 #check AdmissiblePrescribable.exists_srMap_caseA
 
@@ -328,19 +360,6 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 /-- info: 'AdmissiblePrescribable.theorem_3_1_cx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_3_1_cx
-
--- Lemma 2.3 (deleted-join lift), for Δ_N and for a complex K.
-#check AdmissiblePrescribable.exists_srMap_Sigma_of_Pi
-
-/-- info: 'AdmissiblePrescribable.exists_srMap_Sigma_of_Pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.exists_srMap_Sigma_of_Pi
-
-#check AdmissiblePrescribable.exists_srMap_SigmaK_of_PiK
-
-/-- info: 'AdmissiblePrescribable.exists_srMap_SigmaK_of_PiK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.exists_srMap_SigmaK_of_PiK
 
 -- Combined existence for a complex K.
 #check AdmissiblePrescribable.exists_srMap_PiK_SW
@@ -411,13 +430,6 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 /-- info: 'AdmissiblePrescribable.theorem_9_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_9_4
-
--- Lemma 9.6 (Dold), the ℤ/p case used in §9.1; core of ozaydinInput_of_prime.
-#check AdmissiblePrescribable.lemma_9_6_cyclic
-
-/-- info: 'AdmissiblePrescribable.lemma_9_6_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.lemma_9_6_cyclic
 
 -- Theorem 9.7 (continuous orbit collapse, r prime), unconditional.
 #check AdmissiblePrescribable.theorem_9_7
@@ -496,40 +508,12 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_4_1
 
--- Perles–Sigron: strong general position exists (= PerlesSigronInput), proved.
-#check AdmissiblePrescribable.perlesSigronInput
-
-/-- info: 'AdmissiblePrescribable.perlesSigronInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.perlesSigronInput
-
 -- Theorem 4.1 (lower bound), unconditional.
 #check AdmissiblePrescribable.theorem_4_1'
 
 /-- info: 'AdmissiblePrescribable.theorem_4_1'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_4_1'
-
--- Colorful partitions with prescribed class sizes (proof of Thm 9.2), unconditional.
-#check AdmissiblePrescribable.exists_colorful
-
-/-- info: 'AdmissiblePrescribable.exists_colorful' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.exists_colorful
-
--- The limiting argument: occurring partitions form a closed set.
-#check AdmissiblePrescribable.isClosed_occurs
-
-/-- info: 'AdmissiblePrescribable.isClosed_occurs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.isClosed_occurs
-
--- Sanity check: PorInput holds for r = 1.
-#check AdmissiblePrescribable.porInput_one
-
-/-- info: 'AdmissiblePrescribable.porInput_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.porInput_one
 
 -- Theorem 9.2, with PorInput.
 #check AdmissiblePrescribable.theorem_9_2
@@ -552,13 +536,6 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_8
 
--- Pór's theorem, occurrence direction (= PorInput), proved for all r, d.
-#check AdmissiblePrescribable.porInput
-
-/-- info: 'AdmissiblePrescribable.porInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.porInput
-
 -- Theorem 9.2, unconditional.
 #check AdmissiblePrescribable.theorem_9_2'
 
@@ -580,55 +557,6 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_8'
 
--- Pór: colourful colourings occur in every long sequence in general position.
-#check AdmissiblePrescribable.occurs_of_generic
-
-/-- info: 'AdmissiblePrescribable.occurs_of_generic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.occurs_of_generic
-
--- Pór: colourful colourings of q-ordered sequences are Tverberg partitions.
-#check AdmissiblePrescribable.tverberg_of_ordQ
-
-/-- info: 'AdmissiblePrescribable.tverberg_of_ordQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.tverberg_of_ordQ
-
--- Pór, Thm 1.3: universality of stretched sequences.
-#check AdmissiblePrescribable.universal
-
-/-- info: 'AdmissiblePrescribable.universal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.universal
-
--- Pór, Lemma 3.2: one stretching stage.
-#check AdmissiblePrescribable.stage
-
-/-- info: 'AdmissiblePrescribable.stage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.stage
-
--- Pór, Lemma 2.1: linear functions along q-ordered sequences.
-#check AdmissiblePrescribable.plines
-
-/-- info: 'AdmissiblePrescribable.plines' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.plines
-
--- Finite Ramsey theorem for hypergraphs.
-#check AdmissiblePrescribable.ramsey_fin
-
-/-- info: 'AdmissiblePrescribable.ramsey_fin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.ramsey_fin
-
--- Sequences in general position are dense.
-#check AdmissiblePrescribable.dense_generic
-
-/-- info: 'AdmissiblePrescribable.dense_generic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.dense_generic
-
 -- Lemma 2.3 for Theorem 8.4: a counterexample gives an S_r-map Sigma -> W^{d+1} \ 0.
 #check AdmissiblePrescribable.exists_srMap_SigmaSet_of_not_topPrescribableAt
 
@@ -637,41 +565,6 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
  Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.exists_srMap_SigmaSet_of_not_topPrescribableAt
-
--- The regular embedding (Z/p)^a -> S_r (proved).
-#check AdmissiblePrescribable.exists_regular_subgroup
-
-/-- info: 'AdmissiblePrescribable.exists_regular_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.exists_regular_subgroup
-
--- A transitive subgroup has no fixed point on S(W_r^{D}).
-#check AdmissiblePrescribable.exists_tupAct_ne_of_transitive
-
-/-- info: 'AdmissiblePrescribable.exists_tupAct_ne_of_transitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.exists_tupAct_ne_of_transitive
-
--- Reduction to VolovikovInput: no S_r-map from an m-connected space to W_r^{D} \ 0.
-#check AdmissiblePrescribable.not_isNConnected_of_map_Wne
-
-/-- info: 'AdmissiblePrescribable.not_isNConnected_of_map_Wne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.not_isNConnected_of_map_Wne
-
--- Fidelity check: VolovikovInput holds for r prime (Dold's theorem).
-#check AdmissiblePrescribable.volovikovInput_prime
-
-/-- info: 'AdmissiblePrescribable.volovikovInput_prime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.volovikovInput_prime
-
--- Volovikov's theorem (= VolovikovInput), proved for all r, D.
-#check AdmissiblePrescribable.Volovikov.volovikovInput
-
-/-- info: 'AdmissiblePrescribable.Volovikov.volovikovInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Volovikov.volovikovInput
 
 -- Theorem 8.4, prime powers, only the counterexample as hypothesis.
 #check AdmissiblePrescribable.theorem_8_4'
@@ -693,13 +586,6 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 /-- info: 'AdmissiblePrescribable.theorem_8_4_codim3'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_8_4_codim3'
-
--- (OZ_{r,D}) from Volovikov's theorem, for every r and D.
-#check AdmissiblePrescribable.ozaydinInput
-
-/-- info: 'AdmissiblePrescribable.ozaydinInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.ozaydinInput
 
 -- Theorem 1.3 for r a prime power, unconditional.
 #check AdmissiblePrescribable.theorem_1_3_primePow
@@ -783,118 +669,12 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_2_i'
 
--- Özaydin cyclic: independence of the character slots of W_r^{⊕d}.
-#check AdmissiblePrescribable.Cyclic.slotSum_eq_zero
-
-/-- info: 'AdmissiblePrescribable.Cyclic.slotSum_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Cyclic.slotSum_eq_zero
-
--- Özaydin cyclic: the pair value vanishes only at zero weights.
-#check AdmissiblePrescribable.Cyclic.pval_eq_zero
-
-/-- info: 'AdmissiblePrescribable.Cyclic.pval_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Cyclic.pval_eq_zero
-
--- Özaydin cyclic: assembly of the Z/r-map from slot values.
-#check AdmissiblePrescribable.Cyclic.exists_map_of_slots
-
-/-- info: 'AdmissiblePrescribable.Cyclic.exists_map_of_slots' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Cyclic.exists_map_of_slots
-
--- Özaydin cyclic: tight block for r even, r ≥ 6.
-#check AdmissiblePrescribable.Cyclic.exists_map_even
-
-/-- info: 'AdmissiblePrescribable.Cyclic.exists_map_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Cyclic.exists_map_even
-
--- Özaydin cyclic: tight block for r = 4, d ≥ 3.
-#check AdmissiblePrescribable.Cyclic.exists_map_four
-
-/-- info: 'AdmissiblePrescribable.Cyclic.exists_map_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Cyclic.exists_map_four
-
--- Özaydin cyclic: tight block for r odd composite.
-#check AdmissiblePrescribable.Cyclic.exists_map_odd
-
-/-- info: 'AdmissiblePrescribable.Cyclic.exists_map_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Cyclic.exists_map_odd
-
--- (OZ^cyc_{r,d}) for every r and d.
-#check AdmissiblePrescribable.ozaydinCyclicInput
-
-/-- info: 'AdmissiblePrescribable.ozaydinCyclicInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.ozaydinCyclicInput
-
 -- Theorem 9.8, unconditional.
 #check AdmissiblePrescribable.theorem_9_8'
 
 /-- info: 'AdmissiblePrescribable.theorem_9_8'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_9_8'
-
--- Volovikov A: character cover of S(W_r^{D}).
-#check AdmissiblePrescribable.Volovikov.exists_character_cover
-
-/-- info: 'AdmissiblePrescribable.Volovikov.exists_character_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Volovikov.exists_character_cover
-
--- Volovikov D1: cup with e is injective on H*(B(Z/p); F_p).
-#check AdmissiblePrescribable.Volovikov.exists_injective_singularCup
-
-/-- info: 'AdmissiblePrescribable.Volovikov.exists_injective_singularCup' depends on axioms: [propext,
- Classical.choice,
- Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Volovikov.exists_injective_singularCup
-
--- Volovikov D2: Kunneth step for elementary abelian p-groups.
-#check AdmissiblePrescribable.Volovikov.injective_singularCup_classifyingSpaceMap
-
-/-- info: 'AdmissiblePrescribable.Volovikov.injective_singularCup_classifyingSpaceMap' depends on axioms: [propext,
- Classical.choice,
- Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Volovikov.injective_singularCup_classifyingSpaceMap
-
--- Volovikov B: products vanish on Borel constructions of covered spaces.
-#check AdmissiblePrescribable.Volovikov.singularCohomologyMap_borelBaseProj_cupProd_eq_zero
-
-/-- info: 'AdmissiblePrescribable.Volovikov.singularCohomologyMap_borelBaseProj_cupProd_eq_zero' depends on axioms: [propext,
- Classical.choice,
- Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Volovikov.singularCohomologyMap_borelBaseProj_cupProd_eq_zero
-
--- Volovikov C: injectivity from connectivity.
-#check AdmissiblePrescribable.Volovikov.injective_borelBaseProj_singularCohomologyMap_of_isNConnected
-
-/-- info: 'AdmissiblePrescribable.Volovikov.injective_borelBaseProj_singularCohomologyMap_of_isNConnected' depends on axioms: [propext,
- Classical.choice,
- Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Volovikov.injective_borelBaseProj_singularCohomologyMap_of_isNConnected
-
--- Purity of the chessboard complex.
-#check AdmissiblePrescribable.isPure_sigmaCx
-
-/-- info: 'AdmissiblePrescribable.isPure_sigmaCx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.isPure_sigmaCx
-
--- Kozlov Thm 12.3(2) via PaperLib: shellable (k+1)-dim => k-connected.
-#check AdmissiblePrescribable.isNConnected_of_isShellable
-
-/-- info: 'AdmissiblePrescribable.isNConnected_of_isShellable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.isNConnected_of_isShellable
 
 -- Theorem 8.4, connectivity (both models of Sigma), with VolovikovInput.
 #check AdmissiblePrescribable.not_isNConnected_sigma
@@ -938,69 +718,6 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_8_4_codim3_prime
 
--- the action sign `blockSign` matches the paper's generator formula.
-#check AdmissiblePrescribable.blockSign_swap
-
-/-- info: 'AdmissiblePrescribable.blockSign_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.blockSign_swap
-
--- `blockSign` is a cocycle, so the twisted action on cells is an action.
-#check AdmissiblePrescribable.blockSign_mul
-
-/-- info: 'AdmissiblePrescribable.blockSign_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.blockSign_mul
-
--- the orbit cochains `c_μ` are equivariant.
-#check AdmissiblePrescribable.isEquivariant_orbitCochain
-
-/-- info: 'AdmissiblePrescribable.isEquivariant_orbitCochain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.isEquivariant_orbitCochain
-
--- inductive step of Cor. 5.2.
-#check AdmissiblePrescribable.exists_cnorm_sub_orbitCochain_lt
-
-/-- info: 'AdmissiblePrescribable.exists_cnorm_sub_orbitCochain_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.exists_cnorm_sub_orbitCochain_lt
-
--- the coboundary preserves equivariant cochains.
-#check AdmissiblePrescribable.IsEquivariant.cobdry
-
-/-- info: 'AdmissiblePrescribable.IsEquivariant.cobdry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.IsEquivariant.cobdry
-
--- `δ ∘ δ = 0`.
-#check AdmissiblePrescribable.cobdry_cobdry
-
-/-- info: 'AdmissiblePrescribable.cobdry_cobdry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.cobdry_cobdry
-
--- orientation change of the local intersection sign under permuting factors.
-#check AdmissiblePrescribable.localSign_tupAct
-
-/-- info: 'AdmissiblePrescribable.localSign_tupAct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.localSign_tupAct
-
--- `φ_f` is an equivariant cochain.
-#check AdmissiblePrescribable.isEquivariant_phi
-
-/-- info: 'AdmissiblePrescribable.isEquivariant_phi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.isEquivariant_phi
-
--- vanishing intersection number gives two coincidences of opposite signs.
-#check AdmissiblePrescribable.IsGP.exists_opposite
-
-/-- info: 'AdmissiblePrescribable.IsGP.exists_opposite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.IsGP.exists_opposite
-
 -- Theorem 8.4 for every unbalanced tuple with sum (r-1)d, with VolovikovInput only.
 #check AdmissiblePrescribable.theorem_8_4_unbalanced
 
@@ -1014,41 +731,6 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 /-- info: 'AdmissiblePrescribable.theorem_8_4_unbalanced_prime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_8_4_unbalanced_prime
-
--- Cor. 5.2 from Lemma 5.1 (FingerMove).
-#check AdmissiblePrescribable.corollary_5_2
-
-/-- info: 'AdmissiblePrescribable.corollary_5_2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.corollary_5_2
-
--- Last step of Thm. 7.1 (<=): remove coincidences in pairs with Thm. 6.1 (GlobalDisjunction).
-#check AdmissiblePrescribable.exists_noCoincidence_of_phi_eq_zero
-
-/-- info: 'AdmissiblePrescribable.exists_noCoincidence_of_phi_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.exists_noCoincidence_of_phi_eq_zero
-
--- Remark after Thm. 7.1: d_i + d_j >= d + 2r - 4.
-#check AdmissiblePrescribable.add_le_add_of_sum_eq
-
-/-- info: 'AdmissiblePrescribable.add_le_add_of_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.add_le_add_of_sum_eq
-
--- Remark after Thm. 7.1: d >= 5 iff d_r >= 3.
-#check AdmissiblePrescribable.five_le_iff_exists_three_le
-
-/-- info: 'AdmissiblePrescribable.five_le_iff_exists_three_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.five_le_iff_exists_three_le
-
--- Remark after Thm. 7.1: no common superface.
-#check AdmissiblePrescribable.not_subset_of_isExactCell
-
-/-- info: 'AdmissiblePrescribable.not_subset_of_isExactCell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.not_subset_of_isExactCell
 
 -- Thm. 7.1 (1) => (2), with PLApproxInput only.
 #check AdmissiblePrescribable.exists_srMap_of_noCoincidenceEq
@@ -1113,210 +795,13 @@ as hypotheses that are proved elsewhere in the project; the comments say so. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.not_topAPConjecture_of_codim2_3_8
 
--- Lemma 5.1, Step 3: FingerMove from tom Dieck's difference cochain and the finger construction.
-#check AdmissiblePrescribable.fingerMove_of_inputs
-
-/-- info: 'AdmissiblePrescribable.fingerMove_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.fingerMove_of_inputs
-
--- Lemma 5.1, Steps 1-2: the finger construction (one transverse crossing of prescribed sign), from PLApproxInput.
-#check AdmissiblePrescribable.fingerConstruction
-
-/-- info: 'AdmissiblePrescribable.fingerConstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.fingerConstruction
-
--- Lemma 5.1 (FingerMove) from DifferenceCochainInput and PLApproxInput.
-#check AdmissiblePrescribable.fingerMove_of_dc_pl
-
-/-- info: 'AdmissiblePrescribable.fingerMove_of_dc_pl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.fingerMove_of_dc_pl
-
--- Thm. 6.1, counting form: GlobalDisjunction from the point-set statement.
-#check AdmissiblePrescribable.globalDisjunction_of_stmt
-
-/-- info: 'AdmissiblePrescribable.globalDisjunction_of_stmt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.globalDisjunction_of_stmt
-
--- Thm. 6.1 (point form) from the PL inputs C1♭ (surgery of intersection), C4′ (extension) and
--- C5 (relative approximation in general position), all proved: `surgeryCone`, `gpExtendInput`,
--- `gpApproxRelInput`. The Whitney trick C2♭ and regular neighbourhoods C3(b) enter as theorems.
-#check AdmissiblePrescribable.globalDisjunctionStmt_of_inputs
-
-/-- info: 'AdmissiblePrescribable.globalDisjunctionStmt_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.globalDisjunctionStmt_of_inputs
-
--- Thm. 6.1 (counting form, GlobalDisjunction) from the same PL inputs.
-#check AdmissiblePrescribable.globalDisjunction_of_inputs
-
-/-- info: 'AdmissiblePrescribable.globalDisjunction_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.globalDisjunction_of_inputs
-
--- Strong general position (the paper's notion; needed for Thm. 6.1): no third sheet through a
--- top coincidence, and injective maps are strongly in general position.
-#check AdmissiblePrescribable.IsStrongGP.eq_of_mem_interPts
-
-/-- info: 'AdmissiblePrescribable.IsStrongGP.eq_of_mem_interPts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.IsStrongGP.eq_of_mem_interPts
-
-#check AdmissiblePrescribable.isStrongGP_of_injOn
-
-/-- info: 'AdmissiblePrescribable.isStrongGP_of_injOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.isStrongGP_of_injOn
-
--- Lemma 5.1, Step 3: delta c_mu = +-1 at an extension of mu.
-#check AdmissiblePrescribable.cobdry_orbitCochain_extCell
-
-/-- info: 'AdmissiblePrescribable.cobdry_orbitCochain_extCell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.cobdry_orbitCochain_extCell
-
--- Lemma 5.1, Step 3: an equivariant cochain supported on the orbit of mu is a multiple of c_mu.
-#check AdmissiblePrescribable.eq_smul_orbitCochain
-
-/-- info: 'AdmissiblePrescribable.eq_smul_orbitCochain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.eq_smul_orbitCochain
-
--- Lemma 5.1, Step 3: extendable indices of a codimension-one cell have equal dimensions.
-#check AdmissiblePrescribable.dims_eq_of_isExtendable
-
-/-- info: 'AdmissiblePrescribable.dims_eq_of_isExtendable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.dims_eq_of_isExtendable
-
--- Lemma 5.1, Step 2 (b)-(c): the homotopy misses the diagonal off the orbit of mu.
-#check AdmissiblePrescribable.homInterPts_eq_empty_of_support
-
-/-- info: 'AdmissiblePrescribable.homInterPts_eq_empty_of_support' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.homInterPts_eq_empty_of_support
-
--- Lemma 5.1, Step 2 (b): disjoint cones for a codimension-one cell, without floor(d/2) <= d_1.
-#check AdmissiblePrescribable.IsCell.disjoint_upCone_of_codim_one
-
-/-- info: 'AdmissiblePrescribable.IsCell.disjoint_upCone_of_codim_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.IsCell.disjoint_upCone_of_codim_one
-
--- Remark after Thm. 6.1: disjoint cones for a top cell, without floor(d/2) <= d_1.
-#check AdmissiblePrescribable.IsExactCell.disjoint_upCone
-
-/-- info: 'AdmissiblePrescribable.IsExactCell.disjoint_upCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.IsExactCell.disjoint_upCone
-
--- Thm. 6.1: modifications supported over an open set keep general position and the outside coincidences.
-#check AdmissiblePrescribable.isGP_of_localized
-
-/-- info: 'AdmissiblePrescribable.isGP_of_localized' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.isGP_of_localized
-
--- Thm. 6.1, Step 1, property (b): no coincidence over U(D) in the intermediate steps.
-#check AdmissiblePrescribable.no_interPts_step
-
-/-- info: 'AdmissiblePrescribable.no_interPts_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.no_interPts_step
-
--- Thm. 6.1, Step 2, property (b'): no coincidence over U(D) after the last step (d >= 5).
-#check AdmissiblePrescribable.no_interPts_final
-
-/-- info: 'AdmissiblePrescribable.no_interPts_final' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.no_interPts_final
-
--- Thm. 6.1, Step 1: SI(f) ∩ σ has codimension at least 2 in σ (strong general position).
-#check AdmissiblePrescribable.IsStrongGP.dimLE_selfInt
-
-/-- info: 'AdmissiblePrescribable.IsStrongGP.dimLE_selfInt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.IsStrongGP.dimLE_selfInt
-
--- generic two-segment paths avoiding a codimension-2 set except at the endpoints.
-#check AdmissiblePrescribable.exists_two_segment_avoiding
-
-/-- info: 'AdmissiblePrescribable.exists_two_segment_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.exists_two_segment_avoiding
-
--- Thm. 6.1, Step 1: the paths θ₊ in relint σ avoiding SI(f) except at the endpoints.
-#check AdmissiblePrescribable.IsStrongGP.exists_path_selfInt
-
-/-- info: 'AdmissiblePrescribable.IsStrongGP.exists_path_selfInt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.IsStrongGP.exists_path_selfInt
-
--- PLApproxInput without IsStrongGP: approximation by PL maps in general position (IsGP).
-#check AdmissiblePrescribable.plApprox_isGP
-
-/-- info: 'AdmissiblePrescribable.plApprox_isGP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.plApprox_isGP
-
--- PLApproxInput with IsStrongGP weakened to its m = 2 clause (pairwise strong general position).
-#check AdmissiblePrescribable.plApprox_isGP_strongGP2
-
-/-- info: 'AdmissiblePrescribable.plApprox_isGP_strongGP2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.plApprox_isGP_strongGP2
-
--- Core Lemma: transversality of open simplices on generic points, i.e. `TransverseInput d`
--- with `TransverseAt` unfolded. Proved (Dilworth truncation, witness matrix, semicontinuity).
-#check AdmissiblePrescribable.CoreLemma.coreLemma_dense
-
-/-- info: 'AdmissiblePrescribable.CoreLemma.coreLemma_dense' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.CoreLemma.coreLemma_dense
-
--- ObstructionInput (O4): signed facet zeros of a generic affine map on a simplex cancel.
-#check AdmissiblePrescribable.Obstruction.sum_facetSign
-
-/-- info: 'AdmissiblePrescribable.Obstruction.sum_facetSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Obstruction.sum_facetSign
-
--- ObstructionInput (O7): `φ_f(σ)` on a top cell is the Brouwer degree of `(f xᵢ - f x_m)ᵢ`
--- in the edge-vector chart of the open cell.
-#check AdmissiblePrescribable.Obstruction.brouwerDegree_eq_interNum
-
-/--
-info: 'AdmissiblePrescribable.Obstruction.brouwerDegree_eq_interNum' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Obstruction.brouwerDegree_eq_interNum
-
--- ObstructionInput (O1): the Kuhn interpolation on `[0,1] × Δ_N^r` is a partition of unity,
--- local (carriers lie in the closed faces of the supports), and equivariant.
-#check AdmissiblePrescribable.Obstruction.sum_Ψ
-#check AdmissiblePrescribable.Obstruction.pt_blk_mem_face
-#check AdmissiblePrescribable.Obstruction.Hint_tupAct
-
-/-- info: 'AdmissiblePrescribable.Obstruction.Hint_tupAct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Obstruction.Hint_tupAct
-
-/-- info: 'AdmissiblePrescribable.Obstruction.pt_blk_mem_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Obstruction.pt_blk_mem_face
 -- Lemma 5.1 and Thm. 6.1 from the bundle `Codim2Inputs` of codimension-2 inputs (all proved).
 #check AdmissiblePrescribable.Codim2Inputs.globalDisjunction
+#check AdmissiblePrescribable.Codim2Inputs.fingerMove
 
 /-- info: 'AdmissiblePrescribable.Codim2Inputs.globalDisjunction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Codim2Inputs.globalDisjunction
-
-#check AdmissiblePrescribable.Codim2Inputs.fingerMove
 
 /-- info: 'AdmissiblePrescribable.Codim2Inputs.fingerMove' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -1390,12 +875,11 @@ info: 'AdmissiblePrescribable.Obstruction.brouwerDegree_eq_interNum' depends on 
 
 -- the paper's explicit counterexamples to Conjecture 1.1 without `MWInput`.
 #check AdmissiblePrescribable.not_topAPConjecture_of_codim2_3_20
+#check AdmissiblePrescribable.not_topAPConjecture_of_codim2_AKS_6_18
 
 /-- info: 'AdmissiblePrescribable.not_topAPConjecture_of_codim2_3_20' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.not_topAPConjecture_of_codim2_3_20
-
-#check AdmissiblePrescribable.not_topAPConjecture_of_codim2_AKS_6_18
 
 /--
 info: 'AdmissiblePrescribable.not_topAPConjecture_of_codim2_AKS_6_18' depends on axioms: [propext,
@@ -1407,12 +891,6 @@ info: 'AdmissiblePrescribable.not_topAPConjecture_of_codim2_AKS_6_18' depends on
 
 -- Theorem 6.1 in codimension ≥ 3 is a case of `GlobalDisjunctionStmt`, and gives
 -- Theorem 1.4 (b) for `dᵢ ≤ d - 3`.
-#check AdmissiblePrescribable.GlobalDisjunctionStmt.codim3
-
-/-- info: 'AdmissiblePrescribable.GlobalDisjunctionStmt.codim3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.GlobalDisjunctionStmt.codim3
-
 #check AdmissiblePrescribable.theorem_1_4_b_codim3
 
 /-- info: 'AdmissiblePrescribable.theorem_1_4_b_codim3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1447,74 +925,8 @@ info: 'AdmissiblePrescribable.not_topAPConjecture_of_codim2_AKS_6_18' depends on
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Codim2Inputs.globalDisjunctionStmt3
 
--- `ObstructionInput`, proved: the obstruction cocycle of a map in general position is an
--- equivariant coboundary if `Π` has an `𝔖_r`-map to `S(W_r^{⊕d})`.
-#check AdmissiblePrescribable.obstructionInput
-
-/-- info: 'AdmissiblePrescribable.obstructionInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.obstructionInput
-
--- ObstructionInput (O6, O7b): the facet zero counts are equivariant; `φ_f = δ c` from a good homotopy.
-#check AdmissiblePrescribable.Obstruction.cz_tupAct
-#check AdmissiblePrescribable.Obstruction.isEqCoboundary_phi_of_isGoodH
-
-/--
-info: 'AdmissiblePrescribable.Obstruction.isEqCoboundary_phi_of_isGoodH' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Obstruction.isEqCoboundary_phi_of_isGoodH
-
--- ObstructionInput (O2, O3): generic symmetrized values, regular zeros of the interpolation, a good homotopy.
-#check AdmissiblePrescribable.Obstruction.exists_generic
-#check AdmissiblePrescribable.Obstruction.isRegZ_Hint
-#check AdmissiblePrescribable.Obstruction.exists_isGoodH
-
-/-- info: 'AdmissiblePrescribable.Obstruction.exists_isGoodH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Obstruction.exists_isGoodH
-
--- ObstructionInput (O2, general form): generic equivariant PL approximation of a continuous equivariant
--- homotopy on `[0,1] × Π`; regular zeros at time 1 on the top cells.
-#check AdmissiblePrescribable.Obstruction.isRegZ_G1
-
-/-- info: 'AdmissiblePrescribable.Obstruction.exists_genericApprox' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.Obstruction.exists_genericApprox
-
--- `DifferenceCochainInput`, proved (tom Dieck II.3.14, crossing form): the difference cochain
--- of a homotopy between general-position maps, as a signed crossing count on `I × τ`.
-#check AdmissiblePrescribable.differenceCochainInput
-
-/-- info: 'AdmissiblePrescribable.differenceCochainInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.differenceCochainInput
-
--- `DifferenceCochainInput`: the reduction to a generic PL approximation of equivariant homotopies, and that approximation.
-#check AdmissiblePrescribable.DiffCochain.differenceCochainInput_of_eqHomApprox
-#check AdmissiblePrescribable.DiffCochain.eqHomApprox
-
-/--
-info: 'AdmissiblePrescribable.DiffCochain.differenceCochainInput_of_eqHomApprox' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.DiffCochain.differenceCochainInput_of_eqHomApprox
-
-/-- info: 'AdmissiblePrescribable.DiffCochain.eqHomApprox' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.DiffCochain.eqHomApprox
-
 -- Lemma 5.1 from `PLApproxInput` alone; `Codim2Inputs` without `DifferenceCochainInput`.
-#check AdmissiblePrescribable.fingerMove_of_pl
 #check AdmissiblePrescribable.Codim2Inputs.of_noDC
-
-/-- info: 'AdmissiblePrescribable.fingerMove_of_pl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.fingerMove_of_pl
 
 /-- info: 'AdmissiblePrescribable.Codim2Inputs.of_noDC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -1540,24 +952,9 @@ info: 'AdmissiblePrescribable.DiffCochain.differenceCochainInput_of_eqHomApprox'
 
 -- `PLApproxInput` from the Core Lemma `TransverseInput` (proved below: `transverseInput`);
 -- Lemma 5.1, Theorems 7.1 and 1.6 (b) from it (and the PL inputs of Thm. 6.1).
-#check AdmissiblePrescribable.plApprox_of_transverse
-#check AdmissiblePrescribable.PLApprox.isStrongGP_interp
-#check AdmissiblePrescribable.fingerMove_of_transverse
 #check AdmissiblePrescribable.Codim2Inputs.of_transverse
 #check AdmissiblePrescribable.theorem_7_1_transverse
 #check AdmissiblePrescribable.theorem_1_6_b_transverse
-
-/-- info: 'AdmissiblePrescribable.plApprox_of_transverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.plApprox_of_transverse
-
-/-- info: 'AdmissiblePrescribable.PLApprox.isStrongGP_interp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.PLApprox.isStrongGP_interp
-
-/-- info: 'AdmissiblePrescribable.fingerMove_of_transverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.fingerMove_of_transverse
 
 /-- info: 'AdmissiblePrescribable.Codim2Inputs.of_transverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -1573,24 +970,9 @@ info: 'AdmissiblePrescribable.DiffCochain.differenceCochainInput_of_eqHomApprox'
 
 -- The Core Lemma; `PLApproxInput` is a theorem; Lemma 5.1 unconditional; `Codim2Inputs`,
 -- Theorems 7.1 and 1.6 (b) from the PL inputs of Thm. 6.1 only.
-#check AdmissiblePrescribable.transverseInput
-#check AdmissiblePrescribable.plApproxInput
-#check AdmissiblePrescribable.fingerMove_unconditional
 #check AdmissiblePrescribable.Codim2Inputs.of_C
 #check AdmissiblePrescribable.theorem_7_1_C
 #check AdmissiblePrescribable.theorem_1_6_b_C
-
-/-- info: 'AdmissiblePrescribable.transverseInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.transverseInput
-
-/-- info: 'AdmissiblePrescribable.plApproxInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.plApproxInput
-
-/-- info: 'AdmissiblePrescribable.fingerMove_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.fingerMove_unconditional
 
 /-- info: 'AdmissiblePrescribable.Codim2Inputs.of_C' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -1603,13 +985,9 @@ info: 'AdmissiblePrescribable.DiffCochain.differenceCochainInput_of_eqHomApprox'
 /-- info: 'AdmissiblePrescribable.theorem_1_6_b_C' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_6_b_C
+
 -- (AKS) proved: `AKSInput r` for every `r`, and the results with it discharged, among them
 -- Theorem 1.3 with no hypotheses.
-#check AdmissiblePrescribable.AKS.aksInput
-#check AdmissiblePrescribable.AKS.aksInput_six
-#check AdmissiblePrescribable.AKS.exists_equivariant_of_nullhomotopic
-#check AdmissiblePrescribable.AKS.aks_of_steps
-#check AdmissiblePrescribable.AKS.exists_binom_comb
 #check AdmissiblePrescribable.theorem_1_3_unconditional
 #check AdmissiblePrescribable.theorem_1_3_unconditional_bk
 #check AdmissiblePrescribable.exists_srMap_caseB_noAKS
@@ -1620,30 +998,6 @@ info: 'AdmissiblePrescribable.DiffCochain.differenceCochainInput_of_eqHomApprox'
 #check AdmissiblePrescribable.theorem_7_2_of_not_isPrimePow_cited_noAKS
 #check AdmissiblePrescribable.theorem_1_4_b_cited_noAKS
 #check AdmissiblePrescribable.theorem_1_2_ii_b_cited_noAKS
-
-/-- info: 'AdmissiblePrescribable.AKS.aksInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.AKS.aksInput
-
-/-- info: 'AdmissiblePrescribable.AKS.aksInput_six' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.AKS.aksInput_six
-
-/--
-info: 'AdmissiblePrescribable.AKS.exists_equivariant_of_nullhomotopic' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.AKS.exists_equivariant_of_nullhomotopic
-
-/-- info: 'AdmissiblePrescribable.AKS.aks_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.AKS.aks_of_steps
-
-/-- info: 'AdmissiblePrescribable.AKS.exists_binom_comb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.AKS.exists_binom_comb
 
 /-- info: 'AdmissiblePrescribable.theorem_1_3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -1688,34 +1042,6 @@ info: 'AdmissiblePrescribable.theorem_7_2_of_not_isPrimePow_cited_noAKS' depends
 /-- info: 'AdmissiblePrescribable.theorem_1_2_ii_b_cited_noAKS' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_2_ii_b_cited_noAKS
-
--- C3(b) (regular neighbourhoods) for the cone disks of Thm. 6.1, proved.
-#check AdmissiblePrescribable.regNbhdConeInput
-
-/-- info: 'AdmissiblePrescribable.regNbhdConeInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.regNbhdConeInput
-
-/-- info: 'AdmissiblePrescribable.RegNbhd.sublevelBalls_of_isPLBallIn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.RegNbhd.sublevelBalls_of_isPLBallIn
-
-/-- info: 'AdmissiblePrescribable.RegNbhd.exists_coneDisk_fn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.RegNbhd.exists_coneDisk_fn
--- The relative Core Lemma, PL-free. Theorem 1 (relative bound R-BGM≤, via
--- Dilworth truncation, Rado's theorem for subspaces and a generic witness) and Theorem 2 (RCL:
--- transversality of carriers with fixed heads and generic tails, from (Disj) and (GP-fix)).
-#check AdmissiblePrescribable.RelCore.relBound
-#check AdmissiblePrescribable.RelCore.relCore
-
-/-- info: 'AdmissiblePrescribable.RelCore.relBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.RelCore.relBound
-
-/-- info: 'AdmissiblePrescribable.RelCore.relCore' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.RelCore.relCore
 
 -- The `∑ dᵢ = (r-1)d` instances of Thms. 4.3/1.6 (a), 4.2, 1.4 (a),
 -- 1.2 (ii.a) from Codim2Inputs (or C1, C2, C4′, C5), without MWInput / MWPosInput.
@@ -1769,17 +1095,13 @@ info: 'AdmissiblePrescribable.theorem_7_2_of_not_isPrimePow_cited_noAKS' depends
 /-- info: 'AdmissiblePrescribable.theorem_1_2_ii_a_eq_C' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_2_ii_a_eq_C
+
 -- C5 (`GPApproxRelInput`) proved from the relative Core Lemma (`PLGen/`):
 -- triangulation of the cells along `A` and the pieces of `h`, two centroid subdivisions, generic
 -- vertex values outside `A`.
-#check AdmissiblePrescribable.gpApproxRelInput
 #check AdmissiblePrescribable.Codim2Inputs.of_C124
 #check AdmissiblePrescribable.theorem_7_1_C124
 #check AdmissiblePrescribable.theorem_1_6_b_C124
-
-/-- info: 'AdmissiblePrescribable.gpApproxRelInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.gpApproxRelInput
 
 /-- info: 'AdmissiblePrescribable.Codim2Inputs.of_C124' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -1797,7 +1119,6 @@ info: 'AdmissiblePrescribable.theorem_7_2_of_not_isPrimePow_cited_noAKS' depends
 -- interpolation in the cube coordinates of the ball chart, the RCL at minimal points of the
 -- deduplicated carrier family (fixed carriers may repeat and degenerate; (GP-fix) from
 -- `fixed_block_bound_gen`).
-#check AdmissiblePrescribable.gpExtendInput
 #check AdmissiblePrescribable.Codim2Inputs.of_C12
 #check AdmissiblePrescribable.theorem_7_1_C12
 #check AdmissiblePrescribable.theorem_1_6_b_C12
@@ -1806,18 +1127,6 @@ info: 'AdmissiblePrescribable.theorem_7_2_of_not_isPrimePow_cited_noAKS' depends
 #check AdmissiblePrescribable.theorem_4_2_eq_C12
 #check AdmissiblePrescribable.theorem_1_4_a_eq_C12
 #check AdmissiblePrescribable.theorem_1_2_ii_a_eq_C12
-
-/-- info: 'AdmissiblePrescribable.RelCore.relCore_at_gen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.RelCore.relCore_at_gen
-
-/-- info: 'AdmissiblePrescribable.PLGen.fixed_block_bound_gen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.PLGen.fixed_block_bound_gen
-
-/-- info: 'AdmissiblePrescribable.gpExtendInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.gpExtendInput
 
 /-- info: 'AdmissiblePrescribable.Codim2Inputs.of_C12' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -1851,12 +1160,6 @@ info: 'AdmissiblePrescribable.theorem_7_2_of_not_isPrimePow_cited_noAKS' depends
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_2_ii_a_eq_C12
 
--- C2♭ (the Whitney trick in the form the last step of Thm. 6.1 uses), proved.
-#check AdmissiblePrescribable.whitneyCone
-
-/-- info: 'AdmissiblePrescribable.whitneyCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms AdmissiblePrescribable.whitneyCone
 -- Theorem C (not in the paper): Thm. 4.2
 -- without MWInput and the range, and the "d̂ not admissible" disjunct of Thms. 1.4 (a), 1.2 (ii.a)
 -- without MWInput, AKSInput and the range (`Results/TheoremC.lean`).
@@ -1898,21 +1201,116 @@ info: 'AdmissiblePrescribable.theorem_7_2_of_not_isPrimePow_cited_noAKS' depends
 #guard_msgs in
 #print axioms AdmissiblePrescribable.ThmC.exists_coneGP
 
--- The surgery of a middle step of Thm. 6.1 from C1♭, and the use-site adapter (C5).
-#check AdmissiblePrescribable.DisjData.StepPre.exists_surg
-#check AdmissiblePrescribable.DisjData.StepPre.exists_adapt
+/-! ## The MWPos bridge (`AdmissiblePrescribable/MWPos/`)
 
-/-- info: 'AdmissiblePrescribable.DisjData.StepPre.exists_surg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+The endpoints of this paper on the inputs of the MWPos program (`lib/TopComb/MW/`): the
+codimension-3 results from the interfaces of the globalization
+(`AdmissiblePrescribable/MWPos/Global.lean`, `…/GlobalEndpoints.lean`), and `MWInput` from the
+library's `MWPosInput` theorems (`AdmissiblePrescribable/MWPos/Final.lean`, `…/LMLFinal.lean`):
+`MWInput 2 d`, and `MWInput r d` for all `r`, `d` (LML is proved for every `k`,
+`TopComb.MW.lmlInput`; its guards are in the library's `Audit/LML.lean`). -/
+
+#check AdmissiblePrescribable.MWPos.theorem_4_3_of_local
+
+/-- info: 'AdmissiblePrescribable.MWPos.theorem_4_3_of_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms AdmissiblePrescribable.DisjData.StepPre.exists_surg
+#print axioms AdmissiblePrescribable.MWPos.theorem_4_3_of_local
 
-/-- info: 'AdmissiblePrescribable.DisjData.StepPre.exists_adapt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#check AdmissiblePrescribable.MWPos.theorem_1_6_a_of_local
+
+/-- info: 'AdmissiblePrescribable.MWPos.theorem_1_6_a_of_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms AdmissiblePrescribable.DisjData.StepPre.exists_adapt
+#print axioms AdmissiblePrescribable.MWPos.theorem_1_6_a_of_local
 
--- C1♭ (surgery of intersection in the form the middle steps of Thm. 6.1 use), proved.
-#check AdmissiblePrescribable.surgeryCone
+#check AdmissiblePrescribable.MWPos.theorem_4_2_of_local
 
-/-- info: 'AdmissiblePrescribable.surgeryCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'AdmissiblePrescribable.MWPos.theorem_4_2_of_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms AdmissiblePrescribable.surgeryCone
+#print axioms AdmissiblePrescribable.MWPos.theorem_4_2_of_local
+
+#check AdmissiblePrescribable.MWPos.theorem_1_4_a_of_local
+
+/-- info: 'AdmissiblePrescribable.MWPos.theorem_1_4_a_of_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.MWPos.theorem_1_4_a_of_local
+
+#check AdmissiblePrescribable.MWPos.theorem_1_2_ii_a_of_local
+
+/-- info: 'AdmissiblePrescribable.MWPos.theorem_1_2_ii_a_of_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.MWPos.theorem_1_2_ii_a_of_local
+
+#check AdmissiblePrescribable.MWPos.mwInput_of_local_C
+
+/-- info: 'AdmissiblePrescribable.MWPos.mwInput_of_local_C' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.MWPos.mwInput_of_local_C
+
+#check AdmissiblePrescribable.MWPos.theorem_4_3_of_local_C
+
+/-- info: 'AdmissiblePrescribable.MWPos.theorem_4_3_of_local_C' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.MWPos.theorem_4_3_of_local_C
+
+-- C1-routed endpoints of 2612.02152's codimension-3 results.
+
+#check AdmissiblePrescribable.MWPos.theorem_1_6_a_of_local_C
+
+/-- info: 'AdmissiblePrescribable.MWPos.theorem_1_6_a_of_local_C' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.MWPos.theorem_1_6_a_of_local_C
+
+#check AdmissiblePrescribable.MWPos.theorem_4_2_of_local_C
+
+/-- info: 'AdmissiblePrescribable.MWPos.theorem_4_2_of_local_C' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.MWPos.theorem_4_2_of_local_C
+
+#check AdmissiblePrescribable.MWPos.theorem_1_4_a_of_local_C
+
+/-- info: 'AdmissiblePrescribable.MWPos.theorem_1_4_a_of_local_C' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.MWPos.theorem_1_4_a_of_local_C
+
+#check AdmissiblePrescribable.MWPos.theorem_1_2_ii_a_of_local_C
+
+/-- info: 'AdmissiblePrescribable.MWPos.theorem_1_2_ii_a_of_local_C' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.MWPos.theorem_1_2_ii_a_of_local_C
+
+#check AdmissiblePrescribable.MWPos.mwInput_all_of_open
+
+/-- info: 'AdmissiblePrescribable.MWPos.mwInput_all_of_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.MWPos.mwInput_all_of_open
+
+/-- `MWInput r d` for all `r`, `d`, from exactly the open statements. -/
+example : (∀ k, TopComb.MW.L4.SurgStepStmt k) →
+    ∀ r d, TopComb.MWInput r d :=
+  AdmissiblePrescribable.MWPos.mwInput_all_of_open
+
+#check AdmissiblePrescribable.MWPos.mwInput_all_of_lml
+
+/-- info: 'AdmissiblePrescribable.MWPos.mwInput_all_of_lml' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.MWPos.mwInput_all_of_lml
+
+#check AdmissiblePrescribable.MWPos.mwInput_two
+
+/-- info: 'AdmissiblePrescribable.MWPos.mwInput_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.MWPos.mwInput_two
+
+/-- `MWInput 2 d` unconditionally (with 2612.02152's proved C1). -/
+example : ∀ d, TopComb.MWInput 2 d := AdmissiblePrescribable.MWPos.mwInput_two
+
+-- LML(k) for every `k` gives `MWPosInput r d` (`TopComb.mwPosInput`) and with it `MWInput r d`
+-- for all `r`, `d`.
+
+#check AdmissiblePrescribable.MWPos.mwInput_all
+
+/-- info: 'AdmissiblePrescribable.MWPos.mwInput_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.MWPos.mwInput_all
+
+example : ∀ r d, TopComb.MWInput r d := AdmissiblePrescribable.MWPos.mwInput_all

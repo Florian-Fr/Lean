@@ -5,6 +5,7 @@ public import TopologicalFLM.OrderedFaceDifferential
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FieldMatrix
+open TopComb
 open TapeMachine.Bound Function
 variable {A E : Type} [Wire A] [Wire E]
 theorem drop_poly : Poly (fun x : List A × ℕ => x.1.drop x.2) := by
@@ -28,6 +29,7 @@ theorem erase_poly (a : A) : Poly (fun t : List A × ℕ => t.1.eraseIdx t.2) :=
 end TopologicalFLM.Algorithms.TapeMachine.FieldMatrix
 
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 open FieldMatrix
 variable {A F E : Type} [Wire E] [Wire A] [Field F] [Fintype F] [Wire F]
 omit [Fintype F] in

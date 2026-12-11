@@ -6,6 +6,7 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms
+open TopComb
 
 open Table Module
 variable {F C : Type} [Field F] {A B : Table F} {r D : ℕ}

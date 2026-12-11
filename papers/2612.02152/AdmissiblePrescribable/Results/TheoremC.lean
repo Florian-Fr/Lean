@@ -1,6 +1,7 @@
 module
 
-public import AdmissiblePrescribable.Results.StrongGP
+public import TopComb.LinAlg.PerlesSigron
+public import AdmissiblePrescribable.Results.LowerBound
 public import AdmissiblePrescribable.Results.Codim3
 public import AdmissiblePrescribable.Decomp.OrderStat
 
@@ -27,11 +28,11 @@ Only the following two facts about `F` are used.
 So a common point `y` of the images of `σ₁, …, σ_r` lies in `aff p(σᵢ)` for the small indices
 (`dᵢ = a`) and in `span p(cᵢ)` for the others, with pairwise disjoint `cᵢ` of size `≤ a + 1`.
 
-Homogenize as in `Results/StrongGP.lean`: `Pᵥ = (1, pᵥ) ∈ ℝ^{d+1}`, `e₀ = (1, 0)`. Then
+Homogenize as in `TopComb/LinAlg/PerlesSigron.lean`: `Pᵥ = (1, pᵥ) ∈ ℝ^{d+1}`, `e₀ = (1, 0)`. Then
 `(1, y) ∈ span P(cᵢ)` for small and `(1, y) ∈ span P(cᵢ) ⊔ ℝe₀` for big indices. *Cone general
-position* (`ConeGP`) bounds the codimension of such an intersection from below by
-`min (min C₁ d + C₂) (d + 1)` with `C₁ = ∑_{big} (d - #cᵢ)`, `C₂ = ∑_{small} (d + 1 - #cᵢ)`.
-Under `∑ d̂ᵢ < (r - 1)d` this is `d + 1`, so the intersection is `0` and cannot contain `(1, y)`.
+position* (`ConeGP`) bounds the codimension of such an intersection from below by `min (min C₁ d +
+C₂) (d + 1)` with `C₁ = ∑_{big} (d - #cᵢ)`, `C₂ = ∑_{small} (d + 1 - #cᵢ)`. Under `∑ d̂ᵢ < (r - 1)d`
+this is `d + 1`, so the intersection is `0` and cannot contain `(1, y)`.
 
 `ConeGP` is a lower bound, not an equality as in `LinSGP`; this makes the induction on the number
 of points (`coneGP_snoc`) simpler than `linSGP_snoc`: appending a vector `x` to a family either
@@ -44,6 +45,7 @@ noncomputable section
 open Finset Module Submodule
 
 namespace AdmissiblePrescribable
+open TopComb
 
 namespace ThmC
 

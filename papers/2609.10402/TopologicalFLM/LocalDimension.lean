@@ -4,18 +4,17 @@ public import TopologicalFLM.Configurations
 public import TopologicalFLM.UniformCover
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.GroupCohomology
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Pullback
+public import TopComb.Cohomology.Dimension.Local
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Geometry
+open TopComb TopComb.Geometry
 
 open CategoryTheory TauCeti Topology Postnikov ContinuousMap
 variable {V X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [Fintype V] (K : AbstractSimplicialComplex V)
 
 open Sampling ConnectedCover LocalCoefficientSystem
-abbrev Local (X : Type) [TopologicalSpace X] := LocalCoefficientSystem.{0,0,0} ℤ (TopCat.of X)
-def CdLE (G : Type) [Group G] (d : ℕ) := ∀ (A : Rep.{0} ℤ G) n,d < n → Subsingleton (groupCohomology A n)
-def LocalLE (X : Type) [TopologicalSpace X] (d : ℕ) := ∀ (L : Local X) n,d < n → Subsingleton (L.cohomology n)
 
 theorem domination (e : HomotopyEquiv K.Realization X) (ht : Truncated.IsType X 1) :
     ∃ (Z : FiniteModel.{0} (Postnikov.dimension 1 (Fintype.card V))) (f : C(X,Z.set)) (g : C(Z.set,X)),
@@ -29,11 +28,5 @@ theorem domination (e : HomotopyEquiv K.Realization X) (ht : Truncated.IsType X 
   obtain ⟨Z,j,hj⟩ := h
   obtain ⟨g,hg⟩ := hj X _ ht e.toFun
   exact ⟨Z,j.comp e.invFun,g,(hg.comp (Homotopic.refl _)).trans e.right_inv⟩
-
-instance (q n) : MulAction (Equiv.Perm (Fin n)) (Conf q n) where
-  smul s x := ⟨x.val ∘ s.symm,x.2.comp s.symm.injective⟩
-  one_smul _ := rfl
-  mul_smul _ _ _ := rfl
-abbrev Unordered (n) := MulAction.orbitRel.Quotient (Equiv.Perm (Fin n)) (Conf 2 n)
 
 end TopologicalFLM.Geometry

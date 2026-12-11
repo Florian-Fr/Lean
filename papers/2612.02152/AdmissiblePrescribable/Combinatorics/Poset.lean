@@ -1,6 +1,7 @@
 module
 
-public import AdmissiblePrescribable.Combinatorics.Tuple
+public import AdmissiblePrescribable.Statement
+public import TopComb.Combinatorics.Tuple
 
 @[expose] public section
 
@@ -27,6 +28,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r : ℕ}
 

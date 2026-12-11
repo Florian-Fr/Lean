@@ -7,8 +7,10 @@ public import TopologicalFLM.CoverBound
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Flag
+open TopComb.FlagComplex
 variable {V : Type*} (G : Data V)
 def Cross (C : Finset V) := ∀ x ∈ C, ∀ y ∈ C, x ≠ y → G.R x y ∧ G.R x (G.s y)
 variable [Fintype V]
@@ -32,12 +34,13 @@ theorem flag_index [Nontrivial V] :
 
 end Flag
 namespace Signed
+open TopComb.Signed
 variable {I : Type*}
 
 theorem same {a b : Label I} (he : base a = base b) : b = a ∨ b = flip I a := by
   rcases a with a|a <;> rcases b with b|b <;> change a = b at he <;> subst b <;> simp
 
-theorem injOn {G : Flag.Data (Label I)} (hs : G.s = flip I) {C : Finset (Label I)}
+theorem injOn {G : FlagComplex.Data (Label I)} (hs : G.s = flip I) {C : Finset (Label I)}
     (h : Flag.Cross G C) : Set.InjOn base (↑C : Set (Label I)) := by
   intro a ha b hb he
   by_contra hn
@@ -48,9 +51,9 @@ theorem injOn {G : Flag.Data (Label I)} (hs : G.s = flip I) {C : Finset (Label I
     exact G.noPair _ hr
 
 variable [Fintype I] [Nonempty I]
-theorem witness (G : Flag.Data (Label I)) (hs : G.s = flip I) (R : I → I → Prop)
+theorem witness (G : FlagComplex.Data (Label I)) (hs : G.s = flip I) (R : I → I → Prop)
     (hR : ∀ a b, base a ≠ base b → G.R a b → G.R a (G.s b) → R (base a) (base b)) :
-    ∃ C : Finset I, 0 < C.card ∧ Flag.RankLE G C.card ∧ (∀ i ∈ C, ∀ j ∈ C, i ≠ j → R i j) := by
+    ∃ C : Finset I, 0 < C.card ∧ FlagComplex.RankLE G C.card ∧ (∀ i ∈ C, ∀ j ∈ C, i ≠ j → R i j) := by
   classical
   obtain ⟨D,hD,hpos,hr⟩ := Flag.exists_max_cross G
   have he : (D.image base).card = D.card := Finset.card_image_iff.mpr (injOn hs hD)

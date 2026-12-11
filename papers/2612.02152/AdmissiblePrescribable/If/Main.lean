@@ -1,9 +1,10 @@
 module
 
 public import AdmissiblePrescribable.If.ToHocolim
-public import AdmissiblePrescribable.If.JoinLift
-public import AdmissiblePrescribable.If.Constraint
-public import AdmissiblePrescribable.Basic.Average
+public import TopComb.Spaces.JoinLift
+public import TopComb.Spaces.Constraint
+public import TopComb.Basic.Average
+public import AdmissiblePrescribable.Spaces.Model
 
 @[expose] public section
 
@@ -17,6 +18,9 @@ If `r` is a prime power and `∑ d̂_i ≥ (r - 1)d`, then (OZ) rules out an `�
 3. an equivariant extension `Ē : J_{N'} → W_r^{⊕(d+1)}` of `L` (Lemma 8.4);
 4. the constraint map `Φ : J_{N'} → W_r` (Prop. 8.3);
 5. `H = (Ē, Φ) : J_{N'} → W_r^{⊕(d+2)} ∖ 0`, contradicting (OZ) for `D = d + 1`.
+
+`lemma_8_2` is [paper, Lemma 8.2] in full: the constraint map `Φ` of the library
+(`exists_constraint_map`, `TopComb/Spaces/Constraint.lean`) has `Φ⁻¹(0) = Σ^{d'}_{N'}`.
 -/
 
 noncomputable section
@@ -24,6 +28,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r : ℕ}
 
@@ -69,6 +74,18 @@ theorem not_exists_srMap_of_le_sum_dhat {d N : ℕ} (hr : 2 ≤ r) {dd : Fin r �
   -- Step 1: `g = F ∘ Ψ` (Prop. 8.1); then steps 2–5.
   obtain ⟨Ψ, hΨ⟩ := exists_srMap_Pi_to_Hocolim hr hmono hge hN
   exact not_exists_srMap_PiSet_lower hr hpp oz ⟨F ∘ Ψ, hF.comp hΨ⟩
+
+/-- **Lemma 8.2** [paper], in full. With `N' = (r - 1)(d + 2)` and `d' = lower r ((r - 1) d)` (the
+balanced tuple with sum `(r - 1)d`), there is an `𝔖_r`-map `Φ : J_{N'} → W_r` with
+`Φ⁻¹(0) = Σ^{d'}_{N'}`. -/
+theorem lemma_8_2 {r d : ℕ} (hr : 2 ≤ r) :
+    ∃ Φ : (Fin r → Fin ((r - 1) * (d + 2) + 1) → ℝ) → Fin r → Fin 1 → ℝ,
+      IsSrMap tupAct tupAct (J r ((r - 1) * (d + 2))) (W r 1) Φ ∧
+      ∀ z ∈ J r ((r - 1) * (d + 2)),
+        (Φ z = 0 ↔ z ∈ SigmaSet r ((r - 1) * (d + 2)) (lower r ((r - 1) * d))) :=
+  ⟨_, Constraint.isSrMap_phi _ _, fun _ hz =>
+    ⟨fun h0 => Constraint.mem_SigmaSet_of_phi_eq_zero hr hz h0,
+      Constraint.phi_eq_zero_of_mem_SigmaSet⟩⟩
 
 end AdmissiblePrescribable
 

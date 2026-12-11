@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Convex.Gauge
 noncomputable section
 open Finset
 namespace TopologicalFLM.Radial
+open TopComb
 
 open Set Topology Ball Signed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

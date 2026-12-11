@@ -6,6 +6,7 @@ public import TopologicalFLM.FacetAlgorithms
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets
+open TopComb
 
 variable {V : Type} [LinearOrder V] {K : AbstractSimplicialComplex V} (t : Involution K)
 

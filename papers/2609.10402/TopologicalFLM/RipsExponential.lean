@@ -1,11 +1,12 @@
 module
 
-public import TopologicalFLM.ConeVolume
+public import TopComb.SphericalCodes.ConeVolume
 
 @[expose] public section
 noncomputable section
-open MeasureTheory Set Metric TopologicalFLM.Examples NormedSpace
+open MeasureTheory Set Metric TopComb.Examples NormedSpace
 namespace TopologicalFLM.Rips
+open TopComb TopComb.Rips
 
 open scoped RealInnerProductSpace ENNReal
 variable {d : ℕ} {t : ℝ}

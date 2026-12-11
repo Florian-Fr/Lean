@@ -1,6 +1,6 @@
 module
 
-public import AdmissiblePrescribable.AKS.General
+public import TopComb.AKS.General
 public import AdmissiblePrescribable.Results.Volovikov
 public import AdmissiblePrescribable.Results.HocolimBK
 public import AdmissiblePrescribable.Results.Codim2Cited
@@ -30,6 +30,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r d N : ℕ}
 

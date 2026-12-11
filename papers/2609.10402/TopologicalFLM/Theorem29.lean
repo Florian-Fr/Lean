@@ -6,6 +6,7 @@ public import TopologicalFLM.ProductLength
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 open Sheets
 variable {A B : Type} [Wire A] [Wire B]

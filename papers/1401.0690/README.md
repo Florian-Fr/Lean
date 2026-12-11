@@ -1,0 +1,179 @@
+# Tverberg plus constraints
+
+> P. V. M. Blagojević, F. Frick, G. M. Ziegler, *Tverberg plus constraints*,
+> Bull. London Math. Soc. 46 (2014), [arXiv:1401.0690](https://arxiv.org/abs/1401.0690).
+
+All numbered theorems, lemmas and corollaries of Sections 3–9 are formalized, together with
+Remark 1 and Examples 1 and 2. This includes the sharp dimension bounds, the odd-dimensional
+sharpened van Kampen–Flores theorem, the affine results for arbitrary multiplicities, equal
+barycentric coordinates, and the cited optimal colored Tverberg theorem of
+Blagojević–Matschke–Ziegler (Theorem 9.1), which is proved in the shared library. The negative
+assertion of Example 1, Questions 1 and 2 and Conjecture 1 are listed under "Not formalized".
+Result numbers are those of the printed paper; the arXiv HTML version numbers some later theorems
+differently.
+
+Every result is proved without `sorry` and without literature hypotheses, and depends only on the
+axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
+`TverbergConstraints`. [`formalization.yaml`](formalization.yaml) records the same information in
+machine-readable form.
+
+## Results
+
+| Paper | Lean | File |
+| --- | --- | --- |
+| Theorem 3.1, prime-power topological Tverberg | `theorem_3_1` | [`Results.lean`](TverbergConstraints/Results.lean) |
+| Lemma 3.2, simultaneous continuous constraints | `lemma_3_2` | [`Results.lean`](TverbergConstraints/Results.lean) |
+| Remark 1, simultaneous affine constraints | `remark_1` | [`JWise.lean`](TverbergConstraints/JWise.lean) |
+| Lemma 4.1, marked-vertex bound and examples (i)–(iv) | `lemma_4_1`, `lemma_4_1_i`, `lemma_4_1_ii`, `lemma_4_1_iii`, `lemma_4_1_iv` | [`Unavoidable.lean`](TverbergConstraints/Unavoidable.lean) |
+| Lemma 4.2, one unavoidable complex | `lemma_4_2` | [`Unavoidable.lean`](TverbergConstraints/Unavoidable.lean) |
+| Remark after Lemma 4.2, dimension reduction | `tverberg_of_tverberg_succ` | [`Results.lean`](TverbergConstraints/Results.lean) |
+| Theorem 4.3, several unavoidable complexes | `theorem_4_3` | [`Unavoidable.lean`](TverbergConstraints/Unavoidable.lean) |
+| Lemma 5.1, one color class | `lemma_5_1` | [`Colored.lean`](TverbergConstraints/Colored.lean) |
+| Corollary 5.2, colored Radon | `corollary_5_2` | [`Colored.lean`](TverbergConstraints/Colored.lean) |
+| Theorems 5.3 and 5.4, weak colored Tverberg | `theorem_5_3`, `theorem_5_4` | [`Colored.lean`](TverbergConstraints/Colored.lean) |
+| Theorem 6.1, van Kampen–Flores | `theorem_6_1` | [`Results.lean`](TverbergConstraints/Results.lean) |
+| Theorem 6.2, Sarkaria–Volovikov | `theorem_6_2` | [`JWise.lean`](TverbergConstraints/JWise.lean) |
+| Theorem 6.3, sharp uniform dimension bound | `theorem_6_3` | [`Dimensions.lean`](TverbergConstraints/Dimensions.lean) |
+| Theorem 6.4, sharp j-wise dimension bound | `theorem_6_4` | [`JWise.lean`](TverbergConstraints/JWise.lean) |
+| Theorem 6.5, nonuniform dimensions | `theorem_6_5` | [`Dimensions.lean`](TverbergConstraints/Dimensions.lean) |
+| Theorem 6.6, exact dimensions `ceil(d/2)` and `floor(d/2)` | `theorem_6_6` | [`Dimensions.lean`](TverbergConstraints/Dimensions.lean) |
+| Example 1, positive assertion | `example_1` | [`Results.lean`](TverbergConstraints/Results.lean) |
+| Example 2, strict improvement over the older theorem | `example_2`, `example_2_no_auxiliary_integer` | [`JWise.lean`](TverbergConstraints/JWise.lean) |
+| Theorem 7.1, j-wise topological Tverberg | `theorem_7_1` | [`JWise.lean`](TverbergConstraints/JWise.lean) |
+| Theorem 7.2, j-wise affine Tverberg | `theorem_7_2` | [`JWise.lean`](TverbergConstraints/JWise.lean) |
+| Theorem 8.1, topological equal barycentric coordinates | `theorem_8_1` | [`Barycentric.lean`](TverbergConstraints/Barycentric.lean) |
+| Corollary 8.2, crosspolytope Borsuk–Ulam | `corollary_8_2` | [`Barycentric.lean`](TverbergConstraints/Barycentric.lean) |
+| Theorem 8.3, affine equal barycentric coordinates | `theorem_8_3` | [`Barycentric.lean`](TverbergConstraints/Barycentric.lean) |
+| Theorem 9.1, optimal colored Tverberg (Blagojević–Matschke–Ziegler, cited) | `theorem_9_1`, `TopComb.optimal_colored_tverberg`, `TopComb.optimal_colored_tverberg_simplex`, `TopComb.bmzInput` | [`Section9.lean`](TverbergConstraints/Section9.lean), [`ColoredTverberg/Main.lean`](../../lib/TopComb/ColoredTverberg/Main.lean) |
+| Theorem 9.2, mixed small and large classes | `theorem_9_2` | [`Section9Mixed.lean`](TverbergConstraints/Section9Mixed.lean) |
+| Theorem 9.3, colored dimension bound | `theorem_9_3` | [`Section9.lean`](TverbergConstraints/Section9.lean) |
+
+**Not formalized:** the negative assertion in Example 1 (ten points in three-space need not
+suffice). Question 1 is open. Conjecture 1 is proved in arXiv:2612.02152 (Theorem 8.1, the
+balanced case: `AdmissiblePrescribable.Final.theorem_8_1` in
+[`papers/2612.02152`](../2612.02152/README.md)) and Question 2 is answered negatively there
+(`AdmissiblePrescribable.Final.not_topAPConjecture_3_8`); neither is restated here.
+
+## Definitions
+
+| Paper | Lean | File |
+| --- | --- | --- |
+| Definition 1, unavoidable subcomplex | `TopComb.TvUnavoidable` | [`Tverberg/Constraints/Unavoidable.lean`](../../lib/TopComb/Tverberg/Constraints/Unavoidable.lean) |
+| Definition 2, admissibility | `TopComb.Admissible` | [`Prescribable/Defs.lean`](../../lib/TopComb/Prescribable/Defs.lean) |
+| Definition 2, exact prescribability | `TopComb.TopPrescribableEq` | [`Prescribable/Exact.lean`](../../lib/TopComb/Prescribable/Exact.lean) |
+| simplex `Δ_N` | `TopComb.Simplex` | [`Basic/Defs.lean`](../../lib/TopComb/Basic/Defs.lean) |
+| intersecting face images | `TopComb.ImagesMeet` | [`Prescribable/Defs.lean`](../../lib/TopComb/Prescribable/Defs.lean) |
+| sum of barycentric coordinates in a color class | `TopComb.colorMass` | [`Tverberg/Constraints/ColorMass.lean`](../../lib/TopComb/Tverberg/Constraints/ColorMass.lean) |
+| boundary of the crosspolytope | `TopComb.CrosspolytopeBoundary` | [`Tverberg/Constraints/Crosspolytope.lean`](../../lib/TopComb/Tverberg/Constraints/Crosspolytope.lean) |
+| conclusion of Theorem 9.1 | `TopComb.BMZInput` | [`Tverberg/Constraints/BMZ.lean`](../../lib/TopComb/Tverberg/Constraints/BMZ.lean) |
+
+**Unavoidable subcomplexes.** `TopComb.TvUnavoidable` quantifies over actual Tverberg partitions.
+It does not assume separately that such a partition exists; that existence is established when
+the constraint method is applied.
+
+**Faces.** `Simplex N` is the barycentric simplex in `Fin (N+1) -> R`; a face is a finite vertex
+set. Nonemptiness is explicit, and `dim sigma <= k` is `sigma.card <= k+1`. `ImagesMeet` supplies
+one common point in all face images.
+
+**Optimal colored Tverberg.** `TopComb.BMZInput` is Theorem 9.1 in this paper's form (`Fin c`
+colors, continuity on the whole simplex). The library's other forms and the reduction to them are
+described in [`lib/TopComb/ColoredTverberg/README.md`](../../lib/TopComb/ColoredTverberg/README.md).
+
+**Rainbow faces.** A rainbow face means the coloring is injective on its vertex set. Equal
+barycentric coordinates are equal sums of vertex weights in every color class.
+`colorMass_eq_coordinate` proves that on a rainbow support this sum is the actual coefficient of
+its unique vertex of that color.
+
+**Crosspolytope.** The crosspolytope boundary is exactly `{x | sum_i |x_i| = 1}`.
+
+**Theorem 9.1.** `BMZInput r D` says that for every `N >= (r-1)(D+1)`, every finite coloring of
+`Fin (N+1)` with each color class of size at most `r-1`, and every continuous map of the simplex
+to `R^D`, there are `r` nonempty, pairwise disjoint rainbow faces with intersecting images. This
+is precisely the conclusion of the cited Theorem 9.1 at fixed `r,D`. The library theorem
+`TopComb.bmzInput hr D` proves it when `hr : r.Prime`. The generic deduction lemmas keep this
+named interface; the numbered paper statements supply its proof.
+
+## Differences from the paper
+
+**Definition 2.** The paper calls an `r`-tuple `(d₁, …, d_r)` admissible for `d` if
+`⌊d/2⌋ ≤ dᵢ ≤ d` and `∑ (d − dᵢ) ≤ d`, in any order. `TopComb.Admissible` also requires the tuple
+to be nondecreasing, and writes the sum condition as `(r−1)d ≤ ∑ dᵢ`. Nothing is lost, because
+prescribability does not depend on the order of the tuple (`TopComb.TopPrescribableAt.of_perm`).
+This convention is confirmed by the author.
+
+**Theorems 4.3, 6.4, 7.1 and 7.2.** The Lean statements omit some printed hypotheses that the
+proofs do not use. No statement assumes `d ≥ 1`. Theorem 4.3 (`theorem_4_3`) allows `c = 0`.
+Theorems 6.4, 7.1 and 7.2 (`theorem_6_4`, `theorem_7_1`, `theorem_7_2`) do not assume `j ≤ r`,
+and Theorem 6.4 does not assume `k ≤ N`. Theorem 7.2 holds for every `r ≥ 1`.
+
+## Beyond the paper
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Theorem 6.2 for `d = kr`, `N = (kr+2)(r−1)` | `theorem_6_2_of_two` | [`Results.lean`](TverbergConstraints/Results.lean) |
+| Theorem 6.3 for `(r−1)d ≤ rk` | `theorem_6_3_of_le` | [`Results.lean`](TverbergConstraints/Results.lean) |
+| Theorem 6.3 for `r ∣ d` | `theorem_6_3_of_dvd` | [`Results.lean`](TverbergConstraints/Results.lean) |
+| Theorem 6.6 for even `d` | `theorem_6_6_of_even` | [`Results.lean`](TverbergConstraints/Results.lean) |
+
+## Dependencies
+
+This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
+[TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
+
+* the prime-power topological Tverberg theorem and the affine Tverberg theorem of the library,
+  exact prescribability and face inclusions;
+* the constraint method in `lib/TopComb/Tverberg/Constraints`, which holds the substantive proofs as
+  reusable modules (the shared library never imports a paper module): `Partition`, `Basic` for
+  Tverberg partitions, support reduction, threshold extension and simultaneous constraints;
+  `Unavoidable`, `Distance`, `Method` for the counting examples and the distance-to-complex
+  argument; `Colored` for one-color and general rainbow conclusions; `Dimensions` for the sharp
+  uniform and nonuniform bounds and the exact odd/even Radon dimensions; `Affine` for affine
+  Tverberg and affine constraints for every positive multiplicity; `Projection`, `JWise` for the
+  barycentric pushforward, finite-fiber counting and all j-wise results; `ColorMass`,
+  `AffineBarycentric`, `Barycentric`, `Crosspolytope` for equal barycentric coordinates and the
+  L1-sphere corollary; `FaceInclusion`, `BMZ`, `BMZMixed`, `BMZDimensions` for colored restrictions
+  and the Section 9 deductions;
+* the proof of the optimal colored Tverberg theorem in
+  [`lib/TopComb/ColoredTverberg`](../../lib/TopComb/ColoredTverberg/README.md), used only in
+  Section 9: Sections 3–8 are independent of it.
+
+## Building and checking
+
+```bash
+../../scripts/fetch-cache.sh    # prebuilt Mathlib and TauCeti oleans (shared .lake/packages)
+lake build                      # this package and the packages it requires
+scripts/verify.sh               # build, axiom audit, kernel replay of this package's modules
+```
+
+`scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
+(the statement of every result and a `#print axioms` guard for each), and replays the modules
+of this package through Lean's kernel with `leanchecker`. It also runs
+`../../lib/Audit/TverbergConstraints.lean` (the shared constraint-method results). It replays one
+module per process, and also the 18 modules of `lib/TopComb/Tverberg/Constraints`, 26 proof
+modules in all; the import-only root is checked by the build. The modules of
+`TopComb.ColoredTverberg` have their own guarded audit and kernel-replay script,
+[`lib/scripts/verify-colored-tverberg.sh`](../../lib/scripts/verify-colored-tverberg.sh).
+[`verification.log`](verification.log) is the output of a run.
+
+## Layout
+
+```
+TverbergConstraints/Results.lean       Theorems 3.1, 6.1, Lemma 3.2, Example 1, special cases
+TverbergConstraints/Unavoidable.lean   Lemmas 4.1, 4.2, Theorem 4.3
+TverbergConstraints/Colored.lean       Lemma 5.1, Corollary 5.2, Theorems 5.3, 5.4
+TverbergConstraints/Dimensions.lean    Theorems 6.3, 6.5, 6.6
+TverbergConstraints/JWise.lean         Remark 1, Theorems 6.2, 6.4, 7.1, 7.2, Example 2
+TverbergConstraints/Barycentric.lean   Theorem 8.1, Corollary 8.2, Theorem 8.3
+TverbergConstraints/Section9.lean      Theorems 9.1, 9.3
+TverbergConstraints/Section9Mixed.lean Theorem 9.2
+Audit.lean                             statements and axiom checks
+scripts/verify.sh                      verification of this package
+verification.log                       output of a run of scripts/verify.sh
+```
+
+## License and authorship
+
+Released under the Apache License 2.0 ([`LICENSE`](LICENSE)). The Lean code was written by AI
+coding agents under the direction of Florian Frick. Its correctness is checked by machine (build,
+axiom audit, kernel replay); the correspondence of the Lean statements with the paper is
+described above.

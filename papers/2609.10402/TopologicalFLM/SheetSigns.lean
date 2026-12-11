@@ -1,12 +1,13 @@
 module
 
 public import TopologicalFLM.SimplicialSheetClass
-public import TopologicalFLM.SheetCupFormula
+public import TopComb.Cohomology.DoubleCover.SheetCup
 import all TopologicalFLM.SheetElimination
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets
+open TopComb
 
 open Height Height.DoubleCover
 open scoped Simplicial

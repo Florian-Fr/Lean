@@ -1,12 +1,16 @@
 module
 
-public import TopologicalFLM.MorseDensity
+public import TopComb.Morse.Density
 public import TopologicalFLM.FiniteGroupObstruction
 public import TopologicalFLM.MatrixCells
+public import TopologicalFLM.LocalSampling
+public import TopologicalFLM.SampleLaw
+public import TopologicalFLM.SamplingFactor
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.EquivariantMorse
+open TopComb TopComb.EquivariantMorse
 
 open Set Topology TopologicalSpace Module TauCeti ConnectedCover
 open scoped Manifold ContDiff
@@ -48,6 +52,7 @@ theorem sampling_cw
 end TopologicalFLM.EquivariantMorse
 
 namespace TopologicalFLM.GroupMatrix
+open TopComb
 open Set Topology Finset TauCeti ConnectedCover EquivariantMorse Permutations Filter
 open scoped Classical Permutations Manifold ContDiff
 variable {Γ I J : Type} [Group Γ] [Fintype Γ] [Fintype I] [Fintype J]
@@ -70,6 +75,7 @@ theorem simplicial_cells (B : Carrier K Γ I) :
 end TopologicalFLM.GroupMatrix
 
 namespace TopologicalFLM.ConnectedCover
+open TopComb TopComb.ConnectedCover
 open Set Topology EquivariantMorse Examples ContinuousMap
 variable {G V B Y : Type} [Group G] [Fintype G] [Nontrivial G] [Fintype V]
   (K : AbstractSimplicialComplex V) [TopologicalSpace B] [MetricSpace Y] [MulAction G Y]

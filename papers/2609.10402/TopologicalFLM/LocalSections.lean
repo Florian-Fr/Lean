@@ -1,7 +1,7 @@
 module
 
 public import TopologicalFLM.CoverBound
-public import TopologicalFLM.DoubleCover
+public import TopComb.Index.DoubleCover
 public import Mathlib.Topology.Homotopy.Contractible
 
 @[expose] public section
@@ -9,20 +9,9 @@ public import Mathlib.Topology.Homotopy.Contractible
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
-
+open TopComb
 
 variable {E B I : Type*} [TopologicalSpace B] [MetricSpace E] {p : C(E,B)} {τ : C(E,E)}
-
-theorem IsDoubleCover.section_over (hp : IsDoubleCover p τ) (U : Set B) [ContractibleSpace U] :
-    ∃ l : C(U,E), ∀ x, p (l x) = x.val := by
-  obtain ⟨b, ⟨H⟩⟩ := id_nullhomotopic U
-  obtain ⟨e,he⟩ := hp.onto b
-  let K : C(unitInterval × U, B) := ⟨fun z => (H.symm z).val, continuous_subtype_val.comp H.symm.continuous⟩
-  have h0 : ∀ x, K (0,x) = p e := fun x => (congrArg Subtype.val (H.symm.apply_zero x)).trans he.symm
-  let L := hp.covering.liftHomotopy K (ContinuousMap.const U e) h0
-  refine ⟨⟨fun x => L (1,x), by fun_prop⟩, fun x => ?_⟩
-  exact (congrFun (hp.covering.liftHomotopy_lifts K (ContinuousMap.const U e) h0) (1,x)).trans
-    (congrArg Subtype.val (H.symm.apply_one x))
 
 variable [Fintype I] [Nonempty I]
 
@@ -65,7 +54,7 @@ theorem IsDoubleCover.index_of_sections (hp : IsDoubleCover p τ)
       (funext fun t => (hl i ⟨t.val,t.property.1⟩).trans (hl j ⟨t.val,t.property.2⟩).symm) z (ha.trans (gb.trans hb).symm)
     exact hp.free y ((gd.trans hd).symm.trans ((congrFun he w).symm.trans hc'))
   let G := Signed.data S hp.involutive dis
-  have hr : Flag.RankLE G 1 := by
+  have hr : FlagComplex.RankLE G 1 := by
     intro C hC
     apply Finset.card_le_one.mpr
     intro a ha b hb
@@ -90,6 +79,6 @@ theorem IsDoubleCover.index_of_contractible_cover (hp : IsDoubleCover p τ)
     index τ ≤ ↑(4*Real.log (2*(Fintype.card I : ℝ))^2 : ℝ) := by
   have hh (i : I) := @IsDoubleCover.section_over _ _ _ _ _ _ hp (U i) (hcont i)
   choose l hl using hh
-  exact hp.index_of_sections U ho hc hconn l hl
+  exact IsDoubleCover.index_of_sections hp U ho hc hconn l hl
 
 end TopologicalFLM

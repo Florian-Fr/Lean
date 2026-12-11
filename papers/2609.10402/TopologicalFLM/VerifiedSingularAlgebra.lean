@@ -5,6 +5,7 @@ public import TopologicalFLM.SingularFaceIsomorphism
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 variable (F : Type) [Field F] [DecidableEq F] [Fintype F]
 

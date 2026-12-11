@@ -14,6 +14,7 @@ Doubling the index types avoids choosing an enumeration for the signed blocks.
 noncomputable section
 open Finset Set
 namespace TopologicalFLM
+open TopComb
 variable {I J : Type*} [Fintype I] [Fintype J]
 
 def matrixRegion (B : I → J → ℝ) (ρ : ℝ) : Set (J → ℝ) :=

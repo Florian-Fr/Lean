@@ -5,6 +5,7 @@ public import TopologicalFLM.BinaryElimination
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.BinaryMatrix
+open TopComb
 
 open Function TapeMachine.Bound
 abbrev Row := List Bool × Bool

@@ -1,7 +1,7 @@
 module
 
 public import AdmissiblePrescribable.Results.R5
-public import AdmissiblePrescribable.PLGen.C4
+public import TopComb.PLGen.C4
 public import AdmissiblePrescribable.Results.Codim3Eq
 
 @[expose] public section
@@ -9,9 +9,9 @@ public import AdmissiblePrescribable.Results.Codim3Eq
 /-!
 # C4′ proved: Theorems 7.1 and 1.6 (b) from C1♭
 
-`gpExtendInput d : GPExtendInput d` (`PLGen/C4.lean`) proves C4′ from the relative Core Lemma
-(`RelCore/`), as `gpApproxRelInput` (`Results/R5.lean`) proves C5. The theorems therefore need
-only C1♭ (`SurgeryCone`; C2♭ is proved, `whitneyCone`): `Codim2Inputs.of_C12`,
+`gpExtendInput d : GPExtendInput d` (`TopComb/PLGen/C4.lean`) proves C4′ from the relative Core
+Lemma (`RelCore/`), as `gpApproxRelInput` (`TopComb/PLGen/C5.lean`) proves C5. The theorems
+therefore need only C1♭ (`SurgeryCone`; C2♭ is proved, `whitneyCone`): `Codim2Inputs.of_C12`,
 `theorem_7_1_C12`, `theorem_1_6_b_C12`, and the `w = 0` instances of `Results/Codim3Eq.lean`
 (`theorem_4_3_eq_C12`, …). (Every `*_cited` corollary of `Results/Codim2Cited.lean` follows from
 `Codim2Inputs.of_C12`.) C1♭ is proved too (`surgeryCone`), and `Results/Final.lean` applies
@@ -21,10 +21,7 @@ only C1♭ (`SurgeryCone`; C2♭ is proved, `whitneyCone`): `Codim2Inputs.of_C12
 open Finset
 
 namespace AdmissiblePrescribable
-
-/-- **C4′** (extension into a PL ball in general position), proved. -/
-theorem gpExtendInput (d : ℕ) : GPExtendInput d :=
-  PLGen.gpExtendInput d
+open TopComb
 
 /-- `Codim2Inputs` from C1♭ (`SurgeryCone`) alone. -/
 theorem Codim2Inputs.of_C12 {r d : ℕ} (surgery : SurgeryCone d) :

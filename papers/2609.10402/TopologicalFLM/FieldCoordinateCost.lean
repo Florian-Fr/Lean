@@ -5,6 +5,7 @@ public import TopologicalFLM.FieldKernelCost
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FieldMatrix
+open TopComb
 open TapeMachine.Bound
 variable {E A B : Type} [Wire E] [Wire A] [Wire B]
 

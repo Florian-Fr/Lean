@@ -1,7 +1,7 @@
 module
 
-public import TopologicalFLM.CoverClassNaturality
-public import TopologicalFLM.CoverHeightIndex
+public import TopComb.Cohomology.DoubleCover.Naturality
+public import TopComb.Cohomology.DoubleCover.HeightIndex
 public import TopologicalFLM.InvolutionQuotient
 public import TopologicalFLM.SheetElimination
 import all TopologicalFLM.SheetElimination
@@ -9,6 +9,7 @@ import all TopologicalFLM.SheetElimination
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets
+open TopComb
 
 open CategoryTheory Height.DoubleCover
 variable {V : Type} [LinearOrder V] {K : AbstractSimplicialComplex V} (t : Involution K)

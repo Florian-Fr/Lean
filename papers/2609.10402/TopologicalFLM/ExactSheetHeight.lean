@@ -6,6 +6,7 @@ public import TopologicalFLM.SheetDegreeOne
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets
+open TopComb
 
 open CategoryTheory TauCeti Height Height.DoubleCover Rounding
 open scoped Simplicial

@@ -5,6 +5,7 @@ public import TopologicalFLM.TupleDifferential
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets.Tuples
+open TopComb
 
 open Height Height.DoubleCover
 variable {V : Type}

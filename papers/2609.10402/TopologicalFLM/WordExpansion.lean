@@ -6,6 +6,7 @@ public import TopologicalFLM.FaceExpansion
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 open Function
 variable {V W : Type}

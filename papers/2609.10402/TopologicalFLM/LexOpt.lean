@@ -7,6 +7,7 @@ public import TopologicalFLM.Projective
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace LP
 variable {L E : Type*} [Fintype L] [NormedAddCommGroup E] [NormedSpace ℝ E]

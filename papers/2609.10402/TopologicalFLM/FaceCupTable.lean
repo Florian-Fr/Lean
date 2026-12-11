@@ -4,6 +4,7 @@ public import TopologicalFLM.SignedFaceMatrices
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 open FieldMatrix
 variable {A F : Type} [DecidableEq A] [Field F]
 abbrev faceWidth (fs : List (List A)) (n : ℕ) := (level fs n).length

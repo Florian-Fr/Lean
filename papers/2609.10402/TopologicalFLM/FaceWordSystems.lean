@@ -5,6 +5,7 @@ public import TopologicalFLM.BitSparseEquations
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FaceWords
+open TopComb
 
 open Sheets BinaryMatrix
 variable {A : Type} [DecidableEq A]

@@ -5,6 +5,7 @@ public import TopologicalFLM.TapeDedup
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 variable {A B : Type} [DecidableEq A] [DecidableEq B]
 def Simple (s : Facets A) := (s.map List.toFinset).Nodup ∧

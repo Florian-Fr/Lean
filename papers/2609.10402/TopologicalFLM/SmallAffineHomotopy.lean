@@ -6,6 +6,7 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvarianc
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.AffineRounding
+open TopComb
 
 open CategoryTheory MonoidalCategory Set Topology Convexity Height
 open scoped Simplicial

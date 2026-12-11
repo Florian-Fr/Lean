@@ -1,8 +1,9 @@
 module
 
-public import AdmissiblePrescribable.Spaces.Join
+public import TopComb.Spaces.Join
+public import AdmissiblePrescribable.Spaces.Model
 public import AdmissiblePrescribable.Decomp.Staircase
-public import AdmissiblePrescribable.Basic.Rep
+public import TopComb.Basic.Rep
 
 @[expose] public section
 
@@ -36,6 +37,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r N k : ℕ}
 

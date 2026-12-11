@@ -1,7 +1,7 @@
 module
 
 public import TopologicalFLM.Perturbation
-public import TopologicalFLM.InvariantMorse
+public import TopComb.Morse.InvariantIndex
 public import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 
@@ -19,6 +19,7 @@ noncomputable section
 open TauCeti Topology Set Filter TopologicalSpace
 open scoped Manifold ContDiff
 namespace TopologicalFLM
+open TopComb
 variable {E X J : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace X] {σ : X → X} [Fintype J]
 

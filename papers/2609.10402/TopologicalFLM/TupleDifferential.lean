@@ -6,6 +6,7 @@ public import Mathlib.Data.List.OfFn
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets.Tuples
+open TopComb
 
 open Height
 variable {V W : Type}

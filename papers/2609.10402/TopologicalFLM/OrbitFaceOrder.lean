@@ -7,6 +7,7 @@ public import Mathlib.Data.List.OfFn
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets.FaceOrder
+open TopComb
 
 variable {V : Type} [LinearOrder V] {K : AbstractSimplicialComplex V}
 

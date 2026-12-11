@@ -21,6 +21,7 @@ The dimension `cellDim r N dd` is that of the cell structure of `hocolim G = G(1
 noncomputable section
 
 namespace AdmissiblePrescribable
+open TopComb
 
 theorem le_succ_of_mul_add_two_le {r d N : ℕ} (hN : r * (d + 2) ≤ N) : r ≤ N + 1 :=
   le_trans (Nat.le_mul_of_pos_right r (by omega)) (hN.trans (Nat.le_succ N))

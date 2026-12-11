@@ -1,27 +1,25 @@
 module
 
 public import AdmissiblePrescribable.Results.DiffCochain
-public import AdmissiblePrescribable.PLApprox.StrongM
+public import TopComb.PLApprox.StrongM
+public import TopComb.PLApprox.Unconditional
 
 @[expose] public section
 
 /-!
 # The codimension-2 results from the Core Lemma
 
-`plApprox_of_transverse : TransverseInput d → PLApproxInput r d` (`PLApprox/StrongM.lean`). So
-the hypothesis `PLApproxInput` can be replaced everywhere by the Core Lemma `TransverseInput d`
-(`PLApprox/Transverse.lean`; proved: `transverseInput`, `Results/CoreLemma.lean`). Lemma 5.1 then
-needs only `TransverseInput` (`fingerMove_of_transverse`), and Theorems 7.1 and 1.6 (b) need
+`plApprox_of_transverse : TransverseInput d → PLApproxInput r d` (`TopComb/PLApprox/StrongM.lean`).
+So the hypothesis `PLApproxInput` can be replaced everywhere by the Core Lemma `TransverseInput d`
+(`TopComb/PLApprox/Transverse.lean`; proved: `transverseInput`, `Results/CoreLemma.lean`). Lemma 5.1
+then needs only `TransverseInput` (`fingerMove_of_transverse`), and Theorems 7.1 and 1.6 (b) need
 `TransverseInput` and the PL inputs C1♭, C4′, C5.
 -/
 
 open Finset
 
 namespace AdmissiblePrescribable
-
-/-- **Lemma 5.1** [paper] (`FingerMove`) from the Core Lemma `TransverseInput d` alone. -/
-theorem fingerMove_of_transverse {r d : ℕ} (hT : TransverseInput d) : FingerMove r d :=
-  fingerMove_of_pl (plApprox_of_transverse hT)
+open TopComb
 
 /-- `Codim2Inputs` from the Core Lemma and C1♭, C4′, C5 alone. -/
 theorem Codim2Inputs.of_transverse {r d : ℕ} (hT : TransverseInput d) (surgery : SurgeryCone d)

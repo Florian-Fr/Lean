@@ -1,9 +1,10 @@
 module
 
 public import AdmissiblePrescribable.Decomp.OrderStat
-public import AdmissiblePrescribable.Decomp.Superlevel
-public import AdmissiblePrescribable.Spaces.Deleted
-public import AdmissiblePrescribable.Spaces.Join
+public import TopComb.Decomp.Superlevel
+public import TopComb.Spaces.Deleted
+public import TopComb.Spaces.Join
+public import AdmissiblePrescribable.Spaces.Model
 
 @[expose] public section
 
@@ -31,6 +32,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 namespace ToHocolim
 

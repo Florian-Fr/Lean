@@ -6,6 +6,7 @@ public import TopologicalFLM.BettiProgram
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 open FieldMatrix CategoryTheory
 variable {F : Type} [Field F]

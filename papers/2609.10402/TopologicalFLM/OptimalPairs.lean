@@ -7,6 +7,7 @@ public import TopologicalFLM.Intersecting
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Exchange.Family
 open LP

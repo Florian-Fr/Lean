@@ -5,6 +5,7 @@ public import TopologicalFLM.NormalFaces
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 variable {A V : Type} [DecidableEq A] [DecidableEq V]
 
 theorem sorted_sublist {v vs : List A} (h : v.Sublist vs) (hn : vs.Nodup) : sortedFace vs v = v := by

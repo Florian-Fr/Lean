@@ -6,6 +6,7 @@ public import TopologicalFLM.UniversalFactor
 noncomputable section
 open Finset
 namespace TopologicalFLM.Postnikov
+open TopComb
 
 open Sampling TauCeti ContinuousMap Topology Topology.RelCWComplex
 universe u

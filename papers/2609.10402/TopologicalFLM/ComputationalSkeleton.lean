@@ -7,6 +7,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 noncomputable section
 open Finset
 namespace TopologicalFLM.Postnikov
+open TopComb TopComb.Postnikov
 
 open CategoryTheory TauCeti Topology Topology.RelCWComplex
 open scoped Classical

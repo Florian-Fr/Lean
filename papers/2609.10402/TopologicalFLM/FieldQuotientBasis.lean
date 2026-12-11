@@ -5,6 +5,7 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FieldMatrix
+open TopComb
 variable {F : Type} [Field F] [DecidableEq F]
 
 def push (d : ℕ) (b a : Columns F) (v : List F) :=

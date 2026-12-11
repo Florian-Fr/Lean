@@ -1,10 +1,12 @@
 module
 
 public import TopologicalFLM.EquivariantSampling
+public import TopologicalFLM.SampleBarrier
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.GroupMatrix
+open TopComb
 
 open Set Topology Finset TauCeti ConnectedCover EquivariantMorse Permutations Filter
 open scoped Classical Permutations Manifold ContDiff

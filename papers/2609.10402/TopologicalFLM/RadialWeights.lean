@@ -6,6 +6,7 @@ public import TopologicalFLM.RadialPolytope
 noncomputable section
 open Set Topology
 namespace TopologicalFLM.Radial.Frame
+open TopComb
 
 open Ball LP
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (F : Frame E)

@@ -1,10 +1,13 @@
 module
 
-public import TopologicalFLM.SphericalCapCode
+public import TopComb.SphericalCodes.Caps
+public import TopologicalFLM.Rips
+public import TopologicalFLM.RipsExponential
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Rips
+open TopComb TopComb.Rips
 open Filter Topology Real Finset
 open scoped RealInnerProductSpace Classical
 

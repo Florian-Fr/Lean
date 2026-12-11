@@ -11,6 +11,7 @@ the vertices of the complex play the role of its vertices. -/
 noncomputable section
 open Set Topology
 namespace TopologicalFLM.Simplicial
+open TopComb
 
 variable {V : Type} {K : AbstractSimplicialComplex V}
 

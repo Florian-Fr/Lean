@@ -6,6 +6,7 @@ public import Mathlib.Data.List.Basic
 
 public section
 namespace TopologicalFLM.Algorithms.BinaryElimination
+open TopComb
 
 abbrev Equation (α : Type) := List α × Bool
 
@@ -104,6 +105,7 @@ theorem testList_correct {α : Type} [DecidableEq α] (es : List (Equation α)) 
 end TopologicalFLM.Algorithms.BinaryElimination
 
 namespace TopologicalFLM.Algorithms.Sheets
+open TopComb
 
 /-- Lexicographic order on the sorted elements, used to enumerate nested simplex-orbit keys. -/
 @[instance_reducible] private def setOrder (α : Type) [LinearOrder α] : LinearOrder (Finset α) :=

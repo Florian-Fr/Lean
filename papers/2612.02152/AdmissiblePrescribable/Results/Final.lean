@@ -1,7 +1,7 @@
 module
 
 public import AdmissiblePrescribable.Results.AKS
-public import AdmissiblePrescribable.PLTop.Surgery.SAsm
+public import TopComb.PLTop.Surgery.SAsm
 public import AdmissiblePrescribable.Results.TheoremC
 public import AdmissiblePrescribable.Results.R5C4
 public import AdmissiblePrescribable.Results.Balanced
@@ -9,8 +9,10 @@ public import AdmissiblePrescribable.Results.Cyclic
 public import AdmissiblePrescribable.Results.OrbitCollapse
 public import AdmissiblePrescribable.Results.Existence
 public import AdmissiblePrescribable.Results.NonShellable
-public import AdmissiblePrescribable.Por.Main
-public import AdmissiblePrescribable.If.Constraint
+public import TopComb.Por.Main
+public import AdmissiblePrescribable.Results.Affine
+public import TopComb.Spaces.Constraint
+public import AdmissiblePrescribable.If.Main
 
 @[expose] public section
 
@@ -20,15 +22,18 @@ public import AdmissiblePrescribable.If.Constraint
 One theorem per result of the paper (and Theorem C, which is not in the paper), in its strongest
 form. The names live in the namespace `AdmissiblePrescribable.Final`.
 
-Every statement below is proved from the standard axioms only, except where it takes the
-hypothesis `MWPosInput r d` (`Prescribable/Inputs.lean`). That is Skopenkov's theorem
-[arXiv:1704.00143v5, Thm. 4.1] in the case `∑ dᵢ > (r-1)d`, the one literature result that is
-not formalized. It appears only in the general codimension-3 forms of Theorems 4.3, 1.6 (a),
-1.4 (a) and 1.2 (ii.a) and in `mwInput`. Their cases with `∑ dᵢ = (r-1)d` are stated separately,
-without it (`*_eq`).
+Every statement below is proved from the standard axioms only. The general codimension-3 forms
+of Theorems 4.3, 1.6 (a), 1.4 (a) and 1.2 (ii.a), and `mwInput`, are stated here with the
+hypothesis `MWPosInput r d` (`TopComb/Prescribable/Inputs.lean`), Skopenkov's theorem
+[arXiv:1704.00143v5, Thm. 4.1] in the case `∑ dᵢ > (r-1)d`, as `*_of_mwPosInput`. It is proved in
+the library (`TopComb.mwPosInput`, `TopComb/MW/Main/LMLFinal.lean`), and the forms without it,
+`Final.theorem_4_3`, `Final.theorem_1_6_a`, `Final.theorem_1_4_a`, `Final.theorem_1_2_ii_a` and
+`Final.mwInput` are in `MWPos/LMLFinal.lean`: a module that imports both this file and the
+library's proof of `MWPosInput` exceeds the memory-map limit of a default Linux system in
+`leanchecker`. The cases with `∑ dᵢ = (r-1)d` are also stated here without it (`*_eq`).
 
-The intermediate forms in `Results/` take some of the inputs proved since as hypotheses; their
-docstrings name the final form here.
+The intermediate forms in `Results/` take as hypotheses some inputs that are proved elsewhere in
+the project; their docstrings name the final form here.
 -/
 
 noncomputable section
@@ -36,6 +41,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 namespace Final
 
@@ -63,11 +69,11 @@ theorem corollary_5_2 (hr : 2 ≤ r) {dd : Fin r → ℕ} (hmono : Monotone dd)
     (hf : IsGP K dd f) (hfs : IsStrongGP K f)
     (hφ : IsEqCoboundary K dd d ((r - 1) * d - 1) (phi K dd f)) :
     ∃ g : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsGP K dd g ∧ IsStrongGP K g ∧ phi K dd g = 0 :=
-  AdmissiblePrescribable.corollary_5_2 (fingerMove_unconditional r d) hr hmono hdd hsum hK hf hfs
+  TopComb.corollary_5_2 (fingerMove_unconditional r d) hr hmono hdd hsum hK hf hfs
     hφ
 
 /-- `MWInput` ([paper, Thm. 4.3, ⇐]) from `MWPosInput`. -/
-theorem mwInput (mwp : MWPosInput r d) : MWInput r d :=
+theorem mwInput_of_mwPosInput (mwp : MWPosInput r d) : MWInput r d :=
   mwInput_of_codim2Inputs (Codim2Inputs.of_C12 (surgeryCone _)) mwp
 
 /-! ### Theorem 1.3 -/
@@ -115,12 +121,12 @@ theorem theorem_4_2 {dd : Fin r → ℕ} (hhat : ∑ i, dhat dd i < (r - 1) * d)
 /-! ### Theorem 4.3 = 1.6 (a) -/
 
 /-- **Theorem 4.3** (the deleted-product criterion in codimension `≥ 3`), from `MWPosInput`. -/
-theorem theorem_4_3 (mwp : MWPosInput r d) (hr : 2 ≤ r) (hd : 2 ≤ d)
+theorem theorem_4_3_of_mwPosInput (mwp : MWPosInput r d) (hr : 2 ≤ r) (hd : 2 ≤ d)
     {dd : Fin r → ℕ} (hdd : ∀ i, 2 ≤ dd i ∧ (r + 1) * dd i + 3 ≤ r * d) (K : Cx N) :
     (∃ g : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin d → ℝ,
         IsSrMap tupAct tupAct (PiK K dd) (SW r d) g) ↔
       ∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidence K dd f :=
-  AdmissiblePrescribable.theorem_4_3 (mwInput mwp) hr hd hdd K
+  AdmissiblePrescribable.theorem_4_3 (mwInput_of_mwPosInput mwp) hr hd hdd K
 
 /-- **Theorem 4.3** for `∑ dᵢ = (r-1)d`, unconditionally. -/
 theorem theorem_4_3_eq (hr : 2 ≤ r) {dd : Fin r → ℕ}
@@ -139,13 +145,13 @@ theorem theorem_4_3_onlyIf (K : Cx N) (dd : Fin r → ℕ) {f : (Fin (N + 1) →
   exists_srMap_of_noCoincidence K dd hf hno
 
 /-- **Theorem 1.6 (a)**, from `MWPosInput`. -/
-theorem theorem_1_6_a (mwp : MWPosInput r d) (hr : 2 ≤ r)
+theorem theorem_1_6_a_of_mwPosInput (mwp : MWPosInput r d) (hr : 2 ≤ r)
     (hd : 5 ≤ d) {dd : Fin r → ℕ} (hdd : ∀ i, 2 ≤ dd i ∧ (r + 1) * dd i + 3 ≤ r * d)
     (K : Cx N) :
     (∃ g : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin d → ℝ,
         IsSrMap tupAct tupAct (PiK K dd) (SW r d) g) ↔
       ∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidence K dd f :=
-  AdmissiblePrescribable.theorem_1_6_a (mwInput mwp) hr hd hdd K
+  AdmissiblePrescribable.theorem_1_6_a (mwInput_of_mwPosInput mwp) hr hd hdd K
 
 /-- **Theorem 1.6 (a)** for `∑ dᵢ = (r-1)d`, unconditionally (and for every `d`). -/
 theorem theorem_1_6_a_eq (hr : 2 ≤ r) {dd : Fin r → ℕ}
@@ -179,7 +185,7 @@ theorem theorem_1_6_b (hr : 2 ≤ r) (hd : 5 ≤ d) {dd : Fin r → ℕ}
 /-- **Theorem 7.2** (unbalanced tuples), unconditionally. -/
 theorem theorem_7_2 (hr : 2 ≤ r) {dd : Fin r → ℕ}
     (hmono : Monotone dd) (hdd : ∀ i, dd i + 2 ≤ d) (h3 : ∃ i, 3 ≤ dd i)
-    (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ Balanced dd) (K : Cx N) :
+    (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ TopComb.Balanced dd) (K : Cx N) :
     ∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidence K dd f :=
   theorem_7_2_cited (Codim2Inputs.of_C12 (surgeryCone _)) hr hmono hdd h3 hsum hunb K
 
@@ -206,11 +212,11 @@ theorem theorem_1_2_ii_a_dhat {dd : Fin r → ℕ} (hadm : Admissible r d dd)
   theorem_1_2_ii_a_noMW hadm h
 
 /-- **Theorem 1.2 (ii.a)**, from `MWPosInput`. -/
-theorem theorem_1_2_ii_a (mwp : MWPosInput r d) (hr : 2 ≤ r)
+theorem theorem_1_2_ii_a_of_mwPosInput (mwp : MWPosInput r d) (hr : 2 ≤ r)
     {dd : Fin r → ℕ} (hadm : Admissible r d dd)
     (hrange : ∀ i, 2 ≤ dd i ∧ (r + 1) * dd i + 3 ≤ r * d)
     (h : ¬ Admissible r d (dhat dd) ∨ ¬ IsPrimePow r) : ¬ TopPrescribable r d dd :=
-  theorem_1_2_ii_a_noAKS (mwInput mwp) hr hadm hrange h
+  theorem_1_2_ii_a_noAKS (mwInput_of_mwPosInput mwp) hr hadm hrange h
 
 /-- **Theorem 1.2 (ii.a)** for `∑ dᵢ = (r-1)d`, unconditionally. -/
 theorem theorem_1_2_ii_a_eq (hr : 2 ≤ r) {dd : Fin r → ℕ}
@@ -233,11 +239,11 @@ theorem theorem_1_4_a_dhat {dd : Fin r → ℕ} (hadm : Admissible r d dd)
   theorem_1_4_a_noMW hadm h
 
 /-- **Theorem 1.4 (a)**, from `MWPosInput`. -/
-theorem theorem_1_4_a (mwp : MWPosInput r d) (hr : 2 ≤ r)
+theorem theorem_1_4_a_of_mwPosInput (mwp : MWPosInput r d) (hr : 2 ≤ r)
     (hd : 5 ≤ d) {dd : Fin r → ℕ} (hadm : Admissible r d dd)
     (hrange : ∀ i, (r + 1) * dd i + 3 ≤ r * d) (h : ¬ IsPrimePow r ∨ ¬ Admissible r d (dhat dd)) :
     ¬ TopPrescribable r d dd :=
-  theorem_1_4_a_noAKS (mwInput mwp) hr hd hadm hrange h
+  theorem_1_4_a_noAKS (mwInput_of_mwPosInput mwp) hr hd hadm hrange h
 
 /-- **Theorem 1.4 (a)** for `∑ dᵢ = (r-1)d`, unconditionally. -/
 theorem theorem_1_4_a_eq (hr : 2 ≤ r) (hd : 5 ≤ d) {dd : Fin r → ℕ}
@@ -314,7 +320,7 @@ theorem not_topAPConjecture_6_18 : ¬ TopAPConjecture := fun h =>
 /-! ### Theorems 8.1, 8.4, Lemma 8.2, Corollary 8.3 -/
 
 /-- **Theorem 8.1** (balanced tuples, `r` a prime power), unconditionally. -/
-theorem theorem_8_1 (hpp : IsPrimePow r) {dd : Fin r → ℕ} (hbal : Balanced dd)
+theorem theorem_8_1 (hpp : IsPrimePow r) {dd : Fin r → ℕ} (hbal : TopComb.Balanced dd)
     (hsum : (r - 1) * d ≤ ∑ i, dd i) : TopPrescribableAt r d ((r - 1) * (d + 2)) dd :=
   theorem_8_1_of_le' hpp hbal hsum
 
@@ -343,7 +349,7 @@ theorem theorem_8_4 (hr : IsPrimePow r) {dd : Fin r → ℕ} (hsum : ∑ i, dd i
 
 /-- **Theorem 8.4** for every unbalanced tuple with `∑ dᵢ = (r-1)d`, unconditionally. -/
 theorem theorem_8_4_unbalanced (hr : IsPrimePow r) {dd : Fin r → ℕ}
-    (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ Balanced dd) (N : ℕ) :
+    (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ TopComb.Balanced dd) (N : ℕ) :
     ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (sigmaCx r N dd).Realization ∧
       ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (SigmaSet r N dd) ∧
       ((r - 1) * (d + 1) ≤ N →

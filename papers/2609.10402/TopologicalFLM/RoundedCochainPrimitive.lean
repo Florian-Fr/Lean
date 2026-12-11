@@ -7,6 +7,7 @@ import all TopologicalFLM.AffineCochainRestriction
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.AffineRounding
+open TopComb
 
 open CategoryTheory MonoidalCategory TauCeti Convexity Height TapeMachine TapeMachine.OrderedFaces
 open scoped Simplicial

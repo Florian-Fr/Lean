@@ -6,6 +6,7 @@ public import Mathlib.Data.Nat.Log
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms
+open TopComb
 
 open Postnikov Finset
 variable {V : Type} [DecidableEq V]

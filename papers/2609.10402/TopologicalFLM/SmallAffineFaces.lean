@@ -6,6 +6,7 @@ public import TopologicalFLM.AffineFaceSimplex
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.AffineRounding
+open TopComb
 
 open Set Topology CategoryTheory TauCeti Convexity Height Height.DoubleCover
 open scoped Simplicial

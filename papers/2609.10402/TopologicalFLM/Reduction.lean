@@ -15,6 +15,7 @@ is discharged by the simplex estimate in Main.
 noncomputable section
 open Set Topology
 namespace TopologicalFLM.CW
+open TopComb TopComb.CW
 variable {X : Type*} [TopologicalSpace X] [CWComplex (univ : Set X)]
   [T2Space X] [RelCWComplex.Finite (univ : Set X)]
 

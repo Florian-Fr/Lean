@@ -6,6 +6,7 @@ public import TopologicalFLM.RadialWeights
 noncomputable section
 open Set Topology
 namespace TopologicalFLM.Radial
+open TopComb
 
 open LP AbstractSimplicialComplex TauCeti.SetLike Examples NormedSpace
 namespace Frame

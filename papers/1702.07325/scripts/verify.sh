@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Build, audit all public statements, and replay the package's and the shared fair-division proof
+# modules.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+unset LEAN_PATH
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+lake env lean --version
+lake build SecretPreferences
+lake env lean -DwarningAsError=true Audit.lean
+(
+  cd ../../lib
+  lake env lean -DwarningAsError=true Audit/FairDivision.lean
+)
+while IFS= read -r module; do
+  lake env leanchecker -v "$module"
+done < <(find SecretPreferences -name '*.lean' | sed -e 's/\.lean$//' -e 's|/|.|g' | sort)
+while IFS= read -r module; do
+  lake env leanchecker -v "$module"
+done < <(find ../../lib/TopComb/FairDivision -name '*.lean' | sed -e 's|^../../lib/||' -e 's/\.lean$//' -e 's|/|.|g' | sort)
+lake env leanchecker -v TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
+lake env leanchecker -v TauCeti.Analysis.Convex.SimplicialComplex.Interpolation
+echo "SecretPreferences verification passed."

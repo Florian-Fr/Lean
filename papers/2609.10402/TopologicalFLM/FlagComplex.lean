@@ -2,41 +2,22 @@ module
 
 public import TopologicalFLM.Rank
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
+public import TopComb.Index.FlagComplex
 
 @[expose] public section
 
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Flag
+open TopComb.FlagComplex
 open TauCeti.SetLike PreAbstractSimplicialComplex AbstractSimplicialComplex
 attribute [local instance] Classical.decEq
 variable {V W : Type*} (G : Data V) (H : Data W)
-def Refl := ∀ i, G.R i i
-
-def complex (h : Refl G) : AbstractSimplicialComplex V where
-  faces := {s | s.Nonempty ∧ ∀ i ∈ s, ∀ j ∈ s, G.R i j}
-  isRelLowerSet_faces := fun _ ha => ⟨ha.1,fun _ hb hn => ⟨hn,fun i hi j hj => ha.2 i (hb hi) j (hb hj)⟩⟩
-  singleton_mem i := by simpa using h i
 
 variable {G H} {h : Refl G} {l : Refl H}
-
-def map (f : V → W) (hf : ∀ i j, G.R i j → H.R (f i) (f j)) :
-    SimplicialMap (complex G h).toPreAbstractSimplicialComplex (complex H l).toPreAbstractSimplicialComplex where
-  toFun := f
-  map_face' := by
-    intro σ hσ
-    refine ⟨hσ.1.image _,?_⟩
-    intro i hi j hj
-    obtain ⟨_,ha,rfl⟩ := Finset.mem_image.mp hi
-    obtain ⟨_,hb,rfl⟩ := Finset.mem_image.mp hj
-    exact hf _ _ (hσ.2 _ ha _ hb)
-
-def deck (h : Refl G) : SimplicialMap (complex G h).toPreAbstractSimplicialComplex
-    (complex G h).toPreAbstractSimplicialComplex := map G.s (fun i j hij => (G.swap i (G.s j)).mpr (by rw [G.ss]; exact hij))
-
-def action (h : Refl G) := (deck h).realizationMap
 
 theorem map_bound [Fintype W] [Nontrivial W] (h : Refl G) (l : Refl H)
     (f : V → W) (hf : ∀ i j, G.R i j → H.R (f i) (f j)) (he : ∀ i, f (G.s i) = H.s (f i))

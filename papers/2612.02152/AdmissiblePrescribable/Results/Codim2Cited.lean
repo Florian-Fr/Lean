@@ -1,8 +1,8 @@
 module
 
 public import AdmissiblePrescribable.Results.Codim2
-public import AdmissiblePrescribable.PLTop.Finger
-public import AdmissiblePrescribable.PLTop.DisjProof
+public import TopComb.PLTop.Finger
+public import TopComb.PLTop.DisjProof
 public import AdmissiblePrescribable.Results.MWSplit
 
 @[expose] public section
@@ -34,6 +34,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r N d : ℕ}
 
@@ -122,7 +123,7 @@ theorem theorem_1_6_b_cited (h : Codim2Inputs r d) (hr : 2 ≤ r) (hd : 5 ≤ d)
 Superseded by `Final.theorem_7_2` (`Results/Final.lean`), the final form. -/
 theorem theorem_7_2_cited (h : Codim2Inputs r d) (hr : 2 ≤ r) {dd : Fin r → ℕ}
     (hmono : Monotone dd) (hdd : ∀ i, dd i + 2 ≤ d) (h3 : ∃ i, 3 ≤ dd i)
-    (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ Balanced dd) (K : Cx N) :
+    (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ TopComb.Balanced dd) (K : Cx N) :
     ∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidence K dd f :=
   theorem_7_2 h.pl h.ob h.fingerMove h.globalDisjunction hr hmono hdd h3 hsum hunb K
 

@@ -2,26 +2,19 @@ module
 
 public import TopologicalFLM.SampleBarrier
 public import TopologicalFLM.OrdinaryMorse
+public import TopComb.CW.FiniteModel
 
 @[expose] public section
 noncomputable section
 open Finset
 namespace TopologicalFLM.Sampling
+open TopComb TopComb.Sampling
 open TauCeti Topology
 open scoped Classical
-
 
 open Factorization ContinuousMap
 open scoped ContDiff
 universe u
-structure FiniteModel (d : ℕ) where
-  space : Type u
-  [top : TopologicalSpace space]
-  [t2 : T2Space space]
-  set : Set space
-  [cw : CWComplex set]
-  [fin : RelCWComplex.Finite set]
-  dim : ∀ n,d < n → IsEmpty (RelCWComplex.cell set n)
 attribute [instance] FiniteModel.top FiniteModel.t2 FiniteModel.cw FiniteModel.fin
 
 variable {J : Type u} [Fintype J]

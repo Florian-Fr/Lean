@@ -6,6 +6,7 @@ public import TopologicalFLM.ClosureProgram
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 open TapeMachine.Bound Function
 variable {A B C E : Type} [Wire A] [Wire B] [Wire C] [Wire E]
 

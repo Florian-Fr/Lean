@@ -5,6 +5,7 @@ public import TopologicalFLM.FaceListTape
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 open FieldMatrix
 variable {A F E : Type} [DecidableEq A] [Wire A] [Wire E] [Field F] [DecidableEq F] [Fintype F] [Wire F]
 variable {fs s t : E → List (List A)} {a b : E → ℕ} {v z : E → List F} {w u : E → List A}

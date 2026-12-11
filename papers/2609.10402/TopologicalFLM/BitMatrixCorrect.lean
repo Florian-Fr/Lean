@@ -5,6 +5,7 @@ public import TopologicalFLM.SheetElimination
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.BinaryMatrix
+open TopComb
 
 open Function BinaryElimination
 

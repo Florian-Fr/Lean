@@ -6,6 +6,7 @@ public import TopologicalFLM.SimplicialModel
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.GroupMatrix
+open TopComb
 open Set Topology Finset TauCeti ConnectedCover EquivariantMorse Permutations Filter
 open scoped Classical Permutations Manifold ContDiff
 variable {Γ I J : Type} [Group Γ] [Fintype I] [Fintype J] [MulAction Γ I] [MulAction Γ J]

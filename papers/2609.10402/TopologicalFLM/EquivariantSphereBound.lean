@@ -2,30 +2,16 @@ module
 
 public import TopologicalFLM.InvolutionQuotient
 public import TopologicalFLM.SphericalQuotient
+public import TopComb.Index.OrbitCover
+public import TopologicalFLM.PrincipalCover
 
 public section
 noncomputable section
 
 namespace TopologicalFLM.Geometry
+open TopComb TopComb.Geometry
 
 open Set Topology ConnectedCover
-
-/-- A continuous map from a compact Hausdorff space whose fibers are exactly the
-orbits of a free involution is the associated principal double cover. -/
-theorem principal_of_involution {E B : Type} [TopologicalSpace E] [CompactSpace E] [T2Space E]
-    [TopologicalSpace B] [T2Space B] (p : C(E,B)) (τ : C(E,E)) (hi : Function.Involutive τ)
-    (hf : ∀ x, τ x ≠ x) (hs : Function.Surjective p)
-    (fibers : ∀ x y, p x = p y ↔ x = y ∨ x = τ y) :
-    letI := OrbitCover.signs τ hi
-    IsQuotientCoveringMap p ℤˣ := by
-  let := OrbitCover.signs τ hi
-  have ho := OrbitCover.principal τ hi hf
-  exact
-    { toIsQuotientMap := .of_surjective_continuous hs p.continuous
-      continuous_const_smul := ho.continuous_const_smul
-      apply_eq_iff_mem_orbit := fun {x y} =>
-        (fibers x y).trans ((OrbitCover.same_fiber τ hi).symm.trans ho.apply_eq_iff_mem_orbit)
-      disjoint := ho.disjoint }
 
 /-- An equivariant sphere upstairs gives a vertex estimate on every finite simplicial
 model of the base of a compact principal double cover. -/

@@ -8,6 +8,7 @@ public import Mathlib.Analysis.Normed.Group.Quotient
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Ball
 open Module Metric

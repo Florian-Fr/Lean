@@ -1,8 +1,9 @@
 module
 
 public import AdmissiblePrescribable.Results.Codim2
-public import AdmissiblePrescribable.PLTop.Finger
-public import AdmissiblePrescribable.PLTop.Disjunction
+public import TopComb.PLTop.Finger
+public import TopComb.PLTop.Disjunction
+public import TopComb.Prescribable.Complex
 
 @[expose] public section
 
@@ -32,8 +33,9 @@ prove them without `MWInput`, from `theorem_1_4_b_codim3`.
 `GlobalDisjunctionStmt3` is a special case of Theorem 6.1 (`GlobalDisjunctionStmt.codim3`), which
 is proved from the PL inputs C1♭, C4′, C5; `Results/Codim2Cited.lean` combines them
 (`mwInput_of_codim2Inputs`, `not_topAPConjecture_3_20_cited`, `not_topAPConjecture_AKS_6_18_cited`).
-All these inputs are proved; the final form is `Final.mwInput`, whose only hypothesis is
-`MWPosInput`.
+All these inputs are proved; the final form is `Final.mwInput`, unconditional since `MWPosInput`
+is proved in the library (`TopComb.mwPosInput`); `Final.mwInput_of_mwPosInput` keeps it as a
+hypothesis.
 -/
 
 noncomputable section
@@ -41,28 +43,9 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r d N : ℕ}
-
-/-! ### Permuting the dimension vector -/
-
-/-- `Π_r^{dd}(K)` does not depend on the order of `dd`. -/
-theorem PiK_tupAct_right (K : Cx N) (π : Equiv.Perm (Fin r)) (dd : Fin r → ℕ) :
-    PiK K (tupAct π dd) = PiK K dd := by
-  ext x
-  simp only [PiK, PiSet, Set.mem_ofPred_eq, fits_tupAct_right_iff]
-
-/-- Having no `r`-fold coincidences on faces of dimensions `≤ dᵢ` does not depend on the order
-of `dd`. -/
-theorem NoCoincidence.of_tupAct {K : Cx N} {dd : Fin r → ℕ}
-    {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (π : Equiv.Perm (Fin r))
-    (h : NoCoincidence K (tupAct π dd) f) : NoCoincidence K dd f := by
-  intro σ hσ hK hm
-  refine h (tupAct π σ)
-    ⟨fun i => hσ.1 (π.symm i), fun i j hij => hσ.2 _ _ (π.symm.injective.ne hij)⟩
-    (fun i => hK _) ?_
-  obtain ⟨y, hy⟩ := hm
-  exact ⟨y, fun i => hy _⟩
 
 /-! ### Arithmetic of the range -/
 

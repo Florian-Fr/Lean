@@ -4,6 +4,7 @@ public import TopologicalFLM.VerifiedFaceAlgebra
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 open FieldMatrix TapeMachine.Bound
 variable {V F : Type} [DecidableEq V] [Field F] [DecidableEq F]
 

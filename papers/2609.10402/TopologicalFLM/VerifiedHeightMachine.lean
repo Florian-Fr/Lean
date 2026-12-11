@@ -6,6 +6,7 @@ public import TopologicalFLM.HeightRelabeling
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.FaceWords
+open TopComb
 
 open Sheets
 

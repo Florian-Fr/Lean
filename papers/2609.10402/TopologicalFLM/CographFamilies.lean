@@ -8,6 +8,7 @@ public import Mathlib.Data.Finset.NAry
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Exchange
 open Finset

@@ -1,7 +1,8 @@
 module
 
 public import AdmissiblePrescribable.Combinatorics.Poset
-public import AdmissiblePrescribable.Spaces.Basic
+public import TopComb.Spaces.Basic
+public import AdmissiblePrescribable.Spaces.Model
 
 @[expose] public section
 
@@ -39,6 +40,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 /-! ## Bousfield–Kan homotopy colimits of diagrams on finite posets -/
 

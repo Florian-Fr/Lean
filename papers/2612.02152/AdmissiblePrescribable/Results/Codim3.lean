@@ -1,8 +1,9 @@
 module
 
 public import AdmissiblePrescribable.Results.Existence
-public import AdmissiblePrescribable.Prescribable.TestMap
-public import AdmissiblePrescribable.Prescribable.Inputs
+public import TopComb.Prescribable.TestMap
+public import TopComb.Prescribable.Inputs
+public import TopComb.Prescribable.Complex
 
 @[expose] public section
 
@@ -23,7 +24,8 @@ public import AdmissiblePrescribable.Prescribable.Inputs
 `MWPosInput`: `mwInput_of_parts` (`Results/MWSplit.lean`) proves it from `MWPosInput`, the
 codimension-2 inputs and the paper's Theorem 6.1 in codimension `≥ 3` (`GlobalDisjunctionStmt3`),
 `mwInput_of_codim2Inputs` (`Results/Codim2Cited.lean`) from `MWPosInput` and `Codim2Inputs`, and
-`Final.mwInput` from `MWPosInput` alone.
+`Final.mwInput_of_mwPosInput` from `MWPosInput` alone, and `Final.mwInput` unconditionally
+(`MWPosInput` is proved in the library, `TopComb.mwPosInput`).
 -/
 
 noncomputable section
@@ -31,60 +33,11 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r d : ℕ}
 
-/-! ### The test map on a complex -/
-
-/-- A point of `Π_r^{dd}(K)` has all its entries in `|K|`. -/
-theorem mem_space_of_mem_PiK {N : ℕ} {K : Cx N} {dd : Fin r → ℕ} {x : Fin r → Fin (N + 1) → ℝ}
-    (hx : x ∈ PiK K dd) (i : Fin r) : x i ∈ K.space :=
-  ⟨(hx.1.1 i).1, (hx.1.1 i).2, hx.2 i⟩
-
-/-- The test map is continuous on `Π_r^{dd}(K)` if `f` is continuous on `|K|`. -/
-theorem continuousOn_testPi_PiK {N : ℕ} {K : Cx N} {dd : Fin r → ℕ}
-    {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (hf : ContinuousOn f K.space) :
-    ContinuousOn (testPi f) (PiK K dd) :=
-  continuous_pr.comp_continuousOn (continuousOn_pi.2 fun i =>
-    hf.comp (continuous_apply i).continuousOn fun _ hx => mem_space_of_mem_PiK hx i)
-
-/-- A zero of the test map on `Π_r^{dd}(K)` gives `r` pairwise disjoint faces of `K` of
-dimensions `≤ dᵢ` whose images meet: the supports of the `xᵢ`, reindexed along the permutation
-that witnesses the fitting. -/
-theorem exists_disjFaces_of_testPi_eq_zero_PiK {N : ℕ} {K : Cx N} {dd : Fin r → ℕ}
-    {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} {x : Fin r → Fin (N + 1) → ℝ} (hx : x ∈ PiK K dd)
-    (h0 : testPi f x = 0) :
-    ∃ σ : Fin r → Finset (Fin (N + 1)), DisjFaces dd σ ∧ (∀ i, σ i ∈ K.faces) ∧
-      ImagesMeet f σ := by
-  obtain ⟨⟨hS, hdisj, π, hπ⟩, hK⟩ := hx
-  have heq := testPi_eq_zero_iff.1 h0
-  refine ⟨fun j => supp (x (π.symm j)), ⟨fun j => ⟨supp_nonempty_of_mem_Simplex (hS _), ?_⟩,
-    fun i j hij => hdisj _ _ (π.symm.injective.ne hij)⟩, fun j => hK _, ?_⟩
-  · have := hπ (π.symm j)
-    rw [Equiv.apply_symm_apply] at this
-    exact this
-  · rcases isEmpty_or_nonempty (Fin r) with hr | ⟨⟨i₀⟩⟩
-    · exact ⟨0, fun i => hr.elim i⟩
-    · exact ⟨f (x i₀), fun j => ⟨x (π.symm j), mem_face_supp (hS _), heq _ _⟩⟩
-
-/-- If `f` has no `r`-fold coincidences on `K`, the test map is an `𝔖_r`-map
-`Π_r^{dd}(K) → W_r^{⊕d} ∖ 0`. -/
-theorem isSrMap_testPi_PiK {N : ℕ} {K : Cx N} {dd : Fin r → ℕ}
-    {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (hf : ContinuousOn f K.space)
-    (hno : NoCoincidence K dd f) :
-    IsSrMap tupAct tupAct (PiK K dd) (Wne r d) (testPi f) :=
-  ⟨continuousOn_testPi_PiK hf,
-    fun x hx => ⟨testPi_mem_W f x, fun h0 => by
-      obtain ⟨σ, hσ, hK, hm⟩ := exists_disjFaces_of_testPi_eq_zero_PiK hx h0
-      exact hno σ hσ hK hm⟩,
-    fun π x _ => testPi_tupAct f π x⟩
-
 /-! ### The full simplex as a complex -/
-
-/-- `|Δ_N| = Δ_N`: every point of the simplex has nonempty support. -/
-theorem Cx.full_space (N : ℕ) : (Cx.full N).space = Simplex N := by
-  ext x
-  exact ⟨fun hx => ⟨hx.1, hx.2.1⟩, fun hx => ⟨hx.1, hx.2, supp_nonempty_of_mem_Simplex hx⟩⟩
 
 /-- `MWInput` for the full simplex: an `𝔖_r`-map `Π_r^{dd}(Δ_N) → S(W_r^{⊕d})` yields
 `f : Δ_N → ℝ^d` mapping no `r` pairwise disjoint faces of dimensions `≤ dᵢ` to sets with a common

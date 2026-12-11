@@ -8,6 +8,7 @@ public import TopologicalFLM.Total
 noncomputable section
 open Finset
 namespace TopologicalFLM.Sign
+open TopComb
 
 open LowRank Signed
 variable {I J H : Type*} [Fintype I] [Fintype J] (A : I → J → ℝ)

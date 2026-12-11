@@ -8,6 +8,7 @@ public import TauCeti.Topology.ComplexProjectiveSpace.Projectivization
 public section
 
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 /-- The Alexander–Whitney product on ordered face cochains is strictly associative. -/
 theorem faceCup_assoc {A F : Type} [Field F] (a b : ℕ) (f g h : List A → F) :
@@ -20,6 +21,7 @@ theorem faceCup_assoc {A F : Type} [Field F] (a b : ℕ) (f g h : List A → F) 
 end TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
 
 namespace TopologicalFLM.Geometry
+open TopComb TopComb.Geometry
 
 open TauCeti Postnikov ContinuousMap
 

@@ -1,7 +1,8 @@
 module
 
-public import TopologicalFLM.Index
+public import TopComb.Index.Basic
 public import TopologicalFLM.Potential
+public import TopComb.Index.FlagComplex
 
 @[expose] public section
 
@@ -16,6 +17,7 @@ are collected in `PairedMatrix`.
 noncomputable section
 open Finset Set
 namespace TopologicalFLM
+open TopComb
 
 def temperature (n : ℕ) (ρ : ℝ) := ρ / (2 * Real.log n)
 def targetDim (m n : ℕ) (ρ : ℝ) := ⌊4 * Real.log n * Real.log m / ρ^2⌋₊
@@ -45,21 +47,6 @@ structure PairedMatrix (I J : Type*) where
   bound : ∀ i j, |B i j| ≤ 1
 
 variable {I J : Type*} [Fintype I] [Fintype J]
-/-- The closed probability simplex as a subset of the coordinate space. -/
-def simplex (K : Type*) [Fintype K] : Set (K → ℝ) :=
-  {p | (∀ j, 0 ≤ p j) ∧ ∑ j, p j = 1}
-
-theorem coord_le_one {p : J → ℝ} (h : p ∈ simplex J) (j : J) : p j ≤ 1 :=
-  (Finset.single_le_sum (fun k _ => h.1 k) (Finset.mem_univ j)).trans_eq h.2
-
-theorem closed_simplex (K : Type*) [Fintype K] : IsClosed (simplex K) := by
-  have he : simplex K = Set.Ici 0 ∩ {p | ∑ j, p j = 1} := rfl
-  rw [he]
-  exact isClosed_Ici.inter (isClosed_eq (by fun_prop) continuous_const)
-
-theorem compact_simplex (K : Type*) [Fintype K] : IsCompact (simplex K) :=
-  (isCompact_Icc (a := (0 : K → ℝ)) (b := 1)).of_isClosed_subset (closed_simplex K)
-    (fun _ hp => ⟨hp.1, coord_le_one hp⟩)
 
 namespace PairedMatrix
 variable (A : PairedMatrix I J)

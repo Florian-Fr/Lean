@@ -5,6 +5,7 @@ public import TopologicalFLM.TapePools
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 variable {F : Type} [Wire F] (t : LinearKit F)
 abbrev Constants (F : Type) := List (List (List (List (List F))))

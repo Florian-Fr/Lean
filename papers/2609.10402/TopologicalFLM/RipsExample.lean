@@ -5,6 +5,7 @@ public import TopologicalFLM.FixedAngle
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Rips
+open TopComb TopComb.Rips
 
 open Filter Topology Real Finset
 private theorem one : log (1.07736:ℝ) ≤ 0.07452 := by

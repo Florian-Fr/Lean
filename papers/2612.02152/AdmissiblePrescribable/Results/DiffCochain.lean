@@ -1,21 +1,22 @@
 module
 
 public import AdmissiblePrescribable.Results.Codim2Cited
-public import AdmissiblePrescribable.DiffCochain.Final
-public import AdmissiblePrescribable.Obstruction.Input
+public import TopComb.DiffCochain.Final
+public import TopComb.Obstruction.Input
+public import TopComb.PLApprox.Unconditional
 
 @[expose] public section
 
 /-!
 # The codimension-2 inputs without `DifferenceCochainInput`
 
-`DifferenceCochainInput` is a theorem (`differenceCochainInput`, `DiffCochain/Final.lean`). So
-Lemma 5.1 needs only `PLApproxInput` (`fingerMove_of_pl`), and the bundle `Codim2Inputs` can be
+`DifferenceCochainInput` is a theorem (`differenceCochainInput`, `TopComb/DiffCochain/Final.lean`).
+So Lemma 5.1 needs only `PLApproxInput` (`fingerMove_of_pl`), and the bundle `Codim2Inputs` can be
 built without its `dc` field (`Codim2Inputs.of_noDC`). Every `_cited` theorem of
 `Results/Codim2Cited.lean` then holds without `DifferenceCochainInput`, by composing it with
 `Codim2Inputs.of_noDC`.
 
-`ObstructionInput` is a theorem too (`obstructionInput`, `Obstruction/Input.lean`). So
+`ObstructionInput` is a theorem too (`obstructionInput`, `TopComb/Obstruction/Input.lean`). So
 `Codim2Inputs.of_pl` builds the bundle from `PLApproxInput` and the PL inputs C1♭, C4′, C5 alone.
 Examples: `theorem_7_1_pl` and `theorem_1_6_b_pl`.
 -/
@@ -23,10 +24,7 @@ Examples: `theorem_7_1_pl` and `theorem_1_6_b_pl`.
 open Finset
 
 namespace AdmissiblePrescribable
-
-/-- **Lemma 5.1** [paper] (`FingerMove`) from PL general-position approximation alone. -/
-theorem fingerMove_of_pl {r d : ℕ} (pl : PLApproxInput r d) : FingerMove r d :=
-  fingerMove_of_dc_pl (differenceCochainInput r d) pl
+open TopComb
 
 /-- `Codim2Inputs` without the field `dc : DifferenceCochainInput r d`, which is a theorem. -/
 theorem Codim2Inputs.of_noDC {r d : ℕ} (pl : PLApproxInput r d) (ob : ObstructionInput r d)

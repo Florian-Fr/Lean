@@ -4,6 +4,7 @@ public import TopologicalFLM.FieldQuotientBasis
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FieldMatrix
+open TopComb
 open TapeMachine.Bound
 
 variable {F : Type} [Field F] [DecidableEq F]

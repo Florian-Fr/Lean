@@ -7,6 +7,7 @@ public import TopologicalFLM.SingularFaceProducts
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 open FieldMatrix
 variable {F : Type} [Field F] [DecidableEq F]
 

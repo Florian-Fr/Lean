@@ -3,7 +3,7 @@ module
 public import AdmissiblePrescribable.OnlyIf.CaseA
 public import AdmissiblePrescribable.OnlyIf.CaseB
 public import AdmissiblePrescribable.If.ToHocolim
-public import AdmissiblePrescribable.Prescribable.Defs
+public import TopComb.Prescribable.Defs
 
 @[expose] public section
 
@@ -35,6 +35,7 @@ Theorem 7.2 applies Theorem 3.1 to an arbitrary `K`.
 noncomputable section
 
 namespace AdmissiblePrescribable
+open TopComb
 
 open ToHocolim
 

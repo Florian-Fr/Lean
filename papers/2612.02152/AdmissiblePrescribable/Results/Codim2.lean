@@ -1,7 +1,8 @@
 module
 
-public import AdmissiblePrescribable.PL.Moves
+public import TopComb.PL.Moves
 public import AdmissiblePrescribable.Results.Codim3
+public import TopComb.Prescribable.Complex
 
 @[expose] public section
 
@@ -28,11 +29,11 @@ public import AdmissiblePrescribable.Results.Codim3
   codimension-3 range of Theorem 1.4 (a).
 
 The paper's `⌊d/2⌋ ≤ d₁` (in Theorems 7.1 and 7.2) is not assumed; see the remark after
-[paper, Thm. 7.1] and `PL/Moves.lean`. `FingerMove` and `GlobalDisjunction` are the paper's own
-Lemma 5.1 and Theorem 6.1. They enter here as hypotheses, like `PLApproxInput` and
+[paper, Thm. 7.1] and `TopComb/PL/Moves.lean`. `FingerMove` and `GlobalDisjunction` are the paper's
+own Lemma 5.1 and Theorem 6.1. They enter here as hypotheses, like `PLApproxInput` and
 `ObstructionInput`. All four are proved (`fingerMove_unconditional`, `Final.theorem_6_1`,
-`plApproxInput`, `obstructionInput`). `Results/Codim2Cited.lean` derives Lemma 5.1 and
-Theorem 6.1 from the inputs `Codim2Inputs`, and `Results/Final.lean` states the final forms.
+`plApproxInput`, `obstructionInput`). `Results/Codim2Cited.lean` derives Lemma 5.1 and Theorem 6.1
+from the inputs `Codim2Inputs`, and `Results/Final.lean` states the final forms.
 -/
 
 noncomputable section
@@ -40,79 +41,9 @@ noncomputable section
 open Finset Filter Topology
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r N d : ℕ}
-
-/-! ### Faces and the space of a complex -/
-
-theorem isClosed_face (σ : Finset (Fin (N + 1))) : IsClosed (face σ) := by
-  have h : face σ = Simplex N ∩ ⋂ v, ⋂ (_ : v ∉ σ), {x : Fin (N + 1) → ℝ | x v = 0} := by
-    ext x
-    simp only [Set.mem_inter_iff, Set.mem_iInter]
-    constructor
-    · rintro ⟨hx, hs⟩
-      exact ⟨hx, fun v hv => notMem_supp.1 fun h => hv (hs h)⟩
-    · rintro ⟨hx, h0⟩
-      exact ⟨hx, fun v hv => Classical.byContradiction fun h => mem_supp.1 hv (h0 v h)⟩
-  rw [h]
-  exact (isClosed_Simplex N).inter (isClosed_iInter fun v => isClosed_iInter fun _ =>
-    isClosed_eq (continuous_apply v) continuous_const)
-
-theorem isCompact_Simplex (N : ℕ) : IsCompact (Simplex N) :=
-  (isCompact_univ_pi fun _ => isCompact_Icc (a := (0 : ℝ)) (b := 1)).of_isClosed_subset
-    (isClosed_Simplex N) fun _ hx v _ => ⟨hx.1 v, Simplex_le_one hx v⟩
-
-theorem isCompact_face (σ : Finset (Fin (N + 1))) : IsCompact (face σ) :=
-  (isCompact_Simplex N).of_isClosed_subset (isClosed_face σ) (face_subset_Simplex σ)
-
-theorem face_nonempty {σ : Finset (Fin (N + 1))} (hσ : σ.Nonempty) : (face σ).Nonempty := by
-  obtain ⟨v, hv⟩ := hσ
-  exact ⟨vertex v, vertex_mem_Simplex v, by rw [supp_vertex]; exact singleton_subset_iff.2 hv⟩
-
-theorem Cx.face_subset_space (K : Cx N) {σ : Finset (Fin (N + 1))} (hσ : σ ∈ K.faces) :
-    face σ ⊆ K.space := fun _ hx =>
-  ⟨hx.1.1, hx.1.2, K.down_closed σ hσ _ hx.2 (supp_nonempty_of_mem_Simplex hx.1)⟩
-
-theorem Cx.space_eq_biUnion (K : Cx N) : K.space = ⋃ σ ∈ K.faces, face σ := by
-  ext x
-  simp only [Set.mem_iUnion]
-  constructor
-  · intro hx
-    exact ⟨supp x, hx.2.2, ⟨hx.1, hx.2.1⟩, subset_rfl⟩
-  · rintro ⟨σ, hσ, hx⟩
-    exact K.face_subset_space hσ hx
-
-theorem Cx.isClosed_space (K : Cx N) : IsClosed K.space := by
-  rw [K.space_eq_biUnion]
-  exact (Set.toFinite K.faces).isClosed_biUnion fun σ _ => isClosed_face σ
-
-/-- A map continuous on a closed set `A ⊆ ℝ^{N+1}` agrees on `A` with a continuous map
-`ℝ^{N+1} → ℝ^d` (Tietze). -/
-theorem exists_continuous_extension {A : Set (Fin (N + 1) → ℝ)} (hA : IsClosed A)
-    {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (hf : ContinuousOn f A) :
-    ∃ F : (Fin (N + 1) → ℝ) → Fin d → ℝ, Continuous F ∧ Set.EqOn F f A := by
-  let F : C(A, Fin d → ℝ) := ⟨A.domRestrict f, hf.domRestrict⟩
-  obtain ⟨g, hg⟩ := F.exists_restrict_eq hA
-  exact ⟨g, g.continuous, fun x hx => DFunLike.congr_fun hg ⟨x, hx⟩⟩
-
-/-! ### Skeleta -/
-
-/-- The `k`-skeleton `sk_k(K)`: the faces of `K` of dimension `≤ k`. -/
-def Cx.skel (K : Cx N) (k : ℕ) : Cx N where
-  faces := {σ | σ ∈ K.faces ∧ #σ ≤ k + 1}
-  nonempty_of_mem σ h := K.nonempty_of_mem σ h.1
-  down_closed σ h τ hτ hne := ⟨K.down_closed σ h.1 τ hτ hne, (card_le_card hτ).trans h.2⟩
-
-/-- `Π_r^{d₁,…,d_r}(sk_k K) = Π_r^{d₁,…,d_r}(K)` if all `dᵢ ≤ k` [paper, proof of Thm. 7.1]. -/
-theorem PiK_skel (K : Cx N) {dd : Fin r → ℕ} {k : ℕ} (hk : ∀ i, dd i ≤ k) :
-    PiK (K.skel k) dd = PiK K dd := by
-  ext x
-  constructor
-  · rintro ⟨hx, hK⟩
-    exact ⟨hx, fun i => (hK i).1⟩
-  · rintro ⟨hx, hK⟩
-    obtain ⟨π, hπ⟩ := hx.2.2
-    exact ⟨hx, fun i => ⟨hK i, (hπ i).trans (Nat.add_le_add_right (hk (π i)) 1)⟩⟩
 
 /-! ### The condition of Theorem 7.1 (1) is open -/
 
@@ -310,7 +241,7 @@ Superseded by `Final.theorem_7_2` (`Results/Final.lean`), the final form. -/
 theorem theorem_7_2 (pl : PLApproxInput r d) (ob : ObstructionInput r d) (fm : FingerMove r d)
     (gd : GlobalDisjunction r d) (hr : 2 ≤ r) {dd : Fin r → ℕ} (hmono : Monotone dd)
     (hdd : ∀ i, dd i + 2 ≤ d) (h3 : ∃ i, 3 ≤ dd i) (hsum : ∑ i, dd i = (r - 1) * d)
-    (hunb : ¬ Balanced dd) (K : Cx N) :
+    (hunb : ¬ TopComb.Balanced dd) (K : Cx N) :
     ∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidence K dd f :=
   exists_noCoincidence_of_srMap pl ob fm gd hr hmono hdd h3 hsum K
     (theorem_3_1_cx hr (hsum ▸ sum_dhat_lt_of_not_balanced hunb) K)
@@ -403,7 +334,7 @@ theorem theorem_1_2_ii_b (pl : PLApproxInput r d) (ob : ObstructionInput r d)
   exfalso
   have h0 := hrange ⟨0, by omega⟩
   have hdd2 : ∀ i, dd i = 2 := fun i => by have := hrange i; omega
-  have hbal : Balanced dd := fun i j => by rw [hdd2 i, hdd2 j]; omega
+  have hbal : TopComb.Balanced dd := fun i j => by rw [hdd2 i, hdd2 j]; omega
   have hr2 : r = 2 := by
     have hs : ∑ i, dd i = 2 * r := by simp [hdd2, mul_comm]
     have hd4 : d = 4 := by omega

@@ -17,6 +17,7 @@ arXiv:2609.10402v2. The endpoint is `TopologicalFLM.topologicalFLM`.
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 variable {I J : Type*} [Fintype I] [Fintype J]
 
 /-- Index of the free sublevel with the log barrier. We use the convex

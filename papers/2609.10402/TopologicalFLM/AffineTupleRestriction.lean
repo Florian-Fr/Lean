@@ -7,6 +7,7 @@ import all TopologicalFLM.FaceCupClasses
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 open CategoryTheory TauCeti FieldMatrix
 variable {V F : Type} [LinearOrder V] [Field F] {K : AbstractSimplicialComplex V} {fs : Facets V}

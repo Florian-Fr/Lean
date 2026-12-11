@@ -1,7 +1,8 @@
 module
 
-public import AdmissiblePrescribable.Prescribable.Inputs
+public import TopComb.Prescribable.Inputs
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import TopComb.LinAlg.PerlesSigron
 
 @[expose] public section
 
@@ -29,6 +30,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {r d : ℕ}
 
@@ -142,6 +144,14 @@ theorem theorem_4_1 (ps : PerlesSigronInput (d - 1)) {dd : Fin r → ℕ}
       sum_le_sum fun j _ =>
         sub_le_acodim_affineSpan p (supp_nonempty_of_mem_Simplex (hx j).1) (hxS j).2
     _ ≤ n := hsum
+
+/-- **Theorem 4.1** (unconditional): if `dd` is topologically Tverberg prescribable for `r` and
+`d`, then `r dᵢ ≥ (r-1)(d-1)` for all `i`.
+
+Superseded by `Final.theorem_4_1` (`Results/Final.lean`), the final form. -/
+theorem theorem_4_1' {r d : ℕ} {dd : Fin r → ℕ} (h : TopPrescribable r d dd) (i : Fin r) :
+    (r - 1) * (d - 1) ≤ r * dd i :=
+  theorem_4_1 (perlesSigronInput _) h i
 
 end AdmissiblePrescribable
 

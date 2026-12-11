@@ -6,6 +6,7 @@ public import TopologicalFLM.SheetComparison
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine
+open TopComb
 
 open Sheets
 variable {V : Type} [LinearOrder V] {K : AbstractSimplicialComplex V} (t : Involution K)

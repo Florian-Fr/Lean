@@ -6,6 +6,7 @@ public import TopologicalFLM.ChannelPotential
 noncomputable section
 open Finset
 namespace TopologicalFLM.Information
+open TopComb
 
 open scoped ContDiff
 open Set Filter Topology

@@ -12,6 +12,7 @@ noncomputable section
 open Set Finset Topology TopologicalSpace
 open scoped ContDiff
 namespace TopologicalFLM
+open TopComb
 variable {I J : Type*} [Fintype I] [Fintype J]
 
 def zeroSum (J : Type*) [Fintype J] : Submodule ℝ (J → ℝ) where

@@ -16,6 +16,7 @@ equivariant solution by partitions of unity.
 noncomputable section
 open Finset Set
 namespace TopologicalFLM
+open TopComb
 variable {X I J : Type*} [TopologicalSpace X] [NormalSpace X] [Fintype I] [Fintype J]
 
 /-- A continuous map to the paired region at threshold one. -/

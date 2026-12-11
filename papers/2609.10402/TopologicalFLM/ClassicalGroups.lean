@@ -3,31 +3,17 @@ module
 public import TopologicalFLM.GeometricPowers
 public import TopologicalFLM.CupPowers
 public import Mathlib.LinearAlgebra.UnitaryGroup
+public import TopComb.Cohomology.Powers
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Geometry
+open TopComb TopComb.Geometry
 
 open CategoryTheory TauCeti Topology Postnikov ContinuousMap
 variable {V X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [Fintype V] (K : AbstractSimplicialComplex V)
 
 open MonoidalCategory
-abbrev SO (n : ℕ) := ↥(Matrix.specialOrthogonalGroup (Fin n) ℝ)
-abbrev Unitary (n : ℕ) := ↥(Matrix.unitaryGroup (Fin n) ℂ)
-abbrev SU (n : ℕ) := ↥(Matrix.specialUnitaryGroup (Fin n) ℂ)
-abbrev maxPow (n : ℕ) := 2^Nat.clog 2 n
-/-- The degree-one part of the classical truncated polynomial
-presentation of H*(SO(n);F₂), v2 [26]. -/
-def OrthogonalInput := ∀ n,2 ≤ n → ∃ x : Height.H (SO n) 1,∀ l,l+1 < maxPow n → Height.power x l ≠ 0
-
-theorem height_map (a : Height.H Y 1) (f : C(X,Y)) (l) :
-    pull f Height.R _ (Height.power a l) = Height.power (pull f Height.R _ a) l := by
-  induction l with
-  | zero => rfl
-  | succ l ih =>
-    rw [Height.power,Height.power,←ih]
-    exact (TopCat.singularCup_naturality (TopCat.ofHom f) Height.F (λ_ Height.R).inv (λ_ Height.R).hom
-      1 (l+1) (l+1+1) _ a (Height.power a l)).symm
 
 /-- Both explicit inequalities in (34) from the indicated degree-one power. -/
 theorem special_orthogonal (h : OrthogonalInput) (n) (hn : 2 ≤ n) (e : HomotopyEquiv K.Realization (SO n)) :
@@ -69,15 +55,5 @@ theorem special_orthogonal_estimates_of_inputs (h : OrthogonalInput) (n) (hn : 2
     rw [hc]
     nlinarith [sq_nonneg (Real.log (Fintype.card V))]
   exact ⟨h1,h1.mono (by omega)⟩
-
-abbrev degree (j : ℕ) := 2*j-1
-
-def seq (m : ℕ) := 2^m+1
-theorem seq_ge (m : ℕ) : 2 ≤ seq m := by have : 0 < 2^m := pow_pos (by decide) _;unfold seq;omega
-
-theorem seq_log_le {n : ℕ} (hn : 2 ≤ n) : seq (Nat.log 2 (n-1)) ≤ n := by
-  have h : 2 ^ Nat.log 2 (n-1) ≤ n-1 := Nat.pow_log_le_self _ (by omega)
-  unfold seq
-  omega
 
 end TopologicalFLM.Geometry

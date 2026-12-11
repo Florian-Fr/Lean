@@ -6,6 +6,7 @@ public import TopologicalFLM.HeightProgram
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets
+open TopComb
 
 open CategoryTheory MonoidalCategory
 variable {V : Type} [LinearOrder V] {K : AbstractSimplicialComplex V} (t : Involution K)

@@ -5,6 +5,7 @@ public import TopologicalFLM.OpenMorse
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Factorization
+open TopComb
 
 open TauCeti Topology Set Filter TopologicalSpace MeasureTheory MeasureTheory.Measure
 open scoped Manifold ContDiff

@@ -6,6 +6,7 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.IsCone
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 open FieldMatrix
 variable {V F : Type} [DecidableEq V] [Field F]

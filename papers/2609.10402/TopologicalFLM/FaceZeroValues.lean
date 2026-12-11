@@ -8,6 +8,7 @@ public import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
 noncomputable section
 
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 open CategoryTheory MonoidalCategory TauCeti FieldMatrix
 open Height (Sing)

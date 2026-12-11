@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Optimal Brouwer bounds for discontinuous functions in Lean
+  description: 'Lean 4 / Mathlib formalization of arXiv:2512.14934v1: the Main Theorem, both numbered
+    lemmas, the one-dimensional statements, and the Optimality Result, with the sharp threshold
+    min(epsilon/R_n, 1) for every epsilon. All results
+    are proved from the standard Lean axioms, with no conditional mathematical input.'
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: An optimal Brouwer's fixed point theorem for discontinuous functions
+  authors:
+  - Henry Adams
+  - Florian Frick
+  id: arXiv:2512.14934
+  type: article
+  location: Main Theorem, Lemmas 1 and 2, Section 2, and the Optimality Result.
+  relationship: formalizes
+  author_endorsement: participated
+  note: Florian Frick requested and directs this formalization. This does not claim human review of the
+    code or endorsement by the other author. The printed range 0 < epsilon <= 2 of the Optimality Result is read as
+    the intended 0 < epsilon <= R_n; this reading is confirmed by the author.
+related_formalizations:
+- id: ../../lib
+  relationship: builds-on
+  note: Required by path. TopComb.Convex provides the weighted-variance lemmas used for Lemma 1, guarded
+    by lib/Audit/WeightedVariance.lean.
+- id: https://github.com/leanprover-community/mathlib4
+  relationship: builds-on
+  note: Pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842; Lean v4.36.0.
+- id: https://github.com/TauCetiProject/TauCeti
+  relationship: builds-on
+  note: Pinned at d91980bdc255e6e50506be147ad9bcb88eb9fcc0. Uses the BrouwerFixedPoint theorem and
+    continuous maps of simplicial geometric realizations.
+classification:
+  arxiv:
+  - math.MG
+  msc2020:
+  - 54H25
+  - 52A40
+status:
+  scope: The Main Theorem, both numbered lemmas, the Optimality Result, complementary sharpness regime,
+    and one-dimensional statements are proved. Also proved are the unified threshold min(epsilon/R_n,1)
+    and not_optimality_as_printed, which shows why the range matters for n >= 2. The introductory modulus-of-discontinuity
+    definition is not introduced. The separate elementary one-dimensional proofs are replaced by specializations
+    of the general results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: OptimalBrouwer.main_theorem
+    file: OptimalBrouwer/Main.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.exists_dist_le_of_mem_convexHull
+    file: OptimalBrouwer/HullProximity.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.IsEpsContinuous.rips_lemma
+    file: OptimalBrouwer/Rips.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.IsEpsContinuous.exists_rips_simplicialMap
+    file: OptimalBrouwer/Rips.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.optimality
+    file: OptimalBrouwer/Optimality.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.optimality_of_R_le
+    file: OptimalBrouwer/Optimality.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.exists_dist_self_le_one
+    file: OptimalBrouwer/Counterexample.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.not_optimality_as_printed
+    file: OptimalBrouwer/Counterexample.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.sharp_upper
+    file: OptimalBrouwer/Sharp.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.sharp_lower
+    file: OptimalBrouwer/Sharp.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.main_theorem_one
+    file: OptimalBrouwer/Sharp.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.optimality_one
+    file: OptimalBrouwer/Sharp.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.exists_simplex_map
+    file: OptimalBrouwer/Optimality.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.exists_unit_regular_simplex
+    file: OptimalBrouwer/Simplex.lean
+    sorry_count: 0
+automation:
+  methods:
+  - method: agent
+    framework: ChatGPT multi-agent coding
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build, the
+      package and library axiom audits, and a kernel replay of the package modules, the shared
+      weighted-variance module and the Tau Ceti modules used.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: >-
+    The Main Theorem and Lemma 2 assume epsilon >= 0, as the paper implicitly does, because
+    IsEpsContinuous bounds image diameters by ENNReal.ofReal epsilon, which is 0 for negative
+    epsilon; this convention is confirmed by the author. The printed optimality range
+    0 < epsilon <= 2 is read as the intended 0 < epsilon <= R_n (they agree for n = 1); for n >= 2
+    the origin has displacement <= 1 for every self-map, so tolerances in [1, epsilon/R_n) cannot be
+    obstructed (not_optimality_as_printed); for epsilon >= R_n every tolerance below 1 is obstructed
+    (optimality_of_R_le); this reading is confirmed by the author. Beyond the paper, the package
+    proves the sharp threshold min(epsilon/R_n, 1) for every epsilon. Encodings: Ball n is the
+    closed unit ball in EuclideanSpace R (Fin n), with its subtype metric; IsEpsContinuous uses
+    neighborhoods and extended image diameter; Rips complexes use the closed threshold, with
+    nonempty finite faces.
+review:
+  status: agent-reviewed
+  notes: Independent agents reviewed the final statements, dimension and radius conventions, local epsilon-continuity
+    condition, sharp constants, zero and boundary cases, convex selection, regular simplex, the printed range,
+    and weak realization topology. Audit.lean and lib/Audit/WeightedVariance.lean guard the transitive
+    axioms. scripts/verify.sh builds the package and replays the 11 package modules and
+    TopComb.Convex.WeightedVariance, plus the Tau Ceti Brouwer and realization-map modules.
+    verification.txt records a run. No human review is claimed.
+alignment:
+  namespace: OptimalBrouwer
+  statements:
+  - source: Main Theorem
+    lean: main_theorem
+    module: OptimalBrouwer/Main.lean
+    status: proved
+  - source: Lemma 1
+    lean: exists_dist_le_of_mem_convexHull
+    module: OptimalBrouwer/HullProximity.lean
+    status: proved
+  - source: Lemma 2
+    lean: IsEpsContinuous.rips_lemma
+    module: OptimalBrouwer/Rips.lean
+    status: proved
+  - source: Stronger exact-target-scale form of Lemma 2
+    lean: IsEpsContinuous.exists_rips_simplicialMap
+    module: OptimalBrouwer/Rips.lean
+    status: proved
+  - source: Optimality Result, for 0 < epsilon <= R_n
+    lean: optimality
+    module: OptimalBrouwer/Optimality.lean
+    status: proved
+  - source: Optimality in the complementary range R_n <= epsilon
+    lean: optimality_of_R_le
+    module: OptimalBrouwer/Optimality.lean
+    status: proved
+  - source: Universal radius-one displacement bound
+    lean: exists_dist_self_le_one
+    module: OptimalBrouwer/Counterexample.lean
+    status: proved
+  - source: The range of the Optimality Result for n >= 2
+    lean: not_optimality_as_printed
+    module: OptimalBrouwer/Counterexample.lean
+    status: proved
+  - source: Upper bound at the sharp threshold
+    lean: sharp_upper
+    module: OptimalBrouwer/Sharp.lean
+    status: proved
+  - source: Lower bound at the sharp threshold
+    lean: sharp_lower
+    module: OptimalBrouwer/Sharp.lean
+    status: proved
+  - source: 'Section 2: one-dimensional Main Theorem'
+    lean: main_theorem_one
+    module: OptimalBrouwer/Sharp.lean
+    status: proved
+  - source: 'Section 2: one-dimensional Optimality Result'
+    lean: optimality_one
+    module: OptimalBrouwer/Sharp.lean
+    status: proved
+  - source: Scaled regular-simplex construction
+    lean: exists_simplex_map
+    module: OptimalBrouwer/Optimality.lean
+    status: proved
+acknowledgements: This formalization builds on Mathlib, the Tau Ceti Brouwer and simplicial realization
+  theorems, and the shared TopComb package.

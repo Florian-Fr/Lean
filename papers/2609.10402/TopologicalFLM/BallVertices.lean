@@ -10,6 +10,7 @@ rather than with an arbitrary symmetric generating family. -/
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Ball
 open Module Metric Signed

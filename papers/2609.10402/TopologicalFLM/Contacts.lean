@@ -8,6 +8,7 @@ public import TopologicalFLM.Projective
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 open Examples Signed
 

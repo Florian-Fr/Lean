@@ -6,6 +6,7 @@ import all TopologicalFLM.SheetElimination
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets
+open TopComb
 
 open CategoryTheory TauCeti Height Height.DoubleCover
 open scoped Simplicial

@@ -4,6 +4,7 @@ public import TopologicalFLM.FaceWordSystems
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FaceWords
+open TopComb
 
 variable {A B : Type} [DecidableEq A] [DecidableEq B] (e : A → B) (he : Function.Injective e)
 

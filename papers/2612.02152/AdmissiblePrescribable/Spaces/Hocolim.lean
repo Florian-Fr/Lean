@@ -1,7 +1,8 @@
 module
 
 public import AdmissiblePrescribable.Spaces.BKModel
-public import AdmissiblePrescribable.Spaces.Join
+public import TopComb.Spaces.Join
+public import AdmissiblePrescribable.Spaces.Model
 
 @[expose] public section
 
@@ -28,6 +29,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 /-! ### Order complexes `|Δ(S_{⪯φ})|` -/
 

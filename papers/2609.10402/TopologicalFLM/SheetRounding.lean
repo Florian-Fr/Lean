@@ -5,6 +5,7 @@ public import TopologicalFLM.OrbitStarCohomology
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.Sheets.Rounding
+open TopComb
 
 open Set Topology Height
 variable {V : Type} [LinearOrder V] {K : AbstractSimplicialComplex V} (t : Involution K)

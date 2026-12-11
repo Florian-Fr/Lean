@@ -5,6 +5,7 @@ public import TopologicalFLM.CohomologyUnit
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 open FieldMatrix
 variable {F : Type} [Field F] [DecidableEq F]
 

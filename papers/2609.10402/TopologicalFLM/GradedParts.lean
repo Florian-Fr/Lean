@@ -5,6 +5,7 @@ public import TopologicalFLM.SkeletalRestriction
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms
+open TopComb
 
 open CategoryTheory
 variable {F : Type} [Field F]

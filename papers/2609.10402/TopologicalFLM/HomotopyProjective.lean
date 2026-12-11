@@ -8,6 +8,7 @@ public import TauCeti.Topology.Covering.Pullback
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 open Examples
 variable {Q : Type*} [MetricSpace Q]
@@ -38,7 +39,7 @@ theorem projective_dominated {V : Type*} [Fintype V] (d : ℕ) (K : AbstractSimp
   obtain ⟨x⟩ := sphere_nonempty d
   obtain ⟨i,_⟩ := Stars.covered K (e.symm (f (p x)))
   have : Nonempty V := ⟨i⟩
-  have h := hco.le_index.trans (hp'.index_of_triangulation K e)
+  have h := hco.le_index.trans (IsDoubleCover.index_of_triangulation hp' K e)
   rw [WithTop.coe_le_coe] at h
   have hn : (1 : ℝ) ≤ Fintype.card V := by exact_mod_cast (Fintype.card_pos (α := V))
   simpa using exponential_bound (r := 1) hn zero_lt_one (x := d) (by simpa using h)

@@ -7,6 +7,7 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.Algorithms.TapeMachine.OrderedFaces
+open TopComb
 
 open CategoryTheory TauCeti Topology AbstractSimplicialComplex
 variable {F V : Type} [Field F] [LinearOrder V] {K : AbstractSimplicialComplex V}

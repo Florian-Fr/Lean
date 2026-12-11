@@ -1,0 +1,10 @@
+module
+
+public import TverbergConstraints.Results
+public import TverbergConstraints.Unavoidable
+public import TverbergConstraints.Colored
+public import TverbergConstraints.Dimensions
+public import TverbergConstraints.JWise
+public import TverbergConstraints.Barycentric
+public import TverbergConstraints.Section9Mixed
+public import TverbergConstraints.Section9

@@ -4,6 +4,7 @@ public import TopologicalFLM.FieldKernel
 
 @[expose] public section
 namespace TopologicalFLM.Algorithms.TapeMachine.FieldMatrix
+open TopComb
 open TapeMachine.Bound BinaryMatrix
 variable {F : Type} [Field F] [DecidableEq F] [Fintype F] [Wire F]
 variable {E : Type} [Wire E]

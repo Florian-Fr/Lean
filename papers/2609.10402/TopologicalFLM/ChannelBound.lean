@@ -6,6 +6,7 @@ public import TopologicalFLM.ChannelMorse
 noncomputable section
 open Finset
 namespace TopologicalFLM.Information
+open TopComb
 
 open Set Topology Filter
 variable {I J : Type*} [Fintype I] [Fintype J]

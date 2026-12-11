@@ -6,6 +6,7 @@ public import TopologicalFLM.Main
 noncomputable section
 open Finset
 namespace TopologicalFLM.LowRank
+open TopComb
 
 open Module TauCeti
 open scoped RealInnerProductSpace

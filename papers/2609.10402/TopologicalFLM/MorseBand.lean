@@ -1,10 +1,12 @@
 module
 
 public import TopologicalFLM.MorseQuotient
+public import TopComb.Morse.Band
 
 @[expose] public section
 noncomputable section
 namespace TopologicalFLM.EquivariantMorse
+open TopComb TopComb.EquivariantMorse
 
 open Set Topology TopologicalSpace Module TauCeti ConnectedCover
 open scoped Manifold ContDiff
@@ -15,9 +17,6 @@ variable {G E M : Type} [Group G] [Fintype G]
 local notation "I" => 𝓘(ℝ,E)
 
 variable [ContMDiffConstSMul 𝓘(ℝ,E) ∞ G M]
-def sub (U : Set M) (f : M → ℝ) (b : ℝ) := {x ∈ U | f x ≤ b}
-def FreeOn (G : Type) [Group G] {M : Type} [MulAction G M] (S : Set M) :=
-  ∀ x ∈ S,∀ t : G,t • x = x → t = 1
 
 theorem band_on (density : DensityInput) (lift : CoverLiftInput) (U : Opens M) (hu : Stable G (U : Set M))
     (f : M → ℝ) (hf : ∀ x ∈ U,ContMDiffAt I 𝓘(ℝ) 2 f x)

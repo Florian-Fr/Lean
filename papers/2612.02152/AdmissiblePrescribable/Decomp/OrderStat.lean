@@ -1,6 +1,7 @@
 module
 
-public import AdmissiblePrescribable.Basic.Action
+public import TopComb.Basic.Action
+public import AdmissiblePrescribable.Spaces.Model
 
 @[expose] public section
 
@@ -20,6 +21,7 @@ noncomputable section
 open Finset
 
 namespace AdmissiblePrescribable
+open TopComb
 
 variable {U U' : Type*} [Fintype U] [Fintype U']
 

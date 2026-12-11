@@ -7,6 +7,7 @@ public import TopologicalFLM.Potential
 noncomputable section
 open Finset
 namespace TopologicalFLM.Sampling
+open TopComb
 open TauCeti Topology
 open scoped Classical ContDiff
 variable {V J : Type*} [Fintype V]

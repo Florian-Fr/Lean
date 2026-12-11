@@ -11,6 +11,7 @@ are the maximal faces of the polytope. -/
 noncomputable section
 open Set Topology
 namespace TopologicalFLM
+open TopComb
 
 namespace Ball
 open Module Metric Signed
