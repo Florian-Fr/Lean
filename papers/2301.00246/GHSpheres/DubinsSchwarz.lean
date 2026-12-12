@@ -1,7 +1,7 @@
 module
 
-public import GHSpheres.RegularSimplexCritical
-public import GHSpheres.ModulusBounds
+public import TopComb.Rips.Critical.RegularSimplexCritical
+public import TopComb.Rips.Critical.ModulusBounds
 public import GHSpheres.ModulusSharp
 
 @[expose] public section
@@ -9,6 +9,8 @@ public import GHSpheres.ModulusSharp
 /-! # Exact Dubins–Schwarz modulus for odd functions on consecutive spheres -/
 
 namespace GHSpheres
+
+open TopComb.Rips
 
 open Real
 open scoped ENNReal

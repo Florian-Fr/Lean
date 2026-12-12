@@ -36,6 +36,13 @@ private local instance spinAction (n : ℕ) [NeZero n] : MulAction ℤˣ (realCl
 /-- The class in mod-two singular cohomology of the compact Spin double cover of matrix SO(n). -/
 def spinClass (n : ℕ) [NeZero n] : Height.H (SO n) 1 := w₁ (spin_principal n)
 
+/-- The Spin class is the characteristic class of the Spin cover `spin_principal` for the action
+`spinSigns`. -/
+theorem spinClass_eq (n : ℕ) [NeZero n] :
+    letI := spinSigns n
+    w₁ (spin_principal n) = spinClass n :=
+  by rfl
+
 private theorem spinCoindex (n : ℕ) [NeZero n] {d : ℕ} (h : d < n) :
     CoindexGE (fun x : realCliffordSpinGroupZero n => (-1 : ℤˣ) • x) d := by
   cases n with

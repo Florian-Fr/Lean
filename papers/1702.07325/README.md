@@ -4,13 +4,15 @@
 > [arXiv:1702.07325](https://arxiv.org/abs/1702.07325).
 
 All three numbered theorems of version 2 of the paper
-([arXiv:1702.07325v2](https://arxiv.org/abs/1702.07325v2)) are formalized. The package also
-formalizes the strong colorful KKM results and fair-division corollaries of §3 of M. Asada,
-F. Frick, V. Pisharody, M. Polevy, D. Stoner, L. H. Tsang, Z. Wellner, *Fair division and
-generalizations of Sperner- and KKM-type results*
-([arXiv:1701.04955v1](https://arxiv.org/abs/1701.04955v1)); the package
-[`papers/1701.04955`](../1701.04955/README.md) restates them in the numbering of 1701.04955. The
-algorithmic parts of both papers are listed under "Not formalized".
+([arXiv:1702.07325v2](https://arxiv.org/abs/1702.07325v2)) are formalized, together with Sperner's
+lemma in its parity form (§2), the three-roommate rule of §3, the discrete form of Theorem 1 up to
+one-cent error margins (§4) and the example of §6. The package also formalizes the strong colorful
+KKM results and the fair-division corollaries of §3 of M. Asada, F. Frick, V. Pisharody, M. Polevy,
+D. Stoner, L. H. Tsang, Z. Wellner, *Fair division and generalizations of Sperner- and KKM-type
+results* ([arXiv:1701.04955v1](https://arxiv.org/abs/1701.04955v1)), which the package
+[`papers/1701.04955`](../1701.04955/README.md) restates in the numbering of 1701.04955, and
+Lemma 3.1 of that paper, Sperner's lemma. The path-following algorithm of §5 and the questions of
+§6 are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -21,9 +23,17 @@ machine-readable form.
 
 | Paper | Lean | File |
 | --- | --- | --- |
+| §2, Sperner's lemma, parity form | `sperner_parity` | [`Parity.lean`](SecretPreferences/Parity.lean) |
+| §3, Proof 1, three-roommate rule | `threeRoommateRule_of_ne`, `threeRoommateRule_self_ne`, `threeRoommateRule_fullyLabeled` | [`ThreeRoommates.lean`](SecretPreferences/ThreeRoommates.lean) |
+| §3, Sperner's lemma for two labelings | `two_labelings` | [`ThreeRoommates.lean`](SecretPreferences/ThreeRoommates.lean) |
 | Theorem 1, secretive rental harmony | `secretive_roommate` | [`Rental.lean`](SecretPreferences/Rental.lean) |
+| §4, corner choices `π(i) = i + 1` | `corner_relabeling` | [`Discrete.lean`](SecretPreferences/Discrete.lean) |
+| Theorem 1, discrete form of §4 | `theorem_1_discrete` | [`Discrete.lean`](SecretPreferences/Discrete.lean) |
+| Theorem 1, up to one-cent error margins | `theorem_1_one_cent` | [`Discrete.lean`](SecretPreferences/Discrete.lean) |
 | Theorem 2, multiplicity hulls of triangulation facets | `thm2`, `thm2_facet` | [`Multiplicity.lean`](SecretPreferences/Multiplicity.lean) |
 | Theorem 3 (Babson), labels on a common simplex | `thm3` | [`Babson.lean`](SecretPreferences/Babson.lean) |
+| §6, the six lattice triangles | `example_hull_iff`, `example_labelings` | [`Example.lean`](SecretPreferences/Example.lean) |
+| Lemma 3.1 of 1701.04955, Sperner's lemma | `sperner_parity` | [`Parity.lean`](SecretPreferences/Parity.lean) |
 | Theorem 3.3 of 1701.04955 (Gale), and its dual | `colorful_kkm`, `dual_colorful_kkm` | [`FairDivision.lean`](SecretPreferences/FairDivision.lean) |
 | Corollary 3.4 of 1701.04955, envy-free cake division | `cake_cutting` | [`FairDivision.lean`](SecretPreferences/FairDivision.lean) |
 | Theorem 3.6 of 1701.04955, strong colorful KKM | `strong_colorful_kkm` | [`FairDivision.lean`](SecretPreferences/FairDivision.lean) |
@@ -32,9 +42,11 @@ machine-readable form.
 | Corollary 3.9 of 1701.04955, secretive rental harmony | `secretive_roommate` | [`Rental.lean`](SecretPreferences/Rental.lean) |
 | Su's rental harmony (cited) | `rental_harmony`, `exists_prices_perm_mem_demand` | [`Rental.lean`](SecretPreferences/Rental.lean) |
 
-**Not formalized:** the explicit path-following algorithm, its runtime, the discrete one-cent
-procedure, and Sperner parity, which are algorithmic or not needed by the proofs; the other
-sections of 1701.04955 (Sections 2 and 4) and the Bapat statements are outside this package.
+**Not formalized:** the path-following algorithm of §5 and its termination, which are algorithmic
+(the surjectivity they prove is formalized by another argument, from Brouwer's fixed point
+theorem); Questions 1 and 2 of §6, which are open-ended questions rather than statements; the
+other sections of 1701.04955 (Sections 2 and 4) and the Bapat statements, which are outside this
+package.
 
 ## Definitions
 
@@ -44,6 +56,8 @@ sections of 1701.04955 (Sections 2 and 4) and the Bapat statements are outside t
 | KKM and dual KKM covers | `IsKKMCover`, `IsDualKKMCover`, `simplexFace` | [`FairDivision/KKM.lean`](../../lib/TopComb/FairDivision/KKM.lean) |
 | Sperner labelings | `TopComb.FairDivision.IsSpernerLabeling` | [`FairDivision/Sperner.lean`](../../lib/TopComb/FairDivision/Sperner.lean) |
 | label multiplicities, lattice points | `mult`, `IsLatticePoint` | [`Multiplicity.lean`](SecretPreferences/Multiplicity.lean) |
+| the nine-entry rule of §3 | `threeRoommateRule` | [`ThreeRoommates.lean`](SecretPreferences/ThreeRoommates.lean) |
+| the point `y = (2 − 3ε, 2ε, ε)` of §6 | `exampleY` | [`Example.lean`](SecretPreferences/Example.lean) |
 
 **Prices.** Prices and cake-piece lengths are points of the standard simplex
 `stdSimplex ℝ (Fin (m + 1))`: nonnegative real coordinates summing to one. For `m` known roommates
@@ -65,7 +79,8 @@ definitions, exported into the `SecretPreferences` namespace.
 
 **Triangulations.** Triangulations are finite Mathlib geometric simplicial complexes whose space
 is the entire standard simplex. Sperner labels (`TopComb.FairDivision.IsSpernerLabeling`) lie in
-the positive coordinate support of each vertex.
+the positive coordinate support of each vertex, so the corner `e_i` has label `i`. The labels and
+rooms `1, …, n` of the paper are `0, …, n − 1` in Lean.
 
 ## Differences from the paper
 
@@ -78,17 +93,37 @@ secretive roommate takes, the other roommates can be assigned bijectively to the
 each to a room they accept. Indifference among free rooms follows from these hypotheses, as the
 paper remarks (`free_mem_demand`). This version is confirmed by the author.
 
+**Theorem 1, one-cent form.** `theorem_1_one_cent` states Theorem 1 with the paper's conditions
+1–3 and without closedness. Condition 1 is the hypothesis `hne`. Of condition 2 it uses only that
+every free room is acceptable when some room is free (`hfree`), which conditions 1 and 2 together
+imply. Condition 3, that the roommates do not care about one-cent error margins, is read as
+follows: for every `ε > 0` there is a division `p` of the rent such that, whichever room the
+secretive roommate takes, the other roommates can be assigned bijectively to the remaining rooms,
+each to a room they accept at a division of the rent within `ε` of `p` in the maximum norm. This
+reading is confirmed by the author.
+
+**Example of §6.** The paper takes `ε > 0` small; `example_hull_iff` assumes `0 < ε < 1/3`, and
+`example_labelings` uses `ε = 1/10`. The count "exactly six choices of three lattice points" is
+stated as a characterization: a set of at most three lattice points of `2 • Δ₂` contains `y` in
+its convex hull exactly when it consists of `(2,0,0)`, one of `(0,2,0)`, `(1,1,0)`, and one of
+`(1,0,1)`, `(0,0,2)`, `(0,1,1)`. This reading is confirmed by the author.
+
 ## Beyond the paper
 
 | Result | Lean | File |
 | --- | --- | --- |
 | Sperner's lemma, existence of a fully labeled facet | `TopComb.FairDivision.sperner` | [`FairDivision/Sperner.lean`](../../lib/TopComb/FairDivision/Sperner.lean) |
+| Triangulations of the simplex are pseudomanifolds | `TopComb.FairDivision.toSimplexTriangulation` | [`FairDivision/Pseudomanifold.lean`](../../lib/TopComb/FairDivision/Pseudomanifold.lean) |
+| Triangulations of the simplex of any mesh | `TopComb.FairDivision.exists_fine_triangulation` | [`FairDivision/FineTriangulation.lean`](../../lib/TopComb/FairDivision/FineTriangulation.lean) |
 | Open-set companion of the closed-cover matching | `TopComb.FairDivision.open_cover_matching` | [`FairDivision/OpenCover.lean`](../../lib/TopComb/FairDivision/OpenCover.lean) |
 | KKM covers characterized by positive supports | `isKKMCover_iff` | [`FairDivision.lean`](SecretPreferences/FairDivision.lean) |
 
 `TopComb.FairDivision.sperner` is the existence form of Sperner's lemma, returning an actual fully
-labeled facet. `TopComb.FairDivision.open_cover_matching` uses distance to the complement with a
-separate whole-space case. `isKKMCover_iff`: a KKM cover is a closed family covering every point
+labeled facet. `TopComb.FairDivision.toSimplexTriangulation`: every finite geometric triangulation
+of the simplex is pure, has at most two facets on each ridge, and its boundary ridges triangulate
+the coordinate facets, so the door-counting argument applies to it.
+`TopComb.FairDivision.open_cover_matching` uses distance to the complement with a separate
+whole-space case. `isKKMCover_iff`: a KKM cover is a closed family covering every point
 by a label in its positive support.
 
 ## Dependencies
@@ -107,11 +142,16 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `OpenCover.lean`, `Interpolation.lean` and `Sperner.lean`: Tau Ceti's piecewise affine
   interpolation, common barycentric coordinates, face preservation, and weighted-labeling
   surjectivity;
-* `Demand.lean`: `free_mem_demand`, `exists_perm_of_secretive`;
+* `Demand.lean`: `free_mem_demand`, `exists_perm_of_secretive`, `exists_pos_rotate_zero`;
+* `Pseudomanifold.lean`: triangulations of the simplex as PaperLib `Geometry.SimplexTriangulation`s
+  and Sperner parity, through the vendored PaperLib modules `Pseudomanifold`, `Sperner`,
+  `KuhnTriangulation` and `SimplexTriangulation` (see `lib/Vendor/PaperLib/NOTICE`);
+* `FineTriangulation.lean`: triangulations of any mesh, from Tau Ceti's subdivision theorem;
 * `KKM.lean`: `simplexFace`, `IsKKMCover`, `IsDualKKMCover`, the strong colorful KKM theorems,
   `colorful_kkm`, `dual_colorful_kkm`; and `Basic.lean`;
-* Tau Ceti, `TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint` and
-  `TauCeti.Analysis.Convex.SimplicialComplex.Interpolation`. The package vendors no code.
+* Tau Ceti, `TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint`,
+  `TauCeti.Analysis.Convex.SimplicialComplex.Interpolation` and
+  `TauCeti.Analysis.Convex.SimplicialComplex.Subdivision`. The package vendors no code.
 
 ## Building and checking
 
@@ -125,10 +165,12 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also runs the library's
 [`Audit/FairDivision.lean`](../../lib/Audit/FairDivision.lean) and replays the modules of
-`lib/TopComb/FairDivision` and the Tau Ceti Brouwer and interpolation modules used here. The
-package uses Mathlib's set-valued simplex API; its deprecation linter is disabled locally in
-`Babson.lean`, `FairDivision.lean`, `Multiplicity.lean` and `Rental.lean`, and all other warning
-and proof gates remain enabled. [`verification.txt`](verification.txt) is the output of a run.
+`lib/TopComb/FairDivision`, the Tau Ceti Brouwer, interpolation and subdivision modules and the
+vendored PaperLib modules used here. The package uses Mathlib's set-valued simplex API; its
+deprecation linter is disabled locally in `Babson.lean`, `Discrete.lean`, `Example.lean`,
+`FairDivision.lean`, `Multiplicity.lean`, `Parity.lean`, `Rental.lean` and `ThreeRoommates.lean`,
+and all other warning and proof gates remain enabled. [`verification.txt`](verification.txt) is
+the output of a run.
 
 ## Layout
 
@@ -137,6 +179,10 @@ SecretPreferences.lean                 root module; to use the package, import S
 SecretPreferences/Rental.lean          Theorem 1 of 1702.07325, Su's rental harmony
 SecretPreferences/Multiplicity.lean    Theorem 2 of 1702.07325
 SecretPreferences/Babson.lean          Theorem 3 of 1702.07325
+SecretPreferences/Discrete.lean        Theorem 1 of 1702.07325, discrete and one-cent forms (§4)
+SecretPreferences/Parity.lean          Sperner's lemma, parity form (§2)
+SecretPreferences/ThreeRoommates.lean  the three-roommate rule and two labelings (§3)
+SecretPreferences/Example.lean         the example of §6
 SecretPreferences/FairDivision.lean    the KKM and cake-cutting results of 1701.04955, §3
 SecretPreferences/Basic.lean, Surjectivity.lean, Weighted.lean, ClosedCover.lean, OpenCover.lean,
   Interpolation.lean, Sperner.lean     paper-facing names for the library's fair-division core

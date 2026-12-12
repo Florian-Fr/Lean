@@ -13,8 +13,8 @@ Section 5. The results of the paper that are proved in the shared library `TopCo
 `TopComb.index_sphere`, Lemma 20 `TopComb.Truncated.precomposition`, the box-complex
 inequalities, the Adams–Bush–Frick bounds, the Steenrod squares, de Rham's theorem, and the
 Delsarte and Kabatiansky–Levenshtein bounds) have rows in the result map under their library
-names, written in full. One step, the complexity theory in the hardness remark of the
-introduction, is listed under "Not formalized".
+names, written in full. The complexity-theoretic remarks of the introduction are listed under
+"Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -46,9 +46,13 @@ main results.
 | Corollary 37, Vietoris–Rips complexes of spheres | `Rips.whole_sphere` | [`Rips.lean`](TopologicalFLM/Rips.lean) |
 | Kabatiansky–Levenshtein bound [44] (cited) | `TopComb.Rips.kabatiansky_levenshtein` | [`SphericalCodes/KabatianskyLevenshtein.lean`](../../lib/TopComb/SphericalCodes/KabatianskyLevenshtein.lean) |
 
-**Not formalized:** the complexity theory in the hardness remark of the introduction (Zuckerman's
-NP-hardness of approximating the clique number, and running times). The inequality that carries
-that reduction is formalized (`Box.clique_approximation`).
+**Not formalized:** the complexity-theoretic remarks of the introduction. Zuckerman's NP-hardness
+of approximating the clique number within `n^{1−ε}` is cited; it rests on the PCP theorem, and
+stating it needs a model of polynomial-time reductions. Its transfer to the index and coindex of
+`|B₀(G)|` is a statement about algorithms; the inequality that carries it is formalized
+(`Box.clique_approximation`). The running times of earlier algorithms are cited, and the remark
+that a complex with few maximal simplices can have exponentially many simplices is elementary
+and not stated.
 
 ## Definitions
 

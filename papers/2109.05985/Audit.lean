@@ -62,21 +62,6 @@ import Trapezoid
 #guard_msgs (whitespace := lax) in
 #print axioms Trapezoid.exists_configurationPairSphere
 
-#check Trapezoid.w₁_triple_pullback
-/-- info: 'Trapezoid.w₁_triple_pullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms Trapezoid.w₁_triple_pullback
-
-#check Trapezoid.triple_projective_bound
-/-- info: 'Trapezoid.triple_projective_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms Trapezoid.triple_projective_bound
-
-#check Trapezoid.odd_choose_iff_disjointBits
-/-- info: 'Trapezoid.odd_choose_iff_disjointBits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms Trapezoid.odd_choose_iff_disjointBits
-
 #check Trapezoid.exists_normMultiplicative_bilinear
 /-- info: 'Trapezoid.exists_normMultiplicative_bilinear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

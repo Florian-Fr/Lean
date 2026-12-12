@@ -191,6 +191,37 @@ Avvakumov–Mabillard–Skopenkov–Wagner, arXiv:1511.03501, Thm 1.3 (a)),
 #guard_msgs in
 #print axioms TverbergCounterexamples.codimTwoPL
 
+-- Background statements: the affine case, d = 1, Volovikov–Sarkaria, Özaydin's Lemma 2.1.
+#check TverbergCounterexamples.topTverberg_affine
+
+/-- info: 'TverbergCounterexamples.topTverberg_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergCounterexamples.topTverberg_affine
+
+#check TverbergCounterexamples.topTverberg_one
+
+/-- info: 'TverbergCounterexamples.topTverberg_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergCounterexamples.topTverberg_one
+
+#check TverbergCounterexamples.volovikov_sarkaria
+
+/-- info: 'TverbergCounterexamples.volovikov_sarkaria' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergCounterexamples.volovikov_sarkaria
+
+#check TverbergCounterexamples.not_corollary_3_of_isPrimePow
+
+/-- info: 'TverbergCounterexamples.not_corollary_3_of_isPrimePow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergCounterexamples.not_corollary_3_of_isPrimePow
+
+#check TverbergCounterexamples.ozaydin_fixed_point
+
+/-- info: 'TverbergCounterexamples.ozaydin_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergCounterexamples.ozaydin_fixed_point
+
 /-- The counterexample to the topological Tverberg conjecture is unconditional. -/
 example : ¬ TopComb.TopTverbergConjecture :=
   TverbergCounterexamples.not_topTverbergConjecture_of_codimTwoPL

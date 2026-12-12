@@ -76,3 +76,72 @@ import NonlinearLL
 #guard_msgs (whitespace := lax) in
 #print axioms NonlinearLL.real_lazarev_lieb
 
+#check NonlinearLL.proposition_2_1
+
+/-- info: 'NonlinearLL.proposition_2_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.proposition_2_1
+
+#check NonlinearLL.proposition_2_2
+
+/-- info: 'NonlinearLL.proposition_2_2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.proposition_2_2
+
+#check NonlinearLL.proposition_2_3
+
+/-- info: 'NonlinearLL.proposition_2_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.proposition_2_3
+
+#check NonlinearLL.proposition_2_4
+
+/-- info: 'NonlinearLL.proposition_2_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.proposition_2_4
+
+#check NonlinearLL.diagram_Zinf_Zp
+
+/-- info: 'NonlinearLL.diagram_Zinf_Zp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.diagram_Zinf_Zp
+
+#check NonlinearLL.not_continuous_Zp_Zinf
+
+/-- info: 'NonlinearLL.not_continuous_Zp_Zinf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.not_continuous_Zp_Zinf
+
+#check NonlinearLL.diagram_Zpμ_Zqμ
+
+/-- info: 'NonlinearLL.diagram_Zpμ_Zqμ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.diagram_Zpμ_Zqμ
+
+#check NonlinearLL.diagram_Zp_Zpμ
+
+/-- info: 'NonlinearLL.diagram_Zp_Zpμ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.diagram_Zp_Zpμ
+
+#check NonlinearLL.diagram_Z0inf_Z1μ
+
+/-- info: 'NonlinearLL.diagram_Z0inf_Z1μ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.diagram_Z0inf_Z1μ
+
+#check NonlinearLL.Zp.uniformContinuous_equiv_of_ne_top
+
+/-- info: 'NonlinearLL.Zp.uniformContinuous_equiv_of_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.Zp.uniformContinuous_equiv_of_ne_top
+
+#check NonlinearLL.Zp.isometry_of_volume_one
+
+/-- info: 'NonlinearLL.Zp.isometry_of_volume_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.Zp.isometry_of_volume_one
+
+#check NonlinearLL.Zp
+#check NonlinearLL.d0inf
+#check NonlinearLL.Z0inf

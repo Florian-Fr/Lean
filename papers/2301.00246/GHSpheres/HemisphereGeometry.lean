@@ -1,7 +1,7 @@
 module
 
 public import GHSpheres.HemisphereData
-public import GHSpheres.RegularSimplex
+public import TopComb.Rips.Critical.RegularSimplex
 public import GHSpheres.Equator
 
 /-! # Equatorial belt and regular simplex landmarks in the polar cap -/
@@ -10,6 +10,8 @@ public section
 
 noncomputable section
 namespace GHSpheres
+
+open TopComb.Rips
 
 open TopComb.Rips
 open scoped RealInnerProductSpace

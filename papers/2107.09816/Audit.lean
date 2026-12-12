@@ -1,0 +1,419 @@
+import CoupledEmbeddability
+
+/-!
+# Statement and axiom audit
+
+The numbered results of arXiv:2107.09816 covered by this package, in the order of the paper,
+with their lower-bound, coloring and coupled-embedding variants. Each depends only on
+`propext`, `Classical.choice` and `Quot.sound`.
+-/
+
+/-! ## Theorem 1.9 -/
+
+#check CoupledEmbeddability.theorem_1_9
+
+/--
+info: 'CoupledEmbeddability.theorem_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_9
+
+#check CoupledEmbeddability.theorem_1_9_embedding
+
+/--
+info: 'CoupledEmbeddability.theorem_1_9_embedding' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_9_embedding
+
+#check CoupledEmbeddability.theorem_1_9_upper
+
+/--
+info: 'CoupledEmbeddability.theorem_1_9_upper' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_9_upper
+
+#check CoupledEmbeddability.theorem_1_9_skeleton
+
+/--
+info: 'CoupledEmbeddability.theorem_1_9_skeleton' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_9_skeleton
+
+#check CoupledEmbeddability.theorem_1_9_mixed
+
+/--
+info: 'CoupledEmbeddability.theorem_1_9_mixed' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_9_mixed
+
+#check CoupledEmbeddability.theorem_1_9_join
+
+/--
+info: 'CoupledEmbeddability.theorem_1_9_join' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_9_join
+
+#check CoupledEmbeddability.theorem_1_9_skeleton_lower
+
+/--
+info: 'CoupledEmbeddability.theorem_1_9_skeleton_lower' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_9_skeleton_lower
+
+#check CoupledEmbeddability.theorem_1_9_mixed_lower
+
+/--
+info: 'CoupledEmbeddability.theorem_1_9_mixed_lower' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_9_mixed_lower
+
+#check CoupledEmbeddability.theorem_1_9_join_lower
+
+/--
+info: 'CoupledEmbeddability.theorem_1_9_join_lower' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_9_join_lower
+
+/-! ## Section 2 -/
+
+#check CoupledEmbeddability.lemma_2_1
+
+/--
+info: 'CoupledEmbeddability.lemma_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.lemma_2_1
+
+#check CoupledEmbeddability.lemma_2_2
+
+/--
+info: 'CoupledEmbeddability.lemma_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.lemma_2_2
+
+#check CoupledEmbeddability.lemma_2_2_complex
+
+/--
+info: 'CoupledEmbeddability.lemma_2_2_complex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.lemma_2_2_complex
+
+#check CoupledEmbeddability.lemma_2_3
+
+/--
+info: 'CoupledEmbeddability.lemma_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.lemma_2_3
+
+#check CoupledEmbeddability.corollary_2_4
+
+/--
+info: 'CoupledEmbeddability.corollary_2_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_2_4
+
+#check CoupledEmbeddability.corollary_2_4_polynomial
+
+/--
+info: 'CoupledEmbeddability.corollary_2_4_polynomial' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_2_4_polynomial
+
+#check CoupledEmbeddability.proposition_2_5
+
+/--
+info: 'CoupledEmbeddability.proposition_2_5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.proposition_2_5
+
+#check CoupledEmbeddability.corollary_2_6
+
+/--
+info: 'CoupledEmbeddability.corollary_2_6' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_2_6
+
+#check CoupledEmbeddability.corollary_2_7
+
+/--
+info: 'CoupledEmbeddability.corollary_2_7' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_2_7
+
+#check CoupledEmbeddability.lemma_2_9
+
+/--
+info: 'CoupledEmbeddability.lemma_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.lemma_2_9
+
+#check CoupledEmbeddability.remark_2_10
+
+/--
+info: 'CoupledEmbeddability.remark_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.remark_2_10
+
+#check CoupledEmbeddability.proposition_2_13
+
+/--
+info: 'CoupledEmbeddability.proposition_2_13' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.proposition_2_13
+
+/-! ## Section 4 -/
+
+#check CoupledEmbeddability.lemma_4_2
+
+/--
+info: 'CoupledEmbeddability.lemma_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.lemma_4_2
+
+#check CoupledEmbeddability.lemma_4_3
+
+/--
+info: 'CoupledEmbeddability.lemma_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.lemma_4_3
+
+#check CoupledEmbeddability.corollary_4_4
+
+/--
+info: 'CoupledEmbeddability.corollary_4_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_4
+
+#check CoupledEmbeddability.proposition_4_5
+
+/--
+info: 'CoupledEmbeddability.proposition_4_5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.proposition_4_5
+
+#check CoupledEmbeddability.proposition_4_5_almost
+
+/--
+info: 'CoupledEmbeddability.proposition_4_5_almost' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.proposition_4_5_almost
+
+#check CoupledEmbeddability.lemma_4_6
+
+/--
+info: 'CoupledEmbeddability.lemma_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.lemma_4_6
+
+#check CoupledEmbeddability.lemma_4_6_coloring
+
+/--
+info: 'CoupledEmbeddability.lemma_4_6_coloring' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.lemma_4_6_coloring
+
+#check CoupledEmbeddability.theorem_4_7
+
+/--
+info: 'CoupledEmbeddability.theorem_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_4_7
+
+#check CoupledEmbeddability.theorem_4_7_coloring
+
+/--
+info: 'CoupledEmbeddability.theorem_4_7_coloring' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_4_7_coloring
+
+#check CoupledEmbeddability.corollary_4_8
+
+/--
+info: 'CoupledEmbeddability.corollary_4_8' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_8
+
+#check CoupledEmbeddability.corollary_4_8_coloring
+
+/--
+info: 'CoupledEmbeddability.corollary_4_8_coloring' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_8_coloring
+
+#check CoupledEmbeddability.corollary_4_9_1
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_1
+
+#check CoupledEmbeddability.corollary_4_9_1_lower
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_1_lower' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_1_lower
+
+#check CoupledEmbeddability.corollary_4_9_2_multiple
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_2_multiple' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_2_multiple
+
+#check CoupledEmbeddability.corollary_4_9_2
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_2
+
+#check CoupledEmbeddability.corollary_4_9_2_lower_multiple
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_2_lower_multiple' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_2_lower_multiple
+
+#check CoupledEmbeddability.corollary_4_9_2_lower_nonmultiple
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_2_lower_nonmultiple' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_2_lower_nonmultiple
+
+#check CoupledEmbeddability.corollary_4_9_3
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_3
+
+#check CoupledEmbeddability.corollary_4_9_3_embedding
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_3_embedding' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_3_embedding
+
+#check CoupledEmbeddability.corollary_4_9_3_lower
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_3_lower' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_3_lower
+
+#check CoupledEmbeddability.corollary_4_9_4
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_4
+
+#check CoupledEmbeddability.corollary_4_9_4_embedding
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_4_embedding' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_4_embedding
+
+#check CoupledEmbeddability.corollary_4_9_4_lower
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_4_lower' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_4_lower
+
+#check CoupledEmbeddability.corollary_4_9_5
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_5
+
+#check CoupledEmbeddability.corollary_4_9_5_lower
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_5_lower' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_5_lower

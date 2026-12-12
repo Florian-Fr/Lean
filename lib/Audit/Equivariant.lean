@@ -1,17 +1,23 @@
 import TopComb.AKS.Assembly
 import TopComb.AKS.Extension
 import TopComb.AKS.General
+import TopComb.Basic.PGroupFixed
 import TopComb.Cyclic.Map
 import TopComb.Cyclic.Slots
+import TopComb.Prime.Cyclic
 import TopComb.Prime.Ozaydin
 import TopComb.Prime.Regular
 import TopComb.Prime.Volovikov
+import TopComb.Spaces.CycleJoin
 import TopComb.Volovikov.Assembly
 import TopComb.Volovikov.Borel
+import TopComb.Volovikov.CharacterFamily
 import TopComb.Volovikov.Characters
+import TopComb.Volovikov.FreeRepresentation
 import TopComb.Volovikov.Kunneth
 import TopComb.Volovikov.Ozaydin
 import TopComb.Volovikov.Periodicity
+import TopComb.Volovikov.Representation
 
 /-! # Axiom audit of the library: equivariant topology
 
@@ -65,12 +71,66 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.volovikovInput_prime
 
+-- Dold's theorem for Z/p acting by cyclic shift on W_p^{D} (arXiv:1411.4417, Lemma 4, form used).
+#check TopComb.not_isNConnected_of_cyclic_map_Wne
+#check TopComb.exists_eq_zero_of_cyclic_map
+
+/-- info: 'TopComb.not_isNConnected_of_cyclic_map_Wne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.not_isNConnected_of_cyclic_map_Wne
+
+/-- info: 'TopComb.exists_eq_zero_of_cyclic_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_eq_zero_of_cyclic_map
+
+-- The join C_{2r}^{*(m+1)} of cycles in [r]^{*(2m+2)} is 2m-connected, and a proper subset for
+-- r ≥ 3 (arXiv:1702.05466, after Theorem 4.4).
+#check TopComb.isConnBelow_poly_cycPre
+
+/-- info: 'TopComb.isConnBelow_poly_cycPre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.isConnBelow_poly_cycPre
+
+-- Volovikov's lemma for linear representation spheres of (Z/p)^n (Lemma 3.3 of arXiv:1702.05466
+-- for Y = S(V) and a connectivity hypothesis).
+#check TopComb.exists_eq_zero_of_representation
+
+/-- info: 'TopComb.exists_eq_zero_of_representation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_eq_zero_of_representation
+
+#check TopComb.exists_mem_J_not_mem_CycleJoin
+
+/-- info: 'TopComb.exists_mem_J_not_mem_CycleJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_mem_J_not_mem_CycleJoin
+
 -- Volovikov's theorem (= VolovikovInput), proved for all r, D.
 #check TopComb.Volovikov.volovikovInput
 
 /-- info: 'TopComb.Volovikov.volovikovInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.Volovikov.volovikovInput
+
+-- Volovikov's theorem for any family of nontrivial characters of an elementary abelian p-group.
+#check TopComb.Volovikov.exists_common_zero
+
+/-- info: 'TopComb.Volovikov.exists_common_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Volovikov.exists_common_zero
+
+-- A free real representation of Z/q splits into nontrivial characters, and Dold's theorem for
+-- free linear representations (arXiv:1411.4417, Lemma 4, general form).
+#check TopComb.Volovikov.exists_family
+#check TopComb.exists_eq_zero_of_freeRepresentation
+
+/-- info: 'TopComb.Volovikov.exists_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Volovikov.exists_family
+
+/-- info: 'TopComb.exists_eq_zero_of_freeRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_eq_zero_of_freeRepresentation
 
 -- (OZ_{r,D}) from Volovikov's theorem, for every r and D.
 #check TopComb.ozaydinInput
@@ -196,3 +256,9 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 /-- info: 'TopComb.AKS.exists_binom_comb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.AKS.exists_binom_comb
+
+#check TopComb.exists_fixed_mem_SW_of_isPGroup
+
+/-- info: 'TopComb.exists_fixed_mem_SW_of_isPGroup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_fixed_mem_SW_of_isPGroup

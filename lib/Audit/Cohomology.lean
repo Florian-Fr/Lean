@@ -2,6 +2,7 @@ import TopComb.Cohomology.DeRham.SingularComparison
 import TopComb.Cohomology.DeRham.Theorem
 import TopComb.Cohomology.Steenrod.Squares
 import TopComb.Homotopy.Truncated
+import TopComb.Cohomology.LieGroups.SpinHeight
 
 /-! # Axiom audit of the library: cohomology and truncated types
 
@@ -62,3 +63,10 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 /-- info: 'TopComb.Geometry.deRhamToSingular_wedge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.Geometry.deRhamToSingular_wedge
+
+-- The Spin class is the class of the Spin cover (Cohomology/LieGroups/SpinHeight.lean).
+#check TopComb.Geometry.spinClass_eq
+
+/-- info: 'TopComb.Geometry.spinClass_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Geometry.spinClass_eq

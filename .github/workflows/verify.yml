@@ -21,8 +21,9 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    # A build without the cache below compiles the whole library (about a thousand modules) and
-    # the papers; the GitHub-hosted maximum is 360 minutes.
+    # A run without a saved build compiles the whole library and the papers (about 40 minutes on
+    # a GitHub-hosted runner); with one, only what changed. The GitHub-hosted maximum is 360
+    # minutes.
     timeout-minutes: 360
     env:
       # The TauCeti cache service (scripts/lake-cache.toml), used by `lake build` to download
@@ -53,8 +54,10 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Restore the build outputs of an earlier run
-        # Optional: without it every run rebuilds the library from source.
-        uses: actions/cache@v4
+        # Lake reuses every compiled module whose sources are unchanged, so with this cache a run
+        # compiles only what changed since the last saved build.
+        id: restore
+        uses: actions/cache/restore@v4
         with:
           path: |
             lib/.lake/build
@@ -78,6 +81,17 @@ jobs:
             (cd "$p" && lake build)
             echo "::endgroup::"
           done
+
+      - name: Save the build outputs
+        # Saved right after the builds, also when they or later steps fail, so that the next run
+        # continues from what was compiled here.
+        if: ${{ always() && steps.restore.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lib/.lake/build
+            papers/*/.lake/build
+          key: build-${{ hashFiles('lib/lean-toolchain', 'lib/lake-manifest.json') }}-${{ github.sha }}
 
       - name: Audits (axioms of the main results)
         run: |

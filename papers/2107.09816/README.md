@@ -1,0 +1,198 @@
+# Coupled embeddability
+
+> F. Frick and M. Harrison, *Coupled embeddability*,
+> [arXiv:2107.09816](https://arxiv.org/abs/2107.09816).
+
+The package formalizes Theorem 1.9, the results of Section 2 on bilinear, biskew and
+configuration-space maps, and the combinatorial obstructions of Section 4. All five parts of
+Corollary 4.9 are formalized as exact dimensions, with the projective planes represented by their
+six- and nine-vertex triangulations. Results outside this scope are listed under "Not formalized".
+
+Every result is proved without `sorry` and without literature hypotheses, and depends only on the
+axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
+`CoupledEmbeddability`. [`formalization.yaml`](formalization.yaml) records the same information in
+machine-readable form.
+
+## Results
+
+| Paper | Lean | File |
+| --- | --- | --- |
+| Remark 1.5 | `corollary_2_4_polynomial` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Theorem 1.9, universal minimum | `theorem_1_9`, `theorem_1_9_embedding`, `theorem_1_9_upper` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean) |
+| Theorem 1.9, simplex skeleta | `theorem_1_9_skeleton`, `theorem_1_9_skeleton_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
+| Theorem 1.9, skeleton and triple join | `theorem_1_9_mixed`, `theorem_1_9_mixed_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
+| Theorem 1.9, two triple joins | `theorem_1_9_join`, `theorem_1_9_join_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
+| Lemma 2.1 | `lemma_2_1` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Lemma 2.2 | `lemma_2_2`, `lemma_2_2_complex` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Lemma 2.3 | `lemma_2_3` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Corollary 2.4 | `corollary_2_4`, `corollary_2_4_polynomial` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Proposition 2.5 | `proposition_2_5` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Corollary 2.6 | `corollary_2_6` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Corollary 2.7 | `corollary_2_7` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Lemma 2.9 | `lemma_2_9` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Remark 2.10 | `remark_2_10` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Proposition 2.13 | `proposition_2_13` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Lemma 4.2 (Ramos, cited) | `lemma_4_2` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
+| Lemma 4.3 | `lemma_4_3` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
+| Corollary 4.4 | `corollary_4_4` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
+| Proposition 4.5 | `proposition_4_5`, `proposition_4_5_almost` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
+| Lemma 4.6 | `lemma_4_6`, `lemma_4_6_coloring` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
+| Theorem 4.7 | `theorem_4_7`, `theorem_4_7_coloring` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
+| Corollary 4.8 | `corollary_4_8`, `corollary_4_8_coloring` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
+| Corollary 4.9(1), six-vertex complex | `corollary_4_9_1`, `corollary_4_9_1_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
+| Corollary 4.9(2), nine-vertex complex | `corollary_4_9_2_multiple`, `corollary_4_9_2`, `corollary_4_9_2_lower_multiple`, `corollary_4_9_2_lower_nonmultiple` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
+| Corollary 4.9(3) | `corollary_4_9_3`, `corollary_4_9_3_embedding`, `corollary_4_9_3_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
+| Corollary 4.9(4) | `corollary_4_9_4`, `corollary_4_9_4_embedding`, `corollary_4_9_4_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
+| Corollary 4.9(5), six-vertex complex | `corollary_4_9_5`, `corollary_4_9_5_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
+
+**Not formalized:** Problems 1.2, 1.3, 1.4 and 1.8, which are questions; Remark 1.6, which cites
+an embedding `ℝP² × ℝP³ → ℝ⁷` of Akhmetiev–Repovš–Skopenkov; Theorem 1.7, which needs smooth
+transversality and the strong Whitney embedding theorem; Remark 2.8, which cites a nonsingular
+biskew map of Gitler–Lam; Corollary 2.11, which needs an embedded sphere of dimension `dim X - 1`
+in a topological manifold `X`; in Section 3, Theorem 3.1, a multijet transversality theorem for
+smooth maps, and Remark 3.2, which applies it; Problem 3.3, a question; Example 3.4, which concerns
+the manifold `ℝP²`; Theorem 3.5, a cited theorem of Haefliger on smooth embeddings;
+Conjecture 3.6; Proposition 3.9, which concerns second derivatives of smooth maps; in
+Corollary 4.9(1), (2), (5), the identifications of the six- and nine-vertex triangulations with
+the manifolds `ℝP²` and `ℂP²`.
+
+## Definitions
+
+| Paper | Lean | File |
+| --- | --- | --- |
+| Parallelogram equation | `TopComb.Coupled.rectangularDifference` | [`Basic.lean`](../../lib/TopComb/Coupled/Basic.lean) |
+| Coupled embedding | `TopComb.Coupled.IsCoupledEmbedding`, `TopComb.Coupled.CoupledEmbeddable` | [`Basic.lean`](../../lib/TopComb/Coupled/Basic.lean) |
+| Coupled almost-embedding | `TopComb.Coupled.IsCoupledAlmostEmbedding`, `TopComb.Coupled.CoupledAlmostEmbeddable` | [`Basic.lean`](../../lib/TopComb/Coupled/Basic.lean) |
+| Axis-aligned parallelogram, as printed in Definitions 1.1 and 4.1 | `TopComb.Coupled.IsAxisAlignedParallelogram`, `TopComb.Coupled.IsDecompositionCoupledEmbedding`, `TopComb.Coupled.IsDecompositionCoupledAlmostEmbedding` | [`Basic.lean`](../../lib/TopComb/Coupled/Basic.lean) |
+| Biskew map | `TopComb.Coupled.IsBiskew` | [`Biskew.lean`](../../lib/TopComb/Coupled/Biskew.lean) |
+| Coupled `ℤ/2`-embedding | `TopComb.Coupled.IsCoupledZ2Embedding`, `TopComb.Coupled.CoupledZ2Embeddable` | [`Biskew.lean`](../../lib/TopComb/Coupled/Biskew.lean) |
+| Complex with a sphere | `TopComb.Coupled.IsCoupledAlmostEmbeddingSphere`, `TopComb.Coupled.CoupledAlmostEmbeddableSphere` | [`Coindex.lean`](../../lib/TopComb/Coupled/Coindex.lean) |
+| Finite complex and realization | `TopComb.Cx`, `TopComb.Cx.space` | [`Defs.lean`](../../lib/TopComb/Prescribable/Defs.lean) |
+| Embedding and almost-embedding spaces | `TopComb.Embedding.Emb`, `TopComb.Embedding.AEmb` | [`Spaces.lean`](../../lib/TopComb/Embedding/Spaces.lean) |
+| Coindex at least `m` | `TopComb.CoindexGE` | [`Sphere.lean`](../../lib/TopComb/Index/Sphere.lean) |
+| Nonfaces | `TopComb.Cx.nonfaces` | [`Complex.lean`](../../lib/TopComb/Kneser/Complex.lean) |
+| Kneser graph `KG(Σ)` of nonfaces | `TopComb.kneserGraph` | [`Family.lean`](../../lib/TopComb/Kneser/Family.lean) |
+| Join of three-point sets `[3]^{*(k+1)}` | `TopComb.Embedding.threeJoin` | [`Complexes.lean`](../../lib/TopComb/Embedding/Complexes.lean) |
+| `Σ_{ℝP²}`, `Σ_{ℂP²}` | `TopComb.Embedding.rp2Six`, `TopComb.Embedding.cp2Nine` | [`ProjectiveComplexes.lean`](../../lib/TopComb/Embedding/ProjectiveComplexes.lean) |
+
+**Finite complexes.** `Cx N` uses the ground set `Fin (N+1)`. A point of `K.space` is a
+nonnegative barycentric vector of total weight one whose support is a face of `K`. Disjoint
+supports encode points in disjoint faces. A dimension bound `p` is `∀ s ∈ K.faces, s.card ≤ p+1`.
+The `k`-skeleton of the simplex `Δ_{2k+2}` is `(Cx.full (2*k+2)).skel k`. For a complex on `n`
+vertices the paper's `p = n - χ(KG(Σ)) - 2` is written `N = p+c+1`, for `K : Cx N` and a coloring
+with `c` colors, in `theorem_4_7` (with `M = q+c₂+1`) and `corollary_4_8`. This expresses the
+paper's nonnegative difference without truncated natural-number subtraction.
+
+**Coupled embeddability.** The algebraic predicates concern rectangular differences of ordinary
+functions. Their existence predicates require continuous maps. `corollary_2_4` takes a nonsingular
+bilinear map and embeddings of the two factors as witnesses for the dimension bound. Exact
+dimensions are expressed by `CoupledAlmostEmbeddable K L d ↔ D ≤ d`, or the corresponding
+embedding or sphere predicate. Thus the statement includes both existence in dimension `D` and
+nonexistence in every smaller dimension. For a complex paired with a sphere, the condition uses
+disjoint supports in the complex and distinct sphere points.
+
+**Equivariance and coindex.** Biskew maps change sign under either antipode. Mixed-character
+targets are ordered as `V₋₋`, `V₋₊`, `V₊₋`; the paper uses a permutation of these blocks.
+`CoindexGE τ m` means that an equivariant map from the antipodal `m`-sphere to the space with
+involution `τ` exists. Proposition 2.13 is stated for any such two sphere-map witnesses.
+
+## Differences from the paper
+
+**Definition 1.1.** The printed definition asks for a decomposition `ℝ^d = A ⊕ B`, not
+necessarily orthogonal, with the edges `f(x₁,yⱼ) - f(x₂,yⱼ)` in `B` and the edges
+`f(xᵢ,y₁) - f(xᵢ,y₂)` in `A`. `TopComb.Coupled.IsCoupledEmbedding` instead excludes every solution
+of the parallelogram equation `f(x₁,y₁) + f(x₂,y₂) = f(x₁,y₂) + f(x₂,y₁)` with `x₁ ≠ x₂` and
+`y₁ ≠ y₂`, including flat parallelograms whose two edge directions are nonzero and parallel. The
+equation is what the proofs of Lemmas 2.3 and 2.9 and of Section 4 use. The printed decomposition
+implies the equation (`IsAxisAlignedParallelogram.rectangularDifference_eq_zero`), so the
+equation-based notion is the stronger one. Existence results, such as Corollary 2.4, the upper
+bound of Theorem 1.9 and Corollary 4.9, therefore also hold for the printed definition:
+`CoupledEmbeddable.exists_decomposition`, `CoupledAlmostEmbeddable.exists_decomposition` and
+`CoupledAlmostEmbeddableSphere.exists_decomposition` give witnesses for
+`IsDecompositionCoupledEmbedding` and its almost-embedding forms. Obstructions, such as
+Corollaries 2.6, 4.4 and 4.8, Theorem 4.7 and the lower bounds, give a solution of the
+parallelogram equation, possibly flat. The conditions `x₁ ≠ x₂` and `y₁ ≠ y₂`, which the paper
+leaves implicit, are those of the set `C` of Section 3 and of `F₂(X) × F₂(Y)` in Lemma 2.9. This
+reading is confirmed by the author.
+
+**Theorem 1.9.** `theorem_1_9` and `theorem_1_9_embedding` quantify over finite complexes of
+dimensions at most `p` and `q`. This convention is confirmed by the author.
+
+**Corollary 2.4.** `corollary_2_4_polynomial` writes the two positive embedding dimensions as
+`p+1` and `q+1`, and its target dimension is `p+q+1`. This convention is confirmed by the author.
+
+**Remark 2.10.** The paper calls the slice differences embeddings. `remark_2_10` states that they
+are injective; for a compact source, such as a finite complex, a continuous injective map into
+`ℝ^d` is an embedding.
+
+**Corollary 4.4.** `corollary_4_4` assumes positive simplex dimensions, written as `m+1` and
+`n+1`. The binary condition is on `m,n`, and the target is `ℝ^(m+n)`. This convention is
+confirmed by the author.
+
+**Proposition 4.5.** `proposition_4_5` assumes that `X` is compact Hausdorff, so that the
+continuous injective antipodal-difference slices are topological embeddings. The almost-embedding
+version is stated for finite complexes. This convention is confirmed by the author.
+
+**Corollary 4.9(1), (2), (5).** The paper states these dimensions for `ℝP²` and `ℂP²`. The Lean
+statements concern their six- and nine-vertex triangulations `rp2Six` and `cp2Nine`, which the
+paper's proof uses for the lower bounds. For `k % 8 ≠ 0`, the expression `8*(k/8+1)` is the
+paper's `8⌈k/8⌉`.
+
+## Beyond the paper
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Constraint obstructions for any proper colorings | `lemma_4_6_coloring`, `theorem_4_7_coloring`, `corollary_4_8_coloring` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
+| Embeddings of finite complexes on the stretched moment curve | `TopComb.Embedding.momentCurveMap_isEmbedding` | [`MomentCurve.lean`](../../lib/TopComb/Embedding/MomentCurve.lean) |
+| Disjoint-face parallelogram for every map | `TopComb.Coupled.exists_discrete_parallelogram_of_coloring` | [`TestMap.lean`](../../lib/TopComb/Coupled/TestMap.lean) |
+| Bilinear coupled injectivity in all dimensions | `TopComb.Coupled.isCoupledEmbedding_bilinear_iff` | [`Constructions.lean`](../../lib/TopComb/Coupled/Constructions.lean) |
+
+## Dependencies
+
+This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
+[TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
+
+* `TopComb.Coupled`: rectangular differences, the printed decomposition, bilinear constructions,
+  configuration maps, embedding-space coindex and the two-complex test map;
+* `TopComb.Embedding`: embedding spaces, nonsingular bilinear maps (polynomial and Hurwitz–Radon
+  multiplications), nonface constraint maps, the explicit complexes and the stretched moment curve;
+* `TopComb.Kneser`: `kneserGraph`, `Cx.nonfaces` and the colorability lemmas
+  `familyColorable_two_iff` and `familyColorable_zero_iff`;
+* `TopComb.Index.Products.Hopf`: `hopf` and `ramos_mixed`, with the binary-digit criterion
+  `TopComb.DisjointBits` and `DisjointBits.two_mul`;
+* `TopComb.Index.Crosspolytope`: the antipodal map of a sphere into a deleted join;
+* `TopComb.Por.StretchedSeq`: `affineIndependent_stretchedPts`;
+* Mathlib's Tietze extension theorem.
+
+## Building and checking
+
+```bash
+../../scripts/fetch-cache.sh    # prebuilt Mathlib and TauCeti oleans (shared .lake/packages)
+lake build                      # this package and the packages it requires
+scripts/verify.sh               # build, axiom audit, kernel replay of this package's modules
+```
+
+`scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
+(the statement of every result and a `#print axioms` guard for each), and replays the modules
+of this package through Lean's kernel with `leanchecker`. It also checks
+[`Coupled.lean`](../../lib/Audit/Coupled.lean) and replays the shared modules in
+`TopComb/Coupled/`. [`verification.log`](verification.log) is the output of a run.
+
+## Layout
+
+```
+CoupledEmbeddability.lean          package imports
+CoupledEmbeddability/Basic.lean    bilinear, biskew and configuration-space results
+CoupledEmbeddability/Main.lean     coloring constraints and embedding-space coindex
+CoupledEmbeddability/Bounds.lean   dimension lower bounds
+CoupledEmbeddability/Sharp.lean    exact and universal dimensions
+Audit.lean                         statements and axiom checks
+scripts/verify.sh                  verification of this package
+```
+
+## License and authorship
+
+Released under the Apache License 2.0 ([`LICENSE`](LICENSE)). The Lean code was written by AI
+coding agents under the direction of Florian Frick. Its correctness is checked by machine (build,
+axiom audit, kernel replay); the correspondence of the Lean statements with the paper is described
+above.

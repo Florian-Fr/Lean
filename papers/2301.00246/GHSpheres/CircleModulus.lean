@@ -1,6 +1,6 @@
 module
 
-public import GHSpheres.CircleUpper
+public import TopComb.Rips.Critical.CircleUpper
 public import GHSpheres.Equator
 
 @[expose] public section
@@ -8,6 +8,8 @@ public import GHSpheres.Equator
 /-! # Attained modulus for odd functions to the circle -/
 
 namespace GHSpheres
+
+open TopComb.Rips
 open Real
 open scoped ENNReal
 

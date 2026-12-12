@@ -9,6 +9,8 @@ public import GHSpheres.Main
 noncomputable section
 namespace GHSpheres
 
+open TopComb.Rips
+
 open Metric TopComb
 open scoped ENNReal
 

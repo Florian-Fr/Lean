@@ -9,6 +9,8 @@ public import GHSpheres.HemisphereRelation
 
 namespace GHSpheres
 
+open TopComb.Rips
+
 /-- **Theorem 1.2.** For every n ≥ 1 the distance between the unit geodesic
 spheres of dimensions n and n+1 is at most π/3. -/
 theorem two_ghDist_le (n : ℕ) (hn : 1 ≤ n) :

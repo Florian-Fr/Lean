@@ -1,0 +1,21 @@
+module
+
+public import TransversalEquipartitions.GaleDuality
+public import TransversalEquipartitions.Sarkaria
+public import TransversalEquipartitions.Polytopes
+public import TransversalEquipartitions.Piercing
+public import TransversalEquipartitions.Reductions
+public import TransversalEquipartitions.RadonPairs
+public import TransversalEquipartitions.AvisRamos
+public import TransversalEquipartitions.TopReduction
+public import TransversalEquipartitions.Convex
+public import TransversalEquipartitions.TwoRadonPairs
+
+/-!
+# Transversal generalizations of hyperplane equipartitions
+
+The results of arXiv:2210.15423 listed in the package README: Dolnikov's theorem via Gale duality
+(Sections 1–2), the equivalences of Section 3 for `k` hyperplanes, Theorems 4.1, 5.1 and 6.1
+and their consequences for two and three hyperplanes, the lower bound of Avis and Ramos,
+Proposition 7.1, and the extension to finite families of convex sets.
+-/

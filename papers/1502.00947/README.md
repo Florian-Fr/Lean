@@ -4,11 +4,12 @@
 > (2015), [arXiv:1502.00947](https://arxiv.org/abs/1502.00947).
 
 The paper's results are formalized: Corollary 3, Theorem 4 and the closing remarks, together with
-Theorem 1 (Mabillard–Wagner), which the paper cites. Lemma 2 (Özaydin), which the paper also
-cites and the formal proofs do not use, and the background statements cited in passing are listed
-under "Not formalized". The package also contains later strengthenings of the counterexample by
-Avvakumov, Mabillard, Skopenkov and Wagner and by Avvakumov, Karasev and Skopenkov (see "Beyond
-the paper").
+Theorem 1 (Mabillard–Wagner), which the paper cites, and the background statements it recalls: the
+affine case and the case `d = 1` of the introduction, the theorem of Volovikov and Sarkaria, and
+Özaydin's Lemma 2.1 on fixed points. Lemma 2 (Özaydin), which the paper also cites and the formal
+proofs do not use, is listed under "Not formalized". The package also contains later
+strengthenings of the counterexample by Avvakumov, Mabillard, Skopenkov and Wagner and by
+Avvakumov, Karasev and Skopenkov (see "Beyond the paper").
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -28,10 +29,15 @@ in machine-readable form.
 | Closing remark, smallest counterexample `Δ₁₀₀ → ℝ¹⁹` | `remark_3`, `remark_3_least` | [`Results.lean`](TverbergCounterexamples/Results.lean) |
 | Title, the conjecture is false | `not_topTverbergConjecture` | [`Results.lean`](TverbergCounterexamples/Results.lean) |
 | Introduction, prime powers (Bárány–Shlosman–Szűcs, Özaydin, cited) | `topTverberg_of_isPrimePow` | [`Results.lean`](TverbergCounterexamples/Results.lean) |
+| Introduction, affine case (Tverberg, cited) | `topTverberg_affine` | [`Background.lean`](TverbergCounterexamples/Background.lean) |
+| Introduction, the case `d = 1` | `topTverberg_one` | [`Background.lean`](TverbergCounterexamples/Background.lean) |
+| Proof of Corollary 3, Özaydin's Lemma 2.1 (cited) | `ozaydin_fixed_point`, `TopComb.exists_fixed_mem_SW_of_isPGroup` | [`Background.lean`](TverbergCounterexamples/Background.lean), [`Basic/PGroupFixed.lean`](../../lib/TopComb/Basic/PGroupFixed.lean) |
+| After Corollary 3, Volovikov and Sarkaria (cited) | `volovikov_sarkaria`, `not_corollary_3_of_isPrimePow` | [`Background.lean`](TverbergCounterexamples/Background.lean) |
 
-**Not formalized:** Lemma 2 (Özaydin's Sylow reduction; cited and not used by the formal proofs),
-and the background statements the paper cites in passing: the affine case (Tverberg's theorem) and
-the case `d = 1` in the introduction, and the theorem of Volovikov and Sarkaria after Corollary 3.
+**Not formalized:** Lemma 2 (Özaydin's Sylow reduction; cited and not used by the formal proofs)
+and Matoušek's Lemma 6.2.2 cited after Corollary 3, both of which need equivariant obstruction
+theory for free `G`-CW complexes; the informal remark on generic affine subspaces after
+Corollary 3.
 
 ## Definitions
 
@@ -75,6 +81,12 @@ a map `Δ₁₀₀ → ℝ¹⁹` for six faces. `remark_3` gives this map. "Smal
 `remark_3_least`: every `r` and `d` to which the construction applies (`r ≥ 2` not a prime power,
 `d ≥ 3r+1`) have `r ≥ 6`, `d ≥ 19` and `(r−1)(d+1) ≥ 100`.
 
+**Volovikov and Sarkaria.** The paper recalls after Corollary 3 that a map as in Corollary 3 does
+not exist if `r` is a prime power and `N ≥ (r−1)(d+2)`. In the setting of Corollary 3 the target
+is `ℝ^{rk}`; `volovikov_sarkaria` reads `d` as `rk`: for a prime power `r` and
+`N ≥ (r−1)(rk+2)`, every continuous map `Δ_N → ℝ^{rk}` maps some `r` pairwise disjoint faces of
+dimension at most `(r−1)k` to sets with a common point. This reading is confirmed by the author.
+
 ## Beyond the paper
 
 | Result | Lean | File |
@@ -116,6 +128,10 @@ This package requires [`lib/`](../../lib/README.md) and
 * from the library, `TopComb/Tverberg/Tverberg.lean`: `TopTverbergConjecture` and
   `topological_tverberg`;
 * from the library, `TopComb/MW/`: `MWPosInput` and its proof `TopComb.mwPosInput`;
+* from the library, for the background statements: `TopComb.affine_tverberg`
+  (`Tverberg/Constraints/Affine.lean`), `TopComb.van_kampen_flores_general`
+  (`Tverberg/VanKampenFlores.lean`), `TopComb.TopPrescribableAt.mono` (`Prescribable/Exact.lean`)
+  and `TopComb.exists_fixed_mem_SW_of_isPGroup` (`Basic/PGroupFixed.lean`);
 * from 2612.02152, `AdmissiblePrescribable/Results/Existence.lean`:
   `AdmissiblePrescribable.exists_srMap_PiK_SW` (the `𝔖_r`-map of Corollary 3), and Theorem 4.3
   with its codimension-2 inputs.
@@ -134,17 +150,21 @@ of this package through Lean's kernel with `leanchecker`. The packages it requir
 checks (`../../lib/scripts/verify.sh`, `../2612.02152/scripts/verify.sh`). With the library's
 proof of `MWPosInput` in the import closure, the kernel replay of `AKS.lean` and the run of
 `Audit.lean` come close to the default memory-map limit (about 64,850 of 65,530 maps); see the
-[repository README](../../README.md) if they fail.
+[repository README](../../README.md) if they fail. [`verification.log`](verification.log) is the
+output of a run.
 
 ## Layout
 
 ```
 TverbergCounterexamples/Defs.lean      the deleted product K^{×r}_{Δ(2)}, the conjecture TopTverberg
 TverbergCounterexamples/Results.lean   the results of the paper
+TverbergCounterexamples/Background.lean
+                                       background: affine case, d = 1, Volovikov–Sarkaria, Lemma 2.1
 TverbergCounterexamples/Counterexample.lean, AKS.lean, IntegerAlmostEmbedding.lean
                                        beyond the paper: MW14 Thm 7, AMSW and AKS
 Audit.lean                             statements and axiom checks
 scripts/verify.sh                      verification of this package
+verification.log                       output of a run of scripts/verify.sh
 ```
 
 ## License and authorship

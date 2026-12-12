@@ -1,7 +1,7 @@
 module
 
-public import GHSpheres.GeoSphere
-public import GHSpheres.Modulus
+public import TopComb.Rips.Critical.GeoSphere
+public import TopComb.Rips.Critical.Modulus
 public import PaperLib.Topology.MetricSpace.Correspondence
 
 @[expose] public section
@@ -13,6 +13,8 @@ open Set Filter Topology Metric TopComb TopComb.Examples
 open scoped Real ENNReal
 
 namespace GHSpheres
+
+open TopComb.Rips
 
 /-- Switching the target sphere to the chordal metric transforms a lower
 bound `c` on the angular modulus into the lower bound `2 sin (c/2)`. -/

@@ -1,6 +1,6 @@
 module
 
-public import GHSpheres.ModulusBounds
+public import TopComb.Rips.Critical.ModulusBounds
 public import GHSpheres.RipsSelector
 
 @[expose] public section
@@ -9,6 +9,8 @@ public import GHSpheres.RipsSelector
 
 noncomputable section
 namespace GHSpheres
+
+open TopComb.Rips
 open TopComb Set Metric
 open scoped ENNReal
 

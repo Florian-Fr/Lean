@@ -1,6 +1,6 @@
 module
 
-public import Trapezoid.Binary
+public import TopComb.Combinatorics.Binary
 public import Trapezoid.HurwitzRadon
 import Mathlib.Data.Nat.Factorization.Basic
 
@@ -11,6 +11,8 @@ import Mathlib.Data.Nat.Factorization.Basic
 namespace Trapezoid
 
 open TauCeti
+open TopComb (DisjointBits disjointBits_of_lt_pow_dvd disjointBits_of_sum_two_pow_sub_one
+  ceiling_gap_succ_le)
 
 /-- The smallest power of two at least as large as the Hurwitz–Radon number of d. -/
 def ceilingRho (d : ℕ) : ℕ := 2^Nat.clog 2 (radonHurwitz d)

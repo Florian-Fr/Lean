@@ -88,8 +88,11 @@ confirmed by the author.
 This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
 [TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
 
-* `TopComb/Cohomology/` (`Projective/Detection.lean`, `ModTwo/BinomialCupPower.lean`,
-  `DoubleCover/`): projective-space detection, double-cover classes and mod-2 cup products;
+* `TopComb/Index/Products/Hopf.lean`: Hopf's theorem for two and three spheres and its
+  configuration-space form (`TopComb.hopf`, `TopComb.hopf3`, `TopComb.hopf_conf₂`), corollaries
+  of the library's Borsuk–Ulam theorem for products of spheres;
+* `TopComb/Combinatorics/Binary.lean`: binary digits and Lucas's criterion for odd binomial
+  coefficients (`TopComb.DisjointBits`, `TopComb.odd_choose_iff_disjointBits`);
 * `TopComb/Index/Antipodal.lean`: spheres and the antipodal action;
 * TauCeti, `TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain`: invariance of domain;
 * vendored code: `PaperLib.LinearAlgebra.QuadraticForm.HurwitzRadon` in `lib/Vendor/`, the
@@ -115,10 +118,8 @@ also covers the vendored Hurwitz–Radon modules.
 Trapezoid/Defs.lean                  trapezoids, collinear triples, the test map
 Trapezoid/Collision.lean             Lemma 5
 Trapezoid/Diagonals.lean             equation (1)
-Trapezoid/Hopf.lean, HopfDescent.lean, Binary.lean
-                                     Lemma 6 and Corollary 7
-Trapezoid/HopfThree.lean, TripleCover.lean, TriplePower.lean
-                                     the three-factor Hopf lemma
+Trapezoid/Hopf.lean                  Lemma 6 and Corollary 7
+Trapezoid/HopfThree.lean             the three-factor Hopf lemma
 Trapezoid/HurwitzRadon.lean, HurwitzBinary.lean
                                      Hurwitz–Radon bilinear maps and their binary dimensions
 Trapezoid/TestMap.lean, ParameterSphere.lean

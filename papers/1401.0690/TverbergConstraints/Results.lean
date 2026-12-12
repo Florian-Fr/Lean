@@ -220,7 +220,7 @@ theorem theorem_6_3_of_dvd (hpp : IsPrimePow r) {d k N : ℕ} (hdvd : r ∣ d)
 /-- **Example 1**, the positive half: among any eleven points `p₀, …, p₁₀` of `ℝ³` there are three
 pairwise disjoint sets of three points whose convex hulls have a common point (Theorem 6.3 for
 `d = r = 3`, `k = 2`, `N = 10`, for affine maps, with padding). The negative half ("ten points are
-not sufficient") is not formalized. -/
+not sufficient") is `example_1_not_ten` in `TverbergConstraints/Sharpness.lean`. -/
 theorem example_1 (p : Fin 11 → Fin 3 → ℝ) :
     ∃ X : Fin 3 → Finset (Fin 11), (∀ i j, i ≠ j → Disjoint (X i) (X j)) ∧ (∀ i, #(X i) = 3) ∧
       (⋂ i, convexHull ℝ (p '' (X i : Set (Fin 11)))).Nonempty :=

@@ -1,7 +1,10 @@
 import TopComb.Index.BoxComplex
+import TopComb.Index.Connectivity
 import TopComb.Index.Sphere
 import TopComb.Rips.Coindex
 import TopComb.Rips.CoverIndex
+import TopComb.Rips.Critical.CircleUpper
+import TopComb.Rips.Critical.SimplexThreshold
 
 /-! # Axiom audit of the library: the Z/2-index, box and Vietoris–Rips complexes
 
@@ -24,6 +27,21 @@ with their guards from that paper's `Audit.lean`. -/
 /-- info: 'TopComb.index_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.index_sphere
+
+-- Borsuk–Ulam for a coindex bound: every map X → ℝ^d has f x = f (τ x) (Index/Sphere.lean).
+#check TopComb.CoindexGE.exists_eq
+
+/-- info: 'TopComb.CoindexGE.exists_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.CoindexGE.exists_eq
+
+-- Borsuk–Ulam for `d`-connected spaces with an involution (§4 of arXiv:2210.11316;
+-- Index/Connectivity.lean).
+#check TopComb.ConnectedCover.exists_eq_of_connectedBelow
+
+/-- info: 'TopComb.ConnectedCover.exists_eq_of_connectedBelow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.ConnectedCover.exists_eq_of_connectedBelow
 
 -- Box complexes of graphs: χ ≥ ind + 1 ≥ coind + 1 ≥ ω ([2609.10402, §5.4]; Index/BoxComplex.lean).
 #check TopComb.BoxComplex.coloring_index
@@ -64,3 +82,17 @@ with their guards from that paper's `Audit.lean`. -/
 /-- info: 'TopComb.Rips.index_le_covering' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.Rips.index_le_covering
+
+-- The circle critical scales c_{1,2l} = c_{1,2l+1} = 2 pi l/(2l+1), Theorem 5.1 of arXiv:2301.00246 (Rips/Critical/CircleUpper.lean).
+#check TopComb.Rips.cnk_circle
+
+/-- info: 'TopComb.Rips.cnk_circle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.cnk_circle
+
+-- The regular simplex thresholds c_{n,n+1} = c_{n,n+2}, Theorem 5.2 of arXiv:2301.00246 (Rips/Critical/SimplexThreshold.lean).
+#check TopComb.Rips.cnk_simplex
+
+/-- info: 'TopComb.Rips.cnk_simplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.cnk_simplex

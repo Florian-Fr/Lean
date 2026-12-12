@@ -1,10 +1,19 @@
+import TopComb.Convex.Kirchberger
 import TopComb.LinAlg.PerlesSigron
 import TopComb.Por.Generic
+import TopComb.Por.LevelGreedy
+import TopComb.Por.LevelPair
 import TopComb.Por.Main
 import TopComb.Por.Occurs
 import TopComb.Por.PLines
 import TopComb.Por.Ramsey
 import TopComb.Por.Stretch
+import TopComb.Por.StretchedBridge
+import TopComb.Por.StretchedColorful
+import TopComb.Por.StretchedConverse
+import TopComb.Por.StretchedSeq
+import TopComb.Por.StretchedTuples
+import TopComb.Por.Theorem
 import TopComb.Por.Tverberg
 import TopComb.Por.Universal
 
@@ -53,6 +62,29 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.occurs_of_generic
 
+-- Pór's theorem (Theorem 1.6 of arXiv:1805.07197), first half: colorful partitions occur in
+-- every long enough generic sequence.
+#check TopComb.por_occurs
+
+/-- info: 'TopComb.por_occurs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.por_occurs
+
+-- Pór's theorem, second half: other partitions fail to occur in arbitrarily long generic
+-- sequences.
+#check TopComb.por_not_occurs
+
+/-- info: 'TopComb.por_not_occurs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.por_not_occurs
+
+-- Pór's theorem, both halves as an equivalence.
+#check TopComb.por_iff
+
+/-- info: 'TopComb.por_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.por_iff
+
 -- Pór: colourful colourings of q-ordered sequences are Tverberg partitions.
 #check TopComb.tverberg_of_ordQ
 
@@ -94,3 +126,129 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 /-- info: 'TopComb.dense_generic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.dense_generic
+
+-- The stretched moment curve is in general position.
+#check TopComb.affineIndependent_stretchedPts
+
+/-- info: 'TopComb.affineIndependent_stretchedPts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.affineIndependent_stretchedPts
+
+-- Common points of the class hulls as weights with equal class sums.
+#check TopComb.exists_mem_convexHull_iff
+
+/-- info: 'TopComb.exists_mem_convexHull_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_mem_convexHull_iff
+
+-- Stretched moment curve: the leading term fixes the sign of a Cramer coordinate.
+#check TopComb.StretchedTverberg.sign_cramer
+
+/-- info: 'TopComb.StretchedTverberg.sign_cramer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.StretchedTverberg.sign_cramer
+
+-- Colorful partitions occur in the stretched moment curve (every r).
+#check TopComb.occurs_stretchedPts_of_colorful
+
+/-- info: 'TopComb.occurs_stretchedPts_of_colorful' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.occurs_stretchedPts_of_colorful
+
+-- Level assignments: the greedy assignment is a level assignment.
+#check TopComb.LevelGreedy.valid_glv
+
+/-- info: 'TopComb.LevelGreedy.valid_glv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.LevelGreedy.valid_glv
+
+-- Level assignments: the greedy assignment has the largest weight.
+#check TopComb.LevelGreedy.weight_le_glv
+
+/-- info: 'TopComb.LevelGreedy.weight_le_glv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.LevelGreedy.weight_le_glv
+
+-- Level assignments: a non-colorful coloring has a pair with equal greedy patterns.
+#check TopComb.LevelGreedy.exists_pair
+
+/-- info: 'TopComb.LevelGreedy.exists_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.LevelGreedy.exists_pair
+
+-- Level assignments: equal greedy patterns give assignments related by the exchange.
+#check TopComb.LevelGreedy.glv_pair
+
+/-- info: 'TopComb.LevelGreedy.glv_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.LevelGreedy.glv_pair
+
+-- Stretched moment curve: Cramer coordinates of a proper coloring are nonzero.
+#check TopComb.StretchedTverberg.cramer_ne_zero
+
+/-- info: 'TopComb.StretchedTverberg.cramer_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.StretchedTverberg.cramer_ne_zero
+
+-- Stretched moment curve: a proper non-colorful coloring has Cramer coordinates of opposite signs.
+#check TopComb.StretchedTverberg.exists_cramer_mul_neg
+
+/-- info: 'TopComb.StretchedTverberg.exists_cramer_mul_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.StretchedTverberg.exists_cramer_mul_neg
+
+-- Stretched moment curve: a proper coloring with a nonnegative Tverberg relation is colorful.
+#check TopComb.StretchedTverberg.colorful_of_relation
+
+/-- info: 'TopComb.StretchedTverberg.colorful_of_relation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.StretchedTverberg.colorful_of_relation
+
+-- Only colorful partitions are Tverberg partitions of the stretched moment curve.
+#check TopComb.colorful_of_occurs_stretchedPts
+
+/-- info: 'TopComb.colorful_of_occurs_stretchedPts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.colorful_of_occurs_stretchedPts
+
+-- Fewer than (r-1)(d+1)+1 points of the stretched moment curve are never Tverberg.
+#check TopComb.not_occurs_stretchedPts_of_lt
+
+/-- info: 'TopComb.not_occurs_stretchedPts_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.not_occurs_stretchedPts_of_lt
+
+-- [1710.09434, Lemma 3.2] Tverberg partitions of the stretched moment curve = colorful partitions.
+#check TopComb.occurs_stretchedPts_iff
+
+/-- info: 'TopComb.occurs_stretchedPts_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.occurs_stretchedPts_iff
+
+-- [2205.04776, Prop. 9] Multipartite Kirchberger: a Tverberg r-tuple has one with at most (r-1)(dim+1)+1 points.
+#check TopComb.exists_isTverbergTuple_card_le
+
+/-- info: 'TopComb.exists_isTverbergTuple_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_isTverbergTuple_card_le
+
+-- Stretched moment curve: Tverberg r-tuples have at least (r-1)(d+1)+1 points.
+#check TopComb.card_le_of_isTverbergTuple_stretchedPts
+
+/-- info: 'TopComb.card_le_of_isTverbergTuple_stretchedPts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.card_le_of_isTverbergTuple_stretchedPts
+
+-- [2205.04776, Lemma 13] Tverberg tuples of the stretched moment curve contain colorful tuples.
+#check TopComb.isTverbergTuple_stretchedPts_iff
+
+/-- info: 'TopComb.isTverbergTuple_stretchedPts_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.isTverbergTuple_stretchedPts_iff
+
+-- [2205.04776, Lemma 13] Minimal Tverberg tuples of the stretched moment curve = colorful tuples.
+#check TopComb.isColorfulTuple_iff_minimal
+
+/-- info: 'TopComb.isColorfulTuple_iff_minimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.isColorfulTuple_iff_minimal

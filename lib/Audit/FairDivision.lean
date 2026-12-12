@@ -4,6 +4,8 @@ import TopComb.FairDivision.ClosedCover
 import TopComb.FairDivision.OpenCover
 import TopComb.FairDivision.Sperner
 import TopComb.FairDivision.KKM
+import TopComb.FairDivision.Pseudomanifold
+import TopComb.FairDivision.FineTriangulation
 
 /-- info: 'TopComb.FairDivision.simplex_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -88,3 +90,43 @@ import TopComb.FairDivision.KKM
 /-- info: 'TopComb.FairDivision.dual_colorful_kkm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.FairDivision.dual_colorful_kkm
+
+/-- info: 'TopComb.FairDivision.exists_face_card_eq_of_supportedIn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.exists_face_card_eq_of_supportedIn
+
+/-- info: 'TopComb.FairDivision.encard_incidentFacets_le_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.encard_incidentFacets_le_two
+
+/-- info: 'TopComb.FairDivision.encard_incidentFacets_le_one_of_coord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.encard_incidentFacets_le_one_of_coord
+
+/-- info: 'TopComb.FairDivision.exists_coord_eq_zero_of_isBoundaryRidge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.exists_coord_eq_zero_of_isBoundaryRidge
+
+/-- info: 'TopComb.FairDivision.space_facetBoundaryComplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.space_facetBoundaryComplex
+
+/-- info: 'TopComb.FairDivision.isWeakPseudomanifold_and_isBoundaryTriangulated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.isWeakPseudomanifold_and_isBoundaryTriangulated
+
+/-- info: 'TopComb.FairDivision.toSimplexTriangulation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.toSimplexTriangulation
+
+/-- info: 'TopComb.FairDivision.odd_ncard_fullyLabeled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.odd_ncard_fullyLabeled
+
+/-- info: 'TopComb.FairDivision.exists_subdivision_mesh_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.exists_subdivision_mesh_le
+
+/-- info: 'TopComb.FairDivision.exists_fine_triangulation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.exists_fine_triangulation

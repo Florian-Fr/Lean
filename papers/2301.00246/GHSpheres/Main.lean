@@ -1,8 +1,8 @@
 module
 
-public import GHSpheres.GeoSphere
-public import GHSpheres.Nets
-public import GHSpheres.Helmet
+public import TopComb.Rips.Critical.GeoSphere
+public import TopComb.Rips.Critical.Nets
+public import TopComb.Rips.Critical.Helmet
 public import GHSpheres.GHBridge
 
 @[expose] public section
@@ -12,6 +12,8 @@ public import GHSpheres.GHBridge
 noncomputable section
 
 namespace GHSpheres
+
+open TopComb.Rips
 
 open Metric TopComb GromovHausdorff
 open scoped ENNReal

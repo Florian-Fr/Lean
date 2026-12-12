@@ -1,0 +1,213 @@
+module
+
+public import Youden.Defs
+public import Mathlib.Analysis.Convex.Radon
+
+@[expose] public section
+
+/-!
+# Radon partitions and affine dependences
+
+The sign classes of a nonzero affine dependence give a Radon partition. If the
+dependences form a line with full support, these two classes are the only
+possible sides. For `d + 2` points this hypothesis follows from general position.
+-/
+
+noncomputable section
+namespace Youden
+
+open Finset
+
+variable {n d : ℕ}
+
+/-- Every subfamily obtained by omitting one of the `d + 2` points is affinely independent. -/
+def GenPos (x : Fin (d + 2) → Pt d) : Prop :=
+  ∀ w, AffineIndependent ℝ fun i : {i // i ≠ w} => x i.val
+
+/-- The coefficients sum to zero and annihilate the family of points. -/
+def IsAffRel (x : Fin n → Pt d) (l : Fin n → ℝ) : Prop :=
+  (∑ i, l i) = 0 ∧ (∑ i, l i • x i) = 0
+
+variable {x : Fin n → Pt d} {l l' : Fin n → ℝ}
+
+theorem IsAffRel.sub (h : IsAffRel x l) (h' : IsAffRel x l') : IsAffRel x (l - l') :=
+  ⟨by simp [sum_sub_distrib, h.1, h'.1], by simp [sub_smul, sum_sub_distrib, h.2, h'.2]⟩
+
+theorem IsAffRel.smul (h : IsAffRel x l) (c : ℝ) : IsAffRel x (c • l) :=
+  ⟨by simp [← mul_sum, h.1], by simp [mul_smul, ← smul_sum, h.2]⟩
+
+/-- The sum of the positive coefficients and the sum of the negative coefficients
+give the same center of mass. -/
+theorem IsAffRel.radon_positive (h : IsAffRel x l) (hne : l ≠ 0) :
+    IsRadonPartition x (univ.filter fun i => 0 < l i) := by
+  classical
+  let A := univ.filter fun i => 0 < l i
+  obtain ⟨i, hi⟩ := Function.ne_iff.mp hne
+  obtain ⟨j, _, hj⟩ := exists_pos_of_sum_zero_of_exists_nonzero l h.1 ⟨i, mem_univ _, hi⟩
+  have hA : ∀ i, i ∈ A ↔ 0 < l i := by simp [A]
+  have hp : 0 < ∑ i ∈ A, l i :=
+    sum_pos' (fun i hi => ((hA i).1 hi).le) ⟨j, (hA j).2 hj, hj⟩
+  have hs := (sum_add_sum_compl A l).trans h.1
+  have hv := (sum_add_sum_compl A fun i => l i • x i).trans h.2
+  refine ⟨A.centerMass l x, A.centerMass_mem_convexHull (fun i hi => ((hA i).1 hi).le) hp
+    (fun i hi => Set.mem_image_of_mem _ hi), ?_⟩
+  rw [centerMass_of_sum_add_sum_eq_zero hs hv]
+  exact Aᶜ.centerMass_mem_convexHull_of_nonpos
+    (fun i hi => not_lt.mp fun hp => (mem_compl.mp hi) ((hA i).2 hp))
+    (by linarith) (fun i hi => Set.mem_image_of_mem _ hi)
+
+/-- Complementary sides specify the same unordered Radon partition. -/
+theorem IsRadonPartition.compl {A : Finset (Fin n)} (h : IsRadonPartition x A) :
+    IsRadonPartition x Aᶜ := by
+  simpa [IsRadonPartition, Set.inter_comm] using h
+
+/-- Lift a finite convex combination to a function on all indices, with zero
+coefficients outside the chosen side. This also applies when points repeat. -/
+private theorem exists_weights {A : Finset (Fin n)} {z : Pt d}
+    (hz : z ∈ convexHull ℝ (x '' (A : Set (Fin n)))) :
+    ∃ u : Fin n → ℝ, (∀ i, 0 ≤ u i) ∧ (∀ i ∉ A, u i = 0) ∧
+      (∑ i, u i) = 1 ∧ (∑ i, u i • x i) = z := by
+  classical
+  let C : Set (Pt d) := {z | ∃ u : Fin n → ℝ, (∀ i, 0 ≤ u i) ∧
+    (∀ i ∉ A, u i = 0) ∧ (∑ i, u i) = 1 ∧ (∑ i, u i • x i) = z}
+  apply convexHull_min (t := C) ?_ ?_ hz
+  · rintro _ ⟨i, hi, rfl⟩
+    refine ⟨fun j => if j = i then 1 else 0, fun j => by by_cases hj : j = i <;> simp [hj],
+      fun j hj => by have hji : j ≠ i := fun hji => hj (hji ▸ hi); simp [hji], by simp, ?_⟩
+    simp [ite_smul]
+  · rintro z ⟨u, up, us, uone, ux⟩ z' ⟨v, vp, vs, vone, vx⟩ a b ha hb hab
+    refine ⟨fun i => a * u i + b * v i, fun i => add_nonneg (mul_nonneg ha (up i))
+      (mul_nonneg hb (vp i)), fun i hi => by simp [us i hi, vs i hi], ?_, ?_⟩
+    · simp [sum_add_distrib, ← mul_sum, uone, vone, hab]
+    · simp [add_smul, sum_add_distrib, mul_smul, ← smul_sum, ux, vx]
+
+/-- A common point of the two convex hulls gives a nonzero affine relation, with
+nonnegative coefficients on the first side and nonpositive ones on its complement. -/
+theorem IsRadonPartition.exists_signed_relation {A : Finset (Fin n)}
+    (h : IsRadonPartition x A) :
+    ∃ w, IsAffRel x w ∧ w ≠ 0 ∧ (∀ i ∈ A, 0 ≤ w i) ∧ ∀ i ∉ A, w i ≤ 0 := by
+  classical
+  obtain ⟨z, hz, hz'⟩ := h
+  obtain ⟨u, up, us, uone, ux⟩ := exists_weights hz
+  obtain ⟨v, vp, vs, vone, vx⟩ := exists_weights hz'
+  have hv : ∀ i ∈ A, v i = 0 := fun i hi => vs i (by simpa using hi)
+  refine ⟨u - v, ⟨by simp [sum_sub_distrib, uone, vone],
+    by simp [sub_smul, sum_sub_distrib, ux, vx]⟩, ?_,
+    fun i hi => by simpa [hv i hi] using up i, fun i hi => by simpa [us i hi] using vp i⟩
+  intro heq
+  obtain ⟨i, _, hi⟩ := exists_ne_zero_of_sum_ne_zero (s := univ) (f := u) (by simp [uone])
+  have hiA : i ∈ A := by by_contra h; exact hi (us i h)
+  exact hi (by simpa [hv i hiA] using congrFun heq i)
+
+private theorem negative_eq_compl (l : Fin n → ℝ) (hz : ∀ i, l i ≠ 0) :
+    (univ.filter fun i => l i < 0) = (univ.filter fun i => 0 < l i)ᶜ := by
+  ext i
+  simp [le_iff_lt_or_eq, hz]
+
+/-- Sign characterization for any configuration whose affine relations form a
+line generated by a vector with all coordinates nonzero. -/
+theorem radon_iff_sign_of_span [NeZero n] {A : Finset (Fin n)}
+    (hrel : IsAffRel x l) (hz : ∀ i, l i ≠ 0)
+    (hspan : ∀ l', IsAffRel x l' → ∃ c : ℝ, l' = c • l) :
+    IsRadonPartition x A ↔ A = (univ.filter fun i => 0 < l i) ∨
+      A = (univ.filter fun i => l i < 0) := by
+  classical
+  have hne : l ≠ 0 := fun h => hz 0 (congrFun h 0)
+  constructor
+  · intro h
+    obtain ⟨w, hw, wn, wp, wm⟩ := h.exists_signed_relation
+    obtain ⟨c, rfl⟩ := hspan w hw
+    have hc : c ≠ 0 := by rintro rfl; exact wn (zero_smul _ _)
+    have hsign : ∀ i, i ∈ A ↔ 0 < c * l i := fun i =>
+      ⟨fun hi => lt_of_le_of_ne (wp i hi) (mul_ne_zero hc (hz i)).symm,
+       fun hpos => by_contra fun hi => (not_lt_of_ge (wm i hi)) hpos⟩
+    rcases lt_or_gt_of_ne hc with hc | hc
+    · right
+      ext i
+      simp [hsign, mul_pos_iff, hc, hc.not_gt]
+    · left
+      ext i
+      simp [hsign, mul_pos_iff_of_pos_left hc]
+  · rintro (rfl | rfl)
+    · exact hrel.radon_positive hne
+    · rw [negative_eq_compl l hz]
+      exact (hrel.radon_positive hne).compl
+
+/-- With a full-support one-dimensional space of affine relations, every two
+Radon sides coincide or are complementary. -/
+theorem radon_unique_of_span [NeZero n] {A B : Finset (Fin n)}
+    (hrel : IsAffRel x l) (hz : ∀ i, l i ≠ 0)
+    (hspan : ∀ l', IsAffRel x l' → ∃ c : ℝ, l' = c • l)
+    (hA : IsRadonPartition x A) (hB : IsRadonPartition x B) : B = A ∨ B = Aᶜ := by
+  have h₁ := (radon_iff_sign_of_span hrel hz hspan).mp hA
+  have h₂ := (radon_iff_sign_of_span hrel hz hspan).mp hB
+  rw [negative_eq_compl l hz] at h₁ h₂
+  rcases h₁ with rfl | rfl
+  · exact h₂
+  · simpa only [compl_compl] using h₂.symm
+
+section GeneralPosition
+
+variable {x : Fin (d + 2) → Pt d} {l l' : Fin (d + 2) → ℝ}
+
+private theorem not_affineIndependent (x : Fin (d + 2) → Pt d) : ¬ AffineIndependent ℝ x := by
+  intro h
+  have hcard := h.card_le_finrank_succ
+  have hrank := Submodule.finrank_le (vectorSpan ℝ (Set.range x))
+  simp at hcard hrank
+  omega
+
+/-- Any `d + 2` points in Euclidean `d`-space admit a Radon partition. -/
+theorem radon_exists (x : Fin (d + 2) → Pt d) : ∃ A, IsRadonPartition x A := by
+  classical
+  obtain ⟨A, hA⟩ := Convex.radon_partition (not_affineIndependent x)
+  exact ⟨A.toFinset, by simpa [IsRadonPartition] using hA⟩
+
+/-- Dimension forces a nonzero affine relation. -/
+theorem exists_isAffRel (x : Fin (d + 2) → Pt d) : ∃ l, IsAffRel x l ∧ l ≠ 0 := by
+  obtain ⟨_, hA⟩ := radon_exists x
+  obtain ⟨l, hl, hn, _, _⟩ := hA.exists_signed_relation
+  exact ⟨l, hl, hn⟩
+
+/-- Omitting a zero coefficient leaves an affine relation on an independent subfamily. -/
+theorem IsAffRel.eq_zero_of_apply_eq_zero (hx : GenPos x) (h : IsAffRel x l) {i}
+    (hi : l i = 0) : l = 0 := by
+  have hr := Fintype.sum_eq_add_sum_subtype_ne l i
+  rw [hi, zero_add, h.1] at hr
+  have hv := Fintype.sum_eq_add_sum_subtype_ne (fun j => l j • x j) i
+  rw [hi, zero_smul, zero_add, h.2] at hv
+  have hz := (affineIndependent_iff.mp (hx i)) univ (fun j => l j.val) hr.symm hv.symm
+  funext j
+  by_cases hji : j = i
+  · exact hji ▸ hi
+  · exact hz ⟨j, hji⟩ (mem_univ _)
+
+/-- In general position a nontrivial relation has full support. -/
+theorem IsAffRel.apply_ne_zero (hx : GenPos x) (h : IsAffRel x l) (hne : l ≠ 0) (i) :
+    l i ≠ 0 := fun hi => hne (h.eq_zero_of_apply_eq_zero hx hi)
+
+/-- In general position, every relation is a multiple of a chosen nonzero relation. -/
+theorem IsAffRel.eq_smul (hx : GenPos x) (h : IsAffRel x l) (h' : IsAffRel x l')
+    (hne : l ≠ 0) : l' = (l' 0 / l 0) • l := by
+  have h0 := h.apply_ne_zero hx hne 0
+  have hm := h'.sub (h.smul (l' 0 / l 0))
+  have hz := hm.eq_zero_of_apply_eq_zero hx (i := 0) (by simp [h0])
+  exact sub_eq_zero.mp hz
+
+/-- The two strict sign classes describe the Radon sides of points in general position. -/
+theorem radon_iff_sign {A : Finset (Fin (d + 2))} (hx : GenPos x)
+    (h : IsAffRel x l) (hne : l ≠ 0) :
+    IsRadonPartition x A ↔ A = (univ.filter fun i => 0 < l i) ∨
+      A = (univ.filter fun i => l i < 0) :=
+  radon_iff_sign_of_span h (h.apply_ne_zero hx hne) fun _ h' => ⟨_, h.eq_smul hx h' hne⟩
+
+/-- In general position the unordered Radon partition is unique. -/
+theorem radon_unique {A B : Finset (Fin (d + 2))} (hx : GenPos x)
+    (hA : IsRadonPartition x A) (hB : IsRadonPartition x B) : B = A ∨ B = Aᶜ := by
+  obtain ⟨l, h, hne⟩ := exists_isAffRel x
+  exact radon_unique_of_span h (h.apply_ne_zero hx hne)
+    (fun _ h' => ⟨_, h.eq_smul hx h' hne⟩) hA hB
+
+end GeneralPosition
+
+end Youden

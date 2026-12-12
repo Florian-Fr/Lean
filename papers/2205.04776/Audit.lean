@@ -1,0 +1,100 @@
+import ColorfulWords
+
+/-! Check the public statements and reject any axiom beyond Lean's three standard axioms: the
+results of arXiv:2205.04776 in `ColorfulWords`, and the library theorems they rely on. -/
+
+#check ColorfulWords.proposition_9
+#check ColorfulWords.lemma_13
+#check ColorfulWords.minimalColorful_stretchedPts
+#check ColorfulWords.theorem_4_forward
+#check ColorfulWords.example_5
+#check ColorfulWords.isColorfulWord_pair_iff
+#check ColorfulWords.hasColorful_pair_iff_alt
+#check ColorfulWords.theorem_14
+#check ColorfulWords.exists_two_le_choose_lt
+#check ColorfulWords.theorem_1
+#check ColorfulWords.lemma_15
+#check ColorfulWords.proposition_16
+#check ColorfulWords.colorfullyRepresentable_of_facets
+#check ColorfulWords.proposition_18
+#check ColorfulWords.proposition_20
+#check ColorfulWords.ColorfullyRepresentable.mono
+#check ColorfulWords.hasColorful_iff_iInter_nonempty
+#check TopComb.exists_isTverbergTuple_card_le
+#check TopComb.isColorfulTuple_iff_minimal
+
+/-- info: 'ColorfulWords.proposition_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.proposition_9
+
+/-- info: 'ColorfulWords.lemma_13' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.lemma_13
+
+/-- info: 'ColorfulWords.minimalColorful_stretchedPts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.minimalColorful_stretchedPts
+
+/-- info: 'ColorfulWords.theorem_4_forward' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.theorem_4_forward
+
+/-- info: 'ColorfulWords.example_5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.example_5
+
+/-- info: 'ColorfulWords.isColorfulWord_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.isColorfulWord_pair_iff
+
+/-- info: 'ColorfulWords.hasColorful_pair_iff_alt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.hasColorful_pair_iff_alt
+
+/-- info: 'ColorfulWords.theorem_14' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.theorem_14
+
+/-- info: 'ColorfulWords.exists_two_le_choose_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.exists_two_le_choose_lt
+
+/-- info: 'ColorfulWords.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.theorem_1
+
+/-- info: 'ColorfulWords.lemma_15' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.lemma_15
+
+/-- info: 'ColorfulWords.proposition_16' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.proposition_16
+
+/-- info: 'ColorfulWords.colorfullyRepresentable_of_facets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.colorfullyRepresentable_of_facets
+
+/-- info: 'ColorfulWords.proposition_18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.proposition_18
+
+/-- info: 'ColorfulWords.proposition_20' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.proposition_20
+
+/-- info: 'ColorfulWords.ColorfullyRepresentable.mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.ColorfullyRepresentable.mono
+
+/-- info: 'ColorfulWords.hasColorful_iff_iInter_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.hasColorful_iff_iInter_nonempty
+
+/-- info: 'TopComb.exists_isTverbergTuple_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_isTverbergTuple_card_le
+
+/-- info: 'TopComb.isColorfulTuple_iff_minimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.isColorfulTuple_iff_minimal

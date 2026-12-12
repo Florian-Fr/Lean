@@ -8,3 +8,4 @@ public import TverbergConstraints.JWise
 public import TverbergConstraints.Barycentric
 public import TverbergConstraints.Section9Mixed
 public import TverbergConstraints.Section9
+public import TverbergConstraints.Sharpness

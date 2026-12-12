@@ -2,6 +2,7 @@ module
 
 public import TopComb.Prescribable.Exact
 public import TopComb.Prescribable.Inputs
+public import TopComb.Por.Defs
 
 @[expose] public section
 
@@ -21,6 +22,9 @@ the `≤`-forms `TopPrescribable`, `AffPrescribable`. Here:
   Conjecture 2.3 (Bukh–Loh–Nivasch): every colorful partition (`TopComb.Colorful`) occurs as a
   Tverberg partition for every continuous map `Δ_N → ℝ^d`, `N` large. The affine first half,
   for generic point sequences, is `TopComb.PorInput` (Pór's theorem, proved: `porInput`).
+* `Conjecture_2_3 r d`: Conjecture 2.3 (Bukh–Loh–Nivasch), both halves, for generic sequences:
+  sequences whose lift `(1, xᵢ)` is in general position (`TopComb.GP`, `TopComb.lift`).
+* `Problem_2_6 r d dd`: the question of Problem 2.6 for one tuple.
 * `tup123 r = (1, 2, 3, …, 3)`: the tuple of Corollary 2.9.
 -/
 
@@ -66,6 +70,25 @@ every continuous map `Δ_N → ℝ^d`, for `N` large enough. Refuted for `r ≥ 
 def TopBLN (r d : ℕ) : Prop :=
   ∀ c : Fin ((r - 1) * (d + 1) + 1) → Fin r, Colorful r d c →
     ∃ N : ℕ, ∀ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f (Simplex N) → TopOccurs c f
+
+/-- **Conjecture 2.3** (Bukh–Loh–Nivasch, arXiv:1702.05466): every colorful partition of
+`{0, …, (r-1)(d+1)}` into `r` classes occurs as a Tverberg partition in every sufficiently long
+sequence of generic points of `ℝ^d`; for every other partition there are arbitrarily long generic
+sequences in which it does not occur. A sequence `x` is generic if its lift `(1, xᵢ)` is in
+general position (`TopComb.GP`). Proved by Pór: `conjecture_2_3`. -/
+def Conjecture_2_3 (r d : ℕ) : Prop :=
+  ∀ c : Fin ((r - 1) * (d + 1) + 1) → Fin r,
+    (Colorful r d c → ∃ M, ∀ N ≥ M, ∀ x : Fin N → Fin d → ℝ,
+        (∀ p ≤ d + 1, GP p (lift x)) → Occurs c x) ∧
+      (¬ Colorful r d c → ∀ M, ∃ N ≥ M, ∃ x : Fin N → Fin d → ℝ,
+        (∀ p ≤ d + 1, GP p (lift x)) ∧ ¬ Occurs c x)
+
+/-- **Problem 2.6** (arXiv:1702.05466), for one tuple: every sequence of `(r-1)(d+2)+1` points
+of `ℝ^d` has pairwise disjoint index sets `Xᵢ` with `|Xᵢ| = dᵢ + 1` whose convex hulls share a
+point. The paper asks whether this holds for every Tverberg admissible tuple. Points may repeat
+(`affPrescribableEqAt_iff_points` gives the point-set form). -/
+def Problem_2_6 (r d : ℕ) (dd : Fin r → ℕ) : Prop :=
+  AffPrescribableEqAt r d ((r - 1) * (d + 2)) dd
 
 /-- The tuple `(1, 2, 3, …, 3)` of Corollary 2.9. -/
 def tup123 (r : ℕ) (i : Fin r) : ℕ :=

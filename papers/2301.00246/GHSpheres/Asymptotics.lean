@@ -1,7 +1,7 @@
 module
 
 public import GHSpheres.ProjectiveCover
-public import GHSpheres.ModulusBounds
+public import TopComb.Rips.Critical.ModulusBounds
 public import GHSpheres.Main
 
 @[expose] public section
@@ -10,6 +10,8 @@ public import GHSpheres.Main
 
 noncomputable section
 namespace GHSpheres
+
+open TopComb.Rips
 
 open Filter Topology Real Metric
 open scoped ENNReal

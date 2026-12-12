@@ -1,0 +1,259 @@
+# Transversal generalizations of hyperplane equipartitions
+
+> F. Frick, S. Murray, S. Simon, L. Stemmler, *Transversal generalizations of hyperplane
+> equipartitions*, Int. Math. Res. Not. IMRN 2024(7) (2024), 5586–5618,
+> [arXiv:2210.15423](https://arxiv.org/abs/2210.15423).
+
+The package formalizes Theorems 1.1–1.3 and 1.5–1.9, Theorem 1.4(i)–(iv), the remark on `d + 4`
+points after Theorem 1.9, Propositions 2.1, 2.2, 4.2 and 7.1, Lemma 3.1, Theorems 3.3, 4.1, 5.1
+and 6.1, Remarks 3.2 and 3.4, the lower bound of Avis and Ramos recalled in Section 1.1, and the
+extension of Theorems 1.2, 1.5 and 1.6 to convex sets. The remaining results, the intermediate
+steps of Sections 5 and 6 and Theorem 1.4(v)–(vi), are listed under "Not formalized"; result
+numbers refer to arXiv v3.
+
+Every result is proved without `sorry` and without literature hypotheses, and depends only on the
+axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
+`TransversalEquipartitions`. [`formalization.yaml`](formalization.yaml) records the same information
+in machine-readable form.
+
+## Results
+
+| Paper | Lean | File |
+| --- | --- | --- |
+| Theorem 1.1, discrete ham sandwich | `theorem_1_1` | [`Polytopes.lean`](TransversalEquipartitions/Polytopes.lean) |
+| Theorem 1.2, Dolnikov | `theorem_1_2` | [`Polytopes.lean`](TransversalEquipartitions/Polytopes.lean) |
+| Theorem 1.2, convex sets | `theorem_1_2_convex` | [`Convex.lean`](TransversalEquipartitions/Convex.lean) |
+| Section 1.1, lower bound of Avis and Ramos (cited) | `avis_ramos`, `avis_ramos_pointDelta` | [`AvisRamos.lean`](TransversalEquipartitions/AvisRamos.lean) |
+| Theorem 1.3 (Mani-Levitska–Vrećica–Živaljević, cited) | `theorem_1_3`, `theorem_1_3_le` | [`RadonPairs.lean`](TransversalEquipartitions/RadonPairs.lean) |
+| Theorem 1.4(i) | `theorem_1_4_i` | [`AvisRamos.lean`](TransversalEquipartitions/AvisRamos.lean) |
+| Theorem 1.4(ii)–(iv) | `theorem_1_4_ii`, `theorem_1_4_iii`, `theorem_1_4_iv` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
+| Theorem 1.5 | `theorem_1_5` | [`RadonPairs.lean`](TransversalEquipartitions/RadonPairs.lean) |
+| Theorem 1.5, convex sets | `theorem_1_5_convex` | [`Convex.lean`](TransversalEquipartitions/Convex.lean) |
+| Theorem 1.6 | `theorem_1_6`, `theorem_1_6_t_zero`, `theorem_1_6_t_one` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
+| Theorem 1.6, `t = −1` and `(t, s) = (1, 1)` | `theorem_1_6_t_neg_one`, `theorem_1_6_three` | [`RadonPairs.lean`](TransversalEquipartitions/RadonPairs.lean) |
+| Theorem 1.6, convex sets | `theorem_1_6_convex`, `theorem_1_6_t_zero_convex`, `theorem_1_6_t_one_convex` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
+| Theorem 1.6, `t = −1` and `(t, s) = (1, 1)`, convex sets | `theorem_1_6_t_neg_one_convex`, `theorem_1_6_three_convex` | [`Convex.lean`](TransversalEquipartitions/Convex.lean) |
+| Theorem 1.7 | `theorem_1_7` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
+| Theorem 1.8 (Sarkaria, cited) | `theorem_1_8` | [`Sarkaria.lean`](TransversalEquipartitions/Sarkaria.lean) |
+| Theorem 1.9 | `theorem_1_9`, `theorem_1_9_t_zero`, `theorem_1_9_t_one` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
+| Theorem 1.9, `t = −1` and `(t, s) = (1, 1)` | `theorem_1_9_t_neg_one`, `theorem_1_9_three` | [`RadonPairs.lean`](TransversalEquipartitions/RadonPairs.lean) |
+| Text after Theorem 1.9, `d + 4` points | `two_radon_pairs` | [`RadonPairs.lean`](TransversalEquipartitions/RadonPairs.lean) |
+| Proposition 2.1(i) | `proposition_2_1_i` | [`GaleDuality.lean`](TransversalEquipartitions/GaleDuality.lean) |
+| Proposition 2.1(ii) | `proposition_2_1_ii` | [`GaleDuality.lean`](TransversalEquipartitions/GaleDuality.lean) |
+| Proposition 2.2 | `proposition_2_2`, `proposition_2_2_finset` | [`Finite.lean`](TransversalEquipartitions/Finite.lean) |
+| Lemma 3.1 | `lemma_3_1`, `radonForm_of_linearPiercing`, `linearPiercing_of_radonForm` | [`Reductions.lean`](TransversalEquipartitions/Reductions.lean) |
+| Remark 3.2 | `remark_3_2_piercing`, `remark_3_2` | [`Reductions.lean`](TransversalEquipartitions/Reductions.lean) |
+| Theorem 3.3, (1) ⇒ (2) ⇒ (3) | `theorem_3_3_radon_piercing`, `theorem_3_3` | [`Reductions.lean`](TransversalEquipartitions/Reductions.lean) |
+| Theorem 3.3, (2) ⇒ (3) | `theorem_3_3_piercing_equipart` | [`Piercing.lean`](TransversalEquipartitions/Piercing.lean) |
+| Remark 3.4 | `remark_3_4` | [`AvisRamos.lean`](TransversalEquipartitions/AvisRamos.lean) |
+| Theorem 4.1 | `theorem_4_1` | [`RadonPairs.lean`](TransversalEquipartitions/RadonPairs.lean) |
+| Proposition 4.2 (Simon, cited) | `proposition_4_2` | [`RadonPairs.lean`](TransversalEquipartitions/RadonPairs.lean) |
+| Theorem 5.1 | `theorem_5_1` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
+| Theorem 6.1 | `theorem_6_1` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
+| Proposition 7.1 | `proposition_7_1`, `proposition_7_1_of_le` | [`TopReduction.lean`](TransversalEquipartitions/TopReduction.lean) |
+
+**Not formalized:** Lemma 5.2 (cited), Proposition 5.3, Remark 5.4, Theorem 5.5 (Kushkuley and
+Balanov, cited), the degree computations (5.1)–(5.3), Proposition 6.2, Remark 6.3, Theorem 6.4
+(cited) and Propositions 6.5–6.7, the intermediate results of the proofs of Theorems 5.1 and 6.1,
+because the formal proofs of these theorems use a different argument: the `D_4`-equivariant
+degree computation of the library on two cells of the join (`TopComb.Dihedral.exists_zero` in
+[`Index/Dihedral/`](../../lib/TopComb/Index/Dihedral/ExistsZero.lean)); and the upper bounds in
+Theorem 1.4(v)–(vi), cited results of Blagojević, Frick, Haase and Ziegler for three hyperplanes,
+one resting on a computer enumeration (the lower bounds are `avis_ramos_pointDelta`).
+
+## Definitions
+
+| Paper | Lean | File |
+| --- | --- | --- |
+| Euclidean space | `Pt` | [`Defs.lean`](TransversalEquipartitions/Defs.lean) |
+| affine relation | `TopComb.Gale.IsAffRel` | [`Convex/Gale.lean`](../../lib/TopComb/Convex/Gale.lean) |
+| Gale transform | `TopComb.Gale.IsGaleDual` | [`Convex/Gale.lean`](../../lib/TopComb/Convex/Gale.lean) |
+| Radon pair | `IsRadonPair` | [`Defs.lean`](TransversalEquipartitions/Defs.lean) |
+| minimal Radon pair | `IsMinRadonPair` | [`Defs.lean`](TransversalEquipartitions/Defs.lean) |
+| Radon pair for a continuous map, minimal | `IsRadonPairFor`, `IsMinRadonPairFor` | [`RadonPairs.lean`](TransversalEquipartitions/RadonPairs.lean) |
+| `χ(KG^r(F)) ≤ m` for sets of vertices | `TopComb.FamilyColorable`, `TopComb.kneserGraph` | [`Kneser/Family.lean`](../../lib/TopComb/Kneser/Family.lean) |
+| `χ(KG^r(F)) ≤ m` for families of sets | `KGColorable` | [`Piercing.lean`](TransversalEquipartitions/Piercing.lean) |
+| hyperplanes piercing a family | `Pierces` | [`Piercing.lean`](TransversalEquipartitions/Piercing.lean) |
+| open orthant `H_1^± ∩ ⋯ ∩ H_k^±` | `orthant` | [`Piercing.lean`](TransversalEquipartitions/Piercing.lean) |
+| equipartition of a finite set | `IsPointEquipartition` | [`Piercing.lean`](TransversalEquipartitions/Piercing.lean) |
+| `Δ(m,k) ≤ c` and `Δ(m,k)` | `PointEquipartProp`, `pointDelta` | [`Piercing.lean`](TransversalEquipartitions/Piercing.lean) |
+| statement (2) of Lemma 3.1 and of Theorem 3.3 | `LinearPiercing`, `AffinePiercing` | [`Piercing.lean`](TransversalEquipartitions/Piercing.lean) |
+| no set of `F` in `σ_1^± ∩ ⋯ ∩ σ_k^±` | `AvoidsFamily` | [`Piercing.lean`](TransversalEquipartitions/Piercing.lean) |
+| statement (1) of Lemma 3.1 and Theorem 3.3 | `RadonForm` | [`Piercing.lean`](TransversalEquipartitions/Piercing.lean) |
+| `U(m,k)` | `U` | [`RadonPairs.lean`](TransversalEquipartitions/RadonPairs.lean) |
+| the statement in Proposition 7.1 | `TopRadonForm` | [`TopReduction.lean`](TransversalEquipartitions/TopReduction.lean) |
+| simplicial complex and realization | `TopComb.Cx`, `TopComb.Cx.space` | [`Prescribable/Defs.lean`](../../lib/TopComb/Prescribable/Defs.lean) |
+
+**Gale transforms.** `TopComb.Gale.IsGaleDual a b` says that the coordinate rows of `b` are
+linearly independent and span exactly the affine relations of `a`. The library proves existence
+for every centered spanning configuration. A minimal Radon pair consists of disjoint labeled
+vertex sets whose convex hulls meet, and no proper subset of either side has that property.
+
+**Polytopes and hyperplanes.** A polytope is given by a finite set of points in
+`Pt d = EuclideanSpace ℝ (Fin d)` and is its convex hull. A hyperplane is given by a normal
+`u ≠ 0` and an offset `c`, with equation `⟪u, z⟫ = c`; `k` hyperplanes are a map
+`H : Fin k → Pt d × ℝ`, not necessarily injective. Theorem 1.2 quantifies over `d` finite
+families of these vertex sets; intersection of two polytopes means nonempty intersection of their
+convex hulls. Theorems 1.5 and 1.6 and statement (2) of Lemma 3.1 and Theorem 3.3 take a family
+indexed by a finite type, so a polytope may occur several times.
+
+**Kneser hypergraphs.** `TopComb.FamilyColorable r m F` assigns to each member of a family `F`
+of vertex sets a natural-number color less than `m` such that no `r` pairwise disjoint members
+have one color. For `r = 2` and nonempty members, `TopComb.familyColorable_two_iff` identifies
+this with `m`-colorability of the Kneser graph. `KGColorable r m K` colors the indices of an
+indexed family `K` of sets in the same way; `r` indices whose sets are pairwise disjoint do not
+all get the same color. The hypothesis `χ(KG^8(F)) = 1` of Theorem 1.7, that no eight members are
+pairwise disjoint, is `KGColorable 8 1`.
+
+**Orthants and `Δ(m,k)`.** A sign pattern is `s : Fin k → Bool`; `orthant H s` is the open
+orthant on the positive side of `H t` where `s t = true` and on the negative side otherwise.
+`IsPointEquipartition H X` says that `2^k · |X ∩ orthant H s| ≤ |X|` for every `s`, and
+`pointDelta m k` is the least `c` with `PointEquipartProp m k c`; it is finite by Theorem 1.3.
+
+**Radon pairs avoiding a family.** `k` pairs are two maps `σ τ : Fin k → Finset _`, with
+`σ_t^+ = σ t` and `σ_t^- = τ t`. In `RadonForm`, a linear map `Δ_{n−1} → ℝ^d` is given by the
+images `a : Fin n → Pt d` of the vertices `[n] = Fin n`. A continuous map `f : Δ_n → ℝ^d` is a
+function `(Fin (n + 1) → ℝ) → Fin d → ℝ` that is continuous on `TopComb.Simplex n`; the simplex
+`Δ_n` has the vertex set `Fin (n + 1)`. In Theorem 1.9 and Proposition 7.1, whose simplex is
+`Δ_{n−1}` with vertex set `[n]`, the paper's `n` is therefore `n + 1` in Lean: the bound
+`n ≥ d + 3m/2 + 2` of Theorem 1.9 reads `2d + 3m + 4 ≤ 2(n + 1)`, and `n ≥ d + c + 2` of
+Proposition 7.1 reads `d + c + 1 ≤ n`.
+
+**Complexes.** `TopComb.Cx N` records the nonempty faces on `Fin (N + 1)`. Its realization is the
+union of the corresponding closed faces of the standard simplex. The empty face is implicit, and
+does not contribute points to the realization.
+
+## Differences from the paper
+
+**Theorems 1.1 and 1.2.** `theorem_1_1`, `theorem_1_2` and `theorem_1_2_convex` assume `d ≥ 1`,
+as the paper implicitly does; in dimension zero there is no nonzero hyperplane normal. This
+convention is confirmed by the author.
+
+**Theorems 1.2, 1.5 and 1.6 for convex sets.** The paper extends these theorems to compact convex
+sets by approximation. `theorem_1_2_convex`, `theorem_1_5_convex`, `theorem_1_6_convex` and its
+cases `theorem_1_6_t_neg_one_convex`, `theorem_1_6_three_convex`, `theorem_1_6_t_zero_convex` and
+`theorem_1_6_t_one_convex` hold for finite families of convex sets, without compactness.
+
+**Text after Theorem 1.9.** The paper speaks of two partitions `A ⊔ B` and `C ⊔ D` of `d + 4`
+points of `ℝ^d` with intersecting convex hulls whose four intersections have at most
+`(d + 4)/4` points. `two_radon_pairs` gives two Radon pairs `(A, B)` and `(C, D)` with this
+property; the sides of a Radon pair are disjoint but need not cover all points. This reading is
+confirmed by the author.
+
+**Proposition 2.1(i).** `proposition_2_1_i` is stated for any labeled configurations
+satisfying `TopComb.Gale.IsGaleDual`, without separate affine-spanning or coordinate-dimension
+hypotheses on the original configuration. The printed definition reads `B⁻ = {b_j : j ∈ I⁺}`;
+the formalization uses the intended `B⁻ = {b_j : j ∈ I⁻}`. This reading is confirmed by the
+author.
+
+**Proposition 2.2.** `proposition_2_2` uses an indexed finite configuration, so repeated points
+are allowed. It and `proposition_2_2_finset` assume `d ≥ 1`, as the paper implicitly does; the
+hyperplane has a nonzero normal. This convention is confirmed by the author.
+
+**Lemma 3.1.** Statement (1) is printed for a fixed `d`. Its use in (1) ⇒ (2) needs the
+dimension `n − c − 2`, which depends on the family, so `lemma_3_1` and
+`linearPiercing_of_radonForm` assume (1) for all `d ≥ 1`; `radonForm_of_linearPiercing` gives (1)
+for each `d`. This reading is confirmed by the author.
+
+**Theorem 3.3.** As in Lemma 3.1, `theorem_3_3_radon_piercing` and `theorem_3_3` assume
+statement (1) for all `d ≥ 1`. The implication (2) ⇒ (3) (`theorem_3_3_piercing_equipart`) is as
+printed. This reading is confirmed by the author.
+
+**Remark 3.4.** `remark_3_4` takes statement (1) for all `d ≥ 1`, as `theorem_3_3` does, and
+states the conclusion `c ≥ ⌈(2^k − 1)m/k⌉` as `(2^k − 1)m ≤ kc`. The tightness of Theorems 1.6
+and 1.9 is its case `k = 2`. This reading is confirmed by the author.
+
+**Theorem 4.1.** The formal proof applies the Fadell–Husseini criterion of the library to the
+test map into `U_k^{⊕m} ⊕ V_k`, without the module `V'`, and uses the monomial with odd
+coefficient of `TopComb.Dickson.admissibleOdd_mlvz`.
+
+**Theorems 5.1 and 6.1.** `theorem_5_1` and `theorem_6_1` are proved from
+`TopComb.exists_two_radonPairs_dihedral`, the library's zero theorem for `D_4`-maps applied to the
+test map of Section 4.
+
+**Theorem 6.1.** The printed hypothesis reads `n ≥ d + 3·2^{t−1} + 1`; the formalization uses the
+intended `n ≥ d + 3·2^{s−1} + 1` (`theorem_6_1`), the bound of Theorem 1.9 for `t = 0`. This
+reading is confirmed by the author.
+
+**Proposition 7.1.** The proof derives `c ≥ m` from the hypothesis by Theorem 3.3 and the bound
+of Avis and Ramos, which needs the hypothesis for all `d ≥ 1` (see Lemma 3.1). `proposition_7_1`
+assumes the hypothesis for all `d ≥ 1` and gives the conclusion for all `d ≥ 1`;
+`proposition_7_1_of_le` gives it for a single `d` under the assumption `m ≤ c`. This reading is
+confirmed by the author.
+
+## Beyond the paper
+
+| Result | Lean | File |
+| --- | --- | --- |
+| `k` Radon pairs avoiding a family, any parity witness | `TopComb.exists_radonPairs_of_admissibleOdd` | [`Tverberg/MultiRadon.lean`](../../lib/TopComb/Tverberg/MultiRadon.lean) |
+| Piercing polytopes gives piercing finite convex families | `AffinePiercing.convex`, `exists_inner_polytopes` | [`Convex.lean`](TransversalEquipartitions/Convex.lean) |
+| Theorem 1.7 for finite families of convex sets | `theorem_1_7_convex` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
+
+## Dependencies
+
+This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
+[TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
+
+* `TopComb.Convex.Gale` for coordinate rows, affine relations, the existence of Gale transforms,
+  and `IsGaleDual.affRel_iff_exists_inner`;
+* `TopComb.Kneser.Family`, `TopComb.Kneser.Complex` and `TopComb.Kneser.Sarkaria` for family
+  colorings, forbidden-face complexes, and Sarkaria's theorem `TopComb.sarkaria`;
+* `TopComb.Tverberg.MultiRadon` for `k` Radon pairs avoiding a family
+  (`TopComb.exists_radonPairs_of_admissibleOdd`), which rests on the Fadell–Husseini criterion of
+  `TopComb.Index.Products` and the parity lemma `TopComb.Dickson.admissibleOdd_mlvz`;
+* `TopComb.Tverberg.MultiRadonDihedral` for two Radon pairs avoiding a family
+  (`TopComb.exists_two_radonPairs_dihedral`), which rests on the `D_4` zero theorem
+  `TopComb.Dihedral.exists_zero` of `TopComb.Index.Dihedral` for the parameters
+  `TopComb.Dihedral.Admissible m c`;
+* `TopComb.MassPartition.MomentCurve.Curve` and `TopComb.MassPartition.MomentCurve.AvisRamos` for
+  the moment curve, the roots of hyperplanes along it and the hyperplanes as points of `ℝ^{c+1}`
+  (`momentCurve`, `curveRoots`, `exists_root_between`, `hypPoint`);
+* Mathlib's finite-dimensional linear algebra, finite sets, convex hulls and convex halfspaces.
+
+## Building and checking
+
+```bash
+../../scripts/fetch-cache.sh    # prebuilt Mathlib and TauCeti oleans (shared .lake/packages)
+lake build                      # this package and the packages it requires
+scripts/verify.sh               # build, axiom audit, kernel replay of this package's modules
+```
+
+`scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
+(the statement of every result and a `#print axioms` guard for each), and replays the modules
+of this package through Lean's kernel with `leanchecker`. It also replays the library modules
+behind Theorems 4.1, 5.1 and 6.1 and the moment curve: `TopComb.Tverberg.MultiRadon`,
+`TopComb.Tverberg.MultiRadonDihedral`, `TopComb.Obstruction.DegreeCalculus` and the modules of
+`TopComb/Index/Dihedral/` and `TopComb/MassPartition/MomentCurve/`.
+[`verification.log`](verification.log) is the output of a run. The shared library statements are
+checked in [`Gale.lean`](../../lib/Audit/Gale.lean), [`Kneser.lean`](../../lib/Audit/Kneser.lean),
+[`Tverberg.lean`](../../lib/Audit/Tverberg.lean), [`Dihedral.lean`](../../lib/Audit/Dihedral.lean)
+and [`MomentCurve.lean`](../../lib/Audit/MomentCurve.lean).
+
+## Layout
+
+```
+TransversalEquipartitions.lean                root module; imports the files below
+TransversalEquipartitions/Defs.lean           Radon pairs and minimality
+TransversalEquipartitions/Lifting.lean        centered spanning affine lifts
+TransversalEquipartitions/GaleDuality.lean    Proposition 2.1
+TransversalEquipartitions/Sarkaria.lean       Theorem 1.8
+TransversalEquipartitions/Finite.lean         Proposition 2.2
+TransversalEquipartitions/Polytopes.lean      Theorems 1.1 and 1.2
+TransversalEquipartitions/Piercing.lean       piercing, equipartitions, Δ(m,k), Theorem 3.3
+TransversalEquipartitions/Reductions.lean     Lemma 3.1, Remark 3.2, Theorem 3.3
+TransversalEquipartitions/RadonPairs.lean     Theorems 4.1, 1.3, 1.5, 1.6, 1.9, Proposition 4.2
+TransversalEquipartitions/AvisRamos.lean      Avis–Ramos bound, Remark 3.4, Theorem 1.4(i)
+TransversalEquipartitions/TopReduction.lean   Proposition 7.1
+TransversalEquipartitions/Convex.lean         Theorems 1.2, 1.5 and 1.6 for convex sets
+TransversalEquipartitions/TwoRadonPairs.lean  Theorems 5.1, 6.1, 1.6, 1.7, 1.9, 1.4(ii)–(iv)
+Audit.lean                                    statements and axiom checks
+scripts/verify.sh                             verification of this package
+verification.log                              output of a run of scripts/verify.sh
+```
+
+## License and authorship
+
+Released under the Apache License 2.0 ([`LICENSE`](LICENSE)). The Lean code was written by AI
+coding agents under the direction of Florian Frick. Its correctness is checked by machine (build,
+axiom audit, kernel replay); the correspondence of the Lean statements with the paper is
+described above.

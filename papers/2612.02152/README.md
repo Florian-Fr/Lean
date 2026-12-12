@@ -4,13 +4,16 @@
 > [arXiv:2612.02152](https://arxiv.org/abs/2612.02152).
 
 Every numbered theorem, lemma and corollary of the paper is formalized, including three results
-the paper quotes from the literature, in the form the paper uses: Lemma 6.2
-(Avvakumov–Mabillard–Skopenkov–Wagner), Theorem 9.1 (Pór) and Lemma 9.6 (Dold). The literature
-results the paper cites, such as the theorems of Özaydin, Volovikov, Avvakumov–Karasev–Skopenkov
-and Pór, the surgery and Whitney lemmas of Avvakumov–Mabillard–Skopenkov–Wagner, and the case of
-Skopenkov's theorem used in codimension at least 3, are all proved, in the forms the paper uses
-(see "Dependencies"). Problem 9.3, the general statement of Lemma 6.2 and the second half of
-Theorem 9.1 are listed under "Not formalized".
+the paper quotes from the literature: Lemma 6.2 (Avvakumov–Mabillard–Skopenkov–Wagner), in the
+two forms the paper uses, and Theorem 9.1 (Pór) and Lemma 9.6 (Dold), in their general forms.
+Problem 9.3 is formalized as a definition, with its answer for balanced tuples and prime powers
+and for `r = 2`, together with the remarks of Section 9: the optimality of `(r−1)(d+2)+1` points,
+orbit collapsing for `(ℤ/p)^α` and on `C_{2r}^{*k}`, and the result of Basu–Ghosh for `d ≥ 4`.
+The literature results the paper cites, such as the theorems of Özaydin, Volovikov,
+Avvakumov–Karasev–Skopenkov and Pór, the surgery and Whitney lemmas of
+Avvakumov–Mabillard–Skopenkov–Wagner, and the case of Skopenkov's theorem used in codimension at
+least 3, are all proved, in the forms the paper uses (see "Dependencies"). The rest is listed under
+"Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -44,15 +47,26 @@ information in machine-readable form.
 | Theorems 7.1, 7.2 | `theorem_7_1`, `theorem_7_2`, `theorem_7_2_of_not_isPrimePow` | [`Results/Final.lean`](AdmissiblePrescribable/Results/Final.lean) |
 | Theorem 8.1, Lemma 8.2, Corollary 8.3 | `theorem_8_1`, `lemma_8_2`, `corollary_8_3` | [`Results/Final.lean`](AdmissiblePrescribable/Results/Final.lean) |
 | Theorem 8.4 | `theorem_8_4`, `theorem_8_4_unbalanced` | [`Results/Final.lean`](AdmissiblePrescribable/Results/Final.lean) |
-| Theorem 9.1 (Pór, cited) | `TopComb.porInput` | [`Por/Main.lean`](../../lib/TopComb/Por/Main.lean) |
+| Theorem 9.1 (Pór, cited) | `theorem_9_1`, `TopComb.por_occurs`, `TopComb.por_not_occurs`, `TopComb.por_iff` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean), [`Por/Theorem.lean`](../../lib/TopComb/Por/Theorem.lean) |
+| Theorem 9.1, density form used by Theorem 9.2 | `TopComb.porInput` | [`Por/Main.lean`](../../lib/TopComb/Por/Main.lean) |
+| Problem 9.3, balanced tuples and `r = 2` | `problem_9_3_of_balanced`, `problem_9_3_iff_of_balanced`, `problem_9_3_two` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean) |
+| Remark before Problem 9.3, optimality | `problem_9_3_optimal`, `problem_9_3_balanced_optimal`, `TopComb.exists_sarkaria_config_two` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean), [`Tverberg/Constraints/Sarkaria.lean`](../../lib/TopComb/Tverberg/Constraints/Sarkaria.lean) |
 | Theorems 9.4, 9.5 | `theorem_9_4`, `theorem_9_5` | [`Results/Final.lean`](AdmissiblePrescribable/Results/Final.lean) |
-| Lemma 9.6 (Dold, cited) | `TopComb.lemma_9_6_cyclic` | [`Prime/Ozaydin.lean`](../../lib/TopComb/Prime/Ozaydin.lean) |
+| Lemma 9.6 (Dold, cited) | `TopComb.exists_eq_zero_of_freeRepresentation`, `TopComb.lemma_9_6_cyclic` | [`Volovikov/FreeRepresentation.lean`](../../lib/TopComb/Volovikov/FreeRepresentation.lean), [`Prime/Ozaydin.lean`](../../lib/TopComb/Prime/Ozaydin.lean) |
 | Theorems 9.7, 9.8 | `theorem_9_7`, `theorem_9_8` | [`Results/Final.lean`](AdmissiblePrescribable/Results/Final.lean) |
+| §9.1, orbits of `(ℤ/p)^α` | `theorem_9_7_elementaryAbelian` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean), [`Results/ElementaryAbelian.lean`](AdmissiblePrescribable/Results/ElementaryAbelian.lean) |
+| §9.1, orbits in `C_{2r}^{*k}` | `theorem_9_7_cycleJoin`, `TopComb.isConnBelow_poly_cycPre`, `TopComb.exists_mem_J_not_mem_CycleJoin` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean), [`Spaces/CycleJoin.lean`](../../lib/TopComb/Spaces/CycleJoin.lean) |
+| §9.1, Basu–Ghosh (cited), `d ≥ 4` | `theorem_9_8_basuGhosh` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean) |
+| §9.1, Avvakumov–Karasev–Skopenkov (cited) | `TopComb.AKS.aksInput` | [`AKS/General.lean`](../../lib/TopComb/AKS/General.lean) |
 | Skopenkov's Theorem 4.1 (cited) | `TopComb.mwPosInput`, `AdmissiblePrescribable.MWPos.mwInput_all` | [`MW/Main/LMLFinal.lean`](../../lib/TopComb/MW/Main/LMLFinal.lean), [`MWPos/LMLFinal.lean`](AdmissiblePrescribable/MWPos/LMLFinal.lean) |
 
-**Not formalized:** Problem 9.3, an open problem. The general statement of Lemma 6.2, of which
-the two forms Theorem 6.1 uses are proved, and the second half of Theorem 9.1 (Pór), which the
-paper does not use (see "Differences from the paper").
+**Not formalized:** Problem 9.3 in general, an open problem (it is a definition, see
+"Definitions"); the general statement of Lemma 6.2, of which the two forms Theorem 6.1 uses are
+proved (see "Differences from the paper"); the remark before Problem 9.3 for balanced tuples with
+some `dᵢ = d`, which occur only for `d ≤ r` and which Sarkaria's configuration does not cover; the
+result of Basu–Ghosh for `d ≤ 3`, which the library's construction of `𝔖_r`-maps on deleted
+products does not reach; and the remark that the affine analog of the `C_{2r}^{*k}` result is open
+for `r` with two distinct prime divisors, an open problem stated informally.
 
 ## Definitions
 
@@ -71,6 +85,12 @@ paper does not use (see "Differences from the paper").
 | `d̂` | `TopComb.dhat` | [`Combinatorics/Tuple.lean`](../../lib/TopComb/Combinatorics/Tuple.lean) |
 | inputs of Skopenkov's theorem, coincidence-free maps | `TopComb.MWPosInput`, `TopComb.MWInput`, `TopComb.NoCoincidence` | [`Prescribable/Inputs.lean`](../../lib/TopComb/Prescribable/Inputs.lean) |
 | symmetric multiple chessboard complex | `TopComb.sigmaCx` | [`Spaces/Chessboard.lean`](../../lib/TopComb/Spaces/Chessboard.lean) |
+| generic sequences: general position of the lift `(1, xᵢ)` | `TopComb.GP`, `TopComb.lift` | [`Por/Defs.lean`](../../lib/TopComb/Por/Defs.lean) |
+| colorful partitions, occurring as Tverberg partitions | `TopComb.Colorful`, `TopComb.Occurs` | [`Prescribable/Inputs.lean`](../../lib/TopComb/Prescribable/Inputs.lean) |
+| Problem 9.3, for one tuple | `AdmissiblePrescribable.Problem_9_3` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean) |
+| faces of prescribed sizes, affine maps | `TopComb.AffPrescribableEqAt`, `TopComb.affMap` | [`Prescribable/Exact.lean`](../../lib/TopComb/Prescribable/Exact.lean), [`Prescribable/Defs.lean`](../../lib/TopComb/Prescribable/Defs.lean) |
+| `ℤ/r`-orbits, collapsing an orbit | `AdmissiblePrescribable.CollapsesOrbit` | [`Results/OrbitCollapse.lean`](AdmissiblePrescribable/Results/OrbitCollapse.lean) |
+| `C_{2r}^{*k} ⊆ [r]^{*2k}` | `TopComb.CycleJoin`, `TopComb.cycPre` | [`Spaces/CycleJoin.lean`](../../lib/TopComb/Spaces/CycleJoin.lean) |
 | PL cells | `TopComb.IsCell`, `TopComb.IsPiCell` | [`PL/Cochain.lean`](../../lib/TopComb/PL/Cochain.lean) |
 | general position, local signs, intersection cochain | `TopComb.IsGP`, `TopComb.localSign`, `TopComb.phi` | [`PL/Intersection.lean`](../../lib/TopComb/PL/Intersection.lean) |
 | strong general position | `TopComb.IsStrongGP` | [`PL/StrongGP.lean`](../../lib/TopComb/PL/StrongGP.lean) |
@@ -125,15 +145,56 @@ the author.
 **Theorem 8.4.** It holds for every unbalanced tuple with `∑ dᵢ = (r−1)d` and `r` a prime power
 (`theorem_8_4_unbalanced`), without the hypotheses `⌊d/2⌋ ≤ dᵢ ≤ d−2` and `d_r ≥ 3`.
 
-**Theorem 9.1.** The first half of Pór's theorem says that every colorful partition occurs in
-every sufficiently long sequence of generic points. `TopComb.PorInput` states the consequence that
-Theorem 9.2 uses: for every colorful partition there is a length `M` such that the sequences of
-`M` points in which it occurs are dense. `TopComb.porInput` proves it for all `r` and `d`. The
-second half is not used and not formalized. This version is confirmed by the author.
+**Theorem 9.1.** The paper calls a point set generic if it avoids the zero set of a finite family
+of polynomials expressing geometric predicates, and refers to Bukh–Loh–Nivasch for the family.
+`theorem_9_1` reads "generic" as general position of the lifted sequence: any `p ≤ d + 1` of the
+vectors `(1, xᵢ) ∈ ℝ^{d+1}`, cut to their first `p` coordinates, are linearly independent
+(`TopComb.GP`, `TopComb.lift`). This is a finite family of polynomial conditions, and the generic
+sequences of every length are dense (`TopComb.dense_generic`). The second half is proved for
+generic sequences of every length, in particular for arbitrarily long ones. This reading is
+confirmed by the author. Theorem 9.2 uses the consequence `TopComb.PorInput` of the first half: for
+every colorful partition there is a length `M` such that the sequences of `M` points in which it
+occurs are dense (`TopComb.porInput`); this form of the theorem, as Theorem 9.2 uses it, is
+confirmed by the author.
 
-**Lemma 9.6.** `TopComb.lemma_9_6_cyclic` is Dold's theorem in the case the paper uses: `ℤ/p`
-acting on `[p]^{*(n+1)}` with `(p−1)d ≤ n`, and `V = W_p^{⊕d}`. This version is confirmed by the
-author.
+**Remark before Problem 9.3.** The paper remarks that `(r−1)(d+2)+1` points are optimal for
+balanced tuples. `problem_9_3_optimal` proves that fewer points do not suffice for every tuple with
+all `dᵢ < d`, from Sarkaria's configuration (`TopComb.exists_sarkaria_config_two`), and
+`problem_9_3_balanced_optimal` combines it with Theorem 8.1 for balanced tuples with
+`∑ dᵢ = (r−1)d` and `r` a prime power. Balanced tuples with some `dᵢ = d` are not covered; they
+occur only for `d ≤ r`. This reading is confirmed by the author.
+
+**Problem 9.3.** The paper asks whether, for every admissible tuple, every set of `(r−1)(d+2)+1`
+points has pairwise disjoint subsets `Xᵢ` with `|Xᵢ| = dᵢ + 1` whose convex hulls meet.
+`Problem_9_3 r d dd` is this statement for one tuple, for sequences of `(r−1)(d+2)+1` points that
+may repeat; a positive answer for sequences gives one for sets. The answered cases are stated as
+equivalences: for balanced tuples with `∑ dᵢ ≥ (r−1)d` and `r` a prime power
+(`problem_9_3_iff_of_balanced`), and for admissible pairs (`problem_9_3_two`), the answer is
+positive exactly when `∑ (dᵢ + 1) ≤ (r−1)(d+2)+1`, that is, when the subsets fit into the point
+set. This reading is confirmed by the author.
+
+**Lemma 9.6.** `TopComb.exists_eq_zero_of_freeRepresentation` is Dold's theorem for an
+`n`-connected topological space with a continuous action in place of an `n`-connected CW complex,
+and a representation `V` of dimension at most `n + 1`. This reading is confirmed by the author.
+The proof of Theorem 9.7 uses the case `TopComb.lemma_9_6_cyclic`: `ℤ/p` acting on
+`[p]^{*(n+1)}` with `(p−1)d ≤ n`, and `V = W_p^{⊕d}`; this case is confirmed by the author.
+
+**Remarks after Theorem 9.7.** In `theorem_9_7_elementaryAbelian`, `(ℤ/p)^α` acting on `[r]` by
+permutations is a subgroup `H ≤ 𝔖_r` whose elements commute, satisfy `h^p = 1` and act
+transitively on `[r]`; such a subgroup exists for `r = p^α` (`TopComb.exists_regular_subgroup`),
+and orbit collapsing holds for every such subgroup
+(`AdmissiblePrescribable.exists_collapsesOrbit_of_elementaryAbelian`). In `theorem_9_7_cycleJoin`,
+`n + 1 = 2k` is written as `n = 2m + 1`, and `C_{2r}^{*k}` is the subset `TopComb.CycleJoin r n` of
+the deleted join model `J r n`: the points whose labels `x` in a coordinate `2b` and `y` in the
+coordinate `2b + 1` satisfy `x = y` or `x = y + 1`; its connectivity is proved for the polyhedron
+of the corresponding subcomplex (`TopComb.isConnBelow_poly_cycPre`). This encoding is confirmed by
+the author.
+
+**Basu–Ghosh.** The paper states, after Theorem 9.8, that for `r` with at least two distinct prime
+divisors the map of Theorem 9.8 exists for every `n`. `theorem_9_8_basuGhosh` proves this, and the
+`𝔖_r`-map `[r]^{*(n+1)} → S(W_r^{⊕d})` behind it, for `r` not a prime power and `d ≥ 4`, from the
+library's `𝔖_r`-maps on deleted products, which need the target dimension `d − 1 ≥ 3`. This reading
+is confirmed by the author.
 
 **Skopenkov's Theorem 4.1.** Only the case the paper uses is formalized: `TopComb.MWPosInput r d`
 is the case `∑ dᵢ > (r−1)d` of Skopenkov's Theorem 4.1
@@ -181,7 +242,11 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   `Volovikov.volovikovInput` (namespace `TopComb`, as in the following items);
 * Avvakumov–Karasev–Skopenkov, Theorem 2.2 (`r` not a prime power): `AKS.aksInput`;
 * Özaydin's `ℤ/r`-map for composite `r`: `ozaydinCyclicInput`;
-* Pór's theorem (the occurrence direction): `porInput`;
+* Pór's theorem: `por_occurs`, `por_not_occurs` and the density form `porInput`, with the
+  stretched moment curve (`colorful_of_occurs_stretchedPts`);
+* Sarkaria's configuration: `exists_sarkaria_config_two`;
+* Dold's theorem for free representations: `exists_eq_zero_of_freeRepresentation`;
+* the joins `C_{2r}^{*k}` of cycles: `CycleJoin`, `isConnBelow_poly_cycPre`;
 * Perles–Sigron strong general position: `perlesSigronInput`;
 * tom Dieck, obstruction theory (II.3.10) and difference cochains (II.3.14): `obstructionInput`,
   `differenceCochainInput`;
@@ -215,7 +280,8 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
-of this package through Lean's kernel with `leanchecker`. [`Audit.lean`](Audit.lean) also guards
+of this package through Lean's kernel with `leanchecker`. [`verification.log`](verification.log)
+is the output of a run. [`Audit.lean`](Audit.lean) also guards
 the main intermediate results of the paper and, at its end, the modules in `MWPos/`.
 `../../lib/scripts/verify.sh` replays the library's modules, including the vendored ones, and its
 `Audit/` files check the axioms of the literature results and the other main results of the
@@ -226,7 +292,7 @@ Lake compiles the needed part of TauCeti (about 700 modules) from source, which 
 ## Layout
 
 ```
-AdmissiblePrescribable/      about 8,900 lines of Lean in 43 files
+AdmissiblePrescribable/      about 8,000 lines of Lean in 43 files
   Statement.lean, Main.lean  Theorem 1.3: definitions and statement
   Combinatorics/Poset.lean   §3 of the blueprint: the poset Q and the dimension of 𝓗
   Spaces/                    Model.lean: the actions, Y and the model 𝓗 = X * Y of hocolim(G);
@@ -234,7 +300,9 @@ AdmissiblePrescribable/      about 8,900 lines of Lean in 43 files
                              model and its homeomorphism to 𝓗
   Decomp/                    the staircase and order-statistic decompositions (§4)
   OnlyIf/, If/               Theorem 1.3: Lemma 3.4 and the "only if" part; the "if" part
-  Results/                   the paper's results; Final.lean holds the final forms, the other
+  Results/                   the paper's results; Final.lean holds the final forms and
+                             Section9.lean those of Theorem 9.1, Problem 9.3 and the remarks of
+                             §9 (ElementaryAbelian.lean: orbit collapsing for (ℤ/p)^α); the other
                              files intermediate forms, some with hypotheses proved elsewhere in
                              the formalization; their docstrings point to the final forms
   MWPos/                     the general codimension-3 forms from the library's proof of

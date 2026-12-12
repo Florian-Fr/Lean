@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Convex.Strict.Extreme
 @[expose] public section
 noncomputable section
 namespace FewVertices
-open Set TopComb Metric
+open Set TopComb Metric Filter Topology
 
 /-- A full-dimensional inscribed polytope containing the labeled complex on its boundary. Each
 simplex is affinely independent and is cut out by a strict supporting functional on the finite
@@ -67,6 +67,30 @@ theorem isExposed_face (s : Finset (Fin (N+1))) (hs : s ∈ K.faces) :
   change (_ ∧ f z = 1) ↔ (_ ∧ ∀ y ∈ _, f y ≤ f z)
   refine ⟨fun h => ⟨h.1, fun y hy => (hle y hy).trans_eq h.2.symm⟩, fun h => ⟨h.1, ?_⟩⟩
   exact le_antisymm (hle _ h.1) (hfa ▸ (h.2 a hamem))
+
+/-- The geometric simplex itself lies on the topological boundary of the ambient hull. -/
+theorem face_subset_frontier (s : Finset (Fin (N+1))) (hs : s ∈ K.faces) :
+    convexHull ℝ (P.position '' (s : Set (Fin (N+1)))) ⊆
+      frontier (convexHull ℝ (P.vertices : Set (Point r))) := by
+  obtain ⟨f, hslice, hle, q, _, hq⟩ := P.face_eq_slice s hs
+  intro x hx
+  obtain ⟨hxmem, hfx⟩ := hslice ▸ hx
+  refine ⟨subset_closure hxmem, ?_⟩
+  intro hi
+  have hc : Continuous (fun t : ℝ => x + t • (x-q)) :=
+    continuous_const.add (continuous_id.smul continuous_const)
+  have hp : Filter.Tendsto (fun t : ℝ => x + t • (x-q)) (nhds 0) (nhds x) := by
+    simpa only [zero_smul, add_zero] using (hc.continuousAt (x := 0)).tendsto
+  have near : ∀ᶠ t in nhds (0 : ℝ), x + t • (x-q) ∈ convexHull ℝ (P.vertices : Set (Point r)) :=
+    hp.eventually (mem_interior_iff_mem_nhds.mp hi)
+  have he : ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0),
+      x + t • (x-q) ∈ convexHull ℝ (P.vertices : Set (Point r)) :=
+    near.filter_mono nhdsWithin_le_nhds
+  have hp0 : ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), 0 < t := self_mem_nhdsWithin
+  obtain ⟨t, ht, hmem⟩ := (hp0.and he).exists
+  have h := hle _ hmem
+  rw [map_add, map_smul, map_sub, smul_eq_mul, show f x = 1 from hfx] at h
+  linarith [mul_pos (show 0 < t from ht) (sub_pos.mpr hq)]
 
 /-- Every listed generator is an extreme point of the polytope. -/
 theorem vertex_extreme {v : Point r} (hv : v ∈ P.vertices) :

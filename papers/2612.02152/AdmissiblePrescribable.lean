@@ -21,6 +21,7 @@ public import AdmissiblePrescribable.Results.Codim3Eq
 public import AdmissiblePrescribable.Results.CoreLemma
 public import AdmissiblePrescribable.Results.Cyclic
 public import AdmissiblePrescribable.Results.DiffCochain
+public import AdmissiblePrescribable.Results.ElementaryAbelian
 public import AdmissiblePrescribable.Results.Existence
 public import AdmissiblePrescribable.Results.Final
 public import AdmissiblePrescribable.Results.HocolimBK
@@ -30,6 +31,7 @@ public import AdmissiblePrescribable.Results.NonShellable
 public import AdmissiblePrescribable.Results.OrbitCollapse
 public import AdmissiblePrescribable.Results.R5
 public import AdmissiblePrescribable.Results.R5C4
+public import AdmissiblePrescribable.Results.Section9
 public import AdmissiblePrescribable.Results.TheoremC
 public import AdmissiblePrescribable.Results.Transverse
 public import AdmissiblePrescribable.Results.Volovikov

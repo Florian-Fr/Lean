@@ -19,6 +19,7 @@ noncomputable section
 namespace Trapezoid
 
 open Function Topology TopComb.Examples
+open TopComb (DisjointBits)
 
 variable {d n : ℕ} {Z : Type*}
 

@@ -4,7 +4,8 @@ project:
   name: Optimal Brouwer bounds for discontinuous functions in Lean
   description: 'Lean 4 / Mathlib formalization of arXiv:2512.14934v1: the Main Theorem, both numbered
     lemmas, the one-dimensional statements, and the Optimality Result, with the sharp threshold
-    min(epsilon/R_n, 1) for every epsilon. All results
+    min(epsilon/R_n, 1) for every epsilon, and the statements of the introduction: the modulus of
+    discontinuity, Klee''s theorem (cited, proved from Schauder''s theorem) and the remarks on R_n. All results
     are proved from the standard Lean axioms, with no conditional mathematical input.'
   authors:
   - AI coding agents under the direction of Florian Frick
@@ -18,7 +19,8 @@ sources:
   - Florian Frick
   id: arXiv:2512.14934
   type: article
-  location: Main Theorem, Lemmas 1 and 2, Section 2, and the Optimality Result.
+  location: Main Theorem, Lemmas 1 and 2, Section 2, the Optimality Result, and the introduction (modulus
+    of discontinuity, Klee's theorem, the values and limit of R_n, 2-continuity).
   relationship: formalizes
   author_endorsement: participated
   note: Florian Frick requested and directs this formalization. This does not claim human review of the
@@ -34,8 +36,8 @@ related_formalizations:
   note: Pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842; Lean v4.36.0.
 - id: https://github.com/TauCetiProject/TauCeti
   relationship: builds-on
-  note: Pinned at d91980bdc255e6e50506be147ad9bcb88eb9fcc0. Uses the BrouwerFixedPoint theorem and
-    continuous maps of simplicial geometric realizations.
+  note: Pinned at d91980bdc255e6e50506be147ad9bcb88eb9fcc0. Uses the BrouwerFixedPoint theorem, the
+    Schauder fixed point theorem and continuous maps of simplicial geometric realizations.
 classification:
   arxiv:
   - math.MG
@@ -45,9 +47,11 @@ classification:
 status:
   scope: The Main Theorem, both numbered lemmas, the Optimality Result, complementary sharpness regime,
     and one-dimensional statements are proved. Also proved are the unified threshold min(epsilon/R_n,1)
-    and not_optimality_as_printed, which shows why the range matters for n >= 2. The introductory modulus-of-discontinuity
-    definition is not introduced. The separate elementary one-dimensional proofs are replaced by specializations
-    of the general results.
+    and not_optimality_as_printed, which shows why the range matters for n >= 2. The introduction is
+    formalized as well (the modulus of discontinuity and its two comparisons with epsilon-continuity,
+    Klee's theorem, also with an epsilon-fixed point, R_2, R_3, the strict decrease of R_n and its
+    limit sqrt 2, and the 2-continuity of every self-map of the ball). The separate elementary
+    one-dimensional proofs are replaced by specializations of the general results.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -97,6 +101,27 @@ status:
   - declaration: OptimalBrouwer.exists_unit_regular_simplex
     file: OptimalBrouwer/Simplex.lean
     sorry_count: 0
+  - declaration: OptimalBrouwer.klee_theorem
+    file: OptimalBrouwer/Klee.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.klee_theorem_le
+    file: OptimalBrouwer/Klee.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.modulusOfDiscontinuity_le
+    file: OptimalBrouwer/Introduction.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.isEpsContinuous_of_modulusOfDiscontinuity_le
+    file: OptimalBrouwer/Introduction.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.main_theorem_of_modulus
+    file: OptimalBrouwer/Introduction.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.tendsto_R
+    file: OptimalBrouwer/Introduction.lean
+    sorry_count: 0
+  - declaration: OptimalBrouwer.isEpsContinuous_two
+    file: OptimalBrouwer/Introduction.lean
+    sorry_count: 0
 automation:
   methods:
   - method: agent
@@ -113,7 +138,11 @@ fidelity:
     0 < epsilon <= 2 is read as the intended 0 < epsilon <= R_n (they agree for n = 1); for n >= 2
     the origin has displacement <= 1 for every self-map, so tolerances in [1, epsilon/R_n) cannot be
     obstructed (not_optimality_as_printed); for epsilon >= R_n every tolerance below 1 is obstructed
-    (optimality_of_R_le); this reading is confirmed by the author. Beyond the paper, the package
+    (optimality_of_R_le); this reading is confirmed by the author. Klee's theorem assumes a nonempty
+    set and epsilon >= 0, and the second comparison of the modulus of discontinuity with
+    epsilon-continuity assumes epsilon >= 0, as the paper implicitly does; this convention is
+    confirmed
+    by the author. Beyond the paper, the package
     proves the sharp threshold min(epsilon/R_n, 1) for every epsilon. Encodings: Ball n is the
     closed unit ball in EuclideanSpace R (Fin n), with its subtype metric; IsEpsContinuous uses
     neighborhoods and extended image diameter; Rips complexes use the closed threshold, with
@@ -123,8 +152,8 @@ review:
   notes: Independent agents reviewed the final statements, dimension and radius conventions, local epsilon-continuity
     condition, sharp constants, zero and boundary cases, convex selection, regular simplex, the printed range,
     and weak realization topology. Audit.lean and lib/Audit/WeightedVariance.lean guard the transitive
-    axioms. scripts/verify.sh builds the package and replays the 11 package modules and
-    TopComb.Convex.WeightedVariance, plus the Tau Ceti Brouwer and realization-map modules.
+    axioms. scripts/verify.sh builds the package and replays the 13 package modules and
+    TopComb.Convex.WeightedVariance, plus the Tau Ceti Brouwer, Schauder and realization-map modules.
     verification.txt records a run. No human review is claimed.
 alignment:
   namespace: OptimalBrouwer
@@ -180,6 +209,22 @@ alignment:
   - source: Scaled regular-simplex construction
     lean: exists_simplex_map
     module: OptimalBrouwer/Optimality.lean
+    status: proved
+  - source: Introduction, Klee's theorem (cited)
+    lean: klee_theorem, klee_theorem_le
+    module: OptimalBrouwer/Klee.lean
+    status: proved
+  - source: Introduction, modulus of discontinuity
+    lean: modulusOfDiscontinuity, modulusOfDiscontinuity_le, isEpsContinuous_of_modulusOfDiscontinuity_le
+    module: OptimalBrouwer/Introduction.lean
+    status: proved
+  - source: Introduction, R_1 = 2, R_2 = sqrt 3, R_3 = sqrt(8/3), R_n decreases to sqrt 2
+    lean: R_one, R_two, R_three, R_succ_lt, tendsto_R
+    module: OptimalBrouwer/Introduction.lean
+    status: proved
+  - source: Introduction, every self-map of the unit ball is 2-continuous
+    lean: isEpsContinuous_two
+    module: OptimalBrouwer/Introduction.lean
     status: proved
 acknowledgements: This formalization builds on Mathlib, the Tau Ceti Brouwer and simplicial realization
   theorems, and the shared TopComb package.

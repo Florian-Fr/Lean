@@ -23,15 +23,15 @@ sources:
   - Günter M. Ziegler
   id: arXiv:1401.0690
   type: article
-  location: Sections 3–9, Remark 1, the positive assertion of Example 1, Example 2. The cited Theorem 9.1 is proved
-    in the shared library (TopComb.optimal_colored_tverberg_simplex, TopComb.bmzInput). The negative assertion of
-    Example 1 is not formalized. Conjecture 1
+  location: Sections 3–9, Remark 1, Examples 1 and 2, the necessity of the vertex bound discussed before
+    Theorem 6.3, and Question 1 as a definition with its known cases. The cited Theorem 9.1 is proved
+    in the shared library (TopComb.optimal_colored_tverberg_simplex, TopComb.bmzInput). Conjecture 1
     has been proved in arXiv:2612.02152 (Theorem 8.1, the balanced case; AdmissiblePrescribable.Final.theorem_8_1)
     and is not restated here.
   relationship: formalizes
   author_endorsement: participated
-  note: One of the authors of the paper maintains this repository. The only result of the paper that is not
-    formalized is the negative half of Example 1.
+  note: One of the authors of the paper maintains this repository. Question 1 is open and is stated as a
+    definition only.
 related_formalizations:
 - id: ../../lib
   relationship: builds-on
@@ -56,7 +56,9 @@ status:
   scope: All numbered theorem, lemma and corollary statements in Sections 3–9 are proved. Theorem 9.1, the
     optimal colored Tverberg theorem, is proved in the shared library (TopComb.optimal_colored_tverberg,
     TopComb.bmzInput).
-    Example 1 is positive half only. Conjecture 1 has been proved in arXiv:2612.02152
+    Examples 1 and 2 are proved, Example 1 also for ten distinct points; the necessity of the vertex bound
+    discussed before Theorem 6.3 is TopComb.exists_sarkaria_config, with optimal_j_two for j = 2. Question 1
+    is a definition only, with its prime-power case and its case c = 0. Conjecture 1 has been proved in arXiv:2612.02152
     (Theorem 8.1, the balanced case; AdmissiblePrescribable.Final.theorem_8_1) and is not restated here.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -161,6 +163,27 @@ status:
   - declaration: TverbergConstraints.theorem_9_3
     file: TverbergConstraints/Section9.lean
     sorry_count: 0
+  - declaration: TopComb.exists_sarkaria_config
+    file: ../../lib/TopComb/Tverberg/Constraints/Sarkaria.lean
+    sorry_count: 0
+  - declaration: TverbergConstraints.optimal_j_two
+    file: TverbergConstraints/Sharpness.lean
+    sorry_count: 0
+  - declaration: TverbergConstraints.optimal_j_two_affine
+    file: TverbergConstraints/Sharpness.lean
+    sorry_count: 0
+  - declaration: TverbergConstraints.example_1_not_ten
+    file: TverbergConstraints/Sharpness.lean
+    sorry_count: 0
+  - declaration: TverbergConstraints.example_1_not_ten_injective
+    file: TverbergConstraints/Sharpness.lean
+    sorry_count: 0
+  - declaration: TverbergConstraints.question_1_of_isPrimePow
+    file: TverbergConstraints/Sharpness.lean
+    sorry_count: 0
+  - declaration: TverbergConstraints.question_1_of_c_zero
+    file: TverbergConstraints/Sharpness.lean
+    sorry_count: 0
 automation:
   methods:
   - method: agent
@@ -176,7 +199,9 @@ fidelity:
     (TopPrescribableAt.of_perm); this convention is confirmed by the author. The Lean statements omit
     printed hypotheses that the proofs do not use: no statement assumes d >= 1, Theorem 4.3 allows
     c = 0, Theorems 6.4, 7.1 and 7.2 do not assume j <= r, Theorem 6.4 does not assume k <= N, and
-    Theorem 7.2 holds for every r >= 1. Example 1 includes only the positive assertion.
+    Theorem 7.2 holds for every r >= 1. The optimality of the bound N + 1 > (r-1)(d+2) for j = 2, noted
+    before Theorem 6.3, is read as an equivalence under the hypotheses of Theorem 6.3 and k < d
+    (optimal_j_two, optimal_j_two_affine). This reading is confirmed by the author.
 review:
   status: agent-reviewed
   notes: Independent agents reviewed the shared constraint method, projection and j-wise translation, dimension
@@ -327,18 +352,32 @@ alignment:
     module: TverbergConstraints/Section9.lean
     status: proved
     note: Reusable proof TopComb.optimal_colored_tverberg in ../../lib/TopComb/ColoredTverberg/Main.lean.
-  - source: Example 1, ten-point obstruction
-    lean: ''
-    module: ''
-    status: not-formalized
+  - source: Example 1, ten points do not suffice
+    lean: example_1_not_ten, example_1_not_ten_injective
+    module: TverbergConstraints/Sharpness.lean
+    status: proved
+  - source: Discussion before Theorem 6.3, necessity of the vertex bound (Sarkaria)
+    lean: TopComb.exists_sarkaria_config, TopComb.exists_sarkaria_config_two
+    module: ../../lib/TopComb/Tverberg/Constraints/Sarkaria.lean
+    status: proved
+  - source: Discussion before Theorem 6.3, optimality for j = 2
+    lean: optimal_j_two, optimal_j_two_affine, not_affPrescribableAt_of_le
+    module: TverbergConstraints/Sharpness.lean
+    status: proved
+  - source: Question 1
+    lean: Question_1
+    module: TverbergConstraints/Sharpness.lean
+    status: not-asserted
+    note: Stated as a proposition only; neither proved nor used as a hypothesis. Its prime-power case
+      (question_1_of_isPrimePow) and its case c = 0 (question_1_of_c_zero) are proved.
   - source: Conjecture 1
     lean: AdmissiblePrescribable.Final.theorem_8_1
     module: ../2612.02152/AdmissiblePrescribable/Results/Final.lean
     status: proved-elsewhere
     note: Proved in arXiv:2612.02152, Theorem 8.1 (the balanced case); not restated here.
-  - source: Question 1, Question 2
+  - source: Question 2
     lean: ''
     module: ''
     status: not-asserted
-    note: Question 1 is open; Question 2 is answered negatively in papers/2612.02152.
+    note: Answered negatively in papers/2612.02152.
 acknowledgements: The formalization builds on Mathlib, TauCeti and the shared library TopComb of this repository.

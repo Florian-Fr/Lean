@@ -87,3 +87,63 @@ import SecretPreferences
 /-- info: 'SecretPreferences.isKKMCover_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SecretPreferences.isKKMCover_iff
+
+#check SecretPreferences.sperner_parity
+
+/-- info: 'SecretPreferences.sperner_parity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SecretPreferences.sperner_parity
+
+#check SecretPreferences.theorem_1_discrete
+
+/-- info: 'SecretPreferences.theorem_1_discrete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SecretPreferences.theorem_1_discrete
+
+#check SecretPreferences.corner_relabeling
+
+/-- info: 'SecretPreferences.corner_relabeling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SecretPreferences.corner_relabeling
+
+#check SecretPreferences.theorem_1_one_cent
+
+/-- info: 'SecretPreferences.theorem_1_one_cent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SecretPreferences.theorem_1_one_cent
+
+#check SecretPreferences.threeRoommateRule_of_ne
+
+/-- info: 'SecretPreferences.threeRoommateRule_of_ne' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SecretPreferences.threeRoommateRule_of_ne
+
+#check SecretPreferences.threeRoommateRule_self_ne
+
+/-- info: 'SecretPreferences.threeRoommateRule_self_ne' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SecretPreferences.threeRoommateRule_self_ne
+
+#check SecretPreferences.threeRoommateRule_fullyLabeled
+
+/-- info: 'SecretPreferences.threeRoommateRule_fullyLabeled' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SecretPreferences.threeRoommateRule_fullyLabeled
+
+#check SecretPreferences.two_labelings
+
+/-- info: 'SecretPreferences.two_labelings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SecretPreferences.two_labelings
+
+#check SecretPreferences.example_hull_iff
+
+/-- info: 'SecretPreferences.example_hull_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SecretPreferences.example_hull_iff
+
+#check SecretPreferences.example_labelings
+
+/-- info: 'SecretPreferences.example_labelings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SecretPreferences.example_labelings

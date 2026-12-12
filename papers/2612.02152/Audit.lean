@@ -87,6 +87,16 @@ in the library's `Audit.lean`. -/
 #check AdmissiblePrescribable.Final.theorem_9_5
 #check AdmissiblePrescribable.Final.theorem_9_7
 #check AdmissiblePrescribable.Final.theorem_9_8
+#check AdmissiblePrescribable.Final.theorem_9_1
+#check AdmissiblePrescribable.Final.problem_9_3_of_balanced
+#check AdmissiblePrescribable.Final.problem_9_3_iff_of_balanced
+#check AdmissiblePrescribable.Final.problem_9_3_two
+#check AdmissiblePrescribable.Final.problem_9_3_optimal
+#check AdmissiblePrescribable.Final.problem_9_3_balanced_optimal
+#check AdmissiblePrescribable.Final.theorem_9_7_elementaryAbelian
+#check AdmissiblePrescribable.Final.theorem_9_7_cycleJoin
+#check AdmissiblePrescribable.Final.theorem_9_8_basuGhosh
+#print AdmissiblePrescribable.Problem_9_3
 
 /-- info: 'AdmissiblePrescribable.Final.theorem_6_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -295,6 +305,42 @@ in the library's `Audit.lean`. -/
 /-- info: 'AdmissiblePrescribable.Final.theorem_9_8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Final.theorem_9_8
+
+/-- info: 'AdmissiblePrescribable.Final.theorem_9_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.theorem_9_1
+
+/-- info: 'AdmissiblePrescribable.Final.problem_9_3_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.problem_9_3_of_balanced
+
+/-- info: 'AdmissiblePrescribable.Final.problem_9_3_iff_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.problem_9_3_iff_of_balanced
+
+/-- info: 'AdmissiblePrescribable.Final.problem_9_3_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.problem_9_3_two
+
+/-- info: 'AdmissiblePrescribable.Final.problem_9_3_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.problem_9_3_optimal
+
+/-- info: 'AdmissiblePrescribable.Final.problem_9_3_balanced_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.problem_9_3_balanced_optimal
+
+/-- info: 'AdmissiblePrescribable.Final.theorem_9_7_elementaryAbelian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.theorem_9_7_elementaryAbelian
+
+/-- info: 'AdmissiblePrescribable.Final.theorem_9_7_cycleJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.theorem_9_7_cycleJoin
+
+/-- info: 'AdmissiblePrescribable.Final.theorem_9_8_basuGhosh' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AdmissiblePrescribable.Final.theorem_9_8_basuGhosh
 
 
 

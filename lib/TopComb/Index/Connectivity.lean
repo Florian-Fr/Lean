@@ -13,8 +13,10 @@ public import TopComb.Index.Sphere
 # Connectivity gives coindex
 
 `ConnectedCover.ConnectedBelow E d`: every map from a sphere of dimension below `d` is
-nullhomotopic. A free involution on such a space has coindex at least `d`
-(`ConnectedCover.coindex`); spheres are connected below their dimension.
+nullhomotopic. An involution on such a space has coindex at least `d`
+(`ConnectedCover.coindex`); spheres are connected below their dimension. Every map from such a
+space to `ℝ^d` identifies some point with its image under the involution
+(`ConnectedCover.exists_eq_of_connectedBelow`).
 
 From the formalization of arXiv:2609.10402 (`papers/2609.10402`):
 `TopologicalFLM/Connectivity.lean`. `TopologicalFLM/Connectivity.lean` adapts the sphere
@@ -132,4 +134,14 @@ theorem sphere_coindex {d : ℕ} (s : C(Sphere d,Sphere d)) (hs : Function.Invol
   cases d with
   | zero => exact coindex_zero hs (pole 0 false)
   | succ n => exact coindex hs (sphere_connectivity n)
+
+/-- **Borsuk–Ulam for connected spaces.** If `E` is connected below `d + 1` (that is,
+`d`-connected) and `τ` is an involution, every map `E → ℝ^{d+1}` identifies some point with its
+image under `τ`: `τ` has coindex at least `d + 1` (`coindex`), so `CoindexGE.exists_eq` applies.
+The argument of §4 of arXiv:2210.11316. -/
+theorem exists_eq_of_connectedBelow (hτ : Function.Involutive τ) {d : ℕ}
+    (h : ConnectedBelow E (d + 1)) (f : C(E, EuclideanSpace ℝ (Fin (d + 1)))) :
+    ∃ x, f x = f (τ x) :=
+  ((coindex hτ h).exists_eq (f := fun x => (f x).ofLp) (by fun_prop)).imp fun _ h =>
+    WithLp.ofLp_injective 2 h
 end TopComb.ConnectedCover

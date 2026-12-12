@@ -34,9 +34,10 @@ bijection `F` from columns to rows that is *admissible*; its value is `∏_{i �
 `rank_ℓ(i) / (r - 1)` and the remaining (unit-like) columns to the colour missing from their
 level; colourfulness makes it a bijection (`sortF_bij`). By an exchange argument (`exchange`,
 `prod_lvl_le`) every other admissible term is smaller by a factor `q` (`dom`), so the term of the
-sorted bijection dominates the `(rD)!` terms and fixes the sign of the coordinate (`key`). The
-sorted bijections for `ℓ` and `ℓ + 1` differ by a 3-cycle (`sortF_succ`), so all coordinates have
-the same sign (`sign_const`).
+sorted bijection dominates the `(rD)!` terms and fixes the sign of the coordinate (`key`; the
+general step from a dominant term to the sign is `key_of_dominant`). The sorted bijections for
+`ℓ` and `ℓ + 1` differ by a 3-cycle (`sortF_succ`), so all coordinates have the same sign
+(`sign_const`).
 -/
 
 noncomputable section
@@ -716,6 +717,24 @@ theorem sign_cast_mul_self (σ : Perm (Rw r d)) :
     ((sign σ : ℤ) : ℝ) * ((sign σ : ℤ) : ℝ) = 1 := by
   rcases Int.units_eq_one_or (sign σ) with h | h <;> simp [h]
 
+/-- If the Leibniz term of `σ0` is larger than the sum of the absolute values of all other terms,
+the `l`-th point coordinate of the Cramer solution has the sign of `σ0`. -/
+theorem key_of_dominant (e : Cl r d ≃ Rw r d) (l : Pt r d) (σ0 : Perm (Rw r d))
+    (hR : ∑ σ ∈ univ.erase σ0, |term c u l e σ| < term c u l e σ0) :
+    0 < ((sign σ0 : ℤ) : ℝ) * (tvA c u e).cramer bvec (e (.inl l)) := by
+  have hR' : |∑ σ ∈ univ.erase σ0, ((sign σ : ℤ) : ℝ) * term c u l e σ| < term c u l e σ0 := by
+    calc |∑ σ ∈ univ.erase σ0, ((sign σ : ℤ) : ℝ) * term c u l e σ|
+        ≤ ∑ σ ∈ univ.erase σ0, |((sign σ : ℤ) : ℝ) * term c u l e σ| := abs_sum_le_sum_abs _ _
+      _ = ∑ σ ∈ univ.erase σ0, |term c u l e σ| := by
+          simp only [abs_mul, abs_sign_cast, one_mul]
+      _ < term c u l e σ0 := hR
+  rw [cramer_eq, ← add_sum_erase univ (fun σ => ((sign σ : ℤ) : ℝ) * term c u l e σ)
+    (mem_univ σ0), mul_add, ← mul_assoc, sign_cast_mul_self, one_mul]
+  have := neg_abs_le (((sign σ0 : ℤ) : ℝ) *
+    ∑ σ ∈ univ.erase σ0, ((sign σ : ℤ) : ℝ) * term c u l e σ)
+  rw [abs_mul, abs_sign_cast, one_mul] at this
+  linarith
+
 /-- The `l`-th point coordinate of the Cramer solution is nonzero, with the sign of the sorted
 bijection. -/
 theorem key (hr : 2 ≤ r) (hc : Colorful r d c) {q : ℝ}
@@ -727,7 +746,6 @@ theorem key (hr : 2 ≤ r) (hc : Colorful r d c) {q : ℝ}
   have hf : (1 : ℝ) ≤ ((r * (d + 1)).factorial : ℝ) := by exact_mod_cast Nat.factorial_pos _
   have hq1 : 1 ≤ q := by linarith
   have hq0 : 0 < q := by linarith
-  rw [cramer_eq]
   set σ0 := sigS e (sortF_bij hr hc l) with hσ0def
   have hσ0 : term c u l e σ0 = ∏ x, ent c u l (sortF c l x) x := by
     simp only [term, hσ0def, sigS_apply]
@@ -751,21 +769,12 @@ theorem key (hr : 2 ≤ r) (hc : Colorful r d c) {q : ℝ}
           rw [Fintype.card_perm]
           simp [Fintype.card_prod]
       _ < q := hq
-  have hR : |∑ σ ∈ univ.erase σ0, ((sign σ : ℤ) : ℝ) * term c u l e σ| < term c u l e σ0 := by
-    calc |∑ σ ∈ univ.erase σ0, ((sign σ : ℤ) : ℝ) * term c u l e σ|
-        ≤ ∑ σ ∈ univ.erase σ0, |((sign σ : ℤ) : ℝ) * term c u l e σ| := abs_sum_le_sum_abs _ _
-      _ = ∑ σ ∈ univ.erase σ0, |term c u l e σ| := by
-          simp only [abs_mul, abs_sign_cast, one_mul]
-      _ ≤ ∑ σ ∈ univ.erase σ0, term c u l e σ0 / q := sum_le_sum hdom
-      _ = (univ.erase σ0).card * (term c u l e σ0 / q) := by rw [sum_const, nsmul_eq_mul]
-      _ < q * (term c u l e σ0 / q) := mul_lt_mul_of_pos_right hcard (div_pos hP hq0)
-      _ = term c u l e σ0 := mul_div_cancel₀ _ hq0.ne'
-  rw [← add_sum_erase univ (fun σ => ((sign σ : ℤ) : ℝ) * term c u l e σ) (mem_univ σ0),
-    mul_add, ← mul_assoc, sign_cast_mul_self, one_mul]
-  have := neg_abs_le (((sign σ0 : ℤ) : ℝ) *
-    ∑ σ ∈ univ.erase σ0, ((sign σ : ℤ) : ℝ) * term c u l e σ)
-  rw [abs_mul, abs_sign_cast, one_mul] at this
-  linarith
+  refine key_of_dominant e l σ0 ?_
+  calc ∑ σ ∈ univ.erase σ0, |term c u l e σ|
+      ≤ ∑ σ ∈ univ.erase σ0, term c u l e σ0 / q := sum_le_sum hdom
+    _ = (univ.erase σ0).card * (term c u l e σ0 / q) := by rw [sum_const, nsmul_eq_mul]
+    _ < q * (term c u l e σ0 / q) := mul_lt_mul_of_pos_right hcard (div_pos hP hq0)
+    _ = term c u l e σ0 := mul_div_cancel₀ _ hq0.ne'
 
 /-- Row `(m, t)` of `A y = det A • b`: the colour-`m` sum of the point coordinates does not depend
 on `m`. -/

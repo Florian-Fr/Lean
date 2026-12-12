@@ -1,7 +1,7 @@
 module
 
-public import GHSpheres.GeoSphere
-public import GHSpheres.Helmet
+public import TopComb.Rips.Critical.GeoSphere
+public import TopComb.Rips.Critical.Helmet
 
 @[expose] public section
 
@@ -13,6 +13,8 @@ open Set TopComb TopComb.Examples Metric
 open scoped ENNReal
 
 namespace GHSpheres
+
+open TopComb.Rips
 
 variable {k n : ℕ}
 

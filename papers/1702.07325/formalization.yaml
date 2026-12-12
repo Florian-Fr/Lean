@@ -2,9 +2,10 @@
 version: v0.4
 project:
   name: Secretive roommates and strong colorful KKM in Lean
-  description: All three numbered theorems of arXiv:1702.07325 and the strong colorful KKM, dual KKM,
-    and fair-division results from section 3 of arXiv:1701.04955. All results are proved with standard
-    Lean axioms and no conditional mathematical inputs.
+  description: All three numbered theorems of arXiv:1702.07325, with Sperner's lemma in parity form,
+    the discrete one-cent form of Theorem 1, the three-roommate rule and the example of section 6, and
+    the strong colorful KKM, dual KKM, and fair-division results from section 3 of arXiv:1701.04955. All
+    results are proved with standard Lean axioms and no conditional mathematical inputs.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -18,7 +19,9 @@ sources:
   - Frédéric Meunier
   id: arXiv:1702.07325
   type: article
-  location: Theorems 1, 2, and 3 of v2; Sperner existence as a by-product.
+  location: Theorems 1, 2, and 3 of v2; Sperner's lemma in parity form (section 2); the three-roommate
+    rule and the two-labeling form of Sperner's lemma (section 3); the discrete and one-cent forms of
+    Theorem 1 (section 4); the example of section 6.
   relationship: formalizes
   author_endorsement: participated
   note: Florian Frick requested and directs this formalization. This does not claim human code review or
@@ -34,27 +37,29 @@ sources:
   - Zoe Wellner
   id: arXiv:1701.04955
   type: article
-  location: 'Section 3: Theorems 3.6 and 3.8, Corollaries 3.4, 3.7, and 3.9, and the ordinary colorful
-    KKM consequences.'
+  location: 'Section 3: Lemma 3.1 (Sperner parity), Theorems 3.6 and 3.8, Corollaries 3.4, 3.7, and 3.9,
+    and the ordinary colorful KKM consequences.'
   relationship: formalizes
   author_endorsement: participated
-  note: Only the specified section 3 results are included; sections 2 and 4 and the Sperner parity/Bapat
-    statements are not claimed.
+  note: Only the specified section 3 results are included; sections 2 and 4 and the Bapat statements are
+    not claimed.
 related_formalizations:
 - id: ../../lib
   relationship: builds-on
-  note: 'Required by path. TopComb.FairDivision provides the shared core in nine modules: Basic, Surjectivity,
+  note: 'Required by path. TopComb.FairDivision provides the shared core in eleven modules: Basic, Surjectivity,
     Weighted, ClosedCover, OpenCover, Interpolation, Sperner, Demand (free_mem_demand), KKM (the KKM and
-    dual KKM covers, simplexFace, the strong colorful KKM theorems, colorful_kkm, dual_colorful_kkm). This
-    package restates these theorems under its own names.'
+    dual KKM covers, simplexFace, the strong colorful KKM theorems, colorful_kkm, dual_colorful_kkm),
+    Pseudomanifold (triangulations of the simplex as PaperLib SimplexTriangulations, Sperner parity, through
+    the vendored PaperLib modules) and FineTriangulation (triangulations of any mesh). This package restates
+    these theorems under its own names.'
 - id: https://github.com/leanprover-community/mathlib4
   relationship: builds-on
   note: Pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842, Lean v4.36.0. Uses finite Hall matching, compactness,
     convex combinations, and geometric simplicial complexes.
 - id: https://github.com/TauCetiProject/TauCeti
   relationship: builds-on
-  note: Pinned at d91980bdc255e6e50506be147ad9bcb88eb9fcc0. Uses the compact-convex Brouwer theorem and
-    continuous simplexwise affine interpolation.
+  note: Pinned at d91980bdc255e6e50506be147ad9bcb88eb9fcc0. Uses the compact-convex Brouwer theorem,
+    continuous simplexwise affine interpolation, and subdivision of simplicial complexes from centroids.
 classification:
   arxiv:
   - math.CO
@@ -63,9 +68,11 @@ classification:
   - 91B32
   - 54H25
 status:
-  scope: Theorems 1–3 of 1702.07325 and the specified strong colorful KKM and fair-division results of
-    1701.04955 section 3 are proved. Explicit path-following algorithms, the discrete one-cent procedure,
-    Sperner parity, and the other sections of 1701.04955 are outside scope.
+  scope: Theorems 1–3 of 1702.07325, Sperner's lemma in parity form, the discrete one-cent form of
+    Theorem 1, the three-roommate rule, the example of section 6, and the specified strong colorful KKM
+    and fair-division results of 1701.04955 section 3 are proved. The path-following algorithm of
+    section 5 and its termination, the questions of section 6, and the other sections of 1701.04955 are
+    outside scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -109,13 +116,37 @@ status:
   - declaration: SecretPreferences.exists_prices_perm_mem_demand
     file: SecretPreferences/Rental.lean
     sorry_count: 0
+  - declaration: SecretPreferences.sperner_parity
+    file: SecretPreferences/Parity.lean
+    sorry_count: 0
+  - declaration: SecretPreferences.theorem_1_discrete
+    file: SecretPreferences/Discrete.lean
+    sorry_count: 0
+  - declaration: SecretPreferences.corner_relabeling
+    file: SecretPreferences/Discrete.lean
+    sorry_count: 0
+  - declaration: SecretPreferences.theorem_1_one_cent
+    file: SecretPreferences/Discrete.lean
+    sorry_count: 0
+  - declaration: SecretPreferences.threeRoommateRule_fullyLabeled
+    file: SecretPreferences/ThreeRoommates.lean
+    sorry_count: 0
+  - declaration: SecretPreferences.two_labelings
+    file: SecretPreferences/ThreeRoommates.lean
+    sorry_count: 0
+  - declaration: SecretPreferences.example_hull_iff
+    file: SecretPreferences/Example.lean
+    sorry_count: 0
+  - declaration: SecretPreferences.example_labelings
+    file: SecretPreferences/Example.lean
+    sorry_count: 0
 automation:
   methods:
   - method: agent
     framework: ChatGPT multi-agent coding
     tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build, the
       package and library axiom audits, and a kernel replay of the package modules, the shared
-      fair-division modules and the Tau Ceti modules used.
+      fair-division modules and the Tau Ceti and vendored PaperLib modules used.
   notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
 fidelity:
   divergences: >-
@@ -123,6 +154,14 @@ fidelity:
     closed in the simplex, in place of the paper's one-cent error margins and indifference among free
     rooms, and its conclusion holds exactly rather than up to one cent; indifference among free rooms
     follows from the hypotheses (free_mem_demand). This version is confirmed by the author.
+    theorem_1_one_cent states Theorem 1 with conditions 1 and 2 (of condition 2 only that free rooms
+    are acceptable when some room is free) and reads condition 3 as: for every eps > 0 there is a
+    division p of the rent such that, whichever room the secretive roommate takes, the others are
+    assigned bijectively to the remaining rooms, each to a room accepted at a division within eps
+    of p in the maximum norm. This reading is confirmed by the author. The example of section 6
+    assumes 0 < eps < 1/3, and its count of six
+    triples is stated as a characterization of the sets of at most three lattice points whose hull
+    contains y. This reading is confirmed by the author.
     Encodings: prices and consecutive cake-piece lengths are points of stdSimplex; triangulations
     are finite Mathlib geometric simplicial complexes covering the standard simplex; the KKM cover
     sets live in the ambient coordinate space and are closed there, which for subsets of the simplex
@@ -133,8 +172,9 @@ review:
     permutation orientation, common-point/forall-deleted-room quantifiers, finite matching limits, geometric
     interpolation, lattice multiplicities, cardinal and facet conclusions, and zero cases. Exact transitive-axiom
     guards are in Audit.lean and lib/Audit/FairDivision.lean. scripts/verify.sh builds the package and
-    replays every module of the package and of lib/TopComb/FairDivision, plus the Tau Ceti Brouwer and
-    interpolation modules; verification.txt records the run. No human code review is claimed.
+    replays every module of the package and of lib/TopComb/FairDivision, plus the Tau Ceti Brouwer,
+    interpolation and subdivision modules and the vendored PaperLib modules used; verification.txt
+    records the run. No human code review is claimed.
 alignment:
   namespace: SecretPreferences
   statements:
@@ -153,6 +193,10 @@ alignment:
   - source: 1702.07325, Theorem 3 (Babson)
     lean: thm3
     module: SecretPreferences/Babson.lean
+    status: proved
+  - source: 1701.04955, Lemma 3.1 (Sperner parity)
+    lean: sperner_parity
+    module: SecretPreferences/Parity.lean
     status: proved
   - source: 1701.04955, Theorem 3.6
     lean: strong_colorful_kkm
@@ -189,5 +233,37 @@ alignment:
   - source: Su rental harmony for any finite nonempty type
     lean: exists_prices_perm_mem_demand
     module: SecretPreferences/Rental.lean
+    status: proved
+  - source: 1702.07325, section 2, Sperner's lemma (parity)
+    lean: sperner_parity
+    module: SecretPreferences/Parity.lean
+    status: proved
+  - source: 1702.07325, section 3, Proof 1 (three-roommate rule)
+    lean: threeRoommateRule_fullyLabeled
+    module: SecretPreferences/ThreeRoommates.lean
+    status: proved
+  - source: 1702.07325, section 3, Sperner's lemma for two labelings
+    lean: two_labelings
+    module: SecretPreferences/ThreeRoommates.lean
+    status: proved
+  - source: 1702.07325, section 4, corner choices
+    lean: corner_relabeling
+    module: SecretPreferences/Discrete.lean
+    status: proved
+  - source: 1702.07325, Theorem 1, discrete form (section 4)
+    lean: theorem_1_discrete
+    module: SecretPreferences/Discrete.lean
+    status: proved
+  - source: 1702.07325, Theorem 1, up to one-cent error margins
+    lean: theorem_1_one_cent
+    module: SecretPreferences/Discrete.lean
+    status: proved
+  - source: 1702.07325, section 6, example
+    lean: example_hull_iff
+    module: SecretPreferences/Example.lean
+    status: proved
+  - source: 1702.07325, section 6, example for two labelings
+    lean: example_labelings
+    module: SecretPreferences/Example.lean
     status: proved
 acknowledgements: This formalization builds on Mathlib, Tau Ceti, and the shared TopComb library.

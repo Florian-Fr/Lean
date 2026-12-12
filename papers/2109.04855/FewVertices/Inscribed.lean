@@ -2,6 +2,7 @@ module
 
 public import FewVertices.InscribedActive
 public import FewVertices.InscribedRelabel
+public import FewVertices.InscribedEmbedding
 
 /-! # The inscribed polytope in Lemma 8
 

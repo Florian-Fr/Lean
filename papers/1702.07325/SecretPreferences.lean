@@ -5,3 +5,7 @@ public import SecretPreferences.FairDivision
 public import SecretPreferences.Multiplicity
 public import SecretPreferences.Babson
 public import SecretPreferences.OpenCover
+public import SecretPreferences.Parity
+public import SecretPreferences.Discrete
+public import SecretPreferences.ThreeRoommates
+public import SecretPreferences.Example

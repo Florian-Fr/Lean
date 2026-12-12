@@ -123,6 +123,7 @@ ambient simplices. The padding also covers `d=0`.
 | `NonCoboundary`, `Core` | Nonzero obstruction and standard-coloring theorem |
 | `Statement`, `Packing`, `Extension`, `Reduction`, `Main` | General coloring, arbitrary simplex size, and public interfaces |
 | `SuccPrime`, `Corollaries`, `Bertrand` | Prime-successor and factor-two corollaries |
+| `SubgroupOrbit`, `CyclicArithmetic`, `CyclicCycle`, `CyclicNonCoboundary`, `CyclicCore` | Cyclic `ℤ/r` obstruction (Lemma 4.3 of arXiv:1806.02484) |
 
 ## Use in Tverberg plus constraints
 

@@ -1,7 +1,7 @@
 module
 
 public import GHSpheres.HemisphereData
-public import GHSpheres.GeoSphere
+public import TopComb.Rips.Critical.GeoSphere
 public import GHSpheres.BoundedStretch
 
 @[expose] public section
@@ -9,6 +9,8 @@ public import GHSpheres.BoundedStretch
 /-! # The antipodally extended hemisphere correspondence -/
 
 namespace GHSpheres.HemisphereGeometry
+
+open TopComb.Rips
 
 open TopComb Real
 open scoped ENNReal

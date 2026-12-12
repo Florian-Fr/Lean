@@ -1,7 +1,7 @@
 module
 
-public import GHSpheres.Modulus
-public import GHSpheres.Helmet
+public import TopComb.Rips.Critical.Modulus
+public import TopComb.Rips.Critical.Helmet
 public import TopComb.Index.FlagComplex
 
 @[expose] public section
@@ -10,6 +10,8 @@ public import TopComb.Index.FlagComplex
 
 noncomputable section
 namespace GHSpheres
+
+open TopComb.Rips
 
 open TopComb TauCeti.SetLike AbstractSimplicialComplex PreAbstractSimplicialComplex
 open Set Filter Topology Metric

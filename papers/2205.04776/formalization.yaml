@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Colorful Words and d-Tverberg Complexes, in Lean"
+  description: >-
+    A Lean 4 / Mathlib formalization of F. Frick and R. A. Jeffs, "Colorful Words and
+    d-Tverberg Complexes" (arXiv:2205.04776): for every d a graph that is not weakly
+    d'-Tverberg for any 1 <= d' <= d (Theorems 1 and 14), weakly d-Tverberg complexes are
+    d-colorfully representable (Theorem 4, one direction, with Lemma 13), Example 5,
+    Proposition 9, Lemma 15, Propositions 16 and 18, the first sentence of Proposition 20, and
+    the fact behind Remark 6.
+    No sorry, no axioms beyond the standard ones and no literature hypotheses.
+  authors:
+    - "AI coding agents under the direction of Florian Frick"
+  responsible_maintainers:
+    - "Florian Frick"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Colorful Words and d-Tverberg Complexes"
+    authors:
+      - "Florian Frick"
+      - "R. Amzi Jeffs"
+    id: "arXiv:2205.04776"
+    type: "article"
+    location: >-
+      Version 3 (arXiv:2205.04776v3). Theorems 1 and 14, Theorem 4 (direction "weakly
+      d-Tverberg implies d-colorfully representable"), Example 5, Proposition 9, Lemmas 13 and
+      15, Propositions 16 and 18, the first sentence of Proposition 20, and the fact behind
+      Remark 6.
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "One of the authors of the paper maintains this repository."
+
+related_formalizations:
+  - id: "../../lib"
+    relationship: "builds-on"
+    note: >-
+      The shared library TopComb. Modules for this paper: Convex/Kirchberger (Tverberg tuples
+      and the multipartite Kirchberger theorem) and Por/StretchedSeq, StretchedLeading,
+      StretchedColorful, LevelGreedy, LevelPair, StretchedBridge, StretchedConverse and
+      StretchedTuples (the stretched moment curve, whose minimal Tverberg tuples are exactly
+      the colorful ones).
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+classification:
+  arxiv: ["math.CO"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: >-
+        Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build, an
+        axiom audit and a kernel replay.
+  notes: "The Lean code was written by AI coding agents under the direction of Florian Frick."
+
+status:
+  scope: >-
+    Theorems 1 and 14, the direction "weakly d-Tverberg implies d-colorfully representable" of
+    Theorem 4 with Lemma 13, Example 5, Proposition 9, Lemma 15, Propositions 16 and 18, the
+    first sentence of Proposition 20, and the fact behind Remark 6. Not formalized: the converse
+    direction of Theorem 4, Corollaries 17 and 19 and the second sentence of Proposition 20,
+    which use Pór's Theorem 12; Theorem 12 (cited), Definition 10 and Theorem 11; the notion of
+    a general d-word-representable graph in Remark 6; the questions of Section 5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: ColorfulWords.theorem_1
+      file: ColorfulWords/Graph.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.theorem_4_forward
+      file: ColorfulWords/Tverberg.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.example_5
+      file: ColorfulWords/Example.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.isColorfulWord_pair_iff
+      file: ColorfulWords/Alternation.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.proposition_9
+      file: ColorfulWords/Tverberg.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.lemma_13
+      file: ColorfulWords/Tverberg.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.theorem_14
+      file: ColorfulWords/Graph.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.lemma_15
+      file: ColorfulWords/Stretched.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.proposition_16
+      file: ColorfulWords/Propositions.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.proposition_18
+      file: ColorfulWords/Tverberg.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.proposition_20
+      file: ColorfulWords/Propositions.lean
+      sorry_count: 0
+
+fidelity:
+  divergences: >-
+    Complexes are set systems compared on nonempty sets only, and the parts of a partition may be
+    empty; these conventions are confirmed by the author. Theorem 1 is stated for 1 <= d' <= d,
+    as every complex is 0-Tverberg; this convention is confirmed by the author. For Remark 6
+    only the fact behind it is proved, that the d-colorful words on two letters are the
+    alternating words of length d + 2; general d-word-representable graphs are not defined.
+    Theorem 14 holds for every d and every n >= 2 with 2^n > binom(K(n), (d+2)^2); it assumes
+    n >= 2, a convention confirmed by the author; for d' < d the formal proof uses Proposition
+    20. Lemma 15 is stated for nonempty tau, a convention confirmed by the author; its formal
+    proof is the geometric argument sketched in Section 5. Proposition 16 takes the complex
+    generated by a finite family of m sets. Beyond the paper: Proposition 16 for m <= d + 1
+    facets, monotonicity of colorful representability in d, and colorful subwords as
+    intersecting convex hulls.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements were compared against arXiv v3. Audit.lean (19 guards) checks the transitive
+    axioms; scripts/verify.sh builds the package and replays the twenty-seven modules of this
+    paper (eight in the package, nineteen in the library) through Lean's kernel. The fixes
+    requested in the review of the formalization were made by Claude Code.
+
+alignment:
+  namespace: "ColorfulWords"
+  statements:
+    - source: "Theorem 1"
+      lean: "theorem_1"
+      module: "ColorfulWords/Graph.lean"
+      status: "proved"
+      note: "For 1 <= d' <= d; from Theorem 14 and the direction \"⇒\" of Theorem 4."
+    - source: "Theorem 4, weakly d-Tverberg implies d-colorfully representable"
+      lean: "theorem_4_forward"
+      module: "ColorfulWords/Tverberg.lean"
+      status: "proved"
+      note: "Lemma 13 on the stretched moment curve of the library."
+    - source: "Theorem 4, d-colorfully representable implies weakly d-Tverberg"
+      status: "not-formalized"
+      note: "Needs Pór's Theorem 12."
+    - source: "Example 5"
+      lean: "example_5"
+      module: "ColorfulWords/Example.lean"
+      status: "proved"
+    - source: "Remark 6, the fact behind it"
+      lean: "isColorfulWord_pair_iff, hasColorful_pair_iff_alt"
+      module: "ColorfulWords/Alternation.lean"
+      status: "proved"
+      note: >-
+        Two-letter colorful words are the alternating words of length d + 2; general
+        d-word-representable graphs are not defined.
+    - source: "Proposition 9"
+      lean: "proposition_9"
+      module: "ColorfulWords/Tverberg.lean"
+      status: "proved"
+      note: "From TopComb.exists_isTverbergTuple_card_le."
+    - source: "Theorems 11 and 12"
+      status: "not-formalized"
+      note: "Theorem 12 is Pór's universality theorem (cited); Theorem 11 serves only to state it."
+    - source: "Lemma 13"
+      lean: "lemma_13"
+      module: "ColorfulWords/Tverberg.lean"
+      status: "proved"
+    - source: "Theorem 14"
+      lean: "theorem_14, exists_two_le_choose_lt"
+      module: "ColorfulWords/Graph.lean"
+      status: "proved"
+      note: >-
+        For every d and every n >= 2 with 2^n > binom(K(n), (d+2)^2); the convention n >= 2 is
+        confirmed by the author.
+    - source: "Lemma 15"
+      lean: "lemma_15"
+      module: "ColorfulWords/Stretched.lean"
+      status: "proved"
+      note: "For nonempty tau."
+    - source: "Proposition 16"
+      lean: "proposition_16"
+      module: "ColorfulWords/Propositions.lean"
+      status: "proved"
+    - source: "Corollaries 17 and 19"
+      status: "not-formalized"
+      note: "Need the converse direction of Theorem 4."
+    - source: "Proposition 18"
+      lean: "proposition_18"
+      module: "ColorfulWords/Tverberg.lean"
+      status: "proved"
+    - source: "Proposition 20, first sentence"
+      lean: "proposition_20"
+      module: "ColorfulWords/Propositions.lean"
+      status: "proved"
+    - source: "Proposition 20, second sentence"
+      status: "not-formalized"
+      note: "Needs the converse direction of Theorem 4."
+
+acknowledgements: >-
+  The formalization builds on Mathlib, TauCeti and the shared library TopComb of this
+  repository.

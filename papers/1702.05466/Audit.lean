@@ -12,8 +12,10 @@ namespace `TopComb`), `TopComb/Prescribable/Exact.lean` (`TopPrescribableEq`, `A
 `DisjFacesEq`), `TopComb/Prescribable/Defs.lean` (`face`, `ImagesMeet`, `affMap`, `Balanced`, the
 `≤`-forms), `TopComb/Basic/Defs.lean` (`Simplex`, `J`, `W`, `SW`, `tupAct`, `IsSrMap`),
 `TopComb/Spaces/Deleted.lean` (`SigmaSet`), `TopComb/Spaces/Chessboard.lean` (`sigmaCx`) and
-`TopComb/Prescribable/Inputs.lean` (`Colorful`, `Occurs`, `PorInput`); in the package of
-arXiv:2612.02152 (`../2612.02152`), `Results/OrbitCollapse.lean` (`joinAff`, `CollapsesOrbit`).
+`TopComb/Prescribable/Inputs.lean` (`Colorful`, `Occurs`, `PorInput`), `TopComb/Por/Defs.lean`
+(`GP`, `lift`), `TopComb/Decomp/Superlevel.lean` (`lam`) and `TopComb/Spaces/CycleJoin.lean`
+(`CycleJoin`); in the package of arXiv:2612.02152 (`../2612.02152`), `Results/OrbitCollapse.lean`
+(`joinAff`, `CollapsesOrbit`).
 
 Theorem 4.5 is stated in a corrected form (`d ≥ 3`), confirmed by the author; see the
 README. -/
@@ -25,6 +27,8 @@ README. -/
 #check AffineTverbergType.TopOccurs
 #check AffineTverbergType.TopBLN
 #check AffineTverbergType.tup123
+#check AffineTverbergType.Conjecture_2_3
+#check AffineTverbergType.Problem_2_6
 
 -- Theorem 2.7: the first half of Conjecture 2.3 implies the affine AP conjecture; with Pór's
 -- theorem, the affine AP conjecture holds; Theorem 2.5 (d ≤ 3).
@@ -112,7 +116,33 @@ README. -/
 #guard_msgs in
 #print axioms AffineTverbergType.corollary_2_13
 
--- Theorem 3.4.
+-- Theorems 3.1, 3.2 and 3.4.
+#check AffineTverbergType.theorem_3_1
+
+/--
+info: 'AffineTverbergType.theorem_3_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.theorem_3_1
+
+#check AffineTverbergType.theorem_3_2
+#check AffineTverbergType.theorem_3_2_sigmaCx
+
+/--
+info: 'AffineTverbergType.theorem_3_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.theorem_3_2
+
+/--
+info: 'AffineTverbergType.theorem_3_2_sigmaCx' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.theorem_3_2_sigmaCx
+
 #check AffineTverbergType.theorem_3_4
 
 /-- info: 'AffineTverbergType.theorem_3_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -145,3 +175,81 @@ README. -/
 /-- info: 'AffineTverbergType.theorem_4_5_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AffineTverbergType.theorem_4_5_le
+
+-- Conjecture 2.3 (Pór), Theorem 2.4, Problem 2.6, Lemmas 3.3 and 4.3 in general form, and the
+-- remarks of §§2 and 4 (`AffineTverbergType/Remarks.lean`).
+#check AffineTverbergType.half_le_of_affPrescribableEq
+#check AffineTverbergType.half_le_of_topPrescribableEq
+#check AffineTverbergType.apConj_two
+#check AffineTverbergType.conjecture_2_3
+#check AffineTverbergType.theorem_2_4
+#check AffineTverbergType.exists_colorful_tup123
+#check AffineTverbergType.problem_2_6_of_balanced
+#check AffineTverbergType.problem_2_6_two
+#check AffineTverbergType.problem_2_6_balanced_optimal
+#check AffineTverbergType.theorem_2_8_tame
+#check AffineTverbergType.corollary_2_13_not_isPrimePow
+#check AffineTverbergType.lemma_3_3
+#check AffineTverbergType.lemma_4_3
+#check AffineTverbergType.theorem_4_4_cycleJoin
+#check AffineTverbergType.theorem_4_5_basuGhosh
+
+/-- info: 'AffineTverbergType.half_le_of_affPrescribableEq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.half_le_of_affPrescribableEq
+
+/-- info: 'AffineTverbergType.half_le_of_topPrescribableEq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.half_le_of_topPrescribableEq
+
+/-- info: 'AffineTverbergType.apConj_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.apConj_two
+
+/-- info: 'AffineTverbergType.conjecture_2_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.conjecture_2_3
+
+/-- info: 'AffineTverbergType.theorem_2_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.theorem_2_4
+
+/-- info: 'AffineTverbergType.exists_colorful_tup123' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.exists_colorful_tup123
+
+/-- info: 'AffineTverbergType.problem_2_6_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.problem_2_6_of_balanced
+
+/-- info: 'AffineTverbergType.problem_2_6_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.problem_2_6_two
+
+/-- info: 'AffineTverbergType.problem_2_6_balanced_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.problem_2_6_balanced_optimal
+
+/-- info: 'AffineTverbergType.theorem_2_8_tame' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.theorem_2_8_tame
+
+/-- info: 'AffineTverbergType.corollary_2_13_not_isPrimePow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.corollary_2_13_not_isPrimePow
+
+/-- info: 'AffineTverbergType.lemma_3_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.lemma_3_3
+
+/-- info: 'AffineTverbergType.lemma_4_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.lemma_4_3
+
+/-- info: 'AffineTverbergType.theorem_4_4_cycleJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.theorem_4_4_cycleJoin
+
+/-- info: 'AffineTverbergType.theorem_4_5_basuGhosh' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms AffineTverbergType.theorem_4_5_basuGhosh

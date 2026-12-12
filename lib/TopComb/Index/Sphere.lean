@@ -4,6 +4,7 @@ public import PaperLib.Combinatorics.Configuration.BorsukUlam
 public import TopComb.Index.Basic
 public import TopComb.Index.Antipodal
 public import Mathlib.Topology.TietzeExtension
+public import TauCeti.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section
 
@@ -13,8 +14,10 @@ public import Mathlib.Topology.TietzeExtension
 The antipodal `d`-sphere has no equivariant map to a lower-dimensional sphere (`sphere_obstruction`,
 from PaperLib's Borsuk–Ulam theorem), so its index is `d` (`index_sphere`). `CoindexGE τ d`: an
 equivariant map from the antipodal `d`-sphere; it bounds the index from below
-(`CoindexGE.le_index`). `CubeBoundary.radial`: the radial projection from the boundary of the
-cube, the domain of PaperLib's theorem, to the Euclidean sphere.
+(`CoindexGE.le_index`) and is monotone in `d` (`CoindexGE.of_le`); every continuous map to
+`ℝ^d` then agrees at some point and its image under `τ` (`CoindexGE.exists_eq`).
+`CubeBoundary.radial`: the radial projection from the boundary of the cube, the domain of
+PaperLib's theorem, to the Euclidean sphere.
 
 From the formalization of arXiv:2609.10402 (`papers/2609.10402`): `TopologicalFLM/Sphere.lean`
 (general part).
@@ -85,6 +88,44 @@ theorem CoindexGE.le_index {τ : X → X} {d : ℕ} (h : CoindexGE τ d) : ↑(d
   · rw [WithTop.coe_le_coe, Nat.cast_le]
     exact sphere_obstruction ((Nat.find_spec he).pullback f hf)
   · exact le_top
+
+/-- An odd map from a sphere restricts along every lower-dimensional equator. -/
+theorem CoindexGE.of_le {τ : X → X} {d k : ℕ} (h : CoindexGE τ d) (hk : k ≤ d) :
+    CoindexGE τ k := by
+  obtain ⟨f,hf⟩ := h
+  obtain ⟨L⟩ : Nonempty (EuclideanSpace ℝ (Fin (k+1)) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (d+1))) :=
+    EuclideanSpace.nonempty_linearIsometry_iff_finrank_le.mpr (by simpa using hk)
+  have lands (x : Sphere k) : L x ∈ Metric.sphere 0 1 := by
+    simpa only [mem_sphere_zero_iff_norm, LinearIsometry.norm_map] using x.property
+  let ι : C(Sphere k,Sphere d) := ⟨fun x => ⟨L x, lands x⟩,
+    (L.continuous.comp continuous_subtype_val).subtype_mk lands⟩
+  refine ⟨f.comp ι, fun x => ?_⟩
+  have hι : ι (-x) = -(ι x) := Subtype.ext (L.map_neg x)
+  exact (congrArg f hι).trans (hf (ι x))
+
+/-- **Borsuk–Ulam for a coindex bound.** If `CoindexGE τ d`, every continuous map `X → ℝ^d`
+agrees at some point and its image under `τ`: otherwise the differences `f (g x) - f (g (-x))`
+along an equivariant map `g` from the antipodal `d`-sphere would be an odd map `S^d → ℝ^d`
+without zeros, against `sphere_obstruction`. -/
+theorem CoindexGE.exists_eq {τ : X → X} {d : ℕ} (h : CoindexGE τ d) {f : X → Fin d → ℝ}
+    (hf : Continuous f) : ∃ x, f x = f (τ x) := by
+  obtain ⟨g, hg⟩ := h
+  cases d with
+  | zero =>
+    obtain ⟨x⟩ := sphere_nonempty 0
+    exact ⟨g x, Subsingleton.elim _ _⟩
+  | succ k =>
+    by_contra! hne
+    let u : C(Sphere (k + 1), EuclideanSpace ℝ (Fin (k + 1))) :=
+      ⟨fun x => WithLp.toLp 2 (f (g x) - f (g (-x))), by fun_prop⟩
+    have hi : IndexLE (antipode (k + 1)) k := by
+      refine indexLE_of_nonzero u (fun x hx => hne (g x) ?_) fun x => ?_
+      · rw [← hg]
+        exact sub_eq_zero.mp (WithLp.toLp_injective 2 (by simpa [u] using hx))
+      · ext i
+        simp [u, antipode]
+    have := sphere_obstruction hi
+    omega
 
 theorem index_sphere (d : ℕ) : index (antipode d) = ↑(d : ℝ) :=
   le_antisymm ((sphere_via_quotient d).index_le le_rfl)

@@ -26,24 +26,18 @@ def CrosspolytopeBoundary (d : ℕ) : Set (Fin (d + 1) → ℝ) :=
 
 private abbrev CubeBoundary (d : ℕ) := {x : Fin (d + 1) → ℝ // ‖x‖ = 1}
 
-private theorem abs_sum_pos {d : ℕ} {x : Fin (d + 1) → ℝ} (hx : x ≠ 0) :
-    0 < ∑ i, |x i| := by
-  apply lt_of_le_of_ne (Finset.sum_nonneg (fun _ _ => abs_nonneg _))
-  intro h
-  apply hx
-  ext i
-  have hi : |x i| ≤ 0 := by
-    have hs : |x i| ≤ ∑ j, |x j| :=
-      Finset.single_le_sum (fun j _ => abs_nonneg (x j)) (Finset.mem_univ i)
-    simpa only [← h] using hs
-  exact abs_eq_zero.mp (le_antisymm hi (abs_nonneg _))
+/-- A nonzero vector has positive `ℓ¹`-norm `∑ |xᵢ|`. -/
+theorem sum_abs_pos {ι : Type*} [Fintype ι] {x : ι → ℝ} (hx : x ≠ 0) : 0 < ∑ i, |x i| := by
+  obtain ⟨i, hi⟩ := Function.ne_iff.1 hx
+  exact lt_of_lt_of_le (abs_pos.2 hi)
+    (Finset.single_le_sum (fun j _ => abs_nonneg (x j)) (Finset.mem_univ i))
 
 private def cubeToCrosspolytope (d : ℕ) :
     C(CubeBoundary d, CrosspolytopeBoundary d) := by
   have hxne (x : CubeBoundary d) : x.val ≠ 0 := by
     intro h
     simpa [h] using x.property
-  have hspos (x : CubeBoundary d) : 0 < ∑ i, |x.val i| := abs_sum_pos (hxne x)
+  have hspos (x : CubeBoundary d) : 0 < ∑ i, |x.val i| := sum_abs_pos (hxne x)
   refine ⟨fun x => ⟨fun i => x.val i / (∑ j, |x.val j|), ?_⟩, ?_⟩
   · change ∑ i, |x.val i / (∑ j, |x.val j|)| = 1
     simp only [abs_div, abs_of_pos (hspos x), ← Finset.sum_div]

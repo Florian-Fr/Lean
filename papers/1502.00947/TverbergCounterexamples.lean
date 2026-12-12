@@ -5,3 +5,4 @@ public import TverbergCounterexamples.Results
 public import TverbergCounterexamples.Counterexample
 public import TverbergCounterexamples.AKS
 public import TverbergCounterexamples.IntegerAlmostEmbedding
+public import TverbergCounterexamples.Background

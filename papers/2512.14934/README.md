@@ -5,9 +5,9 @@
 
 The formalization follows version 1 of the paper
 ([arXiv:2512.14934v1](https://arxiv.org/abs/2512.14934v1)). It covers the Main Theorem, Lemmas 1 and
-2 (the Vietoris–Rips lemma), the one-dimensional statements of Section 2, and the Optimality Result.
-The
-introductory definition of the modulus of discontinuity is listed under "Not formalized".
+2 (the Vietoris–Rips lemma), the one-dimensional statements of Section 2, and the Optimality Result,
+together with the statements of the introduction: the modulus of discontinuity and its comparison
+with `ε`-continuity, Klee's theorem, which the paper cites, and the remarks on the constants `R_n`.
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -26,9 +26,12 @@ machine-readable form.
 | Main Theorem and Optimality Result, sharp threshold | `sharp_upper`, `sharp_lower` | [`Sharp.lean`](OptimalBrouwer/Sharp.lean) |
 | Optimality Result, printed range for `n ≥ 2` | `not_optimality_as_printed`, `exists_dist_self_le_one` | [`Counterexample.lean`](OptimalBrouwer/Counterexample.lean) |
 | Section 2, one-dimensional statements | `main_theorem_one`, `optimality_one` | [`Sharp.lean`](OptimalBrouwer/Sharp.lean) |
+| Introduction, Klee's theorem (cited) | `klee_theorem` | [`Klee.lean`](OptimalBrouwer/Klee.lean) |
+| Introduction, modulus of discontinuity and `ε`-continuity | `modulusOfDiscontinuity_le`, `isEpsContinuous_of_modulusOfDiscontinuity_le` | [`Introduction.lean`](OptimalBrouwer/Introduction.lean) |
+| Introduction, values and limit of `R_n` | `R_one`, `R_two`, `R_three`, `R_succ_lt`, `tendsto_R` | [`Basic.lean`](OptimalBrouwer/Basic.lean), [`Introduction.lean`](OptimalBrouwer/Introduction.lean) |
+| Introduction, every self-map of `Bⁿ` is 2-continuous | `isEpsContinuous_two` | [`Introduction.lean`](OptimalBrouwer/Introduction.lean) |
 
-**Not formalized:** the introductory definition of the modulus of discontinuity, which the results
-do not need.
+**Not formalized:** Nothing; every numbered result is formalized.
 
 ## Definitions
 
@@ -37,6 +40,7 @@ do not need.
 | closed unit ball of `ℝ^n` | `Ball` | [`Basic.lean`](OptimalBrouwer/Basic.lean) |
 | ε-continuity | `IsEpsContinuous` | [`Basic.lean`](OptimalBrouwer/Basic.lean) |
 | edge length `R n`, sharp threshold | `R`, `threshold` | [`Basic.lean`](OptimalBrouwer/Basic.lean), [`Sharp.lean`](OptimalBrouwer/Sharp.lean) |
+| modulus of discontinuity `δ(f)` | `modulusOfDiscontinuity` | [`Introduction.lean`](OptimalBrouwer/Introduction.lean) |
 | Vietoris–Rips complex | `vietorisRips` | [`Rips.lean`](OptimalBrouwer/Rips.lean) |
 
 **Unit ball.** `Ball n` is the subtype `Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1`. It has
@@ -47,6 +51,10 @@ diameter at most `ENNReal.ofReal ε`.
 
 **Threshold.** `R n = √(2(n+1)/n)` is the edge length of a regular simplex of unit radius, and
 `threshold n ε = min (ε / R n) 1`.
+
+**Modulus of discontinuity.** `modulusOfDiscontinuity f` takes values in `[0, ∞]`: it is the
+infimum of the extended reals `δ` such that every point has a neighborhood whose image has
+extended diameter at most `δ`, and `∞` when there is none.
 
 **Vietoris–Rips complex.** `vietorisRips X r` is an abstract simplicial complex with the paper's
 closed threshold `dist x y ≤ r`. Tau Ceti represents faces as nonempty finite sets.
@@ -65,6 +73,12 @@ origin satisfies `dist 0 (f 0) ≤ 1` for every self-map of the unit ball
 (`exists_dist_self_le_one`, `not_optimality_as_printed`). For `ε ≥ R n` every tolerance below `1`
 is obstructed (`optimality_of_R_le`). This reading is confirmed by the author.
 
+**Introduction.** Klee's theorem (`klee_theorem`) assumes that `X` is nonempty and `ε ≥ 0`, and the
+second comparison of the modulus of discontinuity with `ε`-continuity
+(`isEpsContinuous_of_modulusOfDiscontinuity_le`) assumes `ε ≥ 0`, as the paper implicitly does:
+for empty `X` there is no point at all, and a negative `ε` would be read as `0`, as for the Main
+Theorem. This convention is confirmed by the author.
+
 ## Beyond the paper
 
 | Result | Lean | File |
@@ -72,6 +86,9 @@ is obstructed (`optimality_of_R_le`). This reading is confirmed by the author.
 | Lemma 2 with the exact target scale `ε` | `IsEpsContinuous.exists_rips_simplicialMap` | [`Rips.lean`](OptimalBrouwer/Rips.lean) |
 | Unit regular simplex | `exists_unit_regular_simplex` | [`Simplex.lean`](OptimalBrouwer/Simplex.lean) |
 | Scaled maps of the optimality construction | `exists_simplex_map` | [`Optimality.lean`](OptimalBrouwer/Optimality.lean) |
+| Klee's theorem with an `ε`-fixed point | `klee_theorem_le` | [`Klee.lean`](OptimalBrouwer/Klee.lean) |
+| Main Theorem for `δ(f) ≤ ε` | `main_theorem_of_modulus` | [`Introduction.lean`](OptimalBrouwer/Introduction.lean) |
+| `R_n > √2` | `sqrt_two_lt_R` | [`Introduction.lean`](OptimalBrouwer/Introduction.lean) |
 
 ## Dependencies
 
@@ -81,6 +98,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb/Convex/WeightedVariance.lean`: the finite weighted-variance lemmas;
   [`OptimalBrouwer/Variance.lean`](OptimalBrouwer/Variance.lean) gives them paper-facing names;
 * TauCeti, `TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint`: the Brouwer fixed point theorem;
+* TauCeti, `TauCeti.Analysis.Convex.SchauderFixedPoint`: Schauder's fixed point theorem
+  (`schauderFixedPoint_compactConvex`), for Klee's theorem;
 * TauCeti, `TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map`: continuous maps of
   simplicial geometric realizations. The package vendors no files.
 
@@ -96,7 +115,7 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also runs the library's
 [`Audit/WeightedVariance.lean`](../../lib/Audit/WeightedVariance.lean), and replays, besides the
-11 modules of this package, `TopComb.Convex.WeightedVariance` and the two Tau Ceti modules listed
+13 modules of this package, `TopComb.Convex.WeightedVariance` and the three Tau Ceti modules listed
 under "Dependencies". [`verification.txt`](verification.txt) is the output of a run. Do not run
 `lake update`.
 
@@ -114,6 +133,8 @@ OptimalBrouwer/Simplex.lean          a unit regular simplex
 OptimalBrouwer/Optimality.lean       the Optimality Result
 OptimalBrouwer/Counterexample.lean   the printed optimality range for n ≥ 2
 OptimalBrouwer/Sharp.lean            the sharp threshold and Section 2
+OptimalBrouwer/Introduction.lean     the modulus of discontinuity, R n, 2-continuity
+OptimalBrouwer/Klee.lean             Klee's theorem
 Audit.lean                           statements and axiom checks
 scripts/verify.sh                    verification of this package
 verification.txt                     output of a run of scripts/verify.sh

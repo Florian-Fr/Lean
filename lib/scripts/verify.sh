@@ -8,7 +8,13 @@ export LAKE_CONFIG="$PWD/../scripts/lake-cache.toml"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 echo "Toolchain"
 lake env lean --version
-lake build TopComb PaperLib
+targets=(TopComb)
+for vendor in PaperLib; do
+  if [[ -d "Vendor/$vendor" ]]; then
+    targets+=("$vendor")
+  fi
+done
+lake build "${targets[@]}"
 echo "Declarations and transitive axioms"
 # One audit file per area; each imports only the modules it checks (not the root `TopComb`).
 for audit in Audit/*.lean; do
@@ -21,7 +27,14 @@ echo "Replaying the library modules through Lean's kernel"
 # so it is skipped.
 lake env bash -eu -c '
   { find TopComb -name "*.lean";
-    (cd Vendor && find PaperLib -name "*.lean"); } |
+    if [ -d Vendor ]; then
+      (cd Vendor
+       for vendor in PaperLib; do
+         if [ -d "$vendor" ]; then
+           find "$vendor" -name "*.lean"
+         fi
+       done)
+    fi; } |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
     xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 '

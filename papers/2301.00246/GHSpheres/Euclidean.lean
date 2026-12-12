@@ -2,7 +2,7 @@ module
 
 public import GHSpheres.EuclideanHelmet
 public import GHSpheres.ChordModulus
-public import GHSpheres.ModulusBounds
+public import TopComb.Rips.Critical.ModulusBounds
 public import GHSpheres.GHBridge
 
 @[expose] public section
@@ -14,6 +14,8 @@ open Metric TopComb TopComb.Examples GromovHausdorff
 open scoped Real ENNReal
 
 namespace GHSpheres
+
+open TopComb.Rips
 
 /-- Corollary 7.11. The Euclidean modulus of an odd map between unit spheres
 is at least the chord length at the critical angular scale. -/

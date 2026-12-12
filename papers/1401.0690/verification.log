@@ -1,10 +1,8 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [20220/20228] Built TverbergConstraints.Section9Mixed (2.9s)
-✔ [20221/20228] Built TverbergConstraints.Results (3.6s)
-✔ [20224/20228] Built TverbergConstraints.Section9 (2.7s)
-✔ [20226/20228] Built TverbergConstraints (3.0s)
-Build completed successfully (20228 jobs).
+✔ [20230/20234] Built TverbergConstraints.Sharpness (3.8s)
+✔ [20232/20234] Built TverbergConstraints (3.0s)
+Build completed successfully (20234 jobs).
 Declarations and transitive axioms
 TverbergConstraints.theorem_3_1 {r : ℕ} (hpp : IsPrimePow r) {d N : ℕ} (hN : (r - 1) * (d + 1) ≤ N)
   (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f (TopComb.Simplex N)) :
@@ -134,6 +132,29 @@ TverbergConstraints.theorem_9_3 {r d k N c : ℕ} (hr : Nat.Prime r) (hk : (r - 
   (hN : (r - 1) * (d + 2) ≤ N) (col : Fin (N + 1) → Fin c) (hcol : ∀ (t : Fin c), {v | col v = t}.card ≤ r - 1)
   (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f (TopComb.Simplex N)) :
   ∃ σ, TopComb.IsTvPartition f σ ∧ (∀ (i : Fin r), Set.InjOn col ↑(σ i)) ∧ ∀ (i : Fin r), (σ i).card ≤ k + 1
+TverbergConstraints.not_affPrescribableAt_of_le {r k d N : ℕ} (hkd : k < d) (hN : N + 1 ≤ (r - 1) * (d + 2)) :
+  ¬TopComb.AffPrescribableAt r d N fun x => k
+TverbergConstraints.optimal_j_two {r d k N : ℕ} (hpp : IsPrimePow r) (hk : (r - 1) * d ≤ r * k) (hkd : k < d) :
+  (TopComb.TopPrescribableAt r d N fun x => k) ↔ (r - 1) * (d + 2) ≤ N
+TverbergConstraints.optimal_j_two_affine {r d k N : ℕ} (hpp : IsPrimePow r) (hk : (r - 1) * d ≤ r * k) (hkd : k < d) :
+  (TopComb.AffPrescribableAt r d N fun x => k) ↔ (r - 1) * (d + 2) ≤ N
+TverbergConstraints.example_1_not_ten :
+  ∃ p,
+    ¬∃ X,
+        (∀ (i j : Fin 3), i ≠ j → Disjoint (X i) (X j)) ∧
+          (∀ (i : Fin 3), (X i).card = 3) ∧ (⋂ i, (convexHull ℝ) (p '' ↑(X i))).Nonempty
+TverbergConstraints.example_1_not_ten_injective :
+  ∃ p,
+    Function.Injective p ∧
+      ¬∃ X,
+          (∀ (i j : Fin 3), i ≠ j → Disjoint (X i) (X j)) ∧
+            (∀ (i : Fin 3), (X i).card = 3) ∧ (⋂ i, (convexHull ℝ) (p '' ↑(X i))).Nonempty
+TverbergConstraints.question_1_of_isPrimePow {r d c N : ℕ} (hpp : IsPrimePow r) (hN : (r - 1) * (d + 1 + c) ≤ N) :
+  TverbergConstraints.Question1At r d c N
+TverbergConstraints.question_1_of_c_zero {r d N : ℕ} (hr : 1 ≤ r) (hN : (r - 1) * (d + 1) ≤ N) :
+  TverbergConstraints.Question1At r d 0 N
+TverbergConstraints.Question1At (r d c N : ℕ) : Prop
+TverbergConstraints.Question_1 : Prop
 TverbergConstraints.example_2_no_auxiliary_integer (N m : ℕ) : ¬(2 * N + 2 ≤ 2 * m + 11 ∧ 2 * m + 10 < 2 * N + 2)
 TopComb.BMZInput (r d : ℕ) : Prop
 TopComb.TvUnavoidable {N d : ℕ} (r : ℕ) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (K : TopComb.Cx N) : Prop
@@ -203,6 +224,17 @@ TopComb.exists_jwise_dimension_bound {r d N j k : ℕ} (hpp : IsPrimePow r) (hj 
   (hf : ContinuousOn f (TopComb.Simplex N)) :
   ∃ σ,
     (∀ (i : Fin r), (σ i).Nonempty) ∧ TopComb.JWise j σ ∧ (∀ (i : Fin r), (σ i).card ≤ k + 1) ∧ TopComb.ImagesMeet f σ
+TopComb.exists_sarkaria_config {r d N j k : ℕ} (hj : 2 ≤ j) (hk : k < d) (hN : N + 1 ≤ (r - 1) / (j - 1) * (d + 2)) :
+  ∃ p,
+    ∀ (σ : Fin r → Finset (Fin (N + 1))),
+      (∀ (i : Fin r), (σ i).Nonempty) →
+        TopComb.JWise j σ → (∀ (i : Fin r), (σ i).card ≤ k + 1) → ¬TopComb.ImagesMeet (TopComb.affMap p) σ
+TopComb.exists_sarkaria_config_two {r d N k : ℕ} (hk : k < d) (hN : N + 1 ≤ (r - 1) * (d + 2)) :
+  ∃ p,
+    ∀ (σ : Fin r → Finset (Fin (N + 1))),
+      (∀ (i : Fin r), (σ i).Nonempty) →
+        (∀ (i j : Fin r), i ≠ j → Disjoint (σ i) (σ j)) →
+          (∀ (i : Fin r), (σ i).card ≤ k + 1) → ¬TopComb.ImagesMeet (TopComb.affMap p) σ
 TopComb.supports_rainbow_of_equal_colorMass {N c r : ℕ} (col : Fin (N + 1) → Fin c)
   (hcol : ∀ (k : Fin c), {v | col v = k}.card ≤ r) (x : Fin r → Fin (N + 1) → ℝ)
   (hx : ∀ (i : Fin r), x i ∈ TopComb.Simplex N)
@@ -229,6 +261,7 @@ TopComb.exists_affine_equal_barycentric {r d c N : ℕ} (hr : 1 ≤ r) (hN : (r 
           (∀ (i : Fin r), x i ∈ TopComb.face (σ i)) ∧
             (∀ (i j : Fin r), TopComb.affMap p (x i) = TopComb.affMap p (x j)) ∧
               ∀ (i j : Fin r) (k : Fin (c + 1)), TopComb.colorMass col (x i) k = TopComb.colorMass col (x j) k
+TopComb.sum_abs_pos.{u_1} {ι : Type u_1} [Fintype ι] {x : ι → ℝ} (hx : x ≠ 0) : 0 < ∑ i, |x i|
 TopComb.borsuk_ulam_crosspolytope {d : ℕ} (f : (Fin (d + 1) → ℝ) → Fin d → ℝ)
   (hf : ContinuousOn f (TopComb.CrosspolytopeBoundary d)) : ∃ x, ∑ i, |x i| = 1 ∧ f x = f (-x)
 TopComb.BMZInput.equal_constraints {r d c N m : ℕ} (h : TopComb.BMZInput r (d + c)) (hN : (r - 1) * (d + 1 + c) ≤ N)
@@ -255,6 +288,7 @@ TopComb.exists_bmz_dimension_bound {r d k N c : ℕ} (hr : 2 ≤ r) (hBMZ : TopC
 Replaying the shared and paper modules through Lean's kernel
 replaying TopComb.Tverberg.Constraints.Affine
 replaying TopComb.Tverberg.Constraints.AffineBarycentric
+replaying TopComb.Tverberg.Constraints.Ambient
 replaying TopComb.Tverberg.Constraints.BMZ
 replaying TopComb.Tverberg.Constraints.BMZDimensions
 replaying TopComb.Tverberg.Constraints.BMZMixed
@@ -270,6 +304,8 @@ replaying TopComb.Tverberg.Constraints.JWise
 replaying TopComb.Tverberg.Constraints.Method
 replaying TopComb.Tverberg.Constraints.Partition
 replaying TopComb.Tverberg.Constraints.Projection
+replaying TopComb.Tverberg.Constraints.RainbowComplex
+replaying TopComb.Tverberg.Constraints.Sarkaria
 replaying TopComb.Tverberg.Constraints.Unavoidable
 replaying TverbergConstraints.Barycentric
 replaying TverbergConstraints.Colored
@@ -278,5 +314,6 @@ replaying TverbergConstraints.JWise
 replaying TverbergConstraints.Results
 replaying TverbergConstraints.Section9
 replaying TverbergConstraints.Section9Mixed
+replaying TverbergConstraints.Sharpness
 replaying TverbergConstraints.Unavoidable
 Paper verification passed.

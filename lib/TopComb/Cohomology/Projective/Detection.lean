@@ -28,20 +28,6 @@ noncomputable section
 namespace TopComb
 open Examples CategoryTheory TauCeti Topology
 
-/-- An odd map from a sphere restricts along every lower-dimensional equator. -/
-theorem CoindexGE.of_le {E : Type} [TopologicalSpace E] {τ : E → E} {d k : ℕ}
-    (h : CoindexGE τ d) (hk : k ≤ d) : CoindexGE τ k := by
-  obtain ⟨f,hf⟩ := h
-  obtain ⟨L⟩ : Nonempty (EuclideanSpace ℝ (Fin (k+1)) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (d+1))) :=
-    EuclideanSpace.nonempty_linearIsometry_iff_finrank_le.mpr (by simpa using hk)
-  have lands (x : Sphere k) : L x ∈ Metric.sphere 0 1 := by
-    simpa only [mem_sphere_zero_iff_norm, LinearIsometry.norm_map] using x.property
-  let ι : C(Sphere k,Sphere d) := ⟨fun x => ⟨L x, lands x⟩,
-    (L.continuous.comp continuous_subtype_val).subtype_mk lands⟩
-  refine ⟨f.comp ι, fun x => ?_⟩
-  have hι : ι (-x) = -(ι x) := Subtype.ext (L.map_neg x)
-  exact (congrArg f hι).trans (hf (ι x))
-
 namespace Geometry
 open Height.DoubleCover
 

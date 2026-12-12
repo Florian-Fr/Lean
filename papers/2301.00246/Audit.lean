@@ -18,6 +18,24 @@ import GHSpheres
 #guard_msgs (whitespace := lax) in
 #print axioms GHSpheres.cnk_le_two_ghDist
 
+-- Table 1 (lower bounds) and the limit in §1
+#check GHSpheres.table_1_lower
+/-- info: 'GHSpheres.table_1_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.table_1_lower
+#check GHSpheres.table_1_one_two
+/-- info: 'GHSpheres.table_1_one_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.table_1_one_two
+#check GHSpheres.tendsto_two_ghDist
+/-- info: 'GHSpheres.tendsto_two_ghDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.tendsto_two_ghDist
+#check GHSpheres.two_ghDist_le_pi
+/-- info: 'GHSpheres.two_ghDist_le_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.two_ghDist_le_pi
+
 -- Theorem 1.2
 #check GHSpheres.two_ghDist_le
 /-- info: 'GHSpheres.two_ghDist_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -47,6 +65,16 @@ import GHSpheres
 /-- info: 'GHSpheres.thm34' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GHSpheres.thm34
+
+-- §3: the Kalton–Ostrovskii formula and the codistortion (library)
+#check TopComb.ofReal_two_mul_ghDist_eq_iInf_codistortion
+/-- info: 'TopComb.ofReal_two_mul_ghDist_eq_iInf_codistortion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.ofReal_two_mul_ghDist_eq_iInf_codistortion
+#check TopComb.dist_comp_lt_of_pairECodistortion_lt
+/-- info: 'TopComb.dist_comp_lt_of_pairECodistortion_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.dist_comp_lt_of_pairECodistortion_lt
 
 -- Lemma 3.5
 #check GHSpheres.lemma35
@@ -96,6 +124,16 @@ import GHSpheres
 #guard_msgs (whitespace := lax) in
 #print axioms GHSpheres.thm43_of_antipodal_model
 
+-- §5: monotonicity and the strict convention
+#check GHSpheres.cnk_mono
+/-- info: 'GHSpheres.cnk_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.cnk_mono
+#check GHSpheres.cnkStrict_eq_cnk
+/-- info: 'GHSpheres.cnkStrict_eq_cnk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.cnkStrict_eq_cnk
+
 -- Theorem 5.1 (full direct proof)
 #check GHSpheres.thm51
 /-- info: 'GHSpheres.thm51' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -120,11 +158,11 @@ import GHSpheres
 #guard_msgs (whitespace := lax) in
 #print axioms GHSpheres.circleRadius_le_cnk_odd
 
--- Theorem 5.1 (odd-degree upper bound, conditional)
-#check GHSpheres.cnk_circle_odd_le_of_connectivity
-/-- info: 'GHSpheres.cnk_circle_odd_le_of_connectivity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- Theorem 5.1 (odd-degree upper bound, through Vietoris–Rips complexes of circle samples)
+#check GHSpheres.cnk_circle_odd_le_circleSample
+/-- info: 'GHSpheres.cnk_circle_odd_le_circleSample' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms GHSpheres.cnk_circle_odd_le_of_connectivity
+#print axioms GHSpheres.cnk_circle_odd_le_circleSample
 
 -- Theorem 5.2 and basic critical scale values
 #check GHSpheres.thm52
@@ -160,6 +198,28 @@ import GHSpheres
 #guard_msgs (whitespace := lax) in
 #print axioms GHSpheres.tendsto_odd_distortion
 
+-- Remark 5.5
+#check GHSpheres.covRP_le_covS_succ
+/-- info: 'GHSpheres.covRP_le_covS_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.covRP_le_covS_succ
+#check GHSpheres.remark_5_5
+/-- info: 'GHSpheres.remark_5_5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.remark_5_5
+#check GHSpheres.remark_5_5_ghDist
+/-- info: 'GHSpheres.remark_5_5_ghDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.remark_5_5_ghDist
+#check GHSpheres.remark_5_5_circle
+/-- info: 'GHSpheres.remark_5_5_circle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.remark_5_5_circle
+#check GHSpheres.simplexAngle_one_lt_cnk
+/-- info: 'GHSpheres.simplexAngle_one_lt_cnk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.simplexAngle_one_lt_cnk
+
 -- Remark 5.6
 #check GHSpheres.cnk_le_of_packed
 /-- info: 'GHSpheres.cnk_le_of_packed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -169,6 +229,54 @@ import GHSpheres
 /-- info: 'GHSpheres.cnk_lt_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GHSpheres.cnk_lt_pi
+
+-- Remark 5.8
+#check GHSpheres.remark_5_8_face
+/-- info: 'GHSpheres.remark_5_8_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.remark_5_8_face
+#check GHSpheres.covS_two_twelve_le
+/-- info: 'GHSpheres.covS_two_twelve_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.covS_two_twelve_le
+#check GHSpheres.covRP_two_six_le
+/-- info: 'GHSpheres.covRP_two_six_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.covRP_two_six_le
+#check GHSpheres.remark_5_8
+/-- info: 'GHSpheres.remark_5_8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.remark_5_8
+
+-- Remark 5.9
+#check GHSpheres.remark_5_9_vertices
+/-- info: 'GHSpheres.remark_5_9_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.remark_5_9_vertices
+#check GHSpheres.remark_5_9_closest
+/-- info: 'GHSpheres.remark_5_9_closest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.remark_5_9_closest
+#check GHSpheres.remark_5_9_cell
+/-- info: 'GHSpheres.remark_5_9_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.remark_5_9_cell
+#check GHSpheres.covS_three_le
+/-- info: 'GHSpheres.covS_three_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.covS_three_le
+#check GHSpheres.covRP_three_le
+/-- info: 'GHSpheres.covRP_three_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.covRP_three_le
+#check GHSpheres.remark_5_9
+/-- info: 'GHSpheres.remark_5_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.remark_5_9
+#check GHSpheres.remark_5_9_cell_centre
+/-- info: 'GHSpheres.remark_5_9_cell_centre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.remark_5_9_cell_centre
 
 -- Lemma 6.1
 #check GHSpheres.lemma61

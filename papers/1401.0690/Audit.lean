@@ -191,6 +191,51 @@ All numbered results are checked below.
 #guard_msgs in
 #print axioms TverbergConstraints.theorem_9_3
 
+#check TverbergConstraints.not_affPrescribableAt_of_le
+
+/-- info: 'TverbergConstraints.not_affPrescribableAt_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergConstraints.not_affPrescribableAt_of_le
+
+#check TverbergConstraints.optimal_j_two
+
+/-- info: 'TverbergConstraints.optimal_j_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergConstraints.optimal_j_two
+
+#check TverbergConstraints.optimal_j_two_affine
+
+/-- info: 'TverbergConstraints.optimal_j_two_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergConstraints.optimal_j_two_affine
+
+#check TverbergConstraints.example_1_not_ten
+
+/-- info: 'TverbergConstraints.example_1_not_ten' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergConstraints.example_1_not_ten
+
+#check TverbergConstraints.example_1_not_ten_injective
+
+/-- info: 'TverbergConstraints.example_1_not_ten_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergConstraints.example_1_not_ten_injective
+
+#check TverbergConstraints.question_1_of_isPrimePow
+
+/-- info: 'TverbergConstraints.question_1_of_isPrimePow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergConstraints.question_1_of_isPrimePow
+
+#check TverbergConstraints.question_1_of_c_zero
+
+/-- info: 'TverbergConstraints.question_1_of_c_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergConstraints.question_1_of_c_zero
+
+#check TverbergConstraints.Question1At
+#check TverbergConstraints.Question_1
+
 #check TverbergConstraints.example_2_no_auxiliary_integer
 #check TopComb.BMZInput
 

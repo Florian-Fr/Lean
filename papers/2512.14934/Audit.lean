@@ -97,3 +97,71 @@ import OptimalBrouwer
 /-- info: 'OptimalBrouwer.IsEpsContinuous.exists_uniform_ball_image_ediam_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms OptimalBrouwer.IsEpsContinuous.exists_uniform_ball_image_ediam_le
+
+#check OptimalBrouwer.modulusOfDiscontinuity_le
+
+/-- info: 'OptimalBrouwer.modulusOfDiscontinuity_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OptimalBrouwer.modulusOfDiscontinuity_le
+
+#check OptimalBrouwer.isEpsContinuous_of_modulusOfDiscontinuity_le
+
+/-- info: 'OptimalBrouwer.isEpsContinuous_of_modulusOfDiscontinuity_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OptimalBrouwer.isEpsContinuous_of_modulusOfDiscontinuity_le
+
+#check OptimalBrouwer.main_theorem_of_modulus
+
+/-- info: 'OptimalBrouwer.main_theorem_of_modulus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OptimalBrouwer.main_theorem_of_modulus
+
+#check OptimalBrouwer.klee_theorem
+
+/-- info: 'OptimalBrouwer.klee_theorem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OptimalBrouwer.klee_theorem
+
+#check OptimalBrouwer.klee_theorem_le
+
+/-- info: 'OptimalBrouwer.klee_theorem_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OptimalBrouwer.klee_theorem_le
+
+#check OptimalBrouwer.R_two
+
+/-- info: 'OptimalBrouwer.R_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OptimalBrouwer.R_two
+
+#check OptimalBrouwer.R_three
+
+/-- info: 'OptimalBrouwer.R_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OptimalBrouwer.R_three
+
+#check OptimalBrouwer.R_succ_lt
+
+/-- info: 'OptimalBrouwer.R_succ_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OptimalBrouwer.R_succ_lt
+
+#check OptimalBrouwer.tendsto_R
+
+/-- info: 'OptimalBrouwer.tendsto_R' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OptimalBrouwer.tendsto_R
+
+#check OptimalBrouwer.sqrt_two_lt_R
+
+/-- info: 'OptimalBrouwer.sqrt_two_lt_R' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OptimalBrouwer.sqrt_two_lt_R
+
+#check OptimalBrouwer.isEpsContinuous_two
+
+/-- info: 'OptimalBrouwer.isEpsContinuous_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms OptimalBrouwer.isEpsContinuous_two
+
+#check OptimalBrouwer.modulusOfDiscontinuity

@@ -8,6 +8,7 @@ import TopComb.Tverberg.Constraints.Dimensions
 import TopComb.Tverberg.Constraints.Affine
 import TopComb.Tverberg.Constraints.Projection
 import TopComb.Tverberg.Constraints.JWise
+import TopComb.Tverberg.Constraints.Sarkaria
 import TopComb.Tverberg.Constraints.ColorMass
 import TopComb.Tverberg.Constraints.Barycentric
 import TopComb.Tverberg.Constraints.Crosspolytope
@@ -115,6 +116,19 @@ the proved BMZ theorem and unconditional public interface are audited in Colored
 #guard_msgs in
 #print axioms TopComb.exists_jwise_dimension_bound
 
+-- Sarkaria's configuration: the bound for j-wise disjoint faces of dimension < d is necessary.
+#check TopComb.exists_sarkaria_config
+
+/-- info: 'TopComb.exists_sarkaria_config' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_sarkaria_config
+
+#check TopComb.exists_sarkaria_config_two
+
+/-- info: 'TopComb.exists_sarkaria_config_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_sarkaria_config_two
+
 #check TopComb.supports_rainbow_of_equal_colorMass
 
 /-- info: 'TopComb.supports_rainbow_of_equal_colorMass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -132,6 +146,12 @@ the proved BMZ theorem and unconditional public interface are audited in Colored
 /-- info: 'TopComb.exists_affine_equal_barycentric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.exists_affine_equal_barycentric
+
+#check TopComb.sum_abs_pos
+
+/-- info: 'TopComb.sum_abs_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.sum_abs_pos
 
 #check TopComb.borsuk_ulam_crosspolytope
 
@@ -156,4 +176,3 @@ the proved BMZ theorem and unconditional public interface are audited in Colored
 /-- info: 'TopComb.exists_bmz_dimension_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.exists_bmz_dimension_bound
-

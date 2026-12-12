@@ -80,7 +80,7 @@ in all multiplicities and dimensions, `TopComb.mwPosInput : ∀ r d, MWPosInput 
 (`TopComb/MW/Main/LMLFinal.lean`), from the MWPos program. The development is
 in `TopComb/MW/LML/`, `TopComb/MW/Main/LML*.lean` and `TopComb/Unknot/LML*.lean`. It imports only
 the modules it checks. The `rfl` check below asserts that `LMLInput` is the statement of LML as
-fixed before its proof. For each main result (71 here), a `#guard_msgs` check that its axioms are
+fixed before its proof. For each main result (84 here), a `#guard_msgs` check that its axioms are
 only `propext`, `Classical.choice` and `Quot.sound`. Run by `scripts/verify.sh` as
 `lake env lean -DwarningAsError=true Audit/LML.lean`. -/
 

@@ -15,7 +15,8 @@ while IFS= read -r module; do
   lake env leanchecker -v "$module"
 done < <(find OptimalBrouwer -name '*.lean' | sed -e 's/\.lean$//' -e 's|/|.|g' | sort)
 lake env leanchecker -v TopComb.Convex.WeightedVariance
-# Tau Ceti modules used for Brouwer and geometric realizations.
+# Tau Ceti modules used for Brouwer, Schauder and geometric realizations.
 lake env leanchecker -v TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
 lake env leanchecker -v TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
+lake env leanchecker -v TauCeti.Analysis.Convex.SchauderFixedPoint
 echo "OptimalBrouwer verification passed."

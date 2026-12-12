@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Barycenters of points that are constrained to a polytope skeleton, in Lean"
+  description: >-
+    A Lean 4 / Mathlib formalization of P. V. M. Blagojevic, F. Frick and G. M. Ziegler,
+    "Barycenters of points that are constrained to a polytope skeleton" (arXiv:1411.4417):
+    Dobbins' theorem (Theorem 1), barycenters of n points in the k-skeleton of a d-polytope with
+    kn >= d (Theorem 2), Dold's lemma (Lemma 4) with its forms for Z/p acting by cyclic shift and
+    for S_n-maps with n a prime power, and the constraint lemma (Theorem 5) with its prime-power
+    form. No sorry, no axioms beyond the standard ones and no literature hypotheses.
+    The proofs are in the shared library TopComb.
+  authors:
+    - "AI coding agents under the direction of Florian Frick"
+  responsible_maintainers:
+    - "Florian Frick"
+  license: "Apache-2.0"
+
+repository:
+  role: "thin-wrapper"
+  substantive_formalization:
+    id: "../../lib"
+
+sources:
+  - title: "Barycenters of points that are constrained to a polytope skeleton"
+    authors:
+      - "Pavle V. M. Blagojevic"
+      - "Florian Frick"
+      - "Guenter M. Ziegler"
+    id: "arXiv:1411.4417"
+    type: "article"
+    location: >-
+      Version 2 (arXiv:1411.4417v2). Theorems 1, 2 and 5, Lemma 4 with the forms applied in the
+      paper, and the extension of Theorem 5 to prime powers stated after it; Problem 3 is open.
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "One of the authors of the paper maintains this repository."
+
+related_formalizations:
+  - id: "../../lib"
+    relationship: "builds-on"
+    note: >-
+      The shared library TopComb. Modules for this paper: Polytope/Skeleton, Cells, Connectivity
+      and Barycenter/Constraint, Config, Dobbins (Dobbins' theorem and the constraint lemma),
+      checked by lib/Audit/Polytope.lean; Prime/Cyclic (Dold's theorem for Z/p acting by cyclic
+      shift), Volovikov/FreeRepresentation (Dold's theorem for free linear representations),
+      Prime/Regular, Prime/Volovikov and Volovikov/Assembly, checked by
+      lib/Audit/Equivariant.lean.
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+classification:
+  arxiv: ["math.MG"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents"
+      tool_setup: >-
+        Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build, an
+        axiom audit and a kernel replay.
+  notes: "The Lean code was written by AI coding agents under the direction of Florian Frick."
+
+status:
+  scope: >-
+    All numbered results: Theorems 1, 2 and 5, Lemma 4 (with its forms for Z/p acting by cyclic
+    shift on W_p^{(+)D} and for S_n-maps with n a prime power), and Theorem 5 for prime powers as
+    stated after it. Problem 3 is open and not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ConstrainedBarycenters.theorem_1"
+      file: "ConstrainedBarycenters/Results.lean"
+      sorry_count: 0
+    - declaration: "ConstrainedBarycenters.theorem_2"
+      file: "ConstrainedBarycenters/Results.lean"
+      sorry_count: 0
+    - declaration: "ConstrainedBarycenters.lemma_4_general"
+      file: "ConstrainedBarycenters/Results.lean"
+      sorry_count: 0
+    - declaration: "ConstrainedBarycenters.lemma_4"
+      file: "ConstrainedBarycenters/Results.lean"
+      sorry_count: 0
+    - declaration: "ConstrainedBarycenters.lemma_4_isPrimePow"
+      file: "ConstrainedBarycenters/Results.lean"
+      sorry_count: 0
+    - declaration: "ConstrainedBarycenters.theorem_5"
+      file: "ConstrainedBarycenters/Results.lean"
+      sorry_count: 0
+    - declaration: "ConstrainedBarycenters.theorem_5_isPrimePow"
+      file: "ConstrainedBarycenters/Results.lean"
+      sorry_count: 0
+
+fidelity:
+  divergences: >-
+    Theorem 1 assumes n >= 1, as the paper implicitly does; this convention is confirmed by the
+    author. Lemma 4 (lemma_4_general) has the paper's hypotheses on G and V, with any n-connected
+    space with a continuous G-action in place of an n-connected CW complex. It is also stated in
+    the forms the paper applies: for Z/p (p prime) acting by cyclic shift on W_p^{(+)D}, with any
+    ((p-1)D - 1)-connected space with a continuous action as domain (lemma_4), and for S_n-maps
+    to W_n^{(+)D} with n a prime power (lemma_4_isPrimePow), which follows from Volovikov's
+    theorem. Beyond the paper: the library's
+    Dobbins theorem holds for every polytope with dim P <= kn, in sum form for all n and k, and in
+    Minkowski form.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements were compared against arXiv v2, downloaded from arXiv. Audit.lean (12 guards)
+    checks the transitive axioms; scripts/verify.sh builds the package and replays the twelve
+    modules of this paper (one in the package, eleven in the library) through Lean's kernel.
+
+alignment:
+  namespace: "ConstrainedBarycenters"
+  statements:
+    - source: "Theorem 1"
+      lean: "theorem_1"
+      module: "ConstrainedBarycenters/Results.lean"
+      status: "proved"
+      note: "For n >= 1; from TopComb.Polytope.exists_barycenter_mem_skeleton."
+    - source: "Theorem 2"
+      lean: "theorem_2"
+      module: "ConstrainedBarycenters/Results.lean"
+      status: "proved"
+      note: >-
+        From TopComb.Polytope.exists_barycenter_mem_skeleton, which holds for every polytope with
+        dim P <= kn in a finite-dimensional real normed space.
+    - source: "Problem 3"
+      lean: ""
+      module: ""
+      status: "open"
+    - source: "Lemma 4"
+      lean: "lemma_4_general, lemma_4, lemma_4_isPrimePow"
+      module: "ConstrainedBarycenters/Results.lean"
+      status: "proved"
+      note: >-
+        lemma_4_general: as printed, for any n-connected space with a continuous action
+        (TopComb.exists_eq_zero_of_freeRepresentation). In the forms applied in the paper: Z/p
+        acting by cyclic shift on W_p^{(+)D} (lemma_4, TopComb.exists_eq_zero_of_cyclic_map), and
+        S_n-maps with n a prime power (lemma_4_isPrimePow, TopComb.not_isNConnected_of_map_Wne
+        with Volovikov's theorem).
+    - source: "Theorem 5"
+      lean: "theorem_5"
+      module: "ConstrainedBarycenters/Results.lean"
+      status: "proved"
+      note: "From TopComb.exists_sum_eq_zero_of_constraint."
+    - source: "Extension of Theorem 5 to prime powers, after Theorem 5"
+      lean: "theorem_5_isPrimePow"
+      module: "ConstrainedBarycenters/Results.lean"
+      status: "proved"
+      note: "Theorem 5 for n a prime power."
+
+acknowledgements: "The formalization builds on Mathlib, TauCeti and the shared library TopComb of this repository."

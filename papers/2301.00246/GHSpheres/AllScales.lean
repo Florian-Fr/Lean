@@ -1,7 +1,7 @@
 module
 
-public import GHSpheres.GeoSphere
-public import GHSpheres.Nets
+public import TopComb.Rips.Critical.GeoSphere
+public import TopComb.Rips.Critical.Nets
 public import GHSpheres.Rips
 
 @[expose] public section
@@ -16,6 +16,8 @@ noncomputable section
 
 open Set Topology TopComb TopComb.Examples AbstractSimplicialComplex
 namespace GHSpheres
+
+open TopComb.Rips
 
 attribute [local instance] Classical.decEq
 
@@ -76,7 +78,7 @@ theorem lemma41_all {k : ℕ} {r : ℝ} (h0 : 0 ≤ r) (T : Finset (Rips.S k))
     (hT : ∀ i ∈ T, -i ∈ T) (cover : ∀ x, ∃ i ∈ T, Rips.θ i x < r/2) :
     CoindexGE (angularAction (Rips.sample T hT) h0) k := by
   by_cases hr : r < Real.pi
-  · exact (angular_coindex_iff _ h0 hr k).mpr (lemma41 h0 hr T hT cover)
+  · exact (angular_coindex_iff _ h0 hr k).mpr (coindexGE_sample_of_cover h0 hr T hT cover)
   · obtain ⟨x⟩ := sphere_nonempty k
     obtain ⟨i,hi,_⟩ := cover x
     let : Nonempty ↥T := ⟨⟨i,hi⟩⟩

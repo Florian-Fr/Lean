@@ -121,4 +121,5 @@ Several of these proofs differ from the paper:
 
 ## Not formalized
 
-- Complexity theory in the hardness remark: Zuckerman's theorem that approximating $\omega$ within $n^{1-\varepsilon}$ is NP-hard, and the running time of the reduction. The inequality that carries the reduction is `Box.clique_approximation`.
+- Complexity theory in the hardness remark: Zuckerman's theorem that approximating $\omega$ within $n^{1-\varepsilon}$ is NP-hard (cited; it rests on the PCP theorem, and stating it needs a model of polynomial-time reductions), and its transfer to $\operatorname{coind}\lvert B_0(G)\rvert$ and $\operatorname{ind}\lvert B_0(G)\rvert$, a statement about algorithms. The inequality that carries the reduction is `Box.clique_approximation`.
+- The running times quoted in the introduction for earlier algorithms (cited), and the elementary remark that a complex with few maximal simplices can have exponentially many simplices.

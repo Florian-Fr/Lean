@@ -1,0 +1,216 @@
+# Chromatic numbers of stable Kneser hypergraphs via topological Tverberg-type theorems
+
+> F. Frick, *Chromatic numbers of stable Kneser hypergraphs via topological Tverberg-type
+> theorems*, Int. Math. Res. Not. IMRN 2020 (2020), no. 13, 4037–4061,
+> [arXiv:1710.09434](https://arxiv.org/abs/1710.09434).
+
+This package formalizes the stable Kneser chromatic-number theorem, the stable-family
+colorability-defect bound, their transversal and alternating-set consequences, and the
+box-complex and deleted-join results. It includes the matching case of Hell's theorem, the
+non-prime-power remarks after Theorems 4.6 and 4.7, and Lemma 5.1 for linear representation
+spheres. The remaining statements are listed under “Not formalized”.
+
+Every result is proved without `sorry` and without literature hypotheses, and depends only on the
+axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
+`StableKneser`. [`formalization.yaml`](formalization.yaml) records the same information in
+machine-readable form.
+
+## Results
+
+| Paper | Lean | File |
+| --- | --- | --- |
+| Theorem 2.1 | `theorem_2_1` | [`Basic.lean`](StableKneser/Basic.lean) |
+| Theorem 2.2 (Alon–Frankl–Lovász, cited) | `theorem_2_2` | [`Basic.lean`](StableKneser/Basic.lean) |
+| Theorem 3.1 | `theorem_3_1` | [`Basic.lean`](StableKneser/Basic.lean) |
+| Lemma 3.2 | `lemma_3_2`, `lemma_3_2_stretched` | [`Basic.lean`](StableKneser/Basic.lean) |
+| Theorem 3.3, matching constraints | `theorem_3_3_matching` | [`Basic.lean`](StableKneser/Basic.lean) |
+| Theorem 3.4 (Blagojević–Matschke–Ziegler, cited) | `theorem_3_4` | [`Basic.lean`](StableKneser/Basic.lean) |
+| Lemma 3.5 (Alishahi–Hajiabolhassan, cited) | `lemma_3_5` | [`Reduction.lean`](StableKneser/Reduction.lean) |
+| Theorem 3.6 | `theorem_3_6` | [`Main.lean`](StableKneser/Main.lean) |
+| Theorem 3.10 | `theorem_3_10` | [`Main.lean`](StableKneser/Main.lean) |
+| Corollary 3.11 | `corollary_3_11`, `familyChromatic_alternating_stable_kSets` | [`Main.lean`](StableKneser/Main.lean), [`Alternating.lean`](StableKneser/Alternating.lean) |
+| Theorem 4.1 (Kříž, cited) | `theorem_4_1`, `theorem_4_1_chromatic` | [`Main.lean`](StableKneser/Main.lean) |
+| Theorem 4.2 | `theorem_4_2`, `theorem_4_2_chromatic` | [`Main.lean`](StableKneser/Main.lean) |
+| Theorem 4.3 | `theorem_4_3`, `theorem_4_3_chromatic` | [`Main.lean`](StableKneser/Main.lean) |
+| Lemma 4.5 | `lemma_4_5` | [`Main.lean`](StableKneser/Main.lean) |
+| Theorem 4.6 | `theorem_4_6`, `theorem_4_6_chromatic` | [`Main.lean`](StableKneser/Main.lean) |
+| Remark after Theorem 4.6 | `remark_after_4_6`, `remark_after_4_6_not_bound` | [`Obstructions.lean`](StableKneser/Obstructions.lean) |
+| Theorem 4.7 | `theorem_4_7`, `theorem_4_7_chromatic` | [`Main.lean`](StableKneser/Main.lean) |
+| Remark after Theorem 4.7 | `remark_after_4_7` | [`Obstructions.lean`](StableKneser/Obstructions.lean) |
+| Lemma 5.1 (Volovikov, cited), linear representation spheres | `lemma_5_1`, `TopComb.exists_eq_zero_of_representation` | [`Box.lean`](StableKneser/Box.lean), [`Volovikov/Representation.lean`](../../lib/TopComb/Volovikov/Representation.lean) |
+| Theorem 5.2 | `theorem_5_2`, `theorem_5_2_not_colorable`, `theorem_5_2_chromatic` | [`Box.lean`](StableKneser/Box.lean) |
+| Example 5.3, chromatic and affine assertions | `example_5_3_chromatic`, `example_5_3_affine` | [`Box.lean`](StableKneser/Box.lean) |
+| Theorem 5.4 | `theorem_5_4` | [`DeletedJoin.lean`](StableKneser/DeletedJoin.lean) |
+
+**Not formalized:** the paths-and-cycles cases of Theorem 3.3 and Theorem 3.8, which need the
+connectivity of those constraint complexes; Theorems 4.8 and 4.9 and Corollary 4.10, which need
+Engström's connectivity criterion for general constraint graphs; Lemma 5.1 for cohomology spheres
+and mod-`p` acyclicity, which needs the Serre spectral sequence and the localization theorem for
+the Borel construction; Remarks 3.7 and 4.4, which cite other results; the comparison of the two
+defects for triangulated balls, which needs, for every `d`, a triangulated `d`-ball with an
+embedding in `ℝ^d` and two disjoint facets; and the characterization of continuous maps in
+Example 5.3: their nonexistence for prime powers is `TopComb.ozaydinInput` with
+`TopComb.boxSpace_complete_eq_J` (a one-line restatement), while their existence for `r` with two
+distinct prime divisors is Özaydin's theorem for `𝔖_r`, which the library has only in its `ℤ/r`
+form (`TopComb.OzaydinCyclicInput`). Conjecture 3.9 is a proposition only. Conjecture 4.11 is not
+stated, following the counterexamples of H. R. Daneshpajouh in
+[arXiv:2203.03019](https://arxiv.org/abs/2203.03019).
+
+## Definitions
+
+| Paper | Lean | File |
+| --- | --- | --- |
+| `KG^r(F)` and its chromatic number | `TopComb.FamilyColorable`, `TopComb.familyChromatic` | [`Family.lean`](../../lib/TopComb/Kneser/Family.lean) |
+| Uniform, stable, almost stable, and transversal families | `TopComb.kSets`, `TopComb.IsStable`, `TopComb.IsAlmostStable`, `TopComb.IsTransversal` | [`Stable.lean`](../../lib/TopComb/Kneser/Stable.lean) |
+| Ordinary colorability defect | `TopComb.colorabilityDefect`, `TopComb.colorabilityDefectOn` | [`ColorabilityDefect.lean`](../../lib/TopComb/Kneser/ColorabilityDefect.lean) |
+| Topological colorability defect | `TopComb.TcdWitness` | [`Defect.lean`](../../lib/TopComb/Kneser/Defect.lean) |
+| Restriction of a family | `TopComb.restrictFamily` | [`Restriction.lean`](../../lib/TopComb/Kneser/Restriction.lean) |
+| Alternating union | `alternatingClass`, `IsAlternatingStableUnion` | [`Alternating.lean`](StableKneser/Alternating.lean) |
+| Box complex and hypergraph colorings | `TopComb.boxSpace`, `TopComb.HypergraphColorable`, `TopComb.hypergraphChromatic` | [`Box.lean`](../../lib/TopComb/Kneser/Box.lean) |
+| Deleted join | `TopComb.deletedJoin` | [`DeletedJoinConstraint.lean`](../../lib/TopComb/Kneser/DeletedJoinConstraint.lean) |
+| Conjecture 3.9 | `Conjecture_3_9` | [`Basic.lean`](StableKneser/Basic.lean) |
+
+**Ground sets and complexes.** A family on `n` ground elements is a set of finite subsets of
+`Fin n`. A `Cx N` is a complex on `N + 1` labelled ambient vertices, represented by its nonempty
+faces. Vertices unused by the complex remain available in the ambient simplex. The complex
+`Cx.ofMissing F` consists of the nonempty sets containing no member of `F`.
+
+**Chromatic bounds.** The assertion `χ ≥ ⌈a/(r - 1)⌉` is expressed by the nonexistence of
+a `c`-coloring whenever `(r - 1) * c < a`, or by `a ≤ (r - 1) * familyChromatic r F`.
+Exact chromatic numbers use natural-number division, `(a + r - 2) / (r - 1)`.
+
+**Topological defect.** `TcdWitness r F w` records a complex on `N + 1 ≥ n` ambient vertices
+and a continuous map to `ℝ^d` with no `r`-fold coincidence on disjoint faces, satisfying
+`w + (r - 1) * (d + 1) ≤ N + 1`. The extra vertices are free vertices of the complex defined
+by `F`. This represents a lower bound on the defect without choosing a maximum.
+
+**Alternation.** The two classes in `IsAlternatingStableUnion r ℓ σ` are the even and odd
+ranks of the increasing enumeration of `σ`. Each has `ℓ` elements; they are disjoint and their
+union is `σ`. Stability uses cyclic distance in the original ground set.
+
+**The box complex.** `boxSpace r H` uses nonnegative barycentric coordinates with disjoint
+row supports and total mass one. Every partial transversal of the row supports must extend to
+an edge of `H`; this gives the faces of the complete multipartite hypergraphs in the paper's
+definition. The symmetric group permutes rows. `W r c` is the sum-zero row representation,
+and `Wne r c` removes the zero vector.
+
+**Connectivity.** `TopologicalSpace.IsConnBelow m X` expresses `(m - 1)`-connectivity,
+with `m = 0` meaning nonemptiness. This includes the degree `-1` case in Theorem 5.2.
+
+## Differences from the paper
+
+**Theorem 2.1.** The printed vertex hypothesis reads “at most
+`N = (r - 1)(d + 1) + 1`”. The declaration `theorem_2_1` uses the intended lower threshold,
+as in Corollary 4.7 of arXiv:1607.01003 and the application to Theorem 2.2. Its parameter `N`
+is the ambient simplex dimension, so there are `N + 1` vertices. This reading is confirmed
+by the author.
+
+**Theorem 3.4.** The printed conclusion does not state that each `σ_i` meets each `C_j` in at
+most one vertex; `theorem_3_4` includes this condition, as in Blagojević–Matschke–Ziegler and
+in the proof of Theorem 3.10. This reading is confirmed by the author.
+
+**Theorems 4.1–4.3, Lemma 4.5 and the chromatic forms of Theorems 4.6–4.7.** The family is
+assumed not to contain the empty set, as the paper implicitly does. The declarations are
+`theorem_4_1`, `theorem_4_2`, `theorem_4_3`, their chromatic variants, `lemma_4_5`,
+`theorem_4_6_chromatic` and `theorem_4_7_chromatic`. This convention is confirmed by the author.
+
+**Theorem 4.2.** The printed restriction in the product argument uses intersections `F ∩ E`.
+The definition `TopComb.restrictFamily` uses members of the original family contained in `E`,
+renumbered in their induced order, so that a coloring of the original family restricts to it.
+This reading is confirmed by the author.
+
+**Lemma 4.5 and Theorems 4.6–4.7.** The paper defines the topological defect as a maximum.
+`lemma_4_5` constructs a witness of size equal to the ordinary defect; `theorem_4_6` and
+`theorem_4_7` apply to every `TcdWitness`, without requiring a maximum to exist.
+This convention is confirmed by the author.
+
+**Lemma 5.1.** Lemma 5.1 is formalized for linear representation spheres: `lemma_5_1` takes
+`Y = S(V)` for a real representation `V` of dimension `n + 1` without nonzero fixed vectors
+(equivalently, without fixed points on `S(V)`), and an `n`-connected space `X` in place of
+`H̃^i(X; ℤ/p) = 0` for `i ≤ n`; `X` need not be fixed-point free, and `G` is any elementary
+abelian `p`-group. A `G`-map to `S(V)` is encoded as a `G`-map to `V` without zeros. This reading is
+confirmed by the author.
+
+**Example 5.3.** The printed affine-map target is `W_r^{⊕c} ∖ {0}`;
+`example_5_3_affine` uses the intended `W_r^{⊕(c-1)} ∖ {0}`. This reading is confirmed
+by the author. The statements assume `r ≥ 2`, and `example_5_3_affine` also `c ≥ 2`; for
+`r = 1` the singleton edges admit no proper coloring, and for `c = 1` the box complex is empty.
+This convention is confirmed by the author.
+
+## Beyond the paper
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Uniform-family defect for every ground-set size | `TopComb.colorabilityDefect_kSets` | [`UniformDefect.lean`](../../lib/TopComb/Kneser/UniformDefect.lean) |
+| Topological witnesses for almost stable families | `TopComb.tcdWitness_almost_colorabilityDefect` | [`AlmostDefect.lean`](../../lib/TopComb/Kneser/AlmostDefect.lean) |
+| Matching constraints in dimension zero and larger simplices | `TopComb.tverbergCx_avoidMatching` | [`HellMatching.lean`](../../lib/TopComb/Tverberg/HellMatching.lean) |
+| Ambient linear map from a hypergraph coloring | `TopComb.exists_linear_boxMap_of_colorable` | [`Box.lean`](../../lib/TopComb/Kneser/Box.lean) |
+| Affine deleted-join obstruction in every uniformity | `TopComb.not_exists_affine_J_map_Wne` | [`CompleteBox.lean`](../../lib/TopComb/Kneser/CompleteBox.lean) |
+| Vector-space extension for finite group representations | `TopComb.exists_deletedJoinMap` | [`DeletedJoinMap.lean`](../../lib/TopComb/Kneser/DeletedJoinMap.lean) |
+
+## Dependencies
+
+This package requires [`lib/`](../../lib/README.md) and
+[`papers/1607.01003`](../1607.01003/README.md) by path, with Lean `v4.36.0`, Mathlib and
+[TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
+
+* `TopComb.Kneser.Sarkaria` for the generalized Sarkaria implication and its chromatic bound
+  (`exists_tverberg_of_kgColorable`, `le_familyChromatic_of_noCoincidence`), and
+  `TopComb.ColoredTverberg.Main` for the optimal colored Tverberg theorem
+  (`optimal_colored_tverberg_simplex`);
+* `TopComb.Por.StretchedConverse` and `TopComb.Kneser.Stretched` for the colorful-partition
+  characterization of the stretched sequence (`occurs_stretchedPts_iff`,
+  `exists_isColorfulTuple_of_imagesMeet_affMap_stretched`);
+* the stable-family modules of `TopComb.Kneser` for the chromatic and defect bounds
+  (`familyChromatic_kSets`, `familyChromatic_two_stable_kSets`,
+  `familyChromatic_almost_transversal_kSets`, `not_familyColorable_of_colorabilityDefect`,
+  `not_familyColorable_of_tcdWitness`, `not_familyColorable_transversal_of_tcdWitness`,
+  `stableKneserBound_mul`);
+* `TopComb.Connectivity` and `TopComb.Tverberg.HellMatching` for the matching constraint
+  (`tverbergCx_avoidMatching`);
+* `TopComb.Kneser.Box`, `TopComb.Kneser.CompleteBox` and `TopComb.Kneser.SphereTransfer` for
+  the box complex and the deleted join (`le_hypergraphChromatic_of_box_connBelow`,
+  `not_exists_affine_complete_boxMap`, `exists_deletedJoin_sphereMap`), with
+  `TopComb.Volovikov.volovikovInput` for the prime-power representation obstruction and
+  `TopComb.exists_eq_zero_of_representation` for Lemma 5.1;
+* `IntersectionPatterns.example_4_11`, through the packages for arXiv:1502.00947 and
+  arXiv:2612.02152, for the non-prime-power remarks;
+* the vendored Schrijver theorem and colorful Carathéodory theorem in `PaperLib`, with
+  provenance and licenses in [`NOTICE`](../../lib/Vendor/PaperLib/NOTICE).
+
+## Building and checking
+
+```bash
+../../scripts/fetch-cache.sh    # prebuilt Mathlib and TauCeti oleans (shared .lake/packages)
+lake build                      # this package and the packages it requires
+scripts/verify.sh               # build, axiom audit, kernel replay of this package's modules
+```
+
+`scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
+(the statement of every result and a `#print axioms` guard for each), and replays the modules
+of this package through Lean's kernel with `leanchecker`. It also runs the library audit
+`Audit/Kneser.lean` and replays the shared stable-family, matching, box-complex, and deleted-join
+modules and the vendored Schrijver closure.
+[`verification.log`](verification.log) is the output of a run.
+
+## Layout
+
+```text
+StableKneser/Basic.lean         cited results and the colorful sequence
+StableKneser/Reduction.lean     the prime-factor reduction
+StableKneser/Alternating.lean   alternating unions of stable sets
+StableKneser/Main.lean          stable, transversal, and defect bounds
+StableKneser/Obstructions.lean  the non-prime-power remarks
+StableKneser/Box.lean           Volovikov's lemma and the box-complex theorem
+StableKneser/DeletedJoin.lean   the free sphere map on a deleted join
+Audit.lean                     statements and axiom checks
+scripts/verify.sh              verification of this package
+```
+
+## License and authorship
+
+Released under the Apache License 2.0 ([`LICENSE`](LICENSE)). Vendored code has its provenance
+and license notices in [`NOTICE`](../../lib/Vendor/PaperLib/NOTICE). The Lean code was written
+by AI coding agents under the direction of Florian Frick. Its correctness is checked by machine
+(build, axiom audit, kernel replay); the correspondence of the Lean statements with the paper is
+described above.

@@ -27,7 +27,8 @@ open TopComb.Postnikov (pull)
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem detected {p : ℕ} (a : H X p) (ha : a ≠ 0) :
+/-- Over `F₂` a nonzero cohomology class pairs nontrivially with some homology class. -/
+theorem exists_kronecker_ne_zero {p : ℕ} (a : H X p) (ha : a ≠ 0) :
     ∃ x, (TopCat.of X).singularKronecker F p a x ≠ 0 := by
   by_contra! hz
   apply ha
@@ -39,8 +40,8 @@ private theorem detected {p : ℕ} (a : H X p) (ha : a ≠ 0) :
 /-- Over F₂ the external product of two nonzero singular cohomology classes is nonzero. -/
 theorem external_cup_ne_zero {p q n : ℕ} (h : p+q=n) (a : H X p) (b : H Y q) (ha : a ≠ 0) (hb : b ≠ 0) :
     cup h (pull (ContinuousMap.fst : C(X×Y,X)) R p a) (pull (ContinuousMap.snd : C(X×Y,Y)) R q b) ≠ 0 := by
-  obtain ⟨x,hx⟩ := detected a ha
-  obtain ⟨y,hy⟩ := detected b hb
+  obtain ⟨x,hx⟩ := exists_kronecker_ne_zero a ha
+  obtain ⟨y,hy⟩ := exists_kronecker_ne_zero b hb
   obtain ⟨z,hz⟩ := TopCat.exists_singularKronecker_singularCup_fst_snd_eq_mul (k := F)
     (TopCat.of X) (TopCat.of Y) h a b x y
   intro he

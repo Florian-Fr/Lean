@@ -5,9 +5,15 @@ public import GHSpheres.AllScales
 public import GHSpheres.Asymptotics
 public import GHSpheres.Background
 public import GHSpheres.CircleModulus
+public import GHSpheres.CriticalScales
 public import GHSpheres.DubinsSchwarz
 public import GHSpheres.Euclidean
 public import GHSpheres.HemisphereLower
 public import GHSpheres.ModulusRips
 public import GHSpheres.ModulusSharp
-public import GHSpheres.SimplexThreshold
+public import GHSpheres.Remark55
+public import GHSpheres.Remark58
+public import GHSpheres.Remark59
+public import GHSpheres.ScaleConventions
+public import TopComb.Rips.Critical.SimplexThreshold
+public import GHSpheres.Table

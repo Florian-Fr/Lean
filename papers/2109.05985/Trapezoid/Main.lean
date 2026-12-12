@@ -14,6 +14,7 @@ namespace Trapezoid
 
 open TauCeti
 open TopComb.Examples
+open TopComb (DisjointBits)
 
 private theorem sphere_nonzero {q : ℕ} (z : Sphere q) : z.val ≠ 0 := by
   have hz : ‖z.val‖ = 1 := by simp

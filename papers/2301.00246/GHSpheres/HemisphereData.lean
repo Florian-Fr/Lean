@@ -8,6 +8,8 @@ public import TopComb.Rips.Angular
 
 namespace GHSpheres
 
+open TopComb.Rips
+
 open TopComb Real
 
 /-- The equatorial belt is within π/6 of its projection. Each point of the

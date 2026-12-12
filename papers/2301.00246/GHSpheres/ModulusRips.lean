@@ -12,6 +12,8 @@ public import GHSpheres.ChordModulus
 noncomputable section
 namespace GHSpheres
 
+open TopComb.Rips
+
 open TopComb PreAbstractSimplicialComplex AbstractSimplicialComplex
 open scoped ENNReal
 attribute [local instance] Classical.decEq
@@ -28,7 +30,7 @@ theorem lemma74 [CompactSpace X] (f : X → Y) {ε : ℝ} (hε : 0 < ε) :
       (∀ x, F x = f x) ∧ ∀ (τ : X → X) (ι : Y → Y) (ht : Isometry τ) (hi : Isometry ι),
         (∀ x, f (τ x) = ι (f x)) → ∀ z,
           F.realizationMap (ripsAction ha.le τ ht z) = extendedRipsAction _ hi (F.realizationMap z) := by
-  obtain ⟨a,ha,near⟩ := lemma74_scale f hε
+  obtain ⟨a,ha,near⟩ := exists_scale_lt_modDisc_add f hε
   let F : SimplicialMap (ripsComplex X ha.le).toPreAbstractSimplicialComplex
       (extendedRips Y (modDisc f + ENNReal.ofReal ε)).toPreAbstractSimplicialComplex :=
     relationMap _ _ f (fun x y (h : dist x y ≤ a) => (near x y h).le)

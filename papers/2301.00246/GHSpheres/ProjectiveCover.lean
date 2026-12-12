@@ -1,6 +1,6 @@
 module
 
-public import GHSpheres.CriticalScale
+public import TopComb.Rips.Critical.CriticalScale
 public import TopComb.Rips.CoverIndex
 
 @[expose] public section
@@ -9,6 +9,8 @@ public import TopComb.Rips.CoverIndex
 
 noncomputable section
 namespace GHSpheres
+
+open TopComb.Rips
 
 open TopComb TopComb.Examples Real Filter Topology
 

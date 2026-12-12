@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build, audit all public statements, and replay the package's and the shared fair-division proof
-# modules.
+# modules, with the Tau Ceti and vendored PaperLib modules they rely on.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -20,4 +20,10 @@ while IFS= read -r module; do
 done < <(find ../../lib/TopComb/FairDivision -name '*.lean' | sed -e 's|^../../lib/||' -e 's/\.lean$//' -e 's|/|.|g' | sort)
 lake env leanchecker -v TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
 lake env leanchecker -v TauCeti.Analysis.Convex.SimplicialComplex.Interpolation
+lake env leanchecker -v TauCeti.Analysis.Convex.SimplicialComplex.Subdivision
+while IFS= read -r module; do
+  lake env leanchecker -v "$module"
+done < <(printf 'PaperLib.AlgebraicTopology.SimplicialComplex.%s\n' \
+  Pseudomanifold Sperner KuhnTriangulation.Grid KuhnTriangulation.Pseudomanifold \
+  KuhnTriangulation.Boundary SimplexTriangulation.Basic SimplexTriangulation.General)
 echo "SecretPreferences verification passed."

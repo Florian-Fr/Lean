@@ -171,3 +171,121 @@ import FewVertices
 /-- info: 'FewVertices.topological_radon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms FewVertices.topological_radon
+
+#check FewVertices.remark11
+/-- info: 'FewVertices.remark11' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.remark11
+
+#check FewVertices.remark11_completeGraph
+/-- info: 'FewVertices.remark11_completeGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.remark11_completeGraph
+
+#check FewVertices.remark11_embedsLinearly
+/-- info: 'FewVertices.remark11_embedsLinearly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.remark11_embedsLinearly
+
+#check FewVertices.remark11_not_strictly_supported
+/-- info: 'FewVertices.remark11_not_strictly_supported' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.remark11_not_strictly_supported
+
+#check FewVertices.remark11_no_inscribed_realization
+/-- info: 'FewVertices.remark11_no_inscribed_realization' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.remark11_no_inscribed_realization
+
+#check FewVertices.InscribedRealization.extremePoints_eq_vertices
+/-- info: 'FewVertices.InscribedRealization.extremePoints_eq_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.InscribedRealization.extremePoints_eq_vertices
+
+#check FewVertices.InscribedRealization.finrank_direction
+/-- info: 'FewVertices.InscribedRealization.finrank_direction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.InscribedRealization.finrank_direction
+
+#check FewVertices.InscribedRealization.face_subset_frontier
+/-- info: 'FewVertices.InscribedRealization.face_subset_frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.InscribedRealization.face_subset_frontier
+
+#check FewVertices.InscribedRealization.affine_injOn
+/-- info: 'FewVertices.InscribedRealization.affine_injOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.InscribedRealization.affine_injOn
+
+#check FewVertices.InscribedRealization.affine_mapsTo_frontier
+/-- info: 'FewVertices.InscribedRealization.affine_mapsTo_frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.InscribedRealization.affine_mapsTo_frontier
+
+#check FewVertices.InscribedRealization.embedsLinearly
+/-- info: 'FewVertices.InscribedRealization.embedsLinearly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.InscribedRealization.embedsLinearly
+
+-- Problem 10 is an open problem, stated as a definition; there is nothing to prove.
+#check FewVertices.Problem10
+
+#check FewVertices.problem10_three
+/-- info: 'FewVertices.problem10_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.problem10_three
+
+#check FewVertices.remark11_triangle_card
+/-- info: 'FewVertices.remark11_triangle_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.remark11_triangle_card
+
+#check FewVertices.remark11_boundary
+/-- info: 'FewVertices.remark11_boundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.remark11_boundary
+
+#check FewVertices.remark11_link
+/-- info: 'FewVertices.remark11_link' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.remark11_link
+
+#check FewVertices.remark11_ball
+/-- info: 'FewVertices.remark11_ball' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.remark11_ball
+
+#check FewVertices.barnetteFacets_eq
+/-- info: 'FewVertices.barnetteFacets_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.barnetteFacets_eq
+
+#check FewVertices.barnette_vertex
+/-- info: 'FewVertices.barnette_vertex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.barnette_vertex
+
+#check FewVertices.sevenVertexComplex_subset_barnette
+/-- info: 'FewVertices.sevenVertexComplex_subset_barnette' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.sevenVertexComplex_subset_barnette
+
+#check FewVertices.barnette_missing_edge
+/-- info: 'FewVertices.barnette_missing_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.barnette_missing_edge
+
+#check FewVertices.barnette_sphere
+/-- info: 'FewVertices.barnette_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.barnette_sphere
+
+#check FewVertices.barnette_not_strictly_supported
+/-- info: 'FewVertices.barnette_not_strictly_supported' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.barnette_not_strictly_supported
+
+#check FewVertices.barnette_embedsLinearly
+/-- info: 'FewVertices.barnette_embedsLinearly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FewVertices.barnette_embedsLinearly

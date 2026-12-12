@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Build, audit, and replay the paper and its shared stable-Kneser modules.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+unset LEAN_PATH
+export LAKE_CONFIG="$PWD/../../scripts/lake-cache.toml"
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+echo "Toolchain"
+lake env lean --version
+shared_modules=(
+  TopComb.Kneser.Stable
+  TopComb.Kneser.Stretched
+  TopComb.Kneser.Defect
+  TopComb.Kneser.AFL
+  TopComb.Kneser.Transversal
+  TopComb.Kneser.Schrijver
+  TopComb.Kneser.ColorabilityDefect
+  TopComb.Kneser.UniformDefect
+  TopComb.Kneser.ColorfulStable
+  TopComb.Kneser.Restriction
+  TopComb.Kneser.DefectRestriction
+  TopComb.Kneser.Product
+  TopComb.Kneser.StableProduct
+  TopComb.Kneser.AlmostDefect
+  TopComb.Kneser.AlmostBounds
+  TopComb.Kneser.StableBounds
+  TopComb.Kneser.Box
+  TopComb.Kneser.CompleteBox
+  TopComb.Kneser.DeletedJoinConstraint
+  TopComb.Kneser.DeletedJoinMap
+  TopComb.Kneser.CyclicSphere
+  TopComb.Kneser.SphereTransfer
+  TopComb.Tverberg.ChessboardGraph
+  TopComb.Tverberg.MatchingPartition
+  TopComb.Tverberg.HellMatching
+)
+vendor_modules=(
+  PaperLib.Combinatorics.SetFamily.ErdosKoRado
+  PaperLib.Combinatorics.SimpleGraph.Kneser
+  PaperLib.Combinatorics.SimpleGraph.Schrijver.Defs
+  PaperLib.Combinatorics.SimpleGraph.Schrijver.Chromatic
+  PaperLib.Topology.BorsukUlam.AntipodalSphere
+  PaperLib.Topology.BorsukUlam.KuhnParity
+  PaperLib.Topology.BorsukUlam.OctahedralTucker
+  PaperLib.Topology.BorsukUlam.SphereCap
+  PaperLib.Topology.BorsukUlam.SphereLabeling
+  PaperLib.Topology.BorsukUlam.WindingDegree
+)
+mapfile -t paper_modules < <(
+  find StableKneser -name "*.lean" | sed -e "s/\.lean$//" -e "s|/|.|g" | sort
+)
+replay_modules=("${paper_modules[@]}" "${shared_modules[@]}" "${vendor_modules[@]}")
+# The library audit also checks the Kneser modules of arXiv:1607.01003.
+audit_modules=(TopComb.Kneser.Greedy TopComb.Kneser.Sarkaria TopComb.Kneser.Hypergraph)
+lake --wfail build StableKneser "${replay_modules[@]/#/+}" "${audit_modules[@]/#/+}"
+echo "Paper declarations and transitive axioms"
+lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
+echo "Shared declarations and transitive axioms"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Kneser.lean
+echo "Replaying the paper, shared modules, and Schrijver closure through Lean's kernel"
+# The root module contains imports only; every declaration-bearing module is replayed separately.
+printf '%s\n' "${replay_modules[@]}" |
+  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+echo "Paper, shared stable-Kneser modules, and Schrijver closure verification passed."

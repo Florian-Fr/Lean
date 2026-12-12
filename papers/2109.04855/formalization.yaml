@@ -6,7 +6,8 @@ project:
   description: >-
     The forbidden-set characterization of sphere embeddings, bounds obtained from matchings
     and face counts, inscribed convex realizations, the spherical and Euclidean Fáry theorems,
-    and the missing-edge criterion for a linear embedding of a triangulated sphere.
+    the missing-edge criterion for a linear embedding of a triangulated sphere, the seven-vertex
+    3-ball of Remark 11 and Barnette's sphere.
   authors:
     - "AI coding agents under the direction of Florian Frick"
   responsible_maintainers:
@@ -22,7 +23,7 @@ sources:
       - "Steven Simon"
     id: "arXiv:2109.04855"
     type: "article"
-    location: "Version 2, Sections 1–3. Theorems 1–4, 6, 7 and 9, Lemmas 5 and 8, and Corollary 12."
+    location: "Version 2, Sections 1–3. Theorems 1–4, 6, 7 and 9, Lemmas 5 and 8, Remark 11, Corollary 12, the paragraphs on Barnette's sphere, and Problem 10 as a definition."
     relationship: "formalizes"
     author_endorsement: "participated"
 
@@ -42,8 +43,14 @@ status:
   scope: >-
     All numbered theorem, lemma, and corollary statements, including the four quoted theorems
     of van Kampen–Flores, Sarkaria, topological Radon, and Erdős–Ko–Rado. The package also
-    treats the sharpness examples after Theorems 1 and 3. Problem 10 and the nonpolytopality
-    of the specific seven-vertex ball in Remark 11 are outside the proved results.
+    treats the sharpness examples after Theorems 1 and 3, Remark 11 including the description of
+    its seven-vertex complex as a 3-ball with octahedral boundary, and the statements about
+    Barnette's sphere: a triangulated 3-sphere containing that complex, not the boundary complex
+    of a convex 4-polytope, and linearly embedded in R^4. Problem 10 is open and stated as a
+    definition. Not formalized: the results cited for context (Brehm, Mani, Barnette's
+    polyhedral 2-complex), Barnette's classification of the nonpolytopal 3-spheres on eight
+    vertices, and the linear embedding of the Grünbaum–Sreedharan sphere, whose facet list the
+    paper does not reproduce.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -62,6 +69,14 @@ status:
     - {declaration: FewVertices.lemma8_rank_zero, file: FewVertices/MatchingPolytope.lean, sorry_count: 0}
     - {declaration: FewVertices.exists_inscribed_blocks, file: FewVertices/Inscribed.lean, sorry_count: 0}
     - {declaration: FewVertices.erdos_ko_rado_of_topological, file: FewVertices/Extremal.lean, sorry_count: 0}
+    - {declaration: FewVertices.remark11, file: FewVertices/Remark11.lean, sorry_count: 0}
+    - {declaration: FewVertices.remark11_embedsLinearly, file: FewVertices/SevenVertexEmbedding.lean, sorry_count: 0}
+    - {declaration: FewVertices.remark11_not_strictly_supported, file: FewVertices/SevenVertexObstruction.lean, sorry_count: 0}
+    - {declaration: FewVertices.remark11_ball, file: FewVertices/Remark11Ball.lean, sorry_count: 0}
+    - {declaration: FewVertices.remark11_boundary, file: FewVertices/Remark11Ball.lean, sorry_count: 0}
+    - {declaration: FewVertices.barnette_sphere, file: FewVertices/Barnette.lean, sorry_count: 0}
+    - {declaration: FewVertices.barnette_not_strictly_supported, file: FewVertices/Barnette.lean, sorry_count: 0}
+    - {declaration: FewVertices.barnette_embedsLinearly, file: FewVertices/Barnette.lean, sorry_count: 0}
     - {declaration: FewVertices.cor12, file: FewVertices/SphereMissingEdge.lean, sorry_count: 0}
     - {declaration: FewVertices.thm1_tight_partition, file: FewVertices/Sharpness.lean, sorry_count: 0}
     - {declaration: FewVertices.thm1_tight_simplexBoundary, file: FewVertices/Sharpness.lean, sorry_count: 0}
@@ -70,7 +85,7 @@ status:
 automation:
   methods:
     - method: "agent"
-      framework: "OpenAI Codex"
+      framework: "OpenAI Codex, Claude Code"
       tool_setup: >-
         Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build, an
         axiom audit and a kernel replay.
@@ -93,7 +108,18 @@ fidelity:
     author, gives an inscribed polytope that may have extra vertices, with exactly the n labels as
     vertices when some nonempty maximum matching has no singleton blocks; in positive rank the empty
     and singleton-only matchings can require an auxiliary vertex; in rank zero the realization is
-    empty.
+    empty. Remark 11: "not contained in any convex 4-polytope" is formalized as: no placement of
+    the seven vertices in R^4 gives each of the eleven listed tetrahedra a hyperplane through its
+    four vertices that is strictly positive on the other three (remark11_not_strictly_supported).
+    This implies that the complex is not a subcomplex of the boundary of a convex 4-polytope,
+    since each facet has a strictly supporting hyperplane. This convention is confirmed by the
+    author. The 3-ball of Remark 11 is stated topologically: a homeomorphism onto the closed unit
+    ball of R^3 taking the complex spanned by the triangles in exactly one tetrahedron onto the
+    unit sphere (remark11_ball), with that complex identified as the boundary of an octahedron
+    (remark11_boundary). This reading is confirmed by the author. That Barnette's sphere is not the
+    boundary complex of a convex
+    4-polytope is formalized in the sense of Remark 11, by strictly supporting hyperplanes for its
+    facets (barnette_not_strictly_supported). This encoding is confirmed by the author.
 
 alignment:
   namespace: "FewVertices"
@@ -119,6 +145,22 @@ alignment:
     - {source: "Lemma 8, rank-zero realization", lean: lemma8_rank_zero, module: FewVertices/MatchingPolytope.lean, status: proved}
     - {source: "Lemma 8, inscribed polytope for disjoint blocks", lean: exists_inscribed_blocks, module: FewVertices/Inscribed.lean, status: proved}
     - {source: "Theorem 9, Erdős–Ko–Rado (quoted)", lean: erdos_ko_rado_of_topological, module: FewVertices/Extremal.lean, status: proved}
-    - {source: "Problem 10", status: open, note: "The paper asks about d+4 and d+5 labels."}
-    - {source: "Remark 11", status: out-of-scope, note: "Nonpolytopality of the specified seven-vertex 3-ball."}
+    - {source: "Problem 10", lean: Problem10, module: FewVertices/Problem10.lean, status: not-asserted, note: "An open problem, stated as a definition for complexes on d+k labels; the paper asks about k = 4 and k = 5. This encoding is confirmed by the author."}
+    - {source: "Problem 10, the case of d+3 labels is Theorem 4", lean: problem10_three, module: FewVertices/Problem10.lean, status: proved}
+    - {source: "Problem 10, Brehm's Möbius strip (cited)", status: not-formalized, note: "Cited for context."}
+    - {source: "Remark 11", lean: remark11, module: FewVertices/Remark11.lean, status: proved}
+    - {source: "Remark 11, linear embedding in three-space", lean: remark11_embedsLinearly, module: FewVertices/SevenVertexEmbedding.lean, status: proved}
+    - {source: "Remark 11, not contained in a convex 4-polytope", lean: remark11_not_strictly_supported, module: FewVertices/SevenVertexObstruction.lean, status: proved, note: "Encoded by strictly supporting hyperplanes. This convention is confirmed by the author."}
+    - {source: "Remark 11, every edge is present", lean: remark11_completeGraph, module: FewVertices/Remark11.lean, status: proved}
+    - {source: "Remark 11, 3-ball with octahedral boundary", lean: remark11_ball, module: FewVertices/Remark11Ball.lean, status: proved, note: "A homeomorphism onto the closed unit ball taking the boundary complex onto the unit sphere."}
+    - {source: "Remark 11, the boundary is an octahedron", lean: remark11_boundary, module: FewVertices/Remark11Ball.lean, status: proved}
+    - {source: "Remark 11, every triangle lies in one or two tetrahedra", lean: remark11_triangle_card, module: FewVertices/Remark11Ball.lean, status: proved}
+    - {source: "Remark 11, the tetrahedra around v form an octahedron", lean: remark11_link, module: FewVertices/Remark11Ball.lean, status: proved}
+    - {source: "Barnette's sphere is a triangulated 3-sphere", lean: barnette_sphere, module: FewVertices/Barnette.lean, status: proved}
+    - {source: "Barnette's sphere contains the complex of Remark 11", lean: sevenVertexComplex_subset_barnette, module: FewVertices/Barnette.lean, status: proved}
+    - {source: "Barnette's sphere is not the boundary complex of a convex 4-polytope", lean: barnette_not_strictly_supported, module: FewVertices/Barnette.lean, status: proved, note: "Encoded by strictly supporting hyperplanes, as in Remark 11."}
+    - {source: "Barnette's sphere is one of two nonpolytopal 3-spheres on eight vertices (Barnette, cited)", status: not-formalized, note: "Needs an enumeration of the triangulated 3-spheres on eight vertices."}
+    - {source: "Grünbaum–Sreedharan sphere embeds linearly into R^4", status: not-formalized, note: "Needs the facet list of the sphere from Grünbaum and Sreedharan, which the paper does not reproduce."}
     - {source: "Corollary 12", lean: cor12, module: FewVertices/SphereMissingEdge.lean, status: proved}
+    - {source: "After Corollary 12, linear embedding of Barnette's sphere", lean: barnette_embedsLinearly, module: FewVertices/Barnette.lean, status: proved}
+    - {source: "Introduction, Mani's theorem and Barnette's polyhedral 2-complex (cited)", status: not-formalized, note: "Cited for context."}
