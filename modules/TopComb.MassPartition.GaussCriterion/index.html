@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MassPartition.GaussCriterion · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>GaussCriterion</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The equipartition criterion for nondegenerate Gaussians</h1>
+<p>Two hyperplanes ⟪u, x⟫ = a and ⟪v, x⟫ = b equipartition N(c, Σ), Σ positive definite, exactly when both contain c and u^T Σ v = 0: equation (3) of arXiv:2609.26723.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MassPartition.GaussCriterion</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MassPartition/GaussCriterion.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5aeb5056dcd04545">
+<h3><a href="#d-5aeb5056dcd04545">TopComb.MassPartition.sqrtCovariance</a></h3>
+<p>The square-root covariance operator used in Mathlib&#39;s definition of a Gaussian.</p><pre class="source" tabindex="0"><code>def sqrtCovariance (S : Matrix (Fin d) (Fin d) ℝ) : E d →L[ℝ] E d :=
+  Matrix.toEuclideanCLM (𝕜 := ℝ) (CFC.sqrt S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MassPartition/GaussCriterion.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64ab8e93b1b15d83">
+<h3><a href="#d-64ab8e93b1b15d83">TopComb.MassPartition.inner_sqrtCovariance_left</a></h3>
+<p>A square-root covariance operator is self-adjoint.</p><pre class="source" tabindex="0"><code>theorem inner_sqrtCovariance_left (S : Matrix (Fin d) (Fin d) ℝ) (u x : E d) :
+    inner ℝ (sqrtCovariance S u) x = inner ℝ u (sqrtCovariance S x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MassPartition/GaussCriterion.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6287e84f9cbc2a00">
+<h3><a href="#d-6287e84f9cbc2a00">TopComb.MassPartition.inner_sqrtCovariance</a></h3>
+<p>Inner products of the transformed normals are precisely covariance pairings.</p><pre class="source" tabindex="0"><code>theorem inner_sqrtCovariance {S : Matrix (Fin d) (Fin d) ℝ} (hS : S.PosSemidef)
+    (u v : E d) :
+    inner ℝ (sqrtCovariance S u) (sqrtCovariance S v) = u.ofLp ⬝ᵥ S *ᵥ v.ofLp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MassPartition/GaussCriterion.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7834d8fc11959eb1">
+<h3><a href="#d-7834d8fc11959eb1">TopComb.MassPartition.sqrtCovariance_ne_zero</a></h3>
+<p>Positive-definite covariance keeps each nonzero normal nonzero under its square root.</p><pre class="source" tabindex="0"><code>theorem sqrtCovariance_ne_zero {S : Matrix (Fin d) (Fin d) ℝ} (hS : S.PosDef)
+    {u : E d} (hu : u ≠ 0) : sqrtCovariance S u ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MassPartition/GaussCriterion.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fcf4fed59c67a1b7">
+<h3><a href="#d-fcf4fed59c67a1b7">TopComb.MassPartition.isEquipartition_multivariateGaussian_iff_sqrt</a></h3>
+<p>Pulling a Gaussian equipartition back to the standard Gaussian transforms its normals by the square root of the covariance and subtracts its mean from the offsets.</p><pre class="source" tabindex="0"><code>theorem isEquipartition_multivariateGaussian_iff_sqrt
+    (c : E d) (S : Matrix (Fin d) (Fin d) ℝ) (u v : E d) (a b : ℝ) :
+    IsEquipartition (multivariateGaussian c S) u a v b ↔
+      IsEquipartition (stdGaussian (E d))
+        (sqrtCovariance S u) (a - inner ℝ u c)
+        (sqrtCovariance S v) (b - inner ℝ v c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MassPartition/GaussCriterion.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a33ecc996854bb1">
+<h3><a href="#d-5a33ecc996854bb1">TopComb.MassPartition.isEquipartition_multivariateGaussian_iff</a></h3>
+<p>Gaussian equipartition criterion. Two affine hyperplanes equipartition a nondegenerate Gaussian exactly when both pass through its mean and their normals have zero covariance pairing.</p><pre class="source" tabindex="0"><code>theorem isEquipartition_multivariateGaussian_iff
+    {c : E d} {S : Matrix (Fin d) (Fin d) ℝ} {u v : E d} {a b : ℝ}
+    (hS : S.PosDef) (hu : u ≠ 0) (hv : v ≠ 0) :
+    IsEquipartition (multivariateGaussian c S) u a v b ↔
+      a = inner ℝ u c ∧ b = inner ℝ v c ∧ u.ofLp ⬝ᵥ S *ᵥ v.ofLp = 0</code></pre>
+<div class="actions">
+<a href="../../results/2609.26723/d-5a33ecc996854bb1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MassPartition/GaussCriterion.lean#L103">Source · L103 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/MassPartition.lean#L30">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7b3853867774fdff">
+<h3><a href="#d-7b3853867774fdff">TopComb.MassPartition.isEquipartition_multivariateGaussian_iff_nonzero</a></h3>
+<p>The same criterion including the necessary nonzero-normal conditions.</p><pre class="source" tabindex="0"><code>theorem isEquipartition_multivariateGaussian_iff_nonzero
+    {c : E d} {S : Matrix (Fin d) (Fin d) ℝ} {u v : E d} {a b : ℝ}
+    (hS : S.PosDef) :
+    IsEquipartition (multivariateGaussian c S) u a v b ↔
+      u ≠ 0 ∧ v ≠ 0 ∧ a = inner ℝ u c ∧ b = inner ℝ v c ∧
+        u.ofLp ⬝ᵥ S *ᵥ v.ofLp = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MassPartition/GaussCriterion.lean#L113">Source · L113 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/MassPartition.lean#L35">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Referenced by</h2>
+<a href="../../papers/2609.26723/">Counterexamples to the Ramos conjecture for two hyperplanes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.MassPartition.StandardGaussian/">TopComb.MassPartition.StandardGaussian</a></details>
+<details><summary>Imported by (4)</summary><a class="ref" href="../../modules/TopComb.MassPartition.Ellipsoid/">TopComb.MassPartition.Ellipsoid</a><a class="ref" href="../../modules/TopComb.MassPartition.Projection/">TopComb.MassPartition.Projection</a><a class="ref" href="../../modules/RamosCounterexamples.CommonNormals/">RamosCounterexamples.CommonNormals</a><a class="ref" href="../../modules/RamosCounterexamples.Transfer/">RamosCounterexamples.Transfer</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

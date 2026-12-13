@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cohomology.Integral.CoefficientChange · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>CoefficientChange</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Change of coefficients and cup products</h1>
+<p>Changing the target coefficients of singular cochains commutes with pullback, the Kronecker pairing and cup product for compatible pairings.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cohomology.Integral.CoefficientChange</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Integral/CoefficientChange.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-98d882d4155c148b">
+<h3><a href="#d-98d882d4155c148b">TopComb.Geometry.IntegralCup.chains</a></h3>
+<pre class="source" tabindex="0"><code>abbrev chains (X : Type) [TopologicalSpace X] :=
+  (TopCat.toSSet.obj (_root_.TopCat.of X)).chainComplex integers</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Integral/CoefficientChange.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ad8fed4846ca1be">
+<h3><a href="#d-5ad8fed4846ca1be">TopComb.Geometry.IntegralCup.changeCoeff</a></h3>
+<p>Postcompose singular cochains with a morphism of coefficient groups.</p><pre class="source" tabindex="0"><code>abbrev changeCoeff (f : A ⟶ B) (n : ℕ) : H X A n ⟶ H X B n :=
+  HomologicalComplex.homologyMap ((chains X).linearYonedaObjMap ℤ f) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Integral/CoefficientChange.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54d55dcba541c483">
+<h3><a href="#d-54d55dcba541c483">TopComb.Geometry.IntegralCup.change_id</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem change_id (n : ℕ) (x : H X A n) : changeCoeff (𝟙 A) n x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Integral/CoefficientChange.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-08dca8e4b78ef58b">
+<h3><a href="#d-08dca8e4b78ef58b">TopComb.Geometry.IntegralCup.change_pull</a></h3>
+<pre class="source" tabindex="0"><code>theorem change_pull (u : C(X,Y)) (g : A ⟶ B) (n : ℕ) (x : H Y A n) :
+    pull u _ n (changeCoeff g n x) = changeCoeff g n (pull u _ n x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Integral/CoefficientChange.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f9e63142b64f836">
+<h3><a href="#d-2f9e63142b64f836">TopComb.Geometry.IntegralCup.change_cup</a></h3>
+<p>Naturality in both input coefficients and the output coefficients.</p><pre class="source" tabindex="0"><code>theorem change_cup (f : A ⟶ A&#39;) (g : B ⟶ B&#39;) (t : E ⟶ E&#39;)
+    (μ : A ⊗ B ⟶ E) (ν : A&#39; ⊗ B&#39; ⟶ E&#39;) (ht : μ ≫ t = f ▷ B ≫ A&#39; ◁ g ≫ ν)
+    {p q d : ℕ} (h : p+q=d) (a : H X A p) (b : H X B q) :
+    changeCoeff t d (cup μ h a b) = cup ν h (changeCoeff f p a) (changeCoeff g q b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Integral/CoefficientChange.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-148454a27b14c5d3">
+<h3><a href="#d-148454a27b14c5d3">TopComb.Geometry.IntegralCup.change_prod_right</a></h3>
+<pre class="source" tabindex="0"><code>theorem change_prod_right (g : integers ⟶ B) {p q d : ℕ} (h : p+q=d) (a : IH X p) (b : IH X q) :
+    changeCoeff g d (prod h a b) = cup (λ_ B).hom h a (changeCoeff g q b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Integral/CoefficientChange.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05e9cdddba702e6c">
+<h3><a href="#d-05e9cdddba702e6c">TopComb.Geometry.IntegralCup.change_nonzero_of_pair</a></h3>
+<p>Nonzero integral evaluation survives any injective coefficient map.</p><pre class="source" tabindex="0"><code>theorem change_nonzero_of_pair {d : ℕ} (a : IH X d) (h : pairsNonzero a)
+    (g : integers ⟶ B) (hg : Function.Injective g) : changeCoeff g d a ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Integral/CoefficientChange.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (8)</summary><a class="ref" href="../../modules/TopComb.Cohomology.Integral.Monomials/">TopComb.Cohomology.Integral.Monomials</a><span class="ref muted">TauCeti.Algebra.Homology.Monoidal.Cup</span><span class="ref muted">all</span><span class="ref muted">all</span><span class="ref muted">all</span><a class="ref" href="../../modules/TopComb.Cohomology.Generated/">TopComb.Cohomology.Generated</a><a class="ref" href="../../modules/TopComb.Cohomology.Integral.Operators/">TopComb.Cohomology.Integral.Operators</a><a class="ref" href="../../modules/TopComb.Cohomology.Singular/">TopComb.Cohomology.Singular</a></details>
+<details><summary>Imported by (6)</summary><a class="ref" href="../../modules/TopComb.Cohomology.Flags.OrthogonalCuts/">TopComb.Cohomology.Flags.OrthogonalCuts</a><a class="ref" href="../../modules/TopComb.Cohomology.Grassmann.PluckerPowers/">TopComb.Cohomology.Grassmann.PluckerPowers</a><a class="ref" href="../../modules/TopComb.Cohomology.Grassmann.RealDegreeFour/">TopComb.Cohomology.Grassmann.RealDegreeFour</a><a class="ref" href="../../modules/TopComb.Cohomology.Integral.CastCoefficients/">TopComb.Cohomology.Integral.CastCoefficients</a><a class="ref" href="../../modules/TopComb.Cohomology.LieGroups.UnitaryCupOne/">TopComb.Cohomology.LieGroups.UnitaryCupOne</a><a class="ref" href="../../modules/TopComb.Cohomology.Projective.ModTwoPowers/">TopComb.Cohomology.Projective.ModTwoPowers</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

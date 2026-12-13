@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Tverberg.Constraints.BMZMixed · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>BMZMixed</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The mixed-color deduction from optimal colored Tverberg</h1>
+<p>Theorem 9.2 of *Tverberg plus constraints*. Small classes are retained in the BMZ coloring, large classes are split into singleton colors, and a distance constraint enforces the original large colors. A finite vertex selection reduces arbitrarily large classes to 2r-1 vertices.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Tverberg.Constraints.BMZMixed</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/BMZMixed.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-82f08d87a109bea9">
+<h3><a href="#d-82f08d87a109bea9">TopComb.splitLargeColors</a></h3>
+<p>Retain the first ℓ colors and give each vertex in a remaining class its own new color.</p><pre class="source" tabindex="0"><code>def splitLargeColors (col : Fin (N + 1) → Fin (ℓ + k)) :
+    Fin (N + 1) → Fin (ℓ + (N + 1)) :=
+  fun v =&gt; Fin.addCases (Fin.castAdd (N + 1)) (fun _ =&gt; Fin.natAdd ℓ v) (col v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/BMZMixed.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06af011c8ac95fe6">
+<h3><a href="#d-06af011c8ac95fe6">TopComb.splitLargeColors_eq_left_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem splitLargeColors_eq_left_iff (col : Fin (N + 1) → Fin (ℓ + k))
+    (v : Fin (N + 1)) (t : Fin ℓ) :
+    splitLargeColors col v = Fin.castAdd (N + 1) t ↔ col v = Fin.castAdd k t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/BMZMixed.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c751d5e55ea67658">
+<h3><a href="#d-c751d5e55ea67658">TopComb.eq_of_splitLargeColors_eq_right</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_of_splitLargeColors_eq_right (col : Fin (N + 1) → Fin (ℓ + k))
+    {v w : Fin (N + 1)} (h : splitLargeColors col v = Fin.natAdd ℓ w) : v = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/BMZMixed.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f76131d6671431c8">
+<h3><a href="#d-f76131d6671431c8">TopComb.BMZInput.mixed_of_bounded</a></h3>
+<p>Mixed classes bounded by r-1 and 2r-1, respectively, at the constraint-method threshold.</p><pre class="source" tabindex="0"><code>theorem BMZInput.mixed_of_bounded (hBMZ : BMZInput r (d + k)) (hr : 2 ≤ r)
+    (hN : (r - 1) * (d + 1 + k) ≤ N)
+    (col : Fin (N + 1) → Fin (ℓ + k))
+    (hsmall : ∀ t : Fin ℓ, (univ.filter fun v =&gt; col v = Fin.castAdd k t).card ≤ r - 1)
+    (hlarge : ∀ t : Fin k, (univ.filter fun v =&gt; col v = Fin.natAdd ℓ t).card ≤ 2 * r - 1)
+    (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f (Simplex N)) :
+    ∃ σ : Fin r → Finset (Fin (N + 1)), IsTvPartition f σ ∧
+      ∀ i, Set.InjOn col (σ i : Set (Fin (N + 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/BMZMixed.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a319df809b9e21b0">
+<h3><a href="#d-a319df809b9e21b0">TopComb.exists_subset_color_counts</a></h3>
+<p>Select any prescribed number of vertices from each color class.</p><pre class="source" tabindex="0"><code>theorem exists_subset_color_counts {V C : Type*} [Fintype V] [Fintype C]
+    [DecidableEq V] [DecidableEq C] (col : V → C) (b : C → ℕ)
+    (hb : ∀ t, b t ≤ (univ.filter fun v =&gt; col v = t).card) :
+    ∃ S : Finset V, S.card = ∑ t, b t ∧
+      ∀ t, (S.filter fun v =&gt; col v = t).card = b t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/BMZMixed.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd94475d899275ea">
+<h3><a href="#d-dd94475d899275ea">TopComb.BMZInput.mixed</a></h3>
+<p>Theorem 9.2, conditional on BMZ in dimension d+k. The paper&#39;s integer inequality smallMass &gt; (r-1)(d-k+1)-k is written in the equivalent form below, which does not use truncated subtraction on natural numbers.</p><pre class="source" tabindex="0"><code>theorem BMZInput.mixed (hBMZ : BMZInput r (d + k)) (hr : 2 ≤ r)
+    (col : Fin (N + 1) → Fin (ℓ + k))
+    (hsmall : ∀ t : Fin ℓ, (univ.filter fun v =&gt; col v = Fin.castAdd k t).card ≤ r - 1)
+    (hlarge : ∀ t : Fin k, 2 * r - 1 ≤ (univ.filter fun v =&gt; col v = Fin.natAdd ℓ t).card)
+    (hmass : (r - 1) * (d + k + 1) &lt;
+      (∑ t : Fin ℓ, (univ.filter fun v =&gt; col v = Fin.castAdd k t).card) + k * (2 * r - 1))
+    (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f (Simplex N)) :
+    ∃ σ : Fin r → Finset (Fin (N + 1)), IsTvPartition f σ ∧
+      ∀ i, Set.InjOn col (σ i : Set (Fin (N + 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/BMZMixed.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/TverbergConstraints.lean#L172">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1eaa43ccf254dfb1">
+<h3><a href="#d-1eaa43ccf254dfb1">TopComb.mixed_mass_condition_iff</a></h3>
+<p>The mixed-color hypothesis in its printed integer form is equivalent to the vertex count used after truncating the large classes.</p><pre class="source" tabindex="0"><code>theorem mixed_mass_condition_iff (hr : 2 ≤ r) (m : ℕ) :
+    ((r : ℤ) - 1) * ((d : ℤ) - k + 1) - k &lt; m ↔
+      (r - 1) * (d + k + 1) &lt; m + k * (2 * r - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/BMZMixed.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Tverberg.Constraints.BMZ/">TopComb.Tverberg.Constraints.BMZ</a><a class="ref" href="../../modules/TopComb.Tverberg.Constraints.Distance/">TopComb.Tverberg.Constraints.Distance</a><a class="ref" href="../../modules/TopComb.Prescribable.Exact/">TopComb.Prescribable.Exact</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TverbergConstraints.Section9Mixed/">TverbergConstraints.Section9Mixed</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

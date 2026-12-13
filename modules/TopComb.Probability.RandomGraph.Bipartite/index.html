@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Probability.RandomGraph.Bipartite · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Bipartite</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Deleting edges, random bipartite subgraphs and an upper tail</h1>
+<p>* sum_prod_mul_ite_le_card_le: upper tail for independent types: P(#{w | τ w ∈ S} ≥ a) ≤ exp (2 |W| π(S) - a), by the exponential moment E[e^{#}]; * map_inf_inhomogeneousRandomMeasure: deleting edges. If G is the independent-edge random graph with probabilities p and F is a fixed graph, G ⊓ F is the independent-edge random graph with probabilities p e · 1[e ∈ F]; * biGraph S A: the complete bipartite graph between A and S \ A; * real_not_hasGap_inf_biGraph_le: the edges of an independent-edge ra…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Probability.RandomGraph.Bipartite</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Probability/RandomGraph/Bipartite.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-27dcfb9ec868602b">
+<h3><a href="#d-27dcfb9ec868602b">TopComb.RandomGraph.sum_prod_mul_ite_le_card_le</a></h3>
+<p>Upper tail for independent types.</p><pre class="source" tabindex="0"><code>theorem sum_prod_mul_ite_le_card_le {W T : Type*} [Fintype W] [DecidableEq W] [Fintype T]
+    [DecidableEq T] (π : T → ℝ) (hπ : ∀ t, 0 ≤ π t) (hsum : ∑ t, π t = 1) (S : Finset T)
+    (a : ℝ) :
+    ∑ τ : W → T, (∏ w, π (τ w)) *
+        (if a ≤ ((univ.filter fun w =&gt; τ w ∈ S).card : ℝ) then 1 else 0) ≤
+      Real.exp (2 * (Fintype.card W * ∑ t ∈ S, π t) - a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Probability/RandomGraph/Bipartite.lean#L32">Source · L32 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/JoinChains.lean#L63">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3b71e97b69b102cf">
+<h3><a href="#d-3b71e97b69b102cf">TopComb.RandomGraph.map_inf_inhomogeneousRandomMeasure</a></h3>
+<p>Deleting edges. The intersection of the independent-edge random graph with probabilities p with a fixed graph F is the independent-edge random graph with probabilities p e · 1[e ∈ F].</p><pre class="source" tabindex="0"><code>theorem map_inf_inhomogeneousRandomMeasure (p : Sym2 V → I) (F : SimpleGraph V) :
+    (inhomogeneousRandomMeasure V p).map (· ⊓ F) =
+      inhomogeneousRandomMeasure V fun e =&gt; if e ∈ F.edgeSet then p e else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Probability/RandomGraph/Bipartite.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/JoinChains.lean#L68">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1a3636eaadf07d2e">
+<h3><a href="#d-1a3636eaadf07d2e">TopComb.RandomGraph.real_not_hasGap_induce_le_of_const</a></h3>
+<p>If all pairs inside S are edges with the same probability q, the subgraph induced on S has spectral gap below μ with at most the probability that G(|S|, q) has.</p><pre class="source" tabindex="0"><code>theorem real_not_hasGap_induce_le_of_const [DecidableEq V] (p : Sym2 V → I) (S : Finset V)
+    (q : I) (hp : ∀ u ∈ S, ∀ v ∈ S, u ≠ v → p s(u, v) = q) (μ : ℝ) :
+    (inhomogeneousRandomMeasure V p).real {G | ¬ Spectral.HasGap (G.induce (S : Set V)) μ} ≤
+      (G(Fin S.card, q)).real {H | ¬ Spectral.HasGap H μ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Probability/RandomGraph/Bipartite.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/JoinChains.lean#L73">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-95ba60bbdf9d64d4">
+<h3><a href="#d-95ba60bbdf9d64d4">TopComb.RandomGraph.biGraph</a></h3>
+<p>The complete bipartite graph between A and S \ A.</p><pre class="source" tabindex="0"><code>def biGraph (S A : Finset V) : SimpleGraph V where
+  Adj u v := u ∈ S ∧ v ∈ S ∧ (u ∈ A ↔ v ∉ A)
+  symm := ⟨fun _ _ h =&gt; ⟨h.2.1, h.1, by tauto⟩⟩
+  loopless := ⟨fun _ h =&gt; by tauto⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Probability/RandomGraph/Bipartite.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69f0809ac73c4e88">
+<h3><a href="#d-69f0809ac73c4e88">TopComb.RandomGraph.real_not_hasGap_inf_biGraph_le</a></h3>
+<p>Random bipartite subgraphs are expanders. If all pairs between A ⊆ S and S \ A are edges with probability q, the bipartite subgraph between A and S \ A of the independent-edge random graph has spectral gap at least 1 - ε outside an event of probability at most |S| e^{-δ/4} + 2 e^{-t²/128}, under the hypotheses of crossProb_real_not_hasGap_le.</p><pre class="source" tabindex="0"><code>theorem real_not_hasGap_inf_biGraph_le (p : Sym2 V → I) (S A : Finset V) (hAS : A ⊆ S) (q : I)
+    (hp : ∀ u ∈ A, ∀ v ∈ S, v ∉ A → p s(u, v) = q) {δ sg t ε : ℝ} (hδ : 0 &lt; δ)
+    (hA : 2 * δ ≤ q * A.card) (hAc : 2 * δ ≤ q * (S \ A).card) (hsg : 0 ≤ sg)
+    (hvar : (q : ℝ) * (1 - q) ≤ sg ^ 2) (ht : 0 ≤ t) (hε : ε &lt; 1)
+    (hM : 16 * sg * Real.sqrt (S.card : ℝ) + 96 * ((Nat.log 2 S.card + 1 : ℕ) : ℝ) ^ 2 + t ≤
+      ε * δ) :
+    (inhomogeneousRandomMeasure V p).real {H | ¬ Spectral.HasGap (H ⊓ biGraph S A) (1 - ε)} ≤
+      S.card * Real.exp (-δ / 4) + 2 * Real.exp (-(t ^ 2) / 128)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Probability/RandomGraph/Bipartite.lean#L205">Source · L205 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/JoinChains.lean#L78">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.Spectral/">TopComb.Probability.RandomGraph.Spectral</a><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.Tail/">TopComb.Probability.RandomGraph.Tail</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/RandomInvolution.LinkGap/">RandomInvolution.LinkGap</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

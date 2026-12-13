@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLTop.Codim · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Codim</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Codimension two: self-intersections and generic paths</h1>
+<p>Foundations for the PL proof of [paper, Thm. 6.1].</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLTop.Codim</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-58661b57c22bf1cf">
+<h3><a href="#d-58661b57c22bf1cf">TopComb.dimLE_of_subset</a></h3>
+<p>A subset of one affine subspace of dimension ≤ k has dimension ≤ k.</p><pre class="source" tabindex="0"><code>theorem dimLE_of_subset {S : Set E} {P : AffineSubspace ℝ E} (hSP : S ⊆ P) {k : ℤ}
+    (hk : (finrank ℝ P.direction : ℤ) ≤ k) : DimLE S k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ebe41baa49f957e">
+<h3><a href="#d-8ebe41baa49f957e">TopComb.DimLE.union</a></h3>
+<pre class="source" tabindex="0"><code>theorem DimLE.union {S T : Set E} {k : ℤ} (hS : DimLE S k) (hT : DimLE T k) :
+    DimLE (S ∪ T) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9c2dc1648e7eca7">
+<h3><a href="#d-a9c2dc1648e7eca7">TopComb.DimLE.biUnion</a></h3>
+<p>A finite union of sets of dimension ≤ k has dimension ≤ k.</p><pre class="source" tabindex="0"><code>theorem DimLE.biUnion {ι : Type*} {s : Set ι} (hs : s.Finite) {S : ι → Set E} {k : ℤ}
+    (h : ∀ i ∈ s, DimLE (S i) k) : DimLE (⋃ i ∈ s, S i) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e750f6625582b49">
+<h3><a href="#d-6e750f6625582b49">TopComb.DimLE.image</a></h3>
+<p>Affine images do not raise the dimension.</p><pre class="source" tabindex="0"><code>theorem DimLE.image [FiniteDimensional ℝ E] {S : Set E} {k : ℤ} (h : DimLE S k)
+    (φ : E →ᵃ[ℝ] F) : DimLE (φ &#39;&#39; S) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a3a15752f485505">
+<h3><a href="#d-0a3a15752f485505">TopComb.selfInt</a></h3>
+<p>The self-intersection set SI(f) ∩ σ: points of the face σ with a second preimage in |K|.</p><pre class="source" tabindex="0"><code>def selfInt (K : Cx N) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (σ : Finset (Fin (N + 1))) :
+    Set (Fin (N + 1) → ℝ) :=
+  {p | p ∈ face σ ∧ ∃ q ∈ K.space, q ≠ p ∧ f q = f p}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-416d9eac0ae8c3e1">
+<h3><a href="#d-416d9eac0ae8c3e1">TopComb.IsStrongGP.dimLE_selfInt</a></h3>
+<p>SI(f) ∩ σ has codimension ≥ 2 in σ. If f is strongly in general position and all faces of K have dimension ≤ d - 2, then SI(f) ∩ σ lies in finitely many affine subspaces of dimension ≤ dim σ - 2: it is covered by the projections of the double-point sets coinSet f (σ, τ), of dimension ≤ dim σ + dim τ - d.</p><pre class="source" tabindex="0"><code>theorem IsStrongGP.dimLE_selfInt {K : Cx N} {f : (Fin (N + 1) → ℝ) → Fin d → ℝ}
+    (hf : IsStrongGP K f) (hK : ∀ τ ∈ K.faces, #τ + 1 ≤ d) {σ : Finset (Fin (N + 1))}
+    (hσ : σ ∈ K.faces) : DimLE (selfInt K f σ) ((#σ : ℤ) - 3)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L264">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8476ea3ce718bf3b">
+<h3><a href="#d-8476ea3ce718bf3b">TopComb.exists_mem_forall_not_mem</a></h3>
+<p>Generic points. Let O contain the points c₀ + t • v, 0 &lt; t &lt; ε(v), for every direction v ∈ W. Then O is not covered by finitely many affine subspaces Qᵢ with W ⊄ direction Qᵢ. Take v ∈ W outside all direction Qᵢ; an affine subspace containing two points of the ray c₀ + t • v contains its direction v.</p><pre class="source" tabindex="0"><code>theorem exists_mem_forall_not_mem {O : Set E} {W : Submodule ℝ E} {c₀ : E}
+    (hO : ∀ v ∈ W, ∃ ε &gt; 0, ∀ t ∈ Set.Ioo (0 : ℝ) ε, c₀ + t • v ∈ O)
+    {n : ℕ} (Q : Fin n → AffineSubspace ℝ E) (hQ : ∀ i, ¬ W ≤ (Q i).direction) :
+    ∃ c ∈ O, ∀ i, c ∉ Q i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ec8daf457e94613">
+<h3><a href="#d-3ec8daf457e94613">TopComb.finrank_direction_affineSpan_insert_le</a></h3>
+<p>The affine span of a point and an affine subspace has dimension at most one more.</p><pre class="source" tabindex="0"><code>theorem finrank_direction_affineSpan_insert_le [FiniteDimensional ℝ E] (e : E)
+    (P : AffineSubspace ℝ E) :
+    finrank ℝ (affineSpan ℝ (insert e (P : Set E))).direction ≤ finrank ℝ P.direction + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7368512b66142da5">
+<h3><a href="#d-7368512b66142da5">TopComb.exists_two_segment_avoiding</a></h3>
+<p>Generic two-segment paths. Let O be relatively open along W at c₀, and let S have codimension ≥ 2 relative to W (dim S + 2 ≤ dim W). For any two points a, b there is c ∈ O such that the segments a → c and c → b meet S at most in a and b.</p><pre class="source" tabindex="0"><code>theorem exists_two_segment_avoiding [FiniteDimensional ℝ E] {O : Set E} {W : Submodule ℝ E}
+    {c₀ : E} (hO : ∀ v ∈ W, ∃ ε &gt; 0, ∀ t ∈ Set.Ioo (0 : ℝ) ε, c₀ + t • v ∈ O)
+    {S : Set E} {k : ℤ} (hS : DimLE S k) (hk : k + 2 ≤ finrank ℝ W) (a b : E) :
+    ∃ c ∈ O, (∀ t ∈ Set.Ioc (0 : ℝ) 1, AffineMap.lineMap a c t ∉ S) ∧
+      ∀ t ∈ Set.Ico (0 : ℝ) 1, AffineMap.lineMap c b t ∉ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L192">Source · L192 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L271">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7818c5a8ac5e4968">
+<h3><a href="#d-7818c5a8ac5e4968">TopComb.faceDirMap</a></h3>
+<p>The linear conditions cutting out the directions of the face σ: the coordinate sum, and the coordinates off σ.</p><pre class="source" tabindex="0"><code>def faceDirMap (σ : Finset (Fin (N + 1))) :
+    (Fin (N + 1) → ℝ) →ₗ[ℝ] ℝ × ((σᶜ : Finset (Fin (N + 1))) → ℝ) :=
+  LinearMap.prod (∑ v, LinearMap.proj v)
+    (LinearMap.pi fun u : (σᶜ : Finset (Fin (N + 1))) =&gt; LinearMap.proj (u : Fin (N + 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L243">Source · L243 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0f33963da3873cd0">
+<h3><a href="#d-0f33963da3873cd0">TopComb.faceDir</a></h3>
+<p>The directions of the face σ: vectors with coordinate sum 0 that vanish off σ.</p><pre class="source" tabindex="0"><code>def faceDir (σ : Finset (Fin (N + 1))) : Submodule ℝ (Fin (N + 1) → ℝ) :=
+  LinearMap.ker (faceDirMap σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L249">Source · L249 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc26287a9ee7dafd">
+<h3><a href="#d-cc26287a9ee7dafd">TopComb.mem_faceDir</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_faceDir {σ : Finset (Fin (N + 1))} {v : Fin (N + 1) → ℝ} :
+    v ∈ faceDir σ ↔ ∑ u, v u = 0 ∧ ∀ u ∉ σ, v u = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L252">Source · L252 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-55bd9769236c31ff">
+<h3><a href="#d-55bd9769236c31ff">TopComb.le_finrank_faceDir</a></h3>
+<p>The face σ has dim σ = #σ - 1 independent directions.</p><pre class="source" tabindex="0"><code>theorem le_finrank_faceDir (σ : Finset (Fin (N + 1))) :
+    (#σ : ℤ) - 1 ≤ finrank ℝ (faceDir σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L262">Source · L262 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b01b2499d08c8e1">
+<h3><a href="#d-1b01b2499d08c8e1">TopComb.pos_of_mem_openFace</a></h3>
+<pre class="source" tabindex="0"><code>theorem pos_of_mem_openFace {σ : Finset (Fin (N + 1))} {z : Fin (N + 1) → ℝ}
+    (hz : z ∈ openFace σ) {u : Fin (N + 1)} (hu : u ∈ σ) : 0 &lt; z u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L274">Source · L274 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46d662baf43fe6c4">
+<h3><a href="#d-46d662baf43fe6c4">TopComb.eq_zero_of_mem_openFace</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_zero_of_mem_openFace {σ : Finset (Fin (N + 1))} {z : Fin (N + 1) → ℝ}
+    (hz : z ∈ openFace σ) {u : Fin (N + 1)} (hu : u ∉ σ) : z u = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L280">Source · L280 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e51e3776d3b5f84b">
+<h3><a href="#d-e51e3776d3b5f84b">TopComb.mem_openFace_of_pos</a></h3>
+<p>A point of Δ_N whose coordinates are positive on σ and zero off σ lies in relint σ.</p><pre class="source" tabindex="0"><code>theorem mem_openFace_of_pos {σ : Finset (Fin (N + 1))} {z : Fin (N + 1) → ℝ}
+    (hpos : ∀ u ∈ σ, 0 &lt; z u) (hzero : ∀ u ∉ σ, z u = 0) (hsum : ∑ u, z u = 1) :
+    z ∈ openFace σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L286">Source · L286 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5a2824c904677a2">
+<h3><a href="#d-a5a2824c904677a2">TopComb.convex_openFace</a></h3>
+<p>The open face relint σ is convex.</p><pre class="source" tabindex="0"><code>theorem convex_openFace (σ : Finset (Fin (N + 1))) : Convex ℝ (openFace σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3eb8d85a2c2663c5">
+<h3><a href="#d-3eb8d85a2c2663c5">TopComb.exists_add_smul_mem_openFace</a></h3>
+<p>relint σ is relatively open along the directions of σ.</p><pre class="source" tabindex="0"><code>theorem exists_add_smul_mem_openFace {σ : Finset (Fin (N + 1))} {a : Fin (N + 1) → ℝ}
+    (ha : a ∈ openFace σ) {v : Fin (N + 1) → ℝ} (hv : v ∈ faceDir σ) :
+    ∃ ε &gt; 0, ∀ t ∈ Set.Ioo (0 : ℝ) ε, a + t • v ∈ openFace σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L318">Source · L318 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d1d6a2f0ff28e23">
+<h3><a href="#d-6d1d6a2f0ff28e23">TopComb.exists_path_openFace</a></h3>
+<p>Paths in an open face avoiding a codimension-2 set. Two points a, b of relint σ are joined by a path a → c → b of two segments in relint σ that meets a set S of dimension ≤ dim σ - 2 at most in a and b.</p><pre class="source" tabindex="0"><code>theorem exists_path_openFace {σ : Finset (Fin (N + 1))} {S : Set (Fin (N + 1) → ℝ)}
+    (hS : DimLE S ((#σ : ℤ) - 3)) {a b : Fin (N + 1) → ℝ} (ha : a ∈ openFace σ)
+    (hb : b ∈ openFace σ) :
+    ∃ c ∈ openFace σ,
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, AffineMap.lineMap a c t ∈ openFace σ ∧
+        AffineMap.lineMap c b t ∈ openFace σ) ∧
+      (∀ t ∈ Set.Ioc (0 : ℝ) 1, AffineMap.lineMap a c t ∉ S) ∧
+      ∀ t ∈ Set.Ico (0 : ℝ) 1, AffineMap.lineMap c b t ∉ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L342">Source · L342 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec56ce4244ce08cb">
+<h3><a href="#d-ec56ce4244ce08cb">TopComb.IsStrongGP.exists_path_selfInt</a></h3>
+<p>The paths θ₊ of [paper, Thm. 6.1]. Let f be strongly in general position and let all faces of K have dimension ≤ d - 2. Two points a, b of relint σ, σ ∈ K, are joined by a path a → c → b of two segments in relint σ that avoids the self-intersection set SI(f) except possibly at a and b.</p><pre class="source" tabindex="0"><code>theorem IsStrongGP.exists_path_selfInt {K : Cx N} {f : (Fin (N + 1) → ℝ) → Fin d → ℝ}
+    (hf : IsStrongGP K f) (hK : ∀ τ ∈ K.faces, #τ + 1 ≤ d) {σ : Finset (Fin (N + 1))}
+    (hσ : σ ∈ K.faces) {a b : Fin (N + 1) → ℝ} (ha : a ∈ openFace σ) (hb : b ∈ openFace σ) :
+    ∃ c ∈ openFace σ,
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, AffineMap.lineMap a c t ∈ openFace σ ∧
+        AffineMap.lineMap c b t ∈ openFace σ) ∧
+      (∀ t ∈ Set.Ioc (0 : ℝ) 1, AffineMap.lineMap a c t ∉ selfInt K f σ) ∧
+      ∀ t ∈ Set.Ico (0 : ℝ) 1, AffineMap.lineMap c b t ∉ selfInt K f σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Codim.lean#L360">Source · L360 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L278">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><a class="ref" href="../../modules/TopComb.PL.StrongGP/">TopComb.PL.StrongGP</a><span class="ref muted">Mathlib.Algebra.Module.Submodule.Union</span><span class="ref muted">Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional</span><span class="ref muted">Mathlib.Analysis.Convex.Basic</span><span class="ref muted">Mathlib.Topology.MetricSpace.Pseudo.Lemmas</span></details>
+<details><summary>Imported by (15)</summary><a class="ref" href="../../modules/TopComb.MW.GenPos.Affine/">TopComb.MW.GenPos.Affine</a><a class="ref" href="../../modules/TopComb.MW.Global.Ball.Face/">TopComb.MW.Global.Ball.Face</a><a class="ref" href="../../modules/TopComb.MW.Global.Ball.Generic/">TopComb.MW.Global.Ball.Generic</a><a class="ref" href="../../modules/TopComb.MW.LinearFrame.Bridge.Assemble/">TopComb.MW.LinearFrame.Bridge.Assemble</a><a class="ref" href="../../modules/TopComb.MW.PLB.Finger.Choice/">TopComb.MW.PLB.Finger.Choice</a><a class="ref" href="../../modules/TopComb.MW.PLB.GenPos/">TopComb.MW.PLB.GenPos</a><a class="ref" href="../../modules/TopComb.PLApprox.Strong2/">TopComb.PLApprox.Strong2</a><a class="ref" href="../../modules/TopComb.PLMfd.SpherePathConnected/">TopComb.PLMfd.SpherePathConnected</a><a class="ref" href="../../modules/TopComb.PLTop.DisjPaths/">TopComb.PLTop.DisjPaths</a><a class="ref" href="../../modules/TopComb.PLTop.GPTransfer/">TopComb.PLTop.GPTransfer</a><a class="ref" href="../../modules/TopComb.PLTop.GenericCone/">TopComb.PLTop.GenericCone</a><a class="ref" href="../../modules/TopComb.PLTop.IntOrient/">TopComb.PLTop.IntOrient</a><a class="ref" href="../../modules/TopComb.PLTop.Tube/">TopComb.PLTop.Tube</a><a class="ref" href="../../modules/TopComb.Unknot.Lemma23Start/">TopComb.Unknot.Lemma23Start</a><a class="ref" href="../../modules/TopComb.Unknot.VerticalGP/">TopComb.Unknot.VerticalGP</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

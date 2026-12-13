@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.LMLHudsonSuccessor · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>LMLHudsonSuccessor</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Compatible cuts for the successor step of product unknotting</h1>
+<p>A cut reduces the sphere factor by one dimension. The north meridian is the disk over the center of the top cube face. Its whole parametrization may be assumed shared when constructing the two cuts.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.LMLHudsonSuccessor</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudsonSuccessor.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-95710afd18c1b2bd">
+<h3><a href="#d-95710afd18c1b2bd">TopComb.MW.LML.northMeridian</a></h3>
+<p>The center of the top face of the unit cube sphere.</p><pre class="source" tabindex="0"><code>def northMeridian (m : ℕ) : sphere (0 : Fin (m+1) → ℝ) 1 :=
+  ⟨Fin.snoc 0 (1:ℝ), mem_sphere_iff_exists.2
+    ⟨fun j =&gt; Fin.lastCases (by simp) (fun t =&gt; by simp) j, Fin.last m, by simp⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudsonSuccessor.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56fc6d7ed397cb1b">
+<h3><a href="#d-56fc6d7ed397cb1b">TopComb.MW.LML.ProductCutPair</a></h3>
+<p>The two same-ball cuts and their identically parametrized lower product.</p><pre class="source" tabindex="0"><code>structure ProductCutPair (k m a : ℕ) (B : Set E) {X Y : Set E}
+    (i : PLEquiv (complementaryProduct k (m+2)) X) (j : PLEquiv (complementaryProduct k (m+2)) Y) where
+  source : BallPairCut a (k+(m+2)) B X
+  target : BallPairCut a (k+(m+2)) B Y
+  pieces : ∀ s, (i.symm.trans j).MapsPair (source.half s).ambient (target.half s).ambient
+  outside : ∀ s, (source.half s).outside = (target.half s).outside
+  lowerSource : PLEquiv (complementaryProduct k (m+1)) (X ∩ source.seam)
+  lowerTarget : PLEquiv (complementaryProduct k (m+1)) (Y ∩ target.seam)
+  sourceProper : ∀ z, (lowerSource.toHomeomorph z : E) ∈ plBoundary (a+1) source.seam ↔ z.val.1 ∈ sphere 0 1
+  targetProper : ∀ z, (lowerTarget.toHomeomorph z : E) ∈ plBoundary (a+1) target.seam ↔ z.val.1 ∈ sphere 0 1
+  agree : ∀ z, ((i.symm.trans j).toHomeomorph ⟨lowerSource.toHomeomorph z,(lowerSource.toHomeomorph z).2.1⟩ : E)
+    = lowerTarget.toHomeomorph z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudsonSuccessor.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81a76ad865f2e22b">
+<h3><a href="#d-81a76ad865f2e22b">TopComb.MW.LML.ProductCutConstruction</a></h3>
+<p>Geometric cut construction after aligning the north meridian and old boundary.</p><pre class="source" tabindex="0"><code>def ProductCutConstruction (k m a : ℕ) : Prop :=
+  ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (B X Y : Set E), IsPLBallE (a+2) B → X ⊆ B → Y ⊆ B →
+    ∀ (i : PLEquiv (complementaryProduct k (m+2)) X) (j : PLEquiv (complementaryProduct k (m+2)) Y),
+      (∀ z, (i.toHomeomorph z : E) ∈ plBoundary (a+2) B ↔ z.val.1 ∈ sphere 0 1) →
+      (∀ z, (j.toHomeomorph z : E) ∈ plBoundary (a+2) B ↔ z.val.1 ∈ sphere 0 1) →
+      (∀ z, z.val.1 ∈ sphere 0 1 → (i.toHomeomorph z : E) = j.toHomeomorph z) →
+      (∀ x, (i.toHomeomorph (meridianPoint (northMeridian (m+1)) x) : E)
+        = j.toHomeomorph (meridianPoint (northMeridian (m+1)) x)) →
+      Nonempty (ProductCutPair k m a B i j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudsonSuccessor.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Unknot.LMLHudsonRecursion/">TopComb.Unknot.LMLHudsonRecursion</a><a class="ref" href="../../modules/TopComb.Unknot.LMLHudsonMeridian/">TopComb.Unknot.LMLHudsonMeridian</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.MW.Main.LMLHudsonCuts/">TopComb.MW.Main.LMLHudsonCuts</a><a class="ref" href="../../modules/TopComb.MW.Main.LMLProductInduction/">TopComb.MW.Main.LMLProductInduction</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

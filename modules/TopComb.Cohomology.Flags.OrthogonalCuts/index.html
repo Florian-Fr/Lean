@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cohomology.Flags.OrthogonalCuts · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>OrthogonalCuts</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Orthogonality cuts</h1>
+<p>Impose orthogonality on two coordinates of a tuple of lines. The open cover by nonzero tangential and normal projection transfers a nonvanishing cup product to the resulting incidence space.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cohomology.Flags.OrthogonalCuts</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Flags/OrthogonalCuts.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-97216724036f4186">
+<h3><a href="#d-97216724036f4186">TopComb.Geometry.LineConfigurations.Config</a></h3>
+<pre class="source" tabindex="0"><code>abbrev Config (N m : ℕ) (R : Fin m → Fin m → Prop) :=
+  {p : Fin m → ComplexLines N // ∀ i j, R i j → (p j).submodule ≤ (p i).submoduleᗮ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Flags/OrthogonalCuts.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2915ac885f792e74">
+<h3><a href="#d-2915ac885f792e74">TopComb.Geometry.LineConfigurations.forget</a></h3>
+<p>The inclusion of an incidence space into the Cartesian product of lines.</p><pre class="source" tabindex="0"><code>@[expose] def forget (N m : ℕ) (R : Fin m → Fin m → Prop) :
+    C(Config N m R, Fin m → ComplexLines N) := ⟨Subtype.val,continuous_subtype_val⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Flags/OrthogonalCuts.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6d89b953cca225e">
+<h3><a href="#d-b6d89b953cca225e">TopComb.Geometry.LineConfigurations.line</a></h3>
+<pre class="source" tabindex="0"><code>@[expose] def line (i : Fin m) : C(Config N m R,ComplexLines N) :=
+  ⟨fun p =&gt; p.val i, (continuous_apply i).comp continuous_subtype_val⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Flags/OrthogonalCuts.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab8889c08011b0f7">
+<h3><a href="#d-ab8889c08011b0f7">TopComb.Geometry.LineConfigurations.cls</a></h3>
+<pre class="source" tabindex="0"><code>@[expose] def cls (R : Fin m → Fin m → Prop) (x : IH (ComplexLines N) 2) (i : Fin m) : IH (Config N m R) 2 :=
+  pull (line i) integers 2 x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Flags/OrthogonalCuts.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb263f4851a7762b">
+<h3><a href="#d-eb263f4851a7762b">TopComb.Geometry.LineConfigurations.cut_difference</a></h3>
+<p>A class on the Cartesian product that vanishes after imposing the new orthogonality condition is annihilated, on the old incidence space, by the difference of the two coordinate classes.</p><pre class="source" tabindex="0"><code>theorem cut_difference {M : Coeff} (x : IH (ComplexLines N) 2) {q : ℕ}
+    (z : H (Fin m → ComplexLines N) M q)
+    (hij : i ≠ j) (outgoing : ∀ v, ¬ R j v) (neighbors : ∀ u, R u j → R u i)
+    (edges : ∀ u v, S u v → R u v ∨ u=i ∧ v=j)
+    (hz : pull (forget N m S) M q z = 0) :
+    cup (λ_ M).hom rfl
+      (cls R x j - cls R x i) (pull (forget N m R) M q z) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Flags/OrthogonalCuts.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f628deda1e9f32dd">
+<h3><a href="#d-f628deda1e9f32dd">TopComb.Geometry.LineConfigurations.cut_monomial</a></h3>
+<p>The old monomial loses one pivot factor when the new orthogonality condition is imposed. Nilpotence on the other coordinate kills the error term.</p><pre class="source" tabindex="0"><code>theorem cut_monomial {M : Coeff} (g : integers ⟶ M) (c : ℤ) (x : IH (ComplexLines N) 2) (d e : Fin m → ℕ)
+    (hij : i ≠ j) (outgoing : ∀ v, ¬ R j v) (neighbors : ∀ u, R u j → R u i)
+    (edges : ∀ u v, S u v → R u v ∨ u=i ∧ v=j)
+    (hi : d i=e i+1) (ho : ∀ k, k ≠ i → d k=e k)
+    (nilj : act (cls R x j)^(e j+1) = 0) (h : changeCoeff g _ (c • monomial (cls R x) d) ≠ 0) :
+    changeCoeff g _ (c • monomial (cls S x) e) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Flags/OrthogonalCuts.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><a class="ref" href="../../modules/TopComb.Cohomology.Flags.LineCut/">TopComb.Cohomology.Flags.LineCut</a><a class="ref" href="../../modules/TopComb.Cohomology.Integral.CoefficientChange/">TopComb.Cohomology.Integral.CoefficientChange</a><a class="ref" href="../../modules/TopComb.Cohomology.Generated/">TopComb.Cohomology.Generated</a><a class="ref" href="../../modules/TopComb.Cohomology.Projective.LineProjection/">TopComb.Cohomology.Projective.LineProjection</a><a class="ref" href="../../modules/TopComb.Cohomology.Singular/">TopComb.Cohomology.Singular</a></details>
+<details><summary>Imported by (7)</summary><a class="ref" href="../../modules/TopComb.Cohomology.Flags.FullFlags/">TopComb.Cohomology.Flags.FullFlags</a><a class="ref" href="../../modules/TopComb.Cohomology.Flags.LineHyperplane/">TopComb.Cohomology.Flags.LineHyperplane</a><a class="ref" href="../../modules/TopComb.Cohomology.Flags.OrthogonalFlags/">TopComb.Cohomology.Flags.OrthogonalFlags</a><a class="ref" href="../../modules/TopComb.Cohomology.Flags.Staircase/">TopComb.Cohomology.Flags.Staircase</a><a class="ref" href="../../modules/TopComb.Cohomology.Grassmann.PluckerPullback/">TopComb.Cohomology.Grassmann.PluckerPullback</a><a class="ref" href="../../modules/TopComb.Cohomology.Grassmann.RootSum/">TopComb.Cohomology.Grassmann.RootSum</a><a class="ref" href="../../modules/TopComb.Cohomology.Grassmann.Vandermonde/">TopComb.Cohomology.Grassmann.Vandermonde</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

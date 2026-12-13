@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youden.Moments · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/Youden/">Youden</a><span>/</span>Moments</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2407.02589 &nbsp; / &nbsp; Module</span>
+<h1>Moments</h1>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import Youden.Moments</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/Moments.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-63a0dfec81c87309">
+<h3><a href="#d-63a0dfec81c87309">Youden.bothAbove</a></h3>
+<p>The probability that an ordered pair of observations both exceed the mean.</p><pre class="source" tabindex="0"><code>def bothAbove {n : ℕ} (i j : Fin n) : Set (Fin n → ℝ) := {z | i ∈ above z ∧ j ∈ above z}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/Moments.lean#L15">Source · L15 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c910ebecf97ee2a8">
+<h3><a href="#d-c910ebecf97ee2a8">Youden.measurableSet_bothAbove</a></h3>
+<pre class="source" tabindex="0"><code>theorem measurableSet_bothAbove {n : ℕ} (i j : Fin n) : MeasurableSet (bothAbove i j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/Moments.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c40c168aee1cee63">
+<h3><a href="#d-c40c168aee1cee63">Youden.count_mass</a></h3>
+<pre class="source" tabindex="0"><code>theorem count_mass (n : ℕ) : ∑ k ∈ range (n+1), (youden n k).toReal = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/Moments.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9be22e8a2130e573">
+<h3><a href="#d-9be22e8a2130e573">Youden.pair_moment</a></h3>
+<p>Counting ordered pairs in two ways gives the second factorial moment of the number of observations above their mean.</p><pre class="source" tabindex="0"><code>theorem pair_moment (n : ℕ) {q : ℝ}
+    (hq : ∀ i j : Fin n, i ≠ j → (gaussSamples n).real (bothAbove i j) = q) :
+    ∑ k ∈ range (n+1), (youden n k).toReal * (k*(k-1) : ℕ) = (n*(n-1) : ℕ) * q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/Moments.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43c40cc08a216f34">
+<h3><a href="#d-43c40cc08a216f34">Youden.five_from_pair</a></h3>
+<p>For five observations the first two factorial moments, sign symmetry, and the probability of a fixed positive pair determine the central count.</p><pre class="source" tabindex="0"><code>theorem five_from_pair {q : ℝ}
+    (hq : ∀ i j : Fin 5, i ≠ j → (gaussSamples 5).real (bothAbove i j) = q)
+    (hz : youden 5 0 = 0)
+    (symm : ∀ k ≤ 5, youden 5 (5-k) = youden 5 k) :
+    (youden 5 2).toReal = 3/2 - 5*q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/Moments.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-caed5ece3a01b45f">
+<h3><a href="#d-caed5ece3a01b45f">Youden.four_from_pair</a></h3>
+<p>The analogous identity for four observations.</p><pre class="source" tabindex="0"><code>theorem four_from_pair {q : ℝ}
+    (hq : ∀ i j : Fin 4, i ≠ j → (gaussSamples 4).real (bothAbove i j) = q)
+    (hz : youden 4 0 = 0)
+    (symm : ∀ k ≤ 4, youden 4 (4-k) = youden 4 k) :
+    (youden 4 2).toReal = 3 - 12*q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/Moments.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2407.02589/">Youden’s demon is Sylvester’s problem</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/Youden.Events/">Youden.Events</a><span class="ref muted">Mathlib.MeasureTheory.Integral.Bochner.Set</span><span class="ref muted">Mathlib.Data.Finset.Prod</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/Youden.FiniteValues/">Youden.FiniteValues</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

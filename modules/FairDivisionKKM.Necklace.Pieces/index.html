@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairDivisionKKM.Necklace.Pieces · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/FairDivisionKKM/">FairDivisionKKM</a><span>/</span>Pieces</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1701.04955 &nbsp; / &nbsp; Module</span>
+<h1>Splittings of an interval as lists of pieces</h1>
+<p>An auxiliary encoding for the proof of Theorem 2.7 of arXiv:1701.04955, where splittings of subnecklaces are glued. A splitting of the interval [α, ω] is a list of pieces [lo, hi] with owners, consecutive and covering [α, ω] (Tiles α ω L); share G L j is the increment of G on the pieces of j; AdjOK σ is the binary condition for two consecutive pieces under an assignment σ of binary strings. This file collects the operations on such lists (concatenation, translation, relabeling, splitting at a po…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import FairDivisionKKM.Necklace.Pieces</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2c06a946b76138f9">
+<h3><a href="#d-2c06a946b76138f9">FairDivisionKKM.Pieces.Piece</a></h3>
+<p>A piece [lo, hi] of a splitting of an interval, given to the thief owner.</p><pre class="source" tabindex="0"><code>structure Piece (ι : Type*) where
+   
+  lo : ℝ
+   
+  hi : ℝ
+   
+  owner : ι</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3809da187e0ba0c6">
+<h3><a href="#d-3809da187e0ba0c6">FairDivisionKKM.Pieces.Piece.map</a></h3>
+<p>Translate a piece by δ and relabel its owner by f.</p><pre class="source" tabindex="0"><code>def Piece.map (f : ι → ι&#39;) (δ : ℝ) (p : Piece ι) : Piece ι&#39; := ⟨p.lo + δ, p.hi + δ, f p.owner⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb6c14ab6ca3ee48">
+<h3><a href="#d-cb6c14ab6ca3ee48">FairDivisionKKM.Pieces.Tiles</a></h3>
+<p>The list L of pieces covers [α, ω]: the pieces are consecutive intervals from α to ω.</p><pre class="source" tabindex="0"><code>def Tiles : ℝ → ℝ → List (Piece ι) → Prop
+  | α, ω, [] =&gt; α = ω
+  | α, ω, p :: L =&gt; p.lo = α ∧ p.lo ≤ p.hi ∧ Tiles p.hi ω L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-03127709faa28603">
+<h3><a href="#d-03127709faa28603">FairDivisionKKM.Pieces.share</a></h3>
+<p>The increment of G on the pieces of j.</p><pre class="source" tabindex="0"><code>def share [DecidableEq ι] (G : ℝ → ℝ) (L : List (Piece ι)) (j : ι) : ℝ :=
+  (L.map fun p ↦ if p.owner = j then G p.hi - G p.lo else 0).sum</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-533c7f0a7021a9fc">
+<h3><a href="#d-533c7f0a7021a9fc">FairDivisionKKM.Pieces.AdjOK</a></h3>
+<p>The binary condition for two consecutive pieces: if both are nonempty and belong to distinct thieves, their strings differ in one bit.</p><pre class="source" tabindex="0"><code>def AdjOK {t : ℕ} (σ : ι → Fin t → Bool) (p p&#39; : Piece ι) : Prop :=
+  p.lo &lt; p.hi → p&#39;.lo &lt; p&#39;.hi → p.owner ≠ p&#39;.owner → hammingDist (σ p.owner) (σ p&#39;.owner) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd115d61797bb525">
+<h3><a href="#d-bd115d61797bb525">FairDivisionKKM.Pieces.Tiles.append</a></h3>
+<pre class="source" tabindex="0"><code>theorem Tiles.append {α β ω : ℝ} {L₁ L₂ : List (Piece ι)} (h₁ : Tiles α β L₁)
+    (h₂ : Tiles β ω L₂) : Tiles α ω (L₁ ++ L₂)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ace5f96bbd9e740">
+<h3><a href="#d-2ace5f96bbd9e740">FairDivisionKKM.Pieces.Tiles.map</a></h3>
+<pre class="source" tabindex="0"><code>theorem Tiles.map (f : ι → ι&#39;) (δ : ℝ) {α ω : ℝ} {L : List (Piece ι)} (h : Tiles α ω L) :
+    Tiles (α + δ) (ω + δ) (L.map (Piece.map f δ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4b950f36e4a8c01">
+<h3><a href="#d-f4b950f36e4a8c01">FairDivisionKKM.Pieces.Tiles.le</a></h3>
+<pre class="source" tabindex="0"><code>theorem Tiles.le {α ω : ℝ} {L : List (Piece ι)} (h : Tiles α ω L) : α ≤ ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54df1802399172c3">
+<h3><a href="#d-54df1802399172c3">FairDivisionKKM.Pieces.Tiles.bounds</a></h3>
+<pre class="source" tabindex="0"><code>theorem Tiles.bounds {α ω : ℝ} {L : List (Piece ι)} (h : Tiles α ω L) :
+    ∀ p ∈ L, α ≤ p.lo ∧ p.lo ≤ p.hi ∧ p.hi ≤ ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6e32619290f4969">
+<h3><a href="#d-d6e32619290f4969">FairDivisionKKM.Pieces.Tiles.split</a></h3>
+<p>A point of [α, ω] lies in a piece of a nonempty splitting.</p><pre class="source" tabindex="0"><code>theorem Tiles.split {α ω x : ℝ} {L : List (Piece ι)} (h : Tiles α ω L) (hL : L ≠ [])
+    (hx : α ≤ x) (hxω : x ≤ ω) : ∃ L₁ P L₂, L = L₁ ++ P :: L₂ ∧ Tiles α P.lo L₁ ∧ P.lo ≤ x ∧
+      x ≤ P.hi ∧ Tiles P.hi ω L₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74edf852c096f891">
+<h3><a href="#d-74edf852c096f891">FairDivisionKKM.Pieces.share_nil</a></h3>
+<pre class="source" tabindex="0"><code>theorem share_nil (G : ℝ → ℝ) (j : ι) : share G [] j = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-412eb1e0c3212760">
+<h3><a href="#d-412eb1e0c3212760">FairDivisionKKM.Pieces.share_append</a></h3>
+<pre class="source" tabindex="0"><code>theorem share_append (G : ℝ → ℝ) (L₁ L₂ : List (Piece ι)) (j : ι) :
+    share G (L₁ ++ L₂) j = share G L₁ j + share G L₂ j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-87d50ab2a77a76f9">
+<h3><a href="#d-87d50ab2a77a76f9">FairDivisionKKM.Pieces.share_cons</a></h3>
+<pre class="source" tabindex="0"><code>theorem share_cons (G : ℝ → ℝ) (p : Piece ι) (L : List (Piece ι)) (j : ι) :
+    share G (p :: L) j = (if p.owner = j then G p.hi - G p.lo else 0) + share G L j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9207573a9b0d461c">
+<h3><a href="#d-9207573a9b0d461c">FairDivisionKKM.Pieces.share_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem share_map (G : ℝ → ℝ) (L : List (Piece ι)) {f : ι → ι&#39;} (hf : Function.Injective f)
+    (δ : ℝ) (j : ι) : share G (L.map (Piece.map f δ)) (f j) = share (fun y ↦ G (y + δ)) L j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbf26b414d8ee271">
+<h3><a href="#d-cbf26b414d8ee271">FairDivisionKKM.Pieces.share_map_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem share_map_of_notMem (G : ℝ → ℝ) (L : List (Piece ι)) (f : ι → ι&#39;) (δ : ℝ) {j : ι&#39;}
+    (hj : ∀ i, f i ≠ j) : share G (L.map (Piece.map f δ)) j = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b83bb597c7160dd6">
+<h3><a href="#d-b83bb597c7160dd6">FairDivisionKKM.Pieces.share_congr</a></h3>
+<pre class="source" tabindex="0"><code>theorem share_congr {G G&#39; : ℝ → ℝ} {L : List (Piece ι)}
+    (h : ∀ p ∈ L, G p.hi - G p.lo = G&#39; p.hi - G&#39; p.lo) (j : ι) : share G L j = share G&#39; L j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc195a2214b004cf">
+<h3><a href="#d-bc195a2214b004cf">FairDivisionKKM.Pieces.isChain_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem isChain_map {t t&#39; : ℕ} {σ : ι → Fin t → Bool} {σ&#39; : ι&#39; → Fin t&#39; → Bool} {f : ι → ι&#39;}
+    (hσ : ∀ i i&#39;, hammingDist (σ&#39; (f i)) (σ&#39; (f i&#39;)) = hammingDist (σ i) (σ i&#39;)) (δ : ℝ)
+    {L : List (Piece ι)} (h : L.IsChain (AdjOK σ)) :
+    (L.map (Piece.map f δ)).IsChain (AdjOK σ&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbd462b85476573c">
+<h3><a href="#d-fbd462b85476573c">FairDivisionKKM.Pieces.cutPos</a></h3>
+<p>The left ends of the pieces, followed by ω.</p><pre class="source" tabindex="0"><code>def cutPos (ω : ℝ) (L : List (Piece ι)) (i : ℕ) : ℝ :=
+  if h : i &lt; L.length then (L[i]&#39;h).lo else ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a27115cbf7a58c2">
+<h3><a href="#d-0a27115cbf7a58c2">FairDivisionKKM.Pieces.Tiles.getElem_lo_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem Tiles.getElem_lo_zero {α ω : ℝ} {L : List (Piece ι)} (h : Tiles α ω L) (hL : 0 &lt; L.length) :
+    (L[0]&#39;hL).lo = α</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-87a09eb928beaa70">
+<h3><a href="#d-87a09eb928beaa70">FairDivisionKKM.Pieces.Tiles.getElem_hi</a></h3>
+<pre class="source" tabindex="0"><code>theorem Tiles.getElem_hi {α ω : ℝ} {L : List (Piece ι)} (h : Tiles α ω L) (i : ℕ)
+    (hi : i &lt; L.length) : (L[i]&#39;hi).hi = cutPos ω L (i + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b5ec6e715f63d82">
+<h3><a href="#d-6b5ec6e715f63d82">FairDivisionKKM.Pieces.Tiles.cutPos_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem Tiles.cutPos_mono {α ω : ℝ} {L : List (Piece ι)} (h : Tiles α ω L) :
+    Monotone (cutPos ω L)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c13b6bd123174355">
+<h3><a href="#d-c13b6bd123174355">FairDivisionKKM.Pieces.Tiles.cutPos_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem Tiles.cutPos_zero {α ω : ℝ} {L : List (Piece ι)} (h : Tiles α ω L) :
+    cutPos ω L 0 = α</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1486c2fd1aaf0322">
+<h3><a href="#d-1486c2fd1aaf0322">FairDivisionKKM.Pieces.cutPos_length</a></h3>
+<pre class="source" tabindex="0"><code>theorem cutPos_length (ω : ℝ) (L : List (Piece ι)) : cutPos ω L L.length = ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8dc17b4d0442a32">
+<h3><a href="#d-c8dc17b4d0442a32">FairDivisionKKM.Pieces.list_sum_map_eq</a></h3>
+<p>The sum over a list as a sum over the Fin-indexed positions.</p><pre class="source" tabindex="0"><code>theorem list_sum_map_eq {α : Type*} (L : List α) (f : α → ℝ) {n : ℕ} (hn : L.length = n + 1) :
+    (L.map f).sum = ∑ p : Fin (n + 1), f (L[(p : ℕ)]&#39;(by have := p.isLt; omega))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/Pieces.lean#L220">Source · L220 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1701.04955/">Fair division and generalizations of Sperner- and KKM-type results</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/FairDivisionKKM.Necklace.Defs/">FairDivisionKKM.Necklace.Defs</a><span class="ref muted">Mathlib.Data.List.Chain</span><span class="ref muted">Mathlib.Algebra.BigOperators.Fin</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/FairDivisionKKM.Necklace.Binary/">FairDivisionKKM.Necklace.Binary</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

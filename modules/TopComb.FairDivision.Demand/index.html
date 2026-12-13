@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.FairDivision.Demand · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Demand</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Demand sets on the price simplex</h1>
+<p>Closed, nonempty demand with the miserly boundary condition forces every free room to be acceptable (free_mem_demand). The cyclic rotation of the rooms turns that boundary condition into the support condition of the matching theorems, and a matching that avoids an arbitrary room completes to a permutation (exists_perm_of_secretive).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.FairDivision.Demand</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/FairDivision/Demand.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-a58d07385eb3c439">
+<h3><a href="#d-a58d07385eb3c439">TopComb.FairDivision.exists_finRotate_exit</a></h3>
+<p>A nonempty proper set of rooms cannot be invariant under one cyclic rotation of all rooms.</p><pre class="source" tabindex="0"><code>theorem exists_finRotate_exit {n : ℕ} (hn : 2 ≤ n) (S : Finset (Fin n))
+    (hS : S.Nonempty) (hproper : S ≠ Finset.univ) :
+    ∃ k ∈ S, finRotate n k ∉ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/FairDivision/Demand.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e48f32a88bef8dde">
+<h3><a href="#d-e48f32a88bef8dde">TopComb.FairDivision.exists_pos_coordinate</a></h3>
+<p>Some room has positive price because the total rent is one.</p><pre class="source" tabindex="0"><code>theorem exists_pos_coordinate {n : ℕ} {p : Fin (n + 1) → ℝ}
+    (hp : p ∈ stdSimplex ℝ (Fin (n + 1))) : ∃ k, 0 &lt; p k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/FairDivision/Demand.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60bf4073e9d03f3e">
+<h3><a href="#d-60bf4073e9d03f3e">TopComb.FairDivision.exists_pos_rotate_zero</a></h3>
+<p>On the boundary, a cyclicly adjacent pair consists of a positively priced room followed by a free room.</p><pre class="source" tabindex="0"><code>theorem exists_pos_rotate_zero {m : ℕ} (hm : 0 &lt; m) {p : Fin (m + 1) → ℝ}
+    (hp : p ∈ stdSimplex ℝ (Fin (m + 1))) (hfree : ∃ j, p j = 0) :
+    ∃ k, 0 &lt; p k ∧ p (finRotate (m + 1) k) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/FairDivision/Demand.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f49aba4c3998d12">
+<h3><a href="#d-1f49aba4c3998d12">TopComb.FairDivision.free_mem_demand</a></h3>
+<p>Every free room is acceptable under nonempty closed miserly demand. The result includes price vectors with several free rooms.</p><pre class="source" tabindex="0"><code>theorem free_mem_demand {m : ℕ}
+    (D : (Fin (m + 1) → ℝ) → Set (Fin (m + 1)))
+    (hne : ∀ p ∈ stdSimplex ℝ (Fin (m + 1)), (D p).Nonempty)
+    (hclosed : ∀ j, IsClosed {p | p ∈ stdSimplex ℝ (Fin (m + 1)) ∧ j ∈ D p})
+    (hmiserly : ∀ p ∈ stdSimplex ℝ (Fin (m + 1)), ∀ j, p j = 0 →
+      ∀ k ∈ D p, p k = 0)
+    {p : Fin (m + 1) → ℝ} (hp : p ∈ stdSimplex ℝ (Fin (m + 1)))
+    {j : Fin (m + 1)} (hpj : p j = 0) : j ∈ D p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/FairDivision/Demand.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/FairDivision.lean#L73">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e2de173ceb1050cd">
+<h3><a href="#d-e2de173ceb1050cd">TopComb.FairDivision.exists_perm_of_secretive</a></h3>
+<p>Complete a matching after the last player chooses the missing room.</p><pre class="source" tabindex="0"><code>theorem exists_perm_of_secretive {m : ℕ}
+    (D : Fin (m + 1) → Set (Fin (m + 1)))
+    (hlast : (D (Fin.last m)).Nonempty)
+    (hsecret : ∀ j₀ : Fin (m + 1),
+      ∃ σ : Fin m ≃ {j // j ≠ j₀}, ∀ i, (σ i : Fin (m + 1)) ∈ D i.castSucc) :
+    ∃ τ : Equiv.Perm (Fin (m + 1)), ∀ i, τ i ∈ D i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/FairDivision/Demand.lean#L141">Source · L141 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/FairDivision.lean#L77">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.FairDivision.Basic/">TopComb.FairDivision.Basic</a><span class="ref muted">Mathlib.GroupTheory.Perm.Fin</span><span class="ref muted">Mathlib.Topology.Order.DenselyOrdered</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.FairDivision.KKM/">TopComb.FairDivision.KKM</a><a class="ref" href="../../modules/SecretPreferences.Rental/">SecretPreferences.Rental</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

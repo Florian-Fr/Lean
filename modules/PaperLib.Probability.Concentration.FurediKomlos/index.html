@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Probability.Concentration.FurediKomlos · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>FurediKomlos</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Füredi–Komlós Trace Moment Method and Walk Counting</h1>
+<p>This module develops the deterministic foundation for the Füredi–Komlós (1981) trace moment method: eigenvalue-power trace expansion and closed-walk trace expansion for real symmetric matrices, a rooted tree branching inequality, and the Füredi–Komlós four-tag injective counting bound for canonical closed walks.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Probability.Concentration.FurediKomlos</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-21dd50568c17343c">
+<h3><a href="#d-21dd50568c17343c">Matrix.IsSymm.trace_pow_eq_sum_eigenvalues</a></h3>
+<p>For a real symmetric matrix W, (W ^ m).trace = ∑ i, λ_i ^ m for every m : ℕ.</p><pre class="source" tabindex="0"><code>theorem IsSymm.trace_pow_eq_sum_eigenvalues {W : Matrix ι ι ℝ} (hW : W.IsSymm) (m : ℕ) :
+    (W ^ m).trace =
+      ∑ i : ι, (Matrix.isHermitian_iff_isSymm.mpr hW).eigenvalues i ^ m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52d945c4754d31dd">
+<h3><a href="#d-52d945c4754d31dd">Matrix.trace_pow_eq_sum_closedWalks</a></h3>
+<p>Closed-walk trace expansion: for any m ≥ 1 and square matrix W : Matrix ι ι R over a commutative semiring R, (W ^ m).trace equals the sum over all closed walks w : Fin m → ι of ∏ t : Fin m, W (w t) (w ((t + 1) mod m)).</p><pre class="source" tabindex="0"><code>theorem trace_pow_eq_sum_closedWalks {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommSemiring R]
+    (W : Matrix ι ι R) {m : ℕ} (hm : 1 ≤ m) :
+    (W ^ m).trace =
+      ∑ w : Fin m → ι, ∏ t : Fin m, W (w t) (w ⟨(t.1 + 1) % m, Nat.mod_lt _ hm⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9768eee2f1b4fd9">
+<h3><a href="#d-c9768eee2f1b4fd9">SimpleGraph.treeChild</a></h3>
+<p>Vertex c is a child of p in T rooted at root when T.Adj p c and c is one step farther from root than p.</p><pre class="source" tabindex="0"><code>def treeChild (T : SimpleGraph V) (root p c : V) : Prop :=
+  T.Adj p c ∧ T.dist root c = T.dist root p + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L178">Source · L178 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-442cb88d97250260">
+<h3><a href="#d-442cb88d97250260">SimpleGraph.treeChild_def</a></h3>
+<p>Definitional unfolding of SimpleGraph.treeChild.</p><pre class="source" tabindex="0"><code>theorem treeChild_def (T : SimpleGraph V) (root p c : V) :
+    treeChild T root p c ↔ T.Adj p c ∧ T.dist root c = T.dist root p + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98554a9cdacb323e">
+<h3><a href="#d-98554a9cdacb323e">SimpleGraph.treeChild_iff</a></h3>
+<p>Unfolding characterization of SimpleGraph.treeChild.</p><pre class="source" tabindex="0"><code>theorem treeChild_iff (T : SimpleGraph V) (root p c : V) :
+    treeChild T root p c ↔ T.Adj p c ∧ T.dist root c = T.dist root p + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a737891d1ddc9910">
+<h3><a href="#d-a737891d1ddc9910">SimpleGraph.activeChildCount</a></h3>
+<p>Number of children c of p in T rooted at root whose subtree contains at least one vertex of X.</p><pre class="source" tabindex="0"><code>noncomputable def activeChildCount (T : SimpleGraph V) [Fintype V] (root : V)
+    (X : Finset V) (p : V) : ℕ :=
+  @Finset.card V (@Finset.filter V
+    (fun c ↦ treeChild T root p c ∧ ∃ x ∈ X, ∀ q : T.Walk root x, q.IsPath → c ∈ q.support)
+    (fun _ ↦ Classical.propDecidable _) Finset.univ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-498253ff91aa790a">
+<h3><a href="#d-498253ff91aa790a">SimpleGraph.activeChildCount_def</a></h3>
+<p>Definitional unfolding of SimpleGraph.activeChildCount.</p><pre class="source" tabindex="0"><code>theorem activeChildCount_def (T : SimpleGraph V) [Fintype V] (root : V) (X : Finset V) (p : V) :
+    activeChildCount T root X p =
+      @Finset.card V (@Finset.filter V
+        (fun c ↦ treeChild T root p c ∧ ∃ x ∈ X, ∀ q : T.Walk root x, q.IsPath → c ∈ q.support)
+        (fun _ ↦ Classical.propDecidable _) Finset.univ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4eb3e7076b3fb13b">
+<h3><a href="#d-4eb3e7076b3fb13b">SimpleGraph.activeChildCount_empty</a></h3>
+<p>When X = ∅, every vertex has activeChildCount = 0.</p><pre class="source" tabindex="0"><code>theorem activeChildCount_empty (T : SimpleGraph V) [Fintype V] (root p : V) :
+    activeChildCount T root ∅ p = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06500223e8c28956">
+<h3><a href="#d-06500223e8c28956">SimpleGraph.IsTree.sum_activeChildCount_le</a></h3>
+<p>Rooted tree branching lemma: for any finite tree T, root root, and vertex subset X, if m p counts the children of p whose subtrees intersect X, then ∑ p, (if 2 ≤ m p then m p else 0) ≤ 2 * X.card.</p><pre class="source" tabindex="0"><code>theorem IsTree.sum_activeChildCount_le [Fintype V]
+    {T : SimpleGraph V} (hT : T.IsTree) (root : V) (X : Finset V) :
+    ∑ p : V, (if 2 ≤ activeChildCount T root X p then activeChildCount T root X p else 0) ≤
+      2 * X.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2bb2f61e2fe678c">
+<h3><a href="#d-f2bb2f61e2fe678c">ProbabilityTheory.walkEdges</a></h3>
+<p>The finset of undirected edges traversed by a walk w : Fin (m + 1) → ι.</p><pre class="source" tabindex="0"><code>def walkEdges {m : ℕ} {ι : Type*} [DecidableEq ι] (w : Fin (m + 1) → ι) : Finset (Sym2 ι) :=
+  Finset.univ.image fun t : Fin m ↦ s(w t.castSucc, w t.succ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L434">Source · L434 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30f8fafe4c577254">
+<h3><a href="#d-30f8fafe4c577254">ProbabilityTheory.walkEdges_def</a></h3>
+<p>Definitional unfolding of ProbabilityTheory.walkEdges.</p><pre class="source" tabindex="0"><code>theorem walkEdges_def {m : ℕ} {ι : Type*} [DecidableEq ι] (w : Fin (m + 1) → ι) :
+    walkEdges w = Finset.univ.image fun t : Fin m ↦ s(w t.castSucc, w t.succ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L438">Source · L438 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e0163d9affd2184f">
+<h3><a href="#d-e0163d9affd2184f">ProbabilityTheory.mem_walkEdges_iff</a></h3>
+<p>Membership characterization for ProbabilityTheory.walkEdges.</p><pre class="source" tabindex="0"><code>theorem mem_walkEdges_iff {m : ℕ} {ι : Type*} [DecidableEq ι] (w : Fin (m + 1) → ι)
+    {a : Sym2 ι} :
+    a ∈ walkEdges w ↔ ∃ t : Fin m, s(w t.castSucc, w t.succ) = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L442">Source · L442 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77398f6fb674d4d4">
+<h3><a href="#d-77398f6fb674d4d4">ProbabilityTheory.walkEdgeMult</a></h3>
+<p>Multiplicity (number of traversals) of an undirected pair a in a walk w.</p><pre class="source" tabindex="0"><code>def walkEdgeMult {m : ℕ} {ι : Type*} [DecidableEq ι] (w : Fin (m + 1) → ι) (a : Sym2 ι) : ℕ :=
+  #(Finset.univ.filter fun t : Fin m ↦ s(w t.castSucc, w t.succ) = a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L448">Source · L448 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8f4e1da99b03c1d">
+<h3><a href="#d-c8f4e1da99b03c1d">ProbabilityTheory.walkEdgeMult_def</a></h3>
+<p>Definitional unfolding of ProbabilityTheory.walkEdgeMult.</p><pre class="source" tabindex="0"><code>theorem walkEdgeMult_def {m : ℕ} {ι : Type*} [DecidableEq ι] (w : Fin (m + 1) → ι)
+    (a : Sym2 ι) :
+    walkEdgeMult w a = #(Finset.univ.filter fun t : Fin m ↦ s(w t.castSucc, w t.succ) = a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L452">Source · L452 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-586eac09efaf30f7">
+<h3><a href="#d-586eac09efaf30f7">ProbabilityTheory.walkEdgeMult_eq_zero_of_notMem</a></h3>
+<p>An edge not traversed by w has multiplicity 0.</p><pre class="source" tabindex="0"><code>theorem walkEdgeMult_eq_zero_of_notMem {m : ℕ} {ι : Type*} [DecidableEq ι]
+    (w : Fin (m + 1) → ι) {a : Sym2 ι} (ha : a ∉ walkEdges w) :
+    walkEdgeMult w a = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L459">Source · L459 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94bbf5bdc51f152f">
+<h3><a href="#d-94bbf5bdc51f152f">ProbabilityTheory.IsCanonicalClosedWalkAllowLoops</a></h3>
+<p>Canonical Füredi–Komlós closed walk (allowing possible self-loops) of length 2 * k on v vertices with e distinct Sym2 pairs, starting and ending at 0, visiting Fin v surjectively in increasing first-appearance order 0, 1, …, v - 1, and traversing every edge in walkEdges w at least twice.</p><pre class="source" tabindex="0"><code>def IsCanonicalClosedWalkAllowLoops (k v e : ℕ) (w : Fin (2 * k + 1) → Fin v) : Prop :=
+  (w 0).val = 0 ∧
+  (w (Fin.last (2 * k))).val = 0 ∧
+  Function.Surjective w ∧
+  (∀ (t : Fin (2 * k + 1)) (x : Fin v), x &lt; w t → ∃ s : Fin (2 * k + 1), s &lt; t ∧ w s = x) ∧
+  (walkEdges w).card = e ∧
+  (∀ a ∈ walkEdges w, 2 ≤ walkEdgeMult w a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L470">Source · L470 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d87b0b6da4b2cea">
+<h3><a href="#d-1d87b0b6da4b2cea">ProbabilityTheory.IsCanonicalClosedWalk</a></h3>
+<p>Canonical Füredi–Komlós closed walk of length 2 * k on v vertices with e distinct undirected edges, starting and ending at 0, with no self-loops, visiting Fin v surjectively in increasing first-appearance order 0, 1, …, v - 1, and traversing every edge in walkEdges w at least twice.</p><pre class="source" tabindex="0"><code>def IsCanonicalClosedWalk (k v e : ℕ) (w : Fin (2 * k + 1) → Fin v) : Prop :=
+  (w 0).val = 0 ∧
+  (w (Fin.last (2 * k))).val = 0 ∧
+  (∀ t : Fin (2 * k), w t.castSucc ≠ w t.succ) ∧
+  Function.Surjective w ∧
+  (∀ (t : Fin (2 * k + 1)) (x : Fin v), x &lt; w t → ∃ s : Fin (2 * k + 1), s &lt; t ∧ w s = x) ∧
+  (walkEdges w).card = e ∧
+  (∀ a ∈ walkEdges w, 2 ≤ walkEdgeMult w a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L482">Source · L482 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a51b1d2522bd6b5a">
+<h3><a href="#d-a51b1d2522bd6b5a">ProbabilityTheory.isCanonicalClosedWalk_def</a></h3>
+<p>Definitional unfolding of ProbabilityTheory.IsCanonicalClosedWalk.</p><pre class="source" tabindex="0"><code>theorem isCanonicalClosedWalk_def (k v e : ℕ) (w : Fin (2 * k + 1) → Fin v) :
+    IsCanonicalClosedWalk k v e w ↔
+      (w 0).val = 0 ∧
+      (w (Fin.last (2 * k))).val = 0 ∧
+      (∀ t : Fin (2 * k), w t.castSucc ≠ w t.succ) ∧
+      Function.Surjective w ∧
+      (∀ (t : Fin (2 * k + 1)) (x : Fin v), x &lt; w t → ∃ s : Fin (2 * k + 1), s &lt; t ∧ w s = x) ∧
+      (walkEdges w).card = e ∧
+      (∀ a ∈ walkEdges w, 2 ≤ walkEdgeMult w a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L492">Source · L492 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f1df4e18477160d">
+<h3><a href="#d-2f1df4e18477160d">ProbabilityTheory.IsCanonicalClosedWalk.allowLoops</a></h3>
+<p>Every loopless canonical closed walk satisfies IsCanonicalClosedWalkAllowLoops.</p><pre class="source" tabindex="0"><code>theorem IsCanonicalClosedWalk.allowLoops {k v e : ℕ} {w : Fin (2 * k + 1) → Fin v}
+    (hw : IsCanonicalClosedWalk k v e w) :
+    IsCanonicalClosedWalkAllowLoops k v e w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L504">Source · L504 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a1f6952f89630eb">
+<h3><a href="#d-6a1f6952f89630eb">ProbabilityTheory.card_canonicalClosedWalkAllowLoops_le</a></h3>
+<p>Füredi–Komlós canonical walk counting bound (allowing possible self-loops): for k ≥ 1, 1 ≤ v ≤ k + 1, e ≤ k, the number of canonical closed walks (with or without self-loops) of length 2 * k on v vertices with e distinct Sym2 pairs is at most 4 ^ (2 * k) * (k + 1) ^ (6 * (e + 1 - v) + (2 * k - 2 * e)).</p><pre class="source" tabindex="0"><code>theorem card_canonicalClosedWalkAllowLoops_le {k v e : ℕ} (_hk : 1 ≤ k) (hv1 : 1 ≤ v)
+    (hvk : v ≤ k + 1) (_hek : e ≤ k) :
+    Nat.card {w : Fin (2 * k + 1) → Fin v // IsCanonicalClosedWalkAllowLoops k v e w} ≤
+      4 ^ (2 * k) * (k + 1) ^ (6 * (e + 1 - v) + (2 * k - 2 * e))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L948">Source · L948 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-55e8d42df4fa5d38">
+<h3><a href="#d-55e8d42df4fa5d38">ProbabilityTheory.card_canonicalClosedWalks_le</a></h3>
+<p>Füredi–Komlós canonical walk counting bound: for k ≥ 1, 1 ≤ v ≤ k + 1, e ≤ k, the number of canonical closed walks of length 2 * k on v vertices with e distinct edges is at most 4 ^ (2 * k) * (k + 1) ^ (6 * (e + 1 - v) + (2 * k - 2 * e)).</p><pre class="source" tabindex="0"><code>theorem card_canonicalClosedWalks_le {k v e : ℕ} (hk : 1 ≤ k) (hv1 : 1 ≤ v) (hvk : v ≤ k + 1)
+    (hek : e ≤ k) :
+    Nat.card {w : Fin (2 * k + 1) → Fin v // IsCanonicalClosedWalk k v e w} ≤
+      4 ^ (2 * k) * (k + 1) ^ (6 * (e + 1 - v) + (2 * k - 2 * e))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlos.lean#L1401">Source · L1401 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><span class="ref muted">Mathlib.Analysis.CStarAlgebra.Matrix</span><span class="ref muted">Mathlib.Analysis.Matrix.Spectrum</span><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Acyclic</span><span class="ref muted">TauCeti.Combinatorics.SimpleGraph.Acyclic</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.Probability.Concentration.FurediKomlosWalks/">PaperLib.Probability.Concentration.FurediKomlosWalks</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

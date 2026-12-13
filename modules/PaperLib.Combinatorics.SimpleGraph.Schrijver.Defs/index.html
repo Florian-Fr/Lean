@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Combinatorics.SimpleGraph.Schrijver.Defs · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>Defs</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Set-Family Kneser Graphs, Cyclic Stability, and Schrijver Graphs</h1>
+<p>This module defines set-family Kneser graphs (SimpleGraph.kneserFamilyGraph), linear and cyclic stability on Fin n (Finset.IsLinearlyStable, Finset.IsCyclicallyStable), Schrijver graphs (SimpleGraph.schrijverGraph), and subset-relative cyclic stability (Finset.cyclicallyStableSubsets) over an arbitrary linear order, together with functorial embeddings, boundary identifications, and concrete non-vacuity and separation witnesses.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Combinatorics.SimpleGraph.Schrijver.Defs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-79408769766aaa02">
+<h3><a href="#d-79408769766aaa02">SimpleGraph.kneserFamilyGraph</a></h3>
+<p>The set-family Kneser graph K(ℱ) on a family ℱ : Set (Finset V): two members A, B : ℱ are adjacent iff A ≠ B and Disjoint A.1 B.1 (requiring A ≠ B ensures looplessness when ∅ ∈ ℱ). Requires no [DecidableEq V].</p><pre class="source" tabindex="0"><code>def kneserFamilyGraph {V : Type*} (ℱ : Set (Finset V)) : SimpleGraph ℱ where
+  Adj A B := A ≠ B ∧ Disjoint A.1 B.1
+  symm.symm _ _ h := ⟨h.1.symm, h.2.symm⟩
+  loopless := ⟨fun _ h ↦ h.1 rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2010347e9728ce6c">
+<h3><a href="#d-2010347e9728ce6c">SimpleGraph.kneserFamilyGraph_def</a></h3>
+<p>Definitional unfolding of SimpleGraph.kneserFamilyGraph adjacency.</p><pre class="source" tabindex="0"><code>theorem kneserFamilyGraph_def (ℱ : Set (Finset V)) :
+    (kneserFamilyGraph ℱ).Adj = fun A B ↦ A ≠ B ∧ Disjoint A.1 B.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12e6b67b243c9156">
+<h3><a href="#d-12e6b67b243c9156">SimpleGraph.kneserFamilyGraph_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem kneserFamilyGraph_adj (ℱ : Set (Finset V)) (A B : ℱ) :
+    (kneserFamilyGraph ℱ).Adj A B ↔ A ≠ B ∧ Disjoint A.1 B.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e88e0d2b73f852d2">
+<h3><a href="#d-e88e0d2b73f852d2">SimpleGraph.kneserFamilyGraph_adj_iff_disjoint</a></h3>
+<p>When A is nonempty, adjacency in kneserFamilyGraph ℱ reduces to disjointness.</p><pre class="source" tabindex="0"><code>theorem kneserFamilyGraph_adj_iff_disjoint {ℱ : Set (Finset V)} {A B : ℱ} (hA : A.1.Nonempty) :
+    (kneserFamilyGraph ℱ).Adj A B ↔ Disjoint A.1 B.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-756952804885014d">
+<h3><a href="#d-756952804885014d">SimpleGraph.kneserFamilyGraphMono</a></h3>
+<p>Inclusion ℱ ⊆ 𝒢 induces a subgraph embedding kneserFamilyGraph ℱ ↪g kneserFamilyGraph 𝒢.</p><pre class="source" tabindex="0"><code>def kneserFamilyGraphMono {ℱ 𝒢 : Set (Finset V)} (h : ℱ ⊆ 𝒢) :
+    kneserFamilyGraph ℱ ↪g kneserFamilyGraph 𝒢 where
+  toFun A := ⟨A.1, h A.2⟩
+  inj&#39; _ _ heq := Subtype.ext (Subtype.mk.inj heq)
+  map_rel_iff&#39; {A B} := by
+    change (⟨A.1, h A.2⟩ : 𝒢) ≠ ⟨B.1, h B.2⟩ ∧ Disjoint A.1 B.1 ↔ A ≠ B ∧ Disjoint A.1 B.1
+    simp [Subtype.ext_iff]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a2113c5d91a35abb">
+<h3><a href="#d-a2113c5d91a35abb">SimpleGraph.kneserFamilyGraphMono_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem kneserFamilyGraphMono_apply_val {ℱ 𝒢 : Set (Finset V)} (h : ℱ ⊆ 𝒢) (A : ℱ) :
+    (kneserFamilyGraphMono h A).1 = A.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1afa27bb9ee2c678">
+<h3><a href="#d-1afa27bb9ee2c678">SimpleGraph.kneserFamilyGraphMono_id</a></h3>
+<p>kneserFamilyGraphMono on the identity inclusion ℱ ⊆ ℱ is the identity embedding.</p><pre class="source" tabindex="0"><code>theorem kneserFamilyGraphMono_id (ℱ : Set (Finset V)) :
+    kneserFamilyGraphMono (Set.Subset.refl ℱ) = Embedding.refl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b059ab93b1094cc0">
+<h3><a href="#d-b059ab93b1094cc0">SimpleGraph.kneserFamilyGraphMono_comp</a></h3>
+<p>kneserFamilyGraphMono respects composition of family inclusions.</p><pre class="source" tabindex="0"><code>theorem kneserFamilyGraphMono_comp {ℱ 𝒢 ℋ : Set (Finset V)} (h₁ : ℱ ⊆ 𝒢) (h₂ : 𝒢 ⊆ ℋ) :
+    kneserFamilyGraphMono (h₁.trans h₂) =
+      (kneserFamilyGraphMono h₂).comp (kneserFamilyGraphMono h₁)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01d7a5315107879c">
+<h3><a href="#d-01d7a5315107879c">SimpleGraph.kneserFamilyGraphIsoOfEquiv</a></h3>
+<p>A bijection e : V ≃ W identifying ℱ with 𝒢 via Finset.map induces a graph isomorphism kneserFamilyGraph ℱ ≃g kneserFamilyGraph 𝒢.</p><pre class="source" tabindex="0"><code>def kneserFamilyGraphIsoOfEquiv {ℱ : Set (Finset V)} {𝒢 : Set (Finset W)} (e : V ≃ W)
+    (he : ∀ s : Finset V, s ∈ ℱ ↔ s.map e.toEmbedding ∈ 𝒢) :
+    kneserFamilyGraph ℱ ≃g kneserFamilyGraph 𝒢 where
+  toFun A := ⟨A.1.map e.toEmbedding, (he A.1).mp A.2⟩
+  invFun B := ⟨B.1.map e.symm.toEmbedding, (he _).mpr &lt;| by simp [Finset.map_map]⟩
+  left_inv A := Subtype.ext &lt;| by ext x; simp
+  right_inv B := Subtype.ext &lt;| by ext y; simp
+  map_rel_iff&#39; {A B} := by
+    change (⟨A.1.map e.toEmbedding, _⟩ : 𝒢) ≠ ⟨B.1.map e.toEmbedding, _⟩ ∧
+        Disjoint (A.1.map e.toEmbedding) (B.1.map e.toEmbedding) ↔ A ≠ B ∧ Disjoint A.1 B.1
+    simp [Subtype.ext_iff, Finset.map_inj]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e72e7930db3cda2">
+<h3><a href="#d-4e72e7930db3cda2">SimpleGraph.kneserFamilyGraphIsoOfEquiv_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem kneserFamilyGraphIsoOfEquiv_apply_val {ℱ : Set (Finset V)} {𝒢 : Set (Finset W)}
+    (e : V ≃ W) (he : ∀ s : Finset V, s ∈ ℱ ↔ s.map e.toEmbedding ∈ 𝒢) (A : ℱ) :
+    (kneserFamilyGraphIsoOfEquiv e he A).1 = A.1.map e.toEmbedding</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f4c644281ff8b0d">
+<h3><a href="#d-3f4c644281ff8b0d">SimpleGraph.kneserFamilyGraphIsoOfEquiv_symm_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem kneserFamilyGraphIsoOfEquiv_symm_apply_val {ℱ : Set (Finset V)} {𝒢 : Set (Finset W)}
+    (e : V ≃ W) (he : ∀ s : Finset V, s ∈ ℱ ↔ s.map e.toEmbedding ∈ 𝒢) (B : 𝒢) :
+    ((kneserFamilyGraphIsoOfEquiv e he).symm B).1 = B.1.map e.symm.toEmbedding</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3a5eb74539e48bd">
+<h3><a href="#d-e3a5eb74539e48bd">SimpleGraph.kneserFamilyGraphSizedIsoKneserGraph</a></h3>
+<p>Canonical isomorphism between kneserFamilyGraph {A : Finset V | A.card = k} and kneserGraph V k.</p><pre class="source" tabindex="0"><code>def kneserFamilyGraphSizedIsoKneserGraph (V : Type*) (k : ℕ) :
+    kneserFamilyGraph {A : Finset V | A.card = k} ≃g kneserGraph V k where
+  toFun A := ⟨A.1, A.2⟩
+  invFun A := ⟨A.1, A.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_rel_iff&#39; {A B} := by
+    change (⟨A.1, A.2⟩ : {A : Finset V // A.card = k}) ≠ ⟨B.1, B.2⟩ ∧ Disjoint A.1 B.1 ↔
+      A ≠ B ∧ Disjoint A.1 B.1
+    simp [Subtype.ext_iff]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56a50fe143c7b908">
+<h3><a href="#d-56a50fe143c7b908">SimpleGraph.kneserFamilyGraphSizedIsoKneserGraph_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem kneserFamilyGraphSizedIsoKneserGraph_apply_val (V : Type*) (k : ℕ)
+    (A : {A : Finset V | A.card = k}) :
+    (kneserFamilyGraphSizedIsoKneserGraph V k A).1 = A.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57efe60fb7a593c1">
+<h3><a href="#d-57efe60fb7a593c1">SimpleGraph.kneserFamilyGraphSizedIsoKneserGraph_symm_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem kneserFamilyGraphSizedIsoKneserGraph_symm_apply_val (V : Type*) (k : ℕ)
+    (A : {A : Finset V // A.card = k}) :
+    ((kneserFamilyGraphSizedIsoKneserGraph V k).symm A).1 = A.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eeafdca2b07ab231">
+<h3><a href="#d-eeafdca2b07ab231">SimpleGraph.kneserFinsetFamilyGraph</a></h3>
+<p>The set-family Kneser graph on a finite family ℱ : Finset (Finset V).</p><pre class="source" tabindex="0"><code>def kneserFinsetFamilyGraph {V : Type*} (ℱ : Finset (Finset V)) : SimpleGraph ℱ :=
+  kneserFamilyGraph {A : Finset V | A ∈ ℱ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f98074f6d65cadef">
+<h3><a href="#d-f98074f6d65cadef">SimpleGraph.kneserFinsetFamilyGraph_def</a></h3>
+<p>Definitional unfolding of SimpleGraph.kneserFinsetFamilyGraph.</p><pre class="source" tabindex="0"><code>theorem kneserFinsetFamilyGraph_def {V : Type*} (ℱ : Finset (Finset V)) :
+    kneserFinsetFamilyGraph ℱ = kneserFamilyGraph {A : Finset V | A ∈ ℱ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8520df475dc07deb">
+<h3><a href="#d-8520df475dc07deb">SimpleGraph.kneserFinsetFamilyGraph_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem kneserFinsetFamilyGraph_adj {V : Type*} (ℱ : Finset (Finset V)) (A B : ℱ) :
+    (kneserFinsetFamilyGraph ℱ).Adj A B ↔ A ≠ B ∧ Disjoint A.1 B.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b824c3e93b5dfb31">
+<h3><a href="#d-b824c3e93b5dfb31">SimpleGraph.kneserFinsetFamilyGraphMono</a></h3>
+<p>Inclusion ℱ ⊆ 𝒢 induces a subgraph embedding kneserFinsetFamilyGraph ℱ ↪g kneserFinsetFamilyGraph 𝒢.</p><pre class="source" tabindex="0"><code>def kneserFinsetFamilyGraphMono {ℱ 𝒢 : Finset (Finset V)} (h : ℱ ⊆ 𝒢) :
+    kneserFinsetFamilyGraph ℱ ↪g kneserFinsetFamilyGraph 𝒢 :=
+  kneserFamilyGraphMono fun _ hA ↦ Set.mem_ofPred.mpr (h hA)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ebdeffd6183779d">
+<h3><a href="#d-3ebdeffd6183779d">SimpleGraph.kneserFinsetFamilyGraphMono_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem kneserFinsetFamilyGraphMono_apply_val {ℱ 𝒢 : Finset (Finset V)}
+    (h : ℱ ⊆ 𝒢) (A : ℱ) :
+    (kneserFinsetFamilyGraphMono h A).1 = A.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6bf52826b054a350">
+<h3><a href="#d-6bf52826b054a350">SimpleGraph.kneserFamilyGraphPowersetCardIsoKneserGraph</a></h3>
+<p>Canonical isomorphism between kneserFinsetFamilyGraph (Finset.univ.powersetCard k) and kneserGraph V k for finite V.</p><pre class="source" tabindex="0"><code>def kneserFamilyGraphPowersetCardIsoKneserGraph (V : Type*) [Fintype V] (k : ℕ) :
+    kneserFinsetFamilyGraph ((Finset.univ : Finset V).powersetCard k) ≃g kneserGraph V k where
+  toFun A := ⟨A.1, (Finset.mem_powersetCard.mp A.2).2⟩
+  invFun A := ⟨A.1, Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, A.2⟩⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_rel_iff&#39; {A B} := by
+    change (⟨A.1, _⟩ : {s : Finset V // s.card = k}) ≠ ⟨B.1, _⟩ ∧ Disjoint A.1 B.1 ↔
+      A ≠ B ∧ Disjoint A.1 B.1
+    refine ⟨fun ⟨hne, hdisj⟩ ↦ ⟨fun h ↦ hne ?_, hdisj⟩,
+      fun ⟨hne, hdisj⟩ ↦ ⟨fun h ↦ hne ?_, hdisj⟩⟩
+    · exact Subtype.ext (Subtype.mk.inj h)
+    · exact Subtype.ext (Subtype.mk.inj h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L185">Source · L185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c82fbb69613fb16e">
+<h3><a href="#d-c82fbb69613fb16e">SimpleGraph.kneserFamilyGraphPowersetCardIsoKneserGraph_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem kneserFamilyGraphPowersetCardIsoKneserGraph_apply_val (V : Type*) [Fintype V] (k : ℕ)
+    (A : (Finset.univ : Finset V).powersetCard k) :
+    (kneserFamilyGraphPowersetCardIsoKneserGraph V k A).1 = A.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae71bb6a90aca0a6">
+<h3><a href="#d-ae71bb6a90aca0a6">SimpleGraph.kneserFamilyGraphPowersetCardIsoKneserGraph_symm_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem kneserFamilyGraphPowersetCardIsoKneserGraph_symm_apply_val (V : Type*) [Fintype V] (k : ℕ)
+    (A : {A : Finset V // A.card = k}) :
+    ((kneserFamilyGraphPowersetCardIsoKneserGraph V k).symm A).1 = A.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa285cfdb7459ca5">
+<h3><a href="#d-aa285cfdb7459ca5">Finset.IsLinearlyStable</a></h3>
+<p>A subset A : Finset (Fin n) is linearly stable if it is an independent set of SimpleGraph.pathGraph n, i.e., it contains no consecutive pair {i, i + 1}.</p><pre class="source" tabindex="0"><code>def IsLinearlyStable {n : ℕ} (A : Finset (Fin n)) : Prop :=
+  (SimpleGraph.pathGraph n).IsIndepSet (A : Set (Fin n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L221">Source · L221 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-528fb316bf0c30a5">
+<h3><a href="#d-528fb316bf0c30a5">Finset.isLinearlyStable_def</a></h3>
+<p>Definitional unfolding of Finset.IsLinearlyStable.</p><pre class="source" tabindex="0"><code>theorem isLinearlyStable_def {n : ℕ} (A : Finset (Fin n)) :
+    A.IsLinearlyStable = (SimpleGraph.pathGraph n).IsIndepSet (A : Set (Fin n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef75dce47570fea6">
+<h3><a href="#d-ef75dce47570fea6">Finset.isLinearlyStable_iff</a></h3>
+<p>Characterization of linear stability: A contains no consecutive pair ⟨i, _⟩, ⟨i + 1, _⟩.</p><pre class="source" tabindex="0"><code>theorem isLinearlyStable_iff {n : ℕ} {A : Finset (Fin n)} :
+    A.IsLinearlyStable ↔
+      ∀ i : ℕ, (hi : i + 1 &lt; n) → ¬ (⟨i, by omega⟩ ∈ A ∧ ⟨i + 1, hi⟩ ∈ A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b98566d29adb6a19">
+<h3><a href="#d-b98566d29adb6a19">Finset.isLinearlyStable_empty</a></h3>
+<pre class="source" tabindex="0"><code>theorem isLinearlyStable_empty (n : ℕ) : (∅ : Finset (Fin n)).IsLinearlyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L245">Source · L245 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-175073b3ed9d1524">
+<h3><a href="#d-175073b3ed9d1524">Finset.isLinearlyStable_singleton</a></h3>
+<pre class="source" tabindex="0"><code>theorem isLinearlyStable_singleton {n : ℕ} (a : Fin n) :
+    ({a} : Finset (Fin n)).IsLinearlyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L249">Source · L249 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5db7abf79819bf72">
+<h3><a href="#d-5db7abf79819bf72">Finset.IsLinearlyStable.subset</a></h3>
+<p>Linear stability is downward closed under subset inclusion.</p><pre class="source" tabindex="0"><code>theorem IsLinearlyStable.subset {n : ℕ} {A B : Finset (Fin n)} (hAB : A ⊆ B)
+    (hB : B.IsLinearlyStable) : A.IsLinearlyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L254">Source · L254 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9057f276114cee65">
+<h3><a href="#d-9057f276114cee65">Finset.linearlyStableFinsets</a></h3>
+<p>The finset of all linearly stable k-subsets of Fin n.</p><pre class="source" tabindex="0"><code>def linearlyStableFinsets (n k : ℕ) : Finset (Finset (Fin n)) :=
+  (Finset.univ.powersetCard k).filter IsLinearlyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L259">Source · L259 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e19b625beb139eb">
+<h3><a href="#d-1e19b625beb139eb">Finset.linearlyStableFinsets_def</a></h3>
+<p>Definitional unfolding of Finset.linearlyStableFinsets.</p><pre class="source" tabindex="0"><code>theorem linearlyStableFinsets_def (n k : ℕ) :
+    linearlyStableFinsets n k = (Finset.univ.powersetCard k).filter IsLinearlyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L263">Source · L263 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e2e34c44356231e">
+<h3><a href="#d-2e2e34c44356231e">Finset.mem_linearlyStableFinsets</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_linearlyStableFinsets {n k : ℕ} {A : Finset (Fin n)} :
+    A ∈ linearlyStableFinsets n k ↔ A.card = k ∧ A.IsLinearlyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L267">Source · L267 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dee0e6899d770d25">
+<h3><a href="#d-dee0e6899d770d25">Finset.IsCyclicallyStable</a></h3>
+<p>A subset A : Finset (Fin n) is cyclically stable if it is an independent set of SimpleGraph.cycleGraph n.</p><pre class="source" tabindex="0"><code>def IsCyclicallyStable {n : ℕ} (A : Finset (Fin n)) : Prop :=
+  (SimpleGraph.cycleGraph n).IsIndepSet (A : Set (Fin n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L273">Source · L273 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7846a0d7478cc422">
+<h3><a href="#d-7846a0d7478cc422">Finset.isCyclicallyStable_def</a></h3>
+<p>Definitional unfolding of Finset.IsCyclicallyStable.</p><pre class="source" tabindex="0"><code>theorem isCyclicallyStable_def {n : ℕ} (A : Finset (Fin n)) :
+    A.IsCyclicallyStable = (SimpleGraph.cycleGraph n).IsIndepSet (A : Set (Fin n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L277">Source · L277 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-31133e7ca7565a2d">
+<h3><a href="#d-31133e7ca7565a2d">Finset.isCyclicallyStable_empty</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCyclicallyStable_empty (n : ℕ) : (∅ : Finset (Fin n)).IsCyclicallyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L286">Source · L286 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4979403d44aa241d">
+<h3><a href="#d-4979403d44aa241d">Finset.isCyclicallyStable_singleton</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCyclicallyStable_singleton {n : ℕ} (a : Fin n) :
+    ({a} : Finset (Fin n)).IsCyclicallyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L290">Source · L290 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a0883af2d9872ce">
+<h3><a href="#d-8a0883af2d9872ce">Finset.isCyclicallyStable_of_le_one</a></h3>
+<p>For n ≤ 1, every subset of Fin n is cyclically stable.</p><pre class="source" tabindex="0"><code>theorem isCyclicallyStable_of_le_one {n : ℕ} (hn : n ≤ 1) (A : Finset (Fin n)) :
+    A.IsCyclicallyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L295">Source · L295 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21f1c14f2953adc1">
+<h3><a href="#d-21f1c14f2953adc1">Finset.IsCyclicallyStable.subset</a></h3>
+<p>Cyclic stability is downward closed under subset inclusion.</p><pre class="source" tabindex="0"><code>theorem IsCyclicallyStable.subset {n : ℕ} {A B : Finset (Fin n)} (hAB : A ⊆ B)
+    (hB : B.IsCyclicallyStable) : A.IsCyclicallyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L303">Source · L303 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f3a86b582063840">
+<h3><a href="#d-7f3a86b582063840">Finset.IsCyclicallyStable.isLinearlyStable</a></h3>
+<p>Every cyclically stable subset of Fin n is linearly stable (for all n).</p><pre class="source" tabindex="0"><code>theorem IsCyclicallyStable.isLinearlyStable {n : ℕ} {A : Finset (Fin n)}
+    (hA : A.IsCyclicallyStable) : A.IsLinearlyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c03809a177ec84bc">
+<h3><a href="#d-c03809a177ec84bc">Finset.isCyclicallyStable_iff_isLinearlyStable_and_not_endpoints</a></h3>
+<p>For 2 ≤ n, a subset of Fin n is cyclically stable iff it is linearly stable and does not contain both endpoints 0 and n - 1.</p><pre class="source" tabindex="0"><code>theorem isCyclicallyStable_iff_isLinearlyStable_and_not_endpoints {n : ℕ} (hn : 2 ≤ n)
+    (A : Finset (Fin n)) :
+    A.IsCyclicallyStable ↔
+      A.IsLinearlyStable ∧ ¬ (⟨0, by omega⟩ ∈ A ∧ ⟨n - 1, by omega⟩ ∈ A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L327">Source · L327 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a200849de8cc5f67">
+<h3><a href="#d-a200849de8cc5f67">Finset.cyclicallyStableFinsets</a></h3>
+<p>The finset of all cyclically stable k-subsets of Fin n.</p><pre class="source" tabindex="0"><code>def cyclicallyStableFinsets (n k : ℕ) : Finset (Finset (Fin n)) :=
+  (Finset.univ.powersetCard k).filter IsCyclicallyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L347">Source · L347 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ed1c10a0ced97bbd">
+<h3><a href="#d-ed1c10a0ced97bbd">Finset.cyclicallyStableFinsets_def</a></h3>
+<p>Definitional unfolding of Finset.cyclicallyStableFinsets.</p><pre class="source" tabindex="0"><code>theorem cyclicallyStableFinsets_def (n k : ℕ) :
+    cyclicallyStableFinsets n k = (Finset.univ.powersetCard k).filter IsCyclicallyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L351">Source · L351 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23c4477c404110c0">
+<h3><a href="#d-23c4477c404110c0">Finset.mem_cyclicallyStableFinsets</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cyclicallyStableFinsets {n k : ℕ} {A : Finset (Fin n)} :
+    A ∈ cyclicallyStableFinsets n k ↔ A.card = k ∧ A.IsCyclicallyStable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L355">Source · L355 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3915e978b68b8ee6">
+<h3><a href="#d-3915e978b68b8ee6">Finset.cyclicallyStableFinsets_subset_linearlyStableFinsets</a></h3>
+<p>Every cyclically stable k-subset is linearly stable.</p><pre class="source" tabindex="0"><code>theorem cyclicallyStableFinsets_subset_linearlyStableFinsets (n k : ℕ) :
+    cyclicallyStableFinsets n k ⊆ linearlyStableFinsets n k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L360">Source · L360 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4408e99ec685e95">
+<h3><a href="#d-d4408e99ec685e95">Finset.cyclicallyStableFinsets_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem cyclicallyStableFinsets_zero (n : ℕ) : cyclicallyStableFinsets n 0 = {∅}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L367">Source · L367 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f68a9ef88e3efcd4">
+<h3><a href="#d-f68a9ef88e3efcd4">Finset.cyclicallyStableFinsets_eq_empty_of_lt_two_mul</a></h3>
+<p>For 2 ≤ n and n &lt; 2 * k, there are no cyclically stable k-subsets of Fin n.</p><pre class="source" tabindex="0"><code>theorem cyclicallyStableFinsets_eq_empty_of_lt_two_mul {n k : ℕ} (hn : 2 ≤ n) (h : n &lt; 2 * k) :
+    cyclicallyStableFinsets n k = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L373">Source · L373 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2b7e499995d3c08">
+<h3><a href="#d-f2b7e499995d3c08">SimpleGraph.schrijverGraph</a></h3>
+<p>The Schrijver graph S(n, k) on Finset.cyclicallyStableFinsets n k: distinct cyclically stable k-subsets of Fin n are adjacent iff they are disjoint.</p><pre class="source" tabindex="0"><code>def schrijverGraph (n k : ℕ) : SimpleGraph (Finset.cyclicallyStableFinsets n k) :=
+  kneserFamilyGraph {A : Finset (Fin n) | A ∈ Finset.cyclicallyStableFinsets n k}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L410">Source · L410 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1837e971b3b0b345">
+<h3><a href="#d-1837e971b3b0b345">SimpleGraph.schrijverGraph_def</a></h3>
+<p>Definitional unfolding of SimpleGraph.schrijverGraph.</p><pre class="source" tabindex="0"><code>theorem schrijverGraph_def (n k : ℕ) :
+    schrijverGraph n k =
+      kneserFamilyGraph {A : Finset (Fin n) | A ∈ Finset.cyclicallyStableFinsets n k}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L414">Source · L414 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0cc31d304b031435">
+<h3><a href="#d-0cc31d304b031435">SimpleGraph.schrijverGraph_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem schrijverGraph_adj (n k : ℕ) (A B : Finset.cyclicallyStableFinsets n k) :
+    (schrijverGraph n k).Adj A B ↔ A ≠ B ∧ Disjoint A.1 B.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L419">Source · L419 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-367f50cdfa7aaf79">
+<h3><a href="#d-367f50cdfa7aaf79">SimpleGraph.schrijverGraph_adj_iff_disjoint</a></h3>
+<p>For 1 ≤ k, adjacency in schrijverGraph n k is simply disjointness.</p><pre class="source" tabindex="0"><code>theorem schrijverGraph_adj_iff_disjoint {n k : ℕ} (hk : 1 ≤ k)
+    (A B : Finset.cyclicallyStableFinsets n k) :
+    (schrijverGraph n k).Adj A B ↔ Disjoint A.1 B.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L423">Source · L423 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80db86a46ba1130e">
+<h3><a href="#d-80db86a46ba1130e">SimpleGraph.schrijverGraphEmbeddingKneser</a></h3>
+<p>Canonical induced-subgraph embedding schrijverGraph n k ↪g kneserGraph (Fin n) k.</p><pre class="source" tabindex="0"><code>def schrijverGraphEmbeddingKneser (n k : ℕ) :
+    schrijverGraph n k ↪g kneserGraph (Fin n) k :=
+  (kneserFamilyGraphPowersetCardIsoKneserGraph (Fin n) k).toEmbedding.comp
+    (kneserFinsetFamilyGraphMono (Finset.filter_subset _ _))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L436">Source · L436 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df40998cec7bf1f4">
+<h3><a href="#d-df40998cec7bf1f4">SimpleGraph.schrijverGraphEmbeddingKneser_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem schrijverGraphEmbeddingKneser_apply_val (n k : ℕ)
+    (A : Finset.cyclicallyStableFinsets n k) :
+    (schrijverGraphEmbeddingKneser n k A).1 = A.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L442">Source · L442 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26acac4a3fadc4e3">
+<h3><a href="#d-26acac4a3fadc4e3">SimpleGraph.schrijverGraph_zero</a></h3>
+<p>The Schrijver graph S(n, 0) is edgeless ({∅} is a subsingleton).</p><pre class="source" tabindex="0"><code>theorem schrijverGraph_zero (n : ℕ) : schrijverGraph n 0 = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L448">Source · L448 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e0d9f43981324f2">
+<h3><a href="#d-1e0d9f43981324f2">SimpleGraph.schrijverGraphOneIsoTop</a></h3>
+<p>Canonical graph isomorphism schrijverGraph n 1 ≃g (⊤ : SimpleGraph (Fin n)).</p><pre class="source" tabindex="0"><code>noncomputable def schrijverGraphOneIsoTop (n : ℕ) :
+    schrijverGraph n 1 ≃g (⊤ : SimpleGraph (Fin n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L457">Source · L457 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c876b856d4522c7">
+<h3><a href="#d-4c876b856d4522c7">SimpleGraph.schrijverGraphOneIsoTop_symm_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem schrijverGraphOneIsoTop_symm_apply_val (n : ℕ) (i : Fin n) :
+    ((schrijverGraphOneIsoTop n).symm i).1 = {i}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L480">Source · L480 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57dcca6b0b772643">
+<h3><a href="#d-57dcca6b0b772643">SimpleGraph.schrijverGraphOneIsoTop_apply_singleton</a></h3>
+<pre class="source" tabindex="0"><code>theorem schrijverGraphOneIsoTop_apply_singleton (n : ℕ) (i : Fin n) :
+    schrijverGraphOneIsoTop n ⟨{i}, Finset.mem_cyclicallyStableFinsets.mpr
+      ⟨Finset.card_singleton i, Finset.isCyclicallyStable_singleton i⟩⟩ = i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L484">Source · L484 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ca130baadfe050ec">
+<h3><a href="#d-ca130baadfe050ec">SimpleGraph.schrijverGraph_eq_bot_of_lt_two_mul</a></h3>
+<p>Whenever n &lt; 2 * k, schrijverGraph n k = ⊥ (valid for all n, including n ≤ 1).</p><pre class="source" tabindex="0"><code>theorem schrijverGraph_eq_bot_of_lt_two_mul {n k : ℕ} (h : n &lt; 2 * k) :
+    schrijverGraph n k = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L490">Source · L490 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84b1ce2dac3cfce0">
+<h3><a href="#d-84b1ce2dac3cfce0">SimpleGraph.mem_cyclicallyStableFinsets_two_mul_iff</a></h3>
+<p>For 1 ≤ k, the cyclically stable k-subsets of Fin (2 * k) are precisely the two alternating parity classes {0, 2, ..., 2k - 2} and {1, 3, ..., 2k - 1}.</p><pre class="source" tabindex="0"><code>theorem mem_cyclicallyStableFinsets_two_mul_iff {k : ℕ} (hk : 1 ≤ k)
+    {A : Finset (Fin (2 * k))} :
+    A ∈ Finset.cyclicallyStableFinsets (2 * k) k ↔
+      A = Finset.univ.filter (fun x : Fin (2 * k) ↦ x.val % 2 = 0) ∨
+        A = Finset.univ.filter (fun x : Fin (2 * k) ↦ x.val % 2 = 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L526">Source · L526 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f57a4da2c10961e">
+<h3><a href="#d-7f57a4da2c10961e">SimpleGraph.schrijverGraphTwoMulIsoTop</a></h3>
+<p>For 1 ≤ k, schrijverGraph (2 * k) k ≃g (⊤ : SimpleGraph (Fin 2)) via the two alternating parity subsets {0, 2, ..., 2k - 2} and {1, 3, ..., 2k - 1}.</p><pre class="source" tabindex="0"><code>def schrijverGraphTwoMulIsoTop {k : ℕ} (hk : 1 ≤ k) :
+    schrijverGraph (2 * k) k ≃g (⊤ : SimpleGraph (Fin 2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L597">Source · L597 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f6cc8d9ce1e6b50">
+<h3><a href="#d-5f6cc8d9ce1e6b50">SimpleGraph.mem_cyclicallyStableFinsets_five_two_iff</a></h3>
+<p>The cyclically stable 2-subsets of Fin 5 are precisely the pairs {i, i + 2}.</p><pre class="source" tabindex="0"><code>theorem mem_cyclicallyStableFinsets_five_two_iff {A : Finset (Fin 5)} :
+    A ∈ Finset.cyclicallyStableFinsets 5 2 ↔ ∃ i : Fin 5, A = {i, i + 2}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L641">Source · L641 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-068e28d8e4b30a33">
+<h3><a href="#d-068e28d8e4b30a33">SimpleGraph.schrijverGraphFiveTwoIsoCycleFive</a></h3>
+<p>Canonical graph isomorphism schrijverGraph 5 2 ≃g cycleGraph 5.</p><pre class="source" tabindex="0"><code>def schrijverGraphFiveTwoIsoCycleFive : schrijverGraph 5 2 ≃g cycleGraph 5</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L646">Source · L646 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ed5ecaabf90fbb7">
+<h3><a href="#d-5ed5ecaabf90fbb7">SimpleGraph.schrijverGraphFiveTwoIsoCycleFive_symm_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem schrijverGraphFiveTwoIsoCycleFive_symm_apply_val (i : Fin 5) :
+    ((schrijverGraphFiveTwoIsoCycleFive).symm i).1 = {i, i + 2}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L674">Source · L674 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3994b1e73f03d3af">
+<h3><a href="#d-3994b1e73f03d3af">SimpleGraph.exists_linearly_and_cyclically_stable_witnesses</a></h3>
+<p>Non-vacuity and separation witnesses on Fin 4: {0, 2} is cyclically (and linearly) stable, {0, 3} is linearly stable but not cyclically stable, and {0, 1} is not linearly stable.</p><pre class="source" tabindex="0"><code>theorem exists_linearly_and_cyclically_stable_witnesses :
+    (∃ A : Finset (Fin 4), A.IsCyclicallyStable ∧ A.card = 2) ∧
+      (∃ B : Finset (Fin 4), B.IsLinearlyStable ∧ ¬ B.IsCyclicallyStable) ∧
+      (∃ C : Finset (Fin 4), ¬ C.IsLinearlyStable)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L686">Source · L686 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dcaef9a77dcc5f05">
+<h3><a href="#d-dcaef9a77dcc5f05">Finset.cyclicallyStableSubsets</a></h3>
+<p>The finset of k-subsets of X that are cyclically stable relative to the linear order enumeration X.orderEmbOfFin rfl : Fin X.card ↪o α.</p><pre class="source" tabindex="0"><code>def cyclicallyStableSubsets (X : Finset α) (k : ℕ) : Finset (Finset α) :=
+  (cyclicallyStableFinsets X.card k).map
+    ⟨fun B ↦ B.map (X.orderEmbOfFin rfl).toEmbedding,
+      fun _ _ h ↦ Finset.map_injective _ h⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L708">Source · L708 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83be8b9b9ba3fc11">
+<h3><a href="#d-83be8b9b9ba3fc11">Finset.cyclicallyStableSubsets_def</a></h3>
+<p>Definitional unfolding of Finset.cyclicallyStableSubsets.</p><pre class="source" tabindex="0"><code>theorem cyclicallyStableSubsets_def (X : Finset α) (k : ℕ) :
+    cyclicallyStableSubsets X k =
+      (cyclicallyStableFinsets X.card k).map
+        ⟨fun B ↦ B.map (X.orderEmbOfFin rfl).toEmbedding,
+          fun _ _ h ↦ Finset.map_injective _ h⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L714">Source · L714 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8601e3323f5ef0cd">
+<h3><a href="#d-8601e3323f5ef0cd">Finset.card_cyclicallyStableSubsets</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_cyclicallyStableSubsets (X : Finset α) (k : ℕ) :
+    (cyclicallyStableSubsets X k).card = (cyclicallyStableFinsets X.card k).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L721">Source · L721 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5212489ef5924a84">
+<h3><a href="#d-5212489ef5924a84">Finset.cyclicallyStableSubsetsEquiv</a></h3>
+<p>Canonical bijection between cyclicallyStableSubsets X k and cyclicallyStableFinsets X.card k.</p><pre class="source" tabindex="0"><code>noncomputable def cyclicallyStableSubsetsEquiv (X : Finset α) (k : ℕ) :
+    cyclicallyStableSubsets X k ≃ cyclicallyStableFinsets X.card k where
+  toFun A :=
+    ⟨A.1.preimage (X.orderEmbOfFin rfl).toEmbedding (X.orderEmbOfFin rfl).injective.injOn, by
+      obtain ⟨B, hB, hAB⟩ := Finset.mem_map.mp A.2
+      change B.map (X.orderEmbOfFin rfl).toEmbedding = A.1 at hAB
+      rwa [← hAB, Finset.preimage_map]⟩
+  invFun B :=
+    ⟨B.1.map (X.orderEmbOfFin rfl).toEmbedding, Finset.mem_map.mpr ⟨B.1, B.2, rfl⟩⟩
+  left_inv A := by
+    obtain ⟨B, _, hAB⟩ := Finset.mem_map.mp A.2
+    change B.map (X.orderEmbOfFin rfl).toEmbedding = A.1 at hAB
+    exact Subtype.ext (by ext x; simp [← hAB])
+  right_inv B := Subtype.ext (by ext i; simp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L727">Source · L727 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b5e955f01a69cdb">
+<h3><a href="#d-6b5e955f01a69cdb">Finset.cyclicallyStableSubsetsEquiv_symm_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem cyclicallyStableSubsetsEquiv_symm_apply_val (X : Finset α) (k : ℕ)
+    (B : cyclicallyStableFinsets X.card k) :
+    ((cyclicallyStableSubsetsEquiv X k).symm B).1 =
+      B.1.map (X.orderEmbOfFin rfl).toEmbedding</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L743">Source · L743 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fffc3701ba12a69d">
+<h3><a href="#d-fffc3701ba12a69d">Finset.cyclicallyStableSubsetsEquiv_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem cyclicallyStableSubsetsEquiv_apply_val (X : Finset α) (k : ℕ)
+    (A : cyclicallyStableSubsets X k) :
+    (cyclicallyStableSubsetsEquiv X k A).1 =
+      A.1.preimage (X.orderEmbOfFin rfl).toEmbedding (X.orderEmbOfFin rfl).injective.injOn</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L749">Source · L749 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-afdab9d971e2dba3">
+<h3><a href="#d-afdab9d971e2dba3">Finset.subset_of_mem_cyclicallyStableSubsets</a></h3>
+<p>Every member of cyclicallyStableSubsets X k is a subset of X.</p><pre class="source" tabindex="0"><code>theorem subset_of_mem_cyclicallyStableSubsets {X A : Finset α} {k : ℕ}
+    (hA : A ∈ cyclicallyStableSubsets X k) : A ⊆ X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L755">Source · L755 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f04ea85130118ca8">
+<h3><a href="#d-f04ea85130118ca8">Finset.card_eq_of_mem_cyclicallyStableSubsets</a></h3>
+<p>Every member of cyclicallyStableSubsets X k has cardinality k.</p><pre class="source" tabindex="0"><code>theorem card_eq_of_mem_cyclicallyStableSubsets {X A : Finset α} {k : ℕ}
+    (hA : A ∈ cyclicallyStableSubsets X k) : A.card = k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L765">Source · L765 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af58e35b26201d00">
+<h3><a href="#d-af58e35b26201d00">Finset.mem_cyclicallyStableSubsets_iff</a></h3>
+<p>Order-separation characterization of Finset.cyclicallyStableSubsets: A lies in cyclicallyStableSubsets X k iff A ⊆ X, A.card = k, and every pair x &lt; y in A is separated by an element of X strictly between x and y and an element of X outside [x, y].</p><pre class="source" tabindex="0"><code>theorem mem_cyclicallyStableSubsets_iff {X A : Finset α} {k : ℕ} :
+    A ∈ cyclicallyStableSubsets X k ↔
+      A ⊆ X ∧ A.card = k ∧
+        ∀ x ∈ A, ∀ y ∈ A, x &lt; y →
+          (∃ z ∈ X, x &lt; z ∧ z &lt; y) ∧ (∃ z ∈ X, z &lt; x ∨ y &lt; z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L776">Source · L776 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8c494ba1691bd9af">
+<h3><a href="#d-8c494ba1691bd9af">Finset.cyclicallyStableSubsets_mono</a></h3>
+<p>Subset-relative cyclic stability is monotone in the ambient finite set X.</p><pre class="source" tabindex="0"><code>theorem cyclicallyStableSubsets_mono {X Y : Finset α} (hXY : X ⊆ Y) (k : ℕ) :
+    cyclicallyStableSubsets X k ⊆ cyclicallyStableSubsets Y k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L859">Source · L859 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84dd6ec4f53b4dbc">
+<h3><a href="#d-84dd6ec4f53b4dbc">Finset.cyclicallyStableSubsets_univ</a></h3>
+<pre class="source" tabindex="0"><code>theorem cyclicallyStableSubsets_univ (n k : ℕ) :
+    cyclicallyStableSubsets (Finset.univ : Finset (Fin n)) k = cyclicallyStableFinsets n k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L868">Source · L868 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eafc085fcb5a6054">
+<h3><a href="#d-eafc085fcb5a6054">SimpleGraph.subsetSchrijverGraph</a></h3>
+<p>The induced subset Schrijver graph K((X choose k)_stab) on Finset.cyclicallyStableSubsets X k.</p><pre class="source" tabindex="0"><code>def subsetSchrijverGraph (X : Finset α) (k : ℕ) :
+    SimpleGraph (Finset.cyclicallyStableSubsets X k) :=
+  kneserFamilyGraph {A : Finset α | A ∈ Finset.cyclicallyStableSubsets X k}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L923">Source · L923 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3566430b13e2b32">
+<h3><a href="#d-b3566430b13e2b32">SimpleGraph.subsetSchrijverGraph_def</a></h3>
+<p>Definitional unfolding of SimpleGraph.subsetSchrijverGraph.</p><pre class="source" tabindex="0"><code>theorem subsetSchrijverGraph_def (X : Finset α) (k : ℕ) :
+    subsetSchrijverGraph X k =
+      kneserFamilyGraph {A : Finset α | A ∈ Finset.cyclicallyStableSubsets X k}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L928">Source · L928 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff6dcedefe39a0b1">
+<h3><a href="#d-ff6dcedefe39a0b1">SimpleGraph.subsetSchrijverGraph_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem subsetSchrijverGraph_adj (X : Finset α) (k : ℕ)
+    (A B : Finset.cyclicallyStableSubsets X k) :
+    (subsetSchrijverGraph X k).Adj A B ↔ A ≠ B ∧ Disjoint A.1 B.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L933">Source · L933 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-891a2e7bccbbd22f">
+<h3><a href="#d-891a2e7bccbbd22f">SimpleGraph.subsetSchrijverGraphIso</a></h3>
+<p>Canonical graph isomorphism between subsetSchrijverGraph X k and schrijverGraph X.card k.</p><pre class="source" tabindex="0"><code>noncomputable def subsetSchrijverGraphIso (X : Finset α) (k : ℕ) :
+    subsetSchrijverGraph X k ≃g schrijverGraph X.card k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L945">Source · L945 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4380ea0968c09baa">
+<h3><a href="#d-4380ea0968c09baa">SimpleGraph.subsetSchrijverGraphIso_symm_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem subsetSchrijverGraphIso_symm_apply_val (X : Finset α) (k : ℕ)
+    (B : Finset.cyclicallyStableFinsets X.card k) :
+    ((subsetSchrijverGraphIso X k).symm B).1 =
+      B.1.map (X.orderEmbOfFin rfl).toEmbedding</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L967">Source · L967 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ecac25fcd29411be">
+<h3><a href="#d-ecac25fcd29411be">SimpleGraph.subsetSchrijverGraphIso_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem subsetSchrijverGraphIso_apply_val (X : Finset α) (k : ℕ)
+    (A : Finset.cyclicallyStableSubsets X k) :
+    (subsetSchrijverGraphIso X k A).1 =
+      A.1.preimage (X.orderEmbOfFin rfl).toEmbedding (X.orderEmbOfFin rfl).injective.injOn</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L973">Source · L973 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20a55fc67f6713d2">
+<h3><a href="#d-20a55fc67f6713d2">SimpleGraph.subsetSchrijverGraphMono</a></h3>
+<p>Inclusion X ⊆ Y induces a subgraph embedding between subset Schrijver graphs.</p><pre class="source" tabindex="0"><code>def subsetSchrijverGraphMono {X Y : Finset α} (hXY : X ⊆ Y) (k : ℕ) :
+    subsetSchrijverGraph X k ↪g subsetSchrijverGraph Y k :=
+  kneserFamilyGraphMono fun _ hA ↦
+    Set.mem_ofPred.mpr (Finset.cyclicallyStableSubsets_mono hXY k hA)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L979">Source · L979 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc5ad29323834cf2">
+<h3><a href="#d-dc5ad29323834cf2">SimpleGraph.subsetSchrijverGraphMono_apply_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem subsetSchrijverGraphMono_apply_val {X Y : Finset α} (hXY : X ⊆ Y) (k : ℕ)
+    (A : Finset.cyclicallyStableSubsets X k) :
+    (subsetSchrijverGraphMono hXY k A).1 = A.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SimpleGraph/Schrijver/Defs.lean#L985">Source · L985 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/PaperLib.Combinatorics.SimpleGraph.Kneser/">PaperLib.Combinatorics.SimpleGraph.Kneser</a><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.CycleGraph</span><span class="ref muted">Mathlib.Data.Finset.Sort</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.Combinatorics.SimpleGraph.Schrijver.Chromatic/">PaperLib.Combinatorics.SimpleGraph.Schrijver.Chromatic</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

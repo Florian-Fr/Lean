@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.OddMaps.AntipodalCover · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>AntipodalCover</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Antipodal pairs in covers from a balanced finite set</h1>
+<p>The distance-to-a-set argument works when each of the first n sets is open or closed. No regularity is required for the last set. The covering hypothesis is implied by the small-set hypothesis and is not needed separately.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.OddMaps.AntipodalCover</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/OddMaps/AntipodalCover.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-b8e7df2553acc45e">
+<h3><a href="#d-b8e7df2553acc45e">TopComb.OddMaps.neg_not_mem_closure</a></h3>
+<p>An open or closed set without antipodal pairs cannot contain a point whose antipode belongs to its closure.</p><pre class="source" tabindex="0"><code>theorem neg_not_mem_closure {d : ℕ} {A : Set (S d)}
+    (hoc : IsOpen A ∨ IsClosed A) (hno : ∀ x ∈ A, -x ∉ A)
+    {x : S d} (hx : x ∈ A) : -x ∉ closure A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/OddMaps/AntipodalCover.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8fa89330a133225a">
+<h3><a href="#d-8fa89330a133225a">TopComb.OddMaps.mem_closure_of_distance_balance</a></h3>
+<p>Equality of nonnegative weighted distances transfers containment to closure. The set is explicitly nonempty, so the empty-set convention for infDist is harmless.</p><pre class="source" tabindex="0"><code>theorem mem_closure_of_distance_balance {ι X : Type*} [PseudoMetricSpace X]
+    (s : Finset ι) (hs : s.Nonempty) (w : ι → ℝ)
+    (hw : ∀ i ∈ s, 0 &lt; w i) (x y : ι → X) (A : Set X)
+    (hsub : ∀ i ∈ s, x i ∈ A)
+    (he : ∑ i ∈ s, w i * infDist (x i) A = ∑ i ∈ s, w i * infDist (y i) A) :
+    ∀ i ∈ s, y i ∈ closure A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/OddMaps/AntipodalCover.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da558ac9da0b1087">
+<h3><a href="#d-da558ac9da0b1087">TopComb.OddMaps.antipodal_pair_of_distance_balance</a></h3>
+<p>A balanced finite set of sufficiently small diameter forces an antipodal pair in a cover (the proof of Theorem 15 of arXiv:2106.14677). Only the first n cover sets need to be open or closed.</p><pre class="source" tabindex="0"><code>theorem antipodal_pair_of_distance_balance {d n : ℕ} {δ : ℝ}
+    (A : Fin (n+1) → Set (S d))
+    (hoc : ∀ i : Fin n, IsOpen (A i.castSucc) ∨ IsClosed (A i.castSucc))
+    (hsmall : ∀ Y : Set (S d),
+      (∀ a ∈ Y, ∀ b ∈ Y, θ a b ≤ δ) → ∃ i, Y ⊆ A i)
+    (X : Finset (S d)) (hX : X.Nonempty) (w : S d → ℝ)
+    (hw : ∀ a ∈ X, 0 &lt; w a)
+    (hd : ∀ a ∈ X, ∀ b ∈ X, θ a b ≤ δ)
+    (he : ∀ i : Fin n,
+      ∑ a ∈ X, w a * infDist a (A i.castSucc) =
+        ∑ a ∈ X, w a * infDist (-a) (A i.castSucc)) :
+    ∃ i x, x ∈ A i ∧ -x ∈ A i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/OddMaps/AntipodalCover.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/OddMaps.lean#L122">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Rips.Angular/">TopComb.Rips.Angular</a><span class="ref muted">Mathlib.Topology.MetricSpace.HausdorffDistance</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/ProjectiveCodes.Covering/">ProjectiveCodes.Covering</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

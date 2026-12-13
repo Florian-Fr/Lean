@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopologicalFLM.StackCompiler · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopologicalFLM/">TopologicalFLM</a><span>/</span>StackCompiler</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2609.10402 &nbsp; / &nbsp; Module</span>
+<h1>StackCompiler</h1>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopologicalFLM.StackCompiler</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/StackCompiler.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-2aaa5c5981610cfe">
+<h3><a href="#d-2aaa5c5981610cfe">TopologicalFLM.Algorithms.TapeMachine.Stack.compile</a></h3>
+<p>Lower every scan instruction to operations on individual bits. The program has one input and one output stack. Extra live stacks are statically determined by the program.</p><pre class="source" tabindex="0"><code>def compile : Prog → Block
+  | .invoke s =&gt; fun _ =&gt; .framed s.code
+  | .copy =&gt; fun _ =&gt; .skip
+  | .lit v =&gt; fun _ =&gt; overwrite v
+  | .left =&gt; fun _ =&gt; unzip &gt;+&gt; .under discard
+  | .right =&gt; fun _ =&gt; unzip &gt;+&gt; discard
+  | .cat =&gt; fun _ =&gt; unzip &gt;+&gt; cat
+  | .zeros =&gt; fun _ =&gt; zeros
+  | .minus =&gt; fun _ =&gt; unzip &gt;+&gt; .swap &gt;+&gt; .drain cancel &gt;+&gt; .free
+  | .half =&gt; fun _ =&gt; twos
+  | .tail =&gt; fun _ =&gt; pop
+  | .firstBit =&gt; fun _ =&gt; first
+  | .pair p q =&gt; fun n =&gt; dup &gt;+&gt; compile p (n+1) &gt;+&gt; .under (compile q n) &gt;+&gt; zip
+  | .seq p q =&gt; fun n =&gt; compile p n &gt;+&gt; compile q n
+  | .branch r p q =&gt; fun n =&gt; dup &gt;+&gt; compile r (n+1) &gt;+&gt; pick (compile p n) (compile q n)
+  | .loop p =&gt; fun _ =&gt; unzip &gt;+&gt; counting (compile p) &gt;+&gt; .free
+  | .each p =&gt; walking (compile p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/StackCompiler.lean#L12">Source · L12 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e73c452ecb2a2a98">
+<h3><a href="#d-e73c452ecb2a2a98">TopologicalFLM.Algorithms.TapeMachine.Stack.simulation</a></h3>
+<pre class="source" tabindex="0"><code>theorem simulation (p : Prog) : Sim (compile p) p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/StackCompiler.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef6c7d545cf5607f">
+<h3><a href="#d-ef6c7d545cf5607f">TopologicalFLM.Algorithms.TapeMachine.Stack.compile_runs</a></h3>
+<pre class="source" tabindex="0"><code>theorem compile_runs (p : Prog) (s : Tape) :
+    Runs (compile p 0) [s] [(run p s).out] (8*(run p s).time)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/StackCompiler.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2609.10402/">A Topological Figiel–Lindenstrauss–Milman Theorem and its Applications</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopologicalFLM.StackVisit/">TopologicalFLM.StackVisit</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopologicalFLM.BinaryAlgorithms/">TopologicalFLM.BinaryAlgorithms</a><a class="ref" href="../../modules/TopologicalFLM.BinaryRoutines/">TopologicalFLM.BinaryRoutines</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

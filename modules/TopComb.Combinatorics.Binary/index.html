@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Combinatorics.Binary · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Binary</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Binary digits and odd binomial and multinomial coefficients</h1>
+<p>DisjointBits a b: no binary digit 1 of a is also a digit 1 of b. Lucas&#39;s theorem in the form odd_choose_iff_disjointBits: (a+b choose a) is odd if and only if the addition a + b has no carry. Its multinomial form odd_multinomial_iff: the multinomial coefficient of h₀, …, h_{k-1} is odd if and only if the hᵢ have pairwise disjoint binary digits. Numbers whose sum is 2ᵏ - 1, and a number below 2ᵏ and a multiple of 2ᵏ, have disjoint digits. Multiplying both numbers by the same power of two keeps th…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Combinatorics.Binary</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8a71a99281972025">
+<h3><a href="#d-8a71a99281972025">TopComb.DisjointBits</a></h3>
+<p>No binary place is occupied by both numbers.</p><pre class="source" tabindex="0"><code>def DisjointBits (a b : ℕ) : Prop := ∀ i, ¬(a.testBit i ∧ b.testBit i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b9ac2a83a038e84">
+<h3><a href="#d-4b9ac2a83a038e84">TopComb.DisjointBits.symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem DisjointBits.symm {a b : ℕ} (h : DisjointBits a b) : DisjointBits b a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d58bdd4f4ff4a4e5">
+<h3><a href="#d-d58bdd4f4ff4a4e5">TopComb.DisjointBits.testBit_add</a></h3>
+<p>Addition of disjoint binary supports is bitwise union.</p><pre class="source" tabindex="0"><code>theorem DisjointBits.testBit_add {a b : ℕ} (h : DisjointBits a b) (i : ℕ) :
+    (a+b).testBit i = (a.testBit i || b.testBit i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a090d96dffacaa5">
+<h3><a href="#d-4a090d96dffacaa5">TopComb.DisjointBits.add_left</a></h3>
+<p>Two summands and their sum are all disjoint from a third binary support.</p><pre class="source" tabindex="0"><code>theorem DisjointBits.add_left {a b c : ℕ} (ha : DisjointBits a c) (hb : DisjointBits b c)
+    (hab : DisjointBits a b) : DisjointBits (a+b) c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1303c15a23e45e5e">
+<h3><a href="#d-1303c15a23e45e5e">TopComb.DisjointBits.mul_two_pow</a></h3>
+<p>Shifting binary expansions preserves disjointness of their nonzero digits.</p><pre class="source" tabindex="0"><code>theorem DisjointBits.mul_two_pow {a b : ℕ} (h : DisjointBits a b) (k : ℕ) :
+    DisjointBits (a*2^k) (b*2^k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Coupled.lean#L548">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c9e3fff7f5ac0479">
+<h3><a href="#d-c9e3fff7f5ac0479">TopComb.DisjointBits.two_mul</a></h3>
+<p>The binary condition for a, b also holds for 2a, 2b. The dimension calculation in Theorem 1.9 of arXiv:2107.09816.</p><pre class="source" tabindex="0"><code>theorem DisjointBits.two_mul {a b : ℕ} (h : DisjointBits a b) :
+    DisjointBits (2*a) (2*b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Coupled.lean#L556">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-684e774694c6dfb6">
+<h3><a href="#d-684e774694c6dfb6">TopComb.odd_choose_iff_disjointBits</a></h3>
+<p>The carry-free criterion for oddness, including zero summands.</p><pre class="source" tabindex="0"><code>theorem odd_choose_iff_disjointBits (a b : ℕ) :
+    Odd ((a+b).choose a) ↔ DisjointBits a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L126">Source · L126 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Products.lean#L35">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-92ab7c63b184e741">
+<h3><a href="#d-92ab7c63b184e741">TopComb.DisjointBits.odd_choose</a></h3>
+<pre class="source" tabindex="0"><code>theorem DisjointBits.odd_choose {a b : ℕ} (h : DisjointBits a b) : Odd ((a+b).choose a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fddb277302fbdd6f">
+<h3><a href="#d-fddb277302fbdd6f">TopComb.disjointBits_of_sum_two_pow_sub_one</a></h3>
+<p>Any two numbers whose sum is a string of binary ones have disjoint bits.</p><pre class="source" tabindex="0"><code>theorem disjointBits_of_sum_two_pow_sub_one {a b k : ℕ} (sum : a+b=2^k-1) : DisjointBits a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab75eb3c412c7098">
+<h3><a href="#d-ab75eb3c412c7098">TopComb.disjointBits_of_lt_pow_dvd</a></h3>
+<p>A number below a power of two has no bit in common with any multiple of that power.</p><pre class="source" tabindex="0"><code>theorem disjointBits_of_lt_pow_dvd {a b k : ℕ} (lo : a &lt; 2^k) (high : 2^k ∣ b) :
+    DisjointBits a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-645c880c80910df4">
+<h3><a href="#d-645c880c80910df4">TopComb.ceiling_gap_succ_le</a></h3>
+<p>For r &gt; 0, the gap 2^⌈log₂ r⌉ - r to the next power of two is less than r.</p><pre class="source" tabindex="0"><code>theorem ceiling_gap_succ_le {r : ℕ} (hr : 0&lt;r) : 2^Nat.clog 2 r-r+1 ≤ r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d58bb2379146fa02">
+<h3><a href="#d-d58bb2379146fa02">TopComb.testBit_sum_of_pairwise</a></h3>
+<p>Over a family with pairwise disjoint digits, the digits of the sum are the union of the digits.</p><pre class="source" tabindex="0"><code>theorem testBit_sum_of_pairwise {α : Type*} [DecidableEq α] {s : Finset α} {f : α → ℕ}
+    (hs : (s : Set α).Pairwise fun a b =&gt; DisjointBits (f a) (f b)) :
+    ∀ i, (∑ b ∈ s, f b).testBit i = true ↔ ∃ b ∈ s, (f b).testBit i = true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd20c7ff07a1dfff">
+<h3><a href="#d-dd20c7ff07a1dfff">TopComb.odd_multinomial_iff_pairwise</a></h3>
+<p>Lucas&#39;s theorem for multinomial coefficients over a finite set: the multinomial coefficient is odd if and only if the numbers have pairwise disjoint binary digits.</p><pre class="source" tabindex="0"><code>theorem odd_multinomial_iff_pairwise {α : Type*} [DecidableEq α] (s : Finset α) (f : α → ℕ) :
+    Odd (Nat.multinomial s f) ↔ (s : Set α).Pairwise fun a b =&gt; DisjointBits (f a) (f b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f7f67e448dacc8b">
+<h3><a href="#d-5f7f67e448dacc8b">TopComb.odd_multinomial_iff</a></h3>
+<p>Lucas&#39;s theorem for multinomial coefficients. The multinomial coefficient of h₀, …, h_{k-1} is odd if and only if the hᵢ have pairwise disjoint binary digits.</p><pre class="source" tabindex="0"><code>theorem odd_multinomial_iff {k : ℕ} (h : Fin k → ℕ) :
+    Odd (Nat.multinomial Finset.univ h) ↔ Pairwise fun i j =&gt; DisjointBits (h i) (h j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Binary.lean#L206">Source · L206 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Products.lean#L42">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><span class="ref muted">Mathlib.Data.Nat.Choose.Lucas</span><span class="ref muted">Mathlib.Data.Nat.Bitwise</span><span class="ref muted">Mathlib.Data.Nat.Log</span><span class="ref muted">Mathlib.Data.Nat.Choose.Multinomial</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Index.Products.Count/">TopComb.Index.Products.Count</a><a class="ref" href="../../modules/Trapezoid.HurwitzBinary/">Trapezoid.HurwitzBinary</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

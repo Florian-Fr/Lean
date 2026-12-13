@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NonlinearLL.Angle · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/NonlinearLL/">NonlinearLL</a><span>/</span>Angle</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1906.04417 &nbsp; / &nbsp; Module</span>
+<h1>Lifting a differentiable unit-circle curve to a real angle</h1>
+<p>The lift is built by integrating angular velocity. This avoids an additional covering-space input and keeps the derivative estimate needed for Theorem 6.1.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NonlinearLL.Angle</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/Angle.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-40b11d4457389529">
+<h3><a href="#d-40b11d4457389529">NonlinearLL.re_conj_mul_deriv_eq_zero</a></h3>
+<p>The derivative of a unit-circle curve is perpendicular to its radius.</p><pre class="source" tabindex="0"><code>theorem re_conj_mul_deriv_eq_zero {a b x : ℝ} {h h&#39; : ℝ → ℂ}
+    (hd : HasDerivAt h (h&#39; x) x) (hx : x ∈ Ioo a b)
+    (hunit : ∀ t ∈ Icc a b, ‖h t‖ = 1) :
+    (conj (h x) * h&#39; x).re = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/Angle.lean#L22">Source · L22 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5652e27f3a76890">
+<h3><a href="#d-b5652e27f3a76890">NonlinearLL.angularVelocity</a></h3>
+<p>Angular velocity of a complex-valued curve.</p><pre class="source" tabindex="0"><code>noncomputable def angularVelocity (h h&#39; : ℝ → ℂ) (x : ℝ) : ℝ :=
+  (conj (h x) * h&#39; x).im</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/Angle.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0fbaab4dd222cde4">
+<h3><a href="#d-0fbaab4dd222cde4">NonlinearLL.abs_angularVelocity_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem abs_angularVelocity_le {x : ℝ} {h h&#39; : ℝ → ℂ}
+    (hunit : ‖h x‖ = 1) : |angularVelocity h h&#39; x| ≤ ‖h&#39; x‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/Angle.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2982acd9bafefd5">
+<h3><a href="#d-c2982acd9bafefd5">NonlinearLL.deriv_eq_angularVelocity</a></h3>
+<pre class="source" tabindex="0"><code>theorem deriv_eq_angularVelocity {a b x : ℝ} {h h&#39; : ℝ → ℂ}
+    (hd : HasDerivAt h (h&#39; x) x) (hx : x ∈ Ioo a b)
+    (hunit : ∀ t ∈ Icc a b, ‖h t‖ = 1) :
+    h&#39; x = h x * ((angularVelocity h h&#39; x : ℂ) * Complex.I)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/Angle.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1fa95333339242f4">
+<h3><a href="#d-1fa95333339242f4">NonlinearLL.exists_angle_lift</a></h3>
+<p>Every C¹ unit-circle curve on an interval admits a differentiable real lift, whose speed is bounded by the speed of the original curve.</p><pre class="source" tabindex="0"><code>theorem exists_angle_lift {a b : ℝ} (hab : a &lt; b) (h h&#39; : ℝ → ℂ)
+    (hc : ContinuousOn h (Icc a b))
+    (hd : ∀ x ∈ Ioo a b, HasDerivAt h (h&#39; x) x)
+    (hc&#39; : ContinuousOn h&#39; (Icc a b))
+    (hunit : ∀ x ∈ Icc a b, ‖h x‖ = 1) :
+    ∃ g g&#39; : ℝ → ℝ, ContinuousOn g (Icc a b) ∧
+      (∀ x ∈ Ioo a b, HasDerivAt g (g&#39; x) x) ∧
+      ContinuousOn g&#39; (Icc a b) ∧
+      (∀ x ∈ Icc a b, Complex.exp ((g x : ℂ) * Complex.I) = h x) ∧
+      ∀ x ∈ Icc a b, |g&#39; x| ≤ ‖h&#39; x‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/Angle.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/Audit.lean#L71">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1906.04417/">A nonlinear Lazarev-Lieb theorem: L2-orthogonality via motion planning</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/NonlinearLL.Phase/">NonlinearLL.Phase</a><span class="ref muted">Mathlib.Analysis.InnerProductSpace.Calculus</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Complex.Arg</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/NonlinearLL.Forcing/">NonlinearLL.Forcing</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

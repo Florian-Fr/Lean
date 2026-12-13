@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroSumRamsey.LinearBox · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/ZeroSumRamsey/">ZeroSumRamsey</a><span>/</span>LinearBox</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2310.17065 &nbsp; / &nbsp; Module</span>
+<h1>Theorem 3.1 (linear box-complex criterion) and Theorem 1.2 (Olson)</h1>
+<p>* boxMap c: for a coloring c : V → G, the linear map of the proof of Theorem 3.1, which sends the vertex (v, g) of B(H) to (e_g − 𝟙/n) + i (e_{g c(v)} − 𝟙/n) ∈ ℂ^⊥[G] (the composite B(H) → Y → ℂ^⊥[G] of the proof). It is equivariant (boxMap_partShift). * exists_zeroSum_of_boxMap_eq_zero: a zero of boxMap c on B(H) gives a zero-sum hyperedge. The real parts make every part of the zero carry mass 1/n, the imaginary parts make the weights n λ_{g,ℓ} a doubly stochastic matrix; Lemma 3.2 gives a perm…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ZeroSumRamsey.LinearBox</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/LinearBox.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2680338a7d389680">
+<h3><a href="#d-2680338a7d389680">ZeroSumRamsey.boxVertexImage</a></h3>
+<p>The image of the vertex (v, g) of the box complex in the proof of Theorem 3.1: (e_g − 𝟙/n) + i (e_{g c(v)} − 𝟙/n).</p><pre class="source" tabindex="0"><code>def boxVertexImage (c : V → G) (g : G) (v : V) : G → ℂ := fun k =&gt;
+  ⟨(if g = k then 1 else 0) - (Fintype.card G : ℝ)⁻¹,
+    (if g * c v = k then 1 else 0) - (Fintype.card G : ℝ)⁻¹⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/LinearBox.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0def4a51f1818f74">
+<h3><a href="#d-0def4a51f1818f74">ZeroSumRamsey.boxMap</a></h3>
+<p>The linear map B(H) → ℂ^⊥[G] of the proof of Theorem 3.1, extended linearly from the vertices.</p><pre class="source" tabindex="0"><code>def boxMap (c : V → G) : (G → V → ℝ) →ₗ[ℝ] (G → ℂ) where
+  toFun x := ∑ g, ∑ v, x g v • boxVertexImage c g v
+  map_add&#39; x y := by simp only [Pi.add_apply, add_smul, sum_add_distrib]
+  map_smul&#39; a x := by simp only [Pi.smul_apply, smul_eq_mul, mul_smul, smul_sum, RingHom.id_apply]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/LinearBox.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5b9497e5455070e">
+<h3><a href="#d-b5b9497e5455070e">ZeroSumRamsey.boxMap_re</a></h3>
+<pre class="source" tabindex="0"><code>theorem boxMap_re (c : V → G) (x : G → V → ℝ) (k : G) :
+    (boxMap c x k).re =
+      ∑ g, ∑ v, x g v * ((if g = k then 1 else 0) - (Fintype.card G : ℝ)⁻¹)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/LinearBox.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b221608bcafacab0">
+<h3><a href="#d-b221608bcafacab0">ZeroSumRamsey.boxMap_im</a></h3>
+<pre class="source" tabindex="0"><code>theorem boxMap_im (c : V → G) (x : G → V → ℝ) (k : G) :
+    (boxMap c x k).im =
+      ∑ g, ∑ v, x g v * ((if g * c v = k then 1 else 0) - (Fintype.card G : ℝ)⁻¹)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/LinearBox.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5e0e02938f1f5c8">
+<h3><a href="#d-e5e0e02938f1f5c8">ZeroSumRamsey.sum_boxMap</a></h3>
+<p>boxMap c takes values in ℂ^⊥[G].</p><pre class="source" tabindex="0"><code>theorem sum_boxMap (c : V → G) (x : G → V → ℝ) : ∑ k, boxMap c x k = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/LinearBox.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f29b64caaf959189">
+<h3><a href="#d-f29b64caaf959189">ZeroSumRamsey.boxMap_partShift</a></h3>
+<p>boxMap c is G-equivariant.</p><pre class="source" tabindex="0"><code>theorem boxMap_partShift (c : V → G) (a : G) (x : G → V → ℝ) :
+    boxMap c (partShift a x) = partShift a (boxMap c x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/LinearBox.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f45f2325f8c30fdd">
+<h3><a href="#d-f45f2325f8c30fdd">ZeroSumRamsey.exists_zeroSum_of_boxMap_eq_zero</a></h3>
+<p>A zero of boxMap c on the box complex gives a zero-sum hyperedge.</p><pre class="source" tabindex="0"><code>theorem exists_zeroSum_of_boxMap_eq_zero (c : V → G) {H : Set (Finset V)}
+    (hH : ∀ e ∈ H, e.card = Fintype.card G) {x : G → V → ℝ} (hx : x ∈ boxCx G H)
+    (h0 : boxMap c x = 0) : ∃ e ∈ H, IsZeroSum c e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/LinearBox.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a332c7d2653b3f6e">
+<h3><a href="#d-a332c7d2653b3f6e">ZeroSumRamsey.zeroSum_of_linear</a></h3>
+<p>Theorem 3.1 without the hypothesis n ≥ 2.</p><pre class="source" tabindex="0"><code>theorem zeroSum_of_linear {G V : Type*} [Group G] [Fintype G] [Fintype V] [DecidableEq V]
+    (H : Set (Finset V)) (hH : ∀ e ∈ H, e.card = Fintype.card G)
+    (hlin : ∀ f : (G → V → ℝ) →ₗ[ℝ] (G → ℂ), (∀ x, ∑ g, f x g = 0) →
+      (∀ g x, f (partShift g x) = partShift g (f x)) → ∃ x ∈ boxCx G H, f x = 0)
+    (c : V → G) : ∃ e ∈ H, IsZeroSum c e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/LinearBox.lean#L187">Source · L187 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L139">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-726ae2dd1b003283">
+<h3><a href="#d-726ae2dd1b003283">ZeroSumRamsey.theorem_3_1</a></h3>
+<p>Theorem 3.1. Let n ≥ 2, let H be an n-uniform hypergraph, and let G be a group of order n. If every equivariant linear map B(H) → ℂ^⊥[G] has a zero, then every G-coloring of H has a zero-sum hyperedge.</p><pre class="source" tabindex="0"><code>theorem theorem_3_1 {G V : Type*} [Group G] [Fintype G] [Fintype V] [DecidableEq V]
+    (_hn : 2 ≤ Fintype.card G) (H : Set (Finset V)) (hH : ∀ e ∈ H, e.card = Fintype.card G)
+    (hlin : ∀ f : (G → V → ℝ) →ₗ[ℝ] (G → ℂ), (∀ x, ∑ g, f x g = 0) →
+      (∀ g x, f (partShift g x) = partShift g (f x)) → ∃ x ∈ boxCx G H, f x = 0)
+    (c : V → G) : ∃ e ∈ H, IsZeroSum c e</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-726ae2dd1b003283/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/LinearBox.lean#L199">Source · L199 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L130">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eb7a29811ee2297e">
+<h3><a href="#d-eb7a29811ee2297e">ZeroSumRamsey.theorem_2_3</a></h3>
+<p>Theorem 2.3 (Sarkaria). Let m, n ≥ 2 and let U be a real (m − 1)-dimensional representation of a group G of order n whose only fixed vector is the origin. Then every linear G-equivariant map (Δ_{m−1})^{*n}_Δ → U has a zero. A linear map on the deleted join is the restriction of a linear map on G → Fin m → ℝ; equivariance is required on the deleted join. The proof is TopComb.exists_zero_of_affine_groupDeletedJoin.</p><pre class="source" tabindex="0"><code>theorem theorem_2_3 {G U : Type*} [Group G] [Fintype G] [AddCommGroup U] [Module ℝ U]
+    [FiniteDimensional ℝ U] {m : ℕ} (hm : 2 ≤ m) (_hn : 2 ≤ Fintype.card G)
+    (ρ : Representation ℝ G U) (hfix : ∀ u, (∀ g, ρ g u = u) → u = 0)
+    (hdim : Module.finrank ℝ U = m - 1) (f : (G → Fin m → ℝ) →ₗ[ℝ] U)
+    (heq : ∀ g, ∀ x ∈ groupDeletedJoin G (Fin m), f (partShift g x) = ρ g (f x)) :
+    ∃ x ∈ groupDeletedJoin G (Fin m), f x = 0</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-eb7a29811ee2297e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/LinearBox.lean#L211">Source · L211 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L103">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5b2dc63f34158547">
+<h3><a href="#d-5b2dc63f34158547">ZeroSumRamsey.theorem_1_2</a></h3>
+<p>Theorem 1.2 (Olson). Let a_1, …, a_{2n−1} be elements of a group G of order n. Then there are n distinct indices i_1, …, i_n with a_{i_1} ⋯ a_{i_n} = 1.</p><pre class="source" tabindex="0"><code>theorem theorem_1_2 {G : Type*} [Group G] [Fintype G] (a : Fin (2 * Fintype.card G - 1) → G) :
+    ∃ σ : Fin (Fintype.card G) ↪ Fin (2 * Fintype.card G - 1), (List.ofFn (a ∘ σ)).prod = 1</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-5b2dc63f34158547/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/LinearBox.lean#L222">Source · L222 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L49">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2310.17065/">Topological methods in zero-sum Ramsey theory</a><h2>Referenced by</h2>
+<a href="../../papers/2310.17065/">Topological methods in zero-sum Ramsey theory</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/ZeroSumRamsey.Defs/">ZeroSumRamsey.Defs</a><a class="ref" href="../../modules/ZeroSumRamsey.Stochastic/">ZeroSumRamsey.Stochastic</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/ZeroSumRamsey.BoxSphere/">ZeroSumRamsey.BoxSphere</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

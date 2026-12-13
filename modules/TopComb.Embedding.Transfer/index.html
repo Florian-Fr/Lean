@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Embedding.Transfer · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Transfer</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Transfers between embedding spaces</h1>
+<p>Continuous equivariant maps between the spaces of arXiv:2010.11996 carry coindex lower bounds along. Postcomposition with a linear isometry ℝ^d → ℝ^e shows that the coindex of Emb_d(X, ℝ^d) is monotone in d; precomposition with an embedding (or, for almost-embeddings, with a continuous injection) compares the spaces of two domains. The section also records the remark of Section 1 that the reflection of the first ℓ coordinates acts freely on Emb_ℓ(X, ℝ^d) exactly when X does not embed into ℝ^{d-ℓ…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Embedding.Transfer</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Transfer.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-af54720e5b610d28">
+<h3><a href="#d-af54720e5b610d28">TopComb.Embedding.coindexGE_of_semiconj</a></h3>
+<p>A continuous map that intertwines two involutions carries coindex lower bounds.</p><pre class="source" tabindex="0"><code>theorem coindexGE_of_semiconj {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {τ : X → X} {σ : Y → Y} (g : C(X, Y)) (hg : ∀ x, g (τ x) = σ (g x)) {m : ℕ}
+    (h : CoindexGE τ m) : CoindexGE σ m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Transfer.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4949a1b4010da15a">
+<h3><a href="#d-4949a1b4010da15a">TopComb.Embedding.embPostcomp</a></h3>
+<p>Postcomposition with a linear isometry, as a map of embedding spaces.</p><pre class="source" tabindex="0"><code>def embPostcomp (X : Type*) [TopologicalSpace X] {d e : ℕ} (L : E d →ₗᵢ[ℝ] E e) :
+    C(Emb X d, Emb X e) :=
+  ⟨fun f =&gt; ⟨(⟨L, L.continuous⟩ : C(E d, E e)).comp f.val,
+      L.isometry.isEmbedding.comp f.property⟩,
+    ((ContinuousMap.continuous_postcomp (⟨L, L.continuous⟩ : C(E d, E e))).comp
+      continuous_subtype_val).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Transfer.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0dc3a4256473fecc">
+<h3><a href="#d-0dc3a4256473fecc">TopComb.Embedding.coindexGE_emb_mono</a></h3>
+<p>The coindex of Emb_d(X, ℝ^d) with the antipodal action is monotone in d: postcompose with a linear isometry ℝ^d → ℝ^e. The padding step in Corollary 1.1 of arXiv:2010.11996.</p><pre class="source" tabindex="0"><code>theorem coindexGE_emb_mono {X : Type*} [TopologicalSpace X] {d e m : ℕ} (hde : d ≤ e)
+    (h : CoindexGE (embFlip X d d) m) : CoindexGE (embFlip X e e) m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Transfer.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L623">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b21cf41cbff81240">
+<h3><a href="#d-b21cf41cbff81240">TopComb.Embedding.embPrecomp</a></h3>
+<p>Precomposition with an embedding Y → X, as a map of embedding spaces.</p><pre class="source" tabindex="0"><code>def embPrecomp {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (d : ℕ)
+    (g : C(Y, X)) (hg : IsEmbedding g) : C(Emb X d, Emb Y d) :=
+  ⟨fun f =&gt; ⟨f.val.comp g, f.property.comp hg⟩,
+    ((ContinuousMap.continuous_precomp g).comp continuous_subtype_val).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Transfer.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f2860874c9b0443">
+<h3><a href="#d-3f2860874c9b0443">TopComb.Embedding.coindexGE_emb_of_isEmbedding</a></h3>
+<p>An embedding Y → X carries coindex lower bounds from Emb_ℓ(X, ℝ^d) to Emb_ℓ(Y, ℝ^d).</p><pre class="source" tabindex="0"><code>theorem coindexGE_emb_of_isEmbedding {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {d ℓ m : ℕ} (g : C(Y, X)) (hg : IsEmbedding g) (h : CoindexGE (embFlip X d ℓ) m) :
+    CoindexGE (embFlip Y d ℓ) m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Transfer.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L632">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-edc180417e463b24">
+<h3><a href="#d-edc180417e463b24">TopComb.Embedding.embToAembComp</a></h3>
+<p>Precomposition with a continuous injection |K| → X, as a map from embeddings of X to almost-embeddings of K.</p><pre class="source" tabindex="0"><code>def embToAembComp {N : ℕ} (K : Cx N) {X : Type*} [TopologicalSpace X] (d : ℕ)
+    (g : C(K.space, X)) (hg : Function.Injective g) : C(Emb X d, AEmb K d) :=
+  ⟨fun f =&gt; ⟨f.val.comp g, fun x y hxy he =&gt; by
+      have h : x = y := hg (f.property.injective he)
+      subst y
+      obtain ⟨v, hv⟩ := supp_nonempty_of_mem_Simplex
+        (show x.val ∈ Simplex N from ⟨x.property.1, x.property.2.1⟩)
+      exact Finset.disjoint_left.mp hxy hv hv⟩,
+    ((ContinuousMap.continuous_precomp g).comp continuous_subtype_val).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Transfer.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e60e126467bfb30f">
+<h3><a href="#d-e60e126467bfb30f">TopComb.Embedding.coindexGE_aemb_of_injective</a></h3>
+<p>A continuous injection |K| → X carries coindex lower bounds from Emb_ℓ(X, ℝ^d) to AEmb_ℓ(K, ℝ^d). Used for the manifold ℝP² in Corollary 1.1 of arXiv:2010.11996.</p><pre class="source" tabindex="0"><code>theorem coindexGE_aemb_of_injective {N : ℕ} (K : Cx N) {X : Type*} [TopologicalSpace X]
+    {d ℓ m : ℕ} (g : C(K.space, X)) (hg : Function.Injective g)
+    (h : CoindexGE (embFlip X d ℓ) m) : CoindexGE (aembFlip K d ℓ) m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Transfer.lean#L81">Source · L81 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L641">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ebea3fd1e9789c3e">
+<h3><a href="#d-ebea3fd1e9789c3e">TopComb.Embedding.lastCoords</a></h3>
+<p>The inclusion ℝ^{d-ℓ} → ℝ^d onto the last d - ℓ coordinates.</p><pre class="source" tabindex="0"><code>def lastCoords (d ℓ : ℕ) : E (d - ℓ) →ₗ[ℝ] E d where
+  toFun y := WithLp.toLp 2 (fun i =&gt; if h : ℓ ≤ i.val then y ⟨i.val - ℓ, by omega⟩ else 0)
+  map_add&#39; x y := by
+    ext i
+    simp only [PiLp.add_apply]
+    split_ifs &lt;;&gt; simp
+  map_smul&#39; a x := by
+    ext i
+    simp only [PiLp.smul_apply, RingHom.id_apply]
+    split_ifs &lt;;&gt; simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Transfer.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c5a08822e52ad8a6">
+<h3><a href="#d-c5a08822e52ad8a6">TopComb.Embedding.dropCoords</a></h3>
+<p>The projection ℝ^d → ℝ^{d-ℓ} onto the last d - ℓ coordinates.</p><pre class="source" tabindex="0"><code>def dropCoords (d ℓ : ℕ) : E d →L[ℝ] E (d - ℓ) :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun x =&gt; WithLp.toLp 2 (fun i : Fin (d - ℓ) =&gt; x ⟨i.val + ℓ, by omega⟩)
+      map_add&#39; := fun x y =&gt; by ext i; simp
+      map_smul&#39; := fun a x =&gt; by ext i; simp }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Transfer.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3fe436c36c990fba">
+<h3><a href="#d-3fe436c36c990fba">TopComb.Embedding.embFlip_fixedPoint_iff</a></h3>
+<p>Section 1 of arXiv:2010.11996: the reflection of the first ℓ coordinates has a fixed point in Emb(X, ℝ^d) exactly when X embeds into ℝ^{d-ℓ}. So the action on Emb_ℓ(X, ℝ^d) is free if and only if X does not embed into ℝ^{d-ℓ}.</p><pre class="source" tabindex="0"><code>theorem embFlip_fixedPoint_iff (X : Type*) [TopologicalSpace X] {d ℓ : ℕ} (hℓ : ℓ ≤ d) :
+    (∃ f : Emb X d, embFlip X d ℓ f = f) ↔ ∃ g : C(X, E (d - ℓ)), IsEmbedding g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Transfer.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L650">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.Embedding.Spaces/">TopComb.Embedding.Spaces</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/SpacesOfEmbeddings.Basic/">SpacesOfEmbeddings.Basic</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

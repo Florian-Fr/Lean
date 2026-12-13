@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.CoreLemma.Dilworth · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Dilworth</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Dilworth truncation for intersections of sets (Core Lemma, combinatorial step)</h1>
+<p>Let A : ι → Finset U with #(A j) ≤ D. For nonempty I ⊆ ι write A_I = ⋂_{j ∈ I} A j and g I = D - #A_I. A weight δ : ι → ℕ is *feasible* if ∑_{i ∈ I} δ i ≤ g I for all nonempty I.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.CoreLemma.Dilworth</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-51980384a855a31a">
+<h3><a href="#d-51980384a855a31a">TopComb.CoreLemma.interS</a></h3>
+<p>A_I = ⋂_{j ∈ I} A j (the whole of U for I = ∅).</p><pre class="source" tabindex="0"><code>def interS (A : ι → Finset U) (I : Finset ι) : Finset U := I.inf A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c99593a86a9d398c">
+<h3><a href="#d-c99593a86a9d398c">TopComb.CoreLemma.Feasible</a></h3>
+<p>Feasible weights: ∑_{i ∈ I} δ i + #A_I ≤ D for all nonempty I.</p><pre class="source" tabindex="0"><code>def Feasible (A : ι → Finset U) (D : ℕ) (δ : ι → ℕ) : Prop :=
+  ∀ I : Finset ι, I.Nonempty → ∑ i ∈ I, δ i + (interS A I).card ≤ D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-25468e741ff227ec">
+<h3><a href="#d-25468e741ff227ec">TopComb.CoreLemma.Tight</a></h3>
+<p>A tight set: ∑_{i ∈ I} δ i + #A_I = D.</p><pre class="source" tabindex="0"><code>def Tight (A : ι → Finset U) (D : ℕ) (δ : ι → ℕ) (I : Finset ι) : Prop :=
+  I.Nonempty ∧ ∑ i ∈ I, δ i + (interS A I).card = D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ddc115c55d17b21">
+<h3><a href="#d-5ddc115c55d17b21">TopComb.CoreLemma.interS_union</a></h3>
+<pre class="source" tabindex="0"><code>theorem interS_union [DecidableEq ι] (A : ι → Finset U) (I J : Finset ι) :
+    interS A (I ∪ J) = interS A I ∩ interS A J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f4980e6d5443ef1">
+<h3><a href="#d-7f4980e6d5443ef1">TopComb.CoreLemma.interS_anti</a></h3>
+<pre class="source" tabindex="0"><code>theorem interS_anti (A : ι → Finset U) {I J : Finset ι} (h : I ⊆ J) :
+    interS A J ⊆ interS A I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60f0693575ce24a8">
+<h3><a href="#d-60f0693575ce24a8">TopComb.CoreLemma.interS_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem interS_subset (A : ι → Finset U) {I : Finset ι} {j : ι} (hj : j ∈ I) :
+    interS A I ⊆ A j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e9d55fbea9b102e7">
+<h3><a href="#d-e9d55fbea9b102e7">TopComb.CoreLemma.card_interS_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_interS_le (A : ι → Finset U) {D : ℕ} (hA : ∀ j, (A j).card ≤ D) {I : Finset ι}
+    (hI : I.Nonempty) : (interS A I).card ≤ D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-578c7d997ad70cd7">
+<h3><a href="#d-578c7d997ad70cd7">TopComb.CoreLemma.card_interS_supermod</a></h3>
+<p>Supermodularity of I ↦ #A_I.</p><pre class="source" tabindex="0"><code>theorem card_interS_supermod [DecidableEq ι] (A : ι → Finset U) (I J : Finset ι) :
+    (interS A I).card + (interS A J).card ≤
+      (interS A (I ∪ J)).card + (interS A (I ∩ J)).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-080f81f22a61abc5">
+<h3><a href="#d-080f81f22a61abc5">TopComb.CoreLemma.Tight.union</a></h3>
+<p>Tight sets that meet have a tight union.</p><pre class="source" tabindex="0"><code>theorem Tight.union [DecidableEq ι] {A : ι → Finset U} {D : ℕ} {δ : ι → ℕ} (hδ : Feasible A D δ)
+    {I J : Finset ι} (hI : Tight A D δ I) (hJ : Tight A D δ J) (h : (I ∩ J).Nonempty) :
+    Tight A D δ (I ∪ J)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7feb8a9409b95840">
+<h3><a href="#d-7feb8a9409b95840">TopComb.CoreLemma.tight_sup</a></h3>
+<p>A nonempty finite family of tight sets all containing i has a tight union.</p><pre class="source" tabindex="0"><code>theorem tight_sup [DecidableEq ι] {A : ι → Finset U} {D : ℕ} {δ : ι → ℕ} (hδ : Feasible A D δ) (i : ι)
+    (S : Finset (Finset ι)) (hS : S.Nonempty) (hT : ∀ I ∈ S, Tight A D δ I ∧ i ∈ I) :
+    Tight A D δ (S.sup id)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c101c60cf2337248">
+<h3><a href="#d-c101c60cf2337248">TopComb.CoreLemma.feasible_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem feasible_le {A : ι → Finset U} {D : ℕ} {δ : ι → ℕ} (hδ : Feasible A D δ) (i : ι) :
+    δ i ≤ D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-055e59a75b967d35">
+<h3><a href="#d-055e59a75b967d35">TopComb.CoreLemma.exists_max_feasible</a></h3>
+<p>A feasible weight of maximal total weight.</p><pre class="source" tabindex="0"><code>theorem exists_max_feasible [Fintype ι] (A : ι → Finset U) {D : ℕ} (hA : ∀ j, (A j).card ≤ D) :
+    ∃ δ, Feasible A D δ ∧ ∀ δ&#39;, Feasible A D δ&#39; → ∑ i, δ&#39; i ≤ ∑ i, δ i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de2cba6cd0ce4718">
+<h3><a href="#d-de2cba6cd0ce4718">TopComb.CoreLemma.exists_tight_of_max</a></h3>
+<p>For a maximal feasible weight, every index lies in a tight set.</p><pre class="source" tabindex="0"><code>theorem exists_tight_of_max [Fintype ι] [DecidableEq ι] {A : ι → Finset U} {D : ℕ} {δ : ι → ℕ} (hδ : Feasible A D δ)
+    (hmax : ∀ δ&#39;, Feasible A D δ&#39; → ∑ i, δ&#39; i ≤ ∑ i, δ i) (i : ι) :
+    ∃ I, Tight A D δ I ∧ i ∈ I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-02282066c3d8de53">
+<h3><a href="#d-02282066c3d8de53">TopComb.CoreLemma.exists_dilworth</a></h3>
+<p>Dilworth truncation. There are a feasible δ and a partition 𝓑 of ι into nonempty blocks with ∑ δ + ∑_{B ∈ 𝓑} #A_B = #𝓑 * D.</p><pre class="source" tabindex="0"><code>theorem exists_dilworth [Fintype ι] [DecidableEq ι] (A : ι → Finset U) {D : ℕ} (hA : ∀ j, (A j).card ≤ D) :
+    ∃ δ : ι → ℕ, Feasible A D δ ∧ ∃ 𝓑 : Finset (Finset ι), (∀ B ∈ 𝓑, B.Nonempty) ∧
+      (∀ B ∈ 𝓑, ∀ B&#39; ∈ 𝓑, B ≠ B&#39; → Disjoint B B&#39;) ∧ (∀ i, ∃ B ∈ 𝓑, i ∈ B) ∧
+      ∑ i, δ i + ∑ B ∈ 𝓑, (interS A B).card = 𝓑.card * D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/CoreLemma/Dilworth.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><span class="ref muted">Mathlib.Algebra.BigOperators.Group.Finset.Piecewise</span><span class="ref muted">Mathlib.Data.Finset.Max</span><span class="ref muted">Mathlib.Data.Fintype.Pi</span><span class="ref muted">Mathlib.Data.Finset.Lattice.Fold</span><span class="ref muted">Mathlib.Order.Partition.Finpartition</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.CoreLemma.Deduction/">TopComb.CoreLemma.Deduction</a><a class="ref" href="../../modules/TopComb.CoreLemma.Witness/">TopComb.CoreLemma.Witness</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

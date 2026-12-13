@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLGen.Chart · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Chart</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The inverse of a PL ball chart (for C4′)</h1>
+<p>exists_chart_inverse: for a PL d-ball U = φ(cube), the inverse ψ of the chart is piecewise affine on U, with ψ(U) ⊆ cube, φ ∘ ψ = id on U and ψ ∘ φ = id on the cube. (Triangulate the cube along the pieces of φ; φ is affine and injective on each simplex, so TauCeti&#39;s isPiecewiseAffineOn_inverse_of_finite_simplex_cover applies.)</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLGen.Chart</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/Chart.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-a4494977ec5dee38">
+<h3><a href="#d-a4494977ec5dee38">TopComb.PLGen.affineIndependent_comp_of_injOn</a></h3>
+<p>An affine map injective on the hull of affinely independent points keeps them affinely independent.</p><pre class="source" tabindex="0"><code>theorem affineIndependent_comp_of_injOn {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {d : ℕ} {ι : Type*} [Fintype ι] {p : ι → E} (hp : AffineIndependent ℝ p)
+    {A : E →ᵃ[ℝ] (Fin d → ℝ)} (hA : Set.InjOn A (convexHull ℝ (Set.range p))) :
+    AffineIndependent ℝ (A ∘ p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/Chart.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-82d6df8dfaa4ee67">
+<h3><a href="#d-82d6df8dfaa4ee67">TopComb.PLGen.exists_chart_inverse</a></h3>
+<p>The chart inverse.</p><pre class="source" tabindex="0"><code>theorem exists_chart_inverse {U : Set (Fin d → ℝ)} {φ : (Fin d → ℝ) → Fin d → ℝ}
+    (hφ : TauCeti.IsPiecewiseAffineOn φ (unitCube d)) (hinj : InjOn φ (unitCube d))
+    (hU : φ &#39;&#39; unitCube d = U) :
+    ∃ ψ : (Fin d → ℝ) → Fin d → ℝ, TauCeti.IsPiecewiseAffineOn ψ U ∧ MapsTo ψ U (unitCube d) ∧
+      (∀ y ∈ U, φ (ψ y) = y) ∧ ∀ x ∈ unitCube d, ψ (φ x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/Chart.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5645179d3d43f88">
+<h3><a href="#d-b5645179d3d43f88">TopComb.PLGen.exists_chart_pieces</a></h3>
+<p>Chart pieces. The chart inverse is affine on finitely many convex polyhedra inside U covering U (the images of the simplices of a triangulation of the cube along the pieces of φ, intersected with the pieces of ψ).</p><pre class="source" tabindex="0"><code>theorem exists_chart_pieces {U : Set (Fin d → ℝ)} {φ : (Fin d → ℝ) → Fin d → ℝ}
+    (hφ : TauCeti.IsPiecewiseAffineOn φ (unitCube d)) (hinj : InjOn φ (unitCube d))
+    (hU : φ &#39;&#39; unitCube d = U) :
+    ∃ ψ : (Fin d → ℝ) → Fin d → ℝ, MapsTo ψ U (unitCube d) ∧
+      (∀ y ∈ U, φ (ψ y) = y) ∧ (∀ x ∈ unitCube d, ψ (φ x) = x) ∧
+      ∃ (κ : Type) (_ : Finite κ) (Qp : κ → Set (Fin d → ℝ))
+        (Bq : κ → (Fin d → ℝ) →ᴬ[ℝ] (Fin d → ℝ)),
+        (∀ r, TauCeti.IsConvexPolyhedron (Qp r)) ∧ (∀ r, Qp r ⊆ U) ∧ U ⊆ ⋃ r, Qp r ∧
+          ∀ r, EqOn ψ (Bq r) (Qp r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/Chart.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.PLGen.C5/">TopComb.PLGen.C5</a><a class="ref" href="../../modules/TopComb.RegNbhd.ArcBall/">TopComb.RegNbhd.ArcBall</a><span class="ref muted">TauCeti.Topology.PL.Inverse</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.PLGen.C4Aux/">TopComb.PLGen.C4Aux</a><a class="ref" href="../../modules/TopComb.PLTop.Surgery.ShearBox/">TopComb.PLTop.Surgery.ShearBox</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

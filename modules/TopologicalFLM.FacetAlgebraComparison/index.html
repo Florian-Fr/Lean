@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopologicalFLM.FacetAlgebraComparison · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopologicalFLM/">TopologicalFLM</a><span>/</span>FacetAlgebraComparison</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2609.10402 &nbsp; / &nbsp; Module</span>
+<h1>FacetAlgebraComparison</h1>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopologicalFLM.FacetAlgebraComparison</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/FacetAlgebraComparison.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-9b2cc50592789cb1">
+<h3><a href="#d-9b2cc50592789cb1">TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.AffineIsomorphism</a></h3>
+<p>Additive simplicial-to-singular comparison, expressed using the canonical restriction. The face words cover the complex once and induce compatible orders on all shared faces.</p><pre class="source" tabindex="0"><code>def AffineIsomorphism (F : Type) [Field F] : Prop :=
+  ∀ {V : Type} [Fintype V] [LinearOrder V] (K : AbstractSimplicialComplex V) (ws : Facets V)
+    (h : Presentation ws) (carried : ∀ w ∈ ws, w.toFinset ∈ K),
+    (∀ a, a ∈ faces ws ↔ a ∈ K) → (ws.map List.toFinset).Nodup →
+    (∀ w ∈ ws, w.Nodup) → ∀ d, Function.Bijective (singularToFaces (F := F) ws h carried d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/FacetAlgebraComparison.lean#L16">Source · L16 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2cfa957740038a82">
+<h3><a href="#d-2cfa957740038a82">TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.unital_eq_canonical</a></h3>
+<pre class="source" tabindex="0"><code>theorem unital_eq_canonical {X : Type} [TopologicalSpace X] (u : HF F X 0) (hu : (coho u).Unital) :
+    u = canonicalUnit F X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/FacetAlgebraComparison.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f392b55624bd784b">
+<h3><a href="#d-f392b55624bd784b">TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.faceRingOfAffine</a></h3>
+<pre class="source" tabindex="0"><code>def faceRingOfAffine [Fintype F] [Wire F] (h : Faithful F) (givenIso : AffineIsomorphism F) : FaceRing F where
+  toLinearKit := linearKit h
+  reads {V} _ dec {K} e he xs hl hs u hu D := by
+    change Nonempty (Reads (coho u) (faceOps F (decodeFaces (encodeFaces xs))) D)
+    rw [decode_encode]
+    obtain ⟨ws,rfl,hfull⟩ := hl
+    let ord := LinearOrder.lift&#39; (Fintype.equivFin V) (Fintype.equivFin V).injective
+    let : LinearOrder V := ord
+    have hd : ord.toDecidableEq = dec := Subsingleton.elim _ _
+    apply reads_from_order givenIso e he ws _ hs u hu D
+    change ∀ a, a ∈ @faces V ord.toDecidableEq ws ↔ a ∈ K
+    rw [hd];exact hfull</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/FacetAlgebraComparison.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-676aca233967d948">
+<h3><a href="#d-676aca233967d948">TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_of_affine_bijective</a></h3>
+<p>The only remaining mathematical hypothesis for Theorem 29(2) is degreewise bijectivity of restriction to the ordered affine simplices of a full face presentation.</p><pre class="source" tabindex="0"><code>theorem theorem29_algebra_of_affine_bijective [Fintype F] [Wire F] (h : Faithful F)
+    (givenIso : AffineIsomorphism F) (r : ℕ) (hr : 1 ≤ r) :
+    Faithful (Output F) ∧ ∃ p k, ∀ {V : Type} [Fintype V] [DecidableEq V] {K : AbstractSimplicialComplex V},
+    2 ≤ Fintype.card V → ∀ (e : V → Label), Function.Injective e → ∀ fs, Presents K fs →
+      ∃ z : Output F, Executes p (coeff r) k (ringInput e fs) z ∧
+      CorrectRing (linearKit h) (canonicalUnit F K.Realization) r z ∧
+      Realizes (coho (canonicalUnit F K.Realization)) r z ∧
+      Maximum (LengthAt (coho (canonicalUnit F K.Realization)) ((coho (canonicalUnit F K.Realization)).space r 1)) z.2.2 ∧
+      (Full (coho (canonicalUnit F K.Realization)) r → Whole (coho (canonicalUnit F K.Realization)) z ∧
+        Maximum (LengthAt (coho (canonicalUnit F K.Realization)) (fun _ =&gt; ⊤)) z.2.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/FacetAlgebraComparison.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2609.10402/">A Topological Figiel–Lindenstrauss–Milman Theorem and its Applications</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopologicalFLM.VerifiedFaceAlgebra/">TopologicalFLM.VerifiedFaceAlgebra</a><a class="ref" href="../../modules/TopologicalFLM.RelabelFaceAlgebra/">TopologicalFLM.RelabelFaceAlgebra</a><a class="ref" href="../../modules/TopologicalFLM.SingularFaceProducts/">TopologicalFLM.SingularFaceProducts</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopologicalFLM.PositiveFaceDetection/">TopologicalFLM.PositiveFaceDetection</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

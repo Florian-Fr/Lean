@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.GenPos.PushOneMain · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>PushOneMain</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The push-off for loops</h1>
+<p>TopComb.MW.LinearFrame.pushOffStmt_one : PushOffStmt 1.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.GenPos.PushOneMain</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8f171e498f0e5e4d">
+<h3><a href="#d-8f171e498f0e5e4d">TopComb.MW.PushOne.loop_facts</a></h3>
+<p>The loop u ∘ P of the push-off.</p><pre class="source" tabindex="0"><code>theorem loop_facts {Ξ : Set 𝔼} {u : (Fin 2 → ℝ) → 𝔼}
+    (hu : TauCeti.IsPiecewiseAffineOn u (CubeBd 2)) (huinj : InjOn u (CubeBd 2))
+    (huΞ : MapsTo u (CubeBd 2) Ξ) :
+    TauCeti.IsPiecewiseAffineOn (u ∘ Perimeter.P) (Icc 0 8) ∧ InjOn (u ∘ Perimeter.P) (Ico 0 8) ∧
+      (u ∘ Perimeter.P) 8 = (u ∘ Perimeter.P) 0 ∧ MapsTo (u ∘ Perimeter.P) (Icc 0 8) Ξ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e99895c3ef8706b2">
+<h3><a href="#d-e99895c3ef8706b2">TopComb.MW.PushOne.Poly</a></h3>
+<p>The polygon of the setup, indexed periodically.</p><pre class="source" tabindex="0"><code>structure Poly (K : SimplicialComplex ℝ 𝔼) (N : ℕ) (W : ℕ → 𝔼) (Ξ : Set 𝔼) : Prop where
+  N4 : 4 ≤ N
+  per : ∀ j, W (j + N) = W j
+  vert : ∀ j, W j ∈ K.vertices
+  edge : ∀ j, ({W j, W (j + 1)} : Finset 𝔼) ∈ K.faces
+  ne : ∀ a k, 0 &lt; k → k &lt; N → W (a + k) ≠ W a
+  shift : ∀ a b, W a = W b → W (a + 1) = W (b + 1)
+  seg : ∀ j, segment ℝ (W j) (W (j + 1)) ⊆ Ξ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95d3bf7b73e4bb77">
+<h3><a href="#d-95d3bf7b73e4bb77">TopComb.MW.PushOne.poly_of_setup</a></h3>
+<pre class="source" tabindex="0"><code>theorem poly_of_setup {K : SimplicialComplex ℝ 𝔼} {N : ℕ} {θ : ℕ → ℝ} {γ0 : ℝ → 𝔼} {Ξ : Set 𝔼}
+    (hN : 4 ≤ N) (hmono : StrictMonoOn θ (Iic N)) (hθ0 : θ 0 = 0) (hθN : θ N = 8)
+    (hinj : InjOn γ0 (Ico 0 8)) (h8 : γ0 8 = γ0 0) (hΞ : MapsTo γ0 (Icc 0 8) Ξ)
+    (hlin : ∀ i &lt; N, ∀ t ∈ Icc (θ i) (θ (i + 1)),
+      γ0 t = AffineMap.lineMap (γ0 (θ i)) (γ0 (θ (i + 1))) ((t - θ i) / (θ (i + 1) - θ i)))
+    (hvert : ∀ i ≤ N, γ0 (θ i) ∈ K.vertices)
+    (hedge : ∀ i &lt; N, ({γ0 (θ i), γ0 (θ (i + 1))} : Finset 𝔼) ∈ K.faces) :
+    Poly K N (fun j =&gt; γ0 (θ (j % N))) Ξ ∧
+      ∀ j, γ0 (θ ((j + 1) % N)) = γ0 (θ (j % N + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a03095fe3c01987a">
+<h3><a href="#d-a03095fe3c01987a">TopComb.MW.PushOne.per_mod</a></h3>
+<pre class="source" tabindex="0"><code>theorem per_mod {α : Type*} {N : ℕ} {f : ℕ → α} (h : ∀ j, f (j + N) = f j) (j : ℕ) :
+    f (j % N) = f j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbdcdcc4557a9731">
+<h3><a href="#d-dbdcdcc4557a9731">TopComb.MW.PushOne.coord_vert</a></h3>
+<p>Coordinates of a vertex.</p><pre class="source" tabindex="0"><code>theorem coord_vert {σ : Finset 𝔼} (hs : AffineIndependent ℝ ((↑) : σ → 𝔼)) (j : σ) {v : 𝔼}
+    (hv : v ∈ σ) : simplexCoord hs j v = if (j : 𝔼) = v then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5abb00a908231a38">
+<h3><a href="#d-5abb00a908231a38">TopComb.MW.PushOne.finrank_face</a></h3>
+<p>The dimension of the span of a face.</p><pre class="source" tabindex="0"><code>theorem finrank_face {σ : Finset 𝔼} (hs : AffineIndependent ℝ ((↑) : σ → 𝔼)) (hne : σ.Nonempty) :
+    finrank ℝ (affineSpan ℝ (σ : Set 𝔼)).direction + 1 = σ.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ef2be60ac908873">
+<h3><a href="#d-2ef2be60ac908873">TopComb.MW.PushOne.exists_gen</a></h3>
+<p>Generic points in a face, with all coordinates positive.</p><pre class="source" tabindex="0"><code>theorem exists_gen {σ : Finset 𝔼} (hs : AffineIndependent ℝ ((↑) : σ → 𝔼)) {x₀ : 𝔼}
+    (hx₀ : x₀ ∈ affineSpan ℝ (σ : Set 𝔼)) (h0 : ∀ j, 0 &lt; simplexCoord hs j x₀) {ι : Type*}
+    [Finite ι] (g : ι → 𝔼 →ᴬ[ℝ] ℝ) (hg : ∀ k, 0 &lt; g k x₀) (𝓐 : Set (AffineSubspace ℝ 𝔼))
+    (h𝓐 : 𝓐.Finite) (hne : σ.Nonempty) (hdim : ∀ A ∈ 𝓐, finrank ℝ A.direction + 1 &lt; σ.card) :
+    ∃ z ∈ affineSpan ℝ (σ : Set 𝔼), (∀ j, 0 &lt; simplexCoord hs j z) ∧ (∀ k, 0 &lt; g k z) ∧
+      ∀ A ∈ 𝓐, z ∉ A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f09b1e2426352522">
+<h3><a href="#d-f09b1e2426352522">TopComb.MW.PushOne.coord_lineMap</a></h3>
+<p>Coordinates of a point of an edge of a face.</p><pre class="source" tabindex="0"><code>theorem coord_lineMap {σ : Finset 𝔼} (hs : AffineIndependent ℝ ((↑) : σ → 𝔼)) (j : σ) {v w : 𝔼}
+    (hv : v ∈ σ) (hw : w ∈ σ) (t : ℝ) :
+    simplexCoord hs j (AffineMap.lineMap v w t) = (if (j : 𝔼) = v then 1 else 0) +
+      t * ((if (j : 𝔼) = w then 1 else 0) - (if (j : 𝔼) = v then 1 else 0))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a83c009695321ab8">
+<h3><a href="#d-a83c009695321ab8">TopComb.MW.PushOne.Poly.W_mod</a></h3>
+<pre class="source" tabindex="0"><code>theorem Poly.W_mod {K : SimplicialComplex ℝ 𝔼} {N : ℕ} {W : ℕ → 𝔼} {Ξ : Set 𝔼}
+    (hP : Poly K N W Ξ) (i k : ℕ) : W (i % N + k) = W (i + k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13f0203d199c84e4">
+<h3><a href="#d-13f0203d199c84e4">TopComb.MW.PushOne.exists_faces</a></h3>
+<p>Fat faces along the polygon.</p><pre class="source" tabindex="0"><code>theorem exists_faces {m N : ℕ} {M C Ξ : Set 𝔼} (hM : IsPLManifold m M)
+    {K : SimplicialComplex ℝ 𝔼} (hK : Triangulates K (M ∩ C)) (hC : ∀ x ∈ Ξ, C ∈ 𝓝 x)
+    (hΞM : Ξ ⊆ M) {W : ℕ → 𝔼} (hP : Poly K N W Ξ) :
+    ∃ ρ : ℕ → Finset 𝔼, ∀ i, ρ i ∈ K.faces ∧ W i ∈ ρ i ∧ W (i + 1) ∈ ρ i ∧
+      m + 1 ≤ (ρ i).card ∧ ρ (i + N) = ρ i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-226d8f40950cafbe">
+<h3><a href="#d-226d8f40950cafbe">TopComb.MW.PushOne.exists_spoke</a></h3>
+<p>A spoke. In a fat face ρ with vertices w ≠ u, a generic point a of the face opposite w, close to u: the cone from w over (u, a] avoids the subspaces of 𝓡, and so does the half-way point w + (a - w) / 2 relative to the midpoint of [w, u].</p><pre class="source" tabindex="0"><code>theorem exists_spoke {m : ℕ} (hm : 2 ≤ m) {K : SimplicialComplex ℝ 𝔼} {ρ : Finset 𝔼} (hρ : ρ ∈ K.faces)
+    (hcard : m + 1 ≤ ρ.card) {w u : 𝔼} (hw : w ∈ ρ) (hu : u ∈ ρ) (huw : u ≠ w)
+    {𝓡 : Set (AffineSubspace ℝ 𝔼)} (h𝓡 : 𝓡.Finite) (h𝓡d : ∀ Q ∈ 𝓡, finrank ℝ Q.direction + 3 ≤ m)
+    {𝓑 : Set (AffineSubspace ℝ 𝔼)} (h𝓑 : 𝓑.Finite) (h𝓑d : ∀ A ∈ 𝓑, finrank ℝ A.direction &lt; m) :
+    ∃ a ∈ convexHull ℝ ((ρ.erase w : Finset 𝔼) : Set 𝔼),
+      3 / 4 ≤ simplexCoord (K.indep hρ) ⟨u, hu⟩ a ∧ simplexCoord (K.indep hρ) ⟨u, hu⟩ a &lt; 1 ∧
+      (∀ x ∈ segment ℝ u a, x ≠ u → ∀ s ∈ Ioc (0 : ℝ) 1, ∀ Q ∈ 𝓡,
+        AffineMap.lineMap w x s ∉ Q) ∧
+      (∀ Q ∈ 𝓡, AffineMap.lineMap w a (1 / 2 : ℝ) ∉
+        Q ⊔ affineSpan ℝ {AffineMap.lineMap w u (1 / 2 : ℝ)}) ∧
+      (∀ A ∈ 𝓑, w ∈ A → a ∉ A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-110d6e12a781bc05">
+<h3><a href="#d-110d6e12a781bc05">TopComb.MW.PushOne.erase_mem_link</a></h3>
+<p>The face of a fat face opposite w lies in the link of w.</p><pre class="source" tabindex="0"><code>theorem erase_mem_link {K : SimplicialComplex ℝ 𝔼} {w : 𝔼} {ρ : Finset 𝔼} (hρ : ρ ∈ K.faces) (hw : w ∈ ρ) {u : 𝔼} (hu : u ∈ ρ)
+    (huw : u ≠ w) : ρ.erase w ∈ (faceLink K {w}).faces</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L294">Source · L294 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6db6b49b4bb5ee6f">
+<h3><a href="#d-6db6b49b4bb5ee6f">TopComb.MW.PushOne.conv_erase_sub_link</a></h3>
+<pre class="source" tabindex="0"><code>theorem conv_erase_sub_link {K : SimplicialComplex ℝ 𝔼} {w : 𝔼} {ρ : Finset 𝔼} (hρ : ρ ∈ K.faces) (hw : w ∈ ρ) {u : 𝔼} (hu : u ∈ ρ)
+    (huw : u ≠ w) : convexHull ℝ ((ρ.erase w : Finset 𝔼) : Set 𝔼) ⊆ (faceLink K {w}).space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6054526803f93a05">
+<h3><a href="#d-6054526803f93a05">TopComb.MW.PushOne.cone_mem_space</a></h3>
+<p>The cone from w over its link lies in |K|.</p><pre class="source" tabindex="0"><code>theorem cone_mem_space {K : SimplicialComplex ℝ 𝔼} {w : 𝔼} {ℓ : 𝔼} (hℓ : ℓ ∈ (faceLink K {w}).space) {s : ℝ}
+    (hs : s ∈ Icc (0 : ℝ) 1) : AffineMap.lineMap w ℓ s ∈ K.space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L306">Source · L306 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff5fe680be8b4231">
+<h3><a href="#d-ff5fe680be8b4231">TopComb.MW.PushOne.exists_sector</a></h3>
+<p>The sector path at a polygon vertex.</p><pre class="source" tabindex="0"><code>theorem exists_sector {m : ℕ} (hm : 5 ≤ m) {K : SimplicialComplex ℝ 𝔼} {w : 𝔼} {M C : Set 𝔼}
+    (hK : Triangulates K (M ∩ C))
+    (hwK : w ∈ K.vertices) (hC : C ∈ 𝓝 w) (hwM : w ∈ M) (hint : IsPLInteriorPoint m M w)
+    {𝓡 : Set (AffineSubspace ℝ 𝔼)} (h𝓡 : 𝓡.Finite) (h𝓡d : ∀ Q ∈ 𝓡, finrank ℝ Q.direction + 3 ≤ m)
+    {u₁ u₂ a b : 𝔼} (hu₁Q : ∃ Q ∈ 𝓡, u₁ ∈ Q) (hu₂Q : ∃ Q ∈ 𝓡, u₂ ∈ Q)
+    {ρa ρb : Finset 𝔼} (hρa : ρa ∈ K.faces) (hwa : w ∈ ρa) (hua : u₁ ∈ ρa) (hu₁w : u₁ ≠ w)
+    (hρb : ρb ∈ K.faces) (hwb : w ∈ ρb) (hub : u₂ ∈ ρb) (hu₂w : u₂ ≠ w)
+    (ha : a ∈ convexHull ℝ ((ρa.erase w : Finset 𝔼) : Set 𝔼)) (hau : a ≠ u₁)
+    (hb : b ∈ convexHull ℝ ((ρb.erase w : Finset 𝔼) : Set 𝔼)) (hbu : b ≠ u₂)
+    (hga : ∀ x ∈ segment ℝ u₁ a, x ≠ u₁ → ∀ s ∈ Ioc (0 : ℝ) 1, ∀ Q ∈ 𝓡,
+      AffineMap.lineMap w x s ∉ Q)
+    (hgb : ∀ x ∈ segment ℝ b u₂, x ≠ u₂ → ∀ s ∈ Ioc (0 : ℝ) 1, ∀ Q ∈ 𝓡,
+      AffineMap.lineMap w x s ∉ Q)
+    (hdisj : Disjoint (segment ℝ u₁ a) (segment ℝ b u₂)) :
+    ∃ γ : ℝ → 𝔼, TauCeti.IsPiecewiseAffineOn γ (Icc 0 1) ∧ InjOn γ (Icc 0 1) ∧ γ 0 = u₁ ∧
+      γ 1 = u₂ ∧ MapsTo γ (Icc 0 1) (faceLink K {w}).space ∧
+      (∀ τ ∈ Ioo (0 : ℝ) 1, ∀ s ∈ Ioc (0 : ℝ) 1, ∀ Q ∈ 𝓡, AffineMap.lineMap w (γ τ) s ∉ Q) ∧
+      MapsTo γ (Icc 0 (1 / 2)) (segment ℝ u₁ a) ∧ MapsTo γ (Icc (3 / 4) 1) (segment ℝ b u₂)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71f08b9af9b6d1e1">
+<h3><a href="#d-71f08b9af9b6d1e1">TopComb.MW.PushOne.periodic_choice</a></h3>
+<p>Periodic choice.</p><pre class="source" tabindex="0"><code>theorem periodic_choice {α β : Type*} {N : ℕ} (d : ℕ → β) (hd : ∀ i, d (i + N) = d i)
+    (Q : β → α → Prop) (h : ∀ i, ∃ x, Q (d i) x) :
+    ∃ f : ℕ → α, (∀ i, f (i + N) = f i) ∧ ∀ i, Q (d i) (f i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L367">Source · L367 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6403f27dce49110c">
+<h3><a href="#d-6403f27dce49110c">TopComb.MW.PushOne.lam_vert</a></h3>
+<pre class="source" tabindex="0"><code>theorem lam_vert {K : SimplicialComplex ℝ 𝔼} [Fintype K.vertices] [DecidableEq K.vertices] {σ : Finset 𝔼} (hσ : σ ∈ K.faces) {v y : 𝔼} (hv : v ∈ σ) (hy : y ∈ σ) :
+    lam K v y = if y = v then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L379">Source · L379 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe090a405997957a">
+<h3><a href="#d-fe090a405997957a">TopComb.MW.PushOne.lamq_of</a></h3>
+<p>Coordinates of a sector point near an edge.</p><pre class="source" tabindex="0"><code>theorem lamq_of {K : SimplicialComplex ℝ 𝔼} [Fintype K.vertices] [DecidableEq K.vertices]
+    {σ : Finset 𝔼} (hσ : σ ∈ K.faces) {w u b y : 𝔼} (hw : w ∈ σ) (hu : u ∈ σ)
+    (hwu : w ≠ u) (hb : b ∈ convexHull ℝ ((σ.erase w : Finset 𝔼) : Set 𝔼))
+    (hb34 : 3 / 4 ≤ lam K b u) (hb1 : lam K b u &lt; 1) (hy : y ∈ segment ℝ b u) (hyu : y ≠ u) :
+    lam K (AffineMap.lineMap w y (1 / 2 : ℝ)) u &lt; 1 / 2 ∧
+      7 / 8 ≤ lam K (AffineMap.lineMap w y (1 / 2 : ℝ)) w +
+        lam K (AffineMap.lineMap w y (1 / 2 : ℝ)) u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L384">Source · L384 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-023a67ade439f026">
+<h3><a href="#d-023a67ade439f026">TopComb.MW.PushOne.br_avoid</a></h3>
+<p>Bridge triangles meet a subspace only at the midpoint.</p><pre class="source" tabindex="0"><code>theorem br_avoid {Q : AffineSubspace ℝ 𝔼} {w u b y p : 𝔼}
+    (hq : AffineMap.lineMap w b (1 / 2 : ℝ) ∉ Q ⊔ affineSpan ℝ {AffineMap.lineMap w u (1 / 2 : ℝ)})
+    (hp : p ∉ Q ⊔ affineSpan ℝ {AffineMap.lineMap w u (1 / 2 : ℝ),
+      AffineMap.lineMap w b (1 / 2 : ℝ)})
+    (hy : y ∈ segment ℝ b u) {x : 𝔼}
+    (hx : x ∈ convexHull ℝ ({AffineMap.lineMap w u (1 / 2 : ℝ),
+      AffineMap.lineMap w y (1 / 2 : ℝ), p} : Set 𝔼)) (hxQ : x ∈ Q) :
+    x = AffineMap.lineMap w u (1 / 2 : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L413">Source · L413 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cd4ac7ffd29ba76">
+<h3><a href="#d-5cd4ac7ffd29ba76">TopComb.MW.PushOne.disj_of</a></h3>
+<p>Disjoint spokes.</p><pre class="source" tabindex="0"><code>theorem disj_of {𝓡 : Set (AffineSubspace ℝ 𝔼)} {w u₁ u₂ a b : 𝔼} (hu : u₁ ≠ u₂)
+    (hu₁Q : ∃ Q ∈ 𝓡, u₁ ∈ Q) (hu₂Q : ∃ Q ∈ 𝓡, u₂ ∈ Q)
+    (hga : ∀ x ∈ segment ℝ u₁ a, x ≠ u₁ → ∀ s ∈ Ioc (0 : ℝ) 1, ∀ Q ∈ 𝓡,
+      AffineMap.lineMap w x s ∉ Q)
+    (hgb : ∀ x ∈ segment ℝ b u₂, x ≠ u₂ → ∀ s ∈ Ioc (0 : ℝ) 1, ∀ Q ∈ 𝓡,
+      AffineMap.lineMap w x s ∉ Q)
+    (hb : b ∉ affineSpan ℝ {u₁, a, u₂, w}) :
+    Disjoint (segment ℝ u₁ a) (segment ℝ b u₂)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L439">Source · L439 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ce66c43690d1e9c">
+<h3><a href="#d-6ce66c43690d1e9c">TopComb.MW.PushOne.exists_mid</a></h3>
+<p>The middle points of the bridges.</p><pre class="source" tabindex="0"><code>theorem exists_mid {m : ℕ} (hm : 5 ≤ m) {K : SimplicialComplex ℝ 𝔼} [Fintype K.vertices]
+    [DecidableEq K.vertices] {ρ : Finset 𝔼} (hρ : ρ ∈ K.faces) (hcard : m + 1 ≤ ρ.card)
+    {v w : 𝔼} (hv : v ∈ ρ) (hw : w ∈ ρ) (hvw : v ≠ w) {𝓐 : Set (AffineSubspace ℝ 𝔼)}
+    (h𝓐 : 𝓐.Finite) (hdim : ∀ A ∈ 𝓐, finrank ℝ A.direction &lt; m) :
+    ∃ p ∈ convexHull ℝ (ρ : Set 𝔼), HalfStar.lam K p v &lt; 1 / 2 ∧ HalfStar.lam K p w &lt; 1 / 2 ∧
+      7 / 8 ≤ HalfStar.lam K p v + HalfStar.lam K p w ∧ ∀ A ∈ 𝓐, p ∉ A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L469">Source · L469 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be8de767a2863746">
+<h3><a href="#d-be8de767a2863746">TopComb.MW.PushOne.exists_breaks</a></h3>
+<p>Common breakpoints of finitely many link paths.</p><pre class="source" tabindex="0"><code>theorem exists_breaks {N : ℕ} (γ : ℕ → ℝ → 𝔼) (𝓕 : ℕ → Set (Finset 𝔼))
+    (h𝓕 : ∀ j, (𝓕 j).Finite) (hPL : ∀ j &lt; N, TauCeti.IsPiecewiseAffineOn (γ j) (Icc 0 1))
+    (hcov : ∀ j &lt; N, MapsTo (γ j) (Icc 0 1) (⋃ τ ∈ 𝓕 j, convexHull ℝ (τ : Set 𝔼))) :
+    ∃ (R : ℕ) (t : ℕ → ℝ), 2 ≤ R ∧ StrictMonoOn t (Iic (R + 1)) ∧ t 0 = 0 ∧ t (R + 1) = 1 ∧
+      t 1 ≤ 1 / 2 ∧ 3 / 4 ≤ t R ∧ ∀ j &lt; N, ∀ r ≤ R,
+        (∃ A : ℝ →ᴬ[ℝ] 𝔼, EqOn (γ j) A (Icc (t r) (t (r + 1)))) ∧
+        ∃ τ ∈ 𝓕 j, γ j &#39;&#39; Icc (t r) (t (r + 1)) ⊆ convexHull ℝ (τ : Set 𝔼)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L527">Source · L527 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9826b2b50b3b5980">
+<h3><a href="#d-9826b2b50b3b5980">TopComb.MW.PushOne.SpokeP</a></h3>
+<p>The properties of a spoke, in global coordinates.</p><pre class="source" tabindex="0"><code>structure SpokeP (K : SimplicialComplex ℝ 𝔼) [Fintype K.vertices] [DecidableEq K.vertices]
+    (𝓡 𝓑 : Set (AffineSubspace ℝ 𝔼)) (ρ : Finset 𝔼) (w u a : 𝔼) : Prop where
+  mem : a ∈ convexHull ℝ ((ρ.erase w : Finset 𝔼) : Set 𝔼)
+  ge : 3 / 4 ≤ HalfStar.lam K a u
+  lt : HalfStar.lam K a u &lt; 1
+  ne : a ≠ u
+  good : ∀ x ∈ segment ℝ u a, x ≠ u → ∀ s ∈ Ioc (0 : ℝ) 1, ∀ Q ∈ 𝓡, AffineMap.lineMap w x s ∉ Q
+  qav : ∀ Q ∈ 𝓡, AffineMap.lineMap w a (1 / 2 : ℝ) ∉
+    Q ⊔ affineSpan ℝ {AffineMap.lineMap w u (1 / 2 : ℝ)}
+  av : ∀ A ∈ 𝓑, w ∈ A → a ∉ A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L610">Source · L610 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6512b0a9b5e949b">
+<h3><a href="#d-b6512b0a9b5e949b">TopComb.MW.PushOne.exists_spokeP</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_spokeP {m : ℕ} (hm : 2 ≤ m) {K : SimplicialComplex ℝ 𝔼} [Fintype K.vertices]
+    [DecidableEq K.vertices] {ρ : Finset 𝔼} (hρ : ρ ∈ K.faces) (hcard : m + 1 ≤ ρ.card)
+    {w u : 𝔼} (hw : w ∈ ρ) (hu : u ∈ ρ) (huw : u ≠ w)
+    {𝓡 : Set (AffineSubspace ℝ 𝔼)} (h𝓡 : 𝓡.Finite) (h𝓡d : ∀ Q ∈ 𝓡, finrank ℝ Q.direction + 3 ≤ m)
+    {𝓑 : Set (AffineSubspace ℝ 𝔼)} (h𝓑 : 𝓑.Finite) (h𝓑d : ∀ A ∈ 𝓑, finrank ℝ A.direction &lt; m) :
+    ∃ a, SpokeP K 𝓡 𝓑 ρ w u a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L621">Source · L621 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8de3f7efa49c8200">
+<h3><a href="#d-8de3f7efa49c8200">TopComb.MW.PushOne.Poly.mod_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem Poly.mod_eq {K : SimplicialComplex ℝ 𝔼} {N : ℕ} {W : ℕ → 𝔼} {Ξ : Set 𝔼}
+    (hP : Poly K N W Ξ) {a b : ℕ} (h : W a = W b) : a % N = b % N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L637">Source · L637 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be00600520fbf5ab">
+<h3><a href="#d-be00600520fbf5ab">TopComb.MW.PushOne.exists_core</a></h3>
+<p>The core construction.</p><pre class="source" tabindex="0"><code>theorem exists_core {m N : ℕ} (hm : 5 ≤ m) {M C Ξ X : Set 𝔼} (hM : IsPLManifold m M)
+    {K : SimplicialComplex ℝ 𝔼} [Fintype K.vertices] [DecidableEq K.vertices]
+    (hK : Triangulates K (M ∩ C)) (hC : ∀ x ∈ Ξ, C ∈ 𝓝 x) (hΞM : Ξ ⊆ M)
+    (hint : ∀ x ∈ Ξ, IsPLInteriorPoint m M x) (hΞX : Ξ ⊆ X)
+    {𝓡 : Set (AffineSubspace ℝ 𝔼)} (h𝓡 : 𝓡.Finite) (h𝓡d : ∀ Q ∈ 𝓡, finrank ℝ Q.direction + 3 ≤ m)
+    (hcov : ∀ y ∈ M, y ∈ X → ∃ Q ∈ 𝓡, y ∈ Q) {W : ℕ → 𝔼} (hP : Poly K N W Ξ)
+    {θ : ℕ → ℝ} (hmono : ∀ i &lt; N, θ i &lt; θ (i + 1)) (hθ0 : θ 0 = 0) (hθN : θ N = 8)
+    {u : (Fin 2 → ℝ) → 𝔼}
+    (hbot : ∀ i &lt; N, ∀ τ ∈ Icc (θ i) (θ (i + 1)), u (Perimeter.P τ) =
+      AffineMap.lineMap (W i) (W (i + 1)) ((τ - θ i) / (θ (i + 1) - θ i))) :
+    ∃ A : (Fin 2 → ℝ) × ℝ → 𝔼,
+      TauCeti.IsPiecewiseAffineOn A (CubeBd 2 ×ˢ Icc 0 1) ∧ InjOn A (CubeBd 2 ×ˢ Icc 0 1) ∧
+      (∀ x ∈ CubeBd 2, A (x, 0) = u x) ∧ MapsTo A (CubeBd 2 ×ˢ Icc 0 1) K.space ∧
+      A &#39;&#39; (CubeBd 2 ×ˢ Icc 0 1) ∩ X ⊆ u &#39;&#39; CubeBd 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L655">Source · L655 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-956b74ce91ccffd9">
+<h3><a href="#d-956b74ce91ccffd9">TopComb.MW.LinearFrame.pushOffStmt_one</a></h3>
+<p>The push-off for loops (k = 1).</p><pre class="source" tabindex="0"><code>theorem pushOffStmt_one : PushOffStmt 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/GenPos/PushOneMain.lean#L868">Source · L868 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/MW.lean#L904">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.MW.GenPos.PushOneTools/">TopComb.MW.GenPos.PushOneTools</a><a class="ref" href="../../modules/TopComb.MW.LinearFrame.Bridge.PushOff/">TopComb.MW.LinearFrame.Bridge.PushOff</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.MW.Main.R3LML/">TopComb.MW.Main.R3LML</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

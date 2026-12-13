@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Por.Defs · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Defs</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Pór&#39;s universality theorem: basic definitions</h1>
+<p>Vocabulary for the formalization of the part of Pór&#39;s Theorem 1.6 [Pór, *Universality of vector sequences and universality of Tverberg partitions*, arXiv:1805.07197] that the affine AP-conjecture uses: every colorful partition occurs as a Tverberg partition in every long enough generic sequence of points.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Por.Defs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Por/Defs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-957c0aa5d95e8ae2">
+<h3><a href="#d-957c0aa5d95e8ae2">TopComb.OrdQ</a></h3>
+<p>The first D coordinates of u are positive and ordered q-increasing.</p><pre class="source" tabindex="0"><code>def OrdQ (q : ℝ) (D : ℕ) {n : ℕ} (u : Fin n → ℕ → ℝ) : Prop :=
+  (∀ i, ∀ t &lt; D, 0 &lt; u i t) ∧
+    ∀ i j : Fin n, i &lt; j → ∀ t, t + 1 &lt; D → q * (u i (t + 1) * u j t) &lt; u j (t + 1) * u i t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Por/Defs.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77368530d95edf66">
+<h3><a href="#d-77368530d95edf66">TopComb.prefMat</a></h3>
+<p>The p × p matrix whose row a is the first p coordinates of u (s a).</p><pre class="source" tabindex="0"><code>def prefMat {N : ℕ} (u : Fin N → ℕ → ℝ) {p : ℕ} (s : Fin p → Fin N) : Matrix (Fin p) (Fin p) ℝ :=
+  fun a t =&gt; u (s a) t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Por/Defs.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-210975937418de24">
+<h3><a href="#d-210975937418de24">TopComb.GP</a></h3>
+<p>Any p distinct vectors of u, cut to their first p coordinates, are linearly independent.</p><pre class="source" tabindex="0"><code>def GP (p : ℕ) {N : ℕ} (u : Fin N → ℕ → ℝ) : Prop :=
+  ∀ s : Fin p → Fin N, Function.Injective s → (prefMat u s).det ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Por/Defs.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e6f4d0a648fa7d3">
+<h3><a href="#d-8e6f4d0a648fa7d3">TopComb.lift</a></h3>
+<p>The vectors (1, x i) ∈ ℝ^{d+1} (coordinates ≥ d + 1 are 0).</p><pre class="source" tabindex="0"><code>def lift {M d : ℕ} (x : Fin M → Fin d → ℝ) : Fin M → ℕ → ℝ := fun i t =&gt;
+  if t = 0 then 1 else if h : t - 1 &lt; d then x i ⟨t - 1, h⟩ else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Por/Defs.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46f7f31833c5075f">
+<h3><a href="#d-46f7f31833c5075f">TopComb.lift_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem lift_zero {M d : ℕ} (x : Fin M → Fin d → ℝ) (i : Fin M) : lift x i 0 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Por/Defs.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5dae9ebfa740be1">
+<h3><a href="#d-e5dae9ebfa740be1">TopComb.lift_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem lift_succ {M d : ℕ} (x : Fin M → Fin d → ℝ) (i : Fin M) (s : Fin d) :
+    lift x i (s + 1) = x i s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Por/Defs.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><span class="ref muted">Mathlib.LinearAlgebra.Matrix.Determinant.Basic</span><span class="ref muted">Mathlib.Basic.Real.Basic</span></details>
+<details><summary>Imported by (5)</summary><a class="ref" href="../../modules/TopComb.Por.Generic/">TopComb.Por.Generic</a><a class="ref" href="../../modules/TopComb.Por.Stretch/">TopComb.Por.Stretch</a><a class="ref" href="../../modules/TopComb.Por.StretchedSeq/">TopComb.Por.StretchedSeq</a><a class="ref" href="../../modules/TopComb.Por.Tverberg/">TopComb.Por.Tverberg</a><a class="ref" href="../../modules/AffineTverbergType.Defs/">AffineTverbergType.Defs</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

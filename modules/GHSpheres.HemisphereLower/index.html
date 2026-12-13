@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHSpheres.HemisphereLower · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/GHSpheres/">GHSpheres</a><span>/</span>HemisphereLower</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2301.00246 &nbsp; / &nbsp; Module</span>
+<h1>The Gromov–Hausdorff lower bound for hemisphere embeddings</h1>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import GHSpheres.HemisphereLower</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/HemisphereLower.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f718a22bc0d07682">
+<h3><a href="#d-f718a22bc0d07682">GHSpheres.sphereHeight</a></h3>
+<p>Height in the last Euclidean coordinate of the sphere.</p><pre class="source" tabindex="0"><code>def sphereHeight (k : ℕ) (x : GeoSphere k) : ℝ := x.toSphere.val (Fin.last k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/HemisphereLower.lean#L18">Source · L18 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98bf20bc8d37464c">
+<h3><a href="#d-98bf20bc8d37464c">GHSpheres.sphereHeight_neg</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem sphereHeight_neg (k : ℕ) (x : GeoSphere k) : sphereHeight k (-x) = -sphereHeight k x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/HemisphereLower.lean#L20">Source · L20 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-28f761bd215ad5a9">
+<h3><a href="#d-28f761bd215ad5a9">GHSpheres.UpperHemisphere</a></h3>
+<p>The closed upper hemisphere with the geodesic subspace metric.</p><pre class="source" tabindex="0"><code>abbrev UpperHemisphere (k : ℕ) := {x : GeoSphere k // 0 ≤ sphereHeight k x}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/HemisphereLower.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e9df4580472bfe8">
+<h3><a href="#d-8e9df4580472bfe8">GHSpheres.foldHemisphere</a></h3>
+<p>Fold the sphere into its closed upper hemisphere by the antipodal map.</p><pre class="source" tabindex="0"><code>def foldHemisphere {k : ℕ} (x : GeoSphere k) : UpperHemisphere k := by
+  classical
+  exact if hx : 0 ≤ sphereHeight k x then ⟨x,hx⟩
+    else ⟨-x,by rw [sphereHeight_neg]; exact neg_nonneg.mpr (le_of_not_ge hx)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/HemisphereLower.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-918b123c5d1c7369">
+<h3><a href="#d-918b123c5d1c7369">GHSpheres.exists_odd_map_from_hemisphere</a></h3>
+<p>Reflect an arbitrary map from a space containing the hemisphere. Its distortion on the selected half is bounded by the original map&#39;s distortion.</p><pre class="source" tabindex="0"><code>theorem exists_odd_map_from_hemisphere {k : ℕ} {Y W : Type*} [PseudoMetricSpace Y] [PseudoMetricSpace W]
+    (j : UpperHemisphere k → Y) (hj : Isometry j) (σ : W → W) (hs : Function.Involutive σ)
+    (hW : ∀ x y, dist x (σ y) = Real.pi - dist x y) (g : Y → W) :
+    ∃ f : GeoSphere k → W, (∀ x, f (-x) = σ (f x)) ∧ mapEDistortion f ≤ mapEDistortion g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/HemisphereLower.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d25bf0ff9cb14d3">
+<h3><a href="#d-5d25bf0ff9cb14d3">GHSpheres.modelScale_le_two_corrDist_of_hemisphere</a></h3>
+<p>The first inequality of Theorem 4.3 when the first space has a specified antipodal action compatible with its spherical embedding.</p><pre class="source" tabindex="0"><code>theorem modelScale_le_two_corrDist_of_hemisphere {n k : ℕ} {X Y : Type*}
+    [PseudoMetricSpace X] [PseudoMetricSpace Y]
+    (M : Rips.Model n X) (hm : ∀ x y, Rips.θ (M.v x) (M.v y) = dist x y)
+    (j : UpperHemisphere k → Y) (hj : Isometry j) :
+    ENNReal.ofReal (criticalScale M k) ≤ 2 * correspondenceEGHDist X Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/HemisphereLower.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eaa8bf0e0b8456d8">
+<h3><a href="#d-eaa8bf0e0b8456d8">GHSpheres.thm43_of_antipodal_model</a></h3>
+<p>Both inequalities of Theorem 4.3, for a first space realized by an antipodally invariant spherical model.</p><pre class="source" tabindex="0"><code>theorem thm43_of_antipodal_model {n k : ℕ} {X Y : Type*}
+    [PseudoMetricSpace X] [PseudoMetricSpace Y]
+    (M : Rips.Model n X) (hm : ∀ x y, Rips.θ (M.v x) (M.v y) = dist x y)
+    (j : UpperHemisphere k → Y) (hj : Isometry j) :
+    ENNReal.ofReal (cnk n k) ≤ ENNReal.ofReal (criticalScale M k) ∧
+      ENNReal.ofReal (criticalScale M k) ≤ 2 * correspondenceEGHDist X Y</code></pre>
+<div class="actions">
+<a href="../../results/2301.00246/d-eaa8bf0e0b8456d8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/HemisphereLower.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/Audit.lean#L125">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1b989658798e3e36">
+<h3><a href="#d-1b989658798e3e36">GHSpheres.thm43_endpoint</a></h3>
+<p>The endpoint bound of Theorem 4.3 under its two printed embedding hypotheses. The first space can be an arbitrary metric subspace of the sphere.</p><pre class="source" tabindex="0"><code>theorem thm43_endpoint {n k : ℕ} {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
+    (i : X → GeoSphere n) (hi : Isometry i) (j : UpperHemisphere k → Y) (hj : Isometry j) :
+    ENNReal.ofReal (cnk n k) ≤ 2 * correspondenceEGHDist X Y</code></pre>
+<div class="actions">
+<a href="../../results/2301.00246/d-1b989658798e3e36/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/HemisphereLower.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/Audit.lean#L113">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a935c8df31bb3c9a">
+<h3><a href="#d-a935c8df31bb3c9a">GHSpheres.thm43_bounded</a></h3>
+<p>The same endpoint with the real correspondence distance for bounded spaces.</p><pre class="source" tabindex="0"><code>theorem thm43_bounded {n k : ℕ} {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
+    [Nonempty X] [Nonempty Y] [BoundedSpace X] [BoundedSpace Y]
+    (i : X → GeoSphere n) (hi : Isometry i) (j : UpperHemisphere k → Y) (hj : Isometry j) :
+    cnk n k ≤ 2 * (correspondenceEGHDist X Y).toReal</code></pre>
+<div class="actions">
+<a href="../../results/2301.00246/d-a935c8df31bb3c9a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/HemisphereLower.lean#L105">Source · L105 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/Audit.lean#L117">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c4e5957058046f87">
+<h3><a href="#d-c4e5957058046f87">GHSpheres.thm43_ghDist</a></h3>
+<p>On compact spaces the endpoint is stated directly in Mathlib&#39;s real Gromov–Hausdorff distance. The correspondence formulation also applies to the noncompact bounded spaces in the printed theorem.</p><pre class="source" tabindex="0"><code>theorem thm43_ghDist {n k : ℕ} {X Y : Type*}
+    [MetricSpace X] [CompactSpace X] [Nonempty X] [MetricSpace Y] [CompactSpace Y] [Nonempty Y]
+    (i : X → GeoSphere n) (hi : Isometry i) (j : UpperHemisphere k → Y) (hj : Isometry j) :
+    cnk n k ≤ 2 * GromovHausdorff.ghDist X Y</code></pre>
+<div class="actions">
+<a href="../../results/2301.00246/d-c4e5957058046f87/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/HemisphereLower.lean#L119">Source · L119 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/Audit.lean#L121">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2301.00246/">Gromov–Hausdorff distances, Borsuk–Ulam theorems, and Vietoris–Rips complexes</a><h2>Referenced by</h2>
+<a href="../../papers/2301.00246/">Gromov–Hausdorff distances, Borsuk–Ulam theorems, and Vietoris–Rips complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/GHSpheres.Main/">GHSpheres.Main</a></details>
+<details><summary>Imported by (0)</summary><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

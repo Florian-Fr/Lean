@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantifyingDiscontinuity.Representation · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/QuantifyingDiscontinuity/">QuantifyingDiscontinuity</a><span>/</span>Representation</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2511.07636 &nbsp; / &nbsp; Module</span>
+<h1>Orthogonal permutation representations</h1>
+<p>The symmetric-group action and orthogonal projection on the Euclidean sum-zero representation of Section 4 of arXiv:2511.07636, together with the isometric action on deleted products.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import QuantifyingDiscontinuity.Representation</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9b8af39dbb1fd8da">
+<h3><a href="#d-9b8af39dbb1fd8da">QuantifyingDiscontinuity.rowIsometry</a></h3>
+<p>Permuting the rows of a Euclidean tuple is a linear isometry.</p><pre class="source" tabindex="0"><code>def rowIsometry {r d : ℕ} (π : Equiv.Perm (Fin r)) :
+    EuclideanSpace ℝ (Fin r × Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin r × Fin d) :=
+  LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.prodCongr π (Equiv.refl (Fin d)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ad66d7a4e523bef">
+<h3><a href="#d-1ad66d7a4e523bef">QuantifyingDiscontinuity.rowIsometry_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem rowIsometry_apply {r d : ℕ} (π : Equiv.Perm (Fin r))
+    (v : EuclideanSpace ℝ (Fin r × Fin d)) (i : Fin r) (j : Fin d) :
+    rowIsometry π v (i, j) = v (π.symm i, j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13f94bce09c1d171">
+<h3><a href="#d-13f94bce09c1d171">QuantifyingDiscontinuity.tupleCoords_rowIsometry</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem tupleCoords_rowIsometry {r d : ℕ} (π : Equiv.Perm (Fin r))
+    (v : EuclideanSpace ℝ (Fin r × Fin d)) :
+    tupleCoords r d (rowIsometry π v) = tupAct π (tupleCoords r d v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-145e1b1f6080cd8e">
+<h3><a href="#d-145e1b1f6080cd8e">QuantifyingDiscontinuity.SumZero.isometry</a></h3>
+<p>The row permutation restricted to the sum-zero representation.</p><pre class="source" tabindex="0"><code>def SumZero.isometry {r d : ℕ} (π : Equiv.Perm (Fin r)) : SumZero r d ≃ₗᵢ[ℝ] SumZero r d where
+  toFun v := ⟨rowIsometry π v, mem_SumZero.mpr (tupAct_mem_W π (mem_SumZero.mp v.2))⟩
+  invFun v := ⟨rowIsometry π.symm v,
+    mem_SumZero.mpr (tupAct_mem_W π.symm (mem_SumZero.mp v.2))⟩
+  left_inv v := by ext i; rcases i with ⟨i, j⟩; simp
+  right_inv v := by ext i; rcases i with ⟨i, j⟩; simp
+  map_add&#39; _ _ := by ext; rfl
+  map_smul&#39; _ _ := by ext; rfl
+  norm_map&#39; v := by
+    change ‖rowIsometry π (v : EuclideanSpace ℝ (Fin r × Fin d))‖ = ‖v.1‖
+    exact (rowIsometry π).norm_map v.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b029befbc7d2410">
+<h3><a href="#d-3b029befbc7d2410">QuantifyingDiscontinuity.SumZero.isometry_coe</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem SumZero.isometry_coe {r d : ℕ} (π : Equiv.Perm (Fin r)) (v : SumZero r d) :
+    (SumZero.isometry π v : EuclideanSpace ℝ (Fin r × Fin d)) = rowIsometry π v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f73fef6f6e2bf76">
+<h3><a href="#d-8f73fef6f6e2bf76">QuantifyingDiscontinuity.SumZero.representation</a></h3>
+<p>The orthogonal representation W_r^{⊕d} of Section 4.1 of arXiv:2511.07636.</p><pre class="source" tabindex="0"><code>def SumZero.representation (r d : ℕ) : Equiv.Perm (Fin r) →* (SumZero r d ≃ₗᵢ[ℝ] SumZero r d) where
+  toFun := SumZero.isometry
+  map_one&#39; := by ext; rfl
+  map_mul&#39; π σ := by
+    ext v i
+    rcases i with ⟨i, j⟩
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9af372e4a4e10c0d">
+<h3><a href="#d-9af372e4a4e10c0d">QuantifyingDiscontinuity.deletedPerm</a></h3>
+<p>Permute the points of a deleted-product configuration.</p><pre class="source" tabindex="0"><code>def deletedPerm {r N k : ℕ} (π : Equiv.Perm (Fin r)) (x : X r N k) : X r N k :=
+  ⟨tupAct π x.1, tupAct_mem_X π x.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12a4bd35467414e9">
+<h3><a href="#d-12a4bd35467414e9">QuantifyingDiscontinuity.deletedPerm_val</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem deletedPerm_val {r N k : ℕ} (π : Equiv.Perm (Fin r)) (x : X r N k) :
+    (deletedPerm π x).1 = tupAct π x.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b08b465b03b459d">
+<h3><a href="#d-7b08b465b03b459d">QuantifyingDiscontinuity.deletedAction</a></h3>
+<p>The symmetric-group action on a deleted product.</p><pre class="source" tabindex="0"><code>abbrev deletedAction (r N k : ℕ) : MulAction (Equiv.Perm (Fin r)) (X r N k) where
+  smul := deletedPerm
+  one_smul _ := rfl
+  mul_smul π σ x := Subtype.ext (tupAct_mul π σ x.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a00e170f5af0a984">
+<h3><a href="#d-a00e170f5af0a984">QuantifyingDiscontinuity.isometry_deletedPerm</a></h3>
+<pre class="source" tabindex="0"><code>theorem isometry_deletedPerm {r N k : ℕ} (π : Equiv.Perm (Fin r)) :
+    Isometry (deletedPerm (N := N) (k := k) π)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3866926950a03897">
+<h3><a href="#d-3866926950a03897">QuantifyingDiscontinuity.deletedIsometricAction</a></h3>
+<p>The deleted-product action preserves the metric inherited from the product.</p><pre class="source" tabindex="0"><code>abbrev deletedIsometricAction (r N k : ℕ) :
+    @IsIsometricSMul (Equiv.Perm (Fin r)) (X r N k) _
+      (deletedAction r N k).toSMul := by
+  let := deletedAction r N k
+  exact ⟨fun π =&gt; isometry_deletedPerm π⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a65d754631172a4">
+<h3><a href="#d-1a65d754631172a4">QuantifyingDiscontinuity.rowCenter</a></h3>
+<p>Subtract the mean from each row of a Euclidean tuple.</p><pre class="source" tabindex="0"><code>def rowCenter {r d : ℕ} (v : EuclideanSpace ℝ (Fin r × Fin d)) : SumZero r d :=
+  ⟨(tupleCoords r d).symm (pr (tupleCoords r d v)), mem_SumZero.mpr (pr_mem_W _)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db05ce37b695ec1e">
+<h3><a href="#d-db05ce37b695ec1e">QuantifyingDiscontinuity.rowCenter_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem rowCenter_apply {r d : ℕ} (v : EuclideanSpace ℝ (Fin r × Fin d))
+    (i : Fin r) (j : Fin d) :
+    (rowCenter v : EuclideanSpace ℝ (Fin r × Fin d)) (i, j) =
+      v (i, j) - (r : ℝ)⁻¹ * ∑ a, v (a, j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00cdc92b45963ee8">
+<h3><a href="#d-00cdc92b45963ee8">QuantifyingDiscontinuity.rowCenter_eq_orthogonalProjection</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowCenter_eq_orthogonalProjection {r d : ℕ}
+    (v : EuclideanSpace ℝ (Fin r × Fin d)) :
+    rowCenter v = (SumZero r d).orthogonalProjectionOnto v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-082609d0a45d161d">
+<h3><a href="#d-082609d0a45d161d">QuantifyingDiscontinuity.continuous_rowCenter</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_rowCenter {r d : ℕ} :
+    Continuous (rowCenter : EuclideanSpace ℝ (Fin r × Fin d) → SumZero r d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d61064c5c15aa6cd">
+<h3><a href="#d-d61064c5c15aa6cd">QuantifyingDiscontinuity.dist_rowCenter_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_rowCenter_le {r d : ℕ} (v w : EuclideanSpace ℝ (Fin r × Fin d)) :
+    dist (rowCenter v) (rowCenter w) ≤ dist v w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac1b7e2f81bf1158">
+<h3><a href="#d-ac1b7e2f81bf1158">QuantifyingDiscontinuity.rowCenter_eq_zero_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowCenter_eq_zero_iff {r d : ℕ} (v : EuclideanSpace ℝ (Fin r × Fin d)) :
+    rowCenter v = 0 ↔ ∀ i j, tupleCoords r d v i = tupleCoords r d v j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-008ff3ef5d58a9ce">
+<h3><a href="#d-008ff3ef5d58a9ce">QuantifyingDiscontinuity.rowCenter_rowIsometry</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowCenter_rowIsometry {r d : ℕ} (π : Equiv.Perm (Fin r))
+    (v : EuclideanSpace ℝ (Fin r × Fin d)) :
+    rowCenter (rowIsometry π v) = SumZero.isometry π (rowCenter v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2511.07636/QuantifyingDiscontinuity/Representation.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2511.07636/">Quantifying discontinuity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/QuantifyingDiscontinuity.Configuration/">QuantifyingDiscontinuity.Configuration</a><a class="ref" href="../../modules/TopComb.Spaces.Basic/">TopComb.Spaces.Basic</a><span class="ref muted">Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/QuantifyingDiscontinuity.ThickeningAction/">QuantifyingDiscontinuity.ThickeningAction</a><a class="ref" href="../../modules/QuantifyingDiscontinuity.TverbergDefs/">QuantifyingDiscontinuity.TverbergDefs</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

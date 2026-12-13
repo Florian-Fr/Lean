@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytope.Cells · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Cells</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The CW structure of a polytope</h1>
+<p>A polytope P in a finite-dimensional real normed space is a finite CW complex whose m-cells are its nonempty faces of dimension m; the open cells are the relative interiors of the faces.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytope.Cells</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ea1b08e24e703e52">
+<h3><a href="#d-ea1b08e24e703e52">TopComb.Polytope.exists_partialEquiv_ball</a></h3>
+<p>A compact convex set of dimension m is a closed m-cell. There is a characteristic map ℝ^m → E, defined on the open unit ball of the sup norm onto the relative interior, continuous, with continuous inverse on the relative interior, mapping the closed ball onto the set and the sphere into the relative frontier.</p><pre class="source" tabindex="0"><code>theorem exists_partialEquiv_ball {F : Set E} {m : ℕ} (hconv : Convex ℝ F) (hcomp : IsCompact F)
+    (hne : F.Nonempty) (hdim : Convex.affineDim F = m) :
+    ∃ f : PartialEquiv (Fin m → ℝ) E, f.source = ball 0 1 ∧
+      f.target = intrinsicInterior ℝ F ∧ Continuous f ∧ ContinuousOn f.symm f.target ∧
+      f &#39;&#39; closedBall 0 1 = F ∧ MapsTo f (sphere 0 1) (F \ intrinsicInterior ℝ F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61dcf215b8b317d1">
+<h3><a href="#d-61dcf215b8b317d1">TopComb.Polytope.Face</a></h3>
+<p>The nonempty faces of P of dimension m: the m-cells of cwComplex.</p><pre class="source" tabindex="0"><code>def Face (P : Set E) (m : ℕ) : Type _ :=
+  {F : Set E // Convex.IsFace P F ∧ F.Nonempty ∧ Convex.affineDim F = m}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a48b324891d039b">
+<h3><a href="#d-4a48b324891d039b">TopComb.Polytope.cellMap</a></h3>
+<p>The characteristic map of a face of a polytope (exists_partialEquiv_ball).</p><pre class="source" tabindex="0"><code>def cellMap (hP : Convex.IsPolytope P) {m : ℕ} (F : Face P m) : PartialEquiv (Fin m → ℝ) E :=
+  Classical.choose (exists_partialEquiv_ball (F.2.1.convex hP.convex)
+    (F.2.1.isCompact hP.isCompact) F.2.2.1 F.2.2.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54f485c2ca4b9846">
+<h3><a href="#d-54f485c2ca4b9846">TopComb.Polytope.cellMap_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem cellMap_spec (hP : Convex.IsPolytope P) {m : ℕ} (F : Face P m) :
+    (cellMap hP F).source = ball 0 1 ∧ (cellMap hP F).target = intrinsicInterior ℝ F.1 ∧
+      Continuous (cellMap hP F) ∧ ContinuousOn (cellMap hP F).symm (cellMap hP F).target ∧
+      cellMap hP F &#39;&#39; closedBall 0 1 = F.1 ∧
+      MapsTo (cellMap hP F) (sphere 0 1) (F.1 \ intrinsicInterior ℝ F.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1bbccc4c3dd4d959">
+<h3><a href="#d-1bbccc4c3dd4d959">TopComb.Polytope.cellMap_image_closedBall</a></h3>
+<pre class="source" tabindex="0"><code>theorem cellMap_image_closedBall (hP : Convex.IsPolytope P) {m : ℕ} (F : Face P m) :
+    cellMap hP F &#39;&#39; closedBall 0 1 = F.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4058b3b2afa0dde6">
+<h3><a href="#d-4058b3b2afa0dde6">TopComb.Polytope.cellMap_image_ball</a></h3>
+<pre class="source" tabindex="0"><code>theorem cellMap_image_ball (hP : Convex.IsPolytope P) {m : ℕ} (F : Face P m) :
+    cellMap hP F &#39;&#39; ball 0 1 = intrinsicInterior ℝ F.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3796fc99aca354ee">
+<h3><a href="#d-3796fc99aca354ee">TopComb.Polytope.finite_face</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_face (hP : Convex.IsPolytope P) (m : ℕ) : Finite (Face P m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L178">Source · L178 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c31d5101814072b3">
+<h3><a href="#d-c31d5101814072b3">TopComb.Polytope.eventually_isEmpty_face</a></h3>
+<pre class="source" tabindex="0"><code>theorem eventually_isEmpty_face (P : Set E) :
+    ∀ᶠ m in Filter.atTop, IsEmpty (Face P m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-166be0ec0429e826">
+<h3><a href="#d-166be0ec0429e826">TopComb.Polytope.exists_face_lt_of_mem_frontier</a></h3>
+<p>A point of the relative frontier of a face F lies in a face of P of smaller dimension: the minimal face of the point in F.</p><pre class="source" tabindex="0"><code>theorem exists_face_lt_of_mem_frontier (hP : Convex.IsPolytope P) {m : ℕ} (F : Face P m)
+    {x : E} (hx : x ∈ F.1 \ intrinsicInterior ℝ F.1) :
+    ∃ l &lt; m, ∃ G : Face P l, x ∈ G.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d808e857422f5b7">
+<h3><a href="#d-5d808e857422f5b7">TopComb.Polytope.cwComplex</a></h3>
+<p>A polytope as a finite CW complex (relative to ∅): the m-cells are its nonempty faces of dimension m, the open cells their relative interiors. Not an instance, because the cells depend on hP.</p><pre class="source" tabindex="0"><code>def cwComplex (hP : Convex.IsPolytope P) : Topology.RelCWComplex P ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e89dc9f4e2edb86">
+<h3><a href="#d-3e89dc9f4e2edb86">TopComb.Polytope.finite_cwComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_cwComplex (hP : Convex.IsPolytope P) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L235">Source · L235 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Polytope.lean#L57">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1149def3b75cd756">
+<h3><a href="#d-1149def3b75cd756">TopComb.Polytope.closedCell_cwComplex</a></h3>
+<p>The closed cells of cwComplex hP are the faces.</p><pre class="source" tabindex="0"><code>theorem closedCell_cwComplex (hP : Convex.IsPolytope P) {m : ℕ}
+    (F : letI := cwComplex hP; Topology.RelCWComplex.cell P m) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-591a3e09ccc7f77b">
+<h3><a href="#d-591a3e09ccc7f77b">TopComb.Polytope.skeletonLT_cwComplex</a></h3>
+<p>The skeleta of the CW structure are the skeleta of the polytope: the union of the closed cells of dimension ≤ k is the union of the nonempty faces of dimension ≤ k.</p><pre class="source" tabindex="0"><code>theorem skeletonLT_cwComplex (hP : Convex.IsPolytope P) (k : ℕ) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Cells.lean#L248">Source · L248 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Polytope.lean#L64">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Polytope.Skeleton/">TopComb.Polytope.Skeleton</a><span class="ref muted">Mathlib.Analysis.Convex.GaugeRescale</span><span class="ref muted">Mathlib.Topology.CWComplex.Classical.Finite</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Polytope.Connectivity/">TopComb.Polytope.Connectivity</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

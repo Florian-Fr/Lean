@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopologicalFLM.SingularFaceMap · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopologicalFLM/">TopologicalFLM</a><span>/</span>SingularFaceMap</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2609.10402 &nbsp; / &nbsp; Module</span>
+<h1>SingularFaceMap</h1>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopologicalFLM.SingularFaceMap</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/SingularFaceMap.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-46cdf4db7854f5ce">
+<h3><a href="#d-46cdf4db7854f5ce">TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.pullCochain</a></h3>
+<pre class="source" tabindex="0"><code>def pullCochain (d : ℕ) : (singularCx F K.Realization).X d →ₗ[F] FieldMatrix.Vec F (faceWidth fs d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/SingularFaceMap.lean#L18">Source · L18 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a207729f01a3c075">
+<h3><a href="#d-a207729f01a3c075">TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.pull_cycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem pull_cycle (d : ℕ) (z : (singularCx F K.Realization).cycles d) :
+    pullCochain fs d ((singularCx F K.Realization).iCycles d z) ∈ Z F fs d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/SingularFaceMap.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2482d88c2fa77610">
+<h3><a href="#d-2482d88c2fa77610">TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.pullCycleClass</a></h3>
+<pre class="source" tabindex="0"><code>def pullCycleClass (d : ℕ) : (singularCx F K.Realization).cycles d →ₗ[F] Hspace F fs d :=
+  (((B F fs d).mkQ.comp (pullCochain fs d)).comp ((singularCx F K.Realization).iCycles d).hom).codRestrict
+    (Hspace F fs d) (fun z =&gt; Submodule.mem_map_of_mem (pull_cycle fs h carried d z))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/SingularFaceMap.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-25bc9373f50a5bdf">
+<h3><a href="#d-25bc9373f50a5bdf">TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.pull_kernel</a></h3>
+<pre class="source" tabindex="0"><code>theorem pull_kernel (d : ℕ) : ((singularCx F K.Realization).homologyπ d).hom.ker ≤
+    (pullCycleClass fs h carried d).ker</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/SingularFaceMap.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f90e8d697b772355">
+<h3><a href="#d-f90e8d697b772355">TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.singularToFaces</a></h3>
+<p>Restriction of singular cohomology to the ordered finite face quotient.</p><pre class="source" tabindex="0"><code>def singularToFaces (d : ℕ) : HF F K.Realization d →ₗ[F] Hspace F fs d :=
+  let π := ((singularCx F K.Realization).homologyπ d).hom
+  let f := pullCycleClass fs h carried d
+  (π.ker.liftQ f (pull_kernel fs h carried d)).comp
+    (π.quotKerEquivOfSurjective ((singularCx F K.Realization).moduleCat_homologyπ_surjective d)).symm.toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/SingularFaceMap.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06af5efefc6eb977">
+<h3><a href="#d-06af5efefc6eb977">TopologicalFLM.Algorithms.TapeMachine.OrderedFaces.singularToFaces_π</a></h3>
+<pre class="source" tabindex="0"><code>theorem singularToFaces_π (d : ℕ) (z : (singularCx F K.Realization).cycles d) :
+    singularToFaces fs h carried d ((singularCx F K.Realization).homologyπ d z) = pullCycleClass fs h carried d z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/SingularFaceMap.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2609.10402/">A Topological Figiel–Lindenstrauss–Milman Theorem and its Applications</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopologicalFLM.AffineCochainRestriction/">TopologicalFLM.AffineCochainRestriction</a><a class="ref" href="../../modules/TopologicalFLM.FaceBasisComparison/">TopologicalFLM.FaceBasisComparison</a><span class="ref muted">all</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopologicalFLM.AffineTupleRestriction/">TopologicalFLM.AffineTupleRestriction</a><a class="ref" href="../../modules/TopologicalFLM.SingularFaceProducts/">TopologicalFLM.SingularFaceProducts</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

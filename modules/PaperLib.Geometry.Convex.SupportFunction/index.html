@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Geometry.Convex.SupportFunction · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>SupportFunction</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Support Functions, Width, Minkowski Cancellation, and the Rådström Embedding</h1>
+<p>This module develops the support-function, supporting-face, directional-width, Minkowski cancellation, and Rådström isometric-embedding theory of nonempty compact convex bodies (ConvexBody V) over Mathlib and TauCeti:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Geometry.Convex.SupportFunction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-af7f7153fbc7aba7">
+<h3><a href="#d-af7f7153fbc7aba7">ConvexBody.supportFun</a></h3>
+<p>The support function $h_K(f) = \sup \{ f(x) \mid x \in K \}$ of a convex body $K$ in a real topological vector space $V$, evaluated on a continuous linear functional $f \in V^*$.</p><pre class="source" tabindex="0"><code>noncomputable def supportFun (K : ConvexBody V) (f : StrongDual ℝ V) : ℝ :=
+  sSup (f &#39;&#39; (K : Set V))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8140c8d3958c8415">
+<h3><a href="#d-8140c8d3958c8415">ConvexBody.supportFun_def</a></h3>
+<p>Definitional unfolding of ConvexBody.supportFun.</p><pre class="source" tabindex="0"><code>theorem supportFun_def (K : ConvexBody V) (f : StrongDual ℝ V) :
+    K.supportFun f = sSup (f &#39;&#39; (K : Set V))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64692deb006f18e1">
+<h3><a href="#d-64692deb006f18e1">ConvexBody.supportFace</a></h3>
+<p>The supporting face $F(K, f) = \{ x \in K \mid f(x) = h_K(f) \}$ of a convex body $K$ in direction $f \in V^*$.</p><pre class="source" tabindex="0"><code>def supportFace (K : ConvexBody V) (f : StrongDual ℝ V) : Set V :=
+  {x ∈ (K : Set V) | f x = K.supportFun f}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53533cf126aa7e2e">
+<h3><a href="#d-53533cf126aa7e2e">ConvexBody.supportFace_def</a></h3>
+<p>Definitional unfolding of ConvexBody.supportFace.</p><pre class="source" tabindex="0"><code>theorem supportFace_def (K : ConvexBody V) (f : StrongDual ℝ V) :
+    K.supportFace f = {x ∈ (K : Set V) | f x = K.supportFun f}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2efa3ea839ec82ee">
+<h3><a href="#d-2efa3ea839ec82ee">ConvexBody.mem_supportFace</a></h3>
+<p>Membership criterion for ConvexBody.supportFace: x lies in the supporting face of K in direction f if and only if x ∈ K and f x = K.supportFun f.</p><pre class="source" tabindex="0"><code>theorem mem_supportFace {K : ConvexBody V} {f : StrongDual ℝ V} {x : V} :
+    x ∈ K.supportFace f ↔ x ∈ K ∧ f x = K.supportFun f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1f8230776083a53">
+<h3><a href="#d-b1f8230776083a53">ConvexBody.width</a></h3>
+<p>The directional width $w_K(f) = h_K(f) + h_K(-f)$ of a convex body $K$ along a continuous linear functional $f \in V^*$.</p><pre class="source" tabindex="0"><code>noncomputable def width (K : ConvexBody V) (f : StrongDual ℝ V) : ℝ :=
+  K.supportFun f + K.supportFun (-f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69e29f87d679d37f">
+<h3><a href="#d-69e29f87d679d37f">ConvexBody.width_def</a></h3>
+<p>Definitional unfolding of ConvexBody.width.</p><pre class="source" tabindex="0"><code>theorem width_def (K : ConvexBody V) (f : StrongDual ℝ V) :
+    K.width f = K.supportFun f + K.supportFun (-f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1947b311305e941">
+<h3><a href="#d-a1947b311305e941">ConvexBody.image_nonempty</a></h3>
+<p>For every continuous linear functional $f \in V^*$, the image $f(K) \subseteq \mathbb{R}$ is nonempty.</p><pre class="source" tabindex="0"><code>theorem image_nonempty (K : ConvexBody V) (f : StrongDual ℝ V) :
+    (f &#39;&#39; (K : Set V)).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd596f49338ad756">
+<h3><a href="#d-bd596f49338ad756">ConvexBody.isCompact_image</a></h3>
+<p>For every continuous linear functional $f \in V^*$, the image $f(K) \subseteq \mathbb{R}$ is compact.</p><pre class="source" tabindex="0"><code>theorem isCompact_image (K : ConvexBody V) (f : StrongDual ℝ V) :
+    IsCompact (f &#39;&#39; (K : Set V))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e5c4dbb276fc5e2">
+<h3><a href="#d-1e5c4dbb276fc5e2">ConvexBody.apply_le_supportFun</a></h3>
+<p>Every point $x \in K$ satisfies $f(x) \le h_K(f)$.</p><pre class="source" tabindex="0"><code>theorem apply_le_supportFun {K : ConvexBody V} (f : StrongDual ℝ V) {x : V} (hx : x ∈ K) :
+    f x ≤ K.supportFun f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L188">Source · L188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ed9e79a9550cccbf">
+<h3><a href="#d-ed9e79a9550cccbf">ConvexBody.supportFun_le_iff</a></h3>
+<p>The support function $h_K(f)$ is bounded above by $c \in \mathbb{R}$ if and only if $f(x) \le c$ for all $x \in K$.</p><pre class="source" tabindex="0"><code>theorem supportFun_le_iff {K : ConvexBody V} {f : StrongDual ℝ V} {c : ℝ} :
+    K.supportFun f ≤ c ↔ ∀ x ∈ K, f x ≤ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4f4e1ceb51af872">
+<h3><a href="#d-a4f4e1ceb51af872">ConvexBody.exists_mem_supportFace</a></h3>
+<p>Every continuous linear functional $f \in V^*$ attains its maximum $h_K(f)$ at some point of the supporting face $F(K, f)$.</p><pre class="source" tabindex="0"><code>theorem exists_mem_supportFace (K : ConvexBody V) (f : StrongDual ℝ V) :
+    ∃ x, x ∈ K.supportFace f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5baa28266699508">
+<h3><a href="#d-b5baa28266699508">ConvexBody.nonempty_supportFace</a></h3>
+<p>The supporting face $F(K, f)$ of a convex body $K$ in direction $f$ is nonempty.</p><pre class="source" tabindex="0"><code>theorem nonempty_supportFace (K : ConvexBody V) (f : StrongDual ℝ V) :
+    (K.supportFace f).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3e0ae5749cfce3d">
+<h3><a href="#d-d3e0ae5749cfce3d">ConvexBody.isCompact_supportFace</a></h3>
+<p>The supporting face $F(K, f)$ of a convex body $K$ in direction $f$ is compact.</p><pre class="source" tabindex="0"><code>theorem isCompact_supportFace (K : ConvexBody V) (f : StrongDual ℝ V) :
+    IsCompact (K.supportFace f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7a35ca1ad7b14d9">
+<h3><a href="#d-e7a35ca1ad7b14d9">ConvexBody.convex_supportFace</a></h3>
+<p>The supporting face $F(K, f)$ of a convex body $K$ in direction $f$ is convex.</p><pre class="source" tabindex="0"><code>theorem convex_supportFace (K : ConvexBody V) (f : StrongDual ℝ V) :
+    Convex ℝ (K.supportFace f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59355970a2398fe7">
+<h3><a href="#d-59355970a2398fe7">ConvexBody.isExposed_supportFace</a></h3>
+<p>The supporting face $F(K, f)$ is an exposed subset of $K$.</p><pre class="source" tabindex="0"><code>theorem isExposed_supportFace (K : ConvexBody V) (f : StrongDual ℝ V) :
+    IsExposed ℝ (K : Set V) (K.supportFace f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce80ed41e67232a2">
+<h3><a href="#d-ce80ed41e67232a2">ConvexBody.supportFaceBody</a></h3>
+<p>The supporting face $F(K, f)$ bundled as a convex body in $V$.</p><pre class="source" tabindex="0"><code>def supportFaceBody (K : ConvexBody V) (f : StrongDual ℝ V) : ConvexBody V where
+  carrier := K.supportFace f
+  convex&#39; := K.convex_supportFace f
+  isCompact&#39; := K.isCompact_supportFace f
+  nonempty&#39; := K.nonempty_supportFace f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11c48df076779f93">
+<h3><a href="#d-11c48df076779f93">ConvexBody.coe_supportFaceBody</a></h3>
+<p>The underlying set of K.supportFaceBody f is K.supportFace f.</p><pre class="source" tabindex="0"><code>theorem coe_supportFaceBody (K : ConvexBody V) (f : StrongDual ℝ V) :
+    (K.supportFaceBody f : Set V) = K.supportFace f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L241">Source · L241 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddb4c93e97902e3e">
+<h3><a href="#d-ddb4c93e97902e3e">ConvexBody.mem_supportFaceBody</a></h3>
+<p>Membership criterion for ConvexBody.supportFaceBody: x ∈ K.supportFaceBody f if and only if x ∈ K and f x = K.supportFun f.</p><pre class="source" tabindex="0"><code>theorem mem_supportFaceBody {K : ConvexBody V} {f : StrongDual ℝ V} {x : V} :
+    x ∈ K.supportFaceBody f ↔ x ∈ K ∧ f x = K.supportFun f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L247">Source · L247 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5235ad3a8e52934c">
+<h3><a href="#d-5235ad3a8e52934c">ConvexBody.supportFun_zero_right</a></h3>
+<p>Evaluating the support function at the zero functional yields 0.</p><pre class="source" tabindex="0"><code>theorem supportFun_zero_right (K : ConvexBody V) : K.supportFun 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L253">Source · L253 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7479a753c3139279">
+<h3><a href="#d-7479a753c3139279">ConvexBody.supportFun_smul_of_nonneg</a></h3>
+<p>The support function is positively homogeneous: $h_K(c f) = c \, h_K(f)$ for $c \ge 0$.</p><pre class="source" tabindex="0"><code>theorem supportFun_smul_of_nonneg (K : ConvexBody V) (f : StrongDual ℝ V) {c : ℝ} (hc : 0 ≤ c) :
+    K.supportFun (c • f) = c * K.supportFun f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L259">Source · L259 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d0b172473816a91e">
+<h3><a href="#d-d0b172473816a91e">ConvexBody.supportFun_add_le</a></h3>
+<p>The support function is subadditive: $h_K(f + g) \le h_K(f) + h_K(g)$.</p><pre class="source" tabindex="0"><code>theorem supportFun_add_le (K : ConvexBody V) (f g : StrongDual ℝ V) :
+    K.supportFun (f + g) ≤ K.supportFun f + K.supportFun g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17aeb7fb038e6f62">
+<h3><a href="#d-17aeb7fb038e6f62">ConvexBody.convexOn_supportFun</a></h3>
+<p>The support function $h_K \colon V^* \to \mathbb{R}$ is convex on $V^*$.</p><pre class="source" tabindex="0"><code>theorem convexOn_supportFun (K : ConvexBody V) : ConvexOn ℝ univ K.supportFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84ecd79007185c6b">
+<h3><a href="#d-84ecd79007185c6b">ConvexBody.width_zero</a></h3>
+<p>The directional width of K along the zero functional vanishes.</p><pre class="source" tabindex="0"><code>theorem width_zero (K : ConvexBody V) : K.width 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L277">Source · L277 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e51a2a25f843ee6">
+<h3><a href="#d-9e51a2a25f843ee6">ConvexBody.width_neg</a></h3>
+<p>Directional width is even in the direction functional: $w_K(-f) = w_K(f)$.</p><pre class="source" tabindex="0"><code>theorem width_neg (K : ConvexBody V) (f : StrongDual ℝ V) : K.width (-f) = K.width f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L281">Source · L281 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a49e8d15153915cf">
+<h3><a href="#d-a49e8d15153915cf">ConvexBody.width_nonneg</a></h3>
+<p>Directional width is nonnegative along every continuous linear functional.</p><pre class="source" tabindex="0"><code>theorem width_nonneg (K : ConvexBody V) (f : StrongDual ℝ V) : 0 ≤ K.width f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L285">Source · L285 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cce0c12edf10e780">
+<h3><a href="#d-cce0c12edf10e780">ConvexBody.supportFun_map</a></h3>
+<p>For a continuous linear map $T \colon V \to W$ and $g \in W^*$, the support function of the image body K.map T satisfies $h_{T(K)}(g) = h_K(g \circ T)$.</p><pre class="source" tabindex="0"><code>theorem supportFun_map {W : Type*} [AddCommGroup W] [Module ℝ W] [TopologicalSpace W]
+    (T : V →L[ℝ] W) (K : ConvexBody V) (g : StrongDual ℝ W) :
+    (K.map T).supportFun g = K.supportFun (g.comp T)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L293">Source · L293 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d257266d7729b54">
+<h3><a href="#d-8d257266d7729b54">ConvexBody.supportFun_zero</a></h3>
+<p>The support function of the zero convex body {0} vanishes identically.</p><pre class="source" tabindex="0"><code>theorem supportFun_zero (f : StrongDual ℝ V) : (0 : ConvexBody V).supportFun f = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69f4a284368eb946">
+<h3><a href="#d-69f4a284368eb946">ConvexBody.supportFun_add</a></h3>
+<p>Support functions are additive under Minkowski addition: $h_{K + L}(f) = h_K(f) + h_L(f)$.</p><pre class="source" tabindex="0"><code>theorem supportFun_add (K L : ConvexBody V) (f : StrongDual ℝ V) :
+    (K + L).supportFun f = K.supportFun f + L.supportFun f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L316">Source · L316 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c93252cbd0795b67">
+<h3><a href="#d-c93252cbd0795b67">ConvexBody.width_add</a></h3>
+<p>Directional width is additive under Minkowski addition: $w_{K + L}(f) = w_K(f) + w_L(f)$.</p><pre class="source" tabindex="0"><code>theorem width_add (K L : ConvexBody V) (f : StrongDual ℝ V) :
+    (K + L).width f = K.width f + L.width f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L329">Source · L329 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-969c0b74b25c187d">
+<h3><a href="#d-969c0b74b25c187d">ConvexBody.supportFun_smul</a></h3>
+<p>Under real scalar dilation $c \in \mathbb{R}$, $h_{c K}(f) = h_K(c f)$.</p><pre class="source" tabindex="0"><code>theorem supportFun_smul (c : ℝ) (K : ConvexBody V) (f : StrongDual ℝ V) :
+    (c • K).supportFun f = K.supportFun (c • f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L342">Source · L342 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a67c438ca8aed76a">
+<h3><a href="#d-a67c438ca8aed76a">ConvexBody.supportFun_smul_eq_mul_of_nonneg</a></h3>
+<p>For nonnegative scalars $c \ge 0$, $h_{c K}(f) = c \, h_K(f)$.</p><pre class="source" tabindex="0"><code>theorem supportFun_smul_eq_mul_of_nonneg {c : ℝ} (hc : 0 ≤ c) (K : ConvexBody V)
+    (f : StrongDual ℝ V) :
+    (c • K).supportFun f = c * K.supportFun f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L351">Source · L351 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-deef3e16b20cc808">
+<h3><a href="#d-deef3e16b20cc808">ConvexBody.width_smul_of_nonneg</a></h3>
+<p>For nonnegative scalars $c \ge 0$, directional width scales as $w_{c K}(f) = c \, w_K(f)$.</p><pre class="source" tabindex="0"><code>theorem width_smul_of_nonneg {c : ℝ} (hc : 0 ≤ c) (K : ConvexBody V) (f : StrongDual ℝ V) :
+    (c • K).width f = c * K.width f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L357">Source · L357 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e022a88288937fd">
+<h3><a href="#d-0e022a88288937fd">ConvexBody.HasConstantWidth</a></h3>
+<p>A convex body $K$ in a real seminormed space $V$ has constant width $w \in \mathbb{R}$ if $w_K(f) = w$ for every unit-norm functional $f \in V^*$.</p><pre class="source" tabindex="0"><code>def HasConstantWidth (K : ConvexBody V) (w : ℝ) : Prop :=
+  ∀ f : StrongDual ℝ V, ‖f‖ = 1 → K.width f = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L374">Source · L374 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4b96cb596cf5196">
+<h3><a href="#d-e4b96cb596cf5196">ConvexBody.hasConstantWidth_def</a></h3>
+<p>Definitional unfolding of ConvexBody.HasConstantWidth.</p><pre class="source" tabindex="0"><code>theorem hasConstantWidth_def (K : ConvexBody V) (w : ℝ) :
+    K.HasConstantWidth w = ∀ f : StrongDual ℝ V, ‖f‖ = 1 → K.width f = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L378">Source · L378 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63782ad47ba78797">
+<h3><a href="#d-63782ad47ba78797">ConvexBody.hasConstantWidth_iff</a></h3>
+<p>Characterization of ConvexBody.HasConstantWidth: K has constant width w if and only if K.width f = w for every unit-norm functional f : StrongDual ℝ V.</p><pre class="source" tabindex="0"><code>theorem hasConstantWidth_iff {K : ConvexBody V} {w : ℝ} :
+    K.HasConstantWidth w ↔ ∀ f : StrongDual ℝ V, ‖f‖ = 1 → K.width f = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L384">Source · L384 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-091e51e8d3a34964">
+<h3><a href="#d-091e51e8d3a34964">ConvexBody.innerSupportFun</a></h3>
+<p>The inner support function $H_K(u) = \sup \{ \langle x, u \rangle \mid x \in K \}$ of a convex body $K$ in a real inner product space $E$.</p><pre class="source" tabindex="0"><code>noncomputable def innerSupportFun (K : ConvexBody E) (u : E) : ℝ :=
+  sSup ((fun x : E ↦ inner ℝ x u) &#39;&#39; (K : Set E))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L396">Source · L396 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-204bc063efdd3a7d">
+<h3><a href="#d-204bc063efdd3a7d">ConvexBody.innerSupportFun_def</a></h3>
+<p>Definitional unfolding of ConvexBody.innerSupportFun.</p><pre class="source" tabindex="0"><code>theorem innerSupportFun_def (K : ConvexBody E) (u : E) :
+    K.innerSupportFun u = sSup ((fun x : E ↦ inner ℝ x u) &#39;&#39; (K : Set E))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L400">Source · L400 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1275e306fd8b0f12">
+<h3><a href="#d-1275e306fd8b0f12">ConvexBody.inner_le_innerSupportFun</a></h3>
+<p>Every point $x \in K$ satisfies $\langle x, u \rangle \le H_K(u)$.</p><pre class="source" tabindex="0"><code>theorem inner_le_innerSupportFun {K : ConvexBody E} (u : E) {x : E} (hx : x ∈ K) :
+    inner ℝ x u ≤ K.innerSupportFun u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L404">Source · L404 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ca0e52c3b0909a9">
+<h3><a href="#d-8ca0e52c3b0909a9">ConvexBody.exists_mem_inner_eq_innerSupportFun</a></h3>
+<p>For every vector $u \in E$, the inner support function $H_K(u)$ is attained at some point of $K$.</p><pre class="source" tabindex="0"><code>theorem exists_mem_inner_eq_innerSupportFun (K : ConvexBody E) (u : E) :
+    ∃ x ∈ K, inner ℝ x u = K.innerSupportFun u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L411">Source · L411 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eee0dcf4cbec8f59">
+<h3><a href="#d-eee0dcf4cbec8f59">ConvexBody.innerSupportFun_le_iff</a></h3>
+<p>The inner support function satisfies $H_K(u) \le c$ if and only if $\langle x, u \rangle \le c$ for all $x \in K$.</p><pre class="source" tabindex="0"><code>theorem innerSupportFun_le_iff {K : ConvexBody E} {u : E} {c : ℝ} :
+    K.innerSupportFun u ≤ c ↔ ∀ x ∈ K, inner ℝ x u ≤ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L418">Source · L418 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f77626aeef7b8f72">
+<h3><a href="#d-f77626aeef7b8f72">ConvexBody.innerSupportFun_zero</a></h3>
+<p>Evaluating the inner support function at 0 yields 0.</p><pre class="source" tabindex="0"><code>theorem innerSupportFun_zero (K : ConvexBody E) : K.innerSupportFun 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L425">Source · L425 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1745c071b83d3056">
+<h3><a href="#d-1745c071b83d3056">ConvexBody.innerSupportFun_smul_of_nonneg</a></h3>
+<p>Positive homogeneity of the inner support function: $H_K(c u) = c \, H_K(u)$ for $c \ge 0$.</p><pre class="source" tabindex="0"><code>theorem innerSupportFun_smul_of_nonneg (K : ConvexBody E) (u : E) {c : ℝ} (hc : 0 ≤ c) :
+    K.innerSupportFun (c • u) = c * K.innerSupportFun u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L431">Source · L431 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb80cae21f55a48a">
+<h3><a href="#d-eb80cae21f55a48a">ConvexBody.innerSupportFun_eq_supportFun_toDual</a></h3>
+<p>On a complete real inner product space, the inner support function coincides with the dual support function composed with the Fréchet–Riesz isometry InnerProductSpace.toDual ℝ E.</p><pre class="source" tabindex="0"><code>theorem innerSupportFun_eq_supportFun_toDual [CompleteSpace E] (K : ConvexBody E) (u : E) :
+    K.innerSupportFun u = K.supportFun (InnerProductSpace.toDual ℝ E u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L442">Source · L442 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ed2bde9924d7c2b">
+<h3><a href="#d-5ed2bde9924d7c2b">ConvexBody.le_iff_forall_supportFun_le</a></h3>
+<p>In a Hausdorff locally convex real topological vector space, $K \le L$ (inclusion of convex bodies) holds if and only if $h_K(f) \le h_L(f)$ for every $f \in V^*$.</p><pre class="source" tabindex="0"><code>theorem le_iff_forall_supportFun_le {K L : ConvexBody V} :
+    K ≤ L ↔ ∀ f : StrongDual ℝ V, K.supportFun f ≤ L.supportFun f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L460">Source · L460 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-232101b093dafcfb">
+<h3><a href="#d-232101b093dafcfb">ConvexBody.coe_subset_iff_forall_supportFun_le</a></h3>
+<p>Carrier-inclusion form of ConvexBody.le_iff_forall_supportFun_le.</p><pre class="source" tabindex="0"><code>theorem coe_subset_iff_forall_supportFun_le {K L : ConvexBody V} :
+    (K : Set V) ⊆ L ↔ ∀ f : StrongDual ℝ V, K.supportFun f ≤ L.supportFun f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L470">Source · L470 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72d29079847b5c55">
+<h3><a href="#d-72d29079847b5c55">ConvexBody.eq_iff_supportFun_eq</a></h3>
+<p>Two convex bodies in a Hausdorff locally convex space are equal if and only if their support functions coincide.</p><pre class="source" tabindex="0"><code>theorem eq_iff_supportFun_eq {K L : ConvexBody V} :
+    K = L ↔ K.supportFun = L.supportFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L476">Source · L476 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13c1bb830a39c125">
+<h3><a href="#d-13c1bb830a39c125">ConvexBody.add_le_add_iff_right</a></h3>
+<p>Minkowski order cancellation on the right: $K + C \le L + C \iff K \le L$.</p><pre class="source" tabindex="0"><code>theorem add_le_add_iff_right {K L : ConvexBody V} (C : ConvexBody V) :
+    K + C ≤ L + C ↔ K ≤ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L482">Source · L482 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-220a98595464ea18">
+<h3><a href="#d-220a98595464ea18">ConvexBody.add_right_cancel_iff</a></h3>
+<p>Minkowski equality cancellation on the right: $K + C = L + C \iff K = L$.</p><pre class="source" tabindex="0"><code>theorem add_right_cancel_iff {K L : ConvexBody V} {C : ConvexBody V} :
+    K + C = L + C ↔ K = L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L487">Source · L487 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9ab95cd9b44b1ab">
+<h3><a href="#d-a9ab95cd9b44b1ab">ConvexBody.add_left_cancel_iff</a></h3>
+<p>Minkowski equality cancellation on the left: $C + K = C + L \iff K = L$.</p><pre class="source" tabindex="0"><code>theorem add_left_cancel_iff {C : ConvexBody V} {K L : ConvexBody V} :
+    C + K = C + L ↔ K = L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L492">Source · L492 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-021f619a2cec15df">
+<h3><a href="#d-021f619a2cec15df">ConvexBody.sSup_norm_image_nonneg</a></h3>
+<p>The maximum norm $\sup_{x \in K} \|x\|$ of a convex body $K$ is nonnegative.</p><pre class="source" tabindex="0"><code>theorem sSup_norm_image_nonneg (K : ConvexBody V) :
+    0 ≤ sSup ((‖·‖) &#39;&#39; (K : Set V))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L511">Source · L511 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81796dec94ad1c99">
+<h3><a href="#d-81796dec94ad1c99">ConvexBody.abs_supportFun_sub_le</a></h3>
+<p>Lipschitz bound for supportFun on the dual space: $|h_K(f) - h_K(g)| \le (\sup_{x \in K} \|x\|) \, \|f - g\|$.</p><pre class="source" tabindex="0"><code>theorem abs_supportFun_sub_le (K : ConvexBody V) (f g : StrongDual ℝ V) :
+    |K.supportFun f - K.supportFun g| ≤ sSup ((‖·‖) &#39;&#39; (K : Set V)) * ‖f - g‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L519">Source · L519 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-154386197ffd8789">
+<h3><a href="#d-154386197ffd8789">ConvexBody.dist_eq_sSup_closedBall_abs_supportFun_sub</a></h3>
+<p>The Hausdorff distance between convex bodies in a real normed space equals the supremum of $|h_K(f) - h_L(f)|$ over the closed unit ball of the dual space $V^*$.</p><pre class="source" tabindex="0"><code>theorem dist_eq_sSup_closedBall_abs_supportFun_sub (K L : ConvexBody V) :
+    dist K L =
+      sSup ((fun f : StrongDual ℝ V ↦ |K.supportFun f - L.supportFun f|) &#39;&#39;
+        Metric.closedBall 0 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L621">Source · L621 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0e4b356145af1fb">
+<h3><a href="#d-b0e4b356145af1fb">ConvexBody.diam_coe_eq_sSup_closedBall_width</a></h3>
+<p>The metric diameter of a convex body $K$ equals the supremum of its directional width $w_K(f)$ over the closed unit ball of the dual space $V^*$.</p><pre class="source" tabindex="0"><code>theorem diam_coe_eq_sSup_closedBall_width (K : ConvexBody V) :
+    Metric.diam (K : Set V) = sSup (K.width &#39;&#39; Metric.closedBall (0 : StrongDual ℝ V) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L662">Source · L662 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c0d29052080c332">
+<h3><a href="#d-3c0d29052080c332">ConvexBody.continuous_supportFun_closedBall</a></h3>
+<p>Continuity of the support function restricted to the dual closed unit ball.</p><pre class="source" tabindex="0"><code>theorem continuous_supportFun_closedBall (K : ConvexBody V) :
+    Continuous fun f : Metric.closedBall (0 : StrongDual ℝ V) 1 ↦ K.supportFun f.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L699">Source · L699 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-28333dbe6e25633c">
+<h3><a href="#d-28333dbe6e25633c">ConvexBody.norm_supportFun_closedBall_le</a></h3>
+<p>Uniform norm bound for the support function on the dual closed unit ball.</p><pre class="source" tabindex="0"><code>theorem norm_supportFun_closedBall_le (K : ConvexBody V)
+    (f : Metric.closedBall (0 : StrongDual ℝ V) 1) :
+    ‖K.supportFun f.1‖ ≤ sSup ((‖·‖) &#39;&#39; (K : Set V))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L709">Source · L709 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93ae42f406b1b427">
+<h3><a href="#d-93ae42f406b1b427">ConvexBody.radstromEmbedding</a></h3>
+<p>Rådström&#39;s isometric embedding sending a convex body $K \subseteq V$ to the restriction of its support function $h_K$ to the closed unit ball of $V^*$.</p><pre class="source" tabindex="0"><code>noncomputable def radstromEmbedding (K : ConvexBody V) :
+    BoundedContinuousFunction (Metric.closedBall (0 : StrongDual ℝ V) 1) ℝ :=
+  BoundedContinuousFunction.ofNormedAddCommGroup
+    (fun f : Metric.closedBall (0 : StrongDual ℝ V) 1 ↦ K.supportFun f.1)
+    (continuous_supportFun_closedBall K)
+    (sSup ((‖·‖) &#39;&#39; (K : Set V)))
+    (norm_supportFun_closedBall_le K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L717">Source · L717 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba9deb32699ed7d8">
+<h3><a href="#d-ba9deb32699ed7d8">ConvexBody.radstromEmbedding_def</a></h3>
+<p>Definitional unfolding of ConvexBody.radstromEmbedding.</p><pre class="source" tabindex="0"><code>theorem radstromEmbedding_def (K : ConvexBody V) :
+    radstromEmbedding K = BoundedContinuousFunction.ofNormedAddCommGroup
+      (fun f : Metric.closedBall (0 : StrongDual ℝ V) 1 ↦ K.supportFun f.1)
+      (continuous_supportFun_closedBall K)
+      (sSup ((‖·‖) &#39;&#39; (K : Set V)))
+      (norm_supportFun_closedBall_le K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L726">Source · L726 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-402a46282f3ba06e">
+<h3><a href="#d-402a46282f3ba06e">ConvexBody.radstromEmbedding_apply</a></h3>
+<p>Evaluating Rådström&#39;s embedding radstromEmbedding K at a dual unit-ball functional f yields the support function K.supportFun f.1.</p><pre class="source" tabindex="0"><code>theorem radstromEmbedding_apply (K : ConvexBody V)
+    (f : Metric.closedBall (0 : StrongDual ℝ V) 1) :
+    radstromEmbedding K f = K.supportFun f.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L737">Source · L737 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf14079d37f0c8e5">
+<h3><a href="#d-bf14079d37f0c8e5">ConvexBody.isometry_radstromEmbedding</a></h3>
+<p>Rådström&#39;s embedding ConvexBody.radstromEmbedding is an isometry from ConvexBody V (with the Hausdorff metric) into bounded continuous functions on the dual closed unit ball.</p><pre class="source" tabindex="0"><code>theorem isometry_radstromEmbedding : Isometry (radstromEmbedding (V := V))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L743">Source · L743 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8eba7dbb1d1bb00">
+<h3><a href="#d-a8eba7dbb1d1bb00">ConvexBody.radstromEmbedding_zero</a></h3>
+<p>Rådström&#39;s embedding maps the zero convex body {0} to the zero bounded continuous function.</p><pre class="source" tabindex="0"><code>theorem radstromEmbedding_zero :
+    radstromEmbedding (0 : ConvexBody V) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L751">Source · L751 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-838a18ce84c27343">
+<h3><a href="#d-838a18ce84c27343">ConvexBody.radstromEmbedding_add</a></h3>
+<p>Rådström&#39;s embedding is additive under Minkowski addition of convex bodies.</p><pre class="source" tabindex="0"><code>theorem radstromEmbedding_add (K L : ConvexBody V) :
+    radstromEmbedding (K + L) = radstromEmbedding K + radstromEmbedding L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L758">Source · L758 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c0a164a356deb30">
+<h3><a href="#d-7c0a164a356deb30">ConvexBody.radstromEmbedding_smul_of_nonneg</a></h3>
+<p>Rådström&#39;s embedding commutes with nonnegative scalar dilation.</p><pre class="source" tabindex="0"><code>theorem radstromEmbedding_smul_of_nonneg {c : ℝ} (hc : 0 ≤ c) (K : ConvexBody V) :
+    radstromEmbedding (c • K) = c • radstromEmbedding K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L764">Source · L764 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d75898686a49792">
+<h3><a href="#d-1d75898686a49792">ConvexBody.le_iff_radstromEmbedding_le</a></h3>
+<p>Rådström&#39;s embedding is an order embedding: $K \le L \iff \Phi(K) \le \Phi(L)$.</p><pre class="source" tabindex="0"><code>theorem le_iff_radstromEmbedding_le {K L : ConvexBody V} :
+    K ≤ L ↔ radstromEmbedding K ≤ radstromEmbedding L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L770">Source · L770 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11d420546a41747b">
+<h3><a href="#d-11d420546a41747b">ConvexBody.closedBall_def</a></h3>
+<p>Definitional unfolding of ConvexBody.closedBall.</p><pre class="source" tabindex="0"><code>theorem closedBall_def (x₀ : V) {r : ℝ} (hr : 0 ≤ r) :
+    closedBall x₀ r hr = ⟨Metric.closedBall x₀ r, convex_closedBall x₀ r,
+      isCompact_closedBall x₀ r, Metric.nonempty_closedBall.mpr hr⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L798">Source · L798 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e31ec2d3762ad98e">
+<h3><a href="#d-e31ec2d3762ad98e">ConvexBody.supportFun_closedBall</a></h3>
+<p>Support function of a closed ball $\overline{B}(x_0, r)$: $h_{\overline{B}(x_0, r)}(f) = f(x_0) + r \|f\|$.</p><pre class="source" tabindex="0"><code>theorem supportFun_closedBall (x₀ : V) {r : ℝ} (hr : 0 ≤ r) (f : StrongDual ℝ V) :
+    (closedBall x₀ r hr).supportFun f = f x₀ + r * ‖f‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L806">Source · L806 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-879e38f6c8c8755d">
+<h3><a href="#d-879e38f6c8c8755d">ConvexBody.width_closedBall</a></h3>
+<p>Directional width of a closed ball $\overline{B}(x_0, r)$ along $f \in V^*$: $w_{\overline{B}(x_0, r)}(f) = 2 r \|f\|$.</p><pre class="source" tabindex="0"><code>theorem width_closedBall (x₀ : V) {r : ℝ} (hr : 0 ≤ r) (f : StrongDual ℝ V) :
+    (closedBall x₀ r hr).width f = 2 * r * ‖f‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L841">Source · L841 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a8683c474b80454">
+<h3><a href="#d-1a8683c474b80454">ConvexBody.hasConstantWidth_closedBall</a></h3>
+<p>Every closed ball $\overline{B}(x_0, r)$ ($r \ge 0$) in a finite-dimensional real normed space has constant width $2 r$.</p><pre class="source" tabindex="0"><code>theorem hasConstantWidth_closedBall (x₀ : V) {r : ℝ} (hr : 0 ≤ r) :
+    (closedBall x₀ r hr).HasConstantWidth (2 * r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L848">Source · L848 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b547e3af15623b7">
+<h3><a href="#d-4b547e3af15623b7">ConvexBody.hasConstantWidth_unitBall_euclideanFinTwo</a></h3>
+<p>Positive witness: the closed unit ball $\overline{B}(0, 1)$ in two-dimensional Euclidean space EuclideanSpace ℝ (Fin 2) has constant width 2.</p><pre class="source" tabindex="0"><code>theorem hasConstantWidth_unitBall_euclideanFinTwo :
+    (closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 zero_le_one).HasConstantWidth 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L859">Source · L859 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c596ae80c878c84">
+<h3><a href="#d-2c596ae80c878c84">ConvexBody.rectOneTwoEuclideanFinTwo</a></h3>
+<p>The axis-aligned rectangle $[0, 1] \times [0, 2]$ in EuclideanSpace ℝ (Fin 2), bundled as a convex body.</p><pre class="source" tabindex="0"><code>def rectOneTwoEuclideanFinTwo : ConvexBody (EuclideanSpace ℝ (Fin 2)) where
+  carrier := {x : EuclideanSpace ℝ (Fin 2) | x 0 ∈ Icc 0 1 ∧ x 1 ∈ Icc 0 2}
+  convex&#39; := rectOneTwo_props.1
+  isCompact&#39; := rectOneTwo_props.2.1
+  nonempty&#39; := rectOneTwo_props.2.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L887">Source · L887 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b942de5bca270a94">
+<h3><a href="#d-b942de5bca270a94">ConvexBody.coe_rectOneTwoEuclideanFinTwo</a></h3>
+<p>The underlying set of ConvexBody.rectOneTwoEuclideanFinTwo is $\{x \in \mathbb{R}^2 \mid x_0 \in [0, 1] \land x_1 \in [0, 2]\}$.</p><pre class="source" tabindex="0"><code>theorem coe_rectOneTwoEuclideanFinTwo :
+    (rectOneTwoEuclideanFinTwo : Set (EuclideanSpace ℝ (Fin 2))) =
+      {x : EuclideanSpace ℝ (Fin 2) | x 0 ∈ Icc 0 1 ∧ x 1 ∈ Icc 0 2}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L896">Source · L896 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5b4adebdb3aee5f">
+<h3><a href="#d-b5b4adebdb3aee5f">ConvexBody.mem_rectOneTwoEuclideanFinTwo</a></h3>
+<p>Membership criterion for ConvexBody.rectOneTwoEuclideanFinTwo: x belongs to the rectangle if and only if x 0 ∈ Icc 0 1 and x 1 ∈ Icc 0 2.</p><pre class="source" tabindex="0"><code>theorem mem_rectOneTwoEuclideanFinTwo {x : EuclideanSpace ℝ (Fin 2)} :
+    x ∈ rectOneTwoEuclideanFinTwo ↔ x 0 ∈ Icc 0 1 ∧ x 1 ∈ Icc 0 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L904">Source · L904 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-22970c83d5d0813f">
+<h3><a href="#d-22970c83d5d0813f">ConvexBody.not_hasConstantWidth_rectOneTwoEuclideanFinTwo</a></h3>
+<p>Negative witness: the rectangle $[0, 1] \times [0, 2]$ in EuclideanSpace ℝ (Fin 2) does not have constant width $w$ for any $w \in \mathbb{R}$.</p><pre class="source" tabindex="0"><code>theorem not_hasConstantWidth_rectOneTwoEuclideanFinTwo (w : ℝ) :
+    ¬ rectOneTwoEuclideanFinTwo.HasConstantWidth w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/SupportFunction.lean#L920">Source · L920 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><span class="ref muted">Mathlib.Analysis.Convex.Exposed</span><span class="ref muted">Mathlib.Analysis.InnerProductSpace.Dual</span><span class="ref muted">Mathlib.Topology.ContinuousMap.Bounded.Normed</span><span class="ref muted">TauCeti.Analysis.Convex.Body</span><span class="ref muted">Mathlib.Analysis.LocallyConvex.Separation</span><span class="ref muted">Mathlib.Analysis.Normed.Module.HahnBanach</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.Geometry.Convex.Polar/">PaperLib.Geometry.Convex.Polar</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

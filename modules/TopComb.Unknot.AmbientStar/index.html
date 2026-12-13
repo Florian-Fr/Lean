@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.AmbientStar · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>AmbientStar</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Ambient uniqueness of stars: statements</h1>
+<p>Statements only, for a chain of reductions to the complement of a ball and the relative disc theorem. They are not proved in the library (the complement of a ball is proved directly in BallComplement.lean). The chain of reductions:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.AmbientStar</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AmbientStar.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-b92e943a2e0c8176">
+<h3><a href="#d-b92e943a2e0c8176">TopComb.IsPLInteriorPoint</a></h3>
+<p>y is an interior point of the PL q-manifold M: it lies in a PL q-ball neighbourhood in M and not on that ball&#39;s boundary.</p><pre class="source" tabindex="0"><code>def IsPLInteriorPoint (q : ℕ) (M : Set E) (y : E) : Prop :=
+  ∃ B ⊆ M, IsPLBallE q B ∧ B ∈ 𝓝[M] y ∧ y ∉ plBoundary q B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AmbientStar.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e02d47910d6ad574">
+<h3><a href="#d-e02d47910d6ad574">TopComb.shrinkCone</a></h3>
+<p>The radial shrink p * (ε L) of the cone p * L: the points t • y + (1 - t) • p with y ∈ L and 0 ≤ t ≤ ε.</p><pre class="source" tabindex="0"><code>def shrinkCone (p : E) (L : Set E) (ε : ℝ) : Set E :=
+  coneSet p ((fun y =&gt; ε • y + (1 - ε) • p) &#39;&#39; L)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AmbientStar.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8fafe584785186e2">
+<h3><a href="#d-8fafe584785186e2">TopComb.IsInteriorStar</a></h3>
+<p>Hypotheses shared by the statements below: p * L is a cone neighbourhood of p in the PL (m+1)-manifold M, with L a PL m-sphere of interior points.</p><pre class="source" tabindex="0"><code>def IsInteriorStar {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (m : ℕ) (M : Set E) (p : E) (L : Set E) : Prop :=
+  IsPLManifold (m + 1) M ∧ IsConeNbhd M p L ∧ IsPLSphere m L ∧
+    ∀ y ∈ L, IsPLInteriorPoint (m + 1) M y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AmbientStar.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65040cb436db0508">
+<h3><a href="#d-65040cb436db0508">TopComb.OutsideCollarStmt</a></h3>
+<p>The outside collar (the core of the chain of reductions; RS 2.26 applied to cl(M − p * L)): the base L of an interior star has a PL collar in the closure of its complement. The image Cl of L × [0,1] lies in cl(M − p * L), is L × 0 = L on the base, and Cl ∪ p * L is a neighbourhood of p * L in M.</p><pre class="source" tabindex="0"><code>def OutsideCollarStmt : Prop :=
+  ∀ (m : ℕ) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (M : Set E) (p : E) (L : Set E), IsInteriorStar m M p L →
+    ∃ (Cl : Set E) (c : PLEquiv (L ×ˢ Icc (0 : ℝ) 1) Cl),
+      Cl ⊆ closure (M \ coneSet p L) ∧
+      (∀ y (hy : y ∈ L), (c.toHomeomorph ⟨(y, 0), hy, ⟨le_rfl, zero_le_one⟩⟩ : E) = y) ∧
+      ∀ x ∈ coneSet p L, Cl ∪ coneSet p L ∈ 𝓝[M] x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AmbientStar.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e24e0b0aa7c2b501">
+<h3><a href="#d-e24e0b0aa7c2b501">TopComb.ConeShrinkStmt</a></h3>
+<p>Shrinking an interior star (RS 3.24 for a point): for 0 &lt; ε ≤ 1, a PL homeomorphism of M, the identity on a compact Y missing the cone, carries p * L onto p * (ε L). It follows from OutsideCollarStmt by absorbing the shell p * L − p * (ε L) ≅ L × I into the outside collar.</p><pre class="source" tabindex="0"><code>def ConeShrinkStmt : Prop :=
+  ∀ (m : ℕ) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (M : Set E) (p : E) (L Y : Set E), IsInteriorStar m M p L → IsCompact Y →
+    Disjoint Y (coneSet p L) → ∀ ε : ℝ, 0 &lt; ε → ε ≤ 1 →
+    ∃ h : PLEquiv M M, h.MapsPair (coneSet p L) (shrinkCone p L ε) ∧
+      ∀ y (hy : y ∈ M), y ∈ Y → (h.toHomeomorph ⟨y, hy⟩ : E) = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AmbientStar.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47be7be865b28d91">
+<h3><a href="#d-47be7be865b28d91">TopComb.AmbientStarStmt</a></h3>
+<p>Ambient uniqueness of interior stars (RS 3.24–3.27 for a point, relative form): two interior stars at the same point are related by a PL homeomorphism of M that preserves a given compact polyhedron Y (setwise) missing both. It follows from ConeShrinkStmt and the sublevel comparison, which is ambient and preserves Y setwise, at a small level.</p><pre class="source" tabindex="0"><code>def AmbientStarStmt : Prop :=
+  ∀ (m : ℕ) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (M : Set E) (p : E) (L₁ L₂ Y : Set E), IsInteriorStar m M p L₁ → IsInteriorStar m M p L₂ →
+    Y ⊆ M → IsCompactPolyhedron Y → Disjoint Y (coneSet p L₁ ∪ coneSet p L₂) →
+    ∃ h : PLEquiv M M, h.MapsPair (coneSet p L₁) (coneSet p L₂) ∧ h.MapsPair Y Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AmbientStar.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Unknot.SphereForms/">TopComb.Unknot.SphereForms</a><a class="ref" href="../../modules/TopComb.PLMfd.Manifold/">TopComb.PLMfd.Manifold</a></details>
+<details><summary>Imported by (6)</summary><a class="ref" href="../../modules/TopComb.MW.LinearFrame.Bridge.PushOff/">TopComb.MW.LinearFrame.Bridge.PushOff</a><a class="ref" href="../../modules/TopComb.MW.PLB.CutDown.Bridge/">TopComb.MW.PLB.CutDown.Bridge</a><a class="ref" href="../../modules/TopComb.MW.PLB.Statements/">TopComb.MW.PLB.Statements</a><a class="ref" href="../../modules/TopComb.PLMfd.BallLink/">TopComb.PLMfd.BallLink</a><a class="ref" href="../../modules/TopComb.PLMfd.SliceManifold/">TopComb.PLMfd.SliceManifold</a><a class="ref" href="../../modules/TopComb.Unknot.SublevelChart/">TopComb.Unknot.SublevelChart</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

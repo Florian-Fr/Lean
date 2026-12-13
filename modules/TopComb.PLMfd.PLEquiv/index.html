@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLMfd.PLEquiv · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>PLEquiv</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>PL homeomorphisms of polyhedra, PL balls and PL spheres</h1>
+<p>## Main definitions</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLMfd.PLEquiv</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1c579d23a4ad0262">
+<h3><a href="#d-1c579d23a4ad0262">TopComb.PLEquiv</a></h3>
+<p>A PL homeomorphism between X ⊆ E and Y ⊆ F: a homeomorphism whose forward and inverse maps are restrictions of ambient maps that are PL on X and on Y.</p><pre class="source" tabindex="0"><code>structure PLEquiv (X : Set E) (Y : Set F) extends X ≃ₜ Y where
+   
+  exists_isPLOn_toFun : ∃ f : E → F, TauCeti.IsPLOn f X ∧ ∀ x : X, f x = (toFun x : F)
+   
+  exists_isPLOn_invFun : ∃ g : F → E, TauCeti.IsPLOn g Y ∧ ∀ y : Y, g y = (invFun y : E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b2c06ce1a25bf1ba">
+<h3><a href="#d-b2c06ce1a25bf1ba">TopComb.PLEquiv.ofInverse</a></h3>
+<p>A PL homeomorphism from mutually inverse ambient maps, PL on X and Y.</p><pre class="source" tabindex="0"><code>def ofInverse (f : E → F) (g : F → E) (hf : TauCeti.IsPLOn f X) (hg : TauCeti.IsPLOn g Y) (hfXY : MapsTo f X Y)
+    (hgYX : MapsTo g Y X) (hgf : LeftInvOn g f X) (hfg : RightInvOn g f Y) : PLEquiv X Y where
+  toFun := hfXY.restrict f X Y
+  invFun := hgYX.restrict g Y X
+  left_inv x := Subtype.ext (hgf x.2)
+  right_inv y := Subtype.ext (hfg y.2)
+  continuous_toFun := (TauCeti.IsPLOn.continuousOn hf).mapsToRestrict hfXY
+  continuous_invFun := (TauCeti.IsPLOn.continuousOn hg).mapsToRestrict hgYX
+  exists_isPLOn_toFun := ⟨f, hf, fun _ =&gt; rfl⟩
+  exists_isPLOn_invFun := ⟨g, hg, fun _ =&gt; rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1f5517446803c5c">
+<h3><a href="#d-c1f5517446803c5c">TopComb.PLEquiv.refl</a></h3>
+<p>The identity.</p><pre class="source" tabindex="0"><code>def refl (X : Set E) : PLEquiv X X where
+  toHomeomorph := Homeomorph.refl X
+  exists_isPLOn_toFun := ⟨id, isPLOn_id X, fun _ =&gt; rfl⟩
+  exists_isPLOn_invFun := ⟨id, isPLOn_id X, fun _ =&gt; rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-beefb7b98e0e7297">
+<h3><a href="#d-beefb7b98e0e7297">TopComb.PLEquiv.symm</a></h3>
+<p>The inverse.</p><pre class="source" tabindex="0"><code>def symm (e : PLEquiv X Y) : PLEquiv Y X where
+  toHomeomorph := e.toHomeomorph.symm
+  exists_isPLOn_toFun := e.exists_isPLOn_invFun
+  exists_isPLOn_invFun := e.exists_isPLOn_toFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbee669dc33e8f74">
+<h3><a href="#d-cbee669dc33e8f74">TopComb.PLEquiv.exists_maps</a></h3>
+<p>Ambient PL formulas for both directions, with the mapping properties.</p><pre class="source" tabindex="0"><code>theorem exists_maps (e : PLEquiv X Y) :
+    ∃ f : E → F, ∃ g : F → E, TauCeti.IsPLOn f X ∧ TauCeti.IsPLOn g Y ∧ (∀ x : X, f x = (e.toHomeomorph x : F)) ∧
+      ∀ y : Y, g y = (e.toHomeomorph.symm y : E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1335e00f3fd8823e">
+<h3><a href="#d-1335e00f3fd8823e">TopComb.PLEquiv.trans</a></h3>
+<p>The composition.</p><pre class="source" tabindex="0"><code>def trans (e : PLEquiv X Y) (e&#39; : PLEquiv Y Z) : PLEquiv X Z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4fc22ed03982444c">
+<h3><a href="#d-4fc22ed03982444c">TopComb.PLEquiv.cast</a></h3>
+<p>Transport along equalities of the two sets.</p><pre class="source" tabindex="0"><code>def cast (e : PLEquiv X Y) {X&#39; : Set E} {Y&#39; : Set F} (hX : X = X&#39;) (hY : Y = Y&#39;) :
+    PLEquiv X&#39; Y&#39; :=
+  hX ▸ hY ▸ e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e13857e250b31ec">
+<h3><a href="#d-3e13857e250b31ec">TopComb.PLEquiv.ofInjOn</a></h3>
+<p>An injective PL map on a compact polyhedron is a PL homeomorphism onto its image.</p><pre class="source" tabindex="0"><code>def PLEquiv.ofInjOn {X : Set E} (hX : IsCompactPolyhedron X) {f : E → F} (hf : TauCeti.IsPLOn f X)
+    (hinj : InjOn f X) : PLEquiv X (f &#39;&#39; X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PLMfd.lean#L74">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9ae3150c404e9bd9">
+<h3><a href="#d-9ae3150c404e9bd9">TopComb.PLEquiv.ofInjOn&#39;</a></h3>
+<p>PLEquiv.ofInjOn onto a prescribed image.</p><pre class="source" tabindex="0"><code>def PLEquiv.ofInjOn&#39; {X : Set E} (hX : IsCompactPolyhedron X) {f : E → F} (hf : TauCeti.IsPLOn f X)
+    (hinj : InjOn f X) {Y : Set F} (hY : f &#39;&#39; X = Y) : PLEquiv X Y :=
+  (PLEquiv.ofInjOn hX hf hinj).cast rfl hY</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b80be9e5186e941f">
+<h3><a href="#d-b80be9e5186e941f">TopComb.PLEquiv.ofInjOn&#39;_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem PLEquiv.ofInjOn&#39;_apply {X : Set E} (hX : IsCompactPolyhedron X) {f : E → F}
+    (hf : TauCeti.IsPLOn f X) (hinj : InjOn f X) {Y : Set F} (hY : f &#39;&#39; X = Y) (x : X) :
+    ((PLEquiv.ofInjOn&#39; hX hf hinj hY).toHomeomorph x : F) = f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8572c8148d2ac15b">
+<h3><a href="#d-8572c8148d2ac15b">TopComb.PLEquiv.isCompactPolyhedron</a></h3>
+<p>PL homeomorphisms preserve compact polyhedra.</p><pre class="source" tabindex="0"><code>theorem PLEquiv.isCompactPolyhedron {X : Set E} {Y : Set F} (e : PLEquiv X Y)
+    (hX : IsCompactPolyhedron X) : IsCompactPolyhedron Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c8e81bf0aea2f94">
+<h3><a href="#d-1c8e81bf0aea2f94">TopComb.PLEquiv.isCompactPolyhedron_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem PLEquiv.isCompactPolyhedron_iff {X : Set E} {Y : Set F} (e : PLEquiv X Y) :
+    IsCompactPolyhedron X ↔ IsCompactPolyhedron Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e9eda354cde9de02">
+<h3><a href="#d-e9eda354cde9de02">TopComb.IsPLBallE</a></h3>
+<p>B is a PL n-ball: PL homeomorphic to the cube [0,1]^n.</p><pre class="source" tabindex="0"><code>def IsPLBallE (n : ℕ) (B : Set E) : Prop :=
+  Nonempty (PLEquiv (unitCube n) B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b94b959f169aa62">
+<h3><a href="#d-6b94b959f169aa62">TopComb.IsPLSphere</a></h3>
+<p>S is a PL n-sphere: PL homeomorphic to the boundary of the cube [0,1]^(n+1).</p><pre class="source" tabindex="0"><code>def IsPLSphere (n : ℕ) (S : Set E) : Prop :=
+  Nonempty (PLEquiv (frontier (unitCube (n + 1))) S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L195">Source · L195 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af7c7bec21e18df8">
+<h3><a href="#d-af7c7bec21e18df8">TopComb.IsPLBallE.of_plEquiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsPLBallE.of_plEquiv {n : ℕ} {B : Set E} {B&#39; : Set F} (hB : IsPLBallE n B)
+    (e : PLEquiv B B&#39;) : IsPLBallE n B&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-39deeaa788766c91">
+<h3><a href="#d-39deeaa788766c91">TopComb.IsPLSphere.of_plEquiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsPLSphere.of_plEquiv {n : ℕ} {S : Set E} {S&#39; : Set F} (hS : IsPLSphere n S)
+    (e : PLEquiv S S&#39;) : IsPLSphere n S&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-99a9201566967b46">
+<h3><a href="#d-99a9201566967b46">TopComb.isCell_unitCube</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCell_unitCube (n : ℕ) : IsConvexCell (TopComb.unitCube n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0625037f63bf930f">
+<h3><a href="#d-0625037f63bf930f">TopComb.isPLBall_unitCube</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPLBall_unitCube (n : ℕ) : IsPLBallE n (TopComb.unitCube n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d7ecb2ec9362ca0">
+<h3><a href="#d-1d7ecb2ec9362ca0">TopComb.isPLBall_iff_isPLBallIn</a></h3>
+<p>On ℝ^m, IsPLBallE n is 2612.02152&#39;s IsPLBallIn n: the image of [0,1]^n under a map piecewise affine and injective on the cube.</p><pre class="source" tabindex="0"><code>theorem isPLBall_iff_isPLBallIn {m n : ℕ} {B : Set (Fin m → ℝ)} :
+    IsPLBallE n B ↔ TopComb.IsPLBallIn n B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLEquiv.lean#L215">Source · L215 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PLMfd.lean#L80">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><a class="ref" href="../../modules/TopComb.PLMfd.Polyhedron/">TopComb.PLMfd.Polyhedron</a><span class="ref muted">TauCeti.Topology.PL.Inverse</span><span class="ref muted">TauCeti.Analysis.Convex.SimplicialComplex.Map</span><span class="ref muted">TauCeti.Analysis.Convex.Polyhedron.Pi.Basic</span><a class="ref" href="../../modules/TopComb.PLTop.PLVocab/">TopComb.PLTop.PLVocab</a></details>
+<details><summary>Imported by (7)</summary><a class="ref" href="../../modules/TopComb.MW.LinearFrame.Bridge.NewSheet/">TopComb.MW.LinearFrame.Bridge.NewSheet</a><a class="ref" href="../../modules/TopComb.MW.LinearFrame.SurgeryData/">TopComb.MW.LinearFrame.SurgeryData</a><a class="ref" href="../../modules/TopComb.MW.PLB.Statements/">TopComb.MW.PLB.Statements</a><a class="ref" href="../../modules/TopComb.PLMfd.NbhdCompare/">TopComb.PLMfd.NbhdCompare</a><a class="ref" href="../../modules/TopComb.PLMfd.Realization/">TopComb.PLMfd.Realization</a><a class="ref" href="../../modules/TopComb.PLMfd.SpherePathConnected/">TopComb.PLMfd.SpherePathConnected</a><a class="ref" href="../../modules/TopComb.Unknot.CubeBridge/">TopComb.Unknot.CubeBridge</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

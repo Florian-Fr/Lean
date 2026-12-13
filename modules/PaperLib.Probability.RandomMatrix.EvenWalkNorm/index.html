@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Probability.RandomMatrix.EvenWalkNorm · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>EvenWalkNorm</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Even-Moment Trace-Method Operator-Norm Bounds for Random Symmetric Matrices</h1>
+<p>Sharp non-asymptotic operator-norm tail bounds for real symmetric zero-diagonal random matrices with independent centered bounded upper-triangular entries, proved via the even-walk counting bound from PaperLib.Probability.RandomMatrix.EvenWalkCounting and Rademacher-free product symmetrization (avoiding any extra √(log n) factor on √(σ² n)).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Probability.RandomMatrix.EvenWalkNorm</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/RandomMatrix/EvenWalkNorm.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-940c146f45e0e4f1">
+<h3><a href="#d-940c146f45e0e4f1">Matrix.IsSymm.l2_opNorm_pow_two_mul_le_trace</a></h3>
+<p>For every real symmetric matrix M and positive integer k, the 2 * k-th power of the Euclidean operator norm is bounded by tr(M ^ (2 * k)).</p><pre class="source" tabindex="0"><code>theorem IsSymm.l2_opNorm_pow_two_mul_le_trace {n : Type*} [Fintype n] [DecidableEq n]
+    {M : Matrix n n ℝ} (hM : M.IsSymm) {k : ℕ} (hk : 0 &lt; k) :
+    ‖M‖ ^ (2 * k) ≤ (M ^ (2 * k)).trace</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/RandomMatrix/EvenWalkNorm.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a03e508411f33b83">
+<h3><a href="#d-a03e508411f33b83">ProbabilityTheory.integral_trace_pow_two_mul_sub_integral_le</a></h3>
+<p>Rademacher-free product symmetrization: for a measurable bounded symmetric random matrix Y : Ω → Matrix n n ℝ on a probability space, every even trace moment around the mean satisfies ∫ ω, ((Y ω - ∫ ω&#39;, Y ω&#39; ∂μ) ^ (2 * k)).trace ∂μ ≤ ∫ p, ((Y p.1 - Y p.2) ^ (2 * k)).trace ∂(μ.prod μ).</p><pre class="source" tabindex="0"><code>theorem integral_trace_pow_two_mul_sub_integral_le
+    {Ω n : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    [Fintype n] [DecidableEq n] {Y : Ω → Matrix n n ℝ}
+    (hmeas : ∀ i j, Measurable fun ω ↦ Y ω i j) (hsymm : ∀ ω, (Y ω).IsSymm)
+    {C : ℝ} (hbound : ∀ ω i j, |Y ω i j| ≤ C) (k : ℕ) :
+    ∫ ω, ((Y ω - ∫ ω&#39;, Y ω&#39; ∂μ) ^ (2 * k)).trace ∂μ ≤
+      ∫ p : Ω × Ω, ((Y p.1 - Y p.2) ^ (2 * k)).trace ∂(μ.prod μ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/RandomMatrix/EvenWalkNorm.lean#L277">Source · L277 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12850d9cf755a1d3">
+<h3><a href="#d-12850d9cf755a1d3">ProbabilityTheory.integral_trace_pow_two_mul_symmetrized_le</a></h3>
+<p>Symmetrized even trace-moment bound: for a symmetric zero-diagonal n × n random matrix Δ whose strictly upper-triangular entries are mutually independent, uniformly bounded by B, and have variance at most sigmaSq, ∫ p, ((Δ p.1 - Δ p.2) ^ (2 * k)).trace ∂(μ.prod μ) ≤ n * (k + 1) * (8 * (√(sigmaSq * n) + B * (k + 1))) ^ (2 * k).</p><pre class="source" tabindex="0"><code>theorem integral_trace_pow_two_mul_symmetrized_le
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {n k : ℕ} {Δ : Ω → Matrix (Fin n) (Fin n) ℝ}
+    (hmeas : ∀ i j, Measurable fun ω ↦ Δ ω i j) (hsymm : ∀ ω, (Δ ω).IsSymm)
+    (hdiag : ∀ ω i, Δ ω i i = 0)
+    (hindep : iIndepFun (fun p : {p : Fin n × Fin n // p.1 &lt; p.2} ↦ fun ω ↦ Δ ω p.1.1 p.1.2) μ)
+    {sigmaSq B : ℝ} (hbound : ∀ ω i j, |Δ ω i j| ≤ B)
+    (hvar : ∀ i j, ∫ ω, (Δ ω i j - ∫ ω&#39;, Δ ω&#39; i j ∂μ) ^ 2 ∂μ ≤ sigmaSq) :
+    ∫ p : Ω × Ω, ((Δ p.1 - Δ p.2) ^ (2 * k)).trace ∂(μ.prod μ) ≤
+      n * (k + 1) * (8 * (√(sigmaSq * n) + B * (k + 1))) ^ (2 * k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/RandomMatrix/EvenWalkNorm.lean#L645">Source · L645 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d9cba295ae014ce">
+<h3><a href="#d-9d9cba295ae014ce">ProbabilityTheory.measureReal_opNorm_sub_integral_ge_le_of_indep_symm_entries</a></h3>
+<p>Non-asymptotic Markov operator-norm tail bound (uncentered): for a measurable bounded symmetric zero-diagonal random matrix Y : Ω → Matrix (Fin n) (Fin n) ℝ with independent upper-triangular entries, entrywise bound |Y ω i j| ≤ B, and entrywise variance at most sigmaSq, every positive integer k and threshold t &gt; 0 satisfy μ.real {ω | t ≤ ‖Y ω - ∫ ω&#39;, Y ω&#39; ∂μ‖} ≤ n * (k + 1) * (8 * (√(sigmaSq * n) + B * (k + 1))) ^ (2 * k) / t ^ (2 * k).</p><pre class="source" tabindex="0"><code>theorem measureReal_opNorm_sub_integral_ge_le_of_indep_symm_entries
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {n k : ℕ} (hk : 0 &lt; k) {Y : Ω → Matrix (Fin n) (Fin n) ℝ}
+    (hmeas : ∀ i j, Measurable fun ω ↦ Y ω i j) (hsymm : ∀ ω, (Y ω).IsSymm)
+    (hdiag : ∀ ω i, Y ω i i = 0)
+    (hindep : iIndepFun (fun p : {p : Fin n × Fin n // p.1 &lt; p.2} ↦ fun ω ↦ Y ω p.1.1 p.1.2) μ)
+    {sigmaSq B t : ℝ} (hbound : ∀ ω i j, |Y ω i j| ≤ B)
+    (hvar : ∀ i j, ∫ ω, (Y ω i j - ∫ ω&#39;, Y ω&#39; i j ∂μ) ^ 2 ∂μ ≤ sigmaSq) (ht : 0 &lt; t) :
+    μ.real {ω | t ≤ ‖Y ω - ∫ ω&#39;, Y ω&#39; ∂μ‖} ≤
+      n * (k + 1) * (8 * (√(sigmaSq * n) + B * (k + 1))) ^ (2 * k) / t ^ (2 * k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/RandomMatrix/EvenWalkNorm.lean#L995">Source · L995 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e98109aa6cce2d2a">
+<h3><a href="#d-e98109aa6cce2d2a">ProbabilityTheory.measureReal_opNorm_ge_le_of_indep_symm_entries</a></h3>
+<p>Non-asymptotic Markov operator-norm tail bound (centered): for a centered symmetric zero-diagonal random matrix Δ : Ω → Matrix (Fin n) (Fin n) ℝ with independent upper-triangular entries bounded by B and second moments at most sigmaSq, μ.real {ω | t ≤ ‖Δ ω‖} ≤ n * (k + 1) * (8 * (√(sigmaSq * n) + B * (k + 1))) ^ (2 * k) / t ^ (2 * k).</p><pre class="source" tabindex="0"><code>theorem measureReal_opNorm_ge_le_of_indep_symm_entries
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {n k : ℕ} (hk : 0 &lt; k) {Δ : Ω → Matrix (Fin n) (Fin n) ℝ}
+    (hmeas : ∀ i j, Measurable fun ω ↦ Δ ω i j) (hsymm : ∀ ω, (Δ ω).IsSymm)
+    (hdiag : ∀ ω i, Δ ω i i = 0)
+    (hindep : iIndepFun (fun p : {p : Fin n × Fin n // p.1 &lt; p.2} ↦ fun ω ↦ Δ ω p.1.1 p.1.2) μ)
+    (hmean : ∀ i j, ∫ ω, Δ ω i j ∂μ = 0)
+    {sigmaSq B t : ℝ} (hbound : ∀ ω i j, |Δ ω i j| ≤ B)
+    (hvar : ∀ i j, ∫ ω, Δ ω i j ^ 2 ∂μ ≤ sigmaSq) (ht : 0 &lt; t) :
+    μ.real {ω | t ≤ ‖Δ ω‖} ≤
+      n * (k + 1) * (8 * (√(sigmaSq * n) + B * (k + 1))) ^ (2 * k) / t ^ (2 * k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/RandomMatrix/EvenWalkNorm.lean#L1053">Source · L1053 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c74f72acc029cc11">
+<h3><a href="#d-c74f72acc029cc11">ProbabilityTheory.exists_const_measureReal_opNorm_sub_integral_ge_le_rpow</a></h3>
+<p>Polynomial-tail operator-norm bound (uncentered): there exist universal constants C, c &gt; 0 such that for every symmetric zero-diagonal n × n random matrix Y with independent upper-triangular entries bounded by B and entrywise variance at most sigmaSq, whenever 0 &lt; t and C * (√(sigmaSq * n) + B * Real.log n) ≤ t, μ.real {ω | t ≤ ‖Y ω - ∫ ω&#39;, Y ω&#39; ∂μ‖} ≤ (n : ℝ) ^ (-c).</p><pre class="source" tabindex="0"><code>theorem exists_const_measureReal_opNorm_sub_integral_ge_le_rpow :
+    ∃ C c : ℝ, 0 &lt; C ∧ 0 &lt; c ∧
+      ∀ {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+        {n : ℕ} {Y : Ω → Matrix (Fin n) (Fin n) ℝ},
+        (∀ i j, Measurable fun ω ↦ Y ω i j) →
+        (∀ ω, (Y ω).IsSymm) →
+        (∀ ω i, Y ω i i = 0) →
+        iIndepFun (fun p : {p : Fin n × Fin n // p.1 &lt; p.2} ↦ fun ω ↦ Y ω p.1.1 p.1.2) μ →
+        ∀ {sigmaSq B t : ℝ},
+          (∀ ω i j, |Y ω i j| ≤ B) →
+          (∀ i j, ∫ ω, (Y ω i j - ∫ ω&#39;, Y ω&#39; i j ∂μ) ^ 2 ∂μ ≤ sigmaSq) →
+          0 &lt; t → C * (√(sigmaSq * n) + B * Real.log n) ≤ t →
+          μ.real {ω | t ≤ ‖Y ω - ∫ ω&#39;, Y ω&#39; ∂μ‖} ≤ (n : ℝ) ^ (-c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/RandomMatrix/EvenWalkNorm.lean#L1079">Source · L1079 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-474bffef3856f84f">
+<h3><a href="#d-474bffef3856f84f">ProbabilityTheory.exists_const_measureReal_opNorm_ge_le_rpow</a></h3>
+<p>Polynomial-tail operator-norm bound (centered): there exist universal constants C, c &gt; 0 such that for every centered symmetric zero-diagonal n × n random matrix Δ with independent upper-triangular entries bounded by B and second moments at most sigmaSq, whenever 0 &lt; t and C * (√(sigmaSq * n) + B * Real.log n) ≤ t, μ.real {ω | t ≤ ‖Δ ω‖} ≤ (n : ℝ) ^ (-c).</p><pre class="source" tabindex="0"><code>theorem exists_const_measureReal_opNorm_ge_le_rpow :
+    ∃ C c : ℝ, 0 &lt; C ∧ 0 &lt; c ∧
+      ∀ {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+        {n : ℕ} {Δ : Ω → Matrix (Fin n) (Fin n) ℝ},
+        (∀ i j, Measurable fun ω ↦ Δ ω i j) →
+        (∀ ω, (Δ ω).IsSymm) →
+        (∀ ω i, Δ ω i i = 0) →
+        iIndepFun (fun p : {p : Fin n × Fin n // p.1 &lt; p.2} ↦ fun ω ↦ Δ ω p.1.1 p.1.2) μ →
+        (∀ i j, ∫ ω, Δ ω i j ∂μ = 0) →
+        ∀ {sigmaSq B t : ℝ},
+          (∀ ω i j, |Δ ω i j| ≤ B) →
+          (∀ i j, ∫ ω, Δ ω i j ^ 2 ∂μ ≤ sigmaSq) →
+          0 &lt; t → C * (√(sigmaSq * n) + B * Real.log n) ≤ t →
+          μ.real {ω | t ≤ ‖Δ ω‖} ≤ (n : ℝ) ^ (-c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/RandomMatrix/EvenWalkNorm.lean#L1165">Source · L1165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-484598f28eaa194c">
+<h3><a href="#d-484598f28eaa194c">ProbabilityTheory.exists_rademacher_symm_opNorm_tail_witness_fin_two</a></h3>
+<p>Concrete non-vacuity witness on Fin 2: a symmetric zero-diagonal matrix with independent Rademacher off-diagonal entries satisfies every hypothesis of measureReal_opNorm_ge_le_of_indep_symm_entries and exists_const_measureReal_opNorm_ge_le_rpow with sigmaSq = 1 and B = 1, attains operator norm 1 almost surely under TauCeti.Probability.rademacherMeasure, and satisfies the Markov tail bound.</p><pre class="source" tabindex="0"><code>theorem exists_rademacher_symm_opNorm_tail_witness_fin_two :
+    ∃ Δ : ℝ → Matrix (Fin 2) (Fin 2) ℝ,
+      (∀ i j, Measurable fun x ↦ Δ x i j) ∧
+      (∀ x, (Δ x).IsSymm) ∧
+      (∀ x i, Δ x i i = 0) ∧
+      iIndepFun (fun p : {p : Fin 2 × Fin 2 // p.1 &lt; p.2} ↦ fun x ↦ Δ x p.1.1 p.1.2)
+        TauCeti.Probability.rademacherMeasure ∧
+      (∀ i j, ∫ x, Δ x i j ∂TauCeti.Probability.rademacherMeasure = 0) ∧
+      (∀ x i j, |Δ x i j| ≤ 1) ∧
+      (∀ i j, ∫ x, Δ x i j ^ 2 ∂TauCeti.Probability.rademacherMeasure ≤ 1) ∧
+      TauCeti.Probability.rademacherMeasure.real {x | 1 ≤ ‖Δ x‖} = 1 ∧
+      ∀ {k : ℕ}, 0 &lt; k → ∀ {t : ℝ}, 0 &lt; t →
+        TauCeti.Probability.rademacherMeasure.real {x | t ≤ ‖Δ x‖} ≤
+          (2 : ℝ) * (k + 1) * (8 * (√((1 : ℝ) * 2) + 1 * (k + 1))) ^ (2 * k) / t ^ (2 * k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/RandomMatrix/EvenWalkNorm.lean#L1201">Source · L1201 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><span class="ref muted">Mathlib.Analysis.CStarAlgebra.Matrix</span><span class="ref muted">TauCeti.Probability.Distributions.Rademacher.Basic</span><a class="ref" href="../../modules/PaperLib.Probability.RandomMatrix.EvenWalkCounting/">PaperLib.Probability.RandomMatrix.EvenWalkCounting</a><span class="ref muted">Mathlib.Analysis.Complex.ExponentialBounds</span><span class="ref muted">Mathlib.Analysis.Convex.Integral</span><span class="ref muted">Mathlib.Probability.Independence.Integration</span><span class="ref muted">TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.Probability.Concentration.FurediKomlosBounds/">PaperLib.Probability.Concentration.FurediKomlosBounds</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

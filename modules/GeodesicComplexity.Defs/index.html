@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeodesicComplexity.Defs · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/GeodesicComplexity/">GeodesicComplexity</a><span>/</span>Defs</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2508.19362 &nbsp; / &nbsp; Module</span>
+<h1>Geodesic motion planning: definitions</h1>
+<p>Definitions 1.1, 1.2 and 1.4–1.8 of the paper (free path space, motion planning rules, geodesics, the space GX of geodesics with the sup metric, geodesic motion planning rules, geodesic complexity), the cut locus of Definition 2.9, and the embedded simplices of Section 2.1 with their relative interiors (Definition 2.2) and faces (hypothesis (c)(i) of Theorem 2.1).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import GeodesicComplexity.Defs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d35ce52974cb2d7e">
+<h3><a href="#d-d35ce52974cb2d7e">GeodesicComplexity.PX</a></h3>
+<p>Definition 1.1. The free path space PX = C([0,1], X) with the compact-open topology (for a metric space X this is the topology of the sup metric).</p><pre class="source" tabindex="0"><code>abbrev PX := C(I, X)</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-d35ce52974cb2d7e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3b3083ffc171048">
+<h3><a href="#d-f3b3083ffc171048">GeodesicComplexity.pathEnds</a></h3>
+<p>Definition 1.1. The projection PX → X × X, γ ↦ (γ 0, γ 1).</p><pre class="source" tabindex="0"><code>def pathEnds (γ : C(I, X)) : X × X := (γ 0, γ 1)</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-f3b3083ffc171048/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-397bbc2d3b61005b">
+<h3><a href="#d-397bbc2d3b61005b">GeodesicComplexity.pathEnds_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] lemma pathEnds_apply (γ : C(I, X)) : pathEnds γ = (γ 0, γ 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe69e0e36851a41a">
+<h3><a href="#d-fe69e0e36851a41a">GeodesicComplexity.continuous_pathEnds</a></h3>
+<pre class="source" tabindex="0"><code>lemma continuous_pathEnds : Continuous (pathEnds : C(I, X) → X × X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9fa4b47466a5af3e">
+<h3><a href="#d-9fa4b47466a5af3e">GeodesicComplexity.MotionPlanningRule</a></h3>
+<p>Definition 1.2. A motion planning rule on U ⊆ X × X: a continuous map σ : U → PX with π ∘ σ = id.</p><pre class="source" tabindex="0"><code>structure MotionPlanningRule (U : Set (X × X)) where
+   
+  toFun : U → C(I, X)
+  continuous_toFun : Continuous toFun
+  pathEnds_toFun : ∀ u, pathEnds (toFun u) = u</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-9fa4b47466a5af3e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bac2e82ce34369db">
+<h3><a href="#d-bac2e82ce34369db">GeodesicComplexity.IsGeodesic</a></h3>
+<p>Definition 1.4. A path γ is a geodesic if there is c : ℝ with d(γ t, γ t&#39;) = c |t - t&#39;| for all t, t&#39;.</p><pre class="source" tabindex="0"><code>def IsGeodesic (γ : C(I, X)) : Prop :=
+  ∃ c : ℝ, ∀ t t&#39; : I, dist (γ t) (γ t&#39;) = c * |(t : ℝ) - t&#39;|</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-bac2e82ce34369db/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5301e8627489145">
+<h3><a href="#d-f5301e8627489145">GeodesicComplexity.GX</a></h3>
+<p>Definitions 1.5 and 1.6. The space GX ⊆ PX of geodesics, with the metric d(f, g) = sup_t d(f t, g t) induced from C([0,1], X) (see GX.dist_eq_iSup).</p><pre class="source" tabindex="0"><code>abbrev GX := {γ : C(I, X) // IsGeodesic γ}</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-f5301e8627489145/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2c30f8bfdc9b73b">
+<h3><a href="#d-d2c30f8bfdc9b73b">GeodesicComplexity.GX.dist_eq_iSup</a></h3>
+<p>Definition 1.6. The metric of GX is the sup metric.</p><pre class="source" tabindex="0"><code>lemma GX.dist_eq_iSup (f g : GX X) : dist f g = ⨆ t, dist (f.1 t) (g.1 t)</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-d2c30f8bfdc9b73b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/Audit.lean#L36">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ee574ae6aa1cf716">
+<h3><a href="#d-ee574ae6aa1cf716">GeodesicComplexity.π</a></h3>
+<p>Definition 1.5. The projection π_GX : GX → X × X, γ ↦ (γ 0, γ 1).</p><pre class="source" tabindex="0"><code>def π (γ : GX X) : X × X := pathEnds γ.1</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-ee574ae6aa1cf716/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b38a862c3fe1b9fc">
+<h3><a href="#d-b38a862c3fe1b9fc">GeodesicComplexity.π_apply</a></h3>
+<pre class="source" tabindex="0"><code>lemma π_apply (γ : GX X) : π γ = (γ.1 0, γ.1 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26662a861c2b7f28">
+<h3><a href="#d-26662a861c2b7f28">GeodesicComplexity.continuous_π</a></h3>
+<pre class="source" tabindex="0"><code>lemma continuous_π : Continuous (π : GX X → X × X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3687cee921617641">
+<h3><a href="#d-3687cee921617641">GeodesicComplexity.GMPR</a></h3>
+<p>Definition 1.7. A geodesic motion planning rule (GMPR) on E ⊆ X × X: a continuous map σ : E → GX with π_GX ∘ σ = id.</p><pre class="source" tabindex="0"><code>structure GMPR (E : Set (X × X)) where
+   
+  toFun : E → GX X
+  continuous_toFun : Continuous toFun
+  π_toFun : ∀ e, π (toFun e) = e</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-3687cee921617641/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21ae61170a612e88">
+<h3><a href="#d-21ae61170a612e88">GeodesicComplexity.GMPR.ext</a></h3>
+<pre class="source" tabindex="0"><code>@[ext] lemma ext {Γ Γ&#39; : GMPR X E} (h : ∀ e, Γ e = Γ&#39; e) : Γ = Γ&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e059c5d4dc28c7ca">
+<h3><a href="#d-e059c5d4dc28c7ca">GeodesicComplexity.GMPR.continuous</a></h3>
+<pre class="source" tabindex="0"><code>@[continuity, fun_prop] lemma continuous (Γ : GMPR X E) : Continuous Γ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-913014af2e85d019">
+<h3><a href="#d-913014af2e85d019">GeodesicComplexity.GMPR.π_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] lemma π_apply (Γ : GMPR X E) (e : E) : π (Γ e) = e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a76f84e99b5de3dc">
+<h3><a href="#d-a76f84e99b5de3dc">GeodesicComplexity.GMPR.Extends</a></h3>
+<p>Definition 1.7. A set 𝒢 of geodesics extends to the GMPR Γ if Γ (π G) = G for all G ∈ 𝒢.</p><pre class="source" tabindex="0"><code>def Extends (Γ : GMPR X E) (𝒢 : Set (GX X)) : Prop :=
+  ∀ G ∈ 𝒢, ∃ h : π G ∈ E, Γ ⟨π G, h⟩ = G</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-a76f84e99b5de3dc/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3bb9f3e675ed2117">
+<h3><a href="#d-3bb9f3e675ed2117">GeodesicComplexity.GMPR.extends_singleton_iff</a></h3>
+<pre class="source" tabindex="0"><code>lemma extends_singleton_iff (Γ : GMPR X E) (G : GX X) :
+    Γ.Extends {G} ↔ ∃ h : π G ∈ E, Γ ⟨π G, h⟩ = G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d5a822ca4381862d">
+<h3><a href="#d-d5a822ca4381862d">GeodesicComplexity.GMPR.restrict</a></h3>
+<p>A GMPR restricts to subsets.</p><pre class="source" tabindex="0"><code>def restrict (Γ : GMPR X E) (h : E&#39; ⊆ E) : GMPR X E&#39; where
+  toFun e := Γ ⟨e, h e.2⟩
+  continuous_toFun := Γ.continuous.comp (continuous_inclusion h)
+  π_toFun e := Γ.π_apply ⟨e, h e.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-87ece7bdf7640880">
+<h3><a href="#d-87ece7bdf7640880">GeodesicComplexity.GMPR.restrict_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] lemma restrict_apply (Γ : GMPR X E) (h : E&#39; ⊆ E) (e : E&#39;) :
+    Γ.restrict h e = Γ ⟨e, h e.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3fe000d3ac6a9c5">
+<h3><a href="#d-b3fe000d3ac6a9c5">GeodesicComplexity.GMPR.range_restrict_subset</a></h3>
+<pre class="source" tabindex="0"><code>lemma range_restrict_subset (Γ : GMPR X E) (h : E&#39; ⊆ E) : range (Γ.restrict h) ⊆ range Γ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58194a8ec6690fa3">
+<h3><a href="#d-58194a8ec6690fa3">GeodesicComplexity.IsPartition</a></h3>
+<p>A family of sets E i is a partition: the sets are pairwise disjoint and cover everything. (Empty parts are allowed.)</p><pre class="source" tabindex="0"><code>def IsPartition {α ι : Type*} (E : ι → Set α) : Prop :=
+  Pairwise (Disjoint on E) ∧ ⋃ i, E i = univ</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-58194a8ec6690fa3/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3802397d931dca9">
+<h3><a href="#d-e3802397d931dca9">GeodesicComplexity.GC</a></h3>
+<p>Definition 1.8. The geodesic complexity GC(X): the least k such that X × X is the disjoint union of k + 1 locally compact sets E₀, …, E_k, each with a GMPR (⊤ if there is no such k).</p><pre class="source" tabindex="0"><code>noncomputable def GC : ℕ∞ :=
+  ⨅ (k : ℕ) (_ : ∃ E : Fin (k + 1) → Set (X × X), IsPartition E ∧
+    (∀ i, LocallyCompactSpace (E i)) ∧ ∀ i, Nonempty (GMPR X (E i))), (k : ℕ∞)</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-e3802397d931dca9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-319ca3b03fabe378">
+<h3><a href="#d-319ca3b03fabe378">GeodesicComplexity.cutLocus</a></h3>
+<p>Definition 2.9. The cut locus of p: the points q joined to p by two distinct geodesics.</p><pre class="source" tabindex="0"><code>def cutLocus (p : X) : Set X :=
+  {q | ∃ γ γ&#39; : GX X, γ ≠ γ&#39; ∧ π γ = (p, q) ∧ π γ&#39; = (p, q)}</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-319ca3b03fabe378/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L149">Source · L149 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/Audit.lean#L41">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-37c0aae960650140">
+<h3><a href="#d-37c0aae960650140">GeodesicComplexity.totalCutLocus</a></h3>
+<p>Definition 2.9. The total cut locus {(p, q) ∈ X × X | q ∈ cutLocus p}.</p><pre class="source" tabindex="0"><code>def totalCutLocus : Set (X × X) := {x | x.2 ∈ cutLocus x.1}</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-37c0aae960650140/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L154">Source · L154 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/Audit.lean#L46">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-91b7ea5f40458dcb">
+<h3><a href="#d-91b7ea5f40458dcb">GeodesicComplexity.Δ</a></h3>
+<p>The standard simplex Δ_i = {t ∈ ℝ^{i+1} | t ≥ 0, ∑ t = 1}, Mathlib&#39;s stdSimplex.</p><pre class="source" tabindex="0"><code>abbrev Δ (i : ℕ) : Set (Fin (i + 1) → ℝ) := stdSimplex ℝ (Fin (i + 1))</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-91b7ea5f40458dcb/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e6880c344e4808d">
+<h3><a href="#d-4e6880c344e4808d">GeodesicComplexity.mem_Δ</a></h3>
+<pre class="source" tabindex="0"><code>lemma mem_Δ {i : ℕ} {t : Fin (i + 1) → ℝ} : t ∈ Δ i ↔ (∀ j, 0 ≤ t j) ∧ ∑ j, t j = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67c7d8afe9910494">
+<h3><a href="#d-67c7d8afe9910494">GeodesicComplexity.EmbSimplex</a></h3>
+<p>An embedding Δ_i ↪ X × X of the i-dimensional simplex.</p><pre class="source" tabindex="0"><code>structure EmbSimplex (X : Type*) [TopologicalSpace X] (i : ℕ) where
+   
+  toFun : Δ i → X × X
+  isEmbedding : IsEmbedding toFun</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-67c7d8afe9910494/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-690e017c3e1d19c5">
+<h3><a href="#d-690e017c3e1d19c5">GeodesicComplexity.EmbSimplex.isEmbedding_coe</a></h3>
+<pre class="source" tabindex="0"><code>lemma isEmbedding_coe (F : EmbSimplex X i) : IsEmbedding F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe01fade9664a32e">
+<h3><a href="#d-fe01fade9664a32e">GeodesicComplexity.EmbSimplex.continuous</a></h3>
+<pre class="source" tabindex="0"><code>@[continuity, fun_prop] lemma continuous (F : EmbSimplex X i) : Continuous F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L185">Source · L185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8038d344990b6d2a">
+<h3><a href="#d-8038d344990b6d2a">GeodesicComplexity.openSimplex</a></h3>
+<p>The open simplex: the points of Δ_i with all coordinates positive.</p><pre class="source" tabindex="0"><code>def openSimplex (i : ℕ) : Set (Δ i) := {t | ∀ j, 0 &lt; t.1 j}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d5fade5d120e327">
+<h3><a href="#d-9d5fade5d120e327">GeodesicComplexity.relint</a></h3>
+<p>Definition 2.2 for an embedded simplex: relint F = F (relint Δ_i), where the relative interior of Δ_i is the set of its points with all coordinates positive.</p><pre class="source" tabindex="0"><code>def relint {X : Type*} [TopologicalSpace X] {i : ℕ} (F : EmbSimplex X i) : Set (X × X) :=
+  F &#39;&#39; openSimplex i</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-9d5fade5d120e327/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L195">Source · L195 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc157d7f77de23e0">
+<h3><a href="#d-bc157d7f77de23e0">GeodesicComplexity.faceMap</a></h3>
+<p>The face inclusion Δ_i → Δ_{i+1} that inserts a zero coordinate at position j.</p><pre class="source" tabindex="0"><code>def faceMap {i : ℕ} (j : Fin (i + 2)) (t : Δ i) : Δ (i + 1) :=
+  ⟨Fin.insertNth j 0 t.1, by
+    refine ⟨fun a =&gt; ?_, ?_⟩
+    · rcases j.eq_self_or_eq_succAbove a with rfl | ⟨a, rfl⟩
+      · simp
+      · simpa using t.2.1 a
+    · rw [Fin.sum_univ_succAbove _ j]
+      simpa using t.2.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9dbde51e850b7f5">
+<h3><a href="#d-b9dbde51e850b7f5">GeodesicComplexity.faceMap_apply_same</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] lemma faceMap_apply_same {i : ℕ} (j : Fin (i + 2)) (t : Δ i) : (faceMap j t).1 j = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b37b7dc32965432">
+<h3><a href="#d-4b37b7dc32965432">GeodesicComplexity.faceMap_apply_succAbove</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] lemma faceMap_apply_succAbove {i : ℕ} (j : Fin (i + 2)) (t : Δ i) (a : Fin (i + 1)) :
+    (faceMap j t).1 (j.succAbove a) = t.1 a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d23a1240fd99795">
+<h3><a href="#d-2d23a1240fd99795">GeodesicComplexity.vertexMap</a></h3>
+<p>The affine map Δ_i → Δ_{i+1} that sends the vertex b to the vertex v b: the a-th coordinate of the image of t is ∑_{v b = a} t_b.</p><pre class="source" tabindex="0"><code>def vertexMap {i : ℕ} (v : Fin (i + 1) → Fin (i + 2)) (t : Δ i) : Δ (i + 1) :=
+  ⟨fun a =&gt; ∑ b with v b = a, t.1 b, by
+    refine ⟨fun a =&gt; Finset.sum_nonneg fun b _ =&gt; t.2.1 b, ?_⟩
+    rw [Finset.sum_fiberwise]
+    exact t.2.2⟩</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-2d23a1240fd99795/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e684e7ad525a108d">
+<h3><a href="#d-e684e7ad525a108d">GeodesicComplexity.vertexMap_succAbove</a></h3>
+<p>faceMap j is the map of the vertex map j.succAbove.</p><pre class="source" tabindex="0"><code>lemma vertexMap_succAbove {i : ℕ} (j : Fin (i + 2)) (t : Δ i) :
+    vertexMap j.succAbove t = faceMap j t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5a8fab6a60e23cf">
+<h3><a href="#d-a5a8fab6a60e23cf">GeodesicComplexity.IsFace</a></h3>
+<p>Hypothesis (c)(i) of Theorem 2.1: F is a face of F&#39;, that is, F is the restriction of F&#39; to a face of Δ_{i+1}, identified with Δ_i by any injective map of the vertices.</p><pre class="source" tabindex="0"><code>def IsFace {X : Type*} [TopologicalSpace X] {i : ℕ} (F : EmbSimplex X i)
+    (F&#39; : EmbSimplex X (i + 1)) : Prop :=
+  ∃ v : Fin (i + 1) → Fin (i + 2), Injective v ∧ ∀ t, F t = F&#39; (vertexMap v t)</code></pre>
+<div class="actions">
+<a href="../../results/2508.19362/d-a5a8fab6a60e23cf/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e54c03c29c3a9aac">
+<h3><a href="#d-e54c03c29c3a9aac">GeodesicComplexity.IsFace.of_faceMap</a></h3>
+<p>The restriction to the facet t_j = 0, with the vertex order preserved, is a face.</p><pre class="source" tabindex="0"><code>lemma IsFace.of_faceMap {X : Type*} [TopologicalSpace X] {i : ℕ} {F : EmbSimplex X i}
+    {F&#39; : EmbSimplex X (i + 1)} (j : Fin (i + 2)) (h : ∀ t, F t = F&#39; (faceMap j t)) :
+    IsFace F F&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L238">Source · L238 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/Audit.lean#L51">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-70906d11a431a1d7">
+<h3><a href="#d-70906d11a431a1d7">GeodesicComplexity.barycenter</a></h3>
+<p>The barycenter of Δ_i lies in the open simplex.</p><pre class="source" tabindex="0"><code>noncomputable def barycenter (i : ℕ) : Δ i :=
+  ⟨fun _ =&gt; ((i : ℝ) + 1)⁻¹, by
+    refine ⟨fun _ =&gt; by positivity, ?_⟩
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    push_cast
+    field_simp⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L248">Source · L248 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d71c69896b56a039">
+<h3><a href="#d-d71c69896b56a039">GeodesicComplexity.barycenter_mem_openSimplex</a></h3>
+<pre class="source" tabindex="0"><code>lemma barycenter_mem_openSimplex (i : ℕ) : barycenter i ∈ openSimplex i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L255">Source · L255 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3b50c3632613636">
+<h3><a href="#d-e3b50c3632613636">GeodesicComplexity.closure_openSimplex</a></h3>
+<p>Every point of Δ_i is a limit of points of the open simplex.</p><pre class="source" tabindex="0"><code>lemma closure_openSimplex (i : ℕ) : closure (openSimplex i) = univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L259">Source · L259 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf80156d274ffa56">
+<h3><a href="#d-cf80156d274ffa56">GeodesicComplexity.relint_subset_range</a></h3>
+<pre class="source" tabindex="0"><code>lemma relint_subset_range (F : EmbSimplex X i) : relint F ⊆ range F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-167651440b35b061">
+<h3><a href="#d-167651440b35b061">GeodesicComplexity.relint_nonempty</a></h3>
+<pre class="source" tabindex="0"><code>lemma relint_nonempty (F : EmbSimplex X i) : (relint F).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L286">Source · L286 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2dfc1747743d7550">
+<h3><a href="#d-2dfc1747743d7550">GeodesicComplexity.range_subset_closure_relint</a></h3>
+<p>The image of Δ_i lies in the closure of the relative interior.</p><pre class="source" tabindex="0"><code>lemma range_subset_closure_relint (F : EmbSimplex X i) : range F ⊆ closure (relint F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L290">Source · L290 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e83dc5feb116dc66">
+<h3><a href="#d-e83dc5feb116dc66">GeodesicComplexity.IsFace.range_subset</a></h3>
+<pre class="source" tabindex="0"><code>lemma IsFace.range_subset {F : EmbSimplex X i} {F&#39; : EmbSimplex X (i + 1)} (h : IsFace F F&#39;) :
+    range F ⊆ range F&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L294">Source · L294 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b9319324bbb3a62">
+<h3><a href="#d-2b9319324bbb3a62">GeodesicComplexity.IsFace.range_subset_closure_relint</a></h3>
+<p>A face lies in the closure of the relative interior of the larger simplex.</p><pre class="source" tabindex="0"><code>lemma IsFace.range_subset_closure_relint {F : EmbSimplex X i} {F&#39; : EmbSimplex X (i + 1)}
+    (h : IsFace F F&#39;) : range F ⊆ closure (relint F&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eaa5c84827c765f7">
+<h3><a href="#d-eaa5c84827c765f7">GeodesicComplexity.isCompact_range</a></h3>
+<pre class="source" tabindex="0"><code>lemma isCompact_range (F : EmbSimplex X i) : IsCompact (range F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L305">Source · L305 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cae216ba0071b914">
+<h3><a href="#d-cae216ba0071b914">GeodesicComplexity.isClosed_range</a></h3>
+<pre class="source" tabindex="0"><code>lemma isClosed_range [T2Space X] (F : EmbSimplex X i) : IsClosed (range F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Defs.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2508.19362/">Geodesic complexity of the octahedron, and an algorithm for cut loci on convex polyhedra</a><h2>Referenced by</h2>
+<a href="../../papers/2508.19362/">Geodesic complexity of the octahedron, and an algorithm for cut loci on convex polyhedra</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><span class="ref muted">Mathlib.Analysis.Normed.Group.Basic</span><span class="ref muted">Mathlib.Topology.Algebra.Monoid</span><span class="ref muted">Mathlib.Topology.Order.Compact</span><span class="ref muted">Mathlib.Data.ENat.Lattice</span><span class="ref muted">Mathlib.Topology.ContinuousMap.Compact</span><span class="ref muted">Mathlib.Topology.UnitInterval</span><span class="ref muted">Mathlib.Analysis.Convex.StdSimplex</span></details>
+<details><summary>Imported by (4)</summary><a class="ref" href="../../modules/GeodesicComplexity.Relint/">GeodesicComplexity.Relint</a><a class="ref" href="../../modules/GeodesicComplexity.SimplexEmbedding/">GeodesicComplexity.SimplexEmbedding</a><a class="ref" href="../../modules/GeodesicComplexity.Theorem21/">GeodesicComplexity.Theorem21</a><a class="ref" href="../../modules/GeodesicComplexity.TopologicalComplexity/">GeodesicComplexity.TopologicalComplexity</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

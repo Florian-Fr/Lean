@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Volovikov.CharacterFamily · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>CharacterFamily</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Volovikov&#39;s theorem for a family of characters</h1>
+<p>Let G be an elementary abelian p-group and X a G-space. Suppose φ_j : X → ℂ (j ∈ ι) are continuous functions, φ_j transforming by a nontrivial character χ_j of G (real-valued if p = 2). If X is (|ι| n - 1)-connected, where n = 1 for p = 2 and n = 2 for odd p, then the φ_j have a common zero (exists_common_zero). Equivalently: there is no G-map from such a space to the complement of the origin in the representation ⊕_j ℂ_{χ_j} (⊕_j ℝ_{χ_j} for p = 2). This is the form of Volovikov&#39;s theorem (A. Y…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Volovikov.CharacterFamily</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-645683e41d6faa6c">
+<h3><a href="#d-645683e41d6faa6c">TopComb.Volovikov.normCircle</a></h3>
+<p>The point z / ‖z‖ of the unit circle, for z ≠ 0.</p><pre class="source" tabindex="0"><code>def normCircle (z : ℂ) (hz : z ≠ 0) : Circle :=
+  ⟨z / (‖z‖ : ℂ), mem_sphere_zero_iff_norm.2 &lt;| by
+    rw [norm_div, Complex.norm_real, Real.norm_eq_abs, abs_norm,
+      div_self (norm_ne_zero_iff.mpr hz)]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eac8f9299cb3d442">
+<h3><a href="#d-eac8f9299cb3d442">TopComb.Volovikov.coe_normCircle</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_normCircle (z : ℂ) (hz : z ≠ 0) : (normCircle z hz : ℂ) = z / (‖z‖ : ℂ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d03198e0bf0db81">
+<h3><a href="#d-6d03198e0bf0db81">TopComb.Volovikov.norm_ζ_pow</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_ζ_pow {p : ℕ} [NeZero p] (a : ZMod p) : ‖ζ p ^ a.val‖ = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fdc1ad14d0dd353f">
+<h3><a href="#d-fdc1ad14d0dd353f">TopComb.Volovikov.nzSet</a></h3>
+<p>The invariant set {φ ≠ 0}.</p><pre class="source" tabindex="0"><code>def nzSet : SubMulAction G X where
+  carrier := {x | φ x ≠ 0}
+  smul_mem&#39; g x hx := by
+    change φ (g • x) ≠ 0
+    rw [heq]
+    exact mul_ne_zero (fun h0 ↦ by simpa [h0] using norm_ζ_pow (Multiplicative.toAdd (χ g))) hx</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1285ba74c65be623">
+<h3><a href="#d-1285ba74c65be623">TopComb.Volovikov.mem_nzSet</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_nzSet {x : X} : x ∈ nzSet χ φ heq ↔ φ x ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-73d9a22f2b5c2cb7">
+<h3><a href="#d-73d9a22f2b5c2cb7">TopComb.Volovikov.isOpen_nzSet</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_nzSet (hφ : Continuous φ) : IsOpen (nzSet χ φ heq : Set X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eeb3a352032c42a5">
+<h3><a href="#d-eeb3a352032c42a5">TopComb.Volovikov.toCircleMap</a></h3>
+<p>The equivariant map x ↦ φ x / ‖φ x‖ from {φ ≠ 0} to the circle.</p><pre class="source" tabindex="0"><code>def toCircleMap (hφ : Continuous φ) : C(nzSet χ φ heq, Circle) where
+  toFun y := normCircle (φ y) y.2
+  continuous_toFun := by
+    have h1 : Continuous fun y : nzSet χ φ heq ↦ φ y := hφ.comp continuous_subtype_val
+    refine Continuous.subtype_mk (h1.div (Complex.continuous_ofReal.comp h1.norm) ?_) _
+    intro y
+    exact Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr y.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37e5362c8f93ebdf">
+<h3><a href="#d-37e5362c8f93ebdf">TopComb.Volovikov.toCircleMap_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem toCircleMap_smul (hφ : Continuous φ) (g : G) (y : nzSet χ φ heq) :
+    toCircleMap χ φ heq hφ (g • y) = χ g • toCircleMap χ φ heq hφ y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-022261bf571e3d84">
+<h3><a href="#d-022261bf571e3d84">TopComb.Volovikov.normCircle_mem_signSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem normCircle_mem_signSpace {z : ℂ} (hz : z ≠ 0) (him : z.im = 0) :
+    normCircle z hz ∈ signSpace</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38f9b8a2423ef5f7">
+<h3><a href="#d-38f9b8a2423ef5f7">TopComb.Volovikov.toSignMap</a></h3>
+<p>The equivariant map x ↦ φ x / ‖φ x‖ ∈ S⁰ from {φ ≠ 0}, for real φ.</p><pre class="source" tabindex="0"><code>def toSignMap (hφ : Continuous φ) (him : ∀ x, (φ x).im = 0) : C(nzSet χ φ heq, signSpace) where
+  toFun y := ⟨toCircleMap χ φ heq hφ y, normCircle_mem_signSpace y.2 (him y)⟩
+  continuous_toFun := (toCircleMap χ φ heq hφ).continuous.subtype_mk _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74f8ea72d64f2929">
+<h3><a href="#d-74f8ea72d64f2929">TopComb.Volovikov.toSignMap_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem toSignMap_smul (hφ : Continuous φ) (him : ∀ x, (φ x).im = 0) (g : G)
+    (y : nzSet χ φ heq) :
+    toSignMap χ φ heq hφ him (g • y) = χ g • toSignMap χ φ heq hφ him y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12aa7f8daa2df264">
+<h3><a href="#d-12aa7f8daa2df264">TopComb.Volovikov.borel_nzSet_eq_zero</a></h3>
+<p>Local vanishing. For φ transforming by χ (real if p = 2), the pullback of (Bχ)^* e to the Borel construction of {φ ≠ 0} vanishes, for every class e of degree periodicityDegree p.</p><pre class="source" tabindex="0"><code>theorem borel_nzSet_eq_zero {p : ℕ} [Fact p.Prime] {G X : Type} [Group G] [TopologicalSpace X]
+    [MulAction G X] (χ : G →* Multiplicative (ZMod p)) (φ : X → ℂ)
+    (heq : ∀ (g : G) (x : X), φ (g • x) = ζ p ^ (Multiplicative.toAdd (χ g)).val * φ x)
+    (hφ : Continuous φ) (hreal : p = 2 → ∀ x, (φ x).im = 0)
+    (e : (TopCat.of (classifyingSpace (Multiplicative (ZMod p)))).singularCohomology
+      (𝟙_ (ModuleCat.{0} (ZMod p))) (ZMod p) (𝟙_ (ModuleCat.{0} (ZMod p))) (periodicityDegree p)) :
+    TopCat.singularCohomologyMap (TopCat.ofHom (borelBaseProj G (nzSet χ φ heq)))
+      (periodicityDegree p)
+      (TopCat.singularCohomologyMap (TopCat.ofHom χ.classifyingSpaceMap) (periodicityDegree p) e)
+      = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05ed23da0a075fcb">
+<h3><a href="#d-05ed23da0a075fcb">TopComb.Volovikov.exists_common_zero</a></h3>
+<p>Volovikov&#39;s theorem for a family of characters. Let G be a commutative group of exponent p, p prime, and let X be a G-space that is (|ι| n - 1)-connected, where n = periodicityDegree p (1 for p = 2, 2 otherwise). Let φ_j : X → ℂ, j ∈ ι, be continuous functions with φ_j (g • x) = ζ_p^{χ_j(g)} φ_j x for nontrivial characters χ_j : G → ℤ/p, real-valued if p = 2. Then the φ_j have a common zero. A. Yu. Volovikov, *On a topological generalization of the Tverberg theorem*, Math. Notes 59 (1996), 324–326; the proof is the cohomological index argument of that paper.</p><pre class="source" tabindex="0"><code>theorem exists_common_zero {p : ℕ} [Fact p.Prime] {G : Type} [Group G]
+    (hcomm : ∀ g h : G, g * h = h * g) (hexp : ∀ g : G, g ^ p = 1)
+    {ι : Type} [Fintype ι] (χ : ι → (G →* Multiplicative (ZMod p))) (hχ : ∀ j, χ j ≠ 1)
+    {X : Type} [TopologicalSpace X] [MulAction G X] [ContinuousConstSMul G X]
+    (hconn : TopologicalSpace.IsNConnected (Fintype.card ι * periodicityDegree p - 1) X)
+    (φ : ι → X → ℂ) (hφ : ∀ j, Continuous (φ j))
+    (heq : ∀ j (g : G) x, φ j (g • x) = ζ p ^ (Multiplicative.toAdd (χ j g)).val * φ j x)
+    (hreal : p = 2 → ∀ j x, (φ j x).im = 0) :
+    ∃ x, ∀ j, φ j x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Volovikov/CharacterFamily.lean#L153">Source · L153 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Equivariant.lean#L134">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Volovikov.Borel/">TopComb.Volovikov.Borel</a><a class="ref" href="../../modules/TopComb.Volovikov.Periodicity/">TopComb.Volovikov.Periodicity</a><a class="ref" href="../../modules/TopComb.Volovikov.Kunneth/">TopComb.Volovikov.Kunneth</a></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.Index.GroupRelations/">TopComb.Index.GroupRelations</a><a class="ref" href="../../modules/TopComb.Volovikov.Assembly/">TopComb.Volovikov.Assembly</a><a class="ref" href="../../modules/TopComb.Volovikov.FreeRepresentation/">TopComb.Volovikov.FreeRepresentation</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.FixedAngularWall · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>FixedAngularWall</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Nested angular cuts of a wide ribbon</h1>
+<p>The equator at an interior last-coordinate value inherits the original disk factor and radius. Iterating this operation records precisely the ambient ball cuts that recognize a fixed-sheet box, down to the split between two poles.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.FixedAngularWall</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularWall.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-ae9ec42a7feb6d77">
+<h3><a href="#d-ae9ec42a7feb6d77">TopComb.MW.LinearFrame.LML.equatorialParameter</a></h3>
+<p>Insert the actual regular value, keeping the entire transverse disk parameter.</p><pre class="source" tabindex="0"><code>def equatorialParameter (k q : ℕ) (t : ℝ) (z : V (k+1) × V q) : V ((k+1)+1) × V q := (Fin.snoc z.1 t,z.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularWall.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80bc5e672983dd27">
+<h3><a href="#d-80bc5e672983dd27">TopComb.MW.LinearFrame.LML.equatorialParameter_maps</a></h3>
+<pre class="source" tabindex="0"><code>theorem equatorialParameter_maps (ht : t ∈ Ioo (-1) 1) :
+    MapsTo (equatorialParameter k q t) (ribbonDomain k q r) (ribbonDomain (k+1) q r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularWall.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1b5dae505874c10">
+<h3><a href="#d-b1b5dae505874c10">TopComb.MW.LinearFrame.LML.IsProperRibbon.on_angularWall</a></h3>
+<p>Restricting the given ribbon parametrization produces a proper ribbon in the actual wall, with the original radius and the same disk boundary.</p><pre class="source" tabindex="0"><code>theorem IsProperRibbon.on_angularWall (hf : IsProperRibbon (k+1) q (a+2) r B f)
+    (ht : t ∈ Ioo (-1) 1) (G : LevelCutGeometry (a+1) B ψ t)
+    (height : ∀ z ∈ ribbonDomain (k+1) q r, ψ (f z) = angularHeight (k+1) z.1) :
+    IsProperRibbon k q (a+1) r (cutLevel B ψ t) (f ∘ equatorialParameter k q t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularWall.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84d3f72d6c30d5a4">
+<h3><a href="#d-84d3f72d6c30d5a4">TopComb.MW.LinearFrame.LML.AngularCutTower</a></h3>
+<p>Nested ambient cuts of a specified ribbon. At each stage the height agrees with the next angular coordinate on the ribbon. The last wall separates the negative pole from the positive pole.</p><pre class="source" tabindex="0"><code>inductive AngularCutTower {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (q : ℕ) (r : ℝ) :
+    (k n : ℕ) → Set E → (V (k+1) × V q → E) → Prop where
+  | zero {a : ℕ} {B : Set E} {f : V 1 × V q → E} (ψ : E → ℝ) (t : ℝ) (ht : t ∈ Ioo (-1) 1)
+      (geometry : LevelCutGeometry a B ψ t)
+      (height : ∀ z ∈ ribbonDomain 0 q r, ψ (f z) = angularHeight 0 z.1) :
+      AngularCutTower q r 0 (a+1) B f
+  | succ {k a : ℕ} {B : Set E} {f : V ((k+1)+1) × V q → E} (ψ : E → ℝ) (t : ℝ) (ht : t ∈ Ioo (-1) 1)
+      (geometry : LevelCutGeometry (a+1) B ψ t)
+      (height : ∀ z ∈ ribbonDomain (k+1) q r, ψ (f z) = angularHeight (k+1) z.1)
+      (lower : AngularCutTower q r k (a+1) (cutLevel B ψ t) (f ∘ equatorialParameter k q t)) :
+      AngularCutTower q r (k+1) (a+2) B f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularWall.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedAngularModel/">TopComb.MW.LML.FixedAngularModel</a><a class="ref" href="../../modules/TopComb.MW.LML.FixedSheet/">TopComb.MW.LML.FixedSheet</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedAngularSection/">TopComb.MW.LML.FixedAngularSection</a><a class="ref" href="../../modules/TopComb.MW.Main.LMLAngularRibbon/">TopComb.MW.Main.LMLAngularRibbon</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

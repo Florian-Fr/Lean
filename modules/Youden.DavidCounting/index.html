@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youden.DavidCounting · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/Youden/">Youden</a><span>/</span>DavidCounting</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2407.02589 &nbsp; / &nbsp; Module</span>
+<h1>Comparing an oriented block probability with the exact above-mean count</h1>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import Youden.DavidCounting</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/DavidCounting.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-29e59703d8d2c156">
+<h3><a href="#d-29e59703d8d2c156">Youden.lowerBlockProb</a></h3>
+<p>Probability that each of the first n-k observations is below the mean. The other k observations are unrestricted.</p><pre class="source" tabindex="0"><code>def lowerBlockProb (n k : ℕ) : ℝ :=
+  (gaussSamples n).real {z | ∀ i : Fin n, i.val &lt; n-k → z i &lt; (∑ j, z j)/(n:ℝ)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/DavidCounting.lean#L17">Source · L17 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21c4b828bc301846">
+<h3><a href="#d-21c4b828bc301846">Youden.lowerBlockCount</a></h3>
+<p>Sum of the oriented block probabilities over all choices of the unrestricted block.</p><pre class="source" tabindex="0"><code>def lowerBlockCount (n k : ℕ) : ℝ := (n.choose k : ℝ) * lowerBlockProb n k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/DavidCounting.lean#L21">Source · L21 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa3ac0f38dad747b">
+<h3><a href="#d-aa3ac0f38dad747b">Youden.lowerBlockCount_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowerBlockCount_nonneg (n k : ℕ) : 0 ≤ lowerBlockCount n k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/DavidCounting.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-28cca9e4840ea69a">
+<h3><a href="#d-28cca9e4840ea69a">Youden.lowerBlockProb_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowerBlockProb_add (m k : ℕ) :
+    lowerBlockProb (m+k) k = (gaussSamples (m+k)).real
+      {z | ∀ i : Fin m, z (Fin.castAdd k i) &lt; (∑ j, z j) / ((m+k:ℕ):ℝ)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/DavidCounting.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b7e8d81a3204171">
+<h3><a href="#d-7b7e8d81a3204171">Youden.youden_eq_choose_mul_mass</a></h3>
+<p>The count event is the disjoint union of all relabelings of an exact sign pattern.</p><pre class="source" tabindex="0"><code>theorem youden_eq_choose_mul_mass {n k : ℕ} (B : Finset (Fin n)) (hc : B.card = k) :
+    (youden n k).toReal = (n.choose k : ℝ) * (gaussSamples n).real {z | above z = B}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/DavidCounting.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7333249e45bb209d">
+<h3><a href="#d-7333249e45bb209d">Youden.youden_le_lowerBlockCount</a></h3>
+<p>Every exact configuration contributes to its unrestricted block.</p><pre class="source" tabindex="0"><code>theorem youden_le_lowerBlockCount {n k : ℕ} (hn : 2 ≤ n) (hkn : k ≤ n) :
+    (youden n k).toReal ≤ lowerBlockCount n k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/DavidCounting.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7cb85513b9a276e0">
+<h3><a href="#d-7cb85513b9a276e0">Youden.lowerBlockCount_sub_youden_le</a></h3>
+<p>The overcount from a block of size k is covered by deleting one of its members. The factor n-k+1 counts the extensions of a block of size k-1.</p><pre class="source" tabindex="0"><code>theorem lowerBlockCount_sub_youden_le {n k : ℕ} (hn : 2 ≤ n) (hk : 1 ≤ k) (hkn : k ≤ n) :
+    lowerBlockCount n k - (youden n k).toReal ≤ ((n-k+1:ℕ):ℝ) * lowerBlockCount n (k-1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/DavidCounting.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-62deff57f2bcb6d1">
+<h3><a href="#d-62deff57f2bcb6d1">Youden.lowerBlockCount_zero</a></h3>
+<p>The empty unrestricted block has zero mass, since some observation exceeds the mean.</p><pre class="source" tabindex="0"><code>theorem lowerBlockCount_zero {n : ℕ} (hn : 2 ≤ n) : lowerBlockCount n 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/DavidCounting.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ecdaeb00e538e47">
+<h3><a href="#d-9ecdaeb00e538e47">Youden.lowerBlockCount_one</a></h3>
+<p>With one unrestricted observation the comparison is exact.</p><pre class="source" tabindex="0"><code>theorem lowerBlockCount_one {n : ℕ} (hn : 2 ≤ n) :
+    lowerBlockCount n 1 = (youden n 1).toReal</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2407.02589/Youden/DavidCounting.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2407.02589/">Youden’s demon is Sylvester’s problem</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/Youden.Samples/">Youden.Samples</a><span class="ref muted">Mathlib.Logic.Equiv.Fintype</span><span class="ref muted">Mathlib.Data.Finset.Powerset</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/Youden.DavidAsymptotic/">Youden.DavidAsymptotic</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Topology.Homotopy.CofiberGluing · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>CofiberGluing</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Cofiber Homotopy Invariance and Gluing for Homotopy Pushouts</h1>
+<p>This module establishes the homotopy-invariance and gluing theorems for topological homotopy pushouts (double mapping cylinders HomotopyPushout), unreduced mapping cones (TauCeti.MappingCone), unreduced suspensions (TauCeti.TopSuspension), and strict pushouts along cofibrations in TopCat.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Topology.Homotopy.CofiberGluing</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-a95aab12db334bc4">
+<h3><a href="#d-a95aab12db334bc4">HomotopyPushout.map</a></h3>
+<p>Functorial map HomotopyPushout f g → HomotopyPushout f&#39; g&#39; induced by a strictly commutative diagram (u, v, w) with v ∘ f = f&#39; ∘ u and w ∘ g = g&#39; ∘ u.</p><pre class="source" tabindex="0"><code>def map {f : C(A, X)} {g : C(A, Y)} {f&#39; : C(A&#39;, X&#39;)} {g&#39; : C(A&#39;, Y&#39;)}
+    (u : C(A, A&#39;)) (v : C(X, X&#39;)) (w : C(Y, Y&#39;))
+    (hf : v.comp f = f&#39;.comp u) (hg : w.comp g = g&#39;.comp u) :
+    C(HomotopyPushout f g, HomotopyPushout f&#39; g&#39;) :=
+  desc ((inl f&#39; g&#39;).comp v) ((inr f&#39; g&#39;).comp w)
+    { toContinuousMap := (mkCyl f&#39; g&#39;).comp ((ContinuousMap.id I).prodMap u)
+      map_zero_left := fun a ↦ by
+        change mkCyl f&#39; g&#39; (0, u a) = inl f&#39; g&#39; (v (f a))
+        rw [mkCyl_zero]; exact congrArg (inl f&#39; g&#39;) (DFunLike.congr_fun hf a).symm
+      map_one_left := fun a ↦ by
+        change mkCyl f&#39; g&#39; (1, u a) = inr f&#39; g&#39; (w (g a))
+        rw [mkCyl_one]; exact congrArg (inr f&#39; g&#39;) (DFunLike.congr_fun hg a).symm }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d99c4fc288c8ce47">
+<h3><a href="#d-d99c4fc288c8ce47">HomotopyPushout.map_def</a></h3>
+<p>Definitional expansion of HomotopyPushout.map.</p><pre class="source" tabindex="0"><code>theorem map_def :
+    map u v w hf hg =
+      desc ((inl f&#39; g&#39;).comp v) ((inr f&#39; g&#39;).comp w)
+        { toContinuousMap := (mkCyl f&#39; g&#39;).comp ((ContinuousMap.id I).prodMap u)
+          map_zero_left := fun a ↦ by
+            change mkCyl f&#39; g&#39; (0, u a) = inl f&#39; g&#39; (v (f a))
+            rw [mkCyl_zero]; exact congrArg (inl f&#39; g&#39;) (DFunLike.congr_fun hf a).symm
+          map_one_left := fun a ↦ by
+            change mkCyl f&#39; g&#39; (1, u a) = inr f&#39; g&#39; (w (g a))
+            rw [mkCyl_one]; exact congrArg (inr f&#39; g&#39;) (DFunLike.congr_fun hg a).symm }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97ce521669740cb9">
+<h3><a href="#d-97ce521669740cb9">HomotopyPushout.map_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_inl (x : X) : map u v w hf hg (inl f g x) = inl f&#39; g&#39; (v x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ad4160c5c76ab21">
+<h3><a href="#d-2ad4160c5c76ab21">HomotopyPushout.map_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_inr (y : Y) : map u v w hf hg (inr f g y) = inr f&#39; g&#39; (w y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-923e1e2384b8fca0">
+<h3><a href="#d-923e1e2384b8fca0">HomotopyPushout.map_mkCyl</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_mkCyl (p : I × A) : map u v w hf hg (mkCyl f g p) = mkCyl f&#39; g&#39; (p.1, u p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42b520de78072483">
+<h3><a href="#d-42b520de78072483">HomotopyPushout.map_comp_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_comp_inl : (map u v w hf hg).comp (inl f g) = (inl f&#39; g&#39;).comp v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32598463caea1599">
+<h3><a href="#d-32598463caea1599">HomotopyPushout.map_comp_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_comp_inr : (map u v w hf hg).comp (inr f g) = (inr f&#39; g&#39;).comp w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2652aef8bff80bb2">
+<h3><a href="#d-2652aef8bff80bb2">HomotopyPushout.map_id</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_id (f : C(A, X)) (g : C(A, Y)) :
+    map (ContinuousMap.id A) (ContinuousMap.id X) (ContinuousMap.id Y) (by simp) (by simp) =
+      ContinuousMap.id (HomotopyPushout f g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7597e477f897492e">
+<h3><a href="#d-7597e477f897492e">HomotopyPushout.map_comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_comp {A&#39;&#39; X&#39;&#39; Y&#39;&#39; : Type*} [TopologicalSpace A&#39;&#39;] [TopologicalSpace X&#39;&#39;]
+    [TopologicalSpace Y&#39;&#39;] {f : C(A, X)} {g : C(A, Y)} {f&#39; : C(A&#39;, X&#39;)} {g&#39; : C(A&#39;, Y&#39;)}
+    {f&#39;&#39; : C(A&#39;&#39;, X&#39;&#39;)} {g&#39;&#39; : C(A&#39;&#39;, Y&#39;&#39;)}
+    (u : C(A, A&#39;)) (v : C(X, X&#39;)) (w : C(Y, Y&#39;))
+    (hf : v.comp f = f&#39;.comp u) (hg : w.comp g = g&#39;.comp u)
+    (u&#39; : C(A&#39;, A&#39;&#39;)) (v&#39; : C(X&#39;, X&#39;&#39;)) (w&#39; : C(Y&#39;, Y&#39;&#39;))
+    (hf&#39; : v&#39;.comp f&#39; = f&#39;&#39;.comp u&#39;) (hg&#39; : w&#39;.comp g&#39; = g&#39;&#39;.comp u&#39;) :
+    (map u&#39; v&#39; w&#39; hf&#39; hg&#39;).comp (map u v w hf hg) =
+      map (u&#39;.comp u) (v&#39;.comp v) (w&#39;.comp w)
+        (by rw [ContinuousMap.comp_assoc, hf, ← ContinuousMap.comp_assoc, hf&#39;,
+          ContinuousMap.comp_assoc])
+        (by rw [ContinuousMap.comp_assoc, hg, ← ContinuousMap.comp_assoc, hg&#39;,
+          ContinuousMap.comp_assoc])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06c75b8dcc9ecabc">
+<h3><a href="#d-06c75b8dcc9ecabc">HomotopyPushout.homeomorphMappingCone</a></h3>
+<p>Homotopy pushout ↔ mapping cone homeomorphism: HomotopyPushout f (const A PUnit.unit) ≃ₜ TauCeti.MappingCone f, reversing the cylinder coordinate and identifying inl f _ with TauCeti.MappingCone.mkBase f and inr f _ () with TauCeti.MappingCone.apex f.</p><pre class="source" tabindex="0"><code>def homeomorphMappingCone (f : C(A, X)) :
+    HomotopyPushout f (ContinuousMap.const A (PUnit.unit : PUnit.{w + 1})) ≃ₜ
+      TauCeti.MappingCone f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de74b89ad39505a2">
+<h3><a href="#d-de74b89ad39505a2">HomotopyPushout.homeomorphMappingCone_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homeomorphMappingCone_inl (f : C(A, X)) (x : X) :
+    homeomorphMappingCone.{u, v, w} f (inl f (ContinuousMap.const A PUnit.unit) x) =
+      TauCeti.MappingCone.mkBase f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-68f623e8e20a44ac">
+<h3><a href="#d-68f623e8e20a44ac">HomotopyPushout.homeomorphMappingCone_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem homeomorphMappingCone_inr (f : C(A, X)) (u : PUnit.{w + 1}) :
+    homeomorphMappingCone.{u, v, w} f (inr f (ContinuousMap.const A PUnit.unit) u) =
+      TauCeti.MappingCone.apex f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2d480406d4020c0">
+<h3><a href="#d-e2d480406d4020c0">HomotopyPushout.homeomorphMappingCone_mkCyl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homeomorphMappingCone_mkCyl (f : C(A, X)) (p : I × A) :
+    homeomorphMappingCone.{u, v, w} f (mkCyl f (ContinuousMap.const A PUnit.unit) p) =
+      TauCeti.MappingCone.mkCyl f (σ p.1, p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ca9c7851b164b22">
+<h3><a href="#d-0ca9c7851b164b22">HomotopyPushout.homeomorphMappingCone_symm_mkBase</a></h3>
+<pre class="source" tabindex="0"><code>theorem homeomorphMappingCone_symm_mkBase (f : C(A, X)) (x : X) :
+    (homeomorphMappingCone.{u, v, w} f).symm (TauCeti.MappingCone.mkBase f x) =
+      inl f (ContinuousMap.const A PUnit.unit) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c069a7471ad8256">
+<h3><a href="#d-2c069a7471ad8256">HomotopyPushout.homeomorphMappingCone_symm_apex</a></h3>
+<pre class="source" tabindex="0"><code>theorem homeomorphMappingCone_symm_apex (f : C(A, X)) :
+    (homeomorphMappingCone.{u, v, w} f).symm (TauCeti.MappingCone.apex f) =
+      inr f (ContinuousMap.const A PUnit.unit) PUnit.unit</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L229">Source · L229 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-08236189ded863ba">
+<h3><a href="#d-08236189ded863ba">HomotopyPushout.homeomorphMappingCone_symm_mkCyl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homeomorphMappingCone_symm_mkCyl (f : C(A, X)) (p : I × A) :
+    (homeomorphMappingCone.{u, v, w} f).symm (TauCeti.MappingCone.mkCyl f p) =
+      mkCyl f (ContinuousMap.const A PUnit.unit) (σ p.1, p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L234">Source · L234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50da97bd8d46ac2c">
+<h3><a href="#d-50da97bd8d46ac2c">HomotopyPushout.homeomorphMappingCone_comp_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homeomorphMappingCone_comp_inl (f : C(A, X)) :
+    (homeomorphMappingCone.{u, v, w} f : C(_, _)).comp
+        (inl f (ContinuousMap.const A PUnit.unit)) = TauCeti.MappingCone.mkBase f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95403b2a49e2c8ab">
+<h3><a href="#d-95403b2a49e2c8ab">HomotopyPushout.homotopyEquivLeft</a></h3>
+<p>Left-vertex homotopy invariance for HomotopyPushout: postcomposing the left leg f with a homotopy equivalence v : X ≃ₕ X&#39; induces a homotopy equivalence on homotopy pushouts.</p><pre class="source" tabindex="0"><code>def homotopyEquivLeft (f : C(A, X)) (g : C(A, Y)) (v : X ≃ₕ X&#39;) :
+    HomotopyPushout f g ≃ₕ HomotopyPushout (v.toFun.comp f) g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L463">Source · L463 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f758c88730d9b643">
+<h3><a href="#d-f758c88730d9b643">HomotopyPushout.homotopyEquivLeft_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivLeft_inl (f : C(A, X)) (g : C(A, Y)) (v : X ≃ₕ X&#39;) (x : X) :
+    homotopyEquivLeft f g v (inl f g x) = inl (v.toFun.comp f) g (v x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L499">Source · L499 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b2d373e2acc7a16c">
+<h3><a href="#d-b2d373e2acc7a16c">HomotopyPushout.homotopyEquivLeft_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivLeft_inr (f : C(A, X)) (g : C(A, Y)) (v : X ≃ₕ X&#39;) (y : Y) :
+    homotopyEquivLeft f g v (inr f g y) = inr (v.toFun.comp f) g y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L503">Source · L503 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb6412722e7bceac">
+<h3><a href="#d-bb6412722e7bceac">HomotopyPushout.homotopyEquivLeft_mkCyl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivLeft_mkCyl (f : C(A, X)) (g : C(A, Y)) (v : X ≃ₕ X&#39;) (p : I × A) :
+    homotopyEquivLeft f g v (mkCyl f g p) = mkCyl (v.toFun.comp f) g p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L507">Source · L507 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1403862485f48f6">
+<h3><a href="#d-c1403862485f48f6">HomotopyPushout.homotopyEquivRight</a></h3>
+<p>Right-vertex homotopy invariance for HomotopyPushout: postcomposing the right leg g with a homotopy equivalence w : Y ≃ₕ Y&#39; induces a homotopy equivalence on homotopy pushouts.</p><pre class="source" tabindex="0"><code>def homotopyEquivRight (f : C(A, X)) (g : C(A, Y)) (w : Y ≃ₕ Y&#39;) :
+    HomotopyPushout f g ≃ₕ HomotopyPushout f (w.toFun.comp g) :=
+  ((symmHomeomorph f g).toHomotopyEquiv.trans (homotopyEquivLeft g f w)).trans
+    (symmHomeomorph (w.toFun.comp g) f).toHomotopyEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L512">Source · L512 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de0d30e9bf7fdc44">
+<h3><a href="#d-de0d30e9bf7fdc44">HomotopyPushout.homotopyEquivRight_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivRight_inl (f : C(A, X)) (g : C(A, Y)) (w : Y ≃ₕ Y&#39;) (x : X) :
+    homotopyEquivRight f g w (inl f g x) = inl f (w.toFun.comp g) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L518">Source · L518 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9404c90adba4f1a6">
+<h3><a href="#d-9404c90adba4f1a6">HomotopyPushout.homotopyEquivRight_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivRight_inr (f : C(A, X)) (g : C(A, Y)) (w : Y ≃ₕ Y&#39;) (y : Y) :
+    homotopyEquivRight f g w (inr f g y) = inr f (w.toFun.comp g) (w y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L522">Source · L522 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fede5a8f198fca05">
+<h3><a href="#d-fede5a8f198fca05">HomotopyPushout.homotopyEquivMid</a></h3>
+<p>Middle-vertex homotopy invariance for HomotopyPushout: precomposing both legs (f&#39;, g&#39;) with a homotopy equivalence u : A ≃ₕ A&#39; induces a homotopy equivalence on homotopy pushouts.</p><pre class="source" tabindex="0"><code>def homotopyEquivMid (f&#39; : C(A&#39;, X&#39;)) (g&#39; : C(A&#39;, Y&#39;)) (u : A ≃ₕ A&#39;) :
+    HomotopyPushout (f&#39;.comp u.toFun) (g&#39;.comp u.toFun) ≃ₕ HomotopyPushout f&#39; g&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L612">Source · L612 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-73e02df03357b992">
+<h3><a href="#d-73e02df03357b992">HomotopyPushout.homotopyEquivMid_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivMid_inl (f&#39; : C(A&#39;, X&#39;)) (g&#39; : C(A&#39;, Y&#39;)) (u : A ≃ₕ A&#39;) (x : X&#39;) :
+    homotopyEquivMid f&#39; g&#39; u (inl (f&#39;.comp u.toFun) (g&#39;.comp u.toFun) x) = inl f&#39; g&#39; x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L654">Source · L654 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5d95d6b50a5baea">
+<h3><a href="#d-b5d95d6b50a5baea">HomotopyPushout.homotopyEquivMid_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivMid_inr (f&#39; : C(A&#39;, X&#39;)) (g&#39; : C(A&#39;, Y&#39;)) (u : A ≃ₕ A&#39;) (y : Y&#39;) :
+    homotopyEquivMid f&#39; g&#39; u (inr (f&#39;.comp u.toFun) (g&#39;.comp u.toFun) y) = inr f&#39; g&#39; y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L658">Source · L658 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d91189a0e90276d">
+<h3><a href="#d-6d91189a0e90276d">HomotopyPushout.homotopyEquivMid_mkCyl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivMid_mkCyl (f&#39; : C(A&#39;, X&#39;)) (g&#39; : C(A&#39;, Y&#39;)) (u : A ≃ₕ A&#39;) (p : I × A) :
+    homotopyEquivMid f&#39; g&#39; u (mkCyl (f&#39;.comp u.toFun) (g&#39;.comp u.toFun) p) =
+      mkCyl f&#39; g&#39; (p.1, u p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L662">Source · L662 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1af703ba6c1eb87b">
+<h3><a href="#d-1af703ba6c1eb87b">HomotopyPushout.homotopyEquivOfEquiv</a></h3>
+<p>Full square homotopy invariance (Brown&#39;s gluing lemma for double mapping cylinders): given homotopy equivalences u : A ≃ₕ A&#39;, v : X ≃ₕ X&#39;, w : Y ≃ₕ Y&#39; and homotopies H₁ : v ∘ f ≃ f&#39; ∘ u and H₂ : w ∘ g ≃ g&#39; ∘ u, there is an explicit homotopy equivalence HomotopyPushout f g ≃ₕ HomotopyPushout f&#39; g&#39; strictly intertwining inl with v and inr with w.</p><pre class="source" tabindex="0"><code>def homotopyEquivOfEquiv : HomotopyPushout f g ≃ₕ HomotopyPushout f&#39; g&#39; :=
+  (((homotopyEquivLeft f g v).trans (homotopyEquivRight (v.toFun.comp f) g w)).trans
+    (congrHomotopyEquiv H₁ H₂)).trans (homotopyEquivMid f&#39; g&#39; u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L678">Source · L678 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f660fdc9936deed5">
+<h3><a href="#d-f660fdc9936deed5">HomotopyPushout.homotopyEquivOfEquiv_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivOfEquiv_inl (x : X) :
+    homotopyEquivOfEquiv u v w H₁ H₂ (inl f g x) = inl f&#39; g&#39; (v x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L683">Source · L683 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a24629ce9a1dcfe6">
+<h3><a href="#d-a24629ce9a1dcfe6">HomotopyPushout.homotopyEquivOfEquiv_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivOfEquiv_inr (y : Y) :
+    homotopyEquivOfEquiv u v w H₁ H₂ (inr f g y) = inr f&#39; g&#39; (w y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L687">Source · L687 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17ddc2012423914c">
+<h3><a href="#d-17ddc2012423914c">HomotopyPushout.homotopyEquivOfEquiv_comp_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivOfEquiv_comp_inl :
+    (homotopyEquivOfEquiv u v w H₁ H₂).toFun.comp (inl f g) = (inl f&#39; g&#39;).comp v.toFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L691">Source · L691 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43a1a0c94131dc57">
+<h3><a href="#d-43a1a0c94131dc57">HomotopyPushout.homotopyEquivOfEquiv_comp_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivOfEquiv_comp_inr :
+    (homotopyEquivOfEquiv u v w H₁ H₂).toFun.comp (inr f g) = (inr f&#39; g&#39;).comp w.toFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L695">Source · L695 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-75f046ab49893d3d">
+<h3><a href="#d-75f046ab49893d3d">HomotopyPushout.homotopyEquivMappingConeOfContractible</a></h3>
+<p>Homotopy pushout with contractible right leg is homotopy equivalent to the mapping cone: for any f : C(A, X), g : C(A, Y) with [ContractibleSpace Y], there is a homotopy equivalence HomotopyPushout f g ≃ₕ TauCeti.MappingCone f sending inl f g strictly to TauCeti.MappingCone.mkBase f.</p><pre class="source" tabindex="0"><code>def homotopyEquivMappingConeOfContractible (f : C(A, X)) (g : C(A, Y)) [ContractibleSpace Y] :
+    HomotopyPushout f g ≃ₕ TauCeti.MappingCone f :=
+  let w : Y ≃ₕ Unit := Classical.choice (ContractibleSpace.hequiv_unit Y)
+  have hw : w.toFun.comp g = ContinuousMap.const A () := ContinuousMap.ext fun _ ↦ rfl
+  ((homotopyEquivRight f g w).trans
+    (congrHomotopyEquiv (ContinuousMap.Homotopy.refl f)
+      ((ContinuousMap.Homotopy.refl _).cast rfl hw))).trans
+    (homeomorphMappingCone.{u, v, 0} f).toHomotopyEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L704">Source · L704 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddd2878fb2b942de">
+<h3><a href="#d-ddd2878fb2b942de">HomotopyPushout.homotopyEquivMappingConeOfContractible_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivMappingConeOfContractible_inl (f : C(A, X)) (g : C(A, Y))
+    [ContractibleSpace Y] (x : X) :
+    homotopyEquivMappingConeOfContractible f g (inl f g x) = TauCeti.MappingCone.mkBase f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L714">Source · L714 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a8bd41453dccba5">
+<h3><a href="#d-6a8bd41453dccba5">HomotopyPushout.homotopyEquivMappingConeOfContractible_comp_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivMappingConeOfContractible_comp_inl (f : C(A, X)) (g : C(A, Y))
+    [ContractibleSpace Y] :
+    (homotopyEquivMappingConeOfContractible f g).toFun.comp (inl f g) =
+      TauCeti.MappingCone.mkBase f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L720">Source · L720 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c5cc6f55796a6d98">
+<h3><a href="#d-c5cc6f55796a6d98">TauCeti.MappingCone.homotopyEquivOfHomotopySquare</a></h3>
+<p>Cofiber homotopy invariance: given homotopy equivalences u : A ≃ₕ A&#39;, v : X ≃ₕ X&#39; and a homotopy H : v ∘ f ≃ f&#39; ∘ u, there is an explicit homotopy equivalence TauCeti.MappingCone f ≃ₕ TauCeti.MappingCone f&#39; strictly intertwining mkBase f with mkBase f&#39; ∘ v.</p><pre class="source" tabindex="0"><code>def homotopyEquivOfHomotopySquare {f : C(A, X)} {f&#39; : C(A&#39;, X&#39;)}
+    (u : A ≃ₕ A&#39;) (v : X ≃ₕ X&#39;) (H : (v.toFun.comp f).Homotopy (f&#39;.comp u.toFun)) :
+    MappingCone f ≃ₕ MappingCone f&#39; :=
+  ((HomotopyPushout.homeomorphMappingCone.{u, v, 0} f).symm.toHomotopyEquiv.trans
+    (HomotopyPushout.homotopyEquivOfEquiv u v (ContinuousMap.HomotopyEquiv.refl Unit)
+      H (ContinuousMap.Homotopy.refl (ContinuousMap.const A ())))).trans
+    (HomotopyPushout.homeomorphMappingCone.{u&#39;, v&#39;, 0} f&#39;).toHomotopyEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L743">Source · L743 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1bb718bd5fbd5927">
+<h3><a href="#d-1bb718bd5fbd5927">TauCeti.MappingCone.homotopyEquivOfHomotopySquare_mkBase</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivOfHomotopySquare_mkBase {f : C(A, X)} {f&#39; : C(A&#39;, X&#39;)}
+    (u : A ≃ₕ A&#39;) (v : X ≃ₕ X&#39;) (H : (v.toFun.comp f).Homotopy (f&#39;.comp u.toFun)) (x : X) :
+    homotopyEquivOfHomotopySquare u v H (mkBase f x) = mkBase f&#39; (v x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L752">Source · L752 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8255bb87a2560382">
+<h3><a href="#d-8255bb87a2560382">TauCeti.MappingCone.homotopyEquivOfHomotopySquare_comp_mkBase</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivOfHomotopySquare_comp_mkBase {f : C(A, X)} {f&#39; : C(A&#39;, X&#39;)}
+    (u : A ≃ₕ A&#39;) (v : X ≃ₕ X&#39;) (H : (v.toFun.comp f).Homotopy (f&#39;.comp u.toFun)) :
+    (homotopyEquivOfHomotopySquare u v H).toFun.comp (mkBase f) = (mkBase f&#39;).comp v.toFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L763">Source · L763 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-959ae1175bf8b35a">
+<h3><a href="#d-959ae1175bf8b35a">TauCeti.MappingCone.homotopyEquivOfHomotopy</a></h3>
+<p>Homotopic maps have homotopy equivalent mapping cones under the codomain: a homotopy H : f₀ ≃ f₁ induces MappingCone f₀ ≃ₕ MappingCone f₁ fixing X via mkBase.</p><pre class="source" tabindex="0"><code>def homotopyEquivOfHomotopy {f₀ f₁ : C(A, X)} (H : f₀.Homotopy f₁) :
+    MappingCone f₀ ≃ₕ MappingCone f₁ :=
+  ((HomotopyPushout.homeomorphMappingCone.{u, v, 0} f₀).symm.toHomotopyEquiv.trans
+    (HomotopyPushout.congrHomotopyEquiv H
+      (ContinuousMap.Homotopy.refl (ContinuousMap.const A ())))).trans
+    (HomotopyPushout.homeomorphMappingCone.{u, v, 0} f₁).toHomotopyEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L770">Source · L770 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04e94362e5b83793">
+<h3><a href="#d-04e94362e5b83793">TauCeti.MappingCone.homotopyEquivOfHomotopy_mkBase</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivOfHomotopy_mkBase {f₀ f₁ : C(A, X)} (H : f₀.Homotopy f₁) (x : X) :
+    homotopyEquivOfHomotopy H (mkBase f₀ x) = mkBase f₁ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L778">Source · L778 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d7f84a42a10eb99">
+<h3><a href="#d-4d7f84a42a10eb99">TauCeti.MappingCone.homotopyEquivOfHomotopy_comp_mkBase</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivOfHomotopy_comp_mkBase {f₀ f₁ : C(A, X)} (H : f₀.Homotopy f₁) :
+    (homotopyEquivOfHomotopy H).toFun.comp (mkBase f₀) = mkBase f₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L787">Source · L787 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce52b1dfa3861262">
+<h3><a href="#d-ce52b1dfa3861262">HomotopyPushout.homotopyEquivLeftOfRightEquiv</a></h3>
+<p>Gluing lemma for homotopy pushouts (right leg an equivalence): if g : A ≃ₕ Y, then inl f g.toFun : X → HomotopyPushout f g.toFun is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>def homotopyEquivLeftOfRightEquiv (f : C(A, X)) (g : A ≃ₕ Y) : X ≃ₕ HomotopyPushout f g.toFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L805">Source · L805 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ab3c8d023c57cb4">
+<h3><a href="#d-5ab3c8d023c57cb4">HomotopyPushout.homotopyEquivLeftOfRightEquiv_toFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivLeftOfRightEquiv_toFun (f : C(A, X)) (g : A ≃ₕ Y) :
+    (homotopyEquivLeftOfRightEquiv f g).toFun = inl f g.toFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L824">Source · L824 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d242b896bdf0d60f">
+<h3><a href="#d-d242b896bdf0d60f">HomotopyPushout.homotopyEquivLeftOfRightEquiv_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivLeftOfRightEquiv_apply (f : C(A, X)) (g : A ≃ₕ Y) (x : X) :
+    homotopyEquivLeftOfRightEquiv f g x = inl f g.toFun x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L828">Source · L828 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bdb2170e9f04aa4">
+<h3><a href="#d-7bdb2170e9f04aa4">HomotopyPushout.homotopyEquivRightOfLeftEquiv</a></h3>
+<p>Gluing lemma for homotopy pushouts (left leg an equivalence): if f : A ≃ₕ X, then inr f.toFun g : Y → HomotopyPushout f.toFun g is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>def homotopyEquivRightOfLeftEquiv (f : A ≃ₕ X) (g : C(A, Y)) : Y ≃ₕ HomotopyPushout f.toFun g :=
+  let e : Y ≃ₕ HomotopyPushout f.toFun g :=
+    (homotopyEquivLeftOfRightEquiv g f).trans (symmHomeomorph g f.toFun).toHomotopyEquiv
+  have he : e.toFun = inr f.toFun g := ContinuousMap.ext fun y ↦ by
+    change symmHomeomorph g f.toFun (homotopyEquivLeftOfRightEquiv g f y) = inr f.toFun g y
+    rw [homotopyEquivLeftOfRightEquiv_apply, symmHomeomorph_inl]
+  { toFun := inr f.toFun g, invFun := e.invFun, left_inv := he ▸ e.left_inv,
+    right_inv := he ▸ e.right_inv }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L833">Source · L833 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-910fedbc2c8c8019">
+<h3><a href="#d-910fedbc2c8c8019">HomotopyPushout.homotopyEquivRightOfLeftEquiv_toFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivRightOfLeftEquiv_toFun (f : A ≃ₕ X) (g : C(A, Y)) :
+    (homotopyEquivRightOfLeftEquiv f g).toFun = inr f.toFun g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L843">Source · L843 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc89b5d6a1b67596">
+<h3><a href="#d-bc89b5d6a1b67596">HomotopyPushout.homotopyEquivRightOfLeftEquiv_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivRightOfLeftEquiv_apply (f : A ≃ₕ X) (g : C(A, Y)) (y : Y) :
+    homotopyEquivRightOfLeftEquiv f g y = inr f.toFun g y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L847">Source · L847 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5be5f7bfdc3853e">
+<h3><a href="#d-f5be5f7bfdc3853e">CategoryTheory.IsPushout.exists_homotopyEquiv_inl_of_isEmbedding_inl</a></h3>
+<p>Gluing lemma for strict pushouts (case 1: attaching along a cofibration i): if IsPushout i g j k in TopCat, i is an embedding whose range has the homotopy extension property, and g is a homotopy equivalence, then j : X → P is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_inl_of_isEmbedding_inl (h : IsPushout i g j k)
+    (hi : IsEmbedding i) (hiA : TauCeti.HasHomotopyExtensionProperty (range i))
+    (e : A ≃ₕ B) (hg : e.toFun = g.hom) : ∃ e&#39; : X ≃ₕ P, e&#39;.toFun = j.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L860">Source · L860 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebe0b4305385499e">
+<h3><a href="#d-ebe0b4305385499e">CategoryTheory.IsPushout.exists_homotopyEquiv_inl_of_isEmbedding_inr</a></h3>
+<p>Gluing lemma for strict pushouts (case 2: cofibration homotopy equivalence g): if IsPushout i g j k in TopCat, g is an embedding whose range has the homotopy extension property, and g is a homotopy equivalence, then j : X → P is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_inl_of_isEmbedding_inr (h : IsPushout i g j k)
+    (hg_emb : IsEmbedding g) (hgA : TauCeti.HasHomotopyExtensionProperty (range g))
+    (e : A ≃ₕ B) (hg : e.toFun = g.hom) : ∃ e&#39; : X ≃ₕ P, e&#39;.toFun = j.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L877">Source · L877 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7ebfb2356b92719">
+<h3><a href="#d-d7ebfb2356b92719">HomotopyPushout.fromMappingCylinderRight</a></h3>
+<p>The canonical map MappingCylinder g → HomotopyPushout f g sending the cylinder I × A to mkCyl f g and the base Y to inr f g.</p><pre class="source" tabindex="0"><code>def fromMappingCylinderRight (f : C(A, X)) (g : C(A, Y)) :
+    C(TauCeti.MappingCylinder g, HomotopyPushout f g) :=
+  TauCeti.MappingCylinder.lift (mkCyl f g) (inr f g) mkCyl_one</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L940">Source · L940 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-405a64f20ae2ef54">
+<h3><a href="#d-405a64f20ae2ef54">HomotopyPushout.fromMappingCylinderRight_mkCyl</a></h3>
+<pre class="source" tabindex="0"><code>theorem fromMappingCylinderRight_mkCyl (f : C(A, X)) (g : C(A, Y)) (p : I × A) :
+    fromMappingCylinderRight f g (TauCeti.MappingCylinder.mkCyl g p) = mkCyl f g p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L945">Source · L945 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4524379212469847">
+<h3><a href="#d-4524379212469847">HomotopyPushout.fromMappingCylinderRight_mkBase</a></h3>
+<pre class="source" tabindex="0"><code>theorem fromMappingCylinderRight_mkBase (f : C(A, X)) (g : C(A, Y)) (y : Y) :
+    fromMappingCylinderRight f g (TauCeti.MappingCylinder.mkBase g y) = inr f g y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L950">Source · L950 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ef3b7cc1f4d3dde">
+<h3><a href="#d-2ef3b7cc1f4d3dde">HomotopyPushout.fromMappingCylinderRight_incl</a></h3>
+<pre class="source" tabindex="0"><code>theorem fromMappingCylinderRight_incl (f : C(A, X)) (g : C(A, Y)) (a : A) :
+    fromMappingCylinderRight f g (TauCeti.MappingCylinder.incl g a) = inl f g (f a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L955">Source · L955 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac3029488a300c8a">
+<h3><a href="#d-ac3029488a300c8a">HomotopyPushout.isPushout_mappingCylinderRight</a></h3>
+<p>HomotopyPushout f.hom g.hom is the pushout in TopCat of f : A ⟶ X and the mapping cylinder inclusion MappingCylinder.incl g.hom : A ⟶ MappingCylinder g.hom.</p><pre class="source" tabindex="0"><code>theorem isPushout_mappingCylinderRight {A X Y : TopCat.{u}} (f : A ⟶ X) (g : A ⟶ Y) :
+    IsPushout f (TopCat.ofHom (TauCeti.MappingCylinder.incl g.hom))
+      (TopCat.ofHom (inl f.hom g.hom))
+      (TopCat.ofHom (fromMappingCylinderRight f.hom g.hom))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L962">Source · L962 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d12a9ee79109069">
+<h3><a href="#d-7d12a9ee79109069">HomotopyPushout.toPushout</a></h3>
+<p>Canonical comparison map HomotopyPushout f.hom g.hom → P to a strict pushout in TopCat, collapsing the cylinder fibers to the glued image in P.</p><pre class="source" tabindex="0"><code>def toPushout (h : IsPushout f g j k) : C(HomotopyPushout f.hom g.hom, P) :=
+  desc j.hom k.hom ((ContinuousMap.Homotopy.refl (j.hom.comp f.hom)).cast rfl
+    (by rw [← TopCat.hom_comp, ← TopCat.hom_comp, h.w]))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1008">Source · L1008 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4dc0889b6736a538">
+<h3><a href="#d-4dc0889b6736a538">HomotopyPushout.toPushout_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem toPushout_inl (h : IsPushout f g j k) (x : X) :
+    toPushout h (inl f.hom g.hom x) = j x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1013">Source · L1013 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4743fc627f135203">
+<h3><a href="#d-4743fc627f135203">HomotopyPushout.toPushout_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem toPushout_inr (h : IsPushout f g j k) (y : Y) :
+    toPushout h (inr f.hom g.hom y) = k y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1017">Source · L1017 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9827232752f33a84">
+<h3><a href="#d-9827232752f33a84">HomotopyPushout.toPushout_mkCyl</a></h3>
+<pre class="source" tabindex="0"><code>theorem toPushout_mkCyl (h : IsPushout f g j k) (p : I × A) :
+    toPushout h (mkCyl f.hom g.hom p) = j (f p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1021">Source · L1021 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3f750c1f3670a45">
+<h3><a href="#d-e3f750c1f3670a45">HomotopyPushout.toPushout_comp_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem toPushout_comp_inl (h : IsPushout f g j k) :
+    (toPushout h).comp (inl f.hom g.hom) = j.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1025">Source · L1025 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-865494b100f8a80e">
+<h3><a href="#d-865494b100f8a80e">HomotopyPushout.toPushout_comp_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem toPushout_comp_inr (h : IsPushout f g j k) :
+    (toPushout h).comp (inr f.hom g.hom) = k.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1029">Source · L1029 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f825ec083b9a9af0">
+<h3><a href="#d-f825ec083b9a9af0">HomotopyPushout.homotopyEquivPushoutOfLeft</a></h3>
+<p>Strict pushout along a left cofibration is homotopy equivalent to the homotopy pushout: if IsPushout f g j k in TopCat and f is an embedding whose range has the homotopy extension property, then toPushout h : HomotopyPushout f.hom g.hom → P is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>def homotopyEquivPushoutOfLeft (h : IsPushout f g j k) (hf : IsEmbedding f)
+    (hfA : TauCeti.HasHomotopyExtensionProperty (range f)) : HomotopyPushout f.hom g.hom ≃ₕ P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1035">Source · L1035 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00ad639dee6f38a8">
+<h3><a href="#d-00ad639dee6f38a8">HomotopyPushout.homotopyEquivPushoutOfLeft_toFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivPushoutOfLeft_toFun (h : IsPushout f g j k) (hf : IsEmbedding f)
+    (hfA : TauCeti.HasHomotopyExtensionProperty (range f)) :
+    (homotopyEquivPushoutOfLeft h hf hfA).toFun = toPushout h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1070">Source · L1070 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e79e2f8807a0f31d">
+<h3><a href="#d-e79e2f8807a0f31d">HomotopyPushout.homotopyEquivPushoutOfLeft_comp_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivPushoutOfLeft_comp_inl (h : IsPushout f g j k) (hf : IsEmbedding f)
+    (hfA : TauCeti.HasHomotopyExtensionProperty (range f)) :
+    (homotopyEquivPushoutOfLeft h hf hfA).toFun.comp (inl f.hom g.hom) = j.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1075">Source · L1075 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b4548905a225b8d9">
+<h3><a href="#d-b4548905a225b8d9">HomotopyPushout.homotopyEquivPushoutOfLeft_comp_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivPushoutOfLeft_comp_inr (h : IsPushout f g j k) (hf : IsEmbedding f)
+    (hfA : TauCeti.HasHomotopyExtensionProperty (range f)) :
+    (homotopyEquivPushoutOfLeft h hf hfA).toFun.comp (inr f.hom g.hom) = k.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1080">Source · L1080 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1cb30363e948539a">
+<h3><a href="#d-1cb30363e948539a">HomotopyPushout.homotopyEquivPushoutOfRight</a></h3>
+<p>Strict pushout along a right cofibration is homotopy equivalent to the homotopy pushout: if IsPushout f g j k in TopCat and g is an embedding whose range has the homotopy extension property, then toPushout h : HomotopyPushout f.hom g.hom → P is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>def homotopyEquivPushoutOfRight (h : IsPushout f g j k) (hg : IsEmbedding g)
+    (hgA : TauCeti.HasHomotopyExtensionProperty (range g)) : HomotopyPushout f.hom g.hom ≃ₕ P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1087">Source · L1087 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e65ebd3365c8aff">
+<h3><a href="#d-9e65ebd3365c8aff">HomotopyPushout.homotopyEquivPushoutOfRight_toFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivPushoutOfRight_toFun (h : IsPushout f g j k) (hg : IsEmbedding g)
+    (hgA : TauCeti.HasHomotopyExtensionProperty (range g)) :
+    (homotopyEquivPushoutOfRight h hg hgA).toFun = toPushout h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1109">Source · L1109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b3940e88492fbd4">
+<h3><a href="#d-9b3940e88492fbd4">HomotopyPushout.homotopyEquivPushoutOfRight_comp_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivPushoutOfRight_comp_inl (h : IsPushout f g j k) (hg : IsEmbedding g)
+    (hgA : TauCeti.HasHomotopyExtensionProperty (range g)) :
+    (homotopyEquivPushoutOfRight h hg hgA).toFun.comp (inl f.hom g.hom) = j.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1114">Source · L1114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f14d03c7f3b19c55">
+<h3><a href="#d-f14d03c7f3b19c55">HomotopyPushout.homotopyEquivPushoutOfRight_comp_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivPushoutOfRight_comp_inr (h : IsPushout f g j k) (hg : IsEmbedding g)
+    (hgA : TauCeti.HasHomotopyExtensionProperty (range g)) :
+    (homotopyEquivPushoutOfRight h hg hgA).toFun.comp (inr f.hom g.hom) = k.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1119">Source · L1119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-724f6878effaf865">
+<h3><a href="#d-724f6878effaf865">TauCeti.MappingCone.homotopyEquivTopSuspensionOfContractible</a></h3>
+<p>Mapping cone of a map into a contractible space is homotopy equivalent to the unreduced suspension: for any f : C(A, X) with [ContractibleSpace X], TauCeti.MappingCone f ≃ₕ TauCeti.TopSuspension A, sending the base mkBase f x to TauCeti.TopSuspension.south A.</p><pre class="source" tabindex="0"><code>def homotopyEquivTopSuspensionOfContractible (f : C(A, X)) [ContractibleSpace X] :
+    MappingCone f ≃ₕ TopSuspension A :=
+  let v : X ≃ₕ Unit := Classical.choice (ContractibleSpace.hequiv_unit X)
+  have hv : v.toFun.comp f = (ContinuousMap.const A ()).comp (ContinuousMap.id A) :=
+    ContinuousMap.ext fun _ ↦ rfl
+  (homotopyEquivOfHomotopySquare (ContinuousMap.HomotopyEquiv.refl A) v
+    ((ContinuousMap.Homotopy.refl _).cast rfl hv)).trans
+    (TopSuspension.homeomorphMappingConeConst (X := A)).symm.toHomotopyEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1136">Source · L1136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9b294e65d9e7509">
+<h3><a href="#d-c9b294e65d9e7509">TauCeti.MappingCone.homotopyEquivTopSuspensionOfContractible_mkBase</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopyEquivTopSuspensionOfContractible_mkBase (f : C(A, X)) [ContractibleSpace X]
+    (x : X) : homotopyEquivTopSuspensionOfContractible f (mkBase f x) = TopSuspension.south A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1146">Source · L1146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-addd2a93efa120e1">
+<h3><a href="#d-addd2a93efa120e1">TauCeti.MappingCone.simplyConnectedSpace_const_circle_real</a></h3>
+<p>Positive [Nontrivial] witness: for the constant map Circle → ℝ into the contractible space ℝ, the mapping cone is homotopy equivalent to TopSuspension Circle and hence simply connected.</p><pre class="source" tabindex="0"><code>theorem simplyConnectedSpace_const_circle_real :
+    SimplyConnectedSpace (MappingCone (ContinuousMap.const Circle (0 : ℝ)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1158">Source · L1158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b7679d71c5aac48">
+<h3><a href="#d-0b7679d71c5aac48">TauCeti.MappingCone.homotopyEquivCircleConstBoolReal</a></h3>
+<p>Concrete [Nontrivial] witness: the mapping cone of const Bool (0 : ℝ) is homotopy equivalent to Circle.</p><pre class="source" tabindex="0"><code>def homotopyEquivCircleConstBoolReal :
+    MappingCone (ContinuousMap.const Bool (0 : ℝ)) ≃ₕ Circle :=
+  (homotopyEquivTopSuspensionOfContractible (ContinuousMap.const Bool (0 : ℝ))).trans
+    topSuspensionBoolHomeomorphCircle.toHomotopyEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1165">Source · L1165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11c11cbb4dc13995">
+<h3><a href="#d-11c11cbb4dc13995">TauCeti.MappingCone.not_simplyConnectedSpace_const_bool_real</a></h3>
+<p>Sharpness witness: the mapping cone of const Bool (0 : ℝ) is not simply connected (and hence not contractible), showing that path-connectedness of the domain is essential in simplyConnectedSpace_const_circle_real.</p><pre class="source" tabindex="0"><code>theorem not_simplyConnectedSpace_const_bool_real :
+    ¬ SimplyConnectedSpace (MappingCone (ContinuousMap.const Bool (0 : ℝ)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1173">Source · L1173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-866870fdfcc1f383">
+<h3><a href="#d-866870fdfcc1f383">HomotopyPushout.contractibleSpace_const_circle_id</a></h3>
+<p>Positive witness for homotopyEquivLeftOfRightEquiv: HomotopyPushout (const Circle ()) id is homotopy equivalent to PUnit and hence contractible.</p><pre class="source" tabindex="0"><code>theorem contractibleSpace_const_circle_id :
+    ContractibleSpace
+      (HomotopyPushout (ContinuousMap.const Circle PUnit.unit) (ContinuousMap.id Circle))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1185">Source · L1185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df262331ce74c5f3">
+<h3><a href="#d-df262331ce74c5f3">HomotopyPushout.homotopyEquivCircleConstBoolPUnit</a></h3>
+<p>Concrete [Nontrivial] witness: HomotopyPushout (const Bool ()) (const Bool ()) is homotopy equivalent to Circle.</p><pre class="source" tabindex="0"><code>def homotopyEquivCircleConstBoolPUnit :
+    HomotopyPushout (ContinuousMap.const Bool PUnit.unit) (ContinuousMap.const Bool PUnit.unit) ≃ₕ
+      Circle :=
+  ((homotopyEquivMappingConeOfContractible
+    (ContinuousMap.const Bool PUnit.unit) (ContinuousMap.const Bool PUnit.unit)).trans
+    (TauCeti.MappingCone.homotopyEquivTopSuspensionOfContractible
+      (ContinuousMap.const Bool PUnit.unit))).trans
+    TauCeti.topSuspensionBoolHomeomorphCircle.toHomotopyEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1193">Source · L1193 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-438e80951732e5b1">
+<h3><a href="#d-438e80951732e5b1">HomotopyPushout.not_simplyConnectedSpace_const_bool_punit</a></h3>
+<p>Non-tautology witness: HomotopyPushout (const Bool ()) (const Bool ()) is not simply connected (contrasting with contractibleSpace_const_circle_id).</p><pre class="source" tabindex="0"><code>theorem not_simplyConnectedSpace_const_bool_punit :
+    ¬ SimplyConnectedSpace
+      (HomotopyPushout (ContinuousMap.const Bool PUnit.unit)
+        (ContinuousMap.const Bool PUnit.unit))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/CofiberGluing.lean#L1204">Source · L1204 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.FundamentalGroup.Suspension/">PaperLib.AlgebraicTopology.FundamentalGroup.Suspension</a><a class="ref" href="../../modules/PaperLib.Topology.Homotopy.HomotopyLimit/">PaperLib.Topology.Homotopy.HomotopyLimit</a><span class="ref muted">TauCeti.Topology.Homotopy.Extension.Pushout</span><span class="ref muted">TauCeti.Topology.Homotopy.Extension.DeformationRetract</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Nerve.HomotopyNerveMap/">TopComb.Nerve.HomotopyNerveMap</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.HomotopyNerve/">PaperLib.AlgebraicTopology.SimplicialComplex.HomotopyNerve</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

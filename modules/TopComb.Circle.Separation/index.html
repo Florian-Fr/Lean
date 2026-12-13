@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Circle.Separation · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Separation</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Separating a small subset of the circle from its antipode by products of linear forms</h1>
+<p>Let C be a finite nonempty subset of the unit circle S¹ ⊂ ℝ² whose points are at pairwise angle less than 2πl/(2l+1). Then an odd number, at most 2l − 1, of linear forms on ℝ² have a product that is positive on C (TopComb.Circle.circle_clique_separation); being of odd degree, that product is negative on −C.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Circle.Separation</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Circle/Separation.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0fbe57b46fc1af0d">
+<h3><a href="#d-0fbe57b46fc1af0d">TopComb.Circle.exists_halfTurn_rep</a></h3>
+<p>Every unoriented line in the circle is represented by a phase in the half-open interval starting at any prescribed angle.</p><pre class="source" tabindex="0"><code>theorem exists_halfTurn_rep (u : ℝ) (x : Rips.S 1) :
+    ∃ a ∈ Ico (0:ℝ) π, x = circlePoint (u+a) ∨ x = -circlePoint (u+a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Circle/Separation.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd886ddacb38bfcb">
+<h3><a href="#d-bd886ddacb38bfcb">TopComb.Circle.exists_signed_samples_of_radius</a></h3>
+<p>Sorting the projected sample on one half-turn, with its initial point repeated at the far end using the opposite sign. Distinct signs force a gap of more than π-r.</p><pre class="source" tabindex="0"><code>theorem exists_signed_samples_of_radius {r : ℝ} (hr : r &lt; π) (C : Finset (Rips.S 1))
+    (hne : C.Nonempty) (hclose : ∀ x ∈ C, ∀ y ∈ C, Rips.θ x y &lt; r) :
+    ∃ u : ℝ, ∃ N : ℕ, ∃ t : Fin (N+1) → ℝ, ∃ b : Fin (N+1) → Bool,
+      t 0 = 0 ∧ t (Fin.last N) = π ∧ b 0 = true ∧ b (Fin.last N) = false ∧ StrictMono t ∧
+      (∀ i : Fin N, b i.castSucc ≠ b i.succ → π-r &lt; t i.succ-t i.castSucc) ∧
+      ∀ x ∈ C, ∃ i, x = if b i then circlePoint (u+t i) else -circlePoint (u+t i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Circle/Separation.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69d63e22a139b11f">
+<h3><a href="#d-69d63e22a139b11f">TopComb.Circle.exists_signed_samples</a></h3>
+<p>The angular radius from the circle critical-scale formula gives the explicit gap π/(2l+1) at each sign change.</p><pre class="source" tabindex="0"><code>theorem exists_signed_samples {l : ℕ} (hl : 0 &lt; l) (C : Finset (Rips.S 1))
+    (hne : C.Nonempty) (hclose : ∀ x ∈ C, ∀ y ∈ C, Rips.θ x y &lt; 2*π*l/(2*(l:ℝ)+1)) :
+    ∃ u : ℝ, ∃ N : ℕ, ∃ t : Fin (N+1) → ℝ, ∃ b : Fin (N+1) → Bool,
+      t 0 = 0 ∧ t (Fin.last N) = π ∧ b 0 = true ∧ b (Fin.last N) = false ∧ StrictMono t ∧
+      (∀ i : Fin N, b i.castSucc ≠ b i.succ → π/(2*(l:ℝ)+1) &lt; t i.succ-t i.castSucc) ∧
+      ∀ x ∈ C, ∃ i, x = if b i then circlePoint (u+t i) else -circlePoint (u+t i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Circle/Separation.lean#L152">Source · L152 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Circle.lean#L24">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b65e30f826eeefe9">
+<h3><a href="#d-b65e30f826eeefe9">TopComb.Circle.CircleTransitions.changes</a></h3>
+<p>Intervals between successive samples whose endpoint signs differ.</p><pre class="source" tabindex="0"><code>def changes {N : ℕ} (b : Fin (N+1) → Bool) : Finset (Fin N) :=
+  univ.filter fun i =&gt; b i.castSucc ≠ b i.succ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Circle/Separation.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c9d322fee513536">
+<h3><a href="#d-3c9d322fee513536">TopComb.Circle.CircleTransitions.preceding</a></h3>
+<p>The intervals in which a sign change occurred before sample i.</p><pre class="source" tabindex="0"><code>def preceding {N : ℕ} (b : Fin (N+1) → Bool) (i : Fin (N+1)) : Finset (Fin N) :=
+  (changes b).filter fun j =&gt; j.val &lt; i.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Circle/Separation.lean#L178">Source · L178 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b32f5bf78dce8290">
+<h3><a href="#d-b32f5bf78dce8290">TopComb.Circle.CircleTransitions.signed_prefix</a></h3>
+<p>The sign at a sample records the parity of preceding transitions.</p><pre class="source" tabindex="0"><code>theorem signed_prefix {N : ℕ} (b : Fin (N+1) → Bool) (h₀ : b 0 = true)
+    (i : Fin (N+1)) : (-1:ℝ)^(preceding b i).card = if b i then 1 else -1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Circle/Separation.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5c65bc760b60ffa">
+<h3><a href="#d-a5c65bc760b60ffa">TopComb.Circle.CircleTransitions.odd_card_changes</a></h3>
+<p>Opposite endpoint signs force an odd number of transitions.</p><pre class="source" tabindex="0"><code>theorem odd_card_changes {N : ℕ} (b : Fin (N+1) → Bool) (h₀ : b 0 = true)
+    (h₁ : b (Fin.last N) = false) : Odd (changes b).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Circle/Separation.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-871b4bcbb6d143e5">
+<h3><a href="#d-871b4bcbb6d143e5">TopComb.Circle.CircleTransitions.card_changes_le</a></h3>
+<p>If each transition costs more than P/(2l+1) in an interval of length P, at most 2l−1 transitions occur.</p><pre class="source" tabindex="0"><code>theorem card_changes_le {N l : ℕ} {P : ℝ} (hP : 0&lt;P)
+    (t : Fin (N+1) → ℝ) (b : Fin (N+1) → Bool) (first : t 0=0) (last : t (Fin.last N)=P)
+    (h₀ : b 0=true) (h₁ : b (Fin.last N)=false) (ht : StrictMono t)
+    (gap : ∀ i : Fin N, b i.castSucc ≠ b i.succ → P/(2*(l:ℝ)+1) &lt; t i.succ-t i.castSucc) :
+    (changes b).card ≤ 2*l-1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Circle/Separation.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Circle.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-338cda23be6a8094">
+<h3><a href="#d-338cda23be6a8094">TopComb.Circle.CircleTransitions.exists_separator_of_samples</a></h3>
+<p>Put one line through each gap separating opposite signs, with the cut at the midpoint of the gap. At a given sample the sign of the resulting product depends precisely on how many such lines the half-circle has already crossed.</p><pre class="source" tabindex="0"><code>theorem exists_separator_of_samples {N l : ℕ} (u : ℝ) (t : Fin (N+1) → ℝ)
+    (b : Fin (N+1) → Bool) (first : t 0=0) (last : t (Fin.last N)=π)
+    (h₀ : b 0=true) (h₁ : b (Fin.last N)=false) (ht : StrictMono t)
+    (gap : ∀ i : Fin N, b i.castSucc ≠ b i.succ → π/(2*(l:ℝ)+1) &lt; t i.succ-t i.castSucc) :
+    ∃ L : List (EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] ℝ),
+      Odd L.length ∧ L.length ≤ 2*l-1 ∧ ∀ i,
+        0 &lt; (L.map fun f =&gt; f (if b i then (circlePoint (u+t i)).val
+          else -(circlePoint (u+t i)).val)).prod</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Circle/Separation.lean#L268">Source · L268 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Circle.lean#L34">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c33b1307a8748b64">
+<h3><a href="#d-c33b1307a8748b64">TopComb.Circle.circle_clique_separation</a></h3>
+<p>A finite subset of the circle with pairwise angles less than 2πl/(2l+1) is strictly separated from its antipode by an odd product of at most 2l − 1 linear forms (the separation step of Theorem 5.1 of arXiv:2301.00246, used for Lemma 2.1 of arXiv:2106.14677).</p><pre class="source" tabindex="0"><code>theorem circle_clique_separation (l : ℕ) (hl : 0 &lt; l) (C : Finset (Rips.S 1)) (hne : C.Nonempty)
+    (hclose : ∀ x ∈ C, ∀ y ∈ C, Rips.θ x y &lt; 2*π*l/(2*(l:ℝ)+1)) :
+    ∃ L : List (EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] ℝ), Odd L.length ∧ L.length ≤ 2*l-1 ∧
+      ∀ x ∈ C, 0 &lt; (L.map fun g =&gt; g x.val).prod</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Circle/Separation.lean#L331">Source · L331 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Circle.lean#L39">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><a class="ref" href="../../modules/TopComb.Rips.CircleSample/">TopComb.Rips.CircleSample</a><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Complex.Arg</span><span class="ref muted">Mathlib.Algebra.Order.ToIntervalMod</span><span class="ref muted">Mathlib.Data.Finset.Sort</span><span class="ref muted">Mathlib.Tactic</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Circle.TrigMoment/">TopComb.Circle.TrigMoment</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

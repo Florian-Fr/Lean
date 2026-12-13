@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.AlgebraicTopology.SimplicialComplex.FaceVector.HVector · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>HVector</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Binomial h-Vector Formulas, Dual Face Reconstruction, and Join Multiplicativity</h1>
+<p>Explicit binomial formulas for simplicial h-numbers, dual polynomial and augmented face-count reconstruction from the h-vector, boundary evaluations h_0, h_1, ∑ h_k, and h_d, simplicial join multiplicativity for f- and h-polynomials (and h-number convolution), and cone invariance of h-polynomials and h-numbers.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.AlgebraicTopology.SimplicialComplex.FaceVector.HVector</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9c6ced7436e7a203">
+<h3><a href="#d-9c6ced7436e7a203">PreAbstractSimplicialComplex.hNumber_eq_sum</a></h3>
+<p>Explicit binomial formula for h_k(K, d) when k ≤ d.</p><pre class="source" tabindex="0"><code>theorem hNumber_eq_sum {K : PreAbstractSimplicialComplex ι} {d k : ℕ} (hk : k ≤ d) :
+    K.hNumber d k =
+      ∑ i ∈ Finset.range (k + 1),
+        (-1 : ℤ) ^ (k - i) * ((d - i).choose (k - i) : ℤ) * (K.augFaceCount i : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65de25eae92b9609">
+<h3><a href="#d-65de25eae92b9609">PreAbstractSimplicialComplex.hNumber_eq_zero_of_lt</a></h3>
+<p>For d &lt; k, the k-th h-number h_k(K, d) vanishes.</p><pre class="source" tabindex="0"><code>theorem hNumber_eq_zero_of_lt {K : PreAbstractSimplicialComplex ι} {d k : ℕ} (hk : d &lt; k) :
+    K.hNumber d k = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2edb2c1549363fd7">
+<h3><a href="#d-2edb2c1549363fd7">PreAbstractSimplicialComplex.fPolynomial_eq_sum_hNumber</a></h3>
+<p>Dual polynomial reconstruction: F_{K, d}(X) = ∑_{k = 0}^d h_k(K, d) X^k (1 + X)^{d - k}.</p><pre class="source" tabindex="0"><code>theorem fPolynomial_eq_sum_hNumber (K : PreAbstractSimplicialComplex ι) (d : ℕ) :
+    K.fPolynomial d =
+      ∑ k ∈ Finset.range (d + 1),
+        Polynomial.C (K.hNumber d k) * Polynomial.X ^ k * (1 + Polynomial.X) ^ (d - k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8a625aee1bf213f">
+<h3><a href="#d-e8a625aee1bf213f">PreAbstractSimplicialComplex.augFaceCount_eq_sum_hNumber</a></h3>
+<p>Dual face reconstruction: \tilde{f}_j(K) = ∑_{k = 0}^j \binom{d - k}{j - k} h_k(K, d) for j ≤ d.</p><pre class="source" tabindex="0"><code>theorem augFaceCount_eq_sum_hNumber {K : PreAbstractSimplicialComplex ι} {d j : ℕ} (hj : j ≤ d) :
+    (K.augFaceCount j : ℤ) =
+      ∑ k ∈ Finset.range (j + 1), ((d - k).choose (j - k) : ℤ) * K.hNumber d k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce2c629277a5aa2d">
+<h3><a href="#d-ce2c629277a5aa2d">PreAbstractSimplicialComplex.hNumber_zero</a></h3>
+<p>At index 0, h_0(K, d) = 1 for every rank d.</p><pre class="source" tabindex="0"><code>theorem hNumber_zero (K : PreAbstractSimplicialComplex ι) (d : ℕ) : K.hNumber d 0 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05dbdf204c770d1a">
+<h3><a href="#d-05dbdf204c770d1a">PreAbstractSimplicialComplex.hNumber_one</a></h3>
+<p>At index 1 with 1 ≤ d, h_1(K, d) = f_0(K) - d.</p><pre class="source" tabindex="0"><code>theorem hNumber_one {K : PreAbstractSimplicialComplex ι} {d : ℕ} (hd : 1 ≤ d) :
+    K.hNumber d 1 = (K.faceCount 0 : ℤ) - d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8180c4f3e437216">
+<h3><a href="#d-e8180c4f3e437216">PreAbstractSimplicialComplex.eval_one_hPolynomial</a></h3>
+<p>For 1 ≤ d, evaluating H_{K, d}(X) at X = 1 yields f_{d - 1}(K).</p><pre class="source" tabindex="0"><code>theorem eval_one_hPolynomial {K : PreAbstractSimplicialComplex ι} {d : ℕ} (hd : 1 ≤ d) :
+    (K.hPolynomial d).eval 1 = (K.faceCount (d - 1) : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d56655a4fa12ea64">
+<h3><a href="#d-d56655a4fa12ea64">PreAbstractSimplicialComplex.sum_hNumber</a></h3>
+<p>For 1 ≤ d, ∑_{k = 0}^d h_k(K, d) = f_{d - 1}(K).</p><pre class="source" tabindex="0"><code>theorem sum_hNumber {K : PreAbstractSimplicialComplex ι} {d : ℕ} (hd : 1 ≤ d) :
+    ∑ k ∈ Finset.range (d + 1), K.hNumber d k = (K.faceCount (d - 1) : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-084f6b0ab2aa8032">
+<h3><a href="#d-084f6b0ab2aa8032">PreAbstractSimplicialComplex.hNumber_self</a></h3>
+<p>For K finite with face cardinality at most d, h_d(K, d) = (-1)^{d + 1} \tilde{χ}(K).</p><pre class="source" tabindex="0"><code>theorem hNumber_self {K : PreAbstractSimplicialComplex ι} {d : ℕ}
+    (hK : K.faces.Finite) (hd : ∀ σ ∈ K, σ.card ≤ d) :
+    K.hNumber d d = (-1 : ℤ) ^ (d + 1) * K.reducedEulerChar</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db9264b3e69cb564">
+<h3><a href="#d-db9264b3e69cb564">PreAbstractSimplicialComplex.fPolynomial_join</a></h3>
+<p>Simplicial join multiplicativity: F_{K * L, d₁ + d₂}(X) = F_{K, d₁}(X) * F_{L, d₂}(X).</p><pre class="source" tabindex="0"><code>theorem fPolynomial_join {α β : Type*} {K : PreAbstractSimplicialComplex α}
+    {L : PreAbstractSimplicialComplex β} {d₁ d₂ : ℕ}
+    (hK : K.faces.Finite) (hL : L.faces.Finite)
+    (hd₁ : ∀ σ ∈ K, σ.card ≤ d₁) (hd₂ : ∀ τ ∈ L, τ.card ≤ d₂) :
+    (K.join L).fPolynomial (d₁ + d₂) = K.fPolynomial d₁ * L.fPolynomial d₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L252">Source · L252 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fdab34da13059ed1">
+<h3><a href="#d-fdab34da13059ed1">PreAbstractSimplicialComplex.hPolynomial_join</a></h3>
+<p>Simplicial join multiplicativity: H_{K * L, d₁ + d₂}(X) = H_{K, d₁}(X) * H_{L, d₂}(X).</p><pre class="source" tabindex="0"><code>theorem hPolynomial_join {α β : Type*} {K : PreAbstractSimplicialComplex α}
+    {L : PreAbstractSimplicialComplex β} {d₁ d₂ : ℕ}
+    (hK : K.faces.Finite) (hL : L.faces.Finite)
+    (hd₁ : ∀ σ ∈ K, σ.card ≤ d₁) (hd₂ : ∀ τ ∈ L, τ.card ≤ d₂) :
+    (K.join L).hPolynomial (d₁ + d₂) = K.hPolynomial d₁ * L.hPolynomial d₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a156f9f6b611630f">
+<h3><a href="#d-a156f9f6b611630f">PreAbstractSimplicialComplex.hNumber_join</a></h3>
+<p>Convolution formula h_k(K * L, d₁ + d₂) = ∑_{a + b = k} h_a(K, d₁) h_b(L, d₂).</p><pre class="source" tabindex="0"><code>theorem hNumber_join {α β : Type*} {K : PreAbstractSimplicialComplex α}
+    {L : PreAbstractSimplicialComplex β} {d₁ d₂ : ℕ}
+    (hK : K.faces.Finite) (hL : L.faces.Finite)
+    (hd₁ : ∀ σ ∈ K, σ.card ≤ d₁) (hd₂ : ∀ τ ∈ L, τ.card ≤ d₂) (k : ℕ) :
+    (K.join L).hNumber (d₁ + d₂) k =
+      ∑ p ∈ Finset.antidiagonal k, K.hNumber d₁ p.1 * L.hNumber d₂ p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L279">Source · L279 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f19d6be81ea1add8">
+<h3><a href="#d-f19d6be81ea1add8">PreAbstractSimplicialComplex.hPolynomial_cone</a></h3>
+<p>Coning a finite precomplex K of face cardinality ≤ d preserves H_{K, d}(X).</p><pre class="source" tabindex="0"><code>theorem hPolynomial_cone {α : Type*} {K : PreAbstractSimplicialComplex α} {d : ℕ}
+    (hK : K.faces.Finite) (hd : ∀ σ ∈ K, σ.card ≤ d) :
+    (cone K).hPolynomial (d + 1) = K.hPolynomial d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c71bd97690acfa21">
+<h3><a href="#d-c71bd97690acfa21">PreAbstractSimplicialComplex.hNumber_cone</a></h3>
+<p>Coning a finite precomplex K of face cardinality ≤ d preserves all h-numbers.</p><pre class="source" tabindex="0"><code>theorem hNumber_cone {α : Type*} {K : PreAbstractSimplicialComplex α} {d : ℕ}
+    (hK : K.faces.Finite) (hd : ∀ σ ∈ K, σ.card ≤ d) (k : ℕ) :
+    (cone K).hNumber (d + 1) k = K.hNumber d k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/FaceVector/HVector.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.FaceVector.Basic/">PaperLib.AlgebraicTopology.SimplicialComplex.FaceVector.Basic</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.FaceVector.DehnSommerville/">PaperLib.AlgebraicTopology.SimplicialComplex.FaceVector.DehnSommerville</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.Shellability/">PaperLib.AlgebraicTopology.SimplicialComplex.Shellability</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

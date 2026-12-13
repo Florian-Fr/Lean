@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Basic.Defs · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Defs</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Basic definitions: the action on tuples, equivariant maps, supports, simplices, joins</h1>
+<p>The definitions on which the library&#39;s equivariant topology is built, and the statements of two literature inputs. They were the general part of the trusted surface Statement.lean of the formalization of arXiv:2612.02152 (papers/2612.02152); its Theorem 1.3 objects (the poset Q, the order complex Y, the model Hocolim of hocolim(G), its action and its dimension) stay in that file. Section numbers refer to the blueprint of that formalization, papers/2612.02152/docs/blueprint.md.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Basic.Defs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-aff7c3dad282cf8b">
+<h3><a href="#d-aff7c3dad282cf8b">TopComb.tupAct</a></h3>
+<p>𝔖_r acts on r-tuples by (π • x) i = x (π⁻¹ i) (Blueprint 1.2).</p><pre class="source" tabindex="0"><code>def tupAct {r : ℕ} {α : Type*} (π : Equiv.Perm (Fin r)) (x : Fin r → α) : Fin r → α :=
+  fun i =&gt; x (π.symm i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab9fe7964398142f">
+<h3><a href="#d-ab9fe7964398142f">TopComb.IsSrMap</a></h3>
+<p>f is an 𝔖_r-map from X ⊆ E to Y ⊆ F for the actions actE, actF: it is continuous on X, maps X into Y, and f (π • x) = π • f x for x ∈ X.</p><pre class="source" tabindex="0"><code>def IsSrMap {r : ℕ} {E F : Type*} [TopologicalSpace E] [TopologicalSpace F]
+    (actE : Equiv.Perm (Fin r) → E → E) (actF : Equiv.Perm (Fin r) → F → F)
+    (X : Set E) (Y : Set F) (f : E → F) : Prop :=
+  ContinuousOn f X ∧ Set.MapsTo f X Y ∧ ∀ π, ∀ x ∈ X, f (actE π x) = actF π (f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f031001058532d69">
+<h3><a href="#d-f031001058532d69">TopComb.W</a></h3>
+<p>W_r^{⊕d}: the r-tuples of vectors in ℝ^d with sum zero.</p><pre class="source" tabindex="0"><code>def W (r d : ℕ) : Set (Fin r → Fin d → ℝ) :=
+  {y | ∑ i, y i = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d72812611cb7ae9a">
+<h3><a href="#d-d72812611cb7ae9a">TopComb.SW</a></h3>
+<p>The unit sphere S(W_r^{⊕d}) for the Euclidean norm on (ℝ^d)^r.</p><pre class="source" tabindex="0"><code>def SW (r d : ℕ) : Set (Fin r → Fin d → ℝ) :=
+  {y | y ∈ W r d ∧ ∑ i, ∑ j, y i j ^ 2 = 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c19409d923a29c49">
+<h3><a href="#d-c19409d923a29c49">TopComb.supp</a></h3>
+<p>The support {v | x v ≠ 0} of a real vector indexed by a finite type.</p><pre class="source" tabindex="0"><code>def supp {U : Type*} [Fintype U] (x : U → ℝ) : Finset U :=
+  univ.filter (fun v =&gt; x v ≠ 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce8ec3ddf6288067">
+<h3><a href="#d-ce8ec3ddf6288067">TopComb.Simplex</a></h3>
+<p>The simplex Δ_N = {x ≥ 0 | ∑ x = 1} ⊆ ℝ^{N+1}.</p><pre class="source" tabindex="0"><code>def Simplex (N : ℕ) : Set (Fin (N + 1) → ℝ) :=
+  {x | (∀ v, 0 ≤ x v) ∧ ∑ v, x v = 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aefcaeffcc40131a">
+<h3><a href="#d-aefcaeffcc40131a">TopComb.X</a></h3>
+<p>The deleted product X_{N,k} = (sk_k Δ_N)^{×r}_Δ: r-tuples of points of Δ_N, each supported on at most k + 1 vertices, with pairwise disjoint supports.</p><pre class="source" tabindex="0"><code>def X (r N k : ℕ) : Set (Fin r → Fin (N + 1) → ℝ) :=
+  {x | (∀ i, x i ∈ Simplex N ∧ (supp (x i)).card ≤ k + 1) ∧
+    ∀ i j, i ≠ j → Disjoint (supp (x i)) (supp (x j))}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3724832dedc23a4a">
+<h3><a href="#d-3724832dedc23a4a">TopComb.J</a></h3>
+<p>The r-fold deleted join J_N = (Δ_N)^{*r}_Δ: the point t₁x₁ + ⋯ + t_r x_r is recorded as z i = tᵢ xᵢ. So z ≥ 0, the entries sum to 1, and the z i have pairwise disjoint supports.</p><pre class="source" tabindex="0"><code>def J (r N : ℕ) : Set (Fin r → Fin (N + 1) → ℝ) :=
+  {z | (∀ i v, 0 ≤ z i v) ∧ ∑ i, ∑ v, z i v = 1 ∧
+    ∀ i j, i ≠ j → Disjoint (supp (z i)) (supp (z j))}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14d2b55537659bc8">
+<h3><a href="#d-14d2b55537659bc8">TopComb.Cone</a></h3>
+<p>The cone {0} ∪ {c • x | c &gt; 0, x ∈ X}.</p><pre class="source" tabindex="0"><code>def Cone {E : Type*} [AddCommGroup E] [Module ℝ E] (X : Set E) : Set E :=
+  {0} ∪ {a | ∃ c : ℝ, 0 &lt; c ∧ ∃ x ∈ X, a = c • x}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6931f844ee3a12cd">
+<h3><a href="#d-6931f844ee3a12cd">TopComb.Join</a></h3>
+<p>The join X * Y = {(A, B) ∈ Cone X × Cone Y | ω₁ A + ω₂ B = 1}, where ω₁ ≡ 1 on X and ω₂ ≡ 1 on Y (Blueprint §3.3).</p><pre class="source" tabindex="0"><code>def Join {E₁ E₂ : Type*} [AddCommGroup E₁] [Module ℝ E₁] [AddCommGroup E₂] [Module ℝ E₂]
+    (ω₁ : E₁ → ℝ) (ω₂ : E₂ → ℝ) (X : Set E₁) (Y : Set E₂) : Set (E₁ × E₂) :=
+  {p | p.1 ∈ Cone X ∧ p.2 ∈ Cone Y ∧ ω₁ p.1 + ω₂ p.2 = 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c79b7909625266a5">
+<h3><a href="#d-c79b7909625266a5">TopComb.k1</a></h3>
+<p>k₁ = d₁, the smallest entry of the dimension tuple.</p><pre class="source" tabindex="0"><code>def k1 {r : ℕ} (dd : Fin r → ℕ) : ℕ :=
+  ⨅ i, dd i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f902cd541c7a19ae">
+<h3><a href="#d-f902cd541c7a19ae">TopComb.OzaydinInput</a></h3>
+<p>(OZ_{r,D}) Özaydin [paper ref. 32, Thm. 4.2]; Volovikov. If r is a prime power, there is no 𝔖_r-map (Δ_{(r-1)(D+1)})^{*r}_Δ → S(W_r^{⊕(D+1)}). Proved: ozaydinInput (Volovikov/Ozaydin.lean).</p><pre class="source" tabindex="0"><code>def OzaydinInput (r D : ℕ) : Prop :=
+  IsPrimePow r → ¬ ∃ f : (Fin r → Fin ((r - 1) * (D + 1) + 1) → ℝ) → (Fin r → Fin (D + 1) → ℝ),
+    IsSrMap tupAct tupAct (J r ((r - 1) * (D + 1))) (SW r (D + 1)) f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aecaf9d3c32797c1">
+<h3><a href="#d-aecaf9d3c32797c1">TopComb.Realization</a></h3>
+<p>The geometric realization of a collection K of faces on a finite vertex set U: probability vectors on U whose support is a face.</p><pre class="source" tabindex="0"><code>def Realization {U : Type*} [Fintype U] (K : Set (Finset U)) : Set (U → ℝ) :=
+  {p | (∀ u, 0 ≤ p u) ∧ ∑ u, p u = 1 ∧ supp p ∈ K}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e570a8d89b52b6d">
+<h3><a href="#d-9e570a8d89b52b6d">TopComb.AKSInput</a></h3>
+<p>(AKS_r) Avvakumov–Karasev–Skopenkov, arXiv:1908.08731, Thm. 2.2. If r ≥ 2 is not a prime power, then every finite simplicial complex with a free 𝔖_r-action admits an 𝔖_r-map to (ℝ²)^r minus the diagonal. The complex is a set K of nonempty faces closed under nonempty subsets and under the action; freeness means that only π = 1 maps a face onto itself. The hypothesis 2 ≤ r is needed: 1 is not a prime power, a point is a free 𝔖_1-complex, and (ℝ²)^1 minus the diagonal is empty, so without it AKSInput 1 would be false. Proved: AKS.aksInput (AKS/General.lean).</p><pre class="source" tabindex="0"><code>def AKSInput (r : ℕ) : Prop :=
+  2 ≤ r → ¬ IsPrimePow r → ∀ (U : Type) [Fintype U] [MulAction (Equiv.Perm (Fin r)) U]
+    (K : Set (Finset U)),
+    (∀ c ∈ K, c.Nonempty) →
+    (∀ c ∈ K, ∀ c&#39; : Finset U, c&#39; ⊆ c → c&#39;.Nonempty → c&#39; ∈ K) →
+    (∀ (π : Equiv.Perm (Fin r)), ∀ c ∈ K, c.map ⟨(π • ·), MulAction.injective π⟩ ∈ K) →
+    (∀ (π : Equiv.Perm (Fin r)), ∀ c ∈ K, c.map ⟨(π • ·), MulAction.injective π⟩ = c → π = 1) →
+    ∃ f : (U → ℝ) → (Fin r → Fin 2 → ℝ),
+      IsSrMap (fun π p u =&gt; p (π⁻¹ • u)) tupAct (Realization K) {y | ¬ ∀ i j, y i = y j} f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Defs.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><span class="ref muted">Mathlib</span></details>
+<details><summary>Imported by (5)</summary><a class="ref" href="../../modules/TopComb.AKS.Extension/">TopComb.AKS.Extension</a><a class="ref" href="../../modules/TopComb.Basic.Action/">TopComb.Basic.Action</a><a class="ref" href="../../modules/TopComb.Homotopy.OffDiag/">TopComb.Homotopy.OffDiag</a><a class="ref" href="../../modules/ColorfulKomiya.DIntervals/">ColorfulKomiya.DIntervals</a><a class="ref" href="../../modules/AdmissiblePrescribable.Statement/">AdmissiblePrescribable.Statement</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

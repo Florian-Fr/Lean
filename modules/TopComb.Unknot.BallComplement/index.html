@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.BallComplement · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>BallComplement</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The complement of a ball in a sphere is a ball</h1>
+<p>TopComb.UKCollar.ballComplementStmt : BallComplementStmt (RS Cor. 3.13), by induction on the dimension, together with the outside collar of a ball in a manifold (TopComb.UKCollar.ballCollarStmt : BallCollarStmt) and the star form (TopComb.UKCollar.starComplement_of_mem, TopComb.UKCollar.starComplementStmt). StarComplementStmt assumes p ∈ S; without it the statement is false (L = ∅, p ∉ S).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.BallComplement</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-09d0899d85f294b9">
+<h3><a href="#d-09d0899d85f294b9">TopComb.UKCollar.exists_shell_absorb</a></h3>
+<p>The shell of B is an external collar of ∂B, and it is absorbed. For a PL (m+1)-ball B = e(crossBall) in a PL manifold M, off ∂M, and 0 &lt; ε &lt; 1, the shell e({ε ≤ ‖x‖₁ ≤ 1}) is the image of an external collar αf of ∂B on cl(M − B), and cl(M − B) ≅ cl(M − B) ∪ shell by a PL homeomorphism that is y ↦ αf (y, 1) on ∂B.</p><pre class="source" tabindex="0"><code>theorem exists_shell_absorb {m : ℕ} (hBC : BallComplementIn m) {M B : Set E}
+    (hM : IsPLManifold (m + 1) M) (e : PLEquiv (crossBall (m + 1)) B) (hBM : B ⊆ M)
+    (hint : B ∩ plManifoldBoundary m M = ∅) {ε : ℝ} (hε0 : 0 &lt; ε) (hε1 : ε &lt; 1) :
+    ∃ αf : E × ℝ → E, ExtCollar (closure (M \ B)) (plBoundary (m + 1) B) αf ∧
+      αf &#39;&#39; (plBoundary (m + 1) B ×ˢ Icc 0 1) =
+        {z | ∃ x, ∃ hx : x ∈ crossBall (m + 1), x ∈ crossShell (m + 1) ε ∧
+          z = (e.toHomeomorph ⟨x, hx⟩ : E)} ∧
+      (∃ G : PLEquiv (closure (M \ B)) (closure (M \ B) ∪ αf &#39;&#39; (plBoundary (m + 1) B ×ˢ Icc 0 1)),
+        ∀ y (hy : y ∈ plBoundary (m + 1) B),
+          (G.toHomeomorph ⟨y, (inter_closure_sdiff_eq hM ((isPLBall_crossBall (m + 1)).of_plEquiv e)
+            hBM hint ▸ hy : y ∈ B ∩ closure (M \ B)).2⟩ : E) = αf (y, 1)) ∧
+      ∀ x (hx : x ∈ crossSphere (m + 1)),
+        (e.toHomeomorph ⟨x, crossSphere_subset_crossBall hx⟩ : E) ∈ plBoundary (m + 1) B ∧
+        ∃ h : ε • x ∈ crossBall (m + 1),
+          αf ((e.toHomeomorph ⟨x, crossSphere_subset_crossBall hx⟩ : E), 1) =
+            (e.toHomeomorph ⟨ε • x, h⟩ : E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc04ce5269b2ffe3">
+<h3><a href="#d-dc04ce5269b2ffe3">TopComb.UKCollar.exists_plEquiv_shrink</a></h3>
+<p>Shrinking. For a PL (m+1)-ball B = e(crossBall) in a PL manifold M, off ∂M, and 0 &lt; ε &lt; 1, the closure of M − B is PL homeomorphic to itself with the shell e({ε ≤ ‖x‖₁ ≤ 1}) added.</p><pre class="source" tabindex="0"><code>theorem exists_plEquiv_shrink {m : ℕ} (hBC : BallComplementIn m) {M B : Set E}
+    (hM : IsPLManifold (m + 1) M) (e : PLEquiv (crossBall (m + 1)) B) (hBM : B ⊆ M)
+    (hint : B ∩ plManifoldBoundary m M = ∅) {ε : ℝ} (hε0 : 0 &lt; ε) (hε1 : ε &lt; 1) :
+    Nonempty (PLEquiv (closure (M \ B)) (closure (M \ B) ∪
+      {z | ∃ x, ∃ hx : x ∈ crossBall (m + 1), x ∈ crossShell (m + 1) ε ∧
+        z = (e.toHomeomorph ⟨x, hx⟩ : E)}))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-939050aa76c30c90">
+<h3><a href="#d-939050aa76c30c90">TopComb.UKCollar.closure_crossSphere_sdiff_hemisphere</a></h3>
+<p>The closure of the complement of a hemisphere is the opposite hemisphere.</p><pre class="source" tabindex="0"><code>theorem closure_crossSphere_sdiff_hemisphere {s : ℝ} (hs : |s| = 1) :
+    closure (crossSphere (q + 1) \ hemisphere q s) = hemisphere q (-s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06868ad89fd3183c">
+<h3><a href="#d-06868ad89fd3183c">TopComb.UKCollar.swapCoord</a></h3>
+<p>The coordinate swap x ↦ x ∘ swap 0 i.</p><pre class="source" tabindex="0"><code>def swapCoord (i : Fin (q + 1)) : (Fin (q + 1) → ℝ) →L[ℝ] (Fin (q + 1) → ℝ) :=
+  ContinuousLinearMap.pi fun j =&gt; ContinuousLinearMap.proj (Equiv.swap 0 i j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ceb4bec5ffd2ab90">
+<h3><a href="#d-ceb4bec5ffd2ab90">TopComb.UKCollar.swapCoord_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem swapCoord_apply (i : Fin (q + 1)) (x : Fin (q + 1) → ℝ) (j : Fin (q + 1)) :
+    swapCoord i x j = x (Equiv.swap 0 i j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d9cd53ec9c97552">
+<h3><a href="#d-5d9cd53ec9c97552">TopComb.UKCollar.swapCoord_swapCoord</a></h3>
+<pre class="source" tabindex="0"><code>theorem swapCoord_swapCoord (i : Fin (q + 1)) (x : Fin (q + 1) → ℝ) :
+    swapCoord i (swapCoord i x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae9a2a086d0f2440">
+<h3><a href="#d-ae9a2a086d0f2440">TopComb.UKCollar.l1Norm_swapCoord</a></h3>
+<pre class="source" tabindex="0"><code>theorem l1Norm_swapCoord (i : Fin (q + 1)) (x : Fin (q + 1) → ℝ) :
+    l1Norm (swapCoord i x) = l1Norm x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0ba287cfa29a28e">
+<h3><a href="#d-f0ba287cfa29a28e">TopComb.UKCollar.swapEquiv</a></h3>
+<p>The coordinate swap as a PL homeomorphism of the model sphere.</p><pre class="source" tabindex="0"><code>def swapEquiv (i : Fin (q + 1)) : PLEquiv (crossSphere (q + 1)) (crossSphere (q + 1)) :=
+  PLEquiv.ofInverse (swapCoord i) (swapCoord i)
+    (isPLOn_continuousAffineMap (swapCoord i).toContinuousAffineMap _)
+    (isPLOn_continuousAffineMap (swapCoord i).toContinuousAffineMap _)
+    (fun x hx =&gt; mem_crossSphere.2 (by rw [l1Norm_swapCoord]; exact mem_crossSphere.1 hx))
+    (fun x hx =&gt; mem_crossSphere.2 (by rw [l1Norm_swapCoord]; exact mem_crossSphere.1 hx))
+    (fun x _ =&gt; swapCoord_swapCoord i x) (fun x _ =&gt; swapCoord_swapCoord i x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c8e19c6d03b9c0d">
+<h3><a href="#d-1c8e19c6d03b9c0d">TopComb.UKCollar.exists_hemisphere_chart</a></h3>
+<p>A hemisphere chart through a given point. In a PL (m+1)-sphere S, every point p lies in the interior of a PL ball H ⊆ S (a coordinate hemisphere of a model chart) whose complement closure is a PL ball, with a chart crossBall ≅ H sending 0 to p.</p><pre class="source" tabindex="0"><code>theorem exists_hemisphere_chart {m : ℕ} {S : Set E} (hS : IsPLSphere (m + 1) S) {p : E}
+    (hp : p ∈ S) :
+    ∃ H : Set E, ∃ e&#39; : PLEquiv (crossBall (m + 1)) H, H ⊆ S ∧
+      (e&#39;.toHomeomorph ⟨0, by simp [mem_crossBall, l1Norm_zero]⟩ : E) = p ∧
+      IsPLBallE (m + 1) (closure (S \ H))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L244">Source · L244 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bf9cd86960851a0">
+<h3><a href="#d-5bf9cd86960851a0">TopComb.UKCollar.exists_gauge</a></h3>
+<p>The gauge of a ball in a polyhedron. For a PL ball B = e(crossBall) in a compact polyhedron S, with B ∩ cl(S − B) = ∂B, the function ‖e⁻¹ x‖₁ on B, 1 off B, is PL on S, vanishes only at e 0, and its superlevel sets are cl(S − B) plus a shell.</p><pre class="source" tabindex="0"><code>theorem exists_gauge {q : ℕ} {S B : Set E} (hSpoly : IsCompactPolyhedron S)
+    (e : PLEquiv (crossBall q) B) (hBS : B ⊆ S)
+    (hBC : B ∩ closure (S \ B) = plBoundary q B) :
+    ∃ ψ : E → ℝ, TauCeti.IsPLOn ψ S ∧ (∀ x ∈ S, 0 ≤ ψ x) ∧
+      (∀ x ∈ S, ψ x = 0 ↔ x = e.toHomeomorph ⟨0, by simp [mem_crossBall, l1Norm_zero]⟩) ∧
+      (∀ ε : ℝ, 0 &lt; ε → ε ≤ 1 → {x | x ∈ S ∧ ε ≤ ψ x} = closure (S \ B) ∪
+        {z | ∃ x, ∃ hx : x ∈ crossBall q, x ∈ crossShell q ε ∧ z = (e.toHomeomorph ⟨x, hx⟩ : E)}) ∧
+      (∀ x (hx : x ∈ crossBall q), ψ (e.toHomeomorph ⟨x, hx⟩ : E) = l1Norm x) ∧
+      ∀ z, z ∉ B → ψ z = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L362">Source · L362 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae21aa757a72625e">
+<h3><a href="#d-ae21aa757a72625e">TopComb.UKCollar.ballComplementIn_succ</a></h3>
+<p>The induction step: BallComplementStmt in dimension m gives it in dimension m + 1.</p><pre class="source" tabindex="0"><code>theorem ballComplementIn_succ {m : ℕ} (hBC : BallComplementIn m) : BallComplementIn (m + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L441">Source · L441 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-130dec8c7f657c64">
+<h3><a href="#d-130dec8c7f657c64">TopComb.UKCollar.unitCube_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem unitCube_zero : unitCube 0 = univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L557">Source · L557 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-29d9d72ec662212f">
+<h3><a href="#d-29d9d72ec662212f">TopComb.UKCollar.plBoundary_zero</a></h3>
+<p>A PL 0-ball has empty boundary.</p><pre class="source" tabindex="0"><code>theorem plBoundary_zero (X : Set E) : plBoundary 0 X = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L562">Source · L562 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63d08b5847698a4b">
+<h3><a href="#d-63d08b5847698a4b">TopComb.UKCollar.isPLBall_singleton</a></h3>
+<p>A point is a PL 0-ball.</p><pre class="source" tabindex="0"><code>theorem isPLBall_singleton (a : E) : IsPLBallE 0 ({a} : Set E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L570">Source · L570 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4624be9f27810a48">
+<h3><a href="#d-4624be9f27810a48">TopComb.UKCollar.IsPLBallE.eq_singleton_zero</a></h3>
+<p>A PL 0-ball is a point.</p><pre class="source" tabindex="0"><code>theorem IsPLBallE.eq_singleton_zero {B : Set E} (hB : IsPLBallE 0 B) : ∃ b, B = {b}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L579">Source · L579 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-463b46871c815a64">
+<h3><a href="#d-463b46871c815a64">TopComb.UKCollar.IsPLSphere.eq_pair_zero</a></h3>
+<p>A PL 0-sphere is a pair of points.</p><pre class="source" tabindex="0"><code>theorem IsPLSphere.eq_pair_zero {S : Set E} (hS : IsPLSphere 0 S) :
+    ∃ a c, a ≠ c ∧ S = {a, c}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L589">Source · L589 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67348d0d5642b5aa">
+<h3><a href="#d-67348d0d5642b5aa">TopComb.UKCollar.ballComplementIn_zero</a></h3>
+<p>BallComplementStmt in dimension 0: the complement of a point in a pair of points.</p><pre class="source" tabindex="0"><code>theorem ballComplementIn_zero : BallComplementIn 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L624">Source · L624 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb97c38201a6246d">
+<h3><a href="#d-bb97c38201a6246d">TopComb.UKCollar.ballComplementStmt</a></h3>
+<p>BallComplementStmt (RS Cor. 3.13): the closure of the complement of a PL q-ball in a PL q-sphere is a PL q-ball with the same boundary, meeting the ball in that boundary.</p><pre class="source" tabindex="0"><code>theorem ballComplementStmt : BallComplementStmt</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L657">Source · L657 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L788">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-70a88200c8f0c685">
+<h3><a href="#d-70a88200c8f0c685">TopComb.BallCollarStmt</a></h3>
+<p>Collar of a ball in a manifold (RS 2.26 for ∂B in cl(M − B)): for a PL (m+1)-ball B in a PL (m+1)-manifold M, off ∂M, the boundary ∂B has a collar in cl(M − B): a PL embedding c of ∂B × [0,1], with c (y, 0) = y, whose image is a neighbourhood of every point of ∂B in cl(M − B). Proved: TopComb.UKCollar.ballCollarStmt.</p><pre class="source" tabindex="0"><code>def BallCollarStmt : Prop :=
+  ∀ (m : ℕ) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (M B : Set E), IsPLManifold (m + 1) M → IsPLBallE (m + 1) B → B ⊆ M →
+    B ∩ plManifoldBoundary m M = ∅ →
+    ∃ (Cl : Set E) (c : PLEquiv (plBoundary (m + 1) B ×ˢ Icc (0 : ℝ) 1) Cl),
+      Cl ⊆ closure (M \ B) ∧ (∀ y ∈ plBoundary (m + 1) B, Cl ∈ 𝓝[closure (M \ B)] y) ∧
+      ∀ y (hy : y ∈ plBoundary (m + 1) B),
+        (c.toHomeomorph ⟨(y, 0), hy, ⟨le_rfl, zero_le_one⟩⟩ : E) = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L667">Source · L667 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ea2a57ed10d1e11">
+<h3><a href="#d-1ea2a57ed10d1e11">TopComb.UKCollar.ballCollarStmt</a></h3>
+<p>BallCollarStmt holds.</p><pre class="source" tabindex="0"><code>theorem ballCollarStmt : BallCollarStmt</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L681">Source · L681 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L794">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d9d11570710691f8">
+<h3><a href="#d-d9d11570710691f8">TopComb.UKCollar.starComplement_of_mem</a></h3>
+<p>Complement of a star (StarComplementStmt with the missing hypothesis p ∈ S): for a cone neighbourhood coneSet p L of a point p of a PL (q+1)-sphere S, the closure of the complement is a PL (q+1)-ball with boundary L, meeting the cone exactly in L.</p><pre class="source" tabindex="0"><code>theorem starComplement_of_mem {q : ℕ} {S : Set E} {p : E} {L : Set E} (hS : IsPLSphere (q + 1) S)
+    (hpS : p ∈ S) (hN : IsConeNbhd S p L) :
+    IsPLBallE (q + 1) (closure (S \ coneSet p L)) ∧
+      plBoundary (q + 1) (closure (S \ coneSet p L)) = L ∧
+      closure (S \ coneSet p L) ∩ coneSet p L = L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L741">Source · L741 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L800">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0511ed6948e3b550">
+<h3><a href="#d-0511ed6948e3b550">TopComb.UKCollar.starComplementStmt</a></h3>
+<p>StarComplementStmt (with p ∈ S; the form without it is false, see its docstring).</p><pre class="source" tabindex="0"><code>theorem starComplementStmt : StarComplementStmt</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/BallComplement.lean#L775">Source · L775 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L806">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><a class="ref" href="../../modules/TopComb.Unknot.BallChart/">TopComb.Unknot.BallChart</a><a class="ref" href="../../modules/TopComb.Unknot.Base/">TopComb.Unknot.Base</a><a class="ref" href="../../modules/TopComb.Unknot.ConeTrick/">TopComb.Unknot.ConeTrick</a><a class="ref" href="../../modules/TopComb.PLMfd.NbhdCompare/">TopComb.PLMfd.NbhdCompare</a><a class="ref" href="../../modules/TopComb.Unknot.SphereForms/">TopComb.Unknot.SphereForms</a></details>
+<details><summary>Imported by (12)</summary><a class="ref" href="../../modules/TopComb.MW.GenPos.PushOffK.ConeEmbed/">TopComb.MW.GenPos.PushOffK.ConeEmbed</a><a class="ref" href="../../modules/TopComb.MW.LML.BlockHornFace/">TopComb.MW.LML.BlockHornFace</a><a class="ref" href="../../modules/TopComb.MW.LML.CoreSimplexCut/">TopComb.MW.LML.CoreSimplexCut</a><a class="ref" href="../../modules/TopComb.MW.LML.GeneralPositionCollapse/">TopComb.MW.LML.GeneralPositionCollapse</a><a class="ref" href="../../modules/TopComb.MW.LML.TubeInterior/">TopComb.MW.LML.TubeInterior</a><a class="ref" href="../../modules/TopComb.MW.LinearFrame.Bridge.SwapModel/">TopComb.MW.LinearFrame.Bridge.SwapModel</a><a class="ref" href="../../modules/TopComb.MW.Main.Final/">TopComb.MW.Main.Final</a><a class="ref" href="../../modules/TopComb.MW.Main.LMLBlockFacet/">TopComb.MW.Main.LMLBlockFacet</a><a class="ref" href="../../modules/TopComb.MW.Main.Unknotting/">TopComb.MW.Main.Unknotting</a><a class="ref" href="../../modules/TopComb.Unknot.Annulus/">TopComb.Unknot.Annulus</a><a class="ref" href="../../modules/TopComb.Unknot.LMLBallPair/">TopComb.Unknot.LMLBallPair</a><a class="ref" href="../../modules/TopComb.Unknot.PairCollarProof/">TopComb.Unknot.PairCollarProof</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

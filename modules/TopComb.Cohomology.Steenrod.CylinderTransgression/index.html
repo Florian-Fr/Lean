@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cohomology.Steenrod.CylinderTransgression · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>CylinderTransgression</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Transgression of classes along based loop families</h1>
+<p>A based family of loops transgresses any positive-degree cohomology class to its endpoint class on the parameter space. Normalized primitives exist, give the same endpoint for cohomologous inputs, and commute with restriction of the family.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cohomology.Steenrod.CylinderTransgression</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Steenrod/CylinderTransgression.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-bc44e6dfe189a685">
+<h3><a href="#d-bc44e6dfe189a685">TopComb.Geometry.CupOne.exists_primitive</a></h3>
+<p>Every class admits a representative and a normalized primitive along a family that begins and ends at the basepoint.</p><pre class="source" tabindex="0"><code>theorem exists_primitive (f : C(I × X,Y)) {y : Y} (h₀ : f.comp (edge X 0) = ContinuousMap.const X y)
+    (loop : f.comp (edge X 0)=f.comp (edge X 1)) {n : ℕ} (x : Class Y F (n+1)) :
+    ∃ (b : Co Y (n+1)) (hb : d b=0) (_ : CylinderPrimitive f b), classOf b hb = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Steenrod/CylinderTransgression.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ca9999e5eb0ac13">
+<h3><a href="#d-2ca9999e5eb0ac13">TopComb.Geometry.CupOne.CylinderPrimitive.endpoint_congr</a></h3>
+<p>The endpoint depends only on the input cohomology class and the loop family, independently of the cocycles and primitives used to compute it.</p><pre class="source" tabindex="0"><code>theorem endpoint_congr (loop : f.comp (edge X 0)=f.comp (edge X 1)) (ha : d a=0) (hb : d b=0)
+    (v : CylinderPrimitive f a) (w : CylinderPrimitive f b) (eq : classOf a ha = classOf b hb) :
+    v.endpoint=w.endpoint</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Steenrod/CylinderTransgression.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-811b9e13c9a79793">
+<h3><a href="#d-811b9e13c9a79793">TopComb.Geometry.CupOne.CylinderPrimitive.along</a></h3>
+<p>Restriction along a commutative square of cylinder families.</p><pre class="source" tabindex="0"><code>def along {g : C(I × B,Z)} {c : Co Z (n+1)} (w : CylinderPrimitive g c)
+    (i : C(X,B)) (j : C(Y,Z)) (comm : g.comp ((ContinuousMap.id I).prodMap i) = j.comp f) :
+    CylinderPrimitive f (restrict j c) where
+  cochain := restrict ((ContinuousMap.id I).prodMap i) w.cochain
+  differential := by rw [←restrict_d,w.differential,←restrict_comp,comm,restrict_comp]
+  start := by
+    rw [←restrict_comp,show ((ContinuousMap.id I).prodMap i).comp (edge X 0)=(edge B 0).comp i from rfl,
+      restrict_comp,w.start,res_zero]
+  closedEnd := by
+    rw [←restrict_comp,show ((ContinuousMap.id I).prodMap i).comp (edge X 1)=(edge B 1).comp i from rfl,
+      restrict_comp,closed_res _ w.closedEnd]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Steenrod/CylinderTransgression.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-015159c50304a556">
+<h3><a href="#d-015159c50304a556">TopComb.Geometry.CupOne.CylinderPrimitive.endpoint_along</a></h3>
+<pre class="source" tabindex="0"><code>theorem endpoint_along {g : C(I × B,Z)} {c : Co Z (n+1)} (w : CylinderPrimitive g c)
+    (i : C(X,B)) (j : C(Y,Z)) (comm : g.comp ((ContinuousMap.id I).prodMap i)=j.comp f) :
+    (w.along i j comm).endpoint = pull i M n w.endpoint</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/Steenrod/CylinderTransgression.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><a class="ref" href="../../modules/TopComb.Cohomology.Steenrod.CupOneEvaluation/">TopComb.Cohomology.Steenrod.CupOneEvaluation</a><a class="ref" href="../../modules/TopComb.Cohomology.Generated/">TopComb.Cohomology.Generated</a><a class="ref" href="../../modules/TopComb.Cohomology.Powers/">TopComb.Cohomology.Powers</a><a class="ref" href="../../modules/TopComb.Cohomology.Singular/">TopComb.Cohomology.Singular</a><a class="ref" href="../../modules/TopComb.Cohomology.Steenrod.CupOne/">TopComb.Cohomology.Steenrod.CupOne</a><a class="ref" href="../../modules/TopComb.Cohomology.Steenrod.CupOneSquares/">TopComb.Cohomology.Steenrod.CupOneSquares</a><span class="ref muted">all</span></details>
+<details><summary>Imported by (4)</summary><a class="ref" href="../../modules/TopComb.Cohomology.LieGroups.BottDetection/">TopComb.Cohomology.LieGroups.BottDetection</a><a class="ref" href="../../modules/TopComb.Cohomology.LieGroups.UnitaryCupOne/">TopComb.Cohomology.LieGroups.UnitaryCupOne</a><a class="ref" href="../../modules/TopComb.Cohomology.Steenrod.CircleWinding/">TopComb.Cohomology.Steenrod.CircleWinding</a><a class="ref" href="../../modules/TopologicalFLM.UnitaryBottDetection/">TopologicalFLM.UnitaryBottDetection</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

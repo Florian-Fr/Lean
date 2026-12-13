@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Necklace.ColoredSplitting · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>ColoredSplitting</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Colored necklace splitting</h1>
+<p>Necklace partitions in which every class receives at most one interval of each color class, as in Theorem 4.1 of arXiv:1806.02484. The module defines the splitting statements and proves two combinatorial tools: partial labels that respect the color classes extend to all intervals, and a coloring of an initial segment of the intervals extends to a coloring with prescribed class sizes.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Necklace.ColoredSplitting</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Necklace/ColoredSplitting.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-7fcf3da913ac1cd7">
+<h3><a href="#d-7fcf3da913ac1cd7">TopComb.Necklace.HasColoredSplitting</a></h3>
+<p>A colored necklace splitting of f into r classes with (r − 1)m cuts: the intervals of each color class go to pairwise distinct classes, and every function has equal class increments.</p><pre class="source" tabindex="0"><code>def HasColoredSplitting (r : ℕ) {m : ℕ} {κ : Type*} (f : Fin m → ℝ → ℝ)
+    (C : Fin ((r - 1) * m + 1) → κ) : Prop :=
+  ∃ t : Fin ((r - 1) * m + 2) → ℝ, IsCutSeq t ∧
+    ∃ T : Fin ((r - 1) * m + 1) → Fin r, (∀ v w, C v = C w → T v = T w → v = w) ∧
+      ∀ k i i&#39;, classIncr (f k) t T i = classIncr (f k) t T i&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Necklace/ColoredSplitting.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a365296e71cf006">
+<h3><a href="#d-3a365296e71cf006">TopComb.Necklace.ColoredSplits</a></h3>
+<p>Colored necklace splitting into r classes for every coloring of the intervals with color classes of size at most r − 1, the statement of Theorem 4.1 of arXiv:1806.02484.</p><pre class="source" tabindex="0"><code>def ColoredSplits (r : ℕ) : Prop :=
+  ∀ (m : ℕ) (f : Fin m → ℝ → ℝ), (∀ k, ContinuousOn (f k) (Icc 0 1)) →
+    ∀ (ℓ : ℕ) (C : Fin ((r - 1) * m + 1) → Fin ℓ),
+      (∀ a, (univ.filter fun v ↦ C v = a).card ≤ r - 1) → HasColoredSplitting r f C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Necklace/ColoredSplitting.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1de9e8ed2ff729b3">
+<h3><a href="#d-1de9e8ed2ff729b3">TopComb.Necklace.StdColoredSplits</a></h3>
+<p>The special case of Lemma 4.4 of arXiv:1806.02484: m + 1 color classes, the last one a singleton and the others of size r − 1.</p><pre class="source" tabindex="0"><code>def StdColoredSplits (r : ℕ) : Prop :=
+  ∀ (m : ℕ) (f : Fin m → ℝ → ℝ), (∀ k, ContinuousOn (f k) (Icc 0 1)) →
+    ∀ C : Fin ((r - 1) * m + 1) → Fin (m + 1),
+      (∀ a, a ≠ Fin.last m → (univ.filter fun v ↦ C v = a).card = r - 1) →
+        (univ.filter fun v ↦ C v = Fin.last m).card = 1 → HasColoredSplitting r f C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Necklace/ColoredSplitting.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1a174f2d620273c">
+<h3><a href="#d-d1a174f2d620273c">TopComb.Necklace.exists_classInjective_extension</a></h3>
+<p>A partial labeling that is injective on the labeled part of each color class extends to a labeling that is injective on every color class, provided every color class has at most r elements. Unlabeled intervals of Theorem 4.1 of arXiv:1806.02484 are labeled this way.</p><pre class="source" tabindex="0"><code>theorem exists_classInjective_extension {r : ℕ} {V κ : Type*} [Fintype V] [DecidableEq V]
+    [DecidableEq κ] (C : V → κ) (hC : ∀ v, (univ.filter fun w ↦ C w = C v).card ≤ r)
+    (A : Set V) (L : V → Fin r) (hL : ∀ v ∈ A, ∀ w ∈ A, C v = C w → L v = L w → v = w) :
+    ∃ T : V → Fin r, (∀ v ∈ A, T v = L v) ∧ ∀ v w, C v = C w → T v = T w → v = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Necklace/ColoredSplitting.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Necklace.lean#L186">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-31b6ef5820afc3e9">
+<h3><a href="#d-31b6ef5820afc3e9">TopComb.Necklace.exists_fun_card_fiber</a></h3>
+<p>A function with prescribed fiber sizes exists when the sizes add up to the cardinality of the domain.</p><pre class="source" tabindex="0"><code>theorem exists_fun_card_fiber {A κ : Type*} [Fintype A] [Fintype κ] [DecidableEq κ]
+    (q : κ → ℕ) (hq : ∑ a, q a = Fintype.card A) :
+    ∃ g : A → κ, ∀ a, (univ.filter fun x ↦ g x = a).card = q a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Necklace/ColoredSplitting.lean#L107">Source · L107 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Necklace.lean#L195">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fcfb68531a440a39">
+<h3><a href="#d-fcfb68531a440a39">TopComb.Necklace.exists_extension_card_fiber</a></h3>
+<p>A coloring of part of a finite set extends to a coloring with prescribed fiber sizes, provided the sizes are large enough and add up to the cardinality. This pads the color classes in the proof of Lemma 4.4 of arXiv:1806.02484.</p><pre class="source" tabindex="0"><code>theorem exists_extension_card_fiber {V κ : Type*} [Fintype V] [Fintype κ] [DecidableEq κ]
+    (P : V → Prop) [DecidablePred P] (c : {v // P v} → κ) (q : κ → ℕ)
+    (hc : ∀ a, (univ.filter fun x ↦ c x = a).card ≤ q a) (hq : ∑ a, q a = Fintype.card V) :
+    ∃ C : V → κ, (∀ v (h : P v), C v = c ⟨v, h⟩) ∧
+      ∀ a, (univ.filter fun v ↦ C v = a).card = q a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Necklace/ColoredSplitting.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Necklace.lean#L204">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.Necklace.Splitting/">TopComb.Necklace.Splitting</a><span class="ref muted">Mathlib.Algebra.BigOperators.Fin</span><span class="ref muted">Mathlib.Data.Fintype.Sigma</span><span class="ref muted">Mathlib.Order.Interval.Finset.Fin</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Loops.Splitting/">TopComb.Loops.Splitting</a><a class="ref" href="../../modules/TopComb.Necklace.ColoredReduction/">TopComb.Necklace.ColoredReduction</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

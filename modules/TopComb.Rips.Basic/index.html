@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Rips.Basic · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Basic</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Vietoris–Rips complexes of spheres</h1>
+<p>Rips.Model d V: an antipodally closed point set of Sᵈ; the Vietoris–Rips graph at scale r (Rips.graph) and its flag complex Rips.vr with the antipodal action; bounds on antipodal cliques by packings, and lifted nets of projective space.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Rips.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Rips/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-22d24a9eb7f388ad">
+<h3><a href="#d-22d24a9eb7f388ad">TopComb.Rips.Model</a></h3>
+<pre class="source" tabindex="0"><code>structure Model (d : ℕ) (V : Type*) where
+  v : V → S d
+  s : Equiv.Perm V
+  ss : Function.Involutive s
+  equiv : ∀ i, v (s i) = -v i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Rips/Basic.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12c6295598697839">
+<h3><a href="#d-12c6295598697839">TopComb.Rips.whole</a></h3>
+<pre class="source" tabindex="0"><code>def whole (d : ℕ) : Model d (S d) := ⟨id,Equiv.neg _,neg_neg,fun _ =&gt; rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Rips/Basic.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-223e95b40a982077">
+<h3><a href="#d-223e95b40a982077">TopComb.Rips.sample</a></h3>
+<pre class="source" tabindex="0"><code>def sample (T : Finset (S d)) (h : ∀ x ∈ T, -x ∈ T) : Model d T := by
+  let s : ↥T → ↥T := fun i =&gt; ⟨-i.val,h _ i.property⟩
+  have hi : Function.Involutive s := fun _ =&gt; Subtype.ext (neg_neg _)
+  exact ⟨Subtype.val,⟨s,s,hi,hi⟩,hi,fun _ =&gt; rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Rips/Basic.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64b1627e071e565c">
+<h3><a href="#d-64b1627e071e565c">TopComb.Rips.graph</a></h3>
+<pre class="source" tabindex="0"><code>def graph (hr : r &lt; Real.pi) : FlagComplex.Data V where
+  R i j := θ (M.v i) (M.v j) ≤ r
+  s := M.s
+  ss := M.ss
+  symm i j h := by rw [comm]; exact h
+  swap i j := by rw [M.equiv,M.equiv,neg_left,neg_right]
+  noPair i := by rw [M.equiv,neg_right,self,sub_zero]; exact hr.not_ge</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Rips/Basic.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c840164600bdfbc">
+<h3><a href="#d-3c840164600bdfbc">TopComb.Rips.refl</a></h3>
+<pre class="source" tabindex="0"><code>theorem refl (hr : r &lt; Real.pi) (h : 0 ≤ r) : FlagComplex.Refl (graph M hr)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Rips/Basic.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0b00ff1e822977d">
+<h3><a href="#d-a0b00ff1e822977d">TopComb.Rips.vr</a></h3>
+<p>The geometric realization uses the final topology of all closed simplices.</p><pre class="source" tabindex="0"><code>def vr (hr : r &lt; Real.pi) (h : 0 ≤ r) := FlagComplex.complex (graph M hr) (refl M hr h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Rips/Basic.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8bc73ae8e20e1d09">
+<h3><a href="#d-8bc73ae8e20e1d09">TopComb.Rips.action</a></h3>
+<pre class="source" tabindex="0"><code>def action (hr : r &lt; Real.pi) (h : 0 ≤ r) := FlagComplex.action (refl M hr h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Rips/Basic.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f9a9fdedc0d559e">
+<h3><a href="#d-8f9a9fdedc0d559e">TopComb.Rips.rank_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem rank_le (hr : r &lt; Real.pi) : FlagComplex.RankLE (graph M hr) (packing d (Real.pi-r))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Rips/Basic.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f052032bd6b6b56">
+<h3><a href="#d-1f052032bd6b6b56">TopComb.Rips.lifted</a></h3>
+<pre class="source" tabindex="0"><code>def lifted (T : Finset (RP d)) : Model d (Signed.Label ↥T) where
+  v := Sum.elim (fun i =&gt; rep i.val) (fun i =&gt; -rep i.val)
+  s := Signed.flip _
+  ss := Signed.twice
+  equiv := by rintro (i|i) &lt;;&gt; simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Rips/Basic.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-084b246be6c8a143">
+<h3><a href="#d-084b246be6c8a143">TopComb.Rips.net</a></h3>
+<pre class="source" tabindex="0"><code>theorem net {ε : ℝ} (T : Finset (RP d)) (h : Covers ε T) (he : 2*ε &lt; Real.pi) :
+    ∃ f : S d → Signed.Label ↥T, (∀ x, θ x ((lifted T).v (f x)) &lt; ε) ∧
+      (∀ x, f (-x) = Signed.flip _ (f x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Rips/Basic.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.Rips.Angular/">TopComb.Rips.Angular</a><a class="ref" href="../../modules/TopComb.Index.FlagComplex/">TopComb.Index.FlagComplex</a><a class="ref" href="../../modules/TopComb.Index.Antipodal/">TopComb.Index.Antipodal</a><a class="ref" href="../../modules/TopComb.Index.Signed/">TopComb.Index.Signed</a></details>
+<details><summary>Imported by (8)</summary><a class="ref" href="../../modules/TopComb.MetricThickening.RealizationBasic/">TopComb.MetricThickening.RealizationBasic</a><a class="ref" href="../../modules/TopComb.OddMaps.RipsUpper/">TopComb.OddMaps.RipsUpper</a><a class="ref" href="../../modules/TopComb.Rips.CircleSample/">TopComb.Rips.CircleSample</a><a class="ref" href="../../modules/TopComb.Rips.Coindex/">TopComb.Rips.Coindex</a><a class="ref" href="../../modules/TopComb.Rips.CoverIndex/">TopComb.Rips.CoverIndex</a><a class="ref" href="../../modules/TopComb.SphericalCodes.FixedAngle/">TopComb.SphericalCodes.FixedAngle</a><a class="ref" href="../../modules/TopComb.SphericalCodes.Welch/">TopComb.SphericalCodes.Welch</a><a class="ref" href="../../modules/TopologicalFLM.Rips/">TopologicalFLM.Rips</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

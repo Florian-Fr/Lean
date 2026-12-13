@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Simplicial.Garland · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Garland</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Garland&#39;s method</h1>
+<p>The theorem of Garland in the form of Ballmann–Świątkowski: if every face of dimension d - 1 of a simplicial complex lies in a face of dimension d, and the graph of the link of every face of dimension d - 2 has spectral gap larger than 1 - 1/d, then H̃_{d-1}(X; ℚ) = 0 (Theorem 6 of arXiv:2210.11316, after H. Garland, *Ann. of Math.* 97 (1973), and W. Ballmann, J. Świątkowski, *Geom. Funct. Anal.* 7 (1997)).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Simplicial.Garland</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-4fefb3d90336771f">
+<h3><a href="#d-4fefb3d90336771f">TopComb.Spectral.deg</a></h3>
+<p>The degree of a vertex, as a real number.</p><pre class="source" tabindex="0"><code>def deg (v : W) : ℝ := ∑ u, if G.Adj v u then (1 : ℝ) else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a23f182fad05493c">
+<h3><a href="#d-a23f182fad05493c">TopComb.Spectral.energy</a></h3>
+<p>The energy ∑_{uv ∈ E} (f u - f v)² of a function on the vertices (the sum over ordered adjacent pairs, halved).</p><pre class="source" tabindex="0"><code>def energy (f : W → ℝ) : ℝ := (∑ u, ∑ v, if G.Adj u v then (f u - f v) ^ 2 else 0) / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43f061ee68f02027">
+<h3><a href="#d-43f061ee68f02027">TopComb.Spectral.degNormSq</a></h3>
+<p>The degree-weighted squared norm ∑_v deg v · f v².</p><pre class="source" tabindex="0"><code>def degNormSq (f : W → ℝ) : ℝ := ∑ v, deg G v * f v ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ade4a4aa37de633">
+<h3><a href="#d-4ade4a4aa37de633">TopComb.Spectral.HasGap</a></h3>
+<p>G has spectral gap at least μ: μ · ∑ deg · f² ≤ ∑_{uv ∈ E} (f u - f v)² for every function f with ∑_v deg v · f v = 0.</p><pre class="source" tabindex="0"><code>def HasGap (μ : ℝ) : Prop :=
+  ∀ f : W → ℝ, ∑ v, deg G v * f v = 0 → μ * degNormSq G f ≤ energy G f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e201d373f39c6fd">
+<h3><a href="#d-2e201d373f39c6fd">TopComb.Spectral.gap</a></h3>
+<p>The spectral gap λ₂ of a finite graph, defined variationally: the infimum of energy f / degNormSq f over the functions f with ∑_v deg v · f v = 0 and degNormSq f ≠ 0 (and 0 if there is none).</p><pre class="source" tabindex="0"><code>def gap : ℝ :=
+  sInf {r | ∃ f : W → ℝ, ∑ v, deg G v * f v = 0 ∧ degNormSq G f ≠ 0 ∧
+    r = energy G f / degNormSq G f}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ffabf720b7fb8b3">
+<h3><a href="#d-6ffabf720b7fb8b3">TopComb.Spectral.deg_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem deg_nonneg (v : W) : 0 ≤ deg G v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3cbfbd60dc1676c9">
+<h3><a href="#d-3cbfbd60dc1676c9">TopComb.Spectral.energy_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem energy_nonneg (f : W → ℝ) : 0 ≤ energy G f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ce9e5a1fd4fc89a">
+<h3><a href="#d-6ce9e5a1fd4fc89a">TopComb.Spectral.degNormSq_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem degNormSq_nonneg (f : W → ℝ) : 0 ≤ degNormSq G f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34733a5c40d1eb5c">
+<h3><a href="#d-34733a5c40d1eb5c">TopComb.Spectral.HasGap.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasGap.mono {G : SimpleGraph W} {μ ν : ℝ} (h : HasGap G μ) (hνμ : ν ≤ μ) :
+    HasGap G ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13e1e4036f6028a3">
+<h3><a href="#d-13e1e4036f6028a3">TopComb.Spectral.hasGap_gap</a></h3>
+<p>A graph has spectral gap at least Spectral.gap G.</p><pre class="source" tabindex="0"><code>theorem hasGap_gap : HasGap G (gap G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Garland.lean#L46">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ddb6d8782144cbb4">
+<h3><a href="#d-ddb6d8782144cbb4">TopComb.Spectral.hasGap_iff_le_gap</a></h3>
+<p>HasGap G μ holds exactly for μ ≤ Spectral.gap G, provided some admissible f exists.</p><pre class="source" tabindex="0"><code>theorem hasGap_iff_le_gap {μ : ℝ}
+    (hex : ∃ f : W → ℝ, ∑ v, deg G v * f v = 0 ∧ degNormSq G f ≠ 0) :
+    HasGap G μ ↔ μ ≤ gap G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Garland.lean#L51">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4e31356143ec1336">
+<h3><a href="#d-4e31356143ec1336">TopComb.SetChain.linkGraph</a></h3>
+<p>The graph of the link of σ in a complex S: two distinct vertices u, v outside σ are adjacent iff σ ∪ {u, v} ∈ S. Vertices outside the link are isolated.</p><pre class="source" tabindex="0"><code>def linkGraph (S : Set (Finset α)) (σ : Finset α) : SimpleGraph α where
+  Adj u v := u ≠ v ∧ u ∉ σ ∧ v ∉ σ ∧ insert u (insert v σ) ∈ S
+  symm := ⟨fun _ _ ⟨h1, h2, h3, h4⟩ =&gt; ⟨Ne.symm h1, h3, h2, by rwa [Finset.insert_comm]⟩⟩
+  loopless := ⟨fun _ h =&gt; h.1 rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56146ce89903e62f">
+<h3><a href="#d-56146ce89903e62f">TopComb.SetChain.facesFin</a></h3>
+<p>The faces of S with n vertices, as a finite set.</p><pre class="source" tabindex="0"><code>def facesFin (S : Set (Finset α)) (n : ℕ) : Finset (Finset α) := by
+  classical exact univ.filter (fun t =&gt; t ∈ S ∧ t.card = n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6fbbcbc07dafb0b9">
+<h3><a href="#d-6fbbcbc07dafb0b9">TopComb.SetChain.mem_facesFin</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_facesFin {S : Set (Finset α)} {n : ℕ} {t : Finset α} :
+    t ∈ facesFin S n ↔ t ∈ S ∧ t.card = n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3d1caf65bbd5a68">
+<h3><a href="#d-c3d1caf65bbd5a68">TopComb.SetChain.link_sum</a></h3>
+<p>Sums over the edges of the link of a face σ with k vertices are sums over the top faces t ⊇ σ with k + 2 vertices: an edge uv of the link corresponds to t = σ ∪ {u, v}.</p><pre class="source" tabindex="0"><code>theorem link_sum {S : Set (Finset α)} {k : ℕ} {σ : Finset α} (hσ : σ.card = k)
+    (F : α → α → ℝ) :
+    ∑ v, ∑ u, (if (linkGraph S σ).Adj v u then F v u else 0) =
+      ∑ t ∈ facesFin S (k + 2), ∑ v ∈ t, ∑ u ∈ t.erase v,
+        (if (t.erase v).erase u = σ then F v u else 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46a7723ae5109cce">
+<h3><a href="#d-46a7723ae5109cce">TopComb.SetChain.link_sum_total</a></h3>
+<p>link_sum, summed over the faces σ of S with k vertices.</p><pre class="source" tabindex="0"><code>theorem link_sum_total {S : Set (Finset α)} (hS : ∀ s ∈ S, ∀ t ⊆ s, t ∈ S) {k : ℕ}
+    (F : Finset α → α → α → ℝ) :
+    ∑ σ ∈ facesFin S k, ∑ v, ∑ u, (if (linkGraph S σ).Adj v u then F σ v u else 0) =
+      ∑ t ∈ facesFin S (k + 2), ∑ v ∈ t, ∑ u ∈ t.erase v, F ((t.erase v).erase u) v u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a01460ae07faf99e">
+<h3><a href="#d-a01460ae07faf99e">TopComb.SetChain.sgn_sq_real</a></h3>
+<pre class="source" tabindex="0"><code>theorem sgn_sq_real (s : Finset α) (v : α) : sgn ℝ s v ^ 2 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L265">Source · L265 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2cec0fdee6bb518c">
+<h3><a href="#d-2cec0fdee6bb518c">TopComb.SetChain.eval_single_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem eval_single_one (χ : Finset α → ℝ) (s : Finset α) : eval χ (Finsupp.single s 1) = χ s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L269">Source · L269 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b4f2b0c1ff811620">
+<h3><a href="#d-b4f2b0c1ff811620">TopComb.SetChain.cobd_cobd</a></h3>
+<p>δ ∘ δ = 0 on real cochains.</p><pre class="source" tabindex="0"><code>theorem cobd_cobd (ψ : Finset α → ℝ) (t : Finset α) : cobd (cobd ψ) t = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L274">Source · L274 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-09c05ad283a4603c">
+<h3><a href="#d-09c05ad283a4603c">TopComb.SetChain.exists_orth</a></h3>
+<p>The orthogonal decomposition behind Garland&#39;s method: every real cochain differs by a coboundary from a cochain orthogonal to all coboundaries, for the inner product ⟨g₁, g₂⟩ = ∑_{t ∈ T} ∑_{u ∈ t} g₁(t ∖ u) g₂(t ∖ u).</p><pre class="source" tabindex="0"><code>theorem exists_orth (T : Finset (Finset α)) (φ : Finset α → ℝ) :
+    ∃ ψ : Finset α → ℝ, ∀ χ : Finset α → ℝ,
+      ∑ t ∈ T, ∑ u ∈ t, cobd χ (t.erase u) * (φ (t.erase u) - cobd ψ (t.erase u)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L280">Source · L280 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dfda8ed12b057284">
+<h3><a href="#d-dfda8ed12b057284">TopComb.SetChain.degNormSq_linkGraph</a></h3>
+<pre class="source" tabindex="0"><code>theorem degNormSq_linkGraph (S : Set (Finset α)) (σ : Finset α) (f : α → ℝ) :
+    Spectral.degNormSq (linkGraph S σ) f =
+      ∑ v, ∑ u, if (linkGraph S σ).Adj v u then f v ^ 2 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L326">Source · L326 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e515858e3b507e8">
+<h3><a href="#d-3e515858e3b507e8">TopComb.SetChain.degSum_linkGraph</a></h3>
+<pre class="source" tabindex="0"><code>theorem degSum_linkGraph (S : Set (Finset α)) (σ : Finset α) (f : α → ℝ) :
+    ∑ v, Spectral.deg (linkGraph S σ) v * f v =
+      ∑ v, ∑ u, if (linkGraph S σ).Adj v u then f v else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L332">Source · L332 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f697499807482ec">
+<h3><a href="#d-8f697499807482ec">TopComb.SetChain.energy_linkGraph</a></h3>
+<pre class="source" tabindex="0"><code>theorem energy_linkGraph (S : Set (Finset α)) (σ : Finset α) (f : α → ℝ) :
+    Spectral.energy (linkGraph S σ) f =
+      (∑ v, ∑ u, if (linkGraph S σ).Adj v u then (f v - f u) ^ 2 else 0) / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L338">Source · L338 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1342dac3c5f74edf">
+<h3><a href="#d-1342dac3c5f74edf">TopComb.SetChain.garland_cocycle</a></h3>
+<p>Garland&#39;s method, cohomological form, with d = k + 1: if every face of S with k + 1 vertices lies in a face with k + 2 vertices, and the link graph of every face with k vertices has spectral gap larger than 1 - 1/(k + 1), then every real cocycle on the faces with k + 1 vertices is a coboundary.</p><pre class="source" tabindex="0"><code>theorem garland_cocycle (S : Set (Finset α)) (hS : ∀ s ∈ S, ∀ t ⊆ s, t ∈ S) (k : ℕ)
+    (hpure : ∀ s ∈ S, s.card = k + 1 → ∃ t ∈ S, s ⊆ t ∧ t.card = k + 2)
+    (hgap : ∀ σ ∈ S, σ.card = k →
+      ∃ μ : ℝ, (k : ℝ) / (k + 1) &lt; μ ∧ Spectral.HasGap (linkGraph S σ) μ)
+    (φ : Finset α → ℝ) (hφ : ∀ t ∈ S, t.card = k + 2 → cobd φ t = 0) :
+    ∃ ψ : Finset α → ℝ, ∀ s ∈ S, s.card = k + 1 → φ s = cobd ψ s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L347">Source · L347 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Garland.lean#L56">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f16d05ddc99e79d6">
+<h3><a href="#d-f16d05ddc99e79d6">TopComb.SetChain.garland</a></h3>
+<p>Garland&#39;s method (Ballmann–Świątkowski; Theorem 6 of arXiv:2210.11316), with the spectral gap as the inequality Spectral.HasGap: let S be a family of finite sets closed under subsets and d ≥ 1. If every face of S with d vertices lies in a face with d + 1 vertices, and the graph of the link of every face with d - 1 vertices has spectral gap larger than 1 - 1/d, then H̃_{d-1}(S; ℚ) = 0.</p><pre class="source" tabindex="0"><code>theorem garland (S : Set (Finset α)) (hS : ∀ s ∈ S, ∀ t ⊆ s, t ∈ S) (d : ℕ) (hd : 1 ≤ d)
+    (hpure : ∀ s ∈ S, s.card = d → ∃ t ∈ S, s ⊆ t ∧ t.card = d + 1)
+    (hgap : ∀ σ ∈ S, σ.card = d - 1 →
+      ∃ μ : ℝ, 1 - 1 / (d : ℝ) &lt; μ ∧ Spectral.HasGap (linkGraph S σ) μ) :
+    HZero ℚ S (d - 1)</code></pre>
+<div class="actions">
+<a href="../../results/2210.11316/d-f16d05ddc99e79d6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L476">Source · L476 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Garland.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-42bbb79e6271159f">
+<h3><a href="#d-42bbb79e6271159f">TopComb.SetChain.garland_gap</a></h3>
+<p>Theorem 6 of arXiv:2210.11316 (Garland, Ballmann–Świątkowski), with the variational spectral gap Spectral.gap: if every face of S of dimension at most d lies in a face of dimension d, and the graph of the link of every face of dimension d - 2 has spectral gap larger than 1 - 1/d, then H̃_{d-1}(S; ℚ) = 0.</p><pre class="source" tabindex="0"><code>theorem garland_gap (S : Set (Finset α)) (hS : ∀ s ∈ S, ∀ t ⊆ s, t ∈ S) (d : ℕ) (hd : 1 ≤ d)
+    (hpure : ∀ s ∈ S, s.card ≤ d + 1 → ∃ t ∈ S, s ⊆ t ∧ t.card = d + 1)
+    (hgap : ∀ σ ∈ S, σ.card = d - 1 → 1 - 1 / (d : ℝ) &lt; Spectral.gap (linkGraph S σ)) :
+    HZero ℚ S (d - 1)</code></pre>
+<div class="actions">
+<a href="../../results/2210.11316/d-42bbb79e6271159f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Simplicial/Garland.lean#L494">Source · L494 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Garland.lean#L66">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Referenced by</h2>
+<a href="../../papers/2210.11316/">Random complexes with free involution</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.Simplicial.Homology.SetChains/">TopComb.Simplicial.Homology.SetChains</a><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span><span class="ref muted">Mathlib.Analysis.InnerProductSpace.Projection.Basic</span><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Basic</span></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.Simplicial.GapCriterion/">TopComb.Simplicial.GapCriterion</a><a class="ref" href="../../modules/RandomInvolution.Expansion/">RandomInvolution.Expansion</a><a class="ref" href="../../modules/RandomInvolution.PiComplex/">RandomInvolution.PiComplex</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

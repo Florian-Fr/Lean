@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Geometry.Convex.Tverberg · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>Tverberg</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Colorful Carathéodory, Colorful Helly, Tverberg&#39;s Theorem, and Centerpoints</h1>
+<p>This module formalizes the colorful and partition theorems of combinatorial convexity in finite-dimensional real vector spaces:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Geometry.Convex.Tverberg</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-a232cd586c6c9855">
+<h3><a href="#d-a232cd586c6c9855">Convex.colorful_caratheodory</a></h3>
+<p>Bárány&#39;s colorful Carathéodory theorem: in a finite-dimensional real vector space E, if a point x belongs to the convex hulls of Module.finrank ℝ E + 1 subsets S 0, …, S d, then there exists a rainbow transversal z with z i ∈ S i for every i such that x belongs to the convex hull of Set.range z.</p><pre class="source" tabindex="0"><code>theorem colorful_caratheodory {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+    {S : Fin (Module.finrank ℝ E + 1) → Set E} {x : E}
+    (hx : ∀ i, x ∈ convexHull ℝ (S i)) :
+    ∃ z : Fin (Module.finrank ℝ E + 1) → E,
+      (∀ i, z i ∈ S i) ∧ x ∈ convexHull ℝ (Set.range z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L271">Source · L271 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5206cac1e1ec8e07">
+<h3><a href="#d-5206cac1e1ec8e07">Convex.colorful_caratheodory_fintype</a></h3>
+<p>Indexed finite-type form of Bárány&#39;s colorful Carathéodory theorem: if at least Module.finrank ℝ E + 1 color classes indexed by a Fintype ι each contain x in their convex hull, then x lies in the convex hull of a rainbow selection choosing one point from each color class.</p><pre class="source" tabindex="0"><code>theorem colorful_caratheodory_fintype {E : Type*} [AddCommGroup E] [Module ℝ E]
+    [FiniteDimensional ℝ E] {ι : Type*} [Fintype ι]
+    (hcard : Module.finrank ℝ E + 1 ≤ Fintype.card ι) {S : ι → Set E} {x : E}
+    (hx : ∀ i, x ∈ convexHull ℝ (S i)) :
+    ∃ z : ι → E, (∀ i, z i ∈ S i) ∧ x ∈ convexHull ℝ (Set.range z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41adac00e39ff702">
+<h3><a href="#d-41adac00e39ff702">Convex.colorful_helly</a></h3>
+<p>Lovász–Bárány colorful Helly theorem: given Module.finrank ℝ E + 1 nonempty finite families (C k i)_{i : I k} of convex subsets of a finite-dimensional real vector space E, if every rainbow selection sel : ∀ k, I k has nonempty intersection ⋂ k, C k (sel k), then there exists a color k whose entire family ⋂ i : I k, C k i has nonempty intersection.</p><pre class="source" tabindex="0"><code>theorem colorful_helly {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+    {I : Fin (Module.finrank ℝ E + 1) → Type*} [∀ k, Finite (I k)] [∀ k, Nonempty (I k)]
+    {C : ∀ k, I k → Set E} (hconv : ∀ k i, Convex ℝ (C k i))
+    (hrainbow : ∀ sel : (∀ k, I k), (⋂ k, C k (sel k)).Nonempty) :
+    ∃ k : Fin (Module.finrank ℝ E + 1), (⋂ i : I k, C k i).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L440">Source · L440 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4b64abfa1da2f3b">
+<h3><a href="#d-c4b64abfa1da2f3b">Convex.tverberg_partition</a></h3>
+<p>Tverberg&#39;s partition theorem: in a finite-dimensional real vector space E of dimension d = Module.finrank ℝ E, for any r ≥ 1, any finite index type I with (r - 1) * (d + 1) + 1 ≤ Fintype.card I, and any map f : I → E, there exists a partition P of I into r pairwise disjoint nonempty subsets whose image convex hulls convexHull ℝ (f &#39;&#39; P k) have nonempty intersection.</p><pre class="source" tabindex="0"><code>theorem tverberg_partition {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+    {I : Type*} [Fintype I] {r : ℕ} (hr : 1 ≤ r)
+    (hcard : (r - 1) * (Module.finrank ℝ E + 1) + 1 ≤ Fintype.card I) (f : I → E) :
+    ∃ P : Fin r → Set I, Pairwise (Disjoint on P) ∧ (∀ k, (P k).Nonempty) ∧
+      (⋃ k, P k) = Set.univ ∧ (⋂ k, convexHull ℝ (f &#39;&#39; P k)).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L514">Source · L514 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a78e319086319574">
+<h3><a href="#d-a78e319086319574">Convex.exists_not_tverberg_partition</a></h3>
+<p>Simplex-multiplicity sharpness of Tverberg&#39;s theorem: for every dimension d ≥ 0 and every r ≥ 2, there exists a family f of (r - 1) * (d + 1) points in EuclideanSpace ℝ (Fin d) such that for every family P of r pairwise disjoint subsets of Fin ((r - 1) * (d + 1)), the intersection ⋂ k, convexHull ℝ (f &#39;&#39; P k) is empty.</p><pre class="source" tabindex="0"><code>theorem exists_not_tverberg_partition (d : ℕ) {r : ℕ} (hr : 2 ≤ r) :
+    ∃ f : Fin ((r - 1) * (d + 1)) → EuclideanSpace ℝ (Fin d),
+      ∀ P : Fin r → Set (Fin ((r - 1) * (d + 1))),
+        Pairwise (Disjoint on P) → ⋂ k, convexHull ℝ (f &#39;&#39; P k) = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L707">Source · L707 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04699f0bad69abbb">
+<h3><a href="#d-04699f0bad69abbb">Convex.IsCenterpoint</a></h3>
+<p>A point c : E is a centerpoint of a finite point family f : I → E in a real vector space E if every real linear functional φ : E →ₗ[ℝ] ℝ satisfies the division-free cardinal depth bound (Fintype.card I : Cardinal) ≤ (Module.rank ℝ E + 1) * Nat.card {i : I // φ c ≤ φ (f i)} (which in finite dimension [FiniteDimensional ℝ E] reduces to Fintype.card I ≤ (Module.finrank ℝ E + 1) * Nat.card {i : I // φ c ≤ φ (f i)}).</p><pre class="source" tabindex="0"><code>def IsCenterpoint {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {I : Type*} [Fintype I] (f : I → E) (c : E) : Prop :=
+  ∀ φ : E →ₗ[ℝ] ℝ,
+    (Fintype.card I : Cardinal) ≤
+      (Module.rank ℝ E + 1) * (Nat.card {i : I // φ c ≤ φ (f i)} : Cardinal)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L747">Source · L747 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-154226fadc0f6863">
+<h3><a href="#d-154226fadc0f6863">Convex.isCenterpoint_def</a></h3>
+<p>Definitional unfolding of Convex.IsCenterpoint.</p><pre class="source" tabindex="0"><code>theorem isCenterpoint_def {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {I : Type*} [Fintype I] (f : I → E) (c : E) :
+    IsCenterpoint f c =
+      ∀ φ : E →ₗ[ℝ] ℝ,
+        (Fintype.card I : Cardinal) ≤
+          (Module.rank ℝ E + 1) * (Nat.card {i : I // φ c ≤ φ (f i)} : Cardinal)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L754">Source · L754 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23b5c25793c1917a">
+<h3><a href="#d-23b5c25793c1917a">Convex.isCenterpoint_iff</a></h3>
+<p>Characterization of Convex.IsCenterpoint via the cardinal half-space depth bound for all linear functionals φ : E →ₗ[ℝ] ℝ.</p><pre class="source" tabindex="0"><code>theorem isCenterpoint_iff {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {I : Type*} [Fintype I] {f : I → E} {c : E} :
+    IsCenterpoint f c ↔
+      ∀ φ : E →ₗ[ℝ] ℝ,
+        (Fintype.card I : Cardinal) ≤
+          (Module.rank ℝ E + 1) * (Nat.card {i : I // φ c ≤ φ (f i)} : Cardinal)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L765">Source · L765 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e1898e245f582e6">
+<h3><a href="#d-7e1898e245f582e6">Convex.isCenterpoint_iff_finrank</a></h3>
+<p>Finite-dimensional Module.finrank characterization of Convex.IsCenterpoint.</p><pre class="source" tabindex="0"><code>theorem isCenterpoint_iff_finrank {E : Type*} [AddCommGroup E] [Module ℝ E]
+    [FiniteDimensional ℝ E] {I : Type*} [Fintype I] {f : I → E} {c : E} :
+    IsCenterpoint f c ↔
+      ∀ φ : E →ₗ[ℝ] ℝ,
+        Fintype.card I ≤ (Module.finrank ℝ E + 1) * Nat.card {i : I // φ c ≤ φ (f i)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L774">Source · L774 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7acc957f6f3e81a">
+<h3><a href="#d-b7acc957f6f3e81a">Convex.isCenterpoint_iff_card_filter</a></h3>
+<p>Characterization of Convex.IsCenterpoint in finite dimension via the cardinality of the filtered Finset.univ.</p><pre class="source" tabindex="0"><code>theorem isCenterpoint_iff_card_filter {E : Type*} [AddCommGroup E] [Module ℝ E]
+    [FiniteDimensional ℝ E] {I : Type*} [Fintype I] {f : I → E} {c : E} :
+    IsCenterpoint f c ↔
+      ∀ φ : E →ₗ[ℝ] ℝ,
+        Fintype.card I ≤
+          (Module.finrank ℝ E + 1) * (Finset.univ.filter (fun i : I ↦ φ c ≤ φ (f i))).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L785">Source · L785 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1cb043836a126c66">
+<h3><a href="#d-1cb043836a126c66">Convex.exists_mem_convexHull_isCenterpoint</a></h3>
+<p>Rado&#39;s centerpoint theorem (convex-hull refinement): for every nonempty finite index type I and every map f : I → E into a finite-dimensional real vector space E, there exists a centerpoint c ∈ convexHull ℝ (Set.range f) of f.</p><pre class="source" tabindex="0"><code>theorem exists_mem_convexHull_isCenterpoint {E : Type*} [AddCommGroup E] [Module ℝ E]
+    [FiniteDimensional ℝ E] {I : Type*} [Fintype I] [Nonempty I] (f : I → E) :
+    ∃ c ∈ convexHull ℝ (Set.range f), IsCenterpoint f c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L817">Source · L817 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-609dc46cc97161ac">
+<h3><a href="#d-609dc46cc97161ac">Convex.exists_isCenterpoint</a></h3>
+<p>Rado&#39;s centerpoint theorem: every finite point family f : I → E in a finite-dimensional real vector space E admits a centerpoint c : E.</p><pre class="source" tabindex="0"><code>theorem exists_isCenterpoint {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+    {I : Type*} [Fintype I] (f : I → E) :
+    ∃ c : E, IsCenterpoint f c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L855">Source · L855 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20bad28da9943266">
+<h3><a href="#d-20bad28da9943266">Convex.exists_linearMap_card_le_one_stdEuclideanVertices</a></h3>
+<p>Standard-simplex sharpness of Rado&#39;s centerpoint theorem: for every d ≥ 1 and every point c : EuclideanSpace ℝ (Fin d), there exists a linear functional φ : EuclideanSpace ℝ (Fin d) →ₗ[ℝ] ℝ such that at most one vertex m : Fin (d + 1) of the standard simplex Affine.Simplex.stdEuclideanVertices d satisfies φ c ≤ φ (Affine.Simplex.stdEuclideanVertices d m).</p><pre class="source" tabindex="0"><code>theorem exists_linearMap_card_le_one_stdEuclideanVertices {d : ℕ} (hd : 1 ≤ d)
+    (c : EuclideanSpace ℝ (Fin d)) :
+    ∃ φ : EuclideanSpace ℝ (Fin d) →ₗ[ℝ] ℝ,
+      Nat.card {m : Fin (d + 1) // φ c ≤ φ (Affine.Simplex.stdEuclideanVertices d m)} ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L868">Source · L868 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af9d6ddabd698597">
+<h3><a href="#d-af9d6ddabd698597">Convex.isCenterpoint_barycenter_stdEuclideanVertices</a></h3>
+<p>Positive centerpoint witness on EuclideanSpace ℝ (Fin d): the barycenter ((d + 1 : ℝ)⁻¹ • ∑ m, Affine.Simplex.stdEuclideanVertices d m) of the standard simplex is a centerpoint of Affine.Simplex.stdEuclideanVertices d.</p><pre class="source" tabindex="0"><code>theorem isCenterpoint_barycenter_stdEuclideanVertices {d : ℕ} :
+    IsCenterpoint (Affine.Simplex.stdEuclideanVertices d)
+      (((d + 1 : ℝ)⁻¹) • ∑ m : Fin (d + 1), Affine.Simplex.stdEuclideanVertices d m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L916">Source · L916 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43550c8fb619169a">
+<h3><a href="#d-43550c8fb619169a">Convex.not_isCenterpoint_two_smul_single_stdEuclideanVertices</a></h3>
+<p>Negative centerpoint witness on EuclideanSpace ℝ (Fin d) (d ≥ 1): the point 2 • EuclideanSpace.single ⟨0, hd⟩ 1 is not a centerpoint of Affine.Simplex.stdEuclideanVertices d.</p><pre class="source" tabindex="0"><code>theorem not_isCenterpoint_two_smul_single_stdEuclideanVertices {d : ℕ} (hd : 1 ≤ d) :
+    ¬ IsCenterpoint (Affine.Simplex.stdEuclideanVertices d)
+      ((2 : ℝ) • EuclideanSpace.single ⟨0, hd⟩ (1 : ℝ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L941">Source · L941 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bc78574986f8e74">
+<h3><a href="#d-5bc78574986f8e74">Convex.exists_isCenterpoint_stdEuclideanVertices</a></h3>
+<p>Existential positive witness for Convex.IsCenterpoint on EuclideanSpace ℝ (Fin d).</p><pre class="source" tabindex="0"><code>theorem exists_isCenterpoint_stdEuclideanVertices {d : ℕ} :
+    ∃ c : EuclideanSpace ℝ (Fin d), IsCenterpoint (Affine.Simplex.stdEuclideanVertices d) c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L966">Source · L966 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd745b0d4ad25c9a">
+<h3><a href="#d-bd745b0d4ad25c9a">Convex.exists_not_isCenterpoint_stdEuclideanVertices</a></h3>
+<p>Existential negative witness for Convex.IsCenterpoint on the nontrivial carrier EuclideanSpace ℝ (Fin d) (d ≥ 1).</p><pre class="source" tabindex="0"><code>theorem exists_not_isCenterpoint_stdEuclideanVertices {d : ℕ} (hd : 1 ≤ d) :
+    ∃ c : EuclideanSpace ℝ (Fin d), ¬ IsCenterpoint (Affine.Simplex.stdEuclideanVertices d) c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Convex/Tverberg.lean#L972">Source · L972 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/PaperLib.LinearAlgebra.AffineSpace.SimplexChart/">PaperLib.LinearAlgebra.AffineSpace.SimplexChart</a><span class="ref muted">Mathlib.Analysis.Convex.Caratheodory</span><span class="ref muted">Mathlib.Analysis.Convex.Radon</span></details>
+<details><summary>Imported by (4)</summary><a class="ref" href="../../modules/TopComb.Kneser.CompleteBox/">TopComb.Kneser.CompleteBox</a><a class="ref" href="../../modules/TopComb.Tverberg.Constraints.Affine/">TopComb.Tverberg.Constraints.Affine</a><a class="ref" href="../../modules/ReayThrackles.Reay/">ReayThrackles.Reay</a><a class="ref" href="../../modules/AdmissiblePrescribable.Results.OrbitCollapse/">AdmissiblePrescribable.Results.OrbitCollapse</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

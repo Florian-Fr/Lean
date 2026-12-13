@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Loops.Splitting · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Splitting</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Partitions into loops of equal length</h1>
+<p>The reductions in Theorem 3.1 and Corollary 4.5 of arXiv:1806.02484 from continuous necklace splitting, plain or colored, to partitions of a rectifiable loop. Coordinate increments give zero total displacement in each class, and cumulative arc length gives equal class lengths.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Loops.Splitting</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Loops/Splitting.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-807a81610021f1ac">
+<h3><a href="#d-807a81610021f1ac">TopComb.Loops.loopFns</a></h3>
+<p>The coordinates of a loop followed by its cumulative arc length: the functions split in the proofs of Theorem 3.1 and Corollary 4.5 of arXiv:1806.02484.</p><pre class="source" tabindex="0"><code>def loopFns {d : ℕ} (γ : ℝ → EuclideanSpace ℝ (Fin d)) : Fin (d + 1) → ℝ → ℝ :=
+  Fin.lastCases (cumulativeLength γ) (fun k s ↦ γ s k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Loops/Splitting.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f87efa050dde4d0">
+<h3><a href="#d-9f87efa050dde4d0">TopComb.Loops.continuousOn_loopFns</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousOn_loopFns {d : ℕ} {γ : ℝ → EuclideanSpace ℝ (Fin d)}
+    (hc : ContinuousOn γ (Icc 0 1)) (hbv : BoundedVariationOn γ (Icc 0 1)) (k : Fin (d + 1)) :
+    ContinuousOn (loopFns γ k) (Icc 0 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Loops/Splitting.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11660853dba37229">
+<h3><a href="#d-11660853dba37229">TopComb.Loops.equalLength_closed_of_classIncr</a></h3>
+<p>Equal class increments of the coordinates and of the cumulative length of a rectifiable loop give zero class displacements and equal class lengths, as in the proofs of Theorem 3.1 and Corollary 4.5 of arXiv:1806.02484.</p><pre class="source" tabindex="0"><code>theorem equalLength_closed_of_classIncr {d r n : ℕ} (hr : 1 ≤ r)
+    {γ : ℝ → EuclideanSpace ℝ (Fin d)} (h01 : γ 0 = γ 1) (hbv : BoundedVariationOn γ (Icc 0 1))
+    {t : Fin (n + 2) → ℝ} (ht : Necklace.IsCutSeq t) (T : Fin (n + 1) → Fin r)
+    (hT : ∀ k i i&#39;, Necklace.classIncr (loopFns γ k) t T i =
+      Necklace.classIncr (loopFns γ k) t T i&#39;) :
+    (∀ i, ∑ j ∈ univ.filter (fun j ↦ T j = i), (γ (t j.succ) - γ (t j.castSucc)) = 0) ∧
+      ∀ i i&#39;, ∑ j ∈ univ.filter (fun j ↦ T j = i), arcLen γ (t j.castSucc) (t j.succ) =
+        ∑ j ∈ univ.filter (fun j ↦ T j = i&#39;), arcLen γ (t j.castSucc) (t j.succ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Loops/Splitting.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Loops.lean#L132">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-094bc4fe91eeeb24">
+<h3><a href="#d-094bc4fe91eeeb24">TopComb.Loops.equalLength_closed_partition_of_splits</a></h3>
+<p>Reduction of Theorem 3.1 of arXiv:1806.02484 to continuous necklace splitting. Splitting the coordinates and cumulative length gives equal class lengths and zero class displacements, the condition for translating and concatenating the pieces into closed loops.</p><pre class="source" tabindex="0"><code>theorem equalLength_closed_partition_of_splits (d r : ℕ) (hr : 1 ≤ r)
+    (hs : Necklace.Splits r) (γ : ℝ → EuclideanSpace ℝ (Fin d))
+    (hc : ContinuousOn γ (Icc 0 1)) (h01 : γ 0 = γ 1)
+    (hbv : BoundedVariationOn γ (Icc 0 1)) :
+    ∃ t : Fin ((r - 1) * (d + 1) + 2) → ℝ, Necklace.IsCutSeq t ∧
+      ∃ T : Fin ((r - 1) * (d + 1) + 1) → Fin r,
+        (∀ i, ∑ j ∈ univ.filter (fun j ↦ T j = i),
+          (γ (t j.succ) - γ (t j.castSucc)) = 0) ∧
+        ∀ i i&#39;, ∑ j ∈ univ.filter (fun j ↦ T j = i), arcLen γ (t j.castSucc) (t j.succ) =
+          ∑ j ∈ univ.filter (fun j ↦ T j = i&#39;), arcLen γ (t j.castSucc) (t j.succ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Loops/Splitting.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Loops.lean#L114">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-acf43f6ac8157c1e">
+<h3><a href="#d-acf43f6ac8157c1e">TopComb.Loops.equalLength_closed_colored_partition_of_coloredSplits</a></h3>
+<p>Reduction of Corollary 4.5 of arXiv:1806.02484 to colored necklace splitting: the partition of Theorem 3.1 in which the pieces of each color class go to pairwise distinct classes.</p><pre class="source" tabindex="0"><code>theorem equalLength_closed_colored_partition_of_coloredSplits (d r : ℕ) (hr : 1 ≤ r)
+    (hs : Necklace.ColoredSplits r) (γ : ℝ → EuclideanSpace ℝ (Fin d))
+    (hc : ContinuousOn γ (Icc 0 1)) (h01 : γ 0 = γ 1)
+    (hbv : BoundedVariationOn γ (Icc 0 1)) (ℓ : ℕ) (C : Fin ((r - 1) * (d + 1) + 1) → Fin ℓ)
+    (hC : ∀ a, (univ.filter fun v ↦ C v = a).card ≤ r - 1) :
+    ∃ t : Fin ((r - 1) * (d + 1) + 2) → ℝ, Necklace.IsCutSeq t ∧
+      ∃ T : Fin ((r - 1) * (d + 1) + 1) → Fin r,
+        (∀ v w, C v = C w → T v = T w → v = w) ∧
+        (∀ i, ∑ j ∈ univ.filter (fun j ↦ T j = i),
+          (γ (t j.succ) - γ (t j.castSucc)) = 0) ∧
+        ∀ i i&#39;, ∑ j ∈ univ.filter (fun j ↦ T j = i), arcLen γ (t j.castSucc) (t j.succ) =
+          ∑ j ∈ univ.filter (fun j ↦ T j = i&#39;), arcLen γ (t j.castSucc) (t j.succ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Loops/Splitting.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Loops.lean#L141">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Necklace.ColoredSplitting/">TopComb.Necklace.ColoredSplitting</a><a class="ref" href="../../modules/TopComb.Loops.ArcLength/">TopComb.Loops.ArcLength</a><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/SplittingLoops.Colored/">SplittingLoops.Colored</a><a class="ref" href="../../modules/SplittingLoops.Rectifiable/">SplittingLoops.Rectifiable</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

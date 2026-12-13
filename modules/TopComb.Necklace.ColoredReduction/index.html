@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Necklace.ColoredReduction · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>ColoredReduction</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Reduction of colored necklace splitting to its special case</h1>
+<p>Lemma 4.4 of arXiv:1806.02484: colored necklace splitting for color classes of size at most r − 1 follows from the case of m + 1 color classes, the last one a singleton and the others of size r − 1. The functions are compressed to [0, 1/2], the color classes are padded, and ramp functions on disjoint subintervals of [1/2, 1] take up the additional cuts.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Necklace.ColoredReduction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Necklace/ColoredReduction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5243e6fc9bf8985f">
+<h3><a href="#d-5243e6fc9bf8985f">TopComb.Necklace.le_card_cuts_add_one</a></h3>
+<p>A function that is constant up to a and from b on, with nonzero increment in each of r classes, forces at least r − 1 cuts in (a, b).</p><pre class="source" tabindex="0"><code>theorem le_card_cuts_add_one {n r : ℕ} {g : ℝ → ℝ} {a b : ℝ}
+    (hlo : ∀ x, x ≤ a → g x = g a) (hhi : ∀ x, b ≤ x → g x = g b)
+    {t : Fin (n + 2) → ℝ} (ht : Monotone t) (T : Fin (n + 1) → Fin r)
+    (hT : ∀ i, classIncr g t T i ≠ 0) :
+    r ≤ (univ.filter fun j ↦ t j ∈ Ioo a b).card + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Necklace/ColoredReduction.lean#L24">Source · L24 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Necklace.lean#L213">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-716d7df9f7a419fb">
+<h3><a href="#d-716d7df9f7a419fb">TopComb.Necklace.classIncr_compress</a></h3>
+<p>Compressing a function to [0, 1/2] and keeping the first n + 1 intervals of a cut sequence whose (n + 1)st cut lies in [1/2, 1] preserves the class increments.</p><pre class="source" tabindex="0"><code>theorem classIncr_compress {n N r : ℕ} (hnN : n ≤ N) (φ : ℝ → ℝ) {t : Fin (N + 2) → ℝ}
+    (ht : Monotone t) (hhalf : 1 / 2 ≤ t ⟨n + 1, by omega⟩) (T : Fin (N + 1) → Fin r)
+    (i : Fin r) :
+    classIncr (fun x ↦ φ (min (2 * x) 1)) t T i =
+      classIncr φ (fun j : Fin (n + 2) ↦ min (2 * t (Fin.castLE (by omega) j)) 1)
+        (fun j ↦ T (Fin.castLE (by omega) j)) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Necklace/ColoredReduction.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Necklace.lean#L222">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-29abf41804bd3f21">
+<h3><a href="#d-29abf41804bd3f21">TopComb.Necklace.coloredSplits_of_std</a></h3>
+<p>Lemma 4.4 of arXiv:1806.02484: colored necklace splitting for its special case of m + 1 color classes, the last one a singleton and the others of size r − 1, implies colored necklace splitting for all color classes of size at most r − 1.</p><pre class="source" tabindex="0"><code>theorem coloredSplits_of_std {r : ℕ} (hr : 2 ≤ r) (hstd : StdColoredSplits r) :
+    ColoredSplits r</code></pre>
+<div class="actions">
+<a href="../../results/1806.02484/d-29abf41804bd3f21/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Necklace/ColoredReduction.lean#L107">Source · L107 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Necklace.lean#L231">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Referenced by</h2>
+<a href="../../papers/1806.02484/">Splitting loops and necklaces: Variants of the square peg problem</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Necklace.Clamp/">TopComb.Necklace.Clamp</a><a class="ref" href="../../modules/TopComb.Necklace.ColoredSplitting/">TopComb.Necklace.ColoredSplitting</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Necklace.Colored/">TopComb.Necklace.Colored</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

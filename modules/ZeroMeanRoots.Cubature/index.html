@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroMeanRoots.Cubature · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/ZeroMeanRoots/">ZeroMeanRoots</a><span>/</span>Cubature</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2503.19729 &nbsp; / &nbsp; Module</span>
+<h1>Cubature for compositions of affine functionals with equivariant maps (Theorem 1.4)</h1>
+<p>Theorem 1.4 for X = |K| the realization of a finite simplicial complex K with a simplicial action of a nontrivial finite group G. Let γ : |K| → ℝ^n be continuous and G-equivariant for a linear action on ℝ^n that is free on ℝ^n ∖ {0}, and μ a probability measure on |K| with ∫ γ dμ = 0. If |K| is c-connected and k (c + 2) &gt; n, then the maps x ↦ ⟪a, γ x⟫ + b are integrated exactly by a weighted sum over at most k points of |K|.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ZeroMeanRoots.Cubature</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b269074e41373ef8">
+<h3><a href="#d-b269074e41373ef8">ZeroMeanRoots.coordRange</a></h3>
+<p>The barycentric coordinate vectors of the points of |K|.</p><pre class="source" tabindex="0"><code>abbrev coordRange : Set (ι → ℝ) := range fun x : K.Realization =&gt; (x.1 : ι → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-474464e73e9715ea">
+<h3><a href="#d-474464e73e9715ea">ZeroMeanRoots.coordHomeo</a></h3>
+<p>|K| is homeomorphic to its set of coordinate vectors.</p><pre class="source" tabindex="0"><code>def coordHomeo : K.Realization ≃ₜ coordRange K :=
+  K.realizationHomeomorphRange (Set.toFinite _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24426875b27a7b08">
+<h3><a href="#d-24426875b27a7b08">ZeroMeanRoots.coneSet</a></h3>
+<p>The cone over |K| in coordinates: nonnegative vectors u with u / s(u) ∈ |K| whenever s(u) = ∑ u is positive.</p><pre class="source" tabindex="0"><code>def coneSet : Set (ι → ℝ) :=
+  {u | (∀ v, 0 ≤ u v) ∧ (0 &lt; ∑ v, u v → (∑ v, u v)⁻¹ • u ∈ coordRange K)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aeb1aa4762ead901">
+<h3><a href="#d-aeb1aa4762ead901">ZeroMeanRoots.coneExt</a></h3>
+<p>The cone extension u ↦ s(u) γ(u / s(u)) of γ : |K| → ℝ^n, with s(u) = ∑ u; it is 0 where s(u) ≤ 0 or u / s(u) ∉ |K|.</p><pre class="source" tabindex="0"><code>def coneExt (γ : K.Realization → V n) (u : ι → ℝ) : V n :=
+  if h : 0 &lt; ∑ v, u v ∧ (∑ v, u v)⁻¹ • u ∈ coordRange K then
+    (∑ v, u v) • γ ((coordHomeo K).symm ⟨_, h.2⟩) else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6bb7f049670d4c0">
+<h3><a href="#d-b6bb7f049670d4c0">ZeroMeanRoots.continuousOn_coneExt</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousOn_coneExt {γ : K.Realization → V n} (hγ : Continuous γ) :
+    ContinuousOn (coneExt γ) (coneSet K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-582c631625c96ae1">
+<h3><a href="#d-582c631625c96ae1">ZeroMeanRoots.joinPow</a></h3>
+<p>The k-fold join K^{∗k}, on the vertices Σ _ : Fin k, ι (k copies of ι).</p><pre class="source" tabindex="0"><code>abbrev joinPow (k : ℕ) : AbstractSimplicialComplex (Σ _ : Fin k, ι) :=
+  iJoin fun _ : Fin k =&gt; K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26352b8d3ce20a6e">
+<h3><a href="#d-26352b8d3ce20a6e">ZeroMeanRoots.fiberCoord</a></h3>
+<p>The barycentric coordinates of a point of |K^{∗k}| on the i-th copy of ι.</p><pre class="source" tabindex="0"><code>def fiberCoord {k : ℕ} (x : (joinPow K k).Realization) (i : Fin k) : ι → ℝ :=
+  fun v =&gt; x.1 ⟨i, v⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a3d2a9446f1ae50e">
+<h3><a href="#d-a3d2a9446f1ae50e">ZeroMeanRoots.continuous_fiberCoord</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_fiberCoord {k : ℕ} (i : Fin k) :
+    Continuous fun x : (joinPow K k).Realization =&gt; fiberCoord x i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ea183e1b66b4067">
+<h3><a href="#d-7ea183e1b66b4067">ZeroMeanRoots.fiberCoord_mem_coneSet</a></h3>
+<p>The coordinates on one copy are a point of the cone over |K|.</p><pre class="source" tabindex="0"><code>theorem fiberCoord_mem_coneSet {k : ℕ} (x : (joinPow K k).Realization) (i : Fin k) :
+    fiberCoord x i ∈ coneSet K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56261ebb89566ed8">
+<h3><a href="#d-56261ebb89566ed8">ZeroMeanRoots.sum_fiberCoord</a></h3>
+<p>The masses λ_i of the copies sum to one.</p><pre class="source" tabindex="0"><code>theorem sum_fiberCoord {k : ℕ} (x : (joinPow K k).Realization) :
+    ∑ i, ∑ v, fiberCoord x i v = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da43a93c7ada1923">
+<h3><a href="#d-da43a93c7ada1923">ZeroMeanRoots.joinMap</a></h3>
+<p>The map |K^{∗k}| → ℝ^n, ∑ λ_i x_i ↦ ∑ λ_i γ(x_i).</p><pre class="source" tabindex="0"><code>def joinMap (γ : K.Realization → V n) {k : ℕ} (x : (joinPow K k).Realization) : V n :=
+  ∑ i, coneExt γ (fiberCoord x i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1ca5bd13111247f">
+<h3><a href="#d-b1ca5bd13111247f">ZeroMeanRoots.continuous_joinMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_joinMap {γ : K.Realization → V n} (hγ : Continuous γ) (k : ℕ) :
+    Continuous (joinMap γ (k := k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-abb053d02fa1ac9b">
+<h3><a href="#d-abb053d02fa1ac9b">ZeroMeanRoots.fiberCoord_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem fiberCoord_smul [K.IsSimplicialAction G] {k : ℕ} (g : G) (x : (joinPow K k).Realization)
+    (i : Fin k) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f6ef60addb3a204">
+<h3><a href="#d-9f6ef60addb3a204">ZeroMeanRoots.coneExt_smul</a></h3>
+<p>The cone extension of an equivariant map is equivariant.</p><pre class="source" tabindex="0"><code>theorem coneExt_smul [MulAction G K.Realization]
+    (hact : ∀ (g : G) (x : K.Realization) (v : ι), (g • x).1 v = x.1 (g⁻¹ • v))
+    (ρ : Representation ℝ G (V n)) {γ : K.Realization → V n}
+    (hγe : ∀ (g : G) x, γ (g • x) = ρ g (γ x)) {u : ι → ℝ} (hu : u ∈ coneSet K) (g : G) :
+    coneExt γ (fun v =&gt; u (g⁻¹ • v)) = ρ g (coneExt γ u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54eb665ed80a5933">
+<h3><a href="#d-54eb665ed80a5933">ZeroMeanRoots.joinMap_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinMap_smul [K.IsSimplicialAction G] [MulAction G K.Realization]
+    (hact : ∀ (g : G) (x : K.Realization) (v : ι), (g • x).1 v = x.1 (g⁻¹ • v))
+    (ρ : Representation ℝ G (V n)) {γ : K.Realization → V n}
+    (hγe : ∀ (g : G) x, γ (g • x) = ρ g (γ x)) {k : ℕ} (g : G) (x : (joinPow K k).Realization) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L228">Source · L228 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df8a596b692d4ce5">
+<h3><a href="#d-df8a596b692d4ce5">ZeroMeanRoots.exists_finset_of_joinMap_eq_zero</a></h3>
+<p>A zero of joinMap gives at most k points of |K| and weights in [0, 1] summing to one with ∑ w(y) γ(y) = 0, and the same weighted sums as the zero for every function.</p><pre class="source" tabindex="0"><code>theorem exists_finset_of_joinMap_eq_zero {γ : K.Realization → V n} [Nonempty K.Realization]
+    {k : ℕ} {x : (joinPow K k).Realization} (hx : joinMap γ x = 0) :
+    ∃ (A : Finset K.Realization) (w : K.Realization → ℝ), A.card ≤ k ∧
+      (∀ y ∈ A, 0 ≤ w y ∧ w y ≤ 1) ∧ ∑ y ∈ A, w y = 1 ∧ ∑ y ∈ A, w y • γ y = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L242">Source · L242 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8757678aee3cbc1">
+<h3><a href="#d-e8757678aee3cbc1">ZeroMeanRoots.theorem_1_4_complex</a></h3>
+<p>Theorem 1.4 of arXiv:2503.19729, for the realization X = |K| of a finite simplicial complex K with a simplicial action of a nontrivial finite group G (the action on |K| permutes barycentric coordinates by the action on the vertices), and with the hypothesis ∫ γ dμ = 0. Let |K| be c-connected, let G act linearly on ℝ^n, freely on ℝ^n ∖ {0}, let γ : |K| → ℝ^n be continuous and G-equivariant, and let μ be a probability measure on |K| with ∫ γ dμ = 0. If k (c + 2) &gt; n, then there are a set A ⊆ |K| of at most k points and weights w : A → [0, 1] with ∫ g dμ = ∑_{a ∈ A} w(a) g(a) for every g = ⟪a, γ ·⟫ + b.</p><pre class="source" tabindex="0"><code>theorem theorem_1_4_complex {G : Type} [Group G] [Finite G] [Nontrivial G] [MulAction G ι]
+    [K.IsSimplicialAction G] [MulAction G K.Realization]
+    (hact : ∀ (g : G) (x : K.Realization) (v : ι), (g • x).1 v = x.1 (g⁻¹ • v)) {c k : ℕ}
+    (hK : TopologicalSpace.IsNConnected c K.Realization) (ρ : Representation ℝ G (V n))
+    (hfree : ∀ (g : G) (v : V n), v ≠ 0 → ρ g v = v → g = 1) {γ : K.Realization → V n}
+    (hγ : Continuous γ) (hγe : ∀ (g : G) x, γ (g • x) = ρ g (γ x))
+    [MeasurableSpace K.Realization] [BorelSpace K.Realization] (μ : Measure K.Realization)
+    [IsProbabilityMeasure μ] (hmean : ∫ x, γ x ∂μ = 0) (hk : n &lt; k * (c + 2)) :
+    ∃ (A : Finset K.Realization) (w : K.Realization → ℝ), A.card ≤ k ∧
+      (∀ x ∈ A, 0 ≤ w x ∧ w x ≤ 1) ∧
+      ∀ (a : V n) (b : ℝ), ∫ x, (inner ℝ a (γ x) + b) ∂μ =
+        ∑ x ∈ A, w x * (inner ℝ a (γ x) + b)</code></pre>
+<div class="actions">
+<a href="../../results/2503.19729/d-e8757678aee3cbc1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L294">Source · L294 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/Audit.lean#L56">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dcb6bc10d0824c80">
+<h3><a href="#d-dcb6bc10d0824c80">ZeroMeanRoots.theorem_1_4_complex_invariant</a></h3>
+<p>Theorem 1.4 of arXiv:2503.19729 for finite simplicial complexes and a G-invariant probability measure μ: here ∫ γ dμ is fixed by every g ∈ G, hence 0 by freeness.</p><pre class="source" tabindex="0"><code>theorem theorem_1_4_complex_invariant {G : Type} [Group G] [Finite G] [Nontrivial G]
+    [MulAction G ι] [K.IsSimplicialAction G] [MulAction G K.Realization]
+    (hact : ∀ (g : G) (x : K.Realization) (v : ι), (g • x).1 v = x.1 (g⁻¹ • v)) {c k : ℕ}
+    (hK : TopologicalSpace.IsNConnected c K.Realization) (ρ : Representation ℝ G (V n))
+    (hfree : ∀ (g : G) (v : V n), v ≠ 0 → ρ g v = v → g = 1) {γ : K.Realization → V n}
+    (hγ : Continuous γ) (hγe : ∀ (g : G) x, γ (g • x) = ρ g (γ x))
+    [MeasurableSpace K.Realization] [BorelSpace K.Realization] (μ : Measure K.Realization)
+    [IsProbabilityMeasure μ] (hμ : ∀ g : G, μ.map (fun x =&gt; g • x) = μ)
+    (hk : n &lt; k * (c + 2)) :
+    ∃ (A : Finset K.Realization) (w : K.Realization → ℝ), A.card ≤ k ∧
+      (∀ x ∈ A, 0 ≤ w x ∧ w x ≤ 1) ∧
+      ∀ (a : V n) (b : ℝ), ∫ x, (inner ℝ a (γ x) + b) ∂μ =
+        ∑ x ∈ A, w x * (inner ℝ a (γ x) + b)</code></pre>
+<div class="actions">
+<a href="../../results/2503.19729/d-dcb6bc10d0824c80/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Cubature.lean#L341">Source · L341 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/Audit.lean#L61">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2503.19729/">Roots of real-valued zero mean maps: Compositions of linear functionals and equivariant maps</a><h2>Referenced by</h2>
+<a href="../../papers/2503.19729/">Roots of real-valued zero mean maps: Compositions of linear functionals and equivariant maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/ZeroMeanRoots.Scheme/">ZeroMeanRoots.Scheme</a><a class="ref" href="../../modules/TopComb.Connectivity.IJoin/">TopComb.Connectivity.IJoin</a><a class="ref" href="../../modules/TopComb.Index.JoinAction/">TopComb.Index.JoinAction</a></details>
+<details><summary>Imported by (0)</summary><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

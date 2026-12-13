@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairDivisionKKM.Necklace.CyclicPieces · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/FairDivisionKKM/">FairDivisionKKM</a><span>/</span>CyclicPieces</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1701.04955 &nbsp; / &nbsp; Module</span>
+<h1>Cyclic splittings of an interval along two polynomials</h1>
+<p>For Theorem 2.4 of arXiv:1701.04955, two hyperplanes cut the moment curve at the roots of two polynomials P 0 and P 1. This file cuts an interval [u, ω] at these roots, once at a root of one of the polynomials and twice, with an empty piece in between, at a common root (pieceList). Each nonempty piece goes to the thief lab P of the sign pattern of the two polynomials on it, where the patterns (+,+), (-,+), (-,-), (+,-) are the thieves 0, 1, 2, 3. Two consecutive nonempty pieces meet at a root of…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import FairDivisionKKM.Necklace.CyclicPieces</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2c86fe8c203037cc">
+<h3><a href="#d-2c86fe8c203037cc">FairDivisionKKM.list_cutSeq</a></h3>
+<p>A list of s + 1 pieces tiling [0, K] gives a cut sequence of [0, 1] with s cuts; a condition Q on the owners of consecutive nonempty pieces carries over.</p><pre class="source" tabindex="0"><code>theorem list_cutSeq {r s : ℕ} {K : ℝ} (hK : 0 &lt; K) {L : List (Piece (Fin r))} (hL : Tiles 0 K L)
+    (hlen : L.length = s + 1) (Q : Fin r → Fin r → Prop)
+    (hch : L.IsChain fun p p&#39; ↦ p.lo &lt; p.hi → p&#39;.lo &lt; p&#39;.hi → Q p.owner p&#39;.owner) :
+    ∃ t : Fin (s + 2) → ℝ, TopComb.Necklace.IsCutSeq t ∧ ∃ T : Fin (s + 1) → Fin r,
+      (∀ i : Fin s, PieceNonempty t i.castSucc → PieceNonempty t i.succ →
+        Q (T i.castSucc) (T i.succ)) ∧
+      ∀ (G : ℝ → ℝ) j, TopComb.Necklace.classIncr G t T j = share (fun y ↦ G (y / K)) L j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61c28b2dc7a58754">
+<h3><a href="#d-61c28b2dc7a58754">FairDivisionKKM.code</a></h3>
+<p>The thief of a sign pattern: (+,+), (-,+), (-,-), (+,-) are 0, 1, 2, 3, so that opposite patterns are opposite thieves.</p><pre class="source" tabindex="0"><code>def code : Bool → Bool → Fin 4
+  | true, true =&gt; 0
+  | false, true =&gt; 1
+  | false, false =&gt; 2
+  | true, false =&gt; 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-294d0708a2e33a5c">
+<h3><a href="#d-294d0708a2e33a5c">FairDivisionKKM.code_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem code_ne {a b a&#39; b&#39; : Bool} (h : a = a&#39; ∨ b = b&#39;) : code a&#39; b&#39; ≠ code a b + 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a1f584e39a3fac1">
+<h3><a href="#d-2a1f584e39a3fac1">FairDivisionKKM.lab</a></h3>
+<p>The thief of the sign pattern of P 0 and P 1 at t.</p><pre class="source" tabindex="0"><code>def lab (P : Fin 2 → ℝ[X]) (t : ℝ) : Fin 4 :=
+  code (decide (0 &lt; (P 0).eval t)) (decide (0 &lt; (P 1).eval t))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3947d2443d2e241d">
+<h3><a href="#d-3947d2443d2e241d">FairDivisionKKM.signSet</a></h3>
+<p>The parameters with sign pattern j, off the roots.</p><pre class="source" tabindex="0"><code>def signSet (P : Fin 2 → ℝ[X]) (j : Fin 4) : Set ℝ :=
+  {t | (P 0).eval t ≠ 0 ∧ (P 1).eval t ≠ 0 ∧ lab P t = j}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc867bc599cfc56a">
+<h3><a href="#d-bc867bc599cfc56a">FairDivisionKKM.pos_iff_of_no_root</a></h3>
+<pre class="source" tabindex="0"><code>theorem pos_iff_of_no_root (P : ℝ[X]) {s t : ℝ} (hst : s ≤ t)
+    (h : ∀ z ∈ Set.Icc s t, P.eval z ≠ 0) : 0 &lt; P.eval s ↔ 0 &lt; P.eval t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-266b97000dd06a14">
+<h3><a href="#d-266b97000dd06a14">FairDivisionKKM.decide_eq_of_no_root</a></h3>
+<pre class="source" tabindex="0"><code>theorem decide_eq_of_no_root (P : ℝ[X]) {s t : ℝ}
+    (h : ∀ z ∈ Set.Icc (min s t) (max s t), P.eval z ≠ 0) :
+    decide (0 &lt; P.eval s) = decide (0 &lt; P.eval t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1ebce9f188ab4e7">
+<h3><a href="#d-d1ebce9f188ab4e7">FairDivisionKKM.lab_eq_of_no_root</a></h3>
+<p>On an open interval without roots, the sign pattern is that of the midpoint.</p><pre class="source" tabindex="0"><code>theorem lab_eq_of_no_root {P : Fin 2 → ℝ[X]} {u v t : ℝ}
+    (h : ∀ i, ∀ z ∈ Set.Ioo u v, (P i).eval z ≠ 0) (ht : t ∈ Set.Ioo u v) :
+    lab P t = lab P ((u + v) / 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69043ba9b329cf6e">
+<h3><a href="#d-69043ba9b329cf6e">FairDivisionKKM.inter_signSet_of_no_root</a></h3>
+<p>On an open interval without roots, the parameters of pattern j are all or none.</p><pre class="source" tabindex="0"><code>theorem inter_signSet_of_no_root {P : Fin 2 → ℝ[X]} {u v : ℝ}
+    (h : ∀ i, ∀ z ∈ Set.Ioo u v, (P i).eval z ≠ 0) (j : Fin 4) :
+    Set.Ioo u v ∩ signSet P j = if lab P ((u + v) / 2) = j then Set.Ioo u v else ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-776dd0ec02b4bb72">
+<h3><a href="#d-776dd0ec02b4bb72">FairDivisionKKM.Both</a></h3>
+<p>A common root of the two polynomials.</p><pre class="source" tabindex="0"><code>def Both (P : Fin 2 → ℝ[X]) (r : ℝ) : Prop := (P 0).eval r = 0 ∧ (P 1).eval r = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f59b0af1855f743">
+<h3><a href="#d-7f59b0af1855f743">FairDivisionKKM.pieceList</a></h3>
+<p>The pieces of [u, ω] cut at the points rs, with an empty piece at each common root.</p><pre class="source" tabindex="0"><code>def pieceList (P : Fin 2 → ℝ[X]) (ω : ℝ) : ℝ → List ℝ → List (Piece (Fin 4))
+  | u, [] =&gt; [⟨u, ω, lab P ((u + ω) / 2)⟩]
+  | u, r :: rs =&gt; ⟨u, r, lab P ((u + r) / 2)⟩ ::
+      ((if Both P r then [⟨r, r, 0⟩] else []) ++ pieceList P ω r rs)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-254a9614708a9d2f">
+<h3><a href="#d-254a9614708a9d2f">FairDivisionKKM.GoodCuts</a></h3>
+<p>The cut points rs increase from u, stay below ω, and contain every root in (u, ω).</p><pre class="source" tabindex="0"><code>def GoodCuts (P : Fin 2 → ℝ[X]) (ω u : ℝ) (rs : List ℝ) : Prop :=
+  (u :: rs).Pairwise (· &lt; ·) ∧ u &lt; ω ∧ (∀ r ∈ rs, r &lt; ω) ∧
+    ∀ z, u &lt; z → z &lt; ω → ((P 0).eval z = 0 ∨ (P 1).eval z = 0) → z ∈ rs</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8eedef115ecc3026">
+<h3><a href="#d-8eedef115ecc3026">FairDivisionKKM.GoodCuts.tail</a></h3>
+<pre class="source" tabindex="0"><code>theorem GoodCuts.tail {P : Fin 2 → ℝ[X]} {ω u r : ℝ} {rs : List ℝ}
+    (h : GoodCuts P ω u (r :: rs)) : GoodCuts P ω r rs</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e453a25bcd63b5c9">
+<h3><a href="#d-e453a25bcd63b5c9">FairDivisionKKM.GoodCuts.no_root</a></h3>
+<p>No root lies strictly between u and the first cut.</p><pre class="source" tabindex="0"><code>theorem GoodCuts.no_root {P : Fin 2 → ℝ[X]} {ω u : ℝ} {rs : List ℝ} (h : GoodCuts P ω u rs) :
+    ∀ i, ∀ z ∈ Set.Ioo u (rs.headD ω), (P i).eval z ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b32a701ac8b94ade">
+<h3><a href="#d-b32a701ac8b94ade">FairDivisionKKM.GoodCuts.lt_headD</a></h3>
+<pre class="source" tabindex="0"><code>theorem GoodCuts.lt_headD {P : Fin 2 → ℝ[X]} {ω u : ℝ} {rs : List ℝ} (h : GoodCuts P ω u rs) :
+    u &lt; rs.headD ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bdab19f74fa14f56">
+<h3><a href="#d-bdab19f74fa14f56">FairDivisionKKM.pieceList_eq_cons</a></h3>
+<pre class="source" tabindex="0"><code>theorem pieceList_eq_cons (P : Fin 2 → ℝ[X]) (ω u : ℝ) (rs : List ℝ) :
+    ∃ tl, pieceList P ω u rs = ⟨u, rs.headD ω, lab P ((u + rs.headD ω) / 2)⟩ :: tl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2bd1485379da1373">
+<h3><a href="#d-2bd1485379da1373">FairDivisionKKM.tiles_pieceList</a></h3>
+<pre class="source" tabindex="0"><code>theorem tiles_pieceList {P : Fin 2 → ℝ[X]} {ω : ℝ} :
+    ∀ {u : ℝ} {rs : List ℝ}, GoodCuts P ω u rs → Tiles u ω (pieceList P ω u rs)
+  | u, [], h =&gt; by simp [pieceList, Tiles, h.2.1.le]
+  | u, r :: rs, h =&gt; by
+    have hur : u &lt; r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94e8c7ad5c7d0351">
+<h3><a href="#d-94e8c7ad5c7d0351">FairDivisionKKM.CycOK</a></h3>
+<p>Consecutive nonempty pieces do not go to opposite thieves.</p><pre class="source" tabindex="0"><code>def CycOK (p p&#39; : Piece (Fin 4)) : Prop :=
+  p.lo &lt; p.hi → p&#39;.lo &lt; p&#39;.hi → p&#39;.owner ≠ p.owner + 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3dfa00b8ab3ec844">
+<h3><a href="#d-3dfa00b8ab3ec844">FairDivisionKKM.isChain_pieceList</a></h3>
+<pre class="source" tabindex="0"><code>theorem isChain_pieceList {P : Fin 2 → ℝ[X]} {ω : ℝ} :
+    ∀ {u : ℝ} {rs : List ℝ}, GoodCuts P ω u rs → (pieceList P ω u rs).IsChain CycOK
+  | u, [], _ =&gt; by simp [pieceList]
+  | u, r :: rs, h =&gt; by
+    have ih</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b869b5aa8b2f15e4">
+<h3><a href="#d-b869b5aa8b2f15e4">FairDivisionKKM.length_pieceList</a></h3>
+<pre class="source" tabindex="0"><code>theorem length_pieceList (P : Fin 2 → ℝ[X]) (ω : ℝ) :
+    ∀ (u : ℝ) (rs : List ℝ),
+      (pieceList P ω u rs).length = rs.length + 1 + rs.countP (fun r ↦ decide (Both P r))
+  | u, [] =&gt; by simp [pieceList]
+  | u, r :: rs =&gt; by
+    by_cases hb : Both P r &lt;;&gt;
+      simp [hb, pieceList, length_pieceList P ω r rs] &lt;;&gt; omega</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7467c4983f6dc192">
+<h3><a href="#d-7467c4983f6dc192">FairDivisionKKM.msh</a></h3>
+<p>The Lebesgue measure of the part of A in the pieces of thief j.</p><pre class="source" tabindex="0"><code>def msh (A : Set ℝ) (L : List (Piece (Fin 4))) (j : Fin 4) : ENNReal :=
+  (L.map fun p ↦ if p.owner = j then volume (A ∩ Set.Icc p.lo p.hi) else 0).sum</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L272">Source · L272 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a512c2db8b79f6ba">
+<h3><a href="#d-a512c2db8b79f6ba">FairDivisionKKM.msh_nil</a></h3>
+<pre class="source" tabindex="0"><code>theorem msh_nil (A : Set ℝ) (j : Fin 4) : msh A [] j = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L275">Source · L275 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fabc453ac0fbfe1b">
+<h3><a href="#d-fabc453ac0fbfe1b">FairDivisionKKM.msh_cons</a></h3>
+<pre class="source" tabindex="0"><code>theorem msh_cons (A : Set ℝ) (p : Piece (Fin 4)) (L : List (Piece (Fin 4))) (j : Fin 4) :
+    msh A (p :: L) j = (if p.owner = j then volume (A ∩ Set.Icc p.lo p.hi) else 0) + msh A L j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L277">Source · L277 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0866b712518aa678">
+<h3><a href="#d-0866b712518aa678">FairDivisionKKM.msh_append</a></h3>
+<pre class="source" tabindex="0"><code>theorem msh_append (A : Set ℝ) (L₁ L₂ : List (Piece (Fin 4))) (j : Fin 4) :
+    msh A (L₁ ++ L₂) j = msh A L₁ j + msh A L₂ j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L281">Source · L281 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3239131151b8bb29">
+<h3><a href="#d-3239131151b8bb29">FairDivisionKKM.msh_point</a></h3>
+<pre class="source" tabindex="0"><code>theorem msh_point (A : Set ℝ) (r : ℝ) (o j : Fin 4) : msh A [⟨r, r, o⟩] j = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L285">Source · L285 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a90d1e5cfda300ca">
+<h3><a href="#d-a90d1e5cfda300ca">FairDivisionKKM.volume_signSet_piece</a></h3>
+<p>The measure of the pattern-j part of A ∩ [u, v] for an interval without roots.</p><pre class="source" tabindex="0"><code>theorem volume_signSet_piece {P : Fin 2 → ℝ[X]} {u v : ℝ} (A : Set ℝ)
+    (h : ∀ i, ∀ z ∈ Set.Ioo u v, (P i).eval z ≠ 0) (j : Fin 4) :
+    volume (A ∩ Set.Icc u v ∩ signSet P j) =
+      if lab P ((u + v) / 2) = j then volume (A ∩ Set.Icc u v) else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L293">Source · L293 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a47f8e54a6b7ac5b">
+<h3><a href="#d-a47f8e54a6b7ac5b">FairDivisionKKM.volume_split</a></h3>
+<p>Splitting at an interior point r.</p><pre class="source" tabindex="0"><code>theorem volume_split {u r ω : ℝ} (hur : u ≤ r) (hrω : r ≤ ω) (A X : Set ℝ)
+    (hX : MeasurableSet (A ∩ Set.Icc u r ∩ X)) :
+    volume (A ∩ Set.Icc u ω ∩ X) = volume (A ∩ Set.Icc u r ∩ X) + volume (A ∩ Set.Icc r ω ∩ X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e9a985ed523ad9a">
+<h3><a href="#d-2e9a985ed523ad9a">FairDivisionKKM.sgn0</a></h3>
+<p>The signs of P 0 and P 1 in the pattern of thief j.</p><pre class="source" tabindex="0"><code>def sgn0 : Fin 4 → ℝ := ![1, -1, -1, 1]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L326">Source · L326 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fdd4902585108e84">
+<h3><a href="#d-fdd4902585108e84">FairDivisionKKM.sgn1</a></h3>
+<p>The signs of P 1 in the pattern of thief j.</p><pre class="source" tabindex="0"><code>def sgn1 : Fin 4 → ℝ := ![1, 1, -1, -1]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L329">Source · L329 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a740b44279477313">
+<h3><a href="#d-a740b44279477313">FairDivisionKKM.signSet_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem signSet_eq (P : Fin 2 → ℝ[X]) (j : Fin 4) :
+    signSet P j = {t | 0 &lt; sgn0 j * (P 0).eval t ∧ 0 &lt; sgn1 j * (P 1).eval t}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L331">Source · L331 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa6d913d75aa30cc">
+<h3><a href="#d-aa6d913d75aa30cc">FairDivisionKKM.measurableSet_signSet</a></h3>
+<pre class="source" tabindex="0"><code>theorem measurableSet_signSet (P : Fin 2 → ℝ[X]) (j : Fin 4) : MeasurableSet (signSet P j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L341">Source · L341 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c16d8924712554e">
+<h3><a href="#d-9c16d8924712554e">FairDivisionKKM.msh_pieceList</a></h3>
+<pre class="source" tabindex="0"><code>theorem msh_pieceList {P : Fin 2 → ℝ[X]} {ω : ℝ} {A : Set ℝ} (hA : MeasurableSet A) (j : Fin 4) :
+    ∀ {u : ℝ} {rs : List ℝ}, GoodCuts P ω u rs →
+      msh A (pieceList P ω u rs) j = volume (A ∩ Set.Icc u ω ∩ signSet P j)
+  | u, [], h =&gt; by
+    simp only [pieceList, msh_cons, msh_nil, add_zero]
+    rw [volume_signSet_piece A (fun i z hz ↦ h.no_root i z (by simpa using hz)) j]
+  | u, r :: rs, h =&gt; by
+    have hur : u &lt; r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1701.04955/FairDivisionKKM/Necklace/CyclicPieces.lean#L346">Source · L346 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1701.04955/">Fair division and generalizations of Sperner- and KKM-type results</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/FairDivisionKKM.Necklace.Binary/">FairDivisionKKM.Necklace.Binary</a><span class="ref muted">Mathlib.MeasureTheory.Measure.Lebesgue.Basic</span><span class="ref muted">Mathlib.Topology.Algebra.Polynomial</span><span class="ref muted">Mathlib.Topology.Order.IntermediateValue</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/FairDivisionKKM.Necklace.Cyclic/">FairDivisionKKM.Necklace.Cyclic</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroSumRamsey.Chessboard · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/ZeroSumRamsey/">ZeroSumRamsey</a><span>/</span>Chessboard</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2310.17065 &nbsp; / &nbsp; Module</span>
+<h1>Chessboard complexes (Definition 5.1, Example 5.2 of arXiv:2310.17065)</h1>
+<p>* chessboard R C: the chessboard complex on the board R × C (Definition 5.1): the sets of squares with no two in a common row or column, that is, the matchings of the complete bipartite graph on R and C; Δ_{m,n} is chessboard (Fin m) (Fin n); * example_5_2: the nonempty faces of Δ_{2,3}, and example_5_2_cycle: its 1-skeleton chessboardGraph is the 6-cycle; * the geometric realization chessboardSpace R C ⊆ ℝ^{R × C} (the points of the standard simplex whose support is a face), the boundary and ba…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ZeroSumRamsey.Chessboard</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0e1b9b4f90988797">
+<h3><a href="#d-0e1b9b4f90988797">ZeroSumRamsey.chessboard</a></h3>
+<p>Definition 5.1 of arXiv:2310.17065: the chessboard complex on the board R × C. A set of squares is a face if any two of its squares lie in different rows and different columns. The chessboard complex Δ_{m,n} of the paper is chessboard (Fin m) (Fin n).</p><pre class="source" tabindex="0"><code>def chessboard (R C : Type*) : Set (Finset (R × C)) :=
+  {σ | ∀ x ∈ σ, ∀ y ∈ σ, x ≠ y → x.1 ≠ y.1 ∧ x.2 ≠ y.2}</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-0e1b9b4f90988797/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-043230b00762cad6">
+<h3><a href="#d-043230b00762cad6">ZeroSumRamsey.mem_chessboard</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_chessboard {R C : Type*} {σ : Finset (R × C)} :
+    σ ∈ chessboard R C ↔ ∀ x ∈ σ, ∀ y ∈ σ, x ≠ y → x.1 ≠ y.1 ∧ x.2 ≠ y.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-deef9794ce3ec700">
+<h3><a href="#d-deef9794ce3ec700">ZeroSumRamsey.chessboard_mono</a></h3>
+<p>The chessboard complex is closed under taking subsets.</p><pre class="source" tabindex="0"><code>theorem chessboard_mono {R C : Type*} {σ τ : Finset (R × C)} (hτ : τ ∈ chessboard R C)
+    (h : σ ⊆ τ) : σ ∈ chessboard R C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-344b06162033c610">
+<h3><a href="#d-344b06162033c610">ZeroSumRamsey.eq_of_mem_chessboard_fst</a></h3>
+<p>Two squares of a face in the same row are equal.</p><pre class="source" tabindex="0"><code>theorem eq_of_mem_chessboard_fst {R C : Type*} {σ : Finset (R × C)} (hσ : σ ∈ chessboard R C)
+    {x y : R × C} (hx : x ∈ σ) (hy : y ∈ σ) (h : x.1 = y.1) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f78897b5513e372f">
+<h3><a href="#d-f78897b5513e372f">ZeroSumRamsey.eq_of_mem_chessboard_snd</a></h3>
+<p>Two squares of a face in the same column are equal.</p><pre class="source" tabindex="0"><code>theorem eq_of_mem_chessboard_snd {R C : Type*} {σ : Finset (R × C)} (hσ : σ ∈ chessboard R C)
+    {x y : R × C} (hx : x ∈ σ) (hy : y ∈ σ) (h : x.2 = y.2) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1c239d10ef71fc2">
+<h3><a href="#d-d1c239d10ef71fc2">ZeroSumRamsey.example_5_2</a></h3>
+<p>Example 5.2 of arXiv:2310.17065: the nonempty faces of Δ_{2,3}, its six vertices and six edges (rows and columns are numbered from 0).</p><pre class="source" tabindex="0"><code>theorem example_5_2 :
+    univ.filter (fun σ : Finset (Fin 2 × Fin 3) =&gt; σ.Nonempty ∧ σ ∈ chessboard (Fin 2) (Fin 3)) =
+      {{(0, 0)}, {(0, 1)}, {(0, 2)}, {(1, 0)}, {(1, 1)}, {(1, 2)},
+        {(0, 0), (1, 1)}, {(0, 0), (1, 2)}, {(0, 1), (1, 0)}, {(0, 1), (1, 2)},
+        {(0, 2), (1, 0)}, {(0, 2), (1, 1)}}</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-d1c239d10ef71fc2/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L221">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3ebfb3baed2821b9">
+<h3><a href="#d-3ebfb3baed2821b9">ZeroSumRamsey.chessboardGraph</a></h3>
+<p>The 1-skeleton of a chessboard complex: two squares are adjacent if they lie in different rows and different columns.</p><pre class="source" tabindex="0"><code>def chessboardGraph (R C : Type*) : SimpleGraph (R × C) where
+  Adj x y := x.1 ≠ y.1 ∧ x.2 ≠ y.2
+  symm := ⟨fun _ _ h =&gt; ⟨h.1.symm, h.2.symm⟩⟩
+  loopless := ⟨fun _ h =&gt; h.1 rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63982dba716a3597">
+<h3><a href="#d-63982dba716a3597">ZeroSumRamsey.chessboardGraph_adj_iff</a></h3>
+<p>The edges of chessboardGraph R C are the two-element faces of chessboard R C.</p><pre class="source" tabindex="0"><code>theorem chessboardGraph_adj_iff {R C : Type*} [DecidableEq R] [DecidableEq C] {x y : R × C} :
+    (chessboardGraph R C).Adj x y ↔ x ≠ y ∧ {x, y} ∈ chessboard R C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ba55ced3d3489cf">
+<h3><a href="#d-4ba55ced3d3489cf">ZeroSumRamsey.example52Cycle</a></h3>
+<p>The cycle (0,0), (1,2), (0,1), (1,0), (0,2), (1,1) of Example 5.2.</p><pre class="source" tabindex="0"><code>def example52Cycle : Fin 6 ≃ Fin 2 × Fin 3 :=
+  Equiv.ofBijective ![(0, 0), (1, 2), (0, 1), (1, 0), (0, 2), (1, 1)] (by decide)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb939d7de5bc26f3">
+<h3><a href="#d-fb939d7de5bc26f3">ZeroSumRamsey.example_5_2_cycle</a></h3>
+<p>Example 5.2 of arXiv:2310.17065: the 1-skeleton of Δ_{2,3} is a 6-cycle.</p><pre class="source" tabindex="0"><code>theorem example_5_2_cycle :
+    Nonempty (SimpleGraph.cycleGraph 6 ≃g chessboardGraph (Fin 2) (Fin 3))</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-fb939d7de5bc26f3/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L230">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-487030b265aed6a3">
+<h3><a href="#d-487030b265aed6a3">ZeroSumRamsey.simplexBoundary</a></h3>
+<p>The boundary ∂Δ_{|A|−1}: the points of the simplex with a vanishing coordinate.</p><pre class="source" tabindex="0"><code>def simplexBoundary (A : Type*) [Fintype A] : Set (A → ℝ) :=
+  {y | y ∈ simplex A ∧ ∃ a, y a = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bf771066b264847">
+<h3><a href="#d-7bf771066b264847">ZeroSumRamsey.simplexBarycenter</a></h3>
+<p>The barycenter of Δ_{|A|−1}, the uniform probability measure on A: the library&#39;s TopComb.FairDivision.barycenter A.</p><pre class="source" tabindex="0"><code>abbrev simplexBarycenter (A : Type*) [Fintype A] : A → ℝ :=
+  FairDivision.barycenter A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-878483c5ac6c346c">
+<h3><a href="#d-878483c5ac6c346c">ZeroSumRamsey.chessboardSpace</a></h3>
+<p>The geometric realization of the chessboard complex on R × C: the points of the standard simplex of ℝ^{R × C} whose support is a face.</p><pre class="source" tabindex="0"><code>def chessboardSpace (R C : Type*) [Fintype R] [Fintype C] : Set (R × C → ℝ) :=
+  Realization (chessboard R C)</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-878483c5ac6c346c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-893a7f7228b4c18e">
+<h3><a href="#d-893a7f7228b4c18e">ZeroSumRamsey.shiftFun</a></h3>
+<p>The shift (a • y)(b) = y (b − a) of functions on an additive group; for a probability measure μ on A this is μ + a.</p><pre class="source" tabindex="0"><code>def shiftFun {A : Type*} [AddGroup A] (a : A) (y : A → ℝ) : A → ℝ :=
+  fun b =&gt; y (b - a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7cd2c41caaabf657">
+<h3><a href="#d-7cd2c41caaabf657">ZeroSumRamsey.rowShift</a></h3>
+<p>The action of A on ℝ^{A × C} by shifting the rows.</p><pre class="source" tabindex="0"><code>def rowShift {A C : Type*} [AddGroup A] (a : A) (x : A × C → ℝ) : A × C → ℝ :=
+  fun v =&gt; x (v.1 - a, v.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fecaaac623aedca7">
+<h3><a href="#d-fecaaac623aedca7">ZeroSumRamsey.colShift</a></h3>
+<p>The action of A on ℝ^{R × A} by shifting the columns.</p><pre class="source" tabindex="0"><code>def colShift {R A : Type*} [AddGroup A] (a : A) (x : R × A → ℝ) : R × A → ℝ :=
+  fun v =&gt; x (v.1, v.2 - a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c1a9091ad6d696f">
+<h3><a href="#d-7c1a9091ad6d696f">ZeroSumRamsey.shiftFun_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem shiftFun_add {A : Type*} [AddCommGroup A] (a b : A) (y : A → ℝ) :
+    shiftFun (a + b) y = shiftFun a (shiftFun b y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e507aba4ead7ee47">
+<h3><a href="#d-e507aba4ead7ee47">ZeroSumRamsey.shiftFun_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem shiftFun_zero {A : Type*} [AddGroup A] (y : A → ℝ) : shiftFun 0 y = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f57aa3de868f2e20">
+<h3><a href="#d-f57aa3de868f2e20">ZeroSumRamsey.sum_shiftFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_shiftFun {A : Type*} [AddGroup A] [Fintype A] (a : A) (y : A → ℝ) :
+    ∑ b, shiftFun a y b = ∑ b, y b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-55f2c70dc80c3ce0">
+<h3><a href="#d-55f2c70dc80c3ce0">ZeroSumRamsey.shiftFun_mem_simplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem shiftFun_mem_simplex {A : Type*} [AddGroup A] [Fintype A] (a : A) {y : A → ℝ}
+    (hy : y ∈ simplex A) : shiftFun a y ∈ simplex A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a33b8b72e054a9a7">
+<h3><a href="#d-a33b8b72e054a9a7">ZeroSumRamsey.shiftFun_mem_simplexBoundary</a></h3>
+<pre class="source" tabindex="0"><code>theorem shiftFun_mem_simplexBoundary {A : Type*} [AddGroup A] [Fintype A] (a : A) {y : A → ℝ}
+    (hy : y ∈ simplexBoundary A) : shiftFun a y ∈ simplexBoundary A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0242de209d2aebb7">
+<h3><a href="#d-0242de209d2aebb7">ZeroSumRamsey.simplexBarycenter_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexBarycenter_pos {A : Type*} [Fintype A] [Nonempty A] (a : A) :
+    0 &lt; simplexBarycenter A a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d1b3242eae3ef9f">
+<h3><a href="#d-7d1b3242eae3ef9f">ZeroSumRamsey.simplexBarycenter_not_mem_simplexBoundary</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexBarycenter_not_mem_simplexBoundary {A : Type*} [Fintype A] [Nonempty A] :
+    simplexBarycenter A ∉ simplexBoundary A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0f09bd4979fb94b">
+<h3><a href="#d-a0f09bd4979fb94b">ZeroSumRamsey.sum_simplexBarycenter</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_simplexBarycenter {A : Type*} [Fintype A] [Nonempty A] :
+    ∑ a, simplexBarycenter A a = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a218c1184b9b5d9">
+<h3><a href="#d-4a218c1184b9b5d9">ZeroSumRamsey.simplexBarycenter_mem_simplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexBarycenter_mem_simplex {A : Type*} [Fintype A] [Nonempty A] :
+    simplexBarycenter A ∈ simplex A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be3f4dfec000c6da">
+<h3><a href="#d-be3f4dfec000c6da">ZeroSumRamsey.shiftFun_simplexBarycenter</a></h3>
+<pre class="source" tabindex="0"><code>theorem shiftFun_simplexBarycenter {A : Type*} [AddGroup A] [Fintype A] (a : A) :
+    shiftFun a (simplexBarycenter A) = simplexBarycenter A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84df820ffbcc8e60">
+<h3><a href="#d-84df820ffbcc8e60">ZeroSumRamsey.vertexLinearExt</a></h3>
+<p>The linear extension x ↦ ∑_v x_v e_{φ(v)} of a vertex map φ : V → A to the simplex on A: the geometric realization of the simplicial map given by φ from a complex on V to the full simplex on A. This is Mathlib&#39;s FunOnFinite.map φ on ℝ-valued functions.</p><pre class="source" tabindex="0"><code>abbrev vertexLinearExt {V A : Type*} [Finite V] [Finite A] (φ : V → A) : (V → ℝ) → A → ℝ :=
+  FunOnFinite.map φ</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-84df820ffbcc8e60/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff3996cfd24d47ac">
+<h3><a href="#d-ff3996cfd24d47ac">ZeroSumRamsey.vertexLinearExt_eq_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertexLinearExt_eq_sum {V A : Type*} [Fintype V] [Finite A] [DecidableEq A] (φ : V → A)
+    (x : V → ℝ) : vertexLinearExt φ x = ∑ v, x v • Pi.single (φ v) (1 : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c434d8e30884550c">
+<h3><a href="#d-c434d8e30884550c">ZeroSumRamsey.continuous_vertexLinearExt</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_vertexLinearExt {V A : Type*} [Finite V] [Finite A] (φ : V → A) :
+    Continuous (vertexLinearExt φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7fd2c04f7d10c02c">
+<h3><a href="#d-7fd2c04f7d10c02c">ZeroSumRamsey.vertexLinearExt_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertexLinearExt_mem {V A : Type*} [Fintype V] [Fintype A] [DecidableEq A] (φ : V → A)
+    {x : V → ℝ} (h0 : ∀ v, 0 ≤ x v) (h1 : ∑ v, x v = 1) : vertexLinearExt φ x ∈ simplex A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L215">Source · L215 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a865e9337765b418">
+<h3><a href="#d-a865e9337765b418">ZeroSumRamsey.mem_chessboardSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_chessboardSpace {x : R × C → ℝ} :
+    x ∈ chessboardSpace R C ↔ (∀ v, 0 ≤ x v) ∧ ∑ v, x v = 1 ∧ supp x ∈ chessboard R C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L232">Source · L232 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-360082df404a2bc8">
+<h3><a href="#d-360082df404a2bc8">ZeroSumRamsey.eq_of_ne_zero_fst</a></h3>
+<p>Two squares in the support of a point of the realization in the same row are equal.</p><pre class="source" tabindex="0"><code>theorem eq_of_ne_zero_fst {x : R × C → ℝ} (hx : x ∈ chessboardSpace R C) {v w : R × C}
+    (hv : x v ≠ 0) (hw : x w ≠ 0) (h : v.1 = w.1) : v = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L237">Source · L237 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80b5d8dffbfd1095">
+<h3><a href="#d-80b5d8dffbfd1095">ZeroSumRamsey.eq_of_ne_zero_snd</a></h3>
+<p>Two squares in the support of a point of the realization in the same column are equal.</p><pre class="source" tabindex="0"><code>theorem eq_of_ne_zero_snd {x : R × C → ℝ} (hx : x ∈ chessboardSpace R C) {v w : R × C}
+    (hv : x v ≠ 0) (hw : x w ≠ 0) (h : v.2 = w.2) : v = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L242">Source · L242 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43169d4aef84feeb">
+<h3><a href="#d-43169d4aef84feeb">ZeroSumRamsey.mem_chessboardSpace_of</a></h3>
+<p>A point of ℝ^{R × C} which is nonnegative, has total mass 1, and whose support has no two squares in a common row or column, lies in the realization.</p><pre class="source" tabindex="0"><code>theorem mem_chessboardSpace_of {x : R × C → ℝ} (h0 : ∀ v, 0 ≤ x v) (h1 : ∑ v, x v = 1)
+    (hrow : ∀ v w, x v ≠ 0 → x w ≠ 0 → v.1 = w.1 → v = w)
+    (hcol : ∀ v w, x v ≠ 0 → x w ≠ 0 → v.2 = w.2 → v = w) : x ∈ chessboardSpace R C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L248">Source · L248 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8161007e2b3ee78">
+<h3><a href="#d-a8161007e2b3ee78">ZeroSumRamsey.rowShift_mem_chessboardSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowShift_mem_chessboardSpace {A : Type*} [AddGroup A] [Fintype A] (a : A)
+    {x : A × C → ℝ} (hx : x ∈ chessboardSpace A C) : rowShift a x ∈ chessboardSpace A C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L255">Source · L255 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0842f1da7f223cc7">
+<h3><a href="#d-0842f1da7f223cc7">ZeroSumRamsey.colShift_mem_chessboardSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem colShift_mem_chessboardSpace {A : Type*} [AddGroup A] [Fintype A] (a : A)
+    {x : R × A → ℝ} (hx : x ∈ chessboardSpace R A) : colShift a x ∈ chessboardSpace R A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-03ed9a93c3628ea9">
+<h3><a href="#d-03ed9a93c3628ea9">ZeroSumRamsey.exists_superset_mem_chessboard</a></h3>
+<p>A face of the chessboard on R × C, |R| ≤ |C|, extends to a face with a square in every row.</p><pre class="source" tabindex="0"><code>theorem exists_superset_mem_chessboard {R C : Type*} [Fintype R] [Fintype C] [DecidableEq R]
+    [DecidableEq C] (hcard : Fintype.card R ≤ Fintype.card C) :
+    ∀ (k : ℕ) (σ : Finset (R × C)), σ ∈ chessboard R C → Fintype.card R = #σ + k →
+      ∃ τ ∈ chessboard R C, σ ⊆ τ ∧ ∀ i : R, ∃ c, (i, c) ∈ τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L287">Source · L287 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17fe386a167142e8">
+<h3><a href="#d-17fe386a167142e8">ZeroSumRamsey.exists_embedding_of_mem_chessboard</a></h3>
+<p>A face of the chessboard on R × C, |R| ≤ |C|, lies in the graph of an injection R ↪ C.</p><pre class="source" tabindex="0"><code>theorem exists_embedding_of_mem_chessboard {R C : Type*} [Fintype R] [Fintype C]
+    [DecidableEq R] [DecidableEq C] {σ : Finset (R × C)} (hσ : σ ∈ chessboard R C)
+    (hcard : Fintype.card R ≤ Fintype.card C) :
+    ∃ π : R ↪ C, ∀ v ∈ σ, π v.1 = v.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L327">Source · L327 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cccfc1e24f056fd9">
+<h3><a href="#d-cccfc1e24f056fd9">ZeroSumRamsey.exists_embedding_of_mem_chessboardSpace</a></h3>
+<p>A point of the realization of a chessboard complex is supported on the graph of an injection π : R ↪ C, if |R| ≤ |C|; then sums over squares are sums over the graph of π.</p><pre class="source" tabindex="0"><code>theorem exists_embedding_of_mem_chessboardSpace {R C : Type*} [Fintype R] [Fintype C]
+    [DecidableEq R] [DecidableEq C] {x : R × C → ℝ} (hx : x ∈ chessboardSpace R C)
+    (hcard : Fintype.card R ≤ Fintype.card C) :
+    ∃ π : R ↪ C, ∀ {M : Type*} [AddCommMonoid M] [Module ℝ M] (F : R × C → M),
+      ∑ v, x v • F v = ∑ i, x (i, π i) • F (i, π i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Chessboard.lean#L347">Source · L347 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2310.17065/">Topological methods in zero-sum Ramsey theory</a><h2>Referenced by</h2>
+<a href="../../papers/2310.17065/">Topological methods in zero-sum Ramsey theory</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.Basic.Action/">TopComb.Basic.Action</a><a class="ref" href="../../modules/TopComb.Index.FlagComplex/">TopComb.Index.FlagComplex</a><a class="ref" href="../../modules/TopComb.FairDivision.Basic/">TopComb.FairDivision.Basic</a><span class="ref muted">Mathlib.Topology.Algebra.Monoid.FunOnFinite</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/ZeroSumRamsey.Barycenter/">ZeroSumRamsey.Barycenter</a><a class="ref" href="../../modules/ZeroSumRamsey.Lemma53/">ZeroSumRamsey.Lemma53</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.Products.HeightGE · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>HeightGE</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Hopf&#39;s theorem for free ℤ/2-spaces of heights at least p and q</h1>
+<p>Products.exists_zero_of_heights and hopf_heights assume exact cup-heights. For two factors an upper bound on the heights is not needed: if ht X ≥ p, ht Y ≥ q and p, q have disjoint binary digits, every continuous map X × Y → ℝ^{p+q} odd in each variable has a zero (hopf_heightGE).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.Products.HeightGE</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Products/HeightGE.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b3171fc1d35c3b35">
+<h3><a href="#d-b3171fc1d35c3b35">TopComb.Height.cupAction_pow_mul_pow_oneTotal</a></h3>
+<p>A monomial in two degree-one actions applied to the unit.</p><pre class="source" tabindex="0"><code>theorem cupAction_pow_mul_pow_oneTotal {m j n : ℕ} (h : m + j = n) (A B : H X 1) :
+    (cupAction A ^ m * cupAction B ^ j) (oneTotal X) =
+      DirectSum.of (graded X) n (cup h (mono A m) (mono B j))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Products/HeightGE.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd1b78cc7daf6a15">
+<h3><a href="#d-cd1b78cc7daf6a15">TopComb.Height.binomial_mono_ne_zero</a></h3>
+<p>The binomial theorem for heights at least p and q. If aᵖ ≠ 0 on X, b^q ≠ 0 on Y and C(p+q, p) is odd, then (pr₁^* a + pr₂^* b)^{p+q} ≠ 0 on X × Y. The cross product of homology classes detecting aᵖ and b^q pairs to zero with every other term of the binomial expansion.</p><pre class="source" tabindex="0"><code>theorem binomial_mono_ne_zero (a : H X 1) (b : H Y 1) {p q : ℕ}
+    (ha : mono a p ≠ 0) (hb : mono b q ≠ 0) (hodd : Odd ((p+q).choose p)) :
+    mono (pull (ContinuousMap.fst : C(X×Y,X)) R 1 a +
+      pull (ContinuousMap.snd : C(X×Y,Y)) R 1 b) (p+q) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Products/HeightGE.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Products.lean#L315">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-84f9a481412ffcdf">
+<h3><a href="#d-84f9a481412ffcdf">TopComb.Products.exists_zero_of_prod_charClass_ne_zero</a></h3>
+<p>The cover argument of exists_zero_of_heights: if the product of the character classes is nonzero on the product of the bases, every equivariant map to ℝ^N has a zero.</p><pre class="source" tabindex="0"><code>theorem exists_zero_of_prod_charClass_ne_zero {k N : ℕ} {E B : Fin k → Type}
+    [∀ i, TopologicalSpace (E i)] [∀ i, TopologicalSpace (B i)] [∀ i, MulAction ℤˣ (E i)]
+    {p : ∀ i, C(E i, B i)} (hp : ∀ i, IsQuotientCoveringMap (p i) ℤˣ)
+    (χ : Fin N → Finset (Fin k)) (hne : prod (fun j =&gt; charClass hp (χ j)) ≠ 0)
+    (F : (∀ i, E i) → Fin N → ℝ) (hF : Continuous F)
+    (heq : ∀ x i j, F (Function.update x i ((-1 : ℤˣ) • x i)) j =
+      (if i ∈ χ j then -1 else 1) * F x j) :
+    ∃ x, F x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Products/HeightGE.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Products.lean#L324">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ab77cc1a5055ca30">
+<h3><a href="#d-ab77cc1a5055ca30">TopComb.Products.pairFam</a></h3>
+<p>The family (X, Y) indexed by Fin 2.</p><pre class="source" tabindex="0"><code>abbrev pairFam (X Y : Type) : Fin 2 → Type := Fin.cases X (fun _ =&gt; Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Products/HeightGE.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b919a9bcf7b79b89">
+<h3><a href="#d-b919a9bcf7b79b89">TopComb.Products.pairTop</a></h3>
+<p>The topologies of the family (X, Y).</p><pre class="source" tabindex="0"><code>@[reducible] def pairTop (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] :
+    ∀ i, TopologicalSpace (pairFam X Y i) :=
+  Fin.cases (motive := fun i =&gt; TopologicalSpace (pairFam X Y i)) ‹_› (fun _ =&gt; ‹_›)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Products/HeightGE.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3abe7d75471005b4">
+<h3><a href="#d-3abe7d75471005b4">TopComb.Products.pairAct</a></h3>
+<p>The ℤˣ-actions of the family (X, Y).</p><pre class="source" tabindex="0"><code>@[reducible] def pairAct (X Y : Type) [MulAction ℤˣ X] [MulAction ℤˣ Y] :
+    ∀ i, MulAction ℤˣ (pairFam X Y i) :=
+  Fin.cases (motive := fun i =&gt; MulAction ℤˣ (pairFam X Y i)) ‹_› (fun _ =&gt; ‹_›)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Products/HeightGE.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72684ff2db459e12">
+<h3><a href="#d-72684ff2db459e12">TopComb.prod_const_eq_mono</a></h3>
+<p>The product of a family of constant degree-one classes is a power.</p><pre class="source" tabindex="0"><code>theorem prod_const_eq_mono {Z : Type} [TopologicalSpace Z] (c : H Z 1) (N : ℕ) :
+    prod (fun _ : Fin N =&gt; c) = mono c N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Products/HeightGE.lean#L178">Source · L178 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebfdc492381c9bc1">
+<h3><a href="#d-ebfdc492381c9bc1">TopComb.Z2.HeightGE.mono_ne_zero</a></h3>
+<p>A height at least p gives a nonzero p-th power of w₁, including p = 0.</p><pre class="source" tabindex="0"><code>theorem Z2.HeightGE.mono_ne_zero {X : Type} [TopologicalSpace X] [MulAction ℤˣ X] {p : ℕ}
+    (h : Z2.HeightGE X p) : Height.mono (w₁ h.isQuotientCoveringMap) p ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Products/HeightGE.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17cf505abbaa6db9">
+<h3><a href="#d-17cf505abbaa6db9">TopComb.hopf_heightGE</a></h3>
+<p>Hopf&#39;s theorem for heights at least p and q. Let X, Y be free ℤ/2-spaces with ht X ≥ p and ht Y ≥ q, where p and q have disjoint binary digits. Every continuous map X × Y → ℝ^{p+q} that is odd in each variable has a zero.</p><pre class="source" tabindex="0"><code>theorem hopf_heightGE {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [MulAction ℤˣ X] [MulAction ℤˣ Y] {p q : ℕ} (hX : Z2.HeightGE X p) (hY : Z2.HeightGE Y q)
+    (hbits : DisjointBits p q) (F : X × Y → EuclideanSpace ℝ (Fin (p+q))) (hF : Continuous F)
+    (hl : ∀ x y, F ((-1 : ℤˣ) • x, y) = -F (x, y))
+    (hr : ∀ x y, F (x, (-1 : ℤˣ) • y) = -F (x, y)) : ∃ z, F z = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Products/HeightGE.lean#L196">Source · L196 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Products.lean#L333">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.Cohomology.ModTwo.CrossDetection/">TopComb.Cohomology.ModTwo.CrossDetection</a><a class="ref" href="../../modules/TopComb.Cohomology.ModTwo.BinomialCupPower/">TopComb.Cohomology.ModTwo.BinomialCupPower</a><a class="ref" href="../../modules/TopComb.Index.Products.Hopf/">TopComb.Index.Products.Hopf</a><a class="ref" href="../../modules/TopComb.Index.Height/">TopComb.Index.Height</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Embedding.Configuration/">TopComb.Embedding.Configuration</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

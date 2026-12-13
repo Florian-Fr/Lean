@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeodesicComplexity.Pruning · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/GeodesicComplexity/">GeodesicComplexity</a><span>/</span>Pruning</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2508.19362 &nbsp; / &nbsp; Module</span>
+<h1>Pruning chains of approximating sets</h1>
+<p>The proof of Theorem 2.1 builds sets S₀, S₁, …, S_n in which every point of S_a is a limit of points of S_{a+1} (the paper&#39;s sequences (p_s, q_s) indexed by ℕ^{a}, each converging to the point one level below). When the points of the top level are colored by finitely many colors, the paper passes, by pigeonhole, to subsequences on which the color is constant; all properties still hold for subsequences. This file proves that step in the form used below: there are a color and smaller sets with the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import GeodesicComplexity.Pruning</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Pruning.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-ee3b48a5a6c2c8b2">
+<h3><a href="#d-ee3b48a5a6c2c8b2">GeodesicComplexity.exists_subchain_closure</a></h3>
+<p>Pruning. Let S₀ ⊆ cl S₁, …, S_{n-1} ⊆ cl S_n with S₀ nonempty, and let every point of S_n have one of finitely many colors (a point may have several). Then there are a color c and sets S&#39;_a ⊆ S_a with S&#39;₀ nonempty and S&#39;_a ⊆ cl S&#39;_{a+1} for a &lt; n, all of whose top points have color c.</p><pre class="source" tabindex="0"><code>theorem exists_subchain_closure [Finite C] (S : ℕ → Set α) (n : ℕ) (h0 : (S 0).Nonempty)
+    (hS : ∀ a &lt; n, S a ⊆ closure (S (a + 1))) (P : α → C → Prop)
+    (hP : ∀ x ∈ S n, ∃ c, P x c) :
+    ∃ c, ∃ S&#39; : ℕ → Set α, (∀ a, S&#39; a ⊆ S a) ∧ (S&#39; 0).Nonempty ∧
+      (∀ a &lt; n, S&#39; a ⊆ closure (S&#39; (a + 1))) ∧ ∀ x ∈ S&#39; n, P x c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Pruning.lean#L30">Source · L30 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/Audit.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dc6607dfd3302f54">
+<h3><a href="#d-dc6607dfd3302f54">GeodesicComplexity.chain_subset_closure</a></h3>
+<p>In a chain S_a ⊆ cl S_{a+1} (a &lt; n), every level lies in the closure of every higher level.</p><pre class="source" tabindex="0"><code>lemma chain_subset_closure (S : ℕ → Set α) {n : ℕ} (hS : ∀ a &lt; n, S a ⊆ closure (S (a + 1)))
+    {a b : ℕ} (hab : a ≤ b) (hb : b ≤ n) : S a ⊆ closure (S b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Pruning.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3cceaaca4818b56">
+<h3><a href="#d-d3cceaaca4818b56">GeodesicComplexity.chain_nonempty</a></h3>
+<p>In a chain S_a ⊆ cl S_{a+1} (a &lt; n) with S₀ nonempty, every level up to n is nonempty.</p><pre class="source" tabindex="0"><code>lemma chain_nonempty (S : ℕ → Set α) {n : ℕ} (h0 : (S 0).Nonempty)
+    (hS : ∀ a &lt; n, S a ⊆ closure (S (a + 1))) {a : ℕ} (ha : a ≤ n) : (S a).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2508.19362/GeodesicComplexity/Pruning.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2508.19362/">Geodesic complexity of the octahedron, and an algorithm for cut loci on convex polyhedra</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><span class="ref muted">Mathlib.Topology.Closure</span><span class="ref muted">Mathlib.Data.Set.Finite.Lattice</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/GeodesicComplexity.Theorem21/">GeodesicComplexity.Theorem21</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

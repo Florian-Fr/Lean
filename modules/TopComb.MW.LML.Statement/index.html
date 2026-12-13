@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.Statement · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Statement</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The relative local model lemma</h1>
+<p>The annulus is part of the input. Its terminal collar must be the specified fibre ray in the fixed sheet and the earlier half-open annulus must miss the entire model box.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.Statement</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/Statement.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-96e9169f0d5741ed">
+<h3><a href="#d-96e9169f0d5741ed">TopComb.MW.HasRelativeLocalModel</a></h3>
+<p>The pointwise conclusion of LML for a specified surgery datum and annulus.</p><pre class="source" tabindex="0"><code>def HasRelativeLocalModel {d ni nr k : ℕ} (D : SurgeryData d ni nr k)
+    (A : (Fin (k + 1) → ℝ) × ℝ → Fin nr → ℝ) : Prop :=
+  ∃ Θ ΘQ ψ ρ, LMLFConclusion D Θ ΘQ ψ ρ ∧
+    ∃ ε : ℝ, 0 &lt; ε ∧ ε ≤ 1 / 4 ∧
+      
+      (∀ x : CubeBd (k + 1), ∀ t ∈ Set.Icc (0 : ℝ) 2,
+        ΘQ ((x : Fin (k + 1) → ℝ), t • (fun _ =&gt; (1 : ℝ)), 0) =
+          A ((ρ.toHomeomorph x : Fin (k + 1) → ℝ), 1 - ε * t)) ∧
+      
+      Disjoint (Θ &#39;&#39; modelBox k D.q&#39; D.ca D.β)
+        ((fun p =&gt; (A p, (0 : Fin (d - nr) → ℝ))) &#39;&#39; (CubeBd (k + 1) ×ˢ Set.Ico 0 (1 - 2 * ε)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/Statement.lean#L19">Source · L19 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b341637963378e4">
+<h3><a href="#d-0b341637963378e4">TopComb.MW.LMLInput</a></h3>
+<p>LML(k), with the push-off collar. Every surgery datum with 2k + 3 ≤ nᵢ + n_r − d and d − n_r ≤ q′ has a fiberwise local model (LMLFConclusion). Given in addition a PL embedded annulus A in M ∩ int I^{n_r} ending at the sphere u and missing the obstacle off its other end, the model can be chosen so that * (R1) the end collar of A is the ray of ŷ₁ = (1, …, 1) in the tube, and * (R2) the model misses the rest of A.</p><pre class="source" tabindex="0"><code>def LMLInput (k : ℕ) : Prop :=
+  ∀ {d ni nr : ℕ} (D : SurgeryData d ni nr k),
+    2 * k + 3 ≤ ni + nr - d → d - nr ≤ D.q&#39; →
+  ∀ A : (Fin (k + 1) → ℝ) × ℝ → Fin nr → ℝ,
+    TauCeti.IsPiecewiseAffineOn A (CubeBd (k + 1) ×ˢ Set.Icc 0 1) →
+    Set.InjOn A (CubeBd (k + 1) ×ˢ Set.Icc 0 1) →
+    (∀ x ∈ CubeBd (k + 1), A (x, 1) = D.u x) →
+    Set.MapsTo A (CubeBd (k + 1) ×ˢ Set.Icc 0 1) (D.M ∩ Metric.ball 0 1) →
+    (∀ p ∈ CubeBd (k + 1) ×ˢ Set.Ioc (0 : ℝ) 1, (A p, (0 : Fin (d - nr) → ℝ)) ∉ D.Ξ) →
+    HasRelativeLocalModel D A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/Statement.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.MW.LinearFrame.SurgeryData/">TopComb.MW.LinearFrame.SurgeryData</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.MW.Main.LMLAssembly/">TopComb.MW.Main.LMLAssembly</a><a class="ref" href="../../modules/TopComb.MW.Main.R3LML/">TopComb.MW.Main.R3LML</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLTop.FingerMove · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>FingerMove</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The r-fold finger move (Lemma 5.1) from its construction</h1>
+<p>[paper, Lemma 5.1] Let r ≥ 2, d₁ ≤ ⋯ ≤ d_r ≤ d - 2, ∑ dᵢ = (r-1)d, and let K have dimension d_r. Let f : K → ℝ^d be a general-position PL map, ε = ±1, and μ a codimension-one cell of Π_r^{d₁,…,d_r}(K). Then there is a general-position PL map g with φ_g = φ_f + ε δ c_μ. This is FingerMove (PL/Moves.lean), without the paper&#39;s ⌊d/2⌋ ≤ d₁, as the remark after [paper, Thm. 7.1] allows.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLTop.FingerMove</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/FingerMove.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-40199a87ed47d1b1">
+<h3><a href="#d-40199a87ed47d1b1">TopComb.IsCell.add_le_add_dims_of_codim_one</a></h3>
+<p>In a cell of dimension ∑ dᵢ - 1, two factors together are at most one short of their target dimensions.</p><pre class="source" tabindex="0"><code>theorem IsCell.add_le_add_dims_of_codim_one {K : Cx N} {dd : Fin r → ℕ}
+    {μ : Fin r → Finset (Fin (N + 1))} (hμ : IsCell K dd (∑ i, dd i - 1) μ)
+    (hpos : 0 &lt; ∑ i, dd i) :
+    ∃ π : Equiv.Perm (Fin r), ∀ i j, i ≠ j → dd (π i) + dd (π j) ≤ dims μ i + dims μ j + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/FingerMove.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-09964ab622bd5ead">
+<h3><a href="#d-09964ab622bd5ead">TopComb.IsCell.disjoint_upCone_of_codim_one</a></h3>
+<p>[paper, proof of Lemma 5.1, Step 2 (b)]: for a codimension-one cell μ and i ≠ j, the faces μᵢ and μⱼ have no common superface in a d_r-dimensional complex, so the cones K_{≥μᵢ} and K_{≥μⱼ} are disjoint. Here #μᵢ + #μⱼ ≥ d + 2r - 3 &gt; d_r + 1; this replaces the paper&#39;s use of ⌊d/2⌋ ≤ d₁.</p><pre class="source" tabindex="0"><code>theorem IsCell.disjoint_upCone_of_codim_one {K : Cx N} {dd : Fin r → ℕ} (hr : 2 ≤ r)
+    (hdd : ∀ i, dd i + 2 ≤ d) (hsum : ∑ i, dd i = (r - 1) * d)
+    (hK : ∀ τ ∈ K.faces, ∃ k, #τ ≤ dd k + 1) {μ : Fin r → Finset (Fin (N + 1))}
+    (hμ : IsCell K dd ((r - 1) * d - 1) μ) {i j : Fin r} (hij : i ≠ j) :
+    Disjoint (K.space ∩ upCone (μ i)) (K.space ∩ upCone (μ j))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/FingerMove.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L229">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a18ef63eee100c21">
+<h3><a href="#d-a18ef63eee100c21">TopComb.FingerConstructionInput</a></h3>
+<p>Finger construction (the homotopy for [paper, Lemma 5.1]; constructed in PLTop/Finger.lean from PLApproxInput). Let μ be a codimension-one cell and s = ±1. There are a general-position PL map g (also strongly, IsStrongGP) and a homotopy H : f ≃ g on |K| such that * H^{×r} misses the diagonal on I × τ for every cell τ of dimension &lt; (r-1)d that is not in the orbit of μ, and * H^{×r} meets the diagonal on I × μ in exactly one point, a transverse crossing of sign s.</p><pre class="source" tabindex="0"><code>def FingerConstructionInput (r d : ℕ) : Prop :=
+  ∀ dd : Fin r → ℕ, 2 ≤ r → (∀ i, dd i + 2 ≤ d) → ∑ i, dd i = (r - 1) * d →
+    ∀ (N : ℕ) (K : Cx N), (∀ σ ∈ K.faces, ∃ i, #σ ≤ dd i + 1) →
+    ∀ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsGP K dd f →
+    ∀ μ, IsCell K dd ((r - 1) * d - 1) μ → ∀ s : ℤ, (s = 1 ∨ s = -1) →
+      ∃ (g : (Fin (N + 1) → ℝ) → Fin d → ℝ) (H : ℝ → (Fin (N + 1) → ℝ) → Fin d → ℝ),
+        IsGP K dd g ∧ IsStrongGP K g ∧ IsHomotopyOn K H f g ∧
+        (∀ τ, IsPiCell K dd τ → prodDim τ + 1 ≤ (r - 1) * d →
+          (∀ π : Equiv.Perm (Fin r), tupAct π μ ≠ τ) → homInterPts H τ = ∅) ∧
+        ∃ p, homInterPts H μ = {p} ∧ IsTransverseCrossing H μ p ∧ crossSign H μ p = s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/FingerMove.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6f446d96487ceaa">
+<h3><a href="#d-e6f446d96487ceaa">TopComb.fingerMove_of_inputs</a></h3>
+<p>Lemma 5.1 [paper], Step 3 in crossing form: the r-fold finger move, from the finger construction and tom Dieck&#39;s difference cochains.</p><pre class="source" tabindex="0"><code>theorem fingerMove_of_inputs (hDC : DifferenceCochainInput r d)
+    (hFC : FingerConstructionInput r d) : FingerMove r d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/FingerMove.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L144">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.PLTop.Crossing/">TopComb.PLTop.Crossing</a><a class="ref" href="../../modules/TopComb.PL.Moves/">TopComb.PL.Moves</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.PLTop.Finger/">TopComb.PLTop.Finger</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

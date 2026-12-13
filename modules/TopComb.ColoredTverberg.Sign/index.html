@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ColoredTverberg.Sign · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Sign</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Signs for the BMZ deleted-product cycle</h1>
+<p>For each ordinary color, bmzColorSign is the signed sum of row permutations placing its ordered vertices in the prescribed rows. On a rainbow cell containing the whole color class, exactly one permutation contributes: its last value is the unique row missing that color. This finite-sum definition extends the same sign to arbitrary tuples without choosing owners for absent vertices.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ColoredTverberg.Sign</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-07d0a051a4b1681b">
+<h3><a href="#d-07d0a051a4b1681b">TopComb.bmzSlot</a></h3>
+<p>The ordinary slots in a permutation of all r rows.</p><pre class="source" tabindex="0"><code>def bmzSlot (k : Fin (r - 1)) : Fin r := ⟨k.val, by have := k.isLt; omega⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0e16713d6ce79a7">
+<h3><a href="#d-b0e16713d6ce79a7">TopComb.bmzSlot_val</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem bmzSlot_val (k : Fin (r - 1)) : (bmzSlot k).val = k.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72d3499952b36c05">
+<h3><a href="#d-72d3499952b36c05">TopComb.bmzSlot_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzSlot_injective : Function.Injective (bmzSlot (r := r))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa9d64cef07de1ef">
+<h3><a href="#d-fa9d64cef07de1ef">TopComb.BMZColorAssignment</a></h3>
+<p>A row permutation places the ordered vertices of an ordinary color in their rows.</p><pre class="source" tabindex="0"><code>def BMZColorAssignment
+    (μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))) (c : Fin (d + 1))
+    (β : Equiv.Perm (Fin r)) : Prop :=
+  ∀ k : Fin (r - 1), bmzVertex r d c k ∈ μ (β (bmzSlot k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-09fd76016d1eadc6">
+<h3><a href="#d-09fd76016d1eadc6">TopComb.bmzColorSign</a></h3>
+<p>The signed row permutation of one ordinary color.</p><pre class="source" tabindex="0"><code>def bmzColorSign (r d : ℕ)
+    (μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))) (c : Fin (d + 1)) : ℤ := by
+  classical
+  exact ∑ β : Equiv.Perm (Fin r),
+    if BMZColorAssignment μ c β then (Equiv.Perm.sign β : ℤ) else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2d6a24bca2b9925">
+<h3><a href="#d-e2d6a24bca2b9925">TopComb.chessSign</a></h3>
+<p>The product of the ordinary color signs.</p><pre class="source" tabindex="0"><code>def chessSign (r d : ℕ)
+    (μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))) : ℤ :=
+  ∏ c : Fin (d + 1), bmzColorSign r d μ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd41441fa0e9881c">
+<h3><a href="#d-dd41441fa0e9881c">TopComb.bmzSign</a></h3>
+<p>The orientation coefficient of a BMZ top cell.</p><pre class="source" tabindex="0"><code>def bmzSign (r d : ℕ)
+    (μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))) : ℤ :=
+  bmzOrientation μ * chessSign r d μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d398a8e034943d8">
+<h3><a href="#d-4d398a8e034943d8">TopComb.bmzStarSign</a></h3>
+<p>The common boundary coefficient at a cell missing the singleton-color vertex.</p><pre class="source" tabindex="0"><code>def bmzStarSign (r d : ℕ)
+    (τ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))) : ℤ :=
+  (-1 : ℤ) ^ ((r - 1) * (d + 1)) * bmzSign r d τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0097bab1a803658e">
+<h3><a href="#d-0097bab1a803658e">TopComb.bmzColorAssignment_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzColorAssignment_tupAct (π β : Equiv.Perm (Fin r))
+    (μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))) (c : Fin (d + 1)) :
+    BMZColorAssignment (tupAct π μ) c (π * β) ↔ BMZColorAssignment μ c β</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5673ed97b98bafdb">
+<h3><a href="#d-5673ed97b98bafdb">TopComb.bmzColorSign_tupAct</a></h3>
+<p>The chessboard orientation acquires one permutation sign for each ordinary color (S2).</p><pre class="source" tabindex="0"><code>theorem bmzColorSign_tupAct (π : Equiv.Perm (Fin r))
+    (μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))) (c : Fin (d + 1)) :
+    bmzColorSign r d (tupAct π μ) c = (Equiv.Perm.sign π : ℤ) * bmzColorSign r d μ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b140a1832a240d33">
+<h3><a href="#d-b140a1832a240d33">TopComb.chessSign_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem chessSign_tupAct (π : Equiv.Perm (Fin r))
+    (μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))) :
+    chessSign r d (tupAct π μ) = (Equiv.Perm.sign π : ℤ) ^ (d + 1) * chessSign r d μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a29e7a3e77414bb6">
+<h3><a href="#d-a29e7a3e77414bb6">TopComb.bmzSign_tupAct</a></h3>
+<p>The BMZ orientation has exactly the obstruction cochain twist (E1).</p><pre class="source" tabindex="0"><code>theorem bmzSign_tupAct (π : Equiv.Perm (Fin r))
+    {μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))}
+    (hne : ∀ i, (μ i).Nonempty) (hdisj : ∀ i j, i ≠ j → Disjoint (μ i) (μ j)) :
+    bmzSign r d (tupAct π μ) = twist d π μ * bmzSign r d μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d3655f8f60b9afa">
+<h3><a href="#d-6d3655f8f60b9afa">TopComb.bmzStarSign_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzStarSign_tupAct (π : Equiv.Perm (Fin r))
+    {τ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))}
+    (hne : ∀ i, (τ i).Nonempty) (hdisj : ∀ i j, i ≠ j → Disjoint (τ i) (τ j)) :
+    bmzStarSign r d (tupAct π τ) = twist d π τ * bmzStarSign r d τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-580ef66f7ac83037">
+<h3><a href="#d-580ef66f7ac83037">TopComb.bmzColorSign_congr</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzColorSign_congr
+    {μ ν : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))} (c : Fin (d + 1))
+    (h : ∀ k i, bmzVertex r d c k ∈ μ i ↔ bmzVertex r d c k ∈ ν i) :
+    bmzColorSign r d μ c = bmzColorSign r d ν c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-459dc96b2ea8c737">
+<h3><a href="#d-459dc96b2ea8c737">TopComb.bmzColorSign_insert_other</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzColorSign_insert_other
+    (τ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))) (j : Fin r)
+    (u : Fin ((r - 1) * (d + 1) + 1)) (c : Fin (d + 1))
+    (hc : bmzCol r d u ≠ c.castSucc) :
+    bmzColorSign r d (insertAt τ j u) c = bmzColorSign r d τ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-470f97ac830ad507">
+<h3><a href="#d-470f97ac830ad507">TopComb.chessSign_insert_last</a></h3>
+<pre class="source" tabindex="0"><code>theorem chessSign_insert_last
+    (τ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))) (j : Fin r) :
+    chessSign r d (insertAt τ j (Fin.last ((r - 1) * (d + 1)))) = chessSign r d τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec1c0e8392ac5ffb">
+<h3><a href="#d-ec1c0e8392ac5ffb">TopComb.bmzSign_insert_last_mul_incid</a></h3>
+<p>Each singleton-color coface has the same signed incidence (the termwise form of E3).</p><pre class="source" tabindex="0"><code>theorem bmzSign_insert_last_mul_incid
+    {τ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))}
+    (hne : ∀ i, (τ i).Nonempty)
+    (hdisj : ∀ i j, i ≠ j → Disjoint (τ i) (τ j))
+    (hverts : cellVerts τ = univ.erase (Fin.last ((r - 1) * (d + 1)))) (j : Fin r) :
+    bmzSign r d (insertAt τ j (Fin.last ((r - 1) * (d + 1)))) *
+      incid (insertAt τ j (Fin.last ((r - 1) * (d + 1)))) j
+        (Fin.last ((r - 1) * (d + 1))) = bmzStarSign r d τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f600f601d5e41147">
+<h3><a href="#d-f600f601d5e41147">TopComb.sum_bmzSign_insert_last_mul_incid</a></h3>
+<p>The sum of singleton-color coface coefficients is r times the star coefficient (E3).</p><pre class="source" tabindex="0"><code>theorem sum_bmzSign_insert_last_mul_incid
+    {τ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))}
+    (hne : ∀ i, (τ i).Nonempty)
+    (hdisj : ∀ i j, i ≠ j → Disjoint (τ i) (τ j))
+    (hverts : cellVerts τ = univ.erase (Fin.last ((r - 1) * (d + 1)))) :
+    (∑ j : Fin r, bmzSign r d (insertAt τ j (Fin.last ((r - 1) * (d + 1)))) *
+      incid (insertAt τ j (Fin.last ((r - 1) * (d + 1)))) j
+        (Fin.last ((r - 1) * (d + 1)))) = (r : ℤ) * bmzStarSign r d τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d0b69899fbc30d6">
+<h3><a href="#d-7d0b69899fbc30d6">TopComb.perm_eq_of_bmzSlot_eq</a></h3>
+<p>A permutation is determined by its values on all ordinary slots.</p><pre class="source" tabindex="0"><code>theorem perm_eq_of_bmzSlot_eq (β γ : Equiv.Perm (Fin r))
+    (h : ∀ k : Fin (r - 1), β (bmzSlot k) = γ (bmzSlot k)) : β = γ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L193">Source · L193 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f1b6fc7bd174930">
+<h3><a href="#d-1f1b6fc7bd174930">TopComb.bmzColorAssignment_unique</a></h3>
+<p>Disjoint rows admit at most one row permutation for a fixed ordinary color.</p><pre class="source" tabindex="0"><code>theorem bmzColorAssignment_unique
+    {μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))}
+    (hdisj : ∀ i j, i ≠ j → Disjoint (μ i) (μ j)) {c : Fin (d + 1)}
+    {β γ : Equiv.Perm (Fin r)} (hβ : BMZColorAssignment μ c β)
+    (hγ : BMZColorAssignment μ c γ) : β = γ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d51ce0d17f87d06">
+<h3><a href="#d-4d51ce0d17f87d06">TopComb.bmzColorSign_eq_sign_of_assignment</a></h3>
+<p>On a cell with a specified color-row assignment, the finite signed sum is its sign.</p><pre class="source" tabindex="0"><code>theorem bmzColorSign_eq_sign_of_assignment
+    {μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))}
+    (hdisj : ∀ i j, i ≠ j → Disjoint (μ i) (μ j)) {c : Fin (d + 1)}
+    {β : Equiv.Perm (Fin r)} (hβ : BMZColorAssignment μ c β) :
+    bmzColorSign r d μ c = (Equiv.Perm.sign β : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e422a979b1879a95">
+<h3><a href="#d-e422a979b1879a95">TopComb.bmzColorSign_mul_self_of_assignment</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzColorSign_mul_self_of_assignment
+    {μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))}
+    (hdisj : ∀ i j, i ≠ j → Disjoint (μ i) (μ j)) {c : Fin (d + 1)}
+    {β : Equiv.Perm (Fin r)} (hβ : BMZColorAssignment μ c β) :
+    bmzColorSign r d μ c * bmzColorSign r d μ c = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L237">Source · L237 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5aafc76d6d633d74">
+<h3><a href="#d-5aafc76d6d633d74">TopComb.chessSign_mul_self_of_assignments</a></h3>
+<pre class="source" tabindex="0"><code>theorem chessSign_mul_self_of_assignments
+    {μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))}
+    (hdisj : ∀ i j, i ≠ j → Disjoint (μ i) (μ j))
+    (h : ∀ c, ∃ β, BMZColorAssignment μ c β) :
+    chessSign r d μ * chessSign r d μ = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L245">Source · L245 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8fcf5975d7f5aec">
+<h3><a href="#d-e8fcf5975d7f5aec">TopComb.bmzSign_mul_self_of_assignments</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzSign_mul_self_of_assignments
+    {μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))}
+    (hdisj : ∀ i j, i ≠ j → Disjoint (μ i) (μ j))
+    (h : ∀ c, ∃ β, BMZColorAssignment μ c β) :
+    bmzSign r d μ * bmzSign r d μ = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Sign.lean#L258">Source · L258 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.ColoredTverberg.Orientation/">TopComb.ColoredTverberg.Orientation</a><a class="ref" href="../../modules/TopComb.ColoredTverberg.Cells/">TopComb.ColoredTverberg.Cells</a></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.ColoredTverberg.BoundarySign/">TopComb.ColoredTverberg.BoundarySign</a><a class="ref" href="../../modules/TopComb.ColoredTverberg.CycleDefs/">TopComb.ColoredTverberg.CycleDefs</a><a class="ref" href="../../modules/TopComb.ColoredTverberg.SpecialSign/">TopComb.ColoredTverberg.SpecialSign</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

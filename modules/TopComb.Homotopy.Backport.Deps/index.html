@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Homotopy.Backport.Deps · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Deps</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Backport: two lemmas of Tau Ceti HEAD missing at the pin</h1>
+<p>Copied verbatim from Tau Ceti a76c352b (2026-12-09), Apache-2.0, for the backport of the sphere suspension (TopComb.Homotopy.Backport.SphereReducedSuspension):</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Homotopy.Backport.Deps</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/Backport/Deps.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-117a216e7408423e">
+<h3><a href="#d-117a216e7408423e">TopPair.ordinaryPairQuotientDesc_bijective</a></h3>
+<p>A map recognizing the pointed quotient is bijective. If f sends exactly the subspace to y, is injective off the subspace and reaches every point other than y, then the map it induces from the pointed quotient, sending the basepoint to y, is bijective. When the subspace is empty, y is the point that f misses.</p><pre class="source" tabindex="0"><code>theorem ordinaryPairQuotientDesc_bijective (hy : ∀ x, f x = y ↔ x ∈ Set.range P.map)
+    (hinj : ∀ x x&#39;, x ∉ Set.range P.map → f x = f x&#39; → x = x&#39;)
+    (hsurj : ∀ z, z ≠ y → ∃ x, f x = z) :
+    Function.Bijective (P.ordinaryPairQuotientDesc f y fun b ↦ (hy _).2 ⟨b, rfl⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/Backport/Deps.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb444d75b533156b">
+<h3><a href="#d-fb444d75b533156b">TopPair.ordinaryPairQuotientHomeomorph</a></h3>
+<p>Recognizing a pointed quotient. Let (X, B) be a pair with X compact and let f : X → Y be a continuous map to a Hausdorff space which sends exactly B to y, is injective off B, and reaches every point other than y. Then f induces a homeomorphism from the pointed quotient X / B onto Y, sending the basepoint to y (TopPair.ordinaryPairQuotientHomeomorph_π, TopPair.ordinaryPairQuotientHomeomorph_basepoint). When B is empty, Y is X with the added point y.</p><pre class="source" tabindex="0"><code>def ordinaryPairQuotientHomeomorph (hy : ∀ x, f x = y ↔ x ∈ Set.range P.map)
+    (hinj : ∀ x x&#39;, x ∉ Set.range P.map → f x = f x&#39; → x = x&#39;)
+    (hsurj : ∀ z, z ≠ y → ∃ x, f x = z) :
+    P.ordinaryPairQuotient ≃ₜ Y :=
+  Continuous.homeoOfEquivCompactToT2
+    (f := Equiv.ofBijective _ (P.ordinaryPairQuotientDesc_bijective f y hy hinj hsurj))
+    (P.ordinaryPairQuotientDesc f y fun b ↦ (hy _).2 ⟨b, rfl⟩).hom.continuous</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/Backport/Deps.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-75e050b8dce1ed19">
+<h3><a href="#d-75e050b8dce1ed19">TopPair.ordinaryPairQuotientHomeomorph_π</a></h3>
+<p>The homeomorphism recognizing the pointed quotient is f on the image of the ambient space.</p><pre class="source" tabindex="0"><code>lemma ordinaryPairQuotientHomeomorph_π (hy : ∀ x, f x = y ↔ x ∈ Set.range P.map)
+    (hinj : ∀ x x&#39;, x ∉ Set.range P.map → f x = f x&#39; → x = x&#39;)
+    (hsurj : ∀ z, z ≠ y → ∃ x, f x = z) (x : P.fst) :
+    P.ordinaryPairQuotientHomeomorph f y hy hinj hsurj (P.ordinaryPairQuotientπ x) = f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/Backport/Deps.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53c861a80b910645">
+<h3><a href="#d-53c861a80b910645">TopPair.ordinaryPairQuotientHomeomorph_basepoint</a></h3>
+<p>The homeomorphism recognizing the pointed quotient sends the basepoint to y.</p><pre class="source" tabindex="0"><code>lemma ordinaryPairQuotientHomeomorph_basepoint (hy : ∀ x, f x = y ↔ x ∈ Set.range P.map)
+    (hinj : ∀ x x&#39;, x ∉ Set.range P.map → f x = f x&#39; → x = x&#39;)
+    (hsurj : ∀ z, z ≠ y → ∃ x, f x = z) :
+    P.ordinaryPairQuotientHomeomorph f y hy hinj hsurj P.ordinaryPairQuotientBasepoint = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/Backport/Deps.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0d4e73f3e5d16be">
+<h3><a href="#d-f0d4e73f3e5d16be">Cube.snoc_mem_boundary_iff</a></h3>
+<p>Appending a last coordinate to a point of the cube. The point Fin.snoc y t of I^(Fin (n + 1)) lies on its boundary exactly when y lies on the boundary of I^(Fin n) or t is 0 or 1.</p><pre class="source" tabindex="0"><code>theorem Cube.snoc_mem_boundary_iff {n : ℕ} {y : I^(Fin n)} {t : I} :
+    (Fin.snoc y t : I^(Fin (n + 1))) ∈ Cube.boundary (Fin (n + 1)) ↔
+      y ∈ Cube.boundary (Fin n) ∨ t = 0 ∨ t = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/Backport/Deps.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-03fe3b3b8e74bd81">
+<h3><a href="#d-03fe3b3b8e74bd81">TauCeti.sphereGenLoopClass</a></h3>
+<p>The class [ι] ∈ πₙ(Sⁿ) of the tautological loop TauCeti.sphereGenLoop n, the collapse Iⁿ → Sⁿ of the boundary of the cube to the north pole.</p><pre class="source" tabindex="0"><code>def sphereGenLoopClass :
+    HomotopyGroup (Fin n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (sphereNorthPole n) :=
+  ⟦sphereGenLoop n⟧</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/Backport/Deps.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9287b10d22c43656">
+<h3><a href="#d-9287b10d22c43656">TauCeti.sphereGenLoopClass_def</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereGenLoopClass_def : sphereGenLoopClass n = ⟦sphereGenLoop n⟧</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/Backport/Deps.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7cf39702c3408d54">
+<h3><a href="#d-7cf39702c3408d54">TauCeti.orderOf_sphereGenLoopClass</a></h3>
+<p>The class ιₙ₊₁ of the tautological loop has infinite order in πₙ₊₁(Sⁿ⁺¹): its integral Hurewicz class is the image of 1 under an isomorphism ℤ ≅ Hₙ₊₁(Sⁿ⁺¹; ℤ), so no positive power of it is trivial.</p><pre class="source" tabindex="0"><code>theorem orderOf_sphereGenLoopClass : orderOf (sphereGenLoopClass (n + 1)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/Backport/Deps.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><span class="ref muted">TauCeti.Topology.Category.TopPair.Quotient</span><span class="ref muted">TauCeti.Topology.Homotopy.Cube.Basic</span><span class="ref muted">Mathlib.Topology.Homeomorph.Lemmas</span><span class="ref muted">TauCeti.AlgebraicTopology.Sphere.CubeQuotient</span><span class="ref muted">TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Sphere</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Homotopy.Backport.SphereReducedSuspension/">TopComb.Homotopy.Backport.SphereReducedSuspension</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.AlgebraicTopology.FundamentalGroup.Suspension · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>Suspension</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Unreduced Suspensions and Fundamental-Group Connectivity</h1>
+<p>This module constructs the unreduced suspension TauCeti.TopSuspension X of an arbitrary topological space X with unconditional north and south poles, identifies TopSuspension X homeomorphically with TauCeti.MappingCone (ContinuousMap.const X ()), proves that TopSuspension X is path-connected for [Nonempty X] and simply connected for [PathConnectedSpace X], and establishes the explicit boundary witness TauCeti.topSuspensionBoolHomeomorphCircle : TopSuspension Bool ≃ₜ Circle showing that path-conn…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.AlgebraicTopology.FundamentalGroup.Suspension</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2003380158d11247">
+<h3><a href="#d-2003380158d11247">TauCeti.TopSuspension</a></h3>
+<p>The underlying carrier of the unreduced suspension of any type X : Type u, formed as the quotient of ULift Bool ⊕ I × X collapsing {0} × X to the north pole TopSuspension.north X and {1} × X to the south pole TopSuspension.south X. When [TopologicalSpace X] is available, TopSuspension.instTopologicalSpace attaches the quotient topology.</p><pre class="source" tabindex="0"><code>def TopSuspension (X : Type u) : Type u :=
+  Quotient (Setoid.ker (suspensionNormalize X))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d40c0c6b6e90e74">
+<h3><a href="#d-0d40c0c6b6e90e74">TauCeti.TopSuspension.north</a></h3>
+<p>The north pole of TopSuspension X, corresponding to {0} × X.</p><pre class="source" tabindex="0"><code>def north : TopSuspension X := Quotient.mk _ (.inl ⟨false⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c0704c63b84438b">
+<h3><a href="#d-7c0704c63b84438b">TauCeti.TopSuspension.south</a></h3>
+<p>The south pole of TopSuspension X, corresponding to {1} × X.</p><pre class="source" tabindex="0"><code>def south : TopSuspension X := Quotient.mk _ (.inl ⟨true⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8f821ca6e84dc04">
+<h3><a href="#d-e8f821ca6e84dc04">TauCeti.TopSuspension.north_ne_south</a></h3>
+<p>The north and south poles of TopSuspension X are distinct for every type X.</p><pre class="source" tabindex="0"><code>@[simp] theorem north_ne_south : north X ≠ south X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-464521ef1327d9a6">
+<h3><a href="#d-464521ef1327d9a6">TauCeti.TopSuspension.south_ne_north</a></h3>
+<p>The south pole of TopSuspension X is distinct from its north pole.</p><pre class="source" tabindex="0"><code>@[simp] theorem south_ne_north : south X ≠ north X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71fd014ba6055527">
+<h3><a href="#d-71fd014ba6055527">TauCeti.TopSuspension.meridian</a></h3>
+<p>The meridian quotient map I × X → TopSuspension X.</p><pre class="source" tabindex="0"><code>def meridian : C(I × X, TopSuspension X) :=
+  ⟨fun p ↦ Quotient.mk _ (.inr p), continuous_quot_mk.comp continuous_inr⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf6f90b72cced834">
+<h3><a href="#d-bf6f90b72cced834">TauCeti.TopSuspension.equator</a></h3>
+<p>The equatorial inclusion X → TopSuspension X sending x to meridian X (1 / 2, x).</p><pre class="source" tabindex="0"><code>def equator : C(X, TopSuspension X) :=
+  (meridian X).comp ⟨fun x ↦ (⟨1 / 2, by norm_num, by norm_num⟩, x), by fun_prop⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c2b402d0fb94e18">
+<h3><a href="#d-6c2b402d0fb94e18">TauCeti.TopSuspension.equator_def</a></h3>
+<p>Definitional expansion of the equatorial inclusion TopSuspension.equator X.</p><pre class="source" tabindex="0"><code>lemma equator_def :
+    equator X = (meridian X).comp ⟨fun x ↦ (⟨1 / 2, by norm_num, by norm_num⟩, x), by fun_prop⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ca8700c2ede3406">
+<h3><a href="#d-1ca8700c2ede3406">TauCeti.TopSuspension.equator_apply</a></h3>
+<p>Evaluating TopSuspension.equator X at x gives the midpoint meridian meridian X (1 / 2, x).</p><pre class="source" tabindex="0"><code>@[grind =] lemma equator_apply (x : X) :
+    equator X x = meridian X (⟨1 / 2, by norm_num, by norm_num⟩, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc5d87b3a3151639">
+<h3><a href="#d-dc5d87b3a3151639">TauCeti.TopSuspension.meridian_zero</a></h3>
+<p>At parameter 0, the meridian meridian X (0, x) collapses to the north pole north X.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma meridian_zero (x : X) : meridian X (0, x) = north X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd994b2cd48eec34">
+<h3><a href="#d-cd994b2cd48eec34">TauCeti.TopSuspension.meridian_one</a></h3>
+<p>At parameter 1, the meridian meridian X (1, x) collapses to the south pole south X.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma meridian_one (x : X) : meridian X (1, x) = south X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce6b034c2435b9f3">
+<h3><a href="#d-ce6b034c2435b9f3">TauCeti.TopSuspension.meridian_eq_north_iff</a></h3>
+<p>A meridian point meridian X (s, x) equals the north pole north X if and only if s = 0.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma meridian_eq_north_iff {s : I} {x : X} :
+    meridian X (s, x) = north X ↔ s = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4336cbda42fd1d26">
+<h3><a href="#d-4336cbda42fd1d26">TauCeti.TopSuspension.north_eq_meridian_iff</a></h3>
+<p>The north pole north X equals a meridian point meridian X (s, x) if and only if s = 0.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma north_eq_meridian_iff {s : I} {x : X} :
+    north X = meridian X (s, x) ↔ s = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-99d2f9364935accf">
+<h3><a href="#d-99d2f9364935accf">TauCeti.TopSuspension.meridian_eq_south_iff</a></h3>
+<p>A meridian point meridian X (s, x) equals the south pole south X if and only if s = 1.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma meridian_eq_south_iff {s : I} {x : X} :
+    meridian X (s, x) = south X ↔ s = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb0353756c58fc65">
+<h3><a href="#d-fb0353756c58fc65">TauCeti.TopSuspension.south_eq_meridian_iff</a></h3>
+<p>The south pole south X equals a meridian point meridian X (s, x) if and only if s = 1.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma south_eq_meridian_iff {s : I} {x : X} :
+    south X = meridian X (s, x) ↔ s = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00d8a81f7cfd2b92">
+<h3><a href="#d-00d8a81f7cfd2b92">TauCeti.TopSuspension.meridian_eq_meridian_iff</a></h3>
+<p>Two meridian points meridian X (s, x) and meridian X (t, y) coincide if and only if both lie at 0, both lie at 1, or (s, x) = (t, y).</p><pre class="source" tabindex="0"><code>@[grind =] lemma meridian_eq_meridian_iff {s t : I} {x y : X} :
+    meridian X (s, x) = meridian X (t, y) ↔
+      (s = 0 ∧ t = 0) ∨ (s = 1 ∧ t = 1) ∨ (s = t ∧ x = y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-09022f8925caa84e">
+<h3><a href="#d-09022f8925caa84e">TauCeti.TopSuspension.equator_inj</a></h3>
+<p>Two equatorial points equator X x and equator X y coincide if and only if x = y.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma equator_inj {x y : X} : equator X x = equator X y ↔ x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddaff711d83ff0ee">
+<h3><a href="#d-ddaff711d83ff0ee">TauCeti.TopSuspension.equator_injective</a></h3>
+<p>The equatorial inclusion TopSuspension.equator X : X → TopSuspension X is injective.</p><pre class="source" tabindex="0"><code>lemma equator_injective : Function.Injective (equator X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3c1c9ca79837f9d">
+<h3><a href="#d-b3c1c9ca79837f9d">TauCeti.TopSuspension.ind</a></h3>
+<p>Induction principle for TopSuspension X.</p><pre class="source" tabindex="0"><code>lemma ind {p : TopSuspension X → Prop} (hnorth : p (north X)) (hsouth : p (south X))
+    (hmeridian : ∀ q : I × X, p (meridian X q)) (z : TopSuspension X) : p z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12f54283cb1f0e53">
+<h3><a href="#d-12f54283cb1f0e53">TauCeti.TopSuspension.isQuotientMap_sumElim</a></h3>
+<p>TopSuspension X is the topological quotient of ULift Bool ⊕ I × X.</p><pre class="source" tabindex="0"><code>theorem isQuotientMap_sumElim :
+    IsQuotientMap
+      (Sum.elim (fun b : ULift.{u} Bool ↦ cond b.down (south X) (north X)) (⇑(meridian X)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L195">Source · L195 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-16bb7d616a425bb3">
+<h3><a href="#d-16bb7d616a425bb3">TauCeti.TopSuspension.isOpen_iff</a></h3>
+<p>A subset of TopSuspension X is open if and only if its preimage under meridian X is open.</p><pre class="source" tabindex="0"><code>theorem isOpen_iff {S : Set (TopSuspension X)} : IsOpen S ↔ IsOpen (meridian X ⁻¹&#39; S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c89420c5df92b88">
+<h3><a href="#d-5c89420c5df92b88">TauCeti.TopSuspension.isClosed_iff</a></h3>
+<p>A subset of TopSuspension X is closed if and only if its preimage under meridian X is closed.</p><pre class="source" tabindex="0"><code>theorem isClosed_iff {S : Set (TopSuspension X)} : IsClosed S ↔ IsClosed (meridian X ⁻¹&#39; S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b76370b834d03284">
+<h3><a href="#d-b76370b834d03284">TauCeti.TopSuspension.lift</a></h3>
+<p>Universal property of TopSuspension X: two points wN wS : W and a map g : C(I × X, W) collapsing {0} × X to wN and {1} × X to wS descend to C(TopSuspension X, W).</p><pre class="source" tabindex="0"><code>def lift (wN wS : W) (g : C(I × X, W))
+    (hg0 : ∀ x : X, g (0, x) = wN) (hg1 : ∀ x : X, g (1, x) = wS) :
+    C(TopSuspension X, W) :=
+  ⟨Quotient.lift (Sum.elim (fun b : ULift.{u} Bool ↦ cond b.down wS wN) (⇑g))
+      fun a b hab ↦ by
+        rw [← sumElim_suspensionNormalize hg0 hg1 a,
+          ← sumElim_suspensionNormalize hg0 hg1 b, hab],
+    Continuous.quotient_lift (continuous_of_discreteTopology.sumElim g.continuous) _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea791ce050978875">
+<h3><a href="#d-ea791ce050978875">TauCeti.TopSuspension.lift_north</a></h3>
+<p>Evaluating TopSuspension.lift at the north pole north X returns wN.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma lift_north (wN wS : W) (g : C(I × X, W))
+    (hg0 : ∀ x : X, g (0, x) = wN) (hg1 : ∀ x : X, g (1, x) = wS) :
+    lift wN wS g hg0 hg1 (north X) = wN</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L243">Source · L243 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cacb0b4668bd4df4">
+<h3><a href="#d-cacb0b4668bd4df4">TauCeti.TopSuspension.lift_south</a></h3>
+<p>Evaluating TopSuspension.lift at the south pole south X returns wS.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma lift_south (wN wS : W) (g : C(I × X, W))
+    (hg0 : ∀ x : X, g (0, x) = wN) (hg1 : ∀ x : X, g (1, x) = wS) :
+    lift wN wS g hg0 hg1 (south X) = wS</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L248">Source · L248 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c708c69318d9c27">
+<h3><a href="#d-2c708c69318d9c27">TauCeti.TopSuspension.lift_meridian</a></h3>
+<p>Evaluating TopSuspension.lift at a meridian point meridian X p returns g p.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma lift_meridian (wN wS : W) (g : C(I × X, W))
+    (hg0 : ∀ x : X, g (0, x) = wN) (hg1 : ∀ x : X, g (1, x) = wS) (p : I × X) :
+    lift wN wS g hg0 hg1 (meridian X p) = g p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L253">Source · L253 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-caacfbe65a347c91">
+<h3><a href="#d-caacfbe65a347c91">TauCeti.TopSuspension.lift_equator</a></h3>
+<p>Evaluating TopSuspension.lift at an equatorial point equator X x returns g (1 / 2, x).</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma lift_equator (wN wS : W) (g : C(I × X, W))
+    (hg0 : ∀ x : X, g (0, x) = wN) (hg1 : ∀ x : X, g (1, x) = wS) (x : X) :
+    lift wN wS g hg0 hg1 (equator X x) = g (⟨1 / 2, by norm_num, by norm_num⟩, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L259">Source · L259 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-444b5805fbf05477">
+<h3><a href="#d-444b5805fbf05477">TauCeti.TopSuspension.hom_ext</a></h3>
+<p>Extensionality for continuous maps out of TopSuspension X.</p><pre class="source" tabindex="0"><code>@[ext] theorem hom_ext {F G : C(TopSuspension X, W)}
+    (hnorth : F (north X) = G (north X)) (hsouth : F (south X) = G (south X))
+    (hmeridian : ∀ p : I × X, F (meridian X p) = G (meridian X p)) : F = G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de335decff67220a">
+<h3><a href="#d-de335decff67220a">TauCeti.TopSuspension.lift_unique</a></h3>
+<p>Uniqueness of the universal suspension lift TopSuspension.lift.</p><pre class="source" tabindex="0"><code>theorem lift_unique {wN wS : W} {g : C(I × X, W)}
+    (hg0 : ∀ x : X, g (0, x) = wN) (hg1 : ∀ x : X, g (1, x) = wS)
+    {F : C(TopSuspension X, W)} (hnorth : F (north X) = wN) (hsouth : F (south X) = wS)
+    (hmeridian : ∀ p : I × X, F (meridian X p) = g p) : F = lift wN wS g hg0 hg1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58c28b58a9a7b875">
+<h3><a href="#d-58c28b58a9a7b875">TauCeti.TopSuspension.map</a></h3>
+<p>Functoriality of TopSuspension: f : C(X, Y) induces C(TopSuspension X, TopSuspension Y).</p><pre class="source" tabindex="0"><code>def map (f : C(X, Y)) : C(TopSuspension X, TopSuspension Y) :=
+  lift (north Y) (south Y) ((meridian Y).comp (ContinuousMap.prodMap (.id I) f))
+    (fun x ↦ meridian_zero (f x)) (fun x ↦ meridian_one (f x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L282">Source · L282 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f06a706d55c76c94">
+<h3><a href="#d-f06a706d55c76c94">TauCeti.TopSuspension.map_def</a></h3>
+<p>Definitional expansion of TopSuspension.map f.</p><pre class="source" tabindex="0"><code>lemma map_def (f : C(X, Y)) :
+    map f = lift (north Y) (south Y) ((meridian Y).comp (ContinuousMap.prodMap (.id I) f))
+      (fun x ↦ meridian_zero (f x)) (fun x ↦ meridian_one (f x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L287">Source · L287 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee085aea22c16568">
+<h3><a href="#d-ee085aea22c16568">TauCeti.TopSuspension.map_north</a></h3>
+<p>TopSuspension.map f sends the north pole north X to north Y.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma map_north (f : C(X, Y)) : map f (north X) = north Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L292">Source · L292 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-116619cc1064efa9">
+<h3><a href="#d-116619cc1064efa9">TauCeti.TopSuspension.map_south</a></h3>
+<p>TopSuspension.map f sends the south pole south X to south Y.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma map_south (f : C(X, Y)) : map f (south X) = south Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L295">Source · L295 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61db30ba6f46b083">
+<h3><a href="#d-61db30ba6f46b083">TauCeti.TopSuspension.map_meridian</a></h3>
+<p>TopSuspension.map f acts on meridians by meridian X (s, x) ↦ meridian Y (s, f x).</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma map_meridian (f : C(X, Y)) (s : I) (x : X) :
+    map f (meridian X (s, x)) = meridian Y (s, f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L298">Source · L298 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1cd9957eeccf3e5">
+<h3><a href="#d-d1cd9957eeccf3e5">TauCeti.TopSuspension.map_equator</a></h3>
+<p>TopSuspension.map f commutes with the equatorial inclusions: map f (equator X x) = equator Y (f x).</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma map_equator (f : C(X, Y)) (x : X) :
+    map f (equator X x) = equator Y (f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L303">Source · L303 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8cfed86472a92bb8">
+<h3><a href="#d-8cfed86472a92bb8">TauCeti.TopSuspension.map_id</a></h3>
+<p>TopSuspension.map preserves the identity continuous map.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma map_id : map (ContinuousMap.id X) = ContinuousMap.id (TopSuspension X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-03198cff881661f5">
+<h3><a href="#d-03198cff881661f5">TauCeti.TopSuspension.map_comp</a></h3>
+<p>TopSuspension.map preserves composition of continuous maps.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma map_comp {Z : Type w} [TopologicalSpace Z] (g : C(Y, Z)) (f : C(X, Y)) :
+    TopSuspension.map (g.comp f) = (TopSuspension.map g).comp (TopSuspension.map f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L311">Source · L311 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bbed09c6ca9883b">
+<h3><a href="#d-5bbed09c6ca9883b">TauCeti.TopSuspension.homeomorphMappingConeConst</a></h3>
+<p>Homeomorphism between TopSuspension X and MappingCone (ContinuousMap.const X ()) sending north X ↦ apex, south X ↦ mkBase (), and meridian X (s, x) ↦ mkCyl (s, x).</p><pre class="source" tabindex="0"><code>def homeomorphMappingConeConst :
+    TopSuspension X ≃ₜ MappingCone (ContinuousMap.const X ())</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L328">Source · L328 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb64b17ae34b2544">
+<h3><a href="#d-eb64b17ae34b2544">TauCeti.TopSuspension.homeomorphMappingConeConst_north</a></h3>
+<p>homeomorphMappingConeConst sends the north pole north X to the mapping-cone apex.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma homeomorphMappingConeConst_north :
+    homeomorphMappingConeConst (north X) = MappingCone.apex (ContinuousMap.const X ())</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L348">Source · L348 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-684f4b393476a49e">
+<h3><a href="#d-684f4b393476a49e">TauCeti.TopSuspension.homeomorphMappingConeConst_south</a></h3>
+<p>homeomorphMappingConeConst sends the south pole south X to the mapping-cone base point mkBase _ ().</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma homeomorphMappingConeConst_south :
+    homeomorphMappingConeConst (south X) = MappingCone.mkBase (ContinuousMap.const X ()) ()</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L353">Source · L353 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a65099b0334f4465">
+<h3><a href="#d-a65099b0334f4465">TauCeti.TopSuspension.homeomorphMappingConeConst_meridian</a></h3>
+<p>homeomorphMappingConeConst sends each meridian point meridian X p to the cylinder point MappingCone.mkCyl _ p.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma homeomorphMappingConeConst_meridian (p : I × X) :
+    homeomorphMappingConeConst (meridian X p) =
+      MappingCone.mkCyl (ContinuousMap.const X ()) p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L358">Source · L358 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00b85a014a689773">
+<h3><a href="#d-00b85a014a689773">TauCeti.TopSuspension.homeomorphMappingConeConst_symm_apex</a></h3>
+<p>The inverse of homeomorphMappingConeConst sends the mapping-cone apex to north X.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma homeomorphMappingConeConst_symm_apex :
+    (homeomorphMappingConeConst (X := X)).symm (MappingCone.apex (ContinuousMap.const X ())) =
+      north X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L363">Source · L363 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-839341d0cb20a8c5">
+<h3><a href="#d-839341d0cb20a8c5">TauCeti.TopSuspension.homeomorphMappingConeConst_symm_mkCyl</a></h3>
+<p>The inverse of homeomorphMappingConeConst sends each cylinder point MappingCone.mkCyl _ p to meridian X p.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma homeomorphMappingConeConst_symm_mkCyl (p : I × X) :
+    (homeomorphMappingConeConst (X := X)).symm (MappingCone.mkCyl (ContinuousMap.const X ()) p) =
+      meridian X p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L370">Source · L370 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6035510ae04840f7">
+<h3><a href="#d-6035510ae04840f7">TauCeti.TopSuspension.homeomorphMappingConeConst_symm_mkBase</a></h3>
+<p>The inverse of homeomorphMappingConeConst sends every base point MappingCone.mkBase _ u to south X.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma homeomorphMappingConeConst_symm_mkBase (u : Unit) :
+    (homeomorphMappingConeConst (X := X)).symm (MappingCone.mkBase (ContinuousMap.const X ()) u) =
+      south X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L377">Source · L377 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bf19d16a2d352d9">
+<h3><a href="#d-5bf19d16a2d352d9">TauCeti.topSuspensionBoolHomeomorphCircle</a></h3>
+<p>Explicit homeomorphism TopSuspension Bool ≃ₜ Circle sending north Bool ↦ 1, south Bool ↦ -1, meridian Bool (s, true) ↦ Circle.exp (π * s), and meridian Bool (s, false) ↦ Circle.exp (-π * s).</p><pre class="source" tabindex="0"><code>def topSuspensionBoolHomeomorphCircle : TopSuspension Bool ≃ₜ Circle where
+  toFun := boolSuspensionToCircle
+  invFun := circleToBoolSuspension
+  left_inv := leftInverse_circleToBoolSuspension
+  right_inv := rightInverse_circleToBoolSuspension
+  continuous_toFun := boolSuspensionToCircle.continuous
+  continuous_invFun := continuous_circleToBoolSuspension</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L522">Source · L522 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64af86f083872ad4">
+<h3><a href="#d-64af86f083872ad4">TauCeti.topSuspensionBoolHomeomorphCircle_north</a></h3>
+<p>topSuspensionBoolHomeomorphCircle sends the north pole north Bool to 1 : Circle.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma topSuspensionBoolHomeomorphCircle_north :
+    topSuspensionBoolHomeomorphCircle (TopSuspension.north Bool) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L531">Source · L531 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-665a782180a9aa59">
+<h3><a href="#d-665a782180a9aa59">TauCeti.topSuspensionBoolHomeomorphCircle_south</a></h3>
+<p>topSuspensionBoolHomeomorphCircle sends the south pole south Bool to -1 : Circle.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma topSuspensionBoolHomeomorphCircle_south :
+    topSuspensionBoolHomeomorphCircle (TopSuspension.south Bool) = -1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L535">Source · L535 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-09ac08a1a276d367">
+<h3><a href="#d-09ac08a1a276d367">TauCeti.topSuspensionBoolHomeomorphCircle_meridian_true</a></h3>
+<p>topSuspensionBoolHomeomorphCircle maps the true-meridian meridian Bool (s, true) to the upper semicircle Circle.exp (π * s).</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma topSuspensionBoolHomeomorphCircle_meridian_true (s : I) :
+    topSuspensionBoolHomeomorphCircle (TopSuspension.meridian Bool (s, true)) =
+      Circle.exp (Real.pi * (s : ℝ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L540">Source · L540 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d8e26f1f233dad8f">
+<h3><a href="#d-d8e26f1f233dad8f">TauCeti.topSuspensionBoolHomeomorphCircle_meridian_false</a></h3>
+<p>topSuspensionBoolHomeomorphCircle maps the false-meridian meridian Bool (s, false) to the lower semicircle Circle.exp (-π * s).</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma topSuspensionBoolHomeomorphCircle_meridian_false (s : I) :
+    topSuspensionBoolHomeomorphCircle (TopSuspension.meridian Bool (s, false)) =
+      Circle.exp (-Real.pi * (s : ℝ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L546">Source · L546 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae87113018b1a6fc">
+<h3><a href="#d-ae87113018b1a6fc">TauCeti.topSuspensionBoolHomeomorphCircle_symm_one</a></h3>
+<p>The inverse of topSuspensionBoolHomeomorphCircle sends 1 : Circle to north Bool.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma topSuspensionBoolHomeomorphCircle_symm_one :
+    topSuspensionBoolHomeomorphCircle.symm 1 = TopSuspension.north Bool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L551">Source · L551 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0dfbc0d9e93ef55">
+<h3><a href="#d-c0dfbc0d9e93ef55">TauCeti.topSuspensionBoolHomeomorphCircle_symm_neg_one</a></h3>
+<p>The inverse of topSuspensionBoolHomeomorphCircle sends -1 : Circle to south Bool.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma topSuspensionBoolHomeomorphCircle_symm_neg_one :
+    topSuspensionBoolHomeomorphCircle.symm (-1) = TopSuspension.south Bool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L557">Source · L557 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0af97a4886473cd4">
+<h3><a href="#d-0af97a4886473cd4">TauCeti.topSuspensionBoolFundamentalGroupMulEquiv</a></h3>
+<p>Explicit fundamental-group isomorphism π₁(TopSuspension Bool, north Bool) ≃* Multiplicative ℤ showing that the path-connectedness hypothesis on X in TopSuspension.instSimplyConnectedSpace is sharp.</p><pre class="source" tabindex="0"><code>def topSuspensionBoolFundamentalGroupMulEquiv :
+    FundamentalGroup (TopSuspension Bool) (TopSuspension.north Bool) ≃* Multiplicative ℤ :=
+  (FundamentalGroup.homeomorphMulEquivOfEq topSuspensionBoolHomeomorphCircle
+    topSuspensionBoolHomeomorphCircle_north).trans (Circle.fundamentalGroupMulEquiv 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L565">Source · L565 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36ebcf12f94a7e26">
+<h3><a href="#d-36ebcf12f94a7e26">TauCeti.topSuspensionBoolFundamentalGroupMulEquiv_def</a></h3>
+<p>Definitional expansion of TauCeti.topSuspensionBoolFundamentalGroupMulEquiv.</p><pre class="source" tabindex="0"><code>lemma topSuspensionBoolFundamentalGroupMulEquiv_def :
+    topSuspensionBoolFundamentalGroupMulEquiv =
+      (FundamentalGroup.homeomorphMulEquivOfEq topSuspensionBoolHomeomorphCircle
+        topSuspensionBoolHomeomorphCircle_north).trans (Circle.fundamentalGroupMulEquiv 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L571">Source · L571 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78aa2270cc065fcd">
+<h3><a href="#d-78aa2270cc065fcd">TauCeti.topSuspensionBoolFundamentalGroupMulEquiv_apply</a></h3>
+<p>Explicit evaluation formula for topSuspensionBoolFundamentalGroupMulEquiv.</p><pre class="source" tabindex="0"><code>lemma topSuspensionBoolFundamentalGroupMulEquiv_apply
+    (g : FundamentalGroup (TopSuspension Bool) (TopSuspension.north Bool)) :
+    topSuspensionBoolFundamentalGroupMulEquiv g =
+      Circle.fundamentalGroupMulEquiv 1
+        (FundamentalGroup.mapOfEq
+          ⟨topSuspensionBoolHomeomorphCircle, topSuspensionBoolHomeomorphCircle.continuous⟩
+          topSuspensionBoolHomeomorphCircle_north g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L578">Source · L578 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f33778c8c99489b">
+<h3><a href="#d-9f33778c8c99489b">TauCeti.topSuspensionBoolFundamentalGroupMulEquiv_symm_apply</a></h3>
+<p>Explicit evaluation formula for the inverse topSuspensionBoolFundamentalGroupMulEquiv.symm.</p><pre class="source" tabindex="0"><code>lemma topSuspensionBoolFundamentalGroupMulEquiv_symm_apply (n : Multiplicative ℤ) :
+    topSuspensionBoolFundamentalGroupMulEquiv.symm n =
+      FundamentalGroup.mapOfEq
+        ⟨topSuspensionBoolHomeomorphCircle.symm,
+          topSuspensionBoolHomeomorphCircle.symm.continuous⟩
+        topSuspensionBoolHomeomorphCircle_symm_one
+        ((Circle.fundamentalGroupMulEquiv 1).symm n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L591">Source · L591 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c46f8f85aa7ecd1">
+<h3><a href="#d-3c46f8f85aa7ecd1">TauCeti.simplyConnectedSpace_topSuspension_circle</a></h3>
+<p>Positive [Nontrivial] witness: although Circle has nontrivial fundamental group (and is not simply connected), it is path-connected, so its [Nontrivial] unreduced suspension TopSuspension Circle is simply connected (contrasting with not_simplyConnectedSpace_topSuspension_bool).</p><pre class="source" tabindex="0"><code>theorem simplyConnectedSpace_topSuspension_circle :
+    SimplyConnectedSpace (TopSuspension Circle)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L605">Source · L605 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-792fa117fb422a25">
+<h3><a href="#d-792fa117fb422a25">TauCeti.not_simplyConnectedSpace_topSuspension_bool</a></h3>
+<p>Non-tautology / sharpness witness: the unreduced suspension TopSuspension Bool of the disconnected two-point discrete space Bool is path-connected and [Nontrivial], yet fails to be simply connected.</p><pre class="source" tabindex="0"><code>theorem not_simplyConnectedSpace_topSuspension_bool :
+    ¬ SimplyConnectedSpace (TopSuspension Bool)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/FundamentalGroup/Suspension.lean#L612">Source · L612 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.FundamentalGroup.MappingCone/">PaperLib.AlgebraicTopology.FundamentalGroup.MappingCone</a><span class="ref muted">TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup</span><span class="ref muted">TauCeti.AlgebraicTopology.UniversalCover.Circle.NotSimplyConnected</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.Topology.Homotopy.CofiberGluing/">PaperLib.Topology.Homotopy.CofiberGluing</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

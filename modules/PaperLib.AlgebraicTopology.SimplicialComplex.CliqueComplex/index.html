@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.AlgebraicTopology.SimplicialComplex.CliqueComplex · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>CliqueComplex</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>One-Skeleta, Whitney Clique Complexes, and No-Square Flag Complexes</h1>
+<p>This module develops the graph–flag adjunction between 1-skeleton simple graphs and Whitney clique complexes over arbitrary vertex types ι without finiteness or decidability assumptions, characterizes flag closures and two-dimensional flag complexes, and formalizes Gromov&#39;s chordal four-cycle (no-square) condition and flag-no-square simplicial complexes.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.AlgebraicTopology.SimplicialComplex.CliqueComplex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-7b292bec2a75712e">
+<h3><a href="#d-7b292bec2a75712e">PreAbstractSimplicialComplex.oneSkeleton</a></h3>
+<p>The 1-skeleton simple graph of a simplicial precomplex K on ι, in which u and v are adjacent if and only if u ≠ v and {u, v} is the underlying vertex set of a face of K.</p><pre class="source" tabindex="0"><code>def oneSkeleton (K : PreAbstractSimplicialComplex ι) : SimpleGraph ι where
+  Adj u v := u ≠ v ∧ ∃ σ ∈ K, (σ : Set ι) = {u, v}
+  symm := ⟨fun u v ⟨hne, σ, hσ, hset⟩ ↦ ⟨hne.symm, σ, hσ, hset.trans (Set.pair_comm u v)⟩⟩
+  loopless := ⟨fun _ h ↦ h.1 rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5fb010c641c1c19">
+<h3><a href="#d-b5fb010c641c1c19">PreAbstractSimplicialComplex.oneSkeleton_def</a></h3>
+<p>Definitional equation for PreAbstractSimplicialComplex.oneSkeleton.</p><pre class="source" tabindex="0"><code>lemma oneSkeleton_def (K : PreAbstractSimplicialComplex ι) :
+    K.oneSkeleton =
+      { Adj := fun u v ↦ u ≠ v ∧ ∃ σ ∈ K, (σ : Set ι) = {u, v}
+        symm := ⟨fun u v ⟨hne, σ, hσ, hset⟩ ↦
+          ⟨hne.symm, σ, hσ, hset.trans (Set.pair_comm u v)⟩⟩
+        loopless := ⟨fun _ h ↦ h.1 rfl⟩ }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dcb5db25852da9b7">
+<h3><a href="#d-dcb5db25852da9b7">PreAbstractSimplicialComplex.oneSkeleton_adj_iff</a></h3>
+<p>Adjacency characterization for K.oneSkeleton: u and v are adjacent iff u ≠ v and {u, v} is the underlying set of a face of K.</p><pre class="source" tabindex="0"><code>lemma oneSkeleton_adj_iff {K : PreAbstractSimplicialComplex ι} {u v : ι} :
+    K.oneSkeleton.Adj u v ↔ u ≠ v ∧ ∃ σ ∈ K, (σ : Set ι) = {u, v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a1be28ae970534e">
+<h3><a href="#d-2a1be28ae970534e">PreAbstractSimplicialComplex.oneSkeleton_adj</a></h3>
+<p>Over [DecidableEq ι], u and v are adjacent in K.oneSkeleton iff u ≠ v and ({u, v} : Finset ι) ∈ K.</p><pre class="source" tabindex="0"><code>@[simp, grind =] theorem oneSkeleton_adj [DecidableEq ι]
+    {K : PreAbstractSimplicialComplex ι} {u v : ι} :
+    K.oneSkeleton.Adj u v ↔ u ≠ v ∧ ({u, v} : Finset ι) ∈ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33835bf00d6c7c4c">
+<h3><a href="#d-33835bf00d6c7c4c">PreAbstractSimplicialComplex.oneSkeleton_mono</a></h3>
+<p>Taking the 1-skeleton of a simplicial precomplex is monotone in the precomplex.</p><pre class="source" tabindex="0"><code>theorem oneSkeleton_mono {K L : PreAbstractSimplicialComplex ι} (hKL : K ≤ L) :
+    K.oneSkeleton ≤ L.oneSkeleton</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4944720265ff968">
+<h3><a href="#d-e4944720265ff968">PreAbstractSimplicialComplex.oneSkeleton_bot</a></h3>
+<p>The 1-skeleton of the bottom precomplex ⊥ is the empty graph ⊥.</p><pre class="source" tabindex="0"><code>@[simp] theorem oneSkeleton_bot : (⊥ : PreAbstractSimplicialComplex ι).oneSkeleton = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43018c357490c30d">
+<h3><a href="#d-43018c357490c30d">PreAbstractSimplicialComplex.oneSkeleton_top</a></h3>
+<p>The 1-skeleton of the top precomplex ⊤ is the complete graph ⊤.</p><pre class="source" tabindex="0"><code>@[simp] theorem oneSkeleton_top : (⊤ : PreAbstractSimplicialComplex ι).oneSkeleton = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-88c9f4c04d575912">
+<h3><a href="#d-88c9f4c04d575912">PreAbstractSimplicialComplex.oneSkeleton_skeleton</a></h3>
+<p>For every n ≥ 1, the n-skeleton of a precomplex has the same 1-skeleton as K.</p><pre class="source" tabindex="0"><code>theorem oneSkeleton_skeleton (K : PreAbstractSimplicialComplex ι) {n : ℕ} (hn : 1 ≤ n) :
+    (K.skeleton n).oneSkeleton = K.oneSkeleton</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bbea5ca11dc0fa5">
+<h3><a href="#d-5bbea5ca11dc0fa5">AbstractSimplicialComplex.oneSkeleton</a></h3>
+<p>The 1-skeleton simple graph of an abstract simplicial complex K on ι.</p><pre class="source" tabindex="0"><code>def oneSkeleton (K : AbstractSimplicialComplex ι) : SimpleGraph ι :=
+  K.toPreAbstractSimplicialComplex.oneSkeleton</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7174ad0fb6163ea2">
+<h3><a href="#d-7174ad0fb6163ea2">AbstractSimplicialComplex.oneSkeleton_def</a></h3>
+<p>Definitional equation for AbstractSimplicialComplex.oneSkeleton.</p><pre class="source" tabindex="0"><code>lemma oneSkeleton_def (K : AbstractSimplicialComplex ι) :
+    K.oneSkeleton = K.toPreAbstractSimplicialComplex.oneSkeleton</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd505f46127d9198">
+<h3><a href="#d-bd505f46127d9198">AbstractSimplicialComplex.toPreAbstractSimplicialComplex_oneSkeleton</a></h3>
+<p>The 1-skeleton of K.toPreAbstractSimplicialComplex equals K.oneSkeleton.</p><pre class="source" tabindex="0"><code>lemma toPreAbstractSimplicialComplex_oneSkeleton (K : AbstractSimplicialComplex ι) :
+    K.toPreAbstractSimplicialComplex.oneSkeleton = K.oneSkeleton</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1dfa0b07049c5f54">
+<h3><a href="#d-1dfa0b07049c5f54">AbstractSimplicialComplex.oneSkeleton_adj_iff</a></h3>
+<p>Adjacency characterization for K.oneSkeleton: u and v are adjacent iff u ≠ v and {u, v} is the underlying set of a face of K.</p><pre class="source" tabindex="0"><code>lemma oneSkeleton_adj_iff {K : AbstractSimplicialComplex ι} {u v : ι} :
+    K.oneSkeleton.Adj u v ↔ u ≠ v ∧ ∃ σ ∈ K, (σ : Set ι) = {u, v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee3755afd12f26ec">
+<h3><a href="#d-ee3755afd12f26ec">AbstractSimplicialComplex.oneSkeleton_adj</a></h3>
+<p>Over [DecidableEq ι], u and v are adjacent in K.oneSkeleton iff u ≠ v and ({u, v} : Finset ι) ∈ K.</p><pre class="source" tabindex="0"><code>@[simp, grind =] theorem oneSkeleton_adj [DecidableEq ι]
+    {K : AbstractSimplicialComplex ι} {u v : ι} :
+    K.oneSkeleton.Adj u v ↔ u ≠ v ∧ ({u, v} : Finset ι) ∈ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07aff4c9330600b9">
+<h3><a href="#d-07aff4c9330600b9">AbstractSimplicialComplex.oneSkeleton_mono</a></h3>
+<p>Taking the 1-skeleton of an abstract simplicial complex is monotone.</p><pre class="source" tabindex="0"><code>theorem oneSkeleton_mono {K L : AbstractSimplicialComplex ι} (hKL : K ≤ L) :
+    K.oneSkeleton ≤ L.oneSkeleton</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a4753428cb2db64">
+<h3><a href="#d-9a4753428cb2db64">AbstractSimplicialComplex.oneSkeleton_bot</a></h3>
+<p>The 1-skeleton of the discrete abstract simplicial complex ⊥ is the empty graph ⊥.</p><pre class="source" tabindex="0"><code>@[simp] theorem oneSkeleton_bot : (⊥ : AbstractSimplicialComplex ι).oneSkeleton = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d83a6b2572603c78">
+<h3><a href="#d-d83a6b2572603c78">AbstractSimplicialComplex.oneSkeleton_top</a></h3>
+<p>The 1-skeleton of the full abstract simplicial complex ⊤ is the complete graph ⊤.</p><pre class="source" tabindex="0"><code>@[simp] theorem oneSkeleton_top : (⊤ : AbstractSimplicialComplex ι).oneSkeleton = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1603f9fc5f2a21f">
+<h3><a href="#d-f1603f9fc5f2a21f">AbstractSimplicialComplex.oneSkeleton_skeleton</a></h3>
+<p>For every n ≥ 1, the n-skeleton of K has the same 1-skeleton as K.</p><pre class="source" tabindex="0"><code>theorem oneSkeleton_skeleton (K : AbstractSimplicialComplex ι) {n : ℕ} (hn : 1 ≤ n) :
+    (K.skeleton n).oneSkeleton = K.oneSkeleton</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3780cadfa9537860">
+<h3><a href="#d-3780cadfa9537860">SimpleGraph.supportedCliqueComplex</a></h3>
+<p>The supported clique precomplex G.supportedCliqueComplex S on ι, whose faces are the nonempty finite subsets σ ⊆ S that form cliques in G.</p><pre class="source" tabindex="0"><code>def supportedCliqueComplex (G : SimpleGraph ι) (S : Set ι) :
+    PreAbstractSimplicialComplex ι where
+  faces := {σ : Finset ι | σ.Nonempty ∧ (σ : Set ι) ⊆ S ∧ G.IsClique (σ : Set ι)}
+  isRelLowerSet_faces := fun {_} ⟨hσne, hσS, hσcl⟩ ↦
+    ⟨hσne, fun _ hτσ hτne ↦
+      ⟨hτne, (Finset.coe_subset.mpr hτσ).trans hσS, hσcl.subset (Finset.coe_subset.mpr hτσ)⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-311a2e923ac13064">
+<h3><a href="#d-311a2e923ac13064">SimpleGraph.supportedCliqueComplex_def</a></h3>
+<p>Definitional equation for SimpleGraph.supportedCliqueComplex.</p><pre class="source" tabindex="0"><code>lemma supportedCliqueComplex_def (G : SimpleGraph ι) (S : Set ι) :
+    G.supportedCliqueComplex S =
+      { faces := {σ : Finset ι | σ.Nonempty ∧ (σ : Set ι) ⊆ S ∧ G.IsClique (σ : Set ι)}
+        isRelLowerSet_faces := fun {_} ⟨hσne, hσS, hσcl⟩ ↦
+          ⟨hσne, fun _ hτσ hτne ↦
+            ⟨hτne, (Finset.coe_subset.mpr hτσ).trans hσS,
+              hσcl.subset (Finset.coe_subset.mpr hτσ)⟩⟩ }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ead3bb9522b8ca9e">
+<h3><a href="#d-ead3bb9522b8ca9e">SimpleGraph.mem_supportedCliqueComplex_iff</a></h3>
+<p>Membership characterization for G.supportedCliqueComplex S: a finite set σ is a face iff it is nonempty, contained in S, and forms a clique of G.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma mem_supportedCliqueComplex_iff {G : SimpleGraph ι} {S : Set ι}
+    {σ : Finset ι} :
+    σ ∈ G.supportedCliqueComplex S ↔
+      σ.Nonempty ∧ (σ : Set ι) ⊆ S ∧ G.IsClique (σ : Set ι)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11ace95482994578">
+<h3><a href="#d-11ace95482994578">SimpleGraph.supportedCliqueComplex_mono</a></h3>
+<p>supportedCliqueComplex is monotone in both the graph G and the vertex support S.</p><pre class="source" tabindex="0"><code>theorem supportedCliqueComplex_mono {G₁ G₂ : SimpleGraph ι} {S₁ S₂ : Set ι}
+    (hG : G₁ ≤ G₂) (hS : S₁ ⊆ S₂) :
+    G₁.supportedCliqueComplex S₁ ≤ G₂.supportedCliqueComplex S₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L193">Source · L193 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46987d903ac9afe2">
+<h3><a href="#d-46987d903ac9afe2">SimpleGraph.cliqueComplex</a></h3>
+<p>The Whitney clique complex G.cliqueComplex of a simple graph G on ι, whose faces are all nonempty finite cliques of G.</p><pre class="source" tabindex="0"><code>def cliqueComplex (G : SimpleGraph ι) : AbstractSimplicialComplex ι where
+  toPreAbstractSimplicialComplex := G.supportedCliqueComplex Set.univ
+  singleton_mem v := ⟨Finset.singleton_nonempty v, Set.subset_univ _, by simp⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-592ff7aa16b1d3d5">
+<h3><a href="#d-592ff7aa16b1d3d5">SimpleGraph.cliqueComplex_def</a></h3>
+<p>Definitional equation for SimpleGraph.cliqueComplex.</p><pre class="source" tabindex="0"><code>lemma cliqueComplex_def (G : SimpleGraph ι) :
+    G.cliqueComplex =
+      { toPreAbstractSimplicialComplex := G.supportedCliqueComplex Set.univ
+        singleton_mem := fun v ↦ ⟨Finset.singleton_nonempty v, Set.subset_univ _, by simp⟩ }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aadb580cb262c3f6">
+<h3><a href="#d-aadb580cb262c3f6">SimpleGraph.cliqueComplex_toPreAbstractSimplicialComplex</a></h3>
+<p>The underlying precomplex of G.cliqueComplex is G.supportedCliqueComplex Set.univ.</p><pre class="source" tabindex="0"><code>lemma cliqueComplex_toPreAbstractSimplicialComplex (G : SimpleGraph ι) :
+    G.cliqueComplex.toPreAbstractSimplicialComplex = G.supportedCliqueComplex Set.univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0769f0b679157c0a">
+<h3><a href="#d-0769f0b679157c0a">SimpleGraph.mem_cliqueComplex_iff</a></h3>
+<p>Membership characterization for G.cliqueComplex: a finite set σ is a face iff it is nonempty and forms a clique of G.</p><pre class="source" tabindex="0"><code>@[simp, grind =] theorem mem_cliqueComplex_iff {G : SimpleGraph ι} {σ : Finset ι} :
+    σ ∈ G.cliqueComplex ↔ σ.Nonempty ∧ G.IsClique (σ : Set ι)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34f03cde1302180d">
+<h3><a href="#d-34f03cde1302180d">SimpleGraph.cliqueComplex_mono</a></h3>
+<p>Taking the Whitney clique complex is monotone in the simple graph G.</p><pre class="source" tabindex="0"><code>theorem cliqueComplex_mono {G₁ G₂ : SimpleGraph ι} (hG : G₁ ≤ G₂) :
+    G₁.cliqueComplex ≤ G₂.cliqueComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a5c0733d7998637">
+<h3><a href="#d-9a5c0733d7998637">SimpleGraph.oneSkeleton_cliqueComplex</a></h3>
+<p>The 1-skeleton of the Whitney clique complex of G recovers G.</p><pre class="source" tabindex="0"><code>@[simp] theorem oneSkeleton_cliqueComplex (G : SimpleGraph ι) :
+    G.cliqueComplex.oneSkeleton = G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L228">Source · L228 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1568aaf2547fc2aa">
+<h3><a href="#d-1568aaf2547fc2aa">SimpleGraph.cliqueComplex_bot</a></h3>
+<p>The Whitney clique complex of the empty graph ⊥ is the discrete complex ⊥.</p><pre class="source" tabindex="0"><code>@[simp] theorem cliqueComplex_bot : (⊥ : SimpleGraph ι).cliqueComplex = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L237">Source · L237 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-331c194ef388c005">
+<h3><a href="#d-331c194ef388c005">SimpleGraph.cliqueComplex_top</a></h3>
+<p>The Whitney clique complex of the complete graph ⊤ is the full complex ⊤.</p><pre class="source" tabindex="0"><code>@[simp] theorem cliqueComplex_top : (⊤ : SimpleGraph ι).cliqueComplex = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L247">Source · L247 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4fefc98ef40dc662">
+<h3><a href="#d-4fefc98ef40dc662">SimpleGraph.cliqueComplex_inf</a></h3>
+<p>The Whitney clique complex preserves binary intersections (⊓) of simple graphs.</p><pre class="source" tabindex="0"><code>@[simp] theorem cliqueComplex_inf (G₁ G₂ : SimpleGraph ι) :
+    (G₁ ⊓ G₂).cliqueComplex = G₁.cliqueComplex ⊓ G₂.cliqueComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L253">Source · L253 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-540de808b5efd8a4">
+<h3><a href="#d-540de808b5efd8a4">SimpleGraph.isFlag_cliqueComplex</a></h3>
+<p>Every Whitney clique complex G.cliqueComplex is a flag complex.</p><pre class="source" tabindex="0"><code>theorem isFlag_cliqueComplex (G : SimpleGraph ι) : G.cliqueComplex.IsFlag</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L263">Source · L263 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6826c2cbfde49aac">
+<h3><a href="#d-6826c2cbfde49aac">AbstractSimplicialComplex.oneSkeleton_le_iff_le_cliqueComplex</a></h3>
+<p>The 1-skeleton of K is a subgraph of G if and only if K ≤ G.cliqueComplex.</p><pre class="source" tabindex="0"><code>theorem oneSkeleton_le_iff_le_cliqueComplex {K : AbstractSimplicialComplex ι}
+    {G : SimpleGraph ι} :
+    K.oneSkeleton ≤ G ↔ K ≤ G.cliqueComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab130afbf2e971aa">
+<h3><a href="#d-ab130afbf2e971aa">AbstractSimplicialComplex.gcOneSkeletonCliqueComplex</a></h3>
+<p>AbstractSimplicialComplex.oneSkeleton and SimpleGraph.cliqueComplex form a Galois connection.</p><pre class="source" tabindex="0"><code>theorem gcOneSkeletonCliqueComplex :
+    GaloisConnection (oneSkeleton (ι := ι)) (SimpleGraph.cliqueComplex (ι := ι))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3400db62d6be6617">
+<h3><a href="#d-3400db62d6be6617">AbstractSimplicialComplex.giOneSkeletonCliqueComplex</a></h3>
+<p>The Galois insertion from AbstractSimplicialComplex ι to SimpleGraph ι given by oneSkeleton and SimpleGraph.cliqueComplex.</p><pre class="source" tabindex="0"><code>def giOneSkeletonCliqueComplex :
+    GaloisInsertion (oneSkeleton (ι := ι)) (SimpleGraph.cliqueComplex (ι := ι)) :=
+  gcOneSkeletonCliqueComplex.toGaloisInsertion fun G ↦ (SimpleGraph.oneSkeleton_cliqueComplex G).ge</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aaca2cae7da63167">
+<h3><a href="#d-aaca2cae7da63167">AbstractSimplicialComplex.giOneSkeletonCliqueComplex_def</a></h3>
+<p>Definitional equation for AbstractSimplicialComplex.giOneSkeletonCliqueComplex.</p><pre class="source" tabindex="0"><code>lemma giOneSkeletonCliqueComplex_def :
+    giOneSkeletonCliqueComplex (ι := ι) =
+      gcOneSkeletonCliqueComplex.toGaloisInsertion
+        (fun G ↦ (SimpleGraph.oneSkeleton_cliqueComplex G).ge)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L312">Source · L312 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d088c9ed2961ab6b">
+<h3><a href="#d-d088c9ed2961ab6b">AbstractSimplicialComplex.flagClosure</a></h3>
+<p>The flag closure K.flagClosure of an abstract simplicial complex K, defined as the Whitney clique complex of its 1-skeleton K.oneSkeleton.cliqueComplex.</p><pre class="source" tabindex="0"><code>def flagClosure (K : AbstractSimplicialComplex ι) : AbstractSimplicialComplex ι :=
+  K.oneSkeleton.cliqueComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49af42a439783977">
+<h3><a href="#d-49af42a439783977">AbstractSimplicialComplex.flagClosure_def</a></h3>
+<p>Definitional equation for AbstractSimplicialComplex.flagClosure.</p><pre class="source" tabindex="0"><code>lemma flagClosure_def (K : AbstractSimplicialComplex ι) :
+    K.flagClosure = K.oneSkeleton.cliqueComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L323">Source · L323 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bce5d4f6e02a6500">
+<h3><a href="#d-bce5d4f6e02a6500">AbstractSimplicialComplex.mem_flagClosure_iff</a></h3>
+<p>Membership characterization for K.flagClosure: a finite set σ is a face iff it is nonempty and forms a clique in K.oneSkeleton.</p><pre class="source" tabindex="0"><code>@[simp, grind =] theorem mem_flagClosure_iff {K : AbstractSimplicialComplex ι} {σ : Finset ι} :
+    σ ∈ K.flagClosure ↔ σ.Nonempty ∧ K.oneSkeleton.IsClique (σ : Set ι)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L328">Source · L328 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-678cbd23e9b4b170">
+<h3><a href="#d-678cbd23e9b4b170">AbstractSimplicialComplex.le_flagClosure</a></h3>
+<p>Every abstract simplicial complex is contained in its flag closure.</p><pre class="source" tabindex="0"><code>theorem le_flagClosure (K : AbstractSimplicialComplex ι) : K ≤ K.flagClosure</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L333">Source · L333 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5945761ce6c0437b">
+<h3><a href="#d-5945761ce6c0437b">AbstractSimplicialComplex.flagClosure_mono</a></h3>
+<p>Taking the flag closure is monotone.</p><pre class="source" tabindex="0"><code>theorem flagClosure_mono {K L : AbstractSimplicialComplex ι} (hKL : K ≤ L) :
+    K.flagClosure ≤ L.flagClosure</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L337">Source · L337 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84e2ca09ebbe6c87">
+<h3><a href="#d-84e2ca09ebbe6c87">AbstractSimplicialComplex.oneSkeleton_flagClosure</a></h3>
+<p>The 1-skeleton of the flag closure of K equals the 1-skeleton of K.</p><pre class="source" tabindex="0"><code>@[simp] theorem oneSkeleton_flagClosure (K : AbstractSimplicialComplex ι) :
+    K.flagClosure.oneSkeleton = K.oneSkeleton</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L342">Source · L342 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06143ae815e75e09">
+<h3><a href="#d-06143ae815e75e09">AbstractSimplicialComplex.flagClosure_flagClosure</a></h3>
+<p>Taking the flag closure is idempotent.</p><pre class="source" tabindex="0"><code>@[simp] theorem flagClosure_flagClosure (K : AbstractSimplicialComplex ι) :
+    K.flagClosure.flagClosure = K.flagClosure</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L347">Source · L347 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b4d312fc469ee303">
+<h3><a href="#d-b4d312fc469ee303">AbstractSimplicialComplex.isFlag_flagClosure</a></h3>
+<p>The flag closure of any abstract simplicial complex is a flag complex.</p><pre class="source" tabindex="0"><code>theorem isFlag_flagClosure (K : AbstractSimplicialComplex ι) : K.flagClosure.IsFlag</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L352">Source · L352 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c5356219b4b2f189">
+<h3><a href="#d-c5356219b4b2f189">AbstractSimplicialComplex.flagClosure_eq_self_iff</a></h3>
+<p>Whitney&#39;s characterization: K.flagClosure = K if and only if K is a flag complex.</p><pre class="source" tabindex="0"><code>@[simp] theorem flagClosure_eq_self_iff {K : AbstractSimplicialComplex ι} :
+    K.flagClosure = K ↔ K.IsFlag</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L356">Source · L356 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3105e43b54eb1657">
+<h3><a href="#d-3105e43b54eb1657">SimpleGraph.cliqueComplexMap</a></h3>
+<p>A vertex map f : ι → κ sending G-adjacent vertices to equal or H-adjacent vertices induces a simplicial map between the Whitney clique complexes of G and H.</p><pre class="source" tabindex="0"><code>def cliqueComplexMap (f : ι → κ)
+    (hf : ∀ ⦃u v : ι⦄, G.Adj u v → f u = f v ∨ H.Adj (f u) (f v)) :
+    PreAbstractSimplicialComplex.SimplicialMap
+      G.cliqueComplex.toPreAbstractSimplicialComplex
+      H.cliqueComplex.toPreAbstractSimplicialComplex where
+  toFun := f
+  map_face&#39; σ hσ := by
+    rw [AbstractSimplicialComplex.mem_toPreAbstractSimplicialComplex, mem_cliqueComplex_iff]
+      at hσ ⊢
+    refine ⟨hσ.1.image f, fun y₁ hy₁ y₂ hy₂ hne ↦ ?_⟩
+    rcases Finset.mem_image.mp hy₁ with ⟨x₁, hx₁, rfl⟩
+    rcases Finset.mem_image.mp hy₂ with ⟨x₂, hx₂, rfl⟩
+    exact (hf (hσ.2 hx₁ hx₂ (fun h ↦ hne (congrArg f h)))).resolve_left hne</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L378">Source · L378 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9c5a0e8567bbc38">
+<h3><a href="#d-c9c5a0e8567bbc38">SimpleGraph.cliqueComplexMap_def</a></h3>
+<p>Definitional equation for SimpleGraph.cliqueComplexMap.</p><pre class="source" tabindex="0"><code>lemma cliqueComplexMap_def (f : ι → κ)
+    (hf : ∀ ⦃u v : ι⦄, G.Adj u v → f u = f v ∨ H.Adj (f u) (f v)) :
+    cliqueComplexMap (G := G) (H := H) f hf =
+      { toFun := f, map_face&#39; := (cliqueComplexMap (G := G) (H := H) f hf).map_face&#39; }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L393">Source · L393 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-242f646841463673">
+<h3><a href="#d-242f646841463673">SimpleGraph.coe_cliqueComplexMap</a></h3>
+<p>Coercion of SimpleGraph.cliqueComplexMap f hf to a vertex function is f.</p><pre class="source" tabindex="0"><code>@[simp] lemma coe_cliqueComplexMap (f : ι → κ)
+    (hf : ∀ ⦃u v : ι⦄, G.Adj u v → f u = f v ∨ H.Adj (f u) (f v)) :
+    ⇑(cliqueComplexMap (G := G) (H := H) f hf) = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L399">Source · L399 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b52212fc866f3676">
+<h3><a href="#d-b52212fc866f3676">SimpleGraph.cliqueComplexMap_apply</a></h3>
+<p>Evaluation of SimpleGraph.cliqueComplexMap f hf on a vertex v is f v.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma cliqueComplexMap_apply (f : ι → κ)
+    (hf : ∀ ⦃u v : ι⦄, G.Adj u v → f u = f v ∨ H.Adj (f u) (f v)) (v : ι) :
+    cliqueComplexMap (G := G) (H := H) f hf v = f v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L404">Source · L404 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56b3977d98529590">
+<h3><a href="#d-56b3977d98529590">SimpleGraph.cliqueComplexMap_id</a></h3>
+<p>SimpleGraph.cliqueComplexMap sends the identity vertex map to the identity simplicial map.</p><pre class="source" tabindex="0"><code>@[simp] theorem cliqueComplexMap_id [DecidableEq ι] (G : SimpleGraph ι) :
+    cliqueComplexMap (G := G) (H := G) id (fun _ _ h ↦ Or.inr h) =
+      PreAbstractSimplicialComplex.SimplicialMap.id
+        G.cliqueComplex.toPreAbstractSimplicialComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L409">Source · L409 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0fc458acb2c4b4c">
+<h3><a href="#d-b0fc458acb2c4b4c">SimpleGraph.cliqueComplexMap_comp</a></h3>
+<p>SimpleGraph.cliqueComplexMap is functorial with respect to composition of vertex maps.</p><pre class="source" tabindex="0"><code>@[simp] theorem cliqueComplexMap_comp
+    (g : κ → μ) (hg : ∀ ⦃u v : κ⦄, H.Adj u v → g u = g v ∨ P.Adj (g u) (g v))
+    (f : ι → κ) (hf : ∀ ⦃u v : ι⦄, G.Adj u v → f u = f v ∨ H.Adj (f u) (f v)) :
+    (cliqueComplexMap (G := H) (H := P) g hg).comp (cliqueComplexMap (G := G) (H := H) f hf) =
+      cliqueComplexMap (G := G) (H := P) (g ∘ f)
+        (fun _ _ hadj ↦ (hf hadj).elim (fun h ↦ Or.inl (congrArg g h)) fun h ↦ hg h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L415">Source · L415 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84144debf0a3088f">
+<h3><a href="#d-84144debf0a3088f">SimpleGraph.Hom.cliqueComplexMap</a></h3>
+<p>Every graph homomorphism f : G →g H induces a simplicial map on Whitney clique complexes.</p><pre class="source" tabindex="0"><code>def cliqueComplexMap (f : G →g H) :
+    PreAbstractSimplicialComplex.SimplicialMap
+      G.cliqueComplex.toPreAbstractSimplicialComplex
+      H.cliqueComplex.toPreAbstractSimplicialComplex :=
+  SimpleGraph.cliqueComplexMap f fun _ _ hadj ↦ Or.inr (f.map_adj hadj)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L426">Source · L426 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95dfa3886e5c77b4">
+<h3><a href="#d-95dfa3886e5c77b4">SimpleGraph.Hom.cliqueComplexMap_def</a></h3>
+<p>Definitional equation for SimpleGraph.Hom.cliqueComplexMap.</p><pre class="source" tabindex="0"><code>lemma cliqueComplexMap_def (f : G →g H) :
+    f.cliqueComplexMap =
+      SimpleGraph.cliqueComplexMap f (fun _ _ hadj ↦ Or.inr (f.map_adj hadj))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L433">Source · L433 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-609b0cf925731deb">
+<h3><a href="#d-609b0cf925731deb">SimpleGraph.Hom.coe_cliqueComplexMap</a></h3>
+<p>Coercion of f.cliqueComplexMap to a vertex function is f.</p><pre class="source" tabindex="0"><code>@[simp] lemma coe_cliqueComplexMap (f : G →g H) : ⇑f.cliqueComplexMap = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L438">Source · L438 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e5c32671f194d37">
+<h3><a href="#d-6e5c32671f194d37">SimpleGraph.Hom.cliqueComplexMap_apply</a></h3>
+<p>Evaluation of f.cliqueComplexMap on a vertex v is f v.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma cliqueComplexMap_apply (f : G →g H) (v : ι) : f.cliqueComplexMap v = f v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L441">Source · L441 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93df85578feeacbe">
+<h3><a href="#d-93df85578feeacbe">SimpleGraph.Hom.cliqueComplexMap_id</a></h3>
+<p>SimpleGraph.Hom.cliqueComplexMap preserves the identity graph homomorphism.</p><pre class="source" tabindex="0"><code>@[simp] theorem cliqueComplexMap_id [DecidableEq ι] (G : SimpleGraph ι) :
+    (Hom.id : G →g G).cliqueComplexMap =
+      PreAbstractSimplicialComplex.SimplicialMap.id
+        G.cliqueComplex.toPreAbstractSimplicialComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L445">Source · L445 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-622e925a48378ca0">
+<h3><a href="#d-622e925a48378ca0">SimpleGraph.Hom.cliqueComplexMap_comp</a></h3>
+<p>SimpleGraph.Hom.cliqueComplexMap preserves composition of graph homomorphisms.</p><pre class="source" tabindex="0"><code>@[simp] theorem cliqueComplexMap_comp (g : H →g P) (f : G →g H) :
+    (g.comp f).cliqueComplexMap = g.cliqueComplexMap.comp f.cliqueComplexMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L451">Source · L451 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf8de289e574b6d7">
+<h3><a href="#d-cf8de289e574b6d7">SimpleGraph.restrict_cliqueComplex</a></h3>
+<p>Restricting the Whitney clique complex G.cliqueComplex to a vertex subset S ⊆ ι coincides with the Whitney clique complex of the induced subgraph G.induce S.</p><pre class="source" tabindex="0"><code>@[simp] theorem restrict_cliqueComplex {ι : Type*} (G : SimpleGraph ι) (S : Set ι) :
+    G.cliqueComplex.restrict S = (G.induce S).cliqueComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L459">Source · L459 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dfe5be7943c4ac94">
+<h3><a href="#d-dfe5be7943c4ac94">SimpleGraph.HasChordalFourCycles</a></h3>
+<p>A simple graph G has chordal four-cycles (satisfies the no-square condition) if for every quadruple of pairwise distinct vertices v₀, v₁, v₂, v₃ forming a 4-cycle in G, at least one of the diagonals G.Adj v₀ v₂ or G.Adj v₁ v₃ holds.</p><pre class="source" tabindex="0"><code>def HasChordalFourCycles (G : SimpleGraph ι) : Prop :=
+  ∀ ⦃v₀ v₁ v₂ v₃ : ι⦄, v₀ ≠ v₁ → v₀ ≠ v₂ → v₀ ≠ v₃ → v₁ ≠ v₂ → v₁ ≠ v₃ → v₂ ≠ v₃ →
+    G.Adj v₀ v₁ → G.Adj v₁ v₂ → G.Adj v₂ v₃ → G.Adj v₃ v₀ → G.Adj v₀ v₂ ∨ G.Adj v₁ v₃</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L474">Source · L474 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0990e202438badef">
+<h3><a href="#d-0990e202438badef">SimpleGraph.hasChordalFourCycles_def</a></h3>
+<p>Definitional equation for SimpleGraph.HasChordalFourCycles.</p><pre class="source" tabindex="0"><code>lemma hasChordalFourCycles_def (G : SimpleGraph ι) :
+    G.HasChordalFourCycles =
+      (∀ ⦃v₀ v₁ v₂ v₃ : ι⦄, v₀ ≠ v₁ → v₀ ≠ v₂ → v₀ ≠ v₃ → v₁ ≠ v₂ → v₁ ≠ v₃ → v₂ ≠ v₃ →
+        G.Adj v₀ v₁ → G.Adj v₁ v₂ → G.Adj v₂ v₃ → G.Adj v₃ v₀ → G.Adj v₀ v₂ ∨ G.Adj v₁ v₃)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L479">Source · L479 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77b39fe0169c25c8">
+<h3><a href="#d-77b39fe0169c25c8">SimpleGraph.hasChordalFourCycles_iff</a></h3>
+<p>Unfolding equivalence for SimpleGraph.HasChordalFourCycles.</p><pre class="source" tabindex="0"><code>lemma hasChordalFourCycles_iff {G : SimpleGraph ι} :
+    G.HasChordalFourCycles ↔
+      ∀ ⦃v₀ v₁ v₂ v₃ : ι⦄, v₀ ≠ v₁ → v₀ ≠ v₂ → v₀ ≠ v₃ → v₁ ≠ v₂ → v₁ ≠ v₃ → v₂ ≠ v₃ →
+        G.Adj v₀ v₁ → G.Adj v₁ v₂ → G.Adj v₂ v₃ → G.Adj v₃ v₀ → G.Adj v₀ v₂ ∨ G.Adj v₁ v₃</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L485">Source · L485 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96b00d412172e935">
+<h3><a href="#d-96b00d412172e935">SimpleGraph.HasChordalFourCycles.comap</a></h3>
+<p>Having chordal four-cycles is hereditary along injective pullbacks G.comap f.</p><pre class="source" tabindex="0"><code>theorem HasChordalFourCycles.comap {G : SimpleGraph ι} (hG : G.HasChordalFourCycles)
+    {f : κ → ι} (hf : Function.Injective f) : (G.comap f).HasChordalFourCycles</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L491">Source · L491 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e452995a9a81decd">
+<h3><a href="#d-e452995a9a81decd">SimpleGraph.HasChordalFourCycles.induce</a></h3>
+<p>Having chordal four-cycles passes to every induced subgraph G.induce S.</p><pre class="source" tabindex="0"><code>theorem HasChordalFourCycles.induce {G : SimpleGraph ι} (hG : G.HasChordalFourCycles)
+    (S : Set ι) : (G.induce S).HasChordalFourCycles</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L497">Source · L497 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b49c15b820ecf2b4">
+<h3><a href="#d-b49c15b820ecf2b4">SimpleGraph.Iso.hasChordalFourCycles_iff</a></h3>
+<p>Graph isomorphisms preserve and reflect HasChordalFourCycles.</p><pre class="source" tabindex="0"><code>theorem Iso.hasChordalFourCycles_iff {G : SimpleGraph ι} {H : SimpleGraph κ} (e : G ≃g H) :
+    G.HasChordalFourCycles ↔ H.HasChordalFourCycles</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L502">Source · L502 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81616ab81496a5b7">
+<h3><a href="#d-81616ab81496a5b7">SimpleGraph.hasChordalFourCycles_top</a></h3>
+<p>Complete graphs ⊤ have chordal four-cycles.</p><pre class="source" tabindex="0"><code>@[simp] theorem hasChordalFourCycles_top : (⊤ : SimpleGraph ι).HasChordalFourCycles</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L511">Source · L511 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ddaf73f721c61dc">
+<h3><a href="#d-4ddaf73f721c61dc">SimpleGraph.hasChordalFourCycles_bot</a></h3>
+<p>Edgeless graphs ⊥ vacuously have chordal four-cycles.</p><pre class="source" tabindex="0"><code>@[simp] theorem hasChordalFourCycles_bot : (⊥ : SimpleGraph ι).HasChordalFourCycles</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L515">Source · L515 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b79ee9b08f01e11e">
+<h3><a href="#d-b79ee9b08f01e11e">AbstractSimplicialComplex.IsFlagNoSquare</a></h3>
+<p>An abstract simplicial complex K is flag-no-square if K is a flag complex and its 1-skeleton K.oneSkeleton has chordal four-cycles.</p><pre class="source" tabindex="0"><code>def IsFlagNoSquare (K : AbstractSimplicialComplex ι) : Prop :=
+  K.IsFlag ∧ K.oneSkeleton.HasChordalFourCycles</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L527">Source · L527 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35731fcdf76b3783">
+<h3><a href="#d-35731fcdf76b3783">AbstractSimplicialComplex.isFlagNoSquare_def</a></h3>
+<p>Definitional equation for AbstractSimplicialComplex.IsFlagNoSquare.</p><pre class="source" tabindex="0"><code>lemma isFlagNoSquare_def (K : AbstractSimplicialComplex ι) :
+    K.IsFlagNoSquare = (K.IsFlag ∧ K.oneSkeleton.HasChordalFourCycles)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L531">Source · L531 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c5d18f9371ddc82">
+<h3><a href="#d-5c5d18f9371ddc82">AbstractSimplicialComplex.isFlagNoSquare_iff</a></h3>
+<p>Characterization of K.IsFlagNoSquare: K is flag and K.oneSkeleton has chordal four-cycles.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma isFlagNoSquare_iff {K : AbstractSimplicialComplex ι} :
+    K.IsFlagNoSquare ↔ K.IsFlag ∧ K.oneSkeleton.HasChordalFourCycles</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L536">Source · L536 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53a4460383574f5c">
+<h3><a href="#d-53a4460383574f5c">AbstractSimplicialComplex.IsFlagNoSquare.isFlag</a></h3>
+<p>Every flag-no-square abstract simplicial complex is a flag complex.</p><pre class="source" tabindex="0"><code>theorem IsFlagNoSquare.isFlag {K : AbstractSimplicialComplex ι} (hK : K.IsFlagNoSquare) :
+    K.IsFlag</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L540">Source · L540 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-215af9e378cc8499">
+<h3><a href="#d-215af9e378cc8499">AbstractSimplicialComplex.IsFlagNoSquare.hasChordalFourCycles_oneSkeleton</a></h3>
+<p>The 1-skeleton of a flag-no-square abstract simplicial complex has chordal four-cycles.</p><pre class="source" tabindex="0"><code>theorem IsFlagNoSquare.hasChordalFourCycles_oneSkeleton {K : AbstractSimplicialComplex ι}
+    (hK : K.IsFlagNoSquare) : K.oneSkeleton.HasChordalFourCycles</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L544">Source · L544 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30d0822424495e38">
+<h3><a href="#d-30d0822424495e38">AbstractSimplicialComplex.isFlagNoSquare_cliqueComplex_iff</a></h3>
+<p>For a simple graph G, G.cliqueComplex is flag-no-square iff G has chordal four-cycles.</p><pre class="source" tabindex="0"><code>theorem isFlagNoSquare_cliqueComplex_iff {G : SimpleGraph ι} :
+    G.cliqueComplex.IsFlagNoSquare ↔ G.HasChordalFourCycles</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L548">Source · L548 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48df282e2bbc41ff">
+<h3><a href="#d-48df282e2bbc41ff">AbstractSimplicialComplex.isFlagNoSquare_bot</a></h3>
+<p>The discrete abstract simplicial complex ⊥ is flag-no-square.</p><pre class="source" tabindex="0"><code>theorem isFlagNoSquare_bot : (⊥ : AbstractSimplicialComplex ι).IsFlagNoSquare</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L554">Source · L554 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41c65a704cfd72b5">
+<h3><a href="#d-41c65a704cfd72b5">AbstractSimplicialComplex.isFlagNoSquare_top</a></h3>
+<p>The full abstract simplicial complex ⊤ is flag-no-square.</p><pre class="source" tabindex="0"><code>theorem isFlagNoSquare_top : (⊤ : AbstractSimplicialComplex ι).IsFlagNoSquare</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L559">Source · L559 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-982f4846c60133b8">
+<h3><a href="#d-982f4846c60133b8">AbstractSimplicialComplex.isFlag_iff_cliqueFree_four_and_isNClique_three_mem</a></h3>
+<p>Sharp two-dimensional flag criterion: if every face of K : AbstractSimplicialComplex ι has cardinality at most 3 (dimension at most 2), then K is a flag complex if and only if K.oneSkeleton is 4-clique-free and every 3-clique of K.oneSkeleton is a face of K.</p><pre class="source" tabindex="0"><code>theorem isFlag_iff_cliqueFree_four_and_isNClique_three_mem {K : AbstractSimplicialComplex ι}
+    (hdim : ∀ σ ∈ K, σ.card ≤ 3) :
+    K.IsFlag ↔ K.oneSkeleton.CliqueFree 4 ∧
+      ∀ ⦃τ : Finset ι⦄, K.oneSkeleton.IsNClique 3 τ → τ ∈ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L566">Source · L566 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b41c4587dad18df3">
+<h3><a href="#d-b41c4587dad18df3">AbstractSimplicialComplex.oneSkeleton_simplexBoundaryUniv_fin_three</a></h3>
+<p>On Fin 3, the hollow triangle simplexBoundaryUniv (Fin 3) has complete 1-skeleton ⊤.</p><pre class="source" tabindex="0"><code>@[simp] theorem oneSkeleton_simplexBoundaryUniv_fin_three :
+    (simplexBoundaryUniv (Fin 3)).oneSkeleton = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L603">Source · L603 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd83d9fd0449993f">
+<h3><a href="#d-dd83d9fd0449993f">AbstractSimplicialComplex.not_isFlagNoSquare_simplexBoundaryUniv_fin_three</a></h3>
+<p>The hollow triangle simplexBoundaryUniv (Fin 3) is not flag-no-square.</p><pre class="source" tabindex="0"><code>theorem not_isFlagNoSquare_simplexBoundaryUniv_fin_three :
+    ¬ (simplexBoundaryUniv (Fin 3)).IsFlagNoSquare</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L615">Source · L615 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec3a0e309ea43c9b">
+<h3><a href="#d-ec3a0e309ea43c9b">AbstractSimplicialComplex.isFlagNoSquare_top_fin_three</a></h3>
+<p>The full 2-simplex ⊤ on Fin 3 is flag-no-square.</p><pre class="source" tabindex="0"><code>theorem isFlagNoSquare_top_fin_three :
+    (⊤ : AbstractSimplicialComplex (Fin 3)).IsFlagNoSquare</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L620">Source · L620 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07b5d96bc0a2a6d4">
+<h3><a href="#d-07b5d96bc0a2a6d4">AbstractSimplicialComplex.card_le_three_of_mem_skeleton_two</a></h3>
+<p>Every face of the 2-skeleton K.skeleton 2 has cardinality at most 3.</p><pre class="source" tabindex="0"><code>theorem card_le_three_of_mem_skeleton_two {ι : Type*} (K : AbstractSimplicialComplex ι)
+    {σ : Finset ι} (hσ : σ ∈ K.skeleton 2) : σ.card ≤ 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L625">Source · L625 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-740d741ff080f494">
+<h3><a href="#d-740d741ff080f494">AbstractSimplicialComplex.oneSkeleton_skeleton_two_top_fin_four</a></h3>
+<p>On Fin 4, the 2-skeleton of ⊤ has complete 1-skeleton ⊤ (K_4).</p><pre class="source" tabindex="0"><code>@[simp] theorem oneSkeleton_skeleton_two_top_fin_four :
+    ((⊤ : AbstractSimplicialComplex (Fin 4)).skeleton 2).oneSkeleton = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L630">Source · L630 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e1f45e5511bebff">
+<h3><a href="#d-7e1f45e5511bebff">AbstractSimplicialComplex.mem_skeleton_two_top_of_isNClique_three</a></h3>
+<p>Every 3-clique of ((⊤ : AbstractSimplicialComplex ι).skeleton 2).oneSkeleton belongs to (⊤ : AbstractSimplicialComplex ι).skeleton 2.</p><pre class="source" tabindex="0"><code>theorem mem_skeleton_two_top_of_isNClique_three {ι : Type*} {τ : Finset ι}
+    (hτ : ((⊤ : AbstractSimplicialComplex ι).skeleton 2).oneSkeleton.IsNClique 3 τ) :
+    τ ∈ (⊤ : AbstractSimplicialComplex ι).skeleton 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L636">Source · L636 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58a1bbbd7c25112a">
+<h3><a href="#d-58a1bbbd7c25112a">AbstractSimplicialComplex.not_isFlag_skeleton_two_top_fin_four</a></h3>
+<p>On Fin 4, the 2-skeleton (⊤ : AbstractSimplicialComplex (Fin 4)).skeleton 2 is not a flag complex, showing that CliqueFree 4 cannot be omitted in the 2-dimensional flag characterization.</p><pre class="source" tabindex="0"><code>theorem not_isFlag_skeleton_two_top_fin_four :
+    ¬ ((⊤ : AbstractSimplicialComplex (Fin 4)).skeleton 2).IsFlag</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L646">Source · L646 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc16d55625e15341">
+<h3><a href="#d-dc16d55625e15341">SimpleGraph.not_hasChordalFourCycles_cycleGraph_four</a></h3>
+<p>The 4-cycle graph cycleGraph 4 on Fin 4 does not have chordal four-cycles.</p><pre class="source" tabindex="0"><code>theorem not_hasChordalFourCycles_cycleGraph_four :
+    ¬ (cycleGraph 4).HasChordalFourCycles</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L662">Source · L662 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ca5dc4f76c61b88">
+<h3><a href="#d-2ca5dc4f76c61b88">SimpleGraph.card_le_two_of_mem_cliqueComplex_cycleGraph_four</a></h3>
+<p>Every face of (cycleGraph 4).cliqueComplex has cardinality at most 2 (dimension at most 1), since cycleGraph 4 is triangle-free.</p><pre class="source" tabindex="0"><code>theorem card_le_two_of_mem_cliqueComplex_cycleGraph_four {σ : Finset (Fin 4)}
+    (hσ : σ ∈ (cycleGraph 4).cliqueComplex) : σ.card ≤ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L672">Source · L672 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11ef97a5f1b4e623">
+<h3><a href="#d-11ef97a5f1b4e623">SimpleGraph.isFlag_cliqueComplex_cycleGraph_four</a></h3>
+<p>The Whitney clique complex of cycleGraph 4 is a flag complex.</p><pre class="source" tabindex="0"><code>theorem isFlag_cliqueComplex_cycleGraph_four : (cycleGraph 4).cliqueComplex.IsFlag</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L677">Source · L677 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aac45afefa708b55">
+<h3><a href="#d-aac45afefa708b55">SimpleGraph.not_isFlagNoSquare_cliqueComplex_cycleGraph_four</a></h3>
+<p>The Whitney clique complex of cycleGraph 4 is not flag-no-square.</p><pre class="source" tabindex="0"><code>theorem not_isFlagNoSquare_cliqueComplex_cycleGraph_four :
+    ¬ (cycleGraph 4).cliqueComplex.IsFlagNoSquare</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L681">Source · L681 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1fdc04ec9921882d">
+<h3><a href="#d-1fdc04ec9921882d">SimpleGraph.exists_hasChordalFourCycles_fin_four</a></h3>
+<p>Positive non-vacuity witness: there exists a simple graph on Fin 4 with chordal four-cycles.</p><pre class="source" tabindex="0"><code>theorem exists_hasChordalFourCycles_fin_four :
+    ∃ G : SimpleGraph (Fin 4), G.HasChordalFourCycles</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L688">Source · L688 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f59bdddf22b61eca">
+<h3><a href="#d-f59bdddf22b61eca">SimpleGraph.exists_not_hasChordalFourCycles_fin_four</a></h3>
+<p>Negative non-tautology witness: there exists a simple graph on Fin 4 without chordal four-cycles.</p><pre class="source" tabindex="0"><code>theorem exists_not_hasChordalFourCycles_fin_four :
+    ∃ G : SimpleGraph (Fin 4), ¬ G.HasChordalFourCycles</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L693">Source · L693 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aef261faf1be76c6">
+<h3><a href="#d-aef261faf1be76c6">AbstractSimplicialComplex.exists_isFlagNoSquare_fin_four</a></h3>
+<p>Positive non-vacuity witness: there exists a flag-no-square abstract simplicial complex on Fin 4.</p><pre class="source" tabindex="0"><code>theorem exists_isFlagNoSquare_fin_four :
+    ∃ K : AbstractSimplicialComplex (Fin 4), K.IsFlagNoSquare</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L705">Source · L705 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8fc8bdb80f6a4546">
+<h3><a href="#d-8fc8bdb80f6a4546">AbstractSimplicialComplex.exists_isFlag_and_not_isFlagNoSquare_fin_four</a></h3>
+<p>Separation witness: there exists an abstract simplicial complex on Fin 4 that is a flag complex but not flag-no-square.</p><pre class="source" tabindex="0"><code>theorem exists_isFlag_and_not_isFlagNoSquare_fin_four :
+    ∃ K : AbstractSimplicialComplex (Fin 4), K.IsFlag ∧ ¬ K.IsFlagNoSquare</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/CliqueComplex.lean#L710">Source · L710 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.ToricTopology.StanleyReisner/">PaperLib.AlgebraicTopology.ToricTopology.StanleyReisner</a><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Clique</span><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.CycleGraph</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Restriction</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Skeleton</span></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.Nerve.Circular.Clique/">TopComb.Nerve.Circular.Clique</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.GroupComplexity/">PaperLib.AlgebraicTopology.SimplicialComplex.GroupComplexity</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.LocallyInjective/">PaperLib.AlgebraicTopology.SimplicialComplex.LocallyInjective</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

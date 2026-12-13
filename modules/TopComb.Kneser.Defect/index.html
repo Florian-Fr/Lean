@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Kneser.Defect · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Defect</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Topological colorability defect</h1>
+<p>The lower bound of arXiv:1710.09434 for the chromatic number of KG^r(F) by the topological r-colorability defect tcd^r(F).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Kneser.Defect</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/Defect.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-bfce29e2d6480966">
+<h3><a href="#d-bfce29e2d6480966">TopComb.liftFamily</a></h3>
+<p>The family F on Fin n, as a family on Fin M for n ≤ M (the first n vertices).</p><pre class="source" tabindex="0"><code>def liftFamily {M : ℕ} (h : n ≤ M) (F : Set (Finset (Fin n))) : Set (Finset (Fin M)) :=
+  (fun σ =&gt; σ.map (Fin.castLEEmb h)) &#39;&#39; F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/Defect.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d86411afdfd41c0">
+<h3><a href="#d-5d86411afdfd41c0">TopComb.TcdWitness</a></h3>
+<p>w ≤ tcd^r(F), witnessed by a complex and a map (arXiv:1710.09434): the complex on N + 1 ≥ n vertices whose minimal nonfaces are the minimal members of F, and a map to ℝ^d, continuous on its realization, without r pairwise disjoint faces whose images meet, where w + (r - 1)(d + 1) ≤ N + 1.</p><pre class="source" tabindex="0"><code>def TcdWitness (r : ℕ) (F : Set (Finset (Fin n))) (w : ℕ) : Prop :=
+  ∃ (N d : ℕ) (h : n ≤ N + 1) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ),
+    w + (r - 1) * (d + 1) ≤ N + 1 ∧
+    ContinuousOn f (Cx.ofMissing (liftFamily h F)).space ∧
+    ∀ σ : Fin r → Finset (Fin (N + 1)), (∀ i, σ i ∈ (Cx.ofMissing (liftFamily h F)).faces) →
+      (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) → ¬ ImagesMeet f σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/Defect.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c04bf4a41dcb7b88">
+<h3><a href="#d-c04bf4a41dcb7b88">TopComb.TcdWitness.mono</a></h3>
+<p>A witness for w is one for every smaller value.</p><pre class="source" tabindex="0"><code>theorem TcdWitness.mono {F : Set (Finset (Fin n))} {w w&#39; : ℕ} (h : TcdWitness r F w)
+    (hw : w&#39; ≤ w) : TcdWitness r F w&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/Defect.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L526">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-082dc5c53f1a450e">
+<h3><a href="#d-082dc5c53f1a450e">TopComb.TcdWitness.of_subset</a></h3>
+<p>A witness for a family is one for every larger family, whose complex has fewer faces.</p><pre class="source" tabindex="0"><code>theorem TcdWitness.of_subset {F G : Set (Finset (Fin n))} {w : ℕ} (h : TcdWitness r F w)
+    (hFG : F ⊆ G) : TcdWitness r G w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/Defect.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L535">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-32f5128cf9caa2cf">
+<h3><a href="#d-32f5128cf9caa2cf">TopComb.familyColorable_minNonfaces_avoid</a></h3>
+<p>A coloring of a family S colors the generalized Kneser hypergraph of L.avoid G inside L when every face of L containing a member of G contains a member of S: each minimal nonface takes the color of a member of S inside it.</p><pre class="source" tabindex="0"><code>theorem familyColorable_minNonfaces_avoid {N c : ℕ} {L : Cx N}
+    {G S : Set (Finset (Fin (N + 1)))} (hS : FamilyColorable r c S)
+    (hGS : ∀ σ ∈ L.faces, ∀ τ ∈ G, τ ⊆ σ → ∃ υ ∈ S, υ ⊆ σ) :
+    KGColorable r c (L.avoid G) L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/Defect.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L598">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-33dd6f7de1795f21">
+<h3><a href="#d-33dd6f7de1795f21">TopComb.mem_liftFamily</a></h3>
+<p>The members of the family lifted to M ≥ n vertices are the images of the members of the family under the inclusion Fin n ↪ Fin M.</p><pre class="source" tabindex="0"><code>theorem mem_liftFamily {M : ℕ} (h : n ≤ M) {F : Set (Finset (Fin n))}
+    {τ : Finset (Fin M)} : τ ∈ liftFamily h F ↔ ∃ υ ∈ F, υ.map (Fin.castLEEmb h) = τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/Defect.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2f59bccb509ebf4">
+<h3><a href="#d-c2f59bccb509ebf4">TopComb.not_familyColorable_of_tcdWitness</a></h3>
+<p>Theorem 4.6 of arXiv:1710.09434 in colorability form: for a prime power r and a witness w ≤ tcd^r(F), KG^r(F) has no proper coloring with c colors when (r - 1) c &lt; w.</p><pre class="source" tabindex="0"><code>theorem not_familyColorable_of_tcdWitness (hpp : IsPrimePow r) {F : Set (Finset (Fin n))}
+    {w c : ℕ} (h : TcdWitness r F w) (hc : (r - 1) * c &lt; w) : ¬ FamilyColorable r c F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/Defect.lean#L91">Source · L91 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L607">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Kneser.Sarkaria/">TopComb.Kneser.Sarkaria</a><a class="ref" href="../../modules/TopComb.Kneser.Stable/">TopComb.Kneser.Stable</a></details>
+<details><summary>Imported by (4)</summary><a class="ref" href="../../modules/TopComb.Kneser.AFL/">TopComb.Kneser.AFL</a><a class="ref" href="../../modules/TopComb.Kneser.ColorabilityDefect/">TopComb.Kneser.ColorabilityDefect</a><a class="ref" href="../../modules/TopComb.Kneser.Transversal/">TopComb.Kneser.Transversal</a><a class="ref" href="../../modules/StableKneser.Obstructions/">StableKneser.Obstructions</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

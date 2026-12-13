@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLMfd.Link · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Link</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Geometric links and stars</h1>
+<p>## Main definitions</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLMfd.Link</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2b7e4f8c0ff370c2">
+<h3><a href="#d-2b7e4f8c0ff370c2">TopComb.faceStar</a></h3>
+<p>The closed star of σ in K: the faces ρ of K with ρ ∪ σ ∈ K.</p><pre class="source" tabindex="0"><code>def faceStar (K : SimplicialComplex ℝ E) (σ : Finset E) : SimplicialComplex ℝ E where
+  faces := {ρ | ρ ∈ K.faces ∧ ρ ∪ σ ∈ K.faces}
+  isRelLowerSet_faces := fun _ hρ =&gt;
+    ⟨K.nonempty_of_mem_faces hρ.1, fun _ hτρ hτ =&gt;
+      ⟨K.down_closed hρ.1 hτρ hτ,
+        K.down_closed hρ.2 (Finset.union_subset_union hτρ le_rfl)
+          (hτ.mono Finset.subset_union_left)⟩⟩
+  indep := fun hρ =&gt; K.indep hρ.1
+  inter_subset_convexHull := fun hρ hτ =&gt; K.inter_subset_convexHull hρ.1 hτ.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f57f9a3790e3ca5f">
+<h3><a href="#d-f57f9a3790e3ca5f">TopComb.faceLink</a></h3>
+<p>The link of σ in K: the faces ρ of K disjoint from σ with ρ ∪ σ ∈ K.</p><pre class="source" tabindex="0"><code>def faceLink (K : SimplicialComplex ℝ E) (σ : Finset E) : SimplicialComplex ℝ E where
+  faces := {ρ | ρ ∈ K.faces ∧ Disjoint ρ σ ∧ ρ ∪ σ ∈ K.faces}
+  isRelLowerSet_faces := fun _ hρ =&gt;
+    ⟨K.nonempty_of_mem_faces hρ.1, fun _ hτρ hτ =&gt;
+      ⟨K.down_closed hρ.1 hτρ hτ, hρ.2.1.mono_left hτρ,
+        K.down_closed hρ.2.2 (Finset.union_subset_union hτρ le_rfl)
+          (hτ.mono Finset.subset_union_left)⟩⟩
+  indep := fun hρ =&gt; K.indep hρ.1
+  inter_subset_convexHull := fun hρ hτ =&gt; K.inter_subset_convexHull hρ.1 hτ.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d848cd637417d4c">
+<h3><a href="#d-3d848cd637417d4c">TopComb.mem_faceStar_faces</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_faceStar_faces {K : SimplicialComplex ℝ E} {σ ρ : Finset E} :
+    ρ ∈ (faceStar K σ).faces ↔ ρ ∈ K.faces ∧ ρ ∪ σ ∈ K.faces</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd80a92dda7592ce">
+<h3><a href="#d-fd80a92dda7592ce">TopComb.mem_faceLink_faces</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_faceLink_faces {K : SimplicialComplex ℝ E} {σ ρ : Finset E} :
+    ρ ∈ (faceLink K σ).faces ↔ ρ ∈ K.faces ∧ Disjoint ρ σ ∧ ρ ∪ σ ∈ K.faces</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83e526d6758e6318">
+<h3><a href="#d-83e526d6758e6318">TopComb.faceLink_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceLink_le (K : SimplicialComplex ℝ E) (σ : Finset E) : faceLink K σ ≤ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf242fd8815a5cb4">
+<h3><a href="#d-bf242fd8815a5cb4">TopComb.faceStar_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceStar_le (K : SimplicialComplex ℝ E) (σ : Finset E) : faceStar K σ ≤ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec629d4f572537c7">
+<h3><a href="#d-ec629d4f572537c7">TopComb.finite_faces_faceLink</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_faces_faceLink {K : SimplicialComplex ℝ E} (hK : K.faces.Finite) (σ : Finset E) :
+    (faceLink K σ).faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0139e9b6b6e2746">
+<h3><a href="#d-a0139e9b6b6e2746">TopComb.finite_faces_faceStar</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_faces_faceStar {K : SimplicialComplex ℝ E} (hK : K.faces.Finite) (σ : Finset E) :
+    (faceStar K σ).faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-16b0052464424296">
+<h3><a href="#d-16b0052464424296">TopComb.notMem_affineSpan_of_insert_mem</a></h3>
+<p>In a face insert v ρ with v ∉ ρ, the vertex v is off the affine span of ρ.</p><pre class="source" tabindex="0"><code>theorem notMem_affineSpan_of_insert_mem {K : SimplicialComplex ℝ E} {v : E} {ρ : Finset E}
+    (h : insert v ρ ∈ K.faces) (hv : v ∉ ρ) : v ∉ affineSpan ℝ (ρ : Set E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bdf7b29ec8ce187a">
+<h3><a href="#d-bdf7b29ec8ce187a">TopComb.cone_coord_unique</a></h3>
+<p>Cone coordinates from a point off the affine span of S are unique.</p><pre class="source" tabindex="0"><code>theorem cone_coord_unique {v : E} {S : Set E} (hv : v ∉ affineSpan ℝ S) {y z : E}
+    (hy : y ∈ affineSpan ℝ S) (hz : z ∈ affineSpan ℝ S) {t a : ℝ}
+    (h : t • y + (1 - t) • v = a • z + (1 - a) • v) : t = a ∧ (t = 0 ∨ y = z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7627d4e5f0eea22">
+<h3><a href="#d-d7627d4e5f0eea22">TopComb.notMem_space_faceLink</a></h3>
+<p>The vertex is not in its link.</p><pre class="source" tabindex="0"><code>theorem notMem_space_faceLink : v ∉ (faceLink K {v}).space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db8569b2e87b7045">
+<h3><a href="#d-db8569b2e87b7045">TopComb.isConeInjective_faceLink</a></h3>
+<p>The cone from a vertex over its link is injective.</p><pre class="source" tabindex="0"><code>theorem isConeInjective_faceLink : IsConeInjective v (faceLink K {v}).space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4501b9ea9ec224ce">
+<h3><a href="#d-4501b9ea9ec224ce">TopComb.space_faceStar_singleton</a></h3>
+<p>The star of a vertex is the cone over its link, when the link is nonempty.</p><pre class="source" tabindex="0"><code>theorem space_faceStar_singleton (hv : v ∈ K.vertices) (hne : (faceLink K {v}).space.Nonempty) :
+    (faceStar K {v}).space = coneSet v (faceLink K {v}).space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b32b85b52b35341">
+<h3><a href="#d-7b32b85b52b35341">TopComb.faceStar_mem_nhdsWithin</a></h3>
+<p>The star of a vertex is a neighbourhood of the vertex in a finite complex.</p><pre class="source" tabindex="0"><code>theorem faceStar_mem_nhdsWithin (hK : K.faces.Finite) (hv : v ∈ K.vertices) :
+    (faceStar K {v}).space ∈ 𝓝[K.space] v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a66d4b29df234d3">
+<h3><a href="#d-2a66d4b29df234d3">TopComb.isConeNbhd_faceLink</a></h3>
+<p>The link of a vertex is the base of a cone neighbourhood of the vertex in |K|.</p><pre class="source" tabindex="0"><code>theorem isConeNbhd_faceLink (hK : K.faces.Finite) (hv : v ∈ K.vertices)
+    (hne : (faceLink K {v}).space.Nonempty) : IsConeNbhd K.space v (faceLink K {v}).space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/Link.lean#L243">Source · L243 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PLMfd.lean#L234">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.PLMfd.LinkInvariance/">TopComb.PLMfd.LinkInvariance</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.MW.GenPos.PushOff/">TopComb.MW.GenPos.PushOff</a><a class="ref" href="../../modules/TopComb.PLMfd.ManifoldLink/">TopComb.PLMfd.ManifoldLink</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

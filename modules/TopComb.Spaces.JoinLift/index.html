@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Spaces.JoinLift · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>JoinLift</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The deleted-join lift (Blueprint Prop. 8.2; [paper, Lemma 2.3])</h1>
+<p>An 𝔖_r-map g : Π^e_M → W_r^{⊕d} ∖ 0 lifts to an 𝔖_r-map L : Σ^e_M → W_r^{⊕(d+1)} ∖ 0. For z ∈ Σ^e_M with join weights t_i = t_i(z) and 𝒯(z) = ∏ᵢ tᵢ, put</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Spaces.JoinLift</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9b7a64ef97354136">
+<h3><a href="#d-9b7a64ef97354136">TopComb.JoinLift.tprod</a></h3>
+<p>𝒯(z) = ∏ᵢ tᵢ(z), the product of the join weights (Blueprint Prop. 8.2).</p><pre class="source" tabindex="0"><code>def tprod (z : Fin r → Fin (M + 1) → ℝ) : ℝ :=
+  ∏ i, tw z i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8ddf0f9466f76be">
+<h3><a href="#d-f8ddf0f9466f76be">TopComb.JoinLift.tnorm</a></h3>
+<p>The normalized tuple (z_i / t_i(z))_i (Blueprint Prop. 8.2).</p><pre class="source" tabindex="0"><code>def tnorm (z : Fin r → Fin (M + 1) → ℝ) : Fin r → Fin (M + 1) → ℝ :=
+  fun i =&gt; (tw z i)⁻¹ • z i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-44120db73c3b578a">
+<h3><a href="#d-44120db73c3b578a">TopComb.JoinLift.liftG</a></h3>
+<p>G(z) = 𝒯(z) • g((z_i / t_i)_i) if 𝒯(z) &gt; 0, else 0 (Blueprint Prop. 8.2).</p><pre class="source" tabindex="0"><code>def liftG (g : (Fin r → Fin (M + 1) → ℝ) → Fin r → Fin d → ℝ)
+    (z : Fin r → Fin (M + 1) → ℝ) : Fin r → Fin d → ℝ :=
+  if 0 &lt; tprod z then tprod z • g (tnorm z) else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8d51ea88ec185e9">
+<h3><a href="#d-a8d51ea88ec185e9">TopComb.JoinLift.liftL</a></h3>
+<p>L(z) = (G(z), pr t(z)) ∈ W_r^{⊕d} × W_r ≅ W_r^{⊕(d+1)} (Blueprint Prop. 8.2).</p><pre class="source" tabindex="0"><code>def liftL (g : (Fin r → Fin (M + 1) → ℝ) → Fin r → Fin d → ℝ)
+    (z : Fin r → Fin (M + 1) → ℝ) : Fin r → Fin (d + 1) → ℝ :=
+  pairW (liftG g z) (fun i (_ : Fin 1) =&gt; pr (tw z) i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a32d24a230622994">
+<h3><a href="#d-a32d24a230622994">TopComb.JoinLift.continuous_tprod</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_tprod : Continuous (tprod : (Fin r → Fin (M + 1) → ℝ) → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9366d5292225f216">
+<h3><a href="#d-9366d5292225f216">TopComb.JoinLift.tprod_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem tprod_nonneg {z : Fin r → Fin (M + 1) → ℝ} (hz : z ∈ J r M) : 0 ≤ tprod z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7896b5c5435f9b78">
+<h3><a href="#d-7896b5c5435f9b78">TopComb.JoinLift.tw_pos_of_tprod_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem tw_pos_of_tprod_pos {z : Fin r → Fin (M + 1) → ℝ} (hz : z ∈ J r M)
+    (h : 0 &lt; tprod z) (i : Fin r) : 0 &lt; tw z i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50eda1b3d1d926c0">
+<h3><a href="#d-50eda1b3d1d926c0">TopComb.JoinLift.tprod_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem tprod_tupAct (π : Equiv.Perm (Fin r)) (z : Fin r → Fin (M + 1) → ℝ) :
+    tprod (tupAct π z) = tprod z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb354036b98e730c">
+<h3><a href="#d-bb354036b98e730c">TopComb.JoinLift.tnorm_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem tnorm_tupAct (π : Equiv.Perm (Fin r)) (z : Fin r → Fin (M + 1) → ℝ) :
+    tnorm (tupAct π z) = tupAct π (tnorm z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-969edb280ec55f59">
+<h3><a href="#d-969edb280ec55f59">TopComb.JoinLift.tnorm_mem_PiSet</a></h3>
+<p>Well-definedness in Prop. 8.2: for z ∈ Σ^e_M with 𝒯(z) &gt; 0, (z_i / t_i)_i ∈ Π^e_M.</p><pre class="source" tabindex="0"><code>theorem tnorm_mem_PiSet {e : Fin r → ℕ} {z : Fin r → Fin (M + 1) → ℝ}
+    (hz : z ∈ SigmaSet r M e) (h : 0 &lt; tprod z) : tnorm z ∈ PiSet r M e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a0686e6c91da7df">
+<h3><a href="#d-0a0686e6c91da7df">TopComb.JoinLift.continuousOn_tnorm</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousOn_tnorm :
+    ContinuousOn (tnorm : (Fin r → Fin (M + 1) → ℝ) → Fin r → Fin (M + 1) → ℝ)
+      {z | ∀ i, tw z i ≠ 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f577841df3e8186c">
+<h3><a href="#d-f577841df3e8186c">TopComb.JoinLift.tnorm_mem_PiK</a></h3>
+<p>Well-definedness for a complex K: for z ∈ Σ^e(K) with 𝒯(z) &gt; 0, (z_i / t_i)_i ∈ Π^e(K).</p><pre class="source" tabindex="0"><code>theorem tnorm_mem_PiK {N : ℕ} {K : Cx N} {e : Fin r → ℕ} {z : Fin r → Fin (N + 1) → ℝ}
+    (hz : z ∈ SigmaK K e) (h : 0 &lt; tprod z) : tnorm z ∈ PiK K e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ed2bb94328140745">
+<h3><a href="#d-ed2bb94328140745">TopComb.JoinLift.liftG_mem_W</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftG_mem_W (hg : IsSrMap tupAct tupAct P (Wne r d) g)
+    (hPS : ∀ z ∈ S, 0 &lt; tprod z → tnorm z ∈ P) {z : Fin r → Fin (M + 1) → ℝ} (hz : z ∈ S) :
+    liftG g z ∈ W r d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-783af2f35f3b4298">
+<h3><a href="#d-783af2f35f3b4298">TopComb.JoinLift.liftG_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftG_tupAct (hg : IsSrMap tupAct tupAct P (Wne r d) g)
+    (hPS : ∀ z ∈ S, 0 &lt; tprod z → tnorm z ∈ P) (π : Equiv.Perm (Fin r))
+    {z : Fin r → Fin (M + 1) → ℝ} (hz : z ∈ S) :
+    liftG g (tupAct π z) = tupAct π (liftG g z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3120f5f64a24a179">
+<h3><a href="#d-3120f5f64a24a179">TopComb.JoinLift.continuousOn_liftG</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousOn_liftG (hP : IsCompact P) (hg : IsSrMap tupAct tupAct P (Wne r d) g)
+    (hS : S ⊆ J r M) (hPS : ∀ z ∈ S, 0 &lt; tprod z → tnorm z ∈ P) :
+    ContinuousOn (liftG g) S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c8cb8cb5fbe2df0">
+<h3><a href="#d-5c8cb8cb5fbe2df0">TopComb.JoinLift.liftL_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftL_tupAct (hg : IsSrMap tupAct tupAct P (Wne r d) g)
+    (hPS : ∀ z ∈ S, 0 &lt; tprod z → tnorm z ∈ P) (π : Equiv.Perm (Fin r))
+    {z : Fin r → Fin (M + 1) → ℝ} (hz : z ∈ S) :
+    liftL g (tupAct π z) = tupAct π (liftL g z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab207ebdb2494a27">
+<h3><a href="#d-ab207ebdb2494a27">TopComb.JoinLift.liftL_mem_Wne</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftL_mem_Wne (hr : 1 ≤ r) (hg : IsSrMap tupAct tupAct P (Wne r d) g) (hS : S ⊆ J r M)
+    (hPS : ∀ z ∈ S, 0 &lt; tprod z → tnorm z ∈ P) {z : Fin r → Fin (M + 1) → ℝ} (hz : z ∈ S) :
+    liftL g z ∈ Wne r (d + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b4db5fcf8720821d">
+<h3><a href="#d-b4db5fcf8720821d">TopComb.JoinLift.exists_srMap_lift</a></h3>
+<p>The deleted-join lift for a pair (P, S) as above, with P compact.</p><pre class="source" tabindex="0"><code>theorem exists_srMap_lift (hr : 1 ≤ r) (hP : IsCompact P)
+    (hg : IsSrMap tupAct tupAct P (Wne r d) g) (hS : S ⊆ J r M)
+    (hPS : ∀ z ∈ S, 0 &lt; tprod z → tnorm z ∈ P) :
+    ∃ L : (Fin r → Fin (M + 1) → ℝ) → Fin r → Fin (d + 1) → ℝ,
+      IsSrMap tupAct tupAct S (Wne r (d + 1)) L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L188">Source · L188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da1a9fc05cf919e4">
+<h3><a href="#d-da1a9fc05cf919e4">TopComb.isClosed_PiK</a></h3>
+<p>Π^e(K) is closed: in a limit, supports can only shrink, and faces of K are closed under nonempty subsets.</p><pre class="source" tabindex="0"><code>theorem isClosed_PiK {r N : ℕ} (K : Cx N) (e : Fin r → ℕ) : IsClosed (PiK K e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-012f1a91e3c3be39">
+<h3><a href="#d-012f1a91e3c3be39">TopComb.isCompact_PiK</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCompact_PiK {r N : ℕ} (K : Cx N) (e : Fin r → ℕ) : IsCompact (PiK K e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a0877472396e0fa">
+<h3><a href="#d-1a0877472396e0fa">TopComb.exists_srMap_Sigma_of_Pi</a></h3>
+<p>Proposition 8.2 (deleted-join lift; [paper, Lemma 2.3]). An 𝔖_r-map g : Π^e_M → W_r^{⊕d} ∖ 0 yields an 𝔖_r-map L : Σ^e_M → W_r^{⊕(d+1)} ∖ 0, namely L(z) = (G(z), pr t(z)) with G(z) = 𝒯(z) g((z_i / t_i)_i) (JoinLift.liftL).</p><pre class="source" tabindex="0"><code>theorem exists_srMap_Sigma_of_Pi {r d M : ℕ} (hr : 1 ≤ r) {e : Fin r → ℕ}
+    {g : (Fin r → Fin (M + 1) → ℝ) → Fin r → Fin d → ℝ}
+    (hg : IsSrMap tupAct tupAct (PiSet r M e) (Wne r d) g) :
+    ∃ L : (Fin r → Fin (M + 1) → ℝ) → Fin r → Fin (d + 1) → ℝ,
+      IsSrMap tupAct tupAct (SigmaSet r M e) (Wne r (d + 1)) L</code></pre>
+<div class="actions">
+<a href="../../results/2612.02152/d-1a0877472396e0fa/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L229">Source · L229 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Prescribable.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e1116520f5e48807">
+<h3><a href="#d-e1116520f5e48807">TopComb.exists_srMap_SigmaK_of_PiK</a></h3>
+<p>Lemma 2.3 [paper] for a simplicial complex K ⊆ Δ_N: an 𝔖_r-map g : Π_r^e(K) → W_r^{⊕d} ∖ 0 yields an 𝔖_r-map L : Σ_r^e(K) → W_r^{⊕(d+1)} ∖ 0, by the same formula as exists_srMap_Sigma_of_Pi.</p><pre class="source" tabindex="0"><code>theorem exists_srMap_SigmaK_of_PiK {r d N : ℕ} (hr : 1 ≤ r) (K : Cx N) {e : Fin r → ℕ}
+    {g : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin d → ℝ}
+    (hg : IsSrMap tupAct tupAct (PiK K e) (Wne r d) g) :
+    ∃ L : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin (d + 1) → ℝ,
+      IsSrMap tupAct tupAct (SigmaK K e) (Wne r (d + 1)) L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/JoinLift.lean#L241">Source · L241 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Prescribable.lean#L27">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Referenced by</h2>
+<a href="../../papers/2612.02152/">The admissible-prescribable conjecture</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Basic.Continuity/">TopComb.Basic.Continuity</a><a class="ref" href="../../modules/TopComb.Basic.Rep/">TopComb.Basic.Rep</a><a class="ref" href="../../modules/TopComb.Prescribable.Defs/">TopComb.Prescribable.Defs</a></details>
+<details><summary>Imported by (7)</summary><a class="ref" href="../../modules/TopComb.Obstruction.Homotopy/">TopComb.Obstruction.Homotopy</a><a class="ref" href="../../modules/TopComb.Tverberg.DeletedProduct/">TopComb.Tverberg.DeletedProduct</a><a class="ref" href="../../modules/TopComb.Tverberg.Tverberg/">TopComb.Tverberg.Tverberg</a><a class="ref" href="../../modules/ZeroSumRamsey.Defect/">ZeroSumRamsey.Defect</a><a class="ref" href="../../modules/AdmissiblePrescribable.If.Main/">AdmissiblePrescribable.If.Main</a><a class="ref" href="../../modules/AdmissiblePrescribable.Results.NonShellable/">AdmissiblePrescribable.Results.NonShellable</a><a class="ref" href="../../modules/AdmissiblePrescribable.Results.Section9/">AdmissiblePrescribable.Results.Section9</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

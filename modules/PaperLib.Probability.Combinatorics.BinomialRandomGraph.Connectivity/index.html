@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Probability.Combinatorics.BinomialRandomGraph.Connectivity · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>Connectivity</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Codegree Laws, Cut-Empty Probabilities, and Connectivity in G(V, p)</h1>
+<p>This module establishes exact binomial codegree distributions, exponential moment-generating and Chernoff upper-tail inequalities for pairwise common-neighbor counts, exact bipartite cut-empty probabilities, balanced cut witnesses for disconnected graphs, and finite-n and asymptotic high-probability connectivity bounds above the logarithmic threshold under standard Lean axioms for the binomial Erdős–Rényi random graph G(V, p) (SimpleGraph.binomialRandom V p).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Probability.Combinatorics.BinomialRandomGraph.Connectivity</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-de1232f0c3669e6c">
+<h3><a href="#d-de1232f0c3669e6c">SimpleGraph.iIndepSet_mem_inter_neighborSet_binomialRandom</a></h3>
+<p>Mutual independence of common-neighbor events: on any countable vertex type V, for any distinct vertices u ≠ v and edge probability p : unitInterval, the events {G | w.1 ∈ G.neighborSet u ∩ G.neighborSet v} indexed by w : {w : V // w ≠ u ∧ w ≠ v} are mutually independent under G(V, p).</p><pre class="source" tabindex="0"><code>theorem iIndepSet_mem_inter_neighborSet_binomialRandom {V : Type*} [Countable V]
+    {u v : V} (huv : u ≠ v) (p : unitInterval) :
+    iIndepSet
+      (fun w : {w : V // w ≠ u ∧ w ≠ v} ↦
+        {G : SimpleGraph V | w.1 ∈ G.neighborSet u ∩ G.neighborSet v})
+      G(V, p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a88ff1169461ef94">
+<h3><a href="#d-a88ff1169461ef94">SimpleGraph.iIndepFun_indicator_mem_inter_neighborSet_binomialRandom</a></h3>
+<p>Mutual independence of common-neighbor indicators: on any countable vertex type V, for any distinct vertices u ≠ v and p : unitInterval, the {0, 1}-valued common-neighbor indicator functions indexed by {w : V // w ≠ u ∧ w ≠ v} are mutually independent under G(V, p).</p><pre class="source" tabindex="0"><code>theorem iIndepFun_indicator_mem_inter_neighborSet_binomialRandom {V : Type*} [Countable V]
+    {u v : V} (huv : u ≠ v) (p : unitInterval) :
+    iIndepFun
+      (fun w : {w : V // w ≠ u ∧ w ≠ v} ↦
+        ({G : SimpleGraph V | w.1 ∈ G.neighborSet u ∩ G.neighborSet v}).indicator
+          (fun _ ↦ (1 : ℕ)))
+      G(V, p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1cb416729bbd033e">
+<h3><a href="#d-1cb416729bbd033e">SimpleGraph.hasLaw_indicator_mem_inter_neighborSet_binomialRandom</a></h3>
+<p>Bernoulli p ^ 2 marginal of each common-neighbor indicator: on any countable vertex type V, for distinct vertices u ≠ v, p : unitInterval, and w : {w : V // w ≠ u ∧ w ≠ v}, the {0, 1}-valued indicator of w.1 ∈ G.neighborSet u ∩ G.neighborSet v has law Ber((1 : ℕ), 0, p ^ 2) under G(V, p).</p><pre class="source" tabindex="0"><code>theorem hasLaw_indicator_mem_inter_neighborSet_binomialRandom {V : Type*} [Countable V]
+    {u v : V} (huv : u ≠ v) (p : unitInterval) (w : {w : V // w ≠ u ∧ w ≠ v}) :
+    HasLaw
+      (({G : SimpleGraph V | w.1 ∈ G.neighborSet u ∩ G.neighborSet v}).indicator
+        (fun _ ↦ (1 : ℕ)))
+      Ber((1 : ℕ), 0, p ^ 2) G(V, p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b5f16de11d209a5">
+<h3><a href="#d-6b5f16de11d209a5">SimpleGraph.hasLaw_ncard_inter_neighborSet_binomialRandom</a></h3>
+<p>Exact binomial codegree marginal: on any finite vertex type V, for any distinct vertices u ≠ v and edge probability p : unitInterval, the common-neighbor count G ↦ (G.neighborSet u ∩ G.neighborSet v).ncard under G(V, p) has exact law Bin(Fintype.card V - 2, p ^ 2).</p><pre class="source" tabindex="0"><code>theorem hasLaw_ncard_inter_neighborSet_binomialRandom {V : Type*} [Fintype V] {u v : V}
+    (huv : u ≠ v) (p : unitInterval) :
+    HasLaw (fun G : SimpleGraph V ↦ (G.neighborSet u ∩ G.neighborSet v).ncard)
+      Bin(Fintype.card V - 2, p ^ 2) G(V, p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3428d9e037862333">
+<h3><a href="#d-3428d9e037862333">SimpleGraph.integral_ncard_inter_neighborSet_binomialRandom</a></h3>
+<p>Expected codegree under G(V, p): on any finite vertex type V, for any distinct vertices u ≠ v and p : unitInterval, the expected number of common neighbors of u and v equals (|V| - 2) * p ^ 2.</p><pre class="source" tabindex="0"><code>theorem integral_ncard_inter_neighborSet_binomialRandom {V : Type*} [Fintype V] {u v : V}
+    (huv : u ≠ v) (p : unitInterval) :
+    ∫ G, ((G.neighborSet u ∩ G.neighborSet v).ncard : ℝ) ∂G(V, p) =
+      ((Fintype.card V - 2 : ℕ) : ℝ) * (p : ℝ) ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L305">Source · L305 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f5cd4752ea000b5">
+<h3><a href="#d-9f5cd4752ea000b5">SimpleGraph.mgf_ncard_inter_neighborSet_binomialRandom</a></h3>
+<p>Exact moment-generating function of the codegree: for any distinct vertices u ≠ v of a finite type V, edge probability p : unitInterval, and real tilt s : ℝ, mgf (fun G ↦ ((G.neighborSet u ∩ G.neighborSet v).ncard : ℝ)) G(V, p) s = (1 - p ^ 2 + p ^ 2 * exp s) ^ (|V| - 2).</p><pre class="source" tabindex="0"><code>theorem mgf_ncard_inter_neighborSet_binomialRandom {V : Type*} [Fintype V] {u v : V}
+    (huv : u ≠ v) (p : unitInterval) (s : ℝ) :
+    mgf (fun G : SimpleGraph V ↦ ((G.neighborSet u ∩ G.neighborSet v).ncard : ℝ)) G(V, p) s =
+      (1 - (p : ℝ) ^ 2 + (p : ℝ) ^ 2 * Real.exp s) ^ (Fintype.card V - 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L316">Source · L316 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47780ad25f150a05">
+<h3><a href="#d-47780ad25f150a05">SimpleGraph.mgf_ncard_inter_neighborSet_binomialRandom_le_exp</a></h3>
+<p>Poissonian MGF majorant for the codegree: for any distinct vertices u ≠ v of a finite type V, edge probability p : unitInterval, and real tilt s : ℝ, mgf (fun G ↦ ((G.neighborSet u ∩ G.neighborSet v).ncard : ℝ)) G(V, p) s ≤ exp ((exp s - 1) * (|V| - 2) * p ^ 2).</p><pre class="source" tabindex="0"><code>theorem mgf_ncard_inter_neighborSet_binomialRandom_le_exp {V : Type*} [Fintype V] {u v : V}
+    (huv : u ≠ v) (p : unitInterval) (s : ℝ) :
+    mgf (fun G : SimpleGraph V ↦ ((G.neighborSet u ∩ G.neighborSet v).ncard : ℝ)) G(V, p) s ≤
+      Real.exp ((Real.exp s - 1) * ((Fintype.card V - 2 : ℕ) : ℝ) * (p : ℝ) ^ 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L327">Source · L327 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-92c81e7ae8142d23">
+<h3><a href="#d-92c81e7ae8142d23">SimpleGraph.binomialRandom_real_ncard_inter_neighborSet_ge_le_exp</a></h3>
+<p>Weak exponential Chernoff upper tail for the codegree: on any finite vertex type V, for distinct vertices u ≠ v, p : unitInterval, 0 &lt; s, and t : ℝ, (G(V, p)).real {G | t ≤ |N_G(u) ∩ N_G(v)|} ≤ exp ((exp s - 1) * (|V| - 2) * p ^ 2 - s * t).</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_ncard_inter_neighborSet_ge_le_exp {V : Type*} [Fintype V] {u v : V}
+    (huv : u ≠ v) (p : unitInterval) {s t : ℝ} (hs : 0 &lt; s) :
+    (G(V, p)).real {G : SimpleGraph V | t ≤ ((G.neighborSet u ∩ G.neighborSet v).ncard : ℝ)} ≤
+      Real.exp ((Real.exp s - 1) * ((Fintype.card V - 2 : ℕ) : ℝ) * (p : ℝ) ^ 2 - s * t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L340">Source · L340 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f5006616cd624ee">
+<h3><a href="#d-7f5006616cd624ee">SimpleGraph.binomialRandom_real_ncard_inter_neighborSet_gt_le_exp</a></h3>
+<p>Strict exponential Chernoff upper tail for the codegree: on any finite vertex type V, for distinct vertices u ≠ v, p : unitInterval, 0 &lt; s, and t : ℝ, (G(V, p)).real {G | t &lt; |N_G(u) ∩ N_G(v)|} ≤ exp ((exp s - 1) * (|V| - 2) * p ^ 2 - s * t).</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_ncard_inter_neighborSet_gt_le_exp {V : Type*} [Fintype V] {u v : V}
+    (huv : u ≠ v) (p : unitInterval) {s t : ℝ} (hs : 0 &lt; s) :
+    (G(V, p)).real {G : SimpleGraph V | t &lt; ((G.neighborSet u ∩ G.neighborSet v).ncard : ℝ)} ≤
+      Real.exp ((Real.exp s - 1) * ((Fintype.card V - 2 : ℕ) : ℝ) * (p : ℝ) ^ 2 - s * t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L360">Source · L360 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-929df385f740a705">
+<h3><a href="#d-929df385f740a705">SimpleGraph.binomialRandom_real_ncard_inter_neighborSet_gt_le_exp_sub_one</a></h3>
+<p>Relaxed (|V| - 1) exponential Chernoff upper tail for the codegree: on any finite vertex type V, for distinct vertices u ≠ v, p : unitInterval, 0 &lt; s, and t : ℝ, (G(V, p)).real {G | t &lt; |N_G(u) ∩ N_G(v)|} ≤ exp ((exp s - 1) * (|V| - 1) * p ^ 2 - s * t).</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_ncard_inter_neighborSet_gt_le_exp_sub_one {V : Type*} [Fintype V]
+    {u v : V} (huv : u ≠ v) (p : unitInterval) {s t : ℝ} (hs : 0 &lt; s) :
+    (G(V, p)).real {G : SimpleGraph V | t &lt; ((G.neighborSet u ∩ G.neighborSet v).ncard : ℝ)} ≤
+      Real.exp ((Real.exp s - 1) * ((Fintype.card V - 1 : ℕ) : ℝ) * (p : ℝ) ^ 2 - s * t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L375">Source · L375 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57e8d88e2218ac0f">
+<h3><a href="#d-57e8d88e2218ac0f">SimpleGraph.binomialRandom_real_exists_ncard_inter_neighborSet_gt_le</a></h3>
+<p>Global maximum-codegree union bound: on any finite vertex type V (including |V| ≤ 1), for all p : unitInterval, 0 &lt; s, and t : ℝ, the probability that some pair of distinct vertices has codegree strictly exceeding t is at most (|V|).choose 2 * exp ((exp s - 1) * (|V| - 2) * p ^ 2 - s * t).</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_exists_ncard_inter_neighborSet_gt_le {V : Type*} [Fintype V]
+    (p : unitInterval) {s t : ℝ} (hs : 0 &lt; s) :
+    (G(V, p)).real {G : SimpleGraph V |
+        ∃ u v : V, u ≠ v ∧ t &lt; ((G.neighborSet u ∩ G.neighborSet v).ncard : ℝ)} ≤
+      ((Fintype.card V).choose 2 : ℝ) *
+        Real.exp ((Real.exp s - 1) * ((Fintype.card V - 2 : ℕ) : ℝ) * (p : ℝ) ^ 2 - s * t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L393">Source · L393 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9be79a3a6567dd1c">
+<h3><a href="#d-9be79a3a6567dd1c">SimpleGraph.binomialRandom_real_forall_not_adj_finset</a></h3>
+<p>Disjoint-bipartite cut-empty probability: on any countable vertex type V, for any disjoint finite subsets A, B : Finset V and edge probability p : unitInterval, the probability under G(V, p) that no edge joins A to B equals (1 - p) ^ (#A * #B).</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_forall_not_adj_finset {V : Type*} [Countable V] {A B : Finset V}
+    (hAB : Disjoint A B) (p : unitInterval) :
+    (G(V, p)).real {G : SimpleGraph V | ∀ a ∈ A, ∀ b ∈ B, ¬ G.Adj a b} =
+      (1 - (p : ℝ)) ^ (#A * #B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L438">Source · L438 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-880ed444441a3aba">
+<h3><a href="#d-880ed444441a3aba">SimpleGraph.exists_cut_finset_of_not_connected</a></h3>
+<p>Balanced cut witness of disconnection: on any finite vertex type V with 2 ≤ |V|, every disconnected simple graph G on V admits a vertex subset S : Finset V satisfying 1 ≤ #S ≤ |V| / 2 with no edges between S and V \ S.</p><pre class="source" tabindex="0"><code>theorem exists_cut_finset_of_not_connected {V : Type*} [Fintype V] (hcard : 2 ≤ Fintype.card V)
+    {G : SimpleGraph V} (hnc : ¬ G.Connected) :
+    ∃ S : Finset V, 1 ≤ #S ∧ #S ≤ Fintype.card V / 2 ∧ ∀ a ∈ S, ∀ b ∉ S, ¬ G.Adj a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L480">Source · L480 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f227f1c9165e9f0">
+<h3><a href="#d-9f227f1c9165e9f0">PaperLib.SimpleGraph.binomialRandom_real_not_connected_le_sum</a></h3>
+<p>Union-bound disconnection sum: on any finite vertex type V with 2 ≤ |V| and edge probability p : unitInterval, (G(V, p)).real {G | ¬ G.Connected} is at most ∑ k ∈ Icc 1 (|V| / 2), (|V|).choose k * (1 - p) ^ (k * (|V| - k)).</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_not_connected_le_sum {V : Type*} [Fintype V]
+    (hcard : 2 ≤ Fintype.card V) (p : unitInterval) :
+    (G(V, p)).real {G : _root_.SimpleGraph V | ¬ G.Connected} ≤
+      ∑ k ∈ Finset.Icc 1 (Fintype.card V / 2),
+        ((Fintype.card V).choose k : ℝ) * (1 - (p : ℝ)) ^ (k * (Fintype.card V - k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L517">Source · L517 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab083172ec2b2506">
+<h3><a href="#d-ab083172ec2b2506">SimpleGraph.binomialRandom_real_not_connected_le_rpow</a></h3>
+<p>Polynomial decay of disconnection above the logarithmic threshold: following Bollobás (*Random Graphs*, 2001, pp. 164–165), on any finite vertex type V with n = |V| ≥ 2, whenever 4 ≤ c and c * log n ≤ (n - 1) * p, the disconnection probability under G(V, p) satisfies (G(V, p)).real {G | ¬ G.Connected} ≤ n ^ (3 - c).</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_not_connected_le_rpow {V : Type*} [Fintype V]
+    (hcard : 2 ≤ Fintype.card V) {p : unitInterval} {c : ℝ} (hc : 4 ≤ c)
+    (hp : c * Real.log (Fintype.card V : ℝ) ≤ ((Fintype.card V - 1 : ℕ) : ℝ) * (p : ℝ)) :
+    (G(V, p)).real {G : SimpleGraph V | ¬ G.Connected} ≤ (Fintype.card V : ℝ) ^ (3 - c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L589">Source · L589 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d712791df6a6a3f9">
+<h3><a href="#d-d712791df6a6a3f9">SimpleGraph.binomialRandom_real_not_connected_le_inv</a></h3>
+<p>Inverse-cardinality disconnection bound: on any finite vertex type V with 2 ≤ |V|, whenever 4 ≤ c and c * log |V| ≤ (|V| - 1) * p, (G(V, p)).real {G | ¬ G.Connected} ≤ |V|⁻¹.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_not_connected_le_inv {V : Type*} [Fintype V]
+    (hcard : 2 ≤ Fintype.card V) {p : unitInterval} {c : ℝ} (hc : 4 ≤ c)
+    (hp : c * Real.log (Fintype.card V : ℝ) ≤ ((Fintype.card V - 1 : ℕ) : ℝ) * (p : ℝ)) :
+    (G(V, p)).real {G : SimpleGraph V | ¬ G.Connected} ≤ (Fintype.card V : ℝ)⁻¹</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L703">Source · L703 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32ac0f539e6fe9f1">
+<h3><a href="#d-32ac0f539e6fe9f1">SimpleGraph.tendsto_binomialRandom_real_connected_one</a></h3>
+<p>Asymptotic high-probability connectivity above 4 log n / (n - 1): for any edge-probability sequence p : ℕ → unitInterval satisfying 4 * log n ≤ (n - 1) * p n eventually as n → ∞, (G(Fin n, p n)).real {G | G.Connected} → 1.</p><pre class="source" tabindex="0"><code>theorem tendsto_binomialRandom_real_connected_one {p : ℕ → unitInterval}
+    (hp : ∀ᶠ n : ℕ in Filter.atTop, 4 * Real.log (n : ℝ) ≤ ((n - 1 : ℕ) : ℝ) * (p n : ℝ)) :
+    Filter.Tendsto
+      (fun n : ℕ ↦ (G(Fin n, p n)).real {G : SimpleGraph (Fin n) | G.Connected})
+      Filter.atTop (nhds 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L715">Source · L715 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee86f2662b4b35d8">
+<h3><a href="#d-ee86f2662b4b35d8">SimpleGraph.binomialRandom_real_connected_fin_three</a></h3>
+<p>Exact connectivity probability on Fin 3: for every p : unitInterval, (G(Fin 3, p)).real {G | G.Connected} = 3 * p ^ 2 * (1 - p) + p ^ 3.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_connected_fin_three (p : unitInterval) :
+    (G(Fin 3, p)).real {G : SimpleGraph (Fin 3) | G.Connected} =
+      3 * (p : ℝ) ^ 2 * (1 - (p : ℝ)) + (p : ℝ) ^ 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L797">Source · L797 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a54c85a4d321434">
+<h3><a href="#d-5a54c85a4d321434">SimpleGraph.exists_nontrivial_binomialRandom_connectivity_witness</a></h3>
+<p>Concrete [Nontrivial] benchmark witness on Fin 3 at p = 1 / 2: certifies on Nontrivial (Fin 3) at p = 1 / 2 that the codegree |N_G(0) ∩ N_G(1)| has exact law Bin(1, p ^ 2), (G(Fin 3, p)).real {G | G.Connected} = 1 / 2, and (G(Fin 3, p)).real {G | (G.neighborSet 0 ∩ G.neighborSet 1).ncard = 1} = 1 / 4.</p><pre class="source" tabindex="0"><code>theorem exists_nontrivial_binomialRandom_connectivity_witness :
+    Nontrivial (Fin 3) ∧ ∃ p : unitInterval,
+      (p : ℝ) = 1 / 2 ∧
+      HasLaw (fun G : SimpleGraph (Fin 3) ↦ (G.neighborSet 0 ∩ G.neighborSet 1).ncard)
+        Bin(1, p ^ 2) G(Fin 3, p) ∧
+      (G(Fin 3, p)).real {G : SimpleGraph (Fin 3) | G.Connected} = 1 / 2 ∧
+      (G(Fin 3, p)).real {G : SimpleGraph (Fin 3) |
+        (G.neighborSet 0 ∩ G.neighborSet 1).ncard = 1} = 1 / 4</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L818">Source · L818 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd9c8fd231150fb0">
+<h3><a href="#d-cd9c8fd231150fb0">SimpleGraph.exists_nontrivial_binomialRandom_log_connectivity_witness</a></h3>
+<p>Active interior-probability logarithmic-threshold witness on Fin 16: certifies at the interior edge probability p = 9 / 10 ∈ (0, 1) that 4 * log 16 ≤ 15 * p holds actively and (G(Fin 16, p)).real {G | ¬ G.Connected} ≤ 1 / 16.</p><pre class="source" tabindex="0"><code>theorem exists_nontrivial_binomialRandom_log_connectivity_witness :
+    Nontrivial (Fin 16) ∧ ∃ p : unitInterval,
+      0 &lt; (p : ℝ) ∧ (p : ℝ) &lt; 1 ∧
+      4 * Real.log (Fintype.card (Fin 16) : ℝ) ≤
+        ((Fintype.card (Fin 16) - 1 : ℕ) : ℝ) * (p : ℝ) ∧
+      (G(Fin 16, p)).real {G : SimpleGraph (Fin 16) | ¬ G.Connected} ≤ 1 / 16</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Connectivity.lean#L842">Source · L842 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (9)</summary><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected</span><span class="ref muted">Mathlib.Probability.Combinatorics.BinomialRandomGraph.Defs</span><span class="ref muted">Mathlib.Probability.Distributions.Binomial</span><span class="ref muted">Mathlib.Probability.Moments.Basic</span><a class="ref" href="../../modules/PaperLib.Probability.Combinatorics.BinomialRandomGraph.Correlation/">PaperLib.Probability.Combinatorics.BinomialRandomGraph.Correlation</a><a class="ref" href="../../modules/PaperLib.Probability.Concentration.MultiplicativeChernoff/">PaperLib.Probability.Concentration.MultiplicativeChernoff</a><span class="ref muted">Mathlib.Analysis.Complex.ExponentialBounds</span><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.DegreeSum</span><span class="ref muted">TauCeti.Probability.Distributions.Binomial.Basic</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.Restrict/">TopComb.Probability.RandomGraph.Restrict</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

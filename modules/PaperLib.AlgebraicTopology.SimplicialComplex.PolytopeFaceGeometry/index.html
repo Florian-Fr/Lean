@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.AlgebraicTopology.SimplicialComplex.PolytopeFaceGeometry · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>PolytopeFaceGeometry</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Face Order Complexes and Irredundant Polytope Face Geometry</h1>
+<p>This module provides the foundational order-complex and convex-polytope face-geometry machinery supporting the Bruggesser--Mani combinatorial ball/sphere theorem and polytopal hyperplane slicing:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.AlgebraicTopology.SimplicialComplex.PolytopeFaceGeometry</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0368fcea51e93b32">
+<h3><a href="#d-0368fcea51e93b32">PaperLib.faceOrderComplex</a></h3>
+<p>The order complex of a family 𝒞 of subsets of E, ordered by inclusion ⊆: its simplices are the nonempty finite chains σ ⊆ 𝒞.</p><pre class="source" tabindex="0"><code>@[expose] def faceOrderComplex {E : Type*} (𝒞 : Set (Set E)) :
+    PreAbstractSimplicialComplex (Set E) where
+  faces := {σ : Finset (Set E) | σ.Nonempty ∧ (↑σ : Set (Set E)) ⊆ 𝒞 ∧
+    IsChain (· ⊆ ·) (↑σ : Set (Set E))}
+  isRelLowerSet_faces := by
+    intro σ hσ
+    refine ⟨hσ.1, fun τ hτσ hτne ↦ ⟨hτne, ?_, ?_⟩⟩
+    · exact Subset.trans (Finset.coe_subset.mpr hτσ) hσ.2.1
+    · exact hσ.2.2.mono (Finset.coe_subset.mpr hτσ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ab4963b07107e3f">
+<h3><a href="#d-2ab4963b07107e3f">PaperLib.mem_faceOrderComplex_iff</a></h3>
+<p>Membership characterization for faceOrderComplex.</p><pre class="source" tabindex="0"><code>theorem mem_faceOrderComplex_iff {E : Type*} {𝒞 : Set (Set E)} {σ : Finset (Set E)} :
+    σ ∈ faceOrderComplex 𝒞 ↔
+      σ.Nonempty ∧ (↑σ : Set (Set E)) ⊆ 𝒞 ∧ IsChain (· ⊆ ·) (↑σ : Set (Set E))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2eedf307003f2a8">
+<h3><a href="#d-c2eedf307003f2a8">PaperLib.polytopeFaces</a></h3>
+<p>The collection of nonempty exposed faces of a subset P of a topological real vector space E.</p><pre class="source" tabindex="0"><code>@[expose] def polytopeFaces {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
+    (P : Set E) : Set (Set E) :=
+  {F : Set E | IsExposed ℝ P F ∧ F.Nonempty}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf65ff3d42eba43a">
+<h3><a href="#d-bf65ff3d42eba43a">PaperLib.polytopeProperFaces</a></h3>
+<p>The collection of nonempty proper exposed faces of P.</p><pre class="source" tabindex="0"><code>@[expose] def polytopeProperFaces {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
+    (P : Set E) : Set (Set E) :=
+  {F : Set E | IsExposed ℝ P F ∧ F.Nonempty ∧ F ≠ P}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-330e891a50a00888">
+<h3><a href="#d-330e891a50a00888">PaperLib.mem_polytopeFaces_iff</a></h3>
+<p>Membership characterization for polytopeFaces.</p><pre class="source" tabindex="0"><code>theorem mem_polytopeFaces_iff {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
+    {P F : Set E} :
+    F ∈ polytopeFaces P ↔ IsExposed ℝ P F ∧ F.Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-127fd363f977e161">
+<h3><a href="#d-127fd363f977e161">PaperLib.mem_polytopeProperFaces_iff</a></h3>
+<p>Membership characterization for polytopeProperFaces.</p><pre class="source" tabindex="0"><code>theorem mem_polytopeProperFaces_iff {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
+    {P F : Set E} :
+    F ∈ polytopeProperFaces P ↔ IsExposed ℝ P F ∧ F.Nonempty ∧ F ≠ P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-87ce5f770e18fa7a">
+<h3><a href="#d-87ce5f770e18fa7a">PaperLib.faceOrderComplex_mono</a></h3>
+<p>faceOrderComplex is monotone in the family of subsets.</p><pre class="source" tabindex="0"><code>@[gcongr] theorem faceOrderComplex_mono {E : Type*} {𝒞₁ 𝒞₂ : Set (Set E)} (h : 𝒞₁ ⊆ 𝒞₂) :
+    faceOrderComplex 𝒞₁ ≤ faceOrderComplex 𝒞₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54b54d111dc584b7">
+<h3><a href="#d-54b54d111dc584b7">PaperLib.finite_faces_faceOrderComplex</a></h3>
+<p>A finite family of sets has a finite face order complex.</p><pre class="source" tabindex="0"><code>theorem finite_faces_faceOrderComplex {E : Type*} {𝒞 : Set (Set E)} (h𝒞 : 𝒞.Finite) :
+    (faceOrderComplex 𝒞).faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa02ed35cd8d6454">
+<h3><a href="#d-aa02ed35cd8d6454">PaperLib.faceOrderComplex_inter</a></h3>
+<p>faceOrderComplex distributes over intersections.</p><pre class="source" tabindex="0"><code>theorem faceOrderComplex_inter {E : Type*} (𝒞₁ 𝒞₂ : Set (Set E)) :
+    faceOrderComplex (𝒞₁ ∩ 𝒞₂) = faceOrderComplex 𝒞₁ ⊓ faceOrderComplex 𝒞₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e04643d59653ff2">
+<h3><a href="#d-6e04643d59653ff2">PaperLib.exists_max_of_mem_faceOrderComplex</a></h3>
+<p>Every simplex of a face order complex has a maximum element under inclusion.</p><pre class="source" tabindex="0"><code>theorem exists_max_of_mem_faceOrderComplex {E : Type*} {𝒞 : Set (Set E)}
+    {σ : Finset (Set E)} (hσ : σ ∈ faceOrderComplex 𝒞) :
+    ∃ M ∈ σ, ∀ A ∈ σ, A ⊆ M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90059cad1032503f">
+<h3><a href="#d-90059cad1032503f">PaperLib.faceOrderComplex_image_eq_map</a></h3>
+<p>An order-embedding on sets commutes with faceOrderComplex.</p><pre class="source" tabindex="0"><code>theorem faceOrderComplex_image_eq_map {E F : Type*} [DecidableEq (Set F)]
+    {φ : Set E → Set F} (hφ_inj : Function.Injective φ)
+    (hφ_sub : ∀ A B : Set E, A ⊆ B ↔ φ A ⊆ φ B) (𝒞 : Set (Set E)) :
+    faceOrderComplex (φ &#39;&#39; 𝒞) = (faceOrderComplex 𝒞).map φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83c358be9f5aac34">
+<h3><a href="#d-83c358be9f5aac34">PaperLib.polytopeFaces_self_mem</a></h3>
+<p>Any nonempty set P belongs to polytopeFaces P.</p><pre class="source" tabindex="0"><code>theorem polytopeFaces_self_mem {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {P : Set E} (hPne : P.Nonempty) : P ∈ polytopeFaces P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52d54c6f2d54d912">
+<h3><a href="#d-52d54c6f2d54d912">PaperLib.faceOrderComplex_polytopeFaces_eq_disjJoin_point</a></h3>
+<p>The face order complex of polytopeFaces P is the cone from P over the face order complex of polytopeProperFaces P.</p><pre class="source" tabindex="0"><code>theorem faceOrderComplex_polytopeFaces_eq_disjJoin_point {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [DecidableEq (Set E)]
+    {P : Set E} (hPne : P.Nonempty) :
+    faceOrderComplex (polytopeFaces P) =
+      disjJoin (point P) (faceOrderComplex (polytopeProperFaces P))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e18a41b39c077eaa">
+<h3><a href="#d-e18a41b39c077eaa">PaperLib.isExposed_image_subspace_translate</a></h3>
+<p>Exposed faces are preserved and reflected by translating a linear subspace W ⊆ E.</p><pre class="source" tabindex="0"><code>theorem isExposed_image_subspace_translate {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (W : Submodule ℝ E) (x₀ : E) {P G : Set W} :
+    IsExposed ℝ ((fun w : W ↦ (w : E) + x₀) &#39;&#39; P) ((fun w : W ↦ (w : E) + x₀) &#39;&#39; G) ↔
+      IsExposed ℝ P G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L232">Source · L232 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-732909eae5756a0a">
+<h3><a href="#d-732909eae5756a0a">PaperLib.finrank_direction_lt_of_isExposed_ssubset</a></h3>
+<p>A proper nonempty exposed face of a convex polyhedron has strictly smaller affine dimension.</p><pre class="source" tabindex="0"><code>theorem finrank_direction_lt_of_isExposed_ssubset {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {P F : Set E} (hP : IsConvexPolyhedron P) (hF : IsExposed ℝ P F)
+    (hFne : F.Nonempty) (hFneP : F ≠ P) :
+    Module.finrank ℝ (affineSpan ℝ F).direction &lt;
+      Module.finrank ℝ (affineSpan ℝ P).direction</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L293">Source · L293 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46de0d8018891d1d">
+<h3><a href="#d-46de0d8018891d1d">PaperLib.isExposed_of_subset_of_isExposed</a></h3>
+<p>An exposed face G of P contained in F ⊆ P is also exposed in F.</p><pre class="source" tabindex="0"><code>theorem isExposed_of_subset_of_isExposed {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {P F G : Set E} (hG : IsExposed ℝ P G) (hGF : G ⊆ F) (hFP : F ⊆ P) :
+    IsExposed ℝ F G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L323">Source · L323 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae5873b755c24ae9">
+<h3><a href="#d-ae5873b755c24ae9">PaperLib.mem_polytopeFaces_of_mem_polytopeFaces_iff</a></h3>
+<p>Faces of a face F of a convex polyhedron P are precisely the faces of P contained in F.</p><pre class="source" tabindex="0"><code>theorem mem_polytopeFaces_of_mem_polytopeFaces_iff {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {P F G : Set E} (hP : IsConvexPolyhedron P) (hF : F ∈ polytopeFaces P) :
+    G ∈ polytopeFaces F ↔ G ∈ polytopeFaces P ∧ G ⊆ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L345">Source · L345 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85c5c33ff10e916b">
+<h3><a href="#d-85c5c33ff10e916b">PaperLib.IrredundantPresentation</a></h3>
+<p>An irredundant finite halfspace presentation of a full-dimensional convex polyhedron P ⊆ E.</p><pre class="source" tabindex="0"><code>structure IrredundantPresentation {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (P : Set E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L357">Source · L357 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0891ac4f5df7b13c">
+<h3><a href="#d-0891ac4f5df7b13c">PaperLib.exists_irredundant_subset</a></h3>
+<p>From any finite defining family of inequalities for a full-dimensional polyhedron P, one can extract an irredundant subfamily with a strictly interior point.</p><pre class="source" tabindex="0"><code>theorem exists_irredundant_subset {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {α : Type} (g₀ : α → (E →ᴬ[ℝ] ℝ)) (S₀ : Finset α) {P : Set E}
+    (hPeq : P = {x : E | ∀ i ∈ S₀, g₀ i x ≤ 0}) (hPint : (interior P).Nonempty) :
+    ∃ T : Finset α, T ⊆ S₀ ∧ P = {x : E | ∀ i ∈ T, g₀ i x ≤ 0} ∧
+      (∃ p₀ ∈ P, ∀ i ∈ T, g₀ i p₀ &lt; 0) ∧
+      ∀ i ∈ T, ∃ y : E, (∀ j ∈ T, j ≠ i → g₀ j y ≤ 0) ∧ 0 &lt; g₀ i y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L380">Source · L380 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e96e486e8e46bcdb">
+<h3><a href="#d-e96e486e8e46bcdb">PaperLib.exists_irredundantPresentation</a></h3>
+<p>Every full-dimensional convex polyhedron admits an irredundant presentation.</p><pre class="source" tabindex="0"><code>theorem exists_irredundantPresentation {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {P : Set E} (hPpoly : IsConvexPolyhedron P) (hPint : (interior P).Nonempty) :
+    Nonempty (IrredundantPresentation P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L447">Source · L447 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c149bc8aceccc70d">
+<h3><a href="#d-c149bc8aceccc70d">PaperLib.IrredundantPresentation.facet</a></h3>
+<p>The i-th facet of P in the irredundant presentation π.</p><pre class="source" tabindex="0"><code>@[expose] def facet (i : π.ι) : Set E := {x ∈ P | π.g i x = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L472">Source · L472 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b4984d3e373a8be8">
+<h3><a href="#d-b4984d3e373a8be8">PaperLib.IrredundantPresentation.mem_facet</a></h3>
+<p>Membership in the i-th facet of π.</p><pre class="source" tabindex="0"><code>@[simp] theorem mem_facet {i : π.ι} {x : E} : x ∈ π.facet i ↔ x ∈ P ∧ π.g i x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L475">Source · L475 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d644ac93db38c5a2">
+<h3><a href="#d-d644ac93db38c5a2">PaperLib.IrredundantPresentation.mem_P_iff</a></h3>
+<p>Membership in P via the inequalities of π.</p><pre class="source" tabindex="0"><code>theorem mem_P_iff {x : E} : x ∈ P ↔ ∀ i, π.g i x ≤ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L478">Source · L478 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51dd17ab3c6b44bd">
+<h3><a href="#d-51dd17ab3c6b44bd">PaperLib.IrredundantPresentation.isConvexPolyhedron</a></h3>
+<p>Any set admitting an irredundant presentation is a convex polyhedron.</p><pre class="source" tabindex="0"><code>theorem isConvexPolyhedron (π : IrredundantPresentation P) : IsConvexPolyhedron P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L482">Source · L482 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7f32c94c649747f">
+<h3><a href="#d-e7f32c94c649747f">PaperLib.IrredundantPresentation.exists_strict_facet_pt</a></h3>
+<p>Every facet contains a point where all other defining functionals are strictly negative.</p><pre class="source" tabindex="0"><code>theorem exists_strict_facet_pt (i : π.ι) :
+    ∃ z ∈ π.facet i, ∀ j, j ≠ i → π.g j z &lt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L488">Source · L488 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f34713013240a54c">
+<h3><a href="#d-f34713013240a54c">PaperLib.IrredundantPresentation.facet_mem_polytopeProperFaces</a></h3>
+<p>Every facet of π is a nonempty proper exposed face of P.</p><pre class="source" tabindex="0"><code>theorem facet_mem_polytopeProperFaces (i : π.ι) : π.facet i ∈ polytopeProperFaces P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L516">Source · L516 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b97b05980f1f034f">
+<h3><a href="#d-b97b05980f1f034f">PaperLib.IrredundantPresentation.facet_injective</a></h3>
+<p>Distinct indices in an irredundant presentation give distinct facets.</p><pre class="source" tabindex="0"><code>theorem facet_injective : Function.Injective π.facet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L531">Source · L531 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-70ed4698cdb60f0a">
+<h3><a href="#d-70ed4698cdb60f0a">PaperLib.IrredundantPresentation.facet_isConvexPolyhedron</a></h3>
+<p>Each facet of π is itself a convex polyhedron.</p><pre class="source" tabindex="0"><code>theorem facet_isConvexPolyhedron (i : π.ι) : IsConvexPolyhedron (π.facet i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L539">Source · L539 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb789f0d45f1f9a0">
+<h3><a href="#d-cb789f0d45f1f9a0">PaperLib.IrredundantPresentation.facet_isCompact</a></h3>
+<p>Each facet of a compact polyhedron is compact.</p><pre class="source" tabindex="0"><code>theorem facet_isCompact (hPcpt : IsCompact P) (i : π.ι) : IsCompact (π.facet i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L545">Source · L545 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04670fd07dc6efd0">
+<h3><a href="#d-04670fd07dc6efd0">PaperLib.IrredundantPresentation.exists_facet_superset_of_proper</a></h3>
+<p>Every proper nonempty exposed face of P is contained in some facet of π.</p><pre class="source" tabindex="0"><code>theorem exists_facet_superset_of_proper {G : Set E} (hG : G ∈ polytopeProperFaces P) :
+    ∃ i : π.ι, G ⊆ π.facet i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L549">Source · L549 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b1beb3429d36746">
+<h3><a href="#d-6b1beb3429d36746">PaperLib.IrredundantPresentation.affineSpan_facet_eq_zeroLocus</a></h3>
+<p>The affine hull of the i-th facet is the hyperplane {x | π.g i x = 0}.</p><pre class="source" tabindex="0"><code>theorem affineSpan_facet_eq_zeroLocus (i : π.ι) :
+    (affineSpan ℝ (π.facet i) : Set E) = {x : E | π.g i x = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L567">Source · L567 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94ccf273e3833a64">
+<h3><a href="#d-94ccf273e3833a64">PaperLib.IrredundantPresentation.finrank_direction_facet</a></h3>
+<p>Every facet of a full-dimensional polyhedron has codimension 1.</p><pre class="source" tabindex="0"><code>theorem finrank_direction_facet [FiniteDimensional ℝ E] (i : π.ι) :
+    Module.finrank ℝ (affineSpan ℝ (π.facet i)).direction + 1 = Module.finrank ℝ E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L617">Source · L617 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-822564948abd31fe">
+<h3><a href="#d-822564948abd31fe">PaperLib.IrredundantPresentation.activeFacets</a></h3>
+<p>Active facet index set of a face G of P.</p><pre class="source" tabindex="0"><code>noncomputable def activeFacets (G : Set E) : Finset π.ι :=
+  (Set.toFinite {i : π.ι | G ⊆ π.facet i}).toFinset</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L659">Source · L659 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e977eddfa0abd2ae">
+<h3><a href="#d-e977eddfa0abd2ae">PaperLib.IrredundantPresentation.mem_activeFacets_iff</a></h3>
+<p>Membership characterization for activeFacets.</p><pre class="source" tabindex="0"><code>theorem mem_activeFacets_iff {G : Set E} {i : π.ι} :
+    i ∈ π.activeFacets G ↔ G ⊆ π.facet i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L663">Source · L663 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0aa5994b7d5ae8f9">
+<h3><a href="#d-0aa5994b7d5ae8f9">PaperLib.IrredundantPresentation.active_eq_of_mem_intrinsicInterior</a></h3>
+<p>At any intrinsic-interior point of a face G, a defining functional vanishes iff that facet contains G.</p><pre class="source" tabindex="0"><code>theorem active_eq_of_mem_intrinsicInterior {G : Set E} (hG : G ∈ polytopeFaces P)
+    {x : E} (hx : x ∈ intrinsicInterior ℝ G) (i : π.ι) :
+    π.g i x = 0 ↔ i ∈ π.activeFacets G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L669">Source · L669 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3987b851dfc00695">
+<h3><a href="#d-3987b851dfc00695">PaperLib.IrredundantPresentation.face_eq_setOf_activeFacets</a></h3>
+<p>Every nonempty face G of P is cut out by its active facets.</p><pre class="source" tabindex="0"><code>theorem face_eq_setOf_activeFacets {G : Set E} (hG : G ∈ polytopeFaces P) :
+    G = {x ∈ P | ∀ i ∈ π.activeFacets G, π.g i x = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L683">Source · L683 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5fa55bd8956674f6">
+<h3><a href="#d-5fa55bd8956674f6">PaperLib.IrredundantPresentation.direction_affineSpan_face_eq_iInter_ker</a></h3>
+<p>The direction space of the affine hull of a face G is the intersection of the kernels of its active facet functionals.</p><pre class="source" tabindex="0"><code>theorem direction_affineSpan_face_eq_iInter_ker [FiniteDimensional ℝ E] {G : Set E}
+    (hG : G ∈ polytopeFaces P) :
+    (affineSpan ℝ G).direction = ⨅ i ∈ π.activeFacets G, LinearMap.ker (π.g i).linear</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L699">Source · L699 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52523cfc651b32bc">
+<h3><a href="#d-52523cfc651b32bc">PaperLib.IrredundantPresentation.card_activeFacets_ridge</a></h3>
+<p>Every ridge (finrank = finrank E - 2) of P lies in exactly two facets of P.</p><pre class="source" tabindex="0"><code>theorem card_activeFacets_ridge [FiniteDimensional ℝ E] {R : Set E} (hR : R ∈ polytopeFaces P)
+    (hRdim : Module.finrank ℝ (affineSpan ℝ R).direction + 2 = Module.finrank ℝ E) :
+    (π.activeFacets R).card = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L761">Source · L761 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9786964309f2a79a">
+<h3><a href="#d-9786964309f2a79a">PaperLib.IrredundantPresentation.exists_mixed_ridge_superset</a></h3>
+<p>Boundary ridge separation lemma: for any partition I₊ ⊔ I₋ = univ of the facets of P, any nonempty face G contained in both a facet in I₊ and a facet in I₋ is contained in a ridge R (finrank R + 2 = finrank E) that is also contained in both a facet in I₊ and a facet in I₋.</p><pre class="source" tabindex="0"><code>theorem exists_mixed_ridge_superset [FiniteDimensional ℝ E] {Ipos Ineg : Set π.ι}
+    (hcov : ∀ i, i ∈ Ipos ∨ i ∈ Ineg) (hdisj : ∀ i, ¬ (i ∈ Ipos ∧ i ∈ Ineg))
+    {G : Set E} (hG : G ∈ polytopeFaces P)
+    (hpos : ∃ i ∈ Ipos, G ⊆ π.facet i) (hneg : ∃ j ∈ Ineg, G ⊆ π.facet j) :
+    ∃ R ∈ polytopeProperFaces P, G ⊆ R ∧
+      Module.finrank ℝ (affineSpan ℝ R).direction + 2 = Module.finrank ℝ E ∧
+      (∃ i ∈ Ipos, R ⊆ π.facet i) ∧ (∃ j ∈ Ineg, R ⊆ π.facet j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L873">Source · L873 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e725ad76cbe373d4">
+<h3><a href="#d-e725ad76cbe373d4">PaperLib.exists_mem_open_avoiding_affine</a></h3>
+<p>A nonempty open set U contains a point avoiding finitely many proper affine hyperplanes.</p><pre class="source" tabindex="0"><code>theorem exists_mem_open_avoiding_affine {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {α : Type*} (U : Set E) (hUopen : IsOpen U) (hUne : U.Nonempty)
+    (S : Finset α) (h : α → (E →ᴬ[ℝ] ℝ)) (hne : ∀ a ∈ S, ∃ y : E, h a y ≠ 0) :
+    ∃ p ∈ U, ∀ a ∈ S, h a p ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L1226">Source · L1226 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e5c37b1125ac0bd">
+<h3><a href="#d-1e5c37b1125ac0bd">PaperLib.exists_subspace_translate_fullDim</a></h3>
+<p>Every polytope Q ⊆ E translates into its affine direction subspace W as a full-dimensional compact convex polyhedron Q&#39; ⊆ W with order-isomorphic exposed faces.</p><pre class="source" tabindex="0"><code>theorem exists_subspace_translate_fullDim {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {Q : Set E}
+    (hQpoly : IsConvexPolyhedron Q) (hQcpt : IsCompact Q) (hQne : Q.Nonempty) :
+    ∃ (W : Submodule ℝ E) (x₀ : E) (Q&#39; : Set W),
+      Module.finrank ℝ W = Module.finrank ℝ (affineSpan ℝ Q).direction ∧
+      IsConvexPolyhedron Q&#39; ∧ IsCompact Q&#39; ∧ (interior Q&#39;).Nonempty ∧
+      ((fun w : W ↦ (w : E) + x₀) &#39;&#39; Q&#39; = Q) ∧
+      (∀ G&#39; : Set W,
+        ((fun w : W ↦ (w : E) + x₀) &#39;&#39; G&#39; ∈ polytopeFaces Q ↔ G&#39; ∈ polytopeFaces Q&#39;)) ∧
+      (∀ G&#39; : Set W,
+        ((fun w : W ↦ (w : E) + x₀) &#39;&#39; G&#39; ∈ polytopeProperFaces Q ↔
+          G&#39; ∈ polytopeProperFaces Q&#39;)) ∧
+      (∀ G ∈ polytopeFaces Q, ∃ G&#39; ∈ polytopeFaces Q&#39;,
+        (fun w : W ↦ (w : E) + x₀) &#39;&#39; G&#39; = G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L1270">Source · L1270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc08a68cb41351c0">
+<h3><a href="#d-dc08a68cb41351c0">PaperLib.mem_faceOrderComplex_biUnion_facets_iff</a></h3>
+<p>The face order complex of a union of facets equals the union of their face order complexes.</p><pre class="source" tabindex="0"><code>theorem mem_faceOrderComplex_biUnion_facets_iff {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {P : Set E} (π : IrredundantPresentation P) (S : Set π.ι)
+    {σ : Finset (Set E)} :
+    σ ∈ faceOrderComplex (⋃ i ∈ S, polytopeFaces (π.facet i)) ↔
+      ∃ i ∈ S, σ ∈ faceOrderComplex (polytopeFaces (π.facet i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L1374">Source · L1374 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb74fa0c69eda6db">
+<h3><a href="#d-eb74fa0c69eda6db">PaperLib.biUnion_polytopeFaces_facets_eq_proper</a></h3>
+<p>The proper faces of P are the union of the faces of all facets of π.</p><pre class="source" tabindex="0"><code>theorem biUnion_polytopeFaces_facets_eq_proper {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {P : Set E} (π : IrredundantPresentation P) :
+    (⋃ i : π.ι, polytopeFaces (π.facet i)) = polytopeProperFaces P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L1396">Source · L1396 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e71f7920be3a136">
+<h3><a href="#d-6e71f7920be3a136">PaperLib.chain_card_le_finrank_add_one</a></h3>
+<p>For any chain σ of faces of a convex polyhedron Q, σ.card ≤ finrank Q + 1.</p><pre class="source" tabindex="0"><code>theorem chain_card_le_finrank_add_one {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {Q : Set E} (hQ : IsConvexPolyhedron Q)
+    {σ : Finset (Set E)} (hσ : σ ∈ faceOrderComplex (polytopeFaces Q)) :
+    σ.card ≤ Module.finrank ℝ (affineSpan ℝ Q).direction + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L1415">Source · L1415 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ff83320f41de7fc">
+<h3><a href="#d-7ff83320f41de7fc">PaperLib.max_eq_of_chain_card_eq</a></h3>
+<p>A chain σ of faces of Q of cardinality finrank Q + 1 must contain Q.</p><pre class="source" tabindex="0"><code>theorem max_eq_of_chain_card_eq {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {Q : Set E} (hQ : IsConvexPolyhedron Q)
+    {σ : Finset (Set E)} (hσ : σ ∈ faceOrderComplex (polytopeFaces Q))
+    (hcard : σ.card = Module.finrank ℝ (affineSpan ℝ Q).direction + 1) :
+    Q ∈ σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L1452">Source · L1452 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5afc5909ea06b199">
+<h3><a href="#d-5afc5909ea06b199">PaperLib.exists_nonzero_of_finrank_pos</a></h3>
+<p>A positive-dimensional real normed space contains a nonzero vector.</p><pre class="source" tabindex="0"><code>theorem exists_nonzero_of_finrank_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (h : 0 &lt; Module.finrank ℝ E) : ∃ v : E, v ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L1471">Source · L1471 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6739755279e3a6ed">
+<h3><a href="#d-6739755279e3a6ed">PaperLib.nonempty_index_of_isCompact</a></h3>
+<p>Every irredundant presentation of a compact polytope in positive dimension has at least one facet.</p><pre class="source" tabindex="0"><code>theorem nonempty_index_of_isCompact {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {P : Set E} (π : IrredundantPresentation P)
+    (hPcpt : IsCompact P) (hdim : 0 &lt; Module.finrank ℝ E) : Nonempty π.ι</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/PolytopeFaceGeometry.lean#L1481">Source · L1481 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (12)</summary><span class="ref muted">Mathlib.Analysis.Convex.Exposed</span><span class="ref muted">Mathlib.Analysis.Convex.Intrinsic</span><span class="ref muted">Mathlib.Analysis.Normed.Module.Basic</span><span class="ref muted">Mathlib.Analysis.Normed.Module.FiniteDimension</span><span class="ref muted">Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional</span><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.FewVertexSphere.StellarComm/">PaperLib.AlgebraicTopology.SimplicialComplex.FewVertexSphere.StellarComm</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Basic</span><span class="ref muted">TauCeti.Analysis.Convex.Polyhedron.Basic</span><span class="ref muted">Mathlib.Topology.Connected.Basic</span><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.FewVertexSphere.ManifoldSimplex/">PaperLib.AlgebraicTopology.SimplicialComplex.FewVertexSphere.ManifoldSimplex</a><span class="ref muted">TauCeti.Analysis.Convex.Polyhedron.Boundary</span><span class="ref muted">TauCeti.Analysis.Convex.Polyhedron.Face</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.PolytopeBarycentric/">PaperLib.AlgebraicTopology.SimplicialComplex.PolytopeBarycentric</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

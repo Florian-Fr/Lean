@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkeletonBarycenters.Defs · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/SkeletonBarycenters/">SkeletonBarycenters</a><span>/</span>Defs</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1809.01613 &nbsp; / &nbsp; Module</span>
+<h1>The predicate 𝒫(d; k₁, …, kₙ), the coefficient sets Λ(n, k), and two points of Δ^d</h1>
+<p>Definitions for M. G. Dobbins, F. Frick, *Barycenters of points in polytope skeleta* (arXiv:1809.01613).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SkeletonBarycenters.Defs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1809.01613/SkeletonBarycenters/Defs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8cf061fb4ca34ba6">
+<h3><a href="#d-8cf061fb4ca34ba6">SkeletonBarycenters.BarycenterProp</a></h3>
+<p>The predicate 𝒫(d; k₁, …, kₙ) of arXiv:1809.01613, Section 2: for every polytope P of dimension at most d and every target point p ∈ P there are points xᵢ ∈ P^{(kᵢ)} whose barycenter is p.</p><pre class="source" tabindex="0"><code>def BarycenterProp (d : ℕ) {n : ℕ} (κ : Fin n → ℕ) : Prop :=
+  ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (P : Set E),
+    Convex.IsPolytope P → Convex.affineDim P ≤ d → ∀ p ∈ P,
+      ∃ x : Fin n → E, (∀ i, x i ∈ skeleton P (κ i)) ∧ (n : ℝ)⁻¹ • ∑ i, x i = p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1809.01613/SkeletonBarycenters/Defs.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c463ff8aba30ad5c">
+<h3><a href="#d-c463ff8aba30ad5c">SkeletonBarycenters.Lambda</a></h3>
+<p>The set Λ(n, k) of arXiv:1809.01613, Section 3: the coefficient vectors λ with λᵢ &gt; 0, ∑ λᵢ = 1 and λ₁ ≥ ⋯ ≥ λₙ such that for every nk-polytope P ⊂ ℝ^{nk} with 0 ∈ P there are x₁, …, xₙ ∈ P^{(k)} with ∑ λᵢ xᵢ = 0.</p><pre class="source" tabindex="0"><code>def Lambda (n k : ℕ) : Set (Fin n → ℝ) :=
+  {w | (∀ i, 0 &lt; w i) ∧ ∑ i, w i = 1 ∧ Antitone w ∧
+    ∀ P : Set (Fin (n * k) → ℝ), Convex.IsPolytope P → Convex.affineDim P = n * k → 0 ∈ P →
+      ∃ x : Fin n → Fin (n * k) → ℝ, (∀ i, x i ∈ skeleton P k) ∧ ∑ i, w i • x i = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1809.01613/SkeletonBarycenters/Defs.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-539beed62e6569bb">
+<h3><a href="#d-539beed62e6569bb">SkeletonBarycenters.ctr</a></h3>
+<p>The barycenter (1/(d+1), …, 1/(d+1)) of Δ^d.</p><pre class="source" tabindex="0"><code>def ctr (d : ℕ) : Fin (d + 1) → ℝ := fun _ =&gt; ((d : ℝ) + 1)⁻¹</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1809.01613/SkeletonBarycenters/Defs.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aee460e557901833">
+<h3><a href="#d-aee460e557901833">SkeletonBarycenters.lemma24Point</a></h3>
+<p>The target point of arXiv:1809.01613, Lemma 2.4: d coordinates (d − 1/2)/(dn) and the last coordinate (n − d + 1/2)/n.</p><pre class="source" tabindex="0"><code>def lemma24Point (n d : ℕ) : Fin (d + 1) → ℝ :=
+  fun j =&gt; if j = Fin.last d then ((n : ℝ) - d + 1 / 2) / n else ((d : ℝ) - 1 / 2) / (d * n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1809.01613/SkeletonBarycenters/Defs.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb8a958ecb305754">
+<h3><a href="#d-fb8a958ecb305754">SkeletonBarycenters.ctr_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem ctr_mem (d : ℕ) : ctr d ∈ Simplex d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1809.01613/SkeletonBarycenters/Defs.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7588e06eb7ec26ef">
+<h3><a href="#d-7588e06eb7ec26ef">SkeletonBarycenters.lemma24Point_mem</a></h3>
+<p>The point of Lemma 2.4 lies in Δ^d for 1 ≤ d ≤ n.</p><pre class="source" tabindex="0"><code>theorem lemma24Point_mem {n d : ℕ} (hd : 1 ≤ d) (hdn : d ≤ n) : lemma24Point n d ∈ Simplex d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1809.01613/SkeletonBarycenters/Defs.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1809.01613/Audit.lean#L198">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1809.01613/">Barycenters of points in polytope skeleta</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.Polytope.Simplex/">TopComb.Polytope.Simplex</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/SkeletonBarycenters.Simplex/">SkeletonBarycenters.Simplex</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

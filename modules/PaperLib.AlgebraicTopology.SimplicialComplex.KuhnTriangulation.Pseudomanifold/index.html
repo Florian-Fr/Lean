@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.AlgebraicTopology.SimplicialComplex.KuhnTriangulation.Pseudomanifold · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>Pseudomanifold</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Freudenthal–Kuhn Complex, Partner Reflection, and Weak Pseudomanifold Structure</h1>
+<p>Partner simplex reflection kuhnPartner across codimension-one ridges, ridge classification for Kuhn simplices, the Freudenthal–Kuhn simplicial precomplex $\mathcal{K}_{d, N}$ (PreAbstractSimplicialComplex.kuhnComplex), face finiteness, purity, weak $d$-pseudomanifold structure, and coordinate-hyperplane localization of boundary $d$-ridges.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.AlgebraicTopology.SimplicialComplex.KuhnTriangulation.Pseudomanifold</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-294dc91c7dcdc829">
+<h3><a href="#d-294dc91c7dcdc829">kuhnPartner</a></h3>
+<p>Partner Kuhn (n + 1)-simplex across the k-th ridge of (b, π): shifting b and rotating π at the extremal vertices 0 and Fin.last (n + 1), and swapping the adjacent entries q.castSucc and q.succ at an interior vertex k = q.castSucc.succ.</p><pre class="source" tabindex="0"><code>def kuhnPartner {n : ℕ} (b : Fin (n + 1) → ℤ) (π : Equiv.Perm (Fin (n + 1)))
+    (k : Fin (n + 2)) : (Fin (n + 1) → ℤ) × Equiv.Perm (Fin (n + 1)) :=
+  if h0 : k = 0 then (b + Pi.single (π 0) 1, π * finRotate (n + 1))
+  else if hlast : k = Fin.last (n + 1) then
+    (b - Pi.single (π (Fin.last n)) 1, π * (finRotate (n + 1)).symm)
+  else
+    let q : Fin n := ⟨(k : ℕ) - 1, by
+      have := Fin.val_ne_zero_iff.mpr h0; have : (k : ℕ) ≠ n + 1 := fun h ↦ hlast (Fin.ext h)
+      have := k.isLt; omega⟩
+    (b, π * Equiv.swap q.castSucc q.succ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59406a2543ca5a17">
+<h3><a href="#d-59406a2543ca5a17">kuhnPartner_zero</a></h3>
+<p>Evaluation of kuhnPartner at the initial vertex 0.</p><pre class="source" tabindex="0"><code>theorem kuhnPartner_zero {n : ℕ} (b : Fin (n + 1) → ℤ) (π : Equiv.Perm (Fin (n + 1))) :
+    kuhnPartner b π 0 = (b + Pi.single (π 0) 1, π * finRotate (n + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe4d47651d219acc">
+<h3><a href="#d-fe4d47651d219acc">kuhnPartner_last</a></h3>
+<p>Evaluation of kuhnPartner at the final vertex Fin.last (n + 1).</p><pre class="source" tabindex="0"><code>theorem kuhnPartner_last {n : ℕ} (b : Fin (n + 1) → ℤ) (π : Equiv.Perm (Fin (n + 1))) :
+    kuhnPartner b π (Fin.last (n + 1)) =
+      (b - Pi.single (π (Fin.last n)) 1, π * (finRotate (n + 1)).symm)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80ffae93362c7979">
+<h3><a href="#d-80ffae93362c7979">kuhnPartner_castSucc_succ</a></h3>
+<p>Evaluation of kuhnPartner at an interior vertex q.castSucc.succ.</p><pre class="source" tabindex="0"><code>theorem kuhnPartner_castSucc_succ {n : ℕ} (b : Fin (n + 1) → ℤ) (π : Equiv.Perm (Fin (n + 1)))
+    (q : Fin n) :
+    kuhnPartner b π q.castSucc.succ = (b, π * Equiv.swap q.castSucc q.succ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e458418139edb3cf">
+<h3><a href="#d-e458418139edb3cf">PreAbstractSimplicialComplex.kuhnComplex</a></h3>
+<p>The Freudenthal–Kuhn simplicial precomplex $\mathcal{K}_{d, N}$ on CumulativeGridPoint d N, whose faces are the nonempty subsets of the $(d + 1)$-element vertex sets of all grid Kuhn $d$-simplices at resolution $N$.</p><pre class="source" tabindex="0"><code>def kuhnComplex (d N : ℕ) : PreAbstractSimplicialComplex (CumulativeGridPoint d N) where
+  faces := {τ : Finset (CumulativeGridPoint d N) | τ.Nonempty ∧
+    ∃ (b : Fin d → ℤ) (π : Equiv.Perm (Fin d)) (h : IsGridKuhnSimplex d N b π),
+      τ ⊆ gridKuhnSimplexFinset h}
+  isRelLowerSet_faces := fun {_} ⟨hτ, b, π, h, hsub⟩ ↦
+    ⟨hτ, fun _ hωτ hω ↦ ⟨hω, b, π, h, hωτ.trans hsub⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L493">Source · L493 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ca0de26c49aca869">
+<h3><a href="#d-ca0de26c49aca869">PreAbstractSimplicialComplex.kuhnComplex_def</a></h3>
+<p>Definitional equation for the face set of PreAbstractSimplicialComplex.kuhnComplex.</p><pre class="source" tabindex="0"><code>theorem kuhnComplex_def (d N : ℕ) :
+    (kuhnComplex d N).faces = {τ : Finset (CumulativeGridPoint d N) | τ.Nonempty ∧
+      ∃ (b : Fin d → ℤ) (π : Equiv.Perm (Fin d)) (h : IsGridKuhnSimplex d N b π),
+        τ ⊆ gridKuhnSimplexFinset h}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L501">Source · L501 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba6597d68e47d4c3">
+<h3><a href="#d-ba6597d68e47d4c3">PreAbstractSimplicialComplex.mem_kuhnComplex_iff</a></h3>
+<p>Membership characterization for PreAbstractSimplicialComplex.kuhnComplex d N: a finite set τ is a face iff it is nonempty and contained in some grid Kuhn $d$-simplex at resolution $N$.</p><pre class="source" tabindex="0"><code>@[simp, grind =] theorem mem_kuhnComplex_iff {d N : ℕ} {τ : Finset (CumulativeGridPoint d N)} :
+    τ ∈ kuhnComplex d N ↔ τ.Nonempty ∧
+      ∃ (b : Fin d → ℤ) (π : Equiv.Perm (Fin d)) (h : IsGridKuhnSimplex d N b π),
+        τ ⊆ gridKuhnSimplexFinset h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L508">Source · L508 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-843d245ca0b590aa">
+<h3><a href="#d-843d245ca0b590aa">PreAbstractSimplicialComplex.gridKuhnSimplexFinset_mem_kuhnComplex</a></h3>
+<p>The full vertex set gridKuhnSimplexFinset h of any grid Kuhn $d$-simplex belongs to kuhnComplex d N.</p><pre class="source" tabindex="0"><code>theorem gridKuhnSimplexFinset_mem_kuhnComplex {d N : ℕ} {b : Fin d → ℤ}
+    {π : Equiv.Perm (Fin d)} (h : IsGridKuhnSimplex d N b π) :
+    gridKuhnSimplexFinset h ∈ kuhnComplex d N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L515">Source · L515 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb45d65ae7684306">
+<h3><a href="#d-fb45d65ae7684306">PreAbstractSimplicialComplex.mem_kuhnComplex_and_card_eq_iff</a></h3>
+<p>Characterization of the $(d + 1)$-element faces ($d$-simplices) of kuhnComplex d N: they are precisely the vertex sets gridKuhnSimplexFinset h of grid Kuhn $d$-simplices.</p><pre class="source" tabindex="0"><code>theorem mem_kuhnComplex_and_card_eq_iff {d N : ℕ} {σ : Finset (CumulativeGridPoint d N)} :
+    (σ ∈ kuhnComplex d N ∧ σ.card = d + 1) ↔
+      ∃ (b : Fin d → ℤ) (π : Equiv.Perm (Fin d)) (h : IsGridKuhnSimplex d N b π),
+        σ = gridKuhnSimplexFinset h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L522">Source · L522 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d31930fc854f216b">
+<h3><a href="#d-d31930fc854f216b">PreAbstractSimplicialComplex.finite_faces_kuhnComplex</a></h3>
+<p>The Freudenthal–Kuhn complex $\mathcal{K}_{d, N}$ has finitely many faces.</p><pre class="source" tabindex="0"><code>theorem finite_faces_kuhnComplex (d N : ℕ) : (kuhnComplex d N).faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L531">Source · L531 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dababdd4ce12f299">
+<h3><a href="#d-dababdd4ce12f299">PreAbstractSimplicialComplex.isPure_kuhnComplex</a></h3>
+<p>The Freudenthal–Kuhn complex $\mathcal{K}_{d, N}$ is pure of dimension $d$.</p><pre class="source" tabindex="0"><code>theorem isPure_kuhnComplex (d N : ℕ) : (kuhnComplex d N).IsPure d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L534">Source · L534 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-779e6247453bbe81">
+<h3><a href="#d-779e6247453bbe81">PreAbstractSimplicialComplex.faces_kuhnComplex_zero_dim</a></h3>
+<p>In dimension $0$, the Freudenthal–Kuhn complex $\mathcal{K}_{0, N}$ has the unique singleton face {default}.</p><pre class="source" tabindex="0"><code>theorem faces_kuhnComplex_zero_dim (N : ℕ) :
+    (kuhnComplex 0 N).faces = {{(default : CumulativeGridPoint 0 N)}}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L541">Source · L541 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ae4f621c0acd971">
+<h3><a href="#d-9ae4f621c0acd971">PreAbstractSimplicialComplex.exists_erase_of_subset_gridKuhnSimplexFinset</a></h3>
+<p>Every (n + 1)-element subset ρ of the vertex set gridKuhnSimplexFinset h of a grid Kuhn (n + 1)-simplex is obtained by erasing a single vertex gridKuhnVertex h k.</p><pre class="source" tabindex="0"><code>theorem exists_erase_of_subset_gridKuhnSimplexFinset {n N : ℕ}
+    {b : Fin (n + 1) → ℤ} {π : Equiv.Perm (Fin (n + 1))}
+    (h : IsGridKuhnSimplex (n + 1) N b π) {ρ : Finset (CumulativeGridPoint (n + 1) N)}
+    (hsub : ρ ⊆ gridKuhnSimplexFinset h) (hcard : ρ.card = n + 1) :
+    ∃ k : Fin (n + 2), ρ = (gridKuhnSimplexFinset h).erase (gridKuhnVertex h k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L569">Source · L569 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d0789d69ca9e205">
+<h3><a href="#d-2d0789d69ca9e205">PreAbstractSimplicialComplex.incidentFacets_erase_subset_or_eq</a></h3>
+<p>Any (n + 1)-facet of kuhnComplex (n + 1) N incident to the k₁-th ridge of a grid Kuhn (n + 1)-simplex (b₁, π₁) is either (b₁, π₁) itself or its partner simplex kuhnPartner b₁ π₁ k₁.</p><pre class="source" tabindex="0"><code>theorem incidentFacets_erase_subset_or_eq {n N : ℕ}
+    {b₁ : Fin (n + 1) → ℤ} {π₁ : Equiv.Perm (Fin (n + 1))}
+    (hgrid₁ : IsGridKuhnSimplex (n + 1) N b₁ π₁) (k₁ : Fin (n + 2))
+    {ρ : Finset (CumulativeGridPoint (n + 1) N)} (hρcard : ρ.card = n + 1)
+    (hρ_eq : ρ = (gridKuhnSimplexFinset hgrid₁).erase (gridKuhnVertex hgrid₁ k₁))
+    {σ₂ : Finset (CumulativeGridPoint (n + 1) N)}
+    (hσ₂ : σ₂ ∈ (kuhnComplex (n + 1) N).incidentFacets (n + 1) ρ) :
+    σ₂ = gridKuhnSimplexFinset hgrid₁ ∨
+      ∃ hp : IsGridKuhnSimplex (n + 1) N (kuhnPartner b₁ π₁ k₁).1 (kuhnPartner b₁ π₁ k₁).2,
+        σ₂ = gridKuhnSimplexFinset hp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L586">Source · L586 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37de848340595f4c">
+<h3><a href="#d-37de848340595f4c">PreAbstractSimplicialComplex.isWeakPseudomanifold_kuhnComplex</a></h3>
+<p>The Freudenthal–Kuhn complex $\mathcal{K}_{d, N}$ is a weak $d$-pseudomanifold for all $d, N \in \mathbb{N}$.</p><pre class="source" tabindex="0"><code>theorem isWeakPseudomanifold_kuhnComplex (d N : ℕ) :
+    (kuhnComplex d N).IsWeakPseudomanifold d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L609">Source · L609 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77629863977b8dbc">
+<h3><a href="#d-77629863977b8dbc">PreAbstractSimplicialComplex.exists_weight_eq_zero_of_isBoundaryRidge_kuhnComplex</a></h3>
+<p>Every boundary $(n + 1)$-ridge $\rho$ of $\mathcal{K}_{n + 1, N}$ lies in some coordinate hyperplane $\{z \in V_{n + 1, N} \mid w_N(z)(i) = 0\}$ ($i \in \mathrm{Fin}(n + 2)$).</p><pre class="source" tabindex="0"><code>theorem exists_weight_eq_zero_of_isBoundaryRidge_kuhnComplex {n N : ℕ}
+    {ρ : Finset (CumulativeGridPoint (n + 1) N)}
+    (hb : (kuhnComplex (n + 1) N).IsBoundaryRidge (n + 1) ρ) :
+    ∃ i : Fin (n + 2), ∀ z ∈ ρ, kuhnBarycentricWeight (n + 1) N z.1 i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/KuhnTriangulation/Pseudomanifold.lean#L636">Source · L636 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.KuhnTriangulation.Grid/">PaperLib.AlgebraicTopology.SimplicialComplex.KuhnTriangulation.Grid</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.Pseudomanifold/">PaperLib.AlgebraicTopology.SimplicialComplex.Pseudomanifold</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.KuhnTriangulation.Boundary/">PaperLib.AlgebraicTopology.SimplicialComplex.KuhnTriangulation.Boundary</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.Sperner/">PaperLib.AlgebraicTopology.SimplicialComplex.Sperner</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

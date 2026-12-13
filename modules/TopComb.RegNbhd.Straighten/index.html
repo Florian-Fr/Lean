@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.RegNbhd.Straighten · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Straighten</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Straightening PL arcs (C3(b))</h1>
+<p>A polygonal arc in an open set U ⊆ ℝ^m (m ≥ 2) is carried onto a straight segment by a supported PL move (exists_straighten). The arc is a list of points, its free end first (arcSet, SimpleArc); two kinds of cone moves shorten it: * the *pull-back* (pullBack): the free end slides back along the last segment; * the *pivot* (pivot): a short last segment at a vertex z is turned into the continuation of the previous segment beyond z, so that the vertex disappears. Both are cone moves in thin boxes (…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.RegNbhd.Straighten</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-279a07cee806a96c">
+<h3><a href="#d-279a07cee806a96c">TopComb.RegNbhd.segment_union_of_mem</a></h3>
+<p>A segment splits at each of its points.</p><pre class="source" tabindex="0"><code>theorem segment_union_of_mem {w e p : E} (hp : p ∈ segment ℝ w e) :
+    segment ℝ w p ∪ segment ℝ p e = segment ℝ w e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f54a8aaddaac0dc">
+<h3><a href="#d-7f54a8aaddaac0dc">TopComb.RegNbhd.e0</a></h3>
+<p>The indicator vector of the coordinate 0.</p><pre class="source" tabindex="0"><code>def e0 : E := Pi.single 0 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6609d6884d141f77">
+<h3><a href="#d-6609d6884d141f77">TopComb.RegNbhd.diagEquiv</a></h3>
+<p>Diagonal scaling.</p><pre class="source" tabindex="0"><code>def diagEquiv (lam : Fin (n + 2) → ℝ) (hlam : ∀ i, lam i ≠ 0) : E ≃ₗ[ℝ] E :=
+  LinearEquiv.piCongrRight fun i =&gt; LinearEquiv.smulOfNeZero ℝ ℝ (lam i) (hlam i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a66e2e231de23af">
+<h3><a href="#d-9a66e2e231de23af">TopComb.RegNbhd.boxEquiv</a></h3>
+<p>The box z + B (diag lam ([0,2] × [-1,1]^(n+1))), as the image of [-1,1]^(n+2).</p><pre class="source" tabindex="0"><code>def boxEquiv (z : E) (B : E ≃ₗ[ℝ] E) (lam : Fin (n + 2) → ℝ) (hlam : ∀ i, lam i ≠ 0) :
+    E ≃ᴬ[ℝ] E :=
+  AffineEquiv.toContinuousAffineEquiv
+    (((AffineEquiv.constVAdd ℝ E e0).trans (diagEquiv lam hlam).toAffineEquiv).trans
+      (B.toAffineEquiv.trans (AffineEquiv.constVAdd ℝ E z)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac9ec7c10fff7137">
+<h3><a href="#d-ac9ec7c10fff7137">TopComb.RegNbhd.boxEquiv_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem boxEquiv_apply (z : E) (B : E ≃ₗ[ℝ] E) (lam : Fin (n + 2) → ℝ) (hlam : ∀ i, lam i ≠ 0)
+    (y : E) : boxEquiv z B lam hlam y = z + B (fun i =&gt; lam i * (e0 i + y i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-546febcc24a019d9">
+<h3><a href="#d-546febcc24a019d9">TopComb.RegNbhd.e0_apply_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem e0_apply_zero : (e0 : E) 0 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a67ad728a060065e">
+<h3><a href="#d-a67ad728a060065e">TopComb.RegNbhd.e0_apply_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem e0_apply_ne {i : Fin (n + 2)} (hi : i ≠ 0) : (e0 : E) i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6d719cf81f5f0ec">
+<h3><a href="#d-a6d719cf81f5f0ec">TopComb.RegNbhd.cubeGauge_neg_e0</a></h3>
+<p>The face point -e₀ lies on the frontier of the cube, as seen from any interior point.</p><pre class="source" tabindex="0"><code>theorem cubeGauge_neg_e0 {c : E} (hc : c ∈ openCube (n + 2)) : cubeGauge c (-e0) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3cc88a983edbdd91">
+<h3><a href="#d-3cc88a983edbdd91">TopComb.RegNbhd.boxEquiv_neg_e0</a></h3>
+<pre class="source" tabindex="0"><code>theorem boxEquiv_neg_e0 (z : E) (B : E ≃ₗ[ℝ] E) (lam : Fin (n + 2) → ℝ)
+    (hlam : ∀ i, lam i ≠ 0) : boxEquiv z B lam hlam (-e0) = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12adf9abaa9d5336">
+<h3><a href="#d-12adf9abaa9d5336">TopComb.RegNbhd.norm_apply_le_of_small</a></h3>
+<p>A bound on the part of B w outside the first k coordinates.</p><pre class="source" tabindex="0"><code>theorem norm_apply_le_of_small (B : E ≃ₗ[ℝ] E) {η : ℝ} (hη : 0 ≤ η) {w : E}
+    (hw : ∀ i, ‖w i‖ ≤ η) :
+    ‖B w‖ ≤ ‖LinearMap.toContinuousLinearMap (B : E →ₗ[ℝ] E)‖ * η</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56cd41fc363eea18">
+<h3><a href="#d-56cd41fc363eea18">TopComb.RegNbhd.isCompact_segment&#39;</a></h3>
+<p>Segments are compact.</p><pre class="source" tabindex="0"><code>theorem isCompact_segment&#39; (p e : E) : IsCompact (segment ℝ p e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d42940c45bff057">
+<h3><a href="#d-7d42940c45bff057">TopComb.RegNbhd.B_split</a></h3>
+<p>Splitting a vector into its 0-th coordinate and the rest.</p><pre class="source" tabindex="0"><code>theorem B_split (B : E ≃ₗ[ℝ] E) (w : E) : B w = w 0 • B e0 + B (w - w 0 • e0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3aef98a0ee78ba33">
+<h3><a href="#d-3aef98a0ee78ba33">TopComb.RegNbhd.rest_small</a></h3>
+<pre class="source" tabindex="0"><code>theorem rest_small {w : E} {η : ℝ} (hη : 0 ≤ η) (hw : ∀ i, i ≠ 0 → |w i| ≤ η) :
+    ∀ i, ‖(w - w 0 • (e0 : E)) i‖ ≤ η</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81c8486484cf8ba5">
+<h3><a href="#d-81c8486484cf8ba5">TopComb.RegNbhd.lineMap_rebase</a></h3>
+<p>Points of the lineMap from w, as p + t • (e - p).</p><pre class="source" tabindex="0"><code>theorem lineMap_rebase {w e : E} {s : ℝ} (hs : s ≠ 1) (t : ℝ) :
+    AffineMap.lineMap w e t =
+      AffineMap.lineMap w e s + ((t - s) / (1 - s)) • (e - AffineMap.lineMap w e s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b34390c9ff67f583">
+<h3><a href="#d-b34390c9ff67f583">TopComb.RegNbhd.pullBack</a></h3>
+<p>The pull-back move: the free end e of the last segment [w, e] slides back to any point e&#39; of the open segment.</p><pre class="source" tabindex="0"><code>theorem pullBack {U A&#39; : Set E} (hU : IsOpen U) (hA&#39; : IsCompact A&#39;) {w e e&#39; : E} (hwe : w ≠ e)
+    (he&#39; : e&#39; ∈ openSegment ℝ w e) (hdisj : ∀ x ∈ A&#39;, x ∈ segment ℝ w e → x = w)
+    (hsub : segment ℝ w e ⊆ U) :
+    ∃ Θ Θ&#39;, IsSuppMove U Θ Θ&#39; ∧ Θ &#39;&#39; (A&#39; ∪ segment ℝ w e) = A&#39; ∪ segment ℝ w e&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8224ba4af8707571">
+<h3><a href="#d-8224ba4af8707571">TopComb.RegNbhd.e1</a></h3>
+<p>The indicator vector of the coordinate 1.</p><pre class="source" tabindex="0"><code>def e1 : E := Pi.single 1 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L352">Source · L352 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a0dc9bff0afa8bc">
+<h3><a href="#d-3a0dc9bff0afa8bc">TopComb.RegNbhd.e1_apply_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem e1_apply_one : (e1 : E) 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L354">Source · L354 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-25ec9ede689e0d03">
+<h3><a href="#d-25ec9ede689e0d03">TopComb.RegNbhd.e1_apply_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem e1_apply_ne {i : Fin (n + 2)} (hi : i ≠ 1) : (e1 : E) i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L356">Source · L356 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ea81695aad82c0b">
+<h3><a href="#d-7ea81695aad82c0b">TopComb.RegNbhd.e0_apply_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem e0_apply_one : (e0 : E) 1 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L358">Source · L358 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b05d46a05e5b181">
+<h3><a href="#d-0b05d46a05e5b181">TopComb.RegNbhd.e1_apply_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem e1_apply_zero : (e1 : E) 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L360">Source · L360 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4d381a42b24e259">
+<h3><a href="#d-d4d381a42b24e259">TopComb.RegNbhd.B_split₂</a></h3>
+<pre class="source" tabindex="0"><code>theorem B_split₂ (B : E ≃ₗ[ℝ] E) (w : E) :
+    B w = w 0 • B e0 + w 1 • B e1 + B (w - w 0 • e0 - w 1 • e1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L362">Source · L362 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ac662f41c6a991e">
+<h3><a href="#d-3ac662f41c6a991e">TopComb.RegNbhd.rest_small₂</a></h3>
+<pre class="source" tabindex="0"><code>theorem rest_small₂ {w : E} {η : ℝ} (hη : 0 ≤ η) (hw : ∀ i, i ≠ 0 → i ≠ 1 → |w i| ≤ η) :
+    ∀ i, ‖(w - w 0 • (e0 : E) - w 1 • (e1 : E)) i‖ ≤ η</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L368">Source · L368 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b41b351b3999022">
+<h3><a href="#d-1b41b351b3999022">TopComb.RegNbhd.pivot</a></h3>
+<p>The pivot move. Let z ∉ A&#39; be the end of the segment [v, z] attached to A&#39;. A short last segment [z, c], not parallel to [v, z], is turned into a continuation [z, z + r (z - v)] of [v, z].</p><pre class="source" tabindex="0"><code>theorem pivot {U A&#39; : Set E} (hU : IsOpen U) (hA&#39; : IsCompact A&#39;) {v z : E} (hzA : z ∉ A&#39;)
+    (hzU : z ∈ U) (hvz : v ≠ z) :
+    ∃ δ₀ &gt; 0, ∀ c : E, ‖c - z‖ &lt; δ₀ → LinearIndependent ℝ ![c - z, z - v] →
+      ∃ r &gt; (0 : ℝ), ∃ Θ Θ&#39;, IsSuppMove U Θ Θ&#39; ∧
+        (∀ x ∈ segment ℝ z (z + r • (z - v)), x ∉ A&#39;) ∧
+        Θ &#39;&#39; (A&#39; ∪ segment ℝ v z ∪ segment ℝ z c) = A&#39; ∪ segment ℝ v (z + r • (z - v))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Straighten.lean#L384">Source · L384 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.RegNbhd.ConeMove/">TopComb.RegNbhd.ConeMove</a><span class="ref muted">Mathlib.Topology.MetricSpace.Thickening</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.RegNbhd.Arc/">TopComb.RegNbhd.Arc</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLMfd.PLSimplicial · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>PLSimplicial</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>PL maps become simplicial after subdividing domain and range</h1>
+<p>This is RS 2.14–2.16, range side, with given subpolyhedra on both sides.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLMfd.PLSimplicial</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLSimplicial.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-f54f84e77db194fb">
+<h3><a href="#d-f54f84e77db194fb">TopComb.exists_isSubdivision_chain_image</a></h3>
+<p>The core construction (complex level). Let f be affine on every simplex of a finite complex K₁ (with affine maps A σ), and let K₀₀ be a finite triangulation of f |K₁| in which a simplex whose open simplex meets f σ lies in f σ. Then a finite subdivision K&#39; of K₁ maps every simplex s onto the derived simplex {b τ₀, …, b τ_k} of a chain τ₀ ⊂ ⋯ ⊂ τ_k of K₀₀ (b the centroid), and every simplex of K&#39; lies in a simplex of K₁.</p><pre class="source" tabindex="0"><code>theorem exists_isSubdivision_chain_image [DecidableEq F] {K₁ : SimplicialComplex ℝ E}
+    (hK₁ : K₁.faces.Finite) {f : E → F} (A : Finset E → E →ᴬ[ℝ] F)
+    (hA : ∀ σ ∈ K₁.faces, EqOn f (A σ) (convexHull ℝ (σ : Set E)))
+    {K₀₀ : SimplicialComplex ℝ F} (hK₀₀ : K₀₀.faces.Finite) (hsp : K₀₀.space = f &#39;&#39; K₁.space)
+    (hadapt : ∀ σ ∈ K₁.faces, ∀ τ ∈ K₀₀.faces,
+      ∀ y ∈ intrinsicInterior ℝ (convexHull ℝ (τ : Set F)), y ∈ f &#39;&#39; convexHull ℝ (σ : Set E) →
+        convexHull ℝ (τ : Set F) ⊆ f &#39;&#39; convexHull ℝ (σ : Set E)) :
+    ∃ K&#39; : SimplicialComplex ℝ E, K&#39;.IsSubdivision K₁ ∧ K&#39;.faces.Finite ∧
+      ∀ s ∈ K&#39;.faces, (∃ c, IsChainIn hK₀₀.toFinset c ∧
+        s.image f = c.image fun t =&gt; t.centroid ℝ id) ∧
+        ∃ σ ∈ K₁.faces, convexHull ℝ (s : Set E) ⊆ convexHull ℝ (σ : Set E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLSimplicial.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a42e17bf249ff86">
+<h3><a href="#d-7a42e17bf249ff86">TopComb.IsCompactPolyhedron.exists_triangulation_simplicial</a></h3>
+<p>A PL map becomes simplicial after subdividing domain and range (RS 2.14–2.16). Let X be a compact polyhedron, f PL on X, P i ⊆ X and R j ⊆ f X finitely many compact subpolyhedra. Then there are triangulations K of X and L of f X in which every P i, respectively every R j, is a subcomplex, and such that f is simplicial from K to L: it maps the vertex set of every simplex of K onto the vertex set of a simplex of L, and it is affine on every simplex of K.</p><pre class="source" tabindex="0"><code>theorem IsCompactPolyhedron.exists_triangulation_simplicial [DecidableEq F] {X : Set E}
+    (hX : IsCompactPolyhedron X) {f : E → F} (hf : TauCeti.IsPLOn f X)
+    {ι κ : Type*} [Finite ι] [Finite κ]
+    {P : ι → Set E} (hP : ∀ i, IsCompactPolyhedron (P i)) (hPX : ∀ i, P i ⊆ X)
+    {R : κ → Set F} (hR : ∀ j, IsCompactPolyhedron (R j)) (hRX : ∀ j, R j ⊆ f &#39;&#39; X) :
+    ∃ (K : SimplicialComplex ℝ E) (L : SimplicialComplex ℝ F),
+      Triangulates K X ∧ Triangulates L (f &#39;&#39; X) ∧
+      (∀ i, Triangulates (subcomplexIn K (P i)) (P i)) ∧
+      (∀ j, Triangulates (subcomplexIn L (R j)) (R j)) ∧
+      ∀ s ∈ K.faces, s.image f ∈ L.faces ∧
+        ∃ A : E →ᴬ[ℝ] F, EqOn f A (convexHull ℝ (s : Set E))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLSimplicial.lean#L207">Source · L207 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PLMfd.lean#L286">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-76ad990f5f72e39b">
+<h3><a href="#d-76ad990f5f72e39b">TopComb.IsCompactPolyhedron.exists_triangulation_simplicial_of_affine</a></h3>
+<p>The projection form (&#34;triangulate so that the projection is simplicial and the sheets are subcomplexes&#34;, as slicing uses it): a continuous affine map p is simplicial for some triangulations of X and p X in which given subpolyhedra of X are subcomplexes.</p><pre class="source" tabindex="0"><code>theorem IsCompactPolyhedron.exists_triangulation_simplicial_of_affine [DecidableEq F] {X : Set E}
+    (hX : IsCompactPolyhedron X) (p : E →ᴬ[ℝ] F) {ι : Type*} [Finite ι] {P : ι → Set E}
+    (hP : ∀ i, IsCompactPolyhedron (P i)) (hPX : ∀ i, P i ⊆ X) :
+    ∃ (K : SimplicialComplex ℝ E) (L : SimplicialComplex ℝ F),
+      Triangulates K X ∧ Triangulates L (p &#39;&#39; X) ∧
+      (∀ i, Triangulates (subcomplexIn K (P i)) (P i)) ∧ ∀ s ∈ K.faces, s.image p ∈ L.faces</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/PLSimplicial.lean#L272">Source · L272 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PLMfd.lean#L296">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.PLMfd.LinearSimplicial/">TopComb.PLMfd.LinearSimplicial</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.MW.PLB.SlicingProof/">TopComb.MW.PLB.SlicingProof</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

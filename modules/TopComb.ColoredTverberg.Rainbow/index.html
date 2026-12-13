@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ColoredTverberg.Rainbow · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Rainbow</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Rainbow complexes and the standard BMZ coloring</h1>
+<p>The ordinary color classes have r - 1 consecutive vertices. The final vertex has its own color. The definition of a special cell includes the deleted-product cell conditions; its remaining clauses specify the distinguished singleton factor and the ordinary colors in every other factor.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ColoredTverberg.Rainbow</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-bccee39d89d943c4">
+<h3><a href="#d-bccee39d89d943c4">TopComb.Cx.rainbow</a></h3>
+<p>The complex of nonempty sets on which the coloring is injective.</p><pre class="source" tabindex="0"><code>def Cx.rainbow {N : ℕ} {ι : Type*} (col : Fin (N + 1) → ι) : Cx N where
+  faces := {σ | σ.Nonempty ∧ Set.InjOn col (σ : Set (Fin (N + 1)))}
+  nonempty_of_mem _ h := h.1
+  down_closed _ h _ hsub hne := ⟨hne, h.2.mono hsub⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e0cfdc9c9cca189">
+<h3><a href="#d-6e0cfdc9c9cca189">TopComb.Cx.mem_rainbow_faces</a></h3>
+<pre class="source" tabindex="0"><code>theorem Cx.mem_rainbow_faces {N : ℕ} {ι : Type*} {col : Fin (N + 1) → ι}
+    {σ : Finset (Fin (N + 1))} :
+    σ ∈ (Cx.rainbow col).faces ↔ σ.Nonempty ∧ Set.InjOn col (σ : Set (Fin (N + 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6260bc754a39df23">
+<h3><a href="#d-6260bc754a39df23">TopComb.bmzCol</a></h3>
+<p>The standard BMZ coloring: consecutive blocks of r - 1 vertices, then one singleton.</p><pre class="source" tabindex="0"><code>def bmzCol (r d : ℕ) (v : Fin ((r - 1) * (d + 1) + 1)) : Fin (d + 2) :=
+  if h : (v : ℕ) &lt; (r - 1) * (d + 1) then
+    ⟨(v : ℕ) / (r - 1), by
+      have hm : 0 &lt; r - 1 := by
+        by_contra hm
+        have hm&#39; : r - 1 = 0 := by omega
+        simp [hm&#39;] at h
+      have hv := (Nat.div_lt_iff_lt_mul hm).2 (by simpa [Nat.mul_comm] using h)
+      omega⟩
+  else Fin.last (d + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-238a92c67cb822c2">
+<h3><a href="#d-238a92c67cb822c2">TopComb.bmzCx</a></h3>
+<p>BMZ&#39;s rainbow complex.</p><pre class="source" tabindex="0"><code>abbrev bmzCx (r d : ℕ) : Cx ((r - 1) * (d + 1)) := Cx.rainbow (bmzCol r d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb7d2ab0f609c95e">
+<h3><a href="#d-eb7d2ab0f609c95e">TopComb.bmzVertex</a></h3>
+<p>The kth vertex of ordinary color c.</p><pre class="source" tabindex="0"><code>def bmzVertex (r d : ℕ) (c : Fin (d + 1)) (k : Fin (r - 1)) :
+    Fin ((r - 1) * (d + 1) + 1) :=
+  ⟨c.val * (r - 1) + k.val, by
+    have h := Nat.mul_le_mul_right (r - 1) c.isLt
+    have hk := k.isLt
+    nlinarith⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f42a5d0a4bb7d81d">
+<h3><a href="#d-f42a5d0a4bb7d81d">TopComb.bmzVertex_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzVertex_val (r d : ℕ) (c : Fin (d + 1)) (k : Fin (r - 1)) :
+    (bmzVertex r d c k : ℕ) = c.val * (r - 1) + k.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-244c9d1fd48aa783">
+<h3><a href="#d-244c9d1fd48aa783">TopComb.bmzCol_last</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzCol_last (r d : ℕ) :
+    bmzCol r d (Fin.last ((r - 1) * (d + 1))) = Fin.last (d + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c46aaf515b364a9">
+<h3><a href="#d-4c46aaf515b364a9">TopComb.bmzVertex_lt_last</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzVertex_lt_last (r d : ℕ) (c : Fin (d + 1)) (k : Fin (r - 1)) :
+    bmzVertex r d c k &lt; Fin.last ((r - 1) * (d + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d376da8860c5d00">
+<h3><a href="#d-3d376da8860c5d00">TopComb.bmzCol_bmzVertex</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzCol_bmzVertex (r d : ℕ) (c : Fin (d + 1)) (k : Fin (r - 1)) :
+    bmzCol r d (bmzVertex r d c k) = c.castSucc</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45817e410dc067f8">
+<h3><a href="#d-45817e410dc067f8">TopComb.bmzCol_eq_last_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzCol_eq_last_iff {r d : ℕ} (hr : 2 ≤ r)
+    {v : Fin ((r - 1) * (d + 1) + 1)} :
+    bmzCol r d v = Fin.last (d + 1) ↔ v = Fin.last ((r - 1) * (d + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-031a309fe2e8465e">
+<h3><a href="#d-031a309fe2e8465e">TopComb.bmzCol_monotone</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzCol_monotone (r d : ℕ) : Monotone (bmzCol r d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c7665986367b64c1">
+<h3><a href="#d-c7665986367b64c1">TopComb.bmzCol_lt_imp_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzCol_lt_imp_lt {r d : ℕ} {v w : Fin ((r - 1) * (d + 1) + 1)}
+    (h : bmzCol r d v &lt; bmzCol r d w) : v &lt; w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db1d3f5cca680c94">
+<h3><a href="#d-db1d3f5cca680c94">TopComb.bmzVertex_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzVertex_injective (r d : ℕ) (c : Fin (d + 1)) :
+    Function.Injective (bmzVertex r d c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6bd37b5149b45b96">
+<h3><a href="#d-6bd37b5149b45b96">TopComb.bmzCol_eq_castSucc_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem bmzCol_eq_castSucc_iff {r d : ℕ} (hr : 2 ≤ r)
+    (c : Fin (d + 1)) (v : Fin ((r - 1) * (d + 1) + 1)) :
+    bmzCol r d v = c.castSucc ↔ ∃ k : Fin (r - 1), bmzVertex r d c k = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6297a774d68fec8">
+<h3><a href="#d-d6297a774d68fec8">TopComb.card_bmzCol_fiber</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_bmzCol_fiber {r d : ℕ} (hr : 2 ≤ r) (c : Fin (d + 1)) :
+    (univ.filter fun v =&gt; bmzCol r d v = c.castSucc).card = r - 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81b2db1388b3b3ea">
+<h3><a href="#d-81b2db1388b3b3ea">TopComb.IsBMZSpecial</a></h3>
+<p>The special coincidence cells of the BMZ reference map.</p><pre class="source" tabindex="0"><code>def IsBMZSpecial (r d : ℕ)
+    (μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))) : Prop :=
+  IsPiCell (bmzCx r d) (fun _ =&gt; (r - 1) * (d + 1)) μ ∧
+    ∃ j : Fin r, μ j = {Fin.last ((r - 1) * (d + 1))} ∧
+      ∀ i, i ≠ j → ∀ c : Fin (d + 1), ∃ v ∈ μ i, bmzCol r d v = c.castSucc</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Rainbow.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.PL.Cochain/">TopComb.PL.Cochain</a></details>
+<details><summary>Imported by (6)</summary><a class="ref" href="../../modules/TopComb.ColoredTverberg.Cells/">TopComb.ColoredTverberg.Cells</a><a class="ref" href="../../modules/TopComb.ColoredTverberg.Config/">TopComb.ColoredTverberg.Config</a><a class="ref" href="../../modules/TopComb.ColoredTverberg.Extension/">TopComb.ColoredTverberg.Extension</a><a class="ref" href="../../modules/TopComb.ColoredTverberg.Packing/">TopComb.ColoredTverberg.Packing</a><a class="ref" href="../../modules/TopComb.ColoredTverberg.Statement/">TopComb.ColoredTverberg.Statement</a><a class="ref" href="../../modules/IntersectionPatterns.Colored/">IntersectionPatterns.Colored</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLMfd.NbhdCompareFix · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>NbhdCompareFix</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Comparing sublevel neighbourhoods, fixing the agreement set</h1>
+<p>TopComb.eventually_exists_sublevel_equiv_rel compares the small sublevel sets of two PL functions ψ₁, ψ₂ ≥ 0 with the same zero set by the derived map between their level points. This file adds one clause: the comparison map is the identity on any compact polyhedron Q on which ψ₁ = ψ₂ (eventually_exists_sublevel_equiv_fix_agree). It generalizes B4&#39;s eventually_exists_sublevel_equiv_fix (faces {ℓ = 0} of a convex P) to arbitrary Q in an arbitrary compact polyhedron P.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLMfd.NbhdCompareFix</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/NbhdCompareFix.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-f5913894ff5fe5d4">
+<h3><a href="#d-f5913894ff5fe5d4">TopComb.levelPt_congr</a></h3>
+<p>The level point of a face depends only on the values at its vertices.</p><pre class="source" tabindex="0"><code>theorem levelPt_congr {ψ₁ ψ₂ : E → ℝ} (ε : ℝ) {s : Finset E} (h : ∀ v ∈ s, ψ₁ v = ψ₂ v) :
+    levelPt ψ₁ ε s = levelPt ψ₂ ε s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/NbhdCompareFix.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-373d800cea1d851c">
+<h3><a href="#d-373d800cea1d851c">TopComb.derivedMap_eq_self</a></h3>
+<p>A derived map fixes a simplex on whose faces the two families of points agree.</p><pre class="source" tabindex="0"><code>theorem derivedMap_eq_self {s : Finset E} (hs : s ∈ K.faces)
+    (hbb : ∀ t ∈ K.faces, t ⊆ s → b t = b&#39; t) {x : E} (hx : x ∈ convexHull ℝ (s : Set E)) :
+    derivedMap Fs b b&#39; x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/NbhdCompareFix.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ca2bf65827eb715">
+<h3><a href="#d-2ca2bf65827eb715">TopComb.eventually_exists_sublevel_equiv_fix_agree</a></h3>
+<p>Comparison of small sublevel sets, preserving subpolyhedra and fixing the agreement set.</p><pre class="source" tabindex="0"><code>theorem eventually_exists_sublevel_equiv_fix_agree {P : Set E} (hP : IsCompactPolyhedron P)
+    {ψ₁ ψ₂ : E → ℝ} (h₁ : TauCeti.IsPLOn ψ₁ P) (h₂ : TauCeti.IsPLOn ψ₂ P) (hn₁ : ∀ x ∈ P, 0 ≤ ψ₁ x)
+    (hn₂ : ∀ x ∈ P, 0 ≤ ψ₂ x) (hZ : ∀ x ∈ P, ψ₁ x = 0 ↔ ψ₂ x = 0) {ι : Type*} [Finite ι]
+    {V : ι → Set E} (hV : ∀ i, IsCompactPolyhedron (V i)) (hVP : ∀ i, V i ⊆ P)
+    {Q : Set E} (hQ : IsCompactPolyhedron Q) (hQP : Q ⊆ P) (hQψ : ∀ x ∈ Q, ψ₁ x = ψ₂ x) :
+    ∀ᶠ ε in 𝓝[&gt;] (0 : ℝ), ∃ Φ Ψ : E → E, TauCeti.IsPLOn Φ P ∧ TauCeti.IsPLOn Ψ P ∧ MapsTo Φ P P ∧
+      MapsTo Ψ P P ∧ LeftInvOn Ψ Φ P ∧ LeftInvOn Φ Ψ P ∧
+      (∀ x ∈ P, (ψ₁ x ≤ ε ↔ ψ₂ (Φ x) ≤ ε) ∧ (ψ₁ x &lt; ε ↔ ψ₂ (Φ x) &lt; ε)) ∧
+      (∀ i, ∀ x ∈ P, Φ x ∈ V i ↔ x ∈ V i) ∧ ∀ x ∈ Q, Φ x = x ∧ Ψ x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/NbhdCompareFix.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PLMfd.lean#L394">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a5dd80d1fdeb9d12">
+<h3><a href="#d-a5dd80d1fdeb9d12">TopComb.eventually_exists_sublevel_plEquiv_fix</a></h3>
+<p>As a PLEquiv: small sublevel sets of ψ₁, ψ₂ (same zero set) are PL homeomorphic by a map that preserves the given subpolyhedra, matches the open sublevel sets, and is the identity on a compact polyhedron Q on which ψ₁ = ψ₂.</p><pre class="source" tabindex="0"><code>theorem eventually_exists_sublevel_plEquiv_fix {P : Set E} (hP : IsCompactPolyhedron P)
+    {ψ₁ ψ₂ : E → ℝ} (h₁ : TauCeti.IsPLOn ψ₁ P) (h₂ : TauCeti.IsPLOn ψ₂ P) (hn₁ : ∀ x ∈ P, 0 ≤ ψ₁ x)
+    (hn₂ : ∀ x ∈ P, 0 ≤ ψ₂ x) (hZ : ∀ x ∈ P, ψ₁ x = 0 ↔ ψ₂ x = 0) {ι : Type*} [Finite ι]
+    {V : ι → Set E} (hV : ∀ i, IsCompactPolyhedron (V i)) (hVP : ∀ i, V i ⊆ P)
+    {Q : Set E} (hQ : IsCompactPolyhedron Q) (hQP : Q ⊆ P) (hQψ : ∀ x ∈ Q, ψ₁ x = ψ₂ x) :
+    ∀ᶠ ε in 𝓝[&gt;] (0 : ℝ), ∃ Φ : PLEquiv {x ∈ P | ψ₁ x ≤ ε} {x ∈ P | ψ₂ x ≤ ε},
+      (∀ i, ∀ x : {x ∈ P | ψ₁ x ≤ ε}, (Φ.toHomeomorph x : E) ∈ V i ↔ (x : E) ∈ V i) ∧
+      (∀ x : {x ∈ P | ψ₁ x ≤ ε}, ψ₁ x &lt; ε ↔ ψ₂ (Φ.toHomeomorph x : E) &lt; ε) ∧
+      ∀ x : {x ∈ P | ψ₁ x ≤ ε}, (x : E) ∈ Q → (Φ.toHomeomorph x : E) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLMfd/NbhdCompareFix.lean#L191">Source · L191 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PLMfd.lean#L400">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.PLMfd.NbhdCompare/">TopComb.PLMfd.NbhdCompare</a></details>
+<details><summary>Imported by (7)</summary><a class="ref" href="../../modules/TopComb.MW.LML.BlockFacetGauge/">TopComb.MW.LML.BlockFacetGauge</a><a class="ref" href="../../modules/TopComb.MW.LML.RibbonNeighborhood/">TopComb.MW.LML.RibbonNeighborhood</a><a class="ref" href="../../modules/TopComb.MW.LML.TubeAngularMark/">TopComb.MW.LML.TubeAngularMark</a><a class="ref" href="../../modules/TopComb.MW.LML.TubeEquatorGauge/">TopComb.MW.LML.TubeEquatorGauge</a><a class="ref" href="../../modules/TopComb.MW.Main.LMLMarkedFace/">TopComb.MW.Main.LMLMarkedFace</a><a class="ref" href="../../modules/TopComb.Unknot.CornerC2/">TopComb.Unknot.CornerC2</a><a class="ref" href="../../modules/TopComb.Unknot.SublevelBall/">TopComb.Unknot.SublevelBall</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

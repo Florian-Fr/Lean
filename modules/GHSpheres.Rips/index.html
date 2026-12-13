@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHSpheres.Rips · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/GHSpheres/">GHSpheres</a><span>/</span>Rips</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2301.00246 &nbsp; / &nbsp; Module</span>
+<h1>Unrestricted Vietoris–Rips complexes and induced maps</h1>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import GHSpheres.Rips</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ccc7646dc649b95b">
+<h3><a href="#d-ccc7646dc649b95b">GHSpheres.relationComplex</a></h3>
+<p>The complex of nonempty finite cliques for a reflexive relation. This model also permits a simplex containing a vertex and its antipode.</p><pre class="source" tabindex="0"><code>def relationComplex {V : Type*} (R : V → V → Prop) (refl : ∀ v, R v v) : AbstractSimplicialComplex V where
+  faces := {s | s.Nonempty ∧ ∀ i ∈ s, ∀ j ∈ s, R i j}
+  isRelLowerSet_faces := fun _ h =&gt; ⟨h.1, fun _ hs hne =&gt; ⟨hne, fun i hi j hj =&gt; h.2 i (hs hi) j (hs hj)⟩⟩
+  singleton_mem i := by simpa using refl i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L19">Source · L19 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a30d17eca5d9164">
+<h3><a href="#d-6a30d17eca5d9164">GHSpheres.relationMap</a></h3>
+<p>An edge-preserving vertex map acts simplicially, without any continuity assumption on the original function.</p><pre class="source" tabindex="0"><code>def relationMap {V W : Type*} {R : V → V → Prop} {S : W → W → Prop}
+    (hr : ∀ v, R v v) (hs : ∀ w, S w w) (f : V → W) (hf : ∀ x y, R x y → S (f x) (f y)) :
+    SimplicialMap (relationComplex R hr).toPreAbstractSimplicialComplex
+      (relationComplex S hs).toPreAbstractSimplicialComplex where
+  toFun := f
+  map_face&#39; := by
+    intro σ hσ
+    refine ⟨hσ.1.image _, ?_⟩
+    intro x hx y hy
+    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hy
+    exact hf _ _ (hσ.2 i hi j hj)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-25e9254172f5c6d7">
+<h3><a href="#d-25e9254172f5c6d7">GHSpheres.ripsComplex</a></h3>
+<p>The weak Vietoris–Rips complex at any nonnegative radius. Its simplices are precisely the nonempty finite subsets of diameter at most r.</p><pre class="source" tabindex="0"><code>def ripsComplex (X : Type*) [PseudoMetricSpace X] {r : ℝ} (hr : 0 ≤ r) : AbstractSimplicialComplex X :=
+  relationComplex (fun x y =&gt; dist x y ≤ r) (fun x =&gt; (dist_self x).le.trans hr)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f338f1d217cb98a">
+<h3><a href="#d-7f338f1d217cb98a">GHSpheres.ripsMap</a></h3>
+<p>The simplicial map between two Vietoris–Rips complexes obtained by a one-scale bound.</p><pre class="source" tabindex="0"><code>def ripsMap (hr : 0 ≤ r) (hs : 0 ≤ s) (f : X → Y)
+    (respect : ∀ x y, dist x y ≤ r → dist (f x) (f y) ≤ s) :
+    SimplicialMap (ripsComplex X hr).toPreAbstractSimplicialComplex
+      (ripsComplex Y hs).toPreAbstractSimplicialComplex :=
+  relationMap _ _ f respect</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-913c559298c21d7f">
+<h3><a href="#d-913c559298c21d7f">GHSpheres.ripsAction</a></h3>
+<p>The action on the weak realization induced by a vertex isometry.</p><pre class="source" tabindex="0"><code>def ripsAction (hr : 0 ≤ r) (τ : X → X) (hτ : Isometry τ) :
+    C((ripsComplex X hr).Realization, (ripsComplex X hr).Realization) :=
+  (ripsMap hr hr τ (fun x y h =&gt; (hτ.dist_eq x y).le.trans h)).realizationMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61e0ac9cd6b2f288">
+<h3><a href="#d-61e0ac9cd6b2f288">GHSpheres.ripsMap_equivariant</a></h3>
+<p>Equivariance of the induced map, on all barycentric coordinates.</p><pre class="source" tabindex="0"><code>theorem ripsMap_equivariant (hr : 0 ≤ r) (hs : 0 ≤ s) (f : X → Y)
+    (respect : ∀ x y, dist x y ≤ r → dist (f x) (f y) ≤ s)
+    {τ : X → X} {σ : Y → Y} (hτ : Isometry τ) (hσ : Isometry σ) (odd : ∀ x, f (τ x) = σ (f x))
+    (z : (ripsComplex X hr).Realization) :
+    (ripsMap hr hs f respect).realizationMap (ripsAction hr τ hτ z) =
+      ripsAction hs σ hσ ((ripsMap hr hs f respect).realizationMap z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc6560d7bffe7e19">
+<h3><a href="#d-cc6560d7bffe7e19">GHSpheres.has_fixed_point_of_swapped_edge</a></h3>
+<p>A simplicial map interchanging the ends of an edge fixes its barycentric midpoint.</p><pre class="source" tabindex="0"><code>theorem has_fixed_point_of_swapped_edge {V : Type*} (K : AbstractSimplicialComplex V)
+    (m : SimplicialMap K.toPreAbstractSimplicialComplex K.toPreAbstractSimplicialComplex) (i j : V)
+    (face : {i,j} ∈ K) (hi : m i = j) (hj : m j = i) : ∃ x, m.realizationMap x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa06d87a19d375c5">
+<h3><a href="#d-aa06d87a19d375c5">GHSpheres.ripsAction_has_fixed_point_of_edge</a></h3>
+<p>An edge from a point to its involutive isometric image gives a fixed point on the weak realization.</p><pre class="source" tabindex="0"><code>theorem ripsAction_has_fixed_point_of_edge (hr : 0 ≤ r) {τ : X → X} (hτ : Isometry τ)
+    (hττ : Function.Involutive τ) (x : X) (h : dist x (τ x) ≤ r) : ∃ p, ripsAction hr τ hτ p = p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cfe738aa7eb60888">
+<h3><a href="#d-cfe738aa7eb60888">GHSpheres.lemma35</a></h3>
+<p>Lemma 3.5. A bound D on the distortion adds D to the radius of the target complex.</p><pre class="source" tabindex="0"><code>def lemma35 {D : ℝ} (hr : 0 ≤ r) (hD : 0 ≤ D) (f : X → Y)
+    (hd : Metric.mapEDistortion f ≤ ENNReal.ofReal D) :
+    SimplicialMap (ripsComplex X hr).toPreAbstractSimplicialComplex
+      (ripsComplex Y (add_nonneg hr hD)).toPreAbstractSimplicialComplex := by
+  apply ripsMap hr (add_nonneg hr hD) f
+  intro x y h
+  have bound := Metric.mapEDistortion_le_iff.mp hd x y
+  rw [edist_dist, ENNReal.ofReal_le_ofReal_iff hD, Real.dist_eq] at bound
+  linarith [(abs_le.mp bound).1]</code></pre>
+<div class="actions">
+<a href="../../results/2301.00246/d-cfe738aa7eb60888/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L105">Source · L105 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/Audit.lean#L83">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d7f9e8b4e0a387a4">
+<h3><a href="#d-d7f9e8b4e0a387a4">GHSpheres.lemma35_odd</a></h3>
+<p>The induced map of Lemma 3.5 respects given involutions whenever the vertex map does.</p><pre class="source" tabindex="0"><code>theorem lemma35_odd {D : ℝ} (hr : 0 ≤ r) (hD : 0 ≤ D) (f : X → Y)
+    (hd : Metric.mapEDistortion f ≤ ENNReal.ofReal D)
+    {τ : X → X} {σ : Y → Y} (hτ : Isometry τ) (hσ : Isometry σ) (odd : ∀ x, f (τ x) = σ (f x))
+    (z : (ripsComplex X hr).Realization) :
+    (lemma35 hr hD f hd).realizationMap (ripsAction hr τ hτ z) =
+      ripsAction (add_nonneg hr hD) σ hσ ((lemma35 hr hD f hd).realizationMap z)</code></pre>
+<div class="actions">
+<a href="../../results/2301.00246/d-d7f9e8b4e0a387a4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L116">Source · L116 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/Audit.lean#L87">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-00552ad30c01f218">
+<h3><a href="#d-00552ad30c01f218">GHSpheres.extendedRips</a></h3>
+<p>The Vietoris–Rips complex at an extended radius, with every finite set a simplex at infinity.</p><pre class="source" tabindex="0"><code>def extendedRips (X : Type*) [PseudoMetricSpace X] (r : ℝ≥0∞) : AbstractSimplicialComplex X :=
+  relationComplex (fun x y =&gt; edist x y ≤ r) (by simp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85b3689db783c570">
+<h3><a href="#d-85b3689db783c570">GHSpheres.lemma35_extended</a></h3>
+<p>Lemma 3.5 with the exact distortion as shift, including infinite distortion.</p><pre class="source" tabindex="0"><code>def lemma35_extended (r : ℝ≥0∞) (f : X → Y) :
+    SimplicialMap (extendedRips X r).toPreAbstractSimplicialComplex
+      (extendedRips Y (r + Metric.mapEDistortion f)).toPreAbstractSimplicialComplex := by
+  apply relationMap _ _ f
+  intro x y hxy
+  have absBound := Metric.edist_dist_le_mapEDistortion f x y
+  rw [edist_dist, Real.dist_eq] at absBound
+  have upper : dist (f x) (f y) ≤ dist x y + |dist x y - dist (f x) (f y)| := by
+    linarith [neg_le_abs (dist x y - dist (f x) (f y))]
+  calc
+    edist (f x) (f y) = ENNReal.ofReal (dist (f x) (f y)) := edist_dist _ _
+    _ ≤ ENNReal.ofReal (dist x y + |dist x y - dist (f x) (f y)|) := ENNReal.ofReal_le_ofReal upper
+    _ = edist x y + ENNReal.ofReal |dist x y - dist (f x) (f y)| := by
+      rw [edist_dist, ENNReal.ofReal_add dist_nonneg (abs_nonneg _)]
+    _ ≤ r + Metric.mapEDistortion f := add_le_add hxy absBound</code></pre>
+<div class="actions">
+<a href="../../results/2301.00246/d-85b3689db783c570/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L129">Source · L129 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/Audit.lean#L91">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6d550605ba2f2cd5">
+<h3><a href="#d-6d550605ba2f2cd5">GHSpheres.extendedRipsAction</a></h3>
+<p>The isometric vertex action on an extended-radius weak realization.</p><pre class="source" tabindex="0"><code>def extendedRipsAction (r : ℝ≥0∞) {τ : X → X} (hτ : Isometry τ) :
+    C((extendedRips X r).Realization, (extendedRips X r).Realization) :=
+  (relationMap (R := fun x y =&gt; edist x y ≤ r) (S := fun x y =&gt; edist x y ≤ r)
+    (by simp) (by simp) τ (fun x y h =&gt; (hτ.edist_eq x y).le.trans h)).realizationMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d42762ed24e4941d">
+<h3><a href="#d-d42762ed24e4941d">GHSpheres.extendedRipsAction_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem extendedRipsAction_val (r : ℝ≥0∞) {τ : X → X} (hτ : Isometry τ) (x : (extendedRips X r).Realization) :
+    (extendedRipsAction r hτ x).1 = Finsupp.mapDomain τ x.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-542628c979539d88">
+<h3><a href="#d-542628c979539d88">GHSpheres.lemma35_extended_odd</a></h3>
+<p>Equivariance at the exact shift, including when the target complex is the whole simplex.</p><pre class="source" tabindex="0"><code>theorem lemma35_extended_odd (r : ℝ≥0∞) (f : X → Y) {τ : X → X} {σ : Y → Y}
+    (hτ : Isometry τ) (hσ : Isometry σ) (odd : ∀ x, f (τ x) = σ (f x))
+    (z : (extendedRips X r).Realization) :
+    (lemma35_extended r f).realizationMap (extendedRipsAction r hτ z) =
+      extendedRipsAction (r + Metric.mapEDistortion f) hσ ((lemma35_extended r f).realizationMap z)</code></pre>
+<div class="actions">
+<a href="../../results/2301.00246/d-542628c979539d88/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/GHSpheres/Rips.lean#L157">Source · L157 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2301.00246/Audit.lean#L95">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2301.00246/">Gromov–Hausdorff distances, Borsuk–Ulam theorems, and Vietoris–Rips complexes</a><h2>Referenced by</h2>
+<a href="../../papers/2301.00246/">Gromov–Hausdorff distances, Borsuk–Ulam theorems, and Vietoris–Rips complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Index.FlagComplex/">TopComb.Index.FlagComplex</a><a class="ref" href="../../modules/PaperLib.Topology.MetricSpace.Correspondence/">PaperLib.Topology.MetricSpace.Correspondence</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/GHSpheres.AllScales/">GHSpheres.AllScales</a><a class="ref" href="../../modules/GHSpheres.ModulusRips/">GHSpheres.ModulusRips</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

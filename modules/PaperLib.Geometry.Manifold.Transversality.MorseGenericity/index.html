@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Geometry.Manifold.Transversality.MorseGenericity · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>MorseGenericity</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Generic Nondegeneracy for Parametric Families of Smooth Functions</h1>
+<p>This module establishes the parametric Morse genericity theorem (Morse and Cairns, *Critical Point Theory in Global Analysis and Differential Topology*, Theorem 6.3): for a C² function U : E × P → ℝ on an open subset W ⊆ E × P of finite-dimensional real normed spaces, if the total Fréchet derivative of the fiber differential (x, a) ↦ fderiv ℝ (fun y ↦ U (y, a)) x is surjective onto E →L[ℝ] ℝ at every parameter-dependent critical point (x, a) ∈ W, then for additive-Haar-almost every parameter a :…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Geometry.Manifold.Transversality.MorseGenericity</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Manifold/Transversality/MorseGenericity.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c91fe9707bf54598">
+<h3><a href="#d-c91fe9707bf54598">Manifold.ae_hasNondegenerateCriticalPointsOn_parametric</a></h3>
+<p>Parametric Morse Genericity Theorem. Let E and P be finite-dimensional real normed spaces, ν an additive Haar measure on P, W ⊆ E × P an open set, and U : E × P → ℝ a C² function on W. Suppose that at every parameter-dependent critical point (x, a) ∈ W (meaning fderiv ℝ (fun y ↦ U (y, a)) x = 0), the total Fréchet derivative of the fiber differential (x, a) ↦ fderiv ℝ (fun y ↦ U (y, a)) x is surjective onto E →L[ℝ] ℝ. Then for ν-almost every parameter a : P, every critical point x of y ↦ U (y, a) with (x, a) ∈ W is nondegenerate.</p><pre class="source" tabindex="0"><code>theorem ae_hasNondegenerateCriticalPointsOn_parametric
+    [FiniteDimensional ℝ E] [FiniteDimensional ℝ P]
+    [MeasurableSpace P] [BorelSpace P] (ν : Measure P) [ν.IsAddHaarMeasure]
+    {W : Set (E × P)} (hW : IsOpen W) {U : E × P → ℝ} (hU : ContDiffOn ℝ 2 U W)
+    (hsurj : ∀ ⦃x : E⦄ ⦃a : P⦄, (x, a) ∈ W → fderiv ℝ (fun y ↦ U (y, a)) x = 0 →
+      Surjective (fderiv ℝ (fun z : E × P ↦ fderiv ℝ (fun y ↦ U (y, z.2)) z.1) (x, a))) :
+    ∀ᵐ a ∂ν, TauCeti.HasNondegenerateCriticalPointsOn (fun y ↦ U (y, a)) {x | (x, a) ∈ W}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Manifold/Transversality/MorseGenericity.lean#L297">Source · L297 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c7514d9c18f677ce">
+<h3><a href="#d-c7514d9c18f677ce">Manifold.ae_forall_isInvertible_fderiv_fderiv_parametric</a></h3>
+<p>Explicit second-derivative invertibility formulation of Manifold.ae_hasNondegenerateCriticalPointsOn_parametric: for ν-almost every a : P, at every critical point x with (x, a) ∈ W, the second derivative fderiv ℝ (fderiv ℝ fun y ↦ U (y, a)) x is invertible.</p><pre class="source" tabindex="0"><code>theorem ae_forall_isInvertible_fderiv_fderiv_parametric
+    [FiniteDimensional ℝ E] [FiniteDimensional ℝ P]
+    [MeasurableSpace P] [BorelSpace P] (ν : Measure P) [ν.IsAddHaarMeasure]
+    {W : Set (E × P)} (hW : IsOpen W) {U : E × P → ℝ} (hU : ContDiffOn ℝ 2 U W)
+    (hsurj : ∀ ⦃x : E⦄ ⦃a : P⦄, (x, a) ∈ W → fderiv ℝ (fun y ↦ U (y, a)) x = 0 →
+      Surjective (fderiv ℝ (fun z : E × P ↦ fderiv ℝ (fun y ↦ U (y, z.2)) z.1) (x, a))) :
+    ∀ᵐ a ∂ν, ∀ x : E, (x, a) ∈ W → fderiv ℝ (fun y ↦ U (y, a)) x = 0 →
+      (fderiv ℝ (fderiv ℝ fun y ↦ U (y, a)) x).IsInvertible</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Manifold/Transversality/MorseGenericity.lean#L332">Source · L332 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1639f4c0125c8509">
+<h3><a href="#d-1639f4c0125c8509">Manifold.surjective_fderiv_param_of_basis_matrixRank</a></h3>
+<p>Unified basis matrix-rank surjectivity bridge: if the d × (d + δ) mixed Hessian block matrix of U at (x, a) relative to finite bases bE and bP has row rank d, then the total Fréchet derivative of (x, a) ↦ fderiv ℝ (fun y ↦ U (y, a)) x at (x, a) is surjective.</p><pre class="source" tabindex="0"><code>theorem surjective_fderiv_param_of_basis_matrixRank {E P : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup P] [NormedSpace ℝ P]
+    {d δ : ℕ} (bE : Module.Basis (Fin d) ℝ E) (bP : Module.Basis (Fin δ) ℝ P)
+    {U : E × P → ℝ} {x : E} {a : P}
+    (hΦ : DifferentiableAt ℝ (fun z : E × P ↦ fderiv ℝ (fun y ↦ U (y, z.2)) z.1) (x, a))
+    (hrank : (Matrix.of fun (i : Fin d) (j : Fin d ⊕ Fin δ) ↦
+      fderiv ℝ (fun z : E × P ↦ fderiv ℝ (fun y ↦ U (y, z.2)) z.1 (bE i)) (x, a)
+        (Sum.elim (fun i&#39; ↦ (bE i&#39;, 0)) (fun k ↦ (0, bP k)) j)).rank = d) :
+    Surjective (fderiv ℝ (fun z : E × P ↦ fderiv ℝ (fun y ↦ U (y, z.2)) z.1) (x, a))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Manifold/Transversality/MorseGenericity.lean#L353">Source · L353 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b551dd683c83991e">
+<h3><a href="#d-b551dd683c83991e">Manifold.surjective_fderiv_param_of_matrixRank</a></h3>
+<p>On EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin δ), if the d × (d + δ) mixed Hessian block matrix of U at (x, a) has row rank d, then the total Fréchet derivative of (x, a) ↦ fderiv ℝ (fun y ↦ U (y, a)) x at (x, a) is surjective.</p><pre class="source" tabindex="0"><code>theorem surjective_fderiv_param_of_matrixRank {d δ : ℕ}
+    {U : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin δ) → ℝ}
+    {x : EuclideanSpace ℝ (Fin d)} {a : EuclideanSpace ℝ (Fin δ)}
+    (hΦ : DifferentiableAt ℝ
+      (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin δ) ↦
+        fderiv ℝ (fun y ↦ U (y, z.2)) z.1) (x, a))
+    (hrank : (Matrix.of fun (i : Fin d) (j : Fin d ⊕ Fin δ) ↦
+      fderiv ℝ (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin δ) ↦
+        fderiv ℝ (fun y ↦ U (y, z.2)) z.1 (EuclideanSpace.single i 1)) (x, a)
+        (Sum.elim (fun i&#39; ↦ (EuclideanSpace.single i&#39; 1, 0))
+          (fun k ↦ (0, EuclideanSpace.single k 1)) j)).rank = d) :
+    Surjective (fderiv ℝ
+      (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin δ) ↦
+        fderiv ℝ (fun y ↦ U (y, z.2)) z.1) (x, a))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Manifold/Transversality/MorseGenericity.lean#L397">Source · L397 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddc65e629320ad02">
+<h3><a href="#d-ddc65e629320ad02">Manifold.ae_hasNondegenerateCriticalPointsOn_parametric_of_matrixRank</a></h3>
+<p>Coordinate Matrix-Rank Corollary (EuclideanSpace). If U is C² on an open set W ⊆ EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin δ) and the d × (d + δ) mixed Hessian block matrix has row rank d at every critical point (x, a) ∈ W, then for ν-almost every parameter a, every critical point x of y ↦ U (y, a) with (x, a) ∈ W is nondegenerate.</p><pre class="source" tabindex="0"><code>theorem ae_hasNondegenerateCriticalPointsOn_parametric_of_matrixRank {d δ : ℕ}
+    [MeasurableSpace (EuclideanSpace ℝ (Fin δ))] [BorelSpace (EuclideanSpace ℝ (Fin δ))]
+    (ν : Measure (EuclideanSpace ℝ (Fin δ))) [ν.IsAddHaarMeasure]
+    {W : Set (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin δ))} (hW : IsOpen W)
+    {U : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin δ) → ℝ} (hU : ContDiffOn ℝ 2 U W)
+    (hrank : ∀ ⦃x : EuclideanSpace ℝ (Fin d)⦄ ⦃a : EuclideanSpace ℝ (Fin δ)⦄,
+      (x, a) ∈ W → fderiv ℝ (fun y ↦ U (y, a)) x = 0 →
+      (Matrix.of fun (i : Fin d) (j : Fin d ⊕ Fin δ) ↦
+        fderiv ℝ (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin δ) ↦
+          fderiv ℝ (fun y ↦ U (y, z.2)) z.1 (EuclideanSpace.single i 1)) (x, a)
+          (Sum.elim (fun i&#39; ↦ (EuclideanSpace.single i&#39; 1, 0))
+            (fun k ↦ (0, EuclideanSpace.single k 1)) j)).rank = d) :
+    ∀ᵐ a ∂ν, TauCeti.HasNondegenerateCriticalPointsOn (fun y ↦ U (y, a)) {x | (x, a) ∈ W}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Manifold/Transversality/MorseGenericity.lean#L419">Source · L419 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e1080a3e517cdf6">
+<h3><a href="#d-2e1080a3e517cdf6">Manifold.ae_hasNondegenerateCriticalPointsOn_parametric_pi_of_matrixRank</a></h3>
+<p>Coordinate Matrix-Rank Corollary (Fin d → ℝ). Coordinate formulation of Manifold.ae_hasNondegenerateCriticalPointsOn_parametric_of_matrixRank on (Fin d → ℝ) × (Fin δ → ℝ) using standard basis vectors Pi.single.</p><pre class="source" tabindex="0"><code>theorem ae_hasNondegenerateCriticalPointsOn_parametric_pi_of_matrixRank {d δ : ℕ}
+    (ν : Measure (Fin δ → ℝ)) [ν.IsAddHaarMeasure]
+    {W : Set ((Fin d → ℝ) × (Fin δ → ℝ))} (hW : IsOpen W)
+    {U : (Fin d → ℝ) × (Fin δ → ℝ) → ℝ} (hU : ContDiffOn ℝ 2 U W)
+    (hrank : ∀ ⦃x : Fin d → ℝ⦄ ⦃a : Fin δ → ℝ⦄,
+      (x, a) ∈ W → fderiv ℝ (fun y ↦ U (y, a)) x = 0 →
+      (Matrix.of fun (i : Fin d) (j : Fin d ⊕ Fin δ) ↦
+        fderiv ℝ (fun z : (Fin d → ℝ) × (Fin δ → ℝ) ↦
+          fderiv ℝ (fun y ↦ U (y, z.2)) z.1 (Pi.single i 1)) (x, a)
+          (Sum.elim (fun i&#39; ↦ (Pi.single i&#39; 1, 0))
+            (fun k ↦ (0, Pi.single k 1)) j)).rank = d) :
+    ∀ᵐ a ∂ν, TauCeti.HasNondegenerateCriticalPointsOn (fun y ↦ U (y, a)) {x | (x, a) ∈ W}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Manifold/Transversality/MorseGenericity.lean#L439">Source · L439 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f67624e8ad2ebf19">
+<h3><a href="#d-f67624e8ad2ebf19">Manifold.surjective_fderiv_param_half_norm_sq</a></h3>
+<p>Non-vacuity surjectivity check. The quadratic family U (x, a) = (1 / 2) * ‖x - a‖ ^ 2 on EuclideanSpace ℝ (Fin d) has surjective total fiber differential at every point (x, a).</p><pre class="source" tabindex="0"><code>theorem surjective_fderiv_param_half_norm_sq (d : ℕ)
+    (x a : EuclideanSpace ℝ (Fin d)) :
+    Surjective (fderiv ℝ
+      (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦
+        fderiv ℝ (fun y ↦ (1 / 2 : ℝ) * ‖y - z.2‖ ^ 2) z.1) (x, a))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Manifold/Transversality/MorseGenericity.lean#L486">Source · L486 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3227a82818fff019">
+<h3><a href="#d-3227a82818fff019">Manifold.hasNondegenerateCriticalPointsOn_half_norm_sq</a></h3>
+<p>For every parameter a : EuclideanSpace ℝ (Fin d), the quadratic function y ↦ (1 / 2) * ‖y - a‖ ^ 2 has only nondegenerate critical points on univ (namely y = a).</p><pre class="source" tabindex="0"><code>theorem hasNondegenerateCriticalPointsOn_half_norm_sq (d : ℕ)
+    (a : EuclideanSpace ℝ (Fin d)) :
+    TauCeti.HasNondegenerateCriticalPointsOn
+      (fun y : EuclideanSpace ℝ (Fin d) ↦ (1 / 2 : ℝ) * ‖y - a‖ ^ 2) univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Manifold/Transversality/MorseGenericity.lean#L506">Source · L506 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea7e6fd2db47ce1b">
+<h3><a href="#d-ea7e6fd2db47ce1b">Manifold.ae_hasNondegenerateCriticalPointsOn_half_norm_sq</a></h3>
+<p>Almost-everywhere corollary on the quadratic family U (x, a) = (1 / 2) * ‖x - a‖ ^ 2 via Manifold.ae_hasNondegenerateCriticalPointsOn_parametric.</p><pre class="source" tabindex="0"><code>theorem ae_hasNondegenerateCriticalPointsOn_half_norm_sq (d : ℕ)
+    [MeasurableSpace (EuclideanSpace ℝ (Fin d))] [BorelSpace (EuclideanSpace ℝ (Fin d))]
+    (ν : Measure (EuclideanSpace ℝ (Fin d))) [ν.IsAddHaarMeasure] :
+    ∀ᵐ a ∂ν, TauCeti.HasNondegenerateCriticalPointsOn
+      (fun y : EuclideanSpace ℝ (Fin d) ↦ (1 / 2 : ℝ) * ‖y - a‖ ^ 2) univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Geometry/Manifold/Transversality/MorseGenericity.lean#L534">Source · L534 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (9)</summary><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span><span class="ref muted">Mathlib.LinearAlgebra.Matrix.Rank</span><span class="ref muted">Mathlib.MeasureTheory.Measure.Haar.Basic</span><span class="ref muted">TauCeti.Analysis.Calculus.Morse.Basic</span><span class="ref muted">Mathlib.Analysis.InnerProductSpace.Calculus</span><span class="ref muted">Mathlib.Analysis.InnerProductSpace.Dual</span><span class="ref muted">TauCeti.Analysis.Calculus.ImplicitFunctionTheorem</span><span class="ref muted">TauCeti.Analysis.Calculus.Sard.EqualDimension</span><span class="ref muted">TauCeti.Analysis.Normed.Module.FiniteDimension</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopologicalFLM.Perturbation/">TopologicalFLM.Perturbation</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

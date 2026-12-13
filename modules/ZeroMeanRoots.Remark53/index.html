@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroMeanRoots.Remark53 · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/ZeroMeanRoots/">ZeroMeanRoots</a><span>/</span>Remark53</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2503.19729 &nbsp; / &nbsp; Module</span>
+<h1>Remark 5.3: the Čech complex of balls of the torus</h1>
+<p>The nerve (Čech complex) of the closed balls of radius r ≥ 0 of (S¹)^n (cechTorus n hr) has the points of the torus as vertices (the centers of the balls); a nonempty finite set of centers is a face when the balls around them have a common point. Its realization carries the weak topology.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ZeroMeanRoots.Remark53</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Remark53.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-ccb7a33c8b6bc68b">
+<h3><a href="#d-ccb7a33c8b6bc68b">ZeroMeanRoots.cechTorus</a></h3>
+<p>The nerve (Čech complex) of the closed balls of radius r ≥ 0 in (S¹)^n: the vertices are the centers, and a nonempty finite set σ of centers is a face when ⋂_{c ∈ σ} B(c, r) ≠ ∅.</p><pre class="source" tabindex="0"><code>def cechTorus (n : ℕ) {r : ℝ} (hr : 0 ≤ r) : AbstractSimplicialComplex (Torus n) where
+  faces := {σ ∈ {σ : Finset (Torus n) | (⋂ c ∈ σ, closedBall c r).Nonempty} | σ.Nonempty}
+  isRelLowerSet_faces := IsLowerSet.isRelLowerSet_sep _ fun σ τ hτσ ⟨y, hy⟩ =&gt; ⟨y, by
+    simp only [Set.mem_iInter] at hy ⊢
+    exact fun c hc =&gt; hy c (hτσ hc)⟩
+  singleton_mem v := ⟨⟨v, by simpa using hr⟩, Finset.singleton_nonempty v⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Remark53.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-75a1a1a34d2c844f">
+<h3><a href="#d-75a1a1a34d2c844f">ZeroMeanRoots.mem_cechTorus</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cechTorus {r : ℝ} (hr : 0 ≤ r) {σ : Finset (Torus n)} :
+    σ ∈ cechTorus n hr ↔ (⋂ c ∈ σ, closedBall c r).Nonempty ∧ σ.Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Remark53.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1319d32761616b0">
+<h3><a href="#d-c1319d32761616b0">ZeroMeanRoots.remark_5_3</a></h3>
+<p>Remark 5.3 of arXiv:2503.19729, first part. Let Σ be the nerve (Čech complex) of the closed balls of radius r in (S¹)^n. If Σ is c-connected, then every multivariate trigonometric polynomial with spectrum S ⊆ ℕ^n ∖ {0} of size at most (c + 1)/2 has a zero on every closed ball of radius r.</p><pre class="source" tabindex="0"><code>theorem remark_5_3 {c : ℕ} {r : ℝ} (hr : 0 ≤ r)
+    (hconn : TopologicalSpace.IsNConnected c (cechTorus n hr).Realization)
+    (S : Finset (Fin n → ℕ)) (hS0 : 0 ∉ S) (hcard : (S.card : ℝ) ≤ (c + 1) / 2)
+    {f : Torus n → ℝ} (hf : IsMultiTrigPoly S f) (x : Torus n) :
+    ∃ t ∈ closedBall x r, f t = 0</code></pre>
+<div class="actions">
+<a href="../../results/2503.19729/d-c1319d32761616b0/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/ZeroMeanRoots/Remark53.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2503.19729/Audit.lean#L226">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2503.19729/">Roots of real-valued zero mean maps: Compositions of linear functionals and equivariant maps</a><h2>Referenced by</h2>
+<a href="../../papers/2503.19729/">Roots of real-valued zero mean maps: Compositions of linear functionals and equivariant maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/ZeroMeanRoots.Multivariate/">ZeroMeanRoots.Multivariate</a><a class="ref" href="../../modules/TopComb.OddMaps.RipsUpper/">TopComb.OddMaps.RipsUpper</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.FreeQuotientCovering/">PaperLib.AlgebraicTopology.SimplicialComplex.FreeQuotientCovering</a></details>
+<details><summary>Imported by (0)</summary><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

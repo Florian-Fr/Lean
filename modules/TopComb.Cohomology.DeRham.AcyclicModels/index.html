@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cohomology.DeRham.AcyclicModels · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>AcyclicModels</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Acyclic models for products of forms on simplices</h1>
+<p>Acyclic models for the product of forms on simplices. A model is a family of graded real vector spaces A n k (forms of degree k on the n-simplex) with a differential, face maps, a contracting homotopy and a bilinear &#34;defect&#34; D that satisfies a Leibniz rule with respect to the faces. A homotopy h is built by recursion on the dimension; for closed forms the defect on an (n+1)-simplex is the alternating sum of h over its faces (defect_eq). Applied to the integral of a wedge product minus the Alexan…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cohomology.DeRham.AcyclicModels</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-6ff80278829b0306">
+<h3><a href="#d-6ff80278829b0306">TopComb.AcyclicModels.Models</a></h3>
+<p>Graded vector spaces A n k (degree-k forms on the n-simplex) with a differential, face restrictions, a contraction and a bilinear defect D.</p><pre class="source" tabindex="0"><code>structure Models</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc3bd5e32ee8b709">
+<h3><a href="#d-dc3bd5e32ee8b709">TopComb.AcyclicModels.step</a></h3>
+<p>One step of the recursion: contract the first form, or the second when the first has degree zero.</p><pre class="source" tabindex="0"><code>def step (n : ℕ) (R : ∀ p q, M.A n p →ₗ[ℝ] M.A n q →ₗ[ℝ] ℝ) :
+    ∀ p q, M.A n p →ₗ[ℝ] M.A n q →ₗ[ℝ] ℝ
+  | 0, 0 =&gt; 0
+  | 0, q + 1 =&gt; (R 0 q).compl₁₂ M.π M.K
+  | p + 1, q =&gt; (R p q).compl₁₂ M.K LinearMap.id</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95e85df8e065b568">
+<h3><a href="#d-95e85df8e065b568">TopComb.AcyclicModels.h</a></h3>
+<p>The homotopy on the n-simplex.</p><pre class="source" tabindex="0"><code>def h : ∀ n p q, M.A n p →ₗ[ℝ] M.A n q →ₗ[ℝ] ℝ
+  | n =&gt; step M n (R n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f93e114b155d6144">
+<h3><a href="#d-f93e114b155d6144">TopComb.AcyclicModels.R</a></h3>
+<p>The defect left by the homotopy on the faces.</p><pre class="source" tabindex="0"><code>def R : ∀ n p q, M.A n p →ₗ[ℝ] M.A n q →ₗ[ℝ] ℝ
+  | 0 =&gt; fun _ _ =&gt; M.D
+  | n + 1 =&gt; fun p q =&gt; M.D - ∑ i : Fin (n + 2), (-1 : ℝ) ^ (i : ℕ) •
+      (h n p q).compl₁₂ (M.face i) (M.face i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-66fe382c22480f67">
+<h3><a href="#d-66fe382c22480f67">h_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem h_eq (n p q : ℕ) : h M n p q = step M n (R M n) p q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-504f6aa2489c0434">
+<h3><a href="#d-504f6aa2489c0434">R_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem R_zero (p q : ℕ) : R M 0 p q = M.D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1758997161ce7603">
+<h3><a href="#d-1758997161ce7603">R_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem R_succ (n p q : ℕ) : R M (n + 1) p q = M.D - ∑ i : Fin (n + 2), (-1 : ℝ) ^ (i : ℕ) •
+    (h M n p q).compl₁₂ (M.face i) (M.face i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f9bf59753b3dc89">
+<h3><a href="#d-7f9bf59753b3dc89">h_succ_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem h_succ_apply (n p q : ℕ) (x : M.A n (p + 1)) (y : M.A n q) :
+    h M n (p + 1) q x y = R M n p q (M.K x) y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1722722cd8865c6">
+<h3><a href="#d-f1722722cd8865c6">h_zero_succ_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem h_zero_succ_apply (n q : ℕ) (x : M.A n 0) (y : M.A n (q + 1)) :
+    h M n 0 (q + 1) x y = R M n 0 q (M.π x) (M.K y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64c5de6fdc71d10c">
+<h3><a href="#d-64c5de6fdc71d10c">h_zero_zero_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem h_zero_zero_apply (n : ℕ) (x y : M.A n 0) : h M n 0 0 x y = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b498642b9a256e69">
+<h3><a href="#d-b498642b9a256e69">double_sum</a></h3>
+<p>Alternating double sums over faces of faces vanish.</p><pre class="source" tabindex="0"><code>theorem double_sum (n p q : ℕ) (f : M.A n p →ₗ[ℝ] M.A n q →ₗ[ℝ] ℝ) (x : M.A (n + 2) p)
+    (y : M.A (n + 2) q) :
+    ∑ i : Fin (n + 3), ∑ j : Fin (n + 2), (-1 : ℝ) ^ ((i : ℕ) + j) *
+      f (M.face j (M.face i x)) (M.face j (M.face i y)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bba6ac2d451b8100">
+<h3><a href="#d-bba6ac2d451b8100">R_succ_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem R_succ_apply (n p q : ℕ) (x : M.A (n + 1) p) (y : M.A (n + 1) q) :
+    R M (n + 1) p q x y = M.D x y - ∑ i : Fin (n + 2), (-1 : ℝ) ^ (i : ℕ) *
+      h M n p q (M.face i x) (M.face i y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-606f89535b7a2978">
+<h3><a href="#d-606f89535b7a2978">P_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem P_zero (p q : ℕ) (x : M.A 0 p) (y : M.A 0 q) (hpq : p + q = 0) :
+    h M 0 (p + 1) q (M.d x) y + (-1 : ℝ) ^ p * h M 0 p (q + 1) x (M.d y) = R M 0 p q x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4077c5ecd441764">
+<h3><a href="#d-d4077c5ecd441764">P_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem P_succ (n : ℕ) (hQ : ∀ p q (x : M.A (n + 1) p) (y : M.A (n + 1) q), p + q = n →
+      R M (n + 1) (p + 1) q (M.d x) y + (-1 : ℝ) ^ p * R M (n + 1) p (q + 1) x (M.d y) = 0)
+    (p q : ℕ) (x : M.A (n + 1) p) (y : M.A (n + 1) q) (hpq : p + q = n + 1) :
+    h M (n + 1) (p + 1) q (M.d x) y + (-1 : ℝ) ^ p * h M (n + 1) p (q + 1) x (M.d y) =
+      R M (n + 1) p q x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d528288cca3f2879">
+<h3><a href="#d-d528288cca3f2879">Q_of_P</a></h3>
+<pre class="source" tabindex="0"><code>theorem Q_of_P (n : ℕ) (hP : ∀ p q (x : M.A n p) (y : M.A n q), p + q = n →
+      h M n (p + 1) q (M.d x) y + (-1 : ℝ) ^ p * h M n p (q + 1) x (M.d y) = R M n p q x y)
+    (p q : ℕ) (x : M.A (n + 1) p) (y : M.A (n + 1) q) (hpq : p + q = n) :
+    R M (n + 1) (p + 1) q (M.d x) y + (-1 : ℝ) ^ p * R M (n + 1) p (q + 1) x (M.d y) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c62e091b8c0565f">
+<h3><a href="#d-5c62e091b8c0565f">P</a></h3>
+<pre class="source" tabindex="0"><code>theorem P (n : ℕ) : ∀ p q (x : M.A n p) (y : M.A n q), p + q = n →
+    h M n (p + 1) q (M.d x) y + (-1 : ℝ) ^ p * h M n p (q + 1) x (M.d y) = R M n p q x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L227">Source · L227 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c86b38720bbf06c9">
+<h3><a href="#d-c86b38720bbf06c9">defect_eq</a></h3>
+<p>Acyclic models. For a pair of closed forms on the n-simplex, the defect is the alternating sum of the homotopy over the faces.</p><pre class="source" tabindex="0"><code>theorem defect_eq (n p q : ℕ) (x : M.A (n + 1) p) (y : M.A (n + 1) q) (hpq : p + q = n + 1)
+    (hx : M.d x = 0) (hy : M.d y = 0) :
+    M.D x y = ∑ i : Fin (n + 2), (-1 : ℝ) ^ (i : ℕ) * h M n p q (M.face i x) (M.face i y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DeRham/AcyclicModels.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><span class="ref muted">Mathlib.LinearAlgebra.BilinearMap</span><span class="ref muted">Mathlib.Basic.Real.Basic</span><span class="ref muted">Mathlib.Tactic.Ring</span><span class="ref muted">Mathlib.Tactic.Linarith</span><span class="ref muted">Mathlib.Algebra.BigOperators.Fin</span><span class="ref muted">Mathlib.Tactic.LinearCombination</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Cohomology.DeRham.SimplexForms/">TopComb.Cohomology.DeRham.SimplexForms</a><a class="ref" href="../../modules/TopComb.Cohomology.DeRham.WedgeIntegration/">TopComb.Cohomology.DeRham.WedgeIntegration</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

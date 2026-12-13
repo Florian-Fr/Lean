@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.Crosspolytope · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Crosspolytope</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The crosspolytope boundary, the join map of a simplex, and Fan-type covering theorems</h1>
+<p>The boundary {z | ∑ |zᵢ| = 1} of the crosspolytope is the deleted join (Δ_M)^{*2}_Δ: a point z lies in the face spanned by its positive support σ and the negatives of its negative support τ. This module collects the constructions on it used by arXiv:2010.11996 (spaces of embeddings, Section 3.2 and Corollary 1.4) and arXiv:2509.07247 (F. Frick, Z. Wellner, covering generalizations of the Borsuk–Ulam theorem in the style of Fan&#39;s theorem).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.Crosspolytope</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8f43b94c279b1a5b">
+<h3><a href="#d-8f43b94c279b1a5b">TopComb.posSupp</a></h3>
+<p>The positive support {i | z i &gt; 0}.</p><pre class="source" tabindex="0"><code>def posSupp {ι : Type*} [Fintype ι] (z : ι → ℝ) : Finset ι :=
+  Finset.univ.filter fun i =&gt; 0 &lt; z i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a0de31f232db6e3">
+<h3><a href="#d-1a0de31f232db6e3">TopComb.negSupp</a></h3>
+<p>The negative support {i | z i &lt; 0}.</p><pre class="source" tabindex="0"><code>def negSupp {ι : Type*} [Fintype ι] (z : ι → ℝ) : Finset ι :=
+  Finset.univ.filter fun i =&gt; z i &lt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-386b9035a29cb14c">
+<h3><a href="#d-386b9035a29cb14c">TopComb.posCoords</a></h3>
+<p>The positive part (max(zᵢ, 0))ᵢ of a vector.</p><pre class="source" tabindex="0"><code>def posCoords {ι : Type*} (z : ι → ℝ) : ι → ℝ := fun i =&gt; max (z i) 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1930d65769fdb2a3">
+<h3><a href="#d-1930d65769fdb2a3">TopComb.posMass</a></h3>
+<p>The mass ∑ max(zᵢ, 0) of the positive part of a vector.</p><pre class="source" tabindex="0"><code>def posMass {ι : Type*} [Fintype ι] (z : ι → ℝ) : ℝ := ∑ i, max (z i) 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-737b4bc9067e6975">
+<h3><a href="#d-737b4bc9067e6975">TopComb.mem_posSupp</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_posSupp {z : ι → ℝ} {i : ι} : i ∈ posSupp z ↔ 0 &lt; z i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-118d5328e2973f15">
+<h3><a href="#d-118d5328e2973f15">TopComb.mem_negSupp</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_negSupp {z : ι → ℝ} {i : ι} : i ∈ negSupp z ↔ z i &lt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7da33935b84e25a">
+<h3><a href="#d-b7da33935b84e25a">TopComb.disjoint_posSupp_negSupp</a></h3>
+<pre class="source" tabindex="0"><code>theorem disjoint_posSupp_negSupp (z : ι → ℝ) : Disjoint (posSupp z) (negSupp z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d957a880d2009e5">
+<h3><a href="#d-3d957a880d2009e5">TopComb.posSupp_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem posSupp_neg (z : ι → ℝ) : posSupp (-z) = negSupp z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1460d1d3c596f0cd">
+<h3><a href="#d-1460d1d3c596f0cd">TopComb.negSupp_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem negSupp_neg (z : ι → ℝ) : negSupp (-z) = posSupp z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d36af85c1392faa2">
+<h3><a href="#d-d36af85c1392faa2">TopComb.posMass_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem posMass_nonneg (z : ι → ℝ) : 0 ≤ posMass z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd3919bf7ad5b369">
+<h3><a href="#d-fd3919bf7ad5b369">TopComb.continuous_posMass</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_posMass : Continuous (posMass (ι := ι))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0728cd5109aa7f3f">
+<h3><a href="#d-0728cd5109aa7f3f">TopComb.continuous_posCoords</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_posCoords : Continuous (posCoords (ι := ι))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dffd8beb1bc31b06">
+<h3><a href="#d-dffd8beb1bc31b06">TopComb.posMass_add_posMass_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem posMass_add_posMass_neg (z : ι → ℝ) : posMass z + posMass (-z) = ∑ i, |z i|</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b3cd4a9b5e8b576">
+<h3><a href="#d-1b3cd4a9b5e8b576">TopComb.posMass_pos_of_sum_eq_zero</a></h3>
+<p>A nonzero vector with coordinate sum zero has positive mass in its positive part.</p><pre class="source" tabindex="0"><code>theorem posMass_pos_of_sum_eq_zero {z : ι → ℝ} (hs : ∑ i, z i = 0) (hne : z ≠ 0) :
+    0 &lt; posMass z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L95">Source · L95 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c987a7836c390d44">
+<h3><a href="#d-c987a7836c390d44">TopComb.supp_posCoords_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem supp_posCoords_subset (z : ι → ℝ) : supp (posCoords z) ⊆ posSupp z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a576760559e892f7">
+<h3><a href="#d-a576760559e892f7">TopComb.supp_inv_posMass_smul_subset</a></h3>
+<p>The normalized positive part is supported in the positive support.</p><pre class="source" tabindex="0"><code>theorem supp_inv_posMass_smul_subset (z : ι → ℝ) :
+    supp ((posMass z)⁻¹ • posCoords z) ⊆ posSupp z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L106">Source · L106 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L31">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2012ec525fd7b110">
+<h3><a href="#d-2012ec525fd7b110">TopComb.inv_posMass_smul_mem_Simplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem inv_posMass_smul_mem_Simplex {M : ℕ} {z : Fin (M + 1) → ℝ} (hz : 0 &lt; posMass z) :
+    (posMass z)⁻¹ • posCoords z ∈ Simplex M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L116">Source · L116 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L40">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eb483e7d78c6595e">
+<h3><a href="#d-eb483e7d78c6595e">TopComb.crossNormalize</a></h3>
+<p>Radial projection z ↦ z / ∑ |zᵢ| onto the boundary of the crosspolytope.</p><pre class="source" tabindex="0"><code>def crossNormalize {ι : Type*} [Fintype ι] (z : ι → ℝ) : ι → ℝ := (∑ i, |z i|)⁻¹ • z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b624b35728f7e3a">
+<h3><a href="#d-2b624b35728f7e3a">TopComb.crossNormalize_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossNormalize_neg (z : ι → ℝ) : crossNormalize (-z) = -crossNormalize z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7913e3e8303f0cce">
+<h3><a href="#d-7913e3e8303f0cce">TopComb.sum_abs_crossNormalize</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_abs_crossNormalize {z : ι → ℝ} (hz : z ≠ 0) : ∑ i, |crossNormalize z i| = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-187b0aad2d0940db">
+<h3><a href="#d-187b0aad2d0940db">TopComb.posSupp_crossNormalize</a></h3>
+<pre class="source" tabindex="0"><code>theorem posSupp_crossNormalize {z : ι → ℝ} (hz : z ≠ 0) :
+    posSupp (crossNormalize z) = posSupp z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L140">Source · L140 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L60">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4005f63b78cea75e">
+<h3><a href="#d-4005f63b78cea75e">TopComb.negSupp_crossNormalize</a></h3>
+<pre class="source" tabindex="0"><code>theorem negSupp_crossNormalize {z : ι → ℝ} (hz : z ≠ 0) :
+    negSupp (crossNormalize z) = negSupp z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L145">Source · L145 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d494115262e0b434">
+<h3><a href="#d-d494115262e0b434">TopComb.continuousOn_crossNormalize</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousOn_crossNormalize : ContinuousOn (crossNormalize (ι := ι)) {z | z ≠ 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L150">Source · L150 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L78">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c54c6ab0d50ea310">
+<h3><a href="#d-c54c6ab0d50ea310">TopComb.crossNormalize_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossNormalize_mem {M : ℕ} {z : Fin (M + 1) → ℝ} (hz : z ≠ 0) :
+    crossNormalize z ∈ CrosspolytopeBoundary M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L51">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-930cae3a6873a1bb">
+<h3><a href="#d-930cae3a6873a1bb">TopComb.sphere_vector_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphere_vector_ne_zero {p : ℕ} (x : Sphere p) : x.val ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f57babc98869d12">
+<h3><a href="#d-9f57babc98869d12">TopComb.sphere_coords_ne_zero</a></h3>
+<p>The coordinates (x₀, …, x_p) of a point of the sphere do not all vanish.</p><pre class="source" tabindex="0"><code>theorem sphere_coords_ne_zero {p : ℕ} (x : Sphere p) : (fun i =&gt; x.val i) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95419f96aa218eae">
+<h3><a href="#d-95419f96aa218eae">TopComb.balancedCoords</a></h3>
+<p>The vector (−∑ xᵢ, x₀, …, x_p) with coordinate sum zero.</p><pre class="source" tabindex="0"><code>def balancedCoords {p : ℕ} (x : Sphere p) : Fin (p+2) → ℝ :=
+  Fin.cons (-∑ i, x.val i) (fun i =&gt; x.val i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1025650b60fce312">
+<h3><a href="#d-1025650b60fce312">TopComb.balancedCoords_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem balancedCoords_sum {p : ℕ} (x : Sphere p) :
+    ∑ i, balancedCoords x i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97cbd0b3a2a3700a">
+<h3><a href="#d-97cbd0b3a2a3700a">TopComb.balancedCoords_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem balancedCoords_ne_zero {p : ℕ} (x : Sphere p) : balancedCoords x ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb228f88a8b79911">
+<h3><a href="#d-cb228f88a8b79911">TopComb.balancedCoords_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem balancedCoords_neg {p : ℕ} (x : Sphere p) :
+    balancedCoords (-x) = -balancedCoords x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05e71423b3558244">
+<h3><a href="#d-05e71423b3558244">TopComb.continuous_balancedCoords</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_balancedCoords (p : ℕ) :
+    Continuous (balancedCoords : Sphere p → Fin (p+2) → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8e0b6b2f97fad32">
+<h3><a href="#d-a8e0b6b2f97fad32">TopComb.posMass_balancedCoords_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem posMass_balancedCoords_pos {p : ℕ} (x : Sphere p) : 0 &lt; posMass (balancedCoords x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-281077d135b1dc66">
+<h3><a href="#d-281077d135b1dc66">TopComb.boundaryCoords</a></h3>
+<p>The normalized positive part of balancedCoords x, a point of the (p+1)-simplex.</p><pre class="source" tabindex="0"><code>def boundaryCoords {p : ℕ} (x : Sphere p) : Fin (p+2) → ℝ :=
+  (posMass (balancedCoords x))⁻¹ • posCoords (balancedCoords x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-768707103085cd87">
+<h3><a href="#d-768707103085cd87">TopComb.boundaryCoords_simplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem boundaryCoords_simplex {p : ℕ} (x : Sphere p) :
+    boundaryCoords x ∈ Simplex (p+1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-308fab8405698079">
+<h3><a href="#d-308fab8405698079">TopComb.supp_boundaryCoords_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem supp_boundaryCoords_subset {p : ℕ} (x : Sphere p) :
+    supp (boundaryCoords x) ⊆ posSupp (balancedCoords x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2418bd6bfb725f7f">
+<h3><a href="#d-2418bd6bfb725f7f">TopComb.boundaryCoords_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem boundaryCoords_card {p : ℕ} (x : Sphere p) :
+    (supp (boundaryCoords x)).card ≤ p+1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-288084e8256f5399">
+<h3><a href="#d-288084e8256f5399">TopComb.boundaryCoords_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem boundaryCoords_mem {p : ℕ} (x : Sphere p) :
+    boundaryCoords x ∈ ((Cx.full (p+1)).skel p).space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-184e34113b54794d">
+<h3><a href="#d-184e34113b54794d">TopComb.continuous_boundaryCoords</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_boundaryCoords (p : ℕ) :
+    Continuous (boundaryCoords : Sphere p → Fin (p+2) → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dee02b004616470c">
+<h3><a href="#d-dee02b004616470c">TopComb.boundarySphereMap</a></h3>
+<p>A sphere parametrizes pairs of points in disjoint faces of a simplex boundary. The construction used for Corollary 1.4 of arXiv:2010.11996.</p><pre class="source" tabindex="0"><code>def boundarySphereMap (p : ℕ) : C(Sphere p, ((Cx.full (p+1)).skel p).space) :=
+  ⟨fun x =&gt; ⟨boundaryCoords x, boundaryCoords_mem x⟩,
+    (continuous_boundaryCoords p).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L243">Source · L243 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L87">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9923039b0b6a9a7f">
+<h3><a href="#d-9923039b0b6a9a7f">TopComb.boundarySphereMap_disjoint</a></h3>
+<p>Antipodal sphere points give disjoint supports in the simplex boundary. The configuration underlying Corollary 1.4 of arXiv:2010.11996.</p><pre class="source" tabindex="0"><code>theorem boundarySphereMap_disjoint (p : ℕ) (x : Sphere p) :
+    Disjoint (supp (boundarySphereMap p x).val) (supp (boundarySphereMap p (-x)).val)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L249">Source · L249 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L96">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a6c556960a619b11">
+<h3><a href="#d-a6c556960a619b11">TopComb.sphereSplit</a></h3>
+<p>The positive and negative parts (z⁺, z⁻) of z = crossNormalize x for a sphere point x, a point of the deleted join J 2 N.</p><pre class="source" tabindex="0"><code>def sphereSplit {N : ℕ} (x : Sphere N) : Fin 2 → Fin (N+1) → ℝ :=
+  ![posCoords (crossNormalize fun i =&gt; x.val i), posCoords (-crossNormalize fun i =&gt; x.val i)]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bf1b73b19d97f0f">
+<h3><a href="#d-5bf1b73b19d97f0f">TopComb.sphereSplit_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereSplit_mem {N : ℕ} (x : Sphere N) : sphereSplit x ∈ J 2 N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L260">Source · L260 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-128f2a708b87888c">
+<h3><a href="#d-128f2a708b87888c">TopComb.continuous_sphereSplit</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_sphereSplit (N : ℕ) :
+    Continuous (sphereSplit : Sphere N → Fin 2 → Fin (N+1) → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L276">Source · L276 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0cc6532bad7fc3c6">
+<h3><a href="#d-0cc6532bad7fc3c6">TopComb.sphereToDeletedJoin</a></h3>
+<p>Positive and negative coordinates, normalized by their total absolute sum, give a map from the sphere to the deleted join; see Section 3.2 of arXiv:2010.11996.</p><pre class="source" tabindex="0"><code>def sphereToDeletedJoin (N : ℕ) : C(Sphere N, ↥(J 2 N)) :=
+  ⟨fun x =&gt; ⟨sphereSplit x, sphereSplit_mem x⟩,
+    (continuous_sphereSplit N).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L288">Source · L288 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L105">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-741828c3e0976440">
+<h3><a href="#d-741828c3e0976440">TopComb.sphereToDeletedJoin_neg</a></h3>
+<p>The antipodal action becomes interchange of the two deleted-join factors. Section 3.2 of arXiv:2010.11996.</p><pre class="source" tabindex="0"><code>theorem sphereToDeletedJoin_neg (N : ℕ) (x : Sphere N) :
+    (sphereToDeletedJoin N (-x)).val =
+      tupAct (Equiv.swap (0 : Fin 2) 1) (sphereToDeletedJoin N x).val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L294">Source · L294 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L114">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ae06d3ac10c831c3">
+<h3><a href="#d-ae06d3ac10c831c3">TopComb.simplexHalfJoin</a></h3>
+<p>t⁺ h(z⁺/t⁺) with t⁺ = posMass z, and 0 when t⁺ = 0.</p><pre class="source" tabindex="0"><code>def simplexHalfJoin (h : (Fin (M + 1) → ℝ) → V) (z : Fin (M + 1) → ℝ) : V :=
+  if 0 &lt; posMass z then posMass z • h ((posMass z)⁻¹ • posCoords z) else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L309">Source · L309 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-726f26165b2e4151">
+<h3><a href="#d-726f26165b2e4151">TopComb.simplexJoinMap</a></h3>
+<p>The join map ĥ(z) = (t⁺ h(z⁺/t⁺) − t⁻ h(z⁻/t⁻), t⁺ − t⁻) of h : Δ_M → V, where z⁻ = (−z)⁺ and t⁻ = ∑ z⁻ᵢ. On the boundary of the crosspolytope, ∑ |zᵢ| = 1, it sends λx + (1 − λ)(−y) (x, y ∈ Δ_M with disjoint supports) to (λh(x) − (1 − λ)h(y), 2λ − 1); see the proof of Theorem 2.5 of arXiv:2509.07247.</p><pre class="source" tabindex="0"><code>def simplexJoinMap (h : (Fin (M + 1) → ℝ) → V) (z : Fin (M + 1) → ℝ) : V × ℝ :=
+  (simplexHalfJoin h z - simplexHalfJoin h (-z), posMass z - posMass (-z))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L316">Source · L316 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba6fc670a965ac99">
+<h3><a href="#d-ba6fc670a965ac99">TopComb.simplexJoinMap_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexJoinMap_neg (h : (Fin (M + 1) → ℝ) → V) (z : Fin (M + 1) → ℝ) :
+    simplexJoinMap h (-z) = -simplexJoinMap h z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L319">Source · L319 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L134">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8d04a9a2d0abb8f8">
+<h3><a href="#d-8d04a9a2d0abb8f8">TopComb.continuous_simplexHalfJoin</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_simplexHalfJoin {h : (Fin (M + 1) → ℝ) → V}
+    (hh : ContinuousOn h (Simplex M)) : Continuous (simplexHalfJoin h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L323">Source · L323 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-767523bc433c15df">
+<h3><a href="#d-767523bc433c15df">TopComb.continuous_simplexJoinMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_simplexJoinMap {h : (Fin (M + 1) → ℝ) → V}
+    (hh : ContinuousOn h (Simplex M)) : Continuous (simplexJoinMap h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L336">Source · L336 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L125">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d0263619f7b6aa6a">
+<h3><a href="#d-d0263619f7b6aa6a">TopComb.simplexJoinMap_eq_zero</a></h3>
+<p>A zero z ≠ 0 of the join map has nonempty positive and negative supports, and h maps the faces they span to sets that meet.</p><pre class="source" tabindex="0"><code>theorem simplexJoinMap_eq_zero {h : (Fin (M + 1) → ℝ) → V} {z : Fin (M + 1) → ℝ} (hz : z ≠ 0)
+    (h0 : simplexJoinMap h z = 0) :
+    (posSupp z).Nonempty ∧ (negSupp z).Nonempty ∧
+      (h &#39;&#39; face (posSupp z) ∩ h &#39;&#39; face (negSupp z)).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L344">Source · L344 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L143">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a6e572b6f451e0cd">
+<h3><a href="#d-a6e572b6f451e0cd">TopComb.coverMap</a></h3>
+<p>The covering map of the families B, B&#39;: coordinate i is max(0, ε − d(y, Bᵢ)) − max(0, ε − d(y, B&#39;ᵢ)).</p><pre class="source" tabindex="0"><code>def coverMap (ε : ℝ) (B B&#39; : ι → Set Y) (y : Y) : ι → ℝ :=
+  fun i =&gt; max 0 (ε - infDist y (B i)) - max 0 (ε - infDist y (B&#39; i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L378">Source · L378 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6bf7b7b2bc464ae2">
+<h3><a href="#d-6bf7b7b2bc464ae2">TopComb.continuous_coverMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_coverMap (ε : ℝ) (B B&#39; : ι → Set Y) : Continuous (coverMap ε B B&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L381">Source · L381 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L154">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d2a3996a4ffd4bcf">
+<h3><a href="#d-d2a3996a4ffd4bcf">TopComb.infDist_apply_of_involutive</a></h3>
+<p>Distances transform along an isometric involution ρ: d(ρ y, s) = d(y, ρ⁻¹ s).</p><pre class="source" tabindex="0"><code>theorem infDist_apply_of_involutive {ρ : Y → Y} (hρ : Isometry ρ) (hinv : Function.Involutive ρ)
+    (y : Y) (s : Set Y) : infDist (ρ y) s = infDist y (ρ ⁻¹&#39; s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L387">Source · L387 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50d20b64993ffaf6">
+<h3><a href="#d-50d20b64993ffaf6">TopComb.coverMap_apply_of_infDist</a></h3>
+<p>The covering map is odd under any map ρ that exchanges the distances to Bᵢ and B&#39;ᵢ.</p><pre class="source" tabindex="0"><code>theorem coverMap_apply_of_infDist {ε : ℝ} {B B&#39; : ι → Set Y} {ρ : Y → Y}
+    (h₁ : ∀ y i, infDist (ρ y) (B i) = infDist y (B&#39; i))
+    (h₂ : ∀ y i, infDist (ρ y) (B&#39; i) = infDist y (B i)) (y : Y) :
+    coverMap ε B B&#39; (ρ y) = -coverMap ε B B&#39; y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L393">Source · L393 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-60e5145b5888796a">
+<h3><a href="#d-60e5145b5888796a">TopComb.coverMap_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem coverMap_ne_zero {ε : ℝ} (hε : 0 &lt; ε) {B B&#39; : ι → Set Y}
+    (hne : ∀ i, (B i).Nonempty ↔ (B&#39; i).Nonempty)
+    (hdisj : ∀ i, Disjoint (thickening ε (B i)) (thickening ε (B&#39; i)))
+    (hcov : ∀ y, ∃ i, y ∈ B i ∨ y ∈ B&#39; i) (y : Y) : coverMap ε B B&#39; y ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L400">Source · L400 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L172">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1ed6771f4b6aa36c">
+<h3><a href="#d-1ed6771f4b6aa36c">TopComb.mem_thickening_of_coverMap_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_thickening_of_coverMap_pos {ε : ℝ} {B B&#39; : ι → Set Y}
+    (hne : ∀ i, (B i).Nonempty ↔ (B&#39; i).Nonempty) {y : Y} {i : ι}
+    (h : 0 &lt; coverMap ε B B&#39; y i) : y ∈ thickening ε (B i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L423">Source · L423 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d9d5138ef277ed08">
+<h3><a href="#d-d9d5138ef277ed08">TopComb.mem_thickening_of_coverMap_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_thickening_of_coverMap_neg {ε : ℝ} {B B&#39; : ι → Set Y}
+    (hne : ∀ i, (B i).Nonempty ↔ (B&#39; i).Nonempty) {y : Y} {i : ι}
+    (h : coverMap ε B B&#39; y i &lt; 0) : y ∈ thickening ε (B&#39; i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L436">Source · L436 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-99d6b9ac8ab91075">
+<h3><a href="#d-99d6b9ac8ab91075">TopComb.exists_thickenings_disjoint</a></h3>
+<p>Two families of closed sets in a compact space have disjoint ε-thickenings for some ε &gt; 0, if the sets are pairwise disjoint.</p><pre class="source" tabindex="0"><code>theorem exists_thickenings_disjoint [Finite ι] [CompactSpace Y] {B B&#39; : ι → Set Y}
+    (hB : ∀ i, IsClosed (B i)) (hB&#39; : ∀ i, IsClosed (B&#39; i)) (hdisj : ∀ i, Disjoint (B i) (B&#39; i)) :
+    ∃ ε₀ &gt; 0, ∀ ε ≤ ε₀, ∀ i, Disjoint (thickening ε (B i)) (thickening ε (B&#39; i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L452">Source · L452 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L181">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6144c23ab6f15a39">
+<h3><a href="#d-6144c23ab6f15a39">TopComb.exists_of_forall_thickening</a></h3>
+<p>If for every ε &gt; 0 some pattern (S, T) with P S T is realized by a point in the ε-thickenings of Bᵢ, i ∈ S, and of B&#39;ᵢ, i ∈ T, then some pattern with P is realized in the closed sets themselves.</p><pre class="source" tabindex="0"><code>theorem exists_of_forall_thickening {Y ι : Type*} [MetricSpace Y] [CompactSpace Y] [Fintype ι]
+    [DecidableEq ι] {B B&#39; : ι → Set Y} (hB : ∀ i, IsClosed (B i)) (hB&#39; : ∀ i, IsClosed (B&#39; i))
+    (P : Finset ι → Finset ι → Prop)
+    (h : ∀ ε &gt; 0, ∃ S T, P S T ∧ ∃ y, (∀ i ∈ S, y ∈ thickening ε (B i)) ∧
+      ∀ i ∈ T, y ∈ thickening ε (B&#39; i)) :
+    ∃ S T, P S T ∧ ∃ y, (∀ i ∈ S, y ∈ B i) ∧ ∀ i ∈ T, y ∈ B&#39; i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L471">Source · L471 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L190">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-63aed81ef1d4d571">
+<h3><a href="#d-63aed81ef1d4d571">TopComb.exists_pattern_of_odd</a></h3>
+<p>Fan-type covering theorem. Let A₀, …, A_M ⊆ Sⁿ be closed with Aᵢ ∩ −Aᵢ = ∅, whose copies ±Aᵢ cover Sⁿ, and let f : ℝ^{M+1} → ℝⁿ be continuous and odd away from 0. If every zero z ≠ 0 of f has a sign pattern (posSupp z, negSupp z) satisfying P, then some pattern (S, T) satisfying P has ⋂_{i ∈ S} Aᵢ ∩ ⋂_{i ∈ T} (−Aᵢ) ≠ ∅. This is the argument of Theorem 2.5 of arXiv:2509.07247, with the covering map coverMap in place of a partition of unity and a limit ε → 0.</p><pre class="source" tabindex="0"><code>theorem exists_pattern_of_odd {n M : ℕ} (A : Fin (M + 1) → Set (Sphere n))
+    (hA : ∀ i, IsClosed (A i)) (hdisj : ∀ i, ∀ x ∈ A i, -x ∉ A i)
+    (hcov : ∀ x, ∃ i, x ∈ A i ∨ -x ∈ A i) (f : (Fin (M + 1) → ℝ) → Fin n → ℝ)
+    (hf : ContinuousOn f {z | z ≠ 0}) (hodd : ∀ z, z ≠ 0 → f (-z) = -f z)
+    (P : Finset (Fin (M + 1)) → Finset (Fin (M + 1)) → Prop)
+    (hP : ∀ z, z ≠ 0 → f z = 0 → P (posSupp z) (negSupp z)) :
+    ∃ S T, P S T ∧ ∃ y : Sphere n, (∀ i ∈ S, y ∈ A i) ∧ ∀ i ∈ T, -y ∈ A i</code></pre>
+<div class="actions">
+<a href="../../results/2509.07247/d-63aed81ef1d4d571/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Crosspolytope.lean#L542">Source · L542 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Crosspolytope.lean#L201">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Referenced by</h2>
+<a href="../../papers/2509.07247/">Covering and labeling generalizations of the Borsuk-Ulam theorem</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><a class="ref" href="../../modules/TopComb.Basic.Continuity/">TopComb.Basic.Continuity</a><a class="ref" href="../../modules/TopComb.Index.Antipodal/">TopComb.Index.Antipodal</a><a class="ref" href="../../modules/TopComb.Index.Products.Hopf/">TopComb.Index.Products.Hopf</a><a class="ref" href="../../modules/TopComb.Prescribable.Complex/">TopComb.Prescribable.Complex</a><a class="ref" href="../../modules/TopComb.Tverberg.Constraints.Crosspolytope/">TopComb.Tverberg.Constraints.Crosspolytope</a></details>
+<details><summary>Imported by (5)</summary><a class="ref" href="../../modules/TopComb.Coupled.TestMap/">TopComb.Coupled.TestMap</a><a class="ref" href="../../modules/TopComb.Embedding.TestMap/">TopComb.Embedding.TestMap</a><a class="ref" href="../../modules/TopComb.Tverberg.MultiRadon/">TopComb.Tverberg.MultiRadon</a><a class="ref" href="../../modules/SpacesOfEmbeddings.Bounds/">SpacesOfEmbeddings.Bounds</a><a class="ref" href="../../modules/FanCovering.Main/">FanCovering.Main</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

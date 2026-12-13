@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.GroupTheory.GeometricGroupTheory.RoughlyGeodesic · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>RoughlyGeodesic</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Roughly Geodesic Spaces, Discrete Morse Stability, and Non-Elementary Hyperbolicity</h1>
+<p>This module develops roughly geodesic pseudometric spaces (Metric.IsRoughlyGeodesicWith, Metric.IsRoughlyGeodesic), elementary embeddability into $\mathbb{R}$ (Metric.IsElementarilyEmbeddable), and non-elementary Gromov hyperbolicity (Metric.IsNonElementaryHyperbolic). We prove dyadic chain Gromov-product bounds, discrete Morse stability of quasi-geodesics in $\delta$-hyperbolic spaces, pullback of Gromov hyperbolicity along quasi-isometric embeddings between roughly geodesic spaces, invariance …</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.GroupTheory.GeometricGroupTheory.RoughlyGeodesic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-366b313cbff5aeb8">
+<h3><a href="#d-366b313cbff5aeb8">Metric.IsRoughlyGeodesicWith</a></h3>
+<p>A pseudometric space $X$ is $c$-roughly geodesic ($c \in \mathbb{R}$) if $0 \le c$ and every $x, y \in X$ can be joined by $\gamma : \{0, \dots, N\} \to X$ with $\gamma(0) = x$, $\gamma(N) = y$, and $|(j - i) - \mathrm{dist}(\gamma(i), \gamma(j))| \le c$ for $0 \le i \le j \le N$.</p><pre class="source" tabindex="0"><code>def IsRoughlyGeodesicWith (c : ℝ) (X : Type*) [PseudoMetricSpace X] : Prop :=
+  0 ≤ c ∧ ∀ x y : X, ∃ (N : ℕ) (γ : ℕ → X), γ 0 = x ∧ γ N = y ∧
+    ∀ ⦃i j : ℕ⦄, i ≤ j → j ≤ N → |(j : ℝ) - (i : ℝ) - dist (γ i) (γ j)| ≤ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-113417b582f59f72">
+<h3><a href="#d-113417b582f59f72">Metric.isRoughlyGeodesicWith_def</a></h3>
+<p>Equational unfolding of Metric.IsRoughlyGeodesicWith.</p><pre class="source" tabindex="0"><code>theorem isRoughlyGeodesicWith_def (c : ℝ) (X : Type*) [PseudoMetricSpace X] :
+    IsRoughlyGeodesicWith c X =
+      (0 ≤ c ∧ ∀ x y : X, ∃ (N : ℕ) (γ : ℕ → X), γ 0 = x ∧ γ N = y ∧
+        ∀ ⦃i j : ℕ⦄, i ≤ j → j ≤ N → |(j : ℝ) - (i : ℝ) - dist (γ i) (γ j)| ≤ c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9465247c95e2b723">
+<h3><a href="#d-9465247c95e2b723">Metric.isRoughlyGeodesicWith_iff</a></h3>
+<p>Logical characterization of Metric.IsRoughlyGeodesicWith.</p><pre class="source" tabindex="0"><code>theorem isRoughlyGeodesicWith_iff {c : ℝ} {X : Type*} [PseudoMetricSpace X] :
+    IsRoughlyGeodesicWith c X ↔
+      0 ≤ c ∧ ∀ x y : X, ∃ (N : ℕ) (γ : ℕ → X), γ 0 = x ∧ γ N = y ∧
+        ∀ ⦃i j : ℕ⦄, i ≤ j → j ≤ N → |(j : ℝ) - (i : ℝ) - dist (γ i) (γ j)| ≤ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b364e02af384703">
+<h3><a href="#d-6b364e02af384703">Metric.IsRoughlyGeodesicWith.nonneg</a></h3>
+<p>Nonnegativity $0 \le c$ of the roughness constant of a $c$-roughly geodesic space.</p><pre class="source" tabindex="0"><code>theorem IsRoughlyGeodesicWith.nonneg {c : ℝ} {X : Type*} [PseudoMetricSpace X]
+    (h : IsRoughlyGeodesicWith c X) : 0 ≤ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e4bbedc423de602">
+<h3><a href="#d-4e4bbedc423de602">Metric.IsRoughlyGeodesicWith.mono</a></h3>
+<p>Monotonicity of Metric.IsRoughlyGeodesicWith in the additive roughness constant $c$.</p><pre class="source" tabindex="0"><code>theorem IsRoughlyGeodesicWith.mono {c c&#39; : ℝ} {X : Type*} [PseudoMetricSpace X]
+    (h : IsRoughlyGeodesicWith c X) (hc : c ≤ c&#39;) : IsRoughlyGeodesicWith c&#39; X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbbeb6bf5a2baf8d">
+<h3><a href="#d-fbbeb6bf5a2baf8d">Metric.IsRoughlyGeodesic</a></h3>
+<p>Mixin class asserting that $X$ is $c$-roughly geodesic for some $c \in \mathbb{R}$.</p><pre class="source" tabindex="0"><code>class IsRoughlyGeodesic (X : Type*) [PseudoMetricSpace X] : Prop where
+   
+  exists_isRoughlyGeodesicWith : ∃ c : ℝ, IsRoughlyGeodesicWith c X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db8d911749e6eda6">
+<h3><a href="#d-db8d911749e6eda6">Metric.isRoughlyGeodesic_iff</a></h3>
+<p>Logical characterization of Metric.IsRoughlyGeodesic.</p><pre class="source" tabindex="0"><code>theorem isRoughlyGeodesic_iff {X : Type*} [PseudoMetricSpace X] :
+    IsRoughlyGeodesic X ↔ ∃ c : ℝ, IsRoughlyGeodesicWith c X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a58a0fe4bd05ca4">
+<h3><a href="#d-7a58a0fe4bd05ca4">Metric.IsRoughlyGeodesicWith.isRoughlyGeodesic</a></h3>
+<p>Every $c$-roughly geodesic pseudometric space is roughly geodesic.</p><pre class="source" tabindex="0"><code>theorem IsRoughlyGeodesicWith.isRoughlyGeodesic {c : ℝ} {X : Type*} [PseudoMetricSpace X]
+    (h : IsRoughlyGeodesicWith c X) : IsRoughlyGeodesic X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f740c881e03d41ca">
+<h3><a href="#d-f740c881e03d41ca">Metric.isRoughlyGeodesicWith_one_real</a></h3>
+<p>The real line $\mathbb{R}$ with its standard Euclidean metric is $1$-roughly geodesic.</p><pre class="source" tabindex="0"><code>theorem isRoughlyGeodesicWith_one_real : IsRoughlyGeodesicWith 1 ℝ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-10728580606f33d1">
+<h3><a href="#d-10728580606f33d1">Metric.isRoughlyGeodesicWith_zero_int</a></h3>
+<p>The integer lattice $\mathbb{Z}$ with its standard metric is $0$-roughly geodesic.</p><pre class="source" tabindex="0"><code>theorem isRoughlyGeodesicWith_zero_int : IsRoughlyGeodesicWith 0 ℤ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e74e7d28592933e">
+<h3><a href="#d-0e74e7d28592933e">Metric.not_isRoughlyGeodesic_subtype_two_pow</a></h3>
+<p>Negative witness: $\{2^n : n \in \mathbb{N}\} \subseteq \mathbb{R}$ is not roughly geodesic.</p><pre class="source" tabindex="0"><code>theorem not_isRoughlyGeodesic_subtype_two_pow :
+    ¬ IsRoughlyGeodesic {x : ℝ // ∃ n : ℕ, x = (2 : ℝ) ^ n}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-175d701be52935bd">
+<h3><a href="#d-175d701be52935bd">Metric.IsElementarilyEmbeddable</a></h3>
+<p>A pseudometric space $X$ is elementarily embeddable if it admits an $(L, C)$-quasi-isometric embedding into $\mathbb{R}$ for some $L, C \in \mathbb{R}$.</p><pre class="source" tabindex="0"><code>def IsElementarilyEmbeddable (X : Type*) [PseudoMetricSpace X] : Prop :=
+  ∃ (L C : ℝ) (f : X → ℝ), IsQuasiIsometricEmbedding L C f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4838a3a17d6d2443">
+<h3><a href="#d-4838a3a17d6d2443">Metric.isElementarilyEmbeddable_def</a></h3>
+<p>Equational unfolding of Metric.IsElementarilyEmbeddable.</p><pre class="source" tabindex="0"><code>theorem isElementarilyEmbeddable_def (X : Type*) [PseudoMetricSpace X] :
+    IsElementarilyEmbeddable X = ∃ (L C : ℝ) (f : X → ℝ), IsQuasiIsometricEmbedding L C f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L226">Source · L226 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a67ba0a25e4dc59f">
+<h3><a href="#d-a67ba0a25e4dc59f">Metric.isElementarilyEmbeddable_iff</a></h3>
+<p>Logical characterization of Metric.IsElementarilyEmbeddable.</p><pre class="source" tabindex="0"><code>theorem isElementarilyEmbeddable_iff {X : Type*} [PseudoMetricSpace X] :
+    IsElementarilyEmbeddable X ↔ ∃ (L C : ℝ) (f : X → ℝ), IsQuasiIsometricEmbedding L C f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L231">Source · L231 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3346f1ceb5de406">
+<h3><a href="#d-e3346f1ceb5de406">Metric.IsQuasiIsometricEmbedding.isElementarilyEmbeddable</a></h3>
+<p>Elementary embeddability pulls back along any quasi-isometric embedding.</p><pre class="source" tabindex="0"><code>theorem IsQuasiIsometricEmbedding.isElementarilyEmbeddable (hf : IsQuasiIsometricEmbedding L C f)
+    (hY : IsElementarilyEmbeddable Y) : IsElementarilyEmbeddable X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L238">Source · L238 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3bf4b0c113df374a">
+<h3><a href="#d-3bf4b0c113df374a">Metric.IsQuasiIsometry.isElementarilyEmbeddable_iff</a></h3>
+<p>Quasi-isometries preserve elementary embeddability in both directions.</p><pre class="source" tabindex="0"><code>theorem IsQuasiIsometry.isElementarilyEmbeddable_iff (hf : IsQuasiIsometry L C f) :
+    IsElementarilyEmbeddable X ↔ IsElementarilyEmbeddable Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L243">Source · L243 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89c7c91f7b19d1d2">
+<h3><a href="#d-89c7c91f7b19d1d2">Metric.IsQuasiIsometric.isElementarilyEmbeddable_iff</a></h3>
+<p>Quasi-isometric pseudometric spaces are simultaneously elementarily embeddable or not.</p><pre class="source" tabindex="0"><code>theorem IsQuasiIsometric.isElementarilyEmbeddable_iff (h : IsQuasiIsometric X Y) :
+    IsElementarilyEmbeddable X ↔ IsElementarilyEmbeddable Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L250">Source · L250 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80ca165073e0dd0f">
+<h3><a href="#d-80ca165073e0dd0f">Metric.isElementarilyEmbeddable_real</a></h3>
+<p>The real line $\mathbb{R}$ is elementarily embeddable via the identity map.</p><pre class="source" tabindex="0"><code>theorem isElementarilyEmbeddable_real : IsElementarilyEmbeddable ℝ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0fc6f53aee848db">
+<h3><a href="#d-c0fc6f53aee848db">Metric.isElementarilyEmbeddable_int</a></h3>
+<p>The integer lattice $\mathbb{Z}$ is elementarily embeddable.</p><pre class="source" tabindex="0"><code>theorem isElementarilyEmbeddable_int : IsElementarilyEmbeddable ℤ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c69c7bf9f7289eb4">
+<h3><a href="#d-c69c7bf9f7289eb4">Metric.IsNonElementaryHyperbolic</a></h3>
+<p>A pseudometric space $X$ is non-elementarily Gromov hyperbolic if it is Gromov hyperbolic and does not admit any quasi-isometric embedding into $\mathbb{R}$.</p><pre class="source" tabindex="0"><code>class IsNonElementaryHyperbolic (X : Type*) [PseudoMetricSpace X] : Prop
+    extends IsGromovHyperbolic X where
+   
+  not_isElementarilyEmbeddable : ¬ IsElementarilyEmbeddable X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L267">Source · L267 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ab3b603918ed476">
+<h3><a href="#d-8ab3b603918ed476">Metric.isNonElementaryHyperbolic_iff</a></h3>
+<p>Logical characterization of Metric.IsNonElementaryHyperbolic.</p><pre class="source" tabindex="0"><code>theorem isNonElementaryHyperbolic_iff {X : Type*} [PseudoMetricSpace X] :
+    IsNonElementaryHyperbolic X ↔ IsGromovHyperbolic X ∧ ¬ IsElementarilyEmbeddable X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L274">Source · L274 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-082da5202ffbaed2">
+<h3><a href="#d-082da5202ffbaed2">Metric.IsGromovHyperbolicWith.le_gromovProduct_of_chain</a></h3>
+<p>Dyadic chain Gromov-product bound: in a $\delta$-hyperbolic pseudometric space $Y$, for any basepoint $w \in Y$ and any finite chain $z_0, \dots, z_m \in Y$ of length $1 \le m \le 2^k$ whose consecutive Gromov products satisfy $M \le (z_i \mid z_{i+1})_w$ for all $0 \le i &lt; m$, one has $M - k \delta \le (z_0 \mid z_m)_w$.</p><pre class="source" tabindex="0"><code>theorem IsGromovHyperbolicWith.le_gromovProduct_of_chain {δ : ℝ} {Y : Type*} [PseudoMetricSpace Y]
+    (hY : IsGromovHyperbolicWith δ Y) (w : Y) (z : ℕ → Y) :
+    ∀ {k m : ℕ}, 1 ≤ m → m ≤ 2 ^ k → ∀ {M : ℝ},
+      (∀ i : ℕ, i &lt; m → M ≤ gromovProduct w (z i) (z (i + 1))) →
+      M - (k : ℝ) * δ ≤ gromovProduct w (z 0) (z m)
+  | 0, m, hm1, hmk, _, hM =&gt; by
+    obtain rfl : m = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L286">Source · L286 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-961f8b2341e732d6">
+<h3><a href="#d-961f8b2341e732d6">Metric.IsGromovHyperbolicWith.exists_morse_bound</a></h3>
+<p>Discrete Morse stability of quasi-geodesics in a Gromov $\delta$-hyperbolic pseudometric space: given $\delta \ge 0$, $c \ge 0$, $L \ge 1$, and $C \ge 0$, there exists $H \ge 0$ such that for every discrete $c$-rough geodesic $\alpha : \{0, \dots, N\} \to Y$ and every discrete $(L, C)$-quasi-geodesic $\beta : \{0, \dots, M\} \to Y$ with $\alpha(0) = \beta(0)$ and $\alpha(N) = \beta(M)$, every $\alpha(t)$ ($t \le N$) lies within distance $H$ of $\{\beta(0), \dots, \beta(M)\}$.</p><pre class="source" tabindex="0"><code>theorem IsGromovHyperbolicWith.exists_morse_bound {δ : ℝ} {Y : Type*} [PseudoMetricSpace Y]
+    (hY : IsGromovHyperbolicWith δ Y) {c L C : ℝ} (hc : 0 ≤ c) (hL : 1 ≤ L) (hC : 0 ≤ C) :
+    ∃ H : ℝ, 0 ≤ H ∧ ∀ (N M : ℕ) (α β : ℕ → Y),
+      α 0 = β 0 → α N = β M →
+      (∀ ⦃i j : ℕ⦄, i ≤ j → j ≤ N → |(j : ℝ) - (i : ℝ) - dist (α i) (α j)| ≤ c) →
+      (∀ ⦃i j : ℕ⦄, i ≤ j → j ≤ M →
+        L⁻¹ * ((j : ℝ) - (i : ℝ)) - C ≤ dist (β i) (β j) ∧
+          dist (β i) (β j) ≤ L * ((j : ℝ) - (i : ℝ)) + C) →
+      ∀ t : ℕ, t ≤ N → ∃ s : ℕ, s ≤ M ∧ dist (α t) (β s) ≤ H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L335">Source · L335 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b4c5146133f988b">
+<h3><a href="#d-8b4c5146133f988b">Metric.IsQuasiIsometricEmbedding.isGromovHyperbolic_of_isRoughlyGeodesic</a></h3>
+<p>Pullback of qualitative Gromov hyperbolicity along a quasi-isometric embedding between roughly geodesic pseudometric spaces.</p><pre class="source" tabindex="0"><code>theorem IsQuasiIsometricEmbedding.isGromovHyperbolic_of_isRoughlyGeodesic
+    [IsRoughlyGeodesic X] [IsRoughlyGeodesic Y] [IsGromovHyperbolic Y] {L C : ℝ} {f : X → Y}
+    (hf : IsQuasiIsometricEmbedding L C f) : IsGromovHyperbolic X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L679">Source · L679 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76c83ce950cb0d27">
+<h3><a href="#d-76c83ce950cb0d27">Metric.IsQuasiIsometry.isGromovHyperbolic_iff</a></h3>
+<p>Quasi-isometries between roughly geodesic pseudometric spaces preserve Gromov hyperbolicity.</p><pre class="source" tabindex="0"><code>theorem IsQuasiIsometry.isGromovHyperbolic_iff [IsRoughlyGeodesic X] [IsRoughlyGeodesic Y]
+    {L C : ℝ} {f : X → Y} (hf : IsQuasiIsometry L C f) :
+    IsGromovHyperbolic X ↔ IsGromovHyperbolic Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L731">Source · L731 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4bde097ce5802328">
+<h3><a href="#d-4bde097ce5802328">Metric.IsQuasiIsometric.isGromovHyperbolic_iff</a></h3>
+<p>Quasi-isometric roughly geodesic pseudometric spaces share Gromov hyperbolicity.</p><pre class="source" tabindex="0"><code>theorem IsQuasiIsometric.isGromovHyperbolic_iff [IsRoughlyGeodesic X] [IsRoughlyGeodesic Y]
+    (h : IsQuasiIsometric X Y) : IsGromovHyperbolic X ↔ IsGromovHyperbolic Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L740">Source · L740 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f996d51078ab4f3">
+<h3><a href="#d-3f996d51078ab4f3">Metric.IsQuasiIsometry.isNonElementaryHyperbolic_iff_of_one</a></h3>
+<p>Any $(1, C)$-quasi-isometry (rough isometry) between arbitrary pseudometric spaces preserves non-elementary Gromov hyperbolicity.</p><pre class="source" tabindex="0"><code>theorem IsQuasiIsometry.isNonElementaryHyperbolic_iff_of_one {C : ℝ} {f : X → Y}
+    (hf : IsQuasiIsometry 1 C f) :
+    IsNonElementaryHyperbolic X ↔ IsNonElementaryHyperbolic Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L746">Source · L746 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e7d7b402d250fdc">
+<h3><a href="#d-6e7d7b402d250fdc">Metric.IsQuasiIsometry.isNonElementaryHyperbolic_iff</a></h3>
+<p>Quasi-isometries between roughly geodesic pseudometric spaces preserve non-elementary Gromov hyperbolicity.</p><pre class="source" tabindex="0"><code>theorem IsQuasiIsometry.isNonElementaryHyperbolic_iff [IsRoughlyGeodesic X] [IsRoughlyGeodesic Y]
+    {L C : ℝ} {f : X → Y} (hf : IsQuasiIsometry L C f) :
+    IsNonElementaryHyperbolic X ↔ IsNonElementaryHyperbolic Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L762">Source · L762 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7576940c9958c58a">
+<h3><a href="#d-7576940c9958c58a">Metric.IsQuasiIsometric.isNonElementaryHyperbolic_iff</a></h3>
+<p>Quasi-isometric roughly geodesic spaces share non-elementary Gromov hyperbolicity.</p><pre class="source" tabindex="0"><code>theorem IsQuasiIsometric.isNonElementaryHyperbolic_iff [IsRoughlyGeodesic X] [IsRoughlyGeodesic Y]
+    (h : IsQuasiIsometric X Y) :
+    IsNonElementaryHyperbolic X ↔ IsNonElementaryHyperbolic Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L770">Source · L770 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05152406b1df1601">
+<h3><a href="#d-05152406b1df1601">Metric.not_isNonElementaryHyperbolic_int</a></h3>
+<p>The integer lattice $\mathbb{Z}$ is not non-elementarily Gromov hyperbolic.</p><pre class="source" tabindex="0"><code>theorem not_isNonElementaryHyperbolic_int : ¬ IsNonElementaryHyperbolic ℤ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L780">Source · L780 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1cfa15dcd0159582">
+<h3><a href="#d-1cfa15dcd0159582">Metric.ThreeRayStar</a></h3>
+<p>Infinite three-ray star tree obtained by gluing three copies of $\mathbb{N}$ at $(0, 0)$.</p><pre class="source" tabindex="0"><code>def ThreeRayStar : Type := {p : Fin 3 × ℕ // p.2 = 0 → p.1 = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L784">Source · L784 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-040a0b2dd400b2b0">
+<h3><a href="#d-040a0b2dd400b2b0">Metric.isRoughlyGeodesicWith_zero_threeRayStar</a></h3>
+<p>The three-ray star tree Metric.ThreeRayStar is $0$-roughly geodesic.</p><pre class="source" tabindex="0"><code>theorem isRoughlyGeodesicWith_zero_threeRayStar : IsRoughlyGeodesicWith 0 ThreeRayStar</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L874">Source · L874 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-936646440253060b">
+<h3><a href="#d-936646440253060b">Metric.isGromovHyperbolicWith_zero_threeRayStar</a></h3>
+<p>The three-ray star tree Metric.ThreeRayStar is $0$-hyperbolic.</p><pre class="source" tabindex="0"><code>theorem isGromovHyperbolicWith_zero_threeRayStar : IsGromovHyperbolicWith 0 ThreeRayStar</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L908">Source · L908 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83ec2f3e75c12a50">
+<h3><a href="#d-83ec2f3e75c12a50">Metric.not_isElementarilyEmbeddable_threeRayStar</a></h3>
+<p>Metric.ThreeRayStar is not elementarily embeddable into $\mathbb{R}$.</p><pre class="source" tabindex="0"><code>theorem not_isElementarilyEmbeddable_threeRayStar : ¬ IsElementarilyEmbeddable ThreeRayStar</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L941">Source · L941 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/PaperLib.Topology.MetricSpace.QuasiIsometry/">PaperLib.Topology.MetricSpace.QuasiIsometry</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.GroupTheory.GeometricGroupTheory.MilnorSchwarz/">PaperLib.GroupTheory.GeometricGroupTheory.MilnorSchwarz</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

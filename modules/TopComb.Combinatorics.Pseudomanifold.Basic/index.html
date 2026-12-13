@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Combinatorics.Pseudomanifold.Basic · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Basic</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Pseudomanifolds with connected links, degrees and facet numbers</h1>
+<p>Finite simplicial complexes are PaperLib PreAbstractSimplicialComplexes, and their weak and strong pseudomanifold conditions are PaperLib&#39;s IsWeakPseudomanifold (pure, every ridge in at most two facets) and IsPseudomanifold (and strongly connected). This file adds the remaining condition of the usual definition of a pseudomanifold, as in arXiv:1701.04955, §4: the links of all faces of codimension at least two are connected.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Combinatorics.Pseudomanifold.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-6cc7c3011237a401">
+<h3><a href="#d-6cc7c3011237a401">TopComb.Pseudomanifold.IsConnectedComplex</a></h3>
+<p>A simplicial complex is connected if it has a vertex and any two of its vertices are joined by a path of edges.</p><pre class="source" tabindex="0"><code>def IsConnectedComplex (K : PreAbstractSimplicialComplex ι) : Prop :=
+  (∃ x, ({x} : Finset ι) ∈ K) ∧
+    ∀ x y, ({x} : Finset ι) ∈ K → ({y} : Finset ι) ∈ K →
+      Relation.ReflTransGen (fun a b =&gt; ({a, b} : Finset ι) ∈ K) x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-440f523e1dacf8fc">
+<h3><a href="#d-440f523e1dacf8fc">TopComb.Pseudomanifold.HasConnectedLinks</a></h3>
+<p>The links of all faces of codimension at least two in an n-dimensional complex are connected: the faces with at most n - 1 vertices.</p><pre class="source" tabindex="0"><code>def HasConnectedLinks (K : PreAbstractSimplicialComplex ι) (n : ℕ) : Prop :=
+  ∀ τ ∈ K, τ.card + 1 ≤ n → IsConnectedComplex (link K τ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-39eee3fc553b539e">
+<h3><a href="#d-39eee3fc553b539e">TopComb.Pseudomanifold.IsPseudomanifoldWithBoundary</a></h3>
+<p>A finite n-pseudomanifold with boundary (arXiv:1701.04955, §4): pure of dimension n, strongly connected, every ridge in one or two facets, and the links of faces of codimension at least two connected.</p><pre class="source" tabindex="0"><code>def IsPseudomanifoldWithBoundary (K : PreAbstractSimplicialComplex ι) (n : ℕ) : Prop :=
+  K.faces.Finite ∧ K.IsPseudomanifold n ∧ HasConnectedLinks K n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e01eddfe7b2af02b">
+<h3><a href="#d-e01eddfe7b2af02b">TopComb.Pseudomanifold.IsClosedPseudomanifold</a></h3>
+<p>A finite n-pseudomanifold (arXiv:1701.04955, §4): pure of dimension n, strongly connected, every ridge in exactly two facets, and the links of faces of codimension at least two connected.</p><pre class="source" tabindex="0"><code>def IsClosedPseudomanifold (K : PreAbstractSimplicialComplex ι) (n : ℕ) : Prop :=
+  IsPseudomanifoldWithBoundary K n ∧ K.pseudomanifoldBoundary n = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f4c6c8e10101d9f">
+<h3><a href="#d-4f4c6c8e10101d9f">TopComb.Pseudomanifold.degree</a></h3>
+<p>The degree of a vertex: the number of vertices of its link.</p><pre class="source" tabindex="0"><code>noncomputable def degree (K : PreAbstractSimplicialComplex ι) (v : ι) : ℕ :=
+  Set.ncard {x | ({x} : Finset ι) ∈ link K {v}}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-31093b388f50487a">
+<h3><a href="#d-31093b388f50487a">TopComb.Pseudomanifold.numFacets</a></h3>
+<p>The number f_n(K) of n-dimensional faces of K.</p><pre class="source" tabindex="0"><code>noncomputable def numFacets (K : PreAbstractSimplicialComplex ι) (n : ℕ) : ℕ :=
+  Set.ncard {σ | σ ∈ K ∧ σ.card = n + 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8029b093a4310c7">
+<h3><a href="#d-a8029b093a4310c7">TopComb.Pseudomanifold.IsClosedPseudomanifold.finite</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsClosedPseudomanifold.finite {K : PreAbstractSimplicialComplex ι} {n : ℕ}
+    (h : IsClosedPseudomanifold K n) : K.faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f6caa5e6d605448">
+<h3><a href="#d-7f6caa5e6d605448">TopComb.Pseudomanifold.IsClosedPseudomanifold.isPseudomanifold</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsClosedPseudomanifold.isPseudomanifold {K : PreAbstractSimplicialComplex ι} {n : ℕ}
+    (h : IsClosedPseudomanifold K n) : K.IsPseudomanifold n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4aea1db1e7db3b88">
+<h3><a href="#d-4aea1db1e7db3b88">TopComb.Pseudomanifold.IsClosedPseudomanifold.isWeakPseudomanifold</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsClosedPseudomanifold.isWeakPseudomanifold {K : PreAbstractSimplicialComplex ι} {n : ℕ}
+    (h : IsClosedPseudomanifold K n) : K.IsWeakPseudomanifold n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc35a4308e00613f">
+<h3><a href="#d-dc35a4308e00613f">TopComb.Pseudomanifold.IsClosedPseudomanifold.hasConnectedLinks</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsClosedPseudomanifold.hasConnectedLinks {K : PreAbstractSimplicialComplex ι} {n : ℕ}
+    (h : IsClosedPseudomanifold K n) : HasConnectedLinks K n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1b188345cf01c68">
+<h3><a href="#d-d1b188345cf01c68">TopComb.Pseudomanifold.isInteriorRidge_of_closed</a></h3>
+<p>In a closed weak pseudomanifold every ridge lies in exactly two facets.</p><pre class="source" tabindex="0"><code>theorem isInteriorRidge_of_closed {K : PreAbstractSimplicialComplex ι} {n : ℕ}
+    (hK : K.IsWeakPseudomanifold n) (hb : K.pseudomanifoldBoundary n = ⊥) {ρ : Finset ι}
+    (hρ : K.IsRidge n ρ) : K.IsInteriorRidge n ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fda795612619b662">
+<h3><a href="#d-fda795612619b662">TopComb.Pseudomanifold.exists_step_of_reflTransGen</a></h3>
+<p>Along a path, a property that holds at the start and fails at the end changes along some step.</p><pre class="source" tabindex="0"><code>theorem exists_step_of_reflTransGen {α : Type*} {r : α → α → Prop} {p : α → Prop} {a b : α}
+    (h : Relation.ReflTransGen r a b) (ha : p a) (hb : ¬ p b) :
+    ∃ x y, r x y ∧ p x ∧ ¬ p y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-654e934e6416e0d1">
+<h3><a href="#d-654e934e6416e0d1">TopComb.Pseudomanifold.singleton_mem_simplexBoundary</a></h3>
+<p>The vertices of the boundary of a simplex with at least two vertices are its vertices.</p><pre class="source" tabindex="0"><code>theorem singleton_mem_simplexBoundary {W : Finset ι} (hW : 2 ≤ W.card) {x : ι} :
+    ({x} : Finset ι) ∈ simplexBoundary W ↔ x ∈ W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38d053deecd31a15">
+<h3><a href="#d-38d053deecd31a15">TopComb.Pseudomanifold.degree_eq_of_link_eq</a></h3>
+<p>A vertex whose link is the boundary of a simplex on n + 1 ≥ 2 vertices has degree n + 1.</p><pre class="source" tabindex="0"><code>theorem degree_eq_of_link_eq {K : PreAbstractSimplicialComplex ι} {v : ι} {W : Finset ι}
+    (hW : 2 ≤ W.card) (h : link K {v} = simplexBoundary W) : degree K v = W.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35e44457ecbfd756">
+<h3><a href="#d-35e44457ecbfd756">TopComb.Pseudomanifold.numFacets_simplexBoundary</a></h3>
+<p>The boundary of a simplex on n + 2 vertices has n + 2 facets.</p><pre class="source" tabindex="0"><code>theorem numFacets_simplexBoundary {V : Finset ι} {n : ℕ} (hV : V.card = n + 2) :
+    numFacets (simplexBoundary V) n = n + 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Basic.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.Pseudomanifold/">PaperLib.AlgebraicTopology.SimplicialComplex.Pseudomanifold</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.LinkStar</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Combinatorics.Pseudomanifold.Carried/">TopComb.Combinatorics.Pseudomanifold.Carried</a><a class="ref" href="../../modules/FairDivisionKKM.PathFollowing/">FairDivisionKKM.PathFollowing</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Obstruction.ChartMap · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>ChartMap</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The edge-vector chart of a cell and the target map</h1>
+<p>Let σ = σ₀ × ⋯ × σ_m with #(edgeSet σ) = md. chart σ hE : ℝ^{md} → (ℝ^{N+1})^{m+1} sends s to the points xᵢ = e_{v₀(i)} + ∑_{v ∈ σᵢ, v ≠ v₀(i)} s_{(i,v)} (e_v - e_{v₀(i)}). Its coordinates are indexed by the edge labels in the order of colSet (edgeEquiv). The target map is tgt f y = (f yᵢ - f y_m)_{i &lt; m} ∈ ℝ^{md}. Its zeros are the (m+1)-fold coincidences.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Obstruction.ChartMap</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f9235c526a0f14b6">
+<h3><a href="#d-f9235c526a0f14b6">TopComb.Obstruction.Edge</a></h3>
+<p>The edges (j, v), v ∈ σⱼ \ {min σⱼ}.</p><pre class="source" tabindex="0"><code>abbrev Edge (σ : Fin (m + 1) → Finset (Fin (N + 1))) :=
+  Σ j : Fin (m + 1), ↥((σ j).erase (minV (σ j)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aeca50aed5e24a63">
+<h3><a href="#d-aeca50aed5e24a63">TopComb.Obstruction.edgeLbl</a></h3>
+<p>The column label of an edge.</p><pre class="source" tabindex="0"><code>def edgeLbl (σ : Fin (m + 1) → Finset (Fin (N + 1))) (p : Edge σ) : ↥(edgeSet σ) :=
+  ⟨toLex ((p.1 : WithTop (Fin (m + 1))), ((p.2 : Fin (N + 1)) : ℕ)),
+    mem_edgeSet.2 ⟨p.1, p.2, p.2.2, rfl⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c41071df117a5caf">
+<h3><a href="#d-c41071df117a5caf">TopComb.Obstruction.edgeLbl_bijective</a></h3>
+<pre class="source" tabindex="0"><code>theorem edgeLbl_bijective (σ : Fin (m + 1) → Finset (Fin (N + 1))) :
+    Function.Bijective (edgeLbl σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b5c94d941c8ce2e">
+<h3><a href="#d-2b5c94d941c8ce2e">TopComb.Obstruction.edgeEquiv</a></h3>
+<p>Edges are numbered in the order of colSet.</p><pre class="source" tabindex="0"><code>def edgeEquiv (σ : Fin (m + 1) → Finset (Fin (N + 1))) {k : ℕ} (hE : #(edgeSet σ) = k) :
+    Edge σ ≃ Fin k :=
+  (Equiv.ofBijective _ (edgeLbl_bijective σ)).trans ((edgeSet σ).orderIsoOfFin hE).toEquiv.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8eba4b9188dacfdc">
+<h3><a href="#d-8eba4b9188dacfdc">TopComb.Obstruction.orderEmbOfFin_edgeEquiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem orderEmbOfFin_edgeEquiv (σ : Fin (m + 1) → Finset (Fin (N + 1)))
+    {k : ℕ} (hE : #(edgeSet σ) = k) (p : Edge σ) :
+    (edgeSet σ).orderEmbOfFin hE (edgeEquiv σ hE p) =
+      toLex ((p.1 : WithTop (Fin (m + 1))), ((p.2 : Fin (N + 1)) : ℕ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2da2396ace2cccc6">
+<h3><a href="#d-2da2396ace2cccc6">TopComb.Obstruction.sum_fin_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_fin_eq (σ : Fin (m + 1) → Finset (Fin (N + 1))) {k : ℕ} (hE : #(edgeSet σ) = k)
+    (Φ : Fin k → ℝ) :
+    ∑ q, Φ q = ∑ j, ∑ v : ↥((σ j).erase (minV (σ j))), Φ (edgeEquiv σ hE ⟨j, v⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6dcd393e8c4a86b">
+<h3><a href="#d-a6dcd393e8c4a86b">TopComb.Obstruction.disp</a></h3>
+<p>The displacement ∑_v t_{(i,v)} (e_v - e_{v₀(i)}) in the i-th factor.</p><pre class="source" tabindex="0"><code>def disp (σ : Fin (m + 1) → Finset (Fin (N + 1))) {k : ℕ} (hE : #(edgeSet σ) = k)
+    (t : Fin k → ℝ) (i : Fin (m + 1)) : Fin (N + 1) → ℝ :=
+  ∑ v : ↥((σ i).erase (minV (σ i))),
+    t (edgeEquiv σ hE ⟨i, v⟩) • (vertVec ((v : Fin (N + 1)) : ℕ) - vertVec (minV (σ i) : ℕ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-188e7673df9e9b6a">
+<h3><a href="#d-188e7673df9e9b6a">TopComb.Obstruction.chart</a></h3>
+<p>The edge-vector chart of σ₀ × ⋯ × σ_m.</p><pre class="source" tabindex="0"><code>def chart (σ : Fin (m + 1) → Finset (Fin (N + 1))) {k : ℕ} (hE : #(edgeSet σ) = k)
+    (s : Fin k → ℝ) : Fin (m + 1) → Fin (N + 1) → ℝ :=
+  fun i =&gt; vertVec (minV (σ i) : ℕ) + disp σ hE s i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3e8bc8475ea9c40">
+<h3><a href="#d-e3e8bc8475ea9c40">TopComb.Obstruction.tgt</a></h3>
+<p>The target map y ↦ (f yᵢ - f y_m)_{i &lt; m}.</p><pre class="source" tabindex="0"><code>def tgt (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (y : Fin (m + 1) → Fin (N + 1) → ℝ) :
+    Fin (m * d) → ℝ :=
+  fun p =&gt; f (y (rowOf p).1) (rowOf p).2 - f (y (Fin.last m)) (rowOf p).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2951254841d172cb">
+<h3><a href="#d-2951254841d172cb">TopComb.Obstruction.disp_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem disp_add (σ : Fin (m + 1) → Finset (Fin (N + 1))) {k : ℕ} (hE : #(edgeSet σ) = k)
+    (s t : Fin k → ℝ) (i : Fin (m + 1)) :
+    disp σ hE (s + t) i = disp σ hE s i + disp σ hE t i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de21f8683e668fa8">
+<h3><a href="#d-de21f8683e668fa8">TopComb.Obstruction.chart_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem chart_add (σ : Fin (m + 1) → Finset (Fin (N + 1))) {k : ℕ} (hE : #(edgeSet σ) = k)
+    (s t : Fin k → ℝ) (i : Fin (m + 1)) :
+    chart σ hE (s + t) i = chart σ hE s i + disp σ hE t i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a46eceb6908119c">
+<h3><a href="#d-9a46eceb6908119c">TopComb.Obstruction.continuous_disp</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_disp (σ : Fin (m + 1) → Finset (Fin (N + 1))) {k : ℕ} (hE : #(edgeSet σ) = k)
+    (i : Fin (m + 1)) : Continuous fun s =&gt; disp σ hE s i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e86ae8e2122e3a58">
+<h3><a href="#d-e86ae8e2122e3a58">TopComb.Obstruction.continuous_chart</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_chart (σ : Fin (m + 1) → Finset (Fin (N + 1))) {k : ℕ} (hE : #(edgeSet σ) = k)
+    (i : Fin (m + 1)) : Continuous fun s =&gt; chart σ hE s i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d3a88f3a87ba1a8">
+<h3><a href="#d-6d3a88f3a87ba1a8">TopComb.Obstruction.vertVec_apply_fin</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertVec_apply_fin (v w : Fin (N + 1)) : vertVec (v : ℕ) w = if w = v then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5063ebeb3699c7ac">
+<h3><a href="#d-5063ebeb3699c7ac">TopComb.Obstruction.sum_vertVec_sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_vertVec_sub (u v : Fin (N + 1)) :
+    ∑ w, (vertVec (v : ℕ) - vertVec (u : ℕ) : Fin (N + 1) → ℝ) w = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07c9fbadcaa64c24">
+<h3><a href="#d-07c9fbadcaa64c24">TopComb.Obstruction.sum_chart</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_chart (σ : Fin (m + 1) → Finset (Fin (N + 1))) {k : ℕ} (hE : #(edgeSet σ) = k)
+    (s : Fin k → ℝ) (i : Fin (m + 1)) : ∑ w, chart σ hE s i w = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5dc6160da1b011e">
+<h3><a href="#d-e5dc6160da1b011e">TopComb.Obstruction.chart_apply_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem chart_apply_of_notMem (σ : Fin (m + 1) → Finset (Fin (N + 1)))
+    {k : ℕ} (hE : #(edgeSet σ) = k) (s : Fin k → ℝ) {i : Fin (m + 1)}
+    (hmin : minV (σ i) ∈ σ i) {w : Fin (N + 1)} (hw : w ∉ σ i) : chart σ hE s i w = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47fbf3d3b08970ad">
+<h3><a href="#d-47fbf3d3b08970ad">TopComb.Obstruction.sum_colVec_mul</a></h3>
+<p>The (i, k) entry of the edge columns, summed against t, is the derivative of f at xᵢ along the displacement.</p><pre class="source" tabindex="0"><code>theorem sum_colVec_mul (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (σ : Fin (m + 1) → Finset (Fin (N + 1)))
+    (hE : #(edgeSet σ) = m * d) (x : Fin (m + 1) → Fin (N + 1) → ℝ)
+    (L : Fin (m + 1) → (Fin (N + 1) → ℝ) →ₗ[ℝ] (Fin d → ℝ))
+    (hL : ∀ i, ∀ v ∈ σ i, lineDeriv ℝ f (x i) (vertVec (v : ℕ) - vertVec (minV (σ i) : ℕ)) =
+      L i (vertVec (v : ℕ) - vertVec (minV (σ i) : ℕ)))
+    (t : Fin (m * d) → ℝ) (i : Fin (m + 1)) (k : Fin d) :
+    ∑ q, colVec f σ x ((edgeSet σ).orderEmbOfFin hE q) (i, k) * t q = L i (disp σ hE t i) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-738daffc401f6308">
+<h3><a href="#d-738daffc401f6308">TopComb.Obstruction.jacMat_mulVec</a></h3>
+<p>jacMat applied to t is the difference of the derivatives along the displacements.</p><pre class="source" tabindex="0"><code>theorem jacMat_mulVec (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (σ : Fin (m + 1) → Finset (Fin (N + 1)))
+    (hE : #(edgeSet σ) = m * d) (x : Fin (m + 1) → Fin (N + 1) → ℝ)
+    (L : Fin (m + 1) → (Fin (N + 1) → ℝ) →ₗ[ℝ] (Fin d → ℝ))
+    (hL : ∀ i, ∀ v ∈ σ i, lineDeriv ℝ f (x i) (vertVec (v : ℕ) - vertVec (minV (σ i) : ℕ)) =
+      L i (vertVec (v : ℕ) - vertVec (minV (σ i) : ℕ)))
+    (t : Fin (m * d) → ℝ) (p : Fin (m * d)) :
+    (jacMat f σ x hE *ᵥ t) p =
+      L (rowOf p).1 (disp σ hE t (rowOf p).1) (rowOf p).2 -
+        L (Fin.last m) (disp σ hE t (Fin.last m)) (rowOf p).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de3662cea7cd0ffb">
+<h3><a href="#d-de3662cea7cd0ffb">TopComb.Obstruction.hasFDerivAt_tgt_chart</a></h3>
+<p>The derivative of the target map in the chart at a coincidence in the open faces where f is affine nearby.</p><pre class="source" tabindex="0"><code>theorem hasFDerivAt_tgt_chart (f : (Fin (N + 1) → ℝ) → Fin d → ℝ)
+    (σ : Fin (m + 1) → Finset (Fin (N + 1))) (hE : #(edgeSet σ) = m * d) (s₀ : Fin (m * d) → ℝ)
+    (hopen : ∀ i, chart σ hE s₀ i ∈ openFace (σ i))
+    (haff : ∀ i, IsAffineNear f (σ i) (chart σ hE s₀ i)) :
+    HasFDerivAt (fun s =&gt; tgt f (chart σ hE s))
+      (LinearMap.toContinuousLinearMap (Matrix.toLin&#39; (jacMat f σ (chart σ hE s₀) hE))) s₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/ChartMap.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.Obstruction.Chart/">TopComb.Obstruction.Chart</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Obstruction.ChartDeg/">TopComb.Obstruction.ChartDeg</a><a class="ref" href="../../modules/TopComb.Obstruction.Target/">TopComb.Obstruction.Target</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

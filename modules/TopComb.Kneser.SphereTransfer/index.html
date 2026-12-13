@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Kneser.SphereTransfer · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>SphereTransfer</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Sphere maps from deleted joins</h1>
+<p>Normalization of the nonzero extension in Theorem 5.4 of arXiv:1710.09434, followed by a linear identification of the target with Euclidean space. Conjugating the action by the radial sphere homeomorphism gives the required free action on the standard sphere.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Kneser.SphereTransfer</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/SphereTransfer.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-4056db9efc68d5b2">
+<h3><a href="#d-4056db9efc68d5b2">TopComb.linearUnitSphereHomeomorph</a></h3>
+<p>A linear isomorphism induces a homeomorphism of unit spheres by radial projection.</p><pre class="source" tabindex="0"><code>def linearUnitSphereHomeomorph (e : E ≃L[ℝ] F) :
+    sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/SphereTransfer.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2f6898aa8f8d396">
+<h3><a href="#d-f2f6898aa8f8d396">TopComb.linearIsometryUnitSphere</a></h3>
+<p>A linear isometric transformation restricts to a homeomorphism of the unit sphere.</p><pre class="source" tabindex="0"><code>def linearIsometryUnitSphere (e : E ≃ₗᵢ[ℝ] E) : sphere (0 : E) 1 ≃ₜ sphere (0 : E) 1 where
+  toFun x := ⟨e x, mem_sphere_zero_iff_norm.2
+    ((e.norm_map x).trans (mem_sphere_zero_iff_norm.1 x.property))⟩
+  invFun x := ⟨e.symm x, mem_sphere_zero_iff_norm.2
+    ((e.symm.norm_map x).trans (mem_sphere_zero_iff_norm.1 x.property))⟩
+  left_inv x := Subtype.ext (e.symm_apply_apply x)
+  right_inv x := Subtype.ext (e.apply_symm_apply x)
+  continuous_toFun := (e.continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/SphereTransfer.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-daab9c4ca36bced3">
+<h3><a href="#d-daab9c4ca36bced3">TopComb.unitSphereRepresentation</a></h3>
+<p>The action on the unit sphere induced by a linear isometric representation.</p><pre class="source" tabindex="0"><code>def unitSphereRepresentation (ρ : G →* (E ≃ₗᵢ[ℝ] E)) :
+    G →* (sphere (0 : E) 1 ≃ₜ sphere (0 : E) 1) where
+  toFun g := linearIsometryUnitSphere (ρ g)
+  map_one&#39; := by
+    ext x
+    change ρ 1 (x : E) = x
+    rw [map_one]
+    rfl
+  map_mul&#39; g h := by
+    ext x
+    change ρ (g * h) (x : E) = ρ g (ρ h (x : E))
+    rw [map_mul]
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/SphereTransfer.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c4c95d5ccc57ae0">
+<h3><a href="#d-2c4c95d5ccc57ae0">TopComb.transferredSphereRepresentation</a></h3>
+<p>Conjugate an action on a unit sphere by a homeomorphism.</p><pre class="source" tabindex="0"><code>def transferredSphereRepresentation (e : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1)
+    (ρ : G →* (E ≃ₗᵢ[ℝ] E)) :
+    G →* (sphere (0 : F) 1 ≃ₜ sphere (0 : F) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/SphereTransfer.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cacb8a759be9fcea">
+<h3><a href="#d-cacb8a759be9fcea">TopComb.transferredSphereRepresentation_free</a></h3>
+<p>Conjugating the sphere action of a free representation preserves freeness.</p><pre class="source" tabindex="0"><code>theorem transferredSphereRepresentation_free
+    (e : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1)
+    (ρ : G →* (E ≃ₗᵢ[ℝ] E)) (hρ : FreeLinearSphereAction ρ) :
+    ∀ g x, transferredSphereRepresentation e ρ g x = x → g = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/SphereTransfer.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L1320">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d8c0b1b87685de9f">
+<h3><a href="#d-d8c0b1b87685de9f">TopComb.cyclicDeletedJoinAction</a></h3>
+<p>The cyclic action on deleted-join coordinates, restricted to the deleted join.</p><pre class="source" tabindex="0"><code>def cyclicDeletedJoinAction (hr : 0 &lt; r) (K : Cx n) (g : Multiplicative (ZMod r))
+    (z : deletedJoin r K) : deletedJoin r K :=
+  ⟨tupAct (cyclicLabelPerm hr g) z, tupAct_mem_deletedJoin _ z.property⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/SphereTransfer.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24ecfd082730c944">
+<h3><a href="#d-24ecfd082730c944">TopComb.deletedJoinTargetEquiv</a></h3>
+<p>The Euclidean identification of the sum representation in Theorem 5.4 of arXiv:1710.09434. Its unit sphere has dimension N + (r - 1) * c.</p><pre class="source" tabindex="0"><code>def deletedJoinTargetEquiv (hr : 1 ≤ r) :
+    (EuclideanSpace ℝ (Fin (N + 1)) × Wsub r c) ≃L[ℝ]
+      EuclideanSpace ℝ (Fin (N + (r - 1) * c + 1)) :=
+  ContinuousLinearEquiv.ofFinrankEq (by
+    rw [Module.finrank_prod, finrank_Wsub hr]
+    simp only [finrank_euclideanSpace, Fintype.card_fin]
+    omega)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/SphereTransfer.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae556983dbdc0407">
+<h3><a href="#d-ae556983dbdc0407">TopComb.exists_deletedJoin_sphereMap</a></h3>
+<p>Theorem 5.4 of arXiv:1710.09434: a sphere map on the smaller deleted join and a c-coloring give a map to a free sphere of dimension N + (r - 1) * c.</p><pre class="source" tabindex="0"><code>theorem exists_deletedJoin_sphereMap (hr : r.Prime)
+    (ρ : Multiplicative (ZMod r) →*
+      (EuclideanSpace ℝ (Fin (N + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (N + 1))))
+    (hρ : FreeLinearSphereAction ρ) {K L : Cx n}
+    (hKL : K.faces ⊆ L.faces) (hc : KGColorable r c K L)
+    (f : (Fin r → Fin (n + 1) → ℝ) → EuclideanSpace ℝ (Fin (N + 1)))
+    (hf : ContinuousOn f (deletedJoin r K))
+    (hfs : ∀ z ∈ deletedJoin r K, ‖f z‖ = 1)
+    (he : ∀ g z, z ∈ deletedJoin r K →
+      f (tupAct (cyclicLabelPerm hr.pos g) z) = ρ g (f z)) :
+    ∃ (τ : Multiplicative (ZMod r) →*
+        (sphere (0 : EuclideanSpace ℝ (Fin (N + (r - 1) * c + 1))) 1 ≃ₜ
+          sphere (0 : EuclideanSpace ℝ (Fin (N + (r - 1) * c + 1))) 1))
+      (F : deletedJoin r L →
+        sphere (0 : EuclideanSpace ℝ (Fin (N + (r - 1) * c + 1))) 1),
+      (∀ g x, τ g x = x → g = 1) ∧ Continuous F ∧
+        ∀ g z, F (cyclicDeletedJoinAction hr.pos L g z) = τ g (F z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/SphereTransfer.lean#L148">Source · L148 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L1329">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.Kneser.CyclicSphere/">TopComb.Kneser.CyclicSphere</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/StableKneser.DeletedJoin/">StableKneser.DeletedJoin</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

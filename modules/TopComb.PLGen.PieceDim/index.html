@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLGen.PieceDim · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>PieceDim</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The solution space of a carrier tuple</h1>
+<p>Carriers c j ⊆ α (j : Fin m) with lifted vertex values X j v ∈ ℝ^D (per carrier). The solution space solSp consists of coefficient tuples q j : c j → ℝ whose values ∑_{v ∈ c j} q j v • X j v agree for all j. If C j ⊆ c j are independent, then for any S dim solSp ≤ dim ⋂_{j ∈ S} span X j (c j) + ∑ⱼ #(c j \ C j) (finrank_solSp_le): a solution is determined by its common value and its coordinates off the C j. (As in PLApprox/StrongM.lean, but the vertex values may depend on the carrier.)</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLGen.PieceDim</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/PieceDim.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5203b314b6907767">
+<h3><a href="#d-5203b314b6907767">TopComb.PLGen.CoefSp</a></h3>
+<p>The coefficient space.</p><pre class="source" tabindex="0"><code>abbrev CoefSp (c : Fin m → Finset α) := (j : Fin m) → ↥(c j) → ℝ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/PieceDim.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c66bc4af98b05a8d">
+<h3><a href="#d-c66bc4af98b05a8d">TopComb.PLGen.valL</a></h3>
+<p>The value ∑_{v ∈ c j} q j v • X v of the j-th coefficients.</p><pre class="source" tabindex="0"><code>def valL (c : Fin m → Finset α) (X : Fin m → α → Fin D → ℝ) (j : Fin m) :
+    CoefSp c →ₗ[ℝ] (Fin D → ℝ) where
+  toFun q := ∑ v, q j v • X j v
+  map_add&#39; q q&#39; := by simp [add_smul, Finset.sum_add_distrib]
+  map_smul&#39; a q := by simp [Finset.smul_sum, smul_smul]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/PieceDim.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2227cb928829809c">
+<h3><a href="#d-2227cb928829809c">TopComb.PLGen.solSp</a></h3>
+<p>The solution space: all values agree with the j₀-th.</p><pre class="source" tabindex="0"><code>def solSp (c : Fin m → Finset α) (X : Fin m → α → Fin D → ℝ) (j₀ : Fin m) : Submodule ℝ (CoefSp c) :=
+  ⨅ j, LinearMap.ker (valL c X j - valL c X j₀)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/PieceDim.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4702b2d9f71f565e">
+<h3><a href="#d-4702b2d9f71f565e">TopComb.PLGen.mem_solSp</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_solSp {c : Fin m → Finset α} {X : Fin m → α → Fin D → ℝ} {j₀ : Fin m} {q : CoefSp c} :
+    q ∈ solSp c X j₀ ↔ ∀ j, valL c X j q = valL c X j₀ q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/PieceDim.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18f49dba8d63112a">
+<h3><a href="#d-18f49dba8d63112a">TopComb.PLGen.finrank_solSp_le</a></h3>
+<p>The dimension of the solution space.</p><pre class="source" tabindex="0"><code>theorem finrank_solSp_le (c : Fin m → Finset α) (X : Fin m → α → Fin D → ℝ) (j₀ : Fin m)
+    (S : Finset (Fin m)) (C : Fin m → Finset α) (hCc : ∀ j, C j ⊆ c j)
+    (hli : ∀ j, LinearIndependent ℝ fun v : ↥(C j) =&gt; X j v) :
+    finrank ℝ (solSp c X j₀) ≤
+      finrank ℝ ↥(⨅ j ∈ S, span ℝ (X j &#39;&#39; (c j : Set α))) + ∑ j, #(c j \ C j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/PieceDim.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.RelCore.Rado/">TopComb.RelCore.Rado</a><span class="ref muted">Mathlib.LinearAlgebra.FiniteDimensional.Lemmas</span><span class="ref muted">Mathlib.Basic.Real.Basic</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.PLGen.Pieces/">TopComb.PLGen.Pieces</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TverbergCounterexamples.Defs · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TverbergCounterexamples/">TverbergCounterexamples</a><span>/</span>Defs</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1502.00947 &nbsp; / &nbsp; Module</span>
+<h1>The paper&#39;s notions</h1>
+<p>Definitions that state the results of arXiv:1502.00947 in the paper&#39;s own words, and their translations into the vocabulary of the library TopComb.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TverbergCounterexamples.Defs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1502.00947/TverbergCounterexamples/Defs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-12e06278cfffb01d">
+<h3><a href="#d-12e06278cfffb01d">TverbergCounterexamples.deletedProduct</a></h3>
+<p>The 2-wise deleted product K^{×r}_{Δ(2)} of a complex K ⊆ Δ_N: the r-tuples (x₁, …, x_r) ∈ σ₁ × ⋯ × σ_r with σᵢ faces of K and σᵢ ∩ σⱼ = ∅ for i ≠ j.</p><pre class="source" tabindex="0"><code>def deletedProduct (K : Cx N) : Set (Fin r → Fin (N + 1) → ℝ) :=
+  {x | ∃ σ : Fin r → Finset (Fin (N + 1)), (∀ i, σ i ∈ K.faces) ∧
+    (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) ∧ ∀ i, x i ∈ face (σ i)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1502.00947/TverbergCounterexamples/Defs.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0eb5f559ae84e38">
+<h3><a href="#d-a0eb5f559ae84e38">TverbergCounterexamples.PiK_eq_deletedProduct</a></h3>
+<p>For a complex K of dimension ≤ m, the deleted product K^{×r}_{Δ(2)} is the library&#39;s Π_r^{m,…,m}(K).</p><pre class="source" tabindex="0"><code>theorem PiK_eq_deletedProduct {m : ℕ} (K : Cx N) (hK : ∀ σ ∈ K.faces, #σ ≤ m + 1) :
+    PiK K (fun _ : Fin r =&gt; m) = deletedProduct K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1502.00947/TverbergCounterexamples/Defs.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c1e1e551843869a">
+<h3><a href="#d-2c1e1e551843869a">TverbergCounterexamples.noCoincidence_iff</a></h3>
+<p>For a complex K of dimension ≤ m, NoCoincidence K (m, …, m) f says that f maps no r pairwise disjoint faces of K to sets with a common point.</p><pre class="source" tabindex="0"><code>theorem noCoincidence_iff {m d : ℕ} (K : Cx N) (hK : ∀ σ ∈ K.faces, #σ ≤ m + 1)
+    (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) :
+    NoCoincidence K (fun _ : Fin r =&gt; m) f ↔
+      ∀ σ : Fin r → Finset (Fin (N + 1)), (∀ i, σ i ∈ K.faces) →
+        (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) → ¬ ImagesMeet f σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1502.00947/TverbergCounterexamples/Defs.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54c12925aa914303">
+<h3><a href="#d-54c12925aa914303">TverbergCounterexamples.TopTverberg</a></h3>
+<p>The topological Tverberg conjecture for r and d [the paper, first paragraph]: for N = (r−1)(d+1), every continuous map f : Δ_N → ℝ^d maps some r pairwise disjoint faces σ₁, …, σ_r of Δ_N to sets with f(σ₁) ∩ ⋯ ∩ f(σ_r) ≠ ∅.</p><pre class="source" tabindex="0"><code>def TopTverberg (r d : ℕ) : Prop :=
+  ∀ f : (Fin ((r - 1) * (d + 1) + 1) → ℝ) → Fin d → ℝ,
+    ContinuousOn f (Simplex ((r - 1) * (d + 1))) →
+      ∃ σ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1)), (∀ i, (σ i).Nonempty) ∧
+        (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) ∧ ImagesMeet f σ</code></pre>
+<div class="actions">
+<a href="../../results/1502.00947/d-54c12925aa914303/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1502.00947/TverbergCounterexamples/Defs.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1e76d97af51f261">
+<h3><a href="#d-b1e76d97af51f261">TverbergCounterexamples.topTverbergConjecture_iff</a></h3>
+<p>The topological Tverberg conjecture (TopComb.TopTverbergConjecture) is TopTverberg r d for all r ≥ 2 and d ≥ 1.</p><pre class="source" tabindex="0"><code>theorem topTverbergConjecture_iff :
+    TopComb.TopTverbergConjecture ↔ ∀ r d, 2 ≤ r → 1 ≤ d → TopTverberg r d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1502.00947/TverbergCounterexamples/Defs.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00958c7307d967cc">
+<h3><a href="#d-00958c7307d967cc">TverbergCounterexamples.topTverberg_iff_not_exists_isAlmostEmb</a></h3>
+<p>The conjecture holds for r and d iff there is no almost r-embedding Δ_{(r−1)(d+1)} → ℝ^d (TopComb.IsAlmostEmb).</p><pre class="source" tabindex="0"><code>theorem topTverberg_iff_not_exists_isAlmostEmb {d : ℕ} :
+    TopTverberg r d ↔
+      ¬ ∃ F : (Fin ((r - 1) * (d + 1) + 1) → ℝ) → Fin d → ℝ, TopComb.IsAlmostEmb r F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1502.00947/TverbergCounterexamples/Defs.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1502.00947/">Counterexamples to the topological Tverberg conjecture</a><h2>Referenced by</h2>
+<a href="../../papers/1502.00947/">Counterexamples to the topological Tverberg conjecture</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TverbergCounterexamples.Counterexample/">TverbergCounterexamples.Counterexample</a></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TverbergCounterexamples.Background/">TverbergCounterexamples.Background</a><a class="ref" href="../../modules/TverbergCounterexamples.Results/">TverbergCounterexamples.Results</a><a class="ref" href="../../modules/IntersectionPatterns.Obstructions/">IntersectionPatterns.Obstructions</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

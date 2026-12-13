@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.Global.Ball.ConeFn · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>ConeFn</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Cone functions: cones over finite unions of simplices (Ball package, B1)</h1>
+<p>Let a ∈ ℝ^d and let T be a finite family of affinely independent sets s, none of whose affine spans contains a. The cone from a over ⋃ s ∈ T, conv s, with the apex added, is the zero set of a PL function ρ ≥ 0 all of whose sublevel sets {ρ ≤ ε} (ε &gt; 0) are a plus a star body with a homogeneous PL gauge, positive off 0 (exists_cone_fn). Hence each {ρ ≤ ε} is a PL ball with interior {ρ &lt; ε} (RegNbhd.isPLBall_gauge).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.Global.Ball.ConeFn</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/Global/Ball/ConeFn.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-25d4c2784ba8d314">
+<h3><a href="#d-25d4c2784ba8d314">TopComb.MW.linearIndependent_sub_of_notMem_affineSpan</a></h3>
+<p>The vectors from a point off the affine span of an affinely independent set to its points are linearly independent.</p><pre class="source" tabindex="0"><code>theorem linearIndependent_sub_of_notMem_affineSpan {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {s : Finset E} (hs : AffineIndependent ℝ ((↑) : s → E)) {a : E}
+    (ha : a ∉ affineSpan ℝ (s : Set E)) : LinearIndependent ℝ fun v : s =&gt; (v : E) - a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/Global/Ball/ConeFn.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-73bdf934507c52e3">
+<h3><a href="#d-73bdf934507c52e3">TopComb.MW.exists_wedge_coneOver_convexHull</a></h3>
+<p>The cone over the convex hull of an affinely independent set, from a point off its affine span, with the apex added, is the zero set of a wedge function.</p><pre class="source" tabindex="0"><code>theorem exists_wedge_coneOver_convexHull (a : Fin d → ℝ) (s : Finset (Fin d → ℝ))
+    (hs : AffineIndependent ℝ ((↑) : s → Fin d → ℝ)) (ha : a ∉ affineSpan ℝ (s : Set _)) :
+    ∃ (k : ℕ) (L : (Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ)), ∀ x,
+      wedgeFn L k a x = 0 ↔ x ∈ insert a (coneOver a (convexHull ℝ (s : Set (Fin d → ℝ))))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/Global/Ball/ConeFn.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd990eed9a99df17">
+<h3><a href="#d-dd990eed9a99df17">TopComb.MW.exists_cone_fn</a></h3>
+<p>Cone functions. The cone from a over a finite union of simplices whose affine spans miss a, with the apex added, is the zero set of a PL function ρ ≥ 0 whose sublevel sets are a plus star bodies with homogeneous PL gauges.</p><pre class="source" tabindex="0"><code>theorem exists_cone_fn (a : Fin d → ℝ) (T : Finset (Finset (Fin d → ℝ)))
+    (hT : ∀ s ∈ T, AffineIndependent ℝ ((↑) : s → Fin d → ℝ))
+    (ha : ∀ s ∈ T, a ∉ affineSpan ℝ (s : Set (Fin d → ℝ))) :
+    ∃ ρ : (Fin d → ℝ) → ℝ, TauCeti.IsPiecewiseAffineOn ρ univ ∧ (∀ x, 0 ≤ ρ x) ∧
+      (∀ x, ρ x = 0 ↔
+        x ∈ insert a (coneOver a (⋃ s ∈ T, convexHull ℝ (s : Set (Fin d → ℝ))))) ∧
+      ∀ ε, 0 &lt; ε → ∃ γ : (Fin d → ℝ) → ℝ, TauCeti.IsPiecewiseAffineOn γ univ ∧
+        (∀ (t : ℝ) x, 0 ≤ t → γ (t • x) = t * γ x) ∧ (∀ x, x ≠ 0 → 0 &lt; γ x) ∧
+        {x | ρ x ≤ ε} = {x | γ (x - a) ≤ 1} ∧ {x | ρ x &lt; ε} = {x | γ (x - a) &lt; 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/Global/Ball/ConeFn.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.RegNbhd.ConeNbhd/">TopComb.RegNbhd.ConeNbhd</a></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.MW.Global.Ball.Face/">TopComb.MW.Global.Ball.Face</a><a class="ref" href="../../modules/TopComb.MW.Global.Ball.Lemma/">TopComb.MW.Global.Ball.Lemma</a><a class="ref" href="../../modules/TopComb.MW.PLB.CutDown.Ball/">TopComb.MW.PLB.CutDown.Ball</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

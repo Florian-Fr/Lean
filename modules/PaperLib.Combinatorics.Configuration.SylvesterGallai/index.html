@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Combinatorics.Configuration.SylvesterGallai · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>SylvesterGallai</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Robust Linear Sylvester–Gallai and Locally Correctable Code Configurations</h1>
+<p>This module defines robust linear Sylvester–Gallai (δ-SG) configurations and δ-locally correctable code (δ-LCC) vector configurations over an arbitrary field K, and proves basic monotonicity, small-configuration dimension bounds, structural equivalences, and positive characteristic sharpness theorems under standard Lean axioms.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Combinatorics.Configuration.SylvesterGallai</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-fe73c280d234f4c8">
+<h3><a href="#d-fe73c280d234f4c8">PaperLib.Configuration.IsDeltaLinearSGConfig</a></h3>
+<p>Predicate for a finite set F of vectors in a K-module E to form a δ-linear Sylvester–Gallai configuration: every vector in F is nonzero, distinct vectors in F are pairwise non-collinear over K, and for every u ∈ F at least δ * (F.card - 1) vectors v ∈ F \ {u} span a plane with u that contains a third vector w ∈ F \ {u, v}.</p><pre class="source" tabindex="0"><code>def IsDeltaLinearSGConfig (K : Type u) [Field K] {E : Type v} [AddCommGroup E] [Module K E]
+    (δ : ℝ) (F : Finset E) : Prop :=
+  (∀ u ∈ F, u ≠ 0) ∧
+  (∀ u ∈ F, ∀ v ∈ F, u ≠ v → ∀ c : K, u ≠ c • v) ∧
+  (∀ u ∈ F, ∃ S ⊆ F, u ∉ S ∧ δ * ((F.card : ℝ) - 1) ≤ (S.card : ℝ) ∧
+    ∀ v ∈ S, ∃ w ∈ F, w ≠ u ∧ w ≠ v ∧ w ∈ Submodule.span K ({u, v} : Set E))</code></pre>
+<div class="actions">
+<a href="../../results/2109.11952/d-fe73c280d234f4c8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a45f146551c54ac">
+<h3><a href="#d-8a45f146551c54ac">PaperLib.Configuration.isDeltaLinearSGConfig_empty</a></h3>
+<p>The empty configuration is trivially a δ-linear Sylvester–Gallai configuration.</p><pre class="source" tabindex="0"><code>theorem isDeltaLinearSGConfig_empty (K : Type u) [Field K] {E : Type v} [AddCommGroup E]
+    [Module K E] (δ : ℝ) : IsDeltaLinearSGConfig K δ (∅ : Finset E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-524cd87565b72759">
+<h3><a href="#d-524cd87565b72759">PaperLib.Configuration.isDeltaLinearSGConfig_iff</a></h3>
+<p>Explicit characterization of IsDeltaLinearSGConfig in terms of its three defining clauses.</p><pre class="source" tabindex="0"><code>theorem isDeltaLinearSGConfig_iff {δ : ℝ} {F : Finset E} :
+    IsDeltaLinearSGConfig K δ F ↔
+      (∀ u ∈ F, u ≠ 0) ∧
+      (∀ u ∈ F, ∀ v ∈ F, u ≠ v → ∀ c : K, u ≠ c • v) ∧
+      (∀ u ∈ F, ∃ S ⊆ F, u ∉ S ∧ δ * ((F.card : ℝ) - 1) ≤ (S.card : ℝ) ∧
+        ∀ v ∈ S, ∃ w ∈ F, w ≠ u ∧ w ≠ v ∧ w ∈ Submodule.span K ({u, v} : Set E))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6114636d3712876c">
+<h3><a href="#d-6114636d3712876c">PaperLib.Configuration.IsDeltaLinearSGConfig.ne_zero</a></h3>
+<p>Every vector in a δ-linear Sylvester–Gallai configuration is nonzero.</p><pre class="source" tabindex="0"><code>theorem IsDeltaLinearSGConfig.ne_zero {δ : ℝ} {F : Finset E}
+    (hF : IsDeltaLinearSGConfig K δ F) {u : E} (hu : u ∈ F) : u ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d79a18d51de27f72">
+<h3><a href="#d-d79a18d51de27f72">PaperLib.Configuration.IsDeltaLinearSGConfig.ne_smul</a></h3>
+<p>Distinct vectors in a δ-linear Sylvester–Gallai configuration are not scalar multiples.</p><pre class="source" tabindex="0"><code>theorem IsDeltaLinearSGConfig.ne_smul {δ : ℝ} {F : Finset E}
+    (hF : IsDeltaLinearSGConfig K δ F) {u v : E} (hu : u ∈ F) (hv : v ∈ F) (huv : u ≠ v) (c : K) :
+    u ≠ c • v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77a0623deb0c95bf">
+<h3><a href="#d-77a0623deb0c95bf">PaperLib.Configuration.IsDeltaLinearSGConfig.exists_subset</a></h3>
+<p>Every element u of a δ-linear Sylvester–Gallai configuration admits a subset S ⊆ F avoiding u of size at least δ * (F.card - 1) of collinear-triple partners.</p><pre class="source" tabindex="0"><code>theorem IsDeltaLinearSGConfig.exists_subset {δ : ℝ} {F : Finset E}
+    (hF : IsDeltaLinearSGConfig K δ F) {u : E} (hu : u ∈ F) :
+    ∃ S ⊆ F, u ∉ S ∧ δ * ((F.card : ℝ) - 1) ≤ (S.card : ℝ) ∧
+      ∀ v ∈ S, ∃ w ∈ F, w ≠ u ∧ w ≠ v ∧ w ∈ Submodule.span K ({u, v} : Set E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d3e82d667f1350e">
+<h3><a href="#d-1d3e82d667f1350e">PaperLib.Configuration.IsDeltaLinearSGConfig.mono</a></h3>
+<p>Decreasing the density parameter δ preserves IsDeltaLinearSGConfig.</p><pre class="source" tabindex="0"><code>theorem IsDeltaLinearSGConfig.mono {δ₁ δ₂ : ℝ} {F : Finset E}
+    (hδ : δ₁ ≤ δ₂) (hF : IsDeltaLinearSGConfig K δ₂ F) :
+    IsDeltaLinearSGConfig K δ₁ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2caee280946ae16e">
+<h3><a href="#d-2caee280946ae16e">PaperLib.Configuration.IsDeltaLinearSGConfig.card_ne_two</a></h3>
+<p>For 0 &lt; δ, no δ-linear Sylvester–Gallai configuration has cardinality exactly 2.</p><pre class="source" tabindex="0"><code>theorem IsDeltaLinearSGConfig.card_ne_two {δ : ℝ} {F : Finset E}
+    (hδ : 0 &lt; δ) (hF : IsDeltaLinearSGConfig K δ F) : F.card ≠ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c93ae2b9a045c633">
+<h3><a href="#d-c93ae2b9a045c633">PaperLib.Configuration.IsDeltaLinearSGConfig.finrank_span_le_two_of_card_le_three</a></h3>
+<p>Unconditional small-configuration bound: every δ-linear Sylvester–Gallai configuration of size at most 3 with 0 &lt; δ spans a subspace of dimension at most 2.</p><pre class="source" tabindex="0"><code>theorem IsDeltaLinearSGConfig.finrank_span_le_two_of_card_le_three {δ : ℝ} {F : Finset E}
+    (hδ : 0 &lt; δ) (hF : IsDeltaLinearSGConfig K δ F) (hcard : F.card ≤ 3) :
+    Module.finrank K (Submodule.span K (F : Set E)) ≤ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-069e190d9c0a843e">
+<h3><a href="#d-069e190d9c0a843e">PaperLib.Configuration.IsDeltaLCCConfig</a></h3>
+<p>Predicate for an indexed family x : Fin m → E of vectors in a K-module E to form a δ-locally correctable code (δ-LCC) configuration: every vector x i is nonzero, and for every index i : Fin m and every punctured subset Γ : Finset (Fin m) of cardinality at most δ * m, there exist indices j, k ∉ Γ whose vectors span x i.</p><pre class="source" tabindex="0"><code>def IsDeltaLCCConfig (K : Type u) [Field K] {E : Type v} [AddCommGroup E] [Module K E]
+    {m : ℕ} (δ : ℝ) (x : Fin m → E) : Prop :=
+  (∀ i : Fin m, x i ≠ 0) ∧
+  ∀ (i : Fin m) (Γ : Finset (Fin m)), (Γ.card : ℝ) ≤ δ * (m : ℝ) →
+    ∃ j ∉ Γ, ∃ k ∉ Γ, x i ∈ Submodule.span K ({x j, x k} : Set E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L251">Source · L251 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-739432b71c7ff7c5">
+<h3><a href="#d-739432b71c7ff7c5">PaperLib.Configuration.isDeltaLCCConfig_iff</a></h3>
+<p>Explicit characterization of IsDeltaLCCConfig.</p><pre class="source" tabindex="0"><code>theorem isDeltaLCCConfig_iff {m : ℕ} {δ : ℝ} {x : Fin m → E} :
+    IsDeltaLCCConfig K δ x ↔
+      (∀ i : Fin m, x i ≠ 0) ∧
+      ∀ (i : Fin m) (Γ : Finset (Fin m)), (Γ.card : ℝ) ≤ δ * (m : ℝ) →
+        ∃ j ∉ Γ, ∃ k ∉ Γ, x i ∈ Submodule.span K ({x j, x k} : Set E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L260">Source · L260 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8b4d463fb645e47">
+<h3><a href="#d-c8b4d463fb645e47">PaperLib.Configuration.IsDeltaLCCConfig.ne_zero</a></h3>
+<p>Every vector in a δ-LCC configuration is nonzero.</p><pre class="source" tabindex="0"><code>theorem IsDeltaLCCConfig.ne_zero {m : ℕ} {δ : ℝ} {x : Fin m → E}
+    (hx : IsDeltaLCCConfig K δ x) (i : Fin m) : x i ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5427bf9293ac042c">
+<h3><a href="#d-5427bf9293ac042c">PaperLib.Configuration.IsDeltaLCCConfig.exists_mem_span</a></h3>
+<p>For any punctured index set Γ of size at most δ * m, a δ-LCC configuration spans x i from two surviving indices outside Γ.</p><pre class="source" tabindex="0"><code>theorem IsDeltaLCCConfig.exists_mem_span {m : ℕ} {δ : ℝ} {x : Fin m → E}
+    (hx : IsDeltaLCCConfig K δ x) (i : Fin m) {Γ : Finset (Fin m)}
+    (hΓ : (Γ.card : ℝ) ≤ δ * (m : ℝ)) :
+    ∃ j ∉ Γ, ∃ k ∉ Γ, x i ∈ Submodule.span K ({x j, x k} : Set E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L274">Source · L274 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c347759eca44e8f6">
+<h3><a href="#d-c347759eca44e8f6">PaperLib.Configuration.IsDeltaLCCConfig.mono</a></h3>
+<p>Decreasing the parameter δ preserves IsDeltaLCCConfig.</p><pre class="source" tabindex="0"><code>theorem IsDeltaLCCConfig.mono {m : ℕ} {δ₁ δ₂ : ℝ} {x : Fin m → E}
+    (hδ : δ₁ ≤ δ₂) (hx : IsDeltaLCCConfig K δ₂ x) :
+    IsDeltaLCCConfig K δ₁ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L281">Source · L281 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c923c244c550608">
+<h3><a href="#d-6c923c244c550608">PaperLib.Configuration.isDeltaLCCConfig_iff_collinear_or_indep</a></h3>
+<p>Equivalence between the two-generator span condition in IsDeltaLCCConfig and the explicit disjunction into collinearity with one generator or pairwise linear independence of all three vectors.</p><pre class="source" tabindex="0"><code>theorem isDeltaLCCConfig_iff_collinear_or_indep {m : ℕ} {δ : ℝ} {x : Fin m → E} :
+    IsDeltaLCCConfig K δ x ↔
+      (∀ i : Fin m, x i ≠ 0) ∧
+      ∀ (i : Fin m) (Γ : Finset (Fin m)), (Γ.card : ℝ) ≤ δ * (m : ℝ) →
+        ∃ j ∉ Γ, ∃ k ∉ Γ,
+          x i ∈ Submodule.span K ({x j} : Set E) ∨
+          x i ∈ Submodule.span K ({x k} : Set E) ∨
+          ((∀ c : K, x i ≠ c • x j) ∧ (∀ c : K, x i ≠ c • x k) ∧ (∀ c : K, x j ≠ c • x k) ∧
+            x i ∈ Submodule.span K ({x j, x k} : Set E))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L291">Source · L291 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-092fbcef2bdf2614">
+<h3><a href="#d-092fbcef2bdf2614">PaperLib.Configuration.IsDeltaLCCConfig.finrank_span_le_one_of_sub_one_le</a></h3>
+<p>Unconditional high-density bound: if (m : ℝ) - 1 ≤ δ * m, any δ-LCC configuration x spans a subspace of dimension at most 1.</p><pre class="source" tabindex="0"><code>theorem IsDeltaLCCConfig.finrank_span_le_one_of_sub_one_le {m : ℕ} {δ : ℝ} {x : Fin m → E}
+    (hx : IsDeltaLCCConfig K δ x) (hδ : (m : ℝ) - 1 ≤ δ * (m : ℝ)) :
+    Module.finrank K (Submodule.span K (Set.range x)) ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L329">Source · L329 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bdb6a027c50bc4a1">
+<h3><a href="#d-bdb6a027c50bc4a1">PaperLib.Configuration.exists_isDeltaLinearSGConfig_zmod_three</a></h3>
+<p>Characteristic-zero sharpness for linear Sylvester–Gallai rank bounds: over ZMod 3, for every d : ℕ there exists a 1-linear Sylvester–Gallai configuration in Fin d → ZMod 3 whose span has full dimension d.</p><pre class="source" tabindex="0"><code>theorem exists_isDeltaLinearSGConfig_zmod_three (d : ℕ) :
+    ∃ F : Finset (Fin d → ZMod 3),
+      IsDeltaLinearSGConfig (ZMod 3) 1 F ∧
+        Module.finrank (ZMod 3) (Submodule.span (ZMod 3) (F : Set (Fin d → ZMod 3))) = d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L451">Source · L451 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d04250b97c8b8969">
+<h3><a href="#d-d04250b97c8b8969">PaperLib.Configuration.exists_isDeltaLCCConfig_zmod_three</a></h3>
+<p>Characteristic-zero sharpness for locally correctable code rank bounds: over ZMod 3, for every d : ℕ there exists a (1 / 2)-LCC configuration in Fin d → ZMod 3 whose span has full dimension d.</p><pre class="source" tabindex="0"><code>theorem exists_isDeltaLCCConfig_zmod_three (d : ℕ) :
+    ∃ (m : ℕ) (x : Fin m → (Fin d → ZMod 3)),
+      IsDeltaLCCConfig (ZMod 3) (1 / 2) x ∧
+        Module.finrank (ZMod 3) (Submodule.span (ZMod 3) (Set.range x)) = d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/SylvesterGallai.lean#L541">Source · L541 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Referenced by</h2>
+<a href="../../papers/2109.11952/">Vertex numbers of simplicial complexes with free abelian fundamental group</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (16)</summary><span class="ref muted">Mathlib.Algebra.Field.ZMod</span><span class="ref muted">Mathlib.Basic.Real.Basic</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.Finrank</span><span class="ref muted">Mathlib.Algebra.Order.Field.Basic</span><span class="ref muted">Mathlib.Data.Finset.Card</span><span class="ref muted">Mathlib.Data.Fintype.Pi</span><span class="ref muted">Mathlib.Data.Nat.Prime.Basic</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.Constructions</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.Finite</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.StrongRankCondition</span><span class="ref muted">Mathlib.LinearAlgebra.FiniteDimensional.Defs</span><span class="ref muted">Mathlib.LinearAlgebra.StdBasis</span><span class="ref muted">Mathlib.RingTheory.Finiteness.Basic</span><span class="ref muted">Mathlib.Tactic.FinCases</span><span class="ref muted">Mathlib.Tactic.Linarith</span><span class="ref muted">Mathlib.Tactic.NormNum</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.Combinatorics.Configuration.SylvesterGallaiRank/">PaperLib.Combinatorics.Configuration.SylvesterGallaiRank</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

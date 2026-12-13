@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLTop.PLKit.FrameChain · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>FrameChain</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Chains of frames complementary to one sheet (C2♭)</h1>
+<p>Two frames Q, Q&#39; with det [Q | L] &gt; 0 and det [Q&#39; | L] &gt; 0 are joined by a chain of frames, consecutive ones differing in one column, all with det [· | L] &gt; 0 (exists_chain). Write Q&#39; = Q X + L Y; then det [Q&#39; | L] = det [Q | L] det X. First walk from Q to Q X through Q E₁ ⋯ E_i (X = E₁ ⋯ E_m with one-column factors, GLChain), then add the columns of L Y one at a time.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLTop.PLKit.FrameChain</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/PLKit/FrameChain.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-eaaa66ca765d9698">
+<h3><a href="#d-eaaa66ca765d9698">TopComb.EqOffCol</a></h3>
+<p>M and M&#39; differ at most in column j.</p><pre class="source" tabindex="0"><code>def EqOffCol {m n : Type*} (M M&#39; : Matrix m n ℝ) (j : n) : Prop :=
+  ∀ a b, b ≠ j → M a b = M&#39; a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/PLKit/FrameChain.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51d5792cef833b5e">
+<h3><a href="#d-51d5792cef833b5e">TopComb.IsChain</a></h3>
+<p>A chain of r one-column steps from M 0 to M r, all complementary to L.</p><pre class="source" tabindex="0"><code>def IsChain (h : p + q = d) (L : Matrix (Fin d) (Fin q) ℝ) (M : ℕ → Matrix (Fin d) (Fin p) ℝ)
+    (r : ℕ) : Prop :=
+  (∀ i &lt; r, ∃ j, EqOffCol (M i) (M (i + 1)) j) ∧ ∀ i ≤ r, 0 &lt; (blk h (M i) L).det</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/PLKit/FrameChain.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a08d33597885c91">
+<h3><a href="#d-6a08d33597885c91">TopComb.blk_mul_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem blk_mul_add (h : p + q = d) (Q : Matrix (Fin d) (Fin p) ℝ) (L : Matrix (Fin d) (Fin q) ℝ)
+    (X : Matrix (Fin p) (Fin p) ℝ) (Y : Matrix (Fin q) (Fin p) ℝ) :
+    blk h (Q * X + L * Y) L =
+      blk h Q L * (fromBlocks X 0 Y 1).submatrix (blkEquiv h) (blkEquiv h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/PLKit/FrameChain.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6af2a52a3a421503">
+<h3><a href="#d-6af2a52a3a421503">TopComb.det_blk_mul_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem det_blk_mul_add (h : p + q = d) (Q : Matrix (Fin d) (Fin p) ℝ)
+    (L : Matrix (Fin d) (Fin q) ℝ) (X : Matrix (Fin p) (Fin p) ℝ) (Y : Matrix (Fin q) (Fin p) ℝ) :
+    (blk h (Q * X + L * Y) L).det = (blk h Q L).det * X.det</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/PLKit/FrameChain.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae9fa84661ec8433">
+<h3><a href="#d-ae9fa84661ec8433">TopComb.exists_eq_mul_add</a></h3>
+<p>Every frame is Q X + L Y when [Q | L] is invertible.</p><pre class="source" tabindex="0"><code>theorem exists_eq_mul_add (h : p + q = d) {Q : Matrix (Fin d) (Fin p) ℝ}
+    {L : Matrix (Fin d) (Fin q) ℝ} (hQ : (blk h Q L).det ≠ 0) (Q&#39; : Matrix (Fin d) (Fin p) ℝ) :
+    ∃ (X : Matrix (Fin p) (Fin p) ℝ) (Y : Matrix (Fin q) (Fin p) ℝ), Q&#39; = Q * X + L * Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/PLKit/FrameChain.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5ad48b5f7e079bb">
+<h3><a href="#d-f5ad48b5f7e079bb">TopComb.eqOffCol_mul_oneCol</a></h3>
+<pre class="source" tabindex="0"><code>theorem eqOffCol_mul_oneCol {m : Type*} {A : Matrix m (Fin p) ℝ} {E : Matrix (Fin p) (Fin p) ℝ}
+    {j : Fin p} (hE : ∀ a b, b ≠ j → E a b = (1 : Matrix (Fin p) (Fin p) ℝ) a b) :
+    EqOffCol A (A * E) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/PLKit/FrameChain.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a23adb57aba93456">
+<h3><a href="#d-a23adb57aba93456">TopComb.colTrunc</a></h3>
+<p>Y with the columns ≥ i set to zero.</p><pre class="source" tabindex="0"><code>def colTrunc {m : Type*} (Y : Matrix m (Fin p) ℝ) (i : ℕ) : Matrix m (Fin p) ℝ :=
+  Matrix.of fun a b =&gt; if b.val &lt; i then Y a b else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/PLKit/FrameChain.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d666823151191d49">
+<h3><a href="#d-d666823151191d49">TopComb.eqOffCol_colTrunc</a></h3>
+<pre class="source" tabindex="0"><code>theorem eqOffCol_colTrunc {m : Type*} [Fintype m] (Z : Matrix (Fin d) (Fin p) ℝ)
+    (L : Matrix (Fin d) m ℝ) (Y : Matrix m (Fin p) ℝ) {i : ℕ} (hi : i &lt; p) :
+    EqOffCol (Z + L * colTrunc Y i) (Z + L * colTrunc Y (i + 1)) ⟨i, hi⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/PLKit/FrameChain.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b683422211ac629b">
+<h3><a href="#d-b683422211ac629b">TopComb.det_blk_mul_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem det_blk_mul_pos (h : p + q = d) {Q : Matrix (Fin d) (Fin p) ℝ}
+    {L : Matrix (Fin d) (Fin q) ℝ} (hQ : 0 &lt; (blk h Q L).det) {P : Matrix (Fin p) (Fin p) ℝ}
+    (hP : 0 &lt; P.det) : 0 &lt; (blk h (Q * P) L).det</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/PLKit/FrameChain.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-75cf757c39d315f4">
+<h3><a href="#d-75cf757c39d315f4">TopComb.exists_frameChain</a></h3>
+<p>Frames complementary to one sheet are joined by one-column chains.</p><pre class="source" tabindex="0"><code>theorem exists_frameChain (h : p + q = d) {L : Matrix (Fin d) (Fin q) ℝ}
+    {Q Q&#39; : Matrix (Fin d) (Fin p) ℝ} (hQ : 0 &lt; (blk h Q L).det) (hQ&#39; : 0 &lt; (blk h Q&#39; L).det) :
+    ∃ r M, M 0 = Q ∧ M r = Q&#39; ∧ IsChain h L M r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/PLKit/FrameChain.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.PLTop.PLKit.BlockDet/">TopComb.PLTop.PLKit.BlockDet</a><a class="ref" href="../../modules/TopComb.PLTop.PLKit.GLChain/">TopComb.PLTop.PLKit.GLChain</a></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.PLTop.Surgery.Par.PushFrames/">TopComb.PLTop.Surgery.Par.PushFrames</a><a class="ref" href="../../modules/TopComb.PLTop.Surgery.ShearBox/">TopComb.PLTop.Surgery.ShearBox</a><a class="ref" href="../../modules/TopComb.PLTop.Whitney.WallFrame/">TopComb.PLTop.Whitney.WallFrame</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

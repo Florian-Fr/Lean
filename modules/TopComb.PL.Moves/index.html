@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PL.Moves · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Moves</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The finger move and the global disjunction theorem</h1>
+<p>Statements of [paper, Lemma 5.1] (FingerMove) and [paper, Thm. 6.1] (GlobalDisjunction) in the vocabulary of PL/, and what the paper derives from them by counting: * [paper, Cor. 5.2] (corollary_5_2), from FingerMove; * the last step of the proof of [paper, Thm. 7.1, (⇐)] (exists_noCoincidence_of_phi_eq_zero), from GlobalDisjunction: if φ_f = 0, the coincidences are removed in pairs of opposite signs.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PL.Moves</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ba5621b3e37df58f">
+<h3><a href="#d-ba5621b3e37df58f">TopComb.IsExactCell</a></h3>
+<p>σ₁, …, σ_r are pairwise disjoint faces of K with dim σᵢ = dᵢ.</p><pre class="source" tabindex="0"><code>def IsExactCell (K : Cx N) (dd : Fin r → ℕ) (σ : Fin r → Finset (Fin (N + 1))) : Prop :=
+  (∀ i, σ i ∈ K.faces) ∧ (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) ∧ ∀ i, #(σ i) = dd i + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-196cf4cf4df63194">
+<h3><a href="#d-196cf4cf4df63194">TopComb.NoCoincidenceEq</a></h3>
+<p>f(σ₁) ∩ ⋯ ∩ f(σ_r) = ∅ for all pairwise disjoint faces σᵢ of K with dim σᵢ = dᵢ ([paper, Thm. 7.1 (1)]).</p><pre class="source" tabindex="0"><code>def NoCoincidenceEq (K : Cx N) (dd : Fin r → ℕ) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) : Prop :=
+  ∀ σ, IsExactCell K dd σ → ¬ ImagesMeet f σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-459de7692c54996a">
+<h3><a href="#d-459de7692c54996a">TopComb.IsExactCell.disjFaces</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsExactCell.disjFaces {K : Cx N} {dd : Fin r → ℕ} {σ : Fin r → Finset (Fin (N + 1))}
+    (h : IsExactCell K dd σ) : DisjFaces dd σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b3d1ee3b2872d06">
+<h3><a href="#d-6b3d1ee3b2872d06">TopComb.NoCoincidence.noCoincidenceEq</a></h3>
+<pre class="source" tabindex="0"><code>theorem NoCoincidence.noCoincidenceEq {K : Cx N} {dd : Fin r → ℕ}
+    {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (h : NoCoincidence K dd f) : NoCoincidenceEq K dd f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c9c8683be3c2c2f">
+<h3><a href="#d-4c9c8683be3c2c2f">TopComb.DisjFaces.isPiCell</a></h3>
+<pre class="source" tabindex="0"><code>theorem DisjFaces.isPiCell {K : Cx N} {dd : Fin r → ℕ} {σ : Fin r → Finset (Fin (N + 1))}
+    (h : DisjFaces dd σ) (hK : ∀ i, σ i ∈ K.faces) : IsPiCell K dd σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07f22b06b5f02799">
+<h3><a href="#d-07f22b06b5f02799">TopComb.IsExactCell.prodDim_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsExactCell.prodDim_eq {K : Cx N} {dd : Fin r → ℕ} {σ : Fin r → Finset (Fin (N + 1))}
+    (h : IsExactCell K dd σ) : prodDim σ = ∑ i, dd i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc511befbe98360a">
+<h3><a href="#d-bc511befbe98360a">TopComb.IsExactCell.isCell</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsExactCell.isCell {K : Cx N} {dd : Fin r → ℕ} {σ : Fin r → Finset (Fin (N + 1))}
+    (h : IsExactCell K dd σ) (hsum : ∑ i, dd i = (r - 1) * d) : IsCell K dd ((r - 1) * d) σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-633ea54fcb4abbe0">
+<h3><a href="#d-633ea54fcb4abbe0">TopComb.DisjFaces.prodDim_lt_or_isExactCell</a></h3>
+<p>Faces with dim σᵢ ≤ dᵢ span a cell of Π_r^{d₁,…,d_r}(K) that has dimension &lt; (r-1)d or is a top cell with dim σᵢ = dᵢ.</p><pre class="source" tabindex="0"><code>theorem DisjFaces.prodDim_lt_or_isExactCell {K : Cx N} {dd : Fin r → ℕ}
+    {σ : Fin r → Finset (Fin (N + 1))} (h : DisjFaces dd σ) (hK : ∀ i, σ i ∈ K.faces)
+    (hsum : ∑ i, dd i = (r - 1) * d) : prodDim σ &lt; (r - 1) * d ∨ IsExactCell K dd σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9d4c28d9fadf3b8">
+<h3><a href="#d-a9d4c28d9fadf3b8">TopComb.IsGP.noCoincidence</a></h3>
+<p>A general-position map without coincidences on the top cells IsExactCell has none at all: the other cells have dimension &lt; (r-1)d [paper, end of proof of Thm. 7.1].</p><pre class="source" tabindex="0"><code>theorem IsGP.noCoincidence {K : Cx N} {dd : Fin r → ℕ} {g : (Fin (N + 1) → ℝ) → Fin d → ℝ}
+    (hg : IsGP K dd g) (hsum : ∑ i, dd i = (r - 1) * d)
+    (hall : ∀ τ, IsExactCell K dd τ → interPts g τ = ∅) : NoCoincidence K dd g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14ee5849578e21ef">
+<h3><a href="#d-14ee5849578e21ef">TopComb.add_le_add_of_sum_eq</a></h3>
+<p>[paper, remark after Thm. 7.1]: if dᵢ ≤ d - 2 for all i and ∑ dᵢ = (r-1)d, then dᵢ + dⱼ ≥ (r-1)d - (r-2)(d-2) = d + 2r - 4 for i ≠ j.</p><pre class="source" tabindex="0"><code>theorem add_le_add_of_sum_eq {dd : Fin r → ℕ} (hr : 2 ≤ r) (hdd : ∀ i, dd i + 2 ≤ d)
+    (hsum : ∑ i, dd i = (r - 1) * d) {i j : Fin r} (hij : i ≠ j) :
+    d + 2 * r ≤ dd i + dd j + 4</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L126">Source · L126 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L123">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c315066cadfaa124">
+<h3><a href="#d-c315066cadfaa124">TopComb.two_le_of_sum_eq</a></h3>
+<p>[paper, remark after Thm. 7.1]: dᵢ ≤ d - 2 and ∑ dᵢ = (r-1)d give dᵢ ≥ 2.</p><pre class="source" tabindex="0"><code>theorem two_le_of_sum_eq {dd : Fin r → ℕ} (hr : 2 ≤ r) (hdd : ∀ i, dd i + 2 ≤ d)
+    (hsum : ∑ i, dd i = (r - 1) * d) (i : Fin r) : 2 ≤ dd i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9ab9fd312a547ff">
+<h3><a href="#d-b9ab9fd312a547ff">TopComb.exists_le_two_mul_of_sum_eq</a></h3>
+<p>[paper, remark after Thm. 7.1]: dᵢ ≤ d - 2 and ∑ dᵢ = (r-1)d give max dᵢ ≥ ⌈d/2⌉.</p><pre class="source" tabindex="0"><code>theorem exists_le_two_mul_of_sum_eq {dd : Fin r → ℕ} (hr : 2 ≤ r) (hdd : ∀ i, dd i + 2 ≤ d)
+    (hsum : ∑ i, dd i = (r - 1) * d) : ∃ i, d ≤ 2 * dd i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4402adc6f88b9bbb">
+<h3><a href="#d-4402adc6f88b9bbb">TopComb.five_le_iff_exists_three_le</a></h3>
+<p>[paper, remark after Thm. 7.1]: under dᵢ ≤ d - 2 and ∑ dᵢ = (r-1)d, d ≥ 5 iff d_r ≥ 3.</p><pre class="source" tabindex="0"><code>theorem five_le_iff_exists_three_le {dd : Fin r → ℕ} (hr : 2 ≤ r) (hdd : ∀ i, dd i + 2 ≤ d)
+    (hsum : ∑ i, dd i = (r - 1) * d) : 5 ≤ d ↔ ∃ i, 3 ≤ dd i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L169">Source · L169 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L130">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fa6efc40c23c1e70">
+<h3><a href="#d-fa6efc40c23c1e70">TopComb.not_subset_of_isExactCell</a></h3>
+<p>[paper, remark after Thm. 7.1; remark after Thm. 6.1]: for i ≠ j, the faces σᵢ and σⱼ of a top cell have no common superface in a d_r-dimensional complex.</p><pre class="source" tabindex="0"><code>theorem not_subset_of_isExactCell {K : Cx N} {dd : Fin r → ℕ} (hr : 2 ≤ r)
+    (hdd : ∀ i, dd i + 2 ≤ d) (hsum : ∑ i, dd i = (r - 1) * d)
+    (hK : ∀ τ ∈ K.faces, ∃ k, #τ ≤ dd k + 1) {σ : Fin r → Finset (Fin (N + 1))}
+    (hσ : IsExactCell K dd σ) {i j : Fin r} (hij : i ≠ j) {τ : Finset (Fin (N + 1))}
+    (hτ : τ ∈ K.faces) : ¬ σ i ∪ σ j ⊆ τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L186">Source · L186 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L137">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4f3b3a5d996cf670">
+<h3><a href="#d-4f3b3a5d996cf670">TopComb.FingerMove</a></h3>
+<p>Lemma 5.1 (r-fold finger move) [paper]: let r ≥ 2, d₁ ≤ ⋯ ≤ d_r ≤ d - 2 with ∑ dᵢ = (r-1)d, K a d_r-dimensional complex, f : |K| → ℝ^d a general-position PL map, ε = ±1, and μ a codimension-one cell of Π_r^{d₁,…,d_r}(K). Then there is a general-position PL map g with φ_g = φ_f + ε δ c_μ. This is a result of the paper (adapting [MW14, Lem. 43]), not a cited one. It is proved: fingerMove_unconditional (Results/CoreLemma.lean). The paper&#39;s ⌊d/2⌋ ≤ d₁ is dropped, as in the paper&#39;s own use for Theorem 1.6 (b) (see the module docstring). The map g is also strongly in general position.</p><pre class="source" tabindex="0"><code>def FingerMove (r d : ℕ) : Prop :=
+  ∀ dd : Fin r → ℕ, 2 ≤ r → Monotone dd → (∀ i, dd i + 2 ≤ d) → ∑ i, dd i = (r - 1) * d →
+    ∀ (N : ℕ) (K : Cx N), (∀ σ ∈ K.faces, ∃ i, #σ ≤ dd i + 1) →
+      ∀ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsGP K dd f →
+      ∀ μ : Fin r → Finset (Fin (N + 1)), IsCell K dd ((r - 1) * d - 1) μ →
+      ∀ ε : ℤ, (ε = 1 ∨ ε = -1) →
+        ∃ g : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsGP K dd g ∧ IsStrongGP K g ∧
+          phi K dd g = phi K dd f + ε • cobdry K dd (orbitCochain d μ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a242920e0d6ca7c">
+<h3><a href="#d-2a242920e0d6ca7c">TopComb.GlobalDisjunction</a></h3>
+<p>Theorem 6.1 (global disjunction) [paper]: let r ≥ 2, d ≥ 5, d₁ ≤ ⋯ ≤ d_r ≤ d - 2 with d_r ≥ 3 and ∑ dᵢ = (r-1)d, K a d_r-dimensional complex and f : |K| → ℝ^d a general-position PL map. If x, y are coincidences of opposite signs of f on pairwise disjoint faces σ₁, …, σ_r with dim σᵢ = dᵢ, there is a general-position PL map f&#39; whose signed (d₁, …, d_r)-intersection points are those of f except x and y. Counting form, see the module docstring. &#34;General position&#34; is IsGP ∧ IsStrongGP, for f and for f&#39;. This is a result of the paper (adapting [AMSW, Thm. 1.11]), not a cited one; the paper&#39;s proof uses [AMSW, Lem. 2.1] (the paper&#39;s Lemma 6.2). It is proved: Final.theorem_6_1 (Results/Final.lean), along the route of docs/routes.tex. The paper&#39;s ⌊d/2⌋ ≤ d₁ is dropped, as for FingerMove.</p><pre class="source" tabindex="0"><code>def GlobalDisjunction (r d : ℕ) : Prop :=
+  ∀ dd : Fin r → ℕ, 2 ≤ r → 5 ≤ d → Monotone dd → (∀ i, dd i + 2 ≤ d) → (∃ i, 3 ≤ dd i) →
+    ∑ i, dd i = (r - 1) * d →
+    ∀ (N : ℕ) (K : Cx N), (∀ σ ∈ K.faces, ∃ i, #σ ≤ dd i + 1) →
+      ∀ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsGP K dd f → IsStrongGP K f →
+      ∀ σ : Fin r → Finset (Fin (N + 1)), IsExactCell K dd σ →
+      ∀ x ∈ interPts f σ, ∀ y ∈ interPts f σ, localSign f σ x = 1 → localSign f σ y = -1 →
+        ∃ f&#39; : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsGP K dd f&#39; ∧ IsStrongGP K f&#39; ∧
+          ∀ τ, IsExactCell K dd τ → ∀ s : ℤ, (s = 1 ∨ s = -1) →
+            ((∃ π : Equiv.Perm (Fin r), tupAct π σ = τ) →
+                signCount f&#39; τ s + 1 = signCount f τ s) ∧
+              ((∀ π : Equiv.Perm (Fin r), tupAct π σ ≠ τ) → signCount f&#39; τ s = signCount f τ s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f72ed57187477fe">
+<h3><a href="#d-2f72ed57187477fe">TopComb.GlobalDisjunctionAt</a></h3>
+<p>GlobalDisjunction for one dimension vector dd: the conclusion of Theorem 6.1 for dd. GlobalDisjunction.at checks that it is the body of GlobalDisjunction.</p><pre class="source" tabindex="0"><code>def GlobalDisjunctionAt (r d : ℕ) (dd : Fin r → ℕ) : Prop :=
+  ∀ (N : ℕ) (K : Cx N), (∀ σ ∈ K.faces, ∃ i, #σ ≤ dd i + 1) →
+    ∀ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsGP K dd f → IsStrongGP K f →
+    ∀ σ : Fin r → Finset (Fin (N + 1)), IsExactCell K dd σ →
+    ∀ x ∈ interPts f σ, ∀ y ∈ interPts f σ, localSign f σ x = 1 → localSign f σ y = -1 →
+      ∃ f&#39; : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsGP K dd f&#39; ∧ IsStrongGP K f&#39; ∧
+        ∀ τ, IsExactCell K dd τ → ∀ s : ℤ, (s = 1 ∨ s = -1) →
+          ((∃ π : Equiv.Perm (Fin r), tupAct π σ = τ) →
+              signCount f&#39; τ s + 1 = signCount f τ s) ∧
+            ((∀ π : Equiv.Perm (Fin r), tupAct π σ ≠ τ) → signCount f&#39; τ s = signCount f τ s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L245">Source · L245 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9283d1e59009ec52">
+<h3><a href="#d-9283d1e59009ec52">TopComb.GlobalDisjunction.at</a></h3>
+<pre class="source" tabindex="0"><code>theorem GlobalDisjunction.at {dd : Fin r → ℕ} (gd : GlobalDisjunction r d) (hr : 2 ≤ r)
+    (hd : 5 ≤ d) (hmono : Monotone dd) (hdd : ∀ i, dd i + 2 ≤ d) (h3 : ∃ i, 3 ≤ dd i)
+    (hsum : ∑ i, dd i = (r - 1) * d) : GlobalDisjunctionAt r d dd</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-028081d28f343be3">
+<h3><a href="#d-028081d28f343be3">TopComb.corollary_5_2</a></h3>
+<p>Corollary 5.2 [paper]: under the hypotheses of Lemma 5.1, if [φ_f] = 0 ∈ H^{(r-1)d}_{𝔖_r}(Π_r^{d₁,…,d_r}(K); ±ℤ) then φ_g = 0 for some general-position PL map g (strongly in general position if f is). Write φ_f = δ c and remove c one orbit cochain at a time: induction on ‖c‖ (exists_cnorm_sub_orbitCochain_lt).</p><pre class="source" tabindex="0"><code>theorem corollary_5_2 (fm : FingerMove r d) (hr : 2 ≤ r) {dd : Fin r → ℕ} (hmono : Monotone dd)
+    (hdd : ∀ i, dd i + 2 ≤ d) (hsum : ∑ i, dd i = (r - 1) * d) {K : Cx N}
+    (hK : ∀ σ ∈ K.faces, ∃ i, #σ ≤ dd i + 1) {f : (Fin (N + 1) → ℝ) → Fin d → ℝ}
+    (hf : IsGP K dd f) (hfs : IsStrongGP K f)
+    (hφ : IsEqCoboundary K dd d ((r - 1) * d - 1) (phi K dd f)) :
+    ∃ g : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsGP K dd g ∧ IsStrongGP K g ∧ phi K dd g = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L267">Source · L267 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L109">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8bd0cb8df7b0849e">
+<h3><a href="#d-8bd0cb8df7b0849e">TopComb.exists_noCoincidence_of_phi_eq_zero_at</a></h3>
+<p>[paper, proof of Thm. 7.1, (⇐)], last step: if φ_f = 0, the coincidences on each top cell come in pairs of opposite signs (IsGP.exists_opposite). Removing one pair at a time with GlobalDisjunction (induction on the number of coincidences on the top cells) gives a general-position map without coincidences on faces with dim σᵢ ≤ dᵢ (IsGP.noCoincidence). Strong general position is kept along the induction, as GlobalDisjunction requires it. This form uses Theorem 6.1 only for dd (GlobalDisjunctionAt).</p><pre class="source" tabindex="0"><code>theorem exists_noCoincidence_of_phi_eq_zero_at {dd : Fin r → ℕ}
+    (gd : GlobalDisjunctionAt r d dd) (hsum : ∑ i, dd i = (r - 1) * d) {K : Cx N}
+    (hK : ∀ σ ∈ K.faces, ∃ i, #σ ≤ dd i + 1) {f : (Fin (N + 1) → ℝ) → Fin d → ℝ}
+    (hf : IsGP K dd f) (hfs : IsStrongGP K f) (hφ : phi K dd f = 0) :
+    ∃ g : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsGP K dd g ∧ IsStrongGP K g ∧ NoCoincidence K dd g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L294">Source · L294 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04a76e89f375d032">
+<h3><a href="#d-04a76e89f375d032">TopComb.exists_noCoincidence_of_phi_eq_zero</a></h3>
+<p>[paper, proof of Thm. 7.1, (⇐)], last step, from GlobalDisjunction (exists_noCoincidence_of_phi_eq_zero_at).</p><pre class="source" tabindex="0"><code>theorem exists_noCoincidence_of_phi_eq_zero (gd : GlobalDisjunction r d) (hr : 2 ≤ r)
+    (hd : 5 ≤ d) {dd : Fin r → ℕ} (hmono : Monotone dd) (hdd : ∀ i, dd i + 2 ≤ d)
+    (h3 : ∃ i, 3 ≤ dd i) (hsum : ∑ i, dd i = (r - 1) * d) {K : Cx N}
+    (hK : ∀ σ ∈ K.faces, ∃ i, #σ ≤ dd i + 1) {f : (Fin (N + 1) → ℝ) → Fin d → ℝ}
+    (hf : IsGP K dd f) (hfs : IsStrongGP K f) (hφ : phi K dd f = 0) :
+    ∃ g : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsGP K dd g ∧ IsStrongGP K g ∧ NoCoincidence K dd g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PL/Moves.lean#L346">Source · L346 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L116">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.PL.Inputs/">TopComb.PL.Inputs</a><a class="ref" href="../../modules/TopComb.Prescribable.Inputs/">TopComb.Prescribable.Inputs</a></details>
+<details><summary>Imported by (6)</summary><a class="ref" href="../../modules/TopComb.MW.Global.Cell/">TopComb.MW.Global.Cell</a><a class="ref" href="../../modules/TopComb.PLTop.Disjunction/">TopComb.PLTop.Disjunction</a><a class="ref" href="../../modules/TopComb.PLTop.FingerMove/">TopComb.PLTop.FingerMove</a><a class="ref" href="../../modules/TopComb.Tverberg.AlmostEmbedding/">TopComb.Tverberg.AlmostEmbedding</a><a class="ref" href="../../modules/TverbergCounterexamples.IntegerAlmostEmbedding/">TverbergCounterexamples.IntegerAlmostEmbedding</a><a class="ref" href="../../modules/AdmissiblePrescribable.Results.Codim2/">AdmissiblePrescribable.Results.Codim2</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

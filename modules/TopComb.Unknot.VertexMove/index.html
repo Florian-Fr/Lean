@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.VertexMove · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>VertexMove</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Moving vertices of a triangulation of a column (Lemma 22, ambient part)</h1>
+<p>Zeeman proves Lemma 22 by moving the vertices of a triangulation K of the cube slightly. This file shows that such a move is realized by a PL self-homeomorphism of the column P = Q × [lo, top], where Q ⊆ F is closed and convex. The move is allowed when: * only vertices u with u.1 ∈ interior Q move; * every move is horizontal (heights are kept) and small.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.VertexMove</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c91ddc10b88308ca">
+<h3><a href="#d-c91ddc10b88308ca">TopComb.VertexMove.LipOn</a></h3>
+<p>f is c-Lipschitz on s, with a real constant.</p><pre class="source" tabindex="0"><code>def LipOn (c : ℝ) (f : E → E&#39;) (s : Set E) : Prop :=
+  ∀ x ∈ s, ∀ y ∈ s, ‖f x - f y‖ ≤ c * ‖x - y‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c4b03a23a93d634">
+<h3><a href="#d-4c4b03a23a93d634">TopComb.VertexMove.LipOn.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem LipOn.mono {c : ℝ} {f : E → E&#39;} {s t : Set E} (h : LipOn c f t) (hst : s ⊆ t) :
+    LipOn c f s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a95e372ac740d181">
+<h3><a href="#d-a95e372ac740d181">TopComb.VertexMove.lipOn_of_closed_cover</a></h3>
+<p>Gluing Lipschitz bounds. A function that is c-Lipschitz on each of finitely many closed sets covering a convex set C is c-Lipschitz on C.</p><pre class="source" tabindex="0"><code>theorem lipOn_of_closed_cover {C : Set E} (hC : Convex ℝ C) {ι : Type*} [Finite ι]
+    (A : ι → Set E) (hA : ∀ i, IsClosed (A i)) (hcov : C ⊆ ⋃ i, A i) {c : ℝ} (hc : 0 ≤ c)
+    {f : E → E&#39;} (hf : ∀ i, LipOn c f (A i)) : LipOn c f C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L442">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6df3896984a85f9a">
+<h3><a href="#d-6df3896984a85f9a">TopComb.VertexMove.lipOn_indicator</a></h3>
+<p>Extension by zero. If μ is c-Lipschitz on a closed set Q and vanishes at the points of Q outside its interior, then its extension by 0 is c-Lipschitz everywhere.</p><pre class="source" tabindex="0"><code>theorem lipOn_indicator {Q : Set E} (hQ : IsClosed Q) {c : ℝ} (hc : 0 ≤ c) {μ : E → E&#39;}
+    (hμ : LipOn c μ Q) (h0 : ∀ u ∈ Q, u ∉ interior Q → μ u = 0) :
+    LipOn c (Q.indicator μ) univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81f32ff1c41f86db">
+<h3><a href="#d-81f32ff1c41f86db">TopComb.VertexMove.exists_add_eq</a></h3>
+<p>Perturbations of the identity are onto. If G is c-Lipschitz on a complete space with c &lt; 1, then u ↦ u + G u is surjective (contraction mapping theorem).</p><pre class="source" tabindex="0"><code>theorem exists_add_eq [CompleteSpace E] {c : ℝ} (hc0 : 0 ≤ c) (hc : c &lt; 1) {G : E → E}
+    (hG : LipOn c G univ) (y : E) : ∃ u, u + G u = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38ade864f54534fe">
+<h3><a href="#d-38ade864f54534fe">TopComb.VertexMove.exists_uniform</a></h3>
+<p>A uniform constant for finitely many upward-closed bounds.</p><pre class="source" tabindex="0"><code>theorem exists_uniform {α : Type*} {S : Set α} (hS : S.Finite) (P : α → ℝ → Prop)
+    (hmono : ∀ a c c&#39;, P a c → c ≤ c&#39; → P a c&#39;) (h : ∀ a ∈ S, ∃ c ≥ 0, P a c) :
+    ∃ C ≥ 0, ∀ a ∈ S, P a C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L221">Source · L221 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38218b3e69a8cd30">
+<h3><a href="#d-38218b3e69a8cd30">TopComb.VertexMove.LipOn.mono_const</a></h3>
+<pre class="source" tabindex="0"><code>theorem LipOn.mono_const {E E&#39; : Type*} [NormedAddCommGroup E] [NormedAddCommGroup E&#39;]
+    {c c&#39; : ℝ} {f : E → E&#39;} {s : Set E} (h : LipOn c f s) (hcc : c ≤ c&#39;) : LipOn c&#39; f s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L234">Source · L234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de6613f2366c0dd3">
+<h3><a href="#d-de6613f2366c0dd3">TopComb.VertexMove.coord</a></h3>
+<p>The barycentric coordinates of a point of |K| (meaningless outside |K|).</p><pre class="source" tabindex="0"><code>def coord (x : F × ℝ) : K.vertices → ℝ :=
+  Function.invFunOn (baryMap K) (realizedCoords (vertexComplex K)) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L250">Source · L250 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-29b7b823baa20a02">
+<h3><a href="#d-29b7b823baa20a02">TopComb.VertexMove.coord_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem coord_spec {x : F × ℝ} (hx : x ∈ K.space) :
+    coord K x ∈ realizedCoords (vertexComplex K) ∧ baryMap K (coord K x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L255">Source · L255 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-111fa918894a7679">
+<h3><a href="#d-111fa918894a7679">TopComb.VertexMove.coord_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem coord_nonneg {x : F × ℝ} (hx : x ∈ K.space) (u : K.vertices) : 0 ≤ coord K x u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L262">Source · L262 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57a1b99591e25004">
+<h3><a href="#d-57a1b99591e25004">TopComb.VertexMove.sum_coord</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_coord {x : F × ℝ} (hx : x ∈ K.space) : ∑ u, coord K x u = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L265">Source · L265 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b53116fe592f2a9">
+<h3><a href="#d-8b53116fe592f2a9">TopComb.VertexMove.sum_coord_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_coord_smul {x : F × ℝ} (hx : x ∈ K.space) :
+    ∑ u, coord K x u • (u : F × ℝ) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8d8d473da5fc8e9">
+<h3><a href="#d-e8d8d473da5fc8e9">TopComb.VertexMove.coord_eq_of_mem</a></h3>
+<p>On a simplex conv t of K, the coordinates are the barycentric coordinates of t.</p><pre class="source" tabindex="0"><code>theorem coord_eq_of_mem {t : Finset (F × ℝ)} (ht : t ∈ K.faces) {x : F × ℝ}
+    (hx : x ∈ convexHull ℝ (t : Set (F × ℝ))) (u : K.vertices) :
+    coord K x u = if h : (u : F × ℝ) ∈ t then simplexCoord (K.indep ht) ⟨u, h⟩ x else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L275">Source · L275 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6d29ff8bc13f088">
+<h3><a href="#d-e6d29ff8bc13f088">TopComb.VertexMove.coord_vertex</a></h3>
+<p>The coordinates of a vertex.</p><pre class="source" tabindex="0"><code>theorem coord_vertex {t : Finset (F × ℝ)} (ht : t ∈ K.faces) {y : F × ℝ} (hy : y ∈ t)
+    (u : K.vertices) : coord K y u = if (u : F × ℝ) = y then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8089e18cfb515a57">
+<h3><a href="#d-8089e18cfb515a57">TopComb.VertexMove.exists_lipOn_coord</a></h3>
+<p>The coordinates are uniformly Lipschitz on the simplices.</p><pre class="source" tabindex="0"><code>theorem exists_lipOn_coord (hK : K.faces.Finite) :
+    ∃ C ≥ 0, ∀ t ∈ K.faces, ∀ u : K.vertices,
+      LipOn C (fun x =&gt; coord K x u) (convexHull ℝ (t : Set (F × ℝ)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a729b41020d42ff9">
+<h3><a href="#d-a729b41020d42ff9">TopComb.VertexMove.coord_eq_zero_of_not_mem_interior</a></h3>
+<p>Vanishing on the side walls. Let |K| = Q × [lo, top] with Q closed and convex. At a point x of |K| with x.1 ∉ interior Q, every vertex u with u.1 ∈ interior Q has coordinate 0: a supporting functional at x.1 is strictly smaller at u.1.</p><pre class="source" tabindex="0"><code>theorem coord_eq_zero_of_not_mem_interior {Q : Set F} (hQ : IsClosed Q) (hQc : Convex ℝ Q)
+    {lo top : ℝ} (hK : K.space = Q ×ˢ Icc lo top) {x : F × ℝ} (hx : x ∈ K.space)
+    (hxQ : x.1 ∉ interior Q) {u : K.vertices} (hu : (u : F × ℝ).1 ∈ interior Q) :
+    coord K x u = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L344">Source · L344 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L448">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5eaea12facf32be6">
+<h3><a href="#d-5eaea12facf32be6">TopComb.VertexMove.moveMap</a></h3>
+<p>The simplicial map of |K| moving each vertex u of K to pos&#39; u.</p><pre class="source" tabindex="0"><code>def moveMap (K : SimplicialComplex ℝ (F × ℝ)) [Fintype K.vertices] (pos&#39; : F × ℝ → F × ℝ)
+    (x : F × ℝ) : F × ℝ :=
+  x + ∑ u : K.vertices, coord K x u • (pos&#39; u - u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L386">Source · L386 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ae7ee1b4a9aee1e">
+<h3><a href="#d-1ae7ee1b4a9aee1e">TopComb.VertexMove.moveMap_eq_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem moveMap_eq_sum {x : F × ℝ} (hx : x ∈ K.space) :
+    moveMap K pos&#39; x = ∑ u, coord K x u • pos&#39; u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L393">Source · L393 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9808824df97ced0">
+<h3><a href="#d-a9808824df97ced0">TopComb.VertexMove.moveMap_vertex</a></h3>
+<p>The map moves the vertices of K as prescribed.</p><pre class="source" tabindex="0"><code>theorem moveMap_vertex {t : Finset (F × ℝ)} (ht : t ∈ K.faces) {y : F × ℝ} (hy : y ∈ t) :
+    moveMap K pos&#39; y = pos&#39; y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L399">Source · L399 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-118d45c0ad1ff3ae">
+<h3><a href="#d-118d45c0ad1ff3ae">TopComb.VertexMove.exists_affine_moveMap</a></h3>
+<p>On a simplex of K, the map is affine.</p><pre class="source" tabindex="0"><code>theorem exists_affine_moveMap [FiniteDimensional ℝ F] {t : Finset (F × ℝ)} (ht : t ∈ K.faces) :
+    ∃ A : (F × ℝ) →ᴬ[ℝ] (F × ℝ), ∀ x ∈ convexHull ℝ (t : Set (F × ℝ)),
+      moveMap K pos&#39; x = A x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L411">Source · L411 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50f6890ab6763628">
+<h3><a href="#d-50f6890ab6763628">TopComb.VertexMove.lipOn_moveMap_sub</a></h3>
+<p>On a simplex of K, moveMap - id is Lipschitz with constant C · ∑ ‖u&#39; - u‖.</p><pre class="source" tabindex="0"><code>theorem lipOn_moveMap_sub {C : ℝ} {s : Set (F × ℝ)}
+    (hC : ∀ u : K.vertices, LipOn C (fun x =&gt; coord K x u) s) :
+    LipOn (C * ∑ u : K.vertices, ‖pos&#39; u - u‖) (fun x =&gt; moveMap K pos&#39; x - x) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L432">Source · L432 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aaae52d688acb33b">
+<h3><a href="#d-aaae52d688acb33b">TopComb.VertexMove.exists_plEquiv_moveVertices</a></h3>
+<p>Stability of vertex moves (Lemma 22, ambient part). Let K triangulate the column P = Q × [lo, top], Q closed and convex. There is δ &gt; 0 such that for every horizontal move u ↦ pos&#39; u of the vertices of K by less than δ, which moves only vertices over interior Q, the simplicial map φ of the move is a PL self-homeomorphism of P and carries every simplex conv t of K onto conv (pos&#39; &#39;&#39; t).</p><pre class="source" tabindex="0"><code>theorem exists_plEquiv_moveVertices {Q : Set F} (hQ : IsClosed Q) (hQc : Convex ℝ Q)
+    {lo top : ℝ} {K : SimplicialComplex ℝ (F × ℝ)} (hK : Triangulates K (Q ×ˢ Icc lo top)) :
+    ∃ δ &gt; 0, ∀ pos&#39; : F × ℝ → F × ℝ,
+      (∀ u ∈ K.vertices, (pos&#39; u).2 = u.2) →
+      (∀ u ∈ K.vertices, ‖pos&#39; u - u‖ &lt; δ) →
+      (∀ u ∈ K.vertices, pos&#39; u ≠ u → u.1 ∈ interior Q) →
+      ∃ (e : PLEquiv (Q ×ˢ Icc lo top) (Q ×ˢ Icc lo top)) (φ : F × ℝ → F × ℝ),
+        (∀ x, (e.toHomeomorph x : F × ℝ) = φ x) ∧ InjOn φ (Q ×ˢ Icc lo top) ∧
+        (∀ t ∈ K.faces, ∃ g : (F × ℝ) →ᵃ[ℝ] (F × ℝ), EqOn φ g (convexHull ℝ (t : Set (F × ℝ)))) ∧
+        ∀ t ∈ K.faces, φ &#39;&#39; convexHull ℝ (t : Set (F × ℝ)) = convexHull ℝ (pos&#39; &#39;&#39; t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/VertexMove.lean#L462">Source · L462 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L436">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Unknot.VerticalGP/">TopComb.Unknot.VerticalGP</a><a class="ref" href="../../modules/TopComb.PLMfd.Geometric/">TopComb.PLMfd.Geometric</a><span class="ref muted">TauCeti.Analysis.Normed.Affine.AddTorsor.Bases</span></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyAffineGerm/">TopComb.MW.LML.AssemblyAffineGerm</a><a class="ref" href="../../modules/TopComb.MW.LML.FixedHandleMotion/">TopComb.MW.LML.FixedHandleMotion</a><a class="ref" href="../../modules/TopComb.Unknot.Lemma22/">TopComb.Unknot.Lemma22</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

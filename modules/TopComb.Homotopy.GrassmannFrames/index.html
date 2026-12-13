@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Homotopy.GrassmannFrames · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>GrassmannFrames</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Frames of the tautological bundle on complex Grassmannians</h1>
+<p>The orthonormal frame bundle of the tautological bundle on a finite complex Grassmannian is the complex Stiefel manifold.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Homotopy.GrassmannFrames</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/GrassmannFrames.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-23803f03ac4870d4">
+<h3><a href="#d-23803f03ac4870d4">TopComb.Geometry.GrassFrameBundle</a></h3>
+<pre class="source" tabindex="0"><code>abbrev GrassFrameBundle (r n : ℕ) := OrthonormalFrameBundle ℂ (Fin r → ℂ)
+  (Tautological ℂ r n) (EuclideanSpace ℂ (Fin r))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/GrassmannFrames.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-649f316b48357b50">
+<h3><a href="#d-649f316b48357b50">TopComb.Geometry.ambientFrame</a></h3>
+<p>Forget the base plane of a tautological frame and read its columns in the ambient space.</p><pre class="source" tabindex="0"><code>def ambientFrame {r n : ℕ} (p : GrassFrameBundle r n) : finiteOrthonormalFrame ℂ r n :=
+  ⟨fun i =&gt; WithLp.ofLp (p.frame (EuclideanSpace.single i 1)).val, by
+    rw [orthonormal_iff_ite]
+    intro i j
+    change inner ℂ (p.frame (EuclideanSpace.single i 1)) (p.frame (EuclideanSpace.single j 1)) = _
+    rw [p.frame.inner_map_map]
+    exact orthonormal_iff_ite.mp EuclideanSpace.orthonormal_single i j⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/GrassmannFrames.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00bcda887007effd">
+<h3><a href="#d-00bcda887007effd">TopComb.Geometry.grassmannFrameHomeomorph</a></h3>
+<p>The tautological frame bundle is the finite complex Stiefel manifold.</p><pre class="source" tabindex="0"><code>def grassmannFrameHomeomorph (r n : ℕ) : GrassFrameBundle r n ≃ₜ finiteOrthonormalFrame ℂ r n := by
+  have hp : IsProperMap (OrthonormalFrameBundle.proj : GrassFrameBundle r n → CGr r n) :=
+    OrthonormalFrameBundle.isProperMap_proj
+  have : CompactSpace (GrassFrameBundle r n) := isCompact_univ_iff.mp
+    (by simpa only [Set.preimage_univ] using hp.isCompact_preimage isCompact_univ)
+  exact (continuous_ambientFrame r n).homeoOfEquivCompactToT2 (f := Equiv.ofBijective _ (ambientFrame_bijective r n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/GrassmannFrames.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f5768f5aab41f7a">
+<h3><a href="#d-5f5768f5aab41f7a">TopComb.Geometry.grassmannFrameHomeomorph_span</a></h3>
+<p>The columns of a tautological frame span its base plane.</p><pre class="source" tabindex="0"><code>theorem grassmannFrameHomeomorph_span {r n : ℕ} (p : GrassFrameBundle r n) :
+    frameSpan ((grassmannFrameHomeomorph r n) p).toFullRankFrame = p.proj</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/GrassmannFrames.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9aac90a48ee34823">
+<h3><a href="#d-9aac90a48ee34823">TopComb.Geometry.grassmann_frame_serre</a></h3>
+<p>Projection of the tautological orthonormal frame bundle is a Serre fibration.</p><pre class="source" tabindex="0"><code>theorem grassmann_frame_serre (r n : ℕ) :
+    TauCeti.TopCat.serreFibrations (_root_.TopCat.ofHom ⟨OrthonormalFrameBundle.proj, OrthonormalFrameBundle.continuous_proj⟩ :
+      _root_.TopCat.of (GrassFrameBundle r n) ⟶ _root_.TopCat.of (CGr r n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Homotopy/GrassmannFrames.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.Homotopy.ComplexStiefel/">TopComb.Homotopy.ComplexStiefel</a><a class="ref" href="../../modules/TopComb.Cohomology.Grassmann.Defs/">TopComb.Cohomology.Grassmann.Defs</a><span class="ref muted">TauCeti.Topology.VectorBundle.OrthonormalFrame.Basic</span><span class="ref muted">TauCeti.Analysis.Matrix.UnitaryGroup.Connected</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Homotopy.GrassmannHomotopy/">TopComb.Homotopy.GrassmannHomotopy</a><a class="ref" href="../../modules/TopComb.Homotopy.GrassmannStability/">TopComb.Homotopy.GrassmannStability</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

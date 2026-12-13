@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.AlgebraicTopology.SimplicialComplex.EdgePathGroup.Realization · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>Realization</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Isomorphism of the Edge-Path Group with the Fundamental Group of the Realization</h1>
+<p>For an abstract simplicial complex K on an arbitrary vertex type ι, this module constructs: 1. the straight-line geometric realization map K.edgePathClassToHomotopicQuotient sending combinatorial homotopy classes of edge paths to continuous path-homotopy classes in the weak geometric realization AbstractSimplicialComplex.Realization K; 2. the vertex-star Lebesgue-subdivision inverse sending continuous path-homotopy classes between vertices of Realization K back to K.EdgePathClass u v; and 3. the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.AlgebraicTopology.SimplicialComplex.EdgePathGroup.Realization</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c363b06b9b9b7669">
+<h3><a href="#d-c363b06b9b9b7669">AbstractSimplicialComplex.edgeSegmentPath</a></h3>
+<p>Straight-line path in Realization K from vertex K u to vertex K v along an edge h : K.IsEdge u v.</p><pre class="source" tabindex="0"><code>def edgeSegmentPath {u v : ι} (h : K.IsEdge u v) : Path (vertex K u) (vertex K v) :=
+  let h&#39; := K.isEdge_iff.mp h
+  let σ : Face K := ⟨h&#39;.choose, h&#39;.choose_spec.1⟩
+  let a : StandardSimplex σ.1 := ⟨Finsupp.single u 1, mem_standardSimplex_single h&#39;.choose_spec.2.1⟩
+  let b : StandardSimplex σ.1 := ⟨Finsupp.single v 1, mem_standardSimplex_single h&#39;.choose_spec.2.2⟩
+  { toFun := fun t ↦ faceInclusion K σ (StandardSimplex.lineMap a b t)
+    continuous_toFun :=
+      (continuous_faceInclusion K σ).comp (continuous_standardSimplex_lineMap a b)
+    source&#39; := Subtype.ext (by simp [a, vertex_val])
+    target&#39; := Subtype.ext (by simp [b, vertex_val]) }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-15b4e5d1856580ff">
+<h3><a href="#d-15b4e5d1856580ff">AbstractSimplicialComplex.edgeSegmentPath_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem edgeSegmentPath_val {u v : ι} (h : K.IsEdge u v) (t : unitInterval) :
+    (edgeSegmentPath h t : ι →₀ ℝ) =
+      (1 - (t : ℝ)) • Finsupp.single u 1 + (t : ℝ) • Finsupp.single v 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb1aace2bd6208e7">
+<h3><a href="#d-fb1aace2bd6208e7">AbstractSimplicialComplex.edgeSegmentPath_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem edgeSegmentPath_self {u : ι} (h : K.IsEdge u u) :
+    edgeSegmentPath h = Path.refl (vertex K u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-304f8a2082fb04f2">
+<h3><a href="#d-304f8a2082fb04f2">AbstractSimplicialComplex.edgePathToHomotopicQuotient</a></h3>
+<p>Map a combinatorial edge path in K to a path-homotopy class in Realization K.</p><pre class="source" tabindex="0"><code>def edgePathToHomotopicQuotient {u v : ι} :
+    K.EdgePath u v → Path.Homotopic.Quotient (vertex K u) (vertex K v)
+  | .nil =&gt; Path.Homotopic.Quotient.refl (vertex K u)
+  | .cons h p =&gt; (Path.Homotopic.Quotient.mk (edgeSegmentPath h)).trans
+      (edgePathToHomotopicQuotient p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad5fb57b43897c33">
+<h3><a href="#d-ad5fb57b43897c33">AbstractSimplicialComplex.edgePathToHomotopicQuotient_nil</a></h3>
+<pre class="source" tabindex="0"><code>theorem edgePathToHomotopicQuotient_nil (u : ι) :
+    K.edgePathToHomotopicQuotient (.nil : K.EdgePath u u) =
+      Path.Homotopic.Quotient.refl (vertex K u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23676c4acec5a588">
+<h3><a href="#d-23676c4acec5a588">AbstractSimplicialComplex.edgePathToHomotopicQuotient_cons</a></h3>
+<pre class="source" tabindex="0"><code>theorem edgePathToHomotopicQuotient_cons {u v w : ι} (h : K.IsEdge u v) (p : K.EdgePath v w) :
+    K.edgePathToHomotopicQuotient (.cons h p) =
+      (Path.Homotopic.Quotient.mk (edgeSegmentPath h)).trans
+        (K.edgePathToHomotopicQuotient p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-232ffab95ff3b0de">
+<h3><a href="#d-232ffab95ff3b0de">AbstractSimplicialComplex.edgePathClassToHomotopicQuotient</a></h3>
+<p>Descend edgePathToHomotopicQuotient to combinatorial homotopy classes of edge paths.</p><pre class="source" tabindex="0"><code>def edgePathClassToHomotopicQuotient {u v : ι} :
+    K.EdgePathClass u v → Path.Homotopic.Quotient (vertex K u) (vertex K v) :=
+  EdgePathClass.lift K.edgePathToHomotopicQuotient fun _ _ h ↦ by
+    rw [K.edgePathHomotopic_iff] at h
+    induction h with
+    | refl =&gt; rfl
+    | tail _ hstep ih =&gt; exact ih.trans (edgePathToHomotopicQuotient_step K hstep)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff22537e269a2ad6">
+<h3><a href="#d-ff22537e269a2ad6">AbstractSimplicialComplex.edgePathClassToHomotopicQuotient_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem edgePathClassToHomotopicQuotient_mk {u v : ι} (p : K.EdgePath u v) :
+    K.edgePathClassToHomotopicQuotient (EdgePathClass.mk p) =
+      K.edgePathToHomotopicQuotient p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04f7f517e537193a">
+<h3><a href="#d-04f7f517e537193a">AbstractSimplicialComplex.edgePathClassToHomotopicQuotient_id</a></h3>
+<pre class="source" tabindex="0"><code>theorem edgePathClassToHomotopicQuotient_id (u : ι) :
+    K.edgePathClassToHomotopicQuotient (EdgePathClass.id u) =
+      Path.Homotopic.Quotient.refl (vertex K u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f8cd82f89e35d67">
+<h3><a href="#d-7f8cd82f89e35d67">AbstractSimplicialComplex.edgePathClassToHomotopicQuotient_ofEdge</a></h3>
+<pre class="source" tabindex="0"><code>theorem edgePathClassToHomotopicQuotient_ofEdge {u v : ι} (h : K.IsEdge u v) :
+    K.edgePathClassToHomotopicQuotient (EdgePathClass.ofEdge h) =
+      Path.Homotopic.Quotient.mk (edgeSegmentPath h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L228">Source · L228 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dba69263c5332c1c">
+<h3><a href="#d-dba69263c5332c1c">AbstractSimplicialComplex.edgePathClassToHomotopicQuotient_comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem edgePathClassToHomotopicQuotient_comp {u v w : ι} (x : K.EdgePathClass u v)
+    (y : K.EdgePathClass v w) :
+    K.edgePathClassToHomotopicQuotient (x.comp y) =
+      (K.edgePathClassToHomotopicQuotient x).trans (K.edgePathClassToHomotopicQuotient y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4eed377c0f017fc5">
+<h3><a href="#d-4eed377c0f017fc5">AbstractSimplicialComplex.homotopicQuotientToEdgePathClass</a></h3>
+<p>Vertex-star Lebesgue-subdivision map sending a path-homotopy class between realized vertices to a combinatorial edge-path class in K.</p><pre class="source" tabindex="0"><code>def homotopicQuotientToEdgePathClass {u v : ι} :
+    Path.Homotopic.Quotient (vertex K u) (vertex K v) → K.EdgePathClass u v :=
+  Quotient.lift (pathToEdgePathClass K) fun _ _ h ↦ pathToEdgePathClass_homotopic K h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L761">Source · L761 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96f9ddda76d17a36">
+<h3><a href="#d-96f9ddda76d17a36">AbstractSimplicialComplex.homotopicQuotientToEdgePathClass_trans</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopicQuotientToEdgePathClass_trans {u v w : ι}
+    (p : Path.Homotopic.Quotient (vertex K u) (vertex K v))
+    (q : Path.Homotopic.Quotient (vertex K v) (vertex K w)) :
+    K.homotopicQuotientToEdgePathClass (p.trans q) =
+      (K.homotopicQuotientToEdgePathClass p).comp (K.homotopicQuotientToEdgePathClass q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L966">Source · L966 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9030644f1469666c">
+<h3><a href="#d-9030644f1469666c">AbstractSimplicialComplex.homotopicQuotientToEdgePathClass_refl</a></h3>
+<pre class="source" tabindex="0"><code>theorem homotopicQuotientToEdgePathClass_refl (u : ι) :
+    K.homotopicQuotientToEdgePathClass (Path.Homotopic.Quotient.refl (vertex K u)) =
+      EdgePathClass.id u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L974">Source · L974 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a18701a982e613f9">
+<h3><a href="#d-a18701a982e613f9">AbstractSimplicialComplex.edgePathClassEquivHomotopicQuotient</a></h3>
+<p>Bijection between combinatorial edge-path classes K.EdgePathClass u v and continuous path-homotopy classes Path.Homotopic.Quotient (vertex K u) (vertex K v) in Realization K.</p><pre class="source" tabindex="0"><code>def edgePathClassEquivHomotopicQuotient (u v : ι) :
+    K.EdgePathClass u v ≃ Path.Homotopic.Quotient (vertex K u) (vertex K v) where
+  toFun := K.edgePathClassToHomotopicQuotient
+  invFun := K.homotopicQuotientToEdgePathClass
+  left_inv := left_inv_edgePathClass K
+  right_inv := right_inv_homotopicQuotient K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L1343">Source · L1343 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa439159adf1f7d6">
+<h3><a href="#d-aa439159adf1f7d6">AbstractSimplicialComplex.edgePathGroupMulEquivFundamentalGroup</a></h3>
+<p>Spanier&#39;s edge-path group theorem: for every abstract simplicial complex K and base vertex v₀, the combinatorial edge-path group K.EdgePathGroup v₀ is canonically isomorphic to the topological fundamental group FundamentalGroup (Realization K) (vertex K v₀) of its weak geometric realization.</p><pre class="source" tabindex="0"><code>def edgePathGroupMulEquivFundamentalGroup (v₀ : ι) :
+    K.EdgePathGroup v₀ ≃* FundamentalGroup (Realization K) (vertex K v₀)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L1354">Source · L1354 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-462aeedced651f4b">
+<h3><a href="#d-462aeedced651f4b">AbstractSimplicialComplex.edgePathGroupMulEquivFundamentalGroup_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem edgePathGroupMulEquivFundamentalGroup_apply (v₀ : ι) (x : K.EdgePathGroup v₀) :
+    K.edgePathGroupMulEquivFundamentalGroup v₀ x =
+      FundamentalGroup.fromPath (K.edgePathClassToHomotopicQuotient x.inv)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L1375">Source · L1375 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b6a94980abdaac5">
+<h3><a href="#d-1b6a94980abdaac5">AbstractSimplicialComplex.edgePathGroupMulEquivFundamentalGroup_symm_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem edgePathGroupMulEquivFundamentalGroup_symm_apply (v₀ : ι)
+    (g : FundamentalGroup (Realization K) (vertex K v₀)) :
+    (K.edgePathGroupMulEquivFundamentalGroup v₀).symm g =
+      (K.homotopicQuotientToEdgePathClass g.toPath).inv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L1381">Source · L1381 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d9b3af4362d0c14">
+<h3><a href="#d-0d9b3af4362d0c14">AbstractSimplicialComplex.pathConnectedSpace_realization_of_edgePath</a></h3>
+<p>Realization K is path-connected whenever every vertex of K can be joined to a base vertex v₀ by a combinatorial edge path.</p><pre class="source" tabindex="0"><code>theorem pathConnectedSpace_realization_of_edgePath (v₀ : ι)
+    (hconn : ∀ v : ι, Nonempty (K.EdgePath v₀ v)) :
+    PathConnectedSpace (Realization K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L1389">Source · L1389 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ba59a21aef29f90">
+<h3><a href="#d-3ba59a21aef29f90">AbstractSimplicialComplex.nonempty_edgePath_of_pathConnectedSpace_realization</a></h3>
+<p>Conversely, if Realization K is path-connected, every pair of vertices u, v : ι is joined by a combinatorial edge path in K.</p><pre class="source" tabindex="0"><code>theorem nonempty_edgePath_of_pathConnectedSpace_realization
+    [PathConnectedSpace (Realization K)] (u v : ι) :
+    Nonempty (K.EdgePath u v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/EdgePathGroup/Realization.lean#L1402">Source · L1402 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (8)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.EdgePathGroup.Basic/">PaperLib.AlgebraicTopology.SimplicialComplex.EdgePathGroup.Basic</a><span class="ref muted">Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic</span><span class="ref muted">Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps</span><span class="ref muted">Mathlib.Topology.MetricSpace.Pseudo.Lemmas</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Homotopy</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic</span><span class="ref muted">TauCeti.Topology.Homotopy.Path</span></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/FreeAbelianPi1.Collapse/">FreeAbelianPi1.Collapse</a><a class="ref" href="../../modules/FreeAbelianPi1.Presentation/">FreeAbelianPi1.Presentation</a><a class="ref" href="../../modules/FreeAbelianPi1.WFundamentalGroup/">FreeAbelianPi1.WFundamentalGroup</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

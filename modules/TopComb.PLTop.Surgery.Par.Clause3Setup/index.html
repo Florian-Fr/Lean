@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLTop.Surgery.Par.Clause3Setup · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Clause3Setup</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>C1♭, clause 3♭ against SBox.Setup</h1>
+<p>gpRel_P cannot hold for one fixed Setup: it needs the base to be shifted generically (Clause3.eventually_gpRel). So the statement is for a residual set of shifts v, for every Setup that carries the fields S9Fields at v (accompanying Setup). The chart Ξ, the U-turn Γ, h, F and the background are fixed. S9Input.lean derives S9Fields; Clause3.UTurn.exists_of_taper builds Γ from a base W₀ + β • v.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLTop.Surgery.Par.Clause3Setup</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/Par/Clause3Setup.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8c845aaf4d15e24e">
+<h3><a href="#d-8c845aaf4d15e24e">TopComb.SBox.S9Fields</a></h3>
+<p>The fields for clause 3♭ (to accompany a Setup, for the shift v of the base space E): a part Sreg of P off which F&#39; = F, on which F&#39; is injective and of chart form Ξ ∘ Θ over the shifted U-turn, with Θ affine and injective on convex pieces. In the instantiation the base space is E = ℝ^q × ℝ (the G-domain base and the collar coordinate z₀ / εc), see S9Input.</p><pre class="source" tabindex="0"><code>structure S9Fields {E N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [AddCommGroup N] [Module ℝ N] (S : Setup k nN q d p) (Ξ : Clause3.Chart E N d) {K : ℤ}
+    (Γ : Clause3.UTurn E K) (v : E) (ρ&#39; : ℝ) where
+  Sreg : Set (Fin p → ℝ)
+  Θ : (Fin p → ℝ) → E × N
+  off : ∀ u ∈ S.Pset ρ&#39;, u ∉ Sreg → S.F&#39; u = S.F u
+  inj : InjOn S.F&#39; (S.Pset ρ&#39; ∩ Sreg)
+  piece : Clause3.PieceInjOn Θ (S.Pset ρ&#39; ∩ Sreg)
+  chart : ∀ u ∈ S.Pset ρ&#39; ∩ Sreg, Θ u ∈ Ξ.dom ∧ S.F&#39; u = Ξ.Ξ (Θ u) ∧ Γ.Over v (Θ u).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/Par/Clause3Setup.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2959c0dc800b4380">
+<h3><a href="#d-2959c0dc800b4380">TopComb.SBox.gpRel_P_generic</a></h3>
+<p>Clause 3♭ on P (gpRel_P), generic form. For a residual set of shifts v ∈ E: every Setup with the given h and F that carries the fields S9Fields at v is in general position relative to the background on P. Here dim E - K = d - p (the codimension of the U-turn).</p><pre class="source" tabindex="0"><code>theorem gpRel_P_generic {E N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [NormedAddCommGroup N] [NormedSpace ℝ N] [FiniteDimensional ℝ N]
+    (Ξ : Clause3.Chart E N d) {K : ℤ} (Γ : Clause3.UTurn E K)
+    (hK : (finrank ℝ E : ℤ) - K = d - p) (h₀ : (Fin d → ℝ) → ℝ)
+    (F₀ : (Fin p → ℝ) → Fin d → ℝ) (hF₀ : TauCeti.IsPiecewiseAffineOn F₀ (unitCube p))
+    {M : ℕ} {ι : Type} [Finite ι] (C : ι → Set (Fin M → ℝ)) (n : ι → ℕ)
+    (Z : (Fin M → ℝ) → Fin d → ℝ) (Wb : Set (Fin M → ℝ)) (hC : ∀ i, IsPolytopeLE (C i) (n i))
+    (hZ : ∀ i, TauCeti.IsPiecewiseAffineOn Z (C i)) (hGP : GPOn C n Z Wb)
+    (hrel : GPRel {u | u ∈ unitCube p ∧ h₀ (F₀ u) ≤ 0} F₀ C n Z Wb) :
+    ∀ᶠ v in residual E, ∀ (S : Setup k nN q d p) (ρ&#39; : ℝ), S.h = h₀ → S.F = F₀ →
+      S9Fields S Ξ Γ v ρ&#39; → GPRel (S.Pset ρ&#39;) S.F&#39; C n Z Wb</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/Par/Clause3Setup.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.PLTop.Surgery.Par.Clause3/">TopComb.PLTop.Surgery.Par.Clause3</a><a class="ref" href="../../modules/TopComb.PLTop.Surgery.SSetup/">TopComb.PLTop.Surgery.SSetup</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.PLTop.Surgery.Par.S9Input/">TopComb.PLTop.Surgery.Par.S9Input</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

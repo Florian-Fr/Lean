@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLTop.Transfer · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Transfer</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Localized modifications of general-position maps</h1>
+<p>Both constructions of [paper, §§5–6] change a general-position map f only on the preimage of an open set U ⊆ ℝ^d. Lemma 5.1 uses a neighbourhood of a point of f(μ₁) together with pipes; Thm 6.1 uses a regular neighbourhood U(D) of a 2-disk. They then argue: the coincidences outside U are unchanged, with their signs, and there are none inside U.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLTop.Transfer</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Transfer.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-18e8660751db6f5f">
+<h3><a href="#d-18e8660751db6f5f">TopComb.AgreeNear</a></h3>
+<p>f and g agree near x inside the closed face σ.</p><pre class="source" tabindex="0"><code>def AgreeNear (f g : (Fin (N + 1) → ℝ) → Fin d → ℝ) (σ : Finset (Fin (N + 1)))
+    (x : Fin (N + 1) → ℝ) : Prop :=
+  ∃ ε &gt; 0, ∀ z ∈ face σ, dist z x &lt; ε → f z = g z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Transfer.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-086bc1f2ea3202b8">
+<h3><a href="#d-086bc1f2ea3202b8">TopComb.localSign_congr</a></h3>
+<p>The local sign at a coincidence in the open faces depends only on the map near the coincidence, inside the faces.</p><pre class="source" tabindex="0"><code>theorem localSign_congr {f g : (Fin (N + 1) → ℝ) → Fin d → ℝ}
+    {σ : Fin r → Finset (Fin (N + 1))} {x : Fin r → Fin (N + 1) → ℝ}
+    (hx : ∀ i, x i ∈ openFace (σ i)) (h : ∀ i, AgreeNear f g (σ i) (x i)) :
+    localSign f σ x = localSign g σ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Transfer.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-10be7c5640fe13f0">
+<h3><a href="#d-10be7c5640fe13f0">TopComb.isAffineNear_congr</a></h3>
+<pre class="source" tabindex="0"><code>theorem isAffineNear_congr {f g : (Fin (N + 1) → ℝ) → Fin d → ℝ}
+    {σ : Finset (Fin (N + 1))} {x : Fin (N + 1) → ℝ} (h : AgreeNear f g σ x)
+    (hf : IsAffineNear f σ x) : IsAffineNear g σ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Transfer.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b61c430b0ba2fe54">
+<h3><a href="#d-b61c430b0ba2fe54">TopComb.agreeNear_of_not_mem_closure</a></h3>
+<p>If f is continuous on |K|, f x ∉ closure U, and g = f wherever f misses U, then f and g agree near x inside every face of K containing x.</p><pre class="source" tabindex="0"><code>theorem agreeNear_of_not_mem_closure {K : Cx N} {f g : (Fin (N + 1) → ℝ) → Fin d → ℝ}
+    {U : Set (Fin d → ℝ)} (hfc : ContinuousOn f K.space)
+    (hagree : ∀ p ∈ K.space, f p ∉ U → g p = f p) {σ : Finset (Fin (N + 1))}
+    (hσ : σ ∈ K.faces) {x : Fin (N + 1) → ℝ} (hx : x ∈ face σ) (hxU : f x ∉ closure U) :
+    AgreeNear f g σ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Transfer.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bbf72d3a36fac22">
+<h3><a href="#d-7bbf72d3a36fac22">TopComb.isGP_of_localized</a></h3>
+<p>Localized modifications. Let f be in general position for Π_r^{d₁,…,d_r}(K), and let U ⊆ ℝ^d be open. Let g be PL and continuous on |K|. Assume: * g = f at every point of |K| that f does not send into U; * g and f have the same preimage of U in |K|; * no coincidence of f on a cell lies over the frontier of U; * g has no coincidence over U on any cell. Then g is in general position. On every cell its coincidences are those of f that do not lie over U, with the same signs.</p><pre class="source" tabindex="0"><code>theorem isGP_of_localized {K : Cx N} {dd : Fin r → ℕ}
+    {f g : (Fin (N + 1) → ℝ) → Fin d → ℝ} (hf : IsGP K dd f) {U : Set (Fin d → ℝ)}
+    (hU : IsOpen U) (hgPL : IsPLOn K g) (hgc : ContinuousOn g K.space)
+    (hagree : ∀ p ∈ K.space, f p ∉ U → g p = f p)
+    (hpre : ∀ p ∈ K.space, g p ∈ U ↔ f p ∈ U)
+    (hfr : ∀ ν, IsPiCell K dd ν → ∀ x ∈ interPts f ν, ∀ k, f (x k) ∉ frontier U)
+    (hgU : ∀ ν, IsPiCell K dd ν → ∀ x ∈ interPts g ν, ∀ k, g (x k) ∉ U) :
+    IsGP K dd g ∧
+      (∀ ν, IsPiCell K dd ν → interPts g ν = {x | x ∈ interPts f ν ∧ ∀ k, f (x k) ∉ U}) ∧
+      ∀ ν, IsCell K dd ((r - 1) * d) ν → ∀ x ∈ interPts g ν, localSign g ν x = localSign f ν x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Transfer.lean#L166">Source · L166 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L243">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.PLTop.Star/">TopComb.PLTop.Star</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.PLTop.Disjunction/">TopComb.PLTop.Disjunction</a><a class="ref" href="../../modules/TopComb.PLTop.GPTransfer/">TopComb.PLTop.GPTransfer</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

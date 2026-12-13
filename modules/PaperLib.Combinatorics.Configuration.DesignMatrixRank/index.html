@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Combinatorics.Configuration.DesignMatrixRank · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>DesignMatrixRank</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Design-Matrix Rank Bounds, Line-Triple Packings, and Complex Embeddings</h1>
+<p>This module proves the characteristic-zero design-matrix rank bound of Dvir, Saraf, and Wigderson (2014) in both its general non-uniform scaling-weight form and its classical (q, k, t)-design matrix form, together with two supporting tools used for linear Sylvester–Gallai and locally correctable code rank bounds:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Combinatorics.Configuration.DesignMatrixRank</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/DesignMatrixRank.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8d14af8af1843877">
+<h3><a href="#d-8d14af8af1843877">PaperLib.Configuration.card_sub_rank_le_of_scaling_weights</a></h3>
+<p>Master non-uniform design-matrix rank bound (Dvir–Saraf–Wigderson 2014): for any complex matrix A : Matrix ι κ ℂ and any support-matched nonnegative column-stochastic matrix Q : Matrix ι κ ℝ, if every row of A has at most q ≥ 1 nonzero entries and every pair of distinct columns shares at most t ≥ 0 common nonzero rows, then card κ - A.rank ≤ t * ((q - 1) / q) * ∑ i, (∑ j, Q i j) ^ 2.</p><pre class="source" tabindex="0"><code>theorem card_sub_rank_le_of_scaling_weights
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (A : Matrix ι κ ℂ) (Q : Matrix ι κ ℝ) {q : ℕ} {t : ℝ}
+    (hq : 1 ≤ q) (ht : 0 ≤ t)
+    (hQ_nonneg : ∀ i j, 0 ≤ Q i j)
+    (hQ_supp : ∀ i j, Q i j = 0 ↔ A i j = 0)
+    (hQ_col : ∀ j, ∑ i, Q i j = 1)
+    (hrow : ∀ i, Nat.card {j : κ // A i j ≠ 0} ≤ q)
+    (hcodeg : ∀ j₁ j₂, j₁ ≠ j₂ →
+      (Nat.card {i : ι // A i j₁ ≠ 0 ∧ A i j₂ ≠ 0} : ℝ) ≤ t) :
+    (Fintype.card κ : ℝ) - (A.rank : ℝ) ≤
+      t * (((q : ℝ) - 1) / (q : ℝ)) * ∑ i, (∑ j, Q i j) ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/DesignMatrixRank.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc01f1dab2c44b69">
+<h3><a href="#d-fc01f1dab2c44b69">PaperLib.Configuration.card_sub_rank_le_four_mul_sum_sq_of_three_sparse</a></h3>
+<p>Specialized q = 3, t = 2 non-uniform design-matrix rank bound: if every row of A has at most 3 nonzero entries, every pair of distinct columns shares at most 2 common nonzero rows, and Q is nonnegative column-stochastic with the same support as A, then card κ - A.rank ≤ 4 * ∑ j, ∑ i, Q i j ^ 2.</p><pre class="source" tabindex="0"><code>theorem card_sub_rank_le_four_mul_sum_sq_of_three_sparse
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (A : Matrix ι κ ℂ) (Q : Matrix ι κ ℝ)
+    (hQ_nonneg : ∀ i j, 0 ≤ Q i j)
+    (hQ_supp : ∀ i j, Q i j = 0 ↔ A i j = 0)
+    (hQ_col : ∀ j, ∑ i, Q i j = 1)
+    (hrow : ∀ i, Nat.card {j : κ // A i j ≠ 0} ≤ 3)
+    (hcodeg : ∀ j₁ j₂, j₁ ≠ j₂ →
+      Nat.card {i : ι // A i j₁ ≠ 0 ∧ A i j₂ ≠ 0} ≤ 2) :
+    (Fintype.card κ : ℝ) - (A.rank : ℝ) ≤ 4 * ∑ j, ∑ i, Q i j ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/DesignMatrixRank.lean#L382">Source · L382 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3961208cff729bbb">
+<h3><a href="#d-3961208cff729bbb">PaperLib.Configuration.rank_ge_of_designMatrix</a></h3>
+<p>Dvir–Saraf–Wigderson rank bound for (q, k, t)-design matrices: every (q, k, t)-design matrix A : Matrix ι κ ℂ (q ≥ 1, k &gt; 0, t ≥ 0) satisfies card κ - (q - 1) * t * card κ / k ≤ A.rank.</p><pre class="source" tabindex="0"><code>theorem rank_ge_of_designMatrix
+    {ι κ : Type*} [Finite ι] [Fintype κ]
+    (A : Matrix ι κ ℂ) {q : ℕ} {k t : ℝ}
+    (hq : 1 ≤ q) (hk : 0 &lt; k) (ht : 0 ≤ t)
+    (hrow : ∀ i, Nat.card {j : κ // A i j ≠ 0} ≤ q)
+    (hcol : ∀ j, k ≤ (Nat.card {i : ι // A i j ≠ 0} : ℝ))
+    (hcodeg : ∀ j₁ j₂, j₁ ≠ j₂ →
+      (Nat.card {i : ι // A i j₁ ≠ 0 ∧ A i j₂ ≠ 0} : ℝ) ≤ t) :
+    (Fintype.card κ : ℝ) - ((q : ℝ) - 1) * t * (Fintype.card κ : ℝ) / k ≤ (A.rank : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/DesignMatrixRank.lean#L427">Source · L427 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97dccdaad41f3d9c">
+<h3><a href="#d-97dccdaad41f3d9c">PaperLib.Configuration.exists_lineTriples_of_three_le</a></h3>
+<p>Explicit low-codegree triple system on any finite set α of cardinality ℓ ≥ 3: there is a finite family of 3-element subsets T : ι → Finset α such that every unordered pair of distinct elements lies in at most 2 triples, and every element x : α lies in at least max ((ℓ - 1) / 2, ℓ / 3) triples.</p><pre class="source" tabindex="0"><code>theorem exists_lineTriples_of_three_le {α : Type*} [Fintype α]
+    (hα : 3 ≤ Fintype.card α) :
+    ∃ (ι : Type) (_ : Fintype ι) (T : ι → Finset α),
+      (∀ r, (T r).card = 3) ∧
+      (∀ x y : α, x ≠ y → Nat.card {r : ι // x ∈ T r ∧ y ∈ T r} ≤ 2) ∧
+      (∀ x : α, Fintype.card α - 1 ≤ 2 * Nat.card {r : ι // x ∈ T r}) ∧
+      (∀ x : α, Fintype.card α ≤ 3 * Nat.card {r : ι // x ∈ T r})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/DesignMatrixRank.lean#L813">Source · L813 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23733add234e45bc">
+<h3><a href="#d-23733add234e45bc">PaperLib.Configuration.exists_subfield_ringHom_complex</a></h3>
+<p>Finitely generated complex embedding (Lefschetz principle for finite configurations): every finite subset S of a field K of characteristic zero is contained in a subfield L ≤ K that admits a ring homomorphism into ℂ.</p><pre class="source" tabindex="0"><code>theorem exists_subfield_ringHom_complex {K : Type*} [Field K] [CharZero K] (S : Finset K) :
+    ∃ (L : Subfield K), (S : Set K) ⊆ L ∧ Nonempty (L →+* ℂ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Configuration/DesignMatrixRank.lean#L1067">Source · L1067 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (26)</summary><span class="ref muted">Mathlib.Analysis.Complex.Basic</span><span class="ref muted">Mathlib.Data.Finset.Card</span><span class="ref muted">Mathlib.Data.Matrix.Basic</span><span class="ref muted">Mathlib.LinearAlgebra.Matrix.Rank</span><span class="ref muted">Mathlib.Algebra.Field.Subfield.Basic</span><span class="ref muted">Mathlib.Algebra.Order.Chebyshev</span><span class="ref muted">Mathlib.Analysis.Complex.Norm</span><span class="ref muted">Mathlib.Analysis.Complex.Polynomial.Basic</span><span class="ref muted">Mathlib.Analysis.Matrix.Spectrum</span><span class="ref muted">Mathlib.Analysis.Real.Cardinality</span><span class="ref muted">Mathlib.Basic.Countable.Basic</span><span class="ref muted">Mathlib.Data.Fintype.Card</span><span class="ref muted">Mathlib.Data.ZMod.Basic</span><span class="ref muted">Mathlib.FieldTheory.IntermediateField.Adjoin.Basic</span><span class="ref muted">Mathlib.FieldTheory.IsAlgClosed.Basic</span><span class="ref muted">Mathlib.FieldTheory.PrimeField</span><span class="ref muted">Mathlib.FieldTheory.RatFunc.Basic</span><span class="ref muted">Mathlib.LinearAlgebra.Matrix.Hermitian</span><span class="ref muted">Mathlib.LinearAlgebra.Matrix.Trace</span><span class="ref muted">Mathlib.RingTheory.Algebraic.Basic</span><span class="ref muted">Mathlib.RingTheory.Polynomial.Basic</span><span class="ref muted">Mathlib.Tactic.FieldSimp</span><span class="ref muted">Mathlib.Tactic.Linarith</span><span class="ref muted">Mathlib.Tactic.Positivity</span><span class="ref muted">Mathlib.Tactic.Ring</span><span class="ref muted">TauCeti.Data.Matrix.Scaling.Support</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.Combinatorics.Configuration.SylvesterGallaiRank/">PaperLib.Combinatorics.Configuration.SylvesterGallaiRank</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

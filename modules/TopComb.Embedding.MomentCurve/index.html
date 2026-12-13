@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Embedding.MomentCurve · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>MomentCurve</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Almost-embeddings on the stretched moment curve</h1>
+<p>If any two vertex-disjoint faces of a complex have at most d + 1 vertices together, the linear map sending the vertices to the stretched moment curve in ℝ^d is an almost-embedding: any d + 1 points of the curve are affinely independent (affineIndependent_stretchedPts). This gives the almost-embeddings of Corollaries 1.1 and 1.2 of arXiv:2010.11996. The core lemma momentCurveMap_eq_of_card_le also gives an embedding in ℝ^(2p+1) of every complex whose faces have at most p + 1 vertices, used for Th…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Embedding.MomentCurve</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/MomentCurve.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-4d8c02d582e6b6f8">
+<h3><a href="#d-4d8c02d582e6b6f8">TopComb.Embedding.momentCurveMap</a></h3>
+<p>The linear map sending the vertex v to the point v of the stretched moment curve in ℝ^d, restricted to the realization of a complex.</p><pre class="source" tabindex="0"><code>def momentCurveMap {N : ℕ} (K : Cx N) (d : ℕ) : C(K.space, EuclideanSpace ℝ (Fin d)) :=
+  ⟨fun x =&gt; WithLp.toLp 2 (∑ v, x.val v • stretchedPts d (N+1) v),
+    (PiLp.continuous_toLp 2 _).comp (continuous_finsetSum _ fun v _ =&gt;
+      ((continuous_apply v).comp continuous_subtype_val).smul continuous_const)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/MomentCurve.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6156f9fbb998081">
+<h3><a href="#d-c6156f9fbb998081">TopComb.Embedding.momentCurveMap_eq_of_card_le</a></h3>
+<p>Two points whose supports have at most d + 1 vertices together are equal if their images under the stretched moment-curve map in ℝ^d are equal: those vertices go to affinely independent points.</p><pre class="source" tabindex="0"><code>theorem momentCurveMap_eq_of_card_le {N d : ℕ} (K : Cx N) {x y : K.space}
+    (hS : (supp x.val ∪ supp y.val).card ≤ d + 1)
+    (heq : momentCurveMap K d x = momentCurveMap K d y) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/MomentCurve.lean#L35">Source · L35 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L594">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c702b74442260246">
+<h3><a href="#d-c702b74442260246">TopComb.Embedding.momentCurveMap_mem_aemb</a></h3>
+<p>The stretched moment curve gives an almost-embedding of a complex in ℝ^d when any two vertex-disjoint faces have at most d + 1 vertices together. The almost-embeddings of Corollaries 1.1 and 1.2 of arXiv:2010.11996.</p><pre class="source" tabindex="0"><code>theorem momentCurveMap_mem_aemb {N d : ℕ} (K : Cx N)
+    (hK : ∀ σ ∈ K.faces, ∀ τ ∈ K.faces, Disjoint σ τ → σ.card + τ.card ≤ d + 1) :
+    momentCurveMap K d ∈ AEmb K d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/MomentCurve.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L585">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e810d1f32eef49df">
+<h3><a href="#d-e810d1f32eef49df">TopComb.Embedding.momentCurveMap_injective</a></h3>
+<p>The stretched moment curve in ℝ^(2p+1) is injective on a complex whose faces have at most p + 1 vertices. The embedding of finite complexes used in Theorem 1.9 of arXiv:2107.09816.</p><pre class="source" tabindex="0"><code>theorem momentCurveMap_injective {N p : ℕ} (K : Cx N) (hK : ∀ s ∈ K.faces, s.card ≤ p+1) :
+    Function.Injective (momentCurveMap K (2*p+1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/MomentCurve.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L603">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6387d5c777da1fa6">
+<h3><a href="#d-6387d5c777da1fa6">TopComb.Embedding.momentCurveMap_isEmbedding</a></h3>
+<p>Every finite complex whose faces have at most p + 1 vertices embeds in ℝ^(2p+1).</p><pre class="source" tabindex="0"><code>theorem momentCurveMap_isEmbedding {N p : ℕ} (K : Cx N) (hK : ∀ s ∈ K.faces, s.card ≤ p+1) :
+    IsEmbedding (momentCurveMap K (2*p+1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/MomentCurve.lean#L98">Source · L98 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L612">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Embedding.Spaces/">TopComb.Embedding.Spaces</a><a class="ref" href="../../modules/TopComb.Por.StretchedSeq/">TopComb.Por.StretchedSeq</a></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.Coupled.Constructions/">TopComb.Coupled.Constructions</a><a class="ref" href="../../modules/SpacesOfEmbeddings.Chirality/">SpacesOfEmbeddings.Chirality</a><a class="ref" href="../../modules/CoupledEmbeddability.Sharp/">CoupledEmbeddability.Sharp</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

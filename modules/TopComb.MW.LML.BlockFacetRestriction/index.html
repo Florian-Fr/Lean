@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.BlockFacetRestriction · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>BlockFacetRestriction</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Reading the lower-rank correction on a fixed normal facet.</h1>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.BlockFacetRestriction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-605ec6cef9d879e3">
+<h3><a href="#d-605ec6cef9d879e3">TopComb.MW.LinearFrame.LML.blockUnsnocLinear</a></h3>
+<pre class="source" tabindex="0"><code>def blockUnsnocLinear (k m : ℕ) : W k (m+1) →ₗ[ℝ] W k m × ℝ where
+  toFun z := ((z.1,Fin.init z.2),z.2 (Fin.last m))
+  map_add&#39; _ _ := rfl
+  map_smul&#39; _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L21">Source · L21 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9cac2525317d2214">
+<h3><a href="#d-9cac2525317d2214">TopComb.MW.LinearFrame.LML.blockSnocLinear</a></h3>
+<pre class="source" tabindex="0"><code>def blockSnocLinear (k m : ℕ) : W k m × ℝ →ₗ[ℝ] W k (m+1) where
+  toFun z := (z.1.1,Fin.snoc z.1.2 z.2)
+  map_add&#39; x y := Prod.ext rfl (funext fun i =&gt; by refine Fin.lastCases ?_ (fun _ =&gt; ?_) i &lt;;&gt; simp)
+  map_smul&#39; t x := Prod.ext rfl (funext fun i =&gt; by refine Fin.lastCases ?_ (fun _ =&gt; ?_) i &lt;;&gt; simp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3ec5480909dafa2">
+<h3><a href="#d-d3ec5480909dafa2">TopComb.MW.LinearFrame.LML.mem_cube_split_last</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cube_split_last (z : V (m+1)) :
+    z ∈ Cube (m+1) ↔ Fin.init z ∈ Cube m ∧ z (Fin.last m) ∈ Icc (-1 : ℝ) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80236e51b6ec341a">
+<h3><a href="#d-80236e51b6ec341a">TopComb.MW.LinearFrame.LML.splitBaseLast</a></h3>
+<p>Split the last normal coordinate while keeping an arbitrary base unchanged.</p><pre class="source" tabindex="0"><code>def splitBaseLast (k m : ℕ) (U : Set (V (k+1))) :
+    PLEquiv (U ×ˢ Cube (m+1)) ((U ×ˢ Cube m) ×ˢ Icc (-1 : ℝ) 1) :=
+  PLEquiv.ofInverse (blockUnsnocLinear k m) (blockSnocLinear k m)
+    (isPLOn_continuousAffineMap (blockUnsnocLinear k m).toContinuousLinearMap.toContinuousAffineMap _)
+    (isPLOn_continuousAffineMap (blockSnocLinear k m).toContinuousLinearMap.toContinuousAffineMap _)
+    (fun z hz =&gt; ⟨⟨hz.1,((mem_cube_split_last _).1 hz.2).1⟩,((mem_cube_split_last _).1 hz.2).2⟩)
+    (fun z hz =&gt; ⟨hz.1.1,snoc_mem_cube.2 ⟨hz.1.2,hz.2⟩⟩)
+    (fun z _ =&gt; Prod.ext rfl (Fin.snoc_init_self _))
+    (fun z _ =&gt; by
+      rcases z with ⟨⟨x,y⟩,t⟩
+      change ((x,Fin.init (Fin.snoc y t : V (m+1))),(Fin.snoc y t : V (m+1)) (Fin.last m)) = _
+      simp only [Fin.init_snoc,Fin.snoc_last])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf4000d486d9b3f7">
+<h3><a href="#d-cf4000d486d9b3f7">TopComb.MW.LinearFrame.LML.exists_stabilize_last</a></h3>
+<p>Adjoin the identity in one normal coordinate. An off-core base change continues to act through the original block map.</p><pre class="source" tabindex="0"><code>theorem exists_stabilize_last (a : PLEquiv (diskRim k m) (diskRim k m)) :
+    ∃ b : PLEquiv (diskRim k (m+1)) (diskRim k (m+1)), ∀ z : diskRim k (m+1),
+      let u : diskRim k m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07177e2b311fc675">
+<h3><a href="#d-07177e2b311fc675">TopComb.MW.LinearFrame.LML.stabilizeLast</a></h3>
+<pre class="source" tabindex="0"><code>def stabilizeLast (a : PLEquiv (diskRim k m) (diskRim k m)) :
+    PLEquiv (diskRim k (m+1)) (diskRim k (m+1)) := (exists_stabilize_last a).choose</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13212381fa78f908">
+<h3><a href="#d-13212381fa78f908">TopComb.MW.LinearFrame.LML.rimNorthPoint</a></h3>
+<p>Add the positive endpoint of the last normal coordinate.</p><pre class="source" tabindex="0"><code>def rimNorthPoint (u : diskRim k m) : diskRim k (m+1) :=
+  ⟨(u.val.1,Fin.snoc u.val.2 1),u.2.1,snoc_mem_cube.2 ⟨u.2.2,by norm_num⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-509acd17258d4d1a">
+<h3><a href="#d-509acd17258d4d1a">TopComb.MW.LinearFrame.LML.stabilizeLast_north</a></h3>
+<pre class="source" tabindex="0"><code>theorem stabilizeLast_north (a : PLEquiv (diskRim k m) (diskRim k m)) (u : diskRim k m) :
+    (stabilizeLast a).toHomeomorph (rimNorthPoint u) = rimNorthPoint (a.toHomeomorph u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0c35760429b230e">
+<h3><a href="#d-c0c35760429b230e">TopComb.MW.LinearFrame.LML.rimExtends_corrected_at_north</a></h3>
+<p>Once the normal facet map is known, its inverse gives the rank-one reduction on the entire closed rim.</p><pre class="source" tabindex="0"><code>theorem rimExtends_corrected_at_north {δ : PLEquiv (diskRim k (m+1)) (diskRim k (m+1))}
+    (a : PLEquiv (diskRim k m) (diskRim k m)) (north : ∀ u : diskRim k m,
+      δ.toHomeomorph (rimNorthPoint u) = rimNorthPoint (a.toHomeomorph u)) :
+    RimExtends ((stabilizeLast a.symm).trans δ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb08be841937bca4">
+<h3><a href="#d-fb08be841937bca4">TopComb.MW.LinearFrame.LML.northRim</a></h3>
+<p>The north rim facet itself in the upper-rank boundary.</p><pre class="source" tabindex="0"><code>def northRim (k m : ℕ) : Set (W k (m+1)) := diskRim k (m+1) ∩ {z | z.2 (Fin.last m) = 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8109ad0c3dab8b4">
+<h3><a href="#d-c8109ad0c3dab8b4">TopComb.MW.LinearFrame.LML.northRimEdge</a></h3>
+<p>Its boundary faces in the remaining normal directions.</p><pre class="source" tabindex="0"><code>def northRimEdge (k m : ℕ) : Set (W k (m+1)) := northRim k m ∩ {z | Fin.init z.2 ∈ CubeBd m}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63974737f687d23d">
+<h3><a href="#d-63974737f687d23d">TopComb.MW.LinearFrame.LML.IsBlockRim.symm</a></h3>
+<p>Inversion preserves the very same boundary triangulation.</p><pre class="source" tabindex="0"><code>theorem IsBlockRim.symm {a : PLEquiv (diskRim k m) (diskRim k m)} (h : IsBlockRim a) :
+    IsBlockRim a.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9052b505080da408">
+<h3><a href="#d-9052b505080da408">TopComb.MW.LinearFrame.LML.exists_north_block_correction</a></h3>
+<p>A block change carrying the marked north facet to itself descends to a block change in one lower dimension. The original triangulation certifies its blocks.</p><pre class="source" tabindex="0"><code>theorem exists_north_block_correction (δ : BlockRim k (m+1))
+    (hn : δ.val.MapsPair (northRim k m) (northRim k m))
+    (he : δ.val.MapsPair (northRimEdge k m) (northRimEdge k m))
+    (h0 : ∀ x : CubeBd (k+1), δ.val.toHomeomorph (rimNorthPoint (zeroOfRim x m)) =
+      rimNorthPoint (zeroOfRim x m)) :
+    ∃ a : BlockRim k m, RimExtends ((stabilizeLast a.val).trans δ.val)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockFacetRestriction.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.MW.LML.BlockFacet/">TopComb.MW.LML.BlockFacet</a><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyProduct/">TopComb.MW.LML.AssemblyProduct</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.MW.LML.BlockFacetGauge/">TopComb.MW.LML.BlockFacetGauge</a><a class="ref" href="../../modules/TopComb.MW.LML.BlockStabilizeLast/">TopComb.MW.LML.BlockStabilizeLast</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

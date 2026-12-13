@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroSumRamsey.Barycenter · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/ZeroSumRamsey/">ZeroSumRamsey</a><span>/</span>Barycenter</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2310.17065 &nbsp; / &nbsp; Module</span>
+<h1>Lemma 5.5, Theorem 1.5, Corollary 1.6 and the second proof of EGZ (arXiv:2310.17065)</h1>
+<p>* lemma_5_5: every continuous ℤ/p-equivariant map Δ_{p,2p−1} → Δ_{p−1} hits the barycenter; lemma_5_5_elementary: the same for the elementary abelian groups (ℤ/p)^k of order q = p^k and Δ_{q,2q−1} → Δ_{q−1}; * theorem_1_5, theorem_1_5_elementary: the fractional EGZ theorem for probability measures on ℤ/p and on (ℤ/p)^k; * corollary_1_6, corollary_1_6_elementary: shifted sets forming a balanced collection; * exists_bijective_add_of_chessboard, egz_of_chessboard: the second proof of the Erdős–Ginz…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ZeroSumRamsey.Barycenter</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e6d7dbc8500a914c">
+<h3><a href="#d-e6d7dbc8500a914c">ZeroSumRamsey.exists_eq_zero_of_transitive_subgroup</a></h3>
+<p>Volovikov&#39;s theorem for a commutative group H of permutations of Fin r of exponent p, acting transitively: every H-equivariant map from an ((r − 1)D − 1)-connected H-space to W_r^{⊕D} has a zero.</p><pre class="source" tabindex="0"><code>theorem exists_eq_zero_of_transitive_subgroup {r D p : ℕ} (hp : p.Prime)
+    (H : Subgroup (Equiv.Perm (Fin r))) (hcomm : ∀ g ∈ H, ∀ h ∈ H, g * h = h * g)
+    (hpow : ∀ h ∈ H, h ^ p = 1) (htrans : ∀ i j : Fin r, ∃ h ∈ H, h i = j) {X : Type}
+    [TopologicalSpace X] [MulAction H X] [ContinuousConstSMul H X]
+    (hconn : TopologicalSpace.IsNConnected ((r - 1) * D - 1) X) {g : X → Fin r → Fin D → ℝ}
+    (hg : Continuous g) (hgW : ∀ x, g x ∈ W r D)
+    (hge : ∀ (h : H) (x : X), g (h • x) = tupAct (h : Equiv.Perm (Fin r)) (g x)) :
+    ∃ x, g x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f48e0ebf25c99af">
+<h3><a href="#d-8f48e0ebf25c99af">ZeroSumRamsey.rowRegPerm</a></h3>
+<p>The permutation e b ↦ e (a + b) of Fin q: the translation by a, transported along e (Mathlib&#39;s Equiv.permCongr). For A = ℤ/r and the standard identification with Fin r, these are the permutations TopComb.cyclicLabelPerm of the library.</p><pre class="source" tabindex="0"><code>def rowRegPerm (a : A) : Equiv.Perm (Fin q) :=
+  e.permCongr (Equiv.addLeft a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea85750d8bb9d2dc">
+<h3><a href="#d-ea85750d8bb9d2dc">ZeroSumRamsey.rowRegPerm_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowRegPerm_apply (a : A) (k : Fin q) : rowRegPerm e a k = e (a + e.symm k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bff7502b8763b3db">
+<h3><a href="#d-bff7502b8763b3db">ZeroSumRamsey.rowRegPerm_symm_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowRegPerm_symm_apply (a : A) (k : Fin q) :
+    (rowRegPerm e a).symm k = e (-a + e.symm k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-383e554aee6c63b9">
+<h3><a href="#d-383e554aee6c63b9">ZeroSumRamsey.rowRegHom</a></h3>
+<p>The left regular representation of A as a homomorphism to 𝔖_q.</p><pre class="source" tabindex="0"><code>def rowRegHom : Multiplicative A →* Equiv.Perm (Fin q) where
+  toFun a := rowRegPerm e a.toAdd
+  map_one&#39; := by
+    ext k
+    simp [rowRegPerm_apply]
+  map_mul&#39; a b := by
+    ext k
+    simp [rowRegPerm_apply, add_assoc]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aff06ddb36f82090">
+<h3><a href="#d-aff06ddb36f82090">ZeroSumRamsey.rowRegHom_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowRegHom_apply (a : A) : rowRegHom e (Multiplicative.ofAdd a) = rowRegPerm e a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a3da9a73d15fcabf">
+<h3><a href="#d-a3da9a73d15fcabf">ZeroSumRamsey.rowRegHom_comm</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowRegHom_comm (g : Equiv.Perm (Fin q)) (hg : g ∈ (rowRegHom e).range)
+    (h : Equiv.Perm (Fin q)) (hh : h ∈ (rowRegHom e).range) : g * h = h * g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3d840b7d4dfb474">
+<h3><a href="#d-d3d840b7d4dfb474">ZeroSumRamsey.rowRegHom_pow</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowRegHom_pow {p : ℕ} (hA : ∀ a : A, p • a = 0) (h : Equiv.Perm (Fin q))
+    (hh : h ∈ (rowRegHom e).range) : h ^ p = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-630b03c0e208822f">
+<h3><a href="#d-630b03c0e208822f">ZeroSumRamsey.rowRegHom_trans</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowRegHom_trans (i j : Fin q) : ∃ h ∈ (rowRegHom e).range, h i = j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3724222eea92993">
+<h3><a href="#d-e3724222eea92993">ZeroSumRamsey.toBoard</a></h3>
+<p>The identification of the library&#39;s model Fin n → Fin (2n − 2 + 1) → ℝ (parts indexed by Fin n) with ℝ^{A × [2n − 1]}, along e : A ≃ Fin n.</p><pre class="source" tabindex="0"><code>def toBoard (e : A ≃ Fin n) (z : Fin n → Fin (2 * n - 2 + 1) → ℝ) : A × Fin (2 * n - 1) → ℝ :=
+  fun v =&gt; z (e v.1) (Fin.castLE (by omega) v.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-484e550e528f4b82">
+<h3><a href="#d-484e550e528f4b82">ZeroSumRamsey.continuous_toBoard</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_toBoard (e : A ≃ Fin n) : Continuous (toBoard e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ced7a0fa20abd6d">
+<h3><a href="#d-6ced7a0fa20abd6d">ZeroSumRamsey.toBoard_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem toBoard_mem [Fintype A] (e : A ≃ Fin n) (hn : 1 ≤ n) {z : Fin n → Fin (2 * n - 2 + 1) → ℝ}
+    (hz : z ∈ SigmaSet n (2 * n - 2) (fun _ =&gt; 0)) :
+    toBoard e z ∈ chessboardSpace A (Fin (2 * n - 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-180fff360494a5d1">
+<h3><a href="#d-180fff360494a5d1">ZeroSumRamsey.toBoard_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem toBoard_tupAct [AddCommGroup A] (e : A ≃ Fin n) (a : A)
+    (z : Fin n → Fin (2 * n - 2 + 1) → ℝ) :
+    toBoard e (tupAct (rowRegPerm e a) z) = rowShift a (toBoard e z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94c70b0e6c22f6c1">
+<h3><a href="#d-94c70b0e6c22f6c1">ZeroSumRamsey.exists_eq_barycenter_of_elementary</a></h3>
+<p>Lemma 5.5 of arXiv:2310.17065 for elementary abelian groups (the remark at the end of §5): let A be a finite abelian group of order q ≥ 2 and exponent dividing the prime p (so A ≅ (ℤ/p)^k). Every continuous A-equivariant map Δ_{q,2q−1} → Δ_{q−1}, for A shifting the rows of the chessboard and the coordinates of ℝ^A, hits the barycenter.</p><pre class="source" tabindex="0"><code>theorem exists_eq_barycenter_of_elementary {p : ℕ} (hp : p.Prime) {A : Type} [AddCommGroup A]
+    [Fintype A] [DecidableEq A] (hA : ∀ a : A, p • a = 0) {n : ℕ} (hn : Fintype.card A = n)
+    (h2 : 2 ≤ n) (f : (A × Fin (2 * n - 1) → ℝ) → A → ℝ)
+    (hf : ContinuousOn f (chessboardSpace A (Fin (2 * n - 1))))
+    (hmaps : Set.MapsTo f (chessboardSpace A (Fin (2 * n - 1))) (simplex A))
+    (heq : ∀ a, ∀ x ∈ chessboardSpace A (Fin (2 * n - 1)), f (rowShift a x) = shiftFun a (f x)) :
+    ∃ x ∈ chessboardSpace A (Fin (2 * n - 1)), f x = simplexBarycenter A</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-94c70b0e6c22f6c1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L293">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c7734dee440cb8b5">
+<h3><a href="#d-c7734dee440cb8b5">ZeroSumRamsey.lemma_5_5</a></h3>
+<p>Lemma 5.5 of arXiv:2310.17065: for p prime, every continuous ℤ/p-equivariant map Δ_{p,2p−1} → Δ_{p−1} hits the barycenter of Δ_{p−1}. Here ℤ/p acts by shifting the rows of the p × (2p − 1) chessboard and the coordinates of ℝ^{ℤ/p} ⊇ Δ_{p−1}.</p><pre class="source" tabindex="0"><code>theorem lemma_5_5 {p : ℕ} [hp : Fact p.Prime] (f : (ZMod p × Fin (2 * p - 1) → ℝ) → ZMod p → ℝ)
+    (hf : ContinuousOn f (chessboardSpace (ZMod p) (Fin (2 * p - 1))))
+    (hmaps : Set.MapsTo f (chessboardSpace (ZMod p) (Fin (2 * p - 1))) (simplex (ZMod p)))
+    (heq : ∀ a, ∀ x ∈ chessboardSpace (ZMod p) (Fin (2 * p - 1)),
+      f (rowShift a x) = shiftFun a (f x)) :
+    ∃ x ∈ chessboardSpace (ZMod p) (Fin (2 * p - 1)), f x = simplexBarycenter (ZMod p)</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-c7734dee440cb8b5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L275">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-79f7c590eea540fd">
+<h3><a href="#d-79f7c590eea540fd">ZeroSumRamsey.lemma_5_5_elementary</a></h3>
+<p>Lemma 5.5 of arXiv:2310.17065 for the elementary abelian groups (ℤ/p)^k, k ≥ 1 (the remark at the end of §5): every continuous (ℤ/p)^k-equivariant map Δ_{q,2q−1} → Δ_{q−1}, q = p^k, hits the barycenter.</p><pre class="source" tabindex="0"><code>theorem lemma_5_5_elementary {p k : ℕ} [hp : Fact p.Prime] (hk : 1 ≤ k)
+    (f : ((Fin k → ZMod p) × Fin (2 * p ^ k - 1) → ℝ) → (Fin k → ZMod p) → ℝ)
+    (hf : ContinuousOn f (chessboardSpace (Fin k → ZMod p) (Fin (2 * p ^ k - 1))))
+    (hmaps : Set.MapsTo f (chessboardSpace (Fin k → ZMod p) (Fin (2 * p ^ k - 1)))
+      (simplex (Fin k → ZMod p)))
+    (heq : ∀ a, ∀ x ∈ chessboardSpace (Fin k → ZMod p) (Fin (2 * p ^ k - 1)),
+      f (rowShift a x) = shiftFun a (f x)) :
+    ∃ x ∈ chessboardSpace (Fin k → ZMod p) (Fin (2 * p ^ k - 1)),
+      f x = simplexBarycenter (Fin k → ZMod p)</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-79f7c590eea540fd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L239">Source · L239 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L284">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b36438bc047e4165">
+<h3><a href="#d-b36438bc047e4165">ZeroSumRamsey.shiftCombination</a></h3>
+<p>The linear extension of the vertex map (i, j) ↦ μ_j + i of the chessboard.</p><pre class="source" tabindex="0"><code>def shiftCombination {C : Type*} [Fintype C] (μ : C → A → ℝ) (x : A × C → ℝ) : A → ℝ :=
+  ∑ v, x v • shiftFun v.1 (μ v.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e2b7132d5722167">
+<h3><a href="#d-4e2b7132d5722167">ZeroSumRamsey.continuous_shiftCombination</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_shiftCombination {C : Type*} [Fintype C] (μ : C → A → ℝ) :
+    Continuous (shiftCombination μ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32bdc65f20b13500">
+<h3><a href="#d-32bdc65f20b13500">ZeroSumRamsey.sum_shiftCombination</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_shiftCombination {C : Type*} [Fintype C] {μ : C → A → ℝ}
+    (hμ : ∀ j, μ j ∈ simplex A) (x : A × C → ℝ) :
+    ∑ b, shiftCombination μ x b = ∑ v, x v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-896dfdf69d85cf17">
+<h3><a href="#d-896dfdf69d85cf17">ZeroSumRamsey.shiftCombination_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem shiftCombination_mem {C : Type*} [Fintype C] {μ : C → A → ℝ}
+    (hμ : ∀ j, μ j ∈ simplex A) {x : A × C → ℝ} (hx : x ∈ chessboardSpace A C) :
+    shiftCombination μ x ∈ simplex A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L275">Source · L275 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23a979060a99feab">
+<h3><a href="#d-23a979060a99feab">ZeroSumRamsey.shiftFun_single</a></h3>
+<pre class="source" tabindex="0"><code>theorem shiftFun_single [DecidableEq A] (i a : A) :
+    shiftFun i (Pi.single a (1 : ℝ)) = Pi.single (a + i) (1 : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L285">Source · L285 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46f7378ca5dff4f7">
+<h3><a href="#d-46f7378ca5dff4f7">ZeroSumRamsey.piSingle_mem_simplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem piSingle_mem_simplex [DecidableEq A] (a : A) : Pi.single a (1 : ℝ) ∈ simplex A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L291">Source · L291 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e32aba2036655a5f">
+<h3><a href="#d-e32aba2036655a5f">ZeroSumRamsey.shiftCombination_rowShift</a></h3>
+<pre class="source" tabindex="0"><code>theorem shiftCombination_rowShift {C : Type*} [Fintype C] (μ : C → A → ℝ) (a : A)
+    (x : A × C → ℝ) :
+    shiftCombination μ (rowShift a x) = shiftFun a (shiftCombination μ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L294">Source · L294 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e453eda880fda8a">
+<h3><a href="#d-0e453eda880fda8a">ZeroSumRamsey.exists_shiftCombination_eq_barycenter</a></h3>
+<p>Theorem 1.5 of arXiv:2310.17065 for a finite abelian group A of order n ≥ 2 and exponent dividing a prime p: for probability measures μ_1, …, μ_{2n−1} on A there are an injection π : A → [2n − 1] and convex coefficients λ_i, i ∈ A, such that ∑_i λ_i (μ_{π(i)} + i) is the uniform measure.</p><pre class="source" tabindex="0"><code>theorem exists_shiftCombination_eq_barycenter [DecidableEq A] {p : ℕ} (hp : p.Prime)
+    (hA : ∀ a : A, p • a = 0)
+    {n : ℕ} (hn : Fintype.card A = n) (h2 : 2 ≤ n) (μ : Fin (2 * n - 1) → A → ℝ)
+    (hμ : ∀ j, μ j ∈ simplex A) :
+    ∃ (π : A ↪ Fin (2 * n - 1)) (l : A → ℝ), l ∈ simplex A ∧
+      ∑ i, l i • shiftFun i (μ (π i)) = simplexBarycenter A</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-0e453eda880fda8a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L307">Source · L307 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L338">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7ef7f52b00530a95">
+<h3><a href="#d-7ef7f52b00530a95">ZeroSumRamsey.uniformOn</a></h3>
+<p>The uniform probability measure on a nonempty finite set S ⊆ A.</p><pre class="source" tabindex="0"><code>def uniformOn [DecidableEq A] (S : Finset A) : A → ℝ :=
+  fun a =&gt; if a ∈ S then (#S : ℝ)⁻¹ else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L325">Source · L325 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-99a7543eea22942d">
+<h3><a href="#d-99a7543eea22942d">ZeroSumRamsey.uniformOn_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem uniformOn_mem [DecidableEq A] {S : Finset A} (hS : S.Nonempty) :
+    uniformOn S ∈ simplex A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L329">Source · L329 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f503dcc75dbc294">
+<h3><a href="#d-2f503dcc75dbc294">ZeroSumRamsey.theorem_1_5</a></h3>
+<p>Theorem 1.5 of arXiv:2310.17065 (fractional EGZ theorem): for probability measures μ_1, …, μ_{2p−1} on ℤ/p, p prime, there are an injection π : ℤ/p → [2p − 1] and convex coefficients λ_i, i ∈ ℤ/p, such that ∑_i λ_i (μ_{π(i)} + i) is the uniform probability measure on ℤ/p. Probability measures on ℤ/p are points of the standard simplex simplex (ZMod p), and μ + i is shiftFun i μ.</p><pre class="source" tabindex="0"><code>theorem theorem_1_5 {p : ℕ} [hp : Fact p.Prime] (μ : Fin (2 * p - 1) → ZMod p → ℝ)
+    (hμ : ∀ j, μ j ∈ simplex (ZMod p)) :
+    ∃ (π : ZMod p ↪ Fin (2 * p - 1)) (l : ZMod p → ℝ), l ∈ simplex (ZMod p) ∧
+      ∑ i, l i • shiftFun i (μ (π i)) = simplexBarycenter (ZMod p)</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-2f503dcc75dbc294/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L347">Source · L347 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L320">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4c59be43f6df17fd">
+<h3><a href="#d-4c59be43f6df17fd">ZeroSumRamsey.two_le_pow_of_prime</a></h3>
+<p>2 ≤ p ^ k for p prime and k ≥ 1.</p><pre class="source" tabindex="0"><code>theorem two_le_pow_of_prime {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) : 2 ≤ p ^ k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L354">Source · L354 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d8e2e2f66578c81">
+<h3><a href="#d-5d8e2e2f66578c81">ZeroSumRamsey.theorem_1_5_elementary</a></h3>
+<p>Theorem 1.5 of arXiv:2310.17065 for the elementary abelian groups (ℤ/p)^k, k ≥ 1 (the remark at the end of §5): for probability measures μ_1, …, μ_{2q−1} on (ℤ/p)^k, q = p^k, there are an injection π : (ℤ/p)^k → [2q − 1] and convex coefficients λ_i such that ∑_i λ_i (μ_{π(i)} + i) is the uniform probability measure.</p><pre class="source" tabindex="0"><code>theorem theorem_1_5_elementary {p k : ℕ} [hp : Fact p.Prime] (hk : 1 ≤ k)
+    (μ : Fin (2 * p ^ k - 1) → (Fin k → ZMod p) → ℝ)
+    (hμ : ∀ j, μ j ∈ simplex (Fin k → ZMod p)) :
+    ∃ (π : (Fin k → ZMod p) ↪ Fin (2 * p ^ k - 1)) (l : (Fin k → ZMod p) → ℝ),
+      l ∈ simplex (Fin k → ZMod p) ∧
+      ∑ i, l i • shiftFun i (μ (π i)) = simplexBarycenter (Fin k → ZMod p)</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-5d8e2e2f66578c81/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L363">Source · L363 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L329">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f4f479d5e12bfb41">
+<h3><a href="#d-f4f479d5e12bfb41">ZeroSumRamsey.IsBalanced</a></h3>
+<p>A family F : ι → Finset α of subsets of α is balanced if it has a perfect fractional matching: weights m i ∈ [0, 1] with ∑_{i | v ∈ F i} m i = 1 for every v ∈ α. A set that occurs twice in the family counts twice.</p><pre class="source" tabindex="0"><code>def IsBalanced {ι α : Type*} [Fintype ι] [DecidableEq α] (F : ι → Finset α) : Prop :=
+  ∃ m : ι → ℝ, (∀ i, 0 ≤ m i ∧ m i ≤ 1) ∧ ∀ v : α, ∑ i ∈ univ.filter (fun i =&gt; v ∈ F i), m i = 1</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-f4f479d5e12bfb41/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L377">Source · L377 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c301409f6415458e">
+<h3><a href="#d-c301409f6415458e">ZeroSumRamsey.exists_isBalanced_of_elementary</a></h3>
+<p>Corollary 1.6 of arXiv:2310.17065 for a finite abelian group A of order n ≥ 2 and exponent dividing a prime p.</p><pre class="source" tabindex="0"><code>theorem exists_isBalanced_of_elementary {p : ℕ} (hp : p.Prime) {A : Type} [AddCommGroup A]
+    [Fintype A] [DecidableEq A] (hA : ∀ a : A, p • a = 0) {n : ℕ} (hn : Fintype.card A = n)
+    (h2 : 2 ≤ n) (S : Fin (2 * n - 1) → Finset A) (hS : ∀ j, (S j).Nonempty) :
+    ∃ π : A ↪ Fin (2 * n - 1), IsBalanced (fun i =&gt; (S (π i)).image (· + i))</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-c301409f6415458e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L382">Source · L382 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L383">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d012ffc8fa88d51d">
+<h3><a href="#d-d012ffc8fa88d51d">ZeroSumRamsey.corollary_1_6</a></h3>
+<p>Corollary 1.6 of arXiv:2310.17065: for nonempty sets A_1, …, A_{2p−1} ⊆ ℤ/p, p prime, there is an injection π : ℤ/p → [2p − 1] such that the sets A_{π(i)} + i, i ∈ ℤ/p, form a balanced collection.</p><pre class="source" tabindex="0"><code>theorem corollary_1_6 {p : ℕ} [hp : Fact p.Prime] (S : Fin (2 * p - 1) → Finset (ZMod p))
+    (hS : ∀ j, (S j).Nonempty) :
+    ∃ π : ZMod p ↪ Fin (2 * p - 1), IsBalanced (fun i =&gt; (S (π i)).image (· + i))</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-d012ffc8fa88d51d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L426">Source · L426 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L365">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7a4a3538294f7b5f">
+<h3><a href="#d-7a4a3538294f7b5f">ZeroSumRamsey.corollary_1_6_elementary</a></h3>
+<p>Corollary 1.6 of arXiv:2310.17065 for the elementary abelian groups (ℤ/p)^k, k ≥ 1 (the remark at the end of §5): for nonempty sets A_1, …, A_{2q−1} ⊆ (ℤ/p)^k, q = p^k, there is an injection π : (ℤ/p)^k → [2q − 1] such that the sets A_{π(i)} + i form a balanced collection.</p><pre class="source" tabindex="0"><code>theorem corollary_1_6_elementary {p k : ℕ} [hp : Fact p.Prime] (hk : 1 ≤ k)
+    (S : Fin (2 * p ^ k - 1) → Finset (Fin k → ZMod p)) (hS : ∀ j, (S j).Nonempty) :
+    ∃ π : (Fin k → ZMod p) ↪ Fin (2 * p ^ k - 1),
+      IsBalanced (fun i =&gt; (S (π i)).image (· + i))</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-7a4a3538294f7b5f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L435">Source · L435 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L374">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4943920371303ee8">
+<h3><a href="#d-4943920371303ee8">ZeroSumRamsey.bijective_of_sum_smul_single_eq_barycenter</a></h3>
+<p>If a combination ∑_i λ_i e_{b(i)} of vertices of Δ_{n−1} is the barycenter, then the map b is a bijection: every vertex has to occur.</p><pre class="source" tabindex="0"><code>theorem bijective_of_sum_smul_single_eq_barycenter {A : Type*} [Fintype A] [DecidableEq A]
+    (b : A → A) (l : A → ℝ) (h : ∑ i, l i • Pi.single (b i) (1 : ℝ) = simplexBarycenter A) :
+    Function.Bijective b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L446">Source · L446 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e8d17d2ea087b74">
+<h3><a href="#d-8e8d17d2ea087b74">ZeroSumRamsey.bijective_add_of_dirac</a></h3>
+<p>The remark after Theorem 1.5 of arXiv:2310.17065: if the measures are the Dirac measures at a_j, then realizing the uniform measure as a combination of the μ_{π(i)} + i requires the values a_{π(i)} + i to be pairwise distinct (so every element of A is one of them).</p><pre class="source" tabindex="0"><code>theorem bijective_add_of_dirac {A : Type} {C : Type*} [AddCommGroup A] [Fintype A] [DecidableEq A]
+    (a : C → A) (π : A ↪ C) (l : A → ℝ)
+    (h : ∑ i, l i • shiftFun i (Pi.single (a (π i)) (1 : ℝ)) = simplexBarycenter A) :
+    Function.Bijective fun i =&gt; a (π i) + i</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-8e8d17d2ea087b74/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L463">Source · L463 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L347">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7cfb624309bc915e">
+<h3><a href="#d-7cfb624309bc915e">ZeroSumRamsey.sum_eq_zero_of_bijective_add</a></h3>
+<p>If the values a_{π(i)} + i, i ∈ A, are pairwise distinct, then ∑_i a_{π(i)} = 0.</p><pre class="source" tabindex="0"><code>theorem sum_eq_zero_of_bijective_add {A C : Type*} [AddCommGroup A] [Fintype A] (a : C → A)
+    (π : A ↪ C) (h : Function.Bijective fun i =&gt; a (π i) + i) : ∑ i, a (π i) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L471">Source · L471 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b271b07a8279584">
+<h3><a href="#d-0b271b07a8279584">ZeroSumRamsey.egz_of_bijective_add</a></h3>
+<p>An injection π : ℤ/n → [2n − 1] with the values a_{π(i)} + i pairwise distinct gives a subsequence of length n with sum zero.</p><pre class="source" tabindex="0"><code>theorem egz_of_bijective_add {n : ℕ} [NeZero n] (a : Fin (2 * n - 1) → ZMod n)
+    (π : ZMod n ↪ Fin (2 * n - 1)) (h : Function.Bijective fun i =&gt; a (π i) + i) :
+    ∃ s : Finset (Fin (2 * n - 1)), #s = n ∧ ∑ j ∈ s, a j = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L479">Source · L479 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0263d16e02f60096">
+<h3><a href="#d-0263d16e02f60096">ZeroSumRamsey.egz_of_theorem_1_5</a></h3>
+<p>The Erdős–Ginzburg–Ziv theorem for primes from Theorem 1.5 (the remark after Theorem 1.5 of arXiv:2310.17065): Theorem 1.5 for the Dirac measures at a_1, …, a_{2p−1} ∈ ℤ/p gives a subsequence of length p with sum zero.</p><pre class="source" tabindex="0"><code>theorem egz_of_theorem_1_5 {p : ℕ} [hp : Fact p.Prime] (a : Fin (2 * p - 1) → ZMod p) :
+    ∃ s : Finset (Fin (2 * p - 1)), #s = p ∧ ∑ j ∈ s, a j = 0</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-0263d16e02f60096/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L487">Source · L487 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L356">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b396d61eb0f66fe5">
+<h3><a href="#d-b396d61eb0f66fe5">ZeroSumRamsey.bijective_of_isBalanced_singleton</a></h3>
+<p>A balanced family of singletons {b(i)}, i ∈ A, on the ground set A covers every element of A, so b is a bijection.</p><pre class="source" tabindex="0"><code>theorem bijective_of_isBalanced_singleton {A : Type*} [Fintype A] [DecidableEq A] (b : A → A)
+    (h : IsBalanced fun i =&gt; ({b i} : Finset A)) : Function.Bijective b</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-b396d61eb0f66fe5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L495">Source · L495 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L392">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4484961e2ec33d82">
+<h3><a href="#d-4484961e2ec33d82">ZeroSumRamsey.egz_of_corollary_1_6</a></h3>
+<p>The Erdős–Ginzburg–Ziv theorem for primes from Corollary 1.6 (the remark before Corollary 1.6 of arXiv:2310.17065): Corollary 1.6 for the singletons {a_1}, …, {a_{2p−1}} in ℤ/p gives a subsequence of length p with sum zero.</p><pre class="source" tabindex="0"><code>theorem egz_of_corollary_1_6 {p : ℕ} [hp : Fact p.Prime] (a : Fin (2 * p - 1) → ZMod p) :
+    ∃ s : Finset (Fin (2 * p - 1)), #s = p ∧ ∑ j ∈ s, a j = 0</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-4484961e2ec33d82/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L509">Source · L509 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L401">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6cfdd44290185a5c">
+<h3><a href="#d-6cfdd44290185a5c">ZeroSumRamsey.vertexLinearExt_eq_shiftCombination</a></h3>
+<p>The linear extension of the vertex map (i, j) ↦ a_j + i is shiftCombination for the Dirac measures at a_j.</p><pre class="source" tabindex="0"><code>theorem vertexLinearExt_eq_shiftCombination {A : Type} {C : Type*} [AddCommGroup A] [Fintype A]
+    [DecidableEq A] [Fintype C] (a : C → A) :
+    vertexLinearExt (fun v : A × C =&gt; a v.2 + v.1) =
+      shiftCombination (fun j =&gt; Pi.single (a j) (1 : ℝ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L519">Source · L519 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9334e65d9777097">
+<h3><a href="#d-c9334e65d9777097">ZeroSumRamsey.exists_bijective_add_of_chessboard</a></h3>
+<p>The chessboard form of EGZ (the second proof of the EGZ theorem for primes in §5 of arXiv:2310.17065): for a_1, …, a_{2p−1} ∈ ℤ/p, p prime, the simplicial map (i, j) ↦ a_j + i hits the barycenter (Lemma 5.5), so there is an injection π : ℤ/p → [2p − 1] with {a_{π(i)} + i | i ∈ ℤ/p} = ℤ/p.</p><pre class="source" tabindex="0"><code>theorem exists_bijective_add_of_chessboard {p : ℕ} [hp : Fact p.Prime]
+    (a : Fin (2 * p - 1) → ZMod p) :
+    ∃ π : ZMod p ↪ Fin (2 * p - 1), Function.Bijective fun i =&gt; a (π i) + i</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-c9334e65d9777097/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L531">Source · L531 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L302">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4ea6ebd92e1b9044">
+<h3><a href="#d-4ea6ebd92e1b9044">ZeroSumRamsey.egz_of_chessboard</a></h3>
+<p>The Erdős–Ginzburg–Ziv theorem for primes, by the second proof in §5 of arXiv:2310.17065 (through the chessboard complex Δ_{p,2p−1}): every sequence a_1, …, a_{2p−1} in ℤ/p has a subsequence of length p with sum zero.</p><pre class="source" tabindex="0"><code>theorem egz_of_chessboard {p : ℕ} [hp : Fact p.Prime] (a : Fin (2 * p - 1) → ZMod p) :
+    ∃ s : Finset (Fin (2 * p - 1)), #s = p ∧ ∑ j ∈ s, a j = 0</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-4ea6ebd92e1b9044/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Barycenter.lean#L548">Source · L548 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/Audit.lean#L311">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2310.17065/">Topological methods in zero-sum Ramsey theory</a><h2>Referenced by</h2>
+<a href="../../papers/2310.17065/">Topological methods in zero-sum Ramsey theory</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/ZeroSumRamsey.Chessboard/">ZeroSumRamsey.Chessboard</a><a class="ref" href="../../modules/TopComb.Combinatorics.Chessboard.SigmaBridge/">TopComb.Combinatorics.Chessboard.SigmaBridge</a><a class="ref" href="../../modules/TopComb.Volovikov.Ozaydin/">TopComb.Volovikov.Ozaydin</a><a class="ref" href="../../modules/TopComb.Prime.Regular/">TopComb.Prime.Regular</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/ZeroSumRamsey.Constraints/">ZeroSumRamsey.Constraints</a><a class="ref" href="../../modules/ZeroSumRamsey.Simplicial/">ZeroSumRamsey.Simplicial</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

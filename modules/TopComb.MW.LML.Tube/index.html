@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.Tube · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Tube</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The terminal tube of a thickened annulus</h1>
+<p>Restrict a normal product of the doubled annulus to an arc containing the original half and a continuation across its terminal seam. Compactness allows one uniform shrink around the terminal sphere. Injectivity on the full arc identifies the intersection with the original annulus, including the initial endpoint of the strip.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.Tube</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/Tube.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-14bb0ea778ba8cb7">
+<h3><a href="#d-14bb0ea778ba8cb7">TopComb.MW.LinearFrame.LML.AnnulusPoint</a></h3>
+<p>Coordinates on an arc of the doubled annulus and its transverse block.</p><pre class="source" tabindex="0"><code>abbrev AnnulusPoint (k n : ℕ) := (Fin (k + 1) → ℝ) × ℝ × (Fin n → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/Tube.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a4399e8ac0c7573">
+<h3><a href="#d-1a4399e8ac0c7573">TopComb.MW.LinearFrame.LML.annulusBlock</a></h3>
+<p>Time 1 is the seam, the interval from 0 to 1 is the prescribed original half.</p><pre class="source" tabindex="0"><code>def annulusBlock (k n : ℕ) : Set (AnnulusPoint k n) :=
+  CubeBd (k + 1) ×ˢ (Icc 0 2 ×ˢ closedBall 0 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/Tube.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a75103454eaf96e">
+<h3><a href="#d-3a75103454eaf96e">TopComb.MW.LinearFrame.LML.AnnulusNormalChart</a></h3>
+<p>A PL normal product on the original annulus and an extension past its end. The chart is allowed to meet the obstacle away from the terminal sphere.</p><pre class="source" tabindex="0"><code>structure AnnulusNormalChart (D : SurgeryData d ni nr k)
+    (A : (Fin (k + 1) → ℝ) × ℝ → Fin nr → ℝ) where
+  map : AnnulusPoint k (D.q&#39; - 1) → Fin nr → ℝ
+  pl : IsPiecewiseAffineOn map (annulusBlock k (D.q&#39; - 1))
+  inj : InjOn map (annulusBlock k (D.q&#39; - 1))
+  mapsTo : MapsTo map (annulusBlock k (D.q&#39; - 1)) (D.M ∩ ball 0 1)
+  center : ∀ x ∈ CubeBd (k + 1), ∀ t ∈ Icc 0 1, map (x,t,0) = A (x,t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/Tube.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11fc1eee3a629522">
+<h3><a href="#d-11fc1eee3a629522">TopComb.MW.LinearFrame.LML.ExtendedTube</a></h3>
+<p>The parametrization of the terminal tube extends over the larger cube of radius three, leaving room for a collar of its radius-two boundary in the slice.</p><pre class="source" tabindex="0"><code>structure ExtendedTube (D : SurgeryData d ni nr k)
+    (A : (Fin (k+1) → ℝ) × ℝ → Fin nr → ℝ) extends ParametrizedTube D A where
+  pl_three : IsPiecewiseAffineOn tube (CubeBd (k+1) ×ˢ closedBall 0 3)
+  inj_three : InjOn tube (CubeBd (k+1) ×ˢ closedBall 0 3)
+  mapsTo_three : MapsTo tube (CubeBd (k+1) ×ˢ closedBall 0 3) (D.M ∩ ball 0 1)
+  off_three : ∀ p ∈ CubeBd (k+1) ×ˢ closedBall 0 3, (tube p, (0 : Fin (d-nr) → ℝ)) ∉ D.Ξ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/Tube.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd4cde8a6c997953">
+<h3><a href="#d-cd4cde8a6c997953">TopComb.MW.LinearFrame.LML.AnnulusNormalChart.exists_extendedTube_avoiding</a></h3>
+<p>A normal product across the seam yields the tube on the exact prescribed ray. Only its center values on the original half and avoidance at its final sphere enter the argument.</p><pre class="source" tabindex="0"><code>theorem AnnulusNormalChart.exists_extendedTube_avoiding (N : AnnulusNormalChart D A) (hq : 0 &lt; D.q&#39;)
+    (hu : ∀ x ∈ CubeBd (k+1), A (x,1) = D.u x) {Z : Set (Fin nr → ℝ)} (hZ : IsClosed Z)
+    (huz : ∀ x ∈ CubeBd (k+1), A (x,1) ∉ Z) :
+    ∃ T : ExtendedTube D A, ∀ p ∈ CubeBd (k+1) ×ˢ closedBall 0 3, T.tube p ∉ Z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/Tube.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90b6578604db4b03">
+<h3><a href="#d-90b6578604db4b03">TopComb.MW.LinearFrame.LML.AnnulusNormalChart.nonempty_extendedTube</a></h3>
+<p>A normal product across the seam yields the marked tube with an open margin.</p><pre class="source" tabindex="0"><code>theorem AnnulusNormalChart.nonempty_extendedTube (N : AnnulusNormalChart D A) (hq : 0 &lt; D.q&#39;)
+    (hu : ∀ x ∈ CubeBd (k+1), A (x,1) = D.u x) : Nonempty (ExtendedTube D A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/Tube.lean#L214">Source · L214 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98e9c6f3cb77aad6">
+<h3><a href="#d-98e9c6f3cb77aad6">TopComb.MW.LinearFrame.LML.AnnulusNormalChart.toExtendedTube</a></h3>
+<p>Choose a tube with a surrounding collar in the same normal chart.</p><pre class="source" tabindex="0"><code>def AnnulusNormalChart.toExtendedTube (N : AnnulusNormalChart D A) (hq : 0 &lt; D.q&#39;)
+    (hu : ∀ x ∈ CubeBd (k+1), A (x,1) = D.u x) : ExtendedTube D A :=
+  (N.nonempty_extendedTube hq hu).some</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/Tube.lean#L220">Source · L220 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd4f27a451f350f4">
+<h3><a href="#d-fd4f27a451f350f4">TopComb.MW.LinearFrame.LML.AnnulusNormalChart.toParametrizedTube</a></h3>
+<p>Choose a parametrized tube obtained by restricting the given normal chart.</p><pre class="source" tabindex="0"><code>def AnnulusNormalChart.toParametrizedTube (N : AnnulusNormalChart D A) (hq : 0 &lt; D.q&#39;)
+    (hu : ∀ x ∈ CubeBd (k+1), A (x,1) = D.u x) : ParametrizedTube D A :=
+  (N.toExtendedTube hq hu).toParametrizedTube</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/Tube.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyData/">TopComb.MW.LML.AssemblyData</a><a class="ref" href="../../modules/TopComb.MW.LML.TubeCube/">TopComb.MW.LML.TubeCube</a><span class="ref muted">Mathlib.Topology.MetricSpace.Thickening</span></details>
+<details><summary>Imported by (5)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedHandleHeight/">TopComb.MW.LML.FixedHandleHeight</a><a class="ref" href="../../modules/TopComb.MW.LML.TubeDouble/">TopComb.MW.LML.TubeDouble</a><a class="ref" href="../../modules/TopComb.MW.LML.TubeEndpoint/">TopComb.MW.LML.TubeEndpoint</a><a class="ref" href="../../modules/TopComb.MW.LML.TubeInterior/">TopComb.MW.LML.TubeInterior</a><a class="ref" href="../../modules/TopComb.MW.LML.TubeShort/">TopComb.MW.LML.TubeShort</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

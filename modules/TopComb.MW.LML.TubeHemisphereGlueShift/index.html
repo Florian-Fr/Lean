@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.TubeHemisphereGlueShift · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>TubeHemisphereGlueShift</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Moving the angular cut inside the original physical overlap</h1>
+<p>The two angular disk charts have the same boundary parametrization u ↦ snoc u t. Moving the cut to a larger interior height s shifts each equator point by exactly s-t. The cap increases by at most that distance, while the main side shrinks. Thus both normal charts and their original overlap still meet the entire moved wall with positive angular, longitudinal and transverse margins.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.TubeHemisphereGlueShift</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-3fbd6d68bfc827c9">
+<h3><a href="#d-3fbd6d68bfc827c9">TopComb.MW.LinearFrame.LML.angularSide_ball_boundary</a></h3>
+<pre class="source" tabindex="0"><code>theorem angularSide_ball_boundary (k : ℕ) (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1) 1) :
+    IsPLBallE k (angularSide k t b) ∧ plBoundary k (angularSide k t b) =
+      {x ∈ CubeBd (k+1) | angularHeight k x = t}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bfc573fbe1483e8">
+<h3><a href="#d-7bfc573fbe1483e8">TopComb.MW.LinearFrame.LML.angularRibbonCut</a></h3>
+<p>A closed angular cut with the cap below the literal last-coordinate height.</p><pre class="source" tabindex="0"><code>def angularRibbonCut (k : ℕ) {t : ℝ} (ht : t ∈ Ioo (-1) 1) : RibbonBaseCut k := by
+  have meet : angularSide k t false ∩ angularSide k t true = {x ∈ CubeBd (k+1) | angularHeight k x=t} := by
+    ext x
+    exact ⟨fun h =&gt; ⟨h.1.1,le_antisymm h.2.2 h.1.2⟩,fun h =&gt; ⟨⟨h.1,h.2.ge⟩,h.1,h.2.le⟩⟩
+  exact {
+    main := angularSide k t false
+    cap := angularSide k t true
+    main_ball := (angularSide_ball_boundary k false ht).1
+    cap_ball := (angularSide_ball_boundary k true ht).1
+    cover := Subset.antisymm (union_subset (fun _ h =&gt; h.1) (fun _ h =&gt; h.1)) (fun x hx =&gt;
+      (le_total t (angularHeight k x)).elim (fun h =&gt; Or.inl ⟨hx,h⟩) (fun h =&gt; Or.inr ⟨hx,h⟩))
+    meet_main := meet.trans (angularSide_ball_boundary k false ht).2.symm
+    meet_cap := meet.trans (angularSide_ball_boundary k true ht).2.symm }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6b7ad919e596262">
+<h3><a href="#d-d6b7ad919e596262">TopComb.MW.LinearFrame.LML.mem_angularRibbon_main</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_angularRibbon_main {x : V (k+1)} (ht : t ∈ Ioo (-1) 1) :
+    x ∈ (angularRibbonCut k ht).main ↔ x ∈ CubeBd (k+1) ∧ t ≤ angularHeight k x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18a0a6ed474375c1">
+<h3><a href="#d-18a0a6ed474375c1">TopComb.MW.LinearFrame.LML.mem_angularRibbon_cap</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_angularRibbon_cap {x : V (k+1)} (ht : t ∈ Ioo (-1) 1) :
+    x ∈ (angularRibbonCut k ht).cap ↔ x ∈ CubeBd (k+1) ∧ angularHeight k x ≤ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b71d5993dbe3f9c8">
+<h3><a href="#d-b71d5993dbe3f9c8">TopComb.MW.LinearFrame.LML.mem_angularRibbon_wall</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_angularRibbon_wall {x : V (k+1)} (ht : t ∈ Ioo (-1) 1) :
+    x ∈ (angularRibbonCut k ht).main ∩ (angularRibbonCut k ht).cap ↔ x ∈ CubeBd (k+1) ∧ angularHeight k x=t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f280ba98b1137e00">
+<h3><a href="#d-f280ba98b1137e00">TopComb.MW.LinearFrame.LML.angularRibbonCut_diskCharts</a></h3>
+<p>The full cap and the full main disk have the same parameter on their common boundary.</p><pre class="source" tabindex="0"><code>theorem angularRibbonCut_diskCharts (k : ℕ) {t : ℝ} (ht : t ∈ Ioo (-1) 1) :
+    ∃ (a : PLEquiv (Cube k) (angularRibbonCut k ht).main) (b : PLEquiv (Cube k) (angularRibbonCut k ht).cap),
+      ∀ x (hx : x ∈ CubeBd k), (a.toHomeomorph ⟨x,sphere_subset_closedBall hx⟩).val = Fin.snoc x t ∧
+        (b.toHomeomorph ⟨x,sphere_subset_closedBall hx⟩).val = Fin.snoc x t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b910529562735d7a">
+<h3><a href="#d-b910529562735d7a">TopComb.MW.LinearFrame.LML.angularRibbonCut_wallChart</a></h3>
+<p>Surjectively parametrizes the angular wall in its original coordinates.</p><pre class="source" tabindex="0"><code>theorem angularRibbonCut_wallChart (k : ℕ) {t : ℝ} (ht : t ∈ Ioo (-1) 1) :
+    ∃ e : PLEquiv (CubeBd k) ((angularRibbonCut k ht).main ∩ (angularRibbonCut k ht).cap),
+      ∀ x : CubeBd k, (e.toHomeomorph x).val = Fin.snoc x.val t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb4258a58a996d67">
+<h3><a href="#d-bb4258a58a996d67">TopComb.MW.LinearFrame.LML.dist_snoc_levels</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_snoc_levels (u : V k) (s t : ℝ) : dist (Fin.snoc u s : V (k+1)) (Fin.snoc u t) = |s-t|</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69ebbec9b8888609">
+<h3><a href="#d-69ebbec9b8888609">TopComb.MW.LinearFrame.LML.angularRibbonCut_wall_displacement</a></h3>
+<p>Project the shifted angular wall to the original wall along its literal vertical line.</p><pre class="source" tabindex="0"><code>theorem angularRibbonCut_wall_displacement (ht : t ∈ Ioo (-1) 1) (hs : s ∈ Ioo (-1) 1) {x : V (k+1)}
+    (hx : x ∈ (angularRibbonCut k hs).main ∩ (angularRibbonCut k hs).cap) :
+    ∃ y ∈ (angularRibbonCut k ht).main ∩ (angularRibbonCut k ht).cap, dist x y = |s-t|</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-03f389eab12d53c8">
+<h3><a href="#d-03f389eab12d53c8">TopComb.MW.LinearFrame.LML.angularRibbonCut_main_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem angularRibbonCut_main_mono (ht : t ∈ Ioo (-1) 1) (hs : s ∈ Ioo (-1) 1) (h : t ≤ s) :
+    (angularRibbonCut k hs).main ⊆ (angularRibbonCut k ht).main</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01bed7f8e71d14d1">
+<h3><a href="#d-01bed7f8e71d14d1">TopComb.MW.LinearFrame.LML.angularRibbonCut_cap_displacement</a></h3>
+<p>Even the enlarged closed cap stays within the shift distance of the old cap.</p><pre class="source" tabindex="0"><code>theorem angularRibbonCut_cap_displacement (ht : t ∈ Ioo (-1) 1) (hs : s ∈ Ioo (-1) 1) (h : t ≤ s)
+    {x : V (k+1)} (hx : x ∈ (angularRibbonCut k hs).cap) :
+    ∃ y ∈ (angularRibbonCut k ht).cap, dist x y ≤ s-t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d69c0bb10ab2797d">
+<h3><a href="#d-d69c0bb10ab2797d">TopComb.MW.LinearFrame.LML.relative_margin_after_shift</a></h3>
+<p>A positive amount of a specified relative margin remains after displacing its center.</p><pre class="source" tabindex="0"><code>theorem relative_margin_after_shift {E : Type*} [PseudoMetricSpace E] {S U H : Set E} {z : E} {δ ε : ℝ}
+    (small : ε &lt; δ) (near : ∃ y ∈ H, dist z y ≤ ε) (margin : cthickening δ H ∩ S ⊆ U) :
+    cthickening (δ-ε) ({z} : Set E) ∩ S ⊆ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-add701a7b2f2832e">
+<h3><a href="#d-add701a7b2f2832e">TopComb.MW.LinearFrame.LML.angularRibbonCut_shiftedWall_margin</a></h3>
+<p>The shifted angular cut lies strictly inside the domain and target of the original physical transition, uniformly in angle, time and transverse distance.</p><pre class="source" tabindex="0"><code>theorem angularRibbonCut_shiftedWall_margin (ht : t ∈ Ioo (-1) 1) (hs : s ∈ Ioo (-1) 1) {δ : ℝ} (small : |s-t|&lt;δ)
+    {U : Set (((V (k+1)) × ℝ) × V p)}
+    (margin : cthickening δ ((angularRibbonCut k ht).centralEquator p) ∩ (continuedBase k ×ˢ Cube p) ⊆ U)
+    {x : V (k+1)} (hx : x ∈ (angularRibbonCut k hs).main ∩ (angularRibbonCut k hs).cap) :
+    closedBall ((x,1),0) (δ-|s-t|) ∩ (continuedBase k ×ˢ Cube p) ⊆ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/TubeHemisphereGlueShift.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedAngularModel/">TopComb.MW.LML.FixedAngularModel</a><a class="ref" href="../../modules/TopComb.MW.Main.LMLTubeOverlap/">TopComb.MW.Main.LMLTubeOverlap</a><span class="ref muted">TauCeti.Topology.MetricSpace.Isometry.Basic</span></details>
+<details><summary>Imported by (4)</summary><a class="ref" href="../../modules/TopComb.MW.LML.TubeHemisphereGlueBox/">TopComb.MW.LML.TubeHemisphereGlueBox</a><a class="ref" href="../../modules/TopComb.MW.LML.TubeHemisphereGlueFootprints/">TopComb.MW.LML.TubeHemisphereGlueFootprints</a><a class="ref" href="../../modules/TopComb.MW.LML.TubeStableWallCoordinatesMargin/">TopComb.MW.LML.TubeStableWallCoordinatesMargin</a><a class="ref" href="../../modules/TopComb.MW.Main.LMLTubePhysicalWall/">TopComb.MW.Main.LMLTubePhysicalWall</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

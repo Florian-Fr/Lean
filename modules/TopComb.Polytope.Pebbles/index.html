@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytope.Pebbles · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Pebbles</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Pebble families of polytopes</h1>
+<p>A family p : ι → E is a *pebble family* for a set V (IsPebbleFamily V p) if no simplex spanned by points of V contains two of its points. De Loera, Peterson and Su (*A polytopal generalization of Sperner&#39;s lemma*, J. Combin. Theory Ser. A 100 (2002)) use pebble sets to count the rainbow facets of a Sperner colored triangulation of a polytope; this count is Theorem 4.1 of arXiv:1701.04955.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytope.Pebbles</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Pebbles.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-7e66fa0253577067">
+<h3><a href="#d-7e66fa0253577067">TopComb.Polytope.IsPebbleFamily</a></h3>
+<p>A family of points is a *pebble family* for V if no simplex spanned by an affinely independent finite subset of V contains two of its points.</p><pre class="source" tabindex="0"><code>def IsPebbleFamily {ι : Type*} (V : Set E) (p : ι → E) : Prop :=
+  ∀ S : Finset E, (S : Set E) ⊆ V → AffineIndependent ℝ ((↑) : S → E) →
+    ∀ i j, p i ∈ convexHull ℝ (S : Set E) → p j ∈ convexHull ℝ (S : Set E) → i = j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Pebbles.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c2a2b3a1e2c08c1">
+<h3><a href="#d-4c2a2b3a1e2c08c1">TopComb.Polytope.eventually_lineMap_notMem_of_isClosed</a></h3>
+<p>Points of a segment close enough to an endpoint off a closed set lie off that set.</p><pre class="source" tabindex="0"><code>theorem eventually_lineMap_notMem_of_isClosed {C : Set E} (hC : IsClosed C) {a : E}
+    (ha : a ∉ C) (b : E) : ∀ᶠ ε in 𝓝[&gt;] (0 : ℝ), AffineMap.lineMap a b ε ∉ C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Pebbles.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-934d43dacc4b3a19">
+<h3><a href="#d-934d43dacc4b3a19">TopComb.Polytope.eventually_lineMap_notMem</a></h3>
+<p>If one endpoint of a segment lies off an affine subspace, the points of the segment close enough to its first endpoint, other than that endpoint, lie off the subspace.</p><pre class="source" tabindex="0"><code>theorem eventually_lineMap_notMem (L : AffineSubspace ℝ E) {a b : E} (h : a ∉ L ∨ b ∉ L) :
+    ∀ᶠ ε in 𝓝[&gt;] (0 : ℝ), AffineMap.lineMap a b ε ∉ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Pebbles.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PolytopeSperner.lean#L17">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-388779ef18a90d06">
+<h3><a href="#d-388779ef18a90d06">TopComb.Polytope.exists_weights_of_lineMap_mem</a></h3>
+<p>If (1 - ε) w + ε q lies in the convex hull of S ∋ w, then q has affine coordinates with respect to S that are nonnegative away from w.</p><pre class="source" tabindex="0"><code>theorem exists_weights_of_lineMap_mem {S : Finset E} {w q : E} (hw : w ∈ S) {ε : ℝ}
+    (hε : 0 &lt; ε) (h : AffineMap.lineMap w q ε ∈ convexHull ℝ (S : Set E)) :
+    ∃ ν : E → ℝ, (∀ s ∈ S, s ≠ w → 0 ≤ ν s) ∧ ∑ s ∈ S, ν s = 1 ∧ ∑ s ∈ S, ν s • s = q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Pebbles.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PolytopeSperner.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d8d8fe3d61569187">
+<h3><a href="#d-d8d8fe3d61569187">TopComb.Polytope.exists_weights_of_mem_affineSpan</a></h3>
+<p>A point of the affine span of a finite set is an affine combination of its points.</p><pre class="source" tabindex="0"><code>theorem exists_weights_of_mem_affineSpan {T : Finset E} {q : E}
+    (hq : q ∈ affineSpan ℝ (T : Set E)) :
+    ∃ ν : E → ℝ, ∑ s ∈ T, ν s = 1 ∧ ∑ s ∈ T, ν s • s = q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Pebbles.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c48db3dc845195e4">
+<h3><a href="#d-c48db3dc845195e4">TopComb.Polytope.card_le_affineDim_add_one</a></h3>
+<p>An affinely independent finite subset of P has at most dim P + 1 points.</p><pre class="source" tabindex="0"><code>theorem card_le_affineDim_add_one {P : Set E} {S : Finset E}
+    (hS : AffineIndependent ℝ ((↑) : S → E)) (hSP : (S : Set E) ⊆ P) :
+    S.card ≤ Convex.affineDim P + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Pebbles.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00815784c4b2bfb3">
+<h3><a href="#d-00815784c4b2bfb3">TopComb.Polytope.card_eq_affineDim_add_one</a></h3>
+<p>A nonempty affinely independent finite set spanning the affine span of H has dim H + 1 points.</p><pre class="source" tabindex="0"><code>theorem card_eq_affineDim_add_one {T : Finset E} {H : Set E}
+    (hT : AffineIndependent ℝ ((↑) : T → E)) (hTne : T.Nonempty)
+    (hspan : affineSpan ℝ (T : Set E) = affineSpan ℝ H) :
+    T.card = Convex.affineDim H + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Pebbles.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PolytopeSperner.lean#L27">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-143e8ad168f435e4">
+<h3><a href="#d-143e8ad168f435e4">TopComb.Polytope.affineDim_lt_ncard_extremePoints</a></h3>
+<p>A nonempty polytope of dimension e has more than e vertices.</p><pre class="source" tabindex="0"><code>theorem affineDim_lt_ncard_extremePoints {P : Set E} (hP : Convex.IsPolytope P)
+    (hne : P.Nonempty) : Convex.affineDim P &lt; (P.extremePoints ℝ).ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Pebbles.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PolytopeSperner.lean#L32">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-37716e5c231ad369">
+<h3><a href="#d-37716e5c231ad369">TopComb.Polytope.affineSpan_le_of_affineDim_add_one</a></h3>
+<p>If H ⊆ P has codimension one in P and an affine subspace L contains H and a point of P off the affine span of H, then L contains P.</p><pre class="source" tabindex="0"><code>theorem affineSpan_le_of_affineDim_add_one {P H : Set E} {L : AffineSubspace ℝ E}
+    (hHP : H ⊆ P) (hHne : H.Nonempty)
+    (hdim : Convex.affineDim H + 1 = Convex.affineDim P) {w : E} (hwP : w ∈ P)
+    (hwH : w ∉ affineSpan ℝ H) (hHL : affineSpan ℝ H ≤ L) (hwL : w ∈ L) :
+    affineSpan ℝ P ≤ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Pebbles.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PolytopeSperner.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e448dae5a6581df2">
+<h3><a href="#d-e448dae5a6581df2">TopComb.Polytope.notMem_convexHull_erase</a></h3>
+<p>A vertex of a convex set is not in the convex hull of the other vertices.</p><pre class="source" tabindex="0"><code>theorem notMem_convexHull_erase [DecidableEq E] {P : Set E} (hconv : Convex ℝ P) {V : Finset E}
+    (hV : (V : Set E) = P.extremePoints ℝ) {w : E} (hw : w ∈ V) :
+    w ∉ convexHull ℝ ((V.erase w : Finset E) : Set E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Pebbles.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-03fb5a1b29100361">
+<h3><a href="#d-03fb5a1b29100361">TopComb.Polytope.exists_pebbles</a></h3>
+<p>Pebble families. A nonempty polytope P of dimension e with n vertices carries a pebble family of n - e points of P, avoiding every affine subspace of a finite family none of whose members contains P.</p><pre class="source" tabindex="0"><code>theorem exists_pebbles (e : ℕ) {P : Set E} (hP : Convex.IsPolytope P) (hne : P.Nonempty)
+    (hdim : Convex.affineDim P = e) {𝓛 : Set (AffineSubspace ℝ E)} (h𝓛 : 𝓛.Finite)
+    (hgen : ∀ L ∈ 𝓛, ¬ affineSpan ℝ P ≤ L) :
+    ∃ (ι : Type u) (_ : Fintype ι) (p : ι → E),
+      Fintype.card ι + e = (P.extremePoints ℝ).ncard ∧ (∀ i, p i ∈ P) ∧
+      (∀ i, ∀ L ∈ 𝓛, p i ∉ L) ∧ IsPebbleFamily (P.extremePoints ℝ) p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Polytope/Pebbles.lean#L214">Source · L214 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PolytopeSperner.lean#L42">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/PaperLib.Analysis.PolyhedralBanach.Polytope/">PaperLib.Analysis.PolyhedralBanach.Polytope</a><span class="ref muted">Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional</span><span class="ref muted">TauCeti.Analysis.Convex.Extreme</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Polytope.ColorfulKomiya/">TopComb.Polytope.ColorfulKomiya</a><a class="ref" href="../../modules/TopComb.Polytope.Sperner/">TopComb.Polytope.Sperner</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

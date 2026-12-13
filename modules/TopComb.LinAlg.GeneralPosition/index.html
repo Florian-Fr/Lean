@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.LinAlg.GeneralPosition · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>GeneralPosition</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Equivariant general position (Blueprint (papers/2612.02152/docs/blueprint.md) §5)</h1>
+<p>* Lemma 5.1: a vector space over an infinite field is not a finite union of proper subspaces (exists_forall_notMem_of_ne_top, a wrapper around Mathlib). * Lemma 5.2: extending a family that is independent modulo L by a vector outside L ⊔ span (family) keeps it independent modulo L (linearIndependent_mkQ_option, linearIndepOn_mkQ_insert). * Lemma 5.3: equivariant general position (exists_equivariant_linearIndepOn_mkQ), with a variant where the action on the index set is only free on an invariant …</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.LinAlg.GeneralPosition</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b0e223eee53f984c">
+<h3><a href="#d-b0e223eee53f984c">TopComb.exists_forall_notMem_of_ne_top</a></h3>
+<p>Lemma 5.1. A vector space over an infinite field is not a finite union of proper subspaces.</p><pre class="source" tabindex="0"><code>theorem exists_forall_notMem_of_ne_top [Infinite K] {V ι : Type*} [AddCommGroup V] [Module K V]
+    [Finite ι] (H : ι → Submodule K V) (hH : ∀ i, H i ≠ ⊤) : ∃ v, ∀ i, v ∉ H i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b4d75f7729c38bc">
+<h3><a href="#d-2b4d75f7729c38bc">TopComb.mkQ_mem_span_image_iff</a></h3>
+<p>Membership in the span of a family in V ⧸ L is membership in L ⊔ span upstairs.</p><pre class="source" tabindex="0"><code>theorem mkQ_mem_span_image_iff (L : Submodule K V) (s : Set V) (x : V) :
+    L.mkQ x ∈ span K (L.mkQ &#39;&#39; s) ↔ x ∈ L ⊔ span K s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ad582275dcdced3">
+<h3><a href="#d-7ad582275dcdced3">TopComb.linearIndependent_mkQ_option</a></h3>
+<p>Lemma 5.2 (family version). If (v u) is linearly independent modulo L and w ∉ L ⊔ span (range v), then (v u) together with w is linearly independent modulo L.</p><pre class="source" tabindex="0"><code>theorem linearIndependent_mkQ_option {L : Submodule K V} {v : ι → V} {w : V}
+    (hv : LinearIndependent K (L.mkQ ∘ v)) (hw : w ∉ L ⊔ span K (range v)) :
+    LinearIndependent K (L.mkQ ∘ fun o =&gt; Option.casesOn&#39; o w v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc8ec57861c54b25">
+<h3><a href="#d-cc8ec57861c54b25">TopComb.linearIndepOn_mkQ_insert</a></h3>
+<p>Lemma 5.2 (set version).</p><pre class="source" tabindex="0"><code>theorem linearIndepOn_mkQ_insert {L : Submodule K V} {f : ι → V} {s : Set ι} {a : ι}
+    (hs : LinearIndepOn K (fun u =&gt; L.mkQ (f u)) s) (ha : f a ∉ L ⊔ span K (f &#39;&#39; s)) :
+    LinearIndepOn K (fun u =&gt; L.mkQ (f u)) (insert a s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc5574c7a99dea7c">
+<h3><a href="#d-cc5574c7a99dea7c">TopComb.coeff_eq_zero_of_linearIndepOn_mkQ</a></h3>
+<p>Independence modulo L, unpacked: a linear combination of the f u, u ∈ c, that lies in L has all coefficients zero.</p><pre class="source" tabindex="0"><code>theorem coeff_eq_zero_of_linearIndepOn_mkQ {L : Submodule K V} {f : ι → V} {c : Finset ι}
+    (h : LinearIndepOn K (fun u =&gt; L.mkQ (f u)) (c : Set ι)) {a : ι → K}
+    (ha : ∑ u ∈ c, a u • f u ∈ L) : ∀ u ∈ c, a u = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17da2e9d819be313">
+<h3><a href="#d-17da2e9d819be313">TopComb.GeneralPosition.smul_left_cancel_of_free</a></h3>
+<p>If a has trivial stabilizer, then g ↦ g • a is injective.</p><pre class="source" tabindex="0"><code>theorem smul_left_cancel_of_free {a : U} (ha : ∀ g : Γ, g • a = a → g = 1) {g h : Γ}
+    (hgh : g • a = h • a) : g = h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-947aab45ce16f25c">
+<h3><a href="#d-947aab45ce16f25c">TopComb.GeneralPosition.orbitUpdate</a></h3>
+<p>Replace f on the orbit of a by the equivariant map g • a ↦ ρ g v.</p><pre class="source" tabindex="0"><code>def orbitUpdate (ρ : Representation K Γ V) (f : U → V) (a : U) (v : V) : U → V := fun u =&gt;
+  if h : ∃ g : Γ, g • a = u then ρ h.choose v else f u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f82e7480f59cc07b">
+<h3><a href="#d-f82e7480f59cc07b">TopComb.GeneralPosition.orbitUpdate_smul_self</a></h3>
+<p>orbitUpdate ρ f a v sends g • a to ρ g v (a with trivial stabilizer).</p><pre class="source" tabindex="0"><code>theorem orbitUpdate_smul_self (ρ : Representation K Γ V) (f : U → V) {a : U}
+    (ha : ∀ g : Γ, g • a = a → g = 1) (v : V) (g : Γ) :
+    orbitUpdate ρ f a v (g • a) = ρ g v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddebfe98390c3be4">
+<h3><a href="#d-ddebfe98390c3be4">TopComb.GeneralPosition.orbitUpdate_of_forall_ne</a></h3>
+<p>Off the orbit of a, orbitUpdate ρ f a v agrees with f.</p><pre class="source" tabindex="0"><code>theorem orbitUpdate_of_forall_ne (ρ : Representation K Γ V) (f : U → V) {a : U} (v : V)
+    {u : U} (hu : ∀ g : Γ, g • a ≠ u) : orbitUpdate ρ f a v u = f u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc5e9e7c09f677a4">
+<h3><a href="#d-fc5e9e7c09f677a4">TopComb.GeneralPosition.orbitUpdate_equivariant</a></h3>
+<p>Updating an equivariant map on a free orbit keeps it equivariant.</p><pre class="source" tabindex="0"><code>theorem orbitUpdate_equivariant (ρ : Representation K Γ V) {f : U → V}
+    (hf : ∀ (g : Γ) u, f (g • u) = ρ g (f u)) {a : U} (ha : ∀ g : Γ, g • a = a → g = 1)
+    (v : V) (g : Γ) (u : U) :
+    orbitUpdate ρ f a v (g • u) = ρ g (orbitUpdate ρ f a v u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5e5b3952df565f20">
+<h3><a href="#d-5e5b3952df565f20">TopComb.exists_equivariant_linearIndepOn_mkQ_in_subspace</a></h3>
+<p>Lemma 5.3 (equivariant general position), general form. Let Γ act on U, freely on an invariant subset U₀, and linearly on V via ρ, preserving a subspace W. Let (c i, L i) be a finite family with c i ⊆ U₀ meeting every orbit at most once and |c i| + dim L i ≤ dim W. Then there is an equivariant f : U → V with values in W, vanishing off U₀, such that each (f u)_{u ∈ c i} is linearly independent modulo L i.</p><pre class="source" tabindex="0"><code>theorem exists_equivariant_linearIndepOn_mkQ_in_subspace (ρ : Representation K Γ V)
+    (W : Submodule K V) (hW : ∀ (g : Γ), ∀ v ∈ W, ρ g v ∈ W)
+    (U₀ : Set U) (hU₀ : ∀ (g : Γ), ∀ u ∈ U₀, g • u ∈ U₀)
+    (hfree : ∀ (g : Γ), ∀ u ∈ U₀, g • u = u → g = 1)
+    [Finite ι] (c : ι → Finset U) (L : ι → Submodule K V) (hcU₀ : ∀ i, (c i : Set U) ⊆ U₀)
+    (horb : ∀ i, ∀ u ∈ c i, ∀ g : Γ, g • u ∈ c i → g • u = u)
+    (hdim : ∀ i, (c i).card + finrank K (L i) ≤ finrank K W) :
+    ∃ f : U → V, (∀ (g : Γ) u, f (g • u) = ρ g (f u)) ∧ (∀ u, f u ∈ W) ∧
+      (∀ u ∉ U₀, f u = 0) ∧ ∀ i, LinearIndepOn K (fun u =&gt; (L i).mkQ (f u)) (c i : Set U)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b8b63c5b7225253">
+<h3><a href="#d-3b8b63c5b7225253">TopComb.exists_equivariant_linearIndepOn_mkQ</a></h3>
+<p>Lemma 5.3 (equivariant general position), as in the blueprint: Γ acts freely on U and linearly on the finite-dimensional space V via ρ; each c i meets every orbit at most once and |c i| + dim L i ≤ dim V. Then some equivariant f : U → V makes every (f u)_{u ∈ c i} linearly independent modulo L i.</p><pre class="source" tabindex="0"><code>theorem exists_equivariant_linearIndepOn_mkQ (ρ : Representation K Γ V)
+    (hfree : ∀ (g : Γ) (u : U), g • u = u → g = 1)
+    [Finite ι] (c : ι → Finset U) (L : ι → Submodule K V)
+    (horb : ∀ i, ∀ u ∈ c i, ∀ g : Γ, g • u ∈ c i → g • u = u)
+    (hdim : ∀ i, (c i).card + finrank K (L i) ≤ finrank K V) :
+    ∃ f : U → V, (∀ (g : Γ) u, f (g • u) = ρ g (f u)) ∧
+      ∀ i, LinearIndepOn K (fun u =&gt; (L i).mkQ (f u)) (c i : Set U)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L292">Source · L292 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf1f60df6641c4c8">
+<h3><a href="#d-bf1f60df6641c4c8">TopComb.exists_perm_equivariant_linearIndepOn_mkQ</a></h3>
+<p>Lemma 5.3 for Γ = 𝔖_r acting on U = α^r and on V = E^r by (π • x) i = x (π⁻¹ i), with the action free on an invariant U₀ ⊆ α^r and values in an invariant subspace W ≤ E^r. The resulting f vanishes off U₀.</p><pre class="source" tabindex="0"><code>theorem exists_perm_equivariant_linearIndepOn_mkQ (W : Submodule K (Fin r → E))
+    (hW : ∀ (π : Equiv.Perm (Fin r)), ∀ y ∈ W, (fun i =&gt; y (π.symm i)) ∈ W)
+    (U₀ : Set (Fin r → α))
+    (hU₀ : ∀ (π : Equiv.Perm (Fin r)), ∀ x ∈ U₀, (fun i =&gt; x (π.symm i)) ∈ U₀)
+    (hfree : ∀ (π : Equiv.Perm (Fin r)), ∀ x ∈ U₀, (fun i =&gt; x (π.symm i)) = x → π = 1)
+    [Finite ι] (c : ι → Finset (Fin r → α)) (L : ι → Submodule K (Fin r → E))
+    (hcU₀ : ∀ i, (c i : Set (Fin r → α)) ⊆ U₀)
+    (horb : ∀ i, ∀ x ∈ c i, ∀ (π : Equiv.Perm (Fin r)),
+      (fun j =&gt; x (π.symm j)) ∈ c i → (fun j =&gt; x (π.symm j)) = x)
+    (hdim : ∀ i, (c i).card + finrank K (L i) ≤ finrank K W) :
+    ∃ f : (Fin r → α) → Fin r → E,
+      (∀ (π : Equiv.Perm (Fin r)) x, f (fun i =&gt; x (π.symm i)) = fun i =&gt; f x (π.symm i)) ∧
+      (∀ x, f x ∈ W) ∧ (∀ x ∉ U₀, f x = 0) ∧
+      ∀ i, LinearIndepOn K (fun x =&gt; (L i).mkQ (f x)) (c i : Set (Fin r → α))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/LinAlg/GeneralPosition.lean#L316">Source · L316 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><span class="ref muted">Mathlib</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/AdmissiblePrescribable.OnlyIf.CaseA/">AdmissiblePrescribable.OnlyIf.CaseA</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

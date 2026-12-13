@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Obstruction.Lattice · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Lattice</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The Kuhn interpolation on [0,1] × Δ_N^r</h1>
+<p>Fix m ≥ 1. A point (t, x₀, …, x_{r-1}) ∈ [0,1] × Δ_N^r has the product coordinates pco m t x = (m t, u(x₀), …, u(x_{r-1})) ∈ ℝ^{1 + rN}, where u = PLApprox.uc m are the cumulative coordinates of Δ_N (coordinate 0 is time; bidx k i is coordinate i of block k). The faces of Δ_N are cut out by equalities between consecutive cumulative coordinates and with 0 and m. So the Kuhn triangulation of ℝ^{1+rN} restricts to a triangulation of every product cell [0,1] × σ₀ × ⋯ × σ_{r-1}. It is invariant under…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Obstruction.Lattice</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-db68f22d5ac40929">
+<h3><a href="#d-db68f22d5ac40929">TopComb.Obstruction.bidx</a></h3>
+<p>The index of coordinate i of block k.</p><pre class="source" tabindex="0"><code>def bidx (k : Fin r) (i : Fin N) : Fin (r * N + 1) := Fin.succ (finProdFinEquiv (k, i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b50b36cd94c0b3b">
+<h3><a href="#d-3b50b36cd94c0b3b">TopComb.Obstruction.bidx_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem bidx_ne_zero (k : Fin r) (i : Fin N) : bidx k i ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbb7cef65bce09a8">
+<h3><a href="#d-dbb7cef65bce09a8">TopComb.Obstruction.bidx_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem bidx_injective {k k&#39; : Fin r} {i i&#39; : Fin N} (h : bidx k i = bidx k&#39; i&#39;) :
+    k = k&#39; ∧ i = i&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2bbd800857ec5a0f">
+<h3><a href="#d-2bbd800857ec5a0f">TopComb.Obstruction.idx_cases</a></h3>
+<pre class="source" tabindex="0"><code>theorem idx_cases (a : Fin (r * N + 1)) : a = 0 ∨ ∃ k i, a = bidx k i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b73407d06cb72ff6">
+<h3><a href="#d-b73407d06cb72ff6">TopComb.Obstruction.pcoL</a></h3>
+<p>The product coordinates as a linear map of (t, x).</p><pre class="source" tabindex="0"><code>def pcoL (m : ℕ) : ℝ × (Fin r → Fin (N + 1) → ℝ) →ₗ[ℝ] (Fin (r * N + 1) → ℝ) where
+  toFun p := Fin.cons ((m : ℝ) * p.1) fun q =&gt;
+    PLApprox.ucL m (p.2 (finProdFinEquiv.symm q).1) (finProdFinEquiv.symm q).2
+  map_add&#39; p p&#39; := by
+    funext a
+    induction a using Fin.cases with
+    | zero =&gt; simp [mul_add]
+    | succ q =&gt; simp
+  map_smul&#39; c p := by
+    funext a
+    induction a using Fin.cases with
+    | zero =&gt; simp; ring
+    | succ q =&gt; simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05e0c21b0db478f2">
+<h3><a href="#d-05e0c21b0db478f2">TopComb.Obstruction.pco</a></h3>
+<p>The product coordinates (m t, u(x₀), …, u(x_{r-1})).</p><pre class="source" tabindex="0"><code>def pco (m : ℕ) (t : ℝ) (x : Fin r → Fin (N + 1) → ℝ) : Fin (r * N + 1) → ℝ := pcoL m (t, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd48eb8f445962af">
+<h3><a href="#d-bd48eb8f445962af">TopComb.Obstruction.pco_zero</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem pco_zero (m : ℕ) (t : ℝ) (x : Fin r → Fin (N + 1) → ℝ) :
+    pco m t x 0 = m * t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8884f350095bf56e">
+<h3><a href="#d-8884f350095bf56e">TopComb.Obstruction.pco_bidx</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem pco_bidx (m : ℕ) (t : ℝ) (x : Fin r → Fin (N + 1) → ℝ) (k : Fin r) (i : Fin N) :
+    pco m t x (bidx k i) = PLApprox.uc m (x k) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7c6bb33c08f0c2c">
+<h3><a href="#d-e7c6bb33c08f0c2c">TopComb.Obstruction.continuous_pco</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_pco (m : ℕ) :
+    Continuous fun p : ℝ × (Fin r → Fin (N + 1) → ℝ) =&gt; pco m p.1 p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a60e8a9d7647c44">
+<h3><a href="#d-3a60e8a9d7647c44">TopComb.Obstruction.blk</a></h3>
+<p>Block k of an integer vector.</p><pre class="source" tabindex="0"><code>def blk (c : Fin (r * N + 1) → ℤ) (k : Fin r) : Fin N → ℤ := fun i =&gt; c (bidx k i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43de5615edf3880f">
+<h3><a href="#d-43de5615edf3880f">TopComb.Obstruction.PLat</a></h3>
+<p>The lattice points of [0,1] × Δ_N^r.</p><pre class="source" tabindex="0"><code>def PLat (r N m : ℕ) : Finset (Fin (r * N + 1) → ℤ) :=
+  (Fintype.piFinset fun _ =&gt; Icc (0 : ℤ) m).filter fun c =&gt; ∀ k, Monotone (blk c k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa550d0b8fc1f48f">
+<h3><a href="#d-fa550d0b8fc1f48f">TopComb.Obstruction.mem_PLat</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_PLat {m : ℕ} {c : Fin (r * N + 1) → ℤ} :
+    c ∈ PLat r N m ↔ (0 ≤ c 0 ∧ c 0 ≤ m) ∧ ∀ k, blk c k ∈ PLApprox.Lat N m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5fdf5f041666c5d">
+<h3><a href="#d-f5fdf5f041666c5d">TopComb.Obstruction.ltime</a></h3>
+<p>The time of a lattice point.</p><pre class="source" tabindex="0"><code>def ltime (m : ℕ) (c : Fin (r * N + 1) → ℤ) : ℝ := (c 0 : ℝ) / m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-569053a98173b495">
+<h3><a href="#d-569053a98173b495">TopComb.Obstruction.Ψ</a></h3>
+<p>The hat function of the lattice point c.</p><pre class="source" tabindex="0"><code>def Ψ (m : ℕ) (c : Fin (r * N + 1) → ℤ) (t : ℝ) (x : Fin r → Fin (N + 1) → ℝ) : ℝ :=
+  Kuhn.hat (pco m t x - fun a =&gt; (c a : ℝ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d843e2facdc05098">
+<h3><a href="#d-d843e2facdc05098">TopComb.Obstruction.Hint</a></h3>
+<p>The PL interpolation of the values Y at the lattice points.</p><pre class="source" tabindex="0"><code>def Hint {M : Type*} [AddCommGroup M] [Module ℝ M] (m : ℕ) (Y : (Fin (r * N + 1) → ℤ) → M)
+    (t : ℝ) (x : Fin r → Fin (N + 1) → ℝ) : M :=
+  ∑ c ∈ PLat r N m, Ψ m c t x • Y c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c58834405a865532">
+<h3><a href="#d-c58834405a865532">TopComb.Obstruction.Ψ_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem Ψ_nonneg (m : ℕ) (c : Fin (r * N + 1) → ℤ) (t : ℝ) (x : Fin r → Fin (N + 1) → ℝ) :
+    0 ≤ Ψ m c t x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-344e0f89246ab24f">
+<h3><a href="#d-344e0f89246ab24f">TopComb.Obstruction.continuous_Ψ</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_Ψ (m : ℕ) (c : Fin (r * N + 1) → ℤ) :
+    Continuous fun p : ℝ × (Fin r → Fin (N + 1) → ℝ) =&gt; Ψ m c p.1 p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61b11fa4d4016546">
+<h3><a href="#d-61b11fa4d4016546">TopComb.Obstruction.continuous_Hint</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_Hint {M : Type*} [AddCommGroup M] [Module ℝ M] [TopologicalSpace M]
+    [IsTopologicalAddGroup M] [ContinuousSMul ℝ M] (m : ℕ) (Y : (Fin (r * N + 1) → ℤ) → M) :
+    Continuous fun p : ℝ × (Fin r → Fin (N + 1) → ℝ) =&gt; Hint m Y p.1 p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11ab030f934abb71">
+<h3><a href="#d-11ab030f934abb71">TopComb.Obstruction.InDom</a></h3>
+<p>The domain [0,1] × Δ_N^r.</p><pre class="source" tabindex="0"><code>def InDom (t : ℝ) (x : Fin r → Fin (N + 1) → ℝ) : Prop :=
+  (0 ≤ t ∧ t ≤ 1) ∧ ∀ k, x k ∈ Simplex N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-685713359fe0d3f4">
+<h3><a href="#d-685713359fe0d3f4">TopComb.Obstruction.vtx_mem_PLat</a></h3>
+<pre class="source" tabindex="0"><code>theorem vtx_mem_PLat {m : ℕ} {t : ℝ} {x : Fin r → Fin (N + 1) → ℝ} (hd : InDom t x) {j : ℕ}
+    (hj : 0 &lt; Kuhn.wt (pco m t x) j) : Kuhn.vtx (pco m t x) j ∈ PLat r N m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5668f9206c0d716b">
+<h3><a href="#d-5668f9206c0d716b">TopComb.Obstruction.sum_Ψ_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_Ψ_smul {M : Type*} [AddCommGroup M] [Module ℝ M] {m : ℕ} {t : ℝ}
+    {x : Fin r → Fin (N + 1) → ℝ} (hd : InDom t x) (F : (Fin (r * N + 1) → ℤ) → M) :
+    ∑ c ∈ PLat r N m, Ψ m c t x • F c =
+      ∑ j ∈ range (r * N + 1 + 1), Kuhn.wt (pco m t x) j • F (Kuhn.vtx (pco m t x) j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1cb3c9dbdf40f783">
+<h3><a href="#d-1cb3c9dbdf40f783">TopComb.Obstruction.sum_Ψ</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_Ψ {m : ℕ} {t : ℝ} {x : Fin r → Fin (N + 1) → ℝ} (hd : InDom t x) :
+    ∑ c ∈ PLat r N m, Ψ m c t x = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c242257ce2158a97">
+<h3><a href="#d-c242257ce2158a97">TopComb.Obstruction.sum_Ψ_smul_coord</a></h3>
+<p>The product coordinates are reproduced by the lattice points.</p><pre class="source" tabindex="0"><code>theorem sum_Ψ_smul_coord {m : ℕ} {t : ℝ} {x : Fin r → Fin (N + 1) → ℝ} (hd : InDom t x)
+    (a : Fin (r * N + 1)) :
+    ∑ c ∈ PLat r N m, Ψ m c t x * (c a : ℝ) = pco m t x a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4850e0fb761a56ea">
+<h3><a href="#d-4850e0fb761a56ea">TopComb.Obstruction.sum_Ψ_smul_ltime</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_Ψ_smul_ltime {m : ℕ} (hm : 0 &lt; m) {t : ℝ} {x : Fin r → Fin (N + 1) → ℝ}
+    (hd : InDom t x) : ∑ c ∈ PLat r N m, Ψ m c t x * ltime m c = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1de083e3f7e3946">
+<h3><a href="#d-f1de083e3f7e3946">TopComb.Obstruction.sum_Ψ_smul_pt</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_Ψ_smul_pt {m : ℕ} (hm : 0 &lt; m) {t : ℝ} {x : Fin r → Fin (N + 1) → ℝ}
+    (hd : InDom t x) (k : Fin r) :
+    ∑ c ∈ PLat r N m, Ψ m c t x • PLApprox.pt m (blk c k) = x k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L185">Source · L185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-602be663c04ac531">
+<h3><a href="#d-602be663c04ac531">TopComb.Obstruction.exists_vtx_of_Ψ_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_vtx_of_Ψ_pos {m : ℕ} {c : Fin (r * N + 1) → ℤ} {t : ℝ}
+    {x : Fin r → Fin (N + 1) → ℝ} (h : 0 &lt; Ψ m c t x) :
+    ∃ j ≤ r * N + 1, c = Kuhn.vtx (pco m t x) j ∧ 0 &lt; Kuhn.wt (pco m t x) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a2078fc243915bc1">
+<h3><a href="#d-a2078fc243915bc1">TopComb.Obstruction.mem_PLat_of_Ψ_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_PLat_of_Ψ_pos {m : ℕ} {c : Fin (r * N + 1) → ℤ} {t : ℝ}
+    {x : Fin r → Fin (N + 1) → ℝ} (hd : InDom t x) (h : 0 &lt; Ψ m c t x) : c ∈ PLat r N m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a22408ac9ccfa308">
+<h3><a href="#d-a22408ac9ccfa308">TopComb.Obstruction.bb_blk_vtx</a></h3>
+<p>The rounding rule of a vertex of positive weight, on the cumulative sums of block k.</p><pre class="source" tabindex="0"><code>theorem bb_blk_vtx {m : ℕ} {t : ℝ} {x : Fin r → Fin (N + 1) → ℝ} (hd : InDom t x) {j : ℕ}
+    (hj : 0 &lt; Kuhn.wt (pco m t x) j) (k : Fin r) {l : ℕ} (hl : l ≤ N + 1) :
+    PLApprox.bb m (fun i =&gt; (blk (Kuhn.vtx (pco m t x) j) k i : ℝ)) l =
+      PLApprox.rnd (Kuhn.tt (Kuhn.perm (pco m t x)) (Kuhn.fr (pco m t x)) (j + 1))
+        (m * PLApprox.cs (x k) l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72428376a05af9f8">
+<h3><a href="#d-72428376a05af9f8">TopComb.Obstruction.pt_blk_mem_face</a></h3>
+<p>Locality: the blocks of a lattice point of positive weight lie in the closed faces of the supports of the xₖ.</p><pre class="source" tabindex="0"><code>theorem pt_blk_mem_face {m : ℕ} (hm : 0 &lt; m) {c : Fin (r * N + 1) → ℤ} {t : ℝ}
+    {x : Fin r → Fin (N + 1) → ℝ} (hd : InDom t x) (h : 0 &lt; Ψ m c t x) (k : Fin r) :
+    PLApprox.pt m (blk c k) ∈ face (supp (x k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L229">Source · L229 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Obstruction.lean#L42">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0f81ce58118f54b4">
+<h3><a href="#d-0f81ce58118f54b4">TopComb.Obstruction.time_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem time_eq_zero {m : ℕ} {c : Fin (r * N + 1) → ℤ} {x : Fin r → Fin (N + 1) → ℝ}
+    (h : 0 &lt; Ψ m c 0 x) : c 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L241">Source · L241 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45fe6e722c16a94c">
+<h3><a href="#d-45fe6e722c16a94c">TopComb.Obstruction.time_eq_m</a></h3>
+<pre class="source" tabindex="0"><code>theorem time_eq_m {m : ℕ} {c : Fin (r * N + 1) → ℤ} {x : Fin r → Fin (N + 1) → ℝ}
+    (h : 0 &lt; Ψ m c 1 x) : c 0 = m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-846274fa0fbd64b4">
+<h3><a href="#d-846274fa0fbd64b4">TopComb.Obstruction.abs_sub_rnd_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem abs_sub_rnd_lt {c : ℝ} (hc0 : 0 ≤ c) (s : ℝ) : |s - PLApprox.rnd c s| &lt; 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L251">Source · L251 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6923db105204796f">
+<h3><a href="#d-6923db105204796f">TopComb.Obstruction.abs_time_sub_lt</a></h3>
+<p>A lattice point of positive weight is 1/m-close in time.</p><pre class="source" tabindex="0"><code>theorem abs_time_sub_lt {m : ℕ} (hm : 0 &lt; m) {c : Fin (r * N + 1) → ℤ} {t : ℝ}
+    {x : Fin r → Fin (N + 1) → ℝ} (h : 0 &lt; Ψ m c t x) : |t - ltime m c| &lt; 1 / m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-062b5b8c773a533d">
+<h3><a href="#d-062b5b8c773a533d">TopComb.Obstruction.abs_sub_pt_blk_lt</a></h3>
+<p>A lattice point of positive weight is 2/m-close in every coordinate of every block.</p><pre class="source" tabindex="0"><code>theorem abs_sub_pt_blk_lt {m : ℕ} (hm : 0 &lt; m) {c : Fin (r * N + 1) → ℤ} {t : ℝ}
+    {x : Fin r → Fin (N + 1) → ℝ} (hd : InDom t x) (h : 0 &lt; Ψ m c t x) (k : Fin r)
+    (v : Fin (N + 1)) : |x k v - PLApprox.pt m (blk c k) v| &lt; 2 / m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L273">Source · L273 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-444eaab09aa04a4b">
+<h3><a href="#d-444eaab09aa04a4b">TopComb.Obstruction.exists_affine_Hint</a></h3>
+<p>Hint is affine on every Kuhn simplex.</p><pre class="source" tabindex="0"><code>theorem exists_affine_Hint {M : Type*} [AddCommGroup M] [Module ℝ M] (m : ℕ)
+    (Y : (Fin (r * N + 1) → ℤ) → M) (a : Fin (r * N + 1) → ℤ)
+    (π : Equiv.Perm (Fin (r * N + 1))) :
+    ∃ g : ℝ × (Fin r → Fin (N + 1) → ℝ) →ᵃ[ℝ] M, ∀ t x, pco m t x ∈ Kuhn.KSet a π →
+      Hint m Y t x = g (t, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L296">Source · L296 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61ab975dd9e3f4b6">
+<h3><a href="#d-61ab975dd9e3f4b6">TopComb.Obstruction.lpt</a></h3>
+<p>The point (c₀/m, pt (blk c 0), …, pt (blk c (r-1))) of a lattice point.</p><pre class="source" tabindex="0"><code>def lpt (m : ℕ) (c : Fin (r * N + 1) → ℤ) : ℝ × (Fin r → Fin (N + 1) → ℝ) :=
+  (ltime m c, fun k =&gt; PLApprox.pt m (blk c k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df9b757dbd4e2248">
+<h3><a href="#d-df9b757dbd4e2248">TopComb.Obstruction.pco_lpt</a></h3>
+<pre class="source" tabindex="0"><code>theorem pco_lpt {m : ℕ} (hm : 0 &lt; m) (c : Fin (r * N + 1) → ℤ) :
+    pco m (lpt m c).1 (lpt m c).2 = fun a =&gt; (c a : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L310">Source · L310 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db16cc077756c574">
+<h3><a href="#d-db16cc077756c574">TopComb.Obstruction.sum_Ψ_smul_lpt</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_Ψ_smul_lpt {m : ℕ} (hm : 0 &lt; m) {t : ℝ} {x : Fin r → Fin (N + 1) → ℝ}
+    (hd : InDom t x) : ∑ c ∈ PLat r N m, Ψ m c t x • lpt m c = (t, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7fafcdc4363b75df">
+<h3><a href="#d-7fafcdc4363b75df">TopComb.Obstruction.affineIndependent_lpt_vtx</a></h3>
+<p>The Kuhn vertices of a point, as points of [0,1] × Δ_N^r, are affinely independent.</p><pre class="source" tabindex="0"><code>theorem affineIndependent_lpt_vtx {m : ℕ} (hm : 0 &lt; m) (t : ℝ) (x : Fin r → Fin (N + 1) → ℝ) :
+    AffineIndependent ℝ fun j : Fin (r * N + 1 + 1) =&gt; lpt m (Kuhn.vtx (pco m t x) j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L329">Source · L329 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f33e3d716bca5002">
+<h3><a href="#d-f33e3d716bca5002">TopComb.Obstruction.hat_intCast</a></h3>
+<pre class="source" tabindex="0"><code>theorem hat_intCast (d : Fin (r * N + 1) → ℤ) :
+    Kuhn.hat (fun a =&gt; (d a : ℝ)) = if d = 0 then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L336">Source · L336 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41114ebb41cd6936">
+<h3><a href="#d-41114ebb41cd6936">TopComb.Obstruction.Ψ_lpt</a></h3>
+<pre class="source" tabindex="0"><code>theorem Ψ_lpt {m : ℕ} (hm : 0 &lt; m) (c c&#39; : Fin (r * N + 1) → ℤ) :
+    Ψ m c&#39; (lpt m c).1 (lpt m c).2 = if c&#39; = c then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L357">Source · L357 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b853fa74b70413d4">
+<h3><a href="#d-b853fa74b70413d4">TopComb.Obstruction.Hint_lpt</a></h3>
+<p>Vertex values: Hint takes the value Y c at the lattice point c.</p><pre class="source" tabindex="0"><code>theorem Hint_lpt {M : Type*} [AddCommGroup M] [Module ℝ M] {m : ℕ} (hm : 0 &lt; m)
+    (Y : (Fin (r * N + 1) → ℤ) → M) {c : Fin (r * N + 1) → ℤ} (hc : c ∈ PLat r N m) :
+    Hint m Y (lpt m c).1 (lpt m c).2 = Y c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L368">Source · L368 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ccb0e091798da56">
+<h3><a href="#d-6ccb0e091798da56">TopComb.Obstruction.bperm</a></h3>
+<p>The permutation of the coordinates induced by a permutation π of the blocks.</p><pre class="source" tabindex="0"><code>def bperm (π : Equiv.Perm (Fin r)) : Equiv.Perm (Fin (r * N + 1)) :=
+  ((finSuccEquiv (r * N)).trans (Equiv.optionCongr
+    ((finProdFinEquiv.symm.trans (Equiv.prodCongr π (Equiv.refl (Fin N)))).trans
+      finProdFinEquiv))).trans (finSuccEquiv (r * N)).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L377">Source · L377 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8eca800db834410">
+<h3><a href="#d-f8eca800db834410">TopComb.Obstruction.bperm_zero</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem bperm_zero (π : Equiv.Perm (Fin r)) : bperm (N := N) π 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L382">Source · L382 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff294bbfc39519b8">
+<h3><a href="#d-ff294bbfc39519b8">TopComb.Obstruction.bperm_bidx</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem bperm_bidx (π : Equiv.Perm (Fin r)) (k : Fin r) (i : Fin N) :
+    bperm π (bidx k i) = bidx (π k) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L386">Source · L386 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c28d642f5bfa930">
+<h3><a href="#d-7c28d642f5bfa930">TopComb.Obstruction.bperm_symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem bperm_symm (π : Equiv.Perm (Fin r)) : (bperm (N := N) π).symm = bperm π.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L392">Source · L392 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-636e312aad71af89">
+<h3><a href="#d-636e312aad71af89">TopComb.Obstruction.lact</a></h3>
+<p>The action of 𝔖_r on lattice points: (π • c) has blocks blk c (π⁻¹ k).</p><pre class="source" tabindex="0"><code>def lact (π : Equiv.Perm (Fin r)) (c : Fin (r * N + 1) → ℤ) : Fin (r * N + 1) → ℤ :=
+  c ∘ bperm π.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L400">Source · L400 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cc05901cc2097fb">
+<h3><a href="#d-5cc05901cc2097fb">TopComb.Obstruction.lact_zero</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem lact_zero (π : Equiv.Perm (Fin r)) (c : Fin (r * N + 1) → ℤ) :
+    lact π c 0 = c 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L403">Source · L403 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cca870395464a68d">
+<h3><a href="#d-cca870395464a68d">TopComb.Obstruction.blk_lact</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem blk_lact (π : Equiv.Perm (Fin r)) (c : Fin (r * N + 1) → ℤ) (k : Fin r) :
+    blk (lact π c) k = blk c (π.symm k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L407">Source · L407 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d56bf4555113c208">
+<h3><a href="#d-d56bf4555113c208">TopComb.Obstruction.lact_lact_symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem lact_lact_symm (π : Equiv.Perm (Fin r)) (c : Fin (r * N + 1) → ℤ) :
+    lact π (lact π.symm c) = c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L412">Source · L412 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85b4b98e7a6d36d9">
+<h3><a href="#d-85b4b98e7a6d36d9">TopComb.Obstruction.lact_symm_lact</a></h3>
+<pre class="source" tabindex="0"><code>theorem lact_symm_lact (π : Equiv.Perm (Fin r)) (c : Fin (r * N + 1) → ℤ) :
+    lact π.symm (lact π c) = c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L418">Source · L418 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50a36e06a8cf2cf4">
+<h3><a href="#d-50a36e06a8cf2cf4">TopComb.Obstruction.lact_mem_PLat</a></h3>
+<pre class="source" tabindex="0"><code>theorem lact_mem_PLat {m : ℕ} (π : Equiv.Perm (Fin r)) {c : Fin (r * N + 1) → ℤ}
+    (hc : c ∈ PLat r N m) : lact π c ∈ PLat r N m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L422">Source · L422 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac98228d2778ce39">
+<h3><a href="#d-ac98228d2778ce39">TopComb.Obstruction.ltime_lact</a></h3>
+<pre class="source" tabindex="0"><code>theorem ltime_lact (m : ℕ) (π : Equiv.Perm (Fin r)) (c : Fin (r * N + 1) → ℤ) :
+    ltime m (lact π c) = ltime m c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L427">Source · L427 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ad41c964b32abb4">
+<h3><a href="#d-7ad41c964b32abb4">TopComb.Obstruction.pco_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem pco_tupAct (m : ℕ) (t : ℝ) (π : Equiv.Perm (Fin r)) (x : Fin r → Fin (N + 1) → ℝ) :
+    pco m t (tupAct π x) = pco m t x ∘ bperm π.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L431">Source · L431 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-79faafa7ac4d9de5">
+<h3><a href="#d-79faafa7ac4d9de5">TopComb.Obstruction.Ψ_lact</a></h3>
+<pre class="source" tabindex="0"><code>theorem Ψ_lact (m : ℕ) (π : Equiv.Perm (Fin r)) (c : Fin (r * N + 1) → ℤ) (t : ℝ)
+    (x : Fin r → Fin (N + 1) → ℝ) : Ψ m (lact π c) t (tupAct π x) = Ψ m c t x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L438">Source · L438 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c37763000ef481c">
+<h3><a href="#d-4c37763000ef481c">TopComb.Obstruction.Hint_tupAct</a></h3>
+<p>Equivariance of the interpolation.</p><pre class="source" tabindex="0"><code>theorem Hint_tupAct {M : Type*} [AddCommGroup M] [Module ℝ M] (m : ℕ)
+    {Y : (Fin (r * N + 1) → ℤ) → M} (π : Equiv.Perm (Fin r)) (L : M →ₗ[ℝ] M)
+    (hY : ∀ c, Y (lact π c) = L (Y c)) (t : ℝ) (x : Fin r → Fin (N + 1) → ℝ) :
+    Hint m Y t (tupAct π x) = L (Hint m Y t x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Lattice.lean#L448">Source · L448 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Obstruction.lean#L38">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.Obstruction.KuhnGen/">TopComb.Obstruction.KuhnGen</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Obstruction.GenericValues/">TopComb.Obstruction.GenericValues</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

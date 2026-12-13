@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.AssemblyData · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>AssemblyData</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Chart data for the relative local model</h1>
+<p>The tube is parametrized on the annulus supplied by the caller. A fixed-sheet chart extends that parametrization over its entire box. An upper chart agrees with the lower product on their common face and lies outside the open vertical cut.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.AssemblyData</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyData.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-de3108b003f595ad">
+<h3><a href="#d-de3108b003f595ad">TopComb.MW.LinearFrame.LML.QPoint</a></h3>
+<p>The coordinates of the fixed-sheet box, in the order used by SurgeryData.qPart.</p><pre class="source" tabindex="0"><code>abbrev QPoint (k q β : ℕ) := (Fin (k + 1) → ℝ) × (Fin q → ℝ) × (Fin β → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyData.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18452e028f98eb84">
+<h3><a href="#d-18452e028f98eb84">TopComb.MW.LinearFrame.LML.qBox</a></h3>
+<p>The closed domain of the chart in the fixed sheet.</p><pre class="source" tabindex="0"><code>def qBox (k q β : ℕ) : Set (QPoint k q β) :=
+  {p | ‖p.1‖ ≤ 2 ∧ ‖p.2.1‖ ≤ 2 ∧ ‖p.2.2‖ ≤ 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyData.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1d318b114a7310c">
+<h3><a href="#d-e1d318b114a7310c">TopComb.MW.LinearFrame.LML.tubeDomain</a></h3>
+<p>Domain of the parametrized ribbon in the fixed sheet.</p><pre class="source" tabindex="0"><code>def tubeDomain (k q : ℕ) : Set ((Fin (k + 1) → ℝ) × (Fin q → ℝ)) :=
+  CubeBd (k + 1) ×ˢ closedBall 0 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyData.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ab4119bf888c7c8">
+<h3><a href="#d-2ab4119bf888c7c8">TopComb.MW.LinearFrame.LML.ParametrizedTube</a></h3>
+<p>A tube around the end of the given annulus, with its parametrized ray and exact intersection. Both sides of the terminal intersection contain the endpoint 1 - 2ε.</p><pre class="source" tabindex="0"><code>structure ParametrizedTube (D : SurgeryData d ni nr k)
+    (A : (Fin (k + 1) → ℝ) × ℝ → Fin nr → ℝ) where
+  tube : (Fin (k + 1) → ℝ) × (Fin D.q&#39; → ℝ) → Fin nr → ℝ
+  ε : ℝ
+  ε_pos : 0 &lt; ε
+  ε_le : ε ≤ 1 / 4
+  pl : IsPiecewiseAffineOn tube (tubeDomain k D.q&#39;)
+  inj : InjOn tube (tubeDomain k D.q&#39;)
+  mapsTo : MapsTo tube (tubeDomain k D.q&#39;) (D.M ∩ ball 0 1)
+  off : ∀ p ∈ tubeDomain k D.q&#39;, (tube p, (0 : Fin (d - nr) → ℝ)) ∉ D.Ξ
+  ray : ∀ x : CubeBd (k + 1), ∀ t ∈ Icc (0 : ℝ) 2,
+    tube ((x : Fin (k + 1) → ℝ), t • (fun _ =&gt; (1 : ℝ))) = A (x, 1 - ε * t)
+  terminal : tube &#39;&#39; tubeDomain k D.q&#39; ∩ A &#39;&#39; (CubeBd (k + 1) ×ˢ Icc 0 1) =
+    A &#39;&#39; (CubeBd (k + 1) ×ˢ Icc (1 - 2 * ε) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyData.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7e3ef4b3bc7416a">
+<h3><a href="#d-b7e3ef4b3bc7416a">TopComb.MW.LinearFrame.LML.FixedChart</a></h3>
+<p>A fixed-sheet chart has prescribed values on the whole ribbon and meets the slice manifold in exactly the image of the ribbon.</p><pre class="source" tabindex="0"><code>structure FixedChart (T : ParametrizedTube D A) where
+  map : QPoint k D.q&#39; D.β → Fin nr → ℝ
+  pl : IsPiecewiseAffineOn map (qBox k D.q&#39; D.β)
+  inj : InjOn map (qBox k D.q&#39; D.β)
+  mapsTo : MapsTo map (qBox k D.q&#39; D.β) (ball 0 1)
+  off : ∀ p ∈ qBox k D.q&#39; D.β, (map p, (0 : Fin (d - nr) → ℝ)) ∉ D.Ξ
+  ribbon : ∀ p ∈ tubeDomain k D.q&#39;, map (p.1, p.2, 0) = T.tube p
+  trace_eq : map &#39;&#39; qBox k D.q&#39; D.β ∩ D.M = T.tube &#39;&#39; tubeDomain k D.q&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyData.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c053193d9b94fda">
+<h3><a href="#d-1c053193d9b94fda">TopComb.MW.LinearFrame.LML.VerticalCut</a></h3>
+<p>The scaled vertical linear map and the interior of the cut. The closed upper box avoids the cut, whereas every point strictly below the seam maps into it.</p><pre class="source" tabindex="0"><code>structure VerticalCut (D : SurgeryData d ni nr k) where
+  ψ : ℝ × (Fin D.ca → ℝ) →ₗ[ℝ] Fin (d - nr) → ℝ
+  ψ_inj : Function.Injective ψ
+  cut : Set (Fin (d - nr) → ℝ)
+  lower_mem : ∀ z ∈ modelSlab k D.q&#39; D.ca D.β, ψ (SurgeryData.uPart z) ∈ D.U ∩ ball 0 1
+  below_mem_cut : ∀ z ∈ modelSlab k D.q&#39; D.ca D.β, z.s &lt; 1 / 2 → ψ (SurgeryData.uPart z) ∈ cut
+  window : ψ &#39;&#39; U1 D.ca ⊆ cut</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyData.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56694c835c91e80f">
+<h3><a href="#d-56694c835c91e80f">TopComb.MW.LinearFrame.LML.lowerMap</a></h3>
+<p>The product prescribed below the seam.</p><pre class="source" tabindex="0"><code>def lowerMap {T : ParametrizedTube D A} (Q : FixedChart T) (C : VerticalCut D)
+    (z : D.ModelPt) : (Fin nr → ℝ) × (Fin (d - nr) → ℝ) :=
+  (Q.map (SurgeryData.qPart z), C.ψ (SurgeryData.uPart z))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyData.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e22128cd93811fa">
+<h3><a href="#d-7e22128cd93811fa">TopComb.MW.LinearFrame.LML.upperBox</a></h3>
+<p>The upper closed part of the model. Its intersection with modelSlab is the whole face at s = 1/2.</p><pre class="source" tabindex="0"><code>def upperBox (D : SurgeryData d ni nr k) : Set D.ModelPt :=
+  modelBox k D.q&#39; D.ca D.β ∩ {z | 1 / 2 ≤ z.s}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyData.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cac154eae13e0cfe">
+<h3><a href="#d-cac154eae13e0cfe">TopComb.MW.LinearFrame.LML.UpperChart</a></h3>
+<p>Parametrization of the upper ball pair extending the final face map.</p><pre class="source" tabindex="0"><code>structure UpperChart {T : ParametrizedTube D A} (Q : FixedChart T) (C : VerticalCut D) where
+  map : D.ModelPt → (Fin nr → ℝ) × (Fin (d - nr) → ℝ)
+  pl : IsPiecewiseAffineOn map (upperBox D)
+  inj : InjOn map (upperBox D)
+  mapsTo : MapsTo map (upperBox D) (ball 0 1)
+  outside : ∀ z ∈ upperBox D, (map z).2 ∉ C.cut
+  off : ∀ z ∈ upperBox D, map z ∉ D.others
+  moving : ∀ z ∈ upperBox D, map z ∈ D.fi &#39;&#39; Cube ni ↔ z ∈ P0 k D.q&#39; D.ca D.β
+  seam : ∀ z ∈ modelBox k D.q&#39; D.ca D.β, z.s = 1 / 2 → map z = lowerMap Q C z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyData.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.MW.LinearFrame.SurgeryData/">TopComb.MW.LinearFrame.SurgeryData</a><span class="ref muted">TauCeti.Topology.PL.Product</span></details>
+<details><summary>Imported by (10)</summary><a class="ref" href="../../modules/TopComb.MW.LML.Assembly/">TopComb.MW.LML.Assembly</a><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyAffineGerm/">TopComb.MW.LML.AssemblyAffineGerm</a><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyAlexander/">TopComb.MW.LML.AssemblyAlexander</a><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyFraming/">TopComb.MW.LML.AssemblyFraming</a><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyPair/">TopComb.MW.LML.AssemblyPair</a><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyProduct/">TopComb.MW.LML.AssemblyProduct</a><a class="ref" href="../../modules/TopComb.MW.LML.CupPair/">TopComb.MW.LML.CupPair</a><a class="ref" href="../../modules/TopComb.MW.LML.FixedSheet/">TopComb.MW.LML.FixedSheet</a><a class="ref" href="../../modules/TopComb.MW.LML.Tube/">TopComb.MW.LML.Tube</a><a class="ref" href="../../modules/TopComb.MW.LML.UpperCut/">TopComb.MW.LML.UpperCut</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

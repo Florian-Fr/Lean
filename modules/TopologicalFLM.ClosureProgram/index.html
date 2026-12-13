@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopologicalFLM.ClosureProgram · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopologicalFLM/">TopologicalFLM</a><span>/</span>ClosureProgram</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2609.10402 &nbsp; / &nbsp; Module</span>
+<h1>ClosureProgram</h1>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopologicalFLM.ClosureProgram</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-21087fc1e33d7575">
+<h3><a href="#d-21087fc1e33d7575">TopologicalFLM.Algorithms.Ops</a></h3>
+<p>Coordinates for an expanded complex. The black boxes are the ordinary cohomology table, basis extraction by elimination, and solving a linear system.</p><pre class="source" tabindex="0"><code>structure Ops (F C : Type) where
+  one : C
+  atoms : ℕ → List C
+  times : ℕ → ℕ → C → C → C
+  thin : ℕ → List C → List C
+  solve : ℕ → (s : List C) → C → Fin s.length → F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L15">Source · L15 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c98527f39b75942">
+<h3><a href="#d-4c98527f39b75942">TopologicalFLM.Algorithms.Grid</a></h3>
+<pre class="source" tabindex="0"><code>abbrev Grid (C : Type) (D : ℕ) := Vector (Vector (List C) (D+1)) (D+1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L21">Source · L21 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7735f07fb045f797">
+<h3><a href="#d-7735f07fb045f797">TopologicalFLM.Algorithms.tabulate</a></h3>
+<pre class="source" tabindex="0"><code>def tabulate (D : ℕ) (g : ℕ → ℕ → List C) : Grid C D :=
+  Vector.ofFn fun k =&gt; Vector.ofFn fun d =&gt; g k.val d.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L22">Source · L22 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3168f18aad0e973c">
+<h3><a href="#d-3168f18aad0e973c">TopologicalFLM.Algorithms.get</a></h3>
+<pre class="source" tabindex="0"><code>def get {D} (g : Grid C D) (k d : ℕ) :=
+  if h : k ≤ D ∧ d ≤ D then (g.get ⟨k,by omega⟩).get ⟨d,by omega⟩ else []</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ddf29e8e3e6e64f">
+<h3><a href="#d-0ddf29e8e3e6e64f">TopologicalFLM.Algorithms.get_tabulate</a></h3>
+<pre class="source" tabindex="0"><code>theorem get_tabulate (g : ℕ → ℕ → List C) {k d D : ℕ} (hk : k ≤ D) (hd : d ≤ D) :
+    get (tabulate D g) k d = g k d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e604248e9d2e61d">
+<h3><a href="#d-8e604248e9d2e61d">TopologicalFLM.Algorithms.Ops.seed</a></h3>
+<pre class="source" tabindex="0"><code>def seed (k d : ℕ) : List C := if k ≠ 1 then [] else if d = 0 then [o.one] else if d ≤ r then o.atoms d else []</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-542b93e932073fc9">
+<h3><a href="#d-542b93e932073fc9">TopologicalFLM.Algorithms.Ops.pool</a></h3>
+<pre class="source" tabindex="0"><code>def pool (g : Grid C D) (k d : ℕ) : List C :=
+  o.seed r k d ++ (List.range d).flatMap fun a =&gt; if a = 0 ∨ k = 0 then [] else
+    (get g (previous k) a).flatMap fun x =&gt; (get g 1 (d-a)).map (o.times a (d-a) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89d1f819b967b9ee">
+<h3><a href="#d-89d1f819b967b9ee">TopologicalFLM.Algorithms.Ops.rounds</a></h3>
+<pre class="source" tabindex="0"><code>def rounds (D : ℕ) : ℕ → Grid C D
+  | 0 =&gt; tabulate D fun _ _ =&gt; []
+  | n+1 =&gt;
+    let t := rounds D n
+    tabulate D fun k d =&gt; o.thin d (o.pool r t k d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ecbb201c1efd82d">
+<h3><a href="#d-9ecbb201c1efd82d">TopologicalFLM.Algorithms.Ops.answer</a></h3>
+<pre class="source" tabindex="0"><code>def answer (D : ℕ) := o.rounds r D (D+1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0f05436d7ae0b313">
+<h3><a href="#d-0f05436d7ae0b313">TopologicalFLM.Algorithms.Ops.pool_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem pool_spec (g : Grid C D) (k d : ℕ) (z : C) :
+    z ∈ o.pool r g k d ↔ z ∈ o.seed r k d ∨ ∃ a b, 1 ≤ k ∧ 0 &lt; a ∧ 0 &lt; b ∧ a+b=d ∧
+      ∃ x ∈ get g (previous k) a, ∃ y ∈ get g 1 b,o.times a b x y = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ddc21259be4e508">
+<h3><a href="#d-9ddc21259be4e508">TopologicalFLM.Algorithms.Ops.Has</a></h3>
+<pre class="source" tabindex="0"><code>def Has (g : Grid C D) (k : ℕ) : Prop := ∃ d ∈ List.range (D+1),0 &lt; d ∧ (get g k d).length &gt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b24c8be2a1b1420f">
+<h3><a href="#d-b24c8be2a1b1420f">TopologicalFLM.Algorithms.Ops.lengthOut</a></h3>
+<pre class="source" tabindex="0"><code>def lengthOut (g : Grid C D) := Nat.findGreatest (Has g) D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41f5b54b64647aa7">
+<h3><a href="#d-41f5b54b64647aa7">TopologicalFLM.Algorithms.Ops.entry</a></h3>
+<pre class="source" tabindex="0"><code>def entry (g : Grid C D) (a b : ℕ) (x y : C) : Fin (get g 1 (a+b)).length → F :=
+  o.solve (a+b) (get g 1 (a+b)) (o.times a b x y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2609.10402/TopologicalFLM/ClosureProgram.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2609.10402/">A Topological Figiel–Lindenstrauss–Milman Theorem and its Applications</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopologicalFLM.GradedParts/">TopologicalFLM.GradedParts</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopologicalFLM.ClosureProof/">TopologicalFLM.ClosureProof</a><a class="ref" href="../../modules/TopologicalFLM.TapeGrid/">TopologicalFLM.TapeGrid</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.SphereForms · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>SphereForms</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Statements: spheres in the cube (U3, U3′) and complements of stars</h1>
+<p>Statement-only file. It fixes the shapes of unknotting statements for spheres in the cube, in the forms used for the DS and LML statements of the linear-frame route, together with the input StarComplementStmt.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.SphereForms</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/SphereForms.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-1814cd483d3aea86">
+<h3><a href="#d-1814cd483d3aea86">TopComb.IsDerivedNbhd</a></h3>
+<p>N is a derived neighbourhood of S in M: for some triangulation K of M having S as the space of a full subcomplex L (a simplex of K whose vertices lie in S belongs to L), and some derived subdivision K&#39; of K, N is the simplicial neighbourhood of S in K&#39; (simplicialNbhd, derived). Fullness is needed: without it N is the derived neighbourhood of the full closure of L, not of S. derived_full provides it after one derived subdivision.</p><pre class="source" tabindex="0"><code>def IsDerivedNbhd (M S N : Set E) : Prop :=
+  ∃ (K : SimplicialComplex ℝ E) (Fs : Finset (Finset E)) (b : Finset E → E)
+    (hFs : ∀ s, s ∈ Fs ↔ s ∈ K.faces)
+    (hb : ∀ s ∈ K.faces, b s ∈ intrinsicInterior ℝ (convexHull ℝ (s : Set E))),
+    Triangulates K M ∧
+      (∃ L : SimplicialComplex ℝ E, L ≤ K ∧ L.space = S ∧
+        ∀ s ∈ K.faces, (s : Set E) ⊆ S → s ∈ L.faces) ∧
+      N = simplicialNbhd (derived hFs hb) S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/SphereForms.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12631ebd8407132e">
+<h3><a href="#d-12631ebd8407132e">TopComb.SphereUnknotPLStmt</a></h3>
+<p>U3, PL form (for the DS and LML statements): let φ be PL and injective on the unit sphere of ℝ^{n+1}, with image in the open cube of ℝ^{n+1+k}, k ≥ 3. Then a PL homeomorphism H of the cube, the identity on its boundary, carries the sphere φ(∂[-1,1]^{n+1}) onto the standard sphere ½ ∂[-1,1]^{n+1} × 0.</p><pre class="source" tabindex="0"><code>def SphereUnknotPLStmt : Prop :=
+  ∀ n k : ℕ, 3 ≤ k → ∀ φ : (Fin (n + 1) → ℝ) → Fin (n + 1 + k) → ℝ,
+    TauCeti.IsPiecewiseAffineOn φ (sphere 0 1) → InjOn φ (sphere 0 1) →
+    MapsTo φ (sphere 0 1) (ball 0 1) →
+    ∃ H : PLEquiv (closedBall (0 : Fin (n + 1 + k) → ℝ) 1) (closedBall 0 1),
+      (∀ z (hz : z ∈ sphere (0 : Fin (n + 1 + k) → ℝ) 1),
+        (H.toHomeomorph ⟨z, sphere_subset_closedBall hz⟩ : Fin (n + 1 + k) → ℝ) = z) ∧
+      H.MapsPair (φ &#39;&#39; sphere 0 1)
+        (zeroExt (Nat.le_add_right (n + 1) k) &#39;&#39; sphere (0 : Fin (n + 1) → ℝ) (1 / 2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/SphereForms.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c12125c833eef26">
+<h3><a href="#d-1c12125c833eef26">TopComb.SphereNbhdStmt</a></h3>
+<p>U3′ (for the DS statement): a derived neighbourhood N of a PL n-sphere S in the open cube of ℝ^q, q − n ≥ 4, is PL homeomorphic to S × [-1,1]^{q−n} by a PL homeomorphism that is (p, 0) ↦ p on S.</p><pre class="source" tabindex="0"><code>def SphereNbhdStmt : Prop :=
+  ∀ q n : ℕ, n + 4 ≤ q → ∀ S : Set (Fin q → ℝ), IsPLSphere n S → S ⊆ ball 0 1 →
+    ∀ N, IsDerivedNbhd (closedBall (0 : Fin q → ℝ) 1) S N →
+    ∃ e : PLEquiv (S ×ˢ closedBall (0 : Fin (q - n) → ℝ) 1) N,
+      ∀ p (hp : p ∈ S), (e.toHomeomorph ⟨(p, 0), hp, mem_closedBall_self zero_le_one⟩ :
+        Fin q → ℝ) = p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/SphereForms.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-803f9859289bbeff">
+<h3><a href="#d-803f9859289bbeff">TopComb.StarComplementStmt</a></h3>
+<p>Complement of a star (the star form of RS Cor. 3.13): for a cone neighbourhood coneSet p L of a point p in a PL q-sphere S (q ≥ 1), the closure of S − coneSet p L is a PL q-ball with boundary L, meeting the cone exactly in L. The hypothesis p ∈ S is needed. Without it the statement is false: for p ∉ S and L = ∅ the empty cone is a cone neighbourhood of p in S, and closure (S \ ∅) = S is a sphere. Proved: TopComb.UKCollar.starComplementStmt.</p><pre class="source" tabindex="0"><code>def StarComplementStmt : Prop :=
+  ∀ (q : ℕ) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (S : Set E) (p : E) (L : Set E), IsPLSphere (q + 1) S → IsConeNbhd S p L → p ∈ S →
+      IsPLBallE (q + 1) (closure (S \ coneSet p L)) ∧
+      plBoundary (q + 1) (closure (S \ coneSet p L)) = L ∧
+      closure (S \ coneSet p L) ∩ coneSet p L = L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/SphereForms.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.Unknot.Pair/">TopComb.Unknot.Pair</a><a class="ref" href="../../modules/TopComb.Unknot.Model/">TopComb.Unknot.Model</a><a class="ref" href="../../modules/TopComb.PLMfd.DerivedNbhd/">TopComb.PLMfd.DerivedNbhd</a><a class="ref" href="../../modules/TopComb.PLMfd.LinkInvariance/">TopComb.PLMfd.LinkInvariance</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Unknot.AmbientStar/">TopComb.Unknot.AmbientStar</a><a class="ref" href="../../modules/TopComb.Unknot.BallComplement/">TopComb.Unknot.BallComplement</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

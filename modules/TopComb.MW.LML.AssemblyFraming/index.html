@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.AssemblyFraming · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>AssemblyFraming</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Changing the terminal ribbon framing</h1>
+<p>A block automorphism may move the base coordinate off the zero section. After conjugating by a PL splitting of the diagonal, a change of the transverse block fixes the prescribed annular ray. Its images of the entire ribbon and of its boundary are unchanged.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.AssemblyFraming</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-60af7631e457f60d">
+<h3><a href="#d-60af7631e457f60d">TopComb.MW.LinearFrame.LML.RibbonChange</a></h3>
+<p>The properties of the forward map of a ribbon automorphism used in reframing. Its action off the zero section need not preserve the base projection.</p><pre class="source" tabindex="0"><code>structure RibbonChange (k n : ℕ) where
+  map : ((Fin (k + 1) → ℝ) × (Fin n → ℝ)) → (Fin (k + 1) → ℝ) × (Fin n → ℝ)
+  pl : IsPiecewiseAffineOn map (tubeDomain k n)
+  bij : BijOn map (tubeDomain k n) (tubeDomain k n)
+  boundary : ∀ p ∈ tubeDomain k n, ‖(map p).2‖ = 2 ↔ ‖p.2‖ = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b1080973cf146c5">
+<h3><a href="#d-8b1080973cf146c5">TopComb.MW.LinearFrame.LML.RibbonChange.exists_of_equiv</a></h3>
+<p>Extract a ribbon change from a PL equivalence of the ribbon that preserves its rim.</p><pre class="source" tabindex="0"><code>theorem exists_of_equiv (e : PLEquiv (tubeDomain k n) (tubeDomain k n))
+    (h : e.MapsPair (CubeBd (k + 1) ×ˢ sphere 0 2) (CubeBd (k + 1) ×ˢ sphere 0 2)) :
+    ∃ b : RibbonChange k n, ∀ p : tubeDomain k n, b.map p = (e.toHomeomorph p : V (k+1) × V n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e7491068d2d1c6e">
+<h3><a href="#d-0e7491068d2d1c6e">TopComb.MW.LinearFrame.LML.RibbonChange.boundary_image</a></h3>
+<p>The restriction maps the rim onto the whole rim.</p><pre class="source" tabindex="0"><code>theorem boundary_image (b : RibbonChange k n) :
+    b.map &#39;&#39; (CubeBd (k + 1) ×ˢ sphere 0 2) = CubeBd (k + 1) ×ˢ sphere 0 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab3c14ea5f53e6f6">
+<h3><a href="#d-ab3c14ea5f53e6f6">TopComb.MW.LinearFrame.LML.RibbonChange.liftMap</a></h3>
+<p>Keep the diagonal coordinate and apply the transverse block change to the other coordinates, including the base coordinate.</p><pre class="source" tabindex="0"><code>def liftMap (p : V (k+1) × V q) : V (k+1) × V q :=
+  let a := e p.2
+  let p&#39; := b.map (p.1, a.2)
+  (p&#39;.1, e.symm (a.1, p&#39;.2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74075d1ab63c7ce3">
+<h3><a href="#d-74075d1ab63c7ce3">TopComb.MW.LinearFrame.LML.RibbonChange.stabilize</a></h3>
+<p>Stabilize a rank-n block change by the identity of a spare coordinate block, then conjugate it to the original sup-norm cube coordinates.</p><pre class="source" tabindex="0"><code>def stabilize [NormedSpace ℝ Z] (hn : ∀ y, ‖e y‖ = ‖y‖) (he : IsPiecewiseAffineOn (⇑e) univ)
+    (hi : IsPiecewiseAffineOn (⇑e.symm) univ) : RibbonChange k q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1eb0168d81b75581">
+<h3><a href="#d-1eb0168d81b75581">TopComb.MW.LinearFrame.LML.RibbonChange.liftMap_ray</a></h3>
+<p>Fixing the transverse zero section fixes the original diagonal annular ray pointwise.</p><pre class="source" tabindex="0"><code>theorem liftMap_ray {q : ℕ} (e : V q ≃ ℝ × V n) (b : RibbonChange k n)
+    (hdiag : ∀ t : ℝ, e (fun _ =&gt; t) = (t, 0))
+    (hzero : ∀ x ∈ CubeBd (k+1), b.map (x, 0) = (x, 0))
+    (x : CubeBd (k+1)) (t : ℝ) :
+    b.liftMap e (x, t • (fun _ =&gt; (1 : ℝ))) =
+      ((x : V (k+1)), t • (fun _ =&gt; (1 : ℝ)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c83606d0d24876ba">
+<h3><a href="#d-c83606d0d24876ba">TopComb.MW.LinearFrame.LML.RibbonChange.FixesRay</a></h3>
+<p>The change fixes each marked annular time pointwise.</p><pre class="source" tabindex="0"><code>def FixesRay (b : RibbonChange k n) : Prop :=
+  ∀ x : CubeBd (k+1), ∀ t ∈ Icc (0 : ℝ) 2,
+    b.map (x, t • (fun _ =&gt; (1 : ℝ))) = ((x : V (k+1)), t • (fun _ =&gt; (1 : ℝ)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c356d1e26787a28">
+<h3><a href="#d-4c356d1e26787a28">TopComb.MW.LinearFrame.LML.RayCoordinates</a></h3>
+<p>Coordinates which straighten the entire signed diagonal and preserve each cubical radius.</p><pre class="source" tabindex="0"><code>structure RayCoordinates (q : ℕ) where
+  equiv : V q ≃ ℝ × V (q-1)
+  pl : IsPiecewiseAffineOn (⇑equiv) univ
+  inv_pl : IsPiecewiseAffineOn (⇑equiv.symm) univ
+  norm : ∀ y, ‖equiv y‖ = ‖y‖
+  diagonal : ∀ t : ℝ, equiv (fun _ =&gt; t) = (t, 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L171">Source · L171 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0fa0167095d6a930">
+<h3><a href="#d-0fa0167095d6a930">TopComb.MW.LinearFrame.LML.RayCoordinates.of_pos</a></h3>
+<p>A common coordinate choice for the annular tube and the boundary of the upper disk.</p><pre class="source" tabindex="0"><code>def RayCoordinates.of_pos (q : ℕ) (hq : 0 &lt; q) : RayCoordinates q :=
+  let h := exists_rayCoordinates q hq
+  ⟨h.choose, h.choose_spec.1, h.choose_spec.2.1, h.choose_spec.2.2.1, h.choose_spec.2.2.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-86dedfee11d38e85">
+<h3><a href="#d-86dedfee11d38e85">TopComb.MW.LinearFrame.LML.RayCoordinates.change</a></h3>
+<p>The resulting change on the original ribbon, in the fixed coordinates.</p><pre class="source" tabindex="0"><code>def RayCoordinates.change (c : RayCoordinates q) (b : RibbonChange k (q-1)) : RibbonChange k q :=
+  b.stabilize c.equiv c.norm c.pl c.inv_pl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2735f471025174a6">
+<h3><a href="#d-2735f471025174a6">TopComb.MW.LinearFrame.LML.RayCoordinates.change_fixesRay</a></h3>
+<pre class="source" tabindex="0"><code>theorem RayCoordinates.change_fixesRay (c : RayCoordinates q) (b : RibbonChange k (q-1))
+    (hb : ∀ x ∈ CubeBd (k+1), b.map (x, 0) = (x, 0)) : (c.change b).FixesRay</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L189">Source · L189 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b8222315d20e846">
+<h3><a href="#d-5b8222315d20e846">TopComb.MW.LinearFrame.LML.ParametrizedTube.reparametrize</a></h3>
+<p>Reparametrize the same terminal tube, retaining its original endpoint and radius.</p><pre class="source" tabindex="0"><code>def reparametrize (hr : b.FixesRay) : ParametrizedTube D A where
+  tube := T.tube ∘ b.map
+  ε := T.ε
+  ε_pos := T.ε_pos
+  ε_le := T.ε_le
+  pl := T.pl.comp b.pl b.bij.mapsTo
+  inj := T.inj.comp b.bij.injOn b.bij.mapsTo
+  mapsTo := T.mapsTo.comp b.bij.mapsTo
+  off := fun _ hp =&gt; T.off _ (b.bij.mapsTo hp)
+  ray := by intro x t ht; change T.tube (b.map _) = _; rw [hr x t ht, T.ray x t ht]
+  terminal := by rw [Set.image_comp, b.bij.image_eq, T.terminal]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b3f032cd21de1a6">
+<h3><a href="#d-3b3f032cd21de1a6">TopComb.MW.LinearFrame.LML.ParametrizedTube.reparametrize_image</a></h3>
+<pre class="source" tabindex="0"><code>theorem reparametrize_image (hr : b.FixesRay) :
+    (T.reparametrize b hr).tube &#39;&#39; tubeDomain k D.q&#39; = T.tube &#39;&#39; tubeDomain k D.q&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8decd39cc7bba95">
+<h3><a href="#d-c8decd39cc7bba95">TopComb.MW.LinearFrame.LML.ParametrizedTube.reparametrize_boundary</a></h3>
+<pre class="source" tabindex="0"><code>theorem reparametrize_boundary (hr : b.FixesRay) :
+    (T.reparametrize b hr).tube &#39;&#39; (CubeBd (k+1) ×ˢ sphere 0 2) =
+      T.tube &#39;&#39; (CubeBd (k+1) ×ˢ sphere 0 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFraming.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyData/">TopComb.MW.LML.AssemblyData</a><a class="ref" href="../../modules/TopComb.MW.LML.TubeCube/">TopComb.MW.LML.TubeCube</a><a class="ref" href="../../modules/TopComb.Unknot.Pair/">TopComb.Unknot.Pair</a></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyEndpoint/">TopComb.MW.LML.AssemblyEndpoint</a><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyFramingAction/">TopComb.MW.LML.AssemblyFramingAction</a><a class="ref" href="../../modules/TopComb.MW.Main.LMLAssembly/">TopComb.MW.Main.LMLAssembly</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

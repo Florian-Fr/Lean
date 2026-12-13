@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Combinatorics.Pseudomanifold.Carried · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Carried</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Carried subdivisions, Sperner colorings and rainbow facets</h1>
+<p>A simplicial complex L (on vertices ι) subdivides a complex B (on vertices β) through a *carrier map* κ : ι → Finset β that sends each vertex of L to the face of B it subdivides. For a face τ of B, carriedSub L κ τ is the subcomplex of faces of L all of whose vertices are carried by faces of τ. IsCarriedSubdivision L B κ asks that each of these pieces is a weak (dim τ)-pseudomanifold whose boundary consists of the pieces over the facets of τ, that every vertex of B is subdivided by an odd number…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Combinatorics.Pseudomanifold.Carried</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d2a9848fcd0808de">
+<h3><a href="#d-d2a9848fcd0808de">TopComb.Pseudomanifold.carriedSub</a></h3>
+<p>The subcomplex of L of the faces whose vertices are all carried by subsets of τ.</p><pre class="source" tabindex="0"><code>def carriedSub (L : PreAbstractSimplicialComplex ι) (κ : ι → Finset β) (τ : Finset β) :
+    PreAbstractSimplicialComplex ι where
+  faces := {ρ | ρ ∈ L ∧ ∀ x ∈ ρ, κ x ⊆ τ}
+  isRelLowerSet_faces := by
+    rintro a ⟨haL, ha⟩
+    exact ⟨(L.isRelLowerSet_faces haL).1, fun {b} hba hb =&gt;
+      ⟨(L.isRelLowerSet_faces haL).2 hba hb, fun x hx =&gt; ha x (hba hx)⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-701ffdf0e87ad4a1">
+<h3><a href="#d-701ffdf0e87ad4a1">TopComb.Pseudomanifold.mem_carriedSub</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_carriedSub {L : PreAbstractSimplicialComplex ι} {κ : ι → Finset β} {τ : Finset β}
+    {ρ : Finset ι} : ρ ∈ carriedSub L κ τ ↔ ρ ∈ L ∧ ∀ x ∈ ρ, κ x ⊆ τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da16d7e351800439">
+<h3><a href="#d-da16d7e351800439">TopComb.Pseudomanifold.carriedSub_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem carriedSub_mono {L : PreAbstractSimplicialComplex ι} {κ : ι → Finset β} {τ τ&#39; : Finset β}
+    (h : τ ⊆ τ&#39;) : carriedSub L κ τ ≤ carriedSub L κ τ&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b8847a6c5e2dfbe">
+<h3><a href="#d-8b8847a6c5e2dfbe">TopComb.Pseudomanifold.carriedSub_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem carriedSub_le (L : PreAbstractSimplicialComplex ι) (κ : ι → Finset β) (τ : Finset β) :
+    carriedSub L κ τ ≤ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c72e0644456496ae">
+<h3><a href="#d-c72e0644456496ae">TopComb.Pseudomanifold.restrictTo</a></h3>
+<p>The faces of B contained in a vertex set X.</p><pre class="source" tabindex="0"><code>def restrictTo (B : PreAbstractSimplicialComplex β) (X : Finset β) :
+    PreAbstractSimplicialComplex β where
+  faces := {μ | μ ∈ B ∧ μ ⊆ X}
+  isRelLowerSet_faces := by
+    rintro a ⟨haB, ha⟩
+    exact ⟨(B.isRelLowerSet_faces haB).1, fun {b} hba hb =&gt;
+      ⟨(B.isRelLowerSet_faces haB).2 hba hb, hba.trans ha⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ae08eb65737e3ce">
+<h3><a href="#d-8ae08eb65737e3ce">TopComb.Pseudomanifold.mem_restrictTo</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_restrictTo {B : PreAbstractSimplicialComplex β} {X μ : Finset β} :
+    μ ∈ restrictTo B X ↔ μ ∈ B ∧ μ ⊆ X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab1212128058bff9">
+<h3><a href="#d-ab1212128058bff9">TopComb.Pseudomanifold.IsCarriedSubdivision</a></h3>
+<p>L is a subdivision of B with carrier map κ (the vertex x of L subdivides the face κ x of B): L is finite; vertices are carried by faces of B; every face of L is carried by a face of B; for every face τ of B the faces carried by τ form a weak (dim τ)-pseudomanifold whose boundary is the union of the faces carried by the facets of τ; and every vertex of B is subdivided by an odd number of vertices of L.</p><pre class="source" tabindex="0"><code>structure IsCarriedSubdivision [DecidableEq β] (L : PreAbstractSimplicialComplex ι)
+    (B : PreAbstractSimplicialComplex β) (κ : ι → Finset β) : Prop where
+  finite : L.faces.Finite
+  carrier_mem : ∀ x, ({x} : Finset ι) ∈ L → κ x ∈ B
+  exists_carrier : ∀ ρ ∈ L, ∃ τ ∈ B, ∀ x ∈ ρ, κ x ⊆ τ
+  isWeakPseudomanifold : ∀ τ ∈ B, (carriedSub L κ τ).IsWeakPseudomanifold (τ.card - 1)
+  mem_boundary_iff : ∀ τ ∈ B, 2 ≤ τ.card → ∀ ρ,
+    ρ ∈ (carriedSub L κ τ).pseudomanifoldBoundary (τ.card - 1) ↔
+      ∃ b ∈ τ, ρ ∈ carriedSub L κ (τ.erase b)
+  odd_vertices : ∀ b, ({b} : Finset β) ∈ B →
+    Odd (Set.ncard {x | ({x} : Finset ι) ∈ carriedSub L κ {b}})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-70ad9caa0a5e7ec9">
+<h3><a href="#d-70ad9caa0a5e7ec9">TopComb.Pseudomanifold.IsSpernerColoringWrt</a></h3>
+<p>A coloring c of the vertices is a Sperner coloring with respect to B (for the carrier map κ of the subdivision L of B) if every vertex of L gets a color among the vertices of the face of B it subdivides.</p><pre class="source" tabindex="0"><code>def IsSpernerColoringWrt (L : PreAbstractSimplicialComplex ι) (κ : ι → Finset β) (c : ι → β) :
+    Prop :=
+  ∀ x, ({x} : Finset ι) ∈ L → c x ∈ κ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8dbc45e3b99ae45b">
+<h3><a href="#d-8dbc45e3b99ae45b">TopComb.Pseudomanifold.IsRainbowFacet</a></h3>
+<p>A rainbow facet of a d-dimensional complex: a facet whose d + 1 vertices have pairwise distinct colors.</p><pre class="source" tabindex="0"><code>def IsRainbowFacet [DecidableEq β] (K : PreAbstractSimplicialComplex ι) (d : ℕ) (c : ι → β)
+    (F : Finset ι) : Prop :=
+  F ∈ K ∧ F.card = d + 1 ∧ (F.image c).card = d + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8bccf616cba0b1c7">
+<h3><a href="#d-8bccf616cba0b1c7">TopComb.Pseudomanifold.rainbowColorSets</a></h3>
+<p>The sets of colors of the rainbow facets.</p><pre class="source" tabindex="0"><code>def rainbowColorSets [DecidableEq β] (K : PreAbstractSimplicialComplex ι) (d : ℕ) (c : ι → β) :
+    Set (Finset β) :=
+  {S | ∃ F, IsRainbowFacet K d c F ∧ F.image c = S}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-019954ab6f9c1dae">
+<h3><a href="#d-019954ab6f9c1dae">TopComb.Pseudomanifold.finite_rainbowColorSets</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_rainbowColorSets [DecidableEq β] {K : PreAbstractSimplicialComplex ι} {d : ℕ}
+    (hK : K.faces.Finite) (c : ι → β) : (rainbowColorSets K d c).Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-048ae21c5895ab63">
+<h3><a href="#d-048ae21c5895ab63">TopComb.Pseudomanifold.singleton_mem_of_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem singleton_mem_of_mem {L : PreAbstractSimplicialComplex ι} {ρ : Finset ι} (hρ : ρ ∈ L)
+    {x : ι} (hx : x ∈ ρ) : ({x} : Finset ι) ∈ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c35d70517a142c53">
+<h3><a href="#d-c35d70517a142c53">TopComb.Pseudomanifold.mem_of_mem_of_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_of_mem_of_subset {L : PreAbstractSimplicialComplex ι} {ρ σ : Finset ι} (hσ : σ ∈ L)
+    (h : ρ ⊆ σ) (hρ : ρ.Nonempty) : ρ ∈ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6cfa62610f1b4caf">
+<h3><a href="#d-6cfa62610f1b4caf">TopComb.Pseudomanifold.nonempty_of_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem nonempty_of_mem {L : PreAbstractSimplicialComplex ι} {ρ : Finset ι} (hρ : ρ ∈ L) :
+    ρ.Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3de96ffebfed77d5">
+<h3><a href="#d-3de96ffebfed77d5">TopComb.Pseudomanifold.isBoundaryRidge_of_mem_pseudomanifoldBoundary</a></h3>
+<p>A face of cardinality d of the boundary ∂_d K is a boundary ridge.</p><pre class="source" tabindex="0"><code>theorem isBoundaryRidge_of_mem_pseudomanifoldBoundary {K : PreAbstractSimplicialComplex ι}
+    {d : ℕ} {ρ : Finset ι} (hρ : ρ ∈ K.pseudomanifoldBoundary d) (hcard : ρ.card = d) :
+    K.IsBoundaryRidge d ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3875bb2bd324642b">
+<h3><a href="#d-3875bb2bd324642b">TopComb.Pseudomanifold.mem_pseudomanifoldBoundary_of_isBoundaryRidge</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_pseudomanifoldBoundary_of_isBoundaryRidge {K : PreAbstractSimplicialComplex ι}
+    {d : ℕ} {ρ : Finset ι} (hρ : K.IsBoundaryRidge d ρ) : ρ ∈ K.pseudomanifoldBoundary d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17e1b2b8a5b2a9f8">
+<h3><a href="#d-17e1b2b8a5b2a9f8">TopComb.Pseudomanifold.IsCarriedSubdivision.card_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCarriedSubdivision.card_le (hL : IsCarriedSubdivision L B κ) {τ : Finset β}
+    (hτ : τ ∈ B) {ρ : Finset ι} (hρ : ρ ∈ carriedSub L κ τ) : ρ.card ≤ τ.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-25757cf7ca1da0f9">
+<h3><a href="#d-25757cf7ca1da0f9">TopComb.Pseudomanifold.mem_carriedSub_iff_biUnion</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_carriedSub_iff_biUnion {ρ : Finset ι} {τ : Finset β} :
+    ρ ∈ carriedSub L κ τ ↔ ρ ∈ L ∧ ρ.biUnion κ ⊆ τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cb029e3d620a874">
+<h3><a href="#d-5cb029e3d620a874">TopComb.Pseudomanifold.IsCarriedSubdivision.biUnion_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCarriedSubdivision.biUnion_mem (hL : IsCarriedSubdivision L B κ) {ρ : Finset ι}
+    (hρ : ρ ∈ L) : ρ.biUnion κ ∈ B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-280d629974ee61a2">
+<h3><a href="#d-280d629974ee61a2">TopComb.Pseudomanifold.IsCarriedSubdivision.card_le_biUnion</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCarriedSubdivision.card_le_biUnion (hL : IsCarriedSubdivision L B κ) {ρ : Finset ι}
+    (hρ : ρ ∈ L) : ρ.card ≤ (ρ.biUnion κ).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8aa9f4fa0e3f1622">
+<h3><a href="#d-8aa9f4fa0e3f1622">TopComb.Pseudomanifold.IsSpernerColoringWrt.image_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsSpernerColoringWrt.image_subset {c : ι → β} (hc : IsSpernerColoringWrt L κ c)
+    {ρ : Finset ι} {τ : Finset β} (hρ : ρ ∈ carriedSub L κ τ) : ρ.image c ⊆ τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f51db305f6297850">
+<h3><a href="#d-f51db305f6297850">TopComb.Pseudomanifold.IsCarriedSubdivision.not_isBoundaryRidge</a></h3>
+<p>A face carried by τ but by no facet of τ (it has a vertex carried by a face containing each vertex of τ) is not a boundary ridge of the piece over τ.</p><pre class="source" tabindex="0"><code>theorem IsCarriedSubdivision.not_isBoundaryRidge (hL : IsCarriedSubdivision L B κ) {τ : Finset β}
+    (hτ : τ ∈ B) (h2 : 2 ≤ τ.card) {ρ : Finset ι} (hρ : ρ.biUnion κ = τ) :
+    ¬ (carriedSub L κ τ).IsBoundaryRidge (τ.card - 1) ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-02b0be3cd9f3ef70">
+<h3><a href="#d-02b0be3cd9f3ef70">TopComb.Pseudomanifold.IsCarriedSubdivision.isBoundaryRidge_of_mem_erase</a></h3>
+<p>A ridge carried by a facet τ.erase b of τ is a boundary ridge of the piece over τ.</p><pre class="source" tabindex="0"><code>theorem IsCarriedSubdivision.isBoundaryRidge_of_mem_erase (hL : IsCarriedSubdivision L B κ)
+    {τ : Finset β} (hτ : τ ∈ B) (h2 : 2 ≤ τ.card) {b : β} (hb : b ∈ τ) {ρ : Finset ι}
+    (hρ : ρ ∈ carriedSub L κ (τ.erase b)) (hcard : ρ.card = τ.card - 1) :
+    (carriedSub L κ τ).IsBoundaryRidge (τ.card - 1) ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d6b5066ae7416dc">
+<h3><a href="#d-0d6b5066ae7416dc">TopComb.Pseudomanifold.recolor</a></h3>
+<p>The colors in A (with A.card = m) are numbered 0, …, m - 1, all other colors get the color m.</p><pre class="source" tabindex="0"><code>noncomputable def recolor (A : Finset β) {m : ℕ} (h : A.card = m) (b : β) : Fin (m + 1) :=
+  if hb : b ∈ A then Fin.castSucc (Fin.cast h (A.equivFin ⟨b, hb⟩)) else Fin.last m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f28f985f5cfeb23">
+<h3><a href="#d-2f28f985f5cfeb23">TopComb.Pseudomanifold.recolor_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem recolor_of_notMem {b : β} (hb : b ∉ A) : recolor A h b = Fin.last m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-28feb2336ec6f8e4">
+<h3><a href="#d-28feb2336ec6f8e4">TopComb.Pseudomanifold.recolor_ne_last</a></h3>
+<pre class="source" tabindex="0"><code>theorem recolor_ne_last {b : β} (hb : b ∈ A) : recolor A h b ≠ Fin.last m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0afef5aea115e98a">
+<h3><a href="#d-0afef5aea115e98a">TopComb.Pseudomanifold.recolor_injOn</a></h3>
+<pre class="source" tabindex="0"><code>theorem recolor_injOn : Set.InjOn (recolor A h) A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77eb76064df3935c">
+<h3><a href="#d-77eb76064df3935c">TopComb.Pseudomanifold.recolor_injOn_insert</a></h3>
+<pre class="source" tabindex="0"><code>theorem recolor_injOn_insert {u : β} (hu : u ∉ A) : Set.InjOn (recolor A h) (insert u A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-62af7cb05d26ed78">
+<h3><a href="#d-62af7cb05d26ed78">TopComb.Pseudomanifold.image_recolor_eq_erase_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_recolor_eq_erase_iff (S : Finset β) :
+    S.image (recolor A h) = Finset.univ.erase (Fin.last m) ↔ S = A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L228">Source · L228 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-621c7b50ec079212">
+<h3><a href="#d-621c7b50ec079212">TopComb.Pseudomanifold.image_recolor_eq_univ_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_recolor_eq_univ_iff {u : β} (hu : u ∉ A) {S : Finset β} (hS : S ⊆ insert u A) :
+    S.image (recolor A h) = Finset.univ ↔ S = insert u A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L252">Source · L252 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6405454a54aa8aa2">
+<h3><a href="#d-6405454a54aa8aa2">TopComb.Pseudomanifold.coe_image_comp_recolor</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_image_comp_recolor {c : ι → β} (ρ : Finset ι) :
+    (recolor A h ∘ c) &#39;&#39; (ρ : Set ι) = (((ρ.image c).image (recolor A h) : Finset _) :
+      Set (Fin (m + 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L267">Source · L267 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35e6548aef2ce247">
+<h3><a href="#d-35e6548aef2ce247">TopComb.Pseudomanifold.IsCarriedSubdivision.odd_ncard_rainbow</a></h3>
+<p>Sperner&#39;s lemma for carried subdivisions: for every face τ of B, a Sperner coloring colors an odd number of facets of the piece of L over τ with exactly the colors of τ.</p><pre class="source" tabindex="0"><code>theorem IsCarriedSubdivision.odd_ncard_rainbow (hL : IsCarriedSubdivision L B κ)
+    (hc : IsSpernerColoringWrt L κ c) {τ : Finset β} (hτ : τ ∈ B) :
+    Odd (Set.ncard {ρ | ρ ∈ carriedSub L κ τ ∧ ρ.card = τ.card ∧ ρ.image c = τ})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L283">Source · L283 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Pseudomanifold.lean#L24">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d91e6dcad54fe67b">
+<h3><a href="#d-d91e6dcad54fe67b">TopComb.Pseudomanifold.exists_rainbowFacet_superset</a></h3>
+<p>Lemma 4.6 of arXiv:1701.04955. Let K be a finite weak (n + 1)-pseudomanifold whose boundary is a carried subdivision of a pure n-dimensional complex B, with a Sperner coloring c. For every facet σ of B there is a rainbow facet of K whose colors contain those of σ.</p><pre class="source" tabindex="0"><code>theorem exists_rainbowFacet_superset {K : PreAbstractSimplicialComplex ι} {n : ℕ}
+    (hK : K.IsWeakPseudomanifold (n + 1)) (hKfin : K.faces.Finite) (hB : B.IsPure n)
+    (hL : IsCarriedSubdivision (K.pseudomanifoldBoundary (n + 1)) B κ)
+    (hc : IsSpernerColoringWrt (K.pseudomanifoldBoundary (n + 1)) κ c) {σ : Finset β}
+    (hσ : σ ∈ B) (hσcard : σ.card = n + 1) :
+    ∃ F, IsRainbowFacet K (n + 1) c F ∧ σ ⊆ F.image c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L365">Source · L365 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Pseudomanifold.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-265912c569ee1ee4">
+<h3><a href="#d-265912c569ee1ee4">TopComb.Pseudomanifold.IsCarriedSubdivision.isWeakPseudomanifold_carriedSub_restrictTo</a></h3>
+<p>Gluing. Let L be a carried subdivision of a pure n-dimensional complex B, and let X be a vertex set such that the faces of B inside X form a weak n-pseudomanifold. Then the faces of L carried inside X form a weak n-pseudomanifold, and its boundary ridges are the ridges carried by boundary ridges of the faces of B inside X.</p><pre class="source" tabindex="0"><code>theorem IsCarriedSubdivision.isWeakPseudomanifold_carriedSub_restrictTo
+    (hL : IsCarriedSubdivision L B κ) {n : ℕ} (hB : B.IsPure n) {X : Finset β}
+    (hX : (restrictTo B X).IsWeakPseudomanifold n) :
+    (carriedSub L κ X).IsWeakPseudomanifold n ∧ ∀ ρ,
+      (carriedSub L κ X).IsBoundaryRidge n ρ ↔
+        ρ ∈ carriedSub L κ X ∧ ρ.card = n ∧
+          (restrictTo B X).IsBoundaryRidge n (ρ.biUnion κ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Combinatorics/Pseudomanifold/Carried.lean#L434">Source · L434 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Pseudomanifold.lean#L34">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Combinatorics.Pseudomanifold.Basic/">TopComb.Combinatorics.Pseudomanifold.Basic</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.Sperner/">PaperLib.AlgebraicTopology.SimplicialComplex.Sperner</a></details>
+<details><summary>Imported by (4)</summary><a class="ref" href="../../modules/TopComb.Combinatorics.Pseudomanifold.PathFollowing/">TopComb.Combinatorics.Pseudomanifold.PathFollowing</a><a class="ref" href="../../modules/TopComb.Combinatorics.Pseudomanifold.Stacking/">TopComb.Combinatorics.Pseudomanifold.Stacking</a><a class="ref" href="../../modules/TopComb.Combinatorics.Pseudomanifold.Subdivision/">TopComb.Combinatorics.Pseudomanifold.Subdivision</a><a class="ref" href="../../modules/TopComb.Polytope.BoundaryComplex/">TopComb.Polytope.BoundaryComplex</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

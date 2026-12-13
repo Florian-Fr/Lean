@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Probability.Percolation.CorrelationInequality · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>CorrelationInequality</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Monotone Bernoulli Couplings, the Harris–FKG Inequality, and the Square-Root Trick</h1>
+<p>Building on PaperLib.Probability.Percolation.BernoulliProduct, this module establishes the two-parameter monotone coupling and positive-correlation inequalities for Bernoulli product probability measures on Boolean configuration spaces $\iota \to \mathrm{Bool}$:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Probability.Percolation.CorrelationInequality</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9a7f429a265e0ec8">
+<h3><a href="#d-9a7f429a265e0ec8">ProbabilityTheory.bernoulliPairCoupling</a></h3>
+<p>Two-site monotone Bernoulli coupling measure on $\mathrm{Bool} \times \mathrm{Bool}$ assigning mass $a$ to $(\mathrm{true}, \mathrm{true})$, $\max(b - a, 0)$ to $(\mathrm{false}, \mathrm{true})$, and $1 - b$ to $(\mathrm{false}, \mathrm{false})$.</p><pre class="source" tabindex="0"><code>noncomputable def bernoulliPairCoupling (a b : unitInterval) : Measure (Bool × Bool) :=
+  (toNNReal a : ℝ≥0∞) • Measure.dirac (true, true) +
+    ENNReal.ofReal ((b : ℝ) - (a : ℝ)) • Measure.dirac (false, true) +
+    (toNNReal (σ b) : ℝ≥0∞) • Measure.dirac (false, false)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-477ef9431f15dbf0">
+<h3><a href="#d-477ef9431f15dbf0">ProbabilityTheory.bernoulliPairCoupling_def</a></h3>
+<p>Definitional expansion of bernoulliPairCoupling.</p><pre class="source" tabindex="0"><code>theorem bernoulliPairCoupling_def (a b : unitInterval) :
+    bernoulliPairCoupling a b =
+      (toNNReal a : ℝ≥0∞) • Measure.dirac (true, true) +
+        ENNReal.ofReal ((b : ℝ) - (a : ℝ)) • Measure.dirac (false, true) +
+        (toNNReal (σ b) : ℝ≥0∞) • Measure.dirac (false, false)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cdbf0ec409c66dd6">
+<h3><a href="#d-cdbf0ec409c66dd6">ProbabilityTheory.isProbabilityMeasure_bernoulliPairCoupling</a></h3>
+<p>When $a \le b$, bernoulliPairCoupling a b is a probability measure.</p><pre class="source" tabindex="0"><code>theorem isProbabilityMeasure_bernoulliPairCoupling {a b : unitInterval} (hab : a ≤ b) :
+    IsProbabilityMeasure (bernoulliPairCoupling a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69df994893557eb3">
+<h3><a href="#d-69df994893557eb3">ProbabilityTheory.bernoulliPairCoupling_true_false</a></h3>
+<p>The monotone two-site coupling bernoulliPairCoupling a b assigns zero mass to the inverted pair $(\mathrm{true}, \mathrm{false})$.</p><pre class="source" tabindex="0"><code>theorem bernoulliPairCoupling_true_false (a b : unitInterval) :
+    bernoulliPairCoupling a b {(true, false)} = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-befd72f466b2dcef">
+<h3><a href="#d-befd72f466b2dcef">ProbabilityTheory.bernoulliMonotoneCoupling</a></h3>
+<p>Product monotone coupling measure on $(\iota \to \mathrm{Bool}) \times (\iota \to \mathrm{Bool})$ pushing $\bigotimes_{i \in \iota} \mathrm{bernoulliPairCoupling}(p_i, q_i)$ forward along $z \mapsto (i \mapsto z_i.1,\, i \mapsto z_i.2)$.</p><pre class="source" tabindex="0"><code>noncomputable def bernoulliMonotoneCoupling {ι : Type*} (p q : ι → unitInterval) :
+    Measure ((ι → Bool) × (ι → Bool)) :=
+  (Measure.infinitePi (fun i ↦ bernoulliPairCoupling (p i) (q i))).map
+    (fun z ↦ (fun i ↦ (z i).1, fun i ↦ (z i).2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da9bfa8eb6602fca">
+<h3><a href="#d-da9bfa8eb6602fca">ProbabilityTheory.bernoulliMonotoneCoupling_def</a></h3>
+<p>Definitional expansion of bernoulliMonotoneCoupling.</p><pre class="source" tabindex="0"><code>theorem bernoulliMonotoneCoupling_def {ι : Type*} (p q : ι → unitInterval) :
+    bernoulliMonotoneCoupling p q =
+      (Measure.infinitePi (fun i ↦ bernoulliPairCoupling (p i) (q i))).map
+        (fun z ↦ (fun i ↦ (z i).1, fun i ↦ (z i).2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ad1d971475cff03">
+<h3><a href="#d-2ad1d971475cff03">ProbabilityTheory.isProbabilityMeasure_bernoulliMonotoneCoupling</a></h3>
+<p>Under pointwise dominance $p \le q$, bernoulliMonotoneCoupling p q is a probability measure over any index set $\iota$.</p><pre class="source" tabindex="0"><code>theorem isProbabilityMeasure_bernoulliMonotoneCoupling {ι : Type*} {p q : ι → unitInterval}
+    (hpq : p ≤ q) :
+    IsProbabilityMeasure (bernoulliMonotoneCoupling p q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-274aac85e6130dd9">
+<h3><a href="#d-274aac85e6130dd9">ProbabilityTheory.map_fst_bernoulliMonotoneCoupling</a></h3>
+<p>Under $p \le q$, the first marginal of bernoulliMonotoneCoupling p q is bernoulliProdMeasure p.</p><pre class="source" tabindex="0"><code>theorem map_fst_bernoulliMonotoneCoupling {ι : Type*} {p q : ι → unitInterval} (hpq : p ≤ q) :
+    (bernoulliMonotoneCoupling p q).map Prod.fst = bernoulliProdMeasure p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9bd8e20deb686d3b">
+<h3><a href="#d-9bd8e20deb686d3b">ProbabilityTheory.map_snd_bernoulliMonotoneCoupling</a></h3>
+<p>Under $p \le q$, the second marginal of bernoulliMonotoneCoupling p q is bernoulliProdMeasure q.</p><pre class="source" tabindex="0"><code>theorem map_snd_bernoulliMonotoneCoupling {ι : Type*} {p q : ι → unitInterval} (hpq : p ≤ q) :
+    (bernoulliMonotoneCoupling p q).map Prod.snd = bernoulliProdMeasure q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L188">Source · L188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89606378c1870fc5">
+<h3><a href="#d-89606378c1870fc5">ProbabilityTheory.ae_le_eval_bernoulliMonotoneCoupling</a></h3>
+<p>Over an arbitrary index set $\iota$, if $p \le q$ then at each coordinate $i \in \iota$ we have $z.1(i) \le z.2(i)$ almost everywhere under bernoulliMonotoneCoupling p q.</p><pre class="source" tabindex="0"><code>theorem ae_le_eval_bernoulliMonotoneCoupling {ι : Type*} {p q : ι → unitInterval}
+    (hpq : p ≤ q) (i : ι) :
+    ∀ᵐ z ∂bernoulliMonotoneCoupling p q, z.1 i ≤ z.2 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-88c944b826985817">
+<h3><a href="#d-88c944b826985817">ProbabilityTheory.measurableSet_le_prod_bool</a></h3>
+<p>Over a countable index set $\iota$, the global order event $\{(\omega, \omega&#39;) \mid \omega \le \omega&#39;\}$ is measurable in the product $\sigma$-algebra on $(\iota \to \mathrm{Bool}) \times (\iota \to \mathrm{Bool})$.</p><pre class="source" tabindex="0"><code>theorem measurableSet_le_prod_bool (ι : Type*) [Countable ι] :
+    MeasurableSet {z : (ι → Bool) × (ι → Bool) | z.1 ≤ z.2}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L227">Source · L227 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b88908dcbf6eea1">
+<h3><a href="#d-2b88908dcbf6eea1">ProbabilityTheory.ae_le_bernoulliMonotoneCoupling</a></h3>
+<p>Over a countable index set $\iota$, if $p \le q$ then bernoulliMonotoneCoupling p q is concentrated on ordered pairs $(\omega, \omega&#39;)$ satisfying $\omega \le \omega&#39;$.</p><pre class="source" tabindex="0"><code>theorem ae_le_bernoulliMonotoneCoupling {ι : Type*} [Countable ι] {p q : ι → unitInterval}
+    (hpq : p ≤ q) :
+    ∀ᵐ z ∂bernoulliMonotoneCoupling p q, z.1 ≤ z.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L243">Source · L243 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f53ce1c7ff581e23">
+<h3><a href="#d-f53ce1c7ff581e23">ProbabilityTheory.bernoulliMonotoneCoupling_le_eq_one</a></h3>
+<p>Over a countable index set $\iota$, if $p \le q$ then bernoulliMonotoneCoupling p q assigns mass $1$ to the global order event $\{(\omega, \omega&#39;) \mid \omega \le \omega&#39;\}$.</p><pre class="source" tabindex="0"><code>theorem bernoulliMonotoneCoupling_le_eq_one {ι : Type*} [Countable ι] {p q : ι → unitInterval}
+    (hpq : p ≤ q) :
+    bernoulliMonotoneCoupling p q {z | z.1 ≤ z.2} = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L250">Source · L250 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11f6ff46dd521f2a">
+<h3><a href="#d-11f6ff46dd521f2a">ProbabilityTheory.integral_bernoulliProdMeasure_mono</a></h3>
+<p>Stochastic monotonicity of expectations: over a countable index set $\iota$, if $p \le q$ and $f : (\iota \to \mathrm{Bool}) \to \mathbb{R}$ is monotone and integrable under both bernoulliProdMeasure p and bernoulliProdMeasure q, then $\int f \, d\mathbb{P}_p \le \int f \, d\mathbb{P}_q$.</p><pre class="source" tabindex="0"><code>theorem integral_bernoulliProdMeasure_mono {ι : Type*} [Countable ι] {p q : ι → unitInterval}
+    (hpq : p ≤ q) {f : (ι → Bool) → ℝ} (hf : Monotone f)
+    (hfp : Integrable f (bernoulliProdMeasure p))
+    (hfq : Integrable f (bernoulliProdMeasure q)) :
+    ∫ ω, f ω ∂bernoulliProdMeasure p ≤ ∫ ω, f ω ∂bernoulliProdMeasure q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L263">Source · L263 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a3739840269ed941">
+<h3><a href="#d-a3739840269ed941">ProbabilityTheory.integral_bernoulliProdMeasure_anti</a></h3>
+<p>Stochastic antitonicity of expectations: over a countable index set $\iota$, if $p \le q$ and $f : (\iota \to \mathrm{Bool}) \to \mathbb{R}$ is antitone and integrable under both bernoulliProdMeasure p and bernoulliProdMeasure q, then $\int f \, d\mathbb{P}_q \le \int f \, d\mathbb{P}_p$.</p><pre class="source" tabindex="0"><code>theorem integral_bernoulliProdMeasure_anti {ι : Type*} [Countable ι] {p q : ι → unitInterval}
+    (hpq : p ≤ q) {f : (ι → Bool) → ℝ} (hf : Antitone f)
+    (hfp : Integrable f (bernoulliProdMeasure p))
+    (hfq : Integrable f (bernoulliProdMeasure q)) :
+    ∫ ω, f ω ∂bernoulliProdMeasure q ≤ ∫ ω, f ω ∂bernoulliProdMeasure p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L293">Source · L293 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3654ab65cbffc964">
+<h3><a href="#d-3654ab65cbffc964">ProbabilityTheory.bernoulliProdMeasure_real_mono_of_isUpperSet</a></h3>
+<p>Stochastic monotonicity for increasing events (ℝ-valued).</p><pre class="source" tabindex="0"><code>theorem bernoulliProdMeasure_real_mono_of_isUpperSet {ι : Type*} [Countable ι]
+    {p q : ι → unitInterval} (hpq : p ≤ q) {A : Set (ι → Bool)} (hA : IsUpperSet A)
+    (hmA : MeasurableSet A) :
+    (bernoulliProdMeasure p).real A ≤ (bernoulliProdMeasure q).real A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L310">Source · L310 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1ef8e0af8e08b09">
+<h3><a href="#d-f1ef8e0af8e08b09">ProbabilityTheory.bernoulliProdMeasure_mono_of_isUpperSet</a></h3>
+<p>Stochastic monotonicity for increasing events (ℝ≥0∞-valued).</p><pre class="source" tabindex="0"><code>theorem bernoulliProdMeasure_mono_of_isUpperSet {ι : Type*} [Countable ι]
+    {p q : ι → unitInterval} (hpq : p ≤ q) {A : Set (ι → Bool)} (hA : IsUpperSet A)
+    (hmA : MeasurableSet A) :
+    bernoulliProdMeasure p A ≤ bernoulliProdMeasure q A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba3ea981a756f50e">
+<h3><a href="#d-ba3ea981a756f50e">ProbabilityTheory.bernoulliHomMeasure_real_mono_of_isUpperSet</a></h3>
+<p>Homogeneous ℝ-valued stochastic monotonicity for increasing events.</p><pre class="source" tabindex="0"><code>theorem bernoulliHomMeasure_real_mono_of_isUpperSet {ι : Type*} [Countable ι]
+    {p q : unitInterval} (hpq : p ≤ q) {A : Set (ι → Bool)} (hA : IsUpperSet A)
+    (hmA : MeasurableSet A) :
+    (bernoulliHomMeasure ι p).real A ≤ (bernoulliHomMeasure ι q).real A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L327">Source · L327 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebebf9f9971642e1">
+<h3><a href="#d-ebebf9f9971642e1">ProbabilityTheory.bernoulliHomMeasure_mono_of_isUpperSet</a></h3>
+<p>Homogeneous ℝ≥0∞-valued stochastic monotonicity for increasing events.</p><pre class="source" tabindex="0"><code>theorem bernoulliHomMeasure_mono_of_isUpperSet {ι : Type*} [Countable ι]
+    {p q : unitInterval} (hpq : p ≤ q) {A : Set (ι → Bool)} (hA : IsUpperSet A)
+    (hmA : MeasurableSet A) :
+    bernoulliHomMeasure ι p A ≤ bernoulliHomMeasure ι q A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L334">Source · L334 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a8d162f4a362a46">
+<h3><a href="#d-5a8d162f4a362a46">ProbabilityTheory.bernoulliProdMeasure_real_anti_of_isLowerSet</a></h3>
+<p>Stochastic antitonicity for decreasing events (ℝ-valued).</p><pre class="source" tabindex="0"><code>theorem bernoulliProdMeasure_real_anti_of_isLowerSet {ι : Type*} [Countable ι]
+    {p q : ι → unitInterval} (hpq : p ≤ q) {A : Set (ι → Bool)} (hA : IsLowerSet A)
+    (hmA : MeasurableSet A) :
+    (bernoulliProdMeasure q).real A ≤ (bernoulliProdMeasure p).real A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L341">Source · L341 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-375fbefbcf4306ee">
+<h3><a href="#d-375fbefbcf4306ee">ProbabilityTheory.bernoulliProdMeasure_anti_of_isLowerSet</a></h3>
+<p>Stochastic antitonicity for decreasing events (ℝ≥0∞-valued).</p><pre class="source" tabindex="0"><code>theorem bernoulliProdMeasure_anti_of_isLowerSet {ι : Type*} [Countable ι]
+    {p q : ι → unitInterval} (hpq : p ≤ q) {A : Set (ι → Bool)} (hA : IsLowerSet A)
+    (hmA : MeasurableSet A) :
+    bernoulliProdMeasure q A ≤ bernoulliProdMeasure p A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L350">Source · L350 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32e6aae24d736b32">
+<h3><a href="#d-32e6aae24d736b32">ProbabilityTheory.integral_mul_ge_bernoulliProdMeasure_of_monotone</a></h3>
+<p>Finite-volume functional Harris inequality: for a finite index type $\iota$, parameter profile $p : \iota \to [0, 1]$, and monotone observables $f, g : (\iota \to \mathrm{Bool}) \to \mathbb{R}$, $(\int f \, d\mathbb{P}_p)(\int g \, d\mathbb{P}_p) \le \int fg \, d\mathbb{P}_p$.</p><pre class="source" tabindex="0"><code>theorem integral_mul_ge_bernoulliProdMeasure_of_monotone {ι : Type*} [Finite ι]
+    (p : ι → unitInterval) {f g : (ι → Bool) → ℝ} (hf : Monotone f) (hg : Monotone g) :
+    (∫ ω, f ω ∂bernoulliProdMeasure p) * (∫ ω, g ω ∂bernoulliProdMeasure p) ≤
+      ∫ ω, f ω * g ω ∂bernoulliProdMeasure p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L461">Source · L461 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad657bf3144797b6">
+<h3><a href="#d-ad657bf3144797b6">ProbabilityTheory.integral_mul_ge_bernoulliProdMeasure_of_antitone</a></h3>
+<p>Finite-volume functional Harris inequality for antitone observables.</p><pre class="source" tabindex="0"><code>theorem integral_mul_ge_bernoulliProdMeasure_of_antitone {ι : Type*} [Finite ι]
+    (p : ι → unitInterval) {f g : (ι → Bool) → ℝ} (hf : Antitone f) (hg : Antitone g) :
+    (∫ ω, f ω ∂bernoulliProdMeasure p) * (∫ ω, g ω ∂bernoulliProdMeasure p) ≤
+      ∫ ω, f ω * g ω ∂bernoulliProdMeasure p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L482">Source · L482 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec8e33439cf0dcd6">
+<h3><a href="#d-ec8e33439cf0dcd6">ProbabilityTheory.integral_mul_le_bernoulliProdMeasure_of_monotone_of_antitone</a></h3>
+<p>Finite-volume negative correlation inequality for monotone and antitone observables.</p><pre class="source" tabindex="0"><code>theorem integral_mul_le_bernoulliProdMeasure_of_monotone_of_antitone {ι : Type*} [Finite ι]
+    (p : ι → unitInterval) {f g : (ι → Bool) → ℝ} (hf : Monotone f) (hg : Antitone g) :
+    ∫ ω, f ω * g ω ∂bernoulliProdMeasure p ≤
+      (∫ ω, f ω ∂bernoulliProdMeasure p) * (∫ ω, g ω ∂bernoulliProdMeasure p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L490">Source · L490 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-88a18c5dbb98b725">
+<h3><a href="#d-88a18c5dbb98b725">ProbabilityTheory.bernoulliProdMeasure_real_mul_le_inter_of_isUpperSet</a></h3>
+<p>Harris–FKG inequality (ℝ-valued): over any countable index set $\iota$, two measurable increasing (upper-set) events $A, B \subseteq (\iota \to \mathrm{Bool})$ satisfy $\mathbb{P}_p(A) \, \mathbb{P}_p(B) \le \mathbb{P}_p(A \cap B)$.</p><pre class="source" tabindex="0"><code>theorem bernoulliProdMeasure_real_mul_le_inter_of_isUpperSet {ι : Type*} [Countable ι]
+    (p : ι → unitInterval) {A B : Set (ι → Bool)} (hA : IsUpperSet A) (hB : IsUpperSet B)
+    (hmA : MeasurableSet A) (hmB : MeasurableSet B) :
+    (bernoulliProdMeasure p).real A * (bernoulliProdMeasure p).real B ≤
+      (bernoulliProdMeasure p).real (A ∩ B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L732">Source · L732 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7cbb2ca1798ecb1">
+<h3><a href="#d-e7cbb2ca1798ecb1">ProbabilityTheory.bernoulliProdMeasure_mul_le_inter_of_isUpperSet</a></h3>
+<p>Harris–FKG inequality (ℝ≥0∞-valued) for measurable increasing events over a countable index set.</p><pre class="source" tabindex="0"><code>theorem bernoulliProdMeasure_mul_le_inter_of_isUpperSet {ι : Type*} [Countable ι]
+    (p : ι → unitInterval) {A B : Set (ι → Bool)} (hA : IsUpperSet A) (hB : IsUpperSet B)
+    (hmA : MeasurableSet A) (hmB : MeasurableSet B) :
+    bernoulliProdMeasure p A * bernoulliProdMeasure p B ≤ bernoulliProdMeasure p (A ∩ B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L760">Source · L760 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-15e0741d221d7b25">
+<h3><a href="#d-15e0741d221d7b25">ProbabilityTheory.bernoulliProdMeasure_real_mul_le_inter_of_isLowerSet</a></h3>
+<p>Harris–FKG inequality for decreasing events (ℝ-valued): over a countable index set, two measurable lower-set events are positively correlated under bernoulliProdMeasure p.</p><pre class="source" tabindex="0"><code>theorem bernoulliProdMeasure_real_mul_le_inter_of_isLowerSet {ι : Type*} [Countable ι]
+    (p : ι → unitInterval) {A B : Set (ι → Bool)} (hA : IsLowerSet A) (hB : IsLowerSet B)
+    (hmA : MeasurableSet A) (hmB : MeasurableSet B) :
+    (bernoulliProdMeasure p).real A * (bernoulliProdMeasure p).real B ≤
+      (bernoulliProdMeasure p).real (A ∩ B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L770">Source · L770 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6ced6fc69761bf6">
+<h3><a href="#d-b6ced6fc69761bf6">ProbabilityTheory.bernoulliProdMeasure_real_inter_le_mul_of_isUpperSet_of_isLowerSet</a></h3>
+<p>Harris–FKG negative correlation inequality (ℝ-valued): over a countable index set, a measurable upper-set event $A$ and a measurable lower-set event $B$ satisfy $\mathbb{P}_p(A \cap B) \le \mathbb{P}_p(A) \, \mathbb{P}_p(B)$.</p><pre class="source" tabindex="0"><code>theorem bernoulliProdMeasure_real_inter_le_mul_of_isUpperSet_of_isLowerSet {ι : Type*}
+    [Countable ι] (p : ι → unitInterval) {A B : Set (ι → Bool)} (hA : IsUpperSet A)
+    (hB : IsLowerSet B) (hmA : MeasurableSet A) (hmB : MeasurableSet B) :
+    (bernoulliProdMeasure p).real (A ∩ B) ≤
+      (bernoulliProdMeasure p).real A * (bernoulliProdMeasure p).real B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L791">Source · L791 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-515a76d2e336a0ef">
+<h3><a href="#d-515a76d2e336a0ef">ProbabilityTheory.bernoulliProdMeasure_mul_le_inter_of_isLowerSet</a></h3>
+<p>Harris–FKG inequality for decreasing events (ℝ≥0∞-valued) over a countable index set.</p><pre class="source" tabindex="0"><code>theorem bernoulliProdMeasure_mul_le_inter_of_isLowerSet {ι : Type*} [Countable ι]
+    (p : ι → unitInterval) {A B : Set (ι → Bool)} (hA : IsLowerSet A) (hB : IsLowerSet B)
+    (hmA : MeasurableSet A) (hmB : MeasurableSet B) :
+    bernoulliProdMeasure p A * bernoulliProdMeasure p B ≤ bernoulliProdMeasure p (A ∩ B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L804">Source · L804 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e41f2306bb2b27b7">
+<h3><a href="#d-e41f2306bb2b27b7">ProbabilityTheory.bernoulliProdMeasure_inter_le_mul_of_isUpperSet_of_isLowerSet</a></h3>
+<p>Harris–FKG negative correlation inequality (ℝ≥0∞-valued) over a countable index set.</p><pre class="source" tabindex="0"><code>theorem bernoulliProdMeasure_inter_le_mul_of_isUpperSet_of_isLowerSet {ι : Type*}
+    [Countable ι] (p : ι → unitInterval) {A B : Set (ι → Bool)} (hA : IsUpperSet A)
+    (hB : IsLowerSet B) (hmA : MeasurableSet A) (hmB : MeasurableSet B) :
+    bernoulliProdMeasure p (A ∩ B) ≤ bernoulliProdMeasure p A * bernoulliProdMeasure p B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L813">Source · L813 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5eb7da5c450e4d4f">
+<h3><a href="#d-5eb7da5c450e4d4f">ProbabilityTheory.prod_one_sub_le_one_sub_bernoulliProdMeasure_biUnion_of_isUpperSet</a></h3>
+<p>Finite-family FKG survival inequality: for a countable index set $\iota$, a finite index set $s : \mathrm{Finset}\;\alpha$, and measurable increasing events $A_j$ ($j \in s$), $\prod_{j \in s} (1 - \mathbb{P}_p(A_j)) \le 1 - \mathbb{P}_p(\bigcup_{j \in s} A_j)$.</p><pre class="source" tabindex="0"><code>theorem prod_one_sub_le_one_sub_bernoulliProdMeasure_biUnion_of_isUpperSet {ι α : Type*}
+    [Countable ι] (p : ι → unitInterval) (s : Finset α) {A : α → Set (ι → Bool)}
+    (hA : ∀ j ∈ s, IsUpperSet (A j)) (hmA : ∀ j ∈ s, MeasurableSet (A j)) :
+    ∏ j ∈ s, (1 - (bernoulliProdMeasure p).real (A j)) ≤
+      1 - (bernoulliProdMeasure p).real (⋃ j ∈ s, A j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L824">Source · L824 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c8ae4548e22c3a8">
+<h3><a href="#d-9c8ae4548e22c3a8">ProbabilityTheory.one_sub_rpow_le_sup&#39;_bernoulliProdMeasure_of_isUpperSet</a></h3>
+<p>Harris / Cox–Durrett square-root trick: for a countable index set $\iota$ and a nonempty finite family $s : \mathrm{Finset}\;\alpha$ of measurable increasing events $A_j$ ($j \in s$), $1 - (1 - \mathbb{P}_p(\bigcup_{j \in s} A_j))^{1/|s|} \le \max_{j \in s} \mathbb{P}_p(A_j)$.</p><pre class="source" tabindex="0"><code>theorem one_sub_rpow_le_sup&#39;_bernoulliProdMeasure_of_isUpperSet {ι α : Type*}
+    [Countable ι] (p : ι → unitInterval) {s : Finset α} (hs : s.Nonempty)
+    {A : α → Set (ι → Bool)} (hA : ∀ j ∈ s, IsUpperSet (A j))
+    (hmA : ∀ j ∈ s, MeasurableSet (A j)) :
+    1 - (1 - (bernoulliProdMeasure p).real (⋃ j ∈ s, A j)) ^ ((1 : ℝ) / s.card) ≤
+      s.sup&#39; hs (fun j ↦ (bernoulliProdMeasure p).real (A j))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L859">Source · L859 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00d31a5e8416d445">
+<h3><a href="#d-00d31a5e8416d445">ProbabilityTheory.exists_nontrivial_strict_fkg_witness</a></h3>
+<p>Concrete positive FKG witness on the nontrivial Boolean square Fin 2 → Bool: at uniform density $p = 1/2$, the nontrivial increasing events $A = \{\omega \mid \omega_0 \land \omega_1\}$ and $B = \{\omega \mid \omega_0\}$ satisfy strict positive correlation $\mathbb{P}_{1/2}(A) \, \mathbb{P}_{1/2}(B) &lt; \mathbb{P}_{1/2}(A \cap B)$.</p><pre class="source" tabindex="0"><code>theorem exists_nontrivial_strict_fkg_witness :
+    ∃ (p : Fin 2 → unitInterval) (A B : Set (Fin 2 → Bool)),
+      IsUpperSet A ∧ IsUpperSet B ∧ MeasurableSet A ∧ MeasurableSet B ∧
+      (bernoulliProdMeasure p).real A * (bernoulliProdMeasure p).real B &lt;
+        (bernoulliProdMeasure p).real (A ∩ B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L892">Source · L892 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c361523c0f19f0c4">
+<h3><a href="#d-c361523c0f19f0c4">ProbabilityTheory.exists_nontrivial_non_upperSet_neg_corr_witness</a></h3>
+<p>Concrete negative witness on Fin 2 → Bool: positive correlation fails when one event is not an upper set (taking $A = \{\omega \mid \omega_0 = \mathrm{true}\}$ and $C = \{\omega \mid \omega_0 = \mathrm{false}\}$ at $p = 1/2$).</p><pre class="source" tabindex="0"><code>theorem exists_nontrivial_non_upperSet_neg_corr_witness :
+    ∃ (p : Fin 2 → unitInterval) (A C : Set (Fin 2 → Bool)),
+      IsUpperSet A ∧ ¬IsUpperSet C ∧ MeasurableSet A ∧ MeasurableSet C ∧
+      (bernoulliProdMeasure p).real (A ∩ C) &lt;
+        (bernoulliProdMeasure p).real A * (bernoulliProdMeasure p).real C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Percolation/CorrelationInequality.lean#L922">Source · L922 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/PaperLib.Probability.Percolation.BernoulliProduct/">PaperLib.Probability.Percolation.BernoulliProduct</a><span class="ref muted">Mathlib.MeasureTheory.Integral.Prod</span><span class="ref muted">TauCeti.Probability.Independence.InfinitePi</span><span class="ref muted">TauCeti.Probability.ProductMeasure</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.Probability.Combinatorics.SetBernoulli.SecondMoment/">PaperLib.Probability.Combinatorics.SetBernoulli.SecondMoment</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

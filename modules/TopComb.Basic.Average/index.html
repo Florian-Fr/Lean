@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Basic.Average · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Average</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Averaging (Blueprint Lemma 1.3) and equivariant extension (Blueprint Lemma 8.4)</h1>
+<p>For a 𝔖_r-action actE on E and h : E → (Fin r → M), average actE h x = |𝔖_r|⁻¹ ∑_γ γ⁻¹ • h (γ • x) is equivariant, continuous where h is, and agrees with h wherever h is already equivariant. Combined with Tietze&#39;s extension theorem and pr, this extends an 𝔖_r-map from a closed invariant set into W to the whole space.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Basic.Average</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Average.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8bd47e57e4f3ac0d">
+<h3><a href="#d-8bd47e57e4f3ac0d">TopComb.tupAct_finset_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem tupAct_finset_sum {M : Type*} [AddCommMonoid M] {ι : Type*} (π : Equiv.Perm (Fin r))
+    (s : Finset ι) (y : ι → Fin r → M) : tupAct π (∑ k ∈ s, y k) = ∑ k ∈ s, tupAct π (y k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Average.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ca0a7f0b74e2da6">
+<h3><a href="#d-6ca0a7f0b74e2da6">TopComb.IsAct</a></h3>
+<p>actE is a (left) action of 𝔖_r.</p><pre class="source" tabindex="0"><code>structure IsAct {E : Type*} (actE : Equiv.Perm (Fin r) → E → E) : Prop where
+  one : ∀ x, actE 1 x = x
+  mul : ∀ γ σ x, actE (γ * σ) x = actE γ (actE σ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Average.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-def7fa62abd8fd80">
+<h3><a href="#d-def7fa62abd8fd80">TopComb.isAct_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem isAct_tupAct {α : Type*} : IsAct (tupAct (r := r) (α := α))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Average.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49c02f9412753695">
+<h3><a href="#d-49c02f9412753695">TopComb.average</a></h3>
+<p>Lemma 1.3. The average |𝔖_r|⁻¹ ∑_γ γ⁻¹ • h (γ • x).</p><pre class="source" tabindex="0"><code>def average (actE : Equiv.Perm (Fin r) → E → E) (h : E → Fin r → M) (x : E) : Fin r → M :=
+  ((Fintype.card (Equiv.Perm (Fin r)) : ℝ))⁻¹ • ∑ γ, tupAct γ⁻¹ (h (actE γ x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Average.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85578027eaffa8f7">
+<h3><a href="#d-85578027eaffa8f7">TopComb.average_equivariant</a></h3>
+<pre class="source" tabindex="0"><code>theorem average_equivariant {actE : Equiv.Perm (Fin r) → E → E} (hact : IsAct actE)
+    (h : E → Fin r → M) (σ : Equiv.Perm (Fin r)) (x : E) :
+    average actE h (actE σ x) = tupAct σ (average actE h x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Average.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c36595a96845ecb2">
+<h3><a href="#d-c36595a96845ecb2">TopComb.average_eq_of_equivariant</a></h3>
+<p>On points where h is already equivariant, averaging does nothing.</p><pre class="source" tabindex="0"><code>theorem average_eq_of_equivariant {actE : Equiv.Perm (Fin r) → E → E} {h : E → Fin r → M}
+    {x : E} (hx : ∀ γ, h (actE γ x) = tupAct γ (h x)) : average actE h x = h x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Average.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d9138fe2d91f60a5">
+<h3><a href="#d-d9138fe2d91f60a5">TopComb.continuousOn_average</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousOn_average [TopologicalSpace E] [TopologicalSpace M] [IsTopologicalAddGroup M]
+    [ContinuousSMul ℝ M] {actE : Equiv.Perm (Fin r) → E → E} {h : E → Fin r → M} {X : Set E}
+    (hh : ContinuousOn h X) (hcont : ∀ γ, Continuous (actE γ))
+    (hinv : ∀ γ, Set.MapsTo (actE γ) X X) : ContinuousOn (average actE h) X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Average.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1c52948eed39da7">
+<h3><a href="#d-c1c52948eed39da7">TopComb.continuous_average</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_average [TopologicalSpace E] [TopologicalSpace M] [IsTopologicalAddGroup M]
+    [ContinuousSMul ℝ M] {actE : Equiv.Perm (Fin r) → E → E} {h : E → Fin r → M}
+    (hh : Continuous h) (hcont : ∀ γ, Continuous (actE γ)) : Continuous (average actE h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Average.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da194f6883c71ed9">
+<h3><a href="#d-da194f6883c71ed9">TopComb.average_mem_W</a></h3>
+<pre class="source" tabindex="0"><code>theorem average_mem_W {d : ℕ} {actE : Equiv.Perm (Fin r) → E → E} {h : E → Fin r → Fin d → ℝ}
+    {x : E} (hx : ∀ γ, h (actE γ x) ∈ W r d) : average actE h x ∈ W r d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Average.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-acdbe455a40832c1">
+<h3><a href="#d-acdbe455a40832c1">TopComb.exists_equivariant_extension</a></h3>
+<p>Lemma 8.4 (equivariant extension). Let A be a closed invariant subset of a metric 𝔖_r-space E, and L an 𝔖_r-map A → W_r^{⊕D}. Then L extends to a continuous map E → W_r^{⊕D} that is equivariant everywhere.</p><pre class="source" tabindex="0"><code>theorem exists_equivariant_extension [MetricSpace E] {D : ℕ}
+    {actE : Equiv.Perm (Fin r) → E → E} (hact : IsAct actE) (hcont : ∀ γ, Continuous (actE γ))
+    {A : Set E} (hA : IsClosed A) (hAinv : ∀ γ, Set.MapsTo (actE γ) A A)
+    {L : E → Fin r → Fin D → ℝ} (hL : IsSrMap actE tupAct A (W r D) L) :
+    ∃ L&#39; : E → Fin r → Fin D → ℝ, Continuous L&#39; ∧ (∀ x, L&#39; x ∈ W r D) ∧
+      (∀ γ x, L&#39; (actE γ x) = tupAct γ (L&#39; x)) ∧ ∀ x ∈ A, L&#39; x = L x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/Average.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.Basic.Rep/">TopComb.Basic.Rep</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/AdmissiblePrescribable.If.Main/">AdmissiblePrescribable.If.Main</a><a class="ref" href="../../modules/AdmissiblePrescribable.Spaces.Model/">AdmissiblePrescribable.Spaces.Model</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NonlinearLL.WeightedWindow · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/NonlinearLL/">NonlinearLL</a><span>/</span>WeightedWindow</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1906.04417 &nbsp; / &nbsp; Module</span>
+<h1>Weighted control of a smoothing window</h1>
+<p>The mass of an interval of length 2*w tends to zero uniformly in its centre for every L¹ coefficient. The resulting estimate controls the real-part error of the smoothed phase in Section 5.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NonlinearLL.WeightedWindow</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-64a2726bbf042266">
+<h3><a href="#d-64a2726bbf042266">NonlinearLL.windowMass</a></h3>
+<p>The weighted mass of the part of a smoothing window lying in [0,1].</p><pre class="source" tabindex="0"><code>def windowMass (f : ℝ → ℂ) (c w : ℝ) : ℝ :=
+  ∫ x in (0 : ℝ)..1, (Icc (c - w) (c + w)).indicator (fun x =&gt; ‖f x‖) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9fae98269cf04686">
+<h3><a href="#d-9fae98269cf04686">NonlinearLL.windowMass_integrable</a></h3>
+<pre class="source" tabindex="0"><code>theorem windowMass_integrable {f : ℝ → ℂ} (hf : IntervalIntegrable f volume 0 1)
+    (c w : ℝ) :
+    IntervalIntegrable ((Icc (c - w) (c + w)).indicator (fun x =&gt; ‖f x‖)) volume 0 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-55e997a1624e4041">
+<h3><a href="#d-55e997a1624e4041">NonlinearLL.windowMass_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem windowMass_nonneg (f : ℝ → ℂ) (c w : ℝ) : 0 ≤ windowMass f c w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae9916f397358e46">
+<h3><a href="#d-ae9916f397358e46">NonlinearLL.windowMass_le_l1Dist_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem windowMass_le_l1Dist_add {f g : ℝ → ℂ}
+    (hf : IntervalIntegrable f volume 0 1) (hg : IntervalIntegrable g volume 0 1)
+    (c w : ℝ) : windowMass f c w ≤ l1Dist f g + windowMass g c w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-647d763aa263ba7f">
+<h3><a href="#d-647d763aa263ba7f">NonlinearLL.windowMass_le_of_bound</a></h3>
+<pre class="source" tabindex="0"><code>theorem windowMass_le_of_bound {f : ℝ → ℂ} (hf : IntervalIntegrable f volume 0 1)
+    {C : ℝ} (hC : 0 ≤ C) (hbound : ∀ x ∈ Icc (0 : ℝ) 1, ‖f x‖ ≤ C)
+    (c : ℝ) {w : ℝ} (hw : 0 ≤ w) : windowMass f c w ≤ 2 * C * w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e682447ec62c02e">
+<h3><a href="#d-8e682447ec62c02e">NonlinearLL.exists_windowMass_lt</a></h3>
+<p>Absolute continuity of the integral, uniformly over the centre of the window.</p><pre class="source" tabindex="0"><code>theorem exists_windowMass_lt {f : ℝ → ℂ} (hf : IntervalIntegrable f volume 0 1)
+    {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ δ &gt; 0, ∀ c w : ℝ, 0 &lt; w → w &lt; δ → windowMass f c w &lt; ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0906d7ad490c6468">
+<h3><a href="#d-0906d7ad490c6468">NonlinearLL.exists_windowMass_lt_of_le</a></h3>
+<p>A version with a closed upper bound on the width, convenient for capping.</p><pre class="source" tabindex="0"><code>theorem exists_windowMass_lt_of_le {f : ℝ → ℂ} (hf : IntervalIntegrable f volume 0 1)
+    {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ δ &gt; 0, ∀ w : ℝ, 0 &lt; w → w ≤ δ → ∀ c : ℝ, windowMass f c w &lt; ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-55abfab47f43ece1">
+<h3><a href="#d-55abfab47f43ece1">NonlinearLL.realError</a></h3>
+<p>Weighted real-part error relative to a scalar target.</p><pre class="source" tabindex="0"><code>def realError (f : ℝ → ℂ) (g : SmoothMono) (a : ℝ) : ℝ :=
+  ∫ x in (0 : ℝ)..1, ‖f x‖ * |(phase g x).re - a|</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e8f22ac43417167">
+<h3><a href="#d-6e8f22ac43417167">NonlinearLL.realError_integrable</a></h3>
+<pre class="source" tabindex="0"><code>theorem realError_integrable {f : ℝ → ℂ} (hf : IntervalIntegrable f volume 0 1)
+    (g : SmoothMono) (a : ℝ) :
+    IntervalIntegrable (fun x =&gt; ‖f x‖ * |(phase g x).re - a|) volume 0 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0db7311d4a6cd80">
+<h3><a href="#d-a0db7311d4a6cd80">NonlinearLL.realError_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem realError_nonneg (f : ℝ → ℂ) (g : SmoothMono) (a : ℝ) :
+    0 ≤ realError f g a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9728a5ce089cd638">
+<h3><a href="#d-9728a5ce089cd638">NonlinearLL.realError_rho</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem realError_rho (f : ℝ → ℂ) (g : SmoothMono) (a : ℝ) :
+    realError f (rho g) (-a) = realError f g a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-602c6c05fffd578d">
+<h3><a href="#d-602c6c05fffd578d">NonlinearLL.realError_planner_le</a></h3>
+<p>The weighted splice estimate used to propagate the Section 5 invariant.</p><pre class="source" tabindex="0"><code>theorem realError_planner_le {f : ℝ → ℂ} (hf : IntervalIntegrable f volume 0 1)
+    {w a : ℝ} (hw : 0 &lt; w) (ha : |a| ≤ 1)
+    (g₀ g₁ : SmoothMono) (hg : g₀ ≤ g₁) (t : ℝ) :
+    realError f (planner w g₀ g₁ t) a ≤ realError f g₀ a + realError f g₁ a +
+      2 * windowMass f (windowCenter w t) w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3decba25a9429909">
+<h3><a href="#d-3decba25a9429909">NonlinearLL.abs_target_mul_integral_le_realError</a></h3>
+<p>At a zero of a real-coefficient constraint, the real-part error controls the target scalar times the coefficient&#39;s mean.</p><pre class="source" tabindex="0"><code>theorem abs_target_mul_integral_le_realError {f : ℝ → ℝ}
+    (hf : IntervalIntegrable f volume 0 1) (g : SmoothMono) (a : ℝ)
+    (hzero : (∫ x in (0 : ℝ)..1, (f x : ℂ) * phase g x) = 0) :
+    |a * (∫ x in (0 : ℝ)..1, f x)| ≤ realError (fun x =&gt; (f x : ℂ)) g a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1906.04417/NonlinearLL/WeightedWindow.lean#L171">Source · L171 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1906.04417/">A nonlinear Lazarev-Lieb theorem: L2-orthogonality via motion planning</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/NonlinearLL.Integrals/">NonlinearLL.Integrals</a><a class="ref" href="../../modules/NonlinearLL.LiftedPlanner/">NonlinearLL.LiftedPlanner</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/NonlinearLL.Quantitative/">NonlinearLL.Quantitative</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

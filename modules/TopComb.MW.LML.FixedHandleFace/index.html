@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.FixedHandleFace · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>FixedHandleFace</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The dividing ball of an angular handle</h1>
+<p>Cut the fixed-sheet spanning disk and ribbon at a common regular value of the last angular coordinate. In the same neighborhood that parametrizes the wide ribbon, the wall is a PL ball of codimension one. Its boundary is exactly its intersection with the fixed neighborhood boundary.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.FixedHandleFace</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleFace.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-24010ffb2d20e287">
+<h3><a href="#d-24010ffb2d20e287">TopComb.MW.LinearFrame.LML.exists_angular_height_for</a></h3>
+<p>Extend a prescribed linear angular coordinate over the original cube, retaining its value on the entire cap and tube and separating the outer boundary.</p><pre class="source" tabindex="0"><code>theorem exists_angular_height_for (P : FixedHandleDisk D) (T : ExtendedTube D A)
+    (hend : ∀ x ∈ CubeBd (k+1), A (x,1) = D.u x) (L : V (k+1) →L[ℝ] ℝ) :
+    ∃ f : V nr → ℝ, TauCeti.IsPLOn f (Cube nr) ∧
+      (∀ x : Cube (k+1), f (P.chart.toHomeomorph x) = L x) ∧
+      (∀ z ∈ ribbonDomain k D.q&#39; 3, f (T.tube z) = L z.1) ∧ ∀ x ∈ CubeBd nr, f x = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleFace.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9326f8f41b32a8c9">
+<h3><a href="#d-9326f8f41b32a8c9">TopComb.MW.LinearFrame.LML.exists_angular_height</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_angular_height (P : FixedHandleDisk D) (T : ExtendedTube D A)
+    (hend : ∀ x ∈ CubeBd (k+1), A (x,1) = D.u x) :
+    ∃ f : V nr → ℝ, TauCeti.IsPLOn f (Cube nr) ∧
+      (∀ x : Cube (k+1), f (P.chart.toHomeomorph x) = x.val (Fin.last k)) ∧
+      (∀ z ∈ ribbonDomain k D.q&#39; 3, f (T.tube z) = z.1 (Fin.last k)) ∧ ∀ x ∈ CubeBd nr, f x = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleFace.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b2df08d22604aa7">
+<h3><a href="#d-7b2df08d22604aa7">TopComb.MW.LinearFrame.LML.FixedHandleFace</a></h3>
+<p>The actual common face, before recognition of the two complementary halves.</p><pre class="source" tabindex="0"><code>structure FixedHandleFace (T : ExtendedTube D A) where
+  collar : CollaredTube T.toParametrizedTube
+  exact_wide : collar.wide = T.tube
+  radius_lt : collar.radius &lt; 3
+  height : V nr → ℝ
+  pl : TauCeti.IsPLOn height (Cube nr)
+  level : ℝ
+  in_interval : level ∈ Ioo (-1) 1
+  angular : ∀ z ∈ ribbonDomain k D.q&#39; 3, height (T.tube z) = z.1 (Fin.last k)
+  face_ball : IsPLBallE (nr-1) (collar.ballSet ∩ {z | height z = level})
+  face_boundary : plBoundary (nr-1) (collar.ballSet ∩ {z | height z = level}) =
+    plBoundary nr collar.ballSet ∩ {z | height z = level}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleFace.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-653aae3d376cd500">
+<h3><a href="#d-653aae3d376cd500">TopComb.MW.LinearFrame.LML.FixedHandleDisk.eventually_face</a></h3>
+<p>At each regular angular level the face and its exact boundary are recognized for every sufficiently small ambient neighborhood radius.</p><pre class="source" tabindex="0"><code>theorem FixedHandleDisk.eventually_face (P : FixedHandleDisk D) (T : ExtendedTube D A)
+    (hend : ∀ x ∈ CubeBd (k+1), A (x,1) = D.u x) (S : FixedSpine T.toParametrizedTube)
+    (hS : S.carrier = P.piece T univ) {f ψ : V nr → ℝ} (hf : TauCeti.IsPLOn f (Cube nr))
+    (fc : ∀ x : Cube (k+1), f (P.chart.toHomeomorph x) = x.val (Fin.last k))
+    (ft : ∀ z ∈ ribbonDomain k D.q&#39; 3, f (T.tube z) = z.1 (Fin.last k)) (fr : ∀ x ∈ CubeBd nr, f x=2)
+    {t : ℝ} (ht : t ∈ Ioo (-1) 1)
+    (charts : ∀ x ∈ interior (Cube nr), f x=t → IsPLInteriorPoint (nr-1) {z ∈ Cube nr | f z=t} x)
+    (hψ : IsNbhdFn (Cube nr) S.carrier ψ) : ∀ᶠ s in 𝓝[&gt;] (0:ℝ),
+    let N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleFace.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a3f9d587acd2bb9d">
+<h3><a href="#d-a3f9d587acd2bb9d">TopComb.MW.LinearFrame.LML.exists_fixedHandleFace</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_fixedHandleFace (T : ExtendedTube D A) (hm : 2*k+3 ≤ ni+nr-d)
+    (hend : ∀ x ∈ CubeBd (k+1), A (x,1) = D.u x) : Nonempty (FixedHandleFace T)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleFace.lean#L142">Source · L142 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/LML.lean#L307">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedHandleGauge/">TopComb.MW.LML.FixedHandleGauge</a><a class="ref" href="../../modules/TopComb.MW.LML.FixedRegularWall/">TopComb.MW.LML.FixedRegularWall</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedHandleTower/">TopComb.MW.LML.FixedHandleTower</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

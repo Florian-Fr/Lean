@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.AlgebraicTopology.SimplicialComplex.NerveHomotopyColimit · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>NerveHomotopyColimit</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Hatcher&#39;s Homotopy Colimit Space for Open Covers</h1>
+<p>This module constructs Hatcher&#39;s homotopy colimit space $\Delta X$ associated with a family U : ι → Set X of nonempty subsets of a topological space X, establishes its weak-topology universal properties and canonical projections to X and (nerve U hU).Realization, and proves under standard Lean axioms (propext, Classical.choice, Quot.sound) the first half of Hatcher&#39;s Proposition 4G.2: when U is an open cover of a paracompact normal space X, the space projection $\Delta X \to X$ is a homotopy equ…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.AlgebraicTopology.SimplicialComplex.NerveHomotopyColimit</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e48cbf44b65b6019">
+<h3><a href="#d-e48cbf44b65b6019">AbstractSimplicialComplex.NerveHomotopyColimit</a></h3>
+<p>Hatcher&#39;s homotopy colimit $\Delta X$ associated with a family U : ι → Set X of nonempty subsets of X: pairs (x, t) in X × (nerve U hU).Realization such that x ∈ U i for every vertex i in the barycentric support of t.</p><pre class="source" tabindex="0"><code>structure NerveHomotopyColimit {X : Type u} {ι : Type v}
+    (U : ι → Set X) (hU : ∀ i, (U i).Nonempty) : Type (max u v) where
+   
+  point : X
+   
+  coord : (nerve U hU).Realization
+   
+  mem_of_mem_support : ∀ i ∈ coord.1.support, point ∈ U i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11e6f414c05ed523">
+<h3><a href="#d-11e6f414c05ed523">AbstractSimplicialComplex.NerveHomotopyColimit.faceMap</a></h3>
+<p>The canonical face chart U_σ × Δ^σ → NerveHomotopyColimit U hU associated with a face σ of nerve U hU.</p><pre class="source" tabindex="0"><code>def faceMap (σ : Face (nerve U hU)) :
+    ↥(⋂ i ∈ σ.1, U i) × StandardSimplex σ.1 → NerveHomotopyColimit U hU :=
+  fun p ↦
+    ⟨p.1.1, faceInclusion (nerve U hU) σ p.2, fun i hi ↦ by
+      rw [faceInclusion_val] at hi
+      exact Set.mem_iInter₂.mp p.1.2 i (StandardSimplex.support_subset p.2 hi)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7cfd257c0871160">
+<h3><a href="#d-d7cfd257c0871160">AbstractSimplicialComplex.NerveHomotopyColimit.faceMap_point</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceMap_point (σ : Face (nerve U hU))
+    (p : ↥(⋂ i ∈ σ.1, U i) × StandardSimplex σ.1) :
+    (faceMap U hU σ p).point = p.1.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c8699cfa4dde303">
+<h3><a href="#d-2c8699cfa4dde303">AbstractSimplicialComplex.NerveHomotopyColimit.faceMap_coord</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceMap_coord (σ : Face (nerve U hU))
+    (p : ↥(⋂ i ∈ σ.1, U i) × StandardSimplex σ.1) :
+    (faceMap U hU σ p).coord = faceInclusion (nerve U hU) σ p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32611a9d90e226cc">
+<h3><a href="#d-32611a9d90e226cc">AbstractSimplicialComplex.NerveHomotopyColimit.continuous_faceMap</a></h3>
+<p>Every face chart faceMap U hU σ is continuous for the weak topology.</p><pre class="source" tabindex="0"><code>theorem continuous_faceMap (σ : Face (nerve U hU)) : Continuous (faceMap U hU σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c1423720f72f3a9">
+<h3><a href="#d-5c1423720f72f3a9">AbstractSimplicialComplex.NerveHomotopyColimit.isClosed_iff_faceMap</a></h3>
+<p>A subset of NerveHomotopyColimit U hU is closed if and only if its preimage under every face chart is closed.</p><pre class="source" tabindex="0"><code>theorem isClosed_iff_faceMap {s : Set (NerveHomotopyColimit U hU)} :
+    IsClosed s ↔ ∀ σ : Face (nerve U hU), IsClosed (faceMap U hU σ ⁻¹&#39; s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b55c44613e985f9">
+<h3><a href="#d-4b55c44613e985f9">AbstractSimplicialComplex.NerveHomotopyColimit.continuous_iff_faceMap</a></h3>
+<p>A map out of NerveHomotopyColimit U hU is continuous if and only if its composition with every face chart is continuous.</p><pre class="source" tabindex="0"><code>theorem continuous_iff_faceMap {Y : Type*} [TopologicalSpace Y]
+    {f : NerveHomotopyColimit U hU → Y} :
+    Continuous f ↔ ∀ σ : Face (nerve U hU), Continuous (f ∘ faceMap U hU σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3504d2b8a1a2519d">
+<h3><a href="#d-3504d2b8a1a2519d">AbstractSimplicialComplex.NerveHomotopyColimit.isQuotientMap_sigmaFaceMap</a></h3>
+<p>The coproduct of all face charts is a quotient map onto NerveHomotopyColimit U hU.</p><pre class="source" tabindex="0"><code>theorem isQuotientMap_sigmaFaceMap :
+    IsQuotientMap (fun p : Σ σ : Face (nerve U hU), ↥(⋂ i ∈ σ.1, U i) × StandardSimplex σ.1 ↦
+      faceMap U hU p.1 p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd2878cf5cce6230">
+<h3><a href="#d-bd2878cf5cce6230">AbstractSimplicialComplex.NerveHomotopyColimit.continuous_prod_iff</a></h3>
+<p>Continuity criterion for maps out of Z × NerveHomotopyColimit U hU when Z is locally compact: a map is continuous if and only if it is continuous on Z × (U_σ × Δ^σ) for every face σ.</p><pre class="source" tabindex="0"><code>theorem continuous_prod_iff {Z Y : Type*} [TopologicalSpace Z] [LocallyCompactSpace Z]
+    [TopologicalSpace Y] {g : Z × NerveHomotopyColimit U hU → Y} :
+    Continuous g ↔ ∀ σ : Face (nerve U hU),
+      Continuous fun p : Z × (↥(⋂ i ∈ σ.1, U i) × StandardSimplex σ.1) ↦
+        g (p.1, faceMap U hU σ p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f8c8e8e25906852">
+<h3><a href="#d-5f8c8e8e25906852">AbstractSimplicialComplex.NerveHomotopyColimit.projSpace</a></h3>
+<p>The canonical continuous projection NerveHomotopyColimit U hU → X.</p><pre class="source" tabindex="0"><code>def projSpace : C(NerveHomotopyColimit U hU, X) where
+  toFun := NerveHomotopyColimit.point
+  continuous_toFun := (continuous_iff_faceMap U hU).2 fun _ ↦
+    continuous_subtype_val.comp continuous_fst</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-619de7d6a88f42bf">
+<h3><a href="#d-619de7d6a88f42bf">AbstractSimplicialComplex.NerveHomotopyColimit.projRealization</a></h3>
+<p>The canonical continuous projection NerveHomotopyColimit U hU → (nerve U hU).Realization.</p><pre class="source" tabindex="0"><code>def projRealization : C(NerveHomotopyColimit U hU, (nerve U hU).Realization) where
+  toFun := NerveHomotopyColimit.coord
+  continuous_toFun := (continuous_iff_faceMap U hU).2 fun σ ↦
+    (continuous_faceInclusion (nerve U hU) σ).comp continuous_snd</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5fe401d817295e5">
+<h3><a href="#d-e5fe401d817295e5">AbstractSimplicialComplex.NerveHomotopyColimit.projSpace_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem projSpace_apply (z : NerveHomotopyColimit U hU) : projSpace U hU z = z.point</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L188">Source · L188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2ec38739caf4166">
+<h3><a href="#d-f2ec38739caf4166">AbstractSimplicialComplex.NerveHomotopyColimit.projRealization_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem projRealization_apply (z : NerveHomotopyColimit U hU) :
+    projRealization U hU z = z.coord</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d8ce789ae06384f4">
+<h3><a href="#d-d8ce789ae06384f4">AbstractSimplicialComplex.NerveHomotopyColimit.projSpace_faceMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem projSpace_faceMap (σ : Face (nerve U hU))
+    (p : ↥(⋂ i ∈ σ.1, U i) × StandardSimplex σ.1) :
+    projSpace U hU (faceMap U hU σ p) = p.1.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc58d2670aabd982">
+<h3><a href="#d-fc58d2670aabd982">AbstractSimplicialComplex.NerveHomotopyColimit.projRealization_faceMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem projRealization_faceMap (σ : Face (nerve U hU))
+    (p : ↥(⋂ i ∈ σ.1, U i) × StandardSimplex σ.1) :
+    projRealization U hU (faceMap U hU σ p) = faceInclusion (nerve U hU) σ p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6dcbce9a17171173">
+<h3><a href="#d-6dcbce9a17171173">AbstractSimplicialComplex.nerveHomotopyColimit_homotopyEquiv_space</a></h3>
+<p>Space projection homotopy equivalence (Hatcher, Prop. 4G.2, first half): For any open cover U of a paracompact normal space X by nonempty open sets, Hatcher&#39;s homotopy colimit NerveHomotopyColimit U hU is homotopy equivalent to X via NerveHomotopyColimit.projSpace.</p><pre class="source" tabindex="0"><code>theorem nerveHomotopyColimit_homotopyEquiv_space
+    {X : Type u} [TopologicalSpace X] [ParacompactSpace X] [NormalSpace X]
+    {ι : Type v} (U : ι → Set X) (hopen : ∀ i, IsOpen (U i))
+    (hU : ∀ i, (U i).Nonempty) (hcover : ⋃ i, U i = Set.univ) :
+    Nonempty (NerveHomotopyColimit U hU ≃ₕ X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveHomotopyColimit.lean#L376">Source · L376 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.MetricComplex/">PaperLib.AlgebraicTopology.SimplicialComplex.MetricComplex</a><span class="ref muted">Mathlib.Topology.Compactness.Paracompact</span><span class="ref muted">Mathlib.Topology.Homotopy.Equiv</span><span class="ref muted">Mathlib.Topology.PartitionOfUnity</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Nerve.HomotopyNerveMap/">TopComb.Nerve.HomotopyNerveMap</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.HomotopyNerve/">PaperLib.AlgebraicTopology.SimplicialComplex.HomotopyNerve</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

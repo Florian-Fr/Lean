@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Combinatorics.Hypergraph.FractionalMatching · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>FractionalMatching</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Fractional Matchings, Extreme-Point Support Reduction, and Farkas LP Duality</h1>
+<p>This module develops linear-programming fractional matchings on finite set-based hypergraphs (Hypergraph V), integral indicator embeddings, subhypergraph monotonicity and restriction, weak and strong Farkas duality between fractional matchings and fractional vertex covers, Carathéodory extreme-point support reduction to linearly independent tight-vertex incidence vectors (all proved under standard Lean axioms), and the non-bipartite LP-gap witness on triangleHypergraphFinThree.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Combinatorics.Hypergraph.FractionalMatching</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b0984a5030d834c4">
+<h3><a href="#d-b0984a5030d834c4">Hypergraph.IsFracMatching&#39;</a></h3>
+<p>On a finite ground type V, a hyperedge weight w : Set V → ℝ is a *fractional matching* of H if w is nonnegative everywhere, vanishes outside E(H), and assigns total incident weight at most 1 to every vertex v : V.</p><pre class="source" tabindex="0"><code>def IsFracMatching&#39; (H : Hypergraph V) (w : Set V → ℝ) : Prop :=
+  (∀ e, 0 ≤ w e) ∧ (∀ e, e ∉ E(H) → w e = 0) ∧
+    ∀ v : V, ∑ e ∈ (Set.toFinite (H.incEdges v)).toFinset, w e ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0843fac819cc562c">
+<h3><a href="#d-0843fac819cc562c">Hypergraph.isFracMatching_iff&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem isFracMatching_iff&#39; {H : Hypergraph V} {w : Set V → ℝ} :
+    H.IsFracMatching&#39; w ↔
+      (∀ e, 0 ≤ w e) ∧ (∀ e, e ∉ E(H) → w e = 0) ∧
+        ∀ v : V, ∑ e ∈ (Set.toFinite (H.incEdges v)).toFinset, w e ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5457afa8bccb953d">
+<h3><a href="#d-5457afa8bccb953d">Hypergraph.IsFracMatching&#39;.nonneg</a></h3>
+<p>Every fractional matching assigns nonnegative weight to each subset e : Set V.</p><pre class="source" tabindex="0"><code>theorem IsFracMatching&#39;.nonneg {H : Hypergraph V} {w : Set V → ℝ}
+    (hw : H.IsFracMatching&#39; w) (e : Set V) : 0 ≤ w e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12c9f210ac6fc19e">
+<h3><a href="#d-12c9f210ac6fc19e">Hypergraph.IsFracMatching&#39;.eq_zero_of_notMem</a></h3>
+<p>Every fractional matching vanishes outside E(H).</p><pre class="source" tabindex="0"><code>theorem IsFracMatching&#39;.eq_zero_of_notMem {H : Hypergraph V} {w : Set V → ℝ}
+    (hw : H.IsFracMatching&#39; w) {e : Set V} (he : e ∉ E(H)) : w e = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b660d8f9982d7967">
+<h3><a href="#d-b660d8f9982d7967">Hypergraph.IsFracMatching&#39;.sum_incEdges_le_one</a></h3>
+<p>Every fractional matching assigns incident weight at most 1 at each vertex v : V.</p><pre class="source" tabindex="0"><code>theorem IsFracMatching&#39;.sum_incEdges_le_one {H : Hypergraph V} {w : Set V → ℝ}
+    (hw : H.IsFracMatching&#39; w) (v : V) :
+    ∑ e ∈ (Set.toFinite (H.incEdges v)).toFinset, w e ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93c85ecddd014b69">
+<h3><a href="#d-93c85ecddd014b69">Hypergraph.isFracMatching_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem isFracMatching_zero (H : Hypergraph V) : H.IsFracMatching&#39; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-460b75fafa49dc6a">
+<h3><a href="#d-460b75fafa49dc6a">Hypergraph.fracMatchingWeight</a></h3>
+<p>The *fractional matching weight* of w : Set V → ℝ on H: the finite sum of w e over e ∈ E(H).</p><pre class="source" tabindex="0"><code>noncomputable def fracMatchingWeight (H : Hypergraph V) (w : Set V → ℝ) : ℝ :=
+  ∑ e ∈ (Set.toFinite E(H)).toFinset, w e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a96cafdd9634ab59">
+<h3><a href="#d-a96cafdd9634ab59">Hypergraph.fracMatchingWeight_def</a></h3>
+<pre class="source" tabindex="0"><code>lemma fracMatchingWeight_def (H : Hypergraph V) (w : Set V → ℝ) :
+    H.fracMatchingWeight w = ∑ e ∈ (Set.toFinite E(H)).toFinset, w e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-134c6375b25bff56">
+<h3><a href="#d-134c6375b25bff56">Hypergraph.fracMatchingWeight_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem fracMatchingWeight_zero (H : Hypergraph V) : H.fracMatchingWeight 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97f7fb38fabf27b3">
+<h3><a href="#d-97f7fb38fabf27b3">Hypergraph.bot_fracMatchingWeight</a></h3>
+<pre class="source" tabindex="0"><code>theorem bot_fracMatchingWeight (w : Set V → ℝ) : (⊥ : Hypergraph V).fracMatchingWeight w = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-262815073456a9a2">
+<h3><a href="#d-262815073456a9a2">Hypergraph.trivialOn_fracMatchingWeight</a></h3>
+<pre class="source" tabindex="0"><code>theorem trivialOn_fracMatchingWeight (s : Set V) (w : Set V → ℝ) :
+    (trivialOn s).fracMatchingWeight w = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-adabd5f1ca83e90b">
+<h3><a href="#d-adabd5f1ca83e90b">Hypergraph.IsFracMatching&#39;.fracMatchingWeight_nonneg</a></h3>
+<p>Every fractional matching of H has nonnegative total weight.</p><pre class="source" tabindex="0"><code>theorem IsFracMatching&#39;.fracMatchingWeight_nonneg {H : Hypergraph V} {w : Set V → ℝ}
+    (hw : H.IsFracMatching&#39; w) : 0 ≤ H.fracMatchingWeight w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8a1a0ae97558e5e">
+<h3><a href="#d-f8a1a0ae97558e5e">Hypergraph.IsMatching.isFracMatching_indicator</a></h3>
+<p>The {0, 1}-indicator M.indicator 1 of any integral matching M of H is a fractional matching of H.</p><pre class="source" tabindex="0"><code>theorem IsMatching.isFracMatching_indicator {H : Hypergraph V} {M : Set (Set V)}
+    (hM : H.IsMatching M) : H.IsFracMatching&#39; (M.indicator 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f0fbab98eacfde3">
+<h3><a href="#d-7f0fbab98eacfde3">Hypergraph.IsMatching.fracMatchingWeight_indicator</a></h3>
+<p>The fractional matching weight of the indicator M.indicator 1 of a matching M of H equals (M.ncard : ℝ).</p><pre class="source" tabindex="0"><code>theorem IsMatching.fracMatchingWeight_indicator {H : Hypergraph V} {M : Set (Set V)}
+    (hM : H.IsMatching M) : H.fracMatchingWeight (M.indicator 1) = (M.ncard : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f33b1eb18385079">
+<h3><a href="#d-2f33b1eb18385079">Hypergraph.IsSubhypergraph.isFracMatching</a></h3>
+<p>Every fractional matching of a subhypergraph H₁ of H₂ is also a fractional matching of H₂ with identical total weight.</p><pre class="source" tabindex="0"><code>theorem IsSubhypergraph.isFracMatching {H₁ H₂ : Hypergraph V} (hsub : H₁.IsSubhypergraph H₂)
+    {w : Set V → ℝ} (hw : H₁.IsFracMatching&#39; w) :
+    H₂.IsFracMatching&#39; w ∧ H₂.fracMatchingWeight w = H₁.fracMatchingWeight w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb7524c9312d597d">
+<h3><a href="#d-fb7524c9312d597d">Hypergraph.IsSubhypergraph.isFracMatching_indicator</a></h3>
+<p>Restricting a fractional matching w of H₂ to E(H₁) for a subhypergraph H₁ of H₂ produces a fractional matching of H₁ of weight ∑ e ∈ E(H₁), w e.</p><pre class="source" tabindex="0"><code>theorem IsSubhypergraph.isFracMatching_indicator {H₁ H₂ : Hypergraph V}
+    (hsub : H₁.IsSubhypergraph H₂) {w : Set V → ℝ} (hw : H₂.IsFracMatching&#39; w) :
+    H₁.IsFracMatching&#39; (E(H₁).indicator w) ∧
+      H₁.fracMatchingWeight (E(H₁).indicator w) = ∑ e ∈ (Set.toFinite E(H₁)).toFinset, w e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc0f73191a9c19ea">
+<h3><a href="#d-bc0f73191a9c19ea">Hypergraph.IsFracMatching&#39;.fracMatchingWeight_le_fracVertexCoverCost</a></h3>
+<p>Hypergraph fractional LP weak duality. On a finite ground type V, every fractional matching w of H and every fractional vertex cover y of H satisfy H.fracMatchingWeight w ≤ fracVertexCoverCost y.</p><pre class="source" tabindex="0"><code>theorem IsFracMatching&#39;.fracMatchingWeight_le_fracVertexCoverCost {H : Hypergraph V}
+    {w : Set V → ℝ} {y : V → ℝ} (hw : H.IsFracMatching&#39; w) (hy : H.IsFracVertexCover y) :
+    H.fracMatchingWeight w ≤ fracVertexCoverCost y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L234">Source · L234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2eec79bc2b4f1042">
+<h3><a href="#d-2eec79bc2b4f1042">Hypergraph.HasNonemptyEdges.exists_optimal_isFracMatching_and_isFracVertexCover</a></h3>
+<p>Strong Farkas primal-dual attainment for hypergraph matchings and vertex covers. On a finite ground type V, if H has nonempty hyperedges, there exist a fractional matching w of H and a fractional vertex cover y of H attaining equal objective values H.fracMatchingWeight w = fracVertexCoverCost y.</p><pre class="source" tabindex="0"><code>theorem HasNonemptyEdges.exists_optimal_isFracMatching_and_isFracVertexCover {H : Hypergraph V}
+    (hne : H.HasNonemptyEdges) :
+    ∃ (w : Set V → ℝ) (y : V → ℝ),
+      H.IsFracMatching&#39; w ∧ H.IsFracVertexCover y ∧
+        H.fracMatchingWeight w = fracVertexCoverCost y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48167213683ac608">
+<h3><a href="#d-48167213683ac608">Hypergraph.HasNonemptyEdges.exists_isFracVertexCover_cost_le_iff</a></h3>
+<p>Strong Farkas LP duality for fractional vertex covers. On a finite ground type V, if H has nonempty hyperedges, there exists a fractional vertex cover of H of cost at most B if and only if every fractional matching of H has total weight at most B.</p><pre class="source" tabindex="0"><code>theorem HasNonemptyEdges.exists_isFracVertexCover_cost_le_iff {H : Hypergraph V}
+    (hne : H.HasNonemptyEdges) (B : ℝ) :
+    (∃ y : V → ℝ, H.IsFracVertexCover y ∧ fracVertexCoverCost y ≤ B) ↔
+      ∀ w : Set V → ℝ, H.IsFracMatching&#39; w → H.fracMatchingWeight w ≤ B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L386">Source · L386 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-990c94d154e47e90">
+<h3><a href="#d-990c94d154e47e90">Hypergraph.HasNonemptyEdges.exists_isFracMatching_weight_ge_iff</a></h3>
+<p>Strong Farkas LP duality for fractional matchings. On a finite ground type V, if H has nonempty hyperedges, there exists a fractional matching of H of total weight at least B if and only if every fractional vertex cover of H has cost at least B.</p><pre class="source" tabindex="0"><code>theorem HasNonemptyEdges.exists_isFracMatching_weight_ge_iff {H : Hypergraph V}
+    (hne : H.HasNonemptyEdges) (B : ℝ) :
+    (∃ w : Set V → ℝ, H.IsFracMatching&#39; w ∧ B ≤ H.fracMatchingWeight w) ↔
+      ∀ y : V → ℝ, H.IsFracVertexCover y → B ≤ fracVertexCoverCost y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L398">Source · L398 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd84284eaf502533">
+<h3><a href="#d-cd84284eaf502533">Hypergraph.vertexLoad</a></h3>
+<p>The *incident load* H.vertexLoad w v of a hyperedge weight w : Set V → ℝ at vertex v : V, equal to the finite sum of w e over all incident hyperedges e ∈ H.incEdges v.</p><pre class="source" tabindex="0"><code>noncomputable def vertexLoad (H : Hypergraph V) (w : Set V → ℝ) (v : V) : ℝ :=
+  ∑ e ∈ (Set.toFinite (H.incEdges v)).toFinset, w e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L415">Source · L415 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48382255a4b72028">
+<h3><a href="#d-48382255a4b72028">Hypergraph.vertexLoad_def</a></h3>
+<pre class="source" tabindex="0"><code>lemma vertexLoad_def (H : Hypergraph V) (w : Set V → ℝ) :
+    H.vertexLoad w = fun v ↦ ∑ e ∈ (Set.toFinite (H.incEdges v)).toFinset, w e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L418">Source · L418 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-116e80fb28aeb592">
+<h3><a href="#d-116e80fb28aeb592">Hypergraph.vertexLoad_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertexLoad_apply (H : Hypergraph V) (w : Set V → ℝ) (v : V) :
+    H.vertexLoad w v = ∑ e ∈ (Set.toFinite (H.incEdges v)).toFinset, w e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L422">Source · L422 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b2eb6a97a0f35198">
+<h3><a href="#d-b2eb6a97a0f35198">Hypergraph.posEdgesFinset</a></h3>
+<p>The finite set H.posEdgesFinset w of hyperedges e ∈ E(H) carrying strictly positive weight 0 &lt; w e.</p><pre class="source" tabindex="0"><code>noncomputable def posEdgesFinset (H : Hypergraph V) (w : Set V → ℝ) : Finset (Set V) :=
+  (Set.toFinite E(H)).toFinset.filter fun e ↦ 0 &lt; w e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L427">Source · L427 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df432445f8c4e6a1">
+<h3><a href="#d-df432445f8c4e6a1">Hypergraph.posEdgesFinset_def</a></h3>
+<pre class="source" tabindex="0"><code>lemma posEdgesFinset_def (H : Hypergraph V) (w : Set V → ℝ) :
+    H.posEdgesFinset w = (Set.toFinite E(H)).toFinset.filter fun e ↦ 0 &lt; w e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L430">Source · L430 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d668ed28ee9639c">
+<h3><a href="#d-1d668ed28ee9639c">Hypergraph.mem_posEdgesFinset_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_posEdgesFinset_iff {H : Hypergraph V} {w : Set V → ℝ} {e : Set V} :
+    e ∈ H.posEdgesFinset w ↔ e ∈ E(H) ∧ 0 &lt; w e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L434">Source · L434 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3eea8083bff9eb2">
+<h3><a href="#d-b3eea8083bff9eb2">Hypergraph.tightVertsFinset</a></h3>
+<p>The finite set H.tightVertsFinset w of vertices v ∈ V(H) whose incident load under w equals 1.</p><pre class="source" tabindex="0"><code>noncomputable def tightVertsFinset (H : Hypergraph V) (w : Set V → ℝ) : Finset V :=
+  (Set.toFinite V(H)).toFinset.filter fun v ↦ H.vertexLoad w v = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L440">Source · L440 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddb628674cefa14c">
+<h3><a href="#d-ddb628674cefa14c">Hypergraph.tightVertsFinset_def</a></h3>
+<pre class="source" tabindex="0"><code>lemma tightVertsFinset_def (H : Hypergraph V) (w : Set V → ℝ) :
+    H.tightVertsFinset w = (Set.toFinite V(H)).toFinset.filter fun v ↦ H.vertexLoad w v = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L443">Source · L443 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b1a902c2463fd67">
+<h3><a href="#d-7b1a902c2463fd67">Hypergraph.mem_tightVertsFinset_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_tightVertsFinset_iff {H : Hypergraph V} {w : Set V → ℝ} {v : V} :
+    v ∈ H.tightVertsFinset w ↔ v ∈ V(H) ∧ H.vertexLoad w v = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L448">Source · L448 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd3737e06b778c81">
+<h3><a href="#d-fd3737e06b778c81">Hypergraph.tightIncVec</a></h3>
+<p>The restricted {0, 1} incidence vector H.tightIncVec w e : H.tightVertsFinset w → ℝ of a positive-weight hyperedge e : H.posEdgesFinset w on the tight vertices of w.</p><pre class="source" tabindex="0"><code>noncomputable def tightIncVec (H : Hypergraph V) (w : Set V → ℝ)
+    (e : H.posEdgesFinset w) (v : H.tightVertsFinset w) : ℝ :=
+  @ite ℝ ((v : V) ∈ (e : Set V)) (Classical.propDecidable _) 1 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L454">Source · L454 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a5513244913a095">
+<h3><a href="#d-4a5513244913a095">Hypergraph.tightIncVec_def</a></h3>
+<pre class="source" tabindex="0"><code>lemma tightIncVec_def (H : Hypergraph V) (w : Set V → ℝ) :
+    H.tightIncVec w = fun (e : H.posEdgesFinset w) (v : H.tightVertsFinset w) ↦
+      @ite ℝ ((v : V) ∈ (e : Set V)) (Classical.propDecidable _) 1 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L458">Source · L458 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bcbd687015aad66f">
+<h3><a href="#d-bcbd687015aad66f">Hypergraph.tightIncVec_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem tightIncVec_apply (H : Hypergraph V) (w : Set V → ℝ)
+    (e : H.posEdgesFinset w) (v : H.tightVertsFinset w) :
+    H.tightIncVec w e v = @ite ℝ ((v : V) ∈ (e : Set V)) (Classical.propDecidable _) 1 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L463">Source · L463 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-62fa025ab0f34ad2">
+<h3><a href="#d-62fa025ab0f34ad2">Hypergraph.HasNonemptyEdges.exists_linearIndependent_tightIncVec_of_isFracMatching</a></h3>
+<p>Carathéodory extreme-point support reduction for fractional matchings. On a finite ground type V, if H has nonempty hyperedges, every fractional matching w₀ of H can be upgraded without decreasing total weight to a fractional matching w whose restricted {0, 1} incidence vectors H.tightIncVec w on tight vertices are ℝ-linearly independent.</p><pre class="source" tabindex="0"><code>theorem HasNonemptyEdges.exists_linearIndependent_tightIncVec_of_isFracMatching {H : Hypergraph V}
+    (hne : H.HasNonemptyEdges) {w₀ : Set V → ℝ} (hw₀ : H.IsFracMatching&#39; w₀) :
+    ∃ w : Set V → ℝ, H.IsFracMatching&#39; w ∧ H.fracMatchingWeight w₀ ≤ H.fracMatchingWeight w ∧
+      LinearIndependent ℝ (H.tightIncVec w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L653">Source · L653 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24b426031d1e64bc">
+<h3><a href="#d-24b426031d1e64bc">Hypergraph.card_posEdgesFinset_le_card_tightVertsFinset</a></h3>
+<p>When H.tightIncVec w is ℝ-linearly independent, w has at most as many positive-weight hyperedges as tight vertices.</p><pre class="source" tabindex="0"><code>theorem card_posEdgesFinset_le_card_tightVertsFinset {H : Hypergraph V} {w : Set V → ℝ}
+    (hli : LinearIndependent ℝ (H.tightIncVec w)) :
+    (H.posEdgesFinset w).card ≤ (H.tightVertsFinset w).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L674">Source · L674 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-28093ca7255b72cd">
+<h3><a href="#d-28093ca7255b72cd">Hypergraph.triangleHalfMatching</a></h3>
+<p>The uniform 1 / 2 hyperedge weight on triangleHypergraphFinThree (K_3 on Fin 3).</p><pre class="source" tabindex="0"><code>noncomputable def triangleHalfMatching : Set (Fin 3) → ℝ :=
+  E(triangleHypergraphFinThree).indicator fun _ ↦ (1 / 2 : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L697">Source · L697 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2f4121b00d5ce17">
+<h3><a href="#d-f2f4121b00d5ce17">Hypergraph.triangleHalfMatching_def</a></h3>
+<pre class="source" tabindex="0"><code>lemma triangleHalfMatching_def :
+    triangleHalfMatching = E(triangleHypergraphFinThree).indicator fun _ ↦ (1 / 2 : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L700">Source · L700 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60d0ab6e15200fab">
+<h3><a href="#d-60d0ab6e15200fab">Hypergraph.triangleHalfMatching_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem triangleHalfMatching_apply (e : Set (Fin 3)) :
+    triangleHalfMatching e = E(triangleHypergraphFinThree).indicator (fun _ ↦ (1 / 2 : ℝ)) e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L704">Source · L704 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32670380008d7675">
+<h3><a href="#d-32670380008d7675">Hypergraph.isFracMatching_triangleHalfMatching</a></h3>
+<p>triangleHalfMatching is a fractional matching of triangleHypergraphFinThree.</p><pre class="source" tabindex="0"><code>theorem isFracMatching_triangleHalfMatching :
+    triangleHypergraphFinThree.IsFracMatching&#39; triangleHalfMatching</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L716">Source · L716 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1685a014ae4cfb2e">
+<h3><a href="#d-1685a014ae4cfb2e">Hypergraph.fracMatchingWeight_triangleHalfMatching</a></h3>
+<p>On triangleHypergraphFinThree, triangleHalfMatching has total weight 3 / 2.</p><pre class="source" tabindex="0"><code>theorem fracMatchingWeight_triangleHalfMatching :
+    triangleHypergraphFinThree.fracMatchingWeight triangleHalfMatching = 3 / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L731">Source · L731 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-754386225d35674b">
+<h3><a href="#d-754386225d35674b">Hypergraph.matchingNum_lt_fracMatchingWeight_triangleHalfMatching</a></h3>
+<p>On triangleHypergraphFinThree (K_3), the fractional matching weight 3 / 2 of triangleHalfMatching strictly exceeds the integral matching number ν(K_3) = 1.</p><pre class="source" tabindex="0"><code>theorem matchingNum_lt_fracMatchingWeight_triangleHalfMatching :
+    (triangleHypergraphFinThree.matchingNum.toNat : ℝ) &lt;
+      triangleHypergraphFinThree.fracMatchingWeight triangleHalfMatching</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean#L742">Source · L742 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/PaperLib.Combinatorics.Hypergraph.PartiteMatching/">PaperLib.Combinatorics.Hypergraph.PartiteMatching</a><span class="ref muted">Mathlib.LinearAlgebra.LinearIndependent.Defs</span><a class="ref" href="../../modules/PaperLib.Optimization.IntegerProgramming.Farkas/">PaperLib.Optimization.IntegerProgramming.Farkas</a><span class="ref muted">Mathlib.LinearAlgebra.FiniteDimensional.Lemmas</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Combinatorics.Furedi/">TopComb.Combinatorics.Furedi</a><a class="ref" href="../../modules/PaperLib.Combinatorics.Hypergraph.FractionalRyser/">PaperLib.Combinatorics.Hypergraph.FractionalRyser</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

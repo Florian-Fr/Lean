@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.FixedAngularSection · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>FixedAngularSection</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Residual angular coordinates after successive cuts</h1>
+<p>A coordinate section records the original angular coordinates still free and the coordinates already fixed at interior levels. Every further side and face is a nonempty convex polyhedral cut in the *original* spanning-disk coordinates. The cube boundary and the whole transverse ribbon parameter stay exact.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.FixedAngularSection</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-5cc779b71043b03a">
+<h3><a href="#d-5cc779b71043b03a">TopComb.MW.LinearFrame.LML.AngularSection</a></h3>
+<p>An affine copy of a residual angular coordinate space in the original one, with its left inverse and its cube and sphere traces.</p><pre class="source" tabindex="0"><code>structure AngularSection (m N : ℕ) where
+  embed : V m →ᴬ[ℝ] V N
+  project : V N →L[ℝ] V m
+  left_inv : ∀ x, project (embed x) = x
+  mask : Set (V N)
+  mask_poly : IsConvexPolyhedron mask
+  range_eq : range embed = mask
+  cube : ∀ x, embed x ∈ Cube N ↔ x ∈ Cube m
+  rim : ∀ x, embed x ∈ CubeBd N ↔ x ∈ CubeBd m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37df716e3c44fa60">
+<h3><a href="#d-37df716e3c44fa60">TopComb.MW.LinearFrame.LML.AngularSection.full</a></h3>
+<pre class="source" tabindex="0"><code>def full (N : ℕ) : AngularSection N N where
+  embed := ContinuousAffineMap.id ℝ _
+  project := ContinuousLinearMap.id ℝ _
+  left_inv := fun _ =&gt; rfl
+  mask := univ
+  mask_poly := isConvexPolyhedron_univ
+  range_eq := Set.range_id
+  cube := fun _ =&gt; Iff.rfl
+  rim := fun _ =&gt; Iff.rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1d992761e0ae5b4">
+<h3><a href="#d-f1d992761e0ae5b4">TopComb.MW.LinearFrame.LML.AngularSection.last</a></h3>
+<pre class="source" tabindex="0"><code>def last (S : AngularSection (m+1) N) : V N →L[ℝ] ℝ := (ContinuousLinearMap.proj (Fin.last m)).comp S.project</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-421c323a19e00032">
+<h3><a href="#d-421c323a19e00032">TopComb.MW.LinearFrame.LML.AngularSection.last_embed</a></h3>
+<pre class="source" tabindex="0"><code>theorem last_embed (S : AngularSection (m+1) N) (x : V (m+1)) : S.last (S.embed x) = x (Fin.last m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d2d61696c0445dd">
+<h3><a href="#d-2d2d61696c0445dd">TopComb.MW.LinearFrame.LML.AngularSection.image_cube</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_cube (S : AngularSection m N) : S.embed &#39;&#39; Cube m = Cube N ∩ S.mask</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e91e9b9ee6cd182">
+<h3><a href="#d-1e91e9b9ee6cd182">TopComb.MW.LinearFrame.LML.AngularSection.image_rim</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_rim (S : AngularSection m N) : S.embed &#39;&#39; CubeBd m = CubeBd N ∩ S.mask</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c57e5faeb1b4998">
+<h3><a href="#d-5c57e5faeb1b4998">TopComb.MW.LinearFrame.LML.AngularSection.side</a></h3>
+<pre class="source" tabindex="0"><code>abbrev side (S : AngularSection (m+1) N) (t : ℝ) (s : Bool) := cutSide S.mask S.last t s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6affcff30788449">
+<h3><a href="#d-c6affcff30788449">TopComb.MW.LinearFrame.LML.AngularSection.side_poly</a></h3>
+<pre class="source" tabindex="0"><code>theorem side_poly (S : AngularSection (m+1) N) (t : ℝ) (s : Bool) : IsConvexPolyhedron (S.side t s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5efc7fdd26a0e7b1">
+<h3><a href="#d-5efc7fdd26a0e7b1">TopComb.MW.LinearFrame.LML.AngularSection.wall_poly</a></h3>
+<pre class="source" tabindex="0"><code>theorem wall_poly (S : AngularSection (m+1) N) (t : ℝ) : IsConvexPolyhedron (cutLevel S.mask S.last t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d9105b454f9815be">
+<h3><a href="#d-d9105b454f9815be">TopComb.MW.LinearFrame.LML.AngularSection.insertAt</a></h3>
+<p>Affine insertion of a fixed last angular coordinate.</p><pre class="source" tabindex="0"><code>def insertAt (m : ℕ) (t : ℝ) : V m →ᴬ[ℝ] V (m+1) :=
+  (snocL m).comp ((ContinuousAffineMap.id ℝ _).prod (ContinuousAffineMap.const ℝ _ t))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3977754796ec2e82">
+<h3><a href="#d-3977754796ec2e82">TopComb.MW.LinearFrame.LML.AngularSection.atLevel</a></h3>
+<p>Fix the next coordinate at the chosen regular value. The preceding cuts are retained as equalities in the original coordinates.</p><pre class="source" tabindex="0"><code>def atLevel (S : AngularSection (m+1) N) {t : ℝ} (ht : t ∈ Ioo (-1) 1) : AngularSection m N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d5234209a6e282c4">
+<h3><a href="#d-d5234209a6e282c4">TopComb.MW.LinearFrame.LML.AngularSection.atLevel_embed</a></h3>
+<pre class="source" tabindex="0"><code>theorem atLevel_embed (S : AngularSection (m+1) N) {t : ℝ} (ht : t ∈ Ioo (-1) 1) (x : V m) :
+    (S.atLevel ht).embed x = S.embed (Fin.snoc x t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2dd05f8f52a5e9f">
+<h3><a href="#d-d2dd05f8f52a5e9f">TopComb.MW.LinearFrame.LML.AngularSection.mask_nonempty</a></h3>
+<pre class="source" tabindex="0"><code>theorem mask_nonempty (S : AngularSection m N) : (Cube N ∩ S.mask).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-054a2a6448293aee">
+<h3><a href="#d-054a2a6448293aee">TopComb.MW.LinearFrame.LML.AngularSection.side_nonempty</a></h3>
+<pre class="source" tabindex="0"><code>theorem side_nonempty (S : AngularSection (m+1) N) {t : ℝ} (ht : t ∈ Ioo (-1) 1) (s : Bool) :
+    (Cube N ∩ S.side t s).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-051e8d02a0893e90">
+<h3><a href="#d-051e8d02a0893e90">TopComb.MW.LinearFrame.LML.AngularSection.liftRibbon</a></h3>
+<p>Reinsert all previously fixed coordinates without changing the transverse parameter.</p><pre class="source" tabindex="0"><code>def liftRibbon (S : AngularSection m N) (z : V m × V q) : V N × V q := (S.embed z.1,z.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76e2d4b4a13da48f">
+<h3><a href="#d-76e2d4b4a13da48f">TopComb.MW.LinearFrame.LML.AngularSection.liftRibbon_atLevel</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftRibbon_atLevel (S : AngularSection ((m+1)+1) N) {t : ℝ} (ht : t ∈ Ioo (-1) 1) (z : V (m+1) × V q) :
+    (S.atLevel ht).liftRibbon z = S.liftRibbon (equatorialParameter m q t z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65a5e4359dd0f490">
+<h3><a href="#d-65a5e4359dd0f490">TopComb.MW.LinearFrame.LML.AngularSection.image_liftRibbon</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_liftRibbon (S : AngularSection m N) (r : ℝ) :
+    S.liftRibbon &#39;&#39; (CubeBd m ×ˢ closedBall (0 : V q) r) = (CubeBd N ∩ S.mask) ×ˢ closedBall (0 : V q) r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c377c08e27e6c25f">
+<h3><a href="#d-c377c08e27e6c25f">TopComb.MW.LinearFrame.LML.FixedHandleDisk.exists_residualCapChart</a></h3>
+<p>The clipped spanning cap has the original disk chart on every point and the original prescribed boundary parametrization on its residual cube sphere.</p><pre class="source" tabindex="0"><code>theorem exists_residualCapChart {m : ℕ} (P : FixedHandleDisk D) (S : AngularSection m (k+1)) :
+    ∃ e : PLEquiv (Cube m) (P.cap S.mask),
+      (∀ x, (e.toHomeomorph x : V nr) = P.chart.toHomeomorph ⟨S.embed x,(S.cube _).2 x.2⟩) ∧
+      ∀ x (hx : x ∈ CubeBd m),
+        (e.toHomeomorph ⟨x,sphere_subset_closedBall hx⟩ : V nr) = D.u (S.embed x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ecc777c38dc50994">
+<h3><a href="#d-ecc777c38dc50994">TopComb.MW.LinearFrame.LML.FixedHandleDisk.residualRibbon_image</a></h3>
+<p>Every transverse fiber of the residual ribbon is the full original fiber.</p><pre class="source" tabindex="0"><code>theorem residualRibbon_image {m : ℕ} (T : ExtendedTube D A) (S : AngularSection m (k+1)) :
+    (T.tube ∘ S.liftRibbon) &#39;&#39; (CubeBd m ×ˢ closedBall (0 : V D.q&#39;) 2) = ribbonPart T S.mask</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bfccd07299c72b4a">
+<h3><a href="#d-bfccd07299c72b4a">TopComb.MW.LinearFrame.LML.FixedHandleDisk.residualCap_inter_ribbon</a></h3>
+<p>The residual cap and ribbon meet exactly at the original zero section over the lower sphere, in its inherited parametrization.</p><pre class="source" tabindex="0"><code>theorem residualCap_inter_ribbon {m : ℕ} (S : AngularSection m (k+1))
+    (hend : ∀ x ∈ CubeBd (k+1), A (x,1) = D.u x) :
+    P.cap S.mask ∩ ribbonPart T S.mask = (D.u ∘ S.embed) &#39;&#39; CubeBd m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L185">Source · L185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3e2f9500881f74c">
+<h3><a href="#d-b3e2f9500881f74c">TopComb.MW.LinearFrame.LML.FixedHandleDisk.piece_inter_preimage</a></h3>
+<p>Cutting a residual spine amounts to intersecting the original angular mask; the cap and all transverse fibers keep their original parametrizations.</p><pre class="source" tabindex="0"><code>theorem piece_inter_preimage (K : Set (V (k+1))) {f : V nr → ℝ} {u : V (k+1) → ℝ}
+    (hc : ∀ x : Cube (k+1), x.val ∈ K → f (P.chart.toHomeomorph x) = u x)
+    (ht : ∀ z ∈ ribbonDomain k D.q&#39; 3, z.1 ∈ K → f (T.tube z) = u z.1) (W : Set ℝ) :
+    P.piece T (K ∩ u ⁻¹&#39; W) = P.piece T K ∩ f ⁻¹&#39; W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9004098b493a2e3">
+<h3><a href="#d-a9004098b493a2e3">TopComb.MW.LinearFrame.LML.FixedHandleDisk.collapses_residualCuts</a></h3>
+<p>On an arbitrary residual angular wall, both half-spines and the next face collapse to points. The height only needs to match on the present wall.</p><pre class="source" tabindex="0"><code>theorem collapses_residualCuts {m : ℕ} (S : AngularSection (m+1) (k+1))
+    (hend : ∀ x ∈ CubeBd (k+1), A (x,1) = D.u x) {f : V nr → ℝ} {t : ℝ} (ht : t ∈ Ioo (-1) 1)
+    (capHeight : ∀ x : Cube (k+1), x.val ∈ S.mask → f (P.chart.toHomeomorph x) = S.last x)
+    (tubeHeight : ∀ z ∈ ribbonDomain k D.q&#39; 3, z.1 ∈ S.mask → f (T.tube z) = S.last z.1) :
+    (∀ s, ∃ p ∈ cutSide (P.piece T S.mask) f t s, Collapses (cutSide (P.piece T S.mask) f t s) {p}) ∧
+    P.piece T (S.atLevel ht).mask = cutLevel (P.piece T S.mask) f t ∧
+    ∃ p ∈ cutLevel (P.piece T S.mask) f t, Collapses (cutLevel (P.piece T S.mask) f t) {p}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedAngularSection.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedAngularWall/">TopComb.MW.LML.FixedAngularWall</a><a class="ref" href="../../modules/TopComb.MW.LML.FixedHandlePieces/">TopComb.MW.LML.FixedHandlePieces</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedHandleTower/">TopComb.MW.LML.FixedHandleTower</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

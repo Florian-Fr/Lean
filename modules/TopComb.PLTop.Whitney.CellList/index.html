@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLTop.Whitney.CellList · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>CellList</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Cell chains as lists (C2♭)</h1>
+<p>A list of cells, each with its parameter interval, its frames, the column that changes and its local structure. ChainOK says that consecutive cells match up and each cell is good; chains concatenate (ChainOK.append, ChainOK.flatMap_range), and a chain from 0 to 1 gives the step frame of collar_of_cells (exists_steps_of_chainOK).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLTop.Whitney.CellList</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Whitney/CellList.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-00e42e0cd257dd5d">
+<h3><a href="#d-00e42e0cd257dd5d">TopComb.Cell</a></h3>
+<p>One cell of a chain.</p><pre class="source" tabindex="0"><code>structure Cell (d p q : ℕ) where
+  s₀ : ℝ
+  s₁ : ℝ
+  M₀ : Matrix (Fin d) (Fin p) ℝ
+  M₁ : Matrix (Fin d) (Fin p) ℝ
+  col : Fin p
+  C : CellData d q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Whitney/CellList.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ac8e03e43bf8ca3">
+<h3><a href="#d-3ac8e03e43bf8ca3">TopComb.ChainOK</a></h3>
+<p>A good chain of cells from (a, Ma) to (b, Mb).</p><pre class="source" tabindex="0"><code>def ChainOK (h : p + q = d) (G : (Fin q → ℝ) → Fin d → ℝ) (γ : ℝ → Fin q → ℝ) :
+    List (Cell d p q) → ℝ → ℝ → Matrix (Fin d) (Fin p) ℝ → Matrix (Fin d) (Fin p) ℝ → Prop
+  | [], a, b, Ma, Mb =&gt; a = b ∧ Ma = Mb
+  | c :: l, a, b, Ma, Mb =&gt; c.s₀ = a ∧ c.M₀ = Ma ∧ c.s₀ &lt; c.s₁ ∧ EqOffCol c.M₀ c.M₁ c.col ∧
+      CellGood h G γ c.s₀ c.s₁ c.M₀ c.M₁ c.C ∧ ChainOK h G γ l c.s₁ b c.M₁ Mb</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Whitney/CellList.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de1879b41fdf5387">
+<h3><a href="#d-de1879b41fdf5387">TopComb.ChainOK.append</a></h3>
+<pre class="source" tabindex="0"><code>theorem ChainOK.append {l₁ l₂ : List (Cell d p q)} {a b c : ℝ}
+    {Ma Mb Mc : Matrix (Fin d) (Fin p) ℝ} (h₁ : ChainOK h G γ l₁ a b Ma Mb)
+    (h₂ : ChainOK h G γ l₂ b c Mb Mc) : ChainOK h G γ (l₁ ++ l₂) a c Ma Mc</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Whitney/CellList.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c40046a15afaf5e2">
+<h3><a href="#d-c40046a15afaf5e2">TopComb.ChainOK.flatMap_range</a></h3>
+<pre class="source" tabindex="0"><code>theorem ChainOK.flatMap_range {seg : ℕ → List (Cell d p q)} {e : ℕ → ℝ}
+    {F : ℕ → Matrix (Fin d) (Fin p) ℝ} {m : ℕ}
+    (hseg : ∀ j &lt; m, ChainOK h G γ (seg j) (e j) (e (j + 1)) (F j) (F (j + 1))) :
+    ChainOK h G γ ((List.range m).flatMap seg) (e 0) (e m) (F 0) (F m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Whitney/CellList.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-519259a38cbbc464">
+<h3><a href="#d-519259a38cbbc464">TopComb.ChainOK.get</a></h3>
+<p>The cells of a good chain, read off by index.</p><pre class="source" tabindex="0"><code>theorem ChainOK.get {l : List (Cell d p q)} {a b : ℝ} {Ma Mb : Matrix (Fin d) (Fin p) ℝ}
+    (hl : ChainOK h G γ l a b Ma Mb) :
+    (∀ k (hk : k &lt; l.length), l[k].s₀ &lt; l[k].s₁ ∧ EqOffCol l[k].M₀ l[k].M₁ l[k].col ∧
+      CellGood h G γ l[k].s₀ l[k].s₁ l[k].M₀ l[k].M₁ l[k].C ∧
+      (∀ hk&#39; : k + 1 &lt; l.length, l[k].s₁ = l[k + 1].s₀ ∧ l[k].M₁ = l[k + 1].M₀) ∧
+      (k + 1 = l.length → l[k].s₁ = b ∧ l[k].M₁ = Mb)) ∧
+    (∀ h0 : 0 &lt; l.length, l[0].s₀ = a ∧ l[0].M₀ = Ma) ∧ (l = [] → a = b ∧ Ma = Mb)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Whitney/CellList.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74ddeb06c25a6801">
+<h3><a href="#d-74ddeb06c25a6801">TopComb.exists_steps_of_chainOK</a></h3>
+<p>A good chain of cells from 0 to 1 gives a step frame whose pushed collar misses G(K).</p><pre class="source" tabindex="0"><code>theorem exists_steps_of_chainOK {K : Set (Fin q → ℝ)} (hK : IsCompact K)
+    (hGc : ContinuousOn G K) (hinj : InjOn G K) (hγ : ContinuousOn γ (Icc 0 1))
+    (hγK : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ K) {l : List (Cell d p q)}
+    {P₀ P₁ : Matrix (Fin d) (Fin p) ℝ} (hl : ChainOK h G γ l 0 1 P₀ P₁) :
+    ∃ S : Steps d p, S.N₀ = P₀ ∧ S.Nend = P₁ ∧ (∀ k, 0 &lt; S.a k ∧ S.a k &lt; S.b k ∧ S.b k &lt; 1) ∧
+      ∃ r₀ &gt; 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ z : Fin p → ℝ, z ≠ 0 → ‖z‖ ≤ r₀ → (∀ i, |z i| ≤ 1) →
+        ∀ v ∈ K, G v ≠ G (γ s) + S.disp s z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Whitney/CellList.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-664feb4863cea013">
+<h3><a href="#d-664feb4863cea013">TopComb.CellData.single</a></h3>
+<p>The cell data of a ball on which G is a single affine map.</p><pre class="source" tabindex="0"><code>def CellData.single (c : Fin q → ℝ) (ρ : ℝ) (A : (Fin q → ℝ) →ᴬ[ℝ] (Fin d → ℝ)) :
+    CellData d q :=
+  ⟨c, ρ, ContinuousAffineMap.const ℝ _ 0, A, A⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Whitney/CellList.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7003587c0d81bd9">
+<h3><a href="#d-e7003587c0d81bd9">TopComb.CellGood.single</a></h3>
+<pre class="source" tabindex="0"><code>theorem CellGood.single {c : Fin q → ℝ} {ρ : ℝ} {A : (Fin q → ℝ) →ᴬ[ℝ] (Fin d → ℝ)}
+    (hA : ∀ x ∈ ball c ρ, G x = A x) {s₀ s₁ : ℝ} (hmem : ∀ s ∈ Icc s₀ s₁, γ s ∈ ball c ρ)
+    {M₀ M₁ : Matrix (Fin d) (Fin p) ℝ} (h₀ : 0 &lt; (blk h M₀ (linMat A)).det)
+    (h₁ : 0 &lt; (blk h M₁ (linMat A)).det) :
+    CellGood h G γ s₀ s₁ M₀ M₁ (CellData.single c ρ A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Whitney/CellList.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f50d29ca60d3bae2">
+<h3><a href="#d-f50d29ca60d3bae2">TopComb.exists_chainOK_transition</a></h3>
+<p>A transition: a chain of frames complementary to one sheet, spread over a parameter window on which G is that sheet.</p><pre class="source" tabindex="0"><code>theorem exists_chainOK_transition (hp : 0 &lt; p) {c : Fin q → ℝ} {ρ : ℝ}
+    {A : (Fin q → ℝ) →ᴬ[ℝ] (Fin d → ℝ)} (hA : ∀ x ∈ ball c ρ, G x = A x) {u u&#39; : ℝ}
+    (huu : u &lt; u&#39;) (hmem : ∀ s ∈ Icc u u&#39;, γ s ∈ ball c ρ) {Q Q&#39; : Matrix (Fin d) (Fin p) ℝ}
+    (hQ : 0 &lt; (blk h Q (linMat A)).det) (hQ&#39; : 0 &lt; (blk h Q&#39; (linMat A)).det) :
+    ∃ l, ChainOK h G γ l u u&#39; Q Q&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Whitney/CellList.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.PLTop.Whitney.CellBuild/">TopComb.PLTop.Whitney.CellBuild</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.PLTop.Surgery.Margin/">TopComb.PLTop.Surgery.Margin</a><a class="ref" href="../../modules/TopComb.PLTop.Whitney.CellExist/">TopComb.PLTop.Whitney.CellExist</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.BlockPrismHorn · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>BlockPrismHorn</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Extending the boundary concordance of a simplex before correcting its section</h1>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.BlockPrismHorn</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockPrismHorn.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-d373a176c0bb56bf">
+<h3><a href="#d-d373a176c0bb56bf">TopComb.MW.LinearFrame.LML.blockTopSlice</a></h3>
+<p>The standard copy of a product at the top of the corresponding prism.</p><pre class="source" tabindex="0"><code>def blockTopSlice (B : Set E) (S : Set F) : PLEquiv (B ×ˢ S) (level B 1 ×ˢ S) := by
+  let f := ContinuousLinearMap.fst ℝ E F
+  let g := ContinuousLinearMap.snd ℝ E F
+  let a := ContinuousLinearMap.fst ℝ (E × ℝ) F
+  let b := ContinuousLinearMap.snd ℝ (E × ℝ) F
+  let h := (ContinuousLinearMap.fst ℝ E ℝ).comp a
+  exact PLEquiv.ofInverse atPrismTop (fun z =&gt; (z.1.1,z.2))
+    (((isPLOn_continuousAffineMap f.toContinuousAffineMap _).prodMk (isPLOn_const&#39; (1:ℝ) _)).prodMk
+      (isPLOn_continuousAffineMap g.toContinuousAffineMap _))
+    ((isPLOn_continuousAffineMap h.toContinuousAffineMap _).prodMk (isPLOn_continuousAffineMap b.toContinuousAffineMap _))
+    (fun _ q =&gt; ⟨⟨q.1,rfl⟩,q.2⟩) (fun _ q =&gt; ⟨q.1.1,q.2⟩) (fun _ _ =&gt; rfl)
+    (fun z q =&gt; Prod.ext (Prod.ext rfl q.1.2.symm) rfl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockPrismHorn.lean#L22">Source · L22 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac16247a075251dd">
+<h3><a href="#d-ac16247a075251dd">TopComb.MW.LinearFrame.LML.blockBoundary_poly</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockBoundary_poly (hB : IsPLBallE d B) : IsCompactPolyhedron (plBoundary d B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockPrismHorn.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ed95a4f65718ce8a">
+<h3><a href="#d-ed95a4f65718ce8a">TopComb.MW.LinearFrame.LML.exists_horn_from_wall</a></h3>
+<p>Gluing an arbitrary wall motion to the identity on the bottom preserves every marked subset of its parameter space.</p><pre class="source" tabindex="0"><code>theorem exists_horn_from_wall (hB : IsPLBallE d B) (hs : IsCompactPolyhedron S)
+    (W : PLEquiv (blockPrism (plBoundary d B) S) (blockPrism (plBoundary d B) S))
+    (top : ∀ z : blockPrism (plBoundary d B) S, (W.toHomeomorph z).val.1.2 = 1 ↔ z.val.1.2 = 1)
+    (bottom : ∀ z : blockPrism (plBoundary d B) S, z.val.1.2 = 0 → W.toHomeomorph z = z) :
+    ∃ U : PLEquiv (horn d B ×ˢ S) (horn d B ×ˢ S),
+      U.MapsPair (rim d B ×ˢ S) (rim d B ×ˢ S) ∧
+      (∀ z : horn d B ×ˢ S, z.val ∈ level B 0 ×ˢ S → U.toHomeomorph z = z) ∧
+      (∀ z : horn d B ×ˢ S, ∀ h : z.val ∈ blockPrism (plBoundary d B) S,
+        (U.toHomeomorph z).val = (W.toHomeomorph ⟨z.val,h⟩).val) ∧
+      ∀ A : Set F, (∀ z : blockPrism (plBoundary d B) S, (W.toHomeomorph z).val.2 ∈ A ↔ z.val.2 ∈ A) →
+        ∀ z : horn d B ×ˢ S, (U.toHomeomorph z).val.2 ∈ A ↔ z.val.2 ∈ A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockPrismHorn.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f914645c04e94094">
+<h3><a href="#d-f914645c04e94094">TopComb.MW.LinearFrame.LML.exists_extend_block_wall</a></h3>
+<p>The given motion on the wall of a block extends over the prism with the bottom fixed and the top preserved setwise.</p><pre class="source" tabindex="0"><code>theorem exists_extend_block_wall (hB : IsPLBallE d B) (hs : IsCompactPolyhedron S)
+    (W : SectionMotion (plBoundary d B) S p γ) :
+    ∃ V : PLEquiv (blockPrism B S) (blockPrism B S),
+      (∀ z : blockPrism B S, (V.toHomeomorph z).val.1.2 = 1 ↔ z.val.1.2 = 1) ∧
+      (∀ z : blockPrism B S, z.val.1.2 = 0 → V.toHomeomorph z = z) ∧
+      ∀ z : blockPrism (plBoundary d B) S,
+        (V.toHomeomorph ⟨z.val,prism_subset (plBoundary_subset _ _) z.2⟩).val = (W.map.toHomeomorph z).val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockPrismHorn.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-974ad851e3cc68d8">
+<h3><a href="#d-974ad851e3cc68d8">TopComb.MW.LinearFrame.LML.exists_block_top</a></h3>
+<p>Restricting to the top gives a pointwise product-block automorphism.</p><pre class="source" tabindex="0"><code>theorem exists_block_top (V : PLEquiv (blockPrism B S) (blockPrism B S))
+    (top : ∀ z : blockPrism B S, (V.toHomeomorph z).val.1.2 = 1 ↔ z.val.1.2 = 1) :
+    ∃ t : PLEquiv (B ×ˢ S) (B ×ˢ S), ∀ x : B ×ˢ S,
+      (V.toHomeomorph ⟨atPrismTop x.val,atPrismTop_mem x.2⟩).val = atPrismTop (t.toHomeomorph x).val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/BlockPrismHorn.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.MW.LML.BlockPrism/">TopComb.MW.LML.BlockPrism</a></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.MW.LML.BlockPrismFill/">TopComb.MW.LML.BlockPrismFill</a><a class="ref" href="../../modules/TopComb.MW.LML.BlockPrismRimConcordance/">TopComb.MW.LML.BlockPrismRimConcordance</a><a class="ref" href="../../modules/TopComb.MW.LML.BlockWallLift/">TopComb.MW.LML.BlockWallLift</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

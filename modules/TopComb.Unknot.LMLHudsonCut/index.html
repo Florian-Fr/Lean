@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.LMLHudsonCut · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>LMLHudsonCut</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Extending a map from a cut of two embedded products</h1>
+<p>Cut an ambient ball into two balls so that both pieces of the embedded product are proper balls. If the map on the cut face already realizes the prescribed sheet correspondence there, apply relative ball unknotting on each side. The maps agree on the entire cut face, and glue to a boundary-fixing ambient homeomorphism realizing the prescribed sheet map everywhere.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.LMLHudsonCut</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudsonCut.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-c7fa0077af88772f">
+<h3><a href="#d-c7fa0077af88772f">TopComb.MW.LML.BallPairCut</a></h3>
+<p>A cut into two proper ball pairs. The marked face is their entire overlap, and the other face of each ambient piece is exactly its intersection with the original ambient boundary.</p><pre class="source" tabindex="0"><code>structure BallPairCut (a l : ℕ) (N X : Set E) where
+  half : Bool → BallWithFace a l E
+  cover : (half false).ambient ∪ (half true).ambient = N
+  cut : ∀ s, (half s).face = (half false).ambient ∩ (half true).ambient
+  piece : ∀ s, (half s).sheet = X ∩ (half s).ambient
+  outside : ∀ s, (half s).outside = (half s).ambient ∩ plBoundary (a + 2) N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudsonCut.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84629b7c64f4d2f7">
+<h3><a href="#d-84629b7c64f4d2f7">TopComb.MW.LML.BallPairCut.seam</a></h3>
+<p>The actual common face of the two ambient pieces.</p><pre class="source" tabindex="0"><code>abbrev seam : Set E := (C.half false).ambient ∩ (C.half true).ambient</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudsonCut.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b278868d5218b2e0">
+<h3><a href="#d-b278868d5218b2e0">TopComb.MW.LML.BallPairCut.extend_of_face</a></h3>
+<p>A relative ambient extension across the whole cut, once it is known on its common face. pieces requires the cuts to induce the same caps in the parametrized source. outside requires the subdivisions of the fixed ambient boundary to coincide.</p><pre class="source" tabindex="0"><code>theorem extend_of_face (hl : 0 &lt; l) (hc : l + 3 ≤ a + 2) (unknot : UnknotBallStmt l)
+    (hX : X ⊆ N) (g : PLEquiv X Y)
+    (pieces : ∀ s, g.MapsPair (C.half s).ambient (C&#39;.half s).ambient)
+    (gfix : ∀ x : X, (x : E) ∈ plBoundary (a + 2) N → (g.toHomeomorph x : E) = x)
+    (outside : ∀ s, (C.half s).outside = (C&#39;.half s).outside)
+    (f : PLEquiv C.seam C&#39;.seam)
+    (fsheet : ∀ x (hf : x ∈ C.seam) (hs : x ∈ X),
+      (f.toHomeomorph ⟨x, hf⟩ : E) = g.toHomeomorph ⟨x, hs⟩)
+    (ffix : ∀ x (hf : x ∈ C.seam), x ∈ plBoundary (a + 2) N →
+      (f.toHomeomorph ⟨x, hf⟩ : E) = x) :
+    ∃ U : PLEquiv N N,
+      (∀ x : N, (x : E) ∈ plBoundary (a + 2) N → U.toHomeomorph x = x) ∧
+        ∀ x : X, (U.toHomeomorph ⟨x, hX x.2⟩ : E) = g.toHomeomorph x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudsonCut.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.Unknot.LMLBallPair/">TopComb.Unknot.LMLBallPair</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Unknot.LMLHudsonParamCut/">TopComb.Unknot.LMLHudsonParamCut</a><a class="ref" href="../../modules/TopComb.Unknot.LMLHudsonRecursion/">TopComb.Unknot.LMLHudsonRecursion</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

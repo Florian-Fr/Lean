@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.CornerCore · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>CornerCore</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The core of C2 for corner prisms (for S0)</h1>
+<p>The core of ExpansionInv.lean (eventually_plEquiv_core) attaches every wall ξᵢ = 0 of the prism. That needs the general absorption. For a *corner* prism (its height b - a vanishes on the wall ξ_{i₀} = 0) the wall i₀ can be left free, and the proved corner absorption applies. This file redoes the gauges and the moving region with the wall i₀ free:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.CornerCore</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8658a6c61bb26e89">
+<h3><a href="#d-8658a6c61bb26e89">TopComb.gaugeKFamC</a></h3>
+<p>The functionals whose minimum separates the kept part, the free wall i₀ omitted.</p><pre class="source" tabindex="0"><code>def gaugeKFamC : Option {i : Fin (k + 1) // i ≠ i₀} → E →ᴬ[ℝ] ℝ
+  | none =&gt; pTau Λ - pOf Λ a
+  | some i =&gt; pXi Λ i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d3cb4a132761fbb">
+<h3><a href="#d-7d3cb4a132761fbb">TopComb.gaugeFC</a></h3>
+<p>κ_F&#39; = max (κ_C, min (τ - a, min_{i ≠ i₀} ξᵢ)).</p><pre class="source" tabindex="0"><code>def gaugeFC (y : E) : ℝ :=
+  max (gaugeC Λ ζ a b y) (Finset.univ.inf&#39; Finset.univ_nonempty fun c =&gt; gaugeKFamC Λ a i₀ c y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b2dbdfddd0c69422">
+<h3><a href="#d-b2dbdfddd0c69422">TopComb.gaugeFC_le_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem gaugeFC_le_iff {r : ℝ} (y : E) :
+    gaugeFC Λ ζ a b i₀ y ≤ r ↔ gaugeC Λ ζ a b y ≤ r ∧
+      ((Λ y).2 - a (Λ y).1 ≤ r ∨ ∃ i, i ≠ i₀ ∧ (Λ y).1 i ≤ r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00cc96b099014abf">
+<h3><a href="#d-00cc96b099014abf">TopComb.gaugeC_le_gaugeFC</a></h3>
+<pre class="source" tabindex="0"><code>theorem gaugeC_le_gaugeFC (y : E) : gaugeC Λ ζ a b y ≤ gaugeFC Λ ζ a b i₀ y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-44a0ae4077e9f289">
+<h3><a href="#d-44a0ae4077e9f289">TopComb.isPLOn_gaugeFC</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPLOn_gaugeFC (s : Set E) : TauCeti.IsPLOn (gaugeFC Λ ζ a b i₀) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c437f96036b8fda">
+<h3><a href="#d-6c437f96036b8fda">TopComb.gaugeFC_eq_zero_iff</a></h3>
+<p>κ_F&#39; vanishes exactly on the kept part, for a corner prism.</p><pre class="source" tabindex="0"><code>theorem gaugeFC_eq_zero_iff {φ : ((Fin (k + 1) → ℝ) × ℝ) →ᵃ[ℝ] E}
+    (hsum : ∀ y, ∑ i, (Λ y).1 i = 1)
+    (hφ : ∀ p : (Fin (k + 1) → ℝ) × ℝ, ∑ i, p.1 i = 1 → Λ (φ p) = p ∧ ζ (φ p) = 0)
+    (hrec : ∀ y, ζ y = 0 → y = φ (Λ y))
+    (hdeg : ∀ x ∈ modelSimplex k, x i₀ = 0 → a x = b x) (y : E) :
+    gaugeFC Λ ζ a b i₀ y = 0 ↔ y ∈ φ &#39;&#39; prismKept a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9bedc131dcb99886">
+<h3><a href="#d-9bedc131dcb99886">TopComb.RegionIdxO</a></h3>
+<p>The index type of the walls of the (pre-corner) moving region, as in the core of ExpansionInv.lean: the walls ξᵢ, the transverse box walls, and the degenerate wall.</p><pre class="source" tabindex="0"><code>abbrev RegionIdxO (k m : ℕ) : Type := Fin (k + 1) ⊕ ((Fin m ⊕ Fin m) ⊕ Unit)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe32e9e44b5616a7">
+<h3><a href="#d-fe32e9e44b5616a7">TopComb.regionWallsO</a></h3>
+<p>The walls of the moving region (attached walls rescaled by 2 / r), as in the core.</p><pre class="source" tabindex="0"><code>def regionWallsO (r s : ℝ) : RegionIdxO k m → E →ᴬ[ℝ] ℝ
+  | Sum.inl i =&gt; (2 / r) • (pXi Λ i - ContinuousAffineMap.const ℝ E r)
+  | Sum.inr (Sum.inl (Sum.inl j)) =&gt; ContinuousAffineMap.const ℝ E s - pZ ζ j
+  | Sum.inr (Sum.inl (Sum.inr j)) =&gt; ContinuousAffineMap.const ℝ E s + pZ ζ j
+  | Sum.inr (Sum.inr _) =&gt; pOf Λ b - pOf Λ a - ContinuousAffineMap.const ℝ E (r - s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dba6d95f0f92cec3">
+<h3><a href="#d-dba6d95f0f92cec3">TopComb.regionWallsC</a></h3>
+<p>The walls of the corner moving region: the wall i₀ replaced by the degenerate wall.</p><pre class="source" tabindex="0"><code>def regionWallsC (r s : ℝ) (w : RegionIdxO k m) : E →ᴬ[ℝ] ℝ :=
+  if w = Sum.inl i₀ then regionWallsO Λ ζ a b r s (Sum.inr (Sum.inr ()))
+  else regionWallsO Λ ζ a b r s w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2dab5e2be63ac99e">
+<h3><a href="#d-2dab5e2be63ac99e">TopComb.attachedC</a></h3>
+<p>The attached walls: ξᵢ, i ≠ i₀.</p><pre class="source" tabindex="0"><code>def attachedC : Set (RegionIdxO k m) := {w | ∃ i, i ≠ i₀ ∧ w = Sum.inl i}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-130fadcee394101f">
+<h3><a href="#d-130fadcee394101f">TopComb.moveRegionC</a></h3>
+<p>The corner moving region.</p><pre class="source" tabindex="0"><code>def moveRegionC (r s : ℝ) : Set E :=
+  absRegionE (regionWallsC Λ ζ a b i₀ r s) (attachedC i₀) (regionTau Λ r) (regionBot Λ a r)
+    (regionTop Λ b r s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-476f994f6b8b596d">
+<h3><a href="#d-476f994f6b8b596d">TopComb.moveCupC</a></h3>
+<p>Its cup.</p><pre class="source" tabindex="0"><code>def moveCupC (r s : ℝ) : Set E :=
+  absCupE (regionWallsC Λ ζ a b i₀ r s) (attachedC i₀) (regionTau Λ r) (regionBot Λ a r)
+    (regionTop Λ b r s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04eb531ab1f6b9d1">
+<h3><a href="#d-04eb531ab1f6b9d1">TopComb.inl_mem_attachedC</a></h3>
+<pre class="source" tabindex="0"><code>theorem inl_mem_attachedC {i : Fin (k + 1)} (hi : i ≠ i₀) :
+    (Sum.inl i : RegionIdxO k m) ∈ attachedC i₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d43fcc8075d1d41">
+<h3><a href="#d-3d43fcc8075d1d41">TopComb.inl_notMem_attachedC</a></h3>
+<pre class="source" tabindex="0"><code>theorem inl_notMem_attachedC : (Sum.inl i₀ : RegionIdxO k m) ∉ attachedC i₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a5b6f3e618d9d1c">
+<h3><a href="#d-2a5b6f3e618d9d1c">TopComb.inr_notMem_attachedC</a></h3>
+<pre class="source" tabindex="0"><code>theorem inr_notMem_attachedC (w : (Fin m ⊕ Fin m) ⊕ Unit) :
+    (Sum.inr w : RegionIdxO k m) ∉ attachedC i₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c67f1907d4a39b6">
+<h3><a href="#d-1c67f1907d4a39b6">TopComb.walls_iff</a></h3>
+<p>The wall constraints of the corner region, in coordinates.</p><pre class="source" tabindex="0"><code>theorem walls_iff {r s : ℝ} (hr : 0 &lt; r) (y : E) :
+    (∀ w, (if w ∈ attachedC (m := m) i₀ then (-1 : ℝ) else 0) ≤
+        regionWallsC Λ ζ a b i₀ r s w y) ↔
+      (∀ i, i ≠ i₀ → r / 2 ≤ (Λ y).1 i) ∧ (∀ j, |ζ y j| ≤ s) ∧
+        r - s ≤ b (Λ y).1 - a (Λ y).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57b20f46f8f0f3fb">
+<h3><a href="#d-57b20f46f8f0f3fb">TopComb.mem_moveRegionC</a></h3>
+<p>Membership in the corner region, in coordinates.</p><pre class="source" tabindex="0"><code>theorem mem_moveRegionC {r s : ℝ} (hr : 0 &lt; r) (y : E) :
+    y ∈ moveRegionC Λ ζ a b i₀ r s ↔ (∀ i, i ≠ i₀ → r / 2 ≤ (Λ y).1 i) ∧
+      (∀ j, |ζ y j| ≤ s) ∧ r - s ≤ b (Λ y).1 - a (Λ y).1 ∧ a (Λ y).1 + r / 2 ≤ (Λ y).2 ∧
+      (Λ y).2 ≤ b (Λ y).1 + s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c43babf87d4ceb6">
+<h3><a href="#d-4c43babf87d4ceb6">TopComb.mem_moveCupC</a></h3>
+<p>Membership in the corner cup: the region minus ξᵢ &gt; r (i ≠ i₀), τ &gt; a + r.</p><pre class="source" tabindex="0"><code>theorem mem_moveCupC {r s : ℝ} (hr : 0 &lt; r) (y : E) :
+    y ∈ moveCupC Λ ζ a b i₀ r s ↔ y ∈ moveRegionC Λ ζ a b i₀ r s ∧
+      ¬ ((∀ i, i ≠ i₀ → r &lt; (Λ y).1 i) ∧ a (Λ y).1 + r &lt; (Λ y).2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9391efd8dd7fa5e">
+<h3><a href="#d-a9391efd8dd7fa5e">TopComb.sub_eq_mul_of_corner</a></h3>
+<p>On a corner prism, the height is ξ_{i₀} times its value at the vertex i₀.</p><pre class="source" tabindex="0"><code>theorem sub_eq_mul_of_corner {k : ℕ} {a b : (Fin (k + 1) → ℝ) →ᵃ[ℝ] ℝ} {i₀ : Fin (k + 1)}
+    (hdeg : ∀ x ∈ modelSimplex k, x i₀ = 0 → a x = b x) {x : Fin (k + 1) → ℝ}
+    (hx : ∑ i, x i = 1) :
+    b x - a x = x i₀ * (b (Pi.single i₀ 1) - a (Pi.single i₀ 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L260">Source · L260 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c3da08bcf6a66a3">
+<h3><a href="#d-6c3da08bcf6a66a3">TopComb.eventually_plEquiv_core_corner</a></h3>
+<p>The core of C2 for a corner prism: the small sublevel sets of min (min ψ (κ_F&#39; / 8L)) κ_C and of min ψ (κ_F&#39; / 8L) are PL homeomorphic, by a map that is the identity off any given open set U around the prism inside int P.</p><pre class="source" tabindex="0"><code>theorem eventually_plEquiv_core_corner {k m : ℕ} {Λ : E →ᴬ[ℝ] ((Fin (k + 1) → ℝ) × ℝ)}
+    {ζ : E →ᴬ[ℝ] (Fin m → ℝ)} {a b : (Fin (k + 1) → ℝ) →ᵃ[ℝ] ℝ} {i₀ : Fin (k + 1)}
+    {φ : ((Fin (k + 1) → ℝ) × ℝ) →ᵃ[ℝ] E} (had : PrismAdmissible a b)
+    (hdeg : ∀ x ∈ modelSimplex k, x i₀ = 0 → a x = b x)
+    (hsum : ∀ y, ∑ i, (Λ y).1 i = 1)
+    (hφ : ∀ p : (Fin (k + 1) → ℝ) × ℝ, ∑ i, p.1 i = 1 → Λ (φ p) = p ∧ ζ (φ p) = 0)
+    (hrec : ∀ y, ζ y = 0 → y = φ (Λ y))
+    (hΛe : Λ.contLinear (φ.linear (0, 1)) = (0, 1)) (hζe : ζ.contLinear (φ.linear (0, 1)) = 0)
+    {P : Set E} (hP : IsCompactPolyhedron P) {U : Set E} (hU : IsOpen U)
+    (hCU : φ &#39;&#39; prism a b ⊆ U) (hUP : U ⊆ interior P)
+    {ψ : E → ℝ} (hψ : TauCeti.IsPLOn ψ P) (hψ0 : ∀ y ∈ P, 0 ≤ ψ y)
+    {L : ℝ} (hL1 : 1 ≤ L) (hLψ : ∀ y ∈ P, gaugeFC Λ ζ a b i₀ y ≤ L * (ψ y + gaugeC Λ ζ a b y))
+    {κ : Type} [Fintype κ] (g : κ → E →ᴬ[ℝ] ℝ) (hg : ∀ p ∈ prism a b, ∀ c, g c (φ p) = 0) :
+    ∀ᶠ ε in 𝓝[&gt;] (0 : ℝ), ∃ Φ : PLEquiv
+      {y ∈ P | min (min (ψ y) (gaugeFC Λ ζ a b i₀ y / (8 * L))) (gaugeC Λ ζ a b y) ≤ ε}
+      {y ∈ P | min (ψ y) (gaugeFC Λ ζ a b i₀ y / (8 * L)) ≤ ε},
+      (∀ y : {y ∈ P | min (min (ψ y) (gaugeFC Λ ζ a b i₀ y / (8 * L))) (gaugeC Λ ζ a b y) ≤ ε},
+        (y : E) ∉ U → (Φ.toHomeomorph y : E) = y) ∧
+      ∀ y : {y ∈ P | min (min (ψ y) (gaugeFC Λ ζ a b i₀ y / (8 * L))) (gaugeC Λ ζ a b y) ≤ ε},
+        ((∀ c, g c (Φ.toHomeomorph y : E) = 0) ↔ ∀ c, g c (y : E) = 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerCore.lean#L278">Source · L278 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.Unknot.CornerGlue/">TopComb.Unknot.CornerGlue</a><a class="ref" href="../../modules/TopComb.Unknot.ExpansionInv/">TopComb.Unknot.ExpansionInv</a><a class="ref" href="../../modules/TopComb.Unknot.LocatedCorner/">TopComb.Unknot.LocatedCorner</a><a class="ref" href="../../modules/TopComb.Unknot.SublevelBoundary/">TopComb.Unknot.SublevelBoundary</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Unknot.CornerC2/">TopComb.Unknot.CornerC2</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

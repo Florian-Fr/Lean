@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.Main.LMLAssembly · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>LMLAssembly</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The local model from the parametrized tube and relative ball-pair construction</h1>
+<p>The first chart fixes the image of the lower box. The upper construction uses that image and corrects the parametrization of the tube to extend over the moving ball. Only then is the lower chart chosen again and glued to the upper parametrization. All geometric existence inputs to this reduction are ordinary hypotheses.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.Main.LMLAssembly</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/Main/LMLAssembly.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-f9541107a9eeee3d">
+<h3><a href="#d-f9541107a9eeee3d">TopComb.MW.LinearFrame.LML.FixedChart.CanRechart</a></h3>
+<p>A first chart can realize any admissible reparametrization of the same ribbon onto the same box image, including the prescribed image of the ribbon boundary.</p><pre class="source" tabindex="0"><code>def FixedChart.CanRechart (Q : FixedChart T) : Prop :=
+  ∀ T&#39; : ParametrizedTube D A,
+    T&#39;.tube &#39;&#39; tubeDomain k D.q&#39; = T.tube &#39;&#39; tubeDomain k D.q&#39; →
+    T&#39;.tube &#39;&#39; (CubeBd (k + 1) ×ˢ sphere 0 2) = T.tube &#39;&#39; (CubeBd (k + 1) ×ˢ sphere 0 2) →
+    ∃ Q&#39; : FixedChart T&#39;, Q&#39;.map &#39;&#39; qBox k D.q&#39; D.β = Q.map &#39;&#39; qBox k D.q&#39; D.β</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/Main/LMLAssembly.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d9548161a861521d">
+<h3><a href="#d-d9548161a861521d">TopComb.MW.LinearFrame.LML.FixedChart.CanRechart.transverse</a></h3>
+<p>A change in rank q′−1 transverse to the given annulus can be installed in the fixed-sheet chart, with its whole box image unchanged. The same coordinates c may be used in trivializing the moving disk.</p><pre class="source" tabindex="0"><code>theorem FixedChart.CanRechart.transverse {Q : FixedChart T} (hQ : Q.CanRechart)
+    (c : RayCoordinates D.q&#39;) (b : RibbonChange k (D.q&#39;-1))
+    (hb : ∀ x ∈ CubeBd (k+1), b.map (x, 0) = (x, 0)) :
+    ∃ Q&#39; : FixedChart (T.reparametrize (c.change b) (c.change_fixesRay b hb)),
+      Q&#39;.map &#39;&#39; qBox k D.q&#39; D.β = Q.map &#39;&#39; qBox k D.q&#39; D.β</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/Main/LMLAssembly.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84f005c8acc6da1e">
+<h3><a href="#d-84f005c8acc6da1e">TopComb.MW.LinearFrame.LML.UpperConstruction</a></h3>
+<p>The upper construction fixes its target region before the last change of chart. Its relative extension uses the face map of the corrected chart.</p><pre class="source" tabindex="0"><code>structure UpperConstruction (Q : FixedChart T) where
+  cut : VerticalCut D
+  region : UpperRegion cut
+  adjusted : ParametrizedTube D A
+  tube_image : adjusted.tube &#39;&#39; tubeDomain k D.q&#39; = T.tube &#39;&#39; tubeDomain k D.q&#39;
+  tube_boundary : adjusted.tube &#39;&#39; (CubeBd (k + 1) ×ˢ sphere 0 2) =
+    T.tube &#39;&#39; (CubeBd (k + 1) ×ˢ sphere 0 2)
+  extend : ∀ Q&#39; : FixedChart adjusted,
+    Q&#39;.map &#39;&#39; qBox k D.q&#39; D.β = Q.map &#39;&#39; qBox k D.q&#39; D.β → Nonempty (region.Extension Q&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/Main/LMLAssembly.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3880cfbf10e77c1c">
+<h3><a href="#d-3880cfbf10e77c1c">TopComb.MW.LinearFrame.LML.UpperChart.hasRelativeLocalModel</a></h3>
+<p>The pointwise conclusion of the public statement, for a specific relative upper chart and the same annulus used to parametrize the tube.</p><pre class="source" tabindex="0"><code>theorem UpperChart.hasRelativeLocalModel {Q : FixedChart T} {C : VerticalCut D} (H : UpperChart Q C)
+    (hi : InjOn A (CubeBd (k + 1) ×ˢ Icc 0 1)) (hend : ∀ x ∈ CubeBd (k + 1), A (x, 1) = D.u x)
+    (hm : MapsTo A (CubeBd (k + 1) ×ˢ Icc 0 1) (D.M ∩ ball 0 1)) : HasRelativeLocalModel D A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/Main/LMLAssembly.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-869d3c25ce4b68e1">
+<h3><a href="#d-869d3c25ce4b68e1">TopComb.MW.LinearFrame.LML.RelativeProblem</a></h3>
+<p>The input to one instance of LMLInput k, bundled for the three constructions which must all work with this same specified annulus.</p><pre class="source" tabindex="0"><code>structure RelativeProblem (k : ℕ) where
+  d : ℕ
+  ni : ℕ
+  nr : ℕ
+  data : SurgeryData d ni nr k
+  dimension : 2 * k + 3 ≤ ni + nr - d
+  rank : d - nr ≤ data.q&#39;
+  annulus : (Fin (k + 1) → ℝ) × ℝ → Fin nr → ℝ
+  pl : IsPiecewiseAffineOn annulus (CubeBd (k + 1) ×ˢ Icc 0 1)
+  inj : InjOn annulus (CubeBd (k + 1) ×ˢ Icc 0 1)
+  end_eq : ∀ x ∈ CubeBd (k + 1), annulus (x, 1) = data.u x
+  mapsTo : MapsTo annulus (CubeBd (k + 1) ×ˢ Icc 0 1) (data.M ∩ ball 0 1)
+  off : ∀ p ∈ CubeBd (k + 1) ×ˢ Ioc (0 : ℝ) 1, (annulus p, (0 : Fin (d - nr) → ℝ)) ∉ data.Ξ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/Main/LMLAssembly.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b8076883fbd5b3b">
+<h3><a href="#d-3b8076883fbd5b3b">TopComb.MW.LinearFrame.LML.lmlInput_of_relative_charts</a></h3>
+<p>Reduce LML to existence of the annular tube, fixed-sheet neighborhood, and upper construction. The final extension is invoked only after changing the framing and reselecting a lower map with unchanged image.</p><pre class="source" tabindex="0"><code>theorem lmlInput_of_relative_charts (k : ℕ)
+    (tube : ∀ B : RelativeProblem k, Nonempty (ParametrizedTube B.data B.annulus))
+    (fixedChart : ∀ (B : RelativeProblem k) (T : ParametrizedTube B.data B.annulus),
+      ∃ Q : FixedChart T, Q.CanRechart)
+    (upper : ∀ (B : RelativeProblem k) (T : ParametrizedTube B.data B.annulus) (Q : FixedChart T),
+      Nonempty (UpperConstruction Q)) : LMLInput k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/Main/LMLAssembly.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/LML.lean#L149">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.MW.LML.Assembly/">TopComb.MW.LML.Assembly</a><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyFraming/">TopComb.MW.LML.AssemblyFraming</a><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyPair/">TopComb.MW.LML.AssemblyPair</a><a class="ref" href="../../modules/TopComb.MW.LML.Statement/">TopComb.MW.LML.Statement</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedRechartZero/">TopComb.MW.LML.FixedRechartZero</a><a class="ref" href="../../modules/TopComb.MW.Main.LMLFixedChart/">TopComb.MW.Main.LMLFixedChart</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

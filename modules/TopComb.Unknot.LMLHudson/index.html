@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.LMLHudson · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>LMLHudson</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Fixed-boundary Hudson unknotting at the upper surgery box</h1>
+<p>The complementary part of the moving-ball boundary has shape D^(k+1) × S^(p−1). This file reduces two prescribed pointwise extensions on the surgery box to the specialized Hudson theorem for that one source. Only the source-side complementary product needs a parametrization. The prescribed map of moving balls transports it to the target side.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.LMLHudson</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudson.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-4efba6cb6c94f56b">
+<h3><a href="#d-4efba6cb6c94f56b">TopComb.MW.LML.complementaryProduct</a></h3>
+<p>The complementary part of the boundary of D^(k+1) × D^p.</p><pre class="source" tabindex="0"><code>abbrev complementaryProduct (k p : ℕ) : Set ((Fin (k + 1) → ℝ) × (Fin p → ℝ)) :=
+  closedBall 0 1 ×ˢ sphere 0 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudson.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d55b9f4b681b00b0">
+<h3><a href="#d-d55b9f4b681b00b0">TopComb.MW.LML.FixedBoundaryProductAt</a></h3>
+<p>Specialization of fixed-boundary PL unknotting. Given an identification v of two ambient balls and proper embeddings of the complementary product, adjust v by an ambient boundary-fixing homeomorphism to realize the second embedding on every point of the first. The two embeddings agree via v on the boundary of the product. Hudson&#39;s source connectivity inequality is 2 * (k+p) + 1 ≤ n + (p-2), since the source retracts to S^(p−1). The indices specify the source and the ambient dimension of this single extension problem.</p><pre class="source" tabindex="0"><code>def FixedBoundaryProductAt (k p n : ℕ) : Prop :=
+  ∀ (E F : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (B X : Set E) (C Y : Set F), IsPLBallE n B → IsPLBallE n C →
+  ∀ (hX : X ⊆ B) (_hY : Y ⊆ C) (i : PLEquiv (complementaryProduct k p) X)
+    (j : PLEquiv (complementaryProduct k p) Y) (v : PLEquiv B C),
+    (∀ z, (i.toHomeomorph z : E) ∈ plBoundary n B ↔ z.val.1 ∈ sphere 0 1) →
+    (∀ z, (j.toHomeomorph z : F) ∈ plBoundary n C ↔ z.val.1 ∈ sphere 0 1) →
+    (∀ z, z.val.1 ∈ sphere 0 1 →
+      (v.toHomeomorph ⟨i.toHomeomorph z, hX (i.toHomeomorph z).2⟩ : F) = j.toHomeomorph z) →
+    ∃ V : PLEquiv B C,
+      (∀ x : B, (x : E) ∈ plBoundary n B → V.toHomeomorph x = v.toHomeomorph x) ∧
+      ∀ z, (V.toHomeomorph ⟨i.toHomeomorph z, hX (i.toHomeomorph z).2⟩ : F) =
+        j.toHomeomorph z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudson.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2686706caa0b33b8">
+<h3><a href="#d-2686706caa0b33b8">TopComb.MW.LML.FixedBoundaryProductStmt</a></h3>
+<p>Fixed-boundary unknotting for each complementary product in Hudson&#39;s range.</p><pre class="source" tabindex="0"><code>def FixedBoundaryProductStmt : Prop :=
+  ∀ (k p n : ℕ), 2 ≤ p → k + p + 3 ≤ n → 2 * (k + p) + 1 ≤ n + (p - 2) →
+    FixedBoundaryProductAt k p n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudson.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f0f23805ce7ebd8">
+<h3><a href="#d-1f0f23805ce7ebd8">TopComb.MW.LML.BallWithFace.maps_sheet_outside</a></h3>
+<p>For pointwise compatible face and sheet maps the sheet map carries its trace on the complementary face onto the corresponding target trace, including the common rim.</p><pre class="source" tabindex="0"><code>theorem maps_sheet_outside (f : PLEquiv D.face D&#39;.face) (g : PLEquiv D.sheet D&#39;.sheet)
+    (trace : g.MapsPair D.face D&#39;.face)
+    (agree : ∀ x (hf : x ∈ D.face) (hs : x ∈ D.sheet),
+      (f.toHomeomorph ⟨x, hf⟩ : F) = g.toHomeomorph ⟨x, hs⟩) :
+    g.MapsPair (D.sheet ∩ D.outside) (D&#39;.sheet ∩ D&#39;.outside)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudson.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71159f1ac82fa901">
+<h3><a href="#d-71159f1ac82fa901">TopComb.MW.LML.BallWithFace.extend_of_fixedBoundaryProductAt</a></h3>
+<p>The upper box homeomorphism extending both given maps. The only Hudson input is fixed-boundary unknotting for the complementary product. The given chart of that product is proper in the complementary ambient face.</p><pre class="source" tabindex="0"><code>theorem extend_of_fixedBoundaryProductAt {k p : ℕ} (hl : 0 &lt; l)
+    (hcodim : l + 3 ≤ a + 2)
+    (unknot : UnknotBallStmt l) (hudson : FixedBoundaryProductAt k p (a + 1))
+    (f : PLEquiv D.face D&#39;.face) (g : PLEquiv D.sheet D&#39;.sheet) (trace : g.MapsPair D.face D&#39;.face)
+    (agree : ∀ x (hf : x ∈ D.face) (hs : x ∈ D.sheet),
+      (f.toHomeomorph ⟨x, hf⟩ : F) = g.toHomeomorph ⟨x, hs⟩)
+    (i : PLEquiv (complementaryProduct k p) (D.sheet ∩ D.outside))
+    (proper : ∀ z, (i.toHomeomorph z : E) ∈ plBoundary (a + 1) D.outside ↔
+      z.val.1 ∈ sphere 0 1) :
+    ∃ Φ : PLEquiv D.ambient D&#39;.ambient,
+      (∀ x (hx : x ∈ D.face),
+        (Φ.toHomeomorph ⟨x, plBoundary_subset _ _ (D.face_sub hx)⟩ : F) =
+          f.toHomeomorph ⟨x, hx⟩) ∧
+      ∀ x (hx : x ∈ D.sheet),
+        (Φ.toHomeomorph ⟨x, D.proper.1.2.2 hx⟩ : F) = g.toHomeomorph ⟨x, hx⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudson.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63587b57f18b6425">
+<h3><a href="#d-63587b57f18b6425">TopComb.MW.LML.BallWithFace.extend_of_fixedBoundaryProduct</a></h3>
+<p>Apply complementary-product unknotting in its stable range to extend both marked maps.</p><pre class="source" tabindex="0"><code>theorem extend_of_fixedBoundaryProduct {k p : ℕ} (hp : 2 ≤ p) (hl : l = k + 1 + p)
+    (hcodim : l + 3 ≤ a + 2) (hconn : 2 * (k + p) + 1 ≤ (a + 1) + (p - 2))
+    (unknot : UnknotBallStmt l) (hudson : FixedBoundaryProductStmt)
+    (f : PLEquiv D.face D&#39;.face) (g : PLEquiv D.sheet D&#39;.sheet) (trace : g.MapsPair D.face D&#39;.face)
+    (agree : ∀ x (hf : x ∈ D.face) (hs : x ∈ D.sheet),
+      (f.toHomeomorph ⟨x, hf⟩ : F) = g.toHomeomorph ⟨x, hs⟩)
+    (i : PLEquiv (complementaryProduct k p) (D.sheet ∩ D.outside))
+    (proper : ∀ z, (i.toHomeomorph z : E) ∈ plBoundary (a + 1) D.outside ↔
+      z.val.1 ∈ sphere 0 1) :
+    ∃ Φ : PLEquiv D.ambient D&#39;.ambient,
+      (∀ x (hx : x ∈ D.face),
+        (Φ.toHomeomorph ⟨x, plBoundary_subset _ _ (D.face_sub hx)⟩ : F) =
+          f.toHomeomorph ⟨x, hx⟩) ∧
+      ∀ x (hx : x ∈ D.sheet),
+        (Φ.toHomeomorph ⟨x, D.proper.1.2.2 hx⟩ : F) = g.toHomeomorph ⟨x, hx⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/LMLHudson.lean#L150">Source · L150 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/LML.lean#L145">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.Unknot.LMLBallPair/">TopComb.Unknot.LMLBallPair</a></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.MW.Main.LMLUpperPair/">TopComb.MW.Main.LMLUpperPair</a><a class="ref" href="../../modules/TopComb.Unknot.LMLHudsonMeridian/">TopComb.Unknot.LMLHudsonMeridian</a><a class="ref" href="../../modules/TopComb.Unknot.LMLHudsonRecursion/">TopComb.Unknot.LMLHudsonRecursion</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

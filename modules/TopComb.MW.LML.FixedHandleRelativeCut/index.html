@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.FixedHandleRelativeCut · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>FixedHandleRelativeCut</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Repeated angular cuts of a common regular neighborhood</h1>
+<p>The original radial gauge is kept at every stage. A second scalar records the common zero set of the preceding angular equations. A regular angular motion preserves both scalars, so that the two exact halves and the new wall are balls at every sufficiently small value of the original radial gauge.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.FixedHandleRelativeCut</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleRelativeCut.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-26346201c719c416">
+<h3><a href="#d-26346201c719c416">TopComb.MW.LinearFrame.LML.HandleCarrier</a></h3>
+<p>The carrier of a residual angular section, with its original radial gauge and a scalar whose zero set records all previous angular equations.</p><pre class="source" tabindex="0"><code>structure HandleCarrier (m : ℕ) (M S : Set (V n)) (ψ : V n → ℝ) where
+  mask : V n → ℝ
+  mask_pl : TauCeti.IsPLOn mask (Cube n)
+  subset : M ⊆ Cube n
+  mem_iff : ∀ z ∈ Cube n, z∈M ↔ mask z=0
+  manifold : IsPLManifold m M
+  inner : ∀ z ∈ M, z ∈ ball 0 1 → IsPLInteriorPoint m M z
+  gauge : IsNbhdFn M S ψ
+  spine_subset : S ⊆ M
+  inside : S ⊆ ball 0 1
+  collapse : ∃ p ∈ S, Collapses S {p}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleRelativeCut.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa45a9fb7be7e0b4">
+<h3><a href="#d-fa45a9fb7be7e0b4">TopComb.MW.LinearFrame.LML.HandleCarrier.cube</a></h3>
+<pre class="source" tabindex="0"><code>def cube (hψ : IsNbhdFn (Cube n) S ψ) (inside : S ⊆ ball 0 1)
+    (col : ∃ p∈S, Collapses S {p}) : HandleCarrier n (Cube n) S ψ where
+  mask := fun _ =&gt; 0
+  mask_pl := Cap.isPLOn_const 0 _
+  subset := subset_rfl
+  mem_iff := fun _ hz =&gt; iff_of_true hz rfl
+  manifold := (isPLBall_closedBall n).isPLManifold
+  inner := fun z _ hz =&gt; by
+    refine ⟨Cube n,subset_rfl,isPLBall_closedBall n,self_mem_nhdsWithin,?_⟩
+    rw [plBoundary_closedBall,mem_sphere_zero_iff_norm]
+    exact (mem_ball_zero_iff.1 hz).ne
+  gauge := hψ
+  spine_subset := inside.trans ball_subset_closedBall
+  inside := inside
+  collapse := col</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleRelativeCut.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-069fdc761d07ecf9">
+<h3><a href="#d-069fdc761d07ecf9">TopComb.MW.LinearFrame.LML.HandleCarrier.eventually_ball</a></h3>
+<p>The common sublevel is a ball whose intrinsic boundary is exactly the radial level, also when the carrier is a lower-dimensional wall.</p><pre class="source" tabindex="0"><code>theorem eventually_ball (H : HandleCarrier m M S ψ) : ∀ᶠ ε in 𝓝[&gt;] (0:ℝ),
+    let N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleRelativeCut.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52cb2413bbacf3fd">
+<h3><a href="#d-52cb2413bbacf3fd">TopComb.MW.LinearFrame.LML.HandleCarrier.exists_regularCut</a></h3>
+<p>One angular cut produces the next residual carrier and both half-balls. The angular value is fixed before the common neighborhood radius is chosen.</p><pre class="source" tabindex="0"><code>theorem exists_regularCut (H : HandleCarrier (m+1) M S ψ) (hψ : TauCeti.IsPLOn ψ (Cube n))
+    (hf : TauCeti.IsPLOn f (Cube n)) (outer : ∀ z∈CubeBd n, f z=2)
+    (clips : ∀ t∈Ioo (-1:ℝ) 1,
+      (∀ side, ∃ p∈cutSide S f t side, Collapses (cutSide S f t side) {p}) ∧
+      ∃ p∈cutLevel S f t, Collapses (cutLevel S f t) {p}) :
+    ∃ t∈Ioo (-1:ℝ) 1, Nonempty (HandleCarrier m (cutLevel M f t) (cutLevel S f t) ψ) ∧
+      ∀ᶠ ε in 𝓝[&gt;] (0:ℝ), LevelCutGeometry m {z∈M | ψ z≤ε} f t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleRelativeCut.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedHandleHalf/">TopComb.MW.LML.FixedHandleHalf</a><a class="ref" href="../../modules/TopComb.MW.LML.FixedLevelManifold/">TopComb.MW.LML.FixedLevelManifold</a><a class="ref" href="../../modules/TopComb.MW.LML.FixedTangentDirection/">TopComb.MW.LML.FixedTangentDirection</a><a class="ref" href="../../modules/TopComb.Unknot.LMLHudsonSublevel/">TopComb.Unknot.LMLHudsonSublevel</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedHandleTower/">TopComb.MW.LML.FixedHandleTower</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

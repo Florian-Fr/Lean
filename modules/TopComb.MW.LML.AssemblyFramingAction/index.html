@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.AssemblyFramingAction · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>AssemblyFramingAction</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Stabilization on the actual rim of the moving disk</h1>
+<p>The lower ribbon is parametrized at radius two. The disk trivialization uses a unit fiber combining the horizontal and vertical directions. Normalizing the radii and adjoining the identity on the vertical block gives the change of framing seen by the disk transition, including any motion of the base off the zero section.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.AssemblyFramingAction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFramingAction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0c0cbc0f33ddd248">
+<h3><a href="#d-0c0cbc0f33ddd248">TopComb.MW.LinearFrame.LML.rimVerticalSplit</a></h3>
+<p>Split off the unchanged vertical directions of the moving disk.</p><pre class="source" tabindex="0"><code>def rimVerticalSplit (q ca : ℕ) : V (q+ca) ≃ₗᵢ[ℝ] V ca × V q where
+  toFun := fun z =&gt; (split z).swap
+  invFun := fun j =&gt; Fin.append j.2 j.1
+  left_inv z := injective_split (by rw [split_append]; rfl)
+  right_inv j := by rcases j with ⟨a,v⟩; simp [split_append]
+  map_add&#39; _ _ := rfl
+  map_smul&#39; _ _ := rfl
+  norm_map&#39; z := (max_comm _ _).trans (norm_split_eq z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFramingAction.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce4e00b0803bdc4f">
+<h3><a href="#d-ce4e00b0803bdc4f">TopComb.MW.LinearFrame.LML.RibbonChange.verticalStabilize</a></h3>
+<p>Adjoin the identity on the vertical variables of the moving sheet.</p><pre class="source" tabindex="0"><code>def RibbonChange.verticalStabilize (b : RibbonChange k q) (ca : ℕ) : RibbonChange k (q+ca) :=
+  let s := rimVerticalSplit q ca
+  b.stabilize s.toEquiv s.norm_map
+    (isPiecewiseAffineOn_continuousAffineMap s.toContinuousLinearMap.toContinuousAffineMap univ)
+    (isPiecewiseAffineOn_continuousAffineMap s.symm.toContinuousLinearMap.toContinuousAffineMap univ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFramingAction.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc2f66c2a8fea3f7">
+<h3><a href="#d-bc2f66c2a8fea3f7">TopComb.MW.LinearFrame.LML.rimDilationLinear</a></h3>
+<p>Scale only the disk factor of the ribbon.</p><pre class="source" tabindex="0"><code>def rimDilationLinear (k n : ℕ) (t : ℝ) : V (k+1) × V n →ₗ[ℝ] V (k+1) × V n :=
+  (LinearMap.fst ℝ _ _).prod (t • LinearMap.snd ℝ _ _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFramingAction.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1dec45c99c30a55">
+<h3><a href="#d-f1dec45c99c30a55">TopComb.MW.LinearFrame.LML.rimDilation</a></h3>
+<p>Passage between the unit rim of the disk trivialization and the template ribbon.</p><pre class="source" tabindex="0"><code>def rimDilation (k n : ℕ) : PLEquiv (diskRim k n) (tubeDomain k n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFramingAction.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff4e7812fc5ca4cb">
+<h3><a href="#d-ff4e7812fc5ca4cb">TopComb.MW.LinearFrame.LML.RibbonChange.toEquiv</a></h3>
+<p>The PL automorphism of the radius-two ribbon determined by its forward change.</p><pre class="source" tabindex="0"><code>def RibbonChange.toEquiv {n : ℕ} (b : RibbonChange k n) :
+    PLEquiv (tubeDomain k n) (tubeDomain k n) :=
+  PLEquiv.ofInjOn&#39; (by exact poly_tube _ _) b.pl.isPLOn b.bij.injOn b.bij.image_eq</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFramingAction.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d891655b93e9053">
+<h3><a href="#d-6d891655b93e9053">TopComb.MW.LinearFrame.LML.RibbonChange.toEquiv_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem RibbonChange.toEquiv_apply {n : ℕ} (b : RibbonChange k n) (z : tubeDomain k n) :
+    (b.toEquiv.toHomeomorph z : V (k+1) × V n) = b.map z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFramingAction.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3cdf50c7334455a">
+<h3><a href="#d-c3cdf50c7334455a">TopComb.MW.LinearFrame.LML.RibbonChange.onDiskRim</a></h3>
+<p>The very same framing change acting on the unit rim of the moving disk.</p><pre class="source" tabindex="0"><code>def RibbonChange.onDiskRim (b : RibbonChange k q) (ca : ℕ) :
+    PLEquiv (diskRim k (q+ca)) (diskRim k (q+ca)) :=
+  let d := rimDilation k (q+ca)
+  (d.trans (b.verticalStabilize ca).toEquiv).trans d.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFramingAction.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b0b7de067c024a0">
+<h3><a href="#d-6b0b7de067c024a0">TopComb.MW.LinearFrame.LML.RibbonChange.onDiskRim_coords</a></h3>
+<p>The horizontal component is the framing change itself and the vertical component is fixed.</p><pre class="source" tabindex="0"><code>theorem RibbonChange.onDiskRim_coords (b : RibbonChange k q) (p : diskRim k (q+ca)) :
+    let v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFramingAction.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5acadd315e57864">
+<h3><a href="#d-e5acadd315e57864">TopComb.MW.LinearFrame.LML.seamRibbonEquiv_reparametrize</a></h3>
+<p>Installing the tube change in either lower chart changes the prescribed normalized rim parametrization by exactly its stabilization through the vertical coordinates.</p><pre class="source" tabindex="0"><code>theorem seamRibbonEquiv_reparametrize (Q : FixedChart T) (C : VerticalCut D)
+    (b : RibbonChange k D.q&#39;) (hb : b.FixesRay) (Q&#39; : FixedChart (T.reparametrize b hb))
+    (p : diskRim k (D.q&#39;+D.ca)) :
+    ((seamRibbonEquiv Q&#39; C).toHomeomorph p : V nr × V (d-nr)) =
+      (seamRibbonEquiv Q C).toHomeomorph ((b.onDiskRim D.ca).toHomeomorph p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyFramingAction.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyFraming/">TopComb.MW.LML.AssemblyFraming</a><a class="ref" href="../../modules/TopComb.MW.LML.MovingFraming/">TopComb.MW.LML.MovingFraming</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.MW.LML.BlockFraming/">TopComb.MW.LML.BlockFraming</a><a class="ref" href="../../modules/TopComb.MW.LML.FixedRechartScaled/">TopComb.MW.LML.FixedRechartScaled</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

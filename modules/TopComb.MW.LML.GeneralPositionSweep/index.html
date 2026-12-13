@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.GeneralPositionSweep · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>GeneralPositionSweep</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The collapse off the top wall</h1>
+<p>The free facet of each prism in the moving collar is its top at time one. The triangulation of the seam can be chosen in advance.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.GeneralPositionSweep</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/GeneralPositionSweep.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-7473f20d42f33e54">
+<h3><a href="#d-7473f20d42f33e54">TopComb.MW.LML.stripMap</a></h3>
+<p>The affine parametrization of a straight collar, from its cap to its seam.</p><pre class="source" tabindex="0"><code>def stripMap (v u : F) : E × ℝ →ᵃ[ℝ] E × F :=
+  (LinearMap.fst ℝ E ℝ).toAffineMap.prod
+    (AffineMap.const ℝ (E × ℝ) v + ((LinearMap.snd ℝ E ℝ).smulRight (u-v)).toAffineMap)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/GeneralPositionSweep.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-251fb3ca8b3c1a7d">
+<h3><a href="#d-251fb3ca8b3c1a7d">TopComb.MW.LML.stripMap_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem stripMap_apply (v u : F) (z : E × ℝ) :
+    stripMap v u z = (z.1, v + z.2 • (u-v))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/GeneralPositionSweep.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0c37e587f715b13">
+<h3><a href="#d-b0c37e587f715b13">TopComb.MW.LML.stripMap_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem stripMap_injective {u v : F} (h : u ≠ v) :
+    Function.Injective (stripMap (E := E) v u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/GeneralPositionSweep.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d30c01ca9d404821">
+<h3><a href="#d-d30c01ca9d404821">TopComb.MW.LML.image_stripMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_stripMap (S : Set E) (v u : F) :
+    stripMap v u &#39;&#39; (S ×ˢ Icc 0 1) = descendingStrip S v u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/GeneralPositionSweep.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7c127b424fd3b8d">
+<h3><a href="#d-d7c127b424fd3b8d">TopComb.MW.LML.StripPrism</a></h3>
+<p>The cell and the retained part of a strip prism are specified by the same simplex. Its kept part is its bottom and the vertical sides.</p><pre class="source" tabindex="0"><code>def StripPrism (L : SimplicialComplex ℝ E) (v u : F) (B K : Set (E × F)) : Prop :=
+  ∃ s ∈ L.faces, B = stripMap v u &#39;&#39; cell (AffineMap.const ℝ E 0) (AffineMap.const ℝ E 1) s ∧
+    K = stripMap v u &#39;&#39; cellKept (AffineMap.const ℝ E 0) (AffineMap.const ℝ E 1) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/GeneralPositionSweep.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-02a013d9247e9b4b">
+<h3><a href="#d-02a013d9247e9b4b">TopComb.MW.LML.collapsesIn_straightStrip</a></h3>
+<p>Sweep a straight collar off its cap. Every step identifies the free top and keeps its sides over the boundary of a simplex of the prescribed triangulation.</p><pre class="source" tabindex="0"><code>theorem collapsesIn_straightStrip [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+    (L : SimplicialComplex ℝ E) (hL : L.faces.Finite) {v u : F} (hne : u ≠ v)
+    {K : Set (E × F)} (hK : IsClosed K)
+    (htrace : K ∩ descendingStrip L.space v u = L.space ×ˢ {v}) :
+    CollapsesIn (StripPrism L v u) (K ∪ descendingStrip L.space v u) K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/GeneralPositionSweep.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.MW.LML.GeneralPositionSpine/">TopComb.MW.LML.GeneralPositionSpine</a><a class="ref" href="../../modules/TopComb.Unknot.BallCollapse/">TopComb.Unknot.BallCollapse</a><a class="ref" href="../../modules/TopComb.Unknot.LocatedBasic/">TopComb.Unknot.LocatedBasic</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.MW.LML.GeneralPositionCap/">TopComb.MW.LML.GeneralPositionCap</a><a class="ref" href="../../modules/TopComb.MW.LML.GeneralPositionRectangle/">TopComb.MW.LML.GeneralPositionRectangle</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

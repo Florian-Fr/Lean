@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Topology.Homotopy.EquivariantDescent · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>EquivariantDescent</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Equivariant Homotopy Equivalences, Fixed-Point Functors, and Orbit Descent</h1>
+<p>This module develops bundled $G$-equivariant homotopy equivalences (EquivariantHomotopyEquiv), subgroup fixed-point functors ($X \mapsto X^H$, $f \mapsto f^H$), orbit space universal descent and homotopy invariance ($X \mapsto X / G$), and the homogeneous orbit--fixed-point adjunction $\mathrm{Map}_G((G / H) \times A, X) \simeq C(A, X^H)$ (MulAction.OrbitProd, EquivariantMap.orbitProdAdjEquiv).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Topology.Homotopy.EquivariantDescent</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-7420b6c6655705d5">
+<h3><a href="#d-7420b6c6655705d5">EquivariantHomotopyEquiv</a></h3>
+<p>A bundled G-equivariant homotopy equivalence between topological G-spaces X and Y.</p><pre class="source" tabindex="0"><code>structure EquivariantHomotopyEquiv (G X Y : Type*) [Monoid G]
+    [TopologicalSpace X] [TopologicalSpace Y] [MulAction G X] [MulAction G Y] where
+   
+  toFun : EquivariantMap G X Y
+   
+  invFun : EquivariantMap G Y X
+   
+  left_inv : EquivariantHomotopic (invFun.comp toFun) (EquivariantMap.id G X)
+   
+  right_inv : EquivariantHomotopic (toFun.comp invFun) (EquivariantMap.id G Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f233993a8dc1988">
+<h3><a href="#d-9f233993a8dc1988">EquivariantHomotopyEquiv.map_smul</a></h3>
+<p>Scalar equivariance of the forward map of an EquivariantHomotopyEquiv.</p><pre class="source" tabindex="0"><code>theorem map_smul (e : EquivariantHomotopyEquiv G X Y) (g : G) (x : X) :
+    e (g • x) = g • e x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a6b322157bb84c4">
+<h3><a href="#d-1a6b322157bb84c4">EquivariantHomotopyEquiv.continuous</a></h3>
+<p>Continuity of the forward map of an EquivariantHomotopyEquiv.</p><pre class="source" tabindex="0"><code>protected theorem continuous (e : EquivariantHomotopyEquiv G X Y) : Continuous e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-adad32cd36570cef">
+<h3><a href="#d-adad32cd36570cef">EquivariantHomotopyEquiv.refl</a></h3>
+<p>The reflexive EquivariantHomotopyEquiv on a topological G-space X.</p><pre class="source" tabindex="0"><code>def refl : EquivariantHomotopyEquiv G X X where
+  toFun := EquivariantMap.id G X
+  invFun := EquivariantMap.id G X
+  left_inv := EquivariantHomotopic.refl (EquivariantMap.id G X)
+  right_inv := EquivariantHomotopic.refl (EquivariantMap.id G X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a3dad9f904075a0">
+<h3><a href="#d-5a3dad9f904075a0">EquivariantHomotopyEquiv.refl_toFun</a></h3>
+<p>Forward map of EquivariantHomotopyEquiv.refl.</p><pre class="source" tabindex="0"><code>@[simp, grind =] theorem refl_toFun : (refl G X).toFun = EquivariantMap.id G X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0104bf0095278028">
+<h3><a href="#d-0104bf0095278028">EquivariantHomotopyEquiv.refl_invFun</a></h3>
+<p>Inverse map of EquivariantHomotopyEquiv.refl.</p><pre class="source" tabindex="0"><code>@[simp, grind =] theorem refl_invFun : (refl G X).invFun = EquivariantMap.id G X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d5addfa1586b0fc">
+<h3><a href="#d-4d5addfa1586b0fc">EquivariantHomotopyEquiv.refl_apply</a></h3>
+<p>Evaluation of EquivariantHomotopyEquiv.refl.</p><pre class="source" tabindex="0"><code>@[simp, grind =] theorem refl_apply (x : X) : EquivariantHomotopyEquiv.refl G X x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20013044f5ffd6e1">
+<h3><a href="#d-20013044f5ffd6e1">EquivariantHomotopyEquiv.symm</a></h3>
+<p>Symmetry of EquivariantHomotopyEquiv.</p><pre class="source" tabindex="0"><code>def symm (e : EquivariantHomotopyEquiv G X Y) : EquivariantHomotopyEquiv G Y X where
+  toFun := e.invFun
+  invFun := e.toFun
+  left_inv := e.right_inv
+  right_inv := e.left_inv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cca1f078f57f5363">
+<h3><a href="#d-cca1f078f57f5363">EquivariantHomotopyEquiv.symm_toFun</a></h3>
+<p>Forward map of e.symm equals e.invFun.</p><pre class="source" tabindex="0"><code>theorem symm_toFun (e : EquivariantHomotopyEquiv G X Y) : e.symm.toFun = e.invFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba3308f3a8452050">
+<h3><a href="#d-ba3308f3a8452050">EquivariantHomotopyEquiv.symm_invFun</a></h3>
+<p>Inverse map of e.symm equals e.toFun.</p><pre class="source" tabindex="0"><code>theorem symm_invFun (e : EquivariantHomotopyEquiv G X Y) : e.symm.invFun = e.toFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da0f0a34c21ad03d">
+<h3><a href="#d-da0f0a34c21ad03d">EquivariantHomotopyEquiv.symm_symm</a></h3>
+<p>Involution law for EquivariantHomotopyEquiv.symm.</p><pre class="source" tabindex="0"><code>@[simp, grind =] theorem symm_symm (e : EquivariantHomotopyEquiv G X Y) : e.symm.symm = e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c4dee7b1b3c23ec">
+<h3><a href="#d-9c4dee7b1b3c23ec">EquivariantHomotopyEquiv.trans</a></h3>
+<p>Transitivity (composition) of EquivariantHomotopyEquivs.</p><pre class="source" tabindex="0"><code>def trans (e₁ : EquivariantHomotopyEquiv G X Y) (e₂ : EquivariantHomotopyEquiv G Y Z) :
+    EquivariantHomotopyEquiv G X Z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8b81b9e5c8431a5">
+<h3><a href="#d-f8b81b9e5c8431a5">EquivariantHomotopyEquiv.trans_toFun</a></h3>
+<p>Forward map of e₁.trans e₂.</p><pre class="source" tabindex="0"><code>theorem trans_toFun (e₁ : EquivariantHomotopyEquiv G X Y) (e₂ : EquivariantHomotopyEquiv G Y Z) :
+    (e₁.trans e₂).toFun = e₂.toFun.comp e₁.toFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-472594e52d511721">
+<h3><a href="#d-472594e52d511721">EquivariantHomotopyEquiv.trans_invFun</a></h3>
+<p>Inverse map of e₁.trans e₂.</p><pre class="source" tabindex="0"><code>theorem trans_invFun (e₁ : EquivariantHomotopyEquiv G X Y) (e₂ : EquivariantHomotopyEquiv G Y Z) :
+    (e₁.trans e₂).invFun = e₁.invFun.comp e₂.invFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ca762dfab64328ac">
+<h3><a href="#d-ca762dfab64328ac">EquivariantHomotopyEquiv.trans_apply</a></h3>
+<p>Evaluation of e₁.trans e₂ on a point x : X.</p><pre class="source" tabindex="0"><code>theorem trans_apply (e₁ : EquivariantHomotopyEquiv G X Y) (e₂ : EquivariantHomotopyEquiv G Y Z)
+    (x : X) : e₁.trans e₂ x = e₂ (e₁ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63a84e4282e04d30">
+<h3><a href="#d-63a84e4282e04d30">EquivariantHomotopyEquiv.ofEquivariantHomeomorph</a></h3>
+<p>Viewing an EquivariantHomeomorph as an EquivariantHomotopyEquiv.</p><pre class="source" tabindex="0"><code>def ofEquivariantHomeomorph (e : EquivariantHomeomorph G X Y) :
+    EquivariantHomotopyEquiv G X Y where
+  toFun := e.toEquivariantMap
+  invFun := e.symm.toEquivariantMap
+  left_inv := e.symm_toEquivariantMap_comp.symm ▸ EquivariantHomotopic.refl _
+  right_inv := e.toEquivariantMap_comp_symm.symm ▸ EquivariantHomotopic.refl _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36f3549108bd8deb">
+<h3><a href="#d-36f3549108bd8deb">EquivariantHomotopyEquiv.ofEquivariantHomeomorph_toFun</a></h3>
+<p>Forward map of EquivariantHomotopyEquiv.ofEquivariantHomeomorph e.</p><pre class="source" tabindex="0"><code>theorem ofEquivariantHomeomorph_toFun (e : EquivariantHomeomorph G X Y) :
+    (ofEquivariantHomeomorph e).toFun = e.toEquivariantMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33a9db1937a47dd5">
+<h3><a href="#d-33a9db1937a47dd5">EquivariantHomotopyEquiv.ofEquivariantHomeomorph_invFun</a></h3>
+<p>Inverse map of EquivariantHomotopyEquiv.ofEquivariantHomeomorph e.</p><pre class="source" tabindex="0"><code>theorem ofEquivariantHomeomorph_invFun (e : EquivariantHomeomorph G X Y) :
+    (ofEquivariantHomeomorph e).invFun = e.symm.toEquivariantMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a673233df13be15e">
+<h3><a href="#d-a673233df13be15e">EquivariantHomotopyEquiv.ofEquivariantHomeomorph_apply</a></h3>
+<p>Evaluation of EquivariantHomotopyEquiv.ofEquivariantHomeomorph e.</p><pre class="source" tabindex="0"><code>theorem ofEquivariantHomeomorph_apply (e : EquivariantHomeomorph G X Y) (x : X) :
+    ofEquivariantHomeomorph e x = e x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ad6605079043ddd">
+<h3><a href="#d-9ad6605079043ddd">EquivariantHomotopyEquiv.toHomotopyEquiv</a></h3>
+<p>Forgetting the G-action sends an EquivariantHomotopyEquiv to a ContinuousMap.HomotopyEquiv.</p><pre class="source" tabindex="0"><code>def toHomotopyEquiv (e : EquivariantHomotopyEquiv G X Y) : X ≃ₕ Y where
+  toFun := e.toFun.toContinuousMap
+  invFun := e.invFun.toContinuousMap
+  left_inv := e.left_inv.toHomotopic
+  right_inv := e.right_inv.toHomotopic</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98087bcdf2dfc2ac">
+<h3><a href="#d-98087bcdf2dfc2ac">EquivariantHomotopyEquiv.toHomotopyEquiv_toFun</a></h3>
+<p>Forward map of e.toHomotopyEquiv.</p><pre class="source" tabindex="0"><code>theorem toHomotopyEquiv_toFun (e : EquivariantHomotopyEquiv G X Y) :
+    e.toHomotopyEquiv.toFun = e.toFun.toContinuousMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0eeec3a982d97121">
+<h3><a href="#d-0eeec3a982d97121">EquivariantHomotopyEquiv.toHomotopyEquiv_invFun</a></h3>
+<p>Inverse map of e.toHomotopyEquiv.</p><pre class="source" tabindex="0"><code>theorem toHomotopyEquiv_invFun (e : EquivariantHomotopyEquiv G X Y) :
+    e.toHomotopyEquiv.invFun = e.invFun.toContinuousMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L195">Source · L195 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0cfbf932b6a739e2">
+<h3><a href="#d-0cfbf932b6a739e2">EquivariantHomotopyClasses.equivOfHomotopyEquivLeft</a></h3>
+<p>Bijection [X, Y]^G ≃ [X&#39;, Y]^G induced by an EquivariantHomotopyEquiv e : X ≃ₕ_G X&#39;.</p><pre class="source" tabindex="0"><code>def equivOfHomotopyEquivLeft (e : EquivariantHomotopyEquiv G X X&#39;) :
+    EquivariantHomotopyClasses G X Y ≃ EquivariantHomotopyClasses G X&#39; Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0dcc577cc299e9f7">
+<h3><a href="#d-0dcc577cc299e9f7">EquivariantHomotopyClasses.equivOfHomotopyEquivLeft_apply</a></h3>
+<p>Forward action of equivOfHomotopyEquivLeft by precomposition with e.invFun.</p><pre class="source" tabindex="0"><code>theorem equivOfHomotopyEquivLeft_apply (e : EquivariantHomotopyEquiv G X X&#39;)
+    (c : EquivariantHomotopyClasses G X Y) :
+    equivOfHomotopyEquivLeft (Y := Y) e c = precomp e.invFun c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L231">Source · L231 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c3ef54bd82785f3">
+<h3><a href="#d-6c3ef54bd82785f3">EquivariantHomotopyClasses.equivOfHomotopyEquivLeft_symm_apply</a></h3>
+<p>Inverse action of equivOfHomotopyEquivLeft by precomposition with e.toFun.</p><pre class="source" tabindex="0"><code>theorem equivOfHomotopyEquivLeft_symm_apply (e : EquivariantHomotopyEquiv G X X&#39;)
+    (c : EquivariantHomotopyClasses G X&#39; Y) :
+    (equivOfHomotopyEquivLeft (Y := Y) e).symm c = precomp e.toFun c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L237">Source · L237 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6dd2096aefa3f44">
+<h3><a href="#d-b6dd2096aefa3f44">EquivariantHomotopyClasses.equivOfHomotopyEquivRight</a></h3>
+<p>Bijection [X, Y]^G ≃ [X, Y&#39;]^G induced by an EquivariantHomotopyEquiv e : Y ≃ₕ_G Y&#39;.</p><pre class="source" tabindex="0"><code>def equivOfHomotopyEquivRight (e : EquivariantHomotopyEquiv G Y Y&#39;) :
+    EquivariantHomotopyClasses G X Y ≃ EquivariantHomotopyClasses G X Y&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L242">Source · L242 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-03888faa1a4a839c">
+<h3><a href="#d-03888faa1a4a839c">EquivariantHomotopyClasses.equivOfHomotopyEquivRight_apply</a></h3>
+<p>Forward action of equivOfHomotopyEquivRight by postcomposition with e.toFun.</p><pre class="source" tabindex="0"><code>theorem equivOfHomotopyEquivRight_apply (e : EquivariantHomotopyEquiv G Y Y&#39;)
+    (c : EquivariantHomotopyClasses G X Y) :
+    equivOfHomotopyEquivRight (X := X) e c = postcomp e.toFun c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L267">Source · L267 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8559ca2c42073c0e">
+<h3><a href="#d-8559ca2c42073c0e">EquivariantHomotopyClasses.equivOfHomotopyEquivRight_symm_apply</a></h3>
+<p>Inverse action of equivOfHomotopyEquivRight by postcomposition with e.invFun.</p><pre class="source" tabindex="0"><code>theorem equivOfHomotopyEquivRight_symm_apply (e : EquivariantHomotopyEquiv G Y Y&#39;)
+    (c : EquivariantHomotopyClasses G X Y&#39;) :
+    (equivOfHomotopyEquivRight (X := X) e).symm c = postcomp e.invFun c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L273">Source · L273 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90dcc3cb2f914c32">
+<h3><a href="#d-90dcc3cb2f914c32">MulAction.mem_fixedPoints_subgroup_iff_le_stabilizer</a></h3>
+<p>A point x : X belongs to MulAction.fixedPoints H X for a subgroup H : Subgroup G if and only if H ≤ MulAction.stabilizer G x.</p><pre class="source" tabindex="0"><code>theorem mem_fixedPoints_subgroup_iff_le_stabilizer {H : Subgroup G} {x : X} :
+    x ∈ MulAction.fixedPoints H X ↔ H ≤ MulAction.stabilizer G x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L286">Source · L286 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bff335d43b3eb9be">
+<h3><a href="#d-bff335d43b3eb9be">MulAction.fixedPoints_bot</a></h3>
+<p>The fixed-point set of the trivial subgroup ⊥ : Subgroup G is Set.univ.</p><pre class="source" tabindex="0"><code>theorem fixedPoints_bot : MulAction.fixedPoints (⊥ : Subgroup G) X = Set.univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L293">Source · L293 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f30ee2ff17b198bb">
+<h3><a href="#d-f30ee2ff17b198bb">MulAction.fixedPoints_top</a></h3>
+<p>The fixed-point set of the improper subgroup ⊤ : Subgroup G equals MulAction.fixedPoints G X.</p><pre class="source" tabindex="0"><code>theorem fixedPoints_top :
+    MulAction.fixedPoints (⊤ : Subgroup G) X = MulAction.fixedPoints G X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L300">Source · L300 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bdaa497167f64581">
+<h3><a href="#d-bdaa497167f64581">MulAction.isClosed_fixedPoints_subgroup</a></h3>
+<p>In a Hausdorff space X with continuous constant scalar multiplications by G, the subgroup fixed-point set MulAction.fixedPoints H X is closed for every H : Subgroup G.</p><pre class="source" tabindex="0"><code>theorem isClosed_fixedPoints_subgroup [TopologicalSpace X] [ContinuousConstSMul G X] [T2Space X]
+    (H : Subgroup G) : IsClosed (MulAction.fixedPoints H X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4d7822d997d7090">
+<h3><a href="#d-a4d7822d997d7090">MulAction.inv_smul_mem_fixedPoints_of_map_conj_le</a></h3>
+<p>Subconjugacy transport on fixed points: if g H g⁻¹ ≤ K and x ∈ MulAction.fixedPoints K X, then g⁻¹ • x ∈ MulAction.fixedPoints H X.</p><pre class="source" tabindex="0"><code>theorem inv_smul_mem_fixedPoints_of_map_conj_le {H K : Subgroup G} {g : G}
+    (hg : H.map (MulAut.conj g).toMonoidHom ≤ K) {x : X} (hx : x ∈ MulAction.fixedPoints K X) :
+    g⁻¹ • x ∈ MulAction.fixedPoints H X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L318">Source · L318 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-941b7c7ec63b70c9">
+<h3><a href="#d-941b7c7ec63b70c9">MulAction.smul_mem_fixedPoints_map_conj</a></h3>
+<p>Acting by g : G carries MulAction.fixedPoints H X into the fixed points of g H g⁻¹.</p><pre class="source" tabindex="0"><code>theorem smul_mem_fixedPoints_map_conj (H : Subgroup G) (g : G) {x : X}
+    (hx : x ∈ MulAction.fixedPoints H X) :
+    g • x ∈ MulAction.fixedPoints (H.map (MulAut.conj g).toMonoidHom) X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L331">Source · L331 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30bad0daccc68406">
+<h3><a href="#d-30bad0daccc68406">EquivariantMap.mapsTo_fixedPoints</a></h3>
+<p>Every G-equivariant continuous map f : X → Y maps MulAction.fixedPoints H X into MulAction.fixedPoints H Y.</p><pre class="source" tabindex="0"><code>theorem EquivariantMap.mapsTo_fixedPoints (f : EquivariantMap G X Y) (H : Subgroup G) :
+    Set.MapsTo f (MulAction.fixedPoints H X) (MulAction.fixedPoints H Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L352">Source · L352 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3ad026db1234a71">
+<h3><a href="#d-c3ad026db1234a71">EquivariantMap.fixedPointMap</a></h3>
+<p>Continuous restriction f^H : X^H → Y^H of f : EquivariantMap G X Y to H-fixed points.</p><pre class="source" tabindex="0"><code>def EquivariantMap.fixedPointMap (f : EquivariantMap G X Y) (H : Subgroup G) :
+    C(MulAction.fixedPoints H X, MulAction.fixedPoints H Y) where
+  toFun x := ⟨f x.1, f.mapsTo_fixedPoints H x.2⟩
+  continuous_toFun := (f.continuous.comp continuous_subtype_val).subtype_mk _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L359">Source · L359 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b56e6c304b1626a">
+<h3><a href="#d-4b56e6c304b1626a">EquivariantMap.coe_fixedPointMap_apply</a></h3>
+<p>Underlying value of f.fixedPointMap H x equals f x.1.</p><pre class="source" tabindex="0"><code>theorem EquivariantMap.coe_fixedPointMap_apply (f : EquivariantMap G X Y) (H : Subgroup G)
+    (x : MulAction.fixedPoints H X) :
+    ((f.fixedPointMap H x : MulAction.fixedPoints H Y) : Y) = f x.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L366">Source · L366 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-498de6904bf44e6b">
+<h3><a href="#d-498de6904bf44e6b">EquivariantMap.fixedPointMap_id</a></h3>
+<p>Fixed-point restriction of the identity equivariant map is the identity continuous map.</p><pre class="source" tabindex="0"><code>theorem EquivariantMap.fixedPointMap_id (H : Subgroup G) :
+    (EquivariantMap.id G X).fixedPointMap H = ContinuousMap.id _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L372">Source · L372 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab6ef597750cc9fc">
+<h3><a href="#d-ab6ef597750cc9fc">EquivariantMap.fixedPointMap_comp</a></h3>
+<p>Fixed-point restriction is functorial under composition of equivariant maps.</p><pre class="source" tabindex="0"><code>theorem EquivariantMap.fixedPointMap_comp (g : EquivariantMap G Y Z) (f : EquivariantMap G X Y)
+    (H : Subgroup G) :
+    (g.comp f).fixedPointMap H = (g.fixedPointMap H).comp (f.fixedPointMap H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L378">Source · L378 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-615f810aa93b7ffe">
+<h3><a href="#d-615f810aa93b7ffe">EquivariantHomeomorph.fixedPointHomeomorph</a></h3>
+<p>Homeomorphism X^H ≃ₜ Y^H induced on H-fixed points by e : EquivariantHomeomorph G X Y.</p><pre class="source" tabindex="0"><code>def EquivariantHomeomorph.fixedPointHomeomorph (e : EquivariantHomeomorph G X Y)
+    (H : Subgroup G) : MulAction.fixedPoints H X ≃ₜ MulAction.fixedPoints H Y where
+  toFun := e.toEquivariantMap.fixedPointMap H
+  invFun := e.symm.toEquivariantMap.fixedPointMap H
+  left_inv x := Subtype.ext (e.symm_apply_apply x.1)
+  right_inv y := Subtype.ext (e.apply_symm_apply y.1)
+  continuous_toFun := (e.toEquivariantMap.fixedPointMap H).continuous
+  continuous_invFun := (e.symm.toEquivariantMap.fixedPointMap H).continuous</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L384">Source · L384 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa3228494476c54a">
+<h3><a href="#d-fa3228494476c54a">EquivariantHomeomorph.coe_fixedPointHomeomorph_apply</a></h3>
+<p>Underlying value of e.fixedPointHomeomorph H x equals e x.1.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomeomorph.coe_fixedPointHomeomorph_apply (e : EquivariantHomeomorph G X Y)
+    (H : Subgroup G) (x : MulAction.fixedPoints H X) :
+    ((e.fixedPointHomeomorph H x : MulAction.fixedPoints H Y) : Y) = e x.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L395">Source · L395 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a5d8f0be25e9a30">
+<h3><a href="#d-5a5d8f0be25e9a30">EquivariantHomeomorph.coe_fixedPointHomeomorph_symm_apply</a></h3>
+<p>Underlying value of (e.fixedPointHomeomorph H).symm y equals e.symm y.1.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomeomorph.coe_fixedPointHomeomorph_symm_apply (e : EquivariantHomeomorph G X Y)
+    (H : Subgroup G) (y : MulAction.fixedPoints H Y) :
+    (((e.fixedPointHomeomorph H).symm y : MulAction.fixedPoints H X) : X) = e.symm y.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L401">Source · L401 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83ff4a1f5d30cdff">
+<h3><a href="#d-83ff4a1f5d30cdff">EquivariantHomeomorph.fixedPointHomeomorph_refl</a></h3>
+<p>Fixed-point restriction of the reflexive equivariant homeomorphism is Homeomorph.refl.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomeomorph.fixedPointHomeomorph_refl (H : Subgroup G) :
+    (EquivariantHomeomorph.refl G X).fixedPointHomeomorph H = Homeomorph.refl _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L407">Source · L407 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2da322586c62a41">
+<h3><a href="#d-f2da322586c62a41">EquivariantHomeomorph.fixedPointHomeomorph_symm</a></h3>
+<p>Fixed-point restriction commutes with inversion of equivariant homeomorphisms.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomeomorph.fixedPointHomeomorph_symm (e : EquivariantHomeomorph G X Y)
+    (H : Subgroup G) :
+    e.symm.fixedPointHomeomorph H = (e.fixedPointHomeomorph H).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L413">Source · L413 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-adffbd1d2701dd15">
+<h3><a href="#d-adffbd1d2701dd15">EquivariantHomeomorph.fixedPointHomeomorph_trans</a></h3>
+<p>Fixed-point restriction commutes with composition of equivariant homeomorphisms.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomeomorph.fixedPointHomeomorph_trans (e₁ : EquivariantHomeomorph G X Y)
+    (e₂ : EquivariantHomeomorph G Y Z) (H : Subgroup G) :
+    (e₁.trans e₂).fixedPointHomeomorph H =
+      (e₁.fixedPointHomeomorph H).trans (e₂.fixedPointHomeomorph H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L420">Source · L420 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74b03028b8e0fae6">
+<h3><a href="#d-74b03028b8e0fae6">EquivariantHomotopy.fixedPointHomotopy</a></h3>
+<p>Continuous homotopy f₀^H ~ f₁^H on H-fixed points induced by F : EquivariantHomotopy f₀ f₁.</p><pre class="source" tabindex="0"><code>def EquivariantHomotopy.fixedPointHomotopy {f₀ f₁ : EquivariantMap G X Y}
+    (F : EquivariantHomotopy f₀ f₁) (H : Subgroup G) :
+    (f₀.fixedPointMap H).Homotopy (f₁.fixedPointMap H) where
+  toFun p := ⟨F (p.1, p.2.1), fun h ↦ by
+    rw [Subgroup.smul_def, ← F.map_smul p.1 (h : G) p.2.1]
+    exact congrArg (fun z ↦ F (p.1, z)) (p.2.2 h)⟩
+  continuous_toFun :=
+    (F.continuous.comp
+      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+  map_zero_left x := Subtype.ext (F.apply_zero x.1)
+  map_one_left x := Subtype.ext (F.apply_one x.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L428">Source · L428 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c73f8a3ce69fdbd3">
+<h3><a href="#d-c73f8a3ce69fdbd3">EquivariantHomotopy.coe_fixedPointHomotopy_apply</a></h3>
+<p>Underlying value of F.fixedPointHomotopy H (t, x) equals F (t, x.1).</p><pre class="source" tabindex="0"><code>theorem EquivariantHomotopy.coe_fixedPointHomotopy_apply {f₀ f₁ : EquivariantMap G X Y}
+    (F : EquivariantHomotopy f₀ f₁) (H : Subgroup G) (t : I) (x : MulAction.fixedPoints H X) :
+    ((F.fixedPointHomotopy H (t, x) : MulAction.fixedPoints H Y) : Y) = F (t, x.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L442">Source · L442 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3571073080f1834">
+<h3><a href="#d-e3571073080f1834">EquivariantHomotopic.fixedPointMap_homotopic</a></h3>
+<p>EquivariantHomotopic maps induce homotopic maps on H-fixed-point subspaces.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomotopic.fixedPointMap_homotopic {f₀ f₁ : EquivariantMap G X Y}
+    (h : EquivariantHomotopic f₀ f₁) (H : Subgroup G) :
+    (f₀.fixedPointMap H).Homotopic (f₁.fixedPointMap H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L447">Source · L447 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f5f63090733fd1d">
+<h3><a href="#d-8f5f63090733fd1d">EquivariantHomotopyEquiv.fixedPointHomotopyEquiv</a></h3>
+<p>Homotopy equivalence X^H ≃ₕ Y^H on H-fixed-point subspaces induced by an EquivariantHomotopyEquiv.</p><pre class="source" tabindex="0"><code>def EquivariantHomotopyEquiv.fixedPointHomotopyEquiv (e : EquivariantHomotopyEquiv G X Y)
+    (H : Subgroup G) : MulAction.fixedPoints H X ≃ₕ MulAction.fixedPoints H Y where
+  toFun := e.toFun.fixedPointMap H
+  invFun := e.invFun.fixedPointMap H
+  left_inv := by
+    rw [← EquivariantMap.fixedPointMap_comp, ← EquivariantMap.fixedPointMap_id (X := X) H]
+    exact e.left_inv.fixedPointMap_homotopic H
+  right_inv := by
+    rw [← EquivariantMap.fixedPointMap_comp, ← EquivariantMap.fixedPointMap_id (X := Y) H]
+    exact e.right_inv.fixedPointMap_homotopic H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L454">Source · L454 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-838e6eba40146d2f">
+<h3><a href="#d-838e6eba40146d2f">EquivariantHomotopyEquiv.fixedPointHomotopyEquiv_toFun</a></h3>
+<p>Forward map of e.fixedPointHomotopyEquiv H.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomotopyEquiv.fixedPointHomotopyEquiv_toFun (e : EquivariantHomotopyEquiv G X Y)
+    (H : Subgroup G) :
+    (e.fixedPointHomotopyEquiv H).toFun = e.toFun.fixedPointMap H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L467">Source · L467 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9fd22c7ee9ce0a3e">
+<h3><a href="#d-9fd22c7ee9ce0a3e">EquivariantHomotopyEquiv.fixedPointHomotopyEquiv_invFun</a></h3>
+<p>Inverse map of e.fixedPointHomotopyEquiv H.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomotopyEquiv.fixedPointHomotopyEquiv_invFun (e : EquivariantHomotopyEquiv G X Y)
+    (H : Subgroup G) :
+    (e.fixedPointHomotopyEquiv H).invFun = e.invFun.fixedPointMap H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L473">Source · L473 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-372c52584f4ec3ff">
+<h3><a href="#d-372c52584f4ec3ff">MulAction.orbitProj</a></h3>
+<p>Canonical continuous quotient projection π_X : X → X / G onto MulAction.orbitRel.Quotient G X.</p><pre class="source" tabindex="0"><code>def orbitProj : C(X, MulAction.orbitRel.Quotient G X) :=
+  ⟨Quotient.mk (MulAction.orbitRel G X), continuous_quotient_mk&#39;⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L489">Source · L489 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dcb2fb413dc95d74">
+<h3><a href="#d-dcb2fb413dc95d74">MulAction.orbitProj_apply</a></h3>
+<p>Evaluation of MulAction.orbitProj at x : X is Quotient.mk.</p><pre class="source" tabindex="0"><code>theorem orbitProj_apply (x : X) :
+    orbitProj G X x = Quotient.mk (MulAction.orbitRel G X) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L494">Source · L494 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a25e7e6f2894ea69">
+<h3><a href="#d-a25e7e6f2894ea69">MulAction.orbitProj_smul</a></h3>
+<p>G-invariance of MulAction.orbitProj.</p><pre class="source" tabindex="0"><code>theorem orbitProj_smul (g : G) (x : X) : orbitProj G X (g • x) = orbitProj G X x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L499">Source · L499 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1d6ca8aa9996f6f">
+<h3><a href="#d-e1d6ca8aa9996f6f">MulAction.orbitProj_surjective</a></h3>
+<p>Surjectivity of MulAction.orbitProj.</p><pre class="source" tabindex="0"><code>theorem orbitProj_surjective : Function.Surjective (orbitProj G X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L503">Source · L503 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8aebd781c3f75f2c">
+<h3><a href="#d-8aebd781c3f75f2c">MulAction.isQuotientMap_orbitProj</a></h3>
+<p>MulAction.orbitProj is a topological quotient map.</p><pre class="source" tabindex="0"><code>theorem isQuotientMap_orbitProj : Topology.IsQuotientMap (orbitProj G X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L507">Source · L507 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b6cc9d9a23bdfb3">
+<h3><a href="#d-5b6cc9d9a23bdfb3">MulAction.orbitProj_eq_iff</a></h3>
+<p>Two points of X have equal MulAction.orbitProj image if and only if they lie in the same G-orbit.</p><pre class="source" tabindex="0"><code>theorem orbitProj_eq_iff {x₁ x₂ : X} :
+    orbitProj G X x₁ = orbitProj G X x₂ ↔ ∃ g : G, g • x₂ = x₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L512">Source · L512 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23f4c3d6ba2f83c3">
+<h3><a href="#d-23f4c3d6ba2f83c3">MulAction.orbitLift</a></h3>
+<p>Universal descent of a G-invariant continuous map f : C(X, Z) to X / G → Z.</p><pre class="source" tabindex="0"><code>def orbitLift (f : C(X, Z)) (hf : ∀ (g : G) (x : X), f (g • x) = f x) :
+    C(MulAction.orbitRel.Quotient G X, Z) where
+  toFun := TauCeti.MulAction.orbitRelQuotientLift f hf
+  continuous_toFun := by exact TauCeti.continuous_orbitRelQuotientLift_iff.mpr f.continuous</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L518">Source · L518 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b939fe753f66280">
+<h3><a href="#d-5b939fe753f66280">MulAction.orbitLift_mk</a></h3>
+<p>Evaluation of MulAction.orbitLift on a quotient class Quotient.mk _ x.</p><pre class="source" tabindex="0"><code>theorem orbitLift_mk (f : C(X, Z)) (hf : ∀ (g : G) (x : X), f (g • x) = f x) (x : X) :
+    orbitLift G f hf (Quotient.mk (MulAction.orbitRel G X) x) = f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L525">Source · L525 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8ddfe046215dd06">
+<h3><a href="#d-a8ddfe046215dd06">MulAction.orbitLift_orbitProj</a></h3>
+<p>Evaluation of MulAction.orbitLift on orbitProj G X x.</p><pre class="source" tabindex="0"><code>theorem orbitLift_orbitProj (f : C(X, Z)) (hf : ∀ (g : G) (x : X), f (g • x) = f x) (x : X) :
+    orbitLift G f hf (orbitProj G X x) = f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L531">Source · L531 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c77ea76ed46bcdf">
+<h3><a href="#d-4c77ea76ed46bcdf">MulAction.orbitLift_comp_orbitProj</a></h3>
+<p>MulAction.orbitLift G f hf factors f through MulAction.orbitProj G X.</p><pre class="source" tabindex="0"><code>theorem orbitLift_comp_orbitProj (f : C(X, Z)) (hf : ∀ (g : G) (x : X), f (g • x) = f x) :
+    (orbitLift G f hf).comp (orbitProj G X) = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L537">Source · L537 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-398f1b848efbe5a9">
+<h3><a href="#d-398f1b848efbe5a9">MulAction.comp_orbitProj_eq_iff</a></h3>
+<p>Universal property of MulAction.orbitProj and MulAction.orbitLift: a continuous map k : C(MulAction.orbitRel.Quotient G X, Z) satisfies k.comp (orbitProj G X) = f if and only if k = orbitLift G f hf.</p><pre class="source" tabindex="0"><code>theorem comp_orbitProj_eq_iff (f : C(X, Z)) (hf : ∀ (g : G) (x : X), f (g • x) = f x)
+    (k : C(MulAction.orbitRel.Quotient G X, Z)) :
+    k.comp (orbitProj G X) = f ↔ k = orbitLift G f hf</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L545">Source · L545 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4818081a892155e4">
+<h3><a href="#d-4818081a892155e4">EquivariantMap.orbitMap</a></h3>
+<p>Continuous map X / G → Y / G induced on orbit quotients by f : EquivariantMap G X Y.</p><pre class="source" tabindex="0"><code>def EquivariantMap.orbitMap (f : EquivariantMap G X Y) :
+    C(MulAction.orbitRel.Quotient G X, MulAction.orbitRel.Quotient G Y) :=
+  MulAction.orbitLift G ((MulAction.orbitProj G Y).comp f.toContinuousMap) fun g x ↦ by
+    change MulAction.orbitProj G Y (f (g • x)) = MulAction.orbitProj G Y (f x)
+    rw [f.map_smul, MulAction.orbitProj_smul]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L559">Source · L559 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26e25f0329b02425">
+<h3><a href="#d-26e25f0329b02425">EquivariantMap.orbitMap_mk</a></h3>
+<p>Evaluation of f.orbitMap on a quotient class Quotient.mk _ x.</p><pre class="source" tabindex="0"><code>theorem EquivariantMap.orbitMap_mk (f : EquivariantMap G X Y) (x : X) :
+    f.orbitMap (Quotient.mk (MulAction.orbitRel G X) x) =
+      Quotient.mk (MulAction.orbitRel G Y) (f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L567">Source · L567 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-018ce055a3d0b849">
+<h3><a href="#d-018ce055a3d0b849">EquivariantMap.orbitMap_orbitProj</a></h3>
+<p>Evaluation of f.orbitMap on MulAction.orbitProj G X x.</p><pre class="source" tabindex="0"><code>theorem EquivariantMap.orbitMap_orbitProj (f : EquivariantMap G X Y) (x : X) :
+    f.orbitMap (MulAction.orbitProj G X x) = MulAction.orbitProj G Y (f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L574">Source · L574 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cd5f12336ff918f">
+<h3><a href="#d-5cd5f12336ff918f">EquivariantMap.comp_orbitProj_eq_orbitMap_iff</a></h3>
+<p>Uniqueness characterization of EquivariantMap.orbitMap.</p><pre class="source" tabindex="0"><code>theorem EquivariantMap.comp_orbitProj_eq_orbitMap_iff (f : EquivariantMap G X Y)
+    (k : C(MulAction.orbitRel.Quotient G X, MulAction.orbitRel.Quotient G Y)) :
+    k.comp (MulAction.orbitProj G X) = (MulAction.orbitProj G Y).comp f.toContinuousMap ↔
+      k = f.orbitMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L579">Source · L579 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c495595575bbe38e">
+<h3><a href="#d-c495595575bbe38e">EquivariantMap.orbitMap_id</a></h3>
+<p>Induced orbit map of the identity equivariant map is the identity continuous map.</p><pre class="source" tabindex="0"><code>theorem EquivariantMap.orbitMap_id :
+    (EquivariantMap.id G X).orbitMap = ContinuousMap.id _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L587">Source · L587 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e5b5edace72c342">
+<h3><a href="#d-2e5b5edace72c342">EquivariantMap.orbitMap_comp</a></h3>
+<p>Induced orbit map is functorial under composition of equivariant maps.</p><pre class="source" tabindex="0"><code>theorem EquivariantMap.orbitMap_comp (g : EquivariantMap G Y Z) (f : EquivariantMap G X Y) :
+    (g.comp f).orbitMap = g.orbitMap.comp f.orbitMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L595">Source · L595 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bc09d01ec76e113">
+<h3><a href="#d-5bc09d01ec76e113">EquivariantHomeomorph.orbitHomeomorph</a></h3>
+<p>Homeomorphism X / G ≃ₜ Y / G induced on orbit quotients by e : EquivariantHomeomorph G X Y.</p><pre class="source" tabindex="0"><code>def EquivariantHomeomorph.orbitHomeomorph (e : EquivariantHomeomorph G X Y) :
+    MulAction.orbitRel.Quotient G X ≃ₜ MulAction.orbitRel.Quotient G Y where
+  toFun := e.toEquivariantMap.orbitMap
+  invFun := e.symm.toEquivariantMap.orbitMap
+  left_inv q := by
+    induction q using Quotient.inductionOn with
+    | h x =&gt; simp [EquivariantHomeomorph.toEquivariantMap_apply]
+  right_inv q := by
+    induction q using Quotient.inductionOn with
+    | h y =&gt; simp [EquivariantHomeomorph.toEquivariantMap_apply]
+  continuous_toFun := e.toEquivariantMap.orbitMap.continuous
+  continuous_invFun := e.symm.toEquivariantMap.orbitMap.continuous</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L603">Source · L603 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec4259867e119264">
+<h3><a href="#d-ec4259867e119264">EquivariantHomeomorph.orbitHomeomorph_mk</a></h3>
+<p>Evaluation of e.orbitHomeomorph on a quotient class Quotient.mk _ x.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomeomorph.orbitHomeomorph_mk (e : EquivariantHomeomorph G X Y) (x : X) :
+    e.orbitHomeomorph (Quotient.mk (MulAction.orbitRel G X) x) =
+      Quotient.mk (MulAction.orbitRel G Y) (e x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L618">Source · L618 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ce0d6cdf19da35b">
+<h3><a href="#d-9ce0d6cdf19da35b">EquivariantHomeomorph.orbitHomeomorph_symm_mk</a></h3>
+<p>Evaluation of e.orbitHomeomorph.symm on a quotient class Quotient.mk _ y.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomeomorph.orbitHomeomorph_symm_mk (e : EquivariantHomeomorph G X Y) (y : Y) :
+    e.orbitHomeomorph.symm (Quotient.mk (MulAction.orbitRel G Y) y) =
+      Quotient.mk (MulAction.orbitRel G X) (e.symm y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L625">Source · L625 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c751bf11bc04fc32">
+<h3><a href="#d-c751bf11bc04fc32">EquivariantHomotopy.orbitHomotopy</a></h3>
+<p>Continuous homotopy f₀.orbitMap ~ f₁.orbitMap on orbit spaces descended from F : EquivariantHomotopy f₀ f₁ via Topology.IsQuotientMap.liftHomotopy.</p><pre class="source" tabindex="0"><code>noncomputable def EquivariantHomotopy.orbitHomotopy {f₀ f₁ : EquivariantMap G X Y}
+    (F : EquivariantHomotopy f₀ f₁) : f₀.orbitMap.Homotopy f₁.orbitMap :=
+  (MulAction.isQuotientMap_orbitProj (G := G) (X := X)).liftHomotopy
+    ((ContinuousMap.Homotopy.refl (MulAction.orbitProj G Y)).comp F.toHomotopy)
+    (fun t x y hxy ↦ by
+      obtain ⟨g, rfl⟩ := (MulAction.orbitProj_eq_iff (G := G)).mp hxy
+      change MulAction.orbitProj G Y (F (t, g • y)) = MulAction.orbitProj G Y (F (t, y))
+      rw [F.map_smul, MulAction.orbitProj_smul])
+    (fun x ↦ f₀.orbitMap_orbitProj x)
+    (fun x ↦ f₁.orbitMap_orbitProj x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L632">Source · L632 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c22dbbb7f2674a9">
+<h3><a href="#d-9c22dbbb7f2674a9">EquivariantHomotopy.orbitHomotopy_apply_orbitProj</a></h3>
+<p>Evaluation of EquivariantHomotopy.orbitHomotopy on MulAction.orbitProj.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomotopy.orbitHomotopy_apply_orbitProj {f₀ f₁ : EquivariantMap G X Y}
+    (F : EquivariantHomotopy f₀ f₁) (t : I) (x : X) :
+    F.orbitHomotopy (t, MulAction.orbitProj G X x) = MulAction.orbitProj G Y (F (t, x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L645">Source · L645 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01a49977158247cf">
+<h3><a href="#d-01a49977158247cf">EquivariantHomotopy.orbitHomotopy_apply_mk</a></h3>
+<p>Evaluation of EquivariantHomotopy.orbitHomotopy on a quotient class Quotient.mk _ x.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomotopy.orbitHomotopy_apply_mk {f₀ f₁ : EquivariantMap G X Y}
+    (F : EquivariantHomotopy f₀ f₁) (t : I) (x : X) :
+    F.orbitHomotopy (t, Quotient.mk (MulAction.orbitRel G X) x) =
+      Quotient.mk (MulAction.orbitRel G Y) (F (t, x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L655">Source · L655 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a950e4d019bfae9c">
+<h3><a href="#d-a950e4d019bfae9c">EquivariantHomotopic.orbitMap_homotopic</a></h3>
+<p>EquivariantHomotopic maps induce homotopic maps on orbit quotients.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomotopic.orbitMap_homotopic {f₀ f₁ : EquivariantMap G X Y}
+    (h : EquivariantHomotopic f₀ f₁) : f₀.orbitMap.Homotopic f₁.orbitMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L662">Source · L662 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-561734d69c5430c2">
+<h3><a href="#d-561734d69c5430c2">EquivariantHomotopyEquiv.orbitHomotopyEquiv</a></h3>
+<p>Homotopy equivalence X / G ≃ₕ Y / G on orbit quotients induced by an EquivariantHomotopyEquiv.</p><pre class="source" tabindex="0"><code>def EquivariantHomotopyEquiv.orbitHomotopyEquiv (e : EquivariantHomotopyEquiv G X Y) :
+    MulAction.orbitRel.Quotient G X ≃ₕ MulAction.orbitRel.Quotient G Y where
+  toFun := e.toFun.orbitMap
+  invFun := e.invFun.orbitMap
+  left_inv := by
+    rw [← EquivariantMap.orbitMap_comp, ← EquivariantMap.orbitMap_id (G := G) (X := X)]
+    exact e.left_inv.orbitMap_homotopic
+  right_inv := by
+    rw [← EquivariantMap.orbitMap_comp, ← EquivariantMap.orbitMap_id (G := G) (X := Y)]
+    exact e.right_inv.orbitMap_homotopic</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L668">Source · L668 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72de97cbb0de0e44">
+<h3><a href="#d-72de97cbb0de0e44">EquivariantHomotopyEquiv.orbitHomotopyEquiv_toFun</a></h3>
+<p>Forward map of e.orbitHomotopyEquiv.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomotopyEquiv.orbitHomotopyEquiv_toFun (e : EquivariantHomotopyEquiv G X Y) :
+    e.orbitHomotopyEquiv.toFun = e.toFun.orbitMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L681">Source · L681 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3140cfa6d15d10fd">
+<h3><a href="#d-3140cfa6d15d10fd">EquivariantHomotopyEquiv.orbitHomotopyEquiv_invFun</a></h3>
+<p>Inverse map of e.orbitHomotopyEquiv.</p><pre class="source" tabindex="0"><code>theorem EquivariantHomotopyEquiv.orbitHomotopyEquiv_invFun (e : EquivariantHomotopyEquiv G X Y) :
+    e.orbitHomotopyEquiv.invFun = e.invFun.orbitMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L686">Source · L686 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-508542e0bbe274aa">
+<h3><a href="#d-508542e0bbe274aa">MulAction.OrbitProd</a></h3>
+<p>Homogeneous product (G ⧸ H) × A of the discrete left coset space G ⧸ H with a space A carrying the trivial G-action, so g • ⟨q, a⟩ = ⟨g • q, a⟩.</p><pre class="source" tabindex="0"><code>structure OrbitProd (G : Type*) [Group G] (H : Subgroup G) (A : Type*) where
+   
+  coset : G ⧸ H
+   
+  snd : A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L695">Source · L695 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8390d91097011691">
+<h3><a href="#d-8390d91097011691">MulAction.OrbitProd.ext</a></h3>
+<p>Componentwise extensionality for MulAction.OrbitProd.</p><pre class="source" tabindex="0"><code>theorem ext {p₁ p₂ : OrbitProd G H A} (h₁ : p₁.coset = p₂.coset) (h₂ : p₁.snd = p₂.snd) :
+    p₁ = p₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L707">Source · L707 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f28ed6605553ec25">
+<h3><a href="#d-f28ed6605553ec25">MulAction.OrbitProd.smul_coset</a></h3>
+<p>Coset coordinate of g • p in MulAction.OrbitProd G H A.</p><pre class="source" tabindex="0"><code>theorem smul_coset (g : G) (p : OrbitProd G H A) : (g • p).coset = g • p.coset</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L720">Source · L720 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb8d5055c06fa1ca">
+<h3><a href="#d-bb8d5055c06fa1ca">MulAction.OrbitProd.smul_snd</a></h3>
+<p>Fiber coordinate of g • p in MulAction.OrbitProd G H A.</p><pre class="source" tabindex="0"><code>@[simp, grind =] theorem smul_snd (g : G) (p : OrbitProd G H A) : (g • p).snd = p.snd</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L723">Source · L723 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2394cce16f7884c7">
+<h3><a href="#d-2394cce16f7884c7">MulAction.OrbitProd.smul_mk</a></h3>
+<p>Scalar action formula on ⟨q, a⟩ : MulAction.OrbitProd G H A.</p><pre class="source" tabindex="0"><code>theorem smul_mk (g : G) (q : G ⧸ H) (a : A) :
+    g • (⟨q, a⟩ : OrbitProd G H A) = ⟨g • q, a⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L727">Source · L727 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6698d46a7b9e928">
+<h3><a href="#d-d6698d46a7b9e928">MulAction.OrbitProd.continuous_snd</a></h3>
+<p>Projection OrbitProd.snd : OrbitProd G H A → A is continuous.</p><pre class="source" tabindex="0"><code>theorem continuous_snd : Continuous (snd : OrbitProd G H A → A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L740">Source · L740 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27b28d806732d810">
+<h3><a href="#d-27b28d806732d810">MulAction.OrbitProd.isOpen_coset_eq</a></h3>
+<p>Every coset slice {p : OrbitProd G H A | p.coset = q} is open.</p><pre class="source" tabindex="0"><code>theorem isOpen_coset_eq (q : G ⧸ H) : IsOpen {p : OrbitProd G H A | p.coset = q}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L744">Source · L744 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bbcfc9d26cf144f4">
+<h3><a href="#d-bbcfc9d26cf144f4">MulAction.OrbitProd.continuous_mk_right</a></h3>
+<p>Inclusion a ↦ ⟨q, a⟩ of A as the slice at coset q : G ⧸ H is continuous.</p><pre class="source" tabindex="0"><code>theorem continuous_mk_right (q : G ⧸ H) :
+    Continuous (fun a : A ↦ (⟨q, a⟩ : OrbitProd G H A))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L752">Source · L752 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ccb5167c298fc62b">
+<h3><a href="#d-ccb5167c298fc62b">MulAction.OrbitProd.continuous_iff</a></h3>
+<p>A map out of MulAction.OrbitProd G H A is continuous if and only if its restriction to every coset slice a ↦ k ⟨q, a⟩ is continuous.</p><pre class="source" tabindex="0"><code>theorem continuous_iff {X : Type*} [TopologicalSpace X] {k : OrbitProd G H A → X} :
+    Continuous k ↔ ∀ q : G ⧸ H, Continuous (fun a : A ↦ k ⟨q, a⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L770">Source · L770 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff7e564b17ebf4e1">
+<h3><a href="#d-ff7e564b17ebf4e1">EquivariantMap.apply_one_mem_fixedPoints</a></h3>
+<p>Evaluating a G-equivariant map φ : EquivariantMap G (MulAction.OrbitProd G H A) X along the identity coset 1H ∈ G ⧸ H lands in MulAction.fixedPoints H X.</p><pre class="source" tabindex="0"><code>theorem apply_one_mem_fixedPoints (φ : EquivariantMap G (MulAction.OrbitProd G H A) X) (a : A) :
+    φ ⟨((1 : G) : G ⧸ H), a⟩ ∈ MulAction.fixedPoints H X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L796">Source · L796 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c552b486e794fc82">
+<h3><a href="#d-c552b486e794fc82">EquivariantMap.orbitProdAdjEquiv</a></h3>
+<p>Homogeneous orbit--fixed-point adjunction: evaluation at the identity coset 1H ∈ G ⧸ H identifies EquivariantMap G (MulAction.OrbitProd G H A) X bijectively with continuous maps C(A, MulAction.fixedPoints H X).</p><pre class="source" tabindex="0"><code>def orbitProdAdjEquiv :
+    EquivariantMap G (MulAction.OrbitProd G H A) X ≃ C(A, MulAction.fixedPoints H X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L811">Source · L811 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9512bcb28c1e982d">
+<h3><a href="#d-9512bcb28c1e982d">EquivariantMap.coe_orbitProdAdjEquiv_apply</a></h3>
+<p>Underlying value of orbitProdAdjEquiv φ a equals φ ⟨1 H, a⟩.</p><pre class="source" tabindex="0"><code>theorem coe_orbitProdAdjEquiv_apply (φ : EquivariantMap G (MulAction.OrbitProd G H A) X) (a : A) :
+    ((orbitProdAdjEquiv φ a : MulAction.fixedPoints H X) : X) =
+      φ ⟨((1 : G) : G ⧸ H), a⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L848">Source · L848 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b65935c7211155b">
+<h3><a href="#d-7b65935c7211155b">EquivariantMap.orbitProdAdjEquiv_symm_apply_mk</a></h3>
+<p>Evaluation of orbitProdAdjEquiv.symm ψ on ⟨g H, a⟩ equals g • (ψ a).1.</p><pre class="source" tabindex="0"><code>theorem orbitProdAdjEquiv_symm_apply_mk (ψ : C(A, MulAction.fixedPoints H X)) (g : G) (a : A) :
+    orbitProdAdjEquiv.symm ψ ⟨(g : G ⧸ H), a⟩ = g • (ψ a).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Topology/Homotopy/EquivariantDescent.lean#L854">Source · L854 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><a class="ref" href="../../modules/PaperLib.Topology.BorsukUlam.EquivariantHomotopy/">PaperLib.Topology.BorsukUlam.EquivariantHomotopy</a><span class="ref muted">Mathlib.Topology.Homotopy.Equiv</span><span class="ref muted">TauCeti.Algebra.GroupAction.OrbitRelQuotient</span><span class="ref muted">TauCeti.Topology.Homotopy.Quotient</span><span class="ref muted">TauCeti.Topology.Algebra.GroupAction.Quotient</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.Equivariant.BorelConstruction/">PaperLib.AlgebraicTopology.Equivariant.BorelConstruction</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

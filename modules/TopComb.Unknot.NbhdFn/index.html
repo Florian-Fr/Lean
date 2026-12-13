@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.NbhdFn · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>NbhdFn</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The derived neighbourhood function (the canonical N)</h1>
+<p>For a finite complex K and a subcomplex Z, ψ_Z = derivedNbhdFn K hK Z is simplexwise linear on the first barycentric derived K′: 0 at the barycentres of the faces of Z, and 1 at the others. It is the total derived weight off Z (RegNbhd.repOf). Its sublevel sets are the derived neighbourhoods N_ε(Z; K′) = derivedNbhd K hK Z ε.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.NbhdFn</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/NbhdFn.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-be15e5df04f9f6f1">
+<h3><a href="#d-be15e5df04f9f6f1">TopComb.IsNbhdFn</a></h3>
+<p>ψ is a neighbourhood function of X in P: PL on P, nonnegative, zero exactly on X.</p><pre class="source" tabindex="0"><code>def IsNbhdFn (P X : Set E) (ψ : E → ℝ) : Prop :=
+  TauCeti.IsPLOn ψ P ∧ (∀ x ∈ P, 0 ≤ ψ x) ∧ ∀ x ∈ P, ψ x = 0 ↔ x ∈ X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/NbhdFn.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1c9fb025e038bcc">
+<h3><a href="#d-b1c9fb025e038bcc">TopComb.derivedPt</a></h3>
+<p>The derived point of a face: its barycentre.</p><pre class="source" tabindex="0"><code>def derivedPt (s : Finset E) : E := s.centroid ℝ id</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/NbhdFn.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be5bc9a8dcfa6a59">
+<h3><a href="#d-be5bc9a8dcfa6a59">TopComb.derivedNbhdFn</a></h3>
+<p>ψ_Z: the total weight, in the first derived K′, on the barycentres of the faces of K that are not faces of Z.</p><pre class="source" tabindex="0"><code>def derivedNbhdFn (K : SimplicialComplex ℝ E) (hK : K.faces.Finite)
+    (Z : SimplicialComplex ℝ E) (x : E) : ℝ :=
+  ∑ s ∈ hK.toFinset.filter (fun s =&gt; s ∉ Z.faces), repOf hK.toFinset derivedPt x s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/NbhdFn.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b41d0e759b76792">
+<h3><a href="#d-9b41d0e759b76792">TopComb.derivedNbhd</a></h3>
+<p>The derived neighbourhood N_ε(Z; K′) = {x ∈ |K| | ψ_Z x ≤ ε}.</p><pre class="source" tabindex="0"><code>def derivedNbhd (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) (Z : SimplicialComplex ℝ E)
+    (ε : ℝ) : Set E :=
+  {x ∈ K.space | derivedNbhdFn K hK Z x ≤ ε}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/NbhdFn.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bad3aaf09208d283">
+<h3><a href="#d-bad3aaf09208d283">TopComb.derivedPt_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem derivedPt_mem {K : SimplicialComplex ℝ E} {s : Finset E} (hs : s ∈ K.faces) :
+    derivedPt s ∈ intrinsicInterior ℝ (convexHull ℝ (s : Set E))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/NbhdFn.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-761da8a02b00edb5">
+<h3><a href="#d-761da8a02b00edb5">TopComb.isPiecewiseAffineOn_sum_repOf</a></h3>
+<p>A weighted sum of derived coordinates is PL on |K|.</p><pre class="source" tabindex="0"><code>theorem isPiecewiseAffineOn_sum_repOf [FiniteDimensional ℝ E] {K : SimplicialComplex ℝ E}
+    {Fs : Finset (Finset E)} {b : Finset E → E} (hFs : ∀ s ∈ Fs, s ∈ K.faces)
+    (hFs&#39; : ∀ s ∈ K.faces, s ∈ Fs)
+    (hb : ∀ s ∈ K.faces, b s ∈ intrinsicInterior ℝ (convexHull ℝ (s : Set E)))
+    (c : Finset E → ℝ) :
+    TauCeti.IsPiecewiseAffineOn (fun x =&gt; ∑ s ∈ Fs, c s * repOf Fs b x s) K.space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/NbhdFn.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-caf0289e7faa011c">
+<h3><a href="#d-caf0289e7faa011c">TopComb.isNbhdFn_derivedNbhdFn</a></h3>
+<p>The derived neighbourhood function is a neighbourhood function of |Z| in |K|.</p><pre class="source" tabindex="0"><code>theorem isNbhdFn_derivedNbhdFn [FiniteDimensional ℝ E] {K Z : SimplicialComplex ℝ E}
+    (hK : K.faces.Finite) (hZK : Z ≤ K) :
+    IsNbhdFn K.space Z.space (derivedNbhdFn K hK Z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/NbhdFn.lean#L133">Source · L133 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L86">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.PLMfd.NbhdCompare/">TopComb.PLMfd.NbhdCompare</a><a class="ref" href="../../modules/TopComb.PLMfd.Derived/">TopComb.PLMfd.Derived</a></details>
+<details><summary>Imported by (4)</summary><a class="ref" href="../../modules/TopComb.Unknot.BallChart/">TopComb.Unknot.BallChart</a><a class="ref" href="../../modules/TopComb.Unknot.Expansion/">TopComb.Unknot.Expansion</a><a class="ref" href="../../modules/TopComb.Unknot.FrontierFn/">TopComb.Unknot.FrontierFn</a><a class="ref" href="../../modules/TopComb.Unknot.PairNbhd/">TopComb.Unknot.PairNbhd</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

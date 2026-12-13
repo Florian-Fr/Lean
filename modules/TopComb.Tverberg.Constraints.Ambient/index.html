@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Tverberg.Constraints.Ambient · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Ambient</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Tverberg points and unavoidable subcomplexes</h1>
+<p>The constraint method for arbitrary ambient complexes, used in Lemma 4.4 and Theorem 4.5 of arXiv:1607.01003. Each unavoidable subcomplex contributes one continuous coordinate that vanishes exactly on its realization. Equal constraint values on disjoint faces therefore all vanish.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Tverberg.Constraints.Ambient</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/Ambient.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-09f163fc60e6ac70">
+<h3><a href="#d-09f163fc60e6ac70">TopComb.TverbergCx</a></h3>
+<p>The intersection property of the ambient complex in Theorem 4.5 of arXiv:1607.01003: every continuous map to ℝ^D has r disjoint faces whose images meet.</p><pre class="source" tabindex="0"><code>def TverbergCx (r D : ℕ) (L : Cx N) : Prop :=
+  ∀ F : (Fin (N + 1) → ℝ) → Fin D → ℝ, ContinuousOn F L.space →
+    ∃ σ : Fin r → Finset (Fin (N + 1)), (∀ i, σ i ∈ L.faces) ∧
+      (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) ∧ ImagesMeet F σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/Ambient.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5580f4c38ae3715">
+<h3><a href="#d-e5580f4c38ae3715">TopComb.tverbergCx_full_iff</a></h3>
+<p>For a full simplex, the ambient-complex property in Theorem 4.5 of arXiv:1607.01003 is the Tverberg property at its simplex dimension.</p><pre class="source" tabindex="0"><code>theorem tverbergCx_full_iff : TverbergCx r d (Cx.full N) ↔ TverbergAt r d N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/Ambient.lean#L32">Source · L32 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L188">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-66f24d4a6154b829">
+<h3><a href="#d-66f24d4a6154b829">TopComb.CxUnavoidable</a></h3>
+<p>Every r-tuple of disjoint faces of L contains a face of K, as used in the constraint argument for Theorem 4.5 of arXiv:1607.01003.</p><pre class="source" tabindex="0"><code>def CxUnavoidable (r : ℕ) (L K : Cx N) : Prop :=
+  ∀ σ : Fin r → Finset (Fin (N + 1)), (∀ i, σ i ∈ L.faces) →
+    (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) → ∃ i, σ i ∈ K.faces</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/Ambient.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e9cbbe4b72b5ac1">
+<h3><a href="#d-0e9cbbe4b72b5ac1">TopComb.CxUnavoidable.tvUnavoidable</a></h3>
+<p>Combinatorial unavoidability in the full simplex implies unavoidability for every map, relating the constraint formulations of arXiv:1607.01003 and arXiv:1401.0690.</p><pre class="source" tabindex="0"><code>theorem CxUnavoidable.tvUnavoidable {K : Cx N}
+    (hK : CxUnavoidable r (Cx.full N) K)
+    (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) : TvUnavoidable r f K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/Ambient.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-63ae5eed5d57892f">
+<h3><a href="#d-63ae5eed5d57892f">TopComb.Cx.interAll</a></h3>
+<p>The intersection of an ambient complex with finitely many complexes.</p><pre class="source" tabindex="0"><code>def Cx.interAll (L : Cx N) (K : Fin k → Cx N) : Cx N where
+  faces := {σ | σ ∈ L.faces ∧ ∀ i, σ ∈ (K i).faces}
+  nonempty_of_mem σ h := L.nonempty_of_mem σ h.1
+  down_closed σ h τ hτσ hτ :=
+    ⟨L.down_closed σ h.1 τ hτσ hτ, fun i =&gt; (K i).down_closed σ (h.2 i) τ hτσ hτ⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/Ambient.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd770e71191f574d">
+<h3><a href="#d-dd770e71191f574d">TopComb.Cx.mem_interAll</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem Cx.mem_interAll {L : Cx N} {K : Fin k → Cx N}
+    {σ : Finset (Fin (N + 1))} :
+    σ ∈ (L.interAll K).faces ↔ σ ∈ L.faces ∧ ∀ i, σ ∈ (K i).faces</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/Ambient.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42a190e47b93864f">
+<h3><a href="#d-42a190e47b93864f">TopComb.Cx.mem_interAll_space</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem Cx.mem_interAll_space {L : Cx N} {K : Fin k → Cx N}
+    {x : Fin (N + 1) → ℝ} :
+    x ∈ (L.interAll K).space ↔ x ∈ L.space ∧ ∀ i, x ∈ (K i).space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/Ambient.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f2557d8549fd8e5">
+<h3><a href="#d-9f2557d8549fd8e5">TopComb.Cx.exists_zero_constraint</a></h3>
+<p>A continuous constraint for a finite complex, used in the proof of Lemma 4.4 of arXiv:1607.01003. For the empty realization the constant function 1 has the required zero set.</p><pre class="source" tabindex="0"><code>theorem Cx.exists_zero_constraint (K : Cx N) :
+    ∃ ρ : (Fin (N + 1) → ℝ) → ℝ, Continuous ρ ∧ ∀ x, ρ x = 0 ↔ x ∈ K.space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/Ambient.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L197">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-52045b57a0b0bb7d">
+<h3><a href="#d-52045b57a0b0bb7d">TopComb.exists_unavoidableConstraint</a></h3>
+<p>The constraint-map construction used in Lemma 4.4 of arXiv:1607.01003: equal constraint values on pairwise disjoint supports in the ambient complex force membership in every unavoidable subcomplex.</p><pre class="source" tabindex="0"><code>theorem exists_unavoidableConstraint (L : Cx N) (K : Fin k → Cx N)
+    (hK : ∀ t, CxUnavoidable r L (K t)) :
+    ∃ C : (Fin (N + 1) → ℝ) → Fin k → ℝ, Continuous C ∧
+      ∀ x : Fin r → Fin (N + 1) → ℝ, (∀ i, x i ∈ L.space) →
+        (∀ i j, i ≠ j → Disjoint (supp (x i)) (supp (x j))) →
+        (∀ i j, C (x i) = C (x j)) → ∀ i, x i ∈ (L.interAll K).space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/Ambient.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L206">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-643f5f159dbdb941">
+<h3><a href="#d-643f5f159dbdb941">TopComb.exists_tverberg_of_unavoidable</a></h3>
+<p>The constraint method underlying Theorem 4.5 of arXiv:1607.01003, with k unavoidable subcomplexes of an arbitrary ambient complex.</p><pre class="source" tabindex="0"><code>theorem exists_tverberg_of_unavoidable {L : Cx N} (hL : TverbergCx r (d + k) L)
+    (K : Fin k → Cx N) (hK : ∀ i, CxUnavoidable r L (K i))
+    (f : (Fin (N + 1) → ℝ) → Fin d → ℝ)
+    (hf : ContinuousOn f (L.interAll K).space) :
+    ∃ σ : Fin r → Finset (Fin (N + 1)), (∀ i, σ i ∈ (L.interAll K).faces) ∧
+      (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) ∧ ImagesMeet f σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/Constraints/Ambient.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L215">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Tverberg.NumberBasic/">TopComb.Tverberg.NumberBasic</a><a class="ref" href="../../modules/TopComb.Tverberg.Constraints.Unavoidable/">TopComb.Tverberg.Constraints.Unavoidable</a><span class="ref muted">Mathlib.Topology.MetricSpace.HausdorffDistance</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Kneser.Sarkaria/">TopComb.Kneser.Sarkaria</a><a class="ref" href="../../modules/TopComb.Tverberg.HellMatching/">TopComb.Tverberg.HellMatching</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

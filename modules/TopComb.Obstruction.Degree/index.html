@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Obstruction.Degree · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Degree</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The obstruction cocycle is an equivariant coboundary</h1>
+<p>IsGoodH K dd f H collects what the proof needs of the homotopy H : ℝ × Π → ℝ^{md} (r = m + 1): continuity, equivariance, no zeros at time 1, none on the faces of codimension ≥ 2, closeness to tgt f at time 0 on the boundary of the top cells, and regular zeros. Under these hypotheses:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Obstruction.Degree</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Degree.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-e5a01152200c5c33">
+<h3><a href="#d-e5a01152200c5c33">TopComb.Obstruction.brouwerDegree_eq_zc</a></h3>
+<p>The Brouwer degree at 0 is the signed zero count when the zeros are regular.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_eq_zc {G : (Fin n → ℝ) → Fin n → ℝ} {Ω : Set (Fin n → ℝ)}
+    (hΩ : IsOpen Ω) (hbdd : Bornology.IsBounded Ω) (hG : ContinuousOn G (closure Ω))
+    (hp : (0 : Fin n → ℝ) ∉ G &#39;&#39; frontier Ω) (hreg : IsRegZ G Ω) :
+    brouwerDegree G Ω 0 = zc G Ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Degree.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47a43db77809112a">
+<h3><a href="#d-47a43db77809112a">TopComb.Obstruction.frontier_cellDom_mem</a></h3>
+<p>A point of the frontier of the chart domain of a cell σ lies in the closed cell, on a face of smaller dimension.</p><pre class="source" tabindex="0"><code>theorem frontier_cellDom_mem {σ : Fin (m + 1) → Finset (Fin (N + 1))} (hne : ∀ i, (σ i).Nonempty)
+    (hE : #(edgeSet σ) = n) {s : Fin n → ℝ} (hs : s ∈ frontier (cellDom σ hE)) :
+    (∀ i, chart σ hE s i ∈ face (σ i)) ∧ prodDim (fun i =&gt; supp (chart σ hE s i)) + 1 ≤ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Degree.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48d566f810f77bc3">
+<h3><a href="#d-48d566f810f77bc3">TopComb.Obstruction.IsGoodH</a></h3>
+<p>The homotopy H : ℝ × Π → ℝ^{md} is good for f; exists_isGoodH constructs one.</p><pre class="source" tabindex="0"><code>structure IsGoodH (K : Cx N) (dd : Fin (m + 1) → ℕ) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ)
+    (H : ℝ → (Fin (m + 1) → Fin (N + 1) → ℝ) → Fin (m * d) → ℝ) : Prop where
+  cont : Continuous fun p : ℝ × (Fin (m + 1) → Fin (N + 1) → ℝ) =&gt; H p.1 p.2
+  equiv : ∀ (π : Equiv.Perm (Fin (m + 1))) (t : ℝ) (y : Fin (m + 1) → Fin (N + 1) → ℝ),
+    H t (tupAct π y) = actE π (H t y)
+  one_ne : ∀ y ∈ PiK K dd, H 1 y ≠ 0
+  low_ne : ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ y ∈ PiK K dd,
+    prodDim (fun i =&gt; supp (y i)) + 2 ≤ m * d → H t y ≠ 0
+  close : ∀ y ∈ PiK K dd, prodDim (fun i =&gt; supp (y i)) + 1 ≤ m * d →
+    ‖H 0 y - tgt f y‖ &lt; ‖tgt f y‖
+  reg0 : ∀ μ, IsCell K dd (m * d) μ → ∀ hE : #(edgeSet μ) = m * d,
+    IsRegZ (G0 H μ hE) (cellDom μ hE)
+  regt : ∀ τ, IsCell K dd (m * d - 1) τ → ∀ hk : #(edgeSet τ) + 1 = m * d,
+    IsRegZ (Gt H τ hk) (tDom τ hk)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Degree.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11ef2208d45d5ca4">
+<h3><a href="#d-11ef2208d45d5ca4">TopComb.Obstruction.interNum_eq_zc</a></h3>
+<p>φ_f(σ) is the signed zero count of H 0 on the top cell σ.</p><pre class="source" tabindex="0"><code>theorem interNum_eq_zc (hf : IsGP K dd f) (hH : IsGoodH K dd f H)
+    {σ : Fin (m + 1) → Finset (Fin (N + 1))} (hσ : IsCell K dd (m * d) σ)
+    (hE : #(edgeSet σ) = m * d) : interNum f σ = zc (G0 H σ hE) (cellDom σ hE)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Degree.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61d89c8873ef767c">
+<h3><a href="#d-61d89c8873ef767c">TopComb.Obstruction.czCochain</a></h3>
+<p>The cochain c = -cz H on the (md - 1)-cells.</p><pre class="source" tabindex="0"><code>def czCochain (K : Cx N) (dd : Fin (m + 1) → ℕ)
+    (H : ℝ → (Fin (m + 1) → Fin (N + 1) → ℝ) → Fin (m * d) → ℝ) : Cochain (m + 1) N :=
+  fun τ =&gt; if IsCell K dd (m * d - 1) τ then -cz H τ else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Degree.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6044374e5f82a06b">
+<h3><a href="#d-6044374e5f82a06b">TopComb.Obstruction.isCochain_czCochain</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCochain_czCochain : IsCochain K dd (m * d - 1) (czCochain K dd H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Degree.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b1d28be26f875f4">
+<h3><a href="#d-2b1d28be26f875f4">TopComb.Obstruction.isEquivariant_czCochain</a></h3>
+<pre class="source" tabindex="0"><code>theorem isEquivariant_czCochain (hH : ∀ (π : Equiv.Perm (Fin (m + 1))) (t : ℝ)
+    (y : Fin (m + 1) → Fin (N + 1) → ℝ), H t (tupAct π y) = actE π (H t y)) :
+    IsEquivariant d (czCochain K dd H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Degree.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-436e3c01bbc04f94">
+<h3><a href="#d-436e3c01bbc04f94">TopComb.Obstruction.isEqCoboundary_phi_of_isGoodH</a></h3>
+<p>φ_f = δ c for the equivariant cochain c = -cz H.</p><pre class="source" tabindex="0"><code>theorem isEqCoboundary_phi_of_isGoodH (hmd : 1 ≤ m * d) (hf : IsGP K dd f)
+    (hH : IsGoodH K dd f H) : IsEqCoboundary K dd d (m * d - 1) (phi K dd f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Obstruction/Degree.lean#L148">Source · L148 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Obstruction.lean#L58">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.Obstruction.Equivariant/">TopComb.Obstruction.Equivariant</a></details>
+<details><summary>Imported by (4)</summary><a class="ref" href="../../modules/TopComb.DiffCochain.Collar/">TopComb.DiffCochain.Collar</a><a class="ref" href="../../modules/TopComb.DiffCochain.Sign/">TopComb.DiffCochain.Sign</a><a class="ref" href="../../modules/TopComb.Obstruction.GenericValues/">TopComb.Obstruction.GenericValues</a><a class="ref" href="../../modules/TopComb.Obstruction.SubgroupDegree/">TopComb.Obstruction.SubgroupDegree</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

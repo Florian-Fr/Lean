@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.CornerGlue · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>CornerGlue</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The absorption glue in corner form (for S0)</h1>
+<p>absorbModel_E, mem_frontier_absRegionE and exists_plEquiv_absorb (AbsorbGlue.lean) take the general AbsorbModelStmt, which is not proved. This file restates them with the proved corner form absorbModelCornerStmt: the hypothesis ∃ y, ∀ i, 0 &lt; L i y (a point inside all walls) becomes a corner point, just outside every attached wall (-1 &lt; L j y &lt; 0, j ∈ J) and inside every free wall. The proofs are those of AbsorbGlue.lean, with that substitution.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.CornerGlue</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerGlue.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-86fdd1161edc12f6">
+<h3><a href="#d-86fdd1161edc12f6">TopComb.absorbModel_E_corner</a></h3>
+<p>The absorption model in E, corner form (from the proved absorbModelCornerStmt). The walls L i and the bounds α, β are invariant in the direction e, along which the height τ has slope 1.</p><pre class="source" tabindex="0"><code>theorem absorbModel_E_corner {ι : Type} [Fintype ι] (L : ι → E →ᴬ[ℝ] ℝ)
+    (J : Set ι) (τ α β : E →ᴬ[ℝ] ℝ) {e : E} (he : τ.contLinear e = 1)
+    (hLe : ∀ i, (L i).contLinear e = 0) (hαe : α.contLinear e = 0) (hβe : β.contLinear e = 0)
+    {κ : Type} [Fintype κ] (g : κ → E →ᴬ[ℝ] ℝ)
+    (hint : ∃ y, (∀ j ∈ J, -1 &lt; L j y ∧ L j y &lt; 0) ∧ (∀ i ∉ J, 0 &lt; L i y) ∧
+      τ y = α y - 1 / 2 ∧ ∀ c, g c y = 0) (hcpt : IsCompact (absRegionE L J τ α β))
+    (hαβ : ∀ y ∈ absRegionE L J τ α β, α y ≤ β y) :
+    ∃ H : PLEquiv (absRegionE L J τ α β) (absCupE L J τ α β),
+      (∀ y : ↥(absRegionE L J τ α β), (y : E) ∈ absCupE L J τ α β →
+        (y : E) ∈ frontier (absRegionE L J τ α β) → (H.toHomeomorph y : E) = y) ∧
+      ∀ y : ↥(absRegionE L J τ α β),
+        ((∀ c, g c (H.toHomeomorph y : E) = 0) ↔ ∀ c, g c (y : E) = 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerGlue.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a38e96fe610d0d61">
+<h3><a href="#d-a38e96fe610d0d61">TopComb.mem_frontier_absRegionE_corner</a></h3>
+<p>A point of the region on one of its walls is in the frontier of the region (corner form).</p><pre class="source" tabindex="0"><code>theorem mem_frontier_absRegionE_corner {ι : Type*} {L : ι → E →ᴬ[ℝ] ℝ} {J : Set ι}
+    {τ α β : E →ᴬ[ℝ] ℝ} {e : E} (he : τ.contLinear e = 1) (hαe : α.contLinear e = 0)
+    (hβe : β.contLinear e = 0) {y₀ : E} (hy₀ : ∀ i, (if i ∈ J then (-1 : ℝ) else 0) &lt; L i y₀) {y : E}
+    (hy : y ∈ absRegionE L J τ α β) {w : ι ⊕ Bool} (hw : absWalls L J τ α β w y = 0) :
+    y ∈ frontier (absRegionE L J τ α β)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerGlue.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63e0a98982dd67ff">
+<h3><a href="#d-63e0a98982dd67ff">TopComb.exists_plEquiv_absorb_corner</a></h3>
+<p>Gluing the absorption into a homeomorphism of neighbourhoods, corner form. If NX = R ∪ NY and NY ∩ R is the cup, the absorption of the region R onto the cup, extended by the identity, is a PL homeomorphism NX ≅ NY that is the identity off R.</p><pre class="source" tabindex="0"><code>theorem exists_plEquiv_absorb_corner {ι : Type} [Fintype ι]
+    (L : ι → E →ᴬ[ℝ] ℝ) (J : Set ι) (τ α β : E →ᴬ[ℝ] ℝ) {e : E} (he : τ.contLinear e = 1)
+    (hLe : ∀ i, (L i).contLinear e = 0) (hαe : α.contLinear e = 0) (hβe : β.contLinear e = 0)
+    {κ : Type} [Fintype κ] (g : κ → E →ᴬ[ℝ] ℝ)
+    (hint : ∃ y, (∀ j ∈ J, -1 &lt; L j y ∧ L j y &lt; 0) ∧ (∀ i ∉ J, 0 &lt; L i y) ∧
+      τ y = α y - 1 / 2 ∧ ∀ c, g c y = 0) (hcpt : IsCompact (absRegionE L J τ α β))
+    (hαβ : ∀ y ∈ absRegionE L J τ α β, α y ≤ β y) {NX NY : Set E}
+    (hNY : IsCompactPolyhedron NY) (hNX : NX = absRegionE L J τ α β ∪ NY)
+    (hcup : NY ∩ absRegionE L J τ α β = absCupE L J τ α β) :
+    ∃ Φ : PLEquiv NX NY, (∀ y : NX, (y : E) ∉ absRegionE L J τ α β → (Φ.toHomeomorph y : E) = y) ∧
+      (∀ y : NX, (y : E) ∈ absRegionE L J τ α β →
+        (Φ.toHomeomorph y : E) ∈ absRegionE L J τ α β) ∧
+      ∀ y : NX, ((∀ c, g c (Φ.toHomeomorph y : E) = 0) ↔ ∀ c, g c (y : E) = 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/CornerGlue.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Unknot.AbsorbGlue/">TopComb.Unknot.AbsorbGlue</a><a class="ref" href="../../modules/TopComb.PLMfd.Absorb/">TopComb.PLMfd.Absorb</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Unknot.CornerCore/">TopComb.Unknot.CornerCore</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

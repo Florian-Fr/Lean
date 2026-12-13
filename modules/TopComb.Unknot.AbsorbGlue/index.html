@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.AbsorbGlue · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>AbsorbGlue</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The absorption model in an arbitrary space, and gluing</h1>
+<p>TopComb.AbsorbModelStmt is stated in coordinates ℝⁿ × ℝ. This file transports it to a finite-dimensional space E (TopComb.absorbModel_E), with walls L i, bounds α, β and height τ given as affine functionals on E, invariant (resp. of slope 1) along a direction e. Then it glues the absorption with the identity:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.AbsorbGlue</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AbsorbGlue.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5dcd1f7c7ad199ab">
+<h3><a href="#d-5dcd1f7c7ad199ab">TopComb.absRegionE</a></h3>
+<p>The region of the absorption model, in E.</p><pre class="source" tabindex="0"><code>def absRegionE {ι : Type*} (L : ι → E →ᴬ[ℝ] ℝ) (J : Set ι) (τ α β : E →ᴬ[ℝ] ℝ) : Set E :=
+  open Classical in
+  {y | (∀ i, (if i ∈ J then (-1 : ℝ) else 0) ≤ L i y) ∧ α y - 1 ≤ τ y ∧ τ y ≤ β y}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AbsorbGlue.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3e7a72140e16175">
+<h3><a href="#d-c3e7a72140e16175">TopComb.absCupE</a></h3>
+<p>The cup of the absorption model, in E.</p><pre class="source" tabindex="0"><code>def absCupE {ι : Type*} (L : ι → E →ᴬ[ℝ] ℝ) (J : Set ι) (τ α β : E →ᴬ[ℝ] ℝ) : Set E :=
+  absRegionE L J τ α β \ {y | (∀ i, 0 ≤ L i y) ∧ (∀ i ∈ J, 0 &lt; L i y) ∧ α y &lt; τ y}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AbsorbGlue.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17cb14d430d6aacd">
+<h3><a href="#d-17cb14d430d6aacd">TopComb.exists_affine_coords</a></h3>
+<p>Coordinates adapted to a direction e with τ.contLinear e = 1: an affine isomorphism A : ℝⁿ × ℝ → E with τ (A (v, t)) = t and A (v, t) = A (v, 0) + t • e.</p><pre class="source" tabindex="0"><code>theorem exists_affine_coords {τ : E →ᴬ[ℝ] ℝ} {e : E} (he : τ.contLinear e = 1) :
+    ∃ (n : ℕ) (A : ((Fin n → ℝ) × ℝ) →ᴬ[ℝ] E) (B : E →ᴬ[ℝ] ((Fin n → ℝ) × ℝ)),
+      (∀ y, A (B y) = y) ∧ (∀ p, B (A p) = p) ∧ (∀ v t, τ (A (v, t)) = t) ∧
+      ∀ v t, A (v, t) = A (v, 0) + t • e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AbsorbGlue.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c206740a339dd195">
+<h3><a href="#d-c206740a339dd195">TopComb.absorbModel_E</a></h3>
+<p>The absorption model in E (from AbsorbModelStmt). The walls L i and the bounds α, β are invariant in the direction e, along which the height τ has slope 1.</p><pre class="source" tabindex="0"><code>theorem absorbModel_E (hA : AbsorbModelCornerStmt) {ι : Type} [Fintype ι]
+    (L : ι → E →ᴬ[ℝ] ℝ)
+    (J : Set ι) (τ α β : E →ᴬ[ℝ] ℝ) {e : E} (he : τ.contLinear e = 1)
+    (hLe : ∀ i, (L i).contLinear e = 0) (hαe : α.contLinear e = 0) (hβe : β.contLinear e = 0)
+    (hcorner : ∃ y, (∀ j ∈ J, -1 &lt; L j y ∧ L j y &lt; 0) ∧ ∀ i ∉ J, 0 &lt; L i y) (hcpt : IsCompact (absRegionE L J τ α β))
+    (hαβ : ∀ y ∈ absRegionE L J τ α β, α y ≤ β y) :
+    ∃ H : PLEquiv (absRegionE L J τ α β) (absCupE L J τ α β),
+      ∀ y : ↥(absRegionE L J τ α β), (y : E) ∈ absCupE L J τ α β →
+        (y : E) ∈ frontier (absRegionE L J τ α β) → (H.toHomeomorph y : E) = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AbsorbGlue.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3e35a6df7c3d062">
+<h3><a href="#d-f3e35a6df7c3d062">TopComb.absWalls</a></h3>
+<p>The walls of the absorption region, as functionals ≤ 0 on the region.</p><pre class="source" tabindex="0"><code>def absWalls {ι : Type*} (L : ι → E →ᴬ[ℝ] ℝ) (J : Set ι) (τ α β : E →ᴬ[ℝ] ℝ) :
+    ι ⊕ Bool → E →ᴬ[ℝ] ℝ :=
+  open Classical in
+  Sum.elim (fun i =&gt; ContinuousAffineMap.const ℝ E (if i ∈ J then (-1 : ℝ) else 0) - L i)
+    fun t =&gt; if t then τ - β else α - ContinuousAffineMap.const ℝ E 1 - τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AbsorbGlue.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b10316677380cb6c">
+<h3><a href="#d-b10316677380cb6c">TopComb.absRegionE_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem absRegionE_eq {ι : Type*} (L : ι → E →ᴬ[ℝ] ℝ) (J : Set ι) (τ α β : E →ᴬ[ℝ] ℝ) :
+    absRegionE L J τ α β = {y | ∀ w, absWalls L J τ α β w y ≤ 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AbsorbGlue.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a461652bff12c93f">
+<h3><a href="#d-a461652bff12c93f">TopComb.mem_frontier_absRegionE</a></h3>
+<p>A point of the region on one of its walls is in the frontier of the region.</p><pre class="source" tabindex="0"><code>theorem mem_frontier_absRegionE {ι : Type*} {L : ι → E →ᴬ[ℝ] ℝ} {J : Set ι}
+    {τ α β : E →ᴬ[ℝ] ℝ} {e : E} (he : τ.contLinear e = 1) (hαe : α.contLinear e = 0)
+    (hβe : β.contLinear e = 0) {y₀ : E} (hy₀ : ∀ i, 0 &lt; L i y₀) {y : E}
+    (hy : y ∈ absRegionE L J τ α β) {w : ι ⊕ Bool} (hw : absWalls L J τ α β w y = 0) :
+    y ∈ frontier (absRegionE L J τ α β)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AbsorbGlue.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21cdbd0073813974">
+<h3><a href="#d-21cdbd0073813974">TopComb.exists_plEquiv_absorb</a></h3>
+<p>Gluing the absorption into a homeomorphism of neighbourhoods. If NX = R ∪ NY and NY ∩ R is the cup, the absorption of the region R onto the cup, extended by the identity, is a PL homeomorphism NX ≅ NY that is the identity off R.</p><pre class="source" tabindex="0"><code>theorem exists_plEquiv_absorb (hA : AbsorbModelCornerStmt) {ι : Type} [Fintype ι]
+    (L : ι → E →ᴬ[ℝ] ℝ) (J : Set ι) (τ α β : E →ᴬ[ℝ] ℝ) {e : E} (he : τ.contLinear e = 1)
+    (hLe : ∀ i, (L i).contLinear e = 0) (hαe : α.contLinear e = 0) (hβe : β.contLinear e = 0)
+    (hint : ∃ y, ∀ i, 0 &lt; L i y)
+    (hcorner : ∃ y, (∀ j ∈ J, -1 &lt; L j y ∧ L j y &lt; 0) ∧ ∀ i ∉ J, 0 &lt; L i y)
+    (hcpt : IsCompact (absRegionE L J τ α β))
+    (hαβ : ∀ y ∈ absRegionE L J τ α β, α y ≤ β y) {NX NY : Set E}
+    (hNY : IsCompactPolyhedron NY) (hNX : NX = absRegionE L J τ α β ∪ NY)
+    (hcup : NY ∩ absRegionE L J τ α β = absCupE L J τ α β) :
+    ∃ Φ : PLEquiv NX NY, (∀ y : NX, (y : E) ∉ absRegionE L J τ α β → (Φ.toHomeomorph y : E) = y) ∧
+      ∀ y : NX, (y : E) ∈ absRegionE L J τ α β → (Φ.toHomeomorph y : E) ∈ absRegionE L J τ α β</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/AbsorbGlue.lean#L223">Source · L223 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Unknot.ExpansionTools/">TopComb.Unknot.ExpansionTools</a><a class="ref" href="../../modules/TopComb.PLMfd.Absorb/">TopComb.PLMfd.Absorb</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Unknot.CornerGlue/">TopComb.Unknot.CornerGlue</a><a class="ref" href="../../modules/TopComb.Unknot.ExpansionInv/">TopComb.Unknot.ExpansionInv</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

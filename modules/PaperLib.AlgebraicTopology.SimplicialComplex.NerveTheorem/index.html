@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.AlgebraicTopology.SimplicialComplex.NerveTheorem · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>NerveTheorem</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The Natural Homological Nerve Theorem for Good Open Covers</h1>
+<p>This module proves the homological nerve theorem and its naturality under maps of covers for acyclic (in particular, good/contractible) open covers over an arbitrary coefficient ring R.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.AlgebraicTopology.SimplicialComplex.NerveTheorem</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f44be9437bf9f60b">
+<h3><a href="#d-f44be9437bf9f60b">AbstractSimplicialComplex.openCoverNerve</a></h3>
+<p>The nerve of a family U : ι → Opens X of nonempty open subsets: a finite set σ of indices is a face if and only if σ is nonempty and the intersection ⋂ i ∈ σ, U i is nonempty.</p><pre class="source" tabindex="0"><code>def openCoverNerve (U : ι → Opens X) (hU : ∀ i, ((U i : Opens X) : Set X).Nonempty) :
+    AbstractSimplicialComplex ι where
+  faces := {σ | σ.Nonempty ∧ ((σ.inf U : Opens X) : Set X).Nonempty}
+  isRelLowerSet_faces := fun _ ⟨hσ, hne⟩ ↦
+    ⟨hσ, fun _ hτσ hτ ↦ ⟨hτ, hne.mono (opens_finset_inf_mono hτσ)⟩⟩
+  singleton_mem i := ⟨Finset.singleton_nonempty i, by simpa using hU i⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d45304aa25af3751">
+<h3><a href="#d-d45304aa25af3751">AbstractSimplicialComplex.openCoverNerve_def</a></h3>
+<p>Definitional unfolding of AbstractSimplicialComplex.openCoverNerve.</p><pre class="source" tabindex="0"><code>theorem openCoverNerve_def (U : ι → Opens X) (hU : ∀ i, ((U i : Opens X) : Set X).Nonempty) :
+    (openCoverNerve U hU).faces = {σ | σ.Nonempty ∧ ((σ.inf U : Opens X) : Set X).Nonempty}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d1593cf5f9abd5b">
+<h3><a href="#d-4d1593cf5f9abd5b">AbstractSimplicialComplex.mem_openCoverNerve</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_openCoverNerve {U : ι → Opens X} {hU : ∀ i, ((U i : Opens X) : Set X).Nonempty}
+    {σ : Finset ι} :
+    σ ∈ openCoverNerve U hU ↔ σ.Nonempty ∧ ((σ.inf U : Opens X) : Set X).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6252ab8c0587c0b4">
+<h3><a href="#d-6252ab8c0587c0b4">AbstractSimplicialComplex.openCoverNerve_le</a></h3>
+<p>A map of spaces carrying each U i into V i induces an inclusion of nerves.</p><pre class="source" tabindex="0"><code>theorem openCoverNerve_le (U : ι → Opens X) (hU : ∀ i, ((U i : Opens X) : Set X).Nonempty)
+    (V : ι → Opens Y) (hV : ∀ i, ((V i : Opens Y) : Set Y).Nonempty)
+    (f : X ⟶ Y) (hf : ∀ i, Set.MapsTo f (U i) (V i)) :
+    openCoverNerve U hU ≤ openCoverNerve V hV</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53dcf38fac075db1">
+<h3><a href="#d-53dcf38fac075db1">AbstractSimplicialComplex.openCoverNerveInclusion</a></h3>
+<p>The simplicial inclusion of nerves induced by a map of indexed open families.</p><pre class="source" tabindex="0"><code>def openCoverNerveInclusion [DecidableEq ι] (U : ι → Opens X)
+    (hU : ∀ i, ((U i : Opens X) : Set X).Nonempty)
+    (V : ι → Opens Y) (hV : ∀ i, ((V i : Opens Y) : Set Y).Nonempty)
+    (f : X ⟶ Y) (hf : ∀ i, Set.MapsTo f (U i) (V i)) :
+    PreAbstractSimplicialComplex.SimplicialMap
+      (openCoverNerve U hU).toPreAbstractSimplicialComplex
+      (openCoverNerve V hV).toPreAbstractSimplicialComplex :=
+  PreAbstractSimplicialComplex.SimplicialMap.inclusion (openCoverNerve_le U hU V hV f hf)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60f85b757963a604">
+<h3><a href="#d-60f85b757963a604">AbstractSimplicialComplex.coe_openCoverNerveInclusion</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_openCoverNerveInclusion [DecidableEq ι] (U : ι → Opens X)
+    (hU : ∀ i, ((U i : Opens X) : Set X).Nonempty)
+    (V : ι → Opens Y) (hV : ∀ i, ((V i : Opens Y) : Set Y).Nonempty)
+    (f : X ⟶ Y) (hf : ∀ i, Set.MapsTo f (U i) (V i)) :
+    ⇑(openCoverNerveInclusion U hU V hV f hf) = id</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb93381141b7d4aa">
+<h3><a href="#d-fb93381141b7d4aa">AbstractSimplicialComplex.orderedSimplicialHomologyIsoSingularHomology_hom_naturality</a></h3>
+<p>Naturality of ordered simplicial homology with singular homology. For a simplicial map g that is strictly increasing on every cell, TauCeti.orderedSimplicialHomologyIsoSingularHomology intertwines the induced map on ordered simplicial homology with the singular homology map of g.realizationMap.</p><pre class="source" tabindex="0"><code>theorem orderedSimplicialHomologyIsoSingularHomology_hom_naturality
+    {ι κ : Type u} [LinearOrder ι] [LinearOrder κ]
+    {K : AbstractSimplicialComplex ι} {L : AbstractSimplicialComplex κ}
+    (g : PreAbstractSimplicialComplex.SimplicialMap
+      K.toPreAbstractSimplicialComplex L.toPreAbstractSimplicialComplex)
+    (hg : ∀ n (c : RealizationCell K n), StrictMonoOn g (↑c.1.1 : Set ι))
+    (R : Type u) [Ring R] (n : ℕ) :
+    HomologicalComplex.homologyMap (TauCeti.orderedSimplicialChainComplexMap R g) n ≫
+        (TauCeti.orderedSimplicialHomologyIsoSingularHomology L R n).hom =
+      (TauCeti.orderedSimplicialHomologyIsoSingularHomology K R n).hom ≫
+        ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).map
+          (TopCat.ofHom g.realizationMap)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a518e146c2852a41">
+<h3><a href="#d-a518e146c2852a41">AbstractSimplicialComplex.nerveHomologyIsoOfAcyclic</a></h3>
+<p>The Homological Nerve Theorem for acyclic open covers. Let U : ι → Opens X be an open cover of X by nonempty open sets such that every nonempty finite intersection U_s has vanishing reduced singular homology with coefficients in a ring R. Then the singular homology of the geometric realization |openCoverNerve U hU| is canonically isomorphic to H_n(X; R).</p><pre class="source" tabindex="0"><code>def nerveHomologyIsoOfAcyclic (R : Type u) [Ring R] (U : ι → Opens X)
+    (hU : ∀ i, ((U i : Opens X) : Set X).Nonempty)
+    (hcover : ⋃ i, (U i : Set X) = Set.univ)
+    (hacyc : ∀ s : Finset ι, s.Nonempty → ((s.inf U : Opens X) : Set X).Nonempty →
+      ∀ q, IsZero ((TauCeti.reducedSingularHomologyFunctor (ModuleCat.of R R) q).obj
+        ((Opens.toTopCat X).obj (s.inf U))))
+    (n : ℕ) :
+    ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).obj
+        (TopCat.of (Realization (openCoverNerve U hU))) ≅
+      ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).obj X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L814">Source · L814 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fea4e375d3a194eb">
+<h3><a href="#d-fea4e375d3a194eb">AbstractSimplicialComplex.nerveHomologyIsoOfAcyclic_hom_naturality</a></h3>
+<p>Naturality of the homological nerve theorem for acyclic open covers. A continuous map f : X ⟶ Y carrying each U i into V i induces a commuting square between the nerve inclusion on singular homology and H_n(f; R).</p><pre class="source" tabindex="0"><code>theorem nerveHomologyIsoOfAcyclic_hom_naturality (R : Type u) [Ring R]
+    (U : ι → Opens X) (hU : ∀ i, ((U i : Opens X) : Set X).Nonempty)
+    (hU_cover : ⋃ i, (U i : Set X) = Set.univ)
+    (hU_acyc : ∀ s : Finset ι, s.Nonempty → ((s.inf U : Opens X) : Set X).Nonempty →
+      ∀ q, IsZero ((TauCeti.reducedSingularHomologyFunctor (ModuleCat.of R R) q).obj
+        ((Opens.toTopCat X).obj (s.inf U))))
+    (V : ι → Opens Y) (hV : ∀ i, ((V i : Opens Y) : Set Y).Nonempty)
+    (hV_cover : ⋃ i, (V i : Set Y) = Set.univ)
+    (hV_acyc : ∀ s : Finset ι, s.Nonempty → ((s.inf V : Opens Y) : Set Y).Nonempty →
+      ∀ q, IsZero ((TauCeti.reducedSingularHomologyFunctor (ModuleCat.of R R) q).obj
+        ((Opens.toTopCat Y).obj (s.inf V))))
+    (f : X ⟶ Y) (hf : ∀ i, Set.MapsTo f (U i) (V i)) (n : ℕ) :
+    ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).map
+          (TopCat.ofHom (openCoverNerveInclusion U hU V hV f hf).realizationMap) ≫
+        (nerveHomologyIsoOfAcyclic R V hV hV_cover hV_acyc n).hom =
+      (nerveHomologyIsoOfAcyclic R U hU hU_cover hU_acyc n).hom ≫
+        ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).map f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L837">Source · L837 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11a9e854661c5cc4">
+<h3><a href="#d-11a9e854661c5cc4">AbstractSimplicialComplex.nerveHomologyIso</a></h3>
+<p>The Natural Homological Nerve Theorem for good open covers. If U : ι → Opens X is an open cover of X by nonempty open sets whose nonempty finite intersections are contractible, then for every ring R and degree n, H_n(|openCoverNerve U hU|; R) ≅ H_n(X; R).</p><pre class="source" tabindex="0"><code>def nerveHomologyIso (U : ι → Opens X) (hU : ∀ i, ((U i : Opens X) : Set X).Nonempty)
+    (hcover : ⋃ i, (U i : Set X) = Set.univ)
+    (hgood : ∀ s : Finset ι, s.Nonempty → ((s.inf U : Opens X) : Set X).Nonempty →
+      ContractibleSpace ↥((s.inf U : Opens X) : Set X))
+    (R : Type u) [Ring R] (n : ℕ) :
+    ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).obj
+        (TopCat.of (Realization (openCoverNerve U hU))) ≅
+      ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).obj X :=
+  nerveHomologyIsoOfAcyclic R U hU hcover (fun s hs hne q ↦ by
+    have : ContractibleSpace ((Opens.toTopCat X).obj (s.inf U)) := hgood s hs hne
+    exact TauCeti.isZero_reducedSingularHomologyFunctor_of_contractibleSpace _ _ q) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L945">Source · L945 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67efd540459790a4">
+<h3><a href="#d-67efd540459790a4">AbstractSimplicialComplex.nerveHomologyIso_hom_naturality</a></h3>
+<p>Naturality of the homological nerve theorem for good open covers.</p><pre class="source" tabindex="0"><code>theorem nerveHomologyIso_hom_naturality
+    (U : ι → Opens X) (hU : ∀ i, ((U i : Opens X) : Set X).Nonempty)
+    (hU_cover : ⋃ i, (U i : Set X) = Set.univ)
+    (hU_good : ∀ s : Finset ι, s.Nonempty → ((s.inf U : Opens X) : Set X).Nonempty →
+      ContractibleSpace ↥((s.inf U : Opens X) : Set X))
+    (V : ι → Opens Y) (hV : ∀ i, ((V i : Opens Y) : Set Y).Nonempty)
+    (hV_cover : ⋃ i, (V i : Set Y) = Set.univ)
+    (hV_good : ∀ s : Finset ι, s.Nonempty → ((s.inf V : Opens Y) : Set Y).Nonempty →
+      ContractibleSpace ↥((s.inf V : Opens Y) : Set Y))
+    (f : X ⟶ Y) (hf : ∀ i, Set.MapsTo f (U i) (V i)) (R : Type u) [Ring R] (n : ℕ) :
+    ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).map
+          (TopCat.ofHom (openCoverNerveInclusion U hU V hV f hf).realizationMap) ≫
+        (nerveHomologyIso V hV hV_cover hV_good R n).hom =
+      (nerveHomologyIso U hU hU_cover hU_good R n).hom ≫
+        ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).map f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L959">Source · L959 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50341938d74d8b74">
+<h3><a href="#d-50341938d74d8b74">AbstractSimplicialComplex.isIso_singularHomology_map_nerveInclusion_of_isIso</a></h3>
+<p>If a map of spaces carrying a good open cover U into a good open cover V induces an isomorphism on H_n(-; R), then the induced nerve inclusion also induces an isomorphism on H_n(-; R).</p><pre class="source" tabindex="0"><code>theorem isIso_singularHomology_map_nerveInclusion_of_isIso
+    (U : ι → Opens X) (hU : ∀ i, ((U i : Opens X) : Set X).Nonempty)
+    (hU_cover : ⋃ i, (U i : Set X) = Set.univ)
+    (hU_good : ∀ s : Finset ι, s.Nonempty → ((s.inf U : Opens X) : Set X).Nonempty →
+      ContractibleSpace ↥((s.inf U : Opens X) : Set X))
+    (V : ι → Opens Y) (hV : ∀ i, ((V i : Opens Y) : Set Y).Nonempty)
+    (hV_cover : ⋃ i, (V i : Set Y) = Set.univ)
+    (hV_good : ∀ s : Finset ι, s.Nonempty → ((s.inf V : Opens Y) : Set Y).Nonempty →
+      ContractibleSpace ↥((s.inf V : Opens Y) : Set Y))
+    (f : X ⟶ Y) (hf : ∀ i, Set.MapsTo f (U i) (V i)) (R : Type u) [Ring R] (n : ℕ)
+    [IsIso (((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).map f)] :
+    IsIso (((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).map
+      (TopCat.ofHom (openCoverNerveInclusion U hU V hV f hf).realizationMap))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L979">Source · L979 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a3f971e5c76b368d">
+<h3><a href="#d-a3f971e5c76b368d">AbstractSimplicialComplex.isIso_singularHomology_map_nerveInclusion_of_homotopyEquiv</a></h3>
+<p>If a homotopy equivalence e : X ≃ₕ Y carries a good open cover U into a good open cover V, then the induced nerve inclusion induces an isomorphism on H_n(-; R) in every degree n.</p><pre class="source" tabindex="0"><code>theorem isIso_singularHomology_map_nerveInclusion_of_homotopyEquiv
+    (U : ι → Opens X) (hU : ∀ i, ((U i : Opens X) : Set X).Nonempty)
+    (hU_cover : ⋃ i, (U i : Set X) = Set.univ)
+    (hU_good : ∀ s : Finset ι, s.Nonempty → ((s.inf U : Opens X) : Set X).Nonempty →
+      ContractibleSpace ↥((s.inf U : Opens X) : Set X))
+    (V : ι → Opens Y) (hV : ∀ i, ((V i : Opens Y) : Set Y).Nonempty)
+    (hV_cover : ⋃ i, (V i : Set Y) = Set.univ)
+    (hV_good : ∀ s : Finset ι, s.Nonempty → ((s.inf V : Opens Y) : Set Y).Nonempty →
+      ContractibleSpace ↥((s.inf V : Opens Y) : Set Y))
+    (e : ContinuousMap.HomotopyEquiv X Y) (he : ∀ i, Set.MapsTo e (U i) (V i))
+    (R : Type u) [Ring R] (n : ℕ) :
+    IsIso (((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).map
+      (TopCat.ofHom
+        (openCoverNerveInclusion U hU V hV (TopCat.ofHom e.toFun) he).realizationMap))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L1001">Source · L1001 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-75a188951d8b977b">
+<h3><a href="#d-75a188951d8b977b">AbstractSimplicialComplex.nerveHomologyIsoUnion</a></h3>
+<p>The Homological Nerve Theorem for a union of open sets in an ambient space (requiring no LinearOrder on the index type ι).</p><pre class="source" tabindex="0"><code>def nerveHomologyIsoUnion {Z : Type u} [TopologicalSpace Z] {ι : Type u}
+    (U : ι → Set Z) (hopen : ∀ i, IsOpen (U i)) (hU : ∀ i, (U i).Nonempty)
+    (hgood : ∀ s : Finset ι, s.Nonempty → (⋂ i ∈ s, U i).Nonempty →
+      ContractibleSpace ↥(⋂ i ∈ s, U i))
+    (R : Type u) [Ring R] (n : ℕ) :
+    ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).obj
+        (TopCat.of (Realization (nerve U hU))) ≅
+      ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).obj
+        (TopCat.of ↥(⋃ i, U i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L1131">Source · L1131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b54718e46e1d9cee">
+<h3><a href="#d-b54718e46e1d9cee">AbstractSimplicialComplex.nerveHomologyIsoUnion_hom_naturality</a></h3>
+<p>Naturality of the union nerve isomorphism under pointwise inclusions U i ⊆ V i (requiring no LinearOrder on ι).</p><pre class="source" tabindex="0"><code>theorem nerveHomologyIsoUnion_hom_naturality {Z : Type u} [TopologicalSpace Z] {ι : Type u}
+    (U : ι → Set Z) (hU_open : ∀ i, IsOpen (U i)) (hU : ∀ i, (U i).Nonempty)
+    (hU_good : ∀ s : Finset ι, s.Nonempty → (⋂ i ∈ s, U i).Nonempty →
+      ContractibleSpace ↥(⋂ i ∈ s, U i))
+    (V : ι → Set Z) (hV_open : ∀ i, IsOpen (V i)) (hV : ∀ i, (V i).Nonempty)
+    (hV_good : ∀ s : Finset ι, s.Nonempty → (⋂ i ∈ s, V i).Nonempty →
+      ContractibleSpace ↥(⋂ i ∈ s, V i))
+    (hUV : ∀ i, U i ⊆ V i) (R : Type u) [Ring R] (n : ℕ) :
+    ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).map
+          (TopCat.ofHom ⟨AbstractSimplicialComplex.realizationMap (nerve_mono hU hV hUV),
+            AbstractSimplicialComplex.continuous_realizationMap _⟩) ≫
+        (nerveHomologyIsoUnion V hV_open hV hV_good R n).hom =
+      (nerveHomologyIsoUnion U hU_open hU hU_good R n).hom ≫
+        ((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).map
+          (TopCat.ofHom ⟨Set.inclusion (Set.iUnion_mono hUV),
+            continuous_inclusion (Set.iUnion_mono hUV)⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L1151">Source · L1151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d35a4bae64b3d37">
+<h3><a href="#d-5d35a4bae64b3d37">AbstractSimplicialComplex.isZero_singularHomology_nerve_of_isZero_union</a></h3>
+<p>If the union ⋃ i, U i of a good open family has vanishing n-th singular homology, then so does the geometric realization of its nerve |nerve U hU|.</p><pre class="source" tabindex="0"><code>theorem isZero_singularHomology_nerve_of_isZero_union
+    {Z : Type u} [TopologicalSpace Z] {ι : Type u}
+    (U : ι → Set Z) (hopen : ∀ i, IsOpen (U i)) (hU : ∀ i, (U i).Nonempty)
+    (hgood : ∀ s : Finset ι, s.Nonempty → (⋂ i ∈ s, U i).Nonempty →
+      ContractibleSpace ↥(⋂ i ∈ s, U i))
+    (R : Type u) [Ring R] (n : ℕ)
+    (hzero : IsZero (((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).obj
+      (TopCat.of ↥(⋃ i, U i)))) :
+    IsZero (((singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)).obj
+      (TopCat.of (Realization (nerve U hU))))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/NerveTheorem.lean#L1197">Source · L1197 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (21)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.MetricComplex/">PaperLib.AlgebraicTopology.SimplicialComplex.MetricComplex</a><span class="ref muted">Mathlib.Algebra.Category.ModuleCat.Basic</span><span class="ref muted">Mathlib.AlgebraicTopology.SingularHomology.Basic</span><span class="ref muted">Mathlib.Topology.Category.TopCat.Opens</span><span class="ref muted">Mathlib.Topology.Homotopy.Contractible</span><span class="ref muted">Mathlib.Topology.Homotopy.Equiv</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Naturality</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.OrderedChainComplex</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.Reduced</span><span class="ref muted">all</span><span class="ref muted">Mathlib.Algebra.Category.ModuleCat.AB</span><span class="ref muted">Mathlib.Algebra.Homology.SingleHomology</span><span class="ref muted">Mathlib.Algebra.Homology.TotalComplexSymmetry</span><span class="ref muted">Mathlib.Order.RelClasses</span><span class="ref muted">TauCeti.Algebra.Category.ModuleCat.AB</span><span class="ref muted">TauCeti.Algebra.Homology.HomologicalComplex.QuasiIso</span><span class="ref muted">TauCeti.Algebra.Homology.TotalComplex.Basic</span><span class="ref muted">TauCeti.AlgebraicTopology.Cellular.Naturality</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.Cech.Map</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.Cech.OrderedQuasiIso</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.Contractible</span></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/HausdorffGH.Circle/">HausdorffGH.Circle</a><a class="ref" href="../../modules/HausdorffGH.Riemannian/">HausdorffGH.Riemannian</a><a class="ref" href="../../modules/NormedGH.Strong/">NormedGH.Strong</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

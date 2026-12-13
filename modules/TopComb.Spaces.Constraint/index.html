@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Spaces.Constraint · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Constraint</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The constraint map (Blueprint Proposition 8.3; [2612.02152, Lemma 8.2])</h1>
+<p>We construct an 𝔖_r-map Φ : J_{N&#39;} → W_r whose zeros lie in Σ^{d&#39;}_{N&#39;}, where N&#39; = (r - 1)(d + 2) and d&#39; = lower r ((r - 1) d) (Blueprint (papers/2612.02152/docs/blueprint.md) §8.0).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Spaces.Constraint</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-07016ec1c1a6e106">
+<h3><a href="#d-07016ec1c1a6e106">TopComb.Constraint.col</a></h3>
+<p>The column sizes |S_i| = #{v | (i, v) ∈ S} of S ⊆ [r] × 𝒱_N (Blueprint Prop. 8.3).</p><pre class="source" tabindex="0"><code>def col (S : Finset (Fin r × Fin (N + 1))) (i : Fin r) : ℕ :=
+  #(S.filter fun p =&gt; p.1 = i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-722b3953b0453991">
+<h3><a href="#d-722b3953b0453991">TopComb.Constraint.IsJ</a></h3>
+<p>IsJ k S ℓ: ℓ = j(S) (Blueprint Prop. 8.3), i.e. |S_ℓ| = k + 2 and the column S_ℓ contains a vertex v that is ≤ all vertices of the columns S_i with |S_i| = k + 2.</p><pre class="source" tabindex="0"><code>def IsJ (k : ℕ) (S : Finset (Fin r × Fin (N + 1))) (ℓ : Fin r) : Prop :=
+  col S ℓ = k + 2 ∧ ∃ v, (ℓ, v) ∈ S ∧ ∀ p ∈ S, col S p.1 = k + 2 → v ≤ p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-121e004270d16814">
+<h3><a href="#d-121e004270d16814">TopComb.Constraint.Active</a></h3>
+<p>Active k e S ℓ: the ℓ-th entry of Ψ₀(S) is 1 (Blueprint Prop. 8.3).</p><pre class="source" tabindex="0"><code>def Active (k : ℕ) (e : Fin r → ℕ) (S : Finset (Fin r × Fin (N + 1))) (ℓ : Fin r) : Prop :=
+  ¬ Fits (col S) e ∧
+    ((∃ i, col S i ≤ k + 1) ∧ col S ℓ ≤ k + 1 ∨ (∀ i, k + 2 ≤ col S i) ∧ IsJ k S ℓ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f039466435e89ea">
+<h3><a href="#d-1f039466435e89ea">TopComb.Constraint.psi0</a></h3>
+<p>Ψ₀(S) ∈ ℝ^r (Blueprint Prop. 8.3): 0 for Σ-faces, ∑_{i ∈ I(S)} e_i if I(S) ≠ ∅, and e_{j(S)} (or 0 if J(S) = ∅) otherwise.</p><pre class="source" tabindex="0"><code>def psi0 (k : ℕ) (e : Fin r → ℕ) (S : Finset (Fin r × Fin (N + 1))) : Fin r → ℝ :=
+  fun ℓ =&gt; if Active k e S ℓ then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-513a076f57583ac3">
+<h3><a href="#d-513a076f57583ac3">TopComb.Constraint.zhat</a></h3>
+<p>ẑ(i, v) = z_{i,v} (Blueprint Prop. 8.3).</p><pre class="source" tabindex="0"><code>def zhat (z : Fin r → Fin (N + 1) → ℝ) : Fin r × Fin (N + 1) → ℝ :=
+  fun p =&gt; z p.1 p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aea857d1a360ea9e">
+<h3><a href="#d-aea857d1a360ea9e">TopComb.Constraint.psi</a></h3>
+<p>Ψ(z) = ∑_S λ_S(ẑ) Ψ₀(S) (Blueprint Prop. 8.3).</p><pre class="source" tabindex="0"><code>def psi (k : ℕ) (e : Fin r → ℕ) (z : Fin r → Fin (N + 1) → ℝ) : Fin r → ℝ :=
+  ∑ S : Finset (Fin r × Fin (N + 1)), lam (zhat z) S • psi0 k e S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b834ab6ef655de05">
+<h3><a href="#d-b834ab6ef655de05">TopComb.Constraint.phi</a></h3>
+<p>The constraint map Φ = pr ∘ Ψ, with values in W_r = W_r^{⊕1} (Blueprint Prop. 8.3).</p><pre class="source" tabindex="0"><code>def phi (k : ℕ) (e : Fin r → ℕ) (z : Fin r → Fin (N + 1) → ℝ) : Fin r → Fin 1 → ℝ :=
+  fun i _ =&gt; pr (psi k e z) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3bf0035f7afae52">
+<h3><a href="#d-c3bf0035f7afae52">TopComb.Constraint.rel</a></h3>
+<p>The relabeling (i, v) ↦ (π i, v) of [r] × 𝒱_N.</p><pre class="source" tabindex="0"><code>def rel (N : ℕ) (π : Equiv.Perm (Fin r)) : Fin r × Fin (N + 1) ≃ Fin r × Fin (N + 1) :=
+  Equiv.prodCongr π (Equiv.refl _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e65277a7b460b25a">
+<h3><a href="#d-e65277a7b460b25a">TopComb.Constraint.rel_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem rel_apply (π : Equiv.Perm (Fin r)) (p : Fin r × Fin (N + 1)) :
+    rel N π p = (π p.1, p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-383bc8dba9afe379">
+<h3><a href="#d-383bc8dba9afe379">TopComb.Constraint.rel_symm_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem rel_symm_apply (π : Equiv.Perm (Fin r)) (p : Fin r × Fin (N + 1)) :
+    (rel N π).symm p = (π.symm p.1, p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35a952f051575f16">
+<h3><a href="#d-35a952f051575f16">TopComb.Constraint.col_map</a></h3>
+<p>Relabeling by π moves the column S_i to position π i.</p><pre class="source" tabindex="0"><code>theorem col_map (π : Equiv.Perm (Fin r)) (S : Finset (Fin r × Fin (N + 1))) (i : Fin r) :
+    col (S.map (rel N π).toEmbedding) (π i) = col S i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ed4de23626bce334">
+<h3><a href="#d-ed4de23626bce334">TopComb.Constraint.col_map&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem col_map&#39; (π : Equiv.Perm (Fin r)) (S : Finset (Fin r × Fin (N + 1))) :
+    col (S.map (rel N π).toEmbedding) = tupAct π (col S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fac2e7b4ed820c54">
+<h3><a href="#d-fac2e7b4ed820c54">TopComb.Constraint.isJ_map</a></h3>
+<p>j(π S) = π j(S) (part of (F1)).</p><pre class="source" tabindex="0"><code>theorem isJ_map {k : ℕ} (π : Equiv.Perm (Fin r)) (S : Finset (Fin r × Fin (N + 1)))
+    (ℓ : Fin r) : IsJ k (S.map (rel N π).toEmbedding) (π ℓ) ↔ IsJ k S ℓ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d22fae83bfdaa616">
+<h3><a href="#d-d22fae83bfdaa616">TopComb.Constraint.active_map</a></h3>
+<p>The entries of Ψ₀ are permuted by relabeling (part of (F1)).</p><pre class="source" tabindex="0"><code>theorem active_map {k : ℕ} {e : Fin r → ℕ} (π : Equiv.Perm (Fin r))
+    (S : Finset (Fin r × Fin (N + 1))) (ℓ : Fin r) :
+    Active k e (S.map (rel N π).toEmbedding) (π ℓ) ↔ Active k e S ℓ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b10821405ac4f797">
+<h3><a href="#d-b10821405ac4f797">TopComb.Constraint.psi0_map</a></h3>
+<p>(F1) Ψ₀(π S) = π Ψ₀(S).</p><pre class="source" tabindex="0"><code>theorem psi0_map {k : ℕ} {e : Fin r → ℕ} (π : Equiv.Perm (Fin r))
+    (S : Finset (Fin r × Fin (N + 1))) :
+    psi0 k e (S.map (rel N π).toEmbedding) = tupAct π (psi0 k e S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc1eca7bb964dd64">
+<h3><a href="#d-dc1eca7bb964dd64">TopComb.Constraint.zhat_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem zhat_tupAct (π : Equiv.Perm (Fin r)) (z : Fin r → Fin (N + 1) → ℝ) :
+    zhat (tupAct π z) = zhat z ∘ (rel N π).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a0e458a21b8a3c4">
+<h3><a href="#d-6a0e458a21b8a3c4">TopComb.Constraint.psi_tupAct</a></h3>
+<p>Ψ(π z) = π Ψ(z): Lemma 4.1(a), (F1), and reindexing S ↦ π S.</p><pre class="source" tabindex="0"><code>theorem psi_tupAct {k : ℕ} {e : Fin r → ℕ} (π : Equiv.Perm (Fin r))
+    (z : Fin r → Fin (N + 1) → ℝ) : psi k e (tupAct π z) = tupAct π (psi k e z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f44fa81aa88027cc">
+<h3><a href="#d-f44fa81aa88027cc">TopComb.Constraint.continuous_psi</a></h3>
+<p>Ψ is continuous (Lemma 4.1(a)).</p><pre class="source" tabindex="0"><code>theorem continuous_psi (k : ℕ) (e : Fin r → ℕ) :
+    Continuous (psi (N := N) k e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d93fe553982e2a0">
+<h3><a href="#d-7d93fe553982e2a0">TopComb.Constraint.isSrMap_phi</a></h3>
+<p>Φ is an 𝔖_r-map J_N → W_r (Blueprint Prop. 8.3, continuity and equivariance).</p><pre class="source" tabindex="0"><code>theorem isSrMap_phi (k : ℕ) (e : Fin r → ℕ) :
+    IsSrMap tupAct tupAct (J r N) (W r 1) (phi k e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f31478ff0e26473f">
+<h3><a href="#d-f31478ff0e26473f">TopComb.Constraint.col_supp_zhat</a></h3>
+<p>The column sizes of supp ẑ are the support sizes of z.</p><pre class="source" tabindex="0"><code>theorem col_supp_zhat (z : Fin r → Fin (N + 1) → ℝ) : col (supp (zhat z)) = suppCard z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35746fd2e86ab20a">
+<h3><a href="#d-35746fd2e86ab20a">TopComb.Constraint.fits_of_pr_psi_eq_zero</a></h3>
+<p>Main claim of Blueprint Prop. 8.3. Let e be balanced with values k and k + 1, and N + 2 ≤ r (k + 2) + #{i | e i = k + 1} (for N = N&#39; this is an equality). If z ∈ J_N and pr Ψ(z) = 0, then the support sizes of z fit e.</p><pre class="source" tabindex="0"><code>theorem fits_of_pr_psi_eq_zero {k : ℕ} {e : Fin r → ℕ} (he : ∀ i, e i = k ∨ e i = k + 1)
+    (hN : N + 2 ≤ r * (k + 2) + #{i | e i = k + 1}) {z : Fin r → Fin (N + 1) → ℝ}
+    (hz : z ∈ J r N) (h0 : pr (psi k e z) = 0) : Fits (suppCard z) e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2c6363ce53c397e">
+<h3><a href="#d-e2c6363ce53c397e">TopComb.Constraint.mem_SigmaSet_of_phi_eq_zero</a></h3>
+<p>The main claim of Proposition 8.3 for the explicit constraint map Φ = pr ∘ Ψ, with N&#39; = (r - 1)(d + 2) and d&#39; = lower r ((r - 1) d): Φ(z) = 0 implies z ∈ Σ^{d&#39;}_{N&#39;}.</p><pre class="source" tabindex="0"><code>theorem Constraint.mem_SigmaSet_of_phi_eq_zero {r d : ℕ} (hr : 2 ≤ r)
+    {z : Fin r → Fin ((r - 1) * (d + 2) + 1) → ℝ} (hz : z ∈ J r ((r - 1) * (d + 2)))
+    (h0 : Constraint.phi ((r - 1) * d / r) (lower r ((r - 1) * d)) z = 0) :
+    z ∈ SigmaSet r ((r - 1) * (d + 2)) (lower r ((r - 1) * d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L381">Source · L381 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e04a416301585ef4">
+<h3><a href="#d-e04a416301585ef4">TopComb.exists_constraint_map</a></h3>
+<p>Proposition 8.3 (constraint map; [paper, Lemma 8.2]). With N&#39; = (r - 1)(d + 2) and d&#39; = lower r ((r - 1) d), there is an 𝔖_r-map Φ : J_{N&#39;} → W_r such that Φ(z) = 0 implies z ∈ Σ^{d&#39;}_{N&#39;}.</p><pre class="source" tabindex="0"><code>theorem exists_constraint_map {r d : ℕ} (hr : 2 ≤ r) :
+    ∃ Φ : (Fin r → Fin ((r - 1) * (d + 2) + 1) → ℝ) → Fin r → Fin 1 → ℝ,
+      IsSrMap tupAct tupAct (J r ((r - 1) * (d + 2))) (W r 1) Φ ∧
+      ∀ z ∈ J r ((r - 1) * (d + 2)), Φ z = 0 →
+        z ∈ SigmaSet r ((r - 1) * (d + 2)) (lower r ((r - 1) * d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L409">Source · L409 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8d37c36bcb2ec72">
+<h3><a href="#d-a8d37c36bcb2ec72">TopComb.Constraint.psi_eq_zero_of_fits</a></h3>
+<p>Ψ vanishes at every z whose support sizes fit e: only subsets S ⊆ supp ẑ carry weight, their column sizes fit e as well, and Ψ₀(S) = 0 for such S.</p><pre class="source" tabindex="0"><code>theorem psi_eq_zero_of_fits {k : ℕ} {e : Fin r → ℕ} {z : Fin r → Fin (N + 1) → ℝ}
+    (hfit : Fits (suppCard z) e) : psi k e z = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L422">Source · L422 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a345a9d1a0ac8711">
+<h3><a href="#d-a345a9d1a0ac8711">TopComb.Constraint.phi_eq_zero_of_mem_SigmaSet</a></h3>
+<p>Φ vanishes on Σ^e_N.</p><pre class="source" tabindex="0"><code>theorem phi_eq_zero_of_mem_SigmaSet {k : ℕ} {e : Fin r → ℕ} {z : Fin r → Fin (N + 1) → ℝ}
+    (hz : z ∈ SigmaSet r N e) : phi k e z = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Spaces/Constraint.lean#L442">Source · L442 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.Basic.Rep/">TopComb.Basic.Rep</a><a class="ref" href="../../modules/TopComb.Combinatorics.Tuple/">TopComb.Combinatorics.Tuple</a><a class="ref" href="../../modules/TopComb.Spaces.Deleted/">TopComb.Spaces.Deleted</a><a class="ref" href="../../modules/TopComb.Decomp.Superlevel/">TopComb.Decomp.Superlevel</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/AdmissiblePrescribable.If.Main/">AdmissiblePrescribable.If.Main</a><a class="ref" href="../../modules/AdmissiblePrescribable.Results.Final/">AdmissiblePrescribable.Results.Final</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

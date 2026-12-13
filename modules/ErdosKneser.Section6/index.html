@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ErdosKneser.Section6 · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/ErdosKneser/">ErdosKneser</a><span>/</span>Section6</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1712.03456 &nbsp; / &nbsp; Module</span>
+<h1>Remarks 6.1 and 6.2 of arXiv:1712.03456: arbitrary set systems</h1>
+<p>For a system F of subsets of [n], s_i ∈ [r - 1], N = s_1 + ⋯ + s_n and the partition P of [N] into the consecutive blocks P_i of sizes s_i, let F&#39; be the system of the sets ⋃_{i ∈ F} P_i for F ∈ F (blowup s F). Remark 6.2 states χ(KG^r_s(F)) ≥ χ(KG^r(F&#39;; P)) ≥ ⌈tcd^r(F&#39;) / (r - 1)⌉ for a prime r.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ErdosKneser.Section6</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/ErdosKneser/Section6.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-6e447f428bee8106">
+<h3><a href="#d-6e447f428bee8106">ErdosKneser.blowup</a></h3>
+<p>The system F&#39; of Remark 6.2 of arXiv:1712.03456: the sets ⋃_{i ∈ F} P_i ⊆ [N] for F ∈ F, where P_i is the block of size s_i of [N], N = s_1 + ⋯ + s_n.</p><pre class="source" tabindex="0"><code>def blowup (s : Fin n → ℕ) (F : Set (Finset (Fin n))) : Set (Finset (Fin (∑ i, s i))) :=
+  (fun G =&gt; univ.filter fun x =&gt; blockCol s x ∈ G) &#39;&#39; F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/ErdosKneser/Section6.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-455e41b580dbcab5">
+<h3><a href="#d-455e41b580dbcab5">ErdosKneser.image_blockCol_blowup</a></h3>
+<p>With nonempty blocks, the projection of ⋃_{i ∈ G} P_i is G.</p><pre class="source" tabindex="0"><code>theorem image_blockCol_blowup (s : Fin n → ℕ) (hs : ∀ i, 1 ≤ s i) (G : Finset (Fin n)) :
+    (univ.filter fun x =&gt; blockCol s x ∈ G).image (blockCol s) = G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/ErdosKneser/Section6.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71e90de19aab38a5">
+<h3><a href="#d-71e90de19aab38a5">ErdosKneser.familyColorable_of_image_mem</a></h3>
+<p>The first inequality of Remark 6.2 of arXiv:1712.03456 for every system F&#39; of subsets of [N] whose members transversal to the blocks project into F: a proper coloring of KG^r_s(F) with L colors gives one of KG^r(F&#39;; P).</p><pre class="source" tabindex="0"><code>theorem familyColorable_of_image_mem (s : Fin n → ℕ) {F : Set (Finset (Fin n))}
+    {F&#39; : Set (Finset (Fin (∑ i, s i)))}
+    (hF&#39; : ∀ G ∈ F&#39;, IsTransversal (blockCol s) G → G.image (blockCol s) ∈ F)
+    {c : Finset (Fin n) → Fin L} (hc : MultiColoringOn r s F c) :
+    FamilyColorable r L {σ | σ ∈ F&#39; ∧ IsTransversal (blockCol s) σ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/ErdosKneser/Section6.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f6555753df7b331">
+<h3><a href="#d-2f6555753df7b331">ErdosKneser.familyColorable_blowup</a></h3>
+<p>The first inequality of Remark 6.2 of arXiv:1712.03456, χ(KG^r_s(F)) ≥ χ(KG^r(F&#39;; P)): a proper coloring of KG^r_s(F) with L colors gives one of KG^r(F&#39;; P) with L colors, for s_i ≥ 1.</p><pre class="source" tabindex="0"><code>theorem familyColorable_blowup (s : Fin n → ℕ) (hs : ∀ i, 1 ≤ s i) {F : Set (Finset (Fin n))}
+    {c : Finset (Fin n) → Fin L} (hc : MultiColoringOn r s F c) :
+    FamilyColorable r L {σ | σ ∈ blowup s F ∧ IsTransversal (blockCol s) σ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/ErdosKneser/Section6.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/Audit.lean#L224">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d795da064a9d115c">
+<h3><a href="#d-d795da064a9d115c">ErdosKneser.remark_6_2_of_image_mem</a></h3>
+<p>Remark 6.2 of arXiv:1712.03456 for every system F&#39; of subsets of [N] whose members transversal to the blocks project into F: for a prime r and s_i ∈ [r - 1], KG^r_s(F) has no proper coloring with L colors when (r - 1) L &lt; w ≤ tcd^r(F&#39;).</p><pre class="source" tabindex="0"><code>theorem remark_6_2_of_image_mem (hr : r.Prime) (s : Fin n → ℕ) (hs : ∀ i, s i ≤ r - 1)
+    {F : Set (Finset (Fin n))} {F&#39; : Set (Finset (Fin (∑ i, s i)))}
+    (hF&#39; : ∀ G ∈ F&#39;, IsTransversal (blockCol s) G → G.image (blockCol s) ∈ F) {w : ℕ}
+    (hw : TcdWitness r F&#39; w) (c : Finset (Fin n) → Fin L) (hL : (r - 1) * L &lt; w) :
+    ¬ MultiColoringOn r s F c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/ErdosKneser/Section6.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/Audit.lean#L231">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-94fa11924fefeffa">
+<h3><a href="#d-94fa11924fefeffa">ErdosKneser.remark_6_2</a></h3>
+<p>Remark 6.2 of arXiv:1712.03456, in colorability form and for a witness w ≤ tcd^r(F&#39;): for a prime r, a system F of subsets of [n] and s_i ∈ [r - 1], with F&#39; the system of the sets ⋃_{i ∈ F} P_i, F ∈ F, the hypergraph KG^r_s(F) has no proper coloring with L colors when (r - 1) L &lt; w; so χ(KG^r_s(F)) ≥ χ(KG^r(F&#39;; P)) ≥ ⌈tcd^r(F&#39;) / (r - 1)⌉.</p><pre class="source" tabindex="0"><code>theorem remark_6_2 (hr : r.Prime) (s : Fin n → ℕ) (hs : ∀ i, 1 ≤ s i ∧ s i ≤ r - 1)
+    {F : Set (Finset (Fin n))} {w : ℕ} (hw : TcdWitness r (blowup s F) w)
+    (c : Finset (Fin n) → Fin L) (hL : (r - 1) * L &lt; w) : ¬ MultiColoringOn r s F c</code></pre>
+<div class="actions">
+<a href="../../results/1712.03456/d-94fa11924fefeffa/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/ErdosKneser/Section6.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/Audit.lean#L217">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-37090ed0619d52b1">
+<h3><a href="#d-37090ed0619d52b1">ErdosKneser.liftWide</a></h3>
+<p>The k-subsets of [n] all of whose lifts to [N], N = s_1 + ⋯ + s_n (one point of the block P_i for each element i), are w-wide: the hypergraph H of Remark 6.1 of arXiv:1712.03456 for w = r(k - 3) + 2.</p><pre class="source" tabindex="0"><code>def liftWide (s : Fin n → ℕ) (k w : ℕ) : Set (Finset (Fin n)) :=
+  {σ | σ ∈ kSets n k ∧ ∀ τ : Finset (Fin (∑ i, s i)),
+    IsTransversal (blockCol s) τ → τ.image (blockCol s) = σ → IsWide w τ}</code></pre>
+<div class="actions">
+<a href="../../results/1712.03456/d-37090ed0619d52b1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/ErdosKneser/Section6.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0a0c6ad0f614470">
+<h3><a href="#d-c0a0c6ad0f614470">ErdosKneser.isWide_of_image_eq</a></h3>
+<p>Two subsets of [N] with the same projection, for blocks of size at most b: if one is T-wide, T ≤ N, the other is w-wide for w + 2(b - 1) ≤ T.</p><pre class="source" tabindex="0"><code>theorem isWide_of_image_eq (s : Fin n → ℕ) {b T w : ℕ} (hs : ∀ i, s i ≤ b)
+    (hT : T ≤ ∑ i, s i) (hwT : w + 2 * (b - 1) ≤ T) {τ τ&#39; : Finset (Fin (∑ i, s i))}
+    (himg : τ&#39;.image (blockCol s) = τ.image (blockCol s)) (hwide : IsWide T τ) :
+    IsWide w τ&#39;</code></pre>
+<div class="actions">
+<a href="../../results/1712.03456/d-c0a0c6ad0f614470/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/ErdosKneser/Section6.lean#L118">Source · L118 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/Audit.lean#L189">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6d8dd47fc6e1c550">
+<h3><a href="#d-6d8dd47fc6e1c550">ErdosKneser.remark_6_1_of_dvd</a></h3>
+<p>Remark 6.1 of arXiv:1712.03456 with windows shorter by 2(b - 1), case (r - 1) ∣ (k - 1), in colorability form: for a prime r, k ≥ 1 with (r - 1) ∣ (k - 1), n ≥ k, s_i ∈ [b], b ≤ r - 1 and w ≥ 1 with w + 2(b - 1) ≤ r(k - 3) + 2 (in the integers), the hypergraph KG^r_s(H) of the k-subsets of [n] all of whose lifts are w-wide has no proper coloring with L colors when (r - 1) L &lt; ∑ s_i - r(k - 1).</p><pre class="source" tabindex="0"><code>theorem remark_6_1_of_dvd {k b w : ℕ} (hr : r.Prime) (hk : 1 ≤ k) (hn : k ≤ n)
+    (s : Fin n → ℕ) (hs : ∀ i, 1 ≤ s i ∧ s i ≤ b) (hb : b ≤ r - 1) (hdvd : (r - 1) ∣ (k - 1))
+    (hw1 : 1 ≤ w) (hw : (w : ℤ) + 2 * ((b : ℤ) - 1) ≤ r * ((k : ℤ) - 3) + 2)
+    (c : Finset (Fin n) → Fin L) (hL : (r - 1) * L &lt; (∑ i, s i) - r * (k - 1)) :
+    ¬ MultiColoringOn r s (liftWide s k w) c</code></pre>
+<div class="actions">
+<a href="../../results/1712.03456/d-6d8dd47fc6e1c550/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/ErdosKneser/Section6.lean#L142">Source · L142 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/Audit.lean#L196">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-360157ab09dc064d">
+<h3><a href="#d-360157ab09dc064d">ErdosKneser.remark_6_1_weak</a></h3>
+<p>Remark 6.1 of arXiv:1712.03456 for all k, with windows shorter by 2(b - 1) than r(k - 4) + 3, in colorability form: for a prime r, k ≥ 1, n ≥ k, s_i ∈ [b], b ≤ r - 1 and w ≥ 1 with w + 2(b - 1) ≤ r(k - 4) + 3 (in the integers), the hypergraph KG^r_s(H) of the k-subsets of [n] all of whose lifts are w-wide has no proper coloring with L colors when (r - 1) L &lt; ∑ s_i - r(k - 1).</p><pre class="source" tabindex="0"><code>theorem remark_6_1_weak {k b w : ℕ} (hr : r.Prime) (hk : 1 ≤ k) (hn : k ≤ n)
+    (s : Fin n → ℕ) (hs : ∀ i, 1 ≤ s i ∧ s i ≤ b) (hb : b ≤ r - 1)
+    (hw1 : 1 ≤ w) (hw : (w : ℤ) + 2 * ((b : ℤ) - 1) ≤ r * ((k : ℤ) - 4) + 3)
+    (c : Finset (Fin n) → Fin L) (hL : (r - 1) * L &lt; (∑ i, s i) - r * (k - 1)) :
+    ¬ MultiColoringOn r s (liftWide s k w) c</code></pre>
+<div class="actions">
+<a href="../../results/1712.03456/d-360157ab09dc064d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/ErdosKneser/Section6.lean#L199">Source · L199 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/Audit.lean#L203">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-694435f143792be1">
+<h3><a href="#d-694435f143792be1">ErdosKneser.remark_6_1_unit</a></h3>
+<p>Remark 6.1 of arXiv:1712.03456 for parts of size one, with the printed width, in colorability form: for a prime r, k ≥ 3 with (r - 1) ∣ (k - 1) (every k ≥ 3 for r = 2) and n ≥ k, the hypergraph KG^r_s(H), s_i = 1, of the k-subsets of [n] all of whose lifts are (r(k - 3) + 2)-wide has no proper coloring with L colors when (r - 1) L &lt; n - r(k - 1).</p><pre class="source" tabindex="0"><code>theorem remark_6_1_unit {k : ℕ} (hr : r.Prime) (hk : 3 ≤ k) (hn : k ≤ n)
+    (hdvd : (r - 1) ∣ (k - 1)) (c : Finset (Fin n) → Fin L)
+    (hL : (r - 1) * L &lt; n - r * (k - 1)) :
+    ¬ MultiColoringOn r (fun _ =&gt; 1) (liftWide (fun _ =&gt; 1) k (r * (k - 3) + 2)) c</code></pre>
+<div class="actions">
+<a href="../../results/1712.03456/d-694435f143792be1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/ErdosKneser/Section6.lean#L255">Source · L255 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/1712.03456/Audit.lean#L210">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1712.03456/">On the generalized Erdos-Kneser conjecture: proofs and reductions</a><h2>Referenced by</h2>
+<a href="../../papers/1712.03456/">On the generalized Erdos-Kneser conjecture: proofs and reductions</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/ErdosKneser.Section2/">ErdosKneser.Section2</a><a class="ref" href="../../modules/ErdosKneser.Reduction/">ErdosKneser.Reduction</a><a class="ref" href="../../modules/ErdosKneser.Section5/">ErdosKneser.Section5</a></details>
+<details><summary>Imported by (0)</summary><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

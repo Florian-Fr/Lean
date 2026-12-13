@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Barycenter.Constraint · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Constraint</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Constrained zero sums</h1>
+<p>The constraint lemma of P. V. M. Blagojević, F. Frick, G. M. Ziegler, *Barycenters of points that are constrained to a polytope skeleton* (arXiv:1411.4417, Theorem 5), for prime powers as remarked there: an (n−2)-connected 𝔖_n-invariant set Q of n-tuples, each of which has a coordinate in a closed set F, contains a tuple with all coordinates in F.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Barycenter.Constraint</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Barycenter/Constraint.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-672eeccf2cf9ff4f">
+<h3><a href="#d-672eeccf2cf9ff4f">TopComb.Constraint.mulAction</a></h3>
+<p>The restriction of tupAct to an invariant set Q, as an action on the subtype.</p><pre class="source" tabindex="0"><code>abbrev mulAction (Q : Set (Fin n → E))
+    (hinv : ∀ (π : Equiv.Perm (Fin n)), ∀ x ∈ Q, tupAct π x ∈ Q) :
+    MulAction (Equiv.Perm (Fin n)) Q where
+  smul π x := ⟨tupAct π x, hinv π x x.2⟩
+  one_smul _ := rfl
+  mul_smul π σ x := Subtype.ext (tupAct_mul π σ x.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Barycenter/Constraint.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8020c343f801a87">
+<h3><a href="#d-c8020c343f801a87">TopComb.Constraint.distMap</a></h3>
+<p>The constraint map: the distances of the coordinates to F, minus their mean.</p><pre class="source" tabindex="0"><code>def distMap (F : Set E) (x : Fin n → E) : Fin n → Fin 1 → ℝ :=
+  fun i _ =&gt; infDist (x i) F - (n : ℝ)⁻¹ * ∑ j, infDist (x j) F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Barycenter/Constraint.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-539e0aa659a62080">
+<h3><a href="#d-539e0aa659a62080">TopComb.Constraint.continuous_distMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_distMap (F : Set E) : Continuous (distMap (n := n) F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Barycenter/Constraint.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dab546935ae58f14">
+<h3><a href="#d-dab546935ae58f14">TopComb.Constraint.distMap_mem_W</a></h3>
+<pre class="source" tabindex="0"><code>theorem distMap_mem_W (F : Set E) (x : Fin n → E) : distMap F x ∈ W n 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Barycenter/Constraint.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13744bb4b221376d">
+<h3><a href="#d-13744bb4b221376d">TopComb.Constraint.distMap_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem distMap_tupAct (F : Set E) (π : Equiv.Perm (Fin n)) (x : Fin n → E) :
+    distMap F (tupAct π x) = tupAct π (distMap F x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Barycenter/Constraint.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00e0cab0dc2089a4">
+<h3><a href="#d-00e0cab0dc2089a4">TopComb.Constraint.forall_mem_of_distMap_eq_zero</a></h3>
+<p>At a zero of the constraint map with one coordinate in F, all coordinates are in F.</p><pre class="source" tabindex="0"><code>theorem forall_mem_of_distMap_eq_zero {F : Set E} (hF : IsClosed F) {x : Fin n → E}
+    (h0 : distMap F x = 0) {i₀ : Fin n} (hi₀ : x i₀ ∈ F) (i : Fin n) : x i ∈ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Barycenter/Constraint.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbfaeec45d6a759a">
+<h3><a href="#d-cbfaeec45d6a759a">TopComb.exists_mem_forall_mem_of_constraint</a></h3>
+<p>Constrained zero sums (arXiv:1411.4417, Theorem 5, for prime powers as remarked after it; the constraint method of P. V. M. Blagojević, F. Frick, G. M. Ziegler). An (n−2)-connected 𝔖_n-invariant set Q of n-tuples, each of which has a coordinate in the closed set F, contains a tuple with all coordinates in F.</p><pre class="source" tabindex="0"><code>theorem exists_mem_forall_mem_of_constraint {E : Type} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {n : ℕ} (hn : IsPrimePow n) {F : Set E} (hF : IsClosed F)
+    {Q : Set (Fin n → E)} (hinv : ∀ (π : Equiv.Perm (Fin n)), ∀ x ∈ Q, tupAct π x ∈ Q)
+    (hconn : TopologicalSpace.IsNConnected (n - 2) Q) (hQF : ∀ x ∈ Q, ∃ i, x i ∈ F) :
+    ∃ x ∈ Q, ∀ i, x i ∈ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Barycenter/Constraint.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Polytope.lean#L28">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-afe6d1f8cd252cd5">
+<h3><a href="#d-afe6d1f8cd252cd5">TopComb.exists_sum_eq_zero_of_constraint</a></h3>
+<p>Constrained zero sums, the form printed in arXiv:1411.4417, Theorem 5 (for prime powers, as remarked there; constraint method of P. V. M. Blagojević, F. Frick, G. M. Ziegler): if an (n−2)-connected 𝔖_n-invariant set Q of n-tuples with sum zero has a coordinate in the closed set F at each of its points, then there are n points of F with sum zero.</p><pre class="source" tabindex="0"><code>theorem exists_sum_eq_zero_of_constraint {E : Type} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {n : ℕ} (hn : IsPrimePow n) {F : Set E} (hF : IsClosed F)
+    {Q : Set (Fin n → E)} (hinv : ∀ (π : Equiv.Perm (Fin n)), ∀ x ∈ Q, tupAct π x ∈ Q)
+    (hconn : TopologicalSpace.IsNConnected (n - 2) Q) (hQW : ∀ x ∈ Q, ∑ i, x i = 0)
+    (hQF : ∀ x ∈ Q, ∃ i, x i ∈ F) :
+    ∃ x : Fin n → E, (∀ i, x i ∈ F) ∧ ∑ i, x i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Barycenter/Constraint.lean#L117">Source · L117 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Polytope.lean#L35">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Prime.Regular/">TopComb.Prime.Regular</a><a class="ref" href="../../modules/TopComb.Volovikov.Assembly/">TopComb.Volovikov.Assembly</a><span class="ref muted">Mathlib.Topology.MetricSpace.HausdorffDistance</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Barycenter.Dobbins/">TopComb.Barycenter.Dobbins</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

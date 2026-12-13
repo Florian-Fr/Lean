@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.PairNbhdCollar · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>PairNbhdCollar</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>C4: the boundary step by an external collar, and the assembly</h1>
+<p>The chain of located collapses (PairNbhdChain.lean) reduces C4 for a proper pair (P, D) to the *boundary step* ExpansionInv P D X D for some compact X ⊆ D − ∂D collapsing to a point (TopComb.IsProperBallPair.eventually_isStdBallPair_of_boundaryStep). This file supplies it after attaching an external collar.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.PairNbhdCollar</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-de75d6565fd7c00b">
+<h3><a href="#d-de75d6565fd7c00b">TopComb.extCollar</a></h3>
+<p>The external collar A × 0 ∪ L × [0,1] in E × ℝ.</p><pre class="source" tabindex="0"><code>def extCollar {E : Type*} (A L : Set E) : Set (E × ℝ) :=
+  (fun x =&gt; (x, (0 : ℝ))) &#39;&#39; A ∪ L ×ˢ Icc 0 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8ad73ce16f345fb">
+<h3><a href="#d-c8ad73ce16f345fb">TopComb.PairCollarStmt</a></h3>
+<p>The pair collar (interface statement; RS 2.26 with a pair clause: the collar push TopComb.UKCollar.exists_plEquiv_union_collar, made pair-aware). A proper, locally flat (q, n) ball pair (P, D) is PL homeomorphic as a pair to (P⁺, D⁺), the pair with the external collar (∂P × [0,1], ∂D × [0,1]) attached in E × ℝ, by a map carrying ∂P onto the outer end ∂P × 1.</p><pre class="source" tabindex="0"><code>def PairCollarStmt (q n : ℕ) : Prop :=
+  ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (P D : Set E),
+    IsProperBallPair q n P D → IsLocallyFlatPair q n P D →
+    ∃ Φ : PLEquiv P (extCollar P (plBoundary q P)),
+      Φ.MapsPair D (extCollar D (plBoundary n D)) ∧
+      ∀ x : P, (x : E) ∈ plBoundary q P ↔ (Φ.toHomeomorph x : E × ℝ).2 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11222c776b5f3d2d">
+<h3><a href="#d-11222c776b5f3d2d">TopComb.PairCollar.mem_extCollar</a></h3>
+<p>Membership in the external collar.</p><pre class="source" tabindex="0"><code>theorem mem_extCollar {E : Type*} {A L : Set E} {z : E × ℝ} :
+    z ∈ extCollar A L ↔ (z.1 ∈ A ∧ z.2 = 0) ∨ (z.1 ∈ L ∧ 0 ≤ z.2 ∧ z.2 ≤ 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-583210f483210d46">
+<h3><a href="#d-583210f483210d46">TopComb.PairCollar.isCell_prod</a></h3>
+<p>A product of cells is a cell.</p><pre class="source" tabindex="0"><code>theorem isCell_prod {C : Set E} {D : Set F} (hC : IsConvexCell C) (hD : IsConvexCell D) :
+    IsConvexCell (C ×ˢ D)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b8130bf3ff1882e">
+<h3><a href="#d-2b8130bf3ff1882e">TopComb.PairCollar.isCompactPolyhedron_prod</a></h3>
+<p>A product of compact polyhedra is a compact polyhedron.</p><pre class="source" tabindex="0"><code>theorem isCompactPolyhedron_prod {X : Set E} {Y : Set F} (hX : IsCompactPolyhedron X)
+    (hY : IsCompactPolyhedron Y) : IsCompactPolyhedron (X ×ˢ Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-081b8dead119e4f1">
+<h3><a href="#d-081b8dead119e4f1">TopComb.PairCollar.isCompactPolyhedron_Icc</a></h3>
+<p>A closed interval is a compact polyhedron.</p><pre class="source" tabindex="0"><code>theorem isCompactPolyhedron_Icc (a b : ℝ) : IsCompactPolyhedron (Icc a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0923b479ea86c16b">
+<h3><a href="#d-0923b479ea86c16b">TopComb.PairCollar.incl</a></h3>
+<p>x ↦ (x, 0) as a continuous affine map.</p><pre class="source" tabindex="0"><code>def incl : E →ᴬ[ℝ] E × ℝ := (ContinuousLinearMap.inl ℝ E ℝ).toContinuousAffineMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a01fc9ad9472e9c">
+<h3><a href="#d-6a01fc9ad9472e9c">TopComb.PairCollar.incl_apply</a></h3>
+<p>incl x = (x, 0).</p><pre class="source" tabindex="0"><code>theorem incl_apply (x : E) : incl x = (x, (0 : ℝ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b82028821804732">
+<h3><a href="#d-8b82028821804732">TopComb.PairCollar.isCompactPolyhedron_extCollar</a></h3>
+<p>The external collar of compact polyhedra is a compact polyhedron.</p><pre class="source" tabindex="0"><code>theorem isCompactPolyhedron_extCollar {A L : Set E} (hA : IsCompactPolyhedron A)
+    (hL : IsCompactPolyhedron L) : IsCompactPolyhedron (extCollar A L)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93877b91082026e4">
+<h3><a href="#d-93877b91082026e4">TopComb.PairCollar.extCollar_mono</a></h3>
+<p>The external collar is monotone.</p><pre class="source" tabindex="0"><code>theorem extCollar_mono {A L A&#39; L&#39; : Set E} (hA : A ⊆ A&#39;) (hL : L ⊆ L&#39;) :
+    extCollar A L ⊆ extCollar A&#39; L&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a1087d6a05dfc80">
+<h3><a href="#d-2a1087d6a05dfc80">TopComb.PairCollar.expansionInv_extCollar</a></h3>
+<p>The boundary step after collaring. Let D ⊆ P and L ⊆ P be compact polyhedra with L ∩ D = M. In P⁺ = P × 0 ∪ L × [0,1], neighbourhoods of D⁺ = D × 0 ∪ M × [0,1] and of D × 0 are related by expansion invariance relative to D⁺.</p><pre class="source" tabindex="0"><code>theorem expansionInv_extCollar {P D L M : Set E} (hP : IsCompactPolyhedron P)
+    (hD : IsCompactPolyhedron D) (hDP : D ⊆ P) (hL : IsCompactPolyhedron L) (hLP : L ⊆ P)
+    (hM : IsCompactPolyhedron M) (hLDM : L ∩ D = M) :
+    ExpansionInv (extCollar P L) (extCollar D M) ((fun x =&gt; (x, (0 : ℝ))) &#39;&#39; D)
+      (extCollar D M)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L900">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-327c0d41470c9807">
+<h3><a href="#d-327c0d41470c9807">TopComb.PairCollar.eventually_isStdBallPair_of_plEquiv</a></h3>
+<p>C4&#39;s conclusion transfers along pair PL homeomorphisms. If every neighbourhood function of D&#39; in P&#39; has standard small sublevel pairs, so does every neighbourhood function of D in P, for (P, D) ≅ (P&#39;, D&#39;).</p><pre class="source" tabindex="0"><code>theorem eventually_isStdBallPair_of_plEquiv {q n : ℕ} {P D : Set E} {P&#39; D&#39; : Set F}
+    (Φ : PLEquiv P P&#39;) (hΦ : Φ.MapsPair D D&#39;)
+    (h&#39; : ∀ ψ&#39; : F → ℝ, IsNbhdFn P&#39; D&#39; ψ&#39; →
+      ∀ᶠ ε in 𝓝[&gt;] (0 : ℝ), IsStdBallPair q n {z ∈ P&#39; | ψ&#39; z ≤ ε} D&#39;)
+    {ψ : E → ℝ} (hψ : IsNbhdFn P D ψ) (hDP : D ⊆ P) :
+    ∀ᶠ ε in 𝓝[&gt;] (0 : ℝ), IsStdBallPair q n {x ∈ P | ψ x ≤ ε} D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L265">Source · L265 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L906">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-00af6bb4cfecb1bd">
+<h3><a href="#d-00af6bb4cfecb1bd">TopComb.PairCollar.exists_collapses_of_isPLBall</a></h3>
+<p>A PL ball collapses onto one of its points (collapses_image_cube, through the affine map [-1,1]^m → [0,1]^m).</p><pre class="source" tabindex="0"><code>theorem exists_collapses_of_isPLBall {m : ℕ} {B : Set E} (hB : IsPLBallE m B) :
+    ∃ x₀ ∈ B, Collapses B {x₀}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-917f8fc675487b5b">
+<h3><a href="#d-917f8fc675487b5b">TopComb.pairNbhdStmt_of_S0</a></h3>
+<p>C4 (PairNbhdStmt (n + 1)), from the supported pair step S0PairStmt, the pair collar PairCollarStmt, Pₙ and Sₙ. BallComplementStmt is not used.</p><pre class="source" tabindex="0"><code>theorem pairNbhdStmt_of_S0 (hS0 : S0PairStmt)
+    (hcol : ∀ n, UnknotBallStmt n → ∀ q, n + 3 ≤ q → PairCollarStmt (q + 1) (n + 1)) (n : ℕ)
+    (hP : UnknotBallStmt n) (hS : UnknotSphereStmt n) : PairNbhdStmt (n + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L341">Source · L341 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L894">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8b6b71fe52222146">
+<h3><a href="#d-8b6b71fe52222146">TopComb.pairNbhdStmt_of_collar</a></h3>
+<p>C4 (PairNbhdStmt (n + 1)) from the pair collar, Pₙ and Sₙ; S0PairStmt is TopComb.s0PairStmt.</p><pre class="source" tabindex="0"><code>theorem pairNbhdStmt_of_collar (hcol : ∀ q n, PairCollarStmt q n) (n : ℕ)
+    (hP : UnknotBallStmt n) (hS : UnknotSphereStmt n) : PairNbhdStmt (n + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/PairNbhdCollar.lean#L398">Source · L398 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L888">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><a class="ref" href="../../modules/TopComb.Unknot.PairNbhdCharts/">TopComb.Unknot.PairNbhdCharts</a><a class="ref" href="../../modules/TopComb.Unknot.BallCollapse/">TopComb.Unknot.BallCollapse</a><a class="ref" href="../../modules/TopComb.Unknot.CubeBridge/">TopComb.Unknot.CubeBridge</a><a class="ref" href="../../modules/TopComb.Unknot.ColumnPair/">TopComb.Unknot.ColumnPair</a><a class="ref" href="../../modules/TopComb.Unknot.ConeStdBridge/">TopComb.Unknot.ConeStdBridge</a><a class="ref" href="../../modules/TopComb.Unknot.S0Pair/">TopComb.Unknot.S0Pair</a></details>
+<details><summary>Imported by (4)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedNeighborhood/">TopComb.MW.LML.FixedNeighborhood</a><a class="ref" href="../../modules/TopComb.MW.Main.Final/">TopComb.MW.Main.Final</a><a class="ref" href="../../modules/TopComb.MW.Main.Unknotting/">TopComb.MW.Main.Unknotting</a><a class="ref" href="../../modules/TopComb.Unknot.PairCollarProof/">TopComb.Unknot.PairCollarProof</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

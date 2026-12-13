@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.FixedHandleMotion · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>FixedHandleMotion</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Shifting a regular angular level while preserving the neighborhood gauge</h1>
+<p>A finite family of local unit-slope directions gives one bounded PL vector field. Each new direction fills only the part of the translation not already provided by the preceding patches. Small translations by this field preserve the gauge and shift the height at unit speed on the covered compact set.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.FixedHandleMotion</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleMotion.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-4f703fad863ea377">
+<h3><a href="#d-4f703fad863ea377">TopComb.MW.LinearFrame.LML.HandleDirection</a></h3>
+<p>A local direction with unit angular speed and zero radial speed.</p><pre class="source" tabindex="0"><code>structure HandleDirection (f : V n → ℝ) (ψ : V n → W) where
+  c : V n
+  r : ℝ
+  pos : 0 &lt; r
+  inside : ball c r ⊆ Cube n
+  v : V n
+  move : ∀ a ∈ ball c r, ∀ t : ℝ, a+t • v ∈ ball c r →
+    f (a+t • v) = f a+t ∧ ψ (a+t • v)=ψ a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleMotion.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42592acb45d46461">
+<h3><a href="#d-42592acb45d46461">TopComb.MW.LinearFrame.LML.HandleMotion</a></h3>
+<p>A bounded PL displacement, equal to zero outside the interior of the cube. The weight is the angular speed; the radial speed vanishes everywhere.</p><pre class="source" tabindex="0"><code>structure HandleMotion (f : V n → ℝ) (ψ : V n → W) where
+  field : V n → V n
+  pl : TauCeti.IsPLOn field (Cube n)
+  off : ∀ z ∉ interior (Cube n), field z=0
+  bound : ℝ
+  bounded : ∀ z, ‖field z‖ ≤ bound
+  weight : V n → ℝ
+  weight_pl : TauCeti.IsPLOn weight (Cube n)
+  unit : ∀ z, weight z ∈ Icc 0 1
+  radius : ℝ
+  pos : 0 &lt; radius
+  shift : ∀ e : ℝ, |e|&lt;radius → ∀ z, f (z+e • field z) = f z+e*weight z ∧ ψ (z+e • field z)=ψ z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleMotion.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67377465c0c01fbf">
+<h3><a href="#d-67377465c0c01fbf">TopComb.MW.LinearFrame.LML.HandleMotion.mapGauge</a></h3>
+<p>Any function of the preserved quantities is also fixed by the motion.</p><pre class="source" tabindex="0"><code>def HandleMotion.mapGauge {W&#39; : Type*} (H : HandleMotion f ψ) (g : W → W&#39;) : HandleMotion f (g ∘ ψ) :=
+  { H with shift := fun e he z =&gt; ⟨(H.shift e he z).1,congrArg g (H.shift e he z).2⟩ }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleMotion.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18a98e42faf3646f">
+<h3><a href="#d-18a98e42faf3646f">TopComb.MW.LinearFrame.LML.exists_handleMotion</a></h3>
+<p>Finite regular patches give exact unit speed on an open neighborhood of any compact subset they cover.</p><pre class="source" tabindex="0"><code>theorem exists_handleMotion {X : Set (V n)} (hx : IsCompact X)
+    (dirs : ∀ x ∈ X, ∃ d : HandleDirection f ψ, d.c=x) :
+    ∃ H : HandleMotion f ψ, ∃ O : Set (V n), IsOpen O ∧ X ⊆ O ∧ ∀ z ∈ O, H.weight z=1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHandleMotion.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedRegularWall/">TopComb.MW.LML.FixedRegularWall</a><a class="ref" href="../../modules/TopComb.Unknot.VertexMove/">TopComb.Unknot.VertexMove</a><span class="ref muted">TauCeti.Topology.PL.Lipschitz</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedHandleTranslation/">TopComb.MW.LML.FixedHandleTranslation</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

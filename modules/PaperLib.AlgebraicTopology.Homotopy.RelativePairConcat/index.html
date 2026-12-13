@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.AlgebraicTopology.Homotopy.RelativePairConcat · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>RelativePairConcat</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Vertical Concatenation of Cube Pair Maps and Collar-Slide Multiplicativity</h1>
+<p>For continuous maps A, C : C(I × (I^N), Y) sending the relative cube boundary Cube.prodBoundary N into a subspace B ⊆ Y and agreeing along A (1, w) = C (0, w) for all w : I^N, TauCeti.cubeVertTrans A C hglue concatenates A and C along the distinguished relative interval coordinate I (running A on [0, 1/2] and C on [1/2, 1]), dual to TauCeti.cubeTransAt which concatenates along a group coordinate j : N.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.AlgebraicTopology.Homotopy.RelativePairConcat</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-95dbfa6e2b6adc19">
+<h3><a href="#d-95dbfa6e2b6adc19">TauCeti.cubeVertTrans</a></h3>
+<p>Vertical concatenation of two continuous maps A, C : C(I × (I^N), Y) along the distinguished first interval coordinate I, running A on [0, 1/2] and C on [1/2, 1] when ∀ w, A (1, w) = C (0, w).</p><pre class="source" tabindex="0"><code>def cubeVertTrans {Y : Type*} [TopologicalSpace Y] {N : Type*}
+    (A C : C(I × (I^N), Y)) (hglue : ∀ w, A (1, w) = C (0, w)) : C(I × (I^N), Y) where
+  toFun sw :=
+    if (sw.1 : ℝ) ≤ 1 / 2 then
+      A (Set.projIcc 0 1 zero_le_one (2 * (sw.1 : ℝ)), sw.2)
+    else
+      C (Set.projIcc 0 1 zero_le_one (2 * (sw.1 : ℝ) - 1), sw.2)
+  continuous_toFun := by
+    refine Continuous.if_le (by fun_prop) (by fun_prop) (by fun_prop) continuous_const ?_
+    intro ⟨s, w⟩ hs
+    rw [← unitInterval.firstHalf_def s, ← unitInterval.secondHalf_def s,
+      unitInterval.firstHalf_of_ge_half hs.ge, unitInterval.secondHalf_of_le_half hs.le, hglue w]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43329ef701e423e7">
+<h3><a href="#d-43329ef701e423e7">TauCeti.cubeVertTrans_def</a></h3>
+<p>Definitional piecewise formula for vertical cube concatenation cubeVertTrans.</p><pre class="source" tabindex="0"><code>theorem cubeVertTrans_def {Y : Type*} [TopologicalSpace Y] {N : Type*}
+    (A C : C(I × (I^N), Y)) (hglue : ∀ w, A (1, w) = C (0, w)) (sw : I × (I^N)) :
+    cubeVertTrans A C hglue sw =
+      if (sw.1 : ℝ) ≤ 1 / 2 then
+        A (Set.projIcc 0 1 zero_le_one (2 * (sw.1 : ℝ)), sw.2)
+      else
+        C (Set.projIcc 0 1 zero_le_one (2 * (sw.1 : ℝ) - 1), sw.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33955aa224325bc0">
+<h3><a href="#d-33955aa224325bc0">TauCeti.cubeVertTrans_apply_of_le</a></h3>
+<p>Lower-half evaluation (s ≤ 1/2) of vertical cube concatenation cubeVertTrans.</p><pre class="source" tabindex="0"><code>theorem cubeVertTrans_apply_of_le {Y : Type*} [TopologicalSpace Y] {N : Type*}
+    (A C : C(I × (I^N), Y)) (hglue : ∀ w, A (1, w) = C (0, w)) {s : I} (w : I^N)
+    (hs : (s : ℝ) ≤ 2⁻¹) :
+    cubeVertTrans A C hglue (s, w) = A (Set.projIcc 0 1 zero_le_one (2 * (s : ℝ)), w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d48ef55243fc11af">
+<h3><a href="#d-d48ef55243fc11af">TauCeti.cubeVertTrans_apply_of_gt</a></h3>
+<p>Upper-half evaluation (1/2 &lt; s) of vertical cube concatenation cubeVertTrans.</p><pre class="source" tabindex="0"><code>theorem cubeVertTrans_apply_of_gt {Y : Type*} [TopologicalSpace Y] {N : Type*}
+    (A C : C(I × (I^N), Y)) (hglue : ∀ w, A (1, w) = C (0, w)) {s : I} (w : I^N)
+    (hs : 2⁻¹ &lt; (s : ℝ)) :
+    cubeVertTrans A C hglue (s, w) = C (Set.projIcc 0 1 zero_le_one (2 * (s : ℝ) - 1), w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8fe7fef07f295ce3">
+<h3><a href="#d-8fe7fef07f295ce3">TauCeti.mapsTo_cubeVertTrans</a></h3>
+<p>Vertical concatenation preserves maps sending Cube.prodBoundary N into B.</p><pre class="source" tabindex="0"><code>theorem mapsTo_cubeVertTrans {Y : Type*} [TopologicalSpace Y] {B : Set Y} {N : Type*}
+    {A C : C(I × (I^N), Y)} (hA : MapsTo A (Cube.prodBoundary N) B)
+    (hC : MapsTo C (Cube.prodBoundary N) B) (hglue : ∀ w, A (1, w) = C (0, w)) :
+    MapsTo (cubeVertTrans A C hglue) (Cube.prodBoundary N) B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9daefacc33e36c9d">
+<h3><a href="#d-9daefacc33e36c9d">TauCeti.homotopicWith_cubeVertTrans</a></h3>
+<p>Vertical concatenation respects homotopies through maps of pairs that agree along the shared seam s = 1 / s = 0 at every homotopy time τ.</p><pre class="source" tabindex="0"><code>theorem homotopicWith_cubeVertTrans {Y : Type*} [TopologicalSpace Y] {B : Set Y} {N : Type*}
+    {A C A&#39; C&#39; : C(I × (I^N), Y)}
+    {hglue : ∀ w, A (1, w) = C (0, w)} {hglue&#39; : ∀ w, A&#39; (1, w) = C&#39; (0, w)}
+    (FA : A.HomotopyWith A&#39; fun f ↦ MapsTo f (Cube.prodBoundary N) B)
+    (FC : C.HomotopyWith C&#39; fun f ↦ MapsTo f (Cube.prodBoundary N) B)
+    (hFC : ∀ τ w, FA (τ, (1, w)) = FC (τ, (0, w))) :
+    (cubeVertTrans A C hglue).HomotopicWith (cubeVertTrans A&#39; C&#39; hglue&#39;)
+      fun f ↦ MapsTo f (Cube.prodBoundary N) B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27bdf960841f0b9d">
+<h3><a href="#d-27bdf960841f0b9d">TauCeti.RelHomotopyGroup.mul_comm_of_simplyConnected</a></h3>
+<p>For a simply connected subspace B ⊆ Y and every d : ℕ (so degree d + 2 ≥ 2), the relative homotopy group RelHomotopyGroup (Fin (d + 1)) ⟨TopPair.ofSubset B, b⟩ is commutative (even at d = 0, with no simple-connectivity assumption on Y).</p><pre class="source" tabindex="0"><code>theorem mul_comm_of_simplyConnected {Y : TopCat.{u}} {B : Set Y} [SimplyConnectedSpace B]
+    (b : B) {d : ℕ}
+    (x y : RelHomotopyGroup (Fin (d + 1)) ⟨TopPair.ofSubset B, b⟩) :
+    x * y = y * x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean#L707">Source · L707 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b66cb48e89246abb">
+<h3><a href="#d-b66cb48e89246abb">TauCeti.RelHomotopyGroup.commGroupOfSimplyConnected</a></h3>
+<p>Bundled CommGroup structure on RelHomotopyGroup (Fin (d + 1)) ⟨TopPair.ofSubset B, b⟩ for a simply connected subspace B ⊆ Y in all degrees d + 2 ≥ 2.</p><pre class="source" tabindex="0"><code>def commGroupOfSimplyConnected {Y : TopCat.{u}} {B : Set Y} [SimplyConnectedSpace B]
+    (b : B) (d : ℕ) :
+    CommGroup (RelHomotopyGroup (Fin (d + 1)) ⟨TopPair.ofSubset B, b⟩) :=
+  { (inferInstance : Group (RelHomotopyGroup (Fin (d + 1)) ⟨TopPair.ofSubset B, b⟩)) with
+    mul_comm := mul_comm_of_simplyConnected b }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean#L723">Source · L723 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8685ca3ce86e98b8">
+<h3><a href="#d-8685ca3ce86e98b8">TauCeti.RelHomotopyGroup.pairClass_cubeVertTrans</a></h3>
+<p>Multiplicativity of pairClass under vertical concatenation along I: if B ⊆ Y is simply connected and A, C : C(I × (I^(Fin (d + 1))), Y) map Cube.prodBoundary (Fin (d + 1)) into B with ∀ w, A (1, w) = C (0, w), then the relative pair class of cubeVertTrans A C hglue equals pairClass b C hC * pairClass b A hA.</p><pre class="source" tabindex="0"><code>theorem pairClass_cubeVertTrans {Y : TopCat.{u}} {B : Set Y} [SimplyConnectedSpace B]
+    {d : ℕ} (b : B) {A C : C(I × (I^(Fin (d + 1))), Y)}
+    (hA : MapsTo A (Cube.prodBoundary (Fin (d + 1))) B)
+    (hC : MapsTo C (Cube.prodBoundary (Fin (d + 1))) B)
+    (hglue : ∀ w, A (1, w) = C (0, w)) :
+    pairClass b (cubeVertTrans A C hglue) (mapsTo_cubeVertTrans hA hC hglue) =
+      pairClass b C hC * pairClass b A hA</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean#L733">Source · L733 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e95f3728489e44c">
+<h3><a href="#d-3e95f3728489e44c">TauCeti.RelHomotopyGroup.pairClass_cubeVertTrans_eq_mul</a></h3>
+<p>Unreversed product form of pairClass_cubeVertTrans, using commutativity of RelHomotopyGroup (Fin (d + 1)) ⟨TopPair.ofSubset B, b⟩ for simply connected B.</p><pre class="source" tabindex="0"><code>theorem pairClass_cubeVertTrans_eq_mul {Y : TopCat.{u}} {B : Set Y} [SimplyConnectedSpace B]
+    {d : ℕ} (b : B) {A C : C(I × (I^(Fin (d + 1))), Y)}
+    (hA : MapsTo A (Cube.prodBoundary (Fin (d + 1))) B)
+    (hC : MapsTo C (Cube.prodBoundary (Fin (d + 1))) B)
+    (hglue : ∀ w, A (1, w) = C (0, w)) :
+    pairClass b (cubeVertTrans A C hglue) (mapsTo_cubeVertTrans hA hC hglue) =
+      pairClass b A hA * pairClass b C hC</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean#L783">Source · L783 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a524c654ed459d6">
+<h3><a href="#d-2a524c654ed459d6">TauCeti.RelHomotopyGroup.exists_nontrivial_sphere_pairClass_cubeVertTrans</a></h3>
+<p>[Nontrivial] non-vacuity witness for cubeVertTrans and pairClass_cubeVertTrans: on the nontrivial sphere S^{d+2} relative to its north pole {N}, the tautological relative cube p has nontrivial class g ≠ 1, and self-concatenation along cubeVertTrans produces g * g ≠ g.</p><pre class="source" tabindex="0"><code>theorem exists_nontrivial_sphere_pairClass_cubeVertTrans (d : ℕ) :
+    let Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean#L795">Source · L795 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e6eff80914609b2">
+<h3><a href="#d-7e6eff80914609b2">TauCeti.exists_singularCubicalHomologyIso_inv_cubeBoundaryPairCycle_ulift</a></h3>
+<p>Universe-polymorphic fundamental cycle comparison: in cubeBoundaryPair.{u} (m + 1) over ULift.{u} ℤ, the cubical fundamental cycle maps under singularCubicalHomologyIso.inv to a unit multiple ±1 of the singular generator singularHomologyCubeBoundaryPairIso.inv 1.</p><pre class="source" tabindex="0"><code>theorem exists_singularCubicalHomologyIso_inv_cubeBoundaryPairCycle_ulift (m : ℕ) :
+    ∃ ε : ℤˣ,
+      (TopPair.singularCubicalHomologyIso (ULift.{u} ℤ) (cubeBoundaryPair.{u} (m + 1)) (m + 1)).inv
+        (((cubeBoundaryPair.{u} (m + 1)).cubicalChainComplex (ULift.{u} ℤ)).homologyπ (m + 1)
+          (cubeBoundaryPairCycle (ULift.{u} ℤ) m)) =
+      (ε : ℤ) •
+        (singularHomologyCubeBoundaryPairIso (ModuleCat.of (ULift.{u} ℤ) (ULift.{u} ℤ))
+          (m + 1)).inv 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Homotopy/RelativePairConcat.lean#L992">Source · L992 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><span class="ref muted">TauCeti.AlgebraicTopology.Homotopy.Relative.Pair.Class</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.CubePair</span><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.Homotopy.Basic/">PaperLib.AlgebraicTopology.Homotopy.Basic</a><span class="ref muted">TauCeti.Algebra.Homology.Kronecker</span><span class="ref muted">TauCeti.Algebra.Homology.PrincipalIdealRing</span><span class="ref muted">TauCeti.AlgebraicTopology.Homotopy.Relative.Hurewicz</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.Homotopy.RelativeHurewicz.FaceRelation/">PaperLib.AlgebraicTopology.Homotopy.RelativeHurewicz.FaceRelation</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.AlgebraicTopology.PersistentHomology.SimplicialFiltration · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>SimplicialFiltration</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Simplicial Precomplexes, Cover Nerves, Unoriented $\mathbb{Z}_2$-Homology, and Weight Filtrations</h1>
+<p>This module develops single-vertex and cover-nerve abstract simplicial precomplexes on PreAbstractSimplicialComplex, the unoriented simplicial chain complex and homology functors over ZMod 2 via finitely supported chains Finsupp, and face-monotone weight filtrations with their persistent simplicial homology diagrams over arbitrary preordered parameter sets.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.AlgebraicTopology.PersistentHomology.SimplicialFiltration</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8a4e747b0d8befd3">
+<h3><a href="#d-8a4e747b0d8befd3">PreAbstractSimplicialComplex.ofVertex</a></h3>
+<p>The single-vertex abstract simplicial precomplex {v}_pre on V, whose only face is the singleton {v}.</p><pre class="source" tabindex="0"><code>def ofVertex (v : V) : PreAbstractSimplicialComplex V where
+  faces := {({v} : Finset V)}
+  isRelLowerSet_faces := fun {_} hσ ↦ by
+    rw [Set.mem_singleton_iff] at hσ
+    subst hσ
+    refine ⟨Finset.singleton_nonempty v, fun τ hτσ hτ ↦ ?_⟩
+    rcases Finset.subset_singleton_iff.mp hτσ with rfl | rfl
+    · exact (Finset.not_nonempty_empty hτ).elim
+    · exact Set.mem_singleton ({v} : Finset V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4caa52ca574450c0">
+<h3><a href="#d-4caa52ca574450c0">PreAbstractSimplicialComplex.ofVertex_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.ofVertex.</p><pre class="source" tabindex="0"><code>lemma ofVertex_def (v : V) :
+    ofVertex v =
+      { faces := {({v} : Finset V)}
+        isRelLowerSet_faces := (ofVertex v).isRelLowerSet_faces }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0195f197e659441b">
+<h3><a href="#d-0195f197e659441b">PreAbstractSimplicialComplex.ofVertex_faces</a></h3>
+<p>Face set of PreAbstractSimplicialComplex.ofVertex.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma ofVertex_faces (v : V) : (ofVertex v).faces = {({v} : Finset V)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54d227b5172fec15">
+<h3><a href="#d-54d227b5172fec15">PreAbstractSimplicialComplex.mem_ofVertex_iff</a></h3>
+<p>Membership in PreAbstractSimplicialComplex.ofVertex: σ ∈ ofVertex v ↔ σ = {v}.</p><pre class="source" tabindex="0"><code>lemma mem_ofVertex_iff {v : V} {σ : Finset V} : σ ∈ ofVertex v ↔ σ = {v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dcac03b1f9a60da0">
+<h3><a href="#d-dcac03b1f9a60da0">PreAbstractSimplicialComplex.finite_faces_ofVertex</a></h3>
+<p>The single-vertex precomplex ofVertex v has finitely many faces.</p><pre class="source" tabindex="0"><code>theorem finite_faces_ofVertex (v : V) : (ofVertex v).faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b77f40005d4baed7">
+<h3><a href="#d-b77f40005d4baed7">PreAbstractSimplicialComplex.Simplex</a></h3>
+<p>Bundled k-simplices of an abstract simplicial precomplex K, i.e., faces σ ∈ K of cardinality k + 1.</p><pre class="source" tabindex="0"><code>abbrev Simplex (K : PreAbstractSimplicialComplex V) (k : ℕ) : Type u :=
+  {σ : Finset V // σ ∈ K ∧ σ.card = k + 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f4bef64af8fe313">
+<h3><a href="#d-9f4bef64af8fe313">PreAbstractSimplicialComplex.Simplex.mem</a></h3>
+<p>Every k-simplex σ : K.Simplex k is a face of K.</p><pre class="source" tabindex="0"><code>lemma Simplex.mem {K : PreAbstractSimplicialComplex V} {k : ℕ} (σ : K.Simplex k) :
+    σ.1 ∈ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d00d669afe6e9af">
+<h3><a href="#d-6d00d669afe6e9af">PreAbstractSimplicialComplex.Simplex.card_eq</a></h3>
+<p>Every k-simplex σ : K.Simplex k has vertex cardinality k + 1.</p><pre class="source" tabindex="0"><code>lemma Simplex.card_eq {K : PreAbstractSimplicialComplex V} {k : ℕ} (σ : K.Simplex k) :
+    σ.1.card = k + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2202ef6845647002">
+<h3><a href="#d-2202ef6845647002">PreAbstractSimplicialComplex.Simplex.mapOfLE</a></h3>
+<p>Functorial inclusion L.Simplex k → K.Simplex k induced by a subcomplex inclusion L ≤ K.</p><pre class="source" tabindex="0"><code>def Simplex.mapOfLE {L K : PreAbstractSimplicialComplex V} (h : L ≤ K) {k : ℕ}
+    (σ : L.Simplex k) : K.Simplex k :=
+  ⟨σ.1, h σ.2.1, σ.2.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-615db7ebf0569606">
+<h3><a href="#d-615db7ebf0569606">PreAbstractSimplicialComplex.Simplex.mapOfLE_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.Simplex.mapOfLE.</p><pre class="source" tabindex="0"><code>lemma Simplex.mapOfLE_def {L K : PreAbstractSimplicialComplex V} (h : L ≤ K) {k : ℕ}
+    (σ : L.Simplex k) :
+    Simplex.mapOfLE h σ = ⟨σ.1, h σ.2.1, σ.2.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a8ea78eaf423df0">
+<h3><a href="#d-6a8ea78eaf423df0">PreAbstractSimplicialComplex.Simplex.coe_mapOfLE</a></h3>
+<p>Underlying finite vertex set of Simplex.mapOfLE h σ.</p><pre class="source" tabindex="0"><code>lemma Simplex.coe_mapOfLE {L K : PreAbstractSimplicialComplex V} (h : L ≤ K) {k : ℕ}
+    (σ : L.Simplex k) :
+    (Simplex.mapOfLE h σ).1 = σ.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9fe883ae56cbd89f">
+<h3><a href="#d-9fe883ae56cbd89f">PreAbstractSimplicialComplex.Simplex.mapOfLE_injective</a></h3>
+<p>For any subcomplex inclusion h : L ≤ K, the induced map Simplex.mapOfLE h on k-simplices is injective.</p><pre class="source" tabindex="0"><code>theorem Simplex.mapOfLE_injective {L K : PreAbstractSimplicialComplex V} (h : L ≤ K) {k : ℕ} :
+    Function.Injective (Simplex.mapOfLE h (k := k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b53ef7ea3c16587">
+<h3><a href="#d-6b53ef7ea3c16587">PreAbstractSimplicialComplex.Simplex.mapOfLE_refl</a></h3>
+<p>Simplex.mapOfLE on the reflexive inclusion le_rfl is the identity map.</p><pre class="source" tabindex="0"><code>lemma Simplex.mapOfLE_refl (K : PreAbstractSimplicialComplex V) {k : ℕ} (σ : K.Simplex k) :
+    Simplex.mapOfLE (le_refl K) σ = σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14de07aabf2ceabe">
+<h3><a href="#d-14de07aabf2ceabe">PreAbstractSimplicialComplex.Simplex.mapOfLE_trans</a></h3>
+<p>Simplex.mapOfLE commutes with composition of subcomplex inclusions L₁ ≤ L₂ ≤ L₃.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma Simplex.mapOfLE_trans {L₁ L₂ L₃ : PreAbstractSimplicialComplex V}
+    (h₁₂ : L₁ ≤ L₂) (h₂₃ : L₂ ≤ L₃) {k : ℕ} (σ : L₁.Simplex k) :
+    Simplex.mapOfLE h₂₃ (Simplex.mapOfLE h₁₂ σ) = Simplex.mapOfLE (h₁₂.trans h₂₃) σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1df13f89f7a9f577">
+<h3><a href="#d-1df13f89f7a9f577">PreAbstractSimplicialComplex.Simplex.eraseVertex</a></h3>
+<p>Deleting a vertex v ∈ σ.1 from a (k + 1)-simplex σ : K.Simplex (k + 1) yields a codimension-one face in K.Simplex k.</p><pre class="source" tabindex="0"><code>def Simplex.eraseVertex [DecidableEq V] {K : PreAbstractSimplicialComplex V} {k : ℕ}
+    (σ : K.Simplex (k + 1)) {v : V} (hv : v ∈ σ.1) : K.Simplex k :=
+  ⟨σ.1.erase v, by
+    have hcard : (σ.1.erase v).card = k + 1 := by
+      rw [Finset.card_erase_of_mem hv, σ.2.2, Nat.add_sub_cancel]
+    refine ⟨(K.isRelLowerSet_faces σ.2.1).2 (Finset.erase_subset v σ.1) ?_, hcard⟩
+    exact Finset.card_pos.mp (by omega)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8e5d58df4e301b8">
+<h3><a href="#d-c8e5d58df4e301b8">PreAbstractSimplicialComplex.Simplex.eraseVertex_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.Simplex.eraseVertex.</p><pre class="source" tabindex="0"><code>lemma Simplex.eraseVertex_def [DecidableEq V] {K : PreAbstractSimplicialComplex V} {k : ℕ}
+    (σ : K.Simplex (k + 1)) {v : V} (hv : v ∈ σ.1) :
+    Simplex.eraseVertex σ hv = ⟨σ.1.erase v, (Simplex.eraseVertex σ hv).2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3cf05bb7ba6c49d1">
+<h3><a href="#d-3cf05bb7ba6c49d1">PreAbstractSimplicialComplex.Simplex.coe_eraseVertex</a></h3>
+<p>Underlying finite vertex set of Simplex.eraseVertex σ hv.</p><pre class="source" tabindex="0"><code>lemma Simplex.coe_eraseVertex [DecidableEq V] {K : PreAbstractSimplicialComplex V} {k : ℕ}
+    (σ : K.Simplex (k + 1)) {v : V} (hv : v ∈ σ.1) :
+    (Simplex.eraseVertex σ hv).1 = σ.1.erase v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f6f376b66668425c">
+<h3><a href="#d-f6f376b66668425c">PreAbstractSimplicialComplex.finite_simplex_of_finite</a></h3>
+<p>If an abstract simplicial precomplex K has finitely many faces, then its type of k-simplices K.Simplex k is finite in every degree k.</p><pre class="source" tabindex="0"><code>theorem finite_simplex_of_finite {K : PreAbstractSimplicialComplex V} (hK : K.faces.Finite)
+    (k : ℕ) : Finite (K.Simplex k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4476e86299d381ae">
+<h3><a href="#d-4476e86299d381ae">PreAbstractSimplicialComplex.nerve</a></h3>
+<p>Cover nerve precomplex Nrv(s, U) of an indexed family U : ι → Set α over an active index subset s : Set ι, whose faces are the nonempty finite subsets σ of s with nonempty common intersection ⋂ i ∈ σ, U i.</p><pre class="source" tabindex="0"><code>def nerve {ι α : Type*} (s : Set ι) (U : ι → Set α) : PreAbstractSimplicialComplex ι where
+  faces := {σ : Finset ι | σ.Nonempty ∧ (↑σ : Set ι) ⊆ s ∧ (⋂ i ∈ σ, U i).Nonempty}
+  isRelLowerSet_faces := fun {_} ⟨hσne, hσs, x, hx⟩ ↦
+    ⟨hσne, fun _ hτσ hτne ↦
+      ⟨hτne, (Finset.coe_subset.mpr hτσ).trans hσs, x,
+        Set.mem_iInter₂.mpr fun i hi ↦ Set.mem_iInter₂.mp hx i (hτσ hi)⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c86c7c6ca58c3361">
+<h3><a href="#d-c86c7c6ca58c3361">PreAbstractSimplicialComplex.nerve_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.nerve.</p><pre class="source" tabindex="0"><code>lemma nerve_def {ι α : Type*} (s : Set ι) (U : ι → Set α) :
+    nerve s U =
+      { faces := {σ : Finset ι | σ.Nonempty ∧ (↑σ : Set ι) ⊆ s ∧ (⋂ i ∈ σ, U i).Nonempty}
+        isRelLowerSet_faces := (nerve s U).isRelLowerSet_faces }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba0a537c758d5039">
+<h3><a href="#d-ba0a537c758d5039">PreAbstractSimplicialComplex.mem_nerve_iff</a></h3>
+<p>Face membership characterization for PreAbstractSimplicialComplex.nerve.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma mem_nerve_iff {ι α : Type*} {s : Set ι} {U : ι → Set α} {σ : Finset ι} :
+    σ ∈ nerve s U ↔ σ.Nonempty ∧ (↑σ : Set ι) ⊆ s ∧ (⋂ i ∈ σ, U i).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L189">Source · L189 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f376748d2a5cddd9">
+<h3><a href="#d-f376748d2a5cddd9">PreAbstractSimplicialComplex.nerve_mono_index</a></h3>
+<p>Monotonicity of PreAbstractSimplicialComplex.nerve in the active index set s ⊆ t.</p><pre class="source" tabindex="0"><code>theorem nerve_mono_index {ι α : Type*} {s t : Set ι} (hst : s ⊆ t) (U : ι → Set α) :
+    nerve s U ≤ nerve t U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L193">Source · L193 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a55d756b887736e">
+<h3><a href="#d-7a55d756b887736e">PreAbstractSimplicialComplex.nerve_mono_cover</a></h3>
+<p>Monotonicity of PreAbstractSimplicialComplex.nerve under cover refinement U i ⊆ W i for i ∈ s.</p><pre class="source" tabindex="0"><code>theorem nerve_mono_cover {ι α : Type*} {s : Set ι} {U W : ι → Set α}
+    (hUW : ∀ i ∈ s, U i ⊆ W i) :
+    nerve s U ≤ nerve s W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63ef591d1e24981c">
+<h3><a href="#d-63ef591d1e24981c">PreAbstractSimplicialComplex.finite_faces_nerve_of_finite</a></h3>
+<p>Whenever the active index set s : Set ι is finite, nerve s U has finitely many faces.</p><pre class="source" tabindex="0"><code>theorem finite_faces_nerve_of_finite {ι α : Type*} {s : Set ι} (hs : s.Finite) (U : ι → Set α) :
+    (nerve s U).faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e56e85ecc1497d4b">
+<h3><a href="#d-e56e85ecc1497d4b">PreAbstractSimplicialComplex.finsetNerve</a></h3>
+<p>Specialization of PreAbstractSimplicialComplex.nerve to a finite index set I : Finset ι.</p><pre class="source" tabindex="0"><code>def finsetNerve {ι α : Type*} (I : Finset ι) (U : ι → Set α) : PreAbstractSimplicialComplex ι :=
+  nerve (↑I : Set ι) U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-722e99d63fc63a62">
+<h3><a href="#d-722e99d63fc63a62">PreAbstractSimplicialComplex.finsetNerve_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.finsetNerve.</p><pre class="source" tabindex="0"><code>lemma finsetNerve_def {ι α : Type*} (I : Finset ι) (U : ι → Set α) :
+    finsetNerve I U = nerve (↑I : Set ι) U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L220">Source · L220 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-82edb1adea86aaa3">
+<h3><a href="#d-82edb1adea86aaa3">PreAbstractSimplicialComplex.mem_finsetNerve_iff</a></h3>
+<p>Face membership characterization for PreAbstractSimplicialComplex.finsetNerve.</p><pre class="source" tabindex="0"><code>lemma mem_finsetNerve_iff {ι α : Type*} {I : Finset ι} {U : ι → Set α} {σ : Finset ι} :
+    σ ∈ finsetNerve I U ↔ σ.Nonempty ∧ σ ⊆ I ∧ (⋂ i ∈ σ, U i).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb9940683e38ac20">
+<h3><a href="#d-fb9940683e38ac20">PreAbstractSimplicialComplex.finite_faces_finsetNerve</a></h3>
+<p>Every finite-index nerve finsetNerve I U has finitely many faces.</p><pre class="source" tabindex="0"><code>theorem finite_faces_finsetNerve {ι α : Type*} (I : Finset ι) (U : ι → Set α) :
+    (finsetNerve I U).faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d070ef883c59469">
+<h3><a href="#d-6d070ef883c59469">PreAbstractSimplicialComplex.ZModTwoChain</a></h3>
+<p>Degree-k unoriented simplicial chains of K with coefficients in ZMod 2, modeled as finitely supported functions K.Simplex k →₀ ZMod 2.</p><pre class="source" tabindex="0"><code>abbrev ZModTwoChain (K : PreAbstractSimplicialComplex V) (k : ℕ) : Type u :=
+  K.Simplex k →₀ ZMod 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L244">Source · L244 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db31db7e9aa564e0">
+<h3><a href="#d-db31db7e9aa564e0">PreAbstractSimplicialComplex.zmodTwoBoundaryCell</a></h3>
+<p>Unoriented ZMod 2-boundary of a single (k + 1)-simplex σ : K.Simplex (k + 1), equal to the sum of its codimension-one faces σ \ {v} over v ∈ σ.</p><pre class="source" tabindex="0"><code>noncomputable def zmodTwoBoundaryCell (K : PreAbstractSimplicialComplex V) {k : ℕ}
+    (σ : K.Simplex (k + 1)) : K.ZModTwoChain k := by
+  classical
+  exact ∑ v ∈ σ.1.attach, Finsupp.single (Simplex.eraseVertex σ v.2) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L249">Source · L249 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0c4f9d3f4a54467">
+<h3><a href="#d-f0c4f9d3f4a54467">PreAbstractSimplicialComplex.zmodTwoBoundaryCell_def</a></h3>
+<p>Explicit sum presentation of PreAbstractSimplicialComplex.zmodTwoBoundaryCell under a decidable equality on V.</p><pre class="source" tabindex="0"><code>lemma zmodTwoBoundaryCell_def [DecidableEq V] (K : PreAbstractSimplicialComplex V) {k : ℕ}
+    (σ : K.Simplex (k + 1)) :
+    K.zmodTwoBoundaryCell σ =
+      ∑ v ∈ σ.1.attach, Finsupp.single (Simplex.eraseVertex σ v.2) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21aa1e63e226d9c6">
+<h3><a href="#d-21aa1e63e226d9c6">PreAbstractSimplicialComplex.zmodTwoBoundaryCell_apply_of_subset</a></h3>
+<p>Coefficient of a k-simplex τ in K.zmodTwoBoundaryCell σ when τ.1 ⊆ σ.1 equals 1.</p><pre class="source" tabindex="0"><code>theorem zmodTwoBoundaryCell_apply_of_subset {K : PreAbstractSimplicialComplex V} {k : ℕ}
+    {σ : K.Simplex (k + 1)} {τ : K.Simplex k} (h : τ.1 ⊆ σ.1) :
+    K.zmodTwoBoundaryCell σ τ = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L267">Source · L267 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11bd367f9f7c3c82">
+<h3><a href="#d-11bd367f9f7c3c82">PreAbstractSimplicialComplex.zmodTwoBoundaryCell_apply_of_not_subset</a></h3>
+<p>Coefficient of a k-simplex τ in K.zmodTwoBoundaryCell σ when ¬ τ.1 ⊆ σ.1 equals 0.</p><pre class="source" tabindex="0"><code>theorem zmodTwoBoundaryCell_apply_of_not_subset {K : PreAbstractSimplicialComplex V} {k : ℕ}
+    {σ : K.Simplex (k + 1)} {τ : K.Simplex k} (h : ¬ τ.1 ⊆ σ.1) :
+    K.zmodTwoBoundaryCell σ τ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L303">Source · L303 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8b85565eff5ef0a">
+<h3><a href="#d-e8b85565eff5ef0a">PreAbstractSimplicialComplex.zmodTwoBoundary</a></h3>
+<p>Unoriented degree-k simplicial boundary map ∂_k : K.ZModTwoChain (k + 1) →ₗ[ZMod 2] K.ZModTwoChain k extended linearly from K.zmodTwoBoundaryCell.</p><pre class="source" tabindex="0"><code>noncomputable def zmodTwoBoundary (K : PreAbstractSimplicialComplex V) (k : ℕ) :
+    K.ZModTwoChain (k + 1) →ₗ[ZMod 2] K.ZModTwoChain k :=
+  Finsupp.linearCombination (ZMod 2) K.zmodTwoBoundaryCell</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af30339888667a98">
+<h3><a href="#d-af30339888667a98">PreAbstractSimplicialComplex.zmodTwoBoundary_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.zmodTwoBoundary.</p><pre class="source" tabindex="0"><code>lemma zmodTwoBoundary_def (K : PreAbstractSimplicialComplex V) (k : ℕ) :
+    K.zmodTwoBoundary k = Finsupp.linearCombination (ZMod 2) K.zmodTwoBoundaryCell</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L324">Source · L324 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c3a742f9637df5e">
+<h3><a href="#d-9c3a742f9637df5e">PreAbstractSimplicialComplex.zmodTwoBoundary_single</a></h3>
+<p>Evaluation of PreAbstractSimplicialComplex.zmodTwoBoundary on a basis chain Finsupp.single σ a.</p><pre class="source" tabindex="0"><code>@[simp] lemma zmodTwoBoundary_single (K : PreAbstractSimplicialComplex V) (k : ℕ)
+    (σ : K.Simplex (k + 1)) (a : ZMod 2) :
+    K.zmodTwoBoundary k (Finsupp.single σ a) = a • K.zmodTwoBoundaryCell σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L329">Source · L329 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-28be12bd3a8fea2f">
+<h3><a href="#d-28be12bd3a8fea2f">PreAbstractSimplicialComplex.zmodTwoBoundary_comp_zmodTwoBoundary</a></h3>
+<p>Nilpotency ∂_k ∘ ∂_{k + 1} = 0 of the unoriented ZMod 2 simplicial boundary operator.</p><pre class="source" tabindex="0"><code>theorem zmodTwoBoundary_comp_zmodTwoBoundary (K : PreAbstractSimplicialComplex V) (k : ℕ) :
+    (K.zmodTwoBoundary k).comp (K.zmodTwoBoundary (k + 1)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L335">Source · L335 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7aafd32b921b4748">
+<h3><a href="#d-7aafd32b921b4748">PreAbstractSimplicialComplex.zmodTwoChainMap</a></h3>
+<p>Induced ZMod 2-linear map on degree-k chains associated to a subcomplex inclusion h : L ≤ K.</p><pre class="source" tabindex="0"><code>noncomputable def zmodTwoChainMap {L K : PreAbstractSimplicialComplex V} (h : L ≤ K) (k : ℕ) :
+    L.ZModTwoChain k →ₗ[ZMod 2] K.ZModTwoChain k :=
+  Finsupp.lmapDomain (ZMod 2) (ZMod 2) (Simplex.mapOfLE h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L385">Source · L385 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-151a50517950d3ca">
+<h3><a href="#d-151a50517950d3ca">PreAbstractSimplicialComplex.zmodTwoChainMap_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.zmodTwoChainMap.</p><pre class="source" tabindex="0"><code>lemma zmodTwoChainMap_def {L K : PreAbstractSimplicialComplex V} (h : L ≤ K) (k : ℕ) :
+    zmodTwoChainMap h k = Finsupp.lmapDomain (ZMod 2) (ZMod 2) (Simplex.mapOfLE h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L390">Source · L390 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f33babacaf2d344">
+<h3><a href="#d-8f33babacaf2d344">PreAbstractSimplicialComplex.zmodTwoChainMap_single</a></h3>
+<p>Action of PreAbstractSimplicialComplex.zmodTwoChainMap on Finsupp.single σ a.</p><pre class="source" tabindex="0"><code>@[simp] lemma zmodTwoChainMap_single {L K : PreAbstractSimplicialComplex V} (h : L ≤ K) (k : ℕ)
+    (σ : L.Simplex k) (a : ZMod 2) :
+    zmodTwoChainMap h k (Finsupp.single σ a) = Finsupp.single (Simplex.mapOfLE h σ) a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L394">Source · L394 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b767544753de0972">
+<h3><a href="#d-b767544753de0972">PreAbstractSimplicialComplex.zmodTwoChainMap_id</a></h3>
+<p>Functoriality of zmodTwoChainMap on the reflexive inclusion L ≤ L.</p><pre class="source" tabindex="0"><code>@[simp] lemma zmodTwoChainMap_id (L : PreAbstractSimplicialComplex V) (k : ℕ) :
+    zmodTwoChainMap (le_refl L) k = LinearMap.id</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L400">Source · L400 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f8500bfabb8da8e">
+<h3><a href="#d-9f8500bfabb8da8e">PreAbstractSimplicialComplex.zmodTwoChainMap_comp</a></h3>
+<p>Functoriality of zmodTwoChainMap under composition of inclusions L₁ ≤ L₂ ≤ L₃.</p><pre class="source" tabindex="0"><code>theorem zmodTwoChainMap_comp {L₁ L₂ L₃ : PreAbstractSimplicialComplex V}
+    (h₁₂ : L₁ ≤ L₂) (h₂₃ : L₂ ≤ L₃) (k : ℕ) :
+    (zmodTwoChainMap h₂₃ k).comp (zmodTwoChainMap h₁₂ k) = zmodTwoChainMap (h₁₂.trans h₂₃) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L406">Source · L406 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a497bc9689037eba">
+<h3><a href="#d-a497bc9689037eba">PreAbstractSimplicialComplex.zmodTwoBoundary_comp_zmodTwoChainMap</a></h3>
+<p>Commutativity of the unoriented ZMod 2 boundary operator with subcomplex chain maps: ∂_k ∘ C_{k + 1}(i) = C_k(i) ∘ ∂_k.</p><pre class="source" tabindex="0"><code>theorem zmodTwoBoundary_comp_zmodTwoChainMap {L K : PreAbstractSimplicialComplex V} (h : L ≤ K)
+    (k : ℕ) :
+    (K.zmodTwoBoundary k).comp (zmodTwoChainMap h (k + 1)) =
+      (zmodTwoChainMap h k).comp (L.zmodTwoBoundary k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L414">Source · L414 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4d27be1007db504">
+<h3><a href="#d-a4d27be1007db504">PreAbstractSimplicialComplex.zmodTwoChainComplex</a></h3>
+<p>Nonnegatively graded unoriented simplicial chain complex C_•(K; ZMod 2) in ChainComplex (ModuleCat.{u} (ZMod 2)) ℕ.</p><pre class="source" tabindex="0"><code>noncomputable def zmodTwoChainComplex (K : PreAbstractSimplicialComplex V) :
+    ChainComplex (ModuleCat.{u} (ZMod 2)) ℕ :=
+  ChainComplex.of (fun k ↦ ModuleCat.of (ZMod 2) (K.ZModTwoChain k))
+    (fun k ↦ ModuleCat.ofHom (K.zmodTwoBoundary k)) fun k ↦ by
+      rw [← ModuleCat.ofHom_comp, K.zmodTwoBoundary_comp_zmodTwoBoundary k]
+      rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L432">Source · L432 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-435074f57f025029">
+<h3><a href="#d-435074f57f025029">PreAbstractSimplicialComplex.zmodTwoChainComplex_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.zmodTwoChainComplex.</p><pre class="source" tabindex="0"><code>lemma zmodTwoChainComplex_def (K : PreAbstractSimplicialComplex V) :
+    K.zmodTwoChainComplex =
+      ChainComplex.of (fun k ↦ ModuleCat.of (ZMod 2) (K.ZModTwoChain k))
+        (fun k ↦ ModuleCat.ofHom (K.zmodTwoBoundary k)) (fun k ↦ by
+          rw [← ModuleCat.ofHom_comp, K.zmodTwoBoundary_comp_zmodTwoBoundary k]
+          rfl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L440">Source · L440 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e014b182bc37c1e">
+<h3><a href="#d-3e014b182bc37c1e">PreAbstractSimplicialComplex.zmodTwoChainComplex_X</a></h3>
+<p>Degree-k object of PreAbstractSimplicialComplex.zmodTwoChainComplex.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma zmodTwoChainComplex_X (K : PreAbstractSimplicialComplex V) (k : ℕ) :
+    K.zmodTwoChainComplex.X k = ModuleCat.of (ZMod 2) (K.ZModTwoChain k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L448">Source · L448 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e41cabe13b9025f1">
+<h3><a href="#d-e41cabe13b9025f1">PreAbstractSimplicialComplex.zmodTwoChainComplex_d</a></h3>
+<p>Differential X (k + 1) ⟶ X k of PreAbstractSimplicialComplex.zmodTwoChainComplex.</p><pre class="source" tabindex="0"><code>@[simp] lemma zmodTwoChainComplex_d (K : PreAbstractSimplicialComplex V) (k : ℕ) :
+    K.zmodTwoChainComplex.d (k + 1) k =
+      eqToHom (K.zmodTwoChainComplex_X (k + 1)) ≫
+        ModuleCat.ofHom (K.zmodTwoBoundary k) ≫
+          eqToHom (K.zmodTwoChainComplex_X k).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L452">Source · L452 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c227fc38bb8b3c6">
+<h3><a href="#d-3c227fc38bb8b3c6">PreAbstractSimplicialComplex.zmodTwoChainComplexMap</a></h3>
+<p>Chain complex morphism L.zmodTwoChainComplex ⟶ K.zmodTwoChainComplex induced by a subcomplex inclusion h : L ≤ K.</p><pre class="source" tabindex="0"><code>noncomputable def zmodTwoChainComplexMap {L K : PreAbstractSimplicialComplex V} (h : L ≤ K) :
+    L.zmodTwoChainComplex ⟶ K.zmodTwoChainComplex :=
+  ChainComplex.ofHom (fun k ↦ ModuleCat.ofHom (zmodTwoChainMap h k)) fun k ↦ by
+    simp only [zmodTwoChainComplex, ChainComplex.of_d]
+    exact congrArg ModuleCat.ofHom (zmodTwoBoundary_comp_zmodTwoChainMap h k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L462">Source · L462 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67b4f7383e593f7f">
+<h3><a href="#d-67b4f7383e593f7f">PreAbstractSimplicialComplex.zmodTwoChainComplexMap_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.zmodTwoChainComplexMap.</p><pre class="source" tabindex="0"><code>lemma zmodTwoChainComplexMap_def {L K : PreAbstractSimplicialComplex V} (h : L ≤ K) :
+    zmodTwoChainComplexMap h =
+      ChainComplex.ofHom (fun k ↦ ModuleCat.ofHom (zmodTwoChainMap h k)) (fun k ↦ by
+        simp only [zmodTwoChainComplex, ChainComplex.of_d]
+        exact congrArg ModuleCat.ofHom (zmodTwoBoundary_comp_zmodTwoChainMap h k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L469">Source · L469 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85e70825d75bf7be">
+<h3><a href="#d-85e70825d75bf7be">PreAbstractSimplicialComplex.zmodTwoChainComplexMap_f</a></h3>
+<p>Degree-k component of PreAbstractSimplicialComplex.zmodTwoChainComplexMap.</p><pre class="source" tabindex="0"><code>lemma zmodTwoChainComplexMap_f {L K : PreAbstractSimplicialComplex V} (h : L ≤ K) (k : ℕ) :
+    (zmodTwoChainComplexMap h).f k = ModuleCat.ofHom (zmodTwoChainMap h k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L477">Source · L477 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d748a15b9bfb800">
+<h3><a href="#d-1d748a15b9bfb800">PreAbstractSimplicialComplex.zmodTwoChainComplexMap_id</a></h3>
+<p>zmodTwoChainComplexMap sends the reflexive inclusion L ≤ L to the identity chain map.</p><pre class="source" tabindex="0"><code>@[simp] theorem zmodTwoChainComplexMap_id (L : PreAbstractSimplicialComplex V) :
+    zmodTwoChainComplexMap (le_refl L) = 𝟙 L.zmodTwoChainComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L481">Source · L481 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ea6c94a5679ed26">
+<h3><a href="#d-7ea6c94a5679ed26">PreAbstractSimplicialComplex.zmodTwoChainComplexMap_comp</a></h3>
+<p>zmodTwoChainComplexMap respects composition of subcomplex inclusions L₁ ≤ L₂ ≤ L₃.</p><pre class="source" tabindex="0"><code>@[simp] theorem zmodTwoChainComplexMap_comp {L₁ L₂ L₃ : PreAbstractSimplicialComplex V}
+    (h₁₂ : L₁ ≤ L₂) (h₂₃ : L₂ ≤ L₃) :
+    zmodTwoChainComplexMap h₁₂ ≫ zmodTwoChainComplexMap h₂₃ =
+      zmodTwoChainComplexMap (h₁₂.trans h₂₃)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L488">Source · L488 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-99e54a4b6c9a9de1">
+<h3><a href="#d-99e54a4b6c9a9de1">PreAbstractSimplicialComplex.zmodTwoChainComplexFunctor</a></h3>
+<p>Covariant functor from the poset of abstract simplicial precomplexes on V to chain complexes over ZMod 2.</p><pre class="source" tabindex="0"><code>noncomputable def zmodTwoChainComplexFunctor (V : Type u) :
+    Preorder.Diagram (PreAbstractSimplicialComplex V)
+      (ChainComplex (ModuleCat.{u} (ZMod 2)) ℕ) where
+  obj K := K.zmodTwoChainComplex
+  map h := zmodTwoChainComplexMap h.le
+  map_id K := zmodTwoChainComplexMap_id K
+  map_comp f g := (zmodTwoChainComplexMap_comp f.le g.le).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L498">Source · L498 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23bb7ce840705334">
+<h3><a href="#d-23bb7ce840705334">PreAbstractSimplicialComplex.zmodTwoChainComplexFunctor_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.zmodTwoChainComplexFunctor.</p><pre class="source" tabindex="0"><code>lemma zmodTwoChainComplexFunctor_def (V : Type u) :
+    zmodTwoChainComplexFunctor V =
+      { obj := fun K ↦ K.zmodTwoChainComplex
+        map := fun h ↦ zmodTwoChainComplexMap h.le
+        map_id := zmodTwoChainComplexMap_id
+        map_comp := fun f g ↦ (zmodTwoChainComplexMap_comp f.le g.le).symm }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L507">Source · L507 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9999d4a2474cf7a">
+<h3><a href="#d-c9999d4a2474cf7a">PreAbstractSimplicialComplex.zmodTwoChainComplexFunctor_obj</a></h3>
+<p>Object evaluation of PreAbstractSimplicialComplex.zmodTwoChainComplexFunctor.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma zmodTwoChainComplexFunctor_obj (K : PreAbstractSimplicialComplex V) :
+    (zmodTwoChainComplexFunctor V).obj K = K.zmodTwoChainComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L515">Source · L515 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd9880df858ab00e">
+<h3><a href="#d-fd9880df858ab00e">PreAbstractSimplicialComplex.zmodTwoChainComplexFunctor_map</a></h3>
+<p>Morphism action of PreAbstractSimplicialComplex.zmodTwoChainComplexFunctor.</p><pre class="source" tabindex="0"><code>@[simp] lemma zmodTwoChainComplexFunctor_map {L K : PreAbstractSimplicialComplex V} (h : L ⟶ K) :
+    (zmodTwoChainComplexFunctor V).map h = zmodTwoChainComplexMap h.le</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L519">Source · L519 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a106fae8c2b5983">
+<h3><a href="#d-2a106fae8c2b5983">PreAbstractSimplicialComplex.zmodTwoHomologyFunctor</a></h3>
+<p>Degree-k unoriented simplicial homology functor H_k(-; ZMod 2) from PreAbstractSimplicialComplex V to ModuleCat.{u} (ZMod 2).</p><pre class="source" tabindex="0"><code>noncomputable def zmodTwoHomologyFunctor (V : Type u) (k : ℕ) :
+    Preorder.Diagram (PreAbstractSimplicialComplex V) (ModuleCat.{u} (ZMod 2)) :=
+  zmodTwoChainComplexFunctor V ⋙
+    HomologicalComplex.homologyFunctor (ModuleCat.{u} (ZMod 2)) (ComplexShape.down ℕ) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L524">Source · L524 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04214badfddf1223">
+<h3><a href="#d-04214badfddf1223">PreAbstractSimplicialComplex.zmodTwoHomologyFunctor_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.zmodTwoHomologyFunctor.</p><pre class="source" tabindex="0"><code>lemma zmodTwoHomologyFunctor_def (V : Type u) (k : ℕ) :
+    zmodTwoHomologyFunctor V k =
+      zmodTwoChainComplexFunctor V ⋙
+        HomologicalComplex.homologyFunctor (ModuleCat.{u} (ZMod 2)) (ComplexShape.down ℕ) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L530">Source · L530 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37e5ead0e4ec760c">
+<h3><a href="#d-37e5ead0e4ec760c">PreAbstractSimplicialComplex.zmodTwoHomologyFunctor_obj</a></h3>
+<p>Object evaluation of PreAbstractSimplicialComplex.zmodTwoHomologyFunctor at K.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma zmodTwoHomologyFunctor_obj (K : PreAbstractSimplicialComplex V) (k : ℕ) :
+    (zmodTwoHomologyFunctor V k).obj K = K.zmodTwoChainComplex.homology k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L536">Source · L536 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7136b37590e04c2e">
+<h3><a href="#d-7136b37590e04c2e">PreAbstractSimplicialComplex.zmodTwoHomologyFunctor_map</a></h3>
+<p>Morphism action of PreAbstractSimplicialComplex.zmodTwoHomologyFunctor on h : L ⟶ K.</p><pre class="source" tabindex="0"><code>lemma zmodTwoHomologyFunctor_map {L K : PreAbstractSimplicialComplex V} (k : ℕ) (h : L ⟶ K) :
+    (zmodTwoHomologyFunctor V k).map h =
+      HomologicalComplex.homologyMap (zmodTwoChainComplexMap h.le) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L541">Source · L541 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76ee14024c0d452d">
+<h3><a href="#d-76ee14024c0d452d">PreAbstractSimplicialComplex.subsingleton_zmodTwoHomology_bot</a></h3>
+<p>In every degree k : ℕ, the unoriented ZMod 2 homology of the empty precomplex ⊥ is a subsingleton.</p><pre class="source" tabindex="0"><code>theorem subsingleton_zmodTwoHomology_bot (V : Type u) (k : ℕ) :
+    Subsingleton ((zmodTwoHomologyFunctor V k).obj ⊥)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L547">Source · L547 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc38adc2d8bfe903">
+<h3><a href="#d-dc38adc2d8bfe903">PreAbstractSimplicialComplex.finrank_zmodTwoHomology_bot</a></h3>
+<p>The ZMod 2-dimension of H_k(⊥; ZMod 2) vanishes in every degree k : ℕ.</p><pre class="source" tabindex="0"><code>theorem finrank_zmodTwoHomology_bot (V : Type u) (k : ℕ) :
+    Module.finrank (ZMod 2) ((zmodTwoHomologyFunctor V k).obj ⊥) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L560">Source · L560 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bdb571403ff4083">
+<h3><a href="#d-7bdb571403ff4083">PreAbstractSimplicialComplex.finrank_zmodTwoHomology_ofVertex_zero</a></h3>
+<p>For any vertex v : V, the zeroth unoriented ZMod 2 homology of the single-vertex precomplex ofVertex v has finrank equal to 1.</p><pre class="source" tabindex="0"><code>theorem finrank_zmodTwoHomology_ofVertex_zero (v : V) :
+    Module.finrank (ZMod 2) ((zmodTwoHomologyFunctor V 0).obj (ofVertex v)) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L567">Source · L567 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5791d525529fd99e">
+<h3><a href="#d-5791d525529fd99e">PreAbstractSimplicialComplex.nontrivial_zmodTwoHomology_ofVertex_zero</a></h3>
+<p>For any vertex v : V, the zeroth unoriented ZMod 2 homology of ofVertex v is nontrivial.</p><pre class="source" tabindex="0"><code>theorem nontrivial_zmodTwoHomology_ofVertex_zero (v : V) :
+    Nontrivial ((zmodTwoHomologyFunctor V 0).obj (ofVertex v))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L612">Source · L612 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fba22b28a49a9051">
+<h3><a href="#d-fba22b28a49a9051">PreAbstractSimplicialComplex.finiteDimensional_zmodTwoHomology_of_finite</a></h3>
+<p>Whenever an abstract simplicial precomplex K has finitely many faces, its degree-k unoriented ZMod 2 homology is finite-dimensional over ZMod 2 in every degree k : ℕ.</p><pre class="source" tabindex="0"><code>theorem finiteDimensional_zmodTwoHomology_of_finite {K : PreAbstractSimplicialComplex V}
+    (hK : K.faces.Finite) (k : ℕ) :
+    FiniteDimensional (ZMod 2) ((zmodTwoHomologyFunctor V k).obj K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L620">Source · L620 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01365a6461a32cb8">
+<h3><a href="#d-01365a6461a32cb8">PreAbstractSimplicialComplex.IsFaceMonotone</a></h3>
+<p>A weight function w : Finset V → P into a preorder P is face-monotone on an abstract simplicial precomplex K if w τ ≤ w σ for every face σ ∈ K and every nonempty subset τ ⊆ σ.</p><pre class="source" tabindex="0"><code>def IsFaceMonotone (K : PreAbstractSimplicialComplex V) {P : Type*} [Preorder P]
+    (w : Finset V → P) : Prop :=
+  ∀ ⦃σ τ : Finset V⦄, σ ∈ K → τ.Nonempty → τ ⊆ σ → w τ ≤ w σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L645">Source · L645 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b876acfa114c5ac6">
+<h3><a href="#d-b876acfa114c5ac6">PreAbstractSimplicialComplex.isFaceMonotone_iff</a></h3>
+<p>Unfolding characterization of PreAbstractSimplicialComplex.IsFaceMonotone.</p><pre class="source" tabindex="0"><code>lemma isFaceMonotone_iff {K : PreAbstractSimplicialComplex V} {P : Type*} [Preorder P]
+    {w : Finset V → P} :
+    K.IsFaceMonotone w ↔ ∀ ⦃σ τ : Finset V⦄, σ ∈ K → τ.Nonempty → τ ⊆ σ → w τ ≤ w σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L651">Source · L651 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d7da5e7cb423a0b">
+<h3><a href="#d-7d7da5e7cb423a0b">PreAbstractSimplicialComplex.isFaceMonotone_iff_sublevel_downwardClosed</a></h3>
+<p>Face monotonicity of w on K holds if and only if for every threshold a : P, the weight sublevel collection {σ ∈ K | w σ ≤ a} is closed under nonempty subsets.</p><pre class="source" tabindex="0"><code>theorem isFaceMonotone_iff_sublevel_downwardClosed (K : PreAbstractSimplicialComplex V)
+    {P : Type*} [Preorder P] (w : Finset V → P) :
+    K.IsFaceMonotone w ↔
+      ∀ (a : P) ⦃σ τ : Finset V⦄, σ ∈ K → w σ ≤ a → τ.Nonempty → τ ⊆ σ →
+        τ ∈ K ∧ w τ ≤ a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L657">Source · L657 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-15201b2b54eeaca9">
+<h3><a href="#d-15201b2b54eeaca9">PreAbstractSimplicialComplex.weightSublevel</a></h3>
+<p>Weight sublevel abstract simplicial precomplex K_{≤ a}(w) = {σ ∈ K | w σ ≤ a} associated to a face-monotone weight hw : K.IsFaceMonotone w and scale a : P.</p><pre class="source" tabindex="0"><code>def weightSublevel (K : PreAbstractSimplicialComplex V) {P : Type*} [Preorder P]
+    {w : Finset V → P} (hw : K.IsFaceMonotone w) (a : P) :
+    PreAbstractSimplicialComplex V where
+  faces := {σ ∈ K.faces | w σ ≤ a}
+  isRelLowerSet_faces := fun {_} ⟨hσ, hwa⟩ ↦
+    ⟨(K.isRelLowerSet_faces hσ).1, fun _ hτσ hτ ↦
+      ⟨(K.isRelLowerSet_faces hσ).2 hτσ hτ, (hw hσ hτ hτσ).trans hwa⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L669">Source · L669 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f222c8c6ab89d86">
+<h3><a href="#d-3f222c8c6ab89d86">PreAbstractSimplicialComplex.weightSublevel_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.weightSublevel.</p><pre class="source" tabindex="0"><code>lemma weightSublevel_def (K : PreAbstractSimplicialComplex V) {P : Type*} [Preorder P]
+    {w : Finset V → P} (hw : K.IsFaceMonotone w) (a : P) :
+    K.weightSublevel hw a =
+      { faces := {σ ∈ K.faces | w σ ≤ a}
+        isRelLowerSet_faces := (K.weightSublevel hw a).isRelLowerSet_faces }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L678">Source · L678 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9be171b56eaf4e89">
+<h3><a href="#d-9be171b56eaf4e89">PreAbstractSimplicialComplex.mem_weightSublevel_iff</a></h3>
+<p>Face membership characterization for PreAbstractSimplicialComplex.weightSublevel.</p><pre class="source" tabindex="0"><code>lemma mem_weightSublevel_iff {K : PreAbstractSimplicialComplex V} {P : Type*} [Preorder P]
+    {w : Finset V → P} {hw : K.IsFaceMonotone w} {a : P} {σ : Finset V} :
+    σ ∈ K.weightSublevel hw a ↔ σ ∈ K ∧ w σ ≤ a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L686">Source · L686 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-beab11ffa57a8c76">
+<h3><a href="#d-beab11ffa57a8c76">PreAbstractSimplicialComplex.weightSublevel_le_self</a></h3>
+<p>Every weight sublevel precomplex K.weightSublevel hw a is a subcomplex of K.</p><pre class="source" tabindex="0"><code>theorem weightSublevel_le_self (K : PreAbstractSimplicialComplex V) {P : Type*} [Preorder P]
+    {w : Finset V → P} (hw : K.IsFaceMonotone w) (a : P) :
+    K.weightSublevel hw a ≤ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L691">Source · L691 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-408a4d57b5f0c3e7">
+<h3><a href="#d-408a4d57b5f0c3e7">PreAbstractSimplicialComplex.weightSublevel_eq_self</a></h3>
+<p>When w σ ≤ a for every face σ ∈ K, the weight sublevel precomplex K.weightSublevel hw a coincides with K.</p><pre class="source" tabindex="0"><code>theorem weightSublevel_eq_self {K : PreAbstractSimplicialComplex V} {P : Type*} [Preorder P]
+    {w : Finset V → P} (hw : K.IsFaceMonotone w) {a : P} (ha : ∀ σ ∈ K, w σ ≤ a) :
+    K.weightSublevel hw a = K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L697">Source · L697 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df85b6f2e3effafa">
+<h3><a href="#d-df85b6f2e3effafa">PreAbstractSimplicialComplex.weightSublevel_mono</a></h3>
+<p>Monotonicity of PreAbstractSimplicialComplex.weightSublevel: if a ≤ b, then K.weightSublevel hw a ≤ K.weightSublevel hw b.</p><pre class="source" tabindex="0"><code>theorem weightSublevel_mono (K : PreAbstractSimplicialComplex V) {P : Type*} [Preorder P]
+    {w : Finset V → P} (hw : K.IsFaceMonotone w) {a b : P} (hab : a ≤ b) :
+    K.weightSublevel hw a ≤ K.weightSublevel hw b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L705">Source · L705 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2b2fdd5ab8eba60">
+<h3><a href="#d-e2b2fdd5ab8eba60">PreAbstractSimplicialComplex.finite_faces_weightSublevel</a></h3>
+<p>Whenever K has finitely many faces, every weight sublevel precomplex K.weightSublevel hw a also has finitely many faces.</p><pre class="source" tabindex="0"><code>theorem finite_faces_weightSublevel {K : PreAbstractSimplicialComplex V} (hK : K.faces.Finite)
+    {P : Type*} [Preorder P] {w : Finset V → P} (hw : K.IsFaceMonotone w) (a : P) :
+    (K.weightSublevel hw a).faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L712">Source · L712 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-778b623ad9b4633e">
+<h3><a href="#d-778b623ad9b4633e">PreAbstractSimplicialComplex.weightSublevelFunctor</a></h3>
+<p>Filtration diagram a ↦ K.weightSublevel hw a from P to PreAbstractSimplicialComplex V.</p><pre class="source" tabindex="0"><code>def weightSublevelFunctor (K : PreAbstractSimplicialComplex V) {P : Type*} [Preorder P]
+    {w : Finset V → P} (hw : K.IsFaceMonotone w) :
+    Preorder.Diagram P (PreAbstractSimplicialComplex V) where
+  obj a := K.weightSublevel hw a
+  map h := homOfLE (K.weightSublevel_mono hw h.le)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L718">Source · L718 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a00124f90965bdb">
+<h3><a href="#d-3a00124f90965bdb">PreAbstractSimplicialComplex.weightSublevelFunctor_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.weightSublevelFunctor.</p><pre class="source" tabindex="0"><code>lemma weightSublevelFunctor_def (K : PreAbstractSimplicialComplex V) {P : Type*} [Preorder P]
+    {w : Finset V → P} (hw : K.IsFaceMonotone w) :
+    K.weightSublevelFunctor hw =
+      { obj := fun a ↦ K.weightSublevel hw a
+        map := fun h ↦ homOfLE (K.weightSublevel_mono hw h.le) }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L725">Source · L725 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f610830809384e96">
+<h3><a href="#d-f610830809384e96">PreAbstractSimplicialComplex.weightSublevelFunctor_obj</a></h3>
+<p>Object evaluation of PreAbstractSimplicialComplex.weightSublevelFunctor at a.</p><pre class="source" tabindex="0"><code>lemma weightSublevelFunctor_obj (K : PreAbstractSimplicialComplex V) {P : Type*} [Preorder P]
+    {w : Finset V → P} (hw : K.IsFaceMonotone w) (a : P) :
+    (K.weightSublevelFunctor hw).obj a = K.weightSublevel hw a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L733">Source · L733 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ccbac7b9bffa9b9">
+<h3><a href="#d-0ccbac7b9bffa9b9">PreAbstractSimplicialComplex.weightSublevelFunctor_map</a></h3>
+<p>Morphism action of PreAbstractSimplicialComplex.weightSublevelFunctor on h : a ⟶ b.</p><pre class="source" tabindex="0"><code>lemma weightSublevelFunctor_map (K : PreAbstractSimplicialComplex V) {P : Type*} [Preorder P]
+    {w : Finset V → P} (hw : K.IsFaceMonotone w) {a b : P} (h : a ⟶ b) :
+    (K.weightSublevelFunctor hw).map h = homOfLE (K.weightSublevel_mono hw h.le)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L739">Source · L739 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c10c57f297454f5">
+<h3><a href="#d-3c10c57f297454f5">PreAbstractSimplicialComplex.persistentHomologyDiagram</a></h3>
+<p>Degree-k simplicial persistent homology diagram a ↦ H_k(K_{≤ a}(w); ZMod 2) over a preordered parameter set P.</p><pre class="source" tabindex="0"><code>noncomputable def persistentHomologyDiagram (K : PreAbstractSimplicialComplex V)
+    {P : Type*} [Preorder P] {w : Finset V → P} (hw : K.IsFaceMonotone w) (k : ℕ) :
+    Preorder.Diagram P (ModuleCat.{u} (ZMod 2)) :=
+  K.weightSublevelFunctor hw ⋙ zmodTwoHomologyFunctor V k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L745">Source · L745 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f297e13c8f63d89">
+<h3><a href="#d-9f297e13c8f63d89">PreAbstractSimplicialComplex.persistentHomologyDiagram_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.persistentHomologyDiagram.</p><pre class="source" tabindex="0"><code>lemma persistentHomologyDiagram_def (K : PreAbstractSimplicialComplex V)
+    {P : Type*} [Preorder P] {w : Finset V → P} (hw : K.IsFaceMonotone w) (k : ℕ) :
+    K.persistentHomologyDiagram hw k =
+      K.weightSublevelFunctor hw ⋙ zmodTwoHomologyFunctor V k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L751">Source · L751 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53f9756d747857c4">
+<h3><a href="#d-53f9756d747857c4">PreAbstractSimplicialComplex.persistentHomologyDiagram_obj</a></h3>
+<p>Object evaluation of PreAbstractSimplicialComplex.persistentHomologyDiagram at a.</p><pre class="source" tabindex="0"><code>@[simp, grind =] lemma persistentHomologyDiagram_obj (K : PreAbstractSimplicialComplex V)
+    {P : Type*} [Preorder P] {w : Finset V → P} (hw : K.IsFaceMonotone w) (k : ℕ) (a : P) :
+    (K.persistentHomologyDiagram hw k).obj a =
+      (zmodTwoHomologyFunctor V k).obj (K.weightSublevel hw a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L757">Source · L757 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8086073fbc918501">
+<h3><a href="#d-8086073fbc918501">PreAbstractSimplicialComplex.persistentHomologyDiagram_map</a></h3>
+<p>Morphism action of PreAbstractSimplicialComplex.persistentHomologyDiagram on h : a ⟶ b.</p><pre class="source" tabindex="0"><code>@[simp] lemma persistentHomologyDiagram_map (K : PreAbstractSimplicialComplex V)
+    {P : Type*} [Preorder P] {w : Finset V → P} (hw : K.IsFaceMonotone w) (k : ℕ)
+    {a b : P} (h : a ⟶ b) :
+    (K.persistentHomologyDiagram hw k).map h =
+      (zmodTwoHomologyFunctor V k).map (homOfLE (K.weightSublevel_mono hw h.le))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L763">Source · L763 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a5ebf9794a7ae48">
+<h3><a href="#d-6a5ebf9794a7ae48">PreAbstractSimplicialComplex.isFaceMonotone_natCard</a></h3>
+<p>The natural-number cardinality weight σ ↦ σ.card is face-monotone on every abstract simplicial precomplex K.</p><pre class="source" tabindex="0"><code>theorem isFaceMonotone_natCard (K : PreAbstractSimplicialComplex V) :
+    K.IsFaceMonotone (fun σ : Finset V ↦ σ.card)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L771">Source · L771 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a017aea7481bd51">
+<h3><a href="#d-5a017aea7481bd51">PreAbstractSimplicialComplex.isFaceMonotone_card</a></h3>
+<p>The real-valued cardinality weight σ ↦ (σ.card : ℝ) is face-monotone on every abstract simplicial precomplex K.</p><pre class="source" tabindex="0"><code>theorem isFaceMonotone_card (K : PreAbstractSimplicialComplex V) :
+    K.IsFaceMonotone (fun σ : Finset V ↦ (σ.card : ℝ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L777">Source · L777 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a2d76db84327518">
+<h3><a href="#d-0a2d76db84327518">PreAbstractSimplicialComplex.isFaceMonotone_const</a></h3>
+<p>Every constant weight σ ↦ w₀ into a preorder P is face-monotone on K.</p><pre class="source" tabindex="0"><code>theorem isFaceMonotone_const (K : PreAbstractSimplicialComplex V) {P : Type*} [Preorder P]
+    (w₀ : P) :
+    K.IsFaceMonotone (fun _ : Finset V ↦ w₀)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L782">Source · L782 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5286001bf57d0f0f">
+<h3><a href="#d-5286001bf57d0f0f">PreAbstractSimplicialComplex.vertexThresholdDiagram</a></h3>
+<p>Single-vertex threshold persistent homology diagram at vertex v : V and birth threshold w₀ : P in degree k : ℕ.</p><pre class="source" tabindex="0"><code>noncomputable def vertexThresholdDiagram (v : V) {P : Type*} [Preorder P] (w₀ : P) (k : ℕ) :
+    Preorder.Diagram P (ModuleCat.{u} (ZMod 2)) :=
+  (ofVertex v).persistentHomologyDiagram (isFaceMonotone_const (ofVertex v) w₀) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L788">Source · L788 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42ded1bbf75e42c2">
+<h3><a href="#d-42ded1bbf75e42c2">PreAbstractSimplicialComplex.vertexThresholdDiagram_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.vertexThresholdDiagram.</p><pre class="source" tabindex="0"><code>lemma vertexThresholdDiagram_def (v : V) {P : Type*} [Preorder P] (w₀ : P) (k : ℕ) :
+    vertexThresholdDiagram v w₀ k =
+      (ofVertex v).persistentHomologyDiagram (isFaceMonotone_const (ofVertex v) w₀) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L793">Source · L793 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a7b6a253476c58af">
+<h3><a href="#d-a7b6a253476c58af">PreAbstractSimplicialComplex.vertexThresholdDiagram_obj</a></h3>
+<p>Object evaluation of PreAbstractSimplicialComplex.vertexThresholdDiagram at a.</p><pre class="source" tabindex="0"><code>lemma vertexThresholdDiagram_obj (v : V) {P : Type*} [Preorder P] (w₀ : P) (k : ℕ) (a : P) :
+    (vertexThresholdDiagram v w₀ k).obj a =
+      (zmodTwoHomologyFunctor V k).obj
+        ((ofVertex v).weightSublevel (isFaceMonotone_const (ofVertex v) w₀) a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L799">Source · L799 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-712c907a3a658434">
+<h3><a href="#d-712c907a3a658434">PreAbstractSimplicialComplex.vertexThresholdDiagram_map</a></h3>
+<p>Morphism action of PreAbstractSimplicialComplex.vertexThresholdDiagram on h : a ⟶ b.</p><pre class="source" tabindex="0"><code>@[simp] lemma vertexThresholdDiagram_map (v : V) {P : Type*} [Preorder P] (w₀ : P) (k : ℕ)
+    {a b : P} (h : a ⟶ b) :
+    (vertexThresholdDiagram v w₀ k).map h =
+      (zmodTwoHomologyFunctor V k).map
+        (homOfLE ((ofVertex v).weightSublevel_mono
+          (isFaceMonotone_const (ofVertex v) w₀) h.le))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L805">Source · L805 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f09e346031b059d">
+<h3><a href="#d-9f09e346031b059d">PreAbstractSimplicialComplex.weightSublevel_ofVertex_const_of_le</a></h3>
+<p>When w₀ ≤ a, the constant-weight sublevel precomplex of ofVertex v equals ofVertex v.</p><pre class="source" tabindex="0"><code>theorem weightSublevel_ofVertex_const_of_le (v : V) {P : Type*} [Preorder P] {w₀ a : P}
+    (h : w₀ ≤ a) :
+    (ofVertex v).weightSublevel (isFaceMonotone_const (ofVertex v) w₀) a = ofVertex v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L813">Source · L813 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5e07e0520e7b28f">
+<h3><a href="#d-e5e07e0520e7b28f">PreAbstractSimplicialComplex.weightSublevel_ofVertex_const_of_not_le</a></h3>
+<p>When ¬ w₀ ≤ a, the constant-weight sublevel precomplex of ofVertex v equals ⊥.</p><pre class="source" tabindex="0"><code>theorem weightSublevel_ofVertex_const_of_not_le (v : V) {P : Type*} [Preorder P] {w₀ a : P}
+    (h : ¬ w₀ ≤ a) :
+    (ofVertex v).weightSublevel (isFaceMonotone_const (ofVertex v) w₀) a = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L819">Source · L819 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69528a0fde5208b7">
+<h3><a href="#d-69528a0fde5208b7">PreAbstractSimplicialComplex.finrank_vertexThresholdDiagram_zero_of_le</a></h3>
+<p>For w₀ ≤ a, the degree-0 fiber (vertexThresholdDiagram v w₀ 0).obj a has finrank 1 over ZMod 2.</p><pre class="source" tabindex="0"><code>theorem finrank_vertexThresholdDiagram_zero_of_le (v : V) {P : Type*} [Preorder P] {w₀ a : P}
+    (h : w₀ ≤ a) :
+    Module.finrank (ZMod 2) ((vertexThresholdDiagram v w₀ 0).obj a) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L826">Source · L826 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1417c7aaf7926008">
+<h3><a href="#d-1417c7aaf7926008">PreAbstractSimplicialComplex.nontrivial_vertexThresholdDiagram_zero_of_le</a></h3>
+<p>For w₀ ≤ a, the degree-0 fiber (vertexThresholdDiagram v w₀ 0).obj a is nontrivial.</p><pre class="source" tabindex="0"><code>theorem nontrivial_vertexThresholdDiagram_zero_of_le (v : V) {P : Type*} [Preorder P] {w₀ a : P}
+    (h : w₀ ≤ a) :
+    Nontrivial ((vertexThresholdDiagram v w₀ 0).obj a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L833">Source · L833 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9908fec7283f9b2f">
+<h3><a href="#d-9908fec7283f9b2f">PreAbstractSimplicialComplex.subsingleton_vertexThresholdDiagram_of_not_le</a></h3>
+<p>For ¬ w₀ ≤ a, the fiber (vertexThresholdDiagram v w₀ k).obj a is a subsingleton in every degree k : ℕ.</p><pre class="source" tabindex="0"><code>theorem subsingleton_vertexThresholdDiagram_of_not_le (v : V) {P : Type*} [Preorder P] {w₀ a : P}
+    (h : ¬ w₀ ≤ a) (k : ℕ) :
+    Subsingleton ((vertexThresholdDiagram v w₀ k).obj a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L841">Source · L841 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb2274d26d67aa7e">
+<h3><a href="#d-eb2274d26d67aa7e">PreAbstractSimplicialComplex.finTwoNonMonotoneWeight</a></h3>
+<p>Real-valued weight function on Finset (Fin 2) assigning 2 to {0} and 1 to every other finite subset, violating face monotonicity along {0} ⊆ {0, 1} on ⊤ : PreAbstractSimplicialComplex (Fin 2).</p><pre class="source" tabindex="0"><code>def finTwoNonMonotoneWeight (σ : Finset (Fin 2)) : ℝ :=
+  if σ = {0} then 2 else 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L856">Source · L856 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebc94c96e4cb8a80">
+<h3><a href="#d-ebc94c96e4cb8a80">PreAbstractSimplicialComplex.finTwoNonMonotoneWeight_def</a></h3>
+<p>Definitional unfolding of PreAbstractSimplicialComplex.finTwoNonMonotoneWeight.</p><pre class="source" tabindex="0"><code>lemma finTwoNonMonotoneWeight_def (σ : Finset (Fin 2)) :
+    finTwoNonMonotoneWeight σ = if σ = {0} then 2 else 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L860">Source · L860 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4558cdd311df450c">
+<h3><a href="#d-4558cdd311df450c">PreAbstractSimplicialComplex.isFaceMonotone_top_finTwo_card</a></h3>
+<p>Positive witness: on the full precomplex ⊤ : PreAbstractSimplicialComplex (Fin 2), the real-valued cardinality weight σ ↦ (σ.card : ℝ) satisfies IsFaceMonotone.</p><pre class="source" tabindex="0"><code>theorem isFaceMonotone_top_finTwo_card :
+    (⊤ : PreAbstractSimplicialComplex (Fin 2)).IsFaceMonotone
+      (fun σ : Finset (Fin 2) ↦ (σ.card : ℝ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L865">Source · L865 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8fcd5c99b2a8f95c">
+<h3><a href="#d-8fcd5c99b2a8f95c">PreAbstractSimplicialComplex.not_isFaceMonotone_top_finTwoNonMonotoneWeight</a></h3>
+<p>Negative witness: on the full precomplex ⊤ : PreAbstractSimplicialComplex (Fin 2), finTwoNonMonotoneWeight fails IsFaceMonotone along {0} ⊆ {0, 1}.</p><pre class="source" tabindex="0"><code>theorem not_isFaceMonotone_top_finTwoNonMonotoneWeight :
+    ¬ (⊤ : PreAbstractSimplicialComplex (Fin 2)).IsFaceMonotone finTwoNonMonotoneWeight</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L872">Source · L872 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4279f02d996ff495">
+<h3><a href="#d-4279f02d996ff495">PreAbstractSimplicialComplex.exists_isFaceMonotone_and_not_isFaceMonotone_finTwo</a></h3>
+<p>Combined positive and negative witness for IsFaceMonotone on ⊤ : PreAbstractSimplicialComplex (Fin 2).</p><pre class="source" tabindex="0"><code>theorem exists_isFaceMonotone_and_not_isFaceMonotone_finTwo :
+    (∃ w : Finset (Fin 2) → ℝ, (⊤ : PreAbstractSimplicialComplex (Fin 2)).IsFaceMonotone w) ∧
+      ∃ w : Finset (Fin 2) → ℝ, ¬ (⊤ : PreAbstractSimplicialComplex (Fin 2)).IsFaceMonotone w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/SimplicialFiltration.lean#L888">Source · L888 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.PersistentHomology.Interleaving/">PaperLib.AlgebraicTopology.PersistentHomology.Interleaving</a><span class="ref muted">Mathlib.Algebra.Field.ZMod</span><span class="ref muted">Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex</span><span class="ref muted">Mathlib.Algebra.Homology.ShortComplex.ModuleCat</span><span class="ref muted">Mathlib.LinearAlgebra.FiniteDimensional.Defs</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Basic</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.Finite</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.Contiguity/">PaperLib.AlgebraicTopology.SimplicialComplex.Contiguity</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

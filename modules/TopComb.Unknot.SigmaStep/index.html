@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.SigmaStep · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>SigmaStep</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>One top simplex of steps S3–S4: Σ ↘ (top of the region) as a sunny chain</h1>
+<p>Steps S3–S4 of a stage of Lemma 23, one top simplex Σ = v * D at a time. The current polyhedron is g |Q|. The region R = cl(Σ \ ⋃ Z) under the blisters collapses onto its topmost points along u = v − ŵ; transported through g this is a sunny chain (TopComb.Stage.sunnyChain_sigma), provided no removed point is a double point of g |Q|.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.SigmaStep</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/SigmaStep.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-08129cdcd13ca598">
+<h3><a href="#d-08129cdcd13ca598">TopComb.Stage.exists_proj_along</a></h3>
+<p>A linear projection whose fibres are exactly the lines x + ℝ u.</p><pre class="source" tabindex="0"><code>theorem exists_proj_along (u : E) :
+    ∃ (p : Submodule ℝ E) (π : E →ᵃ[ℝ] p), (∀ x (t : ℝ), π (x + t • u) = π x) ∧
+      ∀ x y, π x = π y → ∃ t : ℝ, y = x + t • u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/SigmaStep.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-696ebd4808224fc5">
+<h3><a href="#d-696ebd4808224fc5">TopComb.Stage.sunnyChain_sigma</a></h3>
+<p>One top simplex of steps S3–S4, transported.</p><pre class="source" tabindex="0"><code>theorem sunnyChain_sigma {ι κ : Type*} [Finite ι] [Finite κ] {Q : SimplicialComplex ℝ E}
+    (hQ : Q.faces.Finite) {g : E → F × ℝ} (hg : IsPLEmbedding Q g)
+    (hfin : ∀ y : F, {q ∈ g &#39;&#39; Q.space | q.1 = y}.Finite) {Qb : Set F}
+    (hproj : ∀ q ∈ g &#39;&#39; Q.space, q.1 ∈ Qb)
+    {S : Set E} (hSc : Convex ℝ S) (hS : IsClosed S) (hSQ : S ⊆ Q.space)
+    {V : Submodule ℝ E} (hV : ∀ x ∈ S, ∀ y ∈ S, y - x ∈ V) {u : E} (hu : u ≠ 0)
+    (hSint : UInterior S u V)
+    {Z : ι → Set E} (hZc : ∀ i, IsClosed (Z i)) (hZS : ∀ i, Z i ⊆ S)
+    (hint : ∀ i, UInterior (Z i) u V) (hup : ∀ i, UpClosed (Z i) S u)
+    {Δ : κ → Set E} (hΔZ : ∀ k, ∃ i, Δ k ⊆ Z i) (hZΔ : (⋃ i, Z i) = ⋃ k, Δ k)
+    (hadS : ∀ q ∈ Q.faces, (intrinsicInterior ℝ (convexHull ℝ (q : Set E)) ∩ S).Nonempty →
+      convexHull ℝ (q : Set E) ⊆ S)
+    (hadΔ : ∀ q ∈ Q.faces, ∀ k, (intrinsicInterior ℝ (convexHull ℝ (q : Set E)) ∩ Δ k).Nonempty →
+      convexHull ℝ (q : Set E) ⊆ Δ k)
+    (hloc : ∀ x ∈ region S Z, x ∉ Cyl.topSet (region S Z) u → ∀ q ∈ Q.faces,
+      x ∈ convexHull ℝ (q : Set E) → convexHull ℝ (q : Set E) ⊆ S)
+    (hnd : ∀ x ∈ region S Z, x ∉ Cyl.topSet (region S Z) u → g x ∉ doublePts (g &#39;&#39; Q.space)) :
+    SunnyChain Qb (g &#39;&#39; Q.space)
+        (g &#39;&#39; (Q.space \ (region S Z \ Cyl.topSet (region S Z) u))) ∧
+      ∃ Q&#39; : SimplicialComplex ℝ E, Q&#39;.faces.Finite ∧ IsPLEmbedding Q&#39; g ∧
+        Q&#39;.space = Q.space \ (region S Z \ Cyl.topSet (region S Z) u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/SigmaStep.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L718">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8bb405344b353cf5">
+<h3><a href="#d-8bb405344b353cf5">TopComb.Stage.sunnyChain_blister</a></h3>
+<p>One blister of step S5, transported. The blister Z (convex, a union of pieces Δ k to which Q is adapted) collapses along u&#39; onto its topmost points T. Freeness comes from the local hypothesis hloc: near each removed point the current polyhedron lies in Z.</p><pre class="source" tabindex="0"><code>theorem sunnyChain_blister {κ : Type*} {Q : SimplicialComplex ℝ E}
+    (hQ : Q.faces.Finite) {g : E → F × ℝ} (hg : IsPLEmbedding Q g)
+    (hfin : ∀ y : F, {q ∈ g &#39;&#39; Q.space | q.1 = y}.Finite) {Qb : Set F}
+    (hproj : ∀ q ∈ g &#39;&#39; Q.space, q.1 ∈ Qb) {Z : Set E} (hZc : Convex ℝ Z) (hZQ : Z ⊆ Q.space)
+    {Δ : κ → Set E} (hΔZ : ∀ k, Δ k ⊆ Z) (hZΔ : Z ⊆ ⋃ k, Δ k)
+    (hadΔ : ∀ q ∈ Q.faces, ∀ k, (intrinsicInterior ℝ (convexHull ℝ (q : Set E)) ∩ Δ k).Nonempty →
+      convexHull ℝ (q : Set E) ⊆ Δ k)
+    {u : E} (hu : u ≠ 0) (htop : IsClosed (Cyl.topSet Z u))
+    (hloc : ∀ x ∈ Z \ Cyl.topSet Z u, ∃ ε &gt; (0 : ℝ), Metric.ball x ε ∩ Q.space ⊆ Z)
+    (hsunny : SunnyRemoval (g &#39;&#39; Q.space) (g &#39;&#39; (Q.space \ (Z \ Cyl.topSet Z u)))) :
+    SunnyChain Qb (g &#39;&#39; Q.space) (g &#39;&#39; (Q.space \ (Z \ Cyl.topSet Z u))) ∧
+      ∃ Q&#39; : SimplicialComplex ℝ E, Q&#39;.faces.Finite ∧ IsPLEmbedding Q&#39; g ∧
+        Q&#39;.space = Q.space \ (Z \ Cyl.topSet Z u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/SigmaStep.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L724">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Unknot.RegionCollapse/">TopComb.Unknot.RegionCollapse</a><a class="ref" href="../../modules/TopComb.Unknot.SigmaRegion/">TopComb.Unknot.SigmaRegion</a><a class="ref" href="../../modules/TopComb.Unknot.NonverticalSimplex/">TopComb.Unknot.NonverticalSimplex</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Unknot.Lemma23Base/">TopComb.Unknot.Lemma23Base</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

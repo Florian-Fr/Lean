@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.AKS.Model · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Model</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The model V = W_r ⊕ W_r</h1>
+<p>V ⊆ ℝ^{r × 2} is the subspace of matrices with zero column sums, with the Euclidean inner product. 𝔖_r acts by permuting rows (actV), and J (u, v) = (-v, u) (JV) is a complex structure commuting with the action.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.AKS.Model</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-6f151dc981eb2280">
+<h3><a href="#d-6f151dc981eb2280">TopComb.AKS.EE</a></h3>
+<p>ℝ^{r × 2} with the Euclidean norm.</p><pre class="source" tabindex="0"><code>abbrev EE (r : ℕ) := EuclideanSpace ℝ (Fin r × Fin 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f94103d6bdce6008">
+<h3><a href="#d-f94103d6bdce6008">TopComb.AKS.Vsub</a></h3>
+<p>V: zero column sums.</p><pre class="source" tabindex="0"><code>def Vsub (r : ℕ) : Submodule ℝ (EE r) where
+  carrier := {x | ∀ k, ∑ i, x (i, k) = 0}
+  add_mem&#39; {x y} hx hy k := by simp [Finset.sum_add_distrib, hx k, hy k]
+  zero_mem&#39; k := by simp
+  smul_mem&#39; c x hx k := by simp [← Finset.mul_sum, hx k]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d23d8b0a3ccb3d82">
+<h3><a href="#d-d23d8b0a3ccb3d82">TopComb.AKS.VV</a></h3>
+<p>V = W_r ⊕ W_r.</p><pre class="source" tabindex="0"><code>abbrev VV (r : ℕ) := ↥(Vsub r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ec2b0c3162e22e3">
+<h3><a href="#d-2ec2b0c3162e22e3">TopComb.AKS.inner_EE</a></h3>
+<pre class="source" tabindex="0"><code>theorem inner_EE (x y : EE r) : @inner ℝ _ _ x y = ∑ ik, x ik * y ik</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1323c9179f55ede7">
+<h3><a href="#d-1323c9179f55ede7">TopComb.AKS.inner_VV</a></h3>
+<pre class="source" tabindex="0"><code>theorem inner_VV (x y : VV r) : @inner ℝ _ _ x y = ∑ ik, (x : EE r) ik * (y : EE r) ik</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2be354b6db471bee">
+<h3><a href="#d-2be354b6db471bee">TopComb.AKS.norm_sq_VV</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_sq_VV (x : VV r) : ‖x‖ ^ 2 = ∑ ik, (x : EE r) ik ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-813cd3804577a2d6">
+<h3><a href="#d-813cd3804577a2d6">TopComb.AKS.VV_ext</a></h3>
+<pre class="source" tabindex="0"><code>theorem VV_ext {x y : VV r} (h : ∀ ik, (x : EE r) ik = (y : EE r) ik) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5716691348deaf1a">
+<h3><a href="#d-5716691348deaf1a">TopComb.AKS.actE</a></h3>
+<p>Row permutation on ℝ^{r × 2}.</p><pre class="source" tabindex="0"><code>def actE (σ : Equiv.Perm (Fin r)) (x : EE r) : EE r :=
+  WithLp.toLp 2 fun ik =&gt; x (σ⁻¹ ik.1, ik.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd590d9cfbad8aa4">
+<h3><a href="#d-bd590d9cfbad8aa4">TopComb.AKS.actE_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem actE_apply (σ : Equiv.Perm (Fin r)) (x : EE r) (ik : Fin r × Fin 2) :
+    actE σ x ik = x (σ⁻¹ ik.1, ik.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-008e12e79e177986">
+<h3><a href="#d-008e12e79e177986">TopComb.AKS.actE_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem actE_mem (σ : Equiv.Perm (Fin r)) {x : EE r} (hx : x ∈ Vsub r) : actE σ x ∈ Vsub r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74e4190e6a7cd161">
+<h3><a href="#d-74e4190e6a7cd161">TopComb.AKS.actVlin</a></h3>
+<p>The action on V as a linear map.</p><pre class="source" tabindex="0"><code>def actVlin (σ : Equiv.Perm (Fin r)) : VV r →ₗ[ℝ] VV r where
+  toFun x := ⟨actE σ x, actE_mem σ x.2⟩
+  map_add&#39; x y := VV_ext fun ik =&gt; by simp
+  map_smul&#39; c x := VV_ext fun ik =&gt; by simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef4c7759c1a98a03">
+<h3><a href="#d-ef4c7759c1a98a03">TopComb.AKS.actVlin_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem actVlin_apply (σ : Equiv.Perm (Fin r)) (x : VV r) (ik : Fin r × Fin 2) :
+    ((actVlin σ x : VV r) : EE r) ik = (x : EE r) (σ⁻¹ ik.1, ik.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-255bfa4d0bb57144">
+<h3><a href="#d-255bfa4d0bb57144">TopComb.AKS.actVlin_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem actVlin_mul (σ τ : Equiv.Perm (Fin r)) (x : VV r) :
+    actVlin (σ * τ) x = actVlin σ (actVlin τ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a225ef08a6acc3d6">
+<h3><a href="#d-a225ef08a6acc3d6">TopComb.AKS.actVlin_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem actVlin_one (x : VV r) : actVlin 1 x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21146471f5a8cb10">
+<h3><a href="#d-21146471f5a8cb10">TopComb.AKS.norm_actVlin</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_actVlin (σ : Equiv.Perm (Fin r)) (x : VV r) : ‖actVlin σ x‖ = ‖x‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-461d504f8efb0cc9">
+<h3><a href="#d-461d504f8efb0cc9">TopComb.AKS.actV</a></h3>
+<p>The action on V as a linear isometry equivalence.</p><pre class="source" tabindex="0"><code>def actV (σ : Equiv.Perm (Fin r)) : VV r ≃ₗᵢ[ℝ] VV r where
+  toLinearEquiv := LinearEquiv.ofLinearMap (actVlin σ) (actVlin σ⁻¹)
+    (LinearMap.ext fun x =&gt; by simp [← actVlin_mul, actVlin_one])
+    (LinearMap.ext fun x =&gt; by simp [← actVlin_mul, actVlin_one])
+  norm_map&#39; := norm_actVlin σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb3967d47d628295">
+<h3><a href="#d-eb3967d47d628295">TopComb.AKS.actV_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem actV_apply (σ : Equiv.Perm (Fin r)) (x : VV r) (ik : Fin r × Fin 2) :
+    ((actV σ x : VV r) : EE r) ik = (x : EE r) (σ⁻¹ ik.1, ik.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74cd6986370b4ec3">
+<h3><a href="#d-74cd6986370b4ec3">TopComb.AKS.actV_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem actV_mul (σ τ : Equiv.Perm (Fin r)) (x : VV r) : actV (σ * τ) x = actV σ (actV τ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12e110ae5f2bfd7a">
+<h3><a href="#d-12e110ae5f2bfd7a">TopComb.AKS.actV_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem actV_one (x : VV r) : actV 1 x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eda3f8ead0a98e2c">
+<h3><a href="#d-eda3f8ead0a98e2c">TopComb.AKS.JE</a></h3>
+<p>J (u, v) = (-v, u) on ℝ^{r × 2}.</p><pre class="source" tabindex="0"><code>def JE (x : EE r) : EE r :=
+  WithLp.toLp 2 fun ik =&gt; if ik.2 = 0 then -x (ik.1, 1) else x (ik.1, 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2b89f42a78b3422">
+<h3><a href="#d-e2b89f42a78b3422">TopComb.AKS.JE_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem JE_mem {x : EE r} (hx : x ∈ Vsub r) : JE x ∈ Vsub r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24760982a5bdc0e1">
+<h3><a href="#d-24760982a5bdc0e1">TopComb.AKS.JVlin</a></h3>
+<p>J on V.</p><pre class="source" tabindex="0"><code>def JVlin : VV r →ₗ[ℝ] VV r where
+  toFun x := ⟨JE x, JE_mem x.2⟩
+  map_add&#39; x y := VV_ext fun ik =&gt; by
+    simp only [JE, Submodule.coe_add, PiLp.add_apply]
+    split_ifs &lt;;&gt; ring
+  map_smul&#39; c x := VV_ext fun ik =&gt; by
+    simp only [JE, Submodule.coe_smul, PiLp.smul_apply, smul_eq_mul, RingHom.id_apply]
+    split_ifs &lt;;&gt; ring</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33e2bce32ee4febd">
+<h3><a href="#d-33e2bce32ee4febd">TopComb.AKS.JV</a></h3>
+<p>J as a continuous linear map.</p><pre class="source" tabindex="0"><code>def JV (r : ℕ) : VV r →L[ℝ] VV r := LinearMap.toContinuousLinearMap JVlin</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e99d9b60f7948d0d">
+<h3><a href="#d-e99d9b60f7948d0d">TopComb.AKS.JV_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem JV_apply (x : VV r) (ik : Fin r × Fin 2) :
+    ((JV r x : VV r) : EE r) ik = if ik.2 = 0 then -(x : EE r) (ik.1, 1) else (x : EE r) (ik.1, 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05a4374549f40bd8">
+<h3><a href="#d-05a4374549f40bd8">TopComb.AKS.inner_JV_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem inner_JV_self (y : VV r) : @inner ℝ _ _ (JV r y) y = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32540a9a1d336eea">
+<h3><a href="#d-32540a9a1d336eea">TopComb.AKS.norm_JV</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_JV (y : VV r) : ‖JV r y‖ = ‖y‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-750e918e0fcab54d">
+<h3><a href="#d-750e918e0fcab54d">TopComb.AKS.JV_actV</a></h3>
+<pre class="source" tabindex="0"><code>theorem JV_actV (σ : Equiv.Perm (Fin r)) (x : VV r) : JV r (actV σ x) = actV σ (JV r x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bae6bc9c9bbb3a8">
+<h3><a href="#d-5bae6bc9c9bbb3a8">TopComb.AKS.Idx</a></h3>
+<p>The index set: a step s and a kk s-subset A.</p><pre class="source" tabindex="0"><code>abbrev Idx (r : ℕ) := Σ s : S, {A : Finset (Fin r) // A.card = kk s}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ae8f8b98525e1e4">
+<h3><a href="#d-3ae8f8b98525e1e4">TopComb.AKS.coef</a></h3>
+<p>c_i = r - k on A, -k off A.</p><pre class="source" tabindex="0"><code>def coef (k : ℕ) (A : Finset (Fin r)) (i : Fin r) : ℝ := if i ∈ A then (r : ℝ) - k else -(k : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4ba033a96ae0160">
+<h3><a href="#d-e4ba033a96ae0160">TopComb.AKS.zpt</a></h3>
+<p>The unnormalized point.</p><pre class="source" tabindex="0"><code>def zpt (k : ℕ) (t : ℝ) (A : Finset (Fin r)) : EE r :=
+  WithLp.toLp 2 fun ik =&gt; coef k A ik.1 * (if ik.2 = 0 then cos t else sin t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe76ef9268c73ea8">
+<h3><a href="#d-fe76ef9268c73ea8">TopComb.AKS.sum_coef</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_coef {k : ℕ} {A : Finset (Fin r)} (hA : A.card = k) : ∑ i, coef k A i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8bd940627758bf9b">
+<h3><a href="#d-8bd940627758bf9b">TopComb.AKS.zpt_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem zpt_mem {k : ℕ} {t : ℝ} {A : Finset (Fin r)} (hA : A.card = k) : zpt k t A ∈ Vsub r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L185">Source · L185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1191707ad0b3c84">
+<h3><a href="#d-c1191707ad0b3c84">TopComb.AKS.sum_coef_sq</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_coef_sq {k : ℕ} {A : Finset (Fin r)} (hA : A.card = k) (hk : k ≤ r) :
+    ∑ i, coef k A i ^ 2 = k * (r - k) * r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58538a80689c2291">
+<h3><a href="#d-58538a80689c2291">TopComb.AKS.norm_sq_zpt</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_sq_zpt {k : ℕ} {t : ℝ} {A : Finset (Fin r)} (hA : A.card = k) (hk : k ≤ r) :
+    ‖zpt k t A‖ ^ 2 = k * (r - k) * r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aef4fa53ec6b6be3">
+<h3><a href="#d-aef4fa53ec6b6be3">TopComb.AKS.nrm</a></h3>
+<p>The normalization constant ‖z‖ = √(k (r - k) r).</p><pre class="source" tabindex="0"><code>def nrm (r k : ℕ) : ℝ := Real.sqrt (k * (r - k) * r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1baf534b9cb18db">
+<h3><a href="#d-f1baf534b9cb18db">TopComb.AKS.norm_zpt</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_zpt {k : ℕ} {t : ℝ} {A : Finset (Fin r)} (hA : A.card = k) (hk : k ≤ r) :
+    ‖zpt k t A‖ = nrm r k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84b57cd6ed50c3c9">
+<h3><a href="#d-84b57cd6ed50c3c9">TopComb.AKS.nrm_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem nrm_pos {k : ℕ} (hk1 : 1 ≤ k) (hk2 : k &lt; r) : 0 &lt; nrm r k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36ebd0b5d19efc6b">
+<h3><a href="#d-36ebd0b5d19efc6b">TopComb.AKS.pt</a></h3>
+<p>The point y_{s,A}, a unit vector of V.</p><pre class="source" tabindex="0"><code>def pt (p : Idx kk r) : VV r :=
+  (nrm r (kk p.1))⁻¹ • ⟨zpt (kk p.1) (θ p.1) p.2.1, zpt_mem p.2.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L227">Source · L227 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1eafd09a1cb24ec">
+<h3><a href="#d-d1eafd09a1cb24ec">TopComb.AKS.pt_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem pt_apply (p : Idx kk r) (ik : Fin r × Fin 2) :
+    ((pt (θ := θ) p : VV r) : EE r) ik =
+      (nrm r (kk p.1))⁻¹ * (coef (kk p.1) p.2.1 ik.1 * (if ik.2 = 0 then cos (θ p.1)
+        else sin (θ p.1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-86a1a8a592355f7a">
+<h3><a href="#d-86a1a8a592355f7a">TopComb.AKS.norm_pt</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_pt (hk : ∀ s, 1 ≤ kk s ∧ kk s &lt; r) (p : Idx kk r) : ‖pt (θ := θ) p‖ = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f78a5d703ddf6b15">
+<h3><a href="#d-f78a5d703ddf6b15">TopComb.AKS.coef_pos_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem coef_pos_iff {k : ℕ} (hk1 : 1 ≤ k) (hk2 : k &lt; r) {A : Finset (Fin r)} {i : Fin r} :
+    0 &lt; coef k A i ↔ i ∈ A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L242">Source · L242 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8bba29955c226c07">
+<h3><a href="#d-8bba29955c226c07">TopComb.AKS.pt_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem pt_injective (hk : ∀ s, 1 ≤ kk s ∧ kk s &lt; r) (hθ : ∀ s, 0 &lt; θ s ∧ θ s &lt; π)
+    (hinj : Function.Injective θ) : Function.Injective (pt (kk := kk) (θ := θ) (r := r))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L251">Source · L251 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a728db5b4550cf6e">
+<h3><a href="#d-a728db5b4550cf6e">TopComb.AKS.permIdx</a></h3>
+<p>The action of 𝔖_r on the index set.</p><pre class="source" tabindex="0"><code>def permIdx (σ : Equiv.Perm (Fin r)) : Equiv.Perm (Idx kk r) where
+  toFun p := ⟨p.1, ⟨p.2.1.map σ.toEmbedding, by rw [Finset.card_map]; exact p.2.2⟩⟩
+  invFun p := ⟨p.1, ⟨p.2.1.map σ.symm.toEmbedding, by rw [Finset.card_map]; exact p.2.2⟩⟩
+  left_inv p := by
+    rcases p with ⟨s, A, hA⟩
+    simp only [Finset.map_map]
+    congr
+    ext i; simp
+  right_inv p := by
+    rcases p with ⟨s, A, hA⟩
+    simp only [Finset.map_map]
+    congr
+    ext i; simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L300">Source · L300 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13deae204ae8f98e">
+<h3><a href="#d-13deae204ae8f98e">TopComb.AKS.pt_perm</a></h3>
+<pre class="source" tabindex="0"><code>theorem pt_perm (σ : Equiv.Perm (Fin r)) (p : Idx kk r) :
+    pt (θ := θ) (permIdx σ p) = actV σ (pt (θ := θ) p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L314">Source · L314 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aac14dc7456c7f0f">
+<h3><a href="#d-aac14dc7456c7f0f">TopComb.AKS.exists_sep</a></h3>
+<p>Finitely many distinct points are 2δ-separated for some 0 &lt; δ &lt; 1.</p><pre class="source" tabindex="0"><code>theorem exists_sep {ι M : Type*} [Fintype ι] [MetricSpace M] (f : ι → M)
+    (hf : Function.Injective f) :
+    ∃ δ : ℝ, 0 &lt; δ ∧ δ &lt; 1 ∧ ∀ i j, i ≠ j → 2 * δ ≤ dist (f i) (f j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/AKS/Model.lean#L325">Source · L325 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic</span><span class="ref muted">Mathlib.Data.Fintype.Powerset</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.AKS.Assembly/">TopComb.AKS.Assembly</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Analysis.BrouwerDegree.Basic · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>Basic</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Euclidean Brouwer Degree on Open Domains of Finite-Dimensional Real Normed Spaces</h1>
+<p>This module defines the universe-polymorphic integer Brouwer degree TauCeti.brouwerDegree f Ω p for maps f : E → E on open subsets Ω ⊆ E of an arbitrary finite-dimensional real normed space E via TauCeti.HomologicalOrientation.localDegree on EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) and establishes fundamental-class pushforward along open embeddings, nonlinear homeomorphism and continuous-linear-equivalence conjugation invariance, fiber compactness, Kronecker existence, normalization, translat…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Analysis.BrouwerDegree.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-08d7728ea6fcf496">
+<h3><a href="#d-08d7728ea6fcf496">TauCeti.isCompact_preimage_of_isOpenEmbedding_subset_range</a></h3>
+<p>If j : M₁ → M₂ is an open embedding and A₂ ⊆ M₂ is a compact subset contained in Set.range j, then the preimage j ⁻¹&#39; A₂ is compact in M₁.</p><pre class="source" tabindex="0"><code>theorem isCompact_preimage_of_isOpenEmbedding_subset_range {M₁ M₂ : Type*}
+    [TopologicalSpace M₁] [TopologicalSpace M₂] {j : M₁ → M₂} (hj : IsOpenEmbedding j)
+    {A₂ : Set M₂} (hA₂ : IsCompact A₂) (hrange : A₂ ⊆ range j) :
+    IsCompact (j ⁻¹&#39; A₂)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6bd4b0392d833b6a">
+<h3><a href="#d-6bd4b0392d833b6a">TauCeti.localHomologyMap_fundamentalClassOn_comap</a></h3>
+<p>Pushforward of the fundamental class along an open embedding j : M₁ → M₂ between Hausdorff manifolds modeled on V onto a compact subset A₂ ⊆ Set.range j, with respect to a homological orientation o of M₂ in degree d = Module.finrank ℝ V and its pullback o.comap hj on M₁.</p><pre class="source" tabindex="0"><code>theorem localHomologyMap_fundamentalClassOn_comap {M₁ M₂ : Type}
+    [TopologicalSpace M₁] [T2Space M₁] [ChartedSpace V M₁]
+    [TopologicalSpace M₂] [T2Space M₂] [ChartedSpace V M₂]
+    (hd : finrank ℝ V = d) (o : HomologicalOrientation M₂ V d)
+    (j : C(M₁, M₂)) (hj : IsOpenEmbedding j) {A₂ : Set M₂}
+    (hA₂ : IsCompact A₂) (hrange : A₂ ⊆ range j) :
+    localHomologyMap (ModuleCat.of ℤ (ULift.{0} ℤ)) j subset_rfl d
+      ((o.comap hj).fundamentalClassOn hd
+        (isCompact_preimage_of_isOpenEmbedding_subset_range hj hA₂ hrange)) =
+      o.fundamentalClassOn hd hA₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7a919041c8c5f86">
+<h3><a href="#d-d7a919041c8c5f86">TauCeti.localDegree_comap_homeomorph</a></h3>
+<p>Transport of TauCeti.HomologicalOrientation.localDegree across homeomorphisms ψ₁ : M₁ ≃ₜ M₂ and ψ₂ : N₁ ≃ₜ N₂ between Hausdorff manifolds modeled on V intertwining continuous maps g₁ : C(M₁, N₁) and g₂ : C(M₂, N₂).</p><pre class="source" tabindex="0"><code>theorem localDegree_comap_homeomorph {M₁ M₂ N₁ N₂ : Type}
+    [TopologicalSpace M₁] [T2Space M₁] [ChartedSpace V M₁]
+    [TopologicalSpace M₂] [T2Space M₂] [ChartedSpace V M₂]
+    [TopologicalSpace N₁] [T2Space N₁] [ChartedSpace V N₁]
+    [TopologicalSpace N₂] [T2Space N₂] [ChartedSpace V N₂]
+    (hd : finrank ℝ V = d) (oM : HomologicalOrientation M₂ V d)
+    (oN : HomologicalOrientation N₂ V d) (ψ₁ : M₁ ≃ₜ M₂) (ψ₂ : N₁ ≃ₜ N₂)
+    {g₁ : C(M₁, N₁)} {g₂ : C(M₂, N₂)} (hcomm : ∀ x, ψ₂ (g₁ x) = g₂ (ψ₁ x)) (q : N₁) :
+    (oM.comap ψ₁.isOpenEmbedding).localDegree (oN.comap ψ₂.isOpenEmbedding) hd g₁ q =
+      oM.localDegree oN hd g₂ (ψ₂ q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-007a6f6a683830a5">
+<h3><a href="#d-007a6f6a683830a5">TauCeti.openDegreeWith</a></h3>
+<p>Local homological degree deg_o(g, U, q) ∈ ℤ of a map g : V → V continuous on an open subset U : Opens V at a target point q ∈ V, computed via TauCeti.HomologicalOrientation.localDegree with respect to a homological orientation o of V in degree d = Module.finrank ℝ V and its pullback o.comap U.isOpenEmbedding&#39; to U.</p><pre class="source" tabindex="0"><code>def openDegreeWith (hd : finrank ℝ V = d) (o : HomologicalOrientation V V d)
+    (U : Opens V) (g : V → V) (hg : ContinuousOn g U) (q : V) : ℤ :=
+  (o.comap U.isOpenEmbedding&#39;).localDegree o hd
+    ⟨fun x : U ↦ g x.1, hg.comp_continuous continuous_subtype_val fun x ↦ x.2⟩ q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2db870fa02a74aa">
+<h3><a href="#d-f2db870fa02a74aa">TauCeti.openDegreeWith_def</a></h3>
+<p>Explicit formula for TauCeti.openDegreeWith in terms of TauCeti.HomologicalOrientation.localDegree.</p><pre class="source" tabindex="0"><code>theorem openDegreeWith_def (hd : finrank ℝ V = d) (o : HomologicalOrientation V V d)
+    (U : Opens V) (g : V → V) (hg : ContinuousOn g U) (q : V) :
+    openDegreeWith hd o U g hg q =
+      (o.comap U.isOpenEmbedding&#39;).localDegree o hd
+        ⟨fun x : U ↦ g x.1, hg.comp_continuous continuous_subtype_val fun x ↦ x.2⟩ q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f82d7fd5813d6e4">
+<h3><a href="#d-2f82d7fd5813d6e4">TauCeti.openDegreeWith_eq</a></h3>
+<p>Orientation independence: TauCeti.openDegreeWith is independent of the choice of homological orientation on V in degree d = Module.finrank ℝ V.</p><pre class="source" tabindex="0"><code>theorem openDegreeWith_eq (hd : finrank ℝ V = d) (o₁ o₂ : HomologicalOrientation V V d)
+    (U : Opens V) (g : V → V) (hg : ContinuousOn g U) (q : V) :
+    openDegreeWith hd o₁ U g hg q = openDegreeWith hd o₂ U g hg q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-481e08ea8559f07c">
+<h3><a href="#d-481e08ea8559f07c">TauCeti.openDegreeWith_conj_homeomorph</a></h3>
+<p>Homeomorphism conjugation invariance of openDegreeWith: conjugating (g, U, q) by any homeomorphism ψ : V ≃ₜ V preserves TauCeti.openDegreeWith.</p><pre class="source" tabindex="0"><code>theorem openDegreeWith_conj_homeomorph (hd : finrank ℝ V = d)
+    (o : HomologicalOrientation V V d) (ψ : V ≃ₜ V) (U : Opens V)
+    (g : V → V) (hg : ContinuousOn g U) (q : V) :
+    openDegreeWith hd o ⟨ψ &#39;&#39; (U : Set V), ψ.isOpen_image.2 U.isOpen⟩ (ψ ∘ g ∘ ψ.symm)
+      (ψ.continuous.comp_continuousOn &lt;| hg.comp ψ.symm.continuous.continuousOn
+        (mapsTo_image_iff.2 fun x hx ↦
+          @Eq.substr _ (· ∈ (U : Set V)) _ _ (ψ.symm_apply_apply x) hx))
+      (ψ q) = openDegreeWith hd o U g hg q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L244">Source · L244 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d3dc21187c88d6a">
+<h3><a href="#d-9d3dc21187c88d6a">TauCeti.brouwerDegree</a></h3>
+<p>The Brouwer degree deg(f, Ω, p) ∈ ℤ of a map f : E → E on a subset Ω ⊆ E at a target value p ∈ E in a finite-dimensional real normed space E. When Ω is open, f is continuous on Ω, and the fiber {x ∈ Ω | f x = p} is compact (in particular when Ω is bounded and open, f is continuous on closure Ω, and p ∉ f &#39;&#39; frontier Ω), this integer equals the local homological degree of L ∘ f ∘ L⁻¹ on L &#39;&#39; Ω at L p for any continuous linear equivalence L : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) and any homological orientation of EuclideanSpace ℝ (Fin (Module.finrank ℝ E)). When Ω is not open, f is not continuous on Ω, or the fiber in Ω is not compact, brouwerDegree f Ω p = 0.</p><pre class="source" tabindex="0"><code>def brouwerDegree {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (f : E → E) (Ω : Set E) (p : E) : ℤ := by
+  classical
+  exact if h : IsOpen Ω ∧ ContinuousOn f Ω then
+    let L := toEuclideanFinrank E
+    euclideanOpenDegree (finrank ℝ E) (cleImageOpens L h.1)
+      (L ∘ f ∘ L.symm) (continuousOn_conj_cle L h.2) (L p)
+  else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L323">Source · L323 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae1fb387dc77bab3">
+<h3><a href="#d-ae1fb387dc77bab3">TauCeti.brouwerDegree_def</a></h3>
+<p>Explicit characterization of TauCeti.brouwerDegree via any continuous linear equivalence L : E ≃L[ℝ] EuclideanSpace ℝ (Fin d) and any homological orientation o on EuclideanSpace ℝ (Fin d).</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_def (f : E → E) (Ω : Set E) (p : E) {d : ℕ}
+    (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+    (o : HomologicalOrientation (EuclideanSpace ℝ (Fin d)) (EuclideanSpace ℝ (Fin d)) d) :
+    brouwerDegree f Ω p =
+      @dite ℤ (IsOpen Ω ∧ ContinuousOn f Ω) (Classical.propDecidable _)
+        (fun h ↦
+          let U : Opens (EuclideanSpace ℝ (Fin d)) := ⟨L &#39;&#39; Ω, L.toHomeomorph.isOpen_image.2 h.1⟩
+          (o.comap U.isOpenEmbedding&#39;).localDegree o (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := d))
+            ⟨fun y : U ↦ L (f (L.symm y.1)),
+              L.continuous.comp &lt;| h.2.comp_continuous
+                (L.symm.continuous.comp continuous_subtype_val) fun y ↦ by
+                  rcases y.2 with ⟨x, hx, hxy⟩
+                  rwa [← hxy, L.symm_apply_apply]⟩
+            (L p))
+        (fun _ ↦ 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L339">Source · L339 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8c797a06e77adc67">
+<h3><a href="#d-8c797a06e77adc67">TauCeti.brouwerDegree_euclideanSpace_eq_localDegree</a></h3>
+<p>On EuclideanSpace ℝ (Fin d), TauCeti.brouwerDegree agrees with TauCeti.HomologicalOrientation.localDegree for any homological orientation o of EuclideanSpace ℝ (Fin d).</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_euclideanSpace_eq_localDegree {d : ℕ}
+    (o : HomologicalOrientation (EuclideanSpace ℝ (Fin d)) (EuclideanSpace ℝ (Fin d)) d)
+    {f : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω) (hf : ContinuousOn f Ω)
+    (p : EuclideanSpace ℝ (Fin d)) :
+    brouwerDegree f Ω p =
+      (o.comap (⟨Ω, hΩ⟩ : Opens (EuclideanSpace ℝ (Fin d))).isOpenEmbedding&#39;).localDegree o
+        (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := d))
+        ⟨fun x : (⟨Ω, hΩ⟩ : Opens (EuclideanSpace ℝ (Fin d))) ↦ f x.1,
+          hf.comp_continuous continuous_subtype_val fun x ↦ x.2⟩
+        p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L386">Source · L386 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be9a5c0bff5cffad">
+<h3><a href="#d-be9a5c0bff5cffad">TauCeti.brouwerDegree_of_not_isOpen</a></h3>
+<p>The Brouwer degree vanishes when Ω is not open.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_of_not_isOpen {f : E → E} {Ω : Set E} {p : E} (hΩ : ¬IsOpen Ω) :
+    brouwerDegree f Ω p = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L401">Source · L401 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30f4ca57ece1d355">
+<h3><a href="#d-30f4ca57ece1d355">TauCeti.brouwerDegree_of_not_continuousOn</a></h3>
+<p>The Brouwer degree vanishes when f is not continuous on Ω.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_of_not_continuousOn {f : E → E} {Ω : Set E} {p : E}
+    (hf : ¬ContinuousOn f Ω) : brouwerDegree f Ω p = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L406">Source · L406 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-debea0b8458c7af5">
+<h3><a href="#d-debea0b8458c7af5">TauCeti.brouwerDegree_empty</a></h3>
+<p>The Brouwer degree on the empty domain vanishes.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_empty (f : E → E) (p : E) : brouwerDegree f ∅ p = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L412">Source · L412 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e9680a10cfee5bbb">
+<h3><a href="#d-e9680a10cfee5bbb">TauCeti.brouwerDegree_of_not_isCompact_preimage</a></h3>
+<p>The Brouwer degree vanishes when the fiber {x : ↥Ω | f x = p} is not compact.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_of_not_isCompact_preimage {f : E → E} {Ω : Set E} {p : E}
+    (hnc : ¬IsCompact ((Ω.domRestrict f) ⁻¹&#39; {p})) :
+    brouwerDegree f Ω p = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L422">Source · L422 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f31e2a9f8fbdaae3">
+<h3><a href="#d-f31e2a9f8fbdaae3">TauCeti.brouwerDegree_congr_on</a></h3>
+<p>Restriction congruence: maps agreeing on Ω have equal Brouwer degree on Ω.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_congr_on {f g : E → E} {Ω : Set E} {p : E} (hfg : EqOn f g Ω) :
+    brouwerDegree f Ω p = brouwerDegree g Ω p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L441">Source · L441 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0508f43913c7a7f">
+<h3><a href="#d-b0508f43913c7a7f">TauCeti.brouwerDegree_conj_homeomorph</a></h3>
+<p>Nonlinear homeomorphism conjugation invariance: conjugating (f, Ω, p) by any homeomorphism ψ : E ≃ₜ F between finite-dimensional real normed spaces preserves the Brouwer degree.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_conj_homeomorph {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [FiniteDimensional ℝ F] (ψ : E ≃ₜ F) (f : E → E) (Ω : Set E) (p : E) :
+    brouwerDegree (ψ ∘ f ∘ ψ.symm) (ψ &#39;&#39; Ω) (ψ p) = brouwerDegree f Ω p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L459">Source · L459 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9afe4949d9fc614f">
+<h3><a href="#d-9afe4949d9fc614f">TauCeti.brouwerDegree_conj_continuousLinearEquiv</a></h3>
+<p>Conjugation invariance: conjugating (f, Ω, p) by any continuous linear equivalence Φ : E ≃L[ℝ] F between finite-dimensional real normed spaces preserves the Brouwer degree.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_conj_continuousLinearEquiv {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [FiniteDimensional ℝ F] (Φ : E ≃L[ℝ] F) (f : E → E) (Ω : Set E) (p : E) :
+    brouwerDegree (Φ ∘ f ∘ Φ.symm) (Φ &#39;&#39; Ω) (Φ p) = brouwerDegree f Ω p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L498">Source · L498 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb5710d368525894">
+<h3><a href="#d-cb5710d368525894">TauCeti.zeros_eq_closure_zeros_of_notMem_image_frontier</a></h3>
+<p>On an open set Ω where p ∉ f &#39;&#39; frontier Ω, the fiber {x ∈ Ω | f x = p} coincides with the fiber {x ∈ closure Ω | f x = p} on the closure.</p><pre class="source" tabindex="0"><code>theorem zeros_eq_closure_zeros_of_notMem_image_frontier {E F : Type*} [TopologicalSpace E]
+    {f : E → F} {Ω : Set E} {p : F} (hΩ : IsOpen Ω) (hp : p ∉ f &#39;&#39; frontier Ω) :
+    {x ∈ Ω | f x = p} = {x ∈ closure Ω | f x = p}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L509">Source · L509 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a44855da588c2c31">
+<h3><a href="#d-a44855da588c2c31">TauCeti.isCompact_zeros_of_notMem_image_frontier</a></h3>
+<p>On a bounded open set Ω where f is continuous on closure Ω and avoids p on frontier Ω, the zero set {x ∈ Ω | f x = p} is compact in E.</p><pre class="source" tabindex="0"><code>theorem isCompact_zeros_of_notMem_image_frontier {f : E → E} {Ω : Set E} {p : E}
+    (hΩ : IsOpen Ω) (hbdd : Bornology.IsBounded Ω) (hf : ContinuousOn f (closure Ω))
+    (hp : p ∉ f &#39;&#39; frontier Ω) :
+    IsCompact {x ∈ Ω | f x = p}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L523">Source · L523 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77e2ac032f4b366c">
+<h3><a href="#d-77e2ac032f4b366c">TauCeti.isCompact_subtype_zeros_of_notMem_image_frontier</a></h3>
+<p>On a bounded open set Ω where f is continuous on closure Ω and avoids p on frontier Ω, the subtype fiber (Ω.domRestrict f) ⁻¹&#39; {p} is compact in ↥Ω.</p><pre class="source" tabindex="0"><code>theorem isCompact_subtype_zeros_of_notMem_image_frontier {f : E → E} {Ω : Set E} {p : E}
+    (hΩ : IsOpen Ω) (hbdd : Bornology.IsBounded Ω) (hf : ContinuousOn f (closure Ω))
+    (hp : p ∉ f &#39;&#39; frontier Ω) :
+    IsCompact ((Ω.domRestrict f) ⁻¹&#39; {p})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L537">Source · L537 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4bf7105f55f7480d">
+<h3><a href="#d-4bf7105f55f7480d">TauCeti.brouwerDegree_eq_zero_of_forall_ne</a></h3>
+<p>If f x ≠ p for all x ∈ Ω, then brouwerDegree f Ω p = 0.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_eq_zero_of_forall_ne {f : E → E} {Ω : Set E} {p : E}
+    (hne : ∀ x ∈ Ω, f x ≠ p) : brouwerDegree f Ω p = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L546">Source · L546 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-beeed549bf24e78a">
+<h3><a href="#d-beeed549bf24e78a">TauCeti.exists_mem_and_eq_of_brouwerDegree_ne_zero</a></h3>
+<p>Kronecker existence: if brouwerDegree f Ω p ≠ 0, then f x = p has at least one solution x ∈ Ω.</p><pre class="source" tabindex="0"><code>theorem exists_mem_and_eq_of_brouwerDegree_ne_zero {f : E → E} {Ω : Set E} {p : E}
+    (hdeg : brouwerDegree f Ω p ≠ 0) : ∃ x ∈ Ω, f x = p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L563">Source · L563 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4bf1cd9ac00437d3">
+<h3><a href="#d-4bf1cd9ac00437d3">TauCeti.isOpen_and_continuousOn_and_exists_of_brouwerDegree_ne_zero</a></h3>
+<p>Combined contrapositive of vanishing and Kronecker existence: if brouwerDegree f Ω p ≠ 0, then Ω is open, f is continuous on Ω, and f x = p has at least one solution x ∈ Ω.</p><pre class="source" tabindex="0"><code>theorem isOpen_and_continuousOn_and_exists_of_brouwerDegree_ne_zero {f : E → E} {Ω : Set E}
+    {p : E} (hdeg : brouwerDegree f Ω p ≠ 0) :
+    IsOpen Ω ∧ ContinuousOn f Ω ∧ ∃ x ∈ Ω, f x = p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L571">Source · L571 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-790fde5f3b7313bd">
+<h3><a href="#d-790fde5f3b7313bd">TauCeti.brouwerDegree_id_of_mem</a></h3>
+<p>Normalization: if Ω is open and p ∈ Ω, then brouwerDegree id Ω p = 1.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_id_of_mem {Ω : Set E} {p : E} (hΩ : IsOpen Ω) (hp : p ∈ Ω) :
+    brouwerDegree id Ω p = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L579">Source · L579 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-313effa3a79e204d">
+<h3><a href="#d-313effa3a79e204d">TauCeti.brouwerDegree_id_of_notMem</a></h3>
+<p>If p ∉ Ω, then brouwerDegree id Ω p = 0.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_id_of_notMem {Ω : Set E} {p : E} (hp : p ∉ Ω) :
+    brouwerDegree id Ω p = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L606">Source · L606 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be4005c2d1a66942">
+<h3><a href="#d-be4005c2d1a66942">TauCeti.brouwerDegree_id_of_notMem_closure</a></h3>
+<p>If p ∉ closure Ω, then brouwerDegree id Ω p = 0.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_id_of_notMem_closure {Ω : Set E} {p : E} (hp : p ∉ closure Ω) :
+    brouwerDegree id Ω p = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L611">Source · L611 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-15ec874950db37f0">
+<h3><a href="#d-15ec874950db37f0">TauCeti.brouwerDegree_sub_const</a></h3>
+<p>Shift invariance: subtracting a constant p shifts the target value to 0 without changing the Brouwer degree.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_sub_const (f : E → E) (Ω : Set E) (p : E) :
+    brouwerDegree (fun x ↦ f x - p) Ω 0 = brouwerDegree f Ω p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L617">Source · L617 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45920710e82ceb96">
+<h3><a href="#d-45920710e82ceb96">TauCeti.brouwerDegree_id_sub_const</a></h3>
+<p>If Ω is open and c ∈ Ω, the translation x ↦ x - c has Brouwer degree 1 at 0.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_id_sub_const {Ω : Set E} {c : E} (hΩ : IsOpen Ω) (hc : c ∈ Ω) :
+    brouwerDegree (fun x ↦ x - c) Ω 0 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L646">Source · L646 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-383969072b93972b">
+<h3><a href="#d-383969072b93972b">TauCeti.brouwerDegree_subset_of_zeros_subset</a></h3>
+<p>Excision / domain localization: if Ω₁ ⊆ Ω₂ are open sets with Ω₂ bounded, f is continuous on closure Ω₂, and every zero of f x = p in closure Ω₂ lies in Ω₁, then brouwerDegree f Ω₁ p = brouwerDegree f Ω₂ p.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_subset_of_zeros_subset {f : E → E} {Ω₁ Ω₂ : Set E} {p : E}
+    (hΩ₁ : IsOpen Ω₁) (hΩ₂ : IsOpen Ω₂) (hsub : Ω₁ ⊆ Ω₂) (hbdd : Bornology.IsBounded Ω₂)
+    (hf : ContinuousOn f (closure Ω₂)) (hzeros : ∀ x ∈ closure Ω₂, f x = p → x ∈ Ω₁) :
+    brouwerDegree f Ω₁ p = brouwerDegree f Ω₂ p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L713">Source · L713 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebaef6975f9a2627">
+<h3><a href="#d-ebaef6975f9a2627">TauCeti.brouwerDegree_ball_eq_of_le</a></h3>
+<p>Ball stabilization: if f : E → E is continuous and all solutions of f x = p satisfy ‖x‖ ≤ K, then brouwerDegree f (Metric.ball 0 R₁) p = brouwerDegree f (Metric.ball 0 R₂) p for all R₁, R₂ &gt; K.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_ball_eq_of_le {f : E → E} {p : E} {K R₁ R₂ : ℝ}
+    (hf : Continuous f) (hK : ∀ x, f x = p → ‖x‖ ≤ K) (hR₁ : K &lt; R₁) (hR₂ : K &lt; R₂) :
+    brouwerDegree f (ball 0 R₁) p = brouwerDegree f (ball 0 R₂) p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L728">Source · L728 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d9b7536af839c153">
+<h3><a href="#d-d9b7536af839c153">TauCeti.tendsto_brouwerDegree_ball_atTop</a></h3>
+<p>Under an a priori zero bound ∀ x, f x = p → ‖x‖ ≤ K, the ball degree r ↦ brouwerDegree f (Metric.ball 0 r) p stabilizes and tends to brouwerDegree f (Metric.ball 0 R) p along Filter.atTop for every R &gt; K.</p><pre class="source" tabindex="0"><code>theorem tendsto_brouwerDegree_ball_atTop {f : E → E} {p : E} {K R : ℝ}
+    (hf : Continuous f) (hK : ∀ x, f x = p → ‖x‖ ≤ K) (hR : K &lt; R) :
+    Tendsto (fun r : ℝ ↦ brouwerDegree f (ball 0 r) p) atTop
+      (𝓝 (brouwerDegree f (ball 0 R) p))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L745">Source · L745 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3eb4f123f8019d7">
+<h3><a href="#d-d3eb4f123f8019d7">TauCeti.limUnder_brouwerDegree_ball_eq</a></h3>
+<p>Under an a priori zero bound ∀ x, f x = p → ‖x‖ ≤ K, the topological limit lim_{r → +∞} deg(f, B_r, p) equals deg(f, B_R, p) for every R &gt; K.</p><pre class="source" tabindex="0"><code>theorem limUnder_brouwerDegree_ball_eq {f : E → E} {p : E} {K R : ℝ}
+    (hf : Continuous f) (hK : ∀ x, f x = p → ‖x‖ ≤ K) (hR : K &lt; R) :
+    limUnder atTop (fun r : ℝ ↦ brouwerDegree f (ball 0 r) p) =
+      brouwerDegree f (ball 0 R) p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L755">Source · L755 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff259cad129a91af">
+<h3><a href="#d-ff259cad129a91af">TauCeti.brouwerDegree_eq_of_homotopyOn</a></h3>
+<p>Homotopy invariance on bounded open domains: if H : ℝ × E → E is continuous on [0, 1] × closure Ω and avoids p on [0, 1] × frontier Ω, then x ↦ H(0, x) and x ↦ H(1, x) have the same Brouwer degree on Ω at p.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_eq_of_homotopyOn {H : ℝ × E → E} {Ω : Set E} {p : E}
+    (hΩ : IsOpen Ω) (hbdd : Bornology.IsBounded Ω)
+    (hH : ContinuousOn H (Icc (0 : ℝ) 1 ×ˢ closure Ω))
+    (hne : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ frontier Ω, H (t, x) ≠ p) :
+    brouwerDegree (fun x ↦ H (0, x)) Ω p = brouwerDegree (fun x ↦ H (1, x)) Ω p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L772">Source · L772 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e7c7beac439b496">
+<h3><a href="#d-9e7c7beac439b496">TauCeti.brouwerDegree_eq_of_segment_ne</a></h3>
+<p>Affine (Poincaré–Bohl) homotopy invariance: if the segment (1 - t) • f x + t • g x avoids p on frontier Ω for all t ∈ [0, 1], then brouwerDegree f Ω p = brouwerDegree g Ω p.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_eq_of_segment_ne {f g : E → E} {Ω : Set E} {p : E}
+    (hΩ : IsOpen Ω) (hbdd : Bornology.IsBounded Ω)
+    (hf : ContinuousOn f (closure Ω)) (hg : ContinuousOn g (closure Ω))
+    (hne : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ frontier Ω, (1 - t) • f x + t • g x ≠ p) :
+    brouwerDegree f Ω p = brouwerDegree g Ω p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L857">Source · L857 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c721f493d34a3ae2">
+<h3><a href="#d-c721f493d34a3ae2">TauCeti.brouwerDegree_eq_of_norm_sub_lt</a></h3>
+<p>Rouché comparison: if ‖g x - f x‖ &lt; ‖f x - p‖ at every x ∈ frontier Ω, then brouwerDegree f Ω p = brouwerDegree g Ω p.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_eq_of_norm_sub_lt {f g : E → E} {Ω : Set E} {p : E}
+    (hΩ : IsOpen Ω) (hbdd : Bornology.IsBounded Ω)
+    (hf : ContinuousOn f (closure Ω)) (hg : ContinuousOn g (closure Ω))
+    (hlt : ∀ x ∈ frontier Ω, ‖g x - f x‖ &lt; ‖f x - p‖) :
+    brouwerDegree f Ω p = brouwerDegree g Ω p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L871">Source · L871 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7629a9e6dc16ba2">
+<h3><a href="#d-f7629a9e6dc16ba2">TauCeti.brouwerDegree_sub_eq_one_of_norm_lt</a></h3>
+<p>Radial ball perturbation: if 0 &lt; ρ, φ is continuous on closedBall x₀ ρ, and ‖φ x - x₀‖ &lt; ρ for all x ∈ sphere x₀ ρ, then brouwerDegree (fun x ↦ x - φ x) (ball x₀ ρ) 0 = 1.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_sub_eq_one_of_norm_lt {φ : E → E} {x₀ : E} {ρ : ℝ}
+    (hρ : 0 &lt; ρ) (hφ : ContinuousOn φ (closedBall x₀ ρ))
+    (hlt : ∀ x ∈ sphere x₀ ρ, ‖φ x - x₀‖ &lt; ρ) :
+    brouwerDegree (fun x ↦ x - φ x) (ball x₀ ρ) 0 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L889">Source · L889 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a7915164e24e77d3">
+<h3><a href="#d-a7915164e24e77d3">TauCeti.finite_zeros_of_hasFDerivAt</a></h3>
+<p>Finiteness of regular fibers: on a bounded open set Ω where f is continuous on closure Ω, avoids p on frontier Ω, and has invertible Fréchet derivative at every zero in Ω, the zero set {x ∈ Ω | f x = p} is finite.</p><pre class="source" tabindex="0"><code>theorem finite_zeros_of_hasFDerivAt {f : E → E} {f&#39; : E → E →L[ℝ] E} {Ω : Set E} {p : E}
+    (hΩ : IsOpen Ω) (hbdd : Bornology.IsBounded Ω) (hf : ContinuousOn f (closure Ω))
+    (hp : p ∉ f &#39;&#39; frontier Ω)
+    (hderiv : ∀ x ∈ Ω, f x = p → HasFDerivAt f (f&#39; x) x)
+    (hdet : ∀ x ∈ Ω, f x = p → (f&#39; x).det ≠ 0) :
+    {x ∈ Ω | f x = p}.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L1013">Source · L1013 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac74abaae56aa800">
+<h3><a href="#d-ac74abaae56aa800">TauCeti.brouwerDegree_eq_sum_sign_det</a></h3>
+<p>Regular-value Jacobian determinant sign formula: if Ω is bounded and open, f is continuous on closure Ω with p ∉ f &#39;&#39; frontier Ω, and at every x ∈ Ω with f x = p the map f has Fréchet derivative f&#39; x of nonzero determinant, then brouwerDegree f Ω p equals the sum of sign (det (f&#39; x)) over {x ∈ Ω | f x = p}.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_eq_sum_sign_det {f : E → E} {f&#39; : E → E →L[ℝ] E} {Ω : Set E} {p : E}
+    (hΩ : IsOpen Ω) (hbdd : Bornology.IsBounded Ω) (hf : ContinuousOn f (closure Ω))
+    (hp : p ∉ f &#39;&#39; frontier Ω)
+    (hderiv : ∀ x ∈ Ω, f x = p → HasFDerivAt f (f&#39; x) x)
+    (hdet : ∀ x ∈ Ω, f x = p → (f&#39; x).det ≠ 0) :
+    brouwerDegree f Ω p =
+      ∑ x ∈ (finite_zeros_of_hasFDerivAt hΩ hbdd hf hp hderiv hdet).toFinset,
+        (SignType.sign (f&#39; x).det : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L1031">Source · L1031 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b98204e1dbd380fe">
+<h3><a href="#d-b98204e1dbd380fe">TauCeti.brouwerDegree_eq_sign_det_of_unique</a></h3>
+<p>Single regular zero formula: if x₀ ∈ Ω is a zero of f x = p, is the unique solution of f x = p in closure Ω, and f has Fréchet derivative f&#39; at x₀ with f&#39;.det ≠ 0, then brouwerDegree f Ω p = SignType.sign f&#39;.det.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_eq_sign_det_of_unique {f : E → E} {f&#39; : E →L[ℝ] E} {Ω : Set E} {x₀ p : E}
+    (hΩ : IsOpen Ω) (hbdd : Bornology.IsBounded Ω) (hf : ContinuousOn f (closure Ω))
+    (hx₀ : x₀ ∈ Ω) (hx₀p : f x₀ = p) (huniq : ∀ x ∈ closure Ω, f x = p → x = x₀)
+    (hderiv : HasFDerivAt f f&#39; x₀) (hdet : f&#39;.det ≠ 0) :
+    brouwerDegree f Ω p = SignType.sign f&#39;.det</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L1086">Source · L1086 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0758acbec0aeceea">
+<h3><a href="#d-0758acbec0aeceea">TauCeti.brouwerDegree_neg_ball_fin_two</a></h3>
+<p>Planar antipodal benchmark: on EuclideanSpace ℝ (Fin 2), the antipodal map x ↦ -x has Brouwer degree 1 on the unit ball Metric.ball 0 1 at 0.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_neg_ball_fin_two :
+    brouwerDegree (fun x : EuclideanSpace ℝ (Fin 2) ↦ -x) (ball 0 1) 0 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L1116">Source · L1116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f575032be9cb7d68">
+<h3><a href="#d-f575032be9cb7d68">TauCeti.brouwerDegree_planarReflection_ball</a></h3>
+<p>Planar reflection benchmark: on EuclideanSpace ℝ (Fin 2), the coordinate reflection (x₀, x₁) ↦ (x₀, -x₁) has Brouwer degree -1 on the unit ball Metric.ball 0 1 at 0.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_planarReflection_ball :
+    brouwerDegree (fun x : EuclideanSpace ℝ (Fin 2) ↦ WithLp.toLp 2 ![x 0, -x 1]) (ball 0 1) 0 =
+      -1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Analysis/BrouwerDegree/Basic.lean#L1134">Source · L1134 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><span class="ref muted">Mathlib.Geometry.Manifold.HasGroupoid</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.LocalHomology.Degree</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.OpenEmbedding</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.LocalHomology.RegularValue</span><span class="ref muted">TauCeti.Analysis.Calculus.FDeriv.Equiv</span></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.Obstruction.ChartDeg/">TopComb.Obstruction.ChartDeg</a><a class="ref" href="../../modules/TopComb.Obstruction.DegreeCalculus/">TopComb.Obstruction.DegreeCalculus</a><a class="ref" href="../../modules/PaperLib.Analysis.BrouwerDegree.Sphere/">PaperLib.Analysis.BrouwerDegree.Sphere</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

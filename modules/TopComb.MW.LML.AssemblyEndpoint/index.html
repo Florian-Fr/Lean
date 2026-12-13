@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.AssemblyEndpoint · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>AssemblyEndpoint</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Reflection at one endpoint of the zero-dimensional surgery sphere</h1>
+<p>For a two-point core the transverse orientation of either endpoint can be changed independently. This gives the concrete change used to match the two components of the framing group when k = 0.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.AssemblyEndpoint</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyEndpoint.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-642a953a7a6a3950">
+<h3><a href="#d-642a953a7a6a3950">TopComb.MW.LinearFrame.LML.endpointReflectMap</a></h3>
+<p>At the negative endpoint reflect a single transverse coordinate.</p><pre class="source" tabindex="0"><code>def endpointReflectMap (i : Fin n) (p : V 1 × V n) : V 1 × V n :=
+  (p.1, if p.1 0 &lt; 0 then negCoord i p.2 else p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyEndpoint.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb59a7d7a2b74e56">
+<h3><a href="#d-fb59a7d7a2b74e56">TopComb.MW.LinearFrame.LML.RibbonChange.endpointReflection</a></h3>
+<p>Reflection at one of the two endpoints as an admissible transverse block change.</p><pre class="source" tabindex="0"><code>def RibbonChange.endpointReflection (i : Fin n) : RibbonChange 0 n where
+  map := endpointReflectMap i
+  pl := by exact endpoint_pl i
+  bij := by
+    have ht : MapsTo (endpointReflectMap i) (tubeDomain 0 n) (tubeDomain 0 n) := by
+      intro p hp
+      exact ⟨hp.1, mem_closedBall_zero_iff.2 ((endpoint_norm i p).le.trans (mem_closedBall_zero_iff.1 hp.2))⟩
+    exact ⟨ht, (Function.LeftInverse.injective (endpoint_invol i)).injOn,
+      fun p hp =&gt; ⟨_, ht hp, endpoint_invol i p⟩⟩
+  boundary := by intro p _; rw [endpoint_norm]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyEndpoint.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ccc69df8892dce70">
+<h3><a href="#d-ccc69df8892dce70">TopComb.MW.LinearFrame.LML.RibbonChange.endpointReflection_zero</a></h3>
+<p>The zero section is fixed, as required to preserve the annular ray after stabilization.</p><pre class="source" tabindex="0"><code>theorem RibbonChange.endpointReflection_zero (i : Fin n) (x : V 1) :
+    (endpointReflection i).map (x,0) = (x,0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyEndpoint.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96446d7e08f605aa">
+<h3><a href="#d-96446d7e08f605aa">TopComb.MW.LinearFrame.LML.RibbonChange.endpointReflection_endpoints</a></h3>
+<p>The negative endpoint has exactly one reflected coordinate; the positive endpoint is unchanged.</p><pre class="source" tabindex="0"><code>theorem RibbonChange.endpointReflection_endpoints (i : Fin n) (v : V n) :
+    (endpointReflection i).map ((fun _ =&gt; -1), v) = ((fun _ =&gt; -1), negCoord i v) ∧
+    (endpointReflection i).map ((fun _ =&gt; 1), v) = ((fun _ =&gt; 1), v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/AssemblyEndpoint.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyFraming/">TopComb.MW.LML.AssemblyFraming</a><a class="ref" href="../../modules/TopComb.Homotopy.Freudenthal.Reflection/">TopComb.Homotopy.Freudenthal.Reflection</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.MW.LML.AssemblyDiskConcordance/">TopComb.MW.LML.AssemblyDiskConcordance</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

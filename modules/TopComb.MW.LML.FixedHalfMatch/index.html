@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MW.LML.FixedHalfMatch · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>FixedHalfMatch</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>From setwise marked faces to a prescribed chart of both meridians</h1>
+<p>The left chart chooses the common face map. In the right model half any difference of face parametrizations extends while fixing the marked disk, so the half charts glue with the prescribed disk values.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MW.LML.FixedHalfMatch</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHalfMatch.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-78b7d19ea4218b41">
+<h3><a href="#d-78b7d19ea4218b41">TopComb.MW.LinearFrame.LML.DividedRibbon.face</a></h3>
+<pre class="source" tabindex="0"><code>abbrev DividedRibbon.face {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {P : Set F} {g : (Fin 1 → ℝ) × (Fin q → ℝ) → F} (D : DividedRibbon n q r P g) :=
+  D.half false ∩ D.half true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHalfMatch.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0f6c63d256c9565">
+<h3><a href="#d-f0f6c63d256c9565">TopComb.MW.LinearFrame.LML.DividedRibbon.face_sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem DividedRibbon.face_sub (R : DividedRibbon n q r B f) (b : Bool) : R.face ⊆ R.half b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHalfMatch.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd98aa87bd1be434">
+<h3><a href="#d-dd98aa87bd1be434">TopComb.MW.LinearFrame.LML.DividedRibbon.MatchesHalf</a></h3>
+<p>The disk and the face mark to be preserved by a half-ball comparison.</p><pre class="source" tabindex="0"><code>def DividedRibbon.MatchesHalf
+    (L : DividedRibbon n q r (ribbonBox 0 q β r) (ribbonInclusion 0 q β))
+    (R : DividedRibbon n q r B f) (b : Bool) : Prop :=
+  ∃ G : PLEquiv (L.half b) (R.half b), G.MapsPair L.face R.face ∧
+    ∀ y : Cube q, (G.toHomeomorph ⟨(L.param b).toHomeomorph y,(L.proper b).1.2.2 ((L.param b).toHomeomorph y).2⟩ : E) =
+      (R.param b).toHomeomorph y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHalfMatch.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-864bd7107a42f5c2">
+<h3><a href="#d-864bd7107a42f5c2">TopComb.MW.LinearFrame.LML.DividedRibbon.match_commonFace</a></h3>
+<pre class="source" tabindex="0"><code>theorem DividedRibbon.match_commonFace (hβ : 0 &lt; β) (hr : 0 &lt; r)
+    (L : DividedRibbon n q r (ribbonBox 0 q β r) (ribbonInclusion 0 q β))
+    (hl : L.half = modelSplitHalf q β r) (R : DividedRibbon n q r B f) (h : ∀ b, L.MatchesHalf R b) :
+    ∃ ρ : PLEquiv L.face R.face, ∀ b, ∃ G : PLEquiv (L.half b) (R.half b),
+      (∀ x (h₀ : x ∈ L.face) (hx : x ∈ L.half b),
+        (G.toHomeomorph ⟨x,hx⟩ : E) = ρ.toHomeomorph ⟨x,h₀⟩) ∧
+      ∀ y : Cube q, (G.toHomeomorph ⟨(L.param b).toHomeomorph y,(L.proper b).1.2.2 ((L.param b).toHomeomorph y).2⟩ :
+        E) = (R.param b).toHomeomorph y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHalfMatch.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad7b095b9e8bbc35">
+<h3><a href="#d-ad7b095b9e8bbc35">TopComb.MW.LinearFrame.LML.CollaredTube.fixedChart_of_halfMatches</a></h3>
+<p>The geometric input for the first zero-core chart is a setwise face match in each proper ball pair. Both full disk parametrizations then extend at once.</p><pre class="source" tabindex="0"><code>theorem CollaredTube.fixedChart_of_halfMatches {T : ParametrizedTube D A} (C : CollaredTube T)
+    (R : DividedRibbon nr D.q&#39; C.radius C.ballSet C.wide)
+    (hmatch : ∀ L : DividedRibbon nr D.q&#39; C.radius (ribbonBox 0 D.q&#39; D.β C.radius) (ribbonInclusion 0 D.q&#39; D.β),
+      L.half = modelSplitHalf D.q&#39; D.β C.radius → ∀ b, L.MatchesHalf R b) : Nonempty (FixedChart T)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/MW/LML/FixedHalfMatch.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.MW.LML.FixedFaceModel/">TopComb.MW.LML.FixedFaceModel</a><a class="ref" href="../../modules/TopComb.MW.LML.FixedSplitGlue/">TopComb.MW.LML.FixedSplitGlue</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.MW.Main.LMLSplitMarkedPair/">TopComb.MW.Main.LMLSplitMarkedPair</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

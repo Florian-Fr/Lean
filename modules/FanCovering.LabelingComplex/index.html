@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FanCovering.LabelingComplex · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/FanCovering/">FanCovering</a><span>/</span>LabelingComplex</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2509.07247 &nbsp; / &nbsp; Module</span>
+<h1>Labeling complexes, Example 4.5, Corollary 4.6(i) and Corollary 4.12</h1>
+<p>The labeling complexes Λ(K, f) and Λ₀(K, f) of arXiv:2509.07247 have signed vertices V ⊕ V. A mixed face has two faces of K with disjoint sets of labels. In Λ₀, every nonempty set of vertices on one side is a face. Corollary 4.6(i) applies Lemma 2.4 to Λ₀: an intersection of the two convex hulls forces both sides to be nonempty and hence to be faces of K. Corollary 4.12 is Corollary 4.6(i) for the matching complex M(F), and Example 4.5 compares the box complex B(G) with Λ(N(G), f) for a proper c…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import FanCovering.LabelingComplex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-fb5505e32f6447cc">
+<h3><a href="#d-fb5505e32f6447cc">FanCovering.labelingComplex</a></h3>
+<p>The labeling complex Λ(K, f) of Section 4.1 of arXiv:2509.07247. Its two signed halves are faces of K or empty, and their sets of labels are disjoint.</p><pre class="source" tabindex="0"><code>def labelingComplex {V : Type*} {m : ℕ} (K : AbstractSimplicialComplex V)
+    (f : V → Fin m) : AbstractSimplicialComplex (V ⊕ V) where
+  faces := {s | s.Nonempty ∧ (s.toLeft = ∅ ∨ s.toLeft ∈ K) ∧
+    (s.toRight = ∅ ∨ s.toRight ∈ K) ∧ Disjoint (s.toLeft.image f) (s.toRight.image f)}
+  isRelLowerSet_faces := by
+    rintro s ⟨hs, hl, hr, hd⟩
+    refine ⟨hs, fun t hts ht =&gt; ⟨ht, ?_, ?_, ?_⟩⟩
+    · exact empty_or_face_of_subset K (Finset.toLeft_subset_toLeft hts) hl
+    · exact empty_or_face_of_subset K (Finset.toRight_subset_toRight hts) hr
+    · exact hd.mono (Finset.image_subset_image (Finset.toLeft_subset_toLeft hts))
+        (Finset.image_subset_image (Finset.toRight_subset_toRight hts))
+  singleton_mem v := by
+    cases v &lt;;&gt; simp &lt;;&gt; exact K.singleton_mem _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f36cf83442341b65">
+<h3><a href="#d-f36cf83442341b65">FanCovering.labelingComplexZero</a></h3>
+<p>The labeling complex Λ₀(K, f) of Section 4.1 of arXiv:2509.07247. All nonempty pure signed subsets are faces; a mixed face has two faces of K with disjoint sets of labels.</p><pre class="source" tabindex="0"><code>def labelingComplexZero {V : Type*} {m : ℕ} (K : AbstractSimplicialComplex V)
+    (f : V → Fin m) : AbstractSimplicialComplex (V ⊕ V) where
+  faces := {s | s.Nonempty ∧ (s.toLeft.Nonempty → s.toRight.Nonempty →
+    s.toLeft ∈ K ∧ s.toRight ∈ K ∧ Disjoint (s.toLeft.image f) (s.toRight.image f))}
+  isRelLowerSet_faces := by
+    rintro s ⟨hs, hface⟩
+    refine ⟨hs, fun t hts ht =&gt; ⟨ht, fun hl hr =&gt; ?_⟩⟩
+    obtain ⟨hsl, hsr, hd⟩ := hface (hl.mono (Finset.toLeft_subset_toLeft hts))
+      (hr.mono (Finset.toRight_subset_toRight hts))
+    exact ⟨(K.isRelLowerSet_faces hsl).2 (Finset.toLeft_subset_toLeft hts) hl,
+      (K.isRelLowerSet_faces hsr).2 (Finset.toRight_subset_toRight hts) hr,
+      hd.mono (Finset.image_subset_image (Finset.toLeft_subset_toLeft hts))
+        (Finset.image_subset_image (Finset.toRight_subset_toRight hts))⟩
+  singleton_mem v := by
+    cases v &lt;;&gt; simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-44c64c616dccd196">
+<h3><a href="#d-44c64c616dccd196">FanCovering.mem_labelingComplex</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_labelingComplex {V : Type*} {m : ℕ} {K : AbstractSimplicialComplex V}
+    {f : V → Fin m} {s : Finset (V ⊕ V)} :
+    s ∈ labelingComplex K f ↔ s.Nonempty ∧ (s.toLeft = ∅ ∨ s.toLeft ∈ K) ∧
+      (s.toRight = ∅ ∨ s.toRight ∈ K) ∧ Disjoint (s.toLeft.image f) (s.toRight.image f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8bd592c99e93cff">
+<h3><a href="#d-e8bd592c99e93cff">FanCovering.mem_labelingComplexZero</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_labelingComplexZero {V : Type*} {m : ℕ}
+    {K : AbstractSimplicialComplex V} {f : V → Fin m} {s : Finset (V ⊕ V)} :
+    s ∈ labelingComplexZero K f ↔ s.Nonempty ∧ (s.toLeft.Nonempty → s.toRight.Nonempty →
+      s.toLeft ∈ K ∧ s.toRight ∈ K ∧ Disjoint (s.toLeft.image f) (s.toRight.image f))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4733fa47f0bb286b">
+<h3><a href="#d-4733fa47f0bb286b">FanCovering.labelingComplex_le_labelingComplexZero</a></h3>
+<pre class="source" tabindex="0"><code>theorem labelingComplex_le_labelingComplexZero {V : Type*} {m : ℕ}
+    (K : AbstractSimplicialComplex V) (f : V → Fin m) :
+    labelingComplex K f ≤ labelingComplexZero K f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04862c6eb73c3f10">
+<h3><a href="#d-04862c6eb73c3f10">FanCovering.image_swap_mem_labelingComplex_iff</a></h3>
+<p>Exchanging the two signs preserves the faces of Λ(K, f).</p><pre class="source" tabindex="0"><code>theorem image_swap_mem_labelingComplex_iff {V : Type*} [DecidableEq V] {m : ℕ}
+    {K : AbstractSimplicialComplex V} {f : V → Fin m} {s : Finset (V ⊕ V)} :
+    s.image Sum.swap ∈ labelingComplex K f ↔ s ∈ labelingComplex K f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-032c889b8daf44ca">
+<h3><a href="#d-032c889b8daf44ca">FanCovering.image_swap_mem_labelingComplexZero_iff</a></h3>
+<p>Exchanging the two signs preserves the faces of Λ₀(K, f).</p><pre class="source" tabindex="0"><code>theorem image_swap_mem_labelingComplexZero_iff {V : Type*} [DecidableEq V] {m : ℕ}
+    {K : AbstractSimplicialComplex V} {f : V → Fin m} {s : Finset (V ⊕ V)} :
+    s.image Sum.swap ∈ labelingComplexZero K f ↔ s ∈ labelingComplexZero K f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd8be55844603208">
+<h3><a href="#d-fd8be55844603208">FanCovering.corollary_4_6_i</a></h3>
+<p>Corollary 4.6(i) of arXiv:2509.07247. An equivariant map S^{e+1} → |Λ₀(K, f)| gives disjoint faces of K with disjoint label sets whose prescribed points in ℝᵉ have intersecting convex hulls. Equivariance is expressed in barycentric coordinates, as in Lemma 2.4.</p><pre class="source" tabindex="0"><code>theorem corollary_4_6_i {V : Type*} [Fintype V] {e M : ℕ}
+    (K : AbstractSimplicialComplex V) (f : V → Fin (M + 1))
+    (g : C(Sphere (e + 1), (labelingComplexZero K f).Realization))
+    (hg : ∀ y l, (g (-y)).1 l = (g y).1 l.swap) (x : Fin (M + 1) → Fin e → ℝ) :
+    ∃ S T : Finset (Fin (M + 1)), Disjoint S T ∧
+      ∃ σ τ : Finset V, σ ∈ K ∧ τ ∈ K ∧ Disjoint σ τ ∧
+        (convexHull ℝ (x &#39;&#39; S) ∩ convexHull ℝ (x &#39;&#39; T)).Nonempty ∧
+        σ.image f = S ∧ τ.image f = T</code></pre>
+<div class="actions">
+<a href="../../results/2509.07247/d-fd8be55844603208/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L134">Source · L134 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/Audit.lean#L137">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-15a0bb297347eda5">
+<h3><a href="#d-15a0bb297347eda5">FanCovering.matchingComplex</a></h3>
+<p>The matching complex M(F) of Section 4.3 of arXiv:2509.07247, for a family of sets A v indexed by V: a nonempty set of indices is a face if its sets are pairwise disjoint.</p><pre class="source" tabindex="0"><code>def matchingComplex {V α : Type*} (A : V → Set α) : AbstractSimplicialComplex V where
+  faces := {s | s.Nonempty ∧ (s : Set V).Pairwise fun v w =&gt; Disjoint (A v) (A w)}
+  isRelLowerSet_faces := by
+    rintro s ⟨hs, hp⟩
+    exact ⟨hs, fun t hts ht =&gt; ⟨ht, hp.mono (Finset.coe_subset.mpr hts)⟩⟩
+  singleton_mem v := ⟨Finset.singleton_nonempty v, by simp⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c971c71d83099413">
+<h3><a href="#d-c971c71d83099413">FanCovering.mem_matchingComplex</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_matchingComplex {V α : Type*} {A : V → Set α} {s : Finset V} :
+    s ∈ matchingComplex A ↔ s.Nonempty ∧ (s : Set V).Pairwise fun v w =&gt; Disjoint (A v) (A w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1cd38fa8c95788ac">
+<h3><a href="#d-1cd38fa8c95788ac">FanCovering.corollary_4_12</a></h3>
+<p>Corollary 4.12 of arXiv:2509.07247. For a family of sets A v labeled by f and an equivariant map S^{e+1} → |Λ₀(M(F), f)|, there are disjoint label sets S and T whose points in ℝᵉ have intersecting convex hulls, and members A (a i) with label i for i ∈ S ∪ T that are pairwise disjoint over S and pairwise disjoint over T.</p><pre class="source" tabindex="0"><code>theorem corollary_4_12 {V α : Type*} [Fintype V] {e M : ℕ} (A : V → Set α)
+    (f : V → Fin (M + 1))
+    (g : C(Sphere (e + 1), (labelingComplexZero (matchingComplex A) f).Realization))
+    (hg : ∀ y l, (g (-y)).1 l = (g y).1 l.swap) (x : Fin (M + 1) → Fin e → ℝ) :
+    ∃ S T : Finset (Fin (M + 1)), Disjoint S T ∧ ∃ a : Fin (M + 1) → V,
+      (∀ i ∈ S ∪ T, f (a i) = i) ∧
+      (S : Set (Fin (M + 1))).Pairwise (fun i j =&gt; Disjoint (A (a i)) (A (a j))) ∧
+      (T : Set (Fin (M + 1))).Pairwise (fun i j =&gt; Disjoint (A (a i)) (A (a j))) ∧
+      (convexHull ℝ (x &#39;&#39; S) ∩ convexHull ℝ (x &#39;&#39; T)).Nonempty</code></pre>
+<div class="actions">
+<a href="../../results/2509.07247/d-1cd38fa8c95788ac/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/Audit.lean#L161">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-90ba07ada132fa61">
+<h3><a href="#d-90ba07ada132fa61">FanCovering.neighborhoodComplex</a></h3>
+<p>The neighborhood complex N(G) of Section 4.1 of arXiv:2509.07247: the nonempty sets of vertices with a common neighbor. Simplicial complexes contain every vertex, so G is assumed to have no isolated vertex.</p><pre class="source" tabindex="0"><code>def neighborhoodComplex {V : Type*} (G : SimpleGraph V) (hG : ∀ v, ∃ w, G.Adj v w) :
+    AbstractSimplicialComplex V where
+  faces := {s | s.Nonempty ∧ ∃ u, ∀ w ∈ s, G.Adj u w}
+  isRelLowerSet_faces := by
+    rintro s ⟨hs, u, hu⟩
+    exact ⟨hs, fun t hts ht =&gt; ⟨ht, u, fun w hw =&gt; hu w (hts hw)⟩⟩
+  singleton_mem v := by
+    obtain ⟨w, hw⟩ := hG v
+    exact ⟨Finset.singleton_nonempty v, w, by simpa using hw.symm⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc22797e222da474">
+<h3><a href="#d-cc22797e222da474">FanCovering.mem_neighborhoodComplex</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_neighborhoodComplex {V : Type*} {G : SimpleGraph V}
+    {hG : ∀ v, ∃ w, G.Adj v w} {s : Finset V} :
+    s ∈ neighborhoodComplex G hG ↔ s.Nonempty ∧ ∃ u, ∀ w ∈ s, G.Adj u w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-749afd59e43d86ea">
+<h3><a href="#d-749afd59e43d86ea">FanCovering.boxComplex</a></h3>
+<p>The box complex B(G) of Section 4.1 of arXiv:2509.07247 on V ⊕ V: its two signed halves are empty or faces of N(G), and every vertex of one half is adjacent to every vertex of the other.</p><pre class="source" tabindex="0"><code>def boxComplex {V : Type*} (G : SimpleGraph V) (hG : ∀ v, ∃ w, G.Adj v w) :
+    AbstractSimplicialComplex (V ⊕ V) where
+  faces := {s | s.Nonempty ∧ (s.toLeft = ∅ ∨ s.toLeft ∈ neighborhoodComplex G hG) ∧
+    (s.toRight = ∅ ∨ s.toRight ∈ neighborhoodComplex G hG) ∧
+    ∀ v ∈ s.toLeft, ∀ w ∈ s.toRight, G.Adj v w}
+  isRelLowerSet_faces := by
+    rintro s ⟨hs, hl, hr, hadj⟩
+    refine ⟨hs, fun t hts ht =&gt; ⟨ht, ?_, ?_, fun v hv w hw =&gt; ?_⟩⟩
+    · exact empty_or_face_of_subset _ (Finset.toLeft_subset_toLeft hts) hl
+    · exact empty_or_face_of_subset _ (Finset.toRight_subset_toRight hts) hr
+    · exact hadj v (Finset.toLeft_subset_toLeft hts hv) w (Finset.toRight_subset_toRight hts hw)
+  singleton_mem v := by
+    cases v with
+    | inl v =&gt; obtain ⟨w, hw⟩ := hG v; simpa using ⟨w, hw.symm⟩
+    | inr v =&gt; obtain ⟨w, hw⟩ := hG v; simpa using ⟨w, hw.symm⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L243">Source · L243 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dfeb83acd1f9527a">
+<h3><a href="#d-dfeb83acd1f9527a">FanCovering.example_4_5</a></h3>
+<p>Example 4.5 of arXiv:2509.07247. For a proper coloring c of a graph G without isolated vertices, no face of N(G) uses all colors, and B(G) ⊆ Λ(N(G), c).</p><pre class="source" tabindex="0"><code>theorem example_4_5 {V : Type*} {m : ℕ} (G : SimpleGraph V) (hG : ∀ v, ∃ w, G.Adj v w)
+    (c : G.Coloring (Fin m)) :
+    (∀ σ ∈ neighborhoodComplex G hG, σ.image c ≠ Finset.univ) ∧
+      boxComplex G hG ≤ labelingComplex (neighborhoodComplex G hG) c</code></pre>
+<div class="actions">
+<a href="../../results/2509.07247/d-dfeb83acd1f9527a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/FanCovering/LabelingComplex.lean#L261">Source · L261 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2509.07247/Audit.lean#L129">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2509.07247/">Covering and labeling generalizations of the Borsuk-Ulam theorem</a><h2>Referenced by</h2>
+<a href="../../papers/2509.07247/">Covering and labeling generalizations of the Borsuk-Ulam theorem</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/FanCovering.Labeling/">FanCovering.Labeling</a><span class="ref muted">Mathlib.Data.Finset.Sum</span></details>
+<details><summary>Imported by (0)</summary><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

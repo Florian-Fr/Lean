@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Basic.AverageGroup · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>AverageGroup</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Equivariant extension for a finite group</h1>
+<p>Let a finite group G act on a space X by continuous maps actX g and on a finite-dimensional real normed space V by linear maps actV g. For h : X → V, the average groupAverage actX actV h x = |G|⁻¹ ∑_g (actV g⁻¹) (h (actX g x)) is equivariant, continuous where h is, and equal to h at points where h is already equivariant. With Tietze&#39;s extension theorem this extends an equivariant map from a closed invariant subset A ⊆ X with values in an invariant subspace S ⊆ V to an equivariant map on X with v…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Basic.AverageGroup</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/AverageGroup.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-40ca655b9235c195">
+<h3><a href="#d-40ca655b9235c195">TopComb.IsGroupAct</a></h3>
+<p>act is a (left) action of the group G.</p><pre class="source" tabindex="0"><code>structure IsGroupAct {X : Type*} (act : G → X → X) : Prop where
+  one : ∀ x, act 1 x = x
+  mul : ∀ g h x, act (g * h) x = act g (act h x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/AverageGroup.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2fdd49506ab9acfa">
+<h3><a href="#d-2fdd49506ab9acfa">TopComb.IsLinearGroupAct</a></h3>
+<p>An action by linear maps is an action.</p><pre class="source" tabindex="0"><code>structure IsLinearGroupAct {V : Type*} [AddCommGroup V] [Module ℝ V] (act : G → V →ₗ[ℝ] V) :
+    Prop where
+  one : ∀ v, act 1 v = v
+  mul : ∀ g h v, act (g * h) v = act g (act h v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/AverageGroup.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-99bd15af9d876ff3">
+<h3><a href="#d-99bd15af9d876ff3">TopComb.IsLinearGroupAct.inv_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsLinearGroupAct.inv_apply {act : G → V →ₗ[ℝ] V} (hact : IsLinearGroupAct act) (g : G)
+    (v : V) : act g⁻¹ (act g v) = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/AverageGroup.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d2185f1e42cbab6">
+<h3><a href="#d-5d2185f1e42cbab6">TopComb.groupAverage</a></h3>
+<p>The average |G|⁻¹ ∑_g g⁻¹ • h (g • x).</p><pre class="source" tabindex="0"><code>def groupAverage (actX : G → X → X) (actV : G → V →ₗ[ℝ] V) (h : X → V) (x : X) : V :=
+  ((Fintype.card G : ℝ))⁻¹ • ∑ g, actV g⁻¹ (h (actX g x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/AverageGroup.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbed88e94fb62a17">
+<h3><a href="#d-fbed88e94fb62a17">TopComb.groupAverage_equivariant</a></h3>
+<pre class="source" tabindex="0"><code>theorem groupAverage_equivariant {actX : G → X → X} (hX : IsGroupAct actX)
+    {actV : G → V →ₗ[ℝ] V} (hV : IsLinearGroupAct actV) (h : X → V) (σ : G) (x : X) :
+    groupAverage actX actV h (actX σ x) = actV σ (groupAverage actX actV h x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/AverageGroup.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-014efde23c4a15c2">
+<h3><a href="#d-014efde23c4a15c2">TopComb.groupAverage_eq_of_equivariant</a></h3>
+<p>On points where h is already equivariant, averaging does nothing.</p><pre class="source" tabindex="0"><code>theorem groupAverage_eq_of_equivariant {actX : G → X → X} {actV : G → V →ₗ[ℝ] V}
+    (hV : IsLinearGroupAct actV) {h : X → V} {x : X} (hx : ∀ g, h (actX g x) = actV g (h x)) :
+    groupAverage actX actV h x = h x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/AverageGroup.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-517d43fad1002f83">
+<h3><a href="#d-517d43fad1002f83">TopComb.groupAverage_mem</a></h3>
+<p>The average of a map with values in an invariant subspace has values in it.</p><pre class="source" tabindex="0"><code>theorem groupAverage_mem {actX : G → X → X} {actV : G → V →ₗ[ℝ] V} {S : Submodule ℝ V}
+    (hS : ∀ g, ∀ v ∈ S, actV g v ∈ S) {h : X → V} {x : X} (hx : ∀ g, h (actX g x) ∈ S) :
+    groupAverage actX actV h x ∈ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/AverageGroup.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52c9aa54623e569f">
+<h3><a href="#d-52c9aa54623e569f">TopComb.continuous_groupAverage</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_groupAverage [TopologicalSpace X] [TopologicalSpace V]
+    [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] {actX : G → X → X} {actV : G → V →ₗ[ℝ] V}
+    (hcX : ∀ g, Continuous (actX g)) (hcV : ∀ g, Continuous (actV g)) {h : X → V}
+    (hh : Continuous h) : Continuous (groupAverage actX actV h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/AverageGroup.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1001b37e33016ef">
+<h3><a href="#d-a1001b37e33016ef">TopComb.exists_equivariant_extension_group</a></h3>
+<p>Equivariant extension for a finite group. Let a finite group G act continuously on a normal space X and linearly on a finite-dimensional real normed space V, let A ⊆ X be closed and invariant and S ⊆ V an invariant subspace. Every map f : X → V, continuous on A, equivariant on A and with values in S on A, agrees on A with a continuous equivariant map X → V with values in S: extend by Tietze&#39;s theorem into S, then average over G.</p><pre class="source" tabindex="0"><code>theorem exists_equivariant_extension_group [TopologicalSpace X] [NormalSpace X]
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    {actX : G → X → X} (hX : IsGroupAct actX) (hcX : ∀ g, Continuous (actX g))
+    {actV : G → V →ₗ[ℝ] V} (hV : IsLinearGroupAct actV)
+    {A : Set X} (hA : IsClosed A) (hAinv : ∀ g, Set.MapsTo (actX g) A A)
+    {S : Submodule ℝ V} (hS : ∀ g, ∀ v ∈ S, actV g v ∈ S)
+    {f : X → V} (hf : ContinuousOn f A) (hfS : ∀ x ∈ A, f x ∈ S)
+    (hfeq : ∀ g, ∀ x ∈ A, f (actX g x) = actV g (f x)) :
+    ∃ F : X → V, Continuous F ∧ (∀ x, F x ∈ S) ∧ (∀ g x, F (actX g x) = actV g (F x)) ∧
+      ∀ x ∈ A, F x = f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Basic/AverageGroup.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/MassPartitionScheme.lean#L17">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><span class="ref muted">Mathlib.Analysis.Complex.Tietze</span><span class="ref muted">Mathlib.Topology.Algebra.Module.FiniteDimension</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.MassPartition.Scheme/">TopComb.MassPartition.Scheme</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

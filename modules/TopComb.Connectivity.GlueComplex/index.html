@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Connectivity.GlueComplex · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>GlueComplex</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Gluing connectivity along subcomplexes</h1>
+<p>Let A and B be precomplexes, with polyhedra poly K A and poly K B in the realization of an abstract simplicial complex K. If both polyhedra are m-connected and the polyhedron of A ⊓ B is (m - 1)-connected, then the polyhedron of A ⊔ B is m-connected (TopComb.isConnBelow_poly_sup). This is Lemma 2.2 of arXiv:2005.05251, after A. Björner, *Topological methods*, Handbook of Combinatorics (1995), Lemma 10.3.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Connectivity.GlueComplex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Connectivity/GlueComplex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-44efa008d49356b7">
+<h3><a href="#d-44efa008d49356b7">TopComb.openSimplicialNeighborhood_inter</a></h3>
+<p>The open simplicial neighbourhoods of two precomplexes meet in that of their intersection: the set of vertices of largest coordinate is determined by the point.</p><pre class="source" tabindex="0"><code>theorem openSimplicialNeighborhood_inter (A B : PreAbstractSimplicialComplex ι) :
+    K.openSimplicialNeighborhood A ∩ K.openSimplicialNeighborhood B =
+      K.openSimplicialNeighborhood (A ⊓ B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Connectivity/GlueComplex.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-22d854084847d7f1">
+<h3><a href="#d-22d854084847d7f1">TopComb.support_openStarDeformation_subset</a></h3>
+<p>The open star deformation moves a point inside the closed simplex of its support.</p><pre class="source" tabindex="0"><code>theorem support_openStarDeformation_subset {κ : Type*} (L : AbstractSimplicialComplex κ)
+    (s : Set κ) (t : unitInterval) (x : L.openStarRealizationSet s) :
+    (L.openStarDeformation s (t, x) : L.Realization).1.support ⊆ x.1.1.support</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Connectivity/GlueComplex.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48d83b10cbef7c0a">
+<h3><a href="#d-48d83b10cbef7c0a">TopComb.openSimplicialNeighborhoodDeformation_mem_poly</a></h3>
+<p>The deformation of the open simplicial neighbourhood of P preserves the polyhedron of every precomplex Q.</p><pre class="source" tabindex="0"><code>theorem openSimplicialNeighborhoodDeformation_mem_poly (P Q : PreAbstractSimplicialComplex ι)
+    (t : unitInterval) (z : K.openSimplicialNeighborhood P) (hz : z.1 ∈ poly K Q) :
+    (K.openSimplicialNeighborhoodDeformation P (t, z) : K.Realization) ∈ poly K Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Connectivity/GlueComplex.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0bd15e31aaca2a02">
+<h3><a href="#d-0bd15e31aaca2a02">TopComb.nbhdRetract</a></h3>
+<p>The retraction of N(P) ∩ poly K Q onto poly K P.</p><pre class="source" tabindex="0"><code>def nbhdRetract (P Q : PreAbstractSimplicialComplex ι) :
+    C({y : poly K Q | y.1 ∈ K.openSimplicialNeighborhood P}, poly K P) :=
+  ⟨fun w =&gt; K.openSimplicialNeighborhoodRetraction P ⟨w.1.1, w.2⟩,
+    (K.openSimplicialNeighborhoodRetraction P).continuous.comp
+      ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Connectivity/GlueComplex.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd46935335974824">
+<h3><a href="#d-dd46935335974824">TopComb.nbhdIncl</a></h3>
+<p>The inclusion of poly K P into N(P) ∩ poly K Q, for P ≤ Q.</p><pre class="source" tabindex="0"><code>def nbhdIncl {P Q : PreAbstractSimplicialComplex ι} (hPQ : P ≤ Q) :
+    C(poly K P, {y : poly K Q | y.1 ∈ K.openSimplicialNeighborhood P}) :=
+  ⟨fun y =&gt; ⟨⟨y.1, hPQ y.2⟩, K.setOf_support_mem_subset_openSimplicialNeighborhood P y.2⟩,
+    (continuous_subtype_val.subtype_mk _).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Connectivity/GlueComplex.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-962a13d43ad91666">
+<h3><a href="#d-962a13d43ad91666">TopComb.nbhdDeformation</a></h3>
+<p>The deformation of N(P) ∩ poly K Q onto poly K P.</p><pre class="source" tabindex="0"><code>def nbhdDeformation {P Q : PreAbstractSimplicialComplex ι} (hPQ : P ≤ Q) :
+    ContinuousMap.Homotopy (ContinuousMap.id _) ((nbhdIncl K hPQ).comp (nbhdRetract K P Q))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Connectivity/GlueComplex.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee577b3f956901e3">
+<h3><a href="#d-ee577b3f956901e3">TopComb.nbhdHomotopyEquiv</a></h3>
+<p>For P ≤ Q, the part of the open simplicial neighbourhood of P in the polyhedron of Q deformation retracts onto the polyhedron of P.</p><pre class="source" tabindex="0"><code>def nbhdHomotopyEquiv {P Q : PreAbstractSimplicialComplex ι} (hPQ : P ≤ Q) :
+    {y : poly K Q | y.1 ∈ K.openSimplicialNeighborhood P} ≃ₕ poly K P where
+  toFun := nbhdRetract K P Q
+  invFun := nbhdIncl K hPQ
+  left_inv := ⟨(nbhdDeformation K hPQ).symm⟩
+  right_inv := by
+    have : (nbhdRetract K P Q).comp (nbhdIncl K hPQ) = ContinuousMap.id _ :=
+      ContinuousMap.ext fun y =&gt; K.openSimplicialNeighborhoodRetraction_inclusion P y
+    rw [this]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Connectivity/GlueComplex.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb383c4886a5273c">
+<h3><a href="#d-bb383c4886a5273c">TopComb.isConnBelow_poly_sup</a></h3>
+<p>Gluing lemma for polyhedra. If the polyhedra of A and B are m-connected and the polyhedron of A ⊓ B is (m - 1)-connected, the polyhedron of A ⊔ B is m-connected. This is Lemma 2.2 of arXiv:2005.05251 (A. Björner, *Topological methods*, Lemma 10.3) for n = m ≥ 0.</p><pre class="source" tabindex="0"><code>theorem isConnBelow_poly_sup {ι : Type} (K : AbstractSimplicialComplex ι)
+    {A B : PreAbstractSimplicialComplex ι} {m : ℕ}
+    (hA : IsConnBelow (m + 1) (poly K A)) (hB : IsConnBelow (m + 1) (poly K B))
+    (hAB : IsConnBelow m (poly K (A ⊓ B))) :
+    IsConnBelow (m + 1) (poly K (A ⊔ B))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Connectivity/GlueComplex.lean#L138">Source · L138 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Connectivity.lean#L49">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-02c0e1a80fbe9b3a">
+<h3><a href="#d-02c0e1a80fbe9b3a">TopComb.mem_iSup_iff</a></h3>
+<p>Membership in a supremum of precomplexes.</p><pre class="source" tabindex="0"><code>theorem mem_iSup_iff {κ : Sort*} (A : κ → PreAbstractSimplicialComplex ι) {σ : Finset ι} :
+    σ ∈ ⨆ i, A i ↔ ∃ i, σ ∈ A i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Connectivity/GlueComplex.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f15b3caf325a64ba">
+<h3><a href="#d-f15b3caf325a64ba">TopComb.isConnBelow_poly_chain</a></h3>
+<p>Iterated gluing. If A₀, …, A_k have m-connected polyhedra and each A_{j+1} meets A₀ ⊔ ⋯ ⊔ A_j in an (m - 1)-connected polyhedron, then A₀ ⊔ ⋯ ⊔ A_k has m-connected polyhedron. This is the form in which the proofs of Claims 5.2 and 5.7 of arXiv:2005.05251 apply Lemma 2.2 there.</p><pre class="source" tabindex="0"><code>theorem isConnBelow_poly_chain {ι : Type} (K : AbstractSimplicialComplex ι) {k m : ℕ}
+    (A : Fin (k + 1) → PreAbstractSimplicialComplex ι)
+    (h0 : IsConnBelow (m + 1) (poly K (A 0)))
+    (hA : ∀ j : Fin k, IsConnBelow (m + 1) (poly K (A j.succ)))
+    (hI : ∀ j : Fin k,
+      IsConnBelow m (poly K ((⨆ i ≤ j.castSucc, A i) ⊓ A j.succ))) :
+    IsConnBelow (m + 1) (poly K (⨆ i, A i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Connectivity/GlueComplex.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Connectivity.lean#L56">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-db6dc88176060259">
+<h3><a href="#d-db6dc88176060259">TopComb.isConnBelow_realization_of_sup</a></h3>
+<p>Gluing for the whole realization: if K = A ⊔ B, the polyhedra of A and B are m-connected and that of A ⊓ B is (m - 1)-connected, then |K| is m-connected.</p><pre class="source" tabindex="0"><code>theorem isConnBelow_realization_of_sup {ι : Type} (K : AbstractSimplicialComplex ι)
+    {A B : PreAbstractSimplicialComplex ι} (hK : K.toPreAbstractSimplicialComplex = A ⊔ B)
+    {m : ℕ} (hA : IsConnBelow (m + 1) (poly K A)) (hB : IsConnBelow (m + 1) (poly K B))
+    (hAB : IsConnBelow m (poly K (A ⊓ B))) : IsConnBelow (m + 1) K.Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Connectivity/GlueComplex.lean#L235">Source · L235 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Connectivity.lean#L63">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Connectivity.Glue/">TopComb.Connectivity.Glue</a><a class="ref" href="../../modules/TopComb.Connectivity.Polyhedron/">TopComb.Connectivity.Polyhedron</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Neighborhood</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Connectivity.JoinLow/">TopComb.Connectivity.JoinLow</a><a class="ref" href="../../modules/TopComb.Connectivity.NerveConn/">TopComb.Connectivity.NerveConn</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

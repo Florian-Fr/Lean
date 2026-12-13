@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.AlgebraicTopology.Sphere.MooreBouquet · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>MooreBouquet</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>CW Structure, Connectivity, and Homotopy Recognition of Bouquets of Spheres</h1>
+<p>This module constructs the classical CW complex structure on arbitrary wedges of spheres TopCat.sphereWedge dim = ⋁_{j : J} S^{dim j}, establishes their homotopical connectivity and simple connectivity in arbitrary universes, and proves the simply connected free Moore space recognition theorem: every simply connected space X of CW type whose integral singular homology above degree 1 is concentrated in a single degree d ≥ 2 and is free abelian of rank indexed by J is homotopy equivalent to ⋁_{j :…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.AlgebraicTopology.Sphere.MooreBouquet</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-dde18eea43bdf5b2">
+<h3><a href="#d-dde18eea43bdf5b2">TopCat.spherePoleHomeomorph</a></h3>
+<p>Involutive orthogonal reflection homeomorphism on TopCat.sphere.{w} d exchanging the CW pole TauCeti.spherePole (Fintype.card_fin (d + 1)) and TopCat.sphereBasepoint.{w} d.</p><pre class="source" tabindex="0"><code>def spherePoleHomeomorph (d : ℕ) : TopCat.sphere.{w} d ≃ₜ TopCat.sphere.{w} d where
+  toFun x := ULift.up ⟨spherePoleLinearIsometry d x.down.1, by
+    rw [mem_sphere_zero_iff_norm, LinearIsometryEquiv.norm_map]
+    exact mem_sphere_zero_iff_norm.1 x.down.2⟩
+  invFun x := ULift.up ⟨spherePoleLinearIsometry d x.down.1, by
+    rw [mem_sphere_zero_iff_norm, LinearIsometryEquiv.norm_map]
+    exact mem_sphere_zero_iff_norm.1 x.down.2⟩
+  left_inv x := ULift.ext (Subtype.ext (spherePoleLinearIsometry_involutive d x.down.1))
+  right_inv x := ULift.ext (Subtype.ext (spherePoleLinearIsometry_involutive d x.down.1))
+  continuous_toFun := continuous_uliftUp.comp
+    (((spherePoleLinearIsometry d).continuous.comp
+      (continuous_subtype_val.comp continuous_uliftDown)).subtype_mk _)
+  continuous_invFun := continuous_uliftUp.comp
+    (((spherePoleLinearIsometry d).continuous.comp
+      (continuous_subtype_val.comp continuous_uliftDown)).subtype_mk _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58d76379a01e4b64">
+<h3><a href="#d-58d76379a01e4b64">TopCat.spherePoleHomeomorph_symm</a></h3>
+<p>TopCat.spherePoleHomeomorph is involutive, so its inverse equals itself.</p><pre class="source" tabindex="0"><code>theorem spherePoleHomeomorph_symm (d : ℕ) :
+    (spherePoleHomeomorph.{w} d).symm = spherePoleHomeomorph.{w} d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L171">Source · L171 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e748de4c2938fdb9">
+<h3><a href="#d-e748de4c2938fdb9">TopCat.spherePoleHomeomorph_pole</a></h3>
+<p>TopCat.spherePoleHomeomorph transports TauCeti.spherePole to TopCat.sphereBasepoint.</p><pre class="source" tabindex="0"><code>theorem spherePoleHomeomorph_pole (d : ℕ) :
+    spherePoleHomeomorph.{w} d
+        (ULift.up ⟨TauCeti.spherePole (Fintype.card_fin (d + 1)),
+          TauCeti.spherePole_mem_sphere (Fintype.card_fin (d + 1))⟩) =
+      sphereBasepoint.{w} d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9cc83be0da990585">
+<h3><a href="#d-9cc83be0da990585">TopCat.spherePoleHomeomorph_sphereBasepoint</a></h3>
+<p>TopCat.spherePoleHomeomorph transports TopCat.sphereBasepoint to TauCeti.spherePole.</p><pre class="source" tabindex="0"><code>theorem spherePoleHomeomorph_sphereBasepoint (d : ℕ) :
+    spherePoleHomeomorph.{w} d (sphereBasepoint.{w} d) =
+      ULift.up ⟨TauCeti.spherePole (Fintype.card_fin (d + 1)),
+        TauCeti.spherePole_mem_sphere (Fintype.card_fin (d + 1))⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-640698fb69c8bb04">
+<h3><a href="#d-640698fb69c8bb04">TopCat.t2Space_sphereWedge</a></h3>
+<p>Every wedge of spheres TopCat.sphereWedge dim is a Hausdorff topological space.</p><pre class="source" tabindex="0"><code>theorem t2Space_sphereWedge {J : Type w} (dim : J → ℕ) : T2Space (TopCat.sphereWedge dim)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L498">Source · L498 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f00ac426a4e6c46c">
+<h3><a href="#d-f00ac426a4e6c46c">TopCat.sphereWedgeCWComplex</a></h3>
+<p>Classical CW complex structure on an arbitrary wedge of spheres TopCat.sphereWedge dim. The 0-cells are the wedge point together with one additional 0-cell for each 0-sphere summand {j : J // dim j = 0}, and the (n + 1)-cells are indexed by {j : J // dim j = n + 1}.</p><pre class="source" tabindex="0"><code>def sphereWedgeCWComplex {J : Type w} (dim : J → ℕ) :
+    CWComplex (univ : Set (TopCat.sphereWedge dim)) :=
+  wedgeSumCWComplex dim</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L588">Source · L588 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-363a4dc5f50684d3">
+<h3><a href="#d-363a4dc5f50684d3">TopCat.cwType_sphereWedge</a></h3>
+<p>Every wedge of spheres TopCat.sphereWedge dim has CW type (TauCeti.CWType).</p><pre class="source" tabindex="0"><code>theorem cwType_sphereWedge {J : Type w} (dim : J → ℕ) :
+    TauCeti.CWType (TopCat.sphereWedge dim)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L593">Source · L593 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0af4f443c09f479d">
+<h3><a href="#d-0af4f443c09f479d">TopCat.cwType_sphereBouquet</a></h3>
+<p>Every finite bouquet of d-spheres TopCat.sphereBouquet m d has CW type (TauCeti.CWType).</p><pre class="source" tabindex="0"><code>theorem cwType_sphereBouquet (m d : ℕ) : TauCeti.CWType (TopCat.sphereBouquet m d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L601">Source · L601 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59b73243b09f6c75">
+<h3><a href="#d-59b73243b09f6c75">TopCat.sphereWedgeIndexHomeomorph</a></h3>
+<p>Reindexing homeomorphism ⋁_{i : I} S^d ≃ₜ ⋁_{j : J} S^d induced by an equivalence σ : I ≃ J.</p><pre class="source" tabindex="0"><code>def sphereWedgeIndexHomeomorph {I J : Type w} (σ : I ≃ J) (d : ℕ) :
+    TopCat.sphereWedge (fun _ : I ↦ d) ≃ₜ TopCat.sphereWedge (fun _ : J ↦ d) where
+  toFun := TauCeti.WedgeSum.lift
+    (fun i : I ↦ TauCeti.WedgeSum.incl (fun _ : J ↦ sphereBasepoint.{w} d) (σ i))
+    (TauCeti.WedgeSum.base _) (fun i ↦ TauCeti.WedgeSum.incl_apply_self (σ i))
+  invFun := TauCeti.WedgeSum.lift
+    (fun j : J ↦ TauCeti.WedgeSum.incl (fun _ : I ↦ sphereBasepoint.{w} d) (σ.symm j))
+    (TauCeti.WedgeSum.base _) (fun j ↦ TauCeti.WedgeSum.incl_apply_self (σ.symm j))
+  left_inv w := by
+    induction w using TauCeti.WedgeSum.ind &lt;;&gt; · simp; rfl
+  right_inv w := by
+    induction w using TauCeti.WedgeSum.ind &lt;;&gt; · simp; rfl
+  continuous_toFun := (TauCeti.WedgeSum.lift _ _ _).continuous
+  continuous_invFun := (TauCeti.WedgeSum.lift _ _ _).continuous</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L607">Source · L607 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80fad72baa352251">
+<h3><a href="#d-80fad72baa352251">TopCat.sphereWedgeIndexHomeomorph_base</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereWedgeIndexHomeomorph_base {I J : Type w} (σ : I ≃ J) (d : ℕ) :
+    sphereWedgeIndexHomeomorph σ d
+        (TauCeti.WedgeSum.base _ : TopCat.sphereWedge (fun _ : I ↦ d)) =
+      (TauCeti.WedgeSum.base _ : TopCat.sphereWedge (fun _ : J ↦ d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L623">Source · L623 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0303853ff0f8374f">
+<h3><a href="#d-0303853ff0f8374f">TopCat.sphereWedgeIndexHomeomorph_incl</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereWedgeIndexHomeomorph_incl {I J : Type w} (σ : I ≃ J) (d : ℕ) (i : I)
+    (x : TopCat.sphere.{w} d) :
+    sphereWedgeIndexHomeomorph σ d
+        (TauCeti.WedgeSum.incl (fun _ : I ↦ sphereBasepoint.{w} d) i x :
+          TopCat.sphereWedge (fun _ : I ↦ d)) =
+      (TauCeti.WedgeSum.incl (fun _ : J ↦ sphereBasepoint.{w} d) (σ i) x :
+        TopCat.sphereWedge (fun _ : J ↦ d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L630">Source · L630 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2145f8ca11ab4d90">
+<h3><a href="#d-2145f8ca11ab4d90">TopCat.sphereWedgeIndexHomeomorph_symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereWedgeIndexHomeomorph_symm {I J : Type w} (σ : I ≃ J) (d : ℕ) :
+    (sphereWedgeIndexHomeomorph σ d).symm = sphereWedgeIndexHomeomorph σ.symm d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L642">Source · L642 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ecb340ccb60653eb">
+<h3><a href="#d-ecb340ccb60653eb">TopCat.skeletonLT_sphereWedgeCWComplex</a></h3>
+<p>When 1 ≤ d and every summand of TopCat.sphereWedge dim has dimension at least d, the (d - 1)-skeleton skeletonLT univ d of TopCat.sphereWedgeCWComplex dim is the singleton wedge point {base}.</p><pre class="source" tabindex="0"><code>theorem skeletonLT_sphereWedgeCWComplex {J : Type w} {dim : J → ℕ} {d : ℕ} (hd : 1 ≤ d)
+    (hdim : ∀ j : J, d ≤ dim j) :
+    let _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L655">Source · L655 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d57d9f8352728ed">
+<h3><a href="#d-9d57d9f8352728ed">TopCat.isNConnected_sphereWedge</a></h3>
+<p>Connectivity of a wedge of spheres: if 1 ≤ d and d ≤ dim j for every j : J, then TopCat.sphereWedge dim is (d - 1)-connected (TopologicalSpace.IsNConnected (d - 1)).</p><pre class="source" tabindex="0"><code>theorem isNConnected_sphereWedge {J : Type w} {dim : J → ℕ} {d : ℕ} (hd : 1 ≤ d)
+    (hdim : ∀ j : J, d ≤ dim j) :
+    TopologicalSpace.IsNConnected (d - 1) (TopCat.sphereWedge dim)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L688">Source · L688 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9156abdfe49116c">
+<h3><a href="#d-c9156abdfe49116c">TopCat.simplyConnectedSpace_sphereWedge</a></h3>
+<p>Simple connectivity of a wedge of spheres of dimensions ≥ 2: if 2 ≤ dim j for every j : J, then TopCat.sphereWedge dim is simply connected.</p><pre class="source" tabindex="0"><code>theorem simplyConnectedSpace_sphereWedge {J : Type w} {dim : J → ℕ} (hdim : ∀ j : J, 2 ≤ dim j) :
+    SimplyConnectedSpace (TopCat.sphereWedge dim)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L721">Source · L721 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46e5ddf17dfa8e7d">
+<h3><a href="#d-46e5ddf17dfa8e7d">TopCat.isNConnected_sphereWedge_const</a></h3>
+<p>Constant-dimension wedge specialization: ⋁_{j : J} S^d is (d - 1)-connected for 1 ≤ d.</p><pre class="source" tabindex="0"><code>theorem isNConnected_sphereWedge_const (J : Type w) {d : ℕ} (hd : 1 ≤ d) :
+    TopologicalSpace.IsNConnected (d - 1) (TopCat.sphereWedge (fun _ : J ↦ d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L727">Source · L727 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-824ca9d253c6b7a5">
+<h3><a href="#d-824ca9d253c6b7a5">TopCat.simplyConnectedSpace_sphereWedge_const</a></h3>
+<p>Constant-dimension wedge specialization: ⋁_{j : J} S^d is simply connected for 2 ≤ d.</p><pre class="source" tabindex="0"><code>theorem simplyConnectedSpace_sphereWedge_const (J : Type w) {d : ℕ} (hd : 2 ≤ d) :
+    SimplyConnectedSpace (TopCat.sphereWedge (fun _ : J ↦ d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L732">Source · L732 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-caab6331956e076e">
+<h3><a href="#d-caab6331956e076e">TopCat.isNConnected_sphereBouquet</a></h3>
+<p>Every finite bouquet TopCat.sphereBouquet m d is (d - 1)-connected for 1 ≤ d.</p><pre class="source" tabindex="0"><code>theorem isNConnected_sphereBouquet (m : ℕ) {d : ℕ} (hd : 1 ≤ d) :
+    TopologicalSpace.IsNConnected (d - 1) (TopCat.sphereBouquet m d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L737">Source · L737 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbbe18c6f870f6ae">
+<h3><a href="#d-dbbe18c6f870f6ae">TopCat.simplyConnectedSpace_sphereBouquet</a></h3>
+<p>Every finite bouquet TopCat.sphereBouquet m d is simply connected for 2 ≤ d.</p><pre class="source" tabindex="0"><code>theorem simplyConnectedSpace_sphereBouquet (m : ℕ) {d : ℕ} (hd : 2 ≤ d) :
+    SimplyConnectedSpace (TopCat.sphereBouquet m d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L743">Source · L743 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-513971d8f8d38133">
+<h3><a href="#d-513971d8f8d38133">TopCat.contractibleSpace_sphereWedge_of_isEmpty</a></h3>
+<p>Over an empty index type J, TopCat.sphereWedge dim is a one-point space and hence contractible.</p><pre class="source" tabindex="0"><code>theorem contractibleSpace_sphereWedge_of_isEmpty {J : Type w} [IsEmpty J] (dim : J → ℕ) :
+    ContractibleSpace (TopCat.sphereWedge dim)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L750">Source · L750 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d43d7488a6694dc1">
+<h3><a href="#d-d43d7488a6694dc1">TopCat.contractibleSpace_sphereBouquet_zero</a></h3>
+<p>The empty bouquet TopCat.sphereBouquet 0 d is contractible for every d : ℕ.</p><pre class="source" tabindex="0"><code>theorem contractibleSpace_sphereBouquet_zero (d : ℕ) :
+    ContractibleSpace (TopCat.sphereBouquet 0 d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L759">Source · L759 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbbeaefffd1906be">
+<h3><a href="#d-fbbeaefffd1906be">TopCat.homotopyEquivSphereWedgeOfHomologyEquiv</a></h3>
+<p>Simply Connected Free Moore Space Recognition Equivalence: if X : Type is a simply connected space of CW type whose integral singular homology H_k(X; ℤ) vanishes for every k ≥ 2 with k ≠ d (d ≥ 2) and satisfies H_d(X; ℤ) ≃ₗ[ℤ] (J →₀ ℤ), then X is homotopy equivalent to the J-indexed wedge of d-spheres TopCat.sphereWedge.{0} (fun _ : J ↦ d).</p><pre class="source" tabindex="0"><code>def homotopyEquivSphereWedgeOfHomologyEquiv {X : Type} [TopologicalSpace X]
+    [SimplyConnectedSpace X] [TauCeti.CWType X] {d : ℕ} (hd : 2 ≤ d) {J : Type}
+    (hzero : ∀ k : ℕ, 2 ≤ k → k ≠ d →
+      IsZero (((singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj (ModuleCat.of ℤ ℤ)).obj
+        (TopCat.of X)))
+    (e : (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj (ModuleCat.of ℤ ℤ)).obj
+        (TopCat.of X)) ≃ₗ[ℤ] (J →₀ ℤ)) :
+    X ≃ₕ TopCat.sphereWedge.{0} (fun _ : J ↦ d) :=
+  match d, hd, hzero, e with
+  | n + 2, _, hzero&#39;, e&#39; =&gt; homotopyEquivSphereWedgeSuccTwo n hzero&#39; e&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L980">Source · L980 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-99d5661da23f2a18">
+<h3><a href="#d-99d5661da23f2a18">TopCat.nonempty_homotopyEquiv_sphereWedge_of_homologyEquiv</a></h3>
+<p>Simply Connected Free Moore Space Recognition Theorem (Nonempty form): if X : Type is a simply connected space of CW type with H_k(X; ℤ) = 0 for k ≥ 2, k ≠ d (d ≥ 2) and H_d(X; ℤ) ≃ₗ[ℤ] (J →₀ ℤ), then Nonempty (X ≃ₕ TopCat.sphereWedge.{0} (fun _ : J ↦ d)).</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphereWedge_of_homologyEquiv {X : Type} [TopologicalSpace X]
+    [SimplyConnectedSpace X] [TauCeti.CWType X] {d : ℕ} (hd : 2 ≤ d) {J : Type}
+    (hzero : ∀ k : ℕ, 2 ≤ k → k ≠ d →
+      IsZero (((singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj (ModuleCat.of ℤ ℤ)).obj
+        (TopCat.of X)))
+    (e : (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj (ModuleCat.of ℤ ℤ)).obj
+        (TopCat.of X)) ≃ₗ[ℤ] (J →₀ ℤ)) :
+    Nonempty (X ≃ₕ TopCat.sphereWedge.{0} (fun _ : J ↦ d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L994">Source · L994 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17b2503363980fea">
+<h3><a href="#d-17b2503363980fea">TopCat.nonempty_homotopyEquiv_sphereWedge_chooseBasisIndex</a></h3>
+<p>When H_d(X; ℤ) is a free ℤ-module and H_k(X; ℤ) = 0 for k ≥ 2, k ≠ d (d ≥ 2), X is homotopy equivalent to the wedge of d-spheres indexed by Module.Free.ChooseBasisIndex.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphereWedge_chooseBasisIndex {X : Type} [TopologicalSpace X]
+    [SimplyConnectedSpace X] [TauCeti.CWType X] {d : ℕ} (hd : 2 ≤ d)
+    (hzero : ∀ k : ℕ, 2 ≤ k → k ≠ d →
+      IsZero (((singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj (ModuleCat.of ℤ ℤ)).obj
+        (TopCat.of X)))
+    [Module.Free ℤ (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj (ModuleCat.of ℤ ℤ)).obj
+      (TopCat.of X))] :
+    Nonempty (X ≃ₕ TopCat.sphereWedge.{0}
+      (fun _ : Module.Free.ChooseBasisIndex ℤ
+        (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj (ModuleCat.of ℤ ℤ)).obj
+          (TopCat.of X)) ↦ d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L1006">Source · L1006 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8cc37316e1fc980">
+<h3><a href="#d-f8cc37316e1fc980">TopCat.exists_homotopyEquiv_sphereWedge_of_free_homology</a></h3>
+<p>Existential free-homology corollary: every simply connected CW-type space whose integral homology above degree 1 is concentrated in degree d ≥ 2 and free over ℤ is homotopy equivalent to some wedge of d-spheres.</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_sphereWedge_of_free_homology {X : Type} [TopologicalSpace X]
+    [SimplyConnectedSpace X] [TauCeti.CWType X] {d : ℕ} (hd : 2 ≤ d)
+    (hzero : ∀ k : ℕ, 2 ≤ k → k ≠ d →
+      IsZero (((singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj (ModuleCat.of ℤ ℤ)).obj
+        (TopCat.of X)))
+    [Module.Free ℤ (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj (ModuleCat.of ℤ ℤ)).obj
+      (TopCat.of X))] :
+    ∃ J : Type, Nonempty (X ≃ₕ TopCat.sphereWedge.{0} (fun _ : J ↦ d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L1023">Source · L1023 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e12b0a08155cc1e1">
+<h3><a href="#d-e12b0a08155cc1e1">TopCat.nonempty_homotopyEquiv_sphereWedge_nat_of_basis</a></h3>
+<p>Countable-basis corollary: if H_d(X; ℤ) admits a ℤ-basis indexed by ℕ, then X is homotopy equivalent to ⋁_{i : ℕ} S^d.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphereWedge_nat_of_basis {X : Type} [TopologicalSpace X]
+    [SimplyConnectedSpace X] [TauCeti.CWType X] {d : ℕ} (hd : 2 ≤ d)
+    (hzero : ∀ k : ℕ, 2 ≤ k → k ≠ d →
+      IsZero (((singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj (ModuleCat.of ℤ ℤ)).obj
+        (TopCat.of X)))
+    (b : Module.Basis ℕ ℤ (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj
+      (ModuleCat.of ℤ ℤ)).obj (TopCat.of X))) :
+    Nonempty (X ≃ₕ TopCat.sphereWedge.{0} (fun _ : ℕ ↦ d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L1035">Source · L1035 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cfeda817526abf5f">
+<h3><a href="#d-cfeda817526abf5f">TopCat.nonempty_homotopyEquiv_sphereWedge_nat_of_countable_not_finite</a></h3>
+<p>Countably-infinite-rank free-homology corollary: if H_d(X; ℤ) is free, countable, and not finitely generated over ℤ (with H_k(X; ℤ) = 0 for k ≥ 2, k ≠ d, d ≥ 2), then X is homotopy equivalent to ⋁_{i : ℕ} S^d.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphereWedge_nat_of_countable_not_finite {X : Type}
+    [TopologicalSpace X] [SimplyConnectedSpace X] [TauCeti.CWType X] {d : ℕ} (hd : 2 ≤ d)
+    (hzero : ∀ k : ℕ, 2 ≤ k → k ≠ d →
+      IsZero (((singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj (ModuleCat.of ℤ ℤ)).obj
+        (TopCat.of X)))
+    [Module.Free ℤ (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj (ModuleCat.of ℤ ℤ)).obj
+      (TopCat.of X))]
+    [Countable (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj (ModuleCat.of ℤ ℤ)).obj
+      (TopCat.of X))]
+    (hinf : ¬ Module.Finite ℤ (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj
+      (ModuleCat.of ℤ ℤ)).obj (TopCat.of X))) :
+    Nonempty (X ≃ₕ TopCat.sphereWedge.{0} (fun _ : ℕ ↦ d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L1048">Source · L1048 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-073bd21973d110f6">
+<h3><a href="#d-073bd21973d110f6">TopCat.nonempty_homotopyEquiv_sphereBouquet_of_fintype</a></h3>
+<p>Finite-rank recognition corollary ([Fintype J]): if H_d(X; ℤ) ≃ₗ[ℤ] (J →₀ ℤ) for a finite index type J and H_k(X; ℤ) = 0 for k ≥ 2, k ≠ d (d ≥ 2), then X is homotopy equivalent to the finite sphere bouquet TopCat.sphereBouquet (Fintype.card J) d.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphereBouquet_of_fintype {X : Type} [TopologicalSpace X]
+    [SimplyConnectedSpace X] [TauCeti.CWType X] {d : ℕ} (hd : 2 ≤ d) {J : Type*} [Fintype J]
+    (hzero : ∀ k : ℕ, 2 ≤ k → k ≠ d →
+      IsZero (((singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj (ModuleCat.of ℤ ℤ)).obj
+        (TopCat.of X)))
+    (e : (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj (ModuleCat.of ℤ ℤ)).obj
+        (TopCat.of X)) ≃ₗ[ℤ] (J →₀ ℤ)) :
+    Nonempty (X ≃ₕ TopCat.sphereBouquet (Fintype.card J) d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L1076">Source · L1076 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2dd88820f543cce7">
+<h3><a href="#d-2dd88820f543cce7">TopCat.nonempty_homotopyEquiv_sphereBouquet_finrank</a></h3>
+<p>Finite-rank free-homology recognition corollary (Module.finrank): if H_d(X; ℤ) is a finitely generated free ℤ-module and H_k(X; ℤ) = 0 for k ≥ 2, k ≠ d (d ≥ 2), then X is homotopy equivalent to TopCat.sphereBouquet (Module.finrank ℤ H_d(X; ℤ)) d.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphereBouquet_finrank {X : Type} [TopologicalSpace X]
+    [SimplyConnectedSpace X] [TauCeti.CWType X] {d : ℕ} (hd : 2 ≤ d)
+    (hzero : ∀ k : ℕ, 2 ≤ k → k ≠ d →
+      IsZero (((singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj (ModuleCat.of ℤ ℤ)).obj
+        (TopCat.of X)))
+    [Module.Free ℤ (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj (ModuleCat.of ℤ ℤ)).obj
+      (TopCat.of X))]
+    [Module.Finite ℤ (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj (ModuleCat.of ℤ ℤ)).obj
+      (TopCat.of X))] :
+    Nonempty (X ≃ₕ TopCat.sphereBouquet
+      (Module.finrank ℤ (((singularHomologyFunctor (ModuleCat.{0} ℤ) d).obj
+        (ModuleCat.of ℤ ℤ)).obj (TopCat.of X))) d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L1091">Source · L1091 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1b407d371ff9084">
+<h3><a href="#d-e1b407d371ff9084">TopCat.nonempty_homotopyEquiv_sphere_sphereBouquet_one</a></h3>
+<p>Positive intended-domain non-vacuity witness: for every d ≥ 2, TopCat.sphere.{0} d satisfies all hypotheses of nonempty_homotopyEquiv_sphereBouquet_of_fintype (J = Unit) and is homotopy equivalent to the one-summand bouquet TopCat.sphereBouquet 1 d.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphere_sphereBouquet_one {d : ℕ} (hd : 2 ≤ d) :
+    Nontrivial (TopCat.sphere.{0} d) ∧
+      Nonempty (TopCat.sphere.{0} d ≃ₕ TopCat.sphereBouquet 1 d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L1119">Source · L1119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-496b9d7fd68e7ea3">
+<h3><a href="#d-496b9d7fd68e7ea3">TopCat.not_contractibleSpace_sphereBouquet_of_pos</a></h3>
+<p>Sharpness of m = 0 in contractibleSpace_sphereBouquet_zero: whenever 1 ≤ m and 1 ≤ d, TopCat.sphereBouquet m d has positive rational cohomology rank in degree d and is therefore not contractible.</p><pre class="source" tabindex="0"><code>theorem not_contractibleSpace_sphereBouquet_of_pos {m d : ℕ} (hm : 1 ≤ m) (hd : 1 ≤ d) :
+    ¬ ContractibleSpace (TopCat.sphereBouquet m d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L1152">Source · L1152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-217dc4926e005048">
+<h3><a href="#d-217dc4926e005048">TopCat.sphereTwoProd_not_homotopyEquiv_sphereBouquet_two</a></h3>
+<p>Sharpness of the higher-degree vanishing hypothesis (k ≠ d) in the Moore-space recognition theorem: the product S^2 × S^2 (S^2 = TopCat.sphere.{0} 2) is nontrivial, simply connected, and of CW type with H_2(S^2 × S^2; ℤ) ≃ₗ[ℤ] (Fin 2 →₀ ℤ), yet H_4(S^2 × S^2; ℤ) is nonzero and S^2 × S^2 is *not* homotopy equivalent to TopCat.sphereBouquet 2 2.</p><pre class="source" tabindex="0"><code>theorem sphereTwoProd_not_homotopyEquiv_sphereBouquet_two :
+    let S2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/AlgebraicTopology/Sphere/MooreBouquet.lean#L1186">Source · L1186 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (11)</summary><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.Duality.HurewiczWhitehead/">PaperLib.AlgebraicTopology.Duality.HurewiczWhitehead</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.Sphere.BouquetCohomology/">PaperLib.AlgebraicTopology.Sphere.BouquetCohomology</a><span class="ref muted">TauCeti.Topology.CWComplex.Classical.Sphere.Basic</span><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.Homotopy.HomologyWhitehead/">PaperLib.AlgebraicTopology.Homotopy.HomologyWhitehead</a><span class="ref muted">Mathlib.Algebra.Category.ModuleCat.Products</span><span class="ref muted">Mathlib.Algebra.DirectSum.Finsupp</span><span class="ref muted">TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute</span><span class="ref muted">TauCeti.AlgebraicTopology.Homotopy.Relative.Skeleton</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.Kunneth.Basic</span><span class="ref muted">TauCeti.Topology.CWComplex.Classical.Product</span><span class="ref muted">TauCeti.Topology.CWComplex.Classical.Skeleton.Basic</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Volovikov.Ozaydin/">TopComb.Volovikov.Ozaydin</a><a class="ref" href="../../modules/AdmissiblePrescribable.Results.NonShellable/">AdmissiblePrescribable.Results.NonShellable</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

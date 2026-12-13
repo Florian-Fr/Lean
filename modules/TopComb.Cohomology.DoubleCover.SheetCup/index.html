@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cohomology.DoubleCover.SheetCup · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>SheetCup</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Cup powers of the sheet cocycle on simplices</h1>
+<p>The cup powers of a degree-one cocycle are represented by products of successive label differences along the vertices of a simplex (Height.DoubleCover.cup_value_on_lift).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cohomology.DoubleCover.SheetCup</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DoubleCover/SheetCup.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-9c71e4a9de301314">
+<h3><a href="#d-9c71e4a9de301314">TopComb.Height.DoubleCover.vertexAt</a></h3>
+<p>The value at a vertex of an arbitrary singular simplex.</p><pre class="source" tabindex="0"><code>abbrev vertexAt {n : ℕ} (s : (Sing X) _⦋n⦌) (i : Fin (n+1)) : X :=
+  (TopCat.of X).toSSetObjEquiv _ s (StdSimplex.single i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DoubleCover/SheetCup.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-31255e058acb1f49">
+<h3><a href="#d-31255e058acb1f49">TopComb.Height.DoubleCover.vertexAt_face</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertexAt_face {n k : ℕ} (s : (Sing X) _⦋n⦌) (f : ⦋k⦌ ⟶ ⦋n⦌) (i : Fin (k+1)) :
+    vertexAt ((Sing X).map f.op s) i = vertexAt s (f i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DoubleCover/SheetCup.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4bde2efae1f30ff9">
+<h3><a href="#d-4bde2efae1f30ff9">TopComb.Height.DoubleCover.consecutive</a></h3>
+<p>The product of the successive label differences along an ordered list of vertices.</p><pre class="source" tabindex="0"><code>def consecutive (n : ℕ) : (Fin (n+2) → F) → F := match n with
+  | Nat.zero =&gt; fun a =&gt; a 1 - a 0
+  | Nat.succ n =&gt; fun a =&gt; (a 1 - a 0) * consecutive n (fun i =&gt; a i.succ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DoubleCover/SheetCup.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c404f8e7317f06c2">
+<h3><a href="#d-c404f8e7317f06c2">TopComb.Height.DoubleCover.cupCycles</a></h3>
+<p>A singular cocycle representing the positive cup powers of a degree-one cocycle.</p><pre class="source" tabindex="0"><code>def cupCycles (z : Z (Sing X)) (n : ℕ) : ↥((Cx (Sing X)).cycles (n+1)) := match n with
+  | Nat.zero =&gt; z
+  | Nat.succ n =&gt; TauCeti.ChainComplex.cupCycles F ((TopCat.of X).alexanderWhitneyDiagonal (λ_ R).inv)
+      (λ_ R).hom 1 (n+1) (n+1+1) (by omega) z (cupCycles z n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DoubleCover/SheetCup.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97275e9a22e3cb23">
+<h3><a href="#d-97275e9a22e3cb23">TopComb.Height.DoubleCover.cupCycles_class</a></h3>
+<pre class="source" tabindex="0"><code>theorem cupCycles_class (z : Z (Sing X)) (n : ℕ) :
+    (Cx (Sing X)).homologyπ (n+1) (cupCycles z n) = power (cl _ z) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DoubleCover/SheetCup.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54aa3e73d5129aa1">
+<h3><a href="#d-54aa3e73d5129aa1">TopComb.Height.DoubleCover.cycleValue</a></h3>
+<pre class="source" tabindex="0"><code>abbrev cycleValue {n : ℕ} (z : (Cx (Sing X)).cycles n) (s : (Sing X) _⦋n⦌) : F :=
+  valC _ n ((Cx (Sing X)).iCycles n z) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DoubleCover/SheetCup.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57d9469fc8533378">
+<h3><a href="#d-57d9469fc8533378">TopComb.Height.DoubleCover.cup_value_on_lift</a></h3>
+<p>On a simplex with any chosen lift, the singular cup-power cocycle is the product of the differences of the labels of consecutive lifted vertices.</p><pre class="source" tabindex="0"><code>theorem cup_value_on_lift (n : ℕ) (s : (Sing E) _⦋n+1⦌) :
+    cycleValue (cupCycles (cocycle hp l) n) ((singMap p).app _ s) =
+      consecutive n (fun i =&gt; l.value (vertexAt s i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Cohomology/DoubleCover/SheetCup.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Cohomology.DoubleCover.Class/">TopComb.Cohomology.DoubleCover.Class</a><a class="ref" href="../../modules/TopComb.Cohomology.ModTwo.Basic/">TopComb.Cohomology.ModTwo.Basic</a><a class="ref" href="../../modules/TopComb.Cohomology.ModTwo.CupPowers/">TopComb.Cohomology.ModTwo.CupPowers</a></details>
+<details><summary>Imported by (4)</summary><a class="ref" href="../../modules/TopComb.Cohomology.DoubleCover.FieldSheetPowers/">TopComb.Cohomology.DoubleCover.FieldSheetPowers</a><a class="ref" href="../../modules/TopComb.Cohomology.DoubleCover.SheetPowers/">TopComb.Cohomology.DoubleCover.SheetPowers</a><a class="ref" href="../../modules/TopologicalFLM.AffineFaceSimplex/">TopologicalFLM.AffineFaceSimplex</a><a class="ref" href="../../modules/TopologicalFLM.SheetSigns/">TopologicalFLM.SheetSigns</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

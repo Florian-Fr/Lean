@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroSumRamsey.Defs · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/ZeroSumRamsey/">ZeroSumRamsey</a><span>/</span>Defs</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2310.17065 &nbsp; / &nbsp; Module</span>
+<h1>Definitions: zero-sum hyperedges, box complexes, ℂ^⊥[G], Kneser hypergraphs</h1>
+<p>* IsZeroSum c e: for a coloring c : V → G by a group G, the hyperedge e has an ordering whose product of colors is 1 (§3). * boxCx ι H: the box complex B(H) of a hypergraph H on V, with parts indexed by ι, in join coordinates on ι → V → ℝ (§1.1, §3). A point x has x ≥ 0 and total mass 1; the support of x is the face ⋃ᵢ (supp (x i)) × {i}, and the face condition is the printed one: every transversal a with a i ∈ supp (x i) for all i is a hyperedge. When some part is empty, there is no transversal…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ZeroSumRamsey.Defs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-521ac8bfa21d7655">
+<h3><a href="#d-521ac8bfa21d7655">ZeroSumRamsey.IsZeroSum</a></h3>
+<p>A hyperedge e is zero-sum for a coloring c : V → G if some ordering of its vertices has product of colors 1 (§3).</p><pre class="source" tabindex="0"><code>def IsZeroSum [Monoid G] (c : V → G) (e : Finset V) : Prop :=
+  ∃ σ : Fin e.card ≃ e, (List.ofFn fun i =&gt; c (σ i)).prod = 1</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-521ac8bfa21d7655/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d043dd81be53ddb">
+<h3><a href="#d-9d043dd81be53ddb">ZeroSumRamsey.boxCx</a></h3>
+<p>The box complex B(H) (§1.1 and §3), with parts indexed by ι, in join coordinates: x ≥ 0, total mass 1, and if every part is nonempty then every transversal of the supports is a hyperedge.</p><pre class="source" tabindex="0"><code>def boxCx (ι : Type*) [Fintype ι] [Fintype V] [DecidableEq V] (H : Set (Finset V)) :
+    Set (ι → V → ℝ) :=
+  {x | (∀ i v, 0 ≤ x i v) ∧ ∑ i, ∑ v, x i v = 1 ∧
+    ((∀ i, (supp (x i)).Nonempty) → ∀ a : ι → V, (∀ i, a i ∈ supp (x i)) → univ.image a ∈ H)}</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-9d043dd81be53ddb/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e369ce641d002ce2">
+<h3><a href="#d-e369ce641d002ce2">ZeroSumRamsey.partShift_mem_boxCx</a></h3>
+<pre class="source" tabindex="0"><code>theorem partShift_mem_boxCx [Group G] [Fintype G] [Fintype V] [DecidableEq V]
+    {H : Set (Finset V)} (g : G) {x : G → V → ℝ} (hx : x ∈ boxCx G H) :
+    partShift g x ∈ boxCx G H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-854151bc92f3cc37">
+<h3><a href="#d-854151bc92f3cc37">ZeroSumRamsey.groupDeletedJoin_subset_boxCx</a></h3>
+<p>The deleted join lies in the box complex of the complete |G|-uniform hypergraph.</p><pre class="source" tabindex="0"><code>theorem groupDeletedJoin_subset_boxCx [Fintype G] [Fintype V] [DecidableEq V]
+    {H : Set (Finset V)} (hH : ∀ e : Finset V, e.card = Fintype.card G → e ∈ H) :
+    groupDeletedJoin G V ⊆ boxCx G H</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-854151bc92f3cc37/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be3cddd1d7a5da2c">
+<h3><a href="#d-be3cddd1d7a5da2c">ZeroSumRamsey.coordSum</a></h3>
+<p>The sum of the coordinates, as a real-linear map (G → ℂ) → ℂ.</p><pre class="source" tabindex="0"><code>def coordSum : (G → ℂ) →ₗ[ℝ] ℂ :=
+  ∑ g, (LinearMap.proj g : (G → ℂ) →ₗ[ℝ] ℂ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d4f7bb3b93676a3">
+<h3><a href="#d-8d4f7bb3b93676a3">ZeroSumRamsey.coordSum_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem coordSum_apply (z : G → ℂ) : coordSum G z = ∑ g, z g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-185ce67b4095fa0d">
+<h3><a href="#d-185ce67b4095fa0d">ZeroSumRamsey.cPerp</a></h3>
+<p>ℂ^⊥[G] = {z : G → ℂ | ∑_g z_g = 0}, as a real vector space.</p><pre class="source" tabindex="0"><code>def cPerp : Submodule ℝ (G → ℂ) :=
+  LinearMap.ker (coordSum G)</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-185ce67b4095fa0d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45f0823d03da2c08">
+<h3><a href="#d-45f0823d03da2c08">ZeroSumRamsey.mem_cPerp</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cPerp {z : G → ℂ} : z ∈ cPerp G ↔ ∑ g, z g = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d37493d4f398938e">
+<h3><a href="#d-d37493d4f398938e">ZeroSumRamsey.finrank_cPerp</a></h3>
+<p>ℂ^⊥[G] has real dimension 2|G| − 2.</p><pre class="source" tabindex="0"><code>theorem finrank_cPerp [Nonempty G] : Module.finrank ℝ (cPerp G) = 2 * Fintype.card G - 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4122df8142a41d1">
+<h3><a href="#d-d4122df8142a41d1">ZeroSumRamsey.partShift_mem_cPerp</a></h3>
+<pre class="source" tabindex="0"><code>theorem partShift_mem_cPerp (g : G) {z : G → ℂ} (hz : z ∈ cPerp G) : partShift g z ∈ cPerp G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f102e08734f97d5">
+<h3><a href="#d-2f102e08734f97d5">ZeroSumRamsey.cPerpRep</a></h3>
+<p>The left regular representation of G on ℂ^⊥[G].</p><pre class="source" tabindex="0"><code>def cPerpRep : Representation ℝ G (cPerp G) where
+  toFun g :=
+    { toFun := fun z =&gt; ⟨partShift g z, partShift_mem_cPerp g z.2⟩
+      map_add&#39; := fun _ _ =&gt; rfl
+      map_smul&#39; := fun _ _ =&gt; rfl }
+  map_one&#39; := by
+    ext z h
+    change partShift (1 : G) (z : G → ℂ) h = (z : G → ℂ) h
+    simp
+  map_mul&#39; g g&#39; := by
+    ext z h
+    change partShift (g * g&#39;) (z : G → ℂ) h = partShift g (partShift g&#39; (z : G → ℂ)) h
+    simp [mul_assoc]</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-2f102e08734f97d5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-29df620c2dd7aeb9">
+<h3><a href="#d-29df620c2dd7aeb9">ZeroSumRamsey.cPerpRep_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem cPerpRep_apply (g : G) (z : cPerp G) :
+    ((cPerpRep G g z : cPerp G) : G → ℂ) = partShift g z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6fc3f811d23a41f">
+<h3><a href="#d-a6fc3f811d23a41f">ZeroSumRamsey.eq_zero_of_cPerpRep_fixed</a></h3>
+<p>The origin is the only fixed vector of ℂ^⊥[G].</p><pre class="source" tabindex="0"><code>theorem eq_zero_of_cPerpRep_fixed (z : cPerp G) (hz : ∀ g, cPerpRep G g z = z) : z = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-02a5aa0180e2b698">
+<h3><a href="#d-02a5aa0180e2b698">ZeroSumRamsey.rootRep</a></h3>
+<p>The action of ℤ/p on ℂ^{p−1} by the nontrivial p-th roots of unity: k multiplies the coordinate j by ζ^{k(j+1)}, where ζ = e^{2πi/p} (§1.1).</p><pre class="source" tabindex="0"><code>def rootRep : Representation ℝ (Multiplicative (ZMod p)) (EuclideanSpace ℂ (Fin (p - 1)))</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-02a5aa0180e2b698/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60b79d461f07e865">
+<h3><a href="#d-60b79d461f07e865">ZeroSumRamsey.rootRep_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem rootRep_apply (k : Multiplicative (ZMod p)) (z : EuclideanSpace ℂ (Fin (p - 1)))
+    (j : Fin (p - 1)) :
+    rootRep p k z j =
+      ZMod.stdAddChar (Multiplicative.toAdd k * (((j : ℕ) + 1 : ℕ) : ZMod p)) * z j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71f00dcf0893051a">
+<h3><a href="#d-71f00dcf0893051a">ZeroSumRamsey.norm_rootRep</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_rootRep (k : Multiplicative (ZMod p)) (z : EuclideanSpace ℂ (Fin (p - 1))) :
+    ‖rootRep p k z‖ = ‖z‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-682135f140623efa">
+<h3><a href="#d-682135f140623efa">ZeroSumRamsey.rootRep_free</a></h3>
+<p>For p prime, ℤ/p acts freely on ℂ^{p−1} ∖ 0.</p><pre class="source" tabindex="0"><code>theorem rootRep_free [Fact p.Prime] (k : Multiplicative (ZMod p))
+    (z : EuclideanSpace ℂ (Fin (p - 1))) (hz : z ≠ 0) (hk : rootRep p k z = z) : k = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L193">Source · L193 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2219d8b2ba9bd25">
+<h3><a href="#d-e2219d8b2ba9bd25">ZeroSumRamsey.kgHyperedges</a></h3>
+<p>The hyperedges of the n-uniform Kneser hypergraph KG^n(F) on the vertex set F: n pairwise disjoint members of F.</p><pre class="source" tabindex="0"><code>def kgHyperedges {α : Type*} (n : ℕ) (F : Set (Finset α)) : Set (Finset F) :=
+  {e | e.card = n ∧ ∀ A ∈ e, ∀ B ∈ e, A ≠ B → Disjoint (A : Finset α) B}</code></pre>
+<div class="actions">
+<a href="../../results/2310.17065/d-e2219d8b2ba9bd25/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2310.17065/ZeroSumRamsey/Defs.lean#L223">Source · L223 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2310.17065/">Topological methods in zero-sum Ramsey theory</a><h2>Referenced by</h2>
+<a href="../../papers/2310.17065/">Topological methods in zero-sum Ramsey theory</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Kneser.CompleteBox/">TopComb.Kneser.CompleteBox</a><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/ZeroSumRamsey.LinearBox/">ZeroSumRamsey.LinearBox</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

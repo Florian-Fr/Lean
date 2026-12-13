@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.Dihedral.Action · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Action</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The D₄-action on the target and equivariance of the joined map</h1>
+<p>D₄ acts on the target W₂ ⊕ U₂^{⊕m} ⊕ (ℝ^e)² of the joined map linearly. In the Walsh coordinates of coordMap, the antipodal map of factor i multiplies the Walsh coordinate at S by the value (−1)^{[i ∈ S]} of the character S at eᵢ (Products.walsh_translate) and the i-th copy of ℝ^e by −1, and fixes W₂; the swap exchanges the Walsh coordinates at {0} and {1} and the two copies of ℝ^e, and acts on W₂ by −1. For a D₄-map (F, G), the joined map is equivariant: joinMap_update_neg, joinMap_comp_swap.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.Dihedral.Action</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-68f9cd5e10a1f938">
+<h3><a href="#d-68f9cd5e10a1f938">TopComb.Dihedral.Crd</a></h3>
+<p>The coordinates U₂^{⊕m} ⊕ (ℝ^e)² of coordMap.</p><pre class="source" tabindex="0"><code>abbrev Crd (m e : ℕ) := (Fin m → Fin 3 → ℝ) × (Fin 2 → Fin e → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ae49a1dca494279">
+<h3><a href="#d-1ae49a1dca494279">TopComb.Dihedral.swap3</a></h3>
+<p>The transposition of the Walsh coordinates at {0} and {1}.</p><pre class="source" tabindex="0"><code>def swap3 : Equiv.Perm (Fin 3) := Equiv.swap 0 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26ef3ba8fed7f661">
+<h3><a href="#d-26ef3ba8fed7f661">TopComb.Dihedral.crdNeg</a></h3>
+<p>The antipodal map of factor i on the coordinates.</p><pre class="source" tabindex="0"><code>def crdNeg (m e : ℕ) (i : Fin 2) : Crd m e ≃L[ℝ] Crd m e :=
+  (LinearEquiv.ofInvolutive
+    ({ toFun := fun v =&gt; (fun l k =&gt; (if i ∈ walshSet k then -1 else 1) * v.1 l k,
+          fun i&#39; k =&gt; (if i&#39; = i then -1 else 1) * v.2 i&#39; k)
+       map_add&#39; := fun v w =&gt; by ext &lt;;&gt; simp &lt;;&gt; split_ifs &lt;;&gt; ring
+       map_smul&#39; := fun c v =&gt; by ext &lt;;&gt; simp } : Crd m e →ₗ[ℝ] Crd m e)
+    fun v =&gt; by ext &lt;;&gt; simp &lt;;&gt; split_ifs &lt;;&gt; ring).toContinuousLinearEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-39c3a78e2b93c35f">
+<h3><a href="#d-39c3a78e2b93c35f">TopComb.Dihedral.crdSwap</a></h3>
+<p>The swap on the coordinates.</p><pre class="source" tabindex="0"><code>def crdSwap (m e : ℕ) : Crd m e ≃L[ℝ] Crd m e :=
+  (LinearEquiv.ofInvolutive
+    ({ toFun := fun v =&gt; (fun l k =&gt; v.1 l (swap3 k), fun i&#39; k =&gt; v.2 (Equiv.swap 0 1 i&#39;) k)
+       map_add&#39; := fun v w =&gt; by ext &lt;;&gt; simp
+       map_smul&#39; := fun c v =&gt; by ext &lt;;&gt; simp } : Crd m e →ₗ[ℝ] Crd m e)
+    fun v =&gt; by ext &lt;;&gt; simp [swap3]).toContinuousLinearEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4fb81aef937d50e">
+<h3><a href="#d-c4fb81aef937d50e">TopComb.Dihedral.tgtNeg</a></h3>
+<p>The antipodal map of factor i on the target.</p><pre class="source" tabindex="0"><code>def tgtNeg (m e : ℕ) (i : Fin 2) : Tgt m e ≃L[ℝ] Tgt m e :=
+  (ContinuousLinearEquiv.refl ℝ ℝ).prodCongr (crdNeg m e i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df9bf34e3362d9ce">
+<h3><a href="#d-df9bf34e3362d9ce">TopComb.Dihedral.tgtSwap</a></h3>
+<p>The swap on the target.</p><pre class="source" tabindex="0"><code>def tgtSwap (m e : ℕ) : Tgt m e ≃L[ℝ] Tgt m e :=
+  (ContinuousLinearEquiv.neg ℝ).prodCongr (crdSwap m e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5a9998a9b8baa2e">
+<h3><a href="#d-a5a9998a9b8baa2e">TopComb.Dihedral.crdNeg_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem crdNeg_apply (i : Fin 2) (v : Crd m e) :
+    crdNeg m e i v = (fun l k =&gt; (if i ∈ walshSet k then -1 else 1) * v.1 l k,
+      fun i&#39; k =&gt; (if i&#39; = i then -1 else 1) * v.2 i&#39; k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L436">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1c954be479fd6ea2">
+<h3><a href="#d-1c954be479fd6ea2">TopComb.Dihedral.crdSwap_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem crdSwap_apply (v : Crd m e) :
+    crdSwap m e v = (fun l k =&gt; v.1 l (swap3 k), fun i&#39; k =&gt; v.2 (Equiv.swap 0 1 i&#39;) k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L441">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-479378844533a9cb">
+<h3><a href="#d-479378844533a9cb">TopComb.Dihedral.tgtNeg_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem tgtNeg_apply (i : Fin 2) (v : Tgt m e) : tgtNeg m e i v = (v.1, crdNeg m e i v.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L446">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ef1b8f22aeefe80e">
+<h3><a href="#d-ef1b8f22aeefe80e">TopComb.Dihedral.tgtSwap_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem tgtSwap_apply (v : Tgt m e) : tgtSwap m e v = (-v.1, crdSwap m e v.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L451">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-29112ced2759e4d5">
+<h3><a href="#d-29112ced2759e4d5">TopComb.Dihedral.walsh_comp_swap</a></h3>
+<p>Precomposition with the swap of the two coordinates of (ℤ/2)² moves the Walsh coordinate at S to the swapped set.</p><pre class="source" tabindex="0"><code>theorem walsh_comp_swap (y : (Fin 2 → ZMod 2) → ℝ) (S : Finset (Fin 2)) :
+    walsh (fun β =&gt; y (β ∘ Equiv.swap 0 1)) S =
+      walsh y (S.map (Equiv.swap (0 : Fin 2) 1).toEmbedding)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L456">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-13f9419d34b803de">
+<h3><a href="#d-13f9419d34b803de">TopComb.Dihedral.walshSet_map_swap</a></h3>
+<pre class="source" tabindex="0"><code>theorem walshSet_map_swap (k : Fin 3) :
+    (walshSet k).map (Equiv.swap (0 : Fin 2) 1).toEmbedding = walshSet (swap3 k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L461">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-718c122a92ef2f0d">
+<h3><a href="#d-718c122a92ef2f0d">TopComb.Dihedral.coordMap_update_neg</a></h3>
+<p>The coordinates of a D₄-map are equivariant for the antipodal maps.</p><pre class="source" tabindex="0"><code>theorem coordMap_update_neg {F : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ}
+    {G : Pt n → Fin 2 → Fin e → ℝ} (h : IsD4Map F G) (x : Pt n) (i : Fin 2) :
+    coordMap F G (Function.update x i (-x i)) = crdNeg m e i (coordMap F G x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L466">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ceaf31d396ed238f">
+<h3><a href="#d-ceaf31d396ed238f">TopComb.Dihedral.coordMap_comp_swap</a></h3>
+<p>The coordinates of a D₄-map are equivariant for the swap.</p><pre class="source" tabindex="0"><code>theorem coordMap_comp_swap {F : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ}
+    {G : Pt n → Fin 2 → Fin e → ℝ} (h : IsD4Map F G) (x : Pt n) :
+    coordMap F G (x ∘ Equiv.swap 0 1) = crdSwap m e (coordMap F G x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L471">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-104ec58d2965efa8">
+<h3><a href="#d-104ec58d2965efa8">TopComb.Dihedral.ptOf_update</a></h3>
+<pre class="source" tabindex="0"><code>theorem ptOf_update {z : Amb n} (i : Fin 2) (v : EuclideanSpace ℝ (Fin (n + 1))) :
+    ptOf (Function.update z i v) = Function.update (ptOf z) i (normalize v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L476">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-db40725f9a8ecd19">
+<h3><a href="#d-db40725f9a8ecd19">TopComb.Dihedral.norm_update_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_update_neg (z : Amb n) (i j : Fin 2) :
+    ‖Function.update z i (-z i) j‖ = ‖z j‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L118">Source · L118 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L481">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2d621a31efb69e45">
+<h3><a href="#d-2d621a31efb69e45">TopComb.Dihedral.joinMap_update_neg</a></h3>
+<p>Equivariance of the joined map for the antipodal map of factor i.</p><pre class="source" tabindex="0"><code>theorem joinMap_update_neg {F : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ}
+    {G : Pt n → Fin 2 → Fin e → ℝ} (h : IsD4Map F G) (z : Amb n) (i : Fin 2) :
+    joinMap F G (Function.update z i (-z i)) = tgtNeg m e i (joinMap F G z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L486">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eaee1ed90b7f2204">
+<h3><a href="#d-eaee1ed90b7f2204">TopComb.Dihedral.joinMap_comp_swap</a></h3>
+<p>Equivariance of the joined map for the swap.</p><pre class="source" tabindex="0"><code>theorem joinMap_comp_swap {F : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ}
+    {G : Pt n → Fin 2 → Fin e → ℝ} (h : IsD4Map F G) (z : Amb n) :
+    joinMap F G (z ∘ Equiv.swap 0 1) = tgtSwap m e (joinMap F G z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Action.lean#L142">Source · L142 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L491">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.Index.Dihedral.Join/">TopComb.Index.Dihedral.Join</a></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.Index.Dihedral.Homotopy/">TopComb.Index.Dihedral.Homotopy</a><a class="ref" href="../../modules/TopComb.Index.Dihedral.Signs/">TopComb.Index.Dihedral.Signs</a><a class="ref" href="../../modules/TopComb.Index.Dihedral.Slice/">TopComb.Index.Dihedral.Slice</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

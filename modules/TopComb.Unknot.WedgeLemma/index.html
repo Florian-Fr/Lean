@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Unknot.WedgeLemma · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>WedgeLemma</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The δ-lemma: Zeeman&#39;s wedge exists</h1>
+<p>TopComb.wedgeCond_of_cell discharges the interface TopComb.WedgeCond of a Zeeman step. The inputs are: * the remaining polyhedron V = Y_{k+1} is a finite union of non-vertical simplices; * the cell condition σ ∩ V ⊆ a·∂τ holds (points of σ in V lie on facets through c₀); * the step is sunny (points of σ \ V are not overshadowed by V); * σ lies strictly above lo.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Unknot.WedgeLemma</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/WedgeLemma.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-46e1b4063f7881ef">
+<h3><a href="#d-46e1b4063f7881ef">TopComb.continuousAffineMap_apply_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousAffineMap_apply_sum {ι : Type*} (φ : F →ᴬ[ℝ] ℝ) (t : Finset ι) (w : ι → ℝ)
+    (z : ι → F) (hw : ∑ i ∈ t, w i = 1) : φ (∑ i ∈ t, w i • z i) = ∑ i ∈ t, w i * φ (z i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/WedgeLemma.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8904f5425b6af066">
+<h3><a href="#d-8904f5425b6af066">TopComb.exists_coord_vanishing</a></h3>
+<p>Averaging. Nonnegative affine functions on a convex set, one of which vanishes at each point, include one that vanishes everywhere on it.</p><pre class="source" tabindex="0"><code>theorem exists_coord_vanishing {m : ℕ} (f : Fin (m + 1) → F →ᴬ[ℝ] ℝ) {F₀ : Set F}
+    (hF₀ : Convex ℝ F₀) (hnn : ∀ y ∈ F₀, ∀ l, 0 ≤ f l y) (hzero : ∀ y ∈ F₀, ∃ l, f l y = 0) :
+    ∃ l, ∀ y ∈ F₀, f l y = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/WedgeLemma.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b82aac72cbed3e8">
+<h3><a href="#d-3b82aac72cbed3e8">TopComb.exists_delta_simplex</a></h3>
+<p>The δ-estimate for one simplex. Let S = conv s be non-vertical, and suppose every point of A ∩ S lies on a facet of A through c₀. Then for some δ &gt; 0, every point of S in the δ-wedge lies on A.</p><pre class="source" tabindex="0"><code>theorem exists_delta_simplex [FiniteDimensional ℝ F] {c : Fin (m + 2) → F × ℝ}
+    (hc : AffineIndependent ℝ fun i =&gt; (c i).1) {f : Fin (m + 2) → F →ᴬ[ℝ] ℝ} {g : F →ᴬ[ℝ] ℝ}
+    (hf : ∀ w : Fin (m + 2) → ℝ, ∑ j, w j = 1 → ∀ i, f i (simplexBaryMap (fun i =&gt; (c i).1) w) = w i)
+    (hg : ∀ w : Fin (m + 2) → ℝ, ∑ j, w j = 1 → g (simplexBaryMap (fun i =&gt; (c i).1) w) = (simplexBaryMap c w).2)
+    (hgraph : ∀ q : F × ℝ, q ∈ convexHull ℝ (range c) ↔ q.1 ∈ projHull c ∧ q.2 = g q.1)
+    (hfnn : ∀ y ∈ projHull c, ∀ i, 0 ≤ f i y)
+    {d : ℕ} {s : Fin (d + 1) → F × ℝ} (hs : AffineIndependent ℝ fun j =&gt; (s j).1)
+    (hcell : ∀ q ∈ convexHull ℝ (range c), q ∈ convexHull ℝ (range s) →
+      ∃ l : Fin (m + 1), f l.succ q.1 = 0) :
+    ∃ δ &gt; 0, ∀ q ∈ wedge c δ, q ∈ convexHull ℝ (range s) → q.2 = g q.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/WedgeLemma.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e7788bfeadbc98f">
+<h3><a href="#d-8e7788bfeadbc98f">TopComb.wedgeCond_of_cell</a></h3>
+<p>The δ-lemma. A Zeeman step satisfies the wedge condition if: * the remaining polyhedron V is a finite union of non-vertical simplices; * σ = conv c lies strictly above lo; * the cell condition holds: points of σ in V lie on facets through c 0; * the step is sunny: points of σ \ V are not overshadowed by V.</p><pre class="source" tabindex="0"><code>theorem wedgeCond_of_cell [FiniteDimensional ℝ F] {Q : Set F} {lo : ℝ} {c : Fin (m + 2) → F × ℝ}
+    (hc : AffineIndependent ℝ fun i =&gt; (c i).1) {V : Set (F × ℝ)} (hV : IsNonverticalPoly Q V)
+    (hAlo : ∀ q ∈ convexHull ℝ (range c), lo &lt; q.2)
+    (hcell : ∀ w ∈ modelSimplex (m + 1), simplexBaryMap c w ∈ V → ∃ l : Fin (m + 1), w l.succ = 0)
+    (hsunny : ∀ q ∈ convexHull ℝ (range c), q ∉ V → ∀ p ∈ V, p.1 = q.1 → p.2 ≤ q.2) :
+    WedgeCond Q lo c V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/WedgeLemma.lean#L169">Source · L169 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L204">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-21775697f77444d3">
+<h3><a href="#d-21775697f77444d3">TopComb.collapses_column</a></h3>
+<p>Zeeman&#39;s Lemma 20 (column form). Let Q = conv e be a simplex and P = Q × [lo, top]. Let X ⊆ P lie strictly above the base, and let X = Y 0 ⊇ … ⊇ Y N = {pt} be a linear sunny collapse sequence (TopComb.IsSunnySeq) through finite unions of non-vertical simplices over Q. Then P ↘ X.</p><pre class="source" tabindex="0"><code>theorem collapses_column [FiniteDimensional ℝ F] {n : ℕ} {e : Fin (n + 1) → F}
+    (he : AffineIndependent ℝ e) {lo top : ℝ} {X : Set (F × ℝ)}
+    (hXlo : ∀ q ∈ X, lo &lt; q.2) (hXtop : ∀ q ∈ X, q.2 ≤ top)
+    {N : ℕ} {Y : ℕ → Set (F × ℝ)} {dim : ℕ → ℕ} {c : ∀ k, Fin (dim k + 2) → F × ℝ}
+    (hseq : IsSunnySeq N Y dim c) (hY0 : Y 0 = X) {pt : F × ℝ} (hYN : Y N = {pt})
+    (hpoly : ∀ k ≤ N, IsNonverticalPoly (convexHull ℝ (range e)) (Y k)) :
+    Collapses {q | q.1 ∈ convexHull ℝ (range e) ∧ lo ≤ q.2 ∧ q.2 ≤ top} X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Unknot/WedgeLemma.lean#L291">Source · L291 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Unknot.lean#L190">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.Unknot.Lemma20/">TopComb.Unknot.Lemma20</a></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.Unknot.Lemma20Contact/">TopComb.Unknot.Lemma20Contact</a><a class="ref" href="../../modules/TopComb.Unknot.SunnyChain/">TopComb.Unknot.SunnyChain</a><a class="ref" href="../../modules/TopComb.Unknot.UnknotInduction/">TopComb.Unknot.UnknotInduction</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

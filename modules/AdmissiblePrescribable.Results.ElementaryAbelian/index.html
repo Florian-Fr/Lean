@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdmissiblePrescribable.Results.ElementaryAbelian · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/AdmissiblePrescribable/">AdmissiblePrescribable</a><span>/</span>ElementaryAbelian</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2612.02152 &nbsp; / &nbsp; Module</span>
+<h1>Orbit collapsing for elementary abelian groups (§9.1, after Theorem 9.7)</h1>
+<p>For r = p^α the elementary abelian group (ℤ/p)^α acts on [r] regularly (by translations of (ℤ/p)^α ≅ [r]) and hence on [r]^{*(n+1)}. The paper remarks after Theorem 9.7 that the proof of Theorem 9.7, with Volovikov&#39;s theorem in place of Dold&#39;s, shows: for n ≥ (r-1)d, every continuous map [r]^{*(n+1)} → ℝ^d collapses some (ℤ/p)^α-orbit to one point.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import AdmissiblePrescribable.Results.ElementaryAbelian</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2612.02152/AdmissiblePrescribable/Results/ElementaryAbelian.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-47c7a12ef4cdbcd4">
+<h3><a href="#d-47c7a12ef4cdbcd4">AdmissiblePrescribable.eq_of_apply_eq</a></h3>
+<p>In a commutative subgroup of 𝔖_r acting transitively on [r], an element is determined by its value at one point.</p><pre class="source" tabindex="0"><code>theorem eq_of_apply_eq {H : Subgroup (Equiv.Perm (Fin r))}
+    (hcomm : ∀ g ∈ H, ∀ h ∈ H, g * h = h * g) (htrans : ∀ i j : Fin r, ∃ h ∈ H, h i = j)
+    {g h : Equiv.Perm (Fin r)} (hg : g ∈ H) (hh : h ∈ H) {i : Fin r} (he : g i = h i) :
+    g = h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2612.02152/AdmissiblePrescribable/Results/ElementaryAbelian.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-366386e73c4fcf8e">
+<h3><a href="#d-366386e73c4fcf8e">AdmissiblePrescribable.exists_collapse_of_map</a></h3>
+<p>Orbit collapsing on an H-space (the argument of Theorem 9.7 of arXiv:2612.02152 with Volovikov&#39;s theorem): let H ≤ 𝔖_r be a subgroup whose elements commute and satisfy h^p = 1 for a prime p, acting transitively on [r]. Let X be an ((r-1)d - 1)-connected H-space with an equivariant map ι : X → (ℝ^{n+1})^r into an H-invariant set S. Then every map f : S → ℝ^d, continuous on S, is constant on the H-orbit of some point ι x.</p><pre class="source" tabindex="0"><code>theorem exists_collapse_of_map {p : ℕ} (hp : p.Prime)
+    {H : Subgroup (Equiv.Perm (Fin r))} (hcomm : ∀ g ∈ H, ∀ h ∈ H, g * h = h * g)
+    (hpow : ∀ h ∈ H, h ^ p = 1) (htrans : ∀ i j : Fin r, ∃ h ∈ H, h i = j)
+    {X : Type} [TopologicalSpace X] [MulAction H X] [ContinuousConstSMul H X]
+    (hX : TopologicalSpace.IsNConnected ((r - 1) * d - 1) X)
+    {ι : X → Fin r → Fin (n + 1) → ℝ} (hι : Continuous ι)
+    (hιe : ∀ (h : H) (x : X), ι (h • x) = tupAct (h : Equiv.Perm (Fin r)) (ι x))
+    {S : Set (Fin r → Fin (n + 1) → ℝ)} (hιS : ∀ x, ι x ∈ S)
+    (hS : ∀ h ∈ H, ∀ z ∈ S, tupAct h z ∈ S)
+    {f : (Fin r → Fin (n + 1) → ℝ) → Fin d → ℝ} (hf : ContinuousOn f S) :
+    ∃ x, ∀ h ∈ H, f (tupAct h (ι x)) = f (ι x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2612.02152/AdmissiblePrescribable/Results/ElementaryAbelian.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0391528d3173aa44">
+<h3><a href="#d-0391528d3173aa44">AdmissiblePrescribable.exists_collapsesOrbit_of_elementaryAbelian</a></h3>
+<p>Orbit collapsing for elementary abelian groups (arXiv:2612.02152, §9.1, after Theorem 9.7): let H ≤ 𝔖_r be a subgroup whose elements commute and satisfy h^p = 1 for a prime p, acting transitively on [r]. For n ≥ (r-1)d, every continuous map [r]^{*(n+1)} → ℝ^d collapses some H-orbit to one point.</p><pre class="source" tabindex="0"><code>theorem exists_collapsesOrbit_of_elementaryAbelian {p : ℕ} (hp : p.Prime)
+    {H : Subgroup (Equiv.Perm (Fin r))} (hcomm : ∀ g ∈ H, ∀ h ∈ H, g * h = h * g)
+    (hpow : ∀ h ∈ H, h ^ p = 1) (htrans : ∀ i j : Fin r, ∃ h ∈ H, h i = j) (hr : 1 ≤ r)
+    (hn : (r - 1) * d ≤ n) {f : (Fin r → Fin (n + 1) → ℝ) → Fin d → ℝ}
+    (hf : ContinuousOn f (J r n)) :
+    ∃ z ∈ J r n, ∀ h ∈ H, f (tupAct h z) = f z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2612.02152/AdmissiblePrescribable/Results/ElementaryAbelian.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c4fa145274a466d">
+<h3><a href="#d-9c4fa145274a466d">AdmissiblePrescribable.exists_collapsesOrbit_of_isPrimePow</a></h3>
+<p>Orbit collapsing for (ℤ/p)^α (arXiv:2612.02152, §9.1, after Theorem 9.7): for r = p^α a prime power, (ℤ/p)^α embeds in 𝔖_r as a subgroup H acting regularly on [r], and for n ≥ (r-1)d every continuous map [r]^{*(n+1)} → ℝ^d collapses some H-orbit to one point.</p><pre class="source" tabindex="0"><code>theorem exists_collapsesOrbit_of_isPrimePow (hr : IsPrimePow r) :
+    ∃ p, p.Prime ∧ ∃ H : Subgroup (Equiv.Perm (Fin r)),
+      (∀ g ∈ H, ∀ h ∈ H, g * h = h * g) ∧ (∀ h ∈ H, h ^ p = 1) ∧
+      (∀ i j : Fin r, ∃ h ∈ H, h i = j) ∧
+      ∀ n, (r - 1) * d ≤ n → ∀ f : (Fin r → Fin (n + 1) → ℝ) → Fin d → ℝ,
+        ContinuousOn f (J r n) → ∃ z ∈ J r n, ∀ h ∈ H, f (tupAct h z) = f z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2612.02152/AdmissiblePrescribable/Results/ElementaryAbelian.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2612.02152/">The admissible-prescribable conjecture</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/AdmissiblePrescribable.Results.OrbitCollapse/">AdmissiblePrescribable.Results.OrbitCollapse</a><a class="ref" href="../../modules/TopComb.Volovikov.Ozaydin/">TopComb.Volovikov.Ozaydin</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/AdmissiblePrescribable.Results.Section9/">AdmissiblePrescribable.Results.Section9</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

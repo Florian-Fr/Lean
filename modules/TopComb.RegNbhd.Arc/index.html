@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.RegNbhd.Arc · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Arc</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Straightening polygonal arcs (C3(b))</h1>
+<p>A polygonal arc is a list of points [c, z, v, …], its free end first (arcSet); it is simple (SimpleArc) when consecutive points differ and each segment meets the rest of the arc only in their common point. In an open set U ⊆ ℝ^(n+2), a supported PL move carries a simple polygonal arc onto a straight segment (exists_straighten): pull the free end back close to the last vertex and pivot the short last segment into the continuation of the previous one; the arc loses a vertex.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.RegNbhd.Arc</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Arc.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-ff7c26db6d0996f5">
+<h3><a href="#d-ff7c26db6d0996f5">TopComb.RegNbhd.arcSet</a></h3>
+<p>The polygonal arc through a list of points.</p><pre class="source" tabindex="0"><code>def arcSet : List E → Set E
+  | [] =&gt; ∅
+  | [p] =&gt; {p}
+  | c :: z :: rest =&gt; segment ℝ c z ∪ arcSet (z :: rest)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Arc.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4f064273c909a83">
+<h3><a href="#d-d4f064273c909a83">TopComb.RegNbhd.SimpleArc</a></h3>
+<p>A simple polygonal arc.</p><pre class="source" tabindex="0"><code>def SimpleArc : List E → Prop
+  | [] =&gt; False
+  | [_] =&gt; True
+  | c :: z :: rest =&gt; c ≠ z ∧ SimpleArc (z :: rest) ∧
+      ∀ x ∈ segment ℝ c z, x ∈ arcSet (z :: rest) → x = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Arc.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c817544d1d3a59b9">
+<h3><a href="#d-c817544d1d3a59b9">TopComb.RegNbhd.arcSet_cons_cons</a></h3>
+<pre class="source" tabindex="0"><code>theorem arcSet_cons_cons (c z : E) (rest : List E) :
+    arcSet (c :: z :: rest) = segment ℝ c z ∪ arcSet (z :: rest)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Arc.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eda3483691c5cb37">
+<h3><a href="#d-eda3483691c5cb37">TopComb.RegNbhd.mem_arcSet_head</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_arcSet_head (z : E) (rest : List E) : z ∈ arcSet (z :: rest)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Arc.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1aeecb9317c302a7">
+<h3><a href="#d-1aeecb9317c302a7">TopComb.RegNbhd.isCompact_arcSet</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCompact_arcSet : ∀ l : List E, IsCompact (arcSet l)
+  | [] =&gt; isCompact_empty
+  | [_] =&gt; isCompact_singleton
+  | c :: z :: rest =&gt; (isCompact_segment&#39; c z).union (isCompact_arcSet (z :: rest))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Arc.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-86e0ef95e9d6996f">
+<h3><a href="#d-86e0ef95e9d6996f">TopComb.RegNbhd.exists_straighten</a></h3>
+<p>Straightening a simple polygonal arc by a supported PL move.</p><pre class="source" tabindex="0"><code>theorem exists_straighten {U : Set E} (hU : IsOpen U) :
+    ∀ (k : ℕ) (l : List E), l.length = k + 2 → SimpleArc l → arcSet l ⊆ U →
+      ∃ Θ Θ&#39;, IsSuppMove U Θ Θ&#39; ∧ ∃ p q : E, p ≠ q ∧ Θ &#39;&#39; arcSet l = segment ℝ p q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Arc.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.RegNbhd.Straighten/">TopComb.RegNbhd.Straighten</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.RegNbhd.ArcBall/">TopComb.RegNbhd.ArcBall</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

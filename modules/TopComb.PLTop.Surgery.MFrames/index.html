@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLTop.Surgery.MFrames · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>MFrames</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The M-frames at X and Y (C1♭)</h1>
+<p>For transverse sheets A : ℝ^p → ℝ^d, B : ℝ^q → ℝ^d (injective, range A ⊔ range B = ⊤, p + q = k + d), exists_M_frames gives α : ℝ^k → ℝ^p, β : ℝ^k → ℝ^q with A α = B β, α injective, and every pair A x = B y of the form (α m, β m): a basis of the pull-back {(x, y) | A x = B y}, which has dimension k.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLTop.Surgery.MFrames</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/MFrames.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-a522cbfb5b45a304">
+<h3><a href="#d-a522cbfb5b45a304">TopComb.exists_M_frames</a></h3>
+<p>The M-frames.</p><pre class="source" tabindex="0"><code>theorem exists_M_frames (A : (Fin p → ℝ) →ₗ[ℝ] Fin d → ℝ) (B : (Fin q → ℝ) →ₗ[ℝ] Fin d → ℝ)
+    (hB : Function.Injective B)
+    (hAB : LinearMap.range A ⊔ LinearMap.range B = ⊤) (hpq : p + q = k + d) :
+    ∃ (α : Matrix (Fin p) (Fin k) ℝ) (β : Matrix (Fin q) (Fin k) ℝ),
+      Function.Injective α.mulVec ∧ (∀ m, A (α *ᵥ m) = B (β *ᵥ m)) ∧
+      ∀ x y, A x = B y → ∃ m, x = α *ᵥ m ∧ y = β *ᵥ m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/MFrames.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4365d9a99d161b1f">
+<h3><a href="#d-4365d9a99d161b1f">TopComb.ncol</a></h3>
+<p>The fibre frame [s e | H] (s = -1 at X, s = 1 at Y).</p><pre class="source" tabindex="0"><code>def ncol (s : ℝ) (e : Fin p → ℝ) (H : Matrix (Fin p) (Fin r) ℝ) : Matrix (Fin p) (Fin (r + 1)) ℝ :=
+  Matrix.of fun a j =&gt; (Fin.cons (s * e a) (fun i =&gt; H a i) : Fin (r + 1) → ℝ) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/MFrames.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52f30cdbd355eb68">
+<h3><a href="#d-52f30cdbd355eb68">TopComb.ncol_mulVec</a></h3>
+<pre class="source" tabindex="0"><code>theorem ncol_mulVec (s : ℝ) (e : Fin p → ℝ) (H : Matrix (Fin p) (Fin r) ℝ) (z : Fin (r + 1) → ℝ) :
+    ncol s e H *ᵥ z = (s * z 0) • e + H *ᵥ Fin.tail z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/MFrames.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-990a91cda4e6702d">
+<h3><a href="#d-990a91cda4e6702d">TopComb.ncol_negCol</a></h3>
+<pre class="source" tabindex="0"><code>theorem ncol_negCol (s : ℝ) (e : Fin p → ℝ) (H : Matrix (Fin p) (Fin r) ℝ) (i : Fin r) :
+    ncol s e (H * negCol i) = ncol s e H * negCol i.succ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/MFrames.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e40a542ce7947e3a">
+<h3><a href="#d-e40a542ce7947e3a">TopComb.det_fib_ne_zero</a></h3>
+<p>The fibre frame is complementary to G when the box frame is a basis.</p><pre class="source" tabindex="0"><code>theorem det_fib_ne_zero (hn : n + 1 = p) (hkr : k + r = n) (hd : r + 1 + q = d)
+    {AF : Matrix (Fin d) (Fin p) ℝ} {AG : Matrix (Fin d) (Fin q) ℝ}
+    (hAG : Function.Injective AG.mulVec) {α : Matrix (Fin p) (Fin k) ℝ}
+    (hpb : ∀ x y, AF *ᵥ x = AG *ᵥ y → ∃ m, x = α *ᵥ m) {e : Fin p → ℝ}
+    {H : Matrix (Fin p) (Fin r) ℝ} (hbox : (blk hn (catC hkr α H) (colOf e)).det ≠ 0) {s : ℝ}
+    (hs : s ≠ 0) : (blk hd (AF * ncol s e H) AG).det ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/MFrames.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-88ad7d18f3d3f9e8">
+<h3><a href="#d-88ad7d18f3d3f9e8">TopComb.det_fib_negCol</a></h3>
+<pre class="source" tabindex="0"><code>theorem det_fib_negCol (hd : r + 1 + q = d) (AF : Matrix (Fin d) (Fin p) ℝ)
+    (AG : Matrix (Fin d) (Fin q) ℝ) (s : ℝ) (e : Fin p → ℝ) (H : Matrix (Fin p) (Fin r) ℝ)
+    (i : Fin r) :
+    (blk hd (AF * ncol s e (H * negCol i)) AG).det = -(blk hd (AF * ncol s e H) AG).det</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/MFrames.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a8ea40649a78f36">
+<h3><a href="#d-0a8ea40649a78f36">TopComb.exists_flipped_frames</a></h3>
+<p>The flips. Some complement H and a column flip of the M-frames make both the box frame [α&#39; | H | e] and the fibre frame [AF (s e) | AF H | AG] positive.</p><pre class="source" tabindex="0"><code>theorem exists_flipped_frames (hn : n + 1 = p) (hkr : k + r = n) (hd : r + 1 + q = d) (hk : 0 &lt; k)
+    (hr : 0 &lt; r) {AF : Matrix (Fin d) (Fin p) ℝ} {AG : Matrix (Fin d) (Fin q) ℝ}
+    (hAG : Function.Injective AG.mulVec) {α : Matrix (Fin p) (Fin k) ℝ} {β : Matrix (Fin q) (Fin k) ℝ}
+    (hα : Function.Injective α.mulVec) (hαβ : ∀ m, AF *ᵥ (α *ᵥ m) = AG *ᵥ (β *ᵥ m))
+    (hpb : ∀ x y, AF *ᵥ x = AG *ᵥ y → ∃ m, x = α *ᵥ m) {e : Fin p → ℝ}
+    (he : ∀ y, AF *ᵥ e ≠ AG *ᵥ y) {s : ℝ} (hs : s ≠ 0) :
+    ∃ (X : Matrix (Fin k) (Fin k) ℝ) (H : Matrix (Fin p) (Fin r) ℝ), X * X = 1 ∧
+      0 &lt; (blk hn (catC hkr (α * X) H) (colOf e)).det ∧ 0 &lt; (blk hd (AF * ncol s e H) AG).det</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/MFrames.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.PLTop.Surgery.FrameCompl/">TopComb.PLTop.Surgery.FrameCompl</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.PLTop.Surgery.SFrames/">TopComb.PLTop.Surgery.SFrames</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

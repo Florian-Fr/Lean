@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ColoredTverberg.Main · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Main</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The optimal colored Tverberg theorem</h1>
+<p>For a prime r, a coloring with at most r-1 vertices in each class has a rainbow Tverberg r-partition whenever the simplex dimension is at least (r-1)(d+1). The map needs to be continuous only on the rainbow complex. The reduction covers every target dimension, including d=0, and any color type with decidable equality.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ColoredTverberg.Main</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Main.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5bbd61553ced6aa5">
+<h3><a href="#d-5bbd61553ced6aa5">TopComb.optimal_colored_tverberg</a></h3>
+<p>The optimal colored Tverberg theorem [BMZ, Theorem 2.1]. The target dimension may be zero, and continuity is required only on the rainbow complex.</p><pre class="source" tabindex="0"><code>theorem optimal_colored_tverberg {r d N : ℕ} (hr : r.Prime)
+    (hN : (r - 1) * (d + 1) ≤ N) {ι : Type*} [DecidableEq ι]
+    (col : Fin (N + 1) → ι) (hcol : ∀ c, (univ.filter fun v =&gt; col v = c).card ≤ r - 1)
+    (f : (Fin (N + 1) → ℝ) → Fin d → ℝ)
+    (hf : ContinuousOn f (Cx.rainbow col).space) :
+    ∃ σ : Fin r → Finset (Fin (N + 1)),
+      (∀ i, σ i ∈ (Cx.rainbow col).faces) ∧
+      (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) ∧ ImagesMeet f σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Main.lean#L29">Source · L29 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/ColoredTverberg.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1e050b5e0703bdc2">
+<h3><a href="#d-1e050b5e0703bdc2">TopComb.optimal_colored_tverberg_simplex</a></h3>
+<p>The whole-simplex form of BMZ, also Theorem 9.1 of *Tverberg plus constraints*.</p><pre class="source" tabindex="0"><code>theorem optimal_colored_tverberg_simplex {r d N : ℕ} (hr : r.Prime)
+    (hN : (r - 1) * (d + 1) ≤ N) {ι : Type*} [DecidableEq ι]
+    (col : Fin (N + 1) → ι) (hcol : ∀ c, (univ.filter fun v =&gt; col v = c).card ≤ r - 1)
+    (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f (Simplex N)) :
+    ∃ σ : Fin r → Finset (Fin (N + 1)),
+      (∀ i, (σ i).Nonempty ∧ Set.InjOn col (σ i : Set (Fin (N + 1)))) ∧
+      (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) ∧ ImagesMeet f σ</code></pre>
+<div class="actions">
+<a href="../../results/1806.02484/d-1e050b5e0703bdc2/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Main.lean#L40">Source · L40 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/ColoredTverberg.lean#L27">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-76568dd424f967ef">
+<h3><a href="#d-76568dd424f967ef">TopComb.bmzInput</a></h3>
+<p>The previously conditional BMZ interface is proved for every prime multiplicity.</p><pre class="source" tabindex="0"><code>theorem bmzInput {r : ℕ} (hr : r.Prime) (d : ℕ) : BMZInput r d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/ColoredTverberg/Main.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/ColoredTverberg.lean#L34">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Referenced by</h2>
+<a href="../../papers/1806.02484/">Splitting loops and necklaces: Variants of the square peg problem</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.ColoredTverberg.Core/">TopComb.ColoredTverberg.Core</a><a class="ref" href="../../modules/TopComb.ColoredTverberg.Reduction/">TopComb.ColoredTverberg.Reduction</a><a class="ref" href="../../modules/TopComb.Tverberg.Constraints.BMZ/">TopComb.Tverberg.Constraints.BMZ</a></details>
+<details><summary>Imported by (5)</summary><a class="ref" href="../../modules/TopComb.ColoredTverberg.Corollaries/">TopComb.ColoredTverberg.Corollaries</a><a class="ref" href="../../modules/TopComb.Kneser.Transversal/">TopComb.Kneser.Transversal</a><a class="ref" href="../../modules/TverbergConstraints.Section9/">TverbergConstraints.Section9</a><a class="ref" href="../../modules/TverbergConstraints.Section9Mixed/">TverbergConstraints.Section9Mixed</a><a class="ref" href="../../modules/IntersectionPatterns.Core/">IntersectionPatterns.Core</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

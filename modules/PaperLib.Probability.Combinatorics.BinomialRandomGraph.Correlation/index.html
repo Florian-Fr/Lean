@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Probability.Combinatorics.BinomialRandomGraph.Correlation · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>Correlation</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Symmetries, Cylinders, Harris–FKG, and Conditioning Bridge for Random Graphs</h1>
+<p>This module develops structural symmetries, marginal cylinder laws, correlation inequalities, and the exact conditioning/mixture bridge between the binomial random graph G(V, p) and the uniform m-edge Erdős–Rényi model SimpleGraph.uniformRandom V m:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Probability.Combinatorics.BinomialRandomGraph.Correlation</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-5cfc8696738a95e1">
+<h3><a href="#d-5cfc8696738a95e1">SimpleGraph.map_comap_binomialRandomMeasure</a></h3>
+<p>Injective pullback functoriality (arbitrary vertex sets): for any injective map f : V → W, pulling graphs back along SimpleGraph.comap f pushes binomialRandomMeasure W p forward to binomialRandomMeasure V p.</p><pre class="source" tabindex="0"><code>theorem map_comap_binomialRandomMeasure {V W : Type*} {f : V → W} (hf : Function.Injective f)
+    (p : unitInterval) :
+    (binomialRandomMeasure W p).map (SimpleGraph.comap f) = binomialRandomMeasure V p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d9b5f5f11a14195">
+<h3><a href="#d-9d9b5f5f11a14195">SimpleGraph.map_comap_binomialRandom</a></h3>
+<p>Injective pullback functoriality on countable vertex sets for Mathlib&#39;s G(V, p).</p><pre class="source" tabindex="0"><code>theorem map_comap_binomialRandom {V W : Type*} [Countable V] [Countable W] {f : V → W}
+    (hf : Function.Injective f) (p : unitInterval) :
+    (G(W, p)).map (SimpleGraph.comap f) = G(V, p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26acc0f08e11d137">
+<h3><a href="#d-26acc0f08e11d137">SimpleGraph.measurableEquivCongr</a></h3>
+<p>Measurable isomorphism SimpleGraph V ≃ᵐ SimpleGraph W induced by a bijection φ : V ≃ W.</p><pre class="source" tabindex="0"><code>def measurableEquivCongr {V W : Type*} (φ : V ≃ W) : SimpleGraph V ≃ᵐ SimpleGraph W where
+  toFun := SimpleGraph.comap φ.symm
+  invFun := SimpleGraph.comap φ
+  left_inv G := by ext u v; simp
+  right_inv G := by ext u v; simp
+  measurable_toFun := measurable_comap φ.symm
+  measurable_invFun := measurable_comap φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e25e6b97fc8736ae">
+<h3><a href="#d-e25e6b97fc8736ae">SimpleGraph.measurableEquivCongr_apply</a></h3>
+<p>Forward action of measurableEquivCongr φ: pulling back along φ.symm.</p><pre class="source" tabindex="0"><code>theorem measurableEquivCongr_apply {V W : Type*} (φ : V ≃ W) (G : SimpleGraph V) :
+    measurableEquivCongr φ G = G.comap φ.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-55de7ab87b590e50">
+<h3><a href="#d-55de7ab87b590e50">SimpleGraph.measurableEquivCongr_symm_apply</a></h3>
+<p>Inverse action of measurableEquivCongr φ: pulling back along φ.</p><pre class="source" tabindex="0"><code>theorem measurableEquivCongr_symm_apply {V W : Type*} (φ : V ≃ W) (G : SimpleGraph W) :
+    (measurableEquivCongr φ).symm G = G.comap φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c5c22ec2b8ddbee">
+<h3><a href="#d-1c5c22ec2b8ddbee">SimpleGraph.measurableEquivCongr_refl</a></h3>
+<p>measurableEquivCongr sends Equiv.refl V to MeasurableEquiv.refl (SimpleGraph V).</p><pre class="source" tabindex="0"><code>theorem measurableEquivCongr_refl (V : Type*) :
+    measurableEquivCongr (Equiv.refl V) = MeasurableEquiv.refl (SimpleGraph V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40d8a2d721a1a769">
+<h3><a href="#d-40d8a2d721a1a769">SimpleGraph.measurableEquivCongr_trans</a></h3>
+<p>Functoriality of measurableEquivCongr with respect to composition of equivalences.</p><pre class="source" tabindex="0"><code>theorem measurableEquivCongr_trans {U V W : Type*} (φ₁ : U ≃ V) (φ₂ : V ≃ W) :
+    measurableEquivCongr (φ₁.trans φ₂) =
+      (measurableEquivCongr φ₁).trans (measurableEquivCongr φ₂)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c43892556e445ac">
+<h3><a href="#d-2c43892556e445ac">SimpleGraph.measurePreserving_comap_binomialRandomMeasure</a></h3>
+<p>Any bijection φ : V ≃ W makes SimpleGraph.comap φ measure-preserving from binomialRandomMeasure W p to binomialRandomMeasure V p.</p><pre class="source" tabindex="0"><code>theorem measurePreserving_comap_binomialRandomMeasure {V W : Type*} (φ : V ≃ W)
+    (p : unitInterval) :
+    MeasurePreserving (SimpleGraph.comap φ)
+      (binomialRandomMeasure W p) (binomialRandomMeasure V p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54d42e7ec520d99d">
+<h3><a href="#d-54d42e7ec520d99d">SimpleGraph.measurePreserving_comap_binomialRandom</a></h3>
+<p>Any bijection φ : V ≃ W between countable vertex types makes SimpleGraph.comap φ measure-preserving from G(W, p) to G(V, p).</p><pre class="source" tabindex="0"><code>theorem measurePreserving_comap_binomialRandom {V W : Type*} [Countable V] [Countable W]
+    (φ : V ≃ W) (p : unitInterval) :
+    MeasurePreserving (SimpleGraph.comap φ) G(W, p) G(V, p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7132878d476b0216">
+<h3><a href="#d-7132878d476b0216">SimpleGraph.map_comap_perm_binomialRandomMeasure</a></h3>
+<p>Permutation invariance of binomialRandomMeasure V p under Equiv.Perm V.</p><pre class="source" tabindex="0"><code>theorem map_comap_perm_binomialRandomMeasure {V : Type*} (π : Equiv.Perm V) (p : unitInterval) :
+    (binomialRandomMeasure V p).map (SimpleGraph.comap π) = binomialRandomMeasure V p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de864ab969478268">
+<h3><a href="#d-de864ab969478268">SimpleGraph.map_comap_perm_binomialRandom</a></h3>
+<p>Permutation invariance of G(V, p) under Equiv.Perm V on countable vertex sets.</p><pre class="source" tabindex="0"><code>theorem map_comap_perm_binomialRandom {V : Type*} [Countable V] (π : Equiv.Perm V)
+    (p : unitInterval) :
+    (G(V, p)).map (SimpleGraph.comap π) = G(V, p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-361ceff1d281a843">
+<h3><a href="#d-361ceff1d281a843">SimpleGraph.measurable_compl</a></h3>
+<p>Graph complementation G ↦ Gᶜ is measurable on SimpleGraph V for any vertex type V (and order-reversing by compl_anti).</p><pre class="source" tabindex="0"><code>theorem measurable_compl {V : Type*} :
+    Measurable (Compl.compl : SimpleGraph V → SimpleGraph V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60c59e563bc81d8e">
+<h3><a href="#d-60c59e563bc81d8e">SimpleGraph.map_compl_binomialRandomMeasure</a></h3>
+<p>Graph-complement duality (arbitrary vertex sets): graph complementation pushes binomialRandomMeasure V p forward to binomialRandomMeasure V (σ p).</p><pre class="source" tabindex="0"><code>theorem map_compl_binomialRandomMeasure (V : Type*) (p : unitInterval) :
+    (binomialRandomMeasure V p).map Compl.compl = binomialRandomMeasure V (σ p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L178">Source · L178 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbd4ef9a3c22b96d">
+<h3><a href="#d-cbd4ef9a3c22b96d">SimpleGraph.map_compl_binomialRandom</a></h3>
+<p>Graph-complement duality on countable vertex sets: graph complementation pushes G(V, p) forward to G(V, σ p).</p><pre class="source" tabindex="0"><code>theorem map_compl_binomialRandom (V : Type*) [Countable V] (p : unitInterval) :
+    (G(V, p)).map Compl.compl = G(V, σ p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5be1e94fa5d62654">
+<h3><a href="#d-5be1e94fa5d62654">SimpleGraph.measurableSet_le_of_finite</a></h3>
+<p>For any graph H : SimpleGraph V with finitely many edges, {G | H ≤ G} is measurable.</p><pre class="source" tabindex="0"><code>theorem measurableSet_le_of_finite {V : Type*} {H : SimpleGraph V} (hH : H.edgeSet.Finite) :
+    MeasurableSet {G : SimpleGraph V | H ≤ G}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-22c01e3ca38f3140">
+<h3><a href="#d-22c01e3ca38f3140">SimpleGraph.measurableSet_disjoint_edgeSet_of_finite</a></h3>
+<p>For any graph H : SimpleGraph V with finitely many edges, {G | Disjoint H.edgeSet G.edgeSet} is measurable.</p><pre class="source" tabindex="0"><code>theorem measurableSet_disjoint_edgeSet_of_finite {V : Type*} {H : SimpleGraph V}
+    (hH : H.edgeSet.Finite) :
+    MeasurableSet {G : SimpleGraph V | Disjoint H.edgeSet G.edgeSet}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23ff8d0b53cbe13f">
+<h3><a href="#d-23ff8d0b53cbe13f">SimpleGraph.binomialRandomMeasure_le_inter_disjoint</a></h3>
+<p>Exact ℝ≥0∞ two-sided subgraph cylinder probability under binomialRandomMeasure V p over any vertex type V.</p><pre class="source" tabindex="0"><code>theorem binomialRandomMeasure_le_inter_disjoint {V : Type*} (p : unitInterval)
+    {H₁ H₂ : SimpleGraph V} (hH₁ : H₁.edgeSet.Finite) (hH₂ : H₂.edgeSet.Finite)
+    (hdisj : Disjoint H₁.edgeSet H₂.edgeSet) :
+    binomialRandomMeasure V p {G : SimpleGraph V | H₁ ≤ G ∧ Disjoint H₂.edgeSet G.edgeSet} =
+      (toNNReal p : ℝ≥0∞) ^ H₁.edgeSet.ncard * (toNNReal (σ p) : ℝ≥0∞) ^ H₂.edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ad19cd77b6f51d5">
+<h3><a href="#d-4ad19cd77b6f51d5">SimpleGraph.binomialRandomMeasure_real_le_inter_disjoint</a></h3>
+<p>Exact real two-sided subgraph cylinder probability under binomialRandomMeasure V p over any vertex type V.</p><pre class="source" tabindex="0"><code>theorem binomialRandomMeasure_real_le_inter_disjoint {V : Type*} (p : unitInterval)
+    {H₁ H₂ : SimpleGraph V} (hH₁ : H₁.edgeSet.Finite) (hH₂ : H₂.edgeSet.Finite)
+    (hdisj : Disjoint H₁.edgeSet H₂.edgeSet) :
+    (binomialRandomMeasure V p).real
+        {G : SimpleGraph V | H₁ ≤ G ∧ Disjoint H₂.edgeSet G.edgeSet} =
+      (p : ℝ) ^ H₁.edgeSet.ncard * (1 - (p : ℝ)) ^ H₂.edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4aac061295c621b4">
+<h3><a href="#d-4aac061295c621b4">SimpleGraph.binomialRandom_le_inter_disjoint</a></h3>
+<p>Exact ℝ≥0∞ two-sided subgraph cylinder probability under G(V, p) on countable V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_le_inter_disjoint {V : Type*} [Countable V] (p : unitInterval)
+    {H₁ H₂ : SimpleGraph V} (hH₁ : H₁.edgeSet.Finite) (hH₂ : H₂.edgeSet.Finite)
+    (hdisj : Disjoint H₁.edgeSet H₂.edgeSet) :
+    G(V, p) {G : SimpleGraph V | H₁ ≤ G ∧ Disjoint H₂.edgeSet G.edgeSet} =
+      (toNNReal p : ℝ≥0∞) ^ H₁.edgeSet.ncard * (toNNReal (σ p) : ℝ≥0∞) ^ H₂.edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ecba354153ff54a">
+<h3><a href="#d-2ecba354153ff54a">SimpleGraph.binomialRandom_real_le_inter_disjoint</a></h3>
+<p>Exact real two-sided subgraph cylinder probability under G(V, p) on countable V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_le_inter_disjoint {V : Type*} [Countable V] (p : unitInterval)
+    {H₁ H₂ : SimpleGraph V} (hH₁ : H₁.edgeSet.Finite) (hH₂ : H₂.edgeSet.Finite)
+    (hdisj : Disjoint H₁.edgeSet H₂.edgeSet) :
+    (G(V, p)).real {G : SimpleGraph V | H₁ ≤ G ∧ Disjoint H₂.edgeSet G.edgeSet} =
+      (p : ℝ) ^ H₁.edgeSet.ncard * (1 - (p : ℝ)) ^ H₂.edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L265">Source · L265 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a051dbc63963d2a">
+<h3><a href="#d-2a051dbc63963d2a">SimpleGraph.binomialRandomMeasure_le</a></h3>
+<p>Exact ℝ≥0∞ inclusion cylinder probability binomialRandomMeasure V p {G | H ≤ G}.</p><pre class="source" tabindex="0"><code>theorem binomialRandomMeasure_le {V : Type*} (p : unitInterval) {H : SimpleGraph V}
+    (hH : H.edgeSet.Finite) :
+    binomialRandomMeasure V p {G : SimpleGraph V | H ≤ G} =
+      (toNNReal p : ℝ≥0∞) ^ H.edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L275">Source · L275 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dffe1ecb6ab16682">
+<h3><a href="#d-dffe1ecb6ab16682">SimpleGraph.binomialRandomMeasure_real_le</a></h3>
+<p>Exact real inclusion cylinder probability (binomialRandomMeasure V p).real {G | H ≤ G}.</p><pre class="source" tabindex="0"><code>theorem binomialRandomMeasure_real_le {V : Type*} (p : unitInterval) {H : SimpleGraph V}
+    (hH : H.edgeSet.Finite) :
+    (binomialRandomMeasure V p).real {G : SimpleGraph V | H ≤ G} = (p : ℝ) ^ H.edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa7fe708f2d48a03">
+<h3><a href="#d-aa7fe708f2d48a03">SimpleGraph.binomialRandom_le</a></h3>
+<p>Exact ℝ≥0∞ inclusion cylinder probability G(V, p) {G | H ≤ G} on countable V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_le {V : Type*} [Countable V] (p : unitInterval) {H : SimpleGraph V}
+    (hH : H.edgeSet.Finite) :
+    G(V, p) {G : SimpleGraph V | H ≤ G} = (toNNReal p : ℝ≥0∞) ^ H.edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L291">Source · L291 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2db0dce34a033d0">
+<h3><a href="#d-c2db0dce34a033d0">SimpleGraph.binomialRandom_real_le</a></h3>
+<p>Exact real inclusion cylinder probability (G(V, p)).real {G | H ≤ G} on countable V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_le {V : Type*} [Countable V] (p : unitInterval) {H : SimpleGraph V}
+    (hH : H.edgeSet.Finite) :
+    (G(V, p)).real {G : SimpleGraph V | H ≤ G} = (p : ℝ) ^ H.edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L298">Source · L298 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3605802ea44c3ab">
+<h3><a href="#d-f3605802ea44c3ab">SimpleGraph.binomialRandomMeasure_disjoint</a></h3>
+<p>Exact ℝ≥0∞ edge-avoidance probability under binomialRandomMeasure V p.</p><pre class="source" tabindex="0"><code>theorem binomialRandomMeasure_disjoint {V : Type*} (p : unitInterval) {H : SimpleGraph V}
+    (hH : H.edgeSet.Finite) :
+    binomialRandomMeasure V p {G : SimpleGraph V | Disjoint H G} =
+      (toNNReal (σ p) : ℝ≥0∞) ^ H.edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L305">Source · L305 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ce23ac03b2174d1">
+<h3><a href="#d-0ce23ac03b2174d1">SimpleGraph.binomialRandomMeasure_real_disjoint</a></h3>
+<p>Exact real edge-avoidance probability under binomialRandomMeasure V p.</p><pre class="source" tabindex="0"><code>theorem binomialRandomMeasure_real_disjoint {V : Type*} (p : unitInterval) {H : SimpleGraph V}
+    (hH : H.edgeSet.Finite) :
+    (binomialRandomMeasure V p).real {G : SimpleGraph V | Disjoint H G} =
+      (1 - (p : ℝ)) ^ H.edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L313">Source · L313 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4ce60fd945d4ce7">
+<h3><a href="#d-e4ce60fd945d4ce7">SimpleGraph.binomialRandom_disjoint</a></h3>
+<p>Exact ℝ≥0∞ edge-avoidance probability under G(V, p) on countable V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_disjoint {V : Type*} [Countable V] (p : unitInterval) {H : SimpleGraph V}
+    (hH : H.edgeSet.Finite) :
+    G(V, p) {G : SimpleGraph V | Disjoint H G} =
+      (toNNReal (σ p) : ℝ≥0∞) ^ H.edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L322">Source · L322 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b5b6ad83b64281d">
+<h3><a href="#d-7b5b6ad83b64281d">SimpleGraph.binomialRandom_real_disjoint</a></h3>
+<p>Exact real edge-avoidance probability under G(V, p) on countable V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_disjoint {V : Type*} [Countable V] (p : unitInterval)
+    {H : SimpleGraph V} (hH : H.edgeSet.Finite) :
+    (G(V, p)).real {G : SimpleGraph V | Disjoint H G} =
+      (1 - (p : ℝ)) ^ H.edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L330">Source · L330 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42a6b53b27959699">
+<h3><a href="#d-42a6b53b27959699">SimpleGraph.binomialRandom_real_singleton</a></h3>
+<p>Singleton real probability (G(V, p)).real {G₀} on a finite vertex type V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_singleton {V : Type*} [Fintype V] (p : unitInterval)
+    (G₀ : SimpleGraph V) :
+    (G(V, p)).real {G₀} =
+      (p : ℝ) ^ G₀.edgeSet.ncard *
+        (1 - (p : ℝ)) ^ ((Fintype.card V).choose 2 - G₀.edgeSet.ncard)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L338">Source · L338 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d477cc07f6f3f2f5">
+<h3><a href="#d-d477cc07f6f3f2f5">SimpleGraph.binomialRandom_edgeSet_ncard_eq</a></h3>
+<p>Exact ℝ≥0∞ binomial edge-count distribution of G(V, p) on a finite vertex type V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_edgeSet_ncard_eq {V : Type*} [Fintype V] (p : unitInterval) (m : ℕ) :
+    G(V, p) {G : SimpleGraph V | G.edgeSet.ncard = m} =
+      if m ≤ (Fintype.card V).choose 2 then
+        (((Fintype.card V).choose 2).choose m : ℝ≥0∞) *
+          (toNNReal p : ℝ≥0∞) ^ m *
+          (toNNReal (σ p) : ℝ≥0∞) ^ ((Fintype.card V).choose 2 - m)
+      else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L367">Source · L367 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc1c6eae22f3c402">
+<h3><a href="#d-fc1c6eae22f3c402">SimpleGraph.binomialRandom_real_edgeSet_ncard_eq</a></h3>
+<p>Exact real binomial edge-count distribution of G(V, p) on a finite vertex type V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_edgeSet_ncard_eq {V : Type*} [Fintype V] (p : unitInterval) (m : ℕ) :
+    (G(V, p)).real {G : SimpleGraph V | G.edgeSet.ncard = m} =
+      if m ≤ (Fintype.card V).choose 2 then
+        (((Fintype.card V).choose 2).choose m : ℝ) *
+          (p : ℝ) ^ m * (1 - (p : ℝ)) ^ ((Fintype.card V).choose 2 - m)
+      else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L382">Source · L382 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e502f6a5934d53d6">
+<h3><a href="#d-e502f6a5934d53d6">SimpleGraph.binomialRandom_real_mul_le_inter_of_isUpperSet</a></h3>
+<p>Harris–FKG inequality for increasing graph properties (ℝ-valued) on countable V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_mul_le_inter_of_isUpperSet {V : Type*} [Countable V] (p : unitInterval)
+    {A B : Set (SimpleGraph V)} (hA : IsUpperSet A) (hB : IsUpperSet B)
+    (hmA : MeasurableSet A) (hmB : MeasurableSet B) :
+    (G(V, p)).real A * (G(V, p)).real B ≤ (G(V, p)).real (A ∩ B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L402">Source · L402 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-acf14388d9a751cf">
+<h3><a href="#d-acf14388d9a751cf">SimpleGraph.binomialRandom_mul_le_inter_of_isUpperSet</a></h3>
+<p>Harris–FKG inequality for increasing graph properties (ℝ≥0∞-valued) on countable V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_mul_le_inter_of_isUpperSet {V : Type*} [Countable V] (p : unitInterval)
+    {A B : Set (SimpleGraph V)} (hA : IsUpperSet A) (hB : IsUpperSet B)
+    (hmA : MeasurableSet A) (hmB : MeasurableSet B) :
+    G(V, p) A * G(V, p) B ≤ G(V, p) (A ∩ B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L415">Source · L415 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43117629c9a95a16">
+<h3><a href="#d-43117629c9a95a16">SimpleGraph.binomialRandom_real_mul_le_inter_of_isLowerSet</a></h3>
+<p>Harris–FKG inequality for decreasing graph properties (ℝ-valued) on countable V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_mul_le_inter_of_isLowerSet {V : Type*} [Countable V] (p : unitInterval)
+    {A B : Set (SimpleGraph V)} (hA : IsLowerSet A) (hB : IsLowerSet B)
+    (hmA : MeasurableSet A) (hmB : MeasurableSet B) :
+    (G(V, p)).real A * (G(V, p)).real B ≤ (G(V, p)).real (A ∩ B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L424">Source · L424 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56684c32873eea7b">
+<h3><a href="#d-56684c32873eea7b">SimpleGraph.binomialRandom_mul_le_inter_of_isLowerSet</a></h3>
+<p>Harris–FKG inequality for decreasing graph properties (ℝ≥0∞-valued) on countable V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_mul_le_inter_of_isLowerSet {V : Type*} [Countable V] (p : unitInterval)
+    {A B : Set (SimpleGraph V)} (hA : IsLowerSet A) (hB : IsLowerSet B)
+    (hmA : MeasurableSet A) (hmB : MeasurableSet B) :
+    G(V, p) A * G(V, p) B ≤ G(V, p) (A ∩ B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L437">Source · L437 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d1a3889ac335418">
+<h3><a href="#d-1d1a3889ac335418">SimpleGraph.binomialRandom_real_inter_le_mul_of_isUpperSet_of_isLowerSet</a></h3>
+<p>Harris–FKG negative correlation inequality (ℝ-valued) on countable V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_inter_le_mul_of_isUpperSet_of_isLowerSet {V : Type*} [Countable V]
+    (p : unitInterval) {A B : Set (SimpleGraph V)} (hA : IsUpperSet A) (hB : IsLowerSet B)
+    (hmA : MeasurableSet A) (hmB : MeasurableSet B) :
+    (G(V, p)).real (A ∩ B) ≤ (G(V, p)).real A * (G(V, p)).real B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L446">Source · L446 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6f3249ec935cc6e">
+<h3><a href="#d-a6f3249ec935cc6e">SimpleGraph.binomialRandom_inter_le_mul_of_isUpperSet_of_isLowerSet</a></h3>
+<p>Harris–FKG negative correlation inequality (ℝ≥0∞-valued) on countable V.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_inter_le_mul_of_isUpperSet_of_isLowerSet {V : Type*} [Countable V]
+    (p : unitInterval) {A B : Set (SimpleGraph V)} (hA : IsUpperSet A) (hB : IsLowerSet B)
+    (hmA : MeasurableSet A) (hmB : MeasurableSet B) :
+    G(V, p) (A ∩ B) ≤ G(V, p) A * G(V, p) B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L459">Source · L459 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4c5f312f510ad6a">
+<h3><a href="#d-e4c5f312f510ad6a">SimpleGraph.binomialRandom_real_edgeSet_ncard_pos</a></h3>
+<p>For 0 &lt; p &lt; 1 and m ≤ (Fintype.card V).choose 2, the m-edge fiber has strictly positive probability under G(V, p).</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_edgeSet_ncard_pos {V : Type*} [Fintype V] {p : unitInterval}
+    (hp0 : 0 &lt; (p : ℝ)) (hp1 : (p : ℝ) &lt; 1) {m : ℕ} (hm : m ≤ (Fintype.card V).choose 2) :
+    0 &lt; (G(V, p)).real {G : SimpleGraph V | G.edgeSet.ncard = m}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L475">Source · L475 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bae004d812c66e94">
+<h3><a href="#d-bae004d812c66e94">SimpleGraph.binomialRandom_edgeSet_ncard_ne_zero</a></h3>
+<p>ℝ≥0∞ nonvanishing of G(V, p) {G | G.edgeSet.ncard = m} for 0 &lt; p &lt; 1 and m ≤ (Fintype.card V).choose 2.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_edgeSet_ncard_ne_zero {V : Type*} [Fintype V] {p : unitInterval}
+    (hp0 : 0 &lt; (p : ℝ)) (hp1 : (p : ℝ) &lt; 1) {m : ℕ} (hm : m ≤ (Fintype.card V).choose 2) :
+    G(V, p) {G : SimpleGraph V | G.edgeSet.ncard = m} ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L484">Source · L484 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e65e9252c03bc04">
+<h3><a href="#d-8e65e9252c03bc04">SimpleGraph.cond_binomialRandom_edgeSet_ncard_eq</a></h3>
+<p>Exact conditioning equivalence: for 0 &lt; p &lt; 1 and m ≤ (Fintype.card V).choose 2, conditioning G(V, p) on {G | G.edgeSet.ncard = m} recovers the uniform m-edge Erdős–Rényi measure uniformRandom V m.</p><pre class="source" tabindex="0"><code>theorem cond_binomialRandom_edgeSet_ncard_eq {V : Type*} [Fintype V] {p : unitInterval}
+    (hp0 : 0 &lt; (p : ℝ)) (hp1 : (p : ℝ) &lt; 1) {m : ℕ} (hm : m ≤ (Fintype.card V).choose 2) :
+    (G(V, p))[|{G : SimpleGraph V | G.edgeSet.ncard = m}] = uniformRandom V m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L494">Source · L494 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4fd0d450ec83b7b">
+<h3><a href="#d-e4fd0d450ec83b7b">SimpleGraph.cond_binomialRandom_edgeSet_ncard_apply</a></h3>
+<p>ℝ≥0∞ event form of the conditioning equivalence between G(V, p) and uniformRandom V m.</p><pre class="source" tabindex="0"><code>theorem cond_binomialRandom_edgeSet_ncard_apply {V : Type*} [Fintype V] {p : unitInterval}
+    (hp0 : 0 &lt; (p : ℝ)) (hp1 : (p : ℝ) &lt; 1) {m : ℕ} (hm : m ≤ (Fintype.card V).choose 2)
+    (A : Set (SimpleGraph V)) :
+    (G(V, p))[A | {G : SimpleGraph V | G.edgeSet.ncard = m}] = uniformRandom V m A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L530">Source · L530 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a98eaefd5a007ae">
+<h3><a href="#d-3a98eaefd5a007ae">SimpleGraph.cond_binomialRandom_real_edgeSet_ncard_apply</a></h3>
+<p>Real event form of the conditioning equivalence between G(V, p) and uniformRandom V m.</p><pre class="source" tabindex="0"><code>theorem cond_binomialRandom_real_edgeSet_ncard_apply {V : Type*} [Fintype V] {p : unitInterval}
+    (hp0 : 0 &lt; (p : ℝ)) (hp1 : (p : ℝ) &lt; 1) {m : ℕ} (hm : m ≤ (Fintype.card V).choose 2)
+    (A : Set (SimpleGraph V)) :
+    ((G(V, p))[|{G : SimpleGraph V | G.edgeSet.ncard = m}]).real A =
+      (uniformRandom V m).real A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L537">Source · L537 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4cc428f058eb93c7">
+<h3><a href="#d-4cc428f058eb93c7">SimpleGraph.binomialRandom_eq_sum_uniformRandom</a></h3>
+<p>Measure-level binomial mixture identity: unconditionally for every p : unitInterval (including 0 and 1), G(V, p) is the binomial mixture of uniformRandom V m over 0 ≤ m ≤ (Fintype.card V).choose 2.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_eq_sum_uniformRandom {V : Type*} [Fintype V] (p : unitInterval) :
+    G(V, p) =
+      ∑ m ∈ Finset.range ((Fintype.card V).choose 2 + 1),
+        ((((Fintype.card V).choose 2).choose m : ℝ≥0∞) *
+          (toNNReal p : ℝ≥0∞) ^ m *
+          (toNNReal (σ p) : ℝ≥0∞) ^ ((Fintype.card V).choose 2 - m)) • uniformRandom V m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L547">Source · L547 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c92dd75b0010bf8f">
+<h3><a href="#d-c92dd75b0010bf8f">SimpleGraph.binomialRandom_apply_eq_sum_uniformRandom</a></h3>
+<p>ℝ≥0∞ event law of total probability expressing G(V, p) A as a binomial mixture of uniformRandom V m A for all p : unitInterval.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_apply_eq_sum_uniformRandom {V : Type*} [Fintype V] (p : unitInterval)
+    (A : Set (SimpleGraph V)) :
+    G(V, p) A =
+      ∑ m ∈ Finset.range ((Fintype.card V).choose 2 + 1),
+        (((Fintype.card V).choose 2).choose m : ℝ≥0∞) *
+          (toNNReal p : ℝ≥0∞) ^ m *
+          (toNNReal (σ p) : ℝ≥0∞) ^ ((Fintype.card V).choose 2 - m) *
+          uniformRandom V m A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L589">Source · L589 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9bf642e083b57b56">
+<h3><a href="#d-9bf642e083b57b56">SimpleGraph.binomialRandom_real_apply_eq_sum_uniformRandom</a></h3>
+<p>Real event law of total probability expressing (G(V, p)).real A as a binomial mixture of (uniformRandom V m).real A unconditionally for all p : unitInterval.</p><pre class="source" tabindex="0"><code>theorem binomialRandom_real_apply_eq_sum_uniformRandom {V : Type*} [Fintype V] (p : unitInterval)
+    (A : Set (SimpleGraph V)) :
+    (G(V, p)).real A =
+      ∑ m ∈ Finset.range ((Fintype.card V).choose 2 + 1),
+        (((Fintype.card V).choose 2).choose m : ℝ) *
+          (p : ℝ) ^ m * (1 - (p : ℝ)) ^ ((Fintype.card V).choose 2 - m) *
+          (uniformRandom V m).real A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L602">Source · L602 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d49413cf0fd6f1f">
+<h3><a href="#d-1d49413cf0fd6f1f">SimpleGraph.integral_binomialRandom_eq_sum_uniformRandom</a></h3>
+<p>Expectation binomial mixture identity: unconditionally for every p : unitInterval and every observable f : SimpleGraph V → ℝ, the expectation under G(V, p) equals the binomial mixture of expectations under uniformRandom V m.</p><pre class="source" tabindex="0"><code>theorem integral_binomialRandom_eq_sum_uniformRandom {V : Type*} [Fintype V] (p : unitInterval)
+    (f : SimpleGraph V → ℝ) :
+    ∫ G, f G ∂G(V, p) =
+      ∑ m ∈ Finset.range ((Fintype.card V).choose 2 + 1),
+        (((Fintype.card V).choose 2).choose m : ℝ) *
+          (p : ℝ) ^ m * (1 - (p : ℝ)) ^ ((Fintype.card V).choose 2 - m) *
+          ∫ G, f G ∂uniformRandom V m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Correlation.lean#L624">Source · L624 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><a class="ref" href="../../modules/PaperLib.Probability.Combinatorics.BinomialRandomGraph.Basic/">PaperLib.Probability.Combinatorics.BinomialRandomGraph.Basic</a><span class="ref muted">TauCeti.Combinatorics.SimpleGraph.Measurable</span><a class="ref" href="../../modules/PaperLib.Probability.Combinatorics.SetBernoulli.Basic/">PaperLib.Probability.Combinatorics.SetBernoulli.Basic</a><a class="ref" href="../../modules/PaperLib.Probability.Combinatorics.SetBernoulli.SecondMoment/">PaperLib.Probability.Combinatorics.SetBernoulli.SecondMoment</a><span class="ref muted">Mathlib.Data.Sym.Card</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.Probability.Combinatorics.BinomialRandomGraph.Connectivity/">PaperLib.Probability.Combinatorics.BinomialRandomGraph.Connectivity</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

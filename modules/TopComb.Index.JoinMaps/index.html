@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.JoinMaps · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>JoinMaps</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The join of two antipodal spheres</h1>
+<p>The map SphereJoin.map sends (x, y, t) to (sqrt (1 - t) • x, sqrt t • y) in an orthogonal decomposition of Euclidean space. It is an equivariant quotient map onto the sphere of dimension a + b + 1. Its fibers identify the unused sphere coordinate at each endpoint.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.JoinMaps</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d5d206dc00c30d55">
+<h3><a href="#d-d5d206dc00c30d55">TopComb.SphereJoin.Interval</a></h3>
+<p>The interval coordinate of a join.</p><pre class="source" tabindex="0"><code>abbrev Interval := Set.Icc (0 : ℝ) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-73ded2ab3a582928">
+<h3><a href="#d-73ded2ab3a582928">TopComb.SphereJoin.Domain</a></h3>
+<p>Parameters for the join of an antipodal a-sphere and an antipodal b-sphere.</p><pre class="source" tabindex="0"><code>abbrev Domain (a b : ℕ) := Sphere a × Sphere b × Interval</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2db0185bd771cdbf">
+<h3><a href="#d-2db0185bd771cdbf">TopComb.SphereJoin.flip</a></h3>
+<p>Simultaneous antipodal action on the two sphere factors.</p><pre class="source" tabindex="0"><code>def flip {a b : ℕ} (p : Domain a b) : Domain a b :=
+  (-p.1, -p.2.1, p.2.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd720433607f94c8">
+<h3><a href="#d-cd720433607f94c8">TopComb.SphereJoin.splitLp</a></h3>
+<p>Orthogonal splitting into the two sphere-coordinate blocks.</p><pre class="source" tabindex="0"><code>def splitLp (a b : ℕ) :
+    EuclideanSpace ℝ (Fin (a + b + 1 + 1)) ≃ₗᵢ[ℝ]
+      WithLp 2 (EuclideanSpace ℝ (Fin (a + 1)) × EuclideanSpace ℝ (Fin (b + 1))) :=
+  (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ
+    ((finSumFinEquiv (m := a + 1) (n := b + 1)).trans
+      (finCongr (show (a + 1) + (b + 1) = a + b + 1 + 1 by omega))).symm).trans
+    (PiLp.sumPiLpEquivProdLpPiLp (𝕜 := ℝ) 2
+      (fun _ : Fin (a + 1) ⊕ Fin (b + 1) =&gt; ℝ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c9db0fc628a36ae">
+<h3><a href="#d-0c9db0fc628a36ae">TopComb.SphereJoin.split</a></h3>
+<p>The same block splitting, with the usual product topology.</p><pre class="source" tabindex="0"><code>def split (a b : ℕ) :
+    EuclideanSpace ℝ (Fin (a + b + 1 + 1)) ≃L[ℝ]
+      EuclideanSpace ℝ (Fin (a + 1)) × EuclideanSpace ℝ (Fin (b + 1)) :=
+  (splitLp a b).toContinuousLinearEquiv.trans (WithLp.prodContinuousLinearEquiv 2 ℝ _ _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7418a7188651650c">
+<h3><a href="#d-7418a7188651650c">TopComb.SphereJoin.split_norm_sq</a></h3>
+<pre class="source" tabindex="0"><code>theorem split_norm_sq (a b : ℕ) (u : EuclideanSpace ℝ (Fin (a + b + 1 + 1))) :
+    ‖u‖ ^ 2 = ‖(split a b u).1‖ ^ 2 + ‖(split a b u).2‖ ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8a77fd124cbf3ce">
+<h3><a href="#d-a8a77fd124cbf3ce">TopComb.SphereJoin.vector</a></h3>
+<p>The ambient Euclidean vector of the round join parametrization.</p><pre class="source" tabindex="0"><code>def vector {a b : ℕ} (p : Domain a b) :
+    EuclideanSpace ℝ (Fin (a + b + 1 + 1)) :=
+  (split a b).symm
+    (Real.sqrt (1 - p.2.2.val) • p.1.val, Real.sqrt p.2.2.val • p.2.1.val)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc19ee4d38d8ada0">
+<h3><a href="#d-bc19ee4d38d8ada0">TopComb.SphereJoin.vector_unit</a></h3>
+<pre class="source" tabindex="0"><code>theorem vector_unit {a b : ℕ} (p : Domain a b) : ‖vector p‖ = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a59177c7dd2f9d6">
+<h3><a href="#d-7a59177c7dd2f9d6">TopComb.SphereJoin.map</a></h3>
+<p>The standard round parametrization of the join of two spheres. The squared norm of the second block is the interval parameter.</p><pre class="source" tabindex="0"><code>def map {a b : ℕ} (p : Domain a b) : Sphere (a + b + 1) :=
+  ⟨vector p, by simpa using vector_unit p⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c2f423412c862c6">
+<h3><a href="#d-1c2f423412c862c6">TopComb.SphereJoin.continuous_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_map (a b : ℕ) : Continuous (@map a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9cfa98a9b1768f71">
+<h3><a href="#d-9cfa98a9b1768f71">TopComb.SphereJoin.map_flip</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_flip {a b : ℕ} (p : Domain a b) : map (flip p) = -map p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6035f3c8df2ec0eb">
+<h3><a href="#d-6035f3c8df2ec0eb">TopComb.SphereJoin.map_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_zero {a b : ℕ} (x : Sphere a) (y y&#39; : Sphere b)
+    (t : Interval) (ht : t.val = 0) : map (x, y, t) = map (x, y&#39;, t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77d4dd4c55f2585b">
+<h3><a href="#d-77d4dd4c55f2585b">TopComb.SphereJoin.map_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_one {a b : ℕ} (x x&#39; : Sphere a) (y : Sphere b)
+    (t : Interval) (ht : t.val = 1) : map (x, y, t) = map (x&#39;, y, t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a1f566bcebd8b38">
+<h3><a href="#d-6a1f566bcebd8b38">TopComb.SphereJoin.map_surjective</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_surjective (a b : ℕ) : Function.Surjective (@map a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-043481e5bc3d70a3">
+<h3><a href="#d-043481e5bc3d70a3">TopComb.SphereJoin.parameters_of_eq</a></h3>
+<p>Equality in the sphere determines the interval parameter and every noncollapsed sphere coordinate.</p><pre class="source" tabindex="0"><code>theorem parameters_of_eq {a b : ℕ} {p q : Domain a b} (h : map p = map q) :
+    (p.2.2 : ℝ) = q.2.2 ∧
+      (p.2.2.val &lt; 1 → p.1 = q.1) ∧ (0 &lt; p.2.2.val → p.2.1 = q.2.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c50b2cf33173c63">
+<h3><a href="#d-6c50b2cf33173c63">TopComb.SphereJoin.isQuotientMap_map</a></h3>
+<p>The standard parametrization is a quotient map onto the sphere.</p><pre class="source" tabindex="0"><code>theorem isQuotientMap_map (a b : ℕ) : IsQuotientMap (@map a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Invariants.lean#L305">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-118a4973ec46799e">
+<h3><a href="#d-118a4973ec46799e">TopComb.coindexGE_of_sphereJoin</a></h3>
+<p>Coindex from a join of spheres. A continuous equivariant map on S^a × S^b × [0,1] that forgets the collapsed coordinate at each endpoint gives coindex at least a + b + 1. This is the sphere-join construction in the proof of Proposition 3.1(3) of arXiv:2012.15372, for p = 2.</p><pre class="source" tabindex="0"><code>theorem coindexGE_of_sphereJoin {a b : ℕ} {X : Type*} [TopologicalSpace X] {τ : X → X}
+    (F : C(Domain a b, X)) (hflip : ∀ p, F (flip p) = τ (F p))
+    (h0 : ∀ x (y y&#39; : Sphere b) (t : Interval), t.val = 0 → F (x, y, t) = F (x, y&#39;, t))
+    (h1 : ∀ x x&#39; (y : Sphere b) (t : Interval), t.val = 1 → F (x, y, t) = F (x&#39;, y, t)) :
+    CoindexGE τ (a + b + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/JoinMaps.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Invariants.lean#L312">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.Index.Sphere/">TopComb.Index.Sphere</a><span class="ref muted">Mathlib.Analysis.Normed.Lp.ProdLp</span><span class="ref muted">Mathlib.Topology.Separation.Hausdorff</span></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.Index.JoinQuotient/">TopComb.Index.JoinQuotient</a><a class="ref" href="../../modules/TopComb.Index.JoinRealization/">TopComb.Index.JoinRealization</a><a class="ref" href="../../modules/TopComb.Rips.Critical.SphericalJoin/">TopComb.Rips.Critical.SphericalJoin</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

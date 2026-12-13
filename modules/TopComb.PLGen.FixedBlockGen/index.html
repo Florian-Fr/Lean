@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLGen.FixedBlockGen · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>FixedBlockGen</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Blocks of fixed carriers, general form ((GP-fix) of RelCore/Deduction.lean, for C4′)</h1>
+<p>fixed_block_bound_gen: let t b (b : Fin m, m ≥ 2) be simplices of a complex, each inside a cell C (kb b), with open simplices in a set R, and affine maps G b such that equal values of the G b at points of the open simplices force equal values of h. Simplices may repeat, and the G b may be degenerate, but a repeated simplex carries a degenerate map. If the open cones of the lifted vertex values (G b v, 1) share a point, then GPOn C n h R gives dim ⋂_b span (G b (t b), 1) + ∑_b φ b + m · d ≤ ∑_b n…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLGen.FixedBlockGen</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/FixedBlockGen.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-0f879883d238e85b">
+<h3><a href="#d-0f879883d238e85b">TopComb.PLGen.eventually_ne_zero_of_affine</a></h3>
+<p>A generic point avoids the zeros of an affine map that does not vanish identically.</p><pre class="source" tabindex="0"><code>theorem eventually_ne_zero_of_affine {Q V : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    [AddCommGroup V] [Module ℝ V] (D : Q →ᵃ[ℝ] V) (hD : ∃ u, D u ≠ 0) :
+    ∀ᶠ u in genericFilter Q, D u ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/FixedBlockGen.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b843a6dd2153ae60">
+<h3><a href="#d-b843a6dd2153ae60">TopComb.PLGen.finrank_le_of_dimLE_gen</a></h3>
+<p>Lower bound, generic form: an injective affine map sends the generic points of a nonempty open set into a set of dimension ≤ k.</p><pre class="source" tabindex="0"><code>theorem finrank_le_of_dimLE_gen {Q V : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    [FiniteDimensional ℝ Q] [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+    (f : Q →ᵃ[ℝ] V) (hf : Function.Injective f) {O : Set Q} (hO : IsOpen O) (hne : O.Nonempty)
+    {P : Q → Prop} (hP : ∀ᶠ u in genericFilter Q, P u) {S : Set V}
+    (hOS : ∀ u ∈ O, P u → f u ∈ S) {k : ℤ} (hS : DimLE S k) : (finrank ℝ Q : ℤ) ≤ k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/FixedBlockGen.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d46347059be0d52">
+<h3><a href="#d-4d46347059be0d52">TopComb.PLGen.fixed_block_bound_gen</a></h3>
+<p>Blocks of fixed carriers, general form.</p><pre class="source" tabindex="0"><code>theorem fixed_block_bound_gen {ι : Type*} {C : ι → Set 𝔼} {n : ι → ℕ} {R : Set 𝔼}
+    {h : 𝔼 → Fin d → ℝ} (hgp : GPOn C n h R) {K : SimplicialComplex ℝ 𝔼} {m : ℕ}
+    (t : Fin m → Finset 𝔼) (ht : ∀ b, t b ∈ K.faces) (kb : Fin m → ι)
+    (htC : ∀ b, convexHull ℝ (t b : Set 𝔼) ⊆ C (kb b)) (htR : ∀ b, openS (t b) ⊆ R)
+    (G : Fin m → 𝔼 →ᵃ[ℝ] (Fin d → ℝ))
+    (hG : ∀ b b&#39; z z&#39;, z ∈ openS (t b) → z&#39; ∈ openS (t b&#39;) → G b z = G b&#39; z&#39; → h z = h z&#39;)
+    (hsep : ∀ b b&#39;, b ≠ b&#39; → t b = t b&#39; →
+      ¬ LinearIndependent ℝ fun v : ↥(t b) =&gt; liftw (G b v) 1)
+    (h2 : 2 ≤ m) {w : Fin (d + 1) → ℝ}
+    (hw : ∀ b, w ∈ RelCore.openCone (fun v =&gt; liftw (G b v) 1) (t b)) :
+    finrank ℝ ↥(⨅ b, Submodule.span ℝ ((fun v =&gt; liftw (G b v) 1) &#39;&#39; (t b : Set 𝔼))) +
+      ∑ b, (#(t b) - finrank ℝ ↥(Submodule.span ℝ ((fun v =&gt; liftw (G b v) 1) &#39;&#39; (t b : Set 𝔼))))
+      + m * d ≤ ∑ b, n (kb b) + 1 + d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/FixedBlockGen.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L403">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3210eadf29b14e77">
+<h3><a href="#d-3210eadf29b14e77">TopComb.PLGen.fixed_block_bound_fintype</a></h3>
+<p>Blocks of fixed carriers, general form, over any finite index type.</p><pre class="source" tabindex="0"><code>theorem fixed_block_bound_fintype {ι : Type*} {C : ι → Set 𝔼} {n : ι → ℕ} {R : Set 𝔼}
+    {h : 𝔼 → Fin d → ℝ} (hgp : GPOn C n h R) {K : SimplicialComplex ℝ 𝔼} {β : Type*}
+    [Fintype β] (t : β → Finset 𝔼) (ht : ∀ b, t b ∈ K.faces) (kb : β → ι)
+    (htC : ∀ b, convexHull ℝ (t b : Set 𝔼) ⊆ C (kb b)) (htR : ∀ b, openS (t b) ⊆ R)
+    (G : β → 𝔼 →ᵃ[ℝ] (Fin d → ℝ))
+    (hG : ∀ b b&#39; z z&#39;, z ∈ openS (t b) → z&#39; ∈ openS (t b&#39;) → G b z = G b&#39; z&#39; → h z = h z&#39;)
+    (hsep : ∀ b b&#39;, b ≠ b&#39; → t b = t b&#39; →
+      ¬ LinearIndependent ℝ fun v : ↥(t b) =&gt; liftw (G b v) 1)
+    (h2 : 2 ≤ Fintype.card β) {w : Fin (d + 1) → ℝ}
+    (hw : ∀ b, w ∈ RelCore.openCone (fun v =&gt; liftw (G b v) 1) (t b)) :
+    finrank ℝ ↥(⨅ b, Submodule.span ℝ ((fun v =&gt; liftw (G b v) 1) &#39;&#39; (t b : Set 𝔼))) +
+      ∑ b, (#(t b) - finrank ℝ ↥(Submodule.span ℝ ((fun v =&gt; liftw (G b v) 1) &#39;&#39; (t b : Set 𝔼))))
+      + Fintype.card β * d ≤ ∑ b, n (kb b) + 1 + d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLGen/FixedBlockGen.lean#L332">Source · L332 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.PLGen.Pieces/">TopComb.PLGen.Pieces</a></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.PLGen.C4Aux/">TopComb.PLGen.C4Aux</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

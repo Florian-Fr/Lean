@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Nerve.MappingCylinder · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>MappingCylinder</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Full subcomplexes, order complexes of subposets, and the non-Hausdorff mapping cylinder</h1>
+<p>This file provides the combinatorial setting of Barmak&#39;s proof of the fiber lemma (J. A. Barmak, *On Quillen&#39;s Theorem A for posets*, arXiv:1005.0538, §§2–3).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Nerve.MappingCylinder</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ed1c9e4e84dcddaf">
+<h3><a href="#d-ed1c9e4e84dcddaf">TopComb.Nerve.fullSub</a></h3>
+<p>The full subcomplex of a precomplex P on a set s of vertices: the faces of P contained in s. The vertex type is unchanged.</p><pre class="source" tabindex="0"><code>def fullSub (P : PreAbstractSimplicialComplex ι) (s : Set ι) : PreAbstractSimplicialComplex ι where
+  faces := {σ | σ ∈ P ∧ (σ : Set ι) ⊆ s}
+  isRelLowerSet_faces := by
+    rintro σ ⟨hσ, hσs⟩
+    refine ⟨(P.isRelLowerSet_faces hσ).1, fun τ hτσ hτ =&gt; ⟨?_, ?_⟩⟩
+    · exact (P.isRelLowerSet_faces hσ).2 hτσ hτ
+    · exact (Finset.coe_subset.2 hτσ).trans hσs</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-68c663edc2d46b1c">
+<h3><a href="#d-68c663edc2d46b1c">TopComb.Nerve.mem_fullSub</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_fullSub {P : PreAbstractSimplicialComplex ι} {s : Set ι} {σ : Finset ι} :
+    σ ∈ fullSub P s ↔ σ ∈ P ∧ (σ : Set ι) ⊆ s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3374f2cdef9bf38c">
+<h3><a href="#d-3374f2cdef9bf38c">TopComb.Nerve.fullSub_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem fullSub_le (P : PreAbstractSimplicialComplex ι) (s : Set ι) : fullSub P s ≤ P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-73260d40cc8c4d9a">
+<h3><a href="#d-73260d40cc8c4d9a">TopComb.Nerve.fullSub_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem fullSub_mono (P : PreAbstractSimplicialComplex ι) {s t : Set ι} (h : s ⊆ t) :
+    fullSub P s ≤ fullSub P t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e61886f5078ca3bd">
+<h3><a href="#d-e61886f5078ca3bd">TopComb.Nerve.fullSub_univ</a></h3>
+<pre class="source" tabindex="0"><code>theorem fullSub_univ (P : PreAbstractSimplicialComplex ι) : fullSub P Set.univ = P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f014f2a88b53095">
+<h3><a href="#d-6f014f2a88b53095">TopComb.Nerve.fullSub_empty</a></h3>
+<pre class="source" tabindex="0"><code>theorem fullSub_empty (P : PreAbstractSimplicialComplex ι) : fullSub P ∅ = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b61408e8832e841d">
+<h3><a href="#d-b61408e8832e841d">TopComb.Nerve.deletion_fullSub</a></h3>
+<p>Deleting a vertex from a full subcomplex is the full subcomplex on the remaining vertices.</p><pre class="source" tabindex="0"><code>theorem deletion_fullSub [DecidableEq ι] (P : PreAbstractSimplicialComplex ι) (s : Set ι)
+    (x : ι) : deletion (fullSub P s) {x} = fullSub P (s \ {x})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42994fcff2a1dced">
+<h3><a href="#d-42994fcff2a1dced">TopComb.Nerve.mem_fullSub_orderComplex</a></h3>
+<p>Membership in the order complex of a subset S: a nonempty chain inside S.</p><pre class="source" tabindex="0"><code>theorem mem_fullSub_orderComplex [Preorder X] {S : Set X} {σ : Finset X} :
+    σ ∈ fullSub (orderComplex X).toPreAbstractSimplicialComplex S ↔
+      σ.Nonempty ∧ (∀ p ∈ σ, ∀ q ∈ σ, p ≤ q ∨ q ≤ p) ∧ ∀ p ∈ σ, p ∈ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6fa70bfc688484b6">
+<h3><a href="#d-6fa70bfc688484b6">TopComb.Nerve.link_fullSub_orderComplex</a></h3>
+<p>The link of a point x in the order complex of S is the order complex of the points of S below or above x (Barmak, arXiv:1005.0538, proof of Lemma 3.1: lk(x) = K(Û_x) * K(F̂_x)).</p><pre class="source" tabindex="0"><code>theorem link_fullSub_orderComplex {S : Set X} {x : X} (hx : x ∈ S) :
+    link (fullSub (orderComplex X).toPreAbstractSimplicialComplex S) {x} =
+      fullSub (orderComplex X).toPreAbstractSimplicialComplex {y | y ∈ S ∧ (y &lt; x ∨ x &lt; y)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea0adb09efedece1">
+<h3><a href="#d-ea0adb09efedece1">TopComb.Nerve.isCone_fullSub_orderComplex</a></h3>
+<p>The order complex of S is a cone with apex c ∈ S if c is comparable with every point of S.</p><pre class="source" tabindex="0"><code>theorem isCone_fullSub_orderComplex {S : Set X} {c : X} (hc : c ∈ S)
+    (h : ∀ t ∈ S, t ≤ c ∨ c ≤ t) :
+    IsCone (fullSub (orderComplex X).toPreAbstractSimplicialComplex S) c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e98b53f89a746205">
+<h3><a href="#d-e98b53f89a746205">TopComb.Nerve.InclusionHomotopyEquiv</a></h3>
+<p>|P| ↪ |Q| is a homotopy equivalence: there is a homotopy equivalence between the polyhedra of P and Q whose forward map is the inclusion.</p><pre class="source" tabindex="0"><code>def InclusionHomotopyEquiv {ι : Type*} (P Q : PreAbstractSimplicialComplex ι) : Prop :=
+  ∃ e : Poly P ≃ₕ Poly Q, IsInclusion e.toFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90aea72cb139bc89">
+<h3><a href="#d-90aea72cb139bc89">TopComb.Nerve.InclusionHomotopyEquiv.refl</a></h3>
+<pre class="source" tabindex="0"><code>theorem InclusionHomotopyEquiv.refl {ι : Type*} (P : PreAbstractSimplicialComplex ι) :
+    InclusionHomotopyEquiv P P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d929ff102e7439b9">
+<h3><a href="#d-d929ff102e7439b9">TopComb.Nerve.InclusionHomotopyEquiv.trans</a></h3>
+<pre class="source" tabindex="0"><code>theorem InclusionHomotopyEquiv.trans {ι : Type*} {P Q R : PreAbstractSimplicialComplex ι}
+    (h₁ : InclusionHomotopyEquiv P Q) (h₂ : InclusionHomotopyEquiv Q R) :
+    InclusionHomotopyEquiv P R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-666717d1757e10ba">
+<h3><a href="#d-666717d1757e10ba">TopComb.Nerve.InclusionHomotopyEquiv.of_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem InclusionHomotopyEquiv.of_eq {ι : Type*} {P Q : PreAbstractSimplicialComplex ι}
+    (h : P = Q) : InclusionHomotopyEquiv P Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe3a8de2c320e04f">
+<h3><a href="#d-fe3a8de2c320e04f">TopComb.Nerve.inclusionHomotopyEquiv_fullSub_diff</a></h3>
+<p>Removing a point with contractible link from the order complex of S (Lemma 3.1 of arXiv:1005.0538): if the order complex of the points of S comparable with x (other than x) is contractible, the inclusion of the order complex of S ∖ {x} into that of S is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem inclusionHomotopyEquiv_fullSub_diff {S : Set X} {x : X} (hx : x ∈ S)
+    [ContractibleSpace (Poly (fullSub (orderComplex X).toPreAbstractSimplicialComplex
+      {y | y ∈ S ∧ (y &lt; x ∨ x &lt; y)}))] :
+    InclusionHomotopyEquiv (fullSub (orderComplex X).toPreAbstractSimplicialComplex (S \ {x}))
+      (fullSub (orderComplex X).toPreAbstractSimplicialComplex S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L183">Source · L183 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Nerve.lean#L314">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-65320d247f2420fa">
+<h3><a href="#d-65320d247f2420fa">TopComb.Nerve.contractibleSpace_fullSub_union</a></h3>
+<p>A join with a contractible order complex. If every point of S₁ lies below every point of the finite set S₂, and the order complex of S₁ is contractible, then so is the order complex of S₁ ∪ S₂ (which is the join of the two order complexes). The proof removes the points of S₂ from the top down.</p><pre class="source" tabindex="0"><code>theorem contractibleSpace_fullSub_union {S₁ : Set X} (S₂ : Finset X)
+    (h : ∀ a ∈ S₁, ∀ b ∈ S₂, a &lt; b)
+    [hc : ContractibleSpace (Poly (fullSub (orderComplex X).toPreAbstractSimplicialComplex S₁))] :
+    ContractibleSpace
+      (Poly (fullSub (orderComplex X).toPreAbstractSimplicialComplex (S₁ ∪ ↑S₂)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e37a838c29bef44">
+<h3><a href="#d-3e37a838c29bef44">TopComb.Nerve.map_orderComplex_eq_fullSub</a></h3>
+<p>The image of the order complex of X under an order embedding e : X ↪o Y is the order complex of the range of e.</p><pre class="source" tabindex="0"><code>theorem map_orderComplex_eq_fullSub (e : X ↪o Y) :
+    (orderComplex X).toPreAbstractSimplicialComplex.map e =
+      fullSub (orderComplex Y).toPreAbstractSimplicialComplex (Set.range e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L271">Source · L271 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae36afd95fc847be">
+<h3><a href="#d-ae36afd95fc847be">TopComb.Nerve.orderComplexHomeomorph</a></h3>
+<p>The order complex of X is homeomorphic to the order complex of the image of an order embedding e : X ↪o Y, a full subcomplex of the order complex of Y.</p><pre class="source" tabindex="0"><code>def orderComplexHomeomorph (e : X ↪o Y) :
+    Realization (orderComplex X) ≃ₜ
+      Poly (fullSub (orderComplex Y).toPreAbstractSimplicialComplex (Set.range e)) :=
+  (realizationHomeomorph _).trans ((relabelHomeomorph _ e.toEmbedding).trans
+    (congrHomeomorph (map_orderComplex_eq_fullSub e)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L302">Source · L302 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fae2879d9dfe0cb4">
+<h3><a href="#d-fae2879d9dfe0cb4">TopComb.Nerve.realizationHomeomorph_val</a></h3>
+<p>The barycentric coordinates of a point of Poly (K.toPreAbstractSimplicialComplex) coming from the realization of K are those of the point.</p><pre class="source" tabindex="0"><code>theorem realizationHomeomorph_val {ι : Type*} (K : AbstractSimplicialComplex ι)
+    (x : Realization K) :
+    ((realizationHomeomorph K x : Poly K.toPreAbstractSimplicialComplex) :
+      Realization (⊤ : AbstractSimplicialComplex ι)).1 = x.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L310">Source · L310 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3452e961eb6d4401">
+<h3><a href="#d-3452e961eb6d4401">TopComb.Nerve.orderComplexHomeomorph_val</a></h3>
+<p>orderComplexHomeomorph pushes the barycentric coordinates forward along e.</p><pre class="source" tabindex="0"><code>theorem orderComplexHomeomorph_val (e : X ↪o Y) (x : Realization (orderComplex X)) :
+    ((orderComplexHomeomorph e x : Poly _) : Realization (⊤ : AbstractSimplicialComplex Y)).1 =
+      Finsupp.mapDomain e x.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6baa0fa02a8ee87">
+<h3><a href="#d-d6baa0fa02a8ee87">TopComb.Nerve.MappingCylinder</a></h3>
+<p>The non-Hausdorff mapping cylinder B(f) of a monotone map f : P →o Q (arXiv:1005.0538, proof of Theorem 1.1): the disjoint union P ⊕ Q, with the orders of P and Q, and x ≤ y for x ∈ P, y ∈ Q when f x ≤ y.</p><pre class="source" tabindex="0"><code>def MappingCylinder [Preorder P] [Preorder Q] (_f : P →o Q) : Type _ := P ⊕ Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L338">Source · L338 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2281ff172e622b4">
+<h3><a href="#d-f2281ff172e622b4">TopComb.Nerve.MappingCylinder.Le</a></h3>
+<p>The order relation of the mapping cylinder.</p><pre class="source" tabindex="0"><code>protected def Le (f : P →o Q) : P ⊕ Q → P ⊕ Q → Prop
+  | Sum.inl x, Sum.inl x&#39; =&gt; x ≤ x&#39;
+  | Sum.inl x, Sum.inr y =&gt; f x ≤ y
+  | Sum.inr _, Sum.inl _ =&gt; False
+  | Sum.inr y, Sum.inr y&#39; =&gt; y ≤ y&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L345">Source · L345 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-974dbd6237abcef4">
+<h3><a href="#d-974dbd6237abcef4">TopComb.Nerve.MappingCylinder.le_refl&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_refl&#39; (a : P ⊕ Q) : MappingCylinder.Le f a a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L351">Source · L351 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90996df0d7cedda1">
+<h3><a href="#d-90996df0d7cedda1">TopComb.Nerve.MappingCylinder.le_trans&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_trans&#39; {a b c : P ⊕ Q} (h₁ : MappingCylinder.Le f a b)
+    (h₂ : MappingCylinder.Le f b c) : MappingCylinder.Le f a c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L355">Source · L355 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-537e460998d1e028">
+<h3><a href="#d-537e460998d1e028">TopComb.Nerve.MappingCylinder.le_antisymm&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_antisymm&#39; {a b : P ⊕ Q} (h₁ : MappingCylinder.Le f a b)
+    (h₂ : MappingCylinder.Le f b a) : a = b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L364">Source · L364 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-817cfef6f4f30000">
+<h3><a href="#d-817cfef6f4f30000">TopComb.Nerve.MappingCylinder.inl</a></h3>
+<p>The inclusion of P into the mapping cylinder.</p><pre class="source" tabindex="0"><code>def inl (f : P →o Q) : P ↪o MappingCylinder f :=
+  OrderEmbedding.ofMapLEIff (fun x =&gt; (Sum.inl x : P ⊕ Q)) fun _ _ =&gt; Iff.rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L383">Source · L383 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f7b55774a91659d">
+<h3><a href="#d-2f7b55774a91659d">TopComb.Nerve.MappingCylinder.inr</a></h3>
+<p>The inclusion of Q into the mapping cylinder.</p><pre class="source" tabindex="0"><code>def inr (f : P →o Q) : Q ↪o MappingCylinder f :=
+  OrderEmbedding.ofMapLEIff (fun y =&gt; (Sum.inr y : P ⊕ Q)) fun _ _ =&gt; Iff.rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L387">Source · L387 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6433b27e9b7b16c">
+<h3><a href="#d-a6433b27e9b7b16c">TopComb.Nerve.MappingCylinder.inl_le_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem inl_le_inr {x : P} {y : Q} : inl f x ≤ inr f y ↔ f x ≤ y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L390">Source · L390 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef519ff24f65a73f">
+<h3><a href="#d-ef519ff24f65a73f">TopComb.Nerve.MappingCylinder.not_inr_le_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem not_inr_le_inl {x : P} {y : Q} : ¬ inr f y ≤ inl f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L393">Source · L393 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c7b5b84ae3157f7">
+<h3><a href="#d-6c7b5b84ae3157f7">TopComb.Nerve.MappingCylinder.inl_ne_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem inl_ne_inr {x : P} {y : Q} : inl f x ≠ inr f y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L396">Source · L396 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1312c8a11fb7ea3">
+<h3><a href="#d-f1312c8a11fb7ea3">TopComb.Nerve.MappingCylinder.eq_inl_or_eq_inr</a></h3>
+<p>Every point of the mapping cylinder comes from P or from Q.</p><pre class="source" tabindex="0"><code>theorem eq_inl_or_eq_inr (a : MappingCylinder f) : (∃ x, a = inl f x) ∨ ∃ y, a = inr f y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L400">Source · L400 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-447cd3b5bb2612d6">
+<h3><a href="#d-447cd3b5bb2612d6">TopComb.Nerve.MappingCylinder.inl_le_inr_comp</a></h3>
+<p>i ≤ j ∘ f (arXiv:1005.0538, proof of Theorem 1.1).</p><pre class="source" tabindex="0"><code>theorem inl_le_inr_comp : (inl f : P →o MappingCylinder f) ≤ (inr f : Q →o _).comp f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Nerve/MappingCylinder.lean#L406">Source · L406 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Nerve.Gluing/">TopComb.Nerve.Gluing</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.OrderComplex</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Nerve.FiberLemma/">TopComb.Nerve.FiberLemma</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

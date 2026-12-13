@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.RelCore.Main · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Main</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The relative bound (relative Core Lemma)</h1>
+<p>Carriers j ∈ κ have a fixed subspace V j ≤ ℝ^{d+1} and a free tail G j ⊆ σ with dim V j + #G j ≤ d + 1. For free points p : σ → ℝ^d with lifts (p u, 1) put S j = V j ⊔ span (p(G j), 1) and W = ⋂ⱼ S j.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.RelCore.Main</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-84afc538ded1701e">
+<h3><a href="#d-84afc538ded1701e">TopComb.RelCore.diagL</a></h3>
+<p>The diagonal M → M^κ.</p><pre class="source" tabindex="0"><code>def diagL (M : Type*) [AddCommGroup M] [Module ℝ M] (κ : Type*) : M →ₗ[ℝ] (κ → M) :=
+  LinearMap.pi fun _ =&gt; LinearMap.id</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-68bd97fdc4598b5a">
+<h3><a href="#d-68bd97fdc4598b5a">TopComb.RelCore.diagL_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem diagL_injective [Nonempty κ] : Function.Injective (diagL M κ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-609074b10d0bb709">
+<h3><a href="#d-609074b10d0bb709">TopComb.RelCore.piSubEquiv</a></h3>
+<p>∏ⱼ S j ≃ ∀ j, S j.</p><pre class="source" tabindex="0"><code>def piSubEquiv (S : κ → Submodule ℝ M) : ↥(Submodule.pi Set.univ S) ≃ₗ[ℝ] ∀ j, ↥(S j) where
+  toFun z j := ⟨z.1 j, (Submodule.mem_pi.1 z.2) j (Set.mem_univ _)⟩
+  invFun y := ⟨fun j =&gt; (y j).1, Submodule.mem_pi.2 fun j _ =&gt; (y j).2⟩
+  map_add&#39; _ _ := rfl
+  map_smul&#39; _ _ := rfl
+  left_inv _ := rfl
+  right_inv _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-962577e166167724">
+<h3><a href="#d-962577e166167724">TopComb.RelCore.finrank_pi_sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem finrank_pi_sub (S : κ → Submodule ℝ M) :
+    finrank ℝ ↥(Submodule.pi Set.univ S) = ∑ j, finrank ℝ (S j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-681105e76b983ca4">
+<h3><a href="#d-681105e76b983ca4">TopComb.RelCore.finrank_iInf_add</a></h3>
+<p>dim ⋂ⱼ S j + dim (Δ ⊔ ∏ⱼ S j) = dim M + ∑ⱼ dim S j.</p><pre class="source" tabindex="0"><code>theorem finrank_iInf_add [Nonempty κ] (S : κ → Submodule ℝ M) :
+    finrank ℝ ↥(⨅ j, S j) + finrank ℝ ↥(LinearMap.range (diagL M κ) ⊔ Submodule.pi Set.univ S) =
+      finrank ℝ M + ∑ j, finrank ℝ (S j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-154ad41801882b70">
+<h3><a href="#d-154ad41801882b70">TopComb.RelCore.pi_sup_span</a></h3>
+<p>∏ⱼ (V j ⊔ span x(G j)) = ∏ⱼ V j ⊔ span {single j (x u) | u ∈ G j}.</p><pre class="source" tabindex="0"><code>theorem pi_sup_span [Fintype κ] (V : κ → Submodule ℝ M) (G : κ → Finset σ) (x : σ → M) :
+    Submodule.pi Set.univ (fun j =&gt; V j ⊔ span ℝ (x &#39;&#39; (G j : Set σ))) =
+      Submodule.pi Set.univ V ⊔
+        span ℝ (Set.range fun q : Σ j, ↥(G j) =&gt; Pi.single q.1 (x q.2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d813fea0878fd8b9">
+<h3><a href="#d-d813fea0878fd8b9">TopComb.RelCore.liftP</a></h3>
+<p>The lifted point (p u, 1).</p><pre class="source" tabindex="0"><code>def liftP (p : σ → Fin d → ℝ) (u : σ) : Fin (d + 1) → ℝ := liftw (p u) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20ca2c31b7edbe17">
+<h3><a href="#d-20ca2c31b7edbe17">TopComb.RelCore.liftA</a></h3>
+<p>p ↦ (p u, 1) as an affine map.</p><pre class="source" tabindex="0"><code>def liftA (u : σ) : (σ → Fin d → ℝ) →ᵃ[ℝ] (Fin (d + 1) → ℝ) where
+  toFun p := liftP p u
+  linear :=
+    { toFun := fun p =&gt; liftw (p u) 0
+      map_add&#39; := fun p q =&gt; by funext k; simp only [liftw, Pi.add_apply]; split_ifs &lt;;&gt; simp
+      map_smul&#39; := fun c p =&gt; by
+        funext k; simp only [liftw, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+        split_ifs &lt;;&gt; simp }
+  map_vadd&#39; p q := by
+    funext k
+    simp only [liftP, liftw, vadd_eq_add, LinearMap.coe_mk, AddHom.coe_mk, Pi.add_apply]
+    split_ifs &lt;;&gt; simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65431ab4dc2e804a">
+<h3><a href="#d-65431ab4dc2e804a">TopComb.RelCore.liftA_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftA_apply (u : σ) (p : σ → Fin d → ℝ) : liftA u p = liftP p u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a47f7d1cdfd37fcb">
+<h3><a href="#d-a47f7d1cdfd37fcb">TopComb.RelCore.liftP_last</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftP_last (p : σ → Fin d → ℝ) (u : σ) : liftP p u (Fin.last d) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f08e69e898723a8">
+<h3><a href="#d-3f08e69e898723a8">TopComb.RelCore.eq_liftw_of_last</a></h3>
+<p>A vector with last coordinate 1 is a lift.</p><pre class="source" tabindex="0"><code>theorem eq_liftw_of_last {v : Fin (d + 1) → ℝ} (h : v (Fin.last d) = 1) :
+    v = liftw (fun i =&gt; v (Fin.castSucc i)) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8989f0131a4d2eb">
+<h3><a href="#d-a8989f0131a4d2eb">TopComb.RelCore.eucE</a></h3>
+<p>EuclideanSpace ℝ (Fin (d+1)) ≃ ℝ^{d+1}.</p><pre class="source" tabindex="0"><code>abbrev eucE (d : ℕ) : EuclideanSpace ℝ (Fin (d + 1)) ≃ₗ[ℝ] (Fin (d + 1) → ℝ) :=
+  WithLp.linearEquiv 2 ℝ (Fin (d + 1) → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8bccf3099f97f4c2">
+<h3><a href="#d-8bccf3099f97f4c2">TopComb.RelCore.finrank_comap_eucE</a></h3>
+<pre class="source" tabindex="0"><code>theorem finrank_comap_eucE (X : Submodule ℝ (Fin (d + 1) → ℝ)) :
+    finrank ℝ ↥(X.comap (eucE d).toLinearMap) = finrank ℝ X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ee5f5ae62702c34">
+<h3><a href="#d-4ee5f5ae62702c34">TopComb.RelCore.cfun_comap_eucE</a></h3>
+<pre class="source" tabindex="0"><code>theorem cfun_comap_eucE (V : κ → Submodule ℝ (Fin (d + 1) → ℝ)) (G : κ → Finset σ)
+    (I : Finset κ) : cfun (fun j =&gt; (V j).comap (eucE d).toLinearMap) G I = cfun V G I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L188">Source · L188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1b14238e447778c">
+<h3><a href="#d-f1b14238e447778c">TopComb.RelCore.exists_witness_fin</a></h3>
+<p>The witness in ℝ^{d+1}: independent blocks, nonzero last coordinates, and the bound.</p><pre class="source" tabindex="0"><code>theorem exists_witness_fin (V : κ → Submodule ℝ (Fin (d + 1) → ℝ)) (G : κ → Finset σ)
+    (hdim : ∀ j, finrank ℝ (V j) + #(G j) ≤ d + 1) {δ : κ → ℕ}
+    (hδ : Feasible (cfun V G) (d + 1) δ) :
+    ∃ x₀ : σ → Fin (d + 1) → ℝ,
+      (∀ j, finrank ℝ ↥(V j ⊔ span ℝ (x₀ &#39;&#39; (G j : Set σ))) = finrank ℝ (V j) + #(G j)) ∧
+      (∀ u, x₀ u (Fin.last d) ≠ 0) ∧
+      finrank ℝ ↥(⨅ j, V j ⊔ span ℝ (x₀ &#39;&#39; (G j : Set σ))) + ∑ j, δ j ≤ d + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L197">Source · L197 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4337b3a9951fd57f">
+<h3><a href="#d-4337b3a9951fd57f">TopComb.RelCore.blockSp</a></h3>
+<p>Block j at lifted points: S j = V j ⊔ span (p(G j), 1).</p><pre class="source" tabindex="0"><code>abbrev blockSp (V : κ → Submodule ℝ (Fin (d + 1) → ℝ)) (G : κ → Finset σ) (p : σ → Fin d → ℝ)
+    (j : κ) : Submodule ℝ (Fin (d + 1) → ℝ) :=
+  V j ⊔ span ℝ (liftP p &#39;&#39; (G j : Set σ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c2b58a0599f49e6">
+<h3><a href="#d-1c2b58a0599f49e6">TopComb.RelCore.relW</a></h3>
+<p>W = ⋂ⱼ S j.</p><pre class="source" tabindex="0"><code>abbrev relW (V : κ → Submodule ℝ (Fin (d + 1) → ℝ)) (G : κ → Finset σ) (p : σ → Fin d → ℝ) :
+    Submodule ℝ (Fin (d + 1) → ℝ) :=
+  ⨅ j, blockSp V G p j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L251">Source · L251 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e42d4fb3aa90ac6b">
+<h3><a href="#d-e42d4fb3aa90ac6b">TopComb.RelCore.span_smul_image</a></h3>
+<pre class="source" tabindex="0"><code>theorem span_smul_image {M : Type*} [AddCommGroup M] [Module ℝ M] (x : σ → M) (c : σ → ℝ)
+    (hc : ∀ u, c u ≠ 0) (A : Set σ) :
+    span ℝ ((fun u =&gt; c u • x u) &#39;&#39; A) = span ℝ (x &#39;&#39; A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c44f1849626b0b9">
+<h3><a href="#d-4c44f1849626b0b9">TopComb.RelCore.relBound</a></h3>
+<p>The relative bound.</p><pre class="source" tabindex="0"><code>theorem relBound [Nonempty κ] (V : κ → Submodule ℝ (Fin (d + 1) → ℝ)) (G : κ → Finset σ)
+    (hdim : ∀ j, finrank ℝ (V j) + #(G j) ≤ d + 1) :
+    ∃ 𝓑 : Finset (Finset κ), (∀ B ∈ 𝓑, B.Nonempty) ∧
+      (∀ B ∈ 𝓑, ∀ B&#39; ∈ 𝓑, B ≠ B&#39; → Disjoint B B&#39;) ∧ (∀ i, ∃ B ∈ 𝓑, i ∈ B) ∧
+      ∃ O : Set (σ → Fin d → ℝ), IsOpen O ∧ Dense O ∧ ∀ p ∈ O,
+        (∀ j, finrank ℝ ↥(blockSp V G p j) = finrank ℝ (V j) + #(G j)) ∧
+        finrank ℝ ↥(relW V G p) + #𝓑 * (d + 1) ≤ ∑ B ∈ 𝓑, cfun V G B + (d + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L270">Source · L270 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/PL.lean#L376">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-26a16f8acbbf81a8">
+<h3><a href="#d-26a16f8acbbf81a8">TopComb.RelCore.exists_open_dense_le_relW</a></h3>
+<p>Near a point with independent blocks, the blocks stay independent and W does not grow, on an open dense set.</p><pre class="source" tabindex="0"><code>theorem exists_open_dense_le_relW [Nonempty κ] (V : κ → Submodule ℝ (Fin (d + 1) → ℝ))
+    (G : κ → Finset σ) {p₀ : σ → Fin d → ℝ}
+    (hblk₀ : ∀ j, finrank ℝ ↥(blockSp V G p₀ j) = finrank ℝ (V j) + #(G j)) :
+    ∃ O : Set (σ → Fin d → ℝ), IsOpen O ∧ Dense O ∧ ∀ p ∈ O,
+      (∀ j, finrank ℝ ↥(blockSp V G p j) = finrank ℝ (V j) + #(G j)) ∧
+      finrank ℝ ↥(relW V G p) ≤ finrank ℝ ↥(relW V G p₀)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L344">Source · L344 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f4cb5a1a88f78e8">
+<h3><a href="#d-5f4cb5a1a88f78e8">TopComb.RelCore.IsMinPt</a></h3>
+<p>p has independent blocks and minimal dim W among such points. This depends only on the functions p ↦ blockSp V G p j and p ↦ relW V G p.</p><pre class="source" tabindex="0"><code>def IsMinPt (V : κ → Submodule ℝ (Fin (d + 1) → ℝ)) (G : κ → Finset σ) (p : σ → Fin d → ℝ) :
+    Prop :=
+  (∀ j, finrank ℝ ↥(blockSp V G p j) = finrank ℝ (V j) + #(G j)) ∧
+    ∀ p&#39; : σ → Fin d → ℝ, (∀ j, finrank ℝ ↥(blockSp V G p&#39; j) = finrank ℝ (V j) + #(G j)) →
+      finrank ℝ ↥(relW V G p) ≤ finrank ℝ ↥(relW V G p&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L387">Source · L387 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e61e5a0076aa9bfe">
+<h3><a href="#d-e61e5a0076aa9bfe">TopComb.RelCore.exists_open_dense_isMinPt</a></h3>
+<p>Minimal points form a dense open set.</p><pre class="source" tabindex="0"><code>theorem exists_open_dense_isMinPt [Nonempty κ] (V : κ → Submodule ℝ (Fin (d + 1) → ℝ))
+    (G : κ → Finset σ) (hdim : ∀ j, finrank ℝ (V j) + #(G j) ≤ d + 1) :
+    ∃ O : Set (σ → Fin d → ℝ), IsOpen O ∧ Dense O ∧ ∀ p ∈ O, IsMinPt V G p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L394">Source · L394 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8807796f26324403">
+<h3><a href="#d-8807796f26324403">TopComb.RelCore.relBound_of_isMinPt</a></h3>
+<p>The relative bound at minimal points.</p><pre class="source" tabindex="0"><code>theorem relBound_of_isMinPt [Nonempty κ] (V : κ → Submodule ℝ (Fin (d + 1) → ℝ))
+    (G : κ → Finset σ) (hdim : ∀ j, finrank ℝ (V j) + #(G j) ≤ d + 1) :
+    ∃ 𝓑 : Finset (Finset κ), (∀ B ∈ 𝓑, B.Nonempty) ∧
+      (∀ B ∈ 𝓑, ∀ B&#39; ∈ 𝓑, B ≠ B&#39; → Disjoint B B&#39;) ∧ (∀ i, ∃ B ∈ 𝓑, i ∈ B) ∧
+      ∀ p, IsMinPt V G p →
+        finrank ℝ ↥(relW V G p) + #𝓑 * (d + 1) ≤ ∑ B ∈ 𝓑, cfun V G B + (d + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L410">Source · L410 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df263a446b579410">
+<h3><a href="#d-df263a446b579410">TopComb.RelCore.relW_eq_of_pairs</a></h3>
+<p>relW depends only on the set of pairs (V j, G j).</p><pre class="source" tabindex="0"><code>theorem relW_eq_of_pairs {κ&#39; : Type*} [Fintype κ&#39;] {V : κ → Submodule ℝ (Fin (d + 1) → ℝ)}
+    {G : κ → Finset σ} {V&#39; : κ&#39; → Submodule ℝ (Fin (d + 1) → ℝ)} {G&#39; : κ&#39; → Finset σ}
+    (h : ∀ j, ∃ j&#39;, V j = V&#39; j&#39; ∧ G j = G&#39; j&#39;) (h&#39; : ∀ j&#39;, ∃ j, V&#39; j&#39; = V j ∧ G&#39; j&#39; = G j)
+    (p : σ → Fin d → ℝ) : relW V G p = relW V&#39; G&#39; p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L425">Source · L425 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6ad2b9b6be618d4">
+<h3><a href="#d-a6ad2b9b6be618d4">TopComb.RelCore.IsMinPt.of_pairs</a></h3>
+<p>Minimal points depend only on the set of pairs (V j, G j).</p><pre class="source" tabindex="0"><code>theorem IsMinPt.of_pairs {κ&#39; : Type*} [Fintype κ&#39;] {V : κ → Submodule ℝ (Fin (d + 1) → ℝ)}
+    {G : κ → Finset σ} {V&#39; : κ&#39; → Submodule ℝ (Fin (d + 1) → ℝ)} {G&#39; : κ&#39; → Finset σ}
+    (h : ∀ j, ∃ j&#39;, V j = V&#39; j&#39; ∧ G j = G&#39; j&#39;) (h&#39; : ∀ j&#39;, ∃ j, V&#39; j&#39; = V j ∧ G&#39; j&#39; = G j)
+    {p : σ → Fin d → ℝ} (hp : IsMinPt V&#39; G&#39; p) : IsMinPt V G p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RelCore/Main.lean#L439">Source · L439 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.RelCore.Witness/">TopComb.RelCore.Witness</a><a class="ref" href="../../modules/TopComb.PLApprox.GP/">TopComb.PLApprox.GP</a><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.RelCore.Deduction/">TopComb.RelCore.Deduction</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

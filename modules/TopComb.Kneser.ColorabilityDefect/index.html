@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Kneser.ColorabilityDefect · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>ColorabilityDefect</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Combinatorial colorability defect</h1>
+<p>The colorability defect of a family is the number of vertices left over after maximizing the union of pairwise disjoint sets that contain no member of the family. The version on a prescribed ground set supports the restriction argument in Theorem 4.2 of arXiv:1710.09434.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Kneser.ColorabilityDefect</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-932fb5a49883b79e">
+<h3><a href="#d-932fb5a49883b79e">TopComb.AvoidingTupleOn</a></h3>
+<p>The admissible tuples in the definition of the colorability defect on E (Section 4 of arXiv:1710.09434).</p><pre class="source" tabindex="0"><code>def AvoidingTupleOn (r : ℕ) (E : Finset α) (F : Set (Finset α))
+    (A : Fin r → Finset α) : Prop :=
+  (∀ i, A i ⊆ E) ∧ (∀ i j, i ≠ j → Disjoint (A i) (A j)) ∧
+    ∀ i, ∀ σ ∈ F, ¬ σ ⊆ A i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eafe5217212a9c74">
+<h3><a href="#d-eafe5217212a9c74">TopComb.maxAvoidingCardOn</a></h3>
+<p>The maximum number of vertices covered by an admissible tuple of sets (Section 4 of arXiv:1710.09434).</p><pre class="source" tabindex="0"><code>def maxAvoidingCardOn (r : ℕ) (E : Finset α) (F : Set (Finset α)) : ℕ := by
+  classical
+  exact (univ.filter (AvoidingTupleOn r E F)).sup (fun A =&gt; ∑ i, (A i).card)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04048291b1972a42">
+<h3><a href="#d-04048291b1972a42">TopComb.colorabilityDefectOn</a></h3>
+<p>The r-colorability defect on the ground set E (Section 4 of arXiv:1710.09434).</p><pre class="source" tabindex="0"><code>def colorabilityDefectOn (r : ℕ) (E : Finset α) (F : Set (Finset α)) : ℕ :=
+  E.card - maxAvoidingCardOn r E F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d602533c3b462fd7">
+<h3><a href="#d-d602533c3b462fd7">TopComb.colorabilityDefect</a></h3>
+<p>The r-colorability defect of a family on a finite ground type (Section 4 of arXiv:1710.09434).</p><pre class="source" tabindex="0"><code>def colorabilityDefect (r : ℕ) (F : Set (Finset α)) : ℕ :=
+  colorabilityDefectOn r univ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54c59a9664119f5b">
+<h3><a href="#d-54c59a9664119f5b">TopComb.AvoidingTupleOn.sum_card_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem AvoidingTupleOn.sum_card_le {r : ℕ} {E : Finset α} {F : Set (Finset α)}
+    {A : Fin r → Finset α} (hA : AvoidingTupleOn r E F A) :
+    ∑ i, (A i).card ≤ E.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b0187b880ebd258">
+<h3><a href="#d-9b0187b880ebd258">TopComb.maxAvoidingCardOn_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem maxAvoidingCardOn_le (r : ℕ) (E : Finset α) (F : Set (Finset α)) :
+    maxAvoidingCardOn r E F ≤ E.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8498fd79fa02daf6">
+<h3><a href="#d-8498fd79fa02daf6">TopComb.AvoidingTupleOn.sum_card_le_max</a></h3>
+<pre class="source" tabindex="0"><code>theorem AvoidingTupleOn.sum_card_le_max {r : ℕ} {E : Finset α} {F : Set (Finset α)}
+    {A : Fin r → Finset α} (hA : AvoidingTupleOn r E F A) :
+    ∑ i, (A i).card ≤ maxAvoidingCardOn r E F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61a9ee70af788da2">
+<h3><a href="#d-61a9ee70af788da2">TopComb.maxAvoidingCardOn_add_defect</a></h3>
+<pre class="source" tabindex="0"><code>theorem maxAvoidingCardOn_add_defect (r : ℕ) (E : Finset α) (F : Set (Finset α)) :
+    maxAvoidingCardOn r E F + colorabilityDefectOn r E F = E.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7dd1f024a2861038">
+<h3><a href="#d-7dd1f024a2861038">TopComb.colorabilityDefectOn_le_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem colorabilityDefectOn_le_card (r : ℕ) (E : Finset α) (F : Set (Finset α)) :
+    colorabilityDefectOn r E F ≤ E.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d98d0efb810424d">
+<h3><a href="#d-1d98d0efb810424d">TopComb.colorabilityDefect_le_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem colorabilityDefect_le_card (r : ℕ) (F : Set (Finset α)) :
+    colorabilityDefect r F ≤ Fintype.card α</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3614ce7cdc711efa">
+<h3><a href="#d-3614ce7cdc711efa">TopComb.exists_avoidingTupleOn_max</a></h3>
+<p>A maximizing tuple exists when the family has no empty member (the maximum in Section 4 of arXiv:1710.09434).</p><pre class="source" tabindex="0"><code>theorem exists_avoidingTupleOn_max (r : ℕ) (E : Finset α) {F : Set (Finset α)}
+    (hF : ∅ ∉ F) : ∃ A : Fin r → Finset α,
+      AvoidingTupleOn r E F A ∧ ∑ i, (A i).card = maxAvoidingCardOn r E F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L94">Source · L94 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L699">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0fe0f0c7c0f40b55">
+<h3><a href="#d-0fe0f0c7c0f40b55">TopComb.colorabilityDefectOn_le_iff</a></h3>
+<p>The defect is at most b exactly when admissible blocks cover all but at most b vertices (the restriction criterion used in the proof of Theorem 4.2 of arXiv:1710.09434).</p><pre class="source" tabindex="0"><code>theorem colorabilityDefectOn_le_iff {r b : ℕ} {E : Finset α} {F : Set (Finset α)}
+    (hF : ∅ ∉ F) : colorabilityDefectOn r E F ≤ b ↔
+      ∃ A : Fin r → Finset α, (∀ i, A i ⊆ E) ∧
+        (∀ i j, i ≠ j → Disjoint (A i) (A j)) ∧
+        (∀ i, ∀ σ ∈ F, ¬ σ ⊆ A i) ∧ E.card ≤ (∑ i, (A i).card) + b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L708">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-125a7e4803778988">
+<h3><a href="#d-125a7e4803778988">TopComb.colorabilityDefect_le_iff</a></h3>
+<p>The global form of the defect criterion from Section 4 of arXiv:1710.09434.</p><pre class="source" tabindex="0"><code>theorem colorabilityDefect_le_iff {r b : ℕ} {F : Set (Finset α)} (hF : ∅ ∉ F) :
+    colorabilityDefect r F ≤ b ↔
+      ∃ A : Fin r → Finset α, (∀ i j, i ≠ j → Disjoint (A i) (A j)) ∧
+        (∀ i, ∀ σ ∈ F, ¬ σ ⊆ A i) ∧ Fintype.card α ≤ (∑ i, (A i).card) + b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L127">Source · L127 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L717">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a60fe664730e9065">
+<h3><a href="#d-a60fe664730e9065">TopComb.sum_card_le_card_sub_colorabilityDefect</a></h3>
+<p>Admissible disjoint blocks cover at most the complement of the defect (Section 4 of arXiv:1710.09434).</p><pre class="source" tabindex="0"><code>theorem sum_card_le_card_sub_colorabilityDefect {r : ℕ} {F : Set (Finset α)}
+    {A : Fin r → Finset α} (hd : ∀ i j, i ≠ j → Disjoint (A i) (A j))
+    (hF : ∀ i, ∀ σ ∈ F, ¬ σ ⊆ A i) :
+    ∑ i, (A i).card ≤ Fintype.card α - colorabilityDefect r F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-039c4e2138284503">
+<h3><a href="#d-039c4e2138284503">TopComb.sum_card_le_sum_preimage_add</a></h3>
+<p>Pairwise disjoint sets use at most all of the vertices outside the first n (the padding count in Section 4 of arXiv:1710.09434).</p><pre class="source" tabindex="0"><code>theorem sum_card_le_sum_preimage_add {A : Fin r → Finset (Fin M)} (hn : n ≤ M)
+    (hd : ∀ i j, i ≠ j → Disjoint (A i) (A j)) :
+    ∑ i, (A i).card ≤
+      (∑ i, ((A i).preimage (Fin.castLEEmb hn) (Fin.castLEEmb hn).injective.injOn).card) +
+        (M - n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90043bb5a0bd1b96">
+<h3><a href="#d-90043bb5a0bd1b96">TopComb.tcdWitness_colorabilityDefect</a></h3>
+<p>Lemma 4.5 of arXiv:1710.09434: the ordinary defect has a topological-defect witness. The map is affine onto the stretched moment curve.</p><pre class="source" tabindex="0"><code>theorem tcdWitness_colorabilityDefect (hr : 2 ≤ r) {F : Set (Finset (Fin n))}
+    (_hF : ∅ ∉ F) : TcdWitness r F (colorabilityDefect r F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L196">Source · L196 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L726">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-21632eea170888a6">
+<h3><a href="#d-21632eea170888a6">TopComb.not_familyColorable_of_colorabilityDefect_primePow</a></h3>
+<p>Theorem 4.1 of arXiv:1710.09434 for prime powers: Kříž&#39;s colorability-defect bound.</p><pre class="source" tabindex="0"><code>theorem not_familyColorable_of_colorabilityDefect_primePow (hpp : IsPrimePow r)
+    {F : Set (Finset (Fin n))} (hF : ∅ ∉ F) {c : ℕ}
+    (hc : (r - 1) * c &lt; colorabilityDefect r F) : ¬ FamilyColorable r c F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Kneser/ColorabilityDefect.lean#L237">Source · L237 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Kneser.lean#L735">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Kneser.Defect/">TopComb.Kneser.Defect</a><a class="ref" href="../../modules/TopComb.Kneser.Stretched/">TopComb.Kneser.Stretched</a></details>
+<details><summary>Imported by (3)</summary><a class="ref" href="../../modules/TopComb.Kneser.AlmostDefect/">TopComb.Kneser.AlmostDefect</a><a class="ref" href="../../modules/TopComb.Kneser.DefectRestriction/">TopComb.Kneser.DefectRestriction</a><a class="ref" href="../../modules/TopComb.Kneser.UniformDefect/">TopComb.Kneser.UniformDefect</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

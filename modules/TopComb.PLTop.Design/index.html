@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLTop.Design · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Design</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Designs for the finger-crossing construction</h1>
+<p>This file contains the linear algebra of step 2 (&#34;design&#34;) of the finger-crossing proof of [paper, Lemma 5.1] (the steps are listed in PLTop/Finger.lean), together with step 7 (sign change).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLTop.Design</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-5841cb6d8b72d297">
+<h3><a href="#d-5841cb6d8b72d297">TopComb.edges</a></h3>
+<p>The edge vertices of a face.</p><pre class="source" tabindex="0"><code>abbrev edges (s : Finset (Fin (N + 1))) : Finset (Fin (N + 1)) := s.erase (minV s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-830ba2f6bd26a596">
+<h3><a href="#d-830ba2f6bd26a596">TopComb.minV_notMem_edges</a></h3>
+<p>The least vertex is not an edge vertex.</p><pre class="source" tabindex="0"><code>theorem minV_notMem_edges (s : Finset (Fin (N + 1))) : minV s ∉ edges s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d946accbef25641f">
+<h3><a href="#d-d946accbef25641f">TopComb.card_edges</a></h3>
+<p>dim σ is the number of edge vertices of σ.</p><pre class="source" tabindex="0"><code>theorem card_edges (s : Finset (Fin (N + 1))) : #(edges s) = #s - 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30e8dfa2f532ecaa">
+<h3><a href="#d-30e8dfa2f532ecaa">TopComb.Design</a></h3>
+<p>A design for the faces μ k (step 2 of the finger-crossing proof): vectors b k v ∈ ℝ^d, the images of the edge vectors e_v - e_{minV (μ k)}, and functionals γ k on ℝ^d.</p><pre class="source" tabindex="0"><code>structure Design (r N d : ℕ) (μ : Fin r → Finset (Fin (N + 1))) where
+   
+  b : Fin r → Fin (N + 1) → Fin d → ℝ
+   
+  γ : Fin r → (Fin d → ℝ) →L[ℝ] ℝ
+   
+  sum_γ : ∀ z, ∑ k, γ k z = 0
+   
+  γ_b : ∀ k, ∀ v ∈ edges (μ k), γ k (b k v) = 0
+   
+  inj : ∀ (a : Fin r → Fin (N + 1) → ℝ) (ζ : Fin d → ℝ),
+    (∀ k, ∑ v ∈ edges (μ k), a k v • b k v = ζ) → ζ = 0 ∧ ∀ k, ∀ v ∈ edges (μ k), a k v = 0
+   
+  surj : ∀ t : Fin r → ℝ, ∑ k, t k = 0 → ∃ z, ∀ k, γ k z = t k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8fde6aee8683bb9e">
+<h3><a href="#d-8fde6aee8683bb9e">TopComb.Design.bmap</a></h3>
+<p>p ↦ ∑_{v ∈ E k} p v • b k v.</p><pre class="source" tabindex="0"><code>def bmap (D : Design r N d μ) (k : Fin r) : (Fin (N + 1) → ℝ) →L[ℝ] (Fin d → ℝ) :=
+  ∑ v ∈ edges (μ k), (ContinuousLinearMap.proj v : (Fin (N + 1) → ℝ) →L[ℝ] ℝ).smulRight (D.b k v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7e4baede5ebdd9f">
+<h3><a href="#d-d7e4baede5ebdd9f">TopComb.Design.bmap_apply</a></h3>
+<p>Explicit form of bmap.</p><pre class="source" tabindex="0"><code>theorem bmap_apply (D : Design r N d μ) (k : Fin r) (p : Fin (N + 1) → ℝ) :
+    D.bmap k p = ∑ v ∈ edges (μ k), p v • D.b k v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-99ce0ecbdd0511bb">
+<h3><a href="#d-99ce0ecbdd0511bb">TopComb.Design.γ_sum</a></h3>
+<p>γ k vanishes on combinations of the vectors b k v.</p><pre class="source" tabindex="0"><code>theorem γ_sum (D : Design r N d μ) (k : Fin r) (p : Fin (N + 1) → ℝ) :
+    D.γ k (∑ v ∈ edges (μ k), p v • D.b k v) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bb611e7ca23be50">
+<h3><a href="#d-7bb611e7ca23be50">TopComb.Design.γ_bmap</a></h3>
+<p>γ k ∘ bmap k = 0.</p><pre class="source" tabindex="0"><code>theorem γ_bmap (D : Design r N d μ) (k : Fin r) (p : Fin (N + 1) → ℝ) :
+    D.γ k (D.bmap k p) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f48a88aaab795b52">
+<h3><a href="#d-f48a88aaab795b52">TopComb.Design.bmap_edge</a></h3>
+<p>bmap k sends the edge vector e_v - e_{minV (μ k)} to b k v.</p><pre class="source" tabindex="0"><code>theorem bmap_edge (D : Design r N d μ) (k : Fin r) {v : Fin (N + 1)} (hv : v ∈ edges (μ k)) :
+    D.bmap k (vertVec (v : ℕ) - vertVec (minV (μ k) : ℕ)) = D.b k v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-980aebbf2f03933f">
+<h3><a href="#d-980aebbf2f03933f">TopComb.Design.robustMap</a></h3>
+<p>The linear map Ψ(u, ζ) = ((bmap k (u k) - ζ)ₖ, (u k v for v ∉ μ k)ₖᵥ, (∑ᵥ u k v)ₖ) behind robust transversality.</p><pre class="source" tabindex="0"><code>def robustMap (D : Design r N d μ) :
+    ((Fin r → Fin (N + 1) → ℝ) × (Fin d → ℝ)) →ₗ[ℝ]
+      ((Fin r → Fin d → ℝ) × (Fin r → Fin (N + 1) → ℝ) × (Fin r → ℝ)) where
+  toFun p := (fun k =&gt; D.bmap k (p.1 k) - p.2, fun k v =&gt; if v ∈ μ k then 0 else p.1 k v,
+    fun k =&gt; ∑ v, p.1 k v)
+  map_add&#39; p q := by
+    refine Prod.ext ?_ (Prod.ext ?_ ?_) &lt;;&gt; funext k
+    · simp only [Prod.fst_add, Prod.snd_add, Pi.add_apply, map_add]; abel
+    · funext v; by_cases hv : v ∈ μ k &lt;;&gt; simp [hv]
+    · simp [sum_add_distrib]
+  map_smul&#39; c p := by
+    refine Prod.ext ?_ (Prod.ext ?_ ?_) &lt;;&gt; funext k
+    · simp [smul_sub]
+    · funext v; by_cases hv : v ∈ μ k &lt;;&gt; simp [hv]
+    · simp [mul_sum]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de7933d34845bc09">
+<h3><a href="#d-de7933d34845bc09">TopComb.Design.robustMap_injective</a></h3>
+<p>Joint injectivity makes robustMap injective.</p><pre class="source" tabindex="0"><code>theorem robustMap_injective (D : Design r N d μ) : Function.Injective D.robustMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65c62cc0bfff4118">
+<h3><a href="#d-65c62cc0bfff4118">TopComb.Design.exists_robust</a></h3>
+<p>Robust transversality. If ‖bmap k (u k) - ζ‖ ≤ δ for all k, where each u k is a tangent vector of the face μ k (supported on μ k, coordinate sum zero), then ‖u k‖ ≤ C δ.</p><pre class="source" tabindex="0"><code>theorem exists_robust (D : Design r N d μ) : ∃ C : ℝ, 0 &lt; C ∧
+    ∀ (u : Fin r → Fin (N + 1) → ℝ) (ζ : Fin d → ℝ) (δ : ℝ),
+      (∀ k, ∀ v ∉ μ k, u k v = 0) → (∀ k, ∑ v, u k v = 0) →
+      (∀ k, ‖D.bmap k (u k) - ζ‖ ≤ δ) → ∀ k, ‖u k‖ ≤ C * δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d3eee9fcbf93f55">
+<h3><a href="#d-7d3eee9fcbf93f55">TopComb.Design.eq_zero_of_crossing</a></h3>
+<p>The crossing columns are independent: applying ∑ γ k to the equations kills everything except the extra column τ • w in block k₀.</p><pre class="source" tabindex="0"><code>theorem eq_zero_of_crossing (D : Design r N d μ) (a : Fin r → Fin (N + 1) → ℝ) (ζ : Fin d → ℝ)
+    (τ : ℝ) (k₀ : Fin r) (w : Fin d → ℝ) (hw : D.γ k₀ w ≠ 0)
+    (h : ∀ k, ∑ v ∈ edges (μ k), a k v • D.b k v + ζ + (if k = k₀ then τ • w else 0) = 0) :
+    τ = 0 ∧ ζ = 0 ∧ ∀ k, ∀ v ∈ edges (μ k), a k v = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L188">Source · L188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-86cc7d6234822a06">
+<h3><a href="#d-86cc7d6234822a06">TopComb.Design.exists_γ_eq_one</a></h3>
+<p>For r ≥ 2, every γ k is nonzero.</p><pre class="source" tabindex="0"><code>theorem exists_γ_eq_one (D : Design r N d μ) (hr : 2 ≤ r) (k : Fin r) : ∃ v, D.γ k v = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-294403a304a0de44">
+<h3><a href="#d-294403a304a0de44">TopComb.Design.exists_pos</a></h3>
+<p>If ∑ γ k (c k) &lt; 0, there is z with γ k (z - c k) &gt; 0 for all k.</p><pre class="source" tabindex="0"><code>theorem exists_pos (D : Design r N d μ) (c : Fin r → Fin d → ℝ) (hS : ∑ k, D.γ k (c k) &lt; 0) :
+    ∃ z, ∀ k, 0 &lt; D.γ k (z - c k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37155ceaf18b1f4c">
+<h3><a href="#d-37155ceaf18b1f4c">TopComb.Design.flip</a></h3>
+<p>Negate the vector b k₀ v₀ (same γ).</p><pre class="source" tabindex="0"><code>def flip (D : Design r N d μ) (k₀ : Fin r) (v₀ : Fin (N + 1)) : Design r N d μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1cd053c8910ed8e0">
+<h3><a href="#d-1cd053c8910ed8e0">TopComb.Design.flip_γ</a></h3>
+<p>flip keeps γ.</p><pre class="source" tabindex="0"><code>theorem flip_γ (D : Design r N d μ) (k₀ : Fin r) (v₀ : Fin (N + 1)) : (D.flip k₀ v₀).γ = D.γ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L255">Source · L255 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a3b4c6c50e96989">
+<h3><a href="#d-2a3b4c6c50e96989">TopComb.Design.flip_b_self</a></h3>
+<p>flip k₀ v₀ negates b k₀ v₀.</p><pre class="source" tabindex="0"><code>theorem flip_b_self (D : Design r N d μ) (k₀ : Fin r) (v₀ : Fin (N + 1)) :
+    (D.flip k₀ v₀).b k₀ v₀ = -D.b k₀ v₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L259">Source · L259 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef60ec42939567c6">
+<h3><a href="#d-ef60ec42939567c6">TopComb.Design.flip_b_of_ne</a></h3>
+<p>flip k₀ v₀ keeps every other vector b k v.</p><pre class="source" tabindex="0"><code>theorem flip_b_of_ne (D : Design r N d μ) {k₀ k : Fin r} {v₀ v : Fin (N + 1)}
+    (h : k ≠ k₀ ∨ v ≠ v₀) : (D.flip k₀ v₀).b k v = D.b k v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a8346eb1bf2e20f">
+<h3><a href="#d-4a8346eb1bf2e20f">TopComb.Design.map</a></h3>
+<p>Transport along a linear automorphism M of ℝ^d: b&#39; = M⁻¹ ∘ b, γ&#39; = γ ∘ M.</p><pre class="source" tabindex="0"><code>def map (D : Design r N d μ) (M : (Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ)) : Design r N d μ where
+  b k v := M.symm (D.b k v)
+  γ k := (D.γ k).comp (LinearMap.toContinuousLinearMap (M : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ)))
+  sum_γ z := by simpa using D.sum_γ (M z)
+  γ_b k v hv := by simpa using D.γ_b k v hv
+  inj a ζ h := by
+    have h&#39; : ∀ k, ∑ v ∈ edges (μ k), a k v • D.b k v = M ζ := fun k =&gt; by
+      rw [← h k, map_sum]
+      simp
+    obtain ⟨h1, h2⟩ := D.inj a (M ζ) h&#39;
+    exact ⟨by simpa using h1, h2⟩
+  surj t ht := by
+    obtain ⟨z, hz⟩ := D.surj t ht
+    exact ⟨M.symm z, by simpa using hz⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9bb7941d5602a3b1">
+<h3><a href="#d-9bb7941d5602a3b1">TopComb.Design.map_γ_apply</a></h3>
+<p>The functionals of D.map M are γ k ∘ M.</p><pre class="source" tabindex="0"><code>theorem map_γ_apply (D : Design r N d μ) (M : (Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ)) (k : Fin r)
+    (z : Fin d → ℝ) : (D.map M).γ k z = D.γ k (M z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L286">Source · L286 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-610e103ce8c5785f">
+<h3><a href="#d-610e103ce8c5785f">TopComb.Design.neg</a></h3>
+<p>Negate all γ k (same b).</p><pre class="source" tabindex="0"><code>def neg (D : Design r N d μ) : Design r N d μ where
+  b := D.b
+  γ k := -D.γ k
+  sum_γ z := by simp [sum_neg_distrib, D.sum_γ z]
+  γ_b k v hv := by simp [D.γ_b k v hv]
+  inj := D.inj
+  surj t ht := by
+    obtain ⟨z, hz⟩ := D.surj (-t) (by simp [ht])
+    exact ⟨z, fun k =&gt; by simp [hz k]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L291">Source · L291 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c6e24c27cdf68af">
+<h3><a href="#d-5c6e24c27cdf68af">TopComb.Design.neg_γ_apply</a></h3>
+<p>The functionals of D.neg are -γ k.</p><pre class="source" tabindex="0"><code>theorem neg_γ_apply (D : Design r N d μ) (k : Fin r) (z : Fin d → ℝ) :
+    D.neg.γ k z = -D.γ k z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L302">Source · L302 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dee0a6585769896c">
+<h3><a href="#d-dee0a6585769896c">TopComb.Design.exists_sum_ne</a></h3>
+<p>A linear change of target coordinates makes ∑ γ k (c k) ≠ 0, unless all c k are equal.</p><pre class="source" tabindex="0"><code>theorem exists_sum_ne (D : Design r N d μ) (c : Fin r → Fin d → ℝ) (hc : ∃ k l, c k ≠ c l) :
+    ∃ D&#39; : Design r N d μ, ∑ k, D&#39;.γ k (c k) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef31cdc920e7fdd0">
+<h3><a href="#d-ef31cdc920e7fdd0">TopComb.Design.exists_sum_neg</a></h3>
+<p>Transport by a linear change of target coordinates, then negation: make ∑ γ k (c k) &lt; 0.</p><pre class="source" tabindex="0"><code>theorem exists_sum_neg (D : Design r N d μ) (_hr : 2 ≤ r) (c : Fin r → Fin d → ℝ)
+    (hc : ∃ k l, c k ≠ c l) : ∃ D&#39; : Design r N d μ, ∑ k, D&#39;.γ k (c k) &lt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L349">Source · L349 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-03d6bc954254fb73">
+<h3><a href="#d-03d6bc954254fb73">TopComb.nonempty_design_of_data</a></h3>
+<p>The model design, from combinatorial data: coordinates j k ∈ Z k of ℝ^d (injective off k₀, with j k₀ = j k₁), sets Z k covering Fin d, and injections ι k of the edge vertices of μ k into the complement of Z k. Here γ k = e*_{j k} for k ≠ k₀, γ k₀ = -∑_{k ≠ k₀} e*_{j k}, and b k v is the projection of e_{ι k v} onto ker γ k along e_{j k}.</p><pre class="source" tabindex="0"><code>theorem nonempty_design_of_data {μ : Fin r → Finset (Fin (N + 1))} {k₀ k₁ : Fin r}
+    (hk : k₁ ≠ k₀) (j : Fin r → Fin d) (Z : Fin r → Finset (Fin d))
+    (ι : Fin r → Fin (N + 1) → Fin d) (hj : ∀ k l, k ≠ k₀ → l ≠ k₀ → j k = j l → k = l)
+    (hj₀ : j k₀ = j k₁) (hjZ : ∀ k, j k ∈ Z k) (hcov : ∀ x, ∃ k, x ∈ Z k)
+    (hιZ : ∀ k, ∀ v ∈ edges (μ k), ι k v ∉ Z k) (hιinj : ∀ k, Set.InjOn (ι k) (edges (μ k))) :
+    Nonempty (Design r N d μ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L379">Source · L379 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78ac83329a157032">
+<h3><a href="#d-78ac83329a157032">TopComb.exists_design</a></h3>
+<p>Existence of a design for faces μ k of dimension &lt; d with ∑ dim μ k = (r-1)d - 1.</p><pre class="source" tabindex="0"><code>theorem exists_design {μ : Fin r → Finset (Fin (N + 1))} (hr : 2 ≤ r) (hle : ∀ k, #(μ k) ≤ d)
+    (hsum : ∑ k, (#(μ k) - 1) + 1 = (r - 1) * d) : Nonempty (Design r N d μ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Design.lean#L500">Source · L500 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><a class="ref" href="../../modules/TopComb.PL.Intersection/">TopComb.PL.Intersection</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.PLTop.CrossMatrix/">TopComb.PLTop.CrossMatrix</a><a class="ref" href="../../modules/TopComb.PLTop.FingerHom/">TopComb.PLTop.FingerHom</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PLTop.Surgery.SGSide · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>SGSide</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The G-side choices of the instantiation (C1♭)</h1>
+<p>exists_gside packages the push-off (exists_pushoff_margin_avoid, ApexPath.lean) with the G-domain base (GBase.exists_gbase): an apex c_G near the midpoint of [v_X, v_Y], off the line v_X v_Y and off v_X + range β_X, v_Y + range β_Y; the path γ = apexPath v_X c_G v_Y in U, with π ∘ γ = id; the fibre Steps from P₀ to P₁ with the collar and the local structure; and, for every small ε, the PL injection Ψ_G with Ψ_G (ι s 0) = γ s, linear in the end frames [β_X | R₁], [β_Y | R₂] for s ≤ 1/4, s ≥ 3/4.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PLTop.Surgery.SGSide</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/SGSide.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-e65dd93ba05b3eb2">
+<h3><a href="#d-e65dd93ba05b3eb2">TopComb.exists_pathParam_lip</a></h3>
+<p>The pull-back of the path parameter is Lipschitz.</p><pre class="source" tabindex="0"><code>theorem exists_pathParam_lip {q : ℕ} (a c b : Fin q → ℝ) :
+    ∃ L, 0 ≤ L ∧ ∀ w w&#39;, |pathParam a c b w - pathParam a c b w&#39;| ≤ L * ‖w - w&#39;‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/SGSide.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45f2bfc78ed10f52">
+<h3><a href="#d-45f2bfc78ed10f52">TopComb.exists_gside</a></h3>
+<p>The G-side choices.</p><pre class="source" tabindex="0"><code>theorem exists_gside {q d k r n nN : ℕ} (hn : n + 1 = q) (hkr : k + r = n) (hr : 0 &lt; r)
+    (hd : nN + 1 + q = d) {G : (Fin q → ℝ) → Fin d → ℝ}
+    (hGpl : TauCeti.IsPiecewiseAffineOn G (unitCube q)) {K U : Set (Fin q → ℝ)}
+    (hK : IsCompact K) (hKc : K ⊆ unitCube q) (hinj : InjOn G K) (hUo : IsOpen U)
+    (hUI : U ⊆ interior (unitCube q)) (hUK : U ⊆ K) {vX vY : Fin q → ℝ} (hXY : vX ≠ vY)
+    {ε : ℝ} (hε : 0 &lt; ε) (hUε : ∀ t ∈ Icc (0 : ℝ) 1, ball (AffineMap.lineMap vX vY t) ε ⊆ U)
+    {AX AY : (Fin q → ℝ) →ᴬ[ℝ] (Fin d → ℝ)} {σX σY : ℝ} (hσX : 0 &lt; σX) (hσY : 0 &lt; σY)
+    (hAX : ∀ x ∈ ball vX σX, G x = AX x) (hAY : ∀ x ∈ ball vY σY, G x = AY x)
+    {βX βY : Matrix (Fin q) (Fin k) ℝ} (hβX : Function.Injective βX.mulVec)
+    (hβY : Function.Injective βY.mulVec)
+    {P₀ P₁ : Matrix (Fin d) (Fin (nN + 1)) ℝ} (hP₀ : 0 &lt; (blk hd P₀ (linMat AX)).det)
+    (hP₁ : 0 &lt; (blk hd P₁ (linMat AY)).det) :
+    ∃ cg ∈ ball (midpoint ℝ vX vY) ε,
+      (∀ s ∈ Icc (0 : ℝ) 1, apexPath vX cg vY s ∈ U) ∧
+      (∀ s ∈ Icc (0 : ℝ) 1, pathParam vX cg vY (apexPath vX cg vY s) = s) ∧
+      ∃ S : Steps d (nN + 1), S.N₀ = P₀ ∧ S.Nend = P₁ ∧
+        (∀ k, 0 &lt; S.a k ∧ S.a k &lt; S.b k ∧ S.b k &lt; 1) ∧
+        (∃ η &gt; 0, ∃ C&#39;, 0 ≤ C&#39; ∧ ChartLocal G (apexPath vX cg vY) (pathParam vX cg vY) S η C&#39;) ∧
+        ∃ R₁ R₂ : Matrix (Fin q) (Fin r) ℝ, ∃ ε₀ : ℝ, 0 &lt; ε₀ ∧ ∃ KG : ℝ, 0 ≤ KG ∧
+          ∀ ε&#39; ∈ Ioc 0 ε₀, ∃ ΨG : (Fin q → ℝ) → Fin q → ℝ, TauCeti.IsPiecewiseAffineOn ΨG univ ∧
+            Function.Injective ΨG ∧ (∀ s, ΨG (Shear.ι hn s 0) = apexPath vX cg vY s) ∧
+            (∀ s z, ‖z‖ ≤ ε&#39; → dist (ΨG (Shear.ι hn s z)) (apexPath vX cg vY s) ≤ KG * ε&#39;) ∧
+            (∀ s z, s ≤ 1 / 4 → ‖z‖ ≤ ε&#39; →
+              ΨG (Shear.ι hn s z) = apexPath vX cg vY s + catC hkr βX R₁ *ᵥ z) ∧
+            ∀ s z, 3 / 4 ≤ s → ‖z‖ ≤ ε&#39; →
+              ΨG (Shear.ι hn s z) = apexPath vX cg vY s + catC hkr βY R₂ *ᵥ z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/SGSide.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-278421dd6bd16112">
+<h3><a href="#d-278421dd6bd16112">TopComb.GSideOracle</a></h3>
+<p>The G-side step as an oracle, with an extra property Φ of the apex and the steps. exists_gside gives it for Φ = True (bent path, exists_gside_oracle); the straight-path construction for q = d − 2 (Par/SGSidePush.lean) gives it with the push property Push.PushGood, which needs the hypotheses (B) and (N2) of SurgeryCone.</p><pre class="source" tabindex="0"><code>def GSideOracle {q d k : ℕ} (G : (Fin q → ℝ) → Fin d → ℝ) (vX vY : Fin q → ℝ)
+    (Φ : ∀ {nN : ℕ}, (Fin q → ℝ) → Steps d (nN + 1) → Prop) : Prop</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/SGSide.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f6bf4beec592c40">
+<h3><a href="#d-1f6bf4beec592c40">TopComb.exists_gside_oracle</a></h3>
+<p>The bent-path oracle (any q, no extra property).</p><pre class="source" tabindex="0"><code>theorem exists_gside_oracle {q d k : ℕ} (G : (Fin q → ℝ) → Fin d → ℝ) (vX vY : Fin q → ℝ) :
+    GSideOracle (k := k) G vX vY (fun _ _ =&gt; True)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/PLTop/Surgery/SGSide.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.PLTop.Surgery.ApexPath/">TopComb.PLTop.Surgery.ApexPath</a><a class="ref" href="../../modules/TopComb.PLTop.Surgery.GBase/">TopComb.PLTop.Surgery.GBase</a><a class="ref" href="../../modules/TopComb.PLTop.Surgery.Chart/">TopComb.PLTop.Surgery.Chart</a><a class="ref" href="../../modules/TopComb.PLTop.Surgery.SFrames/">TopComb.PLTop.Surgery.SFrames</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.PLTop.Surgery.Par.SGSideStraight/">TopComb.PLTop.Surgery.Par.SGSideStraight</a><a class="ref" href="../../modules/TopComb.PLTop.Surgery.SPre/">TopComb.PLTop.Surgery.SPre</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProjectiveCodes.LogBundle · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/ProjectiveCodes/">ProjectiveCodes</a><span>/</span>LogBundle</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2106.14677 &nbsp; / &nbsp; Module</span>
+<h1>Cutting a bundle of logs</h1>
+<p>Theorem 10 of arXiv:2106.14677, with an explicit monotone sequence of cuts whose interval lengths are the weights of a balanced probability vector.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ProjectiveCodes.LogBundle</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2106.14677/ProjectiveCodes/LogBundle.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-cea8464e64d274c2">
+<h3><a href="#d-cea8464e64d274c2">ProjectiveCodes.cuts_of_weights</a></h3>
+<p>Realize a finite probability vector as lengths of consecutive intervals.</p><pre class="source" tabindex="0"><code>theorem cuts_of_weights {m : ℕ} (w : Fin m → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (hs : ∑ i, w i = 1) :
+    ∃ t : Fin (m + 1) → ℝ, Monotone t ∧ t 0 = 0 ∧ t (Fin.last m) = 1 ∧
+      ∀ i : Fin m, t i.succ - t i.castSucc = w i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2106.14677/ProjectiveCodes/LogBundle.lean#L25">Source · L25 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2106.14677/Audit.lean#L70">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7cf4fe44ec9491f4">
+<h3><a href="#d-7cf4fe44ec9491f4">ProjectiveCodes.log_bundle_of_weights</a></h3>
+<p>Weighted half-space balances give cuts: if ∑ w_i vol(A_j ∩ H⁺(p_i)) = ∑ w_i vol(A_j ∩ H⁻(p_i)) for every log, the intervals of lengths w_i give an equipartition of the bundle.</p><pre class="source" tabindex="0"><code>theorem log_bundle_of_weights {d n m : ℕ} (A : Fin n → Set (E d))
+    (hb : ∀ j, A j ⊆ Metric.closedBall 0 1) (p : Fin (m + 1) → S d) (w : Fin (m + 1) → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (hs : ∑ i, w i = 1)
+    (hreal : ∀ j, (∑ i, w i * (volume (A j ∩ posHalf (p i))).toReal) =
+      ∑ i, w i * (volume (A j ∩ negHalf (p i))).toReal) :
+    ∃ t : Fin (m + 2) → ℝ, Monotone t ∧ t 0 = 0 ∧ t (Fin.last _) = 1 ∧
+      ∀ j, ∑ i, volume ((A j ∩ posHalf (p i)) ×ˢ Icc (t i.castSucc) (t i.succ)) =
+        ∑ i, volume ((A j ∩ negHalf (p i)) ×ˢ Icc (t i.castSucc) (t i.succ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2106.14677/ProjectiveCodes/LogBundle.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2106.14677/Audit.lean#L81">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8af0cad7683d6308">
+<h3><a href="#d-8af0cad7683d6308">ProjectiveCodes.log_bundle_of_code</a></h3>
+<p>A projective code produces n cuts and a normal for each of the n+1 pieces, with equal total volume on their two sides for every log.</p><pre class="source" tabindex="0"><code>theorem log_bundle_of_code {d n : ℕ} {α : ℝ} (hα : α ≤ Real.pi / 2)
+    (x : Fin (n + 1) → S d) (hx : ∀ i j, i ≠ j → α ≤ sep (x i) (x j))
+    (A : Fin n → Set (E d)) (hb : ∀ j, A j ⊆ Metric.closedBall 0 1) :
+    ∃ t : Fin (n + 2) → ℝ, Monotone t ∧ t 0 = 0 ∧ t (Fin.last _) = 1 ∧
+      ∃ p : Fin (n + 1) → S d, (∀ i j, θ (p i) (p j) ≤ Real.pi - α) ∧
+      ∀ j, ∑ i, volume ((A j ∩ posHalf (p i)) ×ˢ Icc (t i.castSucc) (t i.succ)) =
+        ∑ i, volume ((A j ∩ negHalf (p i)) ×ˢ Icc (t i.castSucc) (t i.succ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2106.14677/ProjectiveCodes/LogBundle.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2106.14677/Audit.lean#L75">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4b17aeb5550dc980">
+<h3><a href="#d-4b17aeb5550dc980">ProjectiveCodes.theorem_10</a></h3>
+<p>Theorem 10 of arXiv:2106.14677: a bundle of n bounded measurable logs admits at most n transverse cuts and suitably aligned longitudinal bisections, with no antipodal normals.</p><pre class="source" tabindex="0"><code>theorem theorem_10 {d n : ℕ} (hd : 1 ≤ d) (hn : 1 ≤ n) (A : Fin n → Set (E d))
+    (_hA : ∀ j, MeasurableSet (A j)) (hb : ∀ j, A j ⊆ Metric.closedBall 0 1) :
+    ∃ k ≤ n, ∃ t : Fin (k + 2) → ℝ, Monotone t ∧ t 0 = 0 ∧ t (Fin.last _) = 1 ∧
+      ∃ p : Fin (k + 1) → S d,
+        (∀ i j, θ (p i) (p j) ≤ Real.pi - projCode d (n + 1)) ∧
+        (∀ i j, p i ≠ -p j) ∧
+        ∀ j, ∑ i, volume ((A j ∩ posHalf (p i)) ×ˢ Icc (t i.castSucc) (t i.succ)) =
+          ∑ i, volume ((A j ∩ negHalf (p i)) ×ˢ Icc (t i.castSucc) (t i.succ))</code></pre>
+<div class="actions">
+<a href="../../results/2106.14677/d-4b17aeb5550dc980/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2106.14677/ProjectiveCodes/LogBundle.lean#L107">Source · L107 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2106.14677/Audit.lean#L86">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2106.14677/">The topology of projective codes and the distribution of zeros of odd maps</a><h2>Referenced by</h2>
+<a href="../../papers/2106.14677/">The topology of projective codes and the distribution of zeros of odd maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/ProjectiveCodes.HamSandwich/">ProjectiveCodes.HamSandwich</a><a class="ref" href="../../modules/TopComb.OddMaps.ProjCodeDimension/">TopComb.OddMaps.ProjCodeDimension</a><span class="ref muted">Mathlib.MeasureTheory.Measure.Prod</span><span class="ref muted">Mathlib.MeasureTheory.Measure.Lebesgue.Basic</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/ProjectiveCodes.Thresholds/">ProjectiveCodes.Thresholds</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

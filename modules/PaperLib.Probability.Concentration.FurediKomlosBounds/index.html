@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Probability.Concentration.FurediKomlosBounds · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>FurediKomlosBounds</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Füredi–Komlós Trace Moment and Expected Operator-Norm Bounds</h1>
+<p>This module builds on the deterministic closed-walk trace expansion in PaperLib.Probability.Concentration.FurediKomlos and the sharpened walk-counting bound in PaperLib.Probability.Concentration.FurediKomlosWalks to prove Füredi–Komlós even trace-moment and expected Euclidean operator-norm bounds for symmetric random matrices built via Matrix.symmOfUpperTri from independent centered bounded entries (|X p| ≤ K, E[X p ^ 2] ≤ σ²).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Probability.Concentration.FurediKomlosBounds</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlosBounds.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-3a3e7ab474ddbf08">
+<h3><a href="#d-3a3e7ab474ddbf08">ProbabilityTheory.integral_trace_pow_symmOfUpperTri_le</a></h3>
+<p>Füredi–Komlós even trace-moment bound for symmetric random matrices built from independent centered bounded upper-triangular entries (|X p ω| ≤ K, E[X p ^ 2] ≤ σ²).</p><pre class="source" tabindex="0"><code>theorem integral_trace_pow_symmOfUpperTri_le {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {N k : ℕ} (hk : 1 ≤ k)
+    {X : {p : Fin N × Fin N // p.1 ≤ p.2} → Ω → ℝ}
+    (hmeas : ∀ p, Measurable (X p))
+    (hindep : iIndepFun X μ)
+    (hmean : ∀ p, ∫ ω, X p ω ∂μ = 0)
+    {K σ : ℝ} (hK : 0 ≤ K) (_hσ : 0 ≤ σ)
+    (hbd : ∀ p ω, |X p ω| ≤ K)
+    (hvar : ∀ p, ∫ ω, X p ω ^ 2 ∂μ ≤ σ ^ 2) :
+    ∫ ω, (Matrix.symmOfUpperTri (fun p ↦ X p ω) ^ (2 * k)).trace ∂μ ≤
+      (N : ℝ) * (4 : ℝ) ^ (2 * k) * (k + 1 : ℝ) *
+        ((4 * σ ^ 2 * (N : ℝ) + 128 * K ^ 2 * (k : ℝ) ^ 4) ^ k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlosBounds.lean#L432">Source · L432 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c548b9320c8fcc94">
+<h3><a href="#d-c548b9320c8fcc94">ProbabilityTheory.integral_l2_opNorm_symmOfUpperTri_le</a></h3>
+<p>Füredi–Komlós expected operator-norm bound: for a symmetric random matrix Matrix.symmOfUpperTri (fun p ↦ X p ω) with independent centered bounded upper-triangular entries (|X p ω| ≤ K, E[X p ^ 2] ≤ σ²), E[‖W‖] ≤ 16 * σ * √N + 96 * K * (⌊log₂ N⌋ + 1)².</p><pre class="source" tabindex="0"><code>theorem integral_l2_opNorm_symmOfUpperTri_le {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {N : ℕ}
+    {X : {p : Fin N × Fin N // p.1 ≤ p.2} → Ω → ℝ}
+    (hmeas : ∀ p, Measurable (X p))
+    (hindep : iIndepFun X μ)
+    (hmean : ∀ p, ∫ ω, X p ω ∂μ = 0)
+    {K σ : ℝ} (hK : 0 ≤ K) (hσ : 0 ≤ σ)
+    (hbd : ∀ p ω, |X p ω| ≤ K)
+    (hvar : ∀ p, ∫ ω, X p ω ^ 2 ∂μ ≤ σ ^ 2) :
+    ∫ ω, ‖Matrix.symmOfUpperTri (fun p ↦ X p ω)‖ ∂μ ≤
+      16 * σ * Real.sqrt (N : ℝ) + 96 * K * ((Nat.log 2 N + 1 : ℕ) : ℝ) ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Probability/Concentration/FurediKomlosBounds.lean#L865">Source · L865 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (9)</summary><a class="ref" href="../../modules/PaperLib.Probability.Concentration.FurediKomlosWalks/">PaperLib.Probability.Concentration.FurediKomlosWalks</a><a class="ref" href="../../modules/PaperLib.Probability.Concentration.TalagrandCorollaries/">PaperLib.Probability.Concentration.TalagrandCorollaries</a><span class="ref muted">Mathlib.Analysis.CStarAlgebra.Matrix</span><span class="ref muted">Mathlib.Analysis.Matrix.Spectrum</span><a class="ref" href="../../modules/PaperLib.Probability.RandomMatrix.EvenWalkNorm/">PaperLib.Probability.RandomMatrix.EvenWalkNorm</a><span class="ref muted">Mathlib.Analysis.Convex.Integral</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Log.Basic</span><span class="ref muted">Mathlib.Probability.Independence.Integration</span><span class="ref muted">TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.Probability.Concentration.InhomogeneousSpectral/">PaperLib.Probability.Concentration.InhomogeneousSpectral</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

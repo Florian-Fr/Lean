@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FewVertices.BlockProjection · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/FewVertices/">FewVertices</a><span>/</span>BlockProjection</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2109.04855 &nbsp; / &nbsp; Module</span>
+<h1>Centering disjoint blocks of simplex coordinates</h1>
+<p>The projection subtracts the average within each block and fixes the other coordinates. A nonnegative vector with a zero in each block is recovered from its projection. If the blocks cover the vertices, every vector in the range has such a representative.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import FewVertices.BlockProjection</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-cd76e060a38e2474">
+<h3><a href="#d-cd76e060a38e2474">FewVertices.blockAverage</a></h3>
+<p>The vector of averages of the block coordinates.</p><pre class="source" tabindex="0"><code>def blockAverage (S : Fin ν → Finset (Fin n)) : (Fin n → ℝ) →ₗ[ℝ] (Fin ν → ℝ) :=
+  LinearMap.pi fun i =&gt; ((S i).card : ℝ)⁻¹ • ∑ v ∈ S i, LinearMap.proj v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L22">Source · L22 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc33c88987ea9dff">
+<h3><a href="#d-bc33c88987ea9dff">FewVertices.blockAverage_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockAverage_apply (S : Fin ν → Finset (Fin n)) (x : Fin n → ℝ) (i : Fin ν) :
+    blockAverage S x i = ((S i).card : ℝ)⁻¹ * ∑ v ∈ S i, x v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a7884e60090fbf4">
+<h3><a href="#d-2a7884e60090fbf4">FewVertices.blockFill</a></h3>
+<p>Extend one constant per block by zero on vertices outside the blocks.</p><pre class="source" tabindex="0"><code>def blockFill (S : Fin ν → Finset (Fin n)) : (Fin ν → ℝ) →ₗ[ℝ] (Fin n → ℝ) :=
+  LinearMap.pi fun v =&gt; ∑ i ∈ Finset.univ.filter (fun i =&gt; v ∈ S i), LinearMap.proj i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f134b1ad8fa6c7f">
+<h3><a href="#d-4f134b1ad8fa6c7f">FewVertices.blockFill_of_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockFill_of_mem (S : Fin ν → Finset (Fin n)) (hdisj : Pairwise (Disjoint on S))
+    (c : Fin ν → ℝ) {i : Fin ν} {v : Fin n} (hv : v ∈ S i) : blockFill S c v = c i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38f9d6c7fb5b91ae">
+<h3><a href="#d-38f9d6c7fb5b91ae">FewVertices.blockFill_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockFill_of_notMem (S : Fin ν → Finset (Fin n)) (c : Fin ν → ℝ) {v : Fin n}
+    (hv : ∀ i, v ∉ S i) : blockFill S c v = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27c15b10338157c1">
+<h3><a href="#d-27c15b10338157c1">FewVertices.blockAverage_fill</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockAverage_fill (S : Fin ν → Finset (Fin n)) (hne : ∀ i, (S i).Nonempty)
+    (hdisj : Pairwise (Disjoint on S)) (c : Fin ν → ℝ) : blockAverage S (blockFill S c) = c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94d78d5087ab8dbc">
+<h3><a href="#d-94d78d5087ab8dbc">FewVertices.blockProjection</a></h3>
+<p>Subtract the block averages, leaving every other coordinate in place.</p><pre class="source" tabindex="0"><code>def blockProjection (S : Fin ν → Finset (Fin n)) : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) :=
+  LinearMap.id - (blockFill S).comp (blockAverage S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7fa24d9986a8392">
+<h3><a href="#d-b7fa24d9986a8392">FewVertices.blockProjection_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockProjection_apply (S : Fin ν → Finset (Fin n)) (x : Fin n → ℝ) :
+    blockProjection S x = x - blockFill S (blockAverage S x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad7b9be1c244d498">
+<h3><a href="#d-ad7b9be1c244d498">FewVertices.blockProjection_of_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockProjection_of_mem (S : Fin ν → Finset (Fin n)) (hdisj : Pairwise (Disjoint on S))
+    (x : Fin n → ℝ) {i : Fin ν} {v : Fin n} (hv : v ∈ S i) :
+    blockProjection S x v = x v - blockAverage S x i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3b06171a47e11fd">
+<h3><a href="#d-e3b06171a47e11fd">FewVertices.blockProjection_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockProjection_of_notMem (S : Fin ν → Finset (Fin n)) (x : Fin n → ℝ)
+    {v : Fin n} (hv : ∀ i, v ∉ S i) : blockProjection S x v = x v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2366339b815f326b">
+<h3><a href="#d-2366339b815f326b">FewVertices.blockProjection_fill</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockProjection_fill (S : Fin ν → Finset (Fin n)) (hne : ∀ i, (S i).Nonempty)
+    (hdisj : Pairwise (Disjoint on S)) (c : Fin ν → ℝ) : blockProjection S (blockFill S c) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c504ca35096dfd72">
+<h3><a href="#d-c504ca35096dfd72">FewVertices.range_blockProjection</a></h3>
+<pre class="source" tabindex="0"><code>theorem range_blockProjection (S : Fin ν → Finset (Fin n)) (hne : ∀ i, (S i).Nonempty)
+    (hdisj : Pairwise (Disjoint on S)) : (blockProjection S).range = (blockAverage S).ker</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e703c6cf4cb73185">
+<h3><a href="#d-e703c6cf4cb73185">FewVertices.blockProjection_finrank</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockProjection_finrank (S : Fin ν → Finset (Fin n)) (hne : ∀ i, (S i).Nonempty)
+    (hdisj : Pairwise (Disjoint on S)) : Module.finrank ℝ (blockProjection S).range = n-ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5ddbf0442573c4c">
+<h3><a href="#d-b5ddbf0442573c4c">FewVertices.blockSafe</a></h3>
+<p>Nonnegative coordinates with at least one zero in every forbidden block.</p><pre class="source" tabindex="0"><code>def blockSafe (S : Fin ν → Finset (Fin n)) (x : Fin n → ℝ) : Prop :=
+  (∀ v, 0 ≤ x v) ∧ ∀ i, ∃ v ∈ S i, x v = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-861878bea81539be">
+<h3><a href="#d-861878bea81539be">FewVertices.blockSafe_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockSafe_smul {S : Fin ν → Finset (Fin n)} {x : Fin n → ℝ} (hx : blockSafe S x)
+    {a : ℝ} (ha : 0 ≤ a) : blockSafe S (a • x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5a636fe4e6e8009">
+<h3><a href="#d-f5a636fe4e6e8009">FewVertices.blockProjection_injOn</a></h3>
+<p>The blockwise zero determines the omitted constant on every block.</p><pre class="source" tabindex="0"><code>theorem blockProjection_injOn (S : Fin ν → Finset (Fin n)) (hdisj : Pairwise (Disjoint on S)) :
+    InjOn (blockProjection S) {x | blockSafe S x}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2dc802b94612136">
+<h3><a href="#d-f2dc802b94612136">FewVertices.blockRangeEquiv</a></h3>
+<p>A linear identification of the centered subspace with the n-ν Euclidean coordinates.</p><pre class="source" tabindex="0"><code>def blockRangeEquiv (S : Fin ν → Finset (Fin n)) (hne : ∀ i, (S i).Nonempty)
+    (hdisj : Pairwise (Disjoint on S)) : (blockProjection S).range ≃ₗ[ℝ] EuclideanSpace ℝ (Fin (n-ν)) :=
+  LinearEquiv.ofFinrankEq _ _ (by rw [blockProjection_finrank S hne hdisj]; simp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11a8684820af74f9">
+<h3><a href="#d-11a8684820af74f9">FewVertices.blockCoordinates</a></h3>
+<p>Coordinates for the block projection in its actual dimension.</p><pre class="source" tabindex="0"><code>def blockCoordinates (S : Fin ν → Finset (Fin n)) (hne : ∀ i, (S i).Nonempty)
+    (hdisj : Pairwise (Disjoint on S)) : (Fin n → ℝ) →ₗ[ℝ] EuclideanSpace ℝ (Fin (n-ν)) :=
+  (blockRangeEquiv S hne hdisj).toLinearMap.comp (blockProjection S).rangeRestrict</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f0dca194fd92c21">
+<h3><a href="#d-3f0dca194fd92c21">FewVertices.blockCoordinates_eq_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockCoordinates_eq_iff (S : Fin ν → Finset (Fin n)) (hne : ∀ i, (S i).Nonempty)
+    (hdisj : Pairwise (Disjoint on S)) {x y : Fin n → ℝ} :
+    blockCoordinates S hne hdisj x = blockCoordinates S hne hdisj y ↔ blockProjection S x = blockProjection S y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e34ac8f0347e0776">
+<h3><a href="#d-e34ac8f0347e0776">FewVertices.blockCoordinates_surjective</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockCoordinates_surjective (S : Fin ν → Finset (Fin n)) (hne : ∀ i, (S i).Nonempty)
+    (hdisj : Pairwise (Disjoint on S)) : Function.Surjective (blockCoordinates S hne hdisj)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e6edf60cf80f6fb">
+<h3><a href="#d-3e6edf60cf80f6fb">FewVertices.blockCoordinates_ray</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockCoordinates_ray (S : Fin ν → Finset (Fin n)) (hne : ∀ i, (S i).Nonempty)
+    (hdisj : Pairwise (Disjoint on S)) {x y : Fin n → ℝ} (hx : blockSafe S x) (hy : blockSafe S y)
+    {a : ℝ} (ha : 0 &lt; a) (hxy : blockCoordinates S hne hdisj x = a • blockCoordinates S hne hdisj y) :
+    x = a • y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-edd171d302d5c8ba">
+<h3><a href="#d-edd171d302d5c8ba">FewVertices.blockCoordinates_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockCoordinates_ne_zero (S : Fin ν → Finset (Fin n)) (hne : ∀ i, (S i).Nonempty)
+    (hdisj : Pairwise (Disjoint on S)) {x : Fin n → ℝ} (hx : blockSafe S x) (hsum : ∑ v, x v = 1) :
+    blockCoordinates S hne hdisj x ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fefbbb4d2baec4cc">
+<h3><a href="#d-fefbbb4d2baec4cc">FewVertices.blockCoordinates_covers</a></h3>
+<p>If the blocks cover all coordinates, every nonzero direction in the centered space comes from a simplex point omitting a vertex of each block. Subtract the minimum on each block and normalize the resulting nonnegative family to total mass one.</p><pre class="source" tabindex="0"><code>theorem blockCoordinates_covers (S : Fin ν → Finset (Fin n)) (hne : ∀ i, (S i).Nonempty)
+    (hdisj : Pairwise (Disjoint on S)) (hcov : ∀ v, ∃ i, v ∈ S i)
+    (y : EuclideanSpace ℝ (Fin (n-ν))) (hy : y ≠ 0) :
+    ∃ x, blockSafe S x ∧ (∑ v, x v) = 1 ∧ ∃ a : ℝ, 0 &lt; a ∧ blockCoordinates S hne hdisj x = a • y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/papers/2109.04855/FewVertices/BlockProjection.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2109.04855/">Embedding dimensions of simplicial complexes on few vertices</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span><span class="ref muted">Mathlib.LinearAlgebra.FiniteDimensional.Lemmas</span><span class="ref muted">Mathlib.Tactic.Linarith</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/FewVertices.BlockSphere/">FewVertices.BlockSphere</a><a class="ref" href="../../modules/FewVertices.InscribedFaces/">FewVertices.InscribedFaces</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

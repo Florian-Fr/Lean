@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Combinatorics.SetFamily.ErdosKoRado · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>ErdosKoRado</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Katona&#39;s Circle Method and the Erdős–Ko–Rado Theorem</h1>
+<p>This module formalizes Katona&#39;s circle method and the Erdős–Ko–Rado theorem on r-uniform intersecting families of finite subsets, together with extremal star-family sharpness, threshold sharpness above n &lt; 2 * r, and middle-slice non-star extremal witnesses: 1. Cyclic arcs, cyclic shifts, and star families: contiguous cyclic arcs PaperLib.Finset.finCyclicArc n r a on Fin n, explicit cyclic shift permutations PaperLib.Finset.finCyclicShift c : Equiv.Perm (Fin n), and r-uniform star families Paper…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Combinatorics.SetFamily.ErdosKoRado</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9e05bbeb7ce5df23">
+<h3><a href="#d-9e05bbeb7ce5df23">PaperLib.Finset.finCyclicArc</a></h3>
+<p>The contiguous cyclic arc I_{n, r}(a) = {(a + i) mod n | i ∈ Fin r} of length r starting at a on Fin n.</p><pre class="source" tabindex="0"><code>def finCyclicArc (n r : ℕ) (a : Fin n) : Finset (Fin n) :=
+  (Finset.univ : Finset (Fin r)).image
+    (fun i : Fin r ↦ (⟨(a.val + i.val) % n, Nat.mod_lt _ a.pos⟩ : Fin n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d0607b658f3f91e">
+<h3><a href="#d-6d0607b658f3f91e">PaperLib.Finset.finCyclicArc_def</a></h3>
+<p>Definitional unfolding of finCyclicArc.</p><pre class="source" tabindex="0"><code>theorem finCyclicArc_def (n r : ℕ) (a : Fin n) :
+    finCyclicArc n r a =
+      (Finset.univ : Finset (Fin r)).image
+        (fun i : Fin r ↦ (⟨(a.val + i.val) % n, Nat.mod_lt _ a.pos⟩ : Fin n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-048f8010d874d6ab">
+<h3><a href="#d-048f8010d874d6ab">PaperLib.Finset.mem_finCyclicArc</a></h3>
+<p>Membership in finCyclicArc n r a: x lies in the cyclic arc of length r starting at a if and only if x.val = (a.val + i.val) % n for some i : Fin r.</p><pre class="source" tabindex="0"><code>theorem mem_finCyclicArc {n r : ℕ} {a x : Fin n} :
+    x ∈ finCyclicArc n r a ↔ ∃ i : Fin r, (a.val + i.val) % n = x.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1131e1da86332e07">
+<h3><a href="#d-1131e1da86332e07">PaperLib.Finset.finCyclicArc_zero_right</a></h3>
+<p>Every cyclic arc of length 0 is empty.</p><pre class="source" tabindex="0"><code>theorem finCyclicArc_zero_right (n : ℕ) (a : Fin n) : finCyclicArc n 0 a = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54180604fb95a8c1">
+<h3><a href="#d-54180604fb95a8c1">PaperLib.Finset.finCyclicShift</a></h3>
+<p>The cyclic shift τ_c : Fin n ≃ Fin n sending x ↦ (c + x) mod n, with explicit inverse y ↦ (y + (n - c)) mod n.</p><pre class="source" tabindex="0"><code>def finCyclicShift {n : ℕ} (c : Fin n) : Equiv.Perm (Fin n) where
+  toFun x := ⟨(c.val + x.val) % n, Nat.mod_lt _ c.pos⟩
+  invFun y := ⟨(y.val + (n - c.val)) % n, Nat.mod_lt _ c.pos⟩
+  left_inv x := by
+    ext
+    dsimp only
+    have _hc : c.val ≤ n := c.isLt.le
+    rw [Nat.mod_add_mod, show c.val + x.val + (n - c.val) = x.val + n by omega,
+      Nat.add_mod_right, Nat.mod_eq_of_lt x.isLt]
+  right_inv y := by
+    ext
+    dsimp only
+    have _hc : c.val ≤ n := c.isLt.le
+    rw [Nat.add_mod_mod, show c.val + (y.val + (n - c.val)) = y.val + n by omega,
+      Nat.add_mod_right, Nat.mod_eq_of_lt y.isLt]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbecad8752a6a823">
+<h3><a href="#d-dbecad8752a6a823">PaperLib.Finset.finCyclicShift_def</a></h3>
+<p>Definitional unfolding of finCyclicShift.</p><pre class="source" tabindex="0"><code>theorem finCyclicShift_def {n : ℕ} (c : Fin n) :
+    finCyclicShift c =
+      { toFun := fun x ↦ ⟨(c.val + x.val) % n, Nat.mod_lt _ c.pos⟩
+        invFun := fun y ↦ ⟨(y.val + (n - c.val)) % n, Nat.mod_lt _ c.pos⟩
+        left_inv := (finCyclicShift c).left_inv
+        right_inv := (finCyclicShift c).right_inv }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93bd1b55c6777dec">
+<h3><a href="#d-93bd1b55c6777dec">PaperLib.Finset.finCyclicShift_apply</a></h3>
+<p>Evaluation formula for finCyclicShift c on Fin n.</p><pre class="source" tabindex="0"><code>theorem finCyclicShift_apply {n : ℕ} (c x : Fin n) :
+    finCyclicShift c x = ⟨(c.val + x.val) % n, Nat.mod_lt _ c.pos⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce202f619904d14d">
+<h3><a href="#d-ce202f619904d14d">PaperLib.Finset.finCyclicShift_symm_apply</a></h3>
+<p>Evaluation formula for (finCyclicShift c).symm on Fin n.</p><pre class="source" tabindex="0"><code>theorem finCyclicShift_symm_apply {n : ℕ} (c y : Fin n) :
+    (finCyclicShift c).symm y = ⟨(y.val + (n - c.val)) % n, Nat.mod_lt _ c.pos⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7eb02404952cef65">
+<h3><a href="#d-7eb02404952cef65">PaperLib.Finset.val_finCyclicShift_apply</a></h3>
+<p>Value of finCyclicShift c x in ℕ: (c.val + x.val) % n.</p><pre class="source" tabindex="0"><code>theorem val_finCyclicShift_apply {n : ℕ} (c x : Fin n) :
+    (finCyclicShift c x).val = (c.val + x.val) % n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7dd5afd7832e8432">
+<h3><a href="#d-7dd5afd7832e8432">PaperLib.Finset.val_finCyclicShift_symm_apply</a></h3>
+<p>Value of (finCyclicShift c).symm y in ℕ: (y.val + (n - c.val)) % n.</p><pre class="source" tabindex="0"><code>theorem val_finCyclicShift_symm_apply {n : ℕ} (c y : Fin n) :
+    ((finCyclicShift c).symm y).val = (y.val + (n - c.val)) % n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ca1275a4578c8a86">
+<h3><a href="#d-ca1275a4578c8a86">PaperLib.Finset.finCyclicShift_zero</a></h3>
+<p>Shifting by 0 on Fin n is the identity permutation Equiv.refl (Fin n).</p><pre class="source" tabindex="0"><code>theorem finCyclicShift_zero {n : ℕ} [NeZero n] :
+    finCyclicShift (0 : Fin n) = Equiv.refl (Fin n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a50980ef5339ab7c">
+<h3><a href="#d-a50980ef5339ab7c">PaperLib.Finset.finCyclicShift_apply_zero</a></h3>
+<p>Shifting 0 ∈ Fin n by finCyclicShift c yields c.</p><pre class="source" tabindex="0"><code>theorem finCyclicShift_apply_zero {n : ℕ} (hn : 0 &lt; n) (c : Fin n) :
+    finCyclicShift c ⟨0, hn⟩ = c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5830bd4e8277445">
+<h3><a href="#d-a5830bd4e8277445">PaperLib.Finset.finCyclicShift_trans</a></h3>
+<p>Composing cyclic shifts by c₁ and c₂ equals the cyclic shift by finCyclicShift c₂ c₁.</p><pre class="source" tabindex="0"><code>theorem finCyclicShift_trans {n : ℕ} (c₁ c₂ : Fin n) :
+    (finCyclicShift c₁).trans (finCyclicShift c₂) = finCyclicShift (finCyclicShift c₂ c₁)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76195737a46d71df">
+<h3><a href="#d-76195737a46d71df">PaperLib.Finset.card_finCyclicArc</a></h3>
+<p>Whenever r ≤ n, every cyclic arc finCyclicArc n r a on Fin n has cardinality r.</p><pre class="source" tabindex="0"><code>theorem card_finCyclicArc {n r : ℕ} (hr : r ≤ n) (a : Fin n) :
+    #(finCyclicArc n r a) = r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-25973aaf50658410">
+<h3><a href="#d-25973aaf50658410">PaperLib.Finset.finCyclicArc_zero_left</a></h3>
+<p>For 0 &lt; n and r ≤ n, the cyclic arc of length r starting at 0 ∈ Fin n is the initial segment {x : Fin n | x.val &lt; r}.</p><pre class="source" tabindex="0"><code>theorem finCyclicArc_zero_left {n r : ℕ} (hn : 0 &lt; n) (hr : r ≤ n) :
+    finCyclicArc n r ⟨0, hn⟩ = Finset.univ.filter (fun x : Fin n ↦ x.val &lt; r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L195">Source · L195 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-979d31a5fe0fd0c5">
+<h3><a href="#d-979d31a5fe0fd0c5">PaperLib.Finset.map_finCyclicShift_finCyclicArc</a></h3>
+<p>Rotation equivariance of cyclic arcs: mapping finCyclicArc n r b under finCyclicShift c produces finCyclicArc n r (finCyclicShift c b).</p><pre class="source" tabindex="0"><code>theorem map_finCyclicShift_finCyclicArc {n r : ℕ} (c b : Fin n) :
+    (finCyclicArc n r b).map (finCyclicShift c).toEmbedding =
+      finCyclicArc n r (finCyclicShift c b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81df8525d5e91948">
+<h3><a href="#d-81df8525d5e91948">PaperLib.Finset.disjoint_finCyclicArc_zero_of_le</a></h3>
+<p>If 0 &lt; n, r ≤ b.val, and b.val + r ≤ n, then the initial arc finCyclicArc n r ⟨0, hn⟩ and finCyclicArc n r b are disjoint.</p><pre class="source" tabindex="0"><code>theorem disjoint_finCyclicArc_zero_of_le {n r : ℕ} (hn : 0 &lt; n) {b : Fin n}
+    (hrb : r ≤ b.val) (hbn : b.val + r ≤ n) :
+    Disjoint (finCyclicArc n r ⟨0, hn⟩) (finCyclicArc n r b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d361265a68e701d">
+<h3><a href="#d-4d361265a68e701d">PaperLib.Finset.disjoint_finCyclicArc_pair</a></h3>
+<p>Under 2 * r ≤ n, for every k with k + 1 &lt; r, the cyclic arcs of length r starting at k + 1 and at n - r + 1 + k are disjoint.</p><pre class="source" tabindex="0"><code>theorem disjoint_finCyclicArc_pair {n r k : ℕ} (h2r : 2 * r ≤ n) (hk : k + 1 &lt; r) :
+    Disjoint (finCyclicArc n r ⟨k + 1, by omega⟩) (finCyclicArc n r ⟨n - r + 1 + k, by omega⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L229">Source · L229 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0235ebbd6341e689">
+<h3><a href="#d-0235ebbd6341e689">PaperLib.Finset.starFamily</a></h3>
+<p>The r-uniform star family 𝒮(x₀, r) = {A ⊆ X | #A = r ∧ x₀ ∈ A} centered at x₀ ∈ X.</p><pre class="source" tabindex="0"><code>def starFamily {X : Type*} [Fintype X] [DecidableEq X] (x₀ : X) (r : ℕ) : Finset (Finset X) :=
+  (Finset.univ.powersetCard r).filter (x₀ ∈ ·)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f969dbd54e21fb3">
+<h3><a href="#d-8f969dbd54e21fb3">PaperLib.Finset.starFamily_def</a></h3>
+<p>Definitional unfolding of starFamily.</p><pre class="source" tabindex="0"><code>theorem starFamily_def {X : Type*} [Fintype X] [DecidableEq X] (x₀ : X) (r : ℕ) :
+    starFamily x₀ r = (Finset.univ.powersetCard r).filter (x₀ ∈ ·)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L250">Source · L250 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38c8cdafeca56cc6">
+<h3><a href="#d-38c8cdafeca56cc6">PaperLib.Finset.mem_starFamily</a></h3>
+<p>Membership in starFamily x₀ r: A belongs to the star family iff #A = r and x₀ ∈ A.</p><pre class="source" tabindex="0"><code>theorem mem_starFamily {X : Type*} [Fintype X] [DecidableEq X] {x₀ : X} {r : ℕ} {A : Finset X} :
+    A ∈ starFamily x₀ r ↔ #A = r ∧ x₀ ∈ A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L255">Source · L255 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b420a4a07ba38ae5">
+<h3><a href="#d-b420a4a07ba38ae5">PaperLib.Finset.starFamily_zero</a></h3>
+<p>The 0-uniform star family centered at x₀ is empty.</p><pre class="source" tabindex="0"><code>theorem starFamily_zero {X : Type*} [Fintype X] [DecidableEq X] (x₀ : X) :
+    starFamily x₀ 0 = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-935e5654065c3336">
+<h3><a href="#d-935e5654065c3336">PaperLib.Finset.starFamily_eq_empty_of_card_lt</a></h3>
+<p>When Fintype.card X &lt; r, no r-element subset of X exists, so starFamily x₀ r = ∅.</p><pre class="source" tabindex="0"><code>theorem starFamily_eq_empty_of_card_lt {X : Type*} [Fintype X] [DecidableEq X] (x₀ : X) {r : ℕ}
+    (hr : Fintype.card X &lt; r) : starFamily x₀ r = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L269">Source · L269 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1c3e6650b185a3e">
+<h3><a href="#d-e1c3e6650b185a3e">PaperLib.Finset.card_filter_finCyclicArc_le</a></h3>
+<p>Katona&#39;s Intersecting Cyclic-Arc Bound: if 2 * r ≤ n and 𝒞 is an intersecting family of subsets of Fin n, at most r starting positions a : Fin n satisfy finCyclicArc n r a ∈ 𝒞.</p><pre class="source" tabindex="0"><code>theorem card_filter_finCyclicArc_le {n r : ℕ} (h2r : 2 * r ≤ n) {𝒞 : Set (Finset (Fin n))}
+    [DecidablePred (· ∈ 𝒞)] (h𝒞 : 𝒞.Intersecting) :
+    #(Finset.univ.filter (fun a : Fin n ↦ finCyclicArc n r a ∈ 𝒞)) ≤ r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L304">Source · L304 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8adaef8e5119ee6c">
+<h3><a href="#d-8adaef8e5119ee6c">PaperLib.Finset.card_filter_mem_finCyclicArc_le</a></h3>
+<p>Finset specialization of Katona&#39;s intersecting cyclic-arc bound: for 2 * r ≤ n and a finite intersecting family 𝒞 : Finset (Finset (Fin n)), at most r starting points a : Fin n satisfy finCyclicArc n r a ∈ 𝒞.</p><pre class="source" tabindex="0"><code>theorem card_filter_mem_finCyclicArc_le {n r : ℕ} (h2r : 2 * r ≤ n)
+    {𝒞 : Finset (Finset (Fin n))} (h𝒞 : (𝒞 : Set (Finset (Fin n))).Intersecting) :
+    #(Finset.univ.filter (fun a : Fin n ↦ finCyclicArc n r a ∈ 𝒞)) ≤ r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L377">Source · L377 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-976f179923c6e8db">
+<h3><a href="#d-976f179923c6e8db">PaperLib.Finset.intersecting_image_coe</a></h3>
+<p>Coercing a family of finite sets 𝒜 : Set (Finset X) to Set (Set X) preserves and reflects Set.Intersecting, giving a [DecidableEq X]-free formulation of intersectingness.</p><pre class="source" tabindex="0"><code>theorem intersecting_image_coe {X : Type*} [DecidableEq X] {𝒜 : Set (Finset X)} :
+    (((↑) : Finset X → Set X) &#39;&#39; 𝒜).Intersecting ↔ 𝒜.Intersecting</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L388">Source · L388 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af9cf455f5a2d29a">
+<h3><a href="#d-af9cf455f5a2d29a">PaperLib.Finset.card_mul_le_choose_mul_of_sized_intersecting</a></h3>
+<p>Erdős–Ko–Rado Theorem (Universal Multiplicative Form): for any [Fintype X], any r : ℕ with 2 * r ≤ Fintype.card X, and any r-uniform intersecting family 𝒜 : Finset (Finset X), #𝒜 * Fintype.card X ≤ (Fintype.card X).choose r * r.</p><pre class="source" tabindex="0"><code>theorem card_mul_le_choose_mul_of_sized_intersecting {X : Type*} [Fintype X] [DecidableEq X]
+    {𝒜 : Finset (Finset X)} {r : ℕ} (h2r : 2 * r ≤ Fintype.card X)
+    (hsz : (𝒜 : Set (Finset X)).Sized r) (hint : (𝒜 : Set (Finset X)).Intersecting) :
+    #𝒜 * Fintype.card X ≤ (Fintype.card X).choose r * r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L436">Source · L436 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea5a46c40362b1da">
+<h3><a href="#d-ea5a46c40362b1da">PaperLib.Finset.card_mul_le_choose_mul_of_sized_of_intersecting_coe</a></h3>
+<p>[DecidableEq X]-free universal multiplicative Erdős–Ko–Rado inequality via Set.Intersecting on the Set X image ((↑) : Finset X → Set X) &#39;&#39; 𝒜.</p><pre class="source" tabindex="0"><code>theorem card_mul_le_choose_mul_of_sized_of_intersecting_coe {X : Type*} [Fintype X]
+    {𝒜 : Finset (Finset X)} {r : ℕ} (h2r : 2 * r ≤ Fintype.card X)
+    (hsz : (𝒜 : Set (Finset X)).Sized r)
+    (hint : (((↑) : Finset X → Set X) &#39;&#39; (𝒜 : Set (Finset X))).Intersecting) :
+    #𝒜 * Fintype.card X ≤ (Fintype.card X).choose r * r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L502">Source · L502 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d741d17b3abae4b">
+<h3><a href="#d-9d741d17b3abae4b">PaperLib.Finset.card_le_choose_pred_of_sized_intersecting</a></h3>
+<p>Erdős–Ko–Rado Theorem: for any [Fintype X], any 1 ≤ r with 2 * r ≤ Fintype.card X, and any r-uniform intersecting family 𝒜 : Finset (Finset X), #𝒜 ≤ (Fintype.card X - 1).choose (r - 1).</p><pre class="source" tabindex="0"><code>theorem card_le_choose_pred_of_sized_intersecting {X : Type*} [Fintype X] [DecidableEq X]
+    {𝒜 : Finset (Finset X)} {r : ℕ} (hr : 1 ≤ r) (h2r : 2 * r ≤ Fintype.card X)
+    (hsz : (𝒜 : Set (Finset X)).Sized r) (hint : (𝒜 : Set (Finset X)).Intersecting) :
+    #𝒜 ≤ (Fintype.card X - 1).choose (r - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L513">Source · L513 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-343b5e1ea48ff58a">
+<h3><a href="#d-343b5e1ea48ff58a">PaperLib.Finset.card_le_choose_pred_of_sized_of_intersecting_coe</a></h3>
+<p>[DecidableEq X]-free Erdős–Ko–Rado binomial bound via Set.Intersecting on ((↑) : Finset X → Set X) &#39;&#39; 𝒜.</p><pre class="source" tabindex="0"><code>theorem card_le_choose_pred_of_sized_of_intersecting_coe {X : Type*} [Fintype X]
+    {𝒜 : Finset (Finset X)} {r : ℕ} (hr : 1 ≤ r) (h2r : 2 * r ≤ Fintype.card X)
+    (hsz : (𝒜 : Set (Finset X)).Sized r)
+    (hint : (((↑) : Finset X → Set X) &#39;&#39; (𝒜 : Set (Finset X))).Intersecting) :
+    #𝒜 ≤ (Fintype.card X - 1).choose (r - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L529">Source · L529 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-963a1254f7a6e743">
+<h3><a href="#d-963a1254f7a6e743">PaperLib.Nat.choose_pred_lt_choose</a></h3>
+<p>For 1 ≤ r and r &lt; n, the Erdős–Ko–Rado star bound (n - 1).choose (r - 1) is strictly smaller than the full slice size n.choose r.</p><pre class="source" tabindex="0"><code>theorem choose_pred_lt_choose {n r : ℕ} (hr : 1 ≤ r) (hrn : r &lt; n) :
+    (n - 1).choose (r - 1) &lt; n.choose r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L545">Source · L545 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-352dcb7e2b4be91a">
+<h3><a href="#d-352dcb7e2b4be91a">PaperLib.Finset.sized_starFamily</a></h3>
+<p>Every r-uniform star family starFamily x₀ r is r-sized (Set.Sized r).</p><pre class="source" tabindex="0"><code>theorem sized_starFamily {X : Type*} [Fintype X] [DecidableEq X] (x₀ : X) (r : ℕ) :
+    (starFamily x₀ r : Set (Finset X)).Sized r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L561">Source · L561 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-525ee14f73be009a">
+<h3><a href="#d-525ee14f73be009a">PaperLib.Finset.intersecting_starFamily</a></h3>
+<p>Every star family starFamily x₀ r is intersecting (Set.Intersecting).</p><pre class="source" tabindex="0"><code>theorem intersecting_starFamily {X : Type*} [Fintype X] [DecidableEq X] (x₀ : X) (r : ℕ) :
+    (starFamily x₀ r : Set (Finset X)).Intersecting</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L566">Source · L566 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef86c23f463db4a9">
+<h3><a href="#d-ef86c23f463db4a9">PaperLib.Finset.card_starFamily</a></h3>
+<p>For 1 ≤ r and any x₀ ∈ X, #(starFamily x₀ r) = (Fintype.card X - 1).choose (r - 1).</p><pre class="source" tabindex="0"><code>theorem card_starFamily {X : Type*} [Fintype X] [DecidableEq X] (x₀ : X) {r : ℕ} (hr : 1 ≤ r) :
+    #(starFamily x₀ r) = (Fintype.card X - 1).choose (r - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L572">Source · L572 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f42336052311d7d6">
+<h3><a href="#d-f42336052311d7d6">PaperLib.Finset.exists_sized_intersecting_card_eq_choose_pred</a></h3>
+<p>Sharpness of Erdős–Ko–Rado: whenever 1 ≤ r and 2 * r ≤ Fintype.card X, there exists an r-uniform intersecting family on X attaining #𝒜 = (Fintype.card X - 1).choose (r - 1).</p><pre class="source" tabindex="0"><code>theorem exists_sized_intersecting_card_eq_choose_pred {X : Type*} [Fintype X] [DecidableEq X]
+    {r : ℕ} (hr : 1 ≤ r) (h2r : 2 * r ≤ Fintype.card X) :
+    ∃ 𝒜 : Finset (Finset X),
+      (𝒜 : Set (Finset X)).Sized r ∧
+      (𝒜 : Set (Finset X)).Intersecting ∧
+      #𝒜 = (Fintype.card X - 1).choose (r - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L599">Source · L599 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06723e723cd43f28">
+<h3><a href="#d-06723e723cd43f28">PaperLib.Finset.exists_sized_intersecting_coe_card_eq_choose_pred</a></h3>
+<p>[DecidableEq X]-free Erdős–Ko–Rado sharpness witness via Set.Intersecting on ((↑) : Finset X → Set X) &#39;&#39; 𝒜.</p><pre class="source" tabindex="0"><code>theorem exists_sized_intersecting_coe_card_eq_choose_pred {X : Type*} [Fintype X] {r : ℕ}
+    (hr : 1 ≤ r) (h2r : 2 * r ≤ Fintype.card X) :
+    ∃ 𝒜 : Finset (Finset X),
+      (𝒜 : Set (Finset X)).Sized r ∧
+      (((↑) : Finset X → Set X) &#39;&#39; (𝒜 : Set (Finset X))).Intersecting ∧
+      #𝒜 = (Fintype.card X - 1).choose (r - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L612">Source · L612 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0fb787f7d013602c">
+<h3><a href="#d-0fb787f7d013602c">PaperLib.Finset.intersecting_powersetCard_of_lt_two_mul</a></h3>
+<p>When Fintype.card X &lt; 2 * r, the complete r-uniform slice Finset.univ.powersetCard r on X is intersecting.</p><pre class="source" tabindex="0"><code>theorem intersecting_powersetCard_of_lt_two_mul {X : Type*} [Fintype X] [DecidableEq X] {r : ℕ}
+    (h2r : Fintype.card X &lt; 2 * r) :
+    ((Finset.univ.powersetCard r : Finset (Finset X)) : Set (Finset X)).Intersecting</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L624">Source · L624 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9753f05908777ff5">
+<h3><a href="#d-9753f05908777ff5">PaperLib.Finset.intersecting_coe_powersetCard_of_lt_two_mul</a></h3>
+<p>[DecidableEq X]-free intersectingness of Finset.univ.powersetCard r when Fintype.card X &lt; 2 * r.</p><pre class="source" tabindex="0"><code>theorem intersecting_coe_powersetCard_of_lt_two_mul {X : Type*} [Fintype X] {r : ℕ}
+    (h2r : Fintype.card X &lt; 2 * r) :
+    (((↑) : Finset X → Set X) &#39;&#39;
+      ((Finset.univ.powersetCard r : Finset (Finset X)) : Set (Finset X))).Intersecting</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L637">Source · L637 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc3cb82aeddf69fa">
+<h3><a href="#d-dc3cb82aeddf69fa">PaperLib.Finset.exists_sized_intersecting_gt_choose_pred</a></h3>
+<p>Threshold sharpness of 2 * r ≤ Fintype.card X: whenever r &lt; Fintype.card X and Fintype.card X &lt; 2 * r, there exists an r-uniform intersecting family 𝒜 on X of cardinality (Fintype.card X).choose r strictly exceeding (Fintype.card X - 1).choose (r - 1).</p><pre class="source" tabindex="0"><code>theorem exists_sized_intersecting_gt_choose_pred {X : Type*} [Fintype X] [DecidableEq X] {r : ℕ}
+    (hrn : r &lt; Fintype.card X) (h2r : Fintype.card X &lt; 2 * r) :
+    ∃ 𝒜 : Finset (Finset X),
+      (𝒜 : Set (Finset X)).Sized r ∧
+      (𝒜 : Set (Finset X)).Intersecting ∧
+      #𝒜 = (Fintype.card X).choose r ∧
+      (Fintype.card X - 1).choose (r - 1) &lt; #𝒜</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L647">Source · L647 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ef58556efb5768d">
+<h3><a href="#d-7ef58556efb5768d">PaperLib.Finset.exists_sized_intersecting_coe_gt_choose_pred</a></h3>
+<p>[DecidableEq X]-free threshold sharpness of 2 * r ≤ Fintype.card X when r &lt; Fintype.card X &lt; 2 * r.</p><pre class="source" tabindex="0"><code>theorem exists_sized_intersecting_coe_gt_choose_pred {X : Type*} [Fintype X] {r : ℕ}
+    (hrn : r &lt; Fintype.card X) (h2r : Fintype.card X &lt; 2 * r) :
+    ∃ 𝒜 : Finset (Finset X),
+      (𝒜 : Set (Finset X)).Sized r ∧
+      (((↑) : Finset X → Set X) &#39;&#39; (𝒜 : Set (Finset X))).Intersecting ∧
+      #𝒜 = (Fintype.card X).choose r ∧
+      (Fintype.card X - 1).choose (r - 1) &lt; #𝒜</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L663">Source · L663 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbf368b020b88c2a">
+<h3><a href="#d-cbf368b020b88c2a">PaperLib.Finset.exists_nontrivial_starFamily_and_non_intersecting_fin_four</a></h3>
+<p>Concrete [Nontrivial] positive and negative witnesses on Fin 4 at r = 2: starFamily 0 2 is 2-uniform, intersecting of maximum size 3 and contains exactly 2 cyclic arcs of length 2, whereas the complementary cyclic-arc pair {finCyclicArc 4 2 0, finCyclicArc 4 2 2} is 2-uniform of size 2 and NOT intersecting.</p><pre class="source" tabindex="0"><code>theorem exists_nontrivial_starFamily_and_non_intersecting_fin_four :
+    Nontrivial (Fin 4) ∧
+      (starFamily (0 : Fin 4) 2 : Set (Finset (Fin 4))).Sized 2 ∧
+      (starFamily (0 : Fin 4) 2 : Set (Finset (Fin 4))).Intersecting ∧
+      #(starFamily (0 : Fin 4) 2) = 3 ∧
+      #(Finset.univ.filter (fun a : Fin 4 ↦ finCyclicArc 4 2 a ∈ starFamily (0 : Fin 4) 2)) = 2 ∧
+      (({finCyclicArc 4 2 0, finCyclicArc 4 2 2} : Finset (Finset (Fin 4))) :
+        Set (Finset (Fin 4))).Sized 2 ∧
+      ¬ (({finCyclicArc 4 2 0, finCyclicArc 4 2 2} : Finset (Finset (Fin 4))) :
+        Set (Finset (Fin 4))).Intersecting</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L678">Source · L678 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-957f75641f4f1b8e">
+<h3><a href="#d-957f75641f4f1b8e">PaperLib.Finset.exists_nontrivial_non_star_sized_intersecting_fin_four</a></h3>
+<p>Middle-slice non-star extremal witness (n = 2 * r = 4): on the nontrivial ground set Fin 4 with r = 2, the triangle {{0, 1}, {1, 2}, {0, 2}} is 2-uniform and intersecting of maximum Erdős–Ko–Rado cardinality 3, yet has empty total intersection and differs from starFamily x₀ 2 for every x₀ : Fin 4.</p><pre class="source" tabindex="0"><code>theorem exists_nontrivial_non_star_sized_intersecting_fin_four :
+    let 𝒜 : Finset (Finset (Fin 4))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L705">Source · L705 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc804b0d66ff794c">
+<h3><a href="#d-bc804b0d66ff794c">PaperLib.Finset.exists_nontrivial_threshold_sharpness_fin_three</a></h3>
+<p>Concrete [Nontrivial] threshold-sharpness witness on Fin 3 at r = 2 (3 &lt; 2 * 2): the complete 2-uniform slice Finset.univ.powersetCard 2 is 2-sized and intersecting of size 3 &gt; (3 - 1).choose (2 - 1) = 2.</p><pre class="source" tabindex="0"><code>theorem exists_nontrivial_threshold_sharpness_fin_three :
+    Nontrivial (Fin 3) ∧
+      ((Finset.univ.powersetCard 2 : Finset (Finset (Fin 3))) : Set (Finset (Fin 3))).Sized 2 ∧
+      ((Finset.univ.powersetCard 2 : Finset (Finset (Fin 3))) :
+        Set (Finset (Fin 3))).Intersecting ∧
+      (Fintype.card (Fin 3) - 1).choose (2 - 1) &lt;
+        #(Finset.univ.powersetCard 2 : Finset (Finset (Fin 3)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Vendor/PaperLib/Combinatorics/SetFamily/ErdosKoRado.lean#L727">Source · L727 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><span class="ref muted">Mathlib.Combinatorics.SetFamily.Intersecting</span><span class="ref muted">Mathlib.Data.Finset.Slice</span><span class="ref muted">Mathlib.Algebra.BigOperators.Group.Finset.Piecewise</span><span class="ref muted">Mathlib.Algebra.Order.BigOperators.Group.Finset</span><span class="ref muted">Mathlib.Combinatorics.KatonaCircle</span></details>
+<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/PaperLib.Combinatorics.SimpleGraph.Kneser/">PaperLib.Combinatorics.SimpleGraph.Kneser</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

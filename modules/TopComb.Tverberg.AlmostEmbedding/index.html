@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Tverberg.AlmostEmbedding · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>AlmostEmbedding</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Almost embeddings: the constraint lemma and the join step</h1>
+<p>A continuous map f : Δ_N → ℝ^d is an *almost r-embedding* if no r pairwise disjoint faces of Δ_N have images with a common point (TopComb.IsAlmostEmb) [Sk16, §1.2]. The topological Tverberg conjecture says that there is no almost r-embedding Δ_{(r-1)(d+1)} → ℝ^d.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Tverberg.AlmostEmbedding</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-aee64a9d09af4a9a">
+<h3><a href="#d-aee64a9d09af4a9a">TopComb.IsAlmostEmb</a></h3>
+<p>f : Δ_N → ℝ^d is an *almost r-embedding*: it is continuous on Δ_N, and no r pairwise disjoint nonempty faces of Δ_N have images with a common point [Sk16, §1.2].</p><pre class="source" tabindex="0"><code>def IsAlmostEmb {N d : ℕ} (r : ℕ) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) : Prop :=
+  ContinuousOn f (Simplex N) ∧
+    ∀ σ : Fin r → Finset (Fin (N + 1)), (∀ i, (σ i).Nonempty) →
+      (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) → ¬ ImagesMeet f σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34869379e25b2168">
+<h3><a href="#d-34869379e25b2168">TopComb.exists_isAlmostEmb_of_eq</a></h3>
+<p>An almost embedding of Δ_N is one of Δ_{N&#39;} when N = N&#39; (transport along the equality).</p><pre class="source" tabindex="0"><code>theorem exists_isAlmostEmb_of_eq {N N&#39; d : ℕ} (h : N = N&#39;) :
+    (∃ F : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsAlmostEmb r F) →
+      ∃ F : (Fin (N&#39; + 1) → ℝ) → Fin d → ℝ, IsAlmostEmb r F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b4e318018764f8cd">
+<h3><a href="#d-b4e318018764f8cd">TopComb.skelWeight</a></h3>
+<p>ρ(x) = ∑_{|S| = k+2} ∏_{v ∈ S} x_v. On Δ_M it vanishes exactly on the k-skeleton (TopComb.skelWeight_eq_zero, TopComb.card_supp_le_of_skelWeight_eq_zero).</p><pre class="source" tabindex="0"><code>def skelWeight {M : ℕ} (k : ℕ) (x : Fin (M + 1) → ℝ) : ℝ :=
+  ∑ S ∈ (univ : Finset (Fin (M + 1))).powersetCard (k + 2), ∏ v ∈ S, x v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cea3ce69663c1a57">
+<h3><a href="#d-cea3ce69663c1a57">TopComb.continuous_skelWeight</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_skelWeight {M : ℕ} (k : ℕ) : Continuous (skelWeight (M := M) k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0bc019b1b90f3440">
+<h3><a href="#d-0bc019b1b90f3440">TopComb.skelWeight_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem skelWeight_eq_zero {M k : ℕ} {x : Fin (M + 1) → ℝ} (hs : #(supp x) ≤ k + 1) :
+    skelWeight k x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf5756c8b557f39f">
+<h3><a href="#d-bf5756c8b557f39f">TopComb.card_supp_le_of_skelWeight_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_supp_le_of_skelWeight_eq_zero {M k : ℕ} {x : Fin (M + 1) → ℝ} (hx : ∀ v, 0 ≤ x v)
+    (h0 : skelWeight k x = 0) : #(supp x) ≤ k + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f26f8ee24e04719">
+<h3><a href="#d-1f26f8ee24e04719">TopComb.exists_card_le_of_disjoint</a></h3>
+<p>Pigeonhole: among r pairwise disjoint subsets of a set with (k+2)r − 1 elements, one has at most k + 1 elements.</p><pre class="source" tabindex="0"><code>theorem exists_card_le_of_disjoint {M k : ℕ} (hM : M + 2 = (k + 2) * r)
+    (σ : Fin r → Finset (Fin (M + 1))) (hdisj : ∀ i j, i ≠ j → Disjoint (σ i) (σ j)) :
+    ∃ i, #(σ i) ≤ k + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-634e063baa35cdd2">
+<h3><a href="#d-634e063baa35cdd2">TopComb.constraint_lemma</a></h3>
+<p>The constraint lemma [Gromov, 2.9.c; Blagojević–Frick–Ziegler, Lem. 4.1 (iii), 4.2; Sk16, Lemma 1.8; AKS, Lemma 2.1]. Let M = (k+2)r − 2. If some continuous map Δ_M → ℝ^d maps no r pairwise disjoint faces of dimension ≤ k to a common point (an almost r-embedding of the k-skeleton, extended to Δ_M), then there is an almost r-embedding Δ_M → ℝ^{d+1}.</p><pre class="source" tabindex="0"><code>theorem constraint_lemma {k d : ℕ} (hr : 1 ≤ r)
+    (h : ¬ TopPrescribableAt r d ((k + 2) * r - 2) (fun _ =&gt; k)) :
+    ∃ F : (Fin ((k + 2) * r - 2 + 1) → ℝ) → Fin (d + 1) → ℝ, IsAlmostEmb r F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Tverberg.lean#L25">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ba8b28063862afda">
+<h3><a href="#d-ba8b28063862afda">TopComb.constraint_lemma&#39;</a></h3>
+<p>The constraint lemma for any N with N = (k+2)r − 2.</p><pre class="source" tabindex="0"><code>theorem constraint_lemma&#39; {k d N : ℕ} (hr : 1 ≤ r) (hN : N = (k + 2) * r - 2)
+    (h : ¬ TopPrescribableAt r d N (fun _ =&gt; k)) :
+    ∃ F : (Fin (N + 1) → ℝ) → Fin (d + 1) → ℝ, IsAlmostEmb r F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b2b62dad2151f221">
+<h3><a href="#d-b2b62dad2151f221">TopComb.lowSet</a></h3>
+<p>The vertices 0, …, N of Δ_{N&#39;}.</p><pre class="source" tabindex="0"><code>def lowSet (N N&#39; : ℕ) : Finset (Fin (N&#39; + 1)) := univ.filter fun w =&gt; (w : ℕ) &lt; N + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd52abc18e6bffe8">
+<h3><a href="#d-cd52abc18e6bffe8">TopComb.lowSet_eq_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowSet_eq_map (h : N + 1 ≤ N&#39; + 1) : lowSet N N&#39; = univ.map (Fin.castLEEmb h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e19cfa06bf97eb56">
+<h3><a href="#d-e19cfa06bf97eb56">TopComb.sum_castLE_eq_sum_lowSet</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_castLE_eq_sum_lowSet (h : N + 1 ≤ N&#39; + 1) (x : Fin (N&#39; + 1) → ℝ) :
+    ∑ v : Fin (N + 1), x (Fin.castLE h v) = ∑ w ∈ lowSet N N&#39;, x w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4689ca27cc6faea">
+<h3><a href="#d-d4689ca27cc6faea">TopComb.card_compl_lowSet</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_compl_lowSet (h : N&#39; = N + (r - 1)) : #(lowSet N N&#39;)ᶜ = r - 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77fb4cceaa054865">
+<h3><a href="#d-77fb4cceaa054865">TopComb.exists_isAlmostEmb_succ</a></h3>
+<p>Lovász&#39;s join step [de Longueville, Prop. 2.5; Sk16, Remark 1.5 (b)]: an almost r-embedding Δ_N → ℝ^d gives an almost r-embedding Δ_{N+r−1} → ℝ^{d+1}.</p><pre class="source" tabindex="0"><code>theorem exists_isAlmostEmb_succ (hr : 1 ≤ r) {d : ℕ} (hN&#39; : N&#39; = N + (r - 1))
+    {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (hf : IsAlmostEmb r f) :
+    ∃ F : (Fin (N&#39; + 1) → ℝ) → Fin (d + 1) → ℝ, IsAlmostEmb r F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L179">Source · L179 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Tverberg.lean#L32">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1965e4bdcafbc2ad">
+<h3><a href="#d-1965e4bdcafbc2ad">TopComb.exists_isAlmostEmb_add</a></h3>
+<p>Iterating the join step: an almost r-embedding Δ_{(r-1)(d₀+1)} → ℝ^{d₀} gives almost r-embeddings Δ_{(r-1)(d+1)} → ℝ^d for every d ≥ d₀.</p><pre class="source" tabindex="0"><code>theorem exists_isAlmostEmb_add {d₀ : ℕ} (hr : 1 ≤ r)
+    (h0 : ∃ F : (Fin ((r - 1) * (d₀ + 1) + 1) → ℝ) → Fin d₀ → ℝ, IsAlmostEmb r F) (n : ℕ) :
+    ∃ F : (Fin ((r - 1) * (d₀ + n + 1) + 1) → ℝ) → Fin (d₀ + n) → ℝ, IsAlmostEmb r F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Tverberg/AlmostEmbedding.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><a class="ref" href="../../modules/TopComb.Prescribable.Complex/">TopComb.Prescribable.Complex</a><a class="ref" href="../../modules/TopComb.PL.Moves/">TopComb.PL.Moves</a></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.Tverberg.JoinPower/">TopComb.Tverberg.JoinPower</a><a class="ref" href="../../modules/TopComb.Tverberg.Tverberg/">TopComb.Tverberg.Tverberg</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

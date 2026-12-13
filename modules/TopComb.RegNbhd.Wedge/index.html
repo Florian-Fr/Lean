@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.RegNbhd.Wedge · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Wedge</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Wedges: thickened simplices at an apex (C3(b))</h1>
+<p>For an apex a and linearly independent vectors u₀, …, u_{k-1} of ℝ^d (k ≤ d), the simplex {a + ∑ cᵢ uᵢ | cᵢ ≥ 0, ∑ cᵢ ≤ 1} is the zero set of the PL *wedge function*: in coordinates y = L (x - a) with L uᵢ = eᵢ, wedgeFn x = max (0, ∑_{j&lt;k} y_j - 1, max_{j&lt;k} (-y_j), max_{j≥k} |y_j|). Its sublevel set {wedgeFn ≤ ε} is a + {wedgeGauge ε ≤ 1} for a homogeneous PL gauge, positive off 0 (wedgeFn_le_iff, wedgeGauge_pos). Minima of wedge functions at a common apex thus have star-body sublevel sets.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.RegNbhd.Wedge</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-3a7ea1ae9bd7f936">
+<h3><a href="#d-3a7ea1ae9bd7f936">TopComb.RegNbhd.exists_linearEquiv_castLE</a></h3>
+<p>Linearly independent vectors are the images of the first standard basis vectors under a linear automorphism.</p><pre class="source" tabindex="0"><code>theorem exists_linearEquiv_castLE {k : ℕ} (hkd : k ≤ d) {v : Fin k → Fin d → ℝ}
+    (hv : LinearIndependent ℝ v) :
+    ∃ B : (Fin d → ℝ) ≃ₗ[ℝ] (Fin d → ℝ), ∀ i, B (Pi.single (Fin.castLE hkd i) 1) = v i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d1d890e3cc1b88a">
+<h3><a href="#d-8d1d890e3cc1b88a">TopComb.RegNbhd.headSum</a></h3>
+<p>The sum of the first k coordinates.</p><pre class="source" tabindex="0"><code>def headSum (y : Fin d → ℝ) : ℝ := ∑ j : Fin d, if j.val &lt; k then y j else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a74a719c39a2e82b">
+<h3><a href="#d-a74a719c39a2e82b">TopComb.RegNbhd.outCoord</a></h3>
+<p>The j-th &#34;outward&#34; coordinate: -y_j for j &lt; k, |y_j| otherwise.</p><pre class="source" tabindex="0"><code>def outCoord (y : Fin d → ℝ) (j : Fin d) : ℝ := if j.val &lt; k then -y j else |y j|</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ef7b8877293e1ac">
+<h3><a href="#d-9ef7b8877293e1ac">TopComb.RegNbhd.wedgeFn</a></h3>
+<p>The wedge function.</p><pre class="source" tabindex="0"><code>def wedgeFn (x : Fin d → ℝ) : ℝ :=
+  max (max 0 (headSum k (L (x - a)) - 1))
+    ((Finset.univ : Finset (Fin d)).fold max 0 fun j =&gt; outCoord k (L (x - a)) j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6aaa5c1741dcf4e0">
+<h3><a href="#d-6aaa5c1741dcf4e0">TopComb.RegNbhd.wedgeGauge</a></h3>
+<p>The gauge of the ε-sublevel set of the wedge function, about the apex.</p><pre class="source" tabindex="0"><code>def wedgeGauge (ε : ℝ) (v : Fin d → ℝ) : ℝ :=
+  max (headSum k (L v) / (1 + ε))
+    ((Finset.univ : Finset (Fin d)).fold max 0 fun j =&gt; outCoord k (L v) j / ε)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34a14a93b5556efc">
+<h3><a href="#d-34a14a93b5556efc">TopComb.RegNbhd.wedgeFn_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem wedgeFn_nonneg (x : Fin d → ℝ) : 0 ≤ wedgeFn L k a x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1783e67f8c8e5f89">
+<h3><a href="#d-1783e67f8c8e5f89">TopComb.RegNbhd.wedgeFn_le_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem wedgeFn_le_iff {ε : ℝ} (hε : 0 &lt; ε) (x : Fin d → ℝ) :
+    wedgeFn L k a x ≤ ε ↔ wedgeGauge L k ε (x - a) ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-abc54b67d973b062">
+<h3><a href="#d-abc54b67d973b062">TopComb.RegNbhd.wedgeFn_lt_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem wedgeFn_lt_iff {ε : ℝ} (hε : 0 &lt; ε) (x : Fin d → ℝ) :
+    wedgeFn L k a x &lt; ε ↔ wedgeGauge L k ε (x - a) &lt; 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea058176c53cf4e6">
+<h3><a href="#d-ea058176c53cf4e6">TopComb.RegNbhd.headSum_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem headSum_smul (t : ℝ) (y : Fin d → ℝ) : headSum k (t • y) = t * headSum k y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b0ea9a82d4fc55f">
+<h3><a href="#d-7b0ea9a82d4fc55f">TopComb.RegNbhd.outCoord_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem outCoord_smul {t : ℝ} (ht : 0 ≤ t) (y : Fin d → ℝ) (j : Fin d) :
+    outCoord k (t • y) j = t * outCoord k y j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2eed6554f490aef9">
+<h3><a href="#d-2eed6554f490aef9">TopComb.RegNbhd.fold_max_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem fold_max_mul {t : ℝ} (ht : 0 ≤ t) (f : Fin d → ℝ) :
+    (Finset.univ : Finset (Fin d)).fold max 0 (fun j =&gt; t * f j) =
+      t * (Finset.univ : Finset (Fin d)).fold max 0 f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64939e972ca472ea">
+<h3><a href="#d-64939e972ca472ea">TopComb.RegNbhd.wedgeGauge_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem wedgeGauge_smul {ε : ℝ} {t : ℝ} (ht : 0 ≤ t) (v : Fin d → ℝ) :
+    wedgeGauge L k ε (t • v) = t * wedgeGauge L k ε v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be2860ceca4a5dcd">
+<h3><a href="#d-be2860ceca4a5dcd">TopComb.RegNbhd.wedgeGauge_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem wedgeGauge_pos {ε : ℝ} (hε : 0 &lt; ε) {v : Fin d → ℝ} (hv : v ≠ 0) :
+    0 &lt; wedgeGauge L k ε v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f367d77194bd1be4">
+<h3><a href="#d-f367d77194bd1be4">TopComb.RegNbhd.isPiecewiseAffineOn_coord</a></h3>
+<p>Coordinates of L are affine functions.</p><pre class="source" tabindex="0"><code>theorem isPiecewiseAffineOn_coord (j : Fin d) (b : Fin d → ℝ) (V : Set (Fin d → ℝ)) :
+    TauCeti.IsPiecewiseAffineOn (fun x =&gt; L (x - b) j) V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a6514d086f1b6c0">
+<h3><a href="#d-4a6514d086f1b6c0">TopComb.RegNbhd.isPiecewiseAffineOn_fold_max</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPiecewiseAffineOn_fold_max (f : Fin d → (Fin d → ℝ) → ℝ) (V : Set (Fin d → ℝ))
+    (hf : ∀ j, TauCeti.IsPiecewiseAffineOn (f j) V) :
+    TauCeti.IsPiecewiseAffineOn (fun x =&gt; (Finset.univ : Finset (Fin d)).fold max 0
+      fun j =&gt; f j x) V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8fd6e2072bc6e666">
+<h3><a href="#d-8fd6e2072bc6e666">TopComb.RegNbhd.isPiecewiseAffineOn_headSum</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPiecewiseAffineOn_headSum (b : Fin d → ℝ) (V : Set (Fin d → ℝ)) :
+    TauCeti.IsPiecewiseAffineOn (fun x =&gt; headSum k (L (x - b))) V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c60a9bb6e08eaa5b">
+<h3><a href="#d-c60a9bb6e08eaa5b">TopComb.RegNbhd.isPiecewiseAffineOn_outCoord</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPiecewiseAffineOn_outCoord (j : Fin d) (b : Fin d → ℝ) (V : Set (Fin d → ℝ)) :
+    TauCeti.IsPiecewiseAffineOn (fun x =&gt; outCoord k (L (x - b)) j) V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c91936a37dc89603">
+<h3><a href="#d-c91936a37dc89603">TopComb.RegNbhd.isPiecewiseAffineOn_wedgeFn</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPiecewiseAffineOn_wedgeFn (V : Set (Fin d → ℝ)) :
+    TauCeti.IsPiecewiseAffineOn (wedgeFn L k a) V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11960afd5571f7bf">
+<h3><a href="#d-11960afd5571f7bf">TopComb.RegNbhd.isPiecewiseAffineOn_div_const</a></h3>
+<p>Dividing a PL function by a constant.</p><pre class="source" tabindex="0"><code>theorem isPiecewiseAffineOn_div_const {f : (Fin d → ℝ) → ℝ} {V : Set (Fin d → ℝ)}
+    (hf : TauCeti.IsPiecewiseAffineOn f V) (c : ℝ) :
+    TauCeti.IsPiecewiseAffineOn (fun x =&gt; f x / c) V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9bc60bd80a99ac3c">
+<h3><a href="#d-9bc60bd80a99ac3c">TopComb.RegNbhd.isPiecewiseAffineOn_wedgeGauge</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPiecewiseAffineOn_wedgeGauge {ε : ℝ} (V : Set (Fin d → ℝ)) :
+    TauCeti.IsPiecewiseAffineOn (wedgeGauge L k ε) V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L223">Source · L223 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-469252eb5001e01e">
+<h3><a href="#d-469252eb5001e01e">TopComb.RegNbhd.sum_castLE</a></h3>
+<p>Sums over the first k coordinates.</p><pre class="source" tabindex="0"><code>theorem sum_castLE {k : ℕ} (hkd : k ≤ d) (f : Fin d → ℝ) :
+    ∑ i : Fin k, f (Fin.castLE hkd i) = ∑ j : Fin d, if j.val &lt; k then f j else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L232">Source · L232 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f74c07b3d6c81c0">
+<h3><a href="#d-7f74c07b3d6c81c0">TopComb.RegNbhd.eq_sum_single_castLE</a></h3>
+<p>A vector supported on the first k coordinates.</p><pre class="source" tabindex="0"><code>theorem eq_sum_single_castLE {k : ℕ} (hkd : k ≤ d) {y : Fin d → ℝ}
+    (hy : ∀ j : Fin d, k ≤ j.val → y j = 0) :
+    y = ∑ i : Fin k, y (Fin.castLE hkd i) • Pi.single (Fin.castLE hkd i) (1 : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43d317ab6f3d9a79">
+<h3><a href="#d-43d317ab6f3d9a79">TopComb.RegNbhd.apply_sum_single_castLE</a></h3>
+<pre class="source" tabindex="0"><code>theorem apply_sum_single_castLE {k : ℕ} (hkd : k ≤ d) (c : Fin k → ℝ) (j : Fin d) :
+    (∑ i : Fin k, c i • Pi.single (Fin.castLE hkd i) (1 : ℝ)) j =
+      if h : j.val &lt; k then c ⟨j.val, h⟩ else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L263">Source · L263 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9abe6bbbcc047f62">
+<h3><a href="#d-9abe6bbbcc047f62">TopComb.RegNbhd.wedgeFn_eq_zero_iff</a></h3>
+<p>The zero set of a wedge function is the simplex {a + ∑ cᵢ uᵢ | c ≥ 0, ∑ c ≤ 1}.</p><pre class="source" tabindex="0"><code>theorem wedgeFn_eq_zero_iff {k : ℕ} (hkd : k ≤ d) {u : Fin k → Fin d → ℝ}
+    (hL : ∀ i, L (u i) = Pi.single (Fin.castLE hkd i) 1) (a x : Fin d → ℝ) :
+    wedgeFn L k a x = 0 ↔
+      ∃ c : Fin k → ℝ, (∀ i, 0 ≤ c i) ∧ ∑ i, c i ≤ 1 ∧ x = a + ∑ i, c i • u i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/RegNbhd/Wedge.lean#L282">Source · L282 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><a class="ref" href="../../modules/TopComb.RegNbhd.StarBody/">TopComb.RegNbhd.StarBody</a><span class="ref muted">Mathlib.LinearAlgebra.Dimension.RankNullity</span><span class="ref muted">Mathlib.LinearAlgebra.FiniteDimensional.Lemmas</span></details>
+<details><summary>Imported by (2)</summary><a class="ref" href="../../modules/TopComb.RegNbhd.ConeMove/">TopComb.RegNbhd.ConeMove</a><a class="ref" href="../../modules/TopComb.RegNbhd.ConeNbhd/">TopComb.RegNbhd.ConeNbhd</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

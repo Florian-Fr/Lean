@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Embedding.Complexes · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Complexes</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Kneser colorings for skeleta and joins of triples</h1>
+<p>The nonfaces of the k-skeleton of a (2k+2)-simplex pairwise intersect, by counting vertices. For the join of k+1 three-point sets, color each nonface by a triple containing at least two of its vertices. These are the colorings used in Corollary 1.3 of arXiv:2010.11996.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Embedding.Complexes</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-3d14665c4a189795">
+<h3><a href="#d-3d14665c4a189795">TopComb.Embedding.skeleton_kneser_colorable</a></h3>
+<p>A one-coloring for the nonfaces of the simplex skeleton in Corollary 1.3 of arXiv:2010.11996: two nonfaces have at least k+2 of the 2k+3 vertices each, so they intersect.</p><pre class="source" tabindex="0"><code>theorem skeleton_kneser_colorable (k : ℕ) :
+    (kneserGraph ((Cx.full (2*k+2)).skel k).nonfaces).Colorable 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L31">Source · L31 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L361">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-418edc0ba34101ed">
+<h3><a href="#d-418edc0ba34101ed">TopComb.Embedding.tripleBlock</a></h3>
+<p>The i-th triple of consecutive vertices.</p><pre class="source" tabindex="0"><code>def tripleBlock (k : ℕ) (i : Fin (k+1)) : Finset (Fin (3*k+3)) :=
+  univ.image (fun j : Fin 3 =&gt; ⟨3*i.val+j.val, by have := i.isLt; have := j.isLt; omega⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-62ad124b167e5b41">
+<h3><a href="#d-62ad124b167e5b41">TopComb.Embedding.tripleBlock_card_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem tripleBlock_card_le (k : ℕ) (i : Fin (k+1)) : (tripleBlock k i).card ≤ 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4827db5bc408d859">
+<h3><a href="#d-4827db5bc408d859">TopComb.Embedding.threeJoin</a></h3>
+<p>The join of k+1 three-point sets, with vertices grouped into consecutive triples.</p><pre class="source" tabindex="0"><code>def threeJoin (k : ℕ) : Cx (3*k+2) where
+  faces := {s | s.Nonempty ∧ ∀ i : Fin (k+1), (s ∩ tripleBlock k i).card ≤ 1}
+  nonempty_of_mem _ hs := hs.1
+  down_closed _ hs _ hsub hne := ⟨hne, fun i =&gt;
+    (card_le_card (inter_subset_inter hsub subset_rfl)).trans (hs.2 i)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b2ef4555ad3bdaf4">
+<h3><a href="#d-b2ef4555ad3bdaf4">TopComb.Embedding.mem_tripleBlock</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_tripleBlock {k : ℕ} {i : Fin (k+1)} {v : Fin (3*k+3)} :
+    v ∈ tripleBlock k i ↔ v.val / 3 = i.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5d48ff3890943e0">
+<h3><a href="#d-b5d48ff3890943e0">TopComb.Embedding.threeJoin_eq_rainbowComplex</a></h3>
+<p>The join of triples is the rainbow complex of the coloring v ↦ ⌊v/3⌋.</p><pre class="source" tabindex="0"><code>theorem threeJoin_eq_rainbowComplex (k : ℕ) :
+    threeJoin k = rainbowComplex (fun v : Fin (3*k+3) =&gt; (⟨v.val / 3, by omega⟩ : Fin (k+1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L379">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-52a7eea1af442b10">
+<h3><a href="#d-52a7eea1af442b10">TopComb.Embedding.threeJoin_kneser_colorable</a></h3>
+<p>Color a missing face by a triple in which it has at least two vertices. The second coloring used in Corollary 1.3 of arXiv:2010.11996.</p><pre class="source" tabindex="0"><code>theorem threeJoin_kneser_colorable (k : ℕ) :
+    (kneserGraph (threeJoin k).nonfaces).Colorable (k+1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L370">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5d405130d14ab3a2">
+<h3><a href="#d-5d405130d14ab3a2">TopComb.Embedding.sparseProjection_injective</a></h3>
+<p>Dropping two coordinates while subtracting the penultimate one has a kernel whose nonzero vectors have full support on each affine hyperplane of fixed coordinate sum.</p><pre class="source" tabindex="0"><code>theorem sparseProjection_injective {m : ℕ} {x y : Fin (m+2) → ℝ}
+    (hsum : ∑ i, x i = ∑ i, y i) (hzero : ∃ i, x i = 0 ∧ y i = 0)
+    (hproj : ∀ i : Fin m,
+      x i.castSucc.castSucc - x (Fin.last m).castSucc =
+      y i.castSucc.castSucc - y (Fin.last m).castSucc) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fdae5b667a5aea46">
+<h3><a href="#d-fdae5b667a5aea46">TopComb.Embedding.skeletonEmbedding</a></h3>
+<p>An affine projection embedding the first complex of Corollary 1.3 of arXiv:2010.11996 into ℝ^(2k+1).</p><pre class="source" tabindex="0"><code>def skeletonEmbedding (k : ℕ) :
+    C(((Cx.full (2*k+2)).skel k).space, EuclideanSpace ℝ (Fin (2*k+1))) :=
+  ⟨fun x =&gt; WithLp.toLp 2 (fun i =&gt;
+      x.val i.castSucc.castSucc - x.val (Fin.last (2*k+1)).castSucc),
+    (PiLp.continuous_toLp 2 _).comp (continuous_pi fun _ =&gt;
+      ((continuous_apply _).comp continuous_subtype_val).sub
+        ((continuous_apply _).comp continuous_subtype_val))⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c700f669e3b6326">
+<h3><a href="#d-7c700f669e3b6326">TopComb.Embedding.skeletonEmbedding_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem skeletonEmbedding_injective (k : ℕ) : Function.Injective (skeletonEmbedding k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f566417419a8fdb6">
+<h3><a href="#d-f566417419a8fdb6">TopComb.Embedding.skeletonEmbedding_isEmbedding</a></h3>
+<p>The simplex skeleton in Corollary 1.3 of arXiv:2010.11996 admits an embedding in the stated Euclidean dimension.</p><pre class="source" tabindex="0"><code>theorem skeletonEmbedding_isEmbedding (k : ℕ) : IsEmbedding (skeletonEmbedding k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L176">Source · L176 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L388">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d8c1b9d584e7c55c">
+<h3><a href="#d-d8c1b9d584e7c55c">TopComb.Embedding.tripleVertex</a></h3>
+<p>A vertex in the i-th triple.</p><pre class="source" tabindex="0"><code>def tripleVertex (k : ℕ) (i : Fin (k+1)) (j : Fin 3) : Fin (3*k+3) :=
+  ⟨3*i.val+j.val, by have := i.isLt; have := j.isLt; omega⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f8390db291bb005">
+<h3><a href="#d-5f8390db291bb005">TopComb.Embedding.tripleVertex_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem tripleVertex_mem (k : ℕ) (i : Fin (k+1)) (j : Fin 3) :
+    tripleVertex k i j ∈ tripleBlock k i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b765dd0609871983">
+<h3><a href="#d-b765dd0609871983">TopComb.Embedding.tripleVertex_bijective</a></h3>
+<pre class="source" tabindex="0"><code>theorem tripleVertex_bijective (k : ℕ) :
+    Function.Bijective (fun p : Fin (k+1) × Fin 3 =&gt; tripleVertex k p.1 p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f58451771b8567f">
+<h3><a href="#d-9f58451771b8567f">TopComb.Embedding.sparseRow_injective</a></h3>
+<p>A vector supported at at most one index is determined by its total weight and the first moment of its index.</p><pre class="source" tabindex="0"><code>theorem sparseRow_injective {n : ℕ} [NeZero n] {x y : Fin n → ℝ}
+    (hx : (supp x).card ≤ 1) (hy : (supp y).card ≤ 1)
+    (hsum : ∑ i, x i = ∑ i, y i)
+    (hmoment : ∑ i, (i.val : ℝ) * x i = ∑ i, (i.val : ℝ) * y i) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f6f1699e5278adf">
+<h3><a href="#d-9f6f1699e5278adf">TopComb.Embedding.tripleWeight</a></h3>
+<pre class="source" tabindex="0"><code>def tripleWeight (k : ℕ) (x : Fin (3*k+3) → ℝ) (i : Fin (k+1)) : ℝ :=
+  ∑ j : Fin 3, x (tripleVertex k i j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L250">Source · L250 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea549aff3b8bcffc">
+<h3><a href="#d-ea549aff3b8bcffc">TopComb.Embedding.tripleMoment</a></h3>
+<pre class="source" tabindex="0"><code>def tripleMoment (k : ℕ) (x : Fin (3*k+3) → ℝ) (i : Fin (k+1)) : ℝ :=
+  ∑ j : Fin 3, (j.val : ℝ) * x (tripleVertex k i j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L253">Source · L253 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-807a22224963bb32">
+<h3><a href="#d-807a22224963bb32">TopComb.Embedding.tripleWeight_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem tripleWeight_sum (k : ℕ) (x : Fin (3*k+3) → ℝ) :
+    ∑ i, tripleWeight k x i = ∑ v, x v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-babf7ddf9867e4ab">
+<h3><a href="#d-babf7ddf9867e4ab">TopComb.Embedding.threeJoin_row_sparse</a></h3>
+<pre class="source" tabindex="0"><code>theorem threeJoin_row_sparse (k : ℕ) (x : (threeJoin k).space) (i : Fin (k+1)) :
+    (supp (fun j : Fin 3 =&gt; x.val (tripleVertex k i j))).card ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L266">Source · L266 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa9d0931004c0504">
+<h3><a href="#d-aa9d0931004c0504">TopComb.Embedding.threeJoinCoords</a></h3>
+<p>Coordinates for the join of triples: the first k block weights and all k+1 block moments. The last weight is recovered from the total barycentric weight.</p><pre class="source" tabindex="0"><code>def threeJoinCoords (k : ℕ) (x : Fin (3*k+3) → ℝ) (i : Fin (2*k+1)) : ℝ :=
+  if h : i.val &lt; k then tripleWeight k x ⟨i.val, by omega⟩
+  else tripleMoment k x ⟨i.val-k, by have := i.isLt; omega⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L285">Source · L285 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24b300d088d73bff">
+<h3><a href="#d-24b300d088d73bff">TopComb.Embedding.threeJoinCoords_weight</a></h3>
+<pre class="source" tabindex="0"><code>theorem threeJoinCoords_weight (k : ℕ) (x : Fin (3*k+3) → ℝ) (i : Fin k) :
+    threeJoinCoords k x ⟨i.val, by have</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L289">Source · L289 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89501d2e4c8b178e">
+<h3><a href="#d-89501d2e4c8b178e">TopComb.Embedding.threeJoinCoords_moment</a></h3>
+<pre class="source" tabindex="0"><code>theorem threeJoinCoords_moment (k : ℕ) (x : Fin (3*k+3) → ℝ) (i : Fin (k+1)) :
+    threeJoinCoords k x ⟨k+i.val, by have</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L295">Source · L295 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fab3061a327597d2">
+<h3><a href="#d-fab3061a327597d2">TopComb.Embedding.threeJoinEmbedding</a></h3>
+<p>An explicit embedding of the second complex in Corollary 1.3 of arXiv:2010.11996 into ℝ^(2k+1).</p><pre class="source" tabindex="0"><code>def threeJoinEmbedding (k : ℕ) : C((threeJoin k).space, EuclideanSpace ℝ (Fin (2*k+1))) :=
+  ⟨fun x =&gt; WithLp.toLp 2 (threeJoinCoords k x.val),
+    (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i =&gt; by
+      unfold threeJoinCoords
+      split_ifs
+      · exact continuous_finsetSum _ fun j _ =&gt;
+          (continuous_apply _).comp continuous_subtype_val
+      · exact continuous_finsetSum _ fun j _ =&gt;
+          continuous_const.mul ((continuous_apply _).comp continuous_subtype_val))⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-136941921cb1e67f">
+<h3><a href="#d-136941921cb1e67f">TopComb.Embedding.threeJoinEmbedding_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem threeJoinEmbedding_injective (k : ℕ) : Function.Injective (threeJoinEmbedding k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L311">Source · L311 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc4f4d06a52c7f4f">
+<h3><a href="#d-cc4f4d06a52c7f4f">TopComb.Embedding.threeJoinEmbedding_isEmbedding</a></h3>
+<p>The join of triples in Corollary 1.3 of arXiv:2010.11996 admits an embedding in the stated Euclidean dimension.</p><pre class="source" tabindex="0"><code>theorem threeJoinEmbedding_isEmbedding (k : ℕ) : IsEmbedding (threeJoinEmbedding k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Embedding/Complexes.lean#L339">Source · L339 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Embedding.lean#L397">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><a class="ref" href="../../modules/TopComb.Embedding.Constraint/">TopComb.Embedding.Constraint</a><a class="ref" href="../../modules/TopComb.Embedding.Spaces/">TopComb.Embedding.Spaces</a><a class="ref" href="../../modules/TopComb.Kneser.Greedy/">TopComb.Kneser.Greedy</a><a class="ref" href="../../modules/TopComb.Tverberg.Constraints.RainbowComplex/">TopComb.Tverberg.Constraints.RainbowComplex</a></details>
+<details><summary>Imported by (4)</summary><a class="ref" href="../../modules/SpacesOfEmbeddings.Chirality/">SpacesOfEmbeddings.Chirality</a><a class="ref" href="../../modules/CoupledEmbeddability.Bounds/">CoupledEmbeddability.Bounds</a><a class="ref" href="../../modules/FanCovering.Examples/">FanCovering.Examples</a><a class="ref" href="../../modules/QuantifyingDiscontinuity.DeletedPair/">QuantifyingDiscontinuity.DeletedPair</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
