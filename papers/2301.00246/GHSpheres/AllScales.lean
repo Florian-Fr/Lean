@@ -66,7 +66,7 @@ theorem criticalScale_eq_sInf [Nonempty V] (k : ℕ) :
     intro r h0 hr hc
     exact csInf_le hb ⟨h0, (angular_coindex_iff M h0 hr k).mpr hc⟩
 
-/-- The paper's defining infimum for spheres equipped with the actual geodesic metric. -/
+/-- The paper's defining infimum for spheres with the geodesic metric. -/
 theorem cnk_eq_sInf (n k : ℕ) :
     cnk n k = sInf {r : ℝ | ∃ h0 : 0 ≤ r, CoindexGE (ripsAction h0 (fun x : GeoSphere n => -x)
       GeoSphere.isometry_neg) k} := by

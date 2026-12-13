@@ -32,6 +32,11 @@ results of arXiv:1712.03456 in `ErdosKneser`, and the library theorems they rest
 #check ErdosKneser.tcdWitness_wide_weak
 #check ErdosKneser.corollary_5_2_weak
 #check ErdosKneser.corollary_5_2_uniform_weak
+#check ErdosKneser.liftWide
+#check ErdosKneser.isWide_of_image_eq
+#check ErdosKneser.remark_6_1_of_dvd
+#check ErdosKneser.remark_6_1_weak
+#check ErdosKneser.remark_6_1_unit
 #check ErdosKneser.remark_6_2
 #check ErdosKneser.familyColorable_blowup
 #check ErdosKneser.remark_6_2_of_image_mem
@@ -175,6 +180,34 @@ info: 'ErdosKneser.corollary_5_2_uniform_weak' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms ErdosKneser.corollary_5_2_uniform_weak
+
+/--
+info: 'ErdosKneser.isWide_of_image_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ErdosKneser.isWide_of_image_eq
+
+/--
+info: 'ErdosKneser.remark_6_1_of_dvd' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ErdosKneser.remark_6_1_of_dvd
+
+/--
+info: 'ErdosKneser.remark_6_1_weak' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ErdosKneser.remark_6_1_weak
+
+/--
+info: 'ErdosKneser.remark_6_1_unit' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ErdosKneser.remark_6_1_unit
 
 /--
 info: 'ErdosKneser.remark_6_2' depends on axioms:

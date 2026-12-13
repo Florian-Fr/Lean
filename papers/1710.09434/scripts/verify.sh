@@ -51,7 +51,9 @@ mapfile -t paper_modules < <(
 )
 replay_modules=("${paper_modules[@]}" "${shared_modules[@]}" "${vendor_modules[@]}")
 # The library audit also checks the Kneser modules of arXiv:1607.01003.
-audit_modules=(TopComb.Kneser.Greedy TopComb.Kneser.Sarkaria TopComb.Kneser.Hypergraph)
+audit_modules=(TopComb.Kneser.Greedy TopComb.Kneser.Sarkaria TopComb.Kneser.Hypergraph
+  TopComb.Kneser.KrizWidth TopComb.Kneser.StableConjecture TopComb.Kneser.SchrijverCritical
+  TopComb.Kneser.SphereKneser)
 lake --wfail build StableKneser "${replay_modules[@]/#/+}" "${audit_modules[@]/#/+}"
 echo "Paper declarations and transitive axioms"
 lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
@@ -59,6 +61,8 @@ echo "Shared declarations and transitive axioms"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Kneser.lean
 echo "Replaying the paper, shared modules, and Schrijver closure through Lean's kernel"
 # The root module contains imports only; every declaration-bearing module is replayed separately.
+# These targets are leaf modules, so direct replay checks the same modules as the CLI.
 printf '%s\n' "${replay_modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" \
+    sh -c 'STABLE_KNESER_REPLAY_MODULE="$1" lean KernelReplay.lean' _
 echo "Paper, shared stable-Kneser modules, and Schrijver closure verification passed."

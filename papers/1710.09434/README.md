@@ -40,6 +40,7 @@ machine-readable form.
 | Lemma 5.1 (Volovikov, cited), linear representation spheres | `lemma_5_1`, `TopComb.exists_eq_zero_of_representation` | [`Box.lean`](StableKneser/Box.lean), [`Volovikov/Representation.lean`](../../lib/TopComb/Volovikov/Representation.lean) |
 | Theorem 5.2 | `theorem_5_2`, `theorem_5_2_not_colorable`, `theorem_5_2_chromatic` | [`Box.lean`](StableKneser/Box.lean) |
 | Example 5.3, chromatic and affine assertions | `example_5_3_chromatic`, `example_5_3_affine` | [`Box.lean`](StableKneser/Box.lean) |
+| Example 5.3, prime-power obstruction | `example_5_3_no_map` | [`Box.lean`](StableKneser/Box.lean) |
 | Theorem 5.4 | `theorem_5_4` | [`DeletedJoin.lean`](StableKneser/DeletedJoin.lean) |
 
 **Not formalized:** the paths-and-cycles cases of Theorem 3.3 and Theorem 3.8, which need the
@@ -48,12 +49,11 @@ Engström's connectivity criterion for general constraint graphs; Lemma 5.1 for 
 and mod-`p` acyclicity, which needs the Serre spectral sequence and the localization theorem for
 the Borel construction; Remarks 3.7 and 4.4, which cite other results; the comparison of the two
 defects for triangulated balls, which needs, for every `d`, a triangulated `d`-ball with an
-embedding in `ℝ^d` and two disjoint facets; and the characterization of continuous maps in
-Example 5.3: their nonexistence for prime powers is `TopComb.ozaydinInput` with
-`TopComb.boxSpace_complete_eq_J` (a one-line restatement), while their existence for `r` with two
-distinct prime divisors is Özaydin's theorem for `𝔖_r`, which the library has only in its `ℤ/r`
-form (`TopComb.OzaydinCyclicInput`). Conjecture 3.9 is a proposition only. Conjecture 4.11 is not
-stated, following the counterexamples of H. R. Daneshpajouh in
+embedding in `ℝ^d` and two disjoint facets; and the existence of continuous maps in Example 5.3
+for `r` with two distinct prime divisors, which needs Özaydin's theorem for the full symmetric
+group on the deleted join, available in the library only for the cyclic group
+(`TopComb.OzaydinCyclicInput`). Conjecture 3.9 is a proposition only. Conjecture 4.11 is not stated,
+following the counterexamples of H. R. Daneshpajouh in
 [arXiv:2203.03019](https://arxiv.org/abs/2203.03019).
 
 ## Definitions
@@ -67,6 +67,7 @@ stated, following the counterexamples of H. R. Daneshpajouh in
 | Restriction of a family | `TopComb.restrictFamily` | [`Restriction.lean`](../../lib/TopComb/Kneser/Restriction.lean) |
 | Alternating union | `alternatingClass`, `IsAlternatingStableUnion` | [`Alternating.lean`](StableKneser/Alternating.lean) |
 | Box complex and hypergraph colorings | `TopComb.boxSpace`, `TopComb.HypergraphColorable`, `TopComb.hypergraphChromatic` | [`Box.lean`](../../lib/TopComb/Kneser/Box.lean) |
+| `𝔖_r`-map to `W_r^{⊕c} ∖ {0}` | `TopComb.IsSrMap`, `TopComb.W`, `TopComb.Wne` | [`Defs.lean`](../../lib/TopComb/Basic/Defs.lean), [`Rep.lean`](../../lib/TopComb/Basic/Rep.lean) |
 | Deleted join | `TopComb.deletedJoin` | [`DeletedJoinConstraint.lean`](../../lib/TopComb/Kneser/DeletedJoinConstraint.lean) |
 | Conjecture 3.9 | `Conjecture_3_9` | [`Basic.lean`](StableKneser/Basic.lean) |
 
@@ -92,7 +93,8 @@ union is `σ`. Stability uses cyclic distance in the original ground set.
 row supports and total mass one. Every partial transversal of the row supports must extend to
 an edge of `H`; this gives the faces of the complete multipartite hypergraphs in the paper's
 definition. The symmetric group permutes rows. `W r c` is the sum-zero row representation,
-and `Wne r c` removes the zero vector.
+and `Wne r c` removes the zero vector. `IsSrMap` records continuity on the domain, membership
+in the target and equivariance under the full symmetric group.
 
 **Connectivity.** `TopologicalSpace.IsConnBelow m X` expresses `(m - 1)`-connectivity,
 with `m = 0` meaning nonemptiness. This includes the degree `-1` case in Theorem 5.2.
@@ -131,10 +133,11 @@ This convention is confirmed by the author.
 abelian `p`-group. A `G`-map to `S(V)` is encoded as a `G`-map to `V` without zeros. This reading is
 confirmed by the author.
 
-**Example 5.3.** The printed affine-map target is `W_r^{⊕c} ∖ {0}`;
-`example_5_3_affine` uses the intended `W_r^{⊕(c-1)} ∖ {0}`. This reading is confirmed
-by the author. The statements assume `r ≥ 2`, and `example_5_3_affine` also `c ≥ 2`; for
-`r = 1` the singleton edges admit no proper coloring, and for `c = 1` the box complex is empty.
+**Example 5.3.** The printed affine and continuous-map targets are `W_r^{⊕c} ∖ {0}`;
+`example_5_3_affine` and `example_5_3_no_map` use the intended `W_r^{⊕(c-1)} ∖ {0}`.
+This reading is confirmed by the author. The statements assume `r ≥ 2` (for
+`example_5_3_no_map` through `IsPrimePow r`); for `r = 1` the singleton edges admit no proper
+coloring. The two map obstructions also assume `c ≥ 2`; for `c = 1` the box complex is empty.
 This convention is confirmed by the author.
 
 ## Beyond the paper
@@ -170,9 +173,11 @@ This package requires [`lib/`](../../lib/README.md) and
   (`tverbergCx_avoidMatching`);
 * `TopComb.Kneser.Box`, `TopComb.Kneser.CompleteBox` and `TopComb.Kneser.SphereTransfer` for
   the box complex and the deleted join (`le_hypergraphChromatic_of_box_connBelow`,
-  `not_exists_affine_complete_boxMap`, `exists_deletedJoin_sphereMap`), with
-  `TopComb.Volovikov.volovikovInput` for the prime-power representation obstruction and
-  `TopComb.exists_eq_zero_of_representation` for Lemma 5.1;
+  `not_exists_affine_complete_boxMap`, `boxSpace_complete_eq_J`,
+  `exists_deletedJoin_sphereMap`), with `TopComb.Volovikov.volovikovInput` for the prime-power
+  representation obstruction and `TopComb.exists_eq_zero_of_representation` for Lemma 5.1;
+* `TopComb.Volovikov.Ozaydin` and `TopComb.Basic.Rep` for the continuous prime-power obstruction
+  of Example 5.3 (`TopComb.ozaydinInput`, `TopComb.exists_srMap_SW_iff`);
 * `IntersectionPatterns.example_4_11`, through the packages for arXiv:1502.00947 and
   arXiv:2612.02152, for the non-prime-power remarks;
 * the vendored Schrijver theorem and colorful Carathéodory theorem in `PaperLib`, with
@@ -191,6 +196,11 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 of this package through Lean's kernel with `leanchecker`. It also runs the library audit
 `Audit/Kneser.lean` and replays the shared stable-family, matching, box-complex, and deleted-join
 modules and the vendored Schrijver closure.
+The replay uses [`KernelReplay.lean`](KernelReplay.lean), which calls the installed
+`leanchecker` implementation's `replayFromImports` directly for each module, avoiding repeated
+search-path scans. Each module runs in a separate process; `REPLAY_JOBS` sets the number of
+parallel replay processes and defaults to `1`. The driver is not imported by any mathematical
+module.
 [`verification.log`](verification.log) is the output of a run.
 
 ## Layout
@@ -204,6 +214,7 @@ StableKneser/Obstructions.lean  the non-prime-power remarks
 StableKneser/Box.lean           Volovikov's lemma and the box-complex theorem
 StableKneser/DeletedJoin.lean   the free sphere map on a deleted join
 Audit.lean                     statements and axiom checks
+KernelReplay.lean              kernel replay of one module, run by scripts/verify.sh
 scripts/verify.sh              verification of this package
 ```
 

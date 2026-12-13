@@ -5,10 +5,11 @@
 
 The package formalizes Theorems 1.5 and 4.1, all lemmas, Proposition 3.2, Corollaries 1.2, 1.3,
 1.4, 5.3 and 5.5, Remark 6.1 and every row of Figure 1, with the unnumbered claims of Sections 1,
-2 and 5 on free actions, chirality and configuration spaces of manifolds. Corollary 1.1 is
-formalized for the manifold `ℝP²` and for the six- and nine-vertex complexes, and for the manifold
-`ℂP²` its lower bound; the rest is listed under "Not formalized". Corollary 5.3 is stated with an
-additional hypothesis, an embedding of `M` into `ℝ^{p+1}`; see "Differences from the paper".
+2 and 5 on free actions, chirality and configuration spaces of manifolds, including the chirality
+of embeddings `ℝP² → ℝ⁴`. Corollary 1.1 is formalized for the manifold `ℝP²` and for the six- and
+nine-vertex complexes, and for the manifold `ℂP²` its lower bound; the rest is listed under "Not
+formalized". Corollary 5.3 is stated with an additional hypothesis, an embedding of `M` into
+`ℝ^{p+1}`; see "Differences from the paper".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -20,6 +21,7 @@ machine-readable form.
 | Paper | Lean | File |
 | --- | --- | --- |
 | Section 1, free action on `Emb_ℓ` | `emb_action_free_iff` | [`Basic.lean`](SpacesOfEmbeddings/Basic.lean) |
+| Section 1.1, chirality of `ℝP² → ℝ⁴` | `rp2_embeddings_chiral`, `rp2_embeddings_not_isotopic_mirror` | [`Chirality.lean`](SpacesOfEmbeddings/Chirality.lean) |
 | Corollary 1.1, manifold `ℝP²` | `corollary_1_1_rp2_manifold` | [`Projective.lean`](SpacesOfEmbeddings/Projective.lean) |
 | Corollary 1.1, manifold `ℂP²`, lower bound | `corollary_1_1_cp2_manifold_lower` | [`Projective.lean`](SpacesOfEmbeddings/Projective.lean) |
 | Corollary 1.1, six-vertex complex | `corollary_1_1_rp2` | [`Projective.lean`](SpacesOfEmbeddings/Projective.lean) |
@@ -60,13 +62,14 @@ manifolds beyond the combinatorial properties `remark_6_1` assumes; the remark o
 relating `coind Emb_d(X, ℝ^d) = 0` for odd `d` to chirality, which is not part of this
 formalization (with the reading of "mirror image" used in Section 2, it would follow from Lemma 2.1,
 since for odd `d` the composite of two reflections negates an even number of coordinates and is
-joined to the identity by rotations); the cited background (results of Simon, Flapan,
-Flapan–Weaver, Auckly–Sadykov and Skopenkov on chirality, isotopy extension in the smooth category,
-that every knot is isotopic to the unknot, that every homeomorphism of `ℝP²` is isotopic to the
-identity, Smale's sphere eversion, the Hurwitz–Radon formula `ρ(p+1) = 2^b + 8c` and Adams'
-vector field theorem, the vector-bundle form of skew-linear maps, the example of Gitler and Lam, and
-the uniqueness of the minimal triangulations by Kühnel and Lassmann), because the results above do
-not use it.
+joined to the identity by rotations); the cited chirality claim for `ℂP² → ℝ⁷` in Section 1.1,
+because the transfer from the nine-vertex complex requires a continuous injection
+`|Σ_{ℂP²}| → ℂP²`; the other cited background (results of Simon, Flapan, Flapan–Weaver and
+Skopenkov on chirality, isotopy extension in the smooth category, that every knot is isotopic to
+the unknot, that every homeomorphism of `ℝP²` is isotopic to the identity, Smale's sphere
+eversion, the Hurwitz–Radon formula `ρ(p+1) = 2^b + 8c` and Adams' vector field theorem, the
+vector-bundle form of skew-linear maps, the example of Gitler and Lam, and the uniqueness of the
+minimal triangulations by Kühnel and Lassmann), because the results above do not use it.
 
 ## Definitions
 
@@ -139,6 +142,15 @@ confirmed by the author.
 almost-embeddings is empty. `figure1Table` is the printed table, with `−1` for the blank entries.
 
 ## Differences from the paper
+
+**Section 1.1, chirality of `ℝP² → ℝ⁴`.** The paper states that no embedding of `ℝP²` into `ℝ⁴`
+is isotopic to its mirror image. The paper's mirror image is the composite with an
+orientation-reversing homeomorphism of `ℝ⁴`; the Lean statements use the reflection of the first
+coordinate. `rp2_embeddings_chiral` rules out a path from an embedding `f` to
+`embFlip (TauCeti.RealProjectiveSpace 2) 4 1 f` in the compact-open embedding space.
+`rp2_embeddings_not_isotopic_mirror` rules out a jointly continuous map `I × ℝP² → ℝ⁴` whose
+slices are embeddings, from `f` to `flipFirst 4 1 ∘ f`; currying such an isotopy gives a path, as
+in Lemma 2.1. This reading is confirmed by the author.
 
 **Corollary 1.1.** The paper states the formulas for `Emb_d(ℝP², ℝ^d)` and `Emb_d(ℂP², ℝ^d)`
 for `d ≥ 1` and notes that they hold for the almost-embedding spaces of the minimal
@@ -281,7 +293,7 @@ SpacesOfEmbeddings/DivisionAlgebra.lean   Hurwitz–Radon bilinear constructions
 SpacesOfEmbeddings/Bounds.lean            sphere and simplex-boundary coindex
 SpacesOfEmbeddings/Isotopy.lean           jointly continuous isotopies
 SpacesOfEmbeddings/Main.lean              coloring and constraint-map obstructions
-SpacesOfEmbeddings/Chirality.lean         Corollaries 1.2, 1.3 and complete graphs
+SpacesOfEmbeddings/Chirality.lean         Corollaries 1.2, 1.3, `ℝP² → ℝ⁴` and complete graphs
 SpacesOfEmbeddings/Projective.lean        Corollary 1.1
 SpacesOfEmbeddings/Configuration.lean     Lemma 5.2 and Corollary 5.3
 SpacesOfEmbeddings/Smooth.lean            Lemma 5.4 and Corollary 5.5

@@ -7,8 +7,10 @@ In the stated dimension ranges, a continuous injective map between Euclidean spa
 points to a noncollinear trapezoid or sends three points to a line. The formalization follows
 version 2 of the paper ([arXiv:2109.05985v2](https://arxiv.org/abs/2109.05985v2)) and covers
 Theorems 1 and 3, Corollaries 2, 4, 7 and 11, Lemmas 5, 6 and 10, Definition 8, equations (1)
-and (2), the elementary examples of Section 3, and the numerical comparison with Theorem 9.
-Theorem 9, which the paper cites from another work, is listed under "Not formalized".
+and (2), the elementary examples of Section 3 and the observation of Cohen and Handel quoted
+there, the numerical comparison with Theorem 9, and the cases of Theorem 9 that follow from these
+results. Theorem 9 in general, which the paper cites from another work, is listed under "Not
+formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -31,17 +33,22 @@ machine-readable form.
 | Lemma 10, projective-chart equivalence | `lemma10` | [`Regular.lean`](Trapezoid/Regular.lean) |
 | Corollary 11, no 4-regular maps below the bound | `cor11`, `cor11_min` | [`RegularCorollary.lean`](Trapezoid/RegularCorollary.lean) |
 | Section 3, moment curve and small values | `momentCurve_regular`, `regularDimension_line`, `regularDimension_two`, `regularDimension_three` | [`RegularExamples.lean`](Trapezoid/RegularExamples.lean) |
+| Section 3 (Cohen–Handel, cited), configurations to frames | `cohen_handel` | [`CohenHandel.lean`](Trapezoid/CohenHandel.lean) |
 | Equation (2), weighted evaluation map | `weightedEvaluation_injOn`, `boltyansky_ryzhkov_shashkin` | [`WeightedEvaluation.lean`](Trapezoid/WeightedEvaluation.lean) |
 | Comparison with Theorem 9 | `theorem9Bound_four`, `comparison_two_pow_sub_two`, `unbounded_comparison_equal`, `comparison_large_two_pow` | [`Comparison.lean`](Trapezoid/Comparison.lean) |
+| Theorem 9 (BCCLZ, cited), the cases `k ≤ 3`, `d = 1`, and `k = 4` with `2^t − e ≤ ρ̄(d)` | `theorem_9_le_three`, `theorem_9_line`, `theorem_9_four` | [`TheoremNine.lean`](Trapezoid/TheoremNine.lean) |
 
-**Not formalized:** Theorem 9, the bound of Blagojević, Cohen, Crabb, Lück and Ziegler (BCCLZ),
-which the paper cites from another work. The comparisons of §3 are arithmetic about its formula:
-`theorem9Bound` is the right-hand side `(d−e−1)(k−α(k)) + e(α(k)−ε(k)) + k`, and
+**Not formalized:** Theorem 9 in general, the bound of Blagojević, Cohen, Crabb, Lück and Ziegler
+(BCCLZ), which the paper cites from another work. The comparisons of §3 are arithmetic about its
+formula: `theorem9Bound` is the right-hand side `(d−e−1)(k−α(k)) + e(α(k)−ε(k)) + k`, and
 `theorem9Bound_four`, `comparison_two_pow_sub_two`, `unbounded_comparison_equal` and
 `comparison_large_two_pow` compare it, for `k = 4`, with the bound of Corollary 11: the two bounds
 agree at every `d = 2^ℓ − 2` for `ℓ ≥ 2`; on powers of two from 32 onward, the quoted bound equals
-`3*d+1` and is stronger. No lower bound on `n(d,k)` is derived from Theorem 9. The author has
-confirmed that leaving Theorem 9 unformalized is fine.
+`3*d+1` and is stronger. No lower bound on `n(d,k)` is derived from Theorem 9. Conversely, the cases
+of Theorem 9 that follow from the results above are proved: `theorem_9_le_three` (`k ≤ 3`, where the
+bound is `1`, `d + 1`, `d + 2`, the values of `n(d,k)`), `theorem_9_line` (`d = 1`, the bound
+`k = n(1,k)`) and `theorem_9_four` (`k = 4` when `2^t − e ≤ ρ̄(d)`, from Corollary 11). The author
+has confirmed that leaving Theorem 9 in general unformalized is fine.
 
 ## Definitions
 
@@ -50,6 +57,8 @@ confirmed that leaving Theorem 9 unformalized is fine.
 | inscribed trapezoids, collinear triples | `InscribesTrapezoid`, `InscribesNondegenerateTrapezoid`, `ThreeCollinear` | [`Defs.lean`](Trapezoid/Defs.lean) |
 | test map, parallel chords | `testMap`, `weightedChord` | [`Defs.lean`](Trapezoid/Defs.lean) |
 | Definition 8, `k`-regular and affinely `j`-regular maps | `IsKRegular`, `IsAffRegular` | [`Regular.lean`](Trapezoid/Regular.lean) |
+| configuration space `F_k(ℝ^d)`, Stiefel manifold `V_k(ℝ^n)` | `OrderedConfiguration`, `IndependentFrame` | [`CohenHandel.lean`](Trapezoid/CohenHandel.lean) |
+| the map `F_k(ℝ^d) → V_k(ℝ^n)` of a `k`-regular map | `IsKRegular.frameMap` | [`CohenHandel.lean`](Trapezoid/CohenHandel.lean) |
 | least target dimension `n(d,k)` | `regularDimension` | [`RegularDimension.lean`](Trapezoid/RegularDimension.lean) |
 | Hurwitz–Radon number `ρ(d)` | `TauCeti.radonHurwitz` | [`PaperLib/AlgebraicTopology/Sphere/RadonHurwitz.lean`](../../lib/Vendor/PaperLib/AlgebraicTopology/Sphere/RadonHurwitz.lean) |
 | least power of two `≥ ρ(d)` | `ceilingRho` | [`HurwitzBinary.lean`](Trapezoid/HurwitzBinary.lean) |
@@ -64,6 +73,12 @@ be collinear.
 
 **Regularity.** `IsKRegular k f` and `IsAffRegular j g` are the notions of Definition 8;
 `regularDimension d k` is the least target dimension `n(d,k)` of a `k`-regular map.
+
+**Configurations and frames.** `OrderedConfiguration k d`, the space `F_k(ℝ^d)`, is the subspace
+of injective maps `Fin k → E d`; `IndependentFrame k n`, the space `V_k(ℝ^n)`, is the subspace of
+linearly independent families `Fin k → E n`. Both carry the left permutation action
+`(σ • x)(i) = x(σ⁻¹(i))`. `IsKRegular.frameMap` is the continuous map that applies the regular map
+to each coordinate.
 
 **Hurwitz–Radon numbers.** `ρ(d)` is the Hurwitz–Radon number `radonHurwitz d`, and
 `ceilingRho d` is the least power of two greater than or equal to it.
@@ -130,8 +145,10 @@ Trapezoid/Regular.lean, RegularDimension.lean, RegularObstruction.lean
                                      Definition 8, Lemma 10, least target dimensions
 Trapezoid/RegularCorollary.lean      Corollary 11
 Trapezoid/RegularExamples.lean       the small examples of Section 3
+Trapezoid/CohenHandel.lean           the equivariant configuration-to-frame map of Section 3
 Trapezoid/WeightedEvaluation.lean    equation (2) and the Boltyansky–Ryzhkov–Shashkin bound
 Trapezoid/Comparison.lean            the comparison with Theorem 9
+Trapezoid/TheoremNine.lean           the cases of Theorem 9 that follow from the package
 Audit.lean                           statements and axiom checks
 scripts/verify.sh                    verification of this package
 ```

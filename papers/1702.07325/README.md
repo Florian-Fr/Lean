@@ -10,9 +10,10 @@ one-cent error margins (§4) and the example of §6. The package also formalizes
 KKM results and the fair-division corollaries of §3 of M. Asada, F. Frick, V. Pisharody, M. Polevy,
 D. Stoner, L. H. Tsang, Z. Wellner, *Fair division and generalizations of Sperner- and KKM-type
 results* ([arXiv:1701.04955v1](https://arxiv.org/abs/1701.04955v1)), which the package
-[`papers/1701.04955`](../1701.04955/README.md) restates in the numbering of 1701.04955, and
-Lemma 3.1 of that paper, Sperner's lemma. The path-following algorithm of §5 and the questions of
-§6 are listed under "Not formalized".
+[`papers/1701.04955`](../1701.04955/README.md) restates in the numbering of 1701.04955,
+Lemma 3.1 of that paper, Sperner's lemma, and Theorem 3.5 of that paper, Bapat's colorful
+Sperner lemma, with Bapat's count of at least `(d+1)!` colorful pairs of facets and orderings.
+The path-following algorithm of §5 and the questions of §6 are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -34,6 +35,8 @@ machine-readable form.
 | Theorem 3 (Babson), labels on a common simplex | `thm3` | [`Babson.lean`](SecretPreferences/Babson.lean) |
 | §6, the six lattice triangles | `example_hull_iff`, `example_labelings` | [`Example.lean`](SecretPreferences/Example.lean) |
 | Lemma 3.1 of 1701.04955, Sperner's lemma | `sperner_parity` | [`Parity.lean`](SecretPreferences/Parity.lean) |
+| Theorem 3.5 of 1701.04955 (Bapat), colorful Sperner lemma | `bapat` | [`Bapat.lean`](SecretPreferences/Bapat.lean) |
+| §3 of 1701.04955, Bapat's count of `(d+1)!` pairs | `bapat_count` | [`Bapat.lean`](SecretPreferences/Bapat.lean) |
 | Theorem 3.3 of 1701.04955 (Gale), and its dual | `colorful_kkm`, `dual_colorful_kkm` | [`FairDivision.lean`](SecretPreferences/FairDivision.lean) |
 | Corollary 3.4 of 1701.04955, envy-free cake division | `cake_cutting` | [`FairDivision.lean`](SecretPreferences/FairDivision.lean) |
 | Theorem 3.6 of 1701.04955, strong colorful KKM | `strong_colorful_kkm` | [`FairDivision.lean`](SecretPreferences/FairDivision.lean) |
@@ -45,8 +48,7 @@ machine-readable form.
 **Not formalized:** the path-following algorithm of §5 and its termination, which are algorithmic
 (the surjectivity they prove is formalized by another argument, from Brouwer's fixed point
 theorem); Questions 1 and 2 of §6, which are open-ended questions rather than statements; the
-other sections of 1701.04955 (Sections 2 and 4) and the Bapat statements, which are outside this
-package.
+other sections of 1701.04955 (Sections 2 and 4), which are outside this package.
 
 ## Definitions
 
@@ -81,6 +83,12 @@ definitions, exported into the `SecretPreferences` namespace.
 is the entire standard simplex. Sperner labels (`TopComb.FairDivision.IsSpernerLabeling`) lie in
 the positive coordinate support of each vertex, so the corner `e_i` has label `i`. The labels and
 rooms `1, …, n` of the paper are `0, …, n − 1` in Lean.
+
+**Facets and orderings.** In Bapat's theorem and count, an ordering `v₀, …, v_d` of the vertices
+of a facet `σ` is a tuple `v : Fin (d + 1) → ℝ^{d+1}` whose image is `σ`; as `σ` has `d + 1`
+vertices, `v` is a bijection onto them. Bapat's count is a lower bound for the `Set.ncard` of
+the set of colorful pairs `(σ, v)`; `ncard` is `0` for infinite sets, so the bound also shows
+that the set is finite.
 
 ## Differences from the paper
 
@@ -117,6 +125,8 @@ its convex hull exactly when it consists of `(2,0,0)`, one of `(0,2,0)`, `(1,1,0
 | Triangulations of the simplex of any mesh | `TopComb.FairDivision.exists_fine_triangulation` | [`FairDivision/FineTriangulation.lean`](../../lib/TopComb/FairDivision/FineTriangulation.lean) |
 | Open-set companion of the closed-cover matching | `TopComb.FairDivision.open_cover_matching` | [`FairDivision/OpenCover.lean`](../../lib/TopComb/FairDivision/OpenCover.lean) |
 | KKM covers characterized by positive supports | `isKKMCover_iff` | [`FairDivision.lean`](SecretPreferences/FairDivision.lean) |
+| Bapat's count, oriented form: the signed count is exactly `(d+1)!` | `TopComb.FairDivision.sum_sign_mul_colorDet` | [`FairDivision/Bapat.lean`](../../lib/TopComb/FairDivision/Bapat.lean) |
+| Combinatorial Stokes formula for vertex maps to vectors | `TopComb.FairDivision.sum_sign_mul_det` | [`FairDivision/Bapat.lean`](../../lib/TopComb/FairDivision/Bapat.lean) |
 
 `TopComb.FairDivision.sperner` is the existence form of Sperner's lemma, returning an actual fully
 labeled facet. `TopComb.FairDivision.toSimplexTriangulation`: every finite geometric triangulation
@@ -124,7 +134,17 @@ of the simplex is pure, has at most two facets on each ridge, and its boundary r
 the coordinate facets, so the door-counting argument applies to it.
 `TopComb.FairDivision.open_cover_matching` uses distance to the complement with a separate
 whole-space case. `isKKMCover_iff`: a KKM cover is a closed family covering every point
-by a label in its positive support.
+by a label in its positive support. `TopComb.FairDivision.sum_sign_mul_colorDet`: weight each
+colorful pair `(σ, v)` by the sign of the determinant of the coordinates of `v₀, …, v_d` times
+the sign of the color permutation `j ↦ c_j(v_j)`; the weights sum to `(d+1)!`, which gives
+Bapat's count (each pair contributes `±1`). This is the form of Bapat's theorem stated by Meunier
+and Su (arXiv:1801.02044, §4). Its proof applies
+`TopComb.FairDivision.sum_sign_mul_det`: for a map `g` from the vertices to vectors with
+constant coordinate sum `s` and `g(v)_a = 0` whenever `v_a = 0`, the facet orderings `w`, weighted
+by their orientation, have `∑ det[g(w₀), …, g(w_d)] = (d+1)! s^{d+1}`. The count is a count of
+pairs, not of color permutations: a color permutation need not be realized by any pair (`d = 1`,
+one interior vertex `m`, `c₀ = (0, 0, 1)`, `c₁ = (0, 1, 1)` on `(e₀, m, e₁)` realize only the
+identity, by two pairs).
 
 ## Dependencies
 
@@ -146,6 +166,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `Pseudomanifold.lean`: triangulations of the simplex as PaperLib `Geometry.SimplexTriangulation`s
   and Sperner parity, through the vendored PaperLib modules `Pseudomanifold`, `Sperner`,
   `KuhnTriangulation` and `SimplexTriangulation` (see `lib/Vendor/PaperLib/NOTICE`);
+* `Bapat.lean`: the combinatorial Stokes formula, the inclusion–exclusion over subsets of the
+  labelings, and Bapat's theorem and count;
 * `FineTriangulation.lean`: triangulations of any mesh, from Tau Ceti's subdivision theorem;
 * `KKM.lean`: `simplexFace`, `IsKKMCover`, `IsDualKKMCover`, the strong colorful KKM theorems,
   `colorful_kkm`, `dual_colorful_kkm`; and `Basic.lean`;
@@ -167,10 +189,10 @@ of this package through Lean's kernel with `leanchecker`. It also runs the libra
 [`Audit/FairDivision.lean`](../../lib/Audit/FairDivision.lean) and replays the modules of
 `lib/TopComb/FairDivision`, the Tau Ceti Brouwer, interpolation and subdivision modules and the
 vendored PaperLib modules used here. The package uses Mathlib's set-valued simplex API; its
-deprecation linter is disabled locally in `Babson.lean`, `Discrete.lean`, `Example.lean`,
-`FairDivision.lean`, `Multiplicity.lean`, `Parity.lean`, `Rental.lean` and `ThreeRoommates.lean`,
-and all other warning and proof gates remain enabled. [`verification.txt`](verification.txt) is
-the output of a run.
+deprecation linter is disabled locally in `Babson.lean`, `Bapat.lean`, `Discrete.lean`,
+`Example.lean`, `FairDivision.lean`, `Multiplicity.lean`, `Parity.lean`, `Rental.lean` and
+`ThreeRoommates.lean`, and all other warning and proof gates remain enabled.
+[`verification.txt`](verification.txt) is the output of a run.
 
 ## Layout
 
@@ -184,6 +206,7 @@ SecretPreferences/Parity.lean          Sperner's lemma, parity form (§2)
 SecretPreferences/ThreeRoommates.lean  the three-roommate rule and two labelings (§3)
 SecretPreferences/Example.lean         the example of §6
 SecretPreferences/FairDivision.lean    the KKM and cake-cutting results of 1701.04955, §3
+SecretPreferences/Bapat.lean           Bapat's theorem and count (1701.04955, §3)
 SecretPreferences/Basic.lean, Surjectivity.lean, Weighted.lean, ClosedCover.lean, OpenCover.lean,
   Interpolation.lean, Sperner.lean     paper-facing names for the library's fair-division core
 Audit.lean                             statements and axiom checks

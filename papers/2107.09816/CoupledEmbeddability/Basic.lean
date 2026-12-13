@@ -1,5 +1,9 @@
-import TopComb.Coupled.Biskew
-import TopComb.Coupled.Constructions
+module
+
+public import TopComb.Coupled.Biskew
+public import TopComb.Coupled.Constructions
+
+@[expose] public section
 
 /-!
 # Bilinear maps, biskew maps, and configuration spaces

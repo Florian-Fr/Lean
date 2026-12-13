@@ -9,7 +9,7 @@ export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 echo "Toolchain"
 lake env lean --version
 targets=(TopComb)
-for vendor in PaperLib; do
+for vendor in PaperLib Cslib CslibFrontier; do
   if [[ -d "Vendor/$vendor" ]]; then
     targets+=("$vendor")
   fi
@@ -29,7 +29,7 @@ lake env bash -eu -c '
   { find TopComb -name "*.lean";
     if [ -d Vendor ]; then
       (cd Vendor
-       for vendor in PaperLib; do
+       for vendor in PaperLib Cslib CslibFrontier; do
          if [ -d "$vendor" ]; then
            find "$vendor" -name "*.lean"
          fi

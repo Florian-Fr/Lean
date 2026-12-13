@@ -481,3 +481,21 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ProjectiveCodes.remark_6_2_theorem_12
+
+#check ProjectiveCodes.remark_4_2_circle
+/-- info: 'ProjectiveCodes.remark_4_2_circle' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.remark_4_2_circle
+
+#check ProjectiveCodes.lemma_2_2_optimal
+/-- info: 'ProjectiveCodes.lemma_2_2_optimal' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.lemma_2_2_optimal
+
+#check ProjectiveCodes.circle_coindexGE_odd
+/-- info: 'ProjectiveCodes.circle_coindexGE_odd' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.circle_coindexGE_odd

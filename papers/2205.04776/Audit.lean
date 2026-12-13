@@ -10,6 +10,12 @@ results of arXiv:2205.04776 in `ColorfulWords`, and the library theorems they re
 #check ColorfulWords.example_5
 #check ColorfulWords.isColorfulWord_pair_iff
 #check ColorfulWords.hasColorful_pair_iff_alt
+#check ColorfulWords.WordRepresents
+#check ColorfulWords.IsWordRepresentable
+#check ColorfulWords.hasColorful_singleton_iff
+#check ColorfulWords.wordRepresents_iff_of_represents
+#check ColorfulWords.remark_6
+#check ColorfulWords.remark_6_cliqueFree
 #check ColorfulWords.theorem_14
 #check ColorfulWords.exists_two_le_choose_lt
 #check ColorfulWords.theorem_1
@@ -50,6 +56,22 @@ results of arXiv:2205.04776 in `ColorfulWords`, and the library theorems they re
 /-- info: 'ColorfulWords.hasColorful_pair_iff_alt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms ColorfulWords.hasColorful_pair_iff_alt
+
+/-- info: 'ColorfulWords.hasColorful_singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.hasColorful_singleton_iff
+
+/-- info: 'ColorfulWords.wordRepresents_iff_of_represents' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.wordRepresents_iff_of_represents
+
+/-- info: 'ColorfulWords.remark_6' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.remark_6
+
+/-- info: 'ColorfulWords.remark_6_cliqueFree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.remark_6_cliqueFree
 
 /-- info: 'ColorfulWords.theorem_14' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

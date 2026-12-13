@@ -3,9 +3,10 @@ version: v0.4
 project:
   name: Secretive roommates and strong colorful KKM in Lean
   description: All three numbered theorems of arXiv:1702.07325, with Sperner's lemma in parity form,
-    the discrete one-cent form of Theorem 1, the three-roommate rule and the example of section 6, and
-    the strong colorful KKM, dual KKM, and fair-division results from section 3 of arXiv:1701.04955. All
-    results are proved with standard Lean axioms and no conditional mathematical inputs.
+    the discrete one-cent form of Theorem 1, the three-roommate rule and the example of section 6,
+    and the strong colorful KKM, dual KKM, and fair-division results and Bapat's colorful Sperner
+    lemma with Bapat's count from section 3 of arXiv:1701.04955. All results are proved with
+    standard Lean axioms and no conditional mathematical inputs.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -37,21 +38,23 @@ sources:
   - Zoe Wellner
   id: arXiv:1701.04955
   type: article
-  location: 'Section 3: Lemma 3.1 (Sperner parity), Theorems 3.6 and 3.8, Corollaries 3.4, 3.7, and 3.9,
-    and the ordinary colorful KKM consequences.'
+  location: 'Section 3: Lemma 3.1 (Sperner parity), Theorem 3.5 (Bapat) and the count of at least
+    (d+1)! pairs of facets and orderings stated after it, Theorems 3.6 and 3.8, Corollaries 3.4,
+    3.7, and 3.9, and the ordinary colorful KKM consequences.'
   relationship: formalizes
   author_endorsement: participated
-  note: Only the specified section 3 results are included; sections 2 and 4 and the Bapat statements are
-    not claimed.
+  note: Only the specified section 3 results are included; sections 2 and 4 are not claimed.
 related_formalizations:
 - id: ../../lib
   relationship: builds-on
-  note: 'Required by path. TopComb.FairDivision provides the shared core in eleven modules: Basic, Surjectivity,
-    Weighted, ClosedCover, OpenCover, Interpolation, Sperner, Demand (free_mem_demand), KKM (the KKM and
-    dual KKM covers, simplexFace, the strong colorful KKM theorems, colorful_kkm, dual_colorful_kkm),
-    Pseudomanifold (triangulations of the simplex as PaperLib SimplexTriangulations, Sperner parity, through
-    the vendored PaperLib modules) and FineTriangulation (triangulations of any mesh). This package restates
-    these theorems under its own names.'
+  note: 'Required by path. TopComb.FairDivision provides the shared core in twelve modules: Basic,
+    Surjectivity, Weighted, ClosedCover, OpenCover, Interpolation, Sperner, Demand
+    (free_mem_demand), KKM (the KKM and dual KKM covers, simplexFace, the strong colorful KKM
+    theorems, colorful_kkm, dual_colorful_kkm), Pseudomanifold (triangulations of the simplex as
+    PaperLib SimplexTriangulations, Sperner parity, through the vendored PaperLib modules), Bapat
+    (the colorful Sperner lemma of Bapat and its count, through a combinatorial Stokes formula) and
+    FineTriangulation (triangulations of any mesh). This package restates these theorems under its
+    own names.'
 - id: https://github.com/leanprover-community/mathlib4
   relationship: builds-on
   note: Pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842, Lean v4.36.0. Uses finite Hall matching, compactness,
@@ -69,10 +72,10 @@ classification:
   - 54H25
 status:
   scope: Theorems 1–3 of 1702.07325, Sperner's lemma in parity form, the discrete one-cent form of
-    Theorem 1, the three-roommate rule, the example of section 6, and the specified strong colorful KKM
-    and fair-division results of 1701.04955 section 3 are proved. The path-following algorithm of
-    section 5 and its termination, the questions of section 6, and the other sections of 1701.04955 are
-    outside scope.
+    Theorem 1, the three-roommate rule, the example of section 6, and the specified strong colorful
+    KKM and fair-division results and Bapat's theorem and count of 1701.04955 section 3 are proved.
+    The path-following algorithm of section 5 and its termination, the questions of section 6, and
+    the other sections of 1701.04955 are outside scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -119,6 +122,12 @@ status:
   - declaration: SecretPreferences.sperner_parity
     file: SecretPreferences/Parity.lean
     sorry_count: 0
+  - declaration: SecretPreferences.bapat
+    file: SecretPreferences/Bapat.lean
+    sorry_count: 0
+  - declaration: SecretPreferences.bapat_count
+    file: SecretPreferences/Bapat.lean
+    sorry_count: 0
   - declaration: SecretPreferences.theorem_1_discrete
     file: SecretPreferences/Discrete.lean
     sorry_count: 0
@@ -163,9 +172,11 @@ fidelity:
     triples is stated as a characterization of the sets of at most three lattice points whose hull
     contains y. This reading is confirmed by the author.
     Encodings: prices and consecutive cake-piece lengths are points of stdSimplex; triangulations
-    are finite Mathlib geometric simplicial complexes covering the standard simplex; the KKM cover
-    sets live in the ambient coordinate space and are closed there, which for subsets of the simplex
-    is the paper's condition.
+    are finite Mathlib geometric simplicial complexes covering the standard simplex; an ordering of
+    the vertices of a facet is a tuple whose image is the facet, and Bapat's count bounds the ncard
+    of the set of colorful pairs of facets and orderings; the KKM cover sets live in the ambient
+    coordinate space and are closed there, which for subsets of the simplex is the paper's
+    condition.
 review:
   status: agent-reviewed
   notes: Independent agents checked source statements against the papers, demand-set closedness, cyclic
@@ -197,6 +208,14 @@ alignment:
   - source: 1701.04955, Lemma 3.1 (Sperner parity)
     lean: sperner_parity
     module: SecretPreferences/Parity.lean
+    status: proved
+  - source: 1701.04955, Theorem 3.5 (Bapat)
+    lean: bapat
+    module: SecretPreferences/Bapat.lean
+    status: proved
+  - source: 1701.04955, section 3, Bapat's count of at least (d+1)! pairs
+    lean: bapat_count
+    module: SecretPreferences/Bapat.lean
     status: proved
   - source: 1701.04955, Theorem 3.6
     lean: strong_colorful_kkm

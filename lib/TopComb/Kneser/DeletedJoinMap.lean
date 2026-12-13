@@ -11,6 +11,9 @@ The vector-space construction in Theorem 5.4 of arXiv:1710.09434 is obtained by 
 the given map and averaging over the acting finite group. Pairing the extension with the
 color constraint gives a nonzero map to the sum of the original representation and
 `W_r^{⊕c}`. This construction applies directly to continuous maps.
+
+`exists_deletedJoinMap_of_constraint` pairs the extension with any constraint whose zeros on the
+larger deleted join lie in the smaller one, as in Lemma 4.1 of arXiv:2310.17065.
 -/
 
 @[expose] public section
@@ -85,6 +88,26 @@ theorem exists_deletedJoin_equivariant_extension [TietzeExtension.{0} E]
   intro g
   rw [hK _ (tupAct_mem_deletedJoin (α g) hz), hK z hz, he g z hz]
 
+/-- Pair an equivariant extension with an abstract constraint `φ` whose zeros on the larger
+deleted join lie in the smaller one: the extension `F` of a nonvanishing equivariant map `f` on
+`deletedJoin r K` satisfies `(F z, φ z) ≠ 0` on `deletedJoin r L`. This is the step of
+Theorem 5.4 of arXiv:1710.09434 for any constraint; Lemma 4.1 of arXiv:2310.17065 uses it with
+the constraint given by a box-complex map. -/
+theorem exists_deletedJoinMap_of_constraint [TietzeExtension.{0} E]
+    (α : G →* Equiv.Perm (Fin r)) (ρ : G →* (E ≃ₗᵢ[ℝ] E)) {K L : Cx n} {E' : Type*} [Zero E']
+    (φ : (Fin r → Fin (n + 1) → ℝ) → E')
+    (hφ : ∀ z ∈ deletedJoin r L, φ z = 0 → z ∈ deletedJoin r K)
+    (f : (Fin r → Fin (n + 1) → ℝ) → E) (hf : ContinuousOn f (deletedJoin r K))
+    (he : ∀ g z, z ∈ deletedJoin r K → f (tupAct (α g) z) = ρ g (f z))
+    (hne : ∀ z ∈ deletedJoin r K, f z ≠ 0) :
+    ∃ F : (Fin r → Fin (n + 1) → ℝ) → E, Continuous F ∧
+      (∀ g z, F (tupAct (α g) z) = ρ g (F z)) ∧ Set.EqOn F f (deletedJoin r K) ∧
+      ∀ z ∈ deletedJoin r L, (F z, φ z) ≠ 0 := by
+  obtain ⟨F, hFc, hFe, hFf⟩ := exists_deletedJoin_equivariant_extension α ρ K f hf he
+  refine ⟨F, hFc, hFe, hFf, fun z hz hzero => ?_⟩
+  have hzK := hφ z hz (congrArg Prod.snd hzero)
+  exact hne z hzK ((hFf hzK).symm.trans (congrArg Prod.fst hzero))
+
 /-- Pair an equivariant extension with a color constraint. The resulting continuous map
 avoids zero in `E ⊕ W_r^{⊕c}`. This is the vector-space form of Theorem 5.4 of
 arXiv:1710.09434, valid for any finite group acting on the join labels. -/
@@ -99,15 +122,11 @@ theorem exists_deletedJoinMap [TietzeExtension.{0} E]
       (∀ g z, (F (tupAct (α g) z)).1 = ρ g (F z).1 ∧
         ((F (tupAct (α g) z)).2 : Fin r → Fin c → ℝ) = tupAct (α g) (F z).2) ∧
       ∀ z ∈ deletedJoin r K, F z = (f z, 0) := by
-  obtain ⟨F, hFc, hFe, hFf⟩ := exists_deletedJoin_equivariant_extension α ρ K f hf he
   obtain ⟨g, hgc, hgW, hge, hgzero⟩ := exists_deletedJoinConstraint hKL hc
-  refine ⟨fun z => (F z, ⟨g z, mem_Wsub.2 (hgW z)⟩),
-    hFc.prodMk (hgc.subtype_mk _), ?_, ?_, ?_⟩
-  · intro z hz hzero
-    have hg0 : g z = 0 := congrArg (fun y : E × Wsub r c => (y.2 : Fin r → Fin c → ℝ)) hzero
-    have hzK := (hgzero z hz).1 hg0
-    have hF0 : F z = 0 := congrArg Prod.fst hzero
-    exact hne z hzK ((hFf hzK).symm.trans hF0)
+  let φ : (Fin r → Fin (n + 1) → ℝ) → Wsub r c := fun z => ⟨g z, mem_Wsub.2 (hgW z)⟩
+  obtain ⟨F, hFc, hFe, hFf, hne'⟩ := exists_deletedJoinMap_of_constraint α ρ φ
+    (fun z hz h0 => (hgzero z hz).1 (congrArg Subtype.val h0)) f hf he hne
+  refine ⟨fun z => (F z, φ z), hFc.prodMk (hgc.subtype_mk _), hne', ?_, ?_⟩
   · intro h z
     exact ⟨hFe h z, hge (α h) z⟩
   · intro z hz

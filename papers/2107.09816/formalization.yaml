@@ -4,7 +4,8 @@ project:
   name: "Coupled embeddability in Lean"
   description: >-
     Coupled embeddings and almost-embeddings, nonsingular bilinear constructions,
-    embedding-space coindex, and finite-complex obstructions from nonface colorings.
+    embedding-space coindex, finite-complex obstructions from nonface colorings,
+    and coupled embedding dimensions for projective planes.
   authors:
     - "AI coding agents under the direction of Florian Frick"
   responsible_maintainers:
@@ -18,10 +19,12 @@ sources:
     id: "arXiv:2107.09816"
     type: "article"
     location: >-
-      v1, Remark 1.5; Theorem 1.9; Lemmas 2.1-2.3 and 2.9; Corollaries 2.4, 2.6 and 2.7;
-      Propositions 2.5 and 2.13; Remark 2.10; Lemmas 4.2, 4.3 and 4.6; Corollaries 4.4 and 4.8;
-      Proposition 4.5; Theorem 4.7; Corollary 4.9, parts (1), (2), (5) for the six- and
-      nine-vertex triangulations.
+      v1, Remark 1.5; Theorem 1.9; Lemmas 2.1-2.3 and 2.9; Corollaries 2.4, 2.6, 2.7 and 2.11;
+      Propositions 2.5 and 2.13; Remark 2.10; Example 3.4; Definitions 3.7 and 3.8 and
+      Proposition 3.9 in local coordinates; Lemmas 4.2, 4.3 and 4.6;
+      Corollaries 4.4 and 4.8; Proposition 4.5; Theorem 4.7; Corollary 4.9 for finite complexes,
+      part (1) for the manifold RP^2 and the upper bound of part (2) for the manifold CP^2
+      when k is not divisible by eight.
     relationship: "formalizes"
     author_endorsement: "participated"
 related_formalizations:
@@ -30,7 +33,8 @@ related_formalizations:
     note: >-
       TopComb supplies the coupled-embedding topic, embedding-space coindex, nonface constraint
       maps, crosspolytope configurations, the Hopf and Ramos zero theorems, nonsingular bilinear
-      maps and the stretched moment curve.
+      maps, the stretched moment curve, sphere configurations in manifold charts,
+      and projective-plane embeddings.
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
@@ -46,9 +50,11 @@ classification:
 status:
   scope: >-
     Theorem 1.9 for finite complexes, universal and for the named complexes; the bilinear,
-    biskew and configuration-space results of Section 2; the nonface-coloring and coindex
-    obstructions of Section 4; and the exact dimensions of Corollary 4.9, with the projective
-    planes represented by their six- and nine-vertex triangulations.
+    biskew and configuration-space results of Section 2, including Corollary 2.11 for nonempty
+    charted spaces of positive dimensions; Example 3.4; Proposition 3.9 in local coordinates;
+    the nonface-coloring and coindex obstructions of Section 4; the exact dimensions of
+    Corollary 4.9 for finite complexes and for the manifold RP^2 paired with a sphere;
+    and the upper bound of Corollary 4.9(2) for the manifold CP^2 when k is not divisible by eight.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -119,8 +125,20 @@ status:
     - declaration: "CoupledEmbeddability.remark_2_10"
       file: "CoupledEmbeddability/Basic.lean"
       sorry_count: 0
+    - declaration: "CoupledEmbeddability.corollary_2_11"
+      file: "CoupledEmbeddability/Manifolds.lean"
+      sorry_count: 0
     - declaration: "CoupledEmbeddability.proposition_2_13"
       file: "CoupledEmbeddability/Basic.lean"
+      sorry_count: 0
+    - declaration: "CoupledEmbeddability.example_3_4"
+      file: "CoupledEmbeddability/ProjectiveManifolds.lean"
+      sorry_count: 0
+    - declaration: "CoupledEmbeddability.proposition_3_9"
+      file: "CoupledEmbeddability/Local.lean"
+      sorry_count: 0
+    - declaration: "CoupledEmbeddability.proposition_3_9_at"
+      file: "CoupledEmbeddability/Local.lean"
       sorry_count: 0
     - declaration: "CoupledEmbeddability.lemma_4_2"
       file: "CoupledEmbeddability/Main.lean"
@@ -161,6 +179,9 @@ status:
     - declaration: "CoupledEmbeddability.corollary_4_9_1_lower"
       file: "CoupledEmbeddability/Bounds.lean"
       sorry_count: 0
+    - declaration: "CoupledEmbeddability.corollary_4_9_1_manifold"
+      file: "CoupledEmbeddability/ProjectiveManifolds.lean"
+      sorry_count: 0
     - declaration: "CoupledEmbeddability.corollary_4_9_2_multiple"
       file: "CoupledEmbeddability/Sharp.lean"
       sorry_count: 0
@@ -172,6 +193,9 @@ status:
       sorry_count: 0
     - declaration: "CoupledEmbeddability.corollary_4_9_2_lower_nonmultiple"
       file: "CoupledEmbeddability/Bounds.lean"
+      sorry_count: 0
+    - declaration: "CoupledEmbeddability.corollary_4_9_2_manifold_upper"
+      file: "CoupledEmbeddability/ProjectiveManifolds.lean"
       sorry_count: 0
     - declaration: "CoupledEmbeddability.corollary_4_9_3"
       file: "CoupledEmbeddability/Sharp.lean"
@@ -215,10 +239,19 @@ fidelity:
     quantifies over finite complexes of dimensions at most p and q; this convention is confirmed
     by the author. Corollary 2.4 writes the positive embedding dimensions as p+1 and q+1; this
     convention is confirmed by the author. Remark 2.10 is stated as injectivity of the slice
-    differences. Corollary 4.4 assumes positive simplex dimensions; this convention is confirmed
-    by the author. Proposition 4.5 assumes a compact Hausdorff source; this convention is
-    confirmed by the author. Corollary 4.9(1), (2), (5) is stated for the six- and nine-vertex
-    triangulations rp2Six and cp2Nine, without the manifold identifications. Theorem 4.7 and
+    differences. Corollary 2.11 assumes nonempty manifolds of positive dimensions, as the paper
+    implicitly does, written as charted spaces modelled on R^(p+1) and R^(q+1); the spheres are S^p
+    and S^q; this convention is confirmed by the author. Proposition 3.9 reads coupled
+    nonsingularity as the second formulation of the printed definition, the second derivative
+    nonzero on all pairs (u,0), (0,v), which the proof uses, rather than the condition on the
+    partial derivatives in some local coordinates; it is stated in local coordinates for maps that
+    are twice continuously differentiable on an open subset of R^m x R^n; this reading is
+    confirmed by the author. Corollary 4.4 assumes positive simplex dimensions; this convention is
+    confirmed by the author. Proposition 4.5 assumes a compact Hausdorff source; this convention
+    is confirmed by the author. Corollary 4.9(1) and (2) have statements for the six- and
+    nine-vertex triangulations of RP^2 and CP^2. Part (1) is also stated for the manifold RP^2.
+    For the manifold CP^2, only the upper bound of part (2) is stated, with target dimension
+    8(floor(k/8)+1), the printed value when k is not divisible by eight. Theorem 4.7 and
     Corollary 4.8 write the paper's nonnegative differences as N = p+c+1. Exact dimensions are
     encoded as existence if and only if the target dimension is at least the stated bound.
     Proposition 2.13 uses equivariant sphere-map witnesses for coindex lower bounds.
@@ -227,8 +260,7 @@ review:
   notes: >-
     The statements and definitions are compared with arXiv:2107.09816v1. Audit.lean checks the
     paper declarations, lib/Audit/Coupled.lean checks the shared coupled-embedding declarations,
-    and scripts/verify.sh runs the build, guarded axiom checks and kernel replays. The review
-    fixes were made by Claude Code.
+    and scripts/verify.sh runs the build, guarded axiom checks and kernel replays.
 alignment:
   namespace: "CoupledEmbeddability"
   statements:
@@ -316,9 +348,25 @@ alignment:
       lean: "remark_2_10"
       module: "CoupledEmbeddability/Basic.lean"
       status: "proved"
+    - source: "Corollary 2.11"
+      lean: "corollary_2_11"
+      module: "CoupledEmbeddability/Manifolds.lean"
+      status: "proved"
     - source: "Proposition 2.13"
       lean: "proposition_2_13"
       module: "CoupledEmbeddability/Basic.lean"
+      status: "proved"
+    - source: "Example 3.4"
+      lean: "example_3_4"
+      module: "CoupledEmbeddability/ProjectiveManifolds.lean"
+      status: "proved"
+    - source: "Proposition 3.9, in local coordinates"
+      lean: "proposition_3_9"
+      module: "CoupledEmbeddability/Local.lean"
+      status: "proved"
+    - source: "Proposition 3.9, in local coordinates"
+      lean: "proposition_3_9_at"
+      module: "CoupledEmbeddability/Local.lean"
       status: "proved"
     - source: "Lemma 4.2 (Ramos, cited)"
       lean: "lemma_4_2"
@@ -372,6 +420,10 @@ alignment:
       lean: "corollary_4_9_1_lower"
       module: "CoupledEmbeddability/Bounds.lean"
       status: "proved"
+    - source: "Corollary 4.9(1), manifold RP^2"
+      lean: "corollary_4_9_1_manifold"
+      module: "CoupledEmbeddability/ProjectiveManifolds.lean"
+      status: "proved"
     - source: "Corollary 4.9(2), nine-vertex complex"
       lean: "corollary_4_9_2_multiple"
       module: "CoupledEmbeddability/Sharp.lean"
@@ -388,6 +440,13 @@ alignment:
       lean: "corollary_4_9_2_lower_nonmultiple"
       module: "CoupledEmbeddability/Bounds.lean"
       status: "proved"
+    - source: "Corollary 4.9(2), manifold CP^2, upper bound"
+      lean: "corollary_4_9_2_manifold_upper"
+      module: "CoupledEmbeddability/ProjectiveManifolds.lean"
+      status: "proved"
+      note: >-
+        The upper bound for the manifold CP^2; it is the printed value when k is not divisible by
+        eight.
     - source: "Corollary 4.9(3)"
       lean: "corollary_4_9_3"
       module: "CoupledEmbeddability/Sharp.lean"
@@ -444,12 +503,6 @@ alignment:
       status: "not-formalized"
       note: >-
         Cites a nonsingular biskew map of Gitler and Lam.
-    - source: "Corollary 2.11"
-      lean: ""
-      module: ""
-      status: "not-formalized"
-      note: >-
-        Needs an embedded sphere of dimension dim X - 1 in a topological manifold X.
     - source: "Theorem 3.1 and Remark 3.2"
       lean: ""
       module: ""
@@ -462,12 +515,6 @@ alignment:
       status: "not-formalized"
       note: >-
         A question.
-    - source: "Example 3.4"
-      lean: ""
-      module: ""
-      status: "not-formalized"
-      note: >-
-        Concerns the manifold RP^2.
     - source: "Theorem 3.5"
       lean: ""
       module: ""
@@ -480,16 +527,15 @@ alignment:
       status: "not-formalized"
       note: >-
         A conjecture.
-    - source: "Proposition 3.9"
+    - source: "Corollary 4.9(2), lower bounds for the manifold CP^2"
       lean: ""
       module: ""
       status: "not-formalized"
       note: >-
-        Concerns second derivatives of smooth maps.
-    - source: "Corollary 4.9(1), (2), (5), manifolds RP^2 and CP^2"
+        Requires a continuous injection from `cp2Nine.space` to the manifold CP^2.
+    - source: "Corollary 4.9(2), upper bound for the manifold CP^2 when 8 divides k"
       lean: ""
       module: ""
       status: "not-formalized"
       note: >-
-        Requires the homeomorphisms of RP^2 and CP^2 with the realizations of the six- and
-        nine-vertex triangulations.
+        Requires an embedding of CP^2 into R^7.

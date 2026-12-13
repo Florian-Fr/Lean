@@ -13,7 +13,9 @@ lake env lean --version
 # arXiv:1710.09434).
 lake build ErdosKneser TopComb.Kneser.Greedy TopComb.Kneser.Sarkaria TopComb.Kneser.Hypergraph \
   TopComb.Kneser.AlmostBounds TopComb.Kneser.StableBounds TopComb.Kneser.StableProduct \
-  TopComb.Kneser.CompleteBox TopComb.Kneser.SphereTransfer TopComb.Tverberg.HellMatching
+  TopComb.Kneser.CompleteBox TopComb.Kneser.SphereTransfer TopComb.Tverberg.HellMatching \
+  TopComb.Kneser.KrizWidth TopComb.Kneser.StableConjecture TopComb.Kneser.SchrijverCritical \
+  TopComb.Kneser.SphereKneser
 echo "Declarations and transitive axioms"
 lake env lean -DwarningAsError=true Audit.lean
 lake env lean -DwarningAsError=true ../../lib/Audit/Kneser.lean

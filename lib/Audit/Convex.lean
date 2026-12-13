@@ -16,6 +16,8 @@ import TopComb.Por.StretchedTuples
 import TopComb.Por.Theorem
 import TopComb.Por.Tverberg
 import TopComb.Por.Universal
+import TopComb.Convex.MomentCurve
+import TopComb.LinAlg.StrongGenPosFaces
 
 /-! # Axiom audit of the library: convex geometry and linear algebra
 
@@ -252,3 +254,49 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 /-- info: 'TopComb.isColorfulTuple_iff_minimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.isColorfulTuple_iff_minimal
+
+-- Codimension count for strong general position [1607.01003, after Cor. 4.7].
+#check TopComb.affMap_mem_affineSpan_of_mem_face
+
+/--
+info: 'TopComb.affMap_mem_affineSpan_of_mem_face' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.affMap_mem_affineSpan_of_mem_face
+
+#check TopComb.StrongGenPos.not_imagesMeet_affMap
+
+/--
+info: 'TopComb.StrongGenPos.not_imagesMeet_affMap' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.StrongGenPos.not_imagesMeet_affMap
+
+#check TopComb.exists_affMap_not_imagesMeet
+
+/--
+info: 'TopComb.exists_affMap_not_imagesMeet' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.exists_affMap_not_imagesMeet
+
+-- Alternating subsets on the moment curve [1607.01003, Lemma 6.3].
+#check TopComb.MomentCurve.point
+
+#check TopComb.MomentCurve.card_le_of_sum_eq_zero
+/-- info: 'TopComb.MomentCurve.card_le_of_sum_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MomentCurve.card_le_of_sum_eq_zero
+
+#check TopComb.MomentCurve.mul_neg_of_consecutive
+/-- info: 'TopComb.MomentCurve.mul_neg_of_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MomentCurve.mul_neg_of_consecutive
+
+#check TopComb.MomentCurve.exists_alternating
+/-- info: 'TopComb.MomentCurve.exists_alternating' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MomentCurve.exists_alternating

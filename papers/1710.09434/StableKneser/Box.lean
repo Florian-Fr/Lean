@@ -6,9 +6,10 @@ public import TopComb.Volovikov.Representation
 /-!
 # The box-complex bound for chromatic numbers
 
-Lemma 5.1 for linear representation spheres, and Theorem 5.2 and the chromatic and affine
-assertions of Example 5.3 of arXiv:1710.09434, in join coordinates. Connectivity in degree `-1`
-is represented by nonemptiness through `TopologicalSpace.IsConnBelow`.
+Lemma 5.1 for linear representation spheres, Theorem 5.2, and the chromatic, affine, and
+prime-power nonexistence assertions of Example 5.3 of arXiv:1710.09434, in join coordinates.
+Connectivity in degree `-1` is represented by nonemptiness through
+`TopologicalSpace.IsConnBelow`.
 -/
 
 @[expose] public section
@@ -62,5 +63,25 @@ theorem example_5_3_chromatic {r c : ℕ} (hr : 2 ≤ r) (hc : 1 ≤ c) :
 /-- The affine assertion of Example 5.3 of arXiv:1710.09434, for the target
 `W_r^{⊕(c-1)}` and parameters `r, c ≥ 2`. -/
 alias example_5_3_affine := TopComb.not_exists_affine_complete_boxMap
+
+/-- The prime-power nonexistence assertion of Example 5.3 of arXiv:1710.09434: for prime-power
+`r` and `c ≥ 2`, the complete `r`-uniform hypergraph on `(r - 1) * (c - 1) + 1` vertices has no
+continuous `𝔖_r`-equivariant map from its box complex to `W_r^{⊕(c-1)} ∖ {0}`. -/
+theorem example_5_3_no_map {r c : ℕ} (hr : IsPrimePow r) (hc : 2 ≤ c) :
+    ¬ ∃ f : (Fin r → Fin ((r - 1) * (c - 1) + 1) → ℝ) → (Fin r → Fin (c - 1) → ℝ),
+      IsSrMap tupAct tupAct
+        (boxSpace r {e : Finset (Fin ((r - 1) * (c - 1) + 1)) | e.card = r})
+        (Wne r (c - 1)) f := by
+  have hr2 := hr.two_le
+  have hverts : r ≤ (r - 1) * (c - 1) + 1 := by
+    have h := Nat.mul_le_mul_left (r - 1) (show 1 ≤ c - 1 by omega)
+    simp only [Nat.mul_one] at h
+    omega
+  intro hf
+  rw [boxSpace_complete_eq_J hverts] at hf
+  have hs := exists_srMap_SW_iff.mpr hf
+  have hdim : c - 1 = (c - 2) + 1 := by omega
+  rw [hdim] at hs
+  exact ozaydinInput r (c - 2) hr hs
 
 end StableKneser

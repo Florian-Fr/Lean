@@ -7,14 +7,20 @@ import TopComb.Kneser.StableProduct
 import TopComb.Kneser.CompleteBox
 import TopComb.Kneser.SphereTransfer
 import TopComb.Tverberg.HellMatching
+import TopComb.Kneser.KrizWidth
+import TopComb.Kneser.StableConjecture
+import TopComb.Kneser.SchrijverCritical
+import TopComb.Kneser.SphereKneser
 
 /-!
 # Kneser hypergraphs and generalized Sarkaria: statement and axiom audit
 
-The main library statements from arXiv:1607.01003, arXiv:1710.09434 and arXiv:1712.03456 depend
-only on the axioms listed in the guards. Those from arXiv:1710.09434 and arXiv:1712.03456 cover
-ordinary and topological colorability defects, stable and transversal families, matching
-constraints, box complexes, and sphere maps from deleted joins.
+The main library statements from arXiv:1607.01003, arXiv:1710.09434, arXiv:1712.03456 and
+arXiv:2310.17065 depend only on the axioms listed in the guards. Those from arXiv:1710.09434 and
+arXiv:1712.03456 cover ordinary and topological colorability defects, stable and transversal
+families, matching constraints, box complexes, and sphere maps from deleted joins; those from
+arXiv:2310.17065 cover Sarkaria's linear Borsuk–Ulam theorem and deleted-join maps with an
+abstract constraint.
 -/
 
 #check TopComb.NoDisjointFamily
@@ -1201,6 +1207,28 @@ info: 'TopComb.not_exists_affine_complete_boxMap' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.not_exists_affine_complete_boxMap
 
+#check TopComb.groupDeletedJoin
+
+#check TopComb.partShift
+
+#check TopComb.exists_zero_of_affine_groupDeletedJoin
+
+/--
+info: 'TopComb.exists_zero_of_affine_groupDeletedJoin' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.exists_zero_of_affine_groupDeletedJoin
+
+#check TopComb.exists_deletedJoinMap_of_constraint
+
+/--
+info: 'TopComb.exists_deletedJoinMap_of_constraint' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.exists_deletedJoinMap_of_constraint
+
 #check TopComb.deletedJoinVertex
 
 #check TopComb.deletedJoinVertex_mem_J
@@ -1311,3 +1339,213 @@ info: 'TopComb.exists_deletedJoin_sphereMap' depends on axioms:
 #check TopComb.finiteLinearAverage_eq
 
 #check TopComb.continuous_finiteLinearAverage
+
+-- Kříž's width and Theorem 4.3 [1607.01003, Theorem 4.3].
+#check TopComb.krizWidth
+
+#check TopComb.StableKneserConjecture
+
+#check TopComb.exists_disjoint_shrink
+
+/--
+info: 'TopComb.exists_disjoint_shrink' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.exists_disjoint_shrink
+
+#check TopComb.maxKrizUnion_eq
+
+/--
+info: 'TopComb.maxKrizUnion_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.maxKrizUnion_eq
+
+#check TopComb.krizWidth_eq_colorabilityDefect
+
+/--
+info: 'TopComb.krizWidth_eq_colorabilityDefect' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.krizWidth_eq_colorabilityDefect
+
+#check TopComb.not_familyColorable_of_krizWidth
+
+/--
+info: 'TopComb.not_familyColorable_of_krizWidth' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.not_familyColorable_of_krizWidth
+
+#check TopComb.krizWidth_le_familyChromatic
+
+/--
+info: 'TopComb.krizWidth_le_familyChromatic' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.krizWidth_le_familyChromatic
+
+-- The stable Kneser conjecture, the product step, powers of two, primes [1607.01003, §6].
+#check TopComb.orderEmbedding_mul_gap_le
+
+/--
+info: 'TopComb.orderEmbedding_mul_gap_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.orderEmbedding_mul_gap_le
+
+#check TopComb.IsStable.map_orderEmbOfFin_mul
+
+/--
+info: 'TopComb.IsStable.map_orderEmbOfFin_mul' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.IsStable.map_orderEmbOfFin_mul
+
+#check TopComb.stableKneserBound_mul_stable
+
+/--
+info: 'TopComb.stableKneserBound_mul_stable' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.stableKneserBound_mul_stable
+
+#check TopComb.StableKneserConjecture.stableKneserBound
+
+/--
+info: 'TopComb.StableKneserConjecture.stableKneserBound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.StableKneserConjecture.stableKneserBound
+
+#check TopComb.stableKneserConjecture_of_bound
+
+/--
+info: 'TopComb.stableKneserConjecture_of_bound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.stableKneserConjecture_of_bound
+
+#check TopComb.stableKneserConjecture_mul
+
+/--
+info: 'TopComb.stableKneserConjecture_mul' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.stableKneserConjecture_mul
+
+#check TopComb.stableKneserConjecture_two
+
+/--
+info: 'TopComb.stableKneserConjecture_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.stableKneserConjecture_two
+
+#check TopComb.stableKneserConjecture_two_pow
+
+/--
+info: 'TopComb.stableKneserConjecture_two_pow' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.stableKneserConjecture_two_pow
+
+#check TopComb.stableKneserConjecture_of_prime
+
+/--
+info: 'TopComb.stableKneserConjecture_of_prime' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.stableKneserConjecture_of_prime
+
+-- Schrijver's vertex-criticality [1607.01003, Theorem 5.1].
+#check TopComb.familyColorable_biUnion
+
+/--
+info: 'TopComb.familyColorable_biUnion' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.familyColorable_biUnion
+
+#check TopComb.SchrijverCritical.Stab.eq_image
+
+/--
+info: 'TopComb.SchrijverCritical.Stab.eq_image' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SchrijverCritical.Stab.eq_image
+
+#check TopComb.SchrijverCritical.Stab.familyColorable
+
+/--
+info: 'TopComb.SchrijverCritical.Stab.familyColorable' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SchrijverCritical.Stab.familyColorable
+
+#check TopComb.familyColorable_isStable_ne
+
+/--
+info: 'TopComb.familyColorable_isStable_ne' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.familyColorable_isStable_ne
+
+#check TopComb.familyColorable_stable_ne
+
+/--
+info: 'TopComb.familyColorable_stable_ne' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.familyColorable_stable_ne
+
+-- The cone over a sphere and Theorem 5.3 [1607.01003, Theorem 5.3].
+#check TopComb.Cx.minNonfaces_cone
+/-- info: 'TopComb.Cx.minNonfaces_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Cx.minNonfaces_cone
+
+#check TopComb.Cx.familyChromatic_minNonfaces_cone
+/-- info: 'TopComb.Cx.familyChromatic_minNonfaces_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Cx.familyChromatic_minNonfaces_cone
+
+#check TopComb.exists_coneEmbedding
+/-- info: 'TopComb.exists_coneEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.exists_coneEmbedding
+
+#check TopComb.exists_face_card_ge_of_homeomorph_sphere
+/-- info: 'TopComb.exists_face_card_ge_of_homeomorph_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.exists_face_card_ge_of_homeomorph_sphere
+
+#check TopComb.familyChromatic_minNonfaces_of_homeomorph_sphere
+/-- info: 'TopComb.familyChromatic_minNonfaces_of_homeomorph_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.familyChromatic_minNonfaces_of_homeomorph_sphere
+
+-- Monotonicity of the chromatic number of missing faces [1607.01003, Ex. 4.9].
+#check TopComb.Cx.familyChromatic_minNonfaces_anti
+/-- info: 'TopComb.Cx.familyChromatic_minNonfaces_anti' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Cx.familyChromatic_minNonfaces_anti

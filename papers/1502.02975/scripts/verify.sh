@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Build the paper package (and the packages it requires), check the axioms of the paper's results,
+# and replay the paper's own modules through Lean's kernel. The library it builds on (../../lib) is
+# checked by its own script, ../../lib/scripts/verify.sh (../../scripts/verify-all.sh runs both).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+unset LEAN_PATH
+export LAKE_CONFIG="$PWD/../../scripts/lake-cache.toml"
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+echo "Toolchain"
+lake env lean --version
+lake build GHRTopology
+echo "Declarations and transitive axioms"
+lake env lean -DwarningAsError=true Audit.lean
+echo "Replaying the paper's modules through Lean's kernel"
+# Use a separate process for each module to limit peak memory. The root module
+# `GHRTopology` only re-exports imports and has no declarations of its own, so it is
+# skipped.
+lake env bash -eu -c '
+  find GHRTopology -name "*.lean" |
+    sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+'
+echo "Library modules for this package (W_k scheme, reductions, equivariant extension)"
+# Build the library modules of this package, run their audit and replay them through the kernel
+# (the whole library is checked by ../../lib/scripts/verify.sh).
+(
+  cd ../../lib
+  export LAKE_CONFIG="$PWD/../scripts/lake-cache.toml"
+  scheme_modules=(TopComb.Basic.AverageGroup TopComb.MassPartition.Reductions
+    TopComb.MassPartition.Scheme)
+  lake build "${scheme_modules[@]}"
+  lake env lean -DwarningAsError=true Audit/MassPartitionScheme.lean
+  for m in "${scheme_modules[@]}"; do
+    lake env leanchecker -v "$m"
+  done
+)
+# Library modules for Lemmas 5.2 and 5.6: build, audit and replay.
+echo "Library modules for this package (degrees on products of spheres, standard configuration)"
+degree_modules=(TopComb.Index.SphereDegree TopComb.Index.BoundaryDegree
+  TopComb.Index.BallSphereDegree TopComb.Index.OrientationCalculus TopComb.Index.BallSphereCharts
+  TopComb.MassPartition.MomentCurve.Standard TopComb.MassPartition.MomentCurve.StandardDegree)
+lake build "${degree_modules[@]}"
+lake env lean -DwarningAsError=true ../../lib/Audit/SphereDegree.lean
+lake env lean -DwarningAsError=true ../../lib/Audit/BoundaryDegree.lean
+lake env lean -DwarningAsError=true ../../lib/Audit/StandardDegree.lean
+for module in "${degree_modules[@]}"; do
+  lake env leanchecker -v "$module"
+done
+echo "Paper verification passed."

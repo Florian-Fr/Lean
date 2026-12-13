@@ -379,6 +379,236 @@ theorem continuousConstSMul_cycSpace (n : ℕ) :
   have := (joinCx r n).continuousConstSMul_realization (Subgroup.zpowers (finRotate r))
   exact ⟨fun g => ((continuous_const_smul g).comp continuous_subtype_val).subtype_mk _⟩
 
+/-! ### Cycles with a permutation per pair of coordinates
+
+For Theorem 1.7 of arXiv:2310.17065: in the pair of coordinates `2b, 2b + 1` the labels `x` at
+`2b` and `y` at `2b + 1` satisfy `x = y` or `x = s_b y` for a permutation `s_b` of the labels;
+`s_b = finRotate r` is `cycPre`. If `s_b` is conjugate to `finRotate r`,
+`τ_b s_b = finRotate r τ_b`, relabeling the labels of both coordinates of the pair by `τ_b` is an
+isomorphism onto `cycPre` (it is not equivariant, which connectivity does not need). An odd number
+`n + 1 = 2k + 1` of coordinates leaves the last coordinate unconstrained: the precomplex is then
+`C_{2r}^{*k} * [r]`, `(2k − 1)`-connected. -/
+
+/-- Two vertices of `[r]^{*N}` that may lie in a common face of the join of cycles with the
+permutations `s`: different coordinates unless equal, and labels `x` at an even coordinate `2b`
+and `y` at `2b + 1` satisfy `x = y` or `x = s b y`. -/
+def PairOKPerm {N : ℕ} (s : ℕ → Equiv.Perm (Fin r)) (a b : Σ _ : Fin N, Fin r) : Prop :=
+  (a.1 = b.1 → a = b) ∧
+    ((b.1 : ℕ) = a.1 + 1 → (a.1 : ℕ) % 2 = 0 → a.2 = b.2 ∨ a.2 = s ((a.1 : ℕ) / 2) b.2)
+
+/-- The precomplex of the join of the cycles with the permutations `s` in `[r]^{*(n+1)}`: nonempty
+sets of vertices any two of which are `PairOKPerm s`. -/
+def cycPermPre (r n : ℕ) (s : ℕ → Equiv.Perm (Fin r)) :
+    PreAbstractSimplicialComplex (Σ _ : Fin (n + 1), Fin r) where
+  faces := {σ | σ.Nonempty ∧ ∀ a ∈ σ, ∀ b ∈ σ, PairOKPerm s a b}
+  isRelLowerSet_faces := by
+    rintro σ ⟨hne, hσ⟩
+    exact ⟨hne, fun τ hτ hτne => ⟨hτne, fun a ha b hb => hσ a (hτ ha) b (hτ hb)⟩⟩
+
+theorem mem_cycPermPre {n : ℕ} {s : ℕ → Equiv.Perm (Fin r)}
+    {σ : Finset (Σ _ : Fin (n + 1), Fin r)} :
+    σ ∈ cycPermPre r n s ↔ σ.Nonempty ∧ ∀ a ∈ σ, ∀ b ∈ σ, PairOKPerm s a b :=
+  Iff.rfl
+
+theorem cycPermPre_le (n : ℕ) (s : ℕ → Equiv.Perm (Fin r)) :
+    cycPermPre r n s ≤ (joinCx r n).toPreAbstractSimplicialComplex := by
+  rintro σ ⟨hne, hσ⟩
+  exact (TauCeti.mem_indexedJoin_iff).2 ⟨hne, fun a ha b hb h => (hσ a ha b hb).1 h⟩
+
+/-- The relabeling `⟨v, i⟩ ↦ ⟨v, τ_{⌊v/2⌋} i⟩` of the vertices of `[r]^{*(n+1)}`. -/
+def cycRelabel (n : ℕ) (τ : ℕ → Equiv.Perm (Fin r)) :
+    (Σ _ : Fin (n + 1), Fin r) ↪ Σ _ : Fin (n + 1), Fin r where
+  toFun a := ⟨a.1, τ ((a.1 : ℕ) / 2) a.2⟩
+  inj' := by
+    rintro ⟨v, i⟩ ⟨w, j⟩ h
+    simp only [Sigma.mk.injEq] at h
+    obtain ⟨rfl, h2⟩ := h
+    rw [heq_iff_eq] at h2
+    rw [(τ _).injective h2]
+
+theorem pairOK_cycRelabel_iff {n : ℕ} {s τ : ℕ → Equiv.Perm (Fin r)}
+    (hτ : ∀ b, τ b * s b = finRotate r * τ b) (a b : Σ _ : Fin (n + 1), Fin r) :
+    PairOK (cycRelabel n τ a) (cycRelabel n τ b) ↔ PairOKPerm s a b := by
+  obtain ⟨v, i⟩ := a
+  obtain ⟨w, j⟩ := b
+  simp only [PairOK, PairOKPerm, cycRelabel, Function.Embedding.coeFn_mk]
+  refine and_congr ⟨fun h hvw => ?_, fun h hvw => ?_⟩ ⟨fun h hw hv => ?_, fun h hw hv => ?_⟩
+  · subst hvw
+    have := (cycRelabel n τ).injective (a₁ := ⟨v, i⟩) (a₂ := ⟨v, j⟩) (h rfl)
+    exact this
+  · subst hvw
+    have := h rfl
+    simp only [Sigma.mk.injEq, heq_eq_eq, true_and] at this
+    rw [this]
+  · have h2 : (w : ℕ) / 2 = (v : ℕ) / 2 := by omega
+    rw [h2] at h
+    rcases h hw hv with e | e
+    · exact Or.inl ((τ _).injective e)
+    · right
+      have hc := congrArg (fun π : Equiv.Perm (Fin r) => π j) (hτ ((v : ℕ) / 2))
+      simp only [Equiv.Perm.mul_apply] at hc
+      exact (τ _).injective (e.trans hc.symm)
+  · have h2 : (w : ℕ) / 2 = (v : ℕ) / 2 := by omega
+    rw [h2]
+    rcases h hw hv with e | e
+    · exact Or.inl (by rw [e])
+    · right
+      have hc := congrArg (fun π : Equiv.Perm (Fin r) => π j) (hτ ((v : ℕ) / 2))
+      simp only [Equiv.Perm.mul_apply] at hc
+      rw [e, hc]
+
+/-- Relabeling by `τ` carries the cycles with the permutations `s` to `cycPre`. -/
+theorem cycPermPre_map {n : ℕ} {s τ : ℕ → Equiv.Perm (Fin r)}
+    (hτ : ∀ b, τ b * s b = finRotate r * τ b) :
+    (cycPermPre r n s).map (cycRelabel n τ) = cycPre r n := by
+  classical
+  have hsurj : Function.Surjective (cycRelabel n τ) :=
+    Finite.surjective_of_injective (cycRelabel n τ).injective
+  refine SetLike.ext fun σ' => ?_
+  rw [PreAbstractSimplicialComplex.mem_map_iff]
+  constructor
+  · rintro ⟨σ, ⟨hne, hσ⟩, rfl⟩
+    refine ⟨hne.image _, ?_⟩
+    simp only [mem_image]
+    rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
+    exact (pairOK_cycRelabel_iff hτ a b).2 (hσ a ha b hb)
+  · rintro ⟨hne, hσ⟩
+    refine ⟨σ'.preimage (cycRelabel n τ) (cycRelabel n τ).injective.injOn, ⟨?_, ?_⟩, ?_⟩
+    · obtain ⟨a, ha⟩ := hne
+      obtain ⟨x, rfl⟩ := hsurj a
+      exact ⟨x, by simpa using ha⟩
+    · intro a ha b hb
+      simp only [mem_preimage] at ha hb
+      exact (pairOK_cycRelabel_iff hτ a b).1 (hσ _ ha _ hb)
+    · exact image_preimage_of_bijective σ' ⟨(cycRelabel n τ).injective, hsurj⟩
+
+/-- With one coordinate, `cycPre` is the whole join `[r]`. -/
+theorem cycPre_zero : cycPre r 0 = (joinCx r 0).toPreAbstractSimplicialComplex := by
+  refine le_antisymm (cycPre_le 0) fun σ hσ => ?_
+  obtain ⟨hne, hinj⟩ := TauCeti.mem_indexedJoin_iff.1 hσ
+  refine ⟨hne, fun a ha b hb => ⟨fun h => hinj ha hb h, fun h _ => ?_⟩⟩
+  have := b.1.isLt
+  omega
+
+/-- **`C_{2r}^{*m} * [r]` is `(2m − 1)`-connected**: the polyhedron of `cycPre r (2m)` in
+`|[r]^{*(2m+1)}|` is `IsConnBelow (2m)`. -/
+theorem isConnBelow_poly_cycPre_even (hr : 1 ≤ r) (m : ℕ) :
+    IsConnBelow (2 * m) (poly (joinCx r (2 * m)) (cycPre r (2 * m))) := by
+  classical
+  induction m with
+  | zero =>
+    rw [Nat.mul_zero, cycPre_zero, isConnBelow_poly_self_iff]
+    exact isConnBelow_joinCx hr
+  | succ m ih =>
+    have h := isConnBelow_poly_join (joinCx r 1) (joinCx r (2 * m)) (cycPre_le 1)
+      (cycPre_le (2 * m)) (isConnBelow_poly_cycPre_one hr) ih
+    have hle : ((cycPre r 1).join (cycPre r (2 * m))).map (cycEmb r (2 * m)) ≤
+        (joinCx r (2 * m + 2)).toPreAbstractSimplicialComplex := by
+      rw [cycPre_join_map]
+      exact cycPre_le _
+    have h' := (isConnBelow_poly_relabel (K := (joinCx r 1).join (joinCx r (2 * m)))
+      (L := joinCx r (2 * m + 2)) _ (cycEmb r (2 * m))
+      (by
+        rw [AbstractSimplicialComplex.join_toPreAbstractSimplicialComplex]
+        exact PreAbstractSimplicialComplex.join_mono (cycPre_le 1) (cycPre_le _)) hle).1 h
+    rw [cycPre_join_map, show 1 + 2 * m + 1 = 2 * (m + 1) by ring] at h'
+    exact h'
+
+/-- The polyhedron of `cycPre r n` in `|[r]^{*(n+1)}|` is `IsConnBelow n`, that is,
+`(n − 1)`-connected, for every `n`. -/
+theorem isConnBelow_poly_cycPre_of_le (hr : 1 ≤ r) (n : ℕ) :
+    IsConnBelow n (poly (joinCx r n) (cycPre r n)) := by
+  obtain ⟨m, rfl | rfl⟩ := Nat.even_or_odd' n
+  · exact isConnBelow_poly_cycPre_even hr m
+  · exact isConnBelow_poly_cycPre hr m
+
+/-- **Cycles with permutations conjugate to `finRotate r` are as connected as `cycPre`**: if
+`τ_b s_b = finRotate r τ_b` for every `b`, the polyhedron of `cycPermPre r n s` in `|[r]^{*(n+1)}|`
+is `IsConnBelow n`. Used for Theorem 1.7 of arXiv:2310.17065. -/
+theorem isConnBelow_poly_cycPermPre (hr : 1 ≤ r) (n : ℕ) {s τ : ℕ → Equiv.Perm (Fin r)}
+    (hτ : ∀ b, τ b * s b = finRotate r * τ b) :
+    IsConnBelow n (poly (joinCx r n) (cycPermPre r n s)) := by
+  classical
+  rw [isConnBelow_poly_relabel (K := joinCx r n) (L := joinCx r n) (cycPermPre r n s)
+    (cycRelabel n τ) (cycPermPre_le n s) (by rw [cycPermPre_map hτ]; exact cycPre_le n),
+    cycPermPre_map hτ]
+  exact isConnBelow_poly_cycPre_of_le hr n
+
+/-- The points of the polyhedron of `cycPermPre r n s` in the deleted join model `J r n`. -/
+def CycleJoinPerm (r n : ℕ) (s : ℕ → Equiv.Perm (Fin r)) : Set (Fin r → Fin (n + 1) → ℝ) :=
+  {z | z ∈ J r n ∧ ∀ (i j : Fin r) (v w : Fin (n + 1)), z i v ≠ 0 → z j w ≠ 0 →
+    (w : ℕ) = v + 1 → (v : ℕ) % 2 = 0 → i = j ∨ i = s ((v : ℕ) / 2) j}
+
+theorem joinToJ_mem_CycleJoinPerm {n : ℕ} {s : ℕ → Equiv.Perm (Fin r)}
+    {x : (joinCx r n).Realization} (hx : x ∈ poly (joinCx r n) (cycPermPre r n s)) :
+    joinToJ x ∈ CycleJoinPerm r n s := by
+  refine ⟨joinToJ_mem_J x, fun i j v w hi hj hw hv => ?_⟩
+  rw [joinToJ_apply] at hi hj
+  exact (hx.2 ⟨v, i⟩ (Finsupp.mem_support_iff.2 hi) ⟨w, j⟩ (Finsupp.mem_support_iff.2 hj)).2
+    hw hv
+
+/-- The polyhedron of `cycPermPre r n s`, a subspace of `|[r]^{*(n+1)}|`. -/
+abbrev CycPermSpace (r n : ℕ) (s : ℕ → Equiv.Perm (Fin r)) : Type :=
+  poly (joinCx r n) (cycPermPre r n s)
+
+theorem smul_mem_cycPermSpace {n : ℕ} {s : ℕ → Equiv.Perm (Fin r)}
+    (hs : ∀ b, s b * finRotate r = finRotate r * s b) (g : Subgroup.zpowers (finRotate r))
+    {x : (joinCx r n).Realization} (hx : x ∈ poly (joinCx r n) (cycPermPre r n s)) :
+    (letI := (joinCx r n).realizationMulAction (Subgroup.zpowers (finRotate r)); g • x) ∈
+      poly (joinCx r n) (cycPermPre r n s) := by
+  classical
+  let _ := (joinCx r n).realizationMulAction (Subgroup.zpowers (finRotate r))
+  rw [mem_poly, AbstractSimplicialComplex.realizationMulAction_smul_val,
+    Finsupp.mapDomain_support_of_injective (MulAction.injective g)]
+  obtain ⟨hne, hσ⟩ := hx
+  refine ⟨hne.image _, ?_⟩
+  simp only [mem_image]
+  rintro _ ⟨⟨v, i⟩, ha, rfl⟩ _ ⟨⟨w, j⟩, hb, rfl⟩
+  obtain ⟨h1, h2⟩ := hσ _ ha _ hb
+  have hg : ∀ k : Fin r, g • k = (g : Equiv.Perm (Fin r)) k := fun _ => rfl
+  simp only [Sigma.smul_mk, PairOKPerm, Sigma.mk.injEq, hg] at h1 h2 ⊢
+  refine ⟨fun h => ?_, fun h h' => ?_⟩
+  · obtain ⟨rfl, h'⟩ := h1 h
+    simp_all
+  · rcases h2 h h' with e | e
+    · exact Or.inl (by rw [e])
+    · right
+      obtain ⟨k, hk⟩ := g.2
+      have hc : (g : Equiv.Perm (Fin r)) * s ((v : ℕ) / 2) =
+          s ((v : ℕ) / 2) * (g : Equiv.Perm (Fin r)) := by
+        rw [← hk]
+        exact ((Commute.zpow_left (hs ((v : ℕ) / 2)).symm k)).eq
+      have := congrArg (fun π : Equiv.Perm (Fin r) => π j) hc
+      simp only [Equiv.Perm.mul_apply] at this
+      rw [e, this]
+
+/-- The action of `ℤ/r = ⟨finRotate r⟩` on the polyhedron of `cycPermPre r n s`, for
+permutations `s_b` commuting with `finRotate r`. -/
+@[instance_reducible]
+def cycPermSpaceMulAction (n : ℕ) {s : ℕ → Equiv.Perm (Fin r)}
+    (hs : ∀ b, s b * finRotate r = finRotate r * s b) :
+    MulAction (Subgroup.zpowers (finRotate r)) (CycPermSpace r n s) :=
+  letI := (joinCx r n).realizationMulAction (Subgroup.zpowers (finRotate r))
+  { smul := fun g x => ⟨g • x.1, smul_mem_cycPermSpace hs g x.2⟩
+    one_smul := fun x => Subtype.ext (one_smul _ x.1)
+    mul_smul := fun g h x => Subtype.ext (mul_smul g h x.1) }
+
+theorem cycPermSpaceMulAction_smul_val {n : ℕ} {s : ℕ → Equiv.Perm (Fin r)}
+    (hs : ∀ b, s b * finRotate r = finRotate r * s b) (g : Subgroup.zpowers (finRotate r))
+    (x : CycPermSpace r n s) :
+    (letI := cycPermSpaceMulAction n hs; (g • x : CycPermSpace r n s)).1 =
+      (letI := (joinCx r n).realizationMulAction (Subgroup.zpowers (finRotate r)); g • x.1) :=
+  rfl
+
+theorem continuousConstSMul_cycPermSpace (n : ℕ) {s : ℕ → Equiv.Perm (Fin r)}
+    (hs : ∀ b, s b * finRotate r = finRotate r * s b) :
+    letI := cycPermSpaceMulAction n hs
+    ContinuousConstSMul (Subgroup.zpowers (finRotate r)) (CycPermSpace r n s) := by
+  let _ := cycPermSpaceMulAction n hs
+  let _ := (joinCx r n).realizationMulAction (Subgroup.zpowers (finRotate r))
+  have := (joinCx r n).continuousConstSMul_realization (Subgroup.zpowers (finRotate r))
+  exact ⟨fun g => ((continuous_const_smul g).comp continuous_subtype_val).subtype_mk _⟩
+
 end TopComb
 
 end

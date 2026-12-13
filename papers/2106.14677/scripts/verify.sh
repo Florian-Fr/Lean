@@ -35,7 +35,7 @@ lake env bash -eu -c '
       sed -e "s|^../../lib/||" -e "s/\.lean$//" -e "s|/|.|g"
     printf "%s\n" TopComb.Index.Cohomological TopComb.Index.OddSphereMap \
       TopComb.OddMaps.ProjCodeDimension TopComb.OddMaps.NormalizedFamily \
-      TopComb.OddMaps.BlockSimplex
+      TopComb.OddMaps.BlockSimplex TopComb.OddMaps.CaratheodoryRips
   } | sort | xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 '
 echo "Paper verification passed."

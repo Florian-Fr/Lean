@@ -3,14 +3,15 @@
 > J. Aslam, S. Chen, E. Coldren, F. Frick, L. Setiabrata, *On the generalized Erdős–Kneser
 > conjecture: proofs and reductions*, [arXiv:1712.03456](https://arxiv.org/abs/1712.03456).
 
-Version 1 of the paper ([arXiv:1712.03456v1](https://arxiv.org/abs/1712.03456v1)) is formalized:
-the generalized Erdős–Kneser conjecture for `2 ≤ s ≤ b(r)` (Theorem 1.1) and its general form
-(Theorem 3.7), the partition hypergraphs of Section 2 and the reductions of Section 3 (Lemmas 2.1,
-2.2, 3.1, 3.2, 3.4, Theorem 3.6), the conjecture of Abyazi Sani and Alishahi for
-`|A| ≤ b(r)(k − 1)` (Theorem 4.2), Remark 6.2, and the conjectures of Sections 3 and 4 as
-propositions. Theorem 5.1 and Corollary 5.2 are formalized in the case `(r − 1) ∣ (k − 1)`, which
-is every `k` for `r = 2`, and for all `k` with the width bound `r(k − 4) + 3` in place of
-`r(k − 3) + 2` (see "Differences from the paper"); the rest is listed under "Not formalized".
+Version 1 of the paper ([arXiv:1712.03456v1](https://arxiv.org/abs/1712.03456v1)) is formalized: the
+generalized Erdős–Kneser conjecture for `2 ≤ s ≤ b(r)` (Theorem 1.1) and its general form (Theorem
+3.7), the partition hypergraphs of Section 2 and the reductions of Section 3 (Lemmas 2.1, 2.2, 3.1,
+3.2, 3.4, Theorem 3.6), the conjecture of Abyazi Sani and Alishahi for `|A| ≤ b(r)(k − 1)` (Theorem
+4.2), Remark 6.2, Remark 6.1 with windows shorter by `2(s_max − 1)` (the printed statement when all
+`s_i = 1` and `(r − 1) ∣ (k − 1)`), and the conjectures of Sections 3 and 4 as propositions. Theorem
+5.1 and Corollary 5.2 are formalized in the case `(r − 1) ∣ (k − 1)`, which is every `k` for
+`r = 2`, and for all `k` with the width bound `r(k − 4) + 3` in place of `r(k − 3) + 2` (see
+"Differences from the paper"); the rest is listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -37,12 +38,14 @@ machine-readable form.
 | Corollary 5.2, case `(r − 1) ∣ (k − 1)` (all `k` if `r = 2`) | `corollary_5_2_of_dvd`, `corollary_5_2_uniform_of_dvd` | [`Section5.lean`](ErdosKneser/Section5.lean) |
 | Theorem 5.1, all `k`, shorter windows | `theorem_5_1_weak`, `tcdWitness_wide_weak` | [`Section5.lean`](ErdosKneser/Section5.lean) |
 | Corollary 5.2, all `k`, shorter windows | `corollary_5_2_weak`, `corollary_5_2_uniform_weak` | [`Section5.lean`](ErdosKneser/Section5.lean) |
+| Remark 6.1, windows shorter by `2(s_max − 1)`; the printed width when all `s_i = 1` | `remark_6_1_of_dvd`, `remark_6_1_weak`, `remark_6_1_unit`, `isWide_of_image_eq` | [`Section6.lean`](ErdosKneser/Section6.lean) |
 | Remark 6.2 | `remark_6_2`, `familyColorable_blowup` | [`Section6.lean`](ErdosKneser/Section6.lean) |
 
 **Not formalized:** Theorem 5.1 and Corollary 5.2 with the printed width bound when `r − 1` does
-not divide `k − 1` (see "Differences from the paper"); Remark 6.1, which needs a witness for
-`tcd^r` of the family of transversal sets of `[N]` projecting into `H`, a family of wide sets
-smaller than the one of `tcdWitness_wide`; Remark 3.8, a discussion.
+not divide `k − 1` (see "Differences from the paper"); Remark 6.1 with the printed width when some
+`s_i ≥ 2`, which needs a witness for `tcd^r` of the family of transversal sets of `[N]` projecting
+into `H`, a family of wide sets smaller than the one of `tcdWitness_wide`; Remark 3.8, a
+discussion.
 
 ## Definitions
 
@@ -57,6 +60,7 @@ smaller than the one of `tcdWitness_wide`; Remark 3.8, a discussion.
 | `b(r)` | `b` | [`Defs.lean`](ErdosKneser/Defs.lean) |
 | lower bound for partitions with parts `≤ b` | `PartBound` | [`Defs.lean`](ErdosKneser/Defs.lean) |
 | `t`-wide sets | `IsWide` | [`Defs.lean`](ErdosKneser/Defs.lean) |
+| the hypergraph `H` of Remark 6.1 (all lifts `w`-wide) | `liftWide` | [`Section6.lean`](ErdosKneser/Section6.lean) |
 | the system `F'` of Remark 6.2 | `blowup` | [`Section6.lean`](ErdosKneser/Section6.lean) |
 
 **Hypergraphs and colorings.** The ground set `[n]` is `Fin n`. A hyperedge of `KG^r_s(F)` is an
@@ -78,7 +82,7 @@ complex `K` on `N + 1 ≥ n` vertices whose minimal nonfaces are the minimal mem
 continuous map `K → ℝ^d` that does not identify `r` points from `r` pairwise disjoint faces. So
 every witness is at most `tcd^r(F)`, and `tcd^r(F)` is a witness.
 
-**Blocks.** Lemma 3.1, Theorem 3.7, Corollary 5.2 and Remark 6.2 use the partition of
+**Blocks.** Lemma 3.1, Theorem 3.7, Corollary 5.2 and Remarks 6.1 and 6.2 use the partition of
 `[N]` into consecutive blocks of sizes `s_1, …, s_n` (`blockCol`); any partition with `|P_i| = s_i`
 is a relabeling of it.
 
@@ -127,6 +131,19 @@ the maximal one. `corollary_5_2_uniform_of_dvd` assumes `k ≥ 3`, `2 ≤ s ≤ 
 `s_j + ⋯ + s_{j+t−1} ≤ r(k − 4) + 3` (in the integers) for every `j ∈ [n − t + 1]`, and
 `corollary_5_2_uniform_weak` assumes `k ≥ 4`, `2 ≤ s ≤ r` and `t = ⌊(r(k − 4) + 3)/(s − 1)⌋ ≥ 1`.
 This version is confirmed by the author.
+
+**Remark 6.1.** The hypergraph `H` of the remark, the `k`-subsets of `[n]` all of whose lifts
+(one point of `P_i` for each element `i`) are `w`-wide, is `liftWide s k w`. The remark is proved
+with windows shorter by `2(b − 1)`, where `b ≥ s_i` for all `i` (for `b = s_max`):
+`remark_6_1_of_dvd` for `(r − 1) ∣ (k − 1)` and `w + 2(b − 1) ≤ r(k − 3) + 2`, and
+`remark_6_1_weak` for all `k` and `w + 2(b − 1) ≤ r(k − 4) + 3` (in the integers, with `w ≥ 1`).
+Two lifts of the same set differ by at most `b − 1` at their least and at their largest elements
+(`isWide_of_image_eq`), so the transversal `T`-wide sets of the witnesses of Theorem 5.1 project
+into `H` for `w + 2(b − 1) ≤ T`. When all `s_i = 1` (in particular for `r = 2`) every set has one
+lift, and `remark_6_1_unit` is the printed statement, with the width `r(k − 3) + 2`, for
+`(r − 1) ∣ (k − 1)` and `k ≥ 3`. The printed width for parts of size at least `2` needs a witness
+for `tcd^r` of the family of transversal sets of `[N]` projecting into `H`, which is smaller than
+the family of `tcdWitness_wide`. This version is confirmed by the author.
 
 **Remark 6.2.** The bound is stated for every witness of `tcd^r(F')`, as for Lemma 2.1; this
 convention is confirmed by the author.
@@ -186,7 +203,7 @@ ErdosKneser/Reduction.lean   Lemmas 3.1, 3.2
 ErdosKneser/Section3.lean    Conjectures 3.3, 3.5, Lemma 3.4, Theorems 3.6, 3.7, 1.1
 ErdosKneser/Section4.lean    Conjecture 4.1, Theorem 4.2
 ErdosKneser/Section5.lean    Theorem 5.1, Corollary 5.2
-ErdosKneser/Section6.lean    Remark 6.2
+ErdosKneser/Section6.lean    Remarks 6.1 and 6.2
 Audit.lean                   statements and axiom checks
 KernelReplay.lean            kernel replay driver used by scripts/verify.sh
 scripts/verify.sh            verification of this package

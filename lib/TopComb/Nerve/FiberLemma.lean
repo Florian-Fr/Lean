@@ -1,6 +1,7 @@
 module
 
 public import TopComb.Nerve.MappingCylinder
+public import TopComb.Nerve.TwoOutOfThree
 public import TopComb.Nerve.Stable
 public import PaperLib.AlgebraicTopology.SimplicialComplex.OrderComplexHomotopy
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Homeomorph
@@ -51,32 +52,6 @@ open TauCeti.PreAbstractSimplicialComplex.SimplicialMap TauCeti.SetLike
 open scoped ContinuousMap
 
 namespace TopComb.Nerve
-
-/-! ### Homotopy equivalences: two out of three -/
-
-section TwoOutOfThree
-
-variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
-
-/-- A map homotopic to (the forward map of) a homotopy equivalence is a homotopy equivalence. -/
-theorem exists_homotopyEquiv_of_homotopic (e : X ≃ₕ Y) (f : C(X, Y))
-    (h : f.Homotopic e.toFun) : ∃ e' : X ≃ₕ Y, ⇑e'.toFun = ⇑f :=
-  ⟨{ toFun := f
-     invFun := e.invFun
-     left_inv := ((ContinuousMap.Homotopic.refl e.invFun).comp h).trans e.left_inv
-     right_inv := (h.comp (ContinuousMap.Homotopic.refl e.invFun)).trans e.right_inv }, rfl⟩
-
-/-- **Two out of three.** If `g ∘ f` is homotopic to a homotopy equivalence and `g` is a homotopy
-equivalence, then `f` is a homotopy equivalence. -/
-theorem exists_homotopyEquiv_of_homotopic_comp (g : Y ≃ₕ Z) (h : X ≃ₕ Z) (f : C(X, Y))
-    (H : (g.toFun.comp f).Homotopic h.toFun) : ∃ e : X ≃ₕ Y, ⇑e.toFun = ⇑f := by
-  refine exists_homotopyEquiv_of_homotopic (h.trans g.symm) f ?_
-  have h₁ : f.Homotopic ((g.invFun.comp g.toFun).comp f) := by
-    have := g.left_inv.symm.comp (ContinuousMap.Homotopic.refl f)
-    rwa [ContinuousMap.id_comp] at this
-  exact h₁.trans ((ContinuousMap.Homotopic.refl g.invFun).comp H)
-
-end TwoOutOfThree
 
 /-! ### The fiber lemma for finite posets -/
 

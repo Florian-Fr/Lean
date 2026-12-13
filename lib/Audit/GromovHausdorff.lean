@@ -3,7 +3,9 @@ import TopComb.Circle.Homology
 import TopComb.GromovHausdorff.CechInterleaving
 import TopComb.GromovHausdorff.ConvexHull
 import TopComb.GromovHausdorff.Hausdorff
+import TopComb.GromovHausdorff.FillingRadius
 import TopComb.Manifold.OpenSubset
+import TopComb.Manifold.FundamentalClassModTwo
 
 /-! # Axiom audit of the library: Hausdorff and Gromov–Hausdorff distances
 
@@ -94,3 +96,35 @@ Comments cite the numbering of the paper a result first served ("[2309.16648, ..
 /-- info: 'TopComb.AddCircle.isZero_singularHomology_one_of_isOpen_ne_univ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.AddCircle.isZero_singularHomology_one_of_isOpen_ne_univ
+
+-- Mod-2 fundamental class [2309.16648, Sec. 2, eq. (2)].
+#check TopComb.exists_ne_zero_singularHomology_zmod_two
+/-- info: 'TopComb.exists_ne_zero_singularHomology_zmod_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.exists_ne_zero_singularHomology_zmod_two
+#check TopComb.singularHomologyZModTwoEquiv
+/-- info: 'TopComb.singularHomologyZModTwoEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.singularHomologyZModTwoEquiv
+#check TopComb.not_isZero_singularHomology_zmod_two
+/-- info: 'TopComb.not_isZero_singularHomology_zmod_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.not_isZero_singularHomology_zmod_two
+
+-- Kuratowski embedding and Gromov's filling radius [2309.16648, Sec. 6].
+#check TopComb.isometry_kuratowskiLinfty
+/-- info: 'TopComb.isometry_kuratowskiLinfty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.isometry_kuratowskiLinfty
+#check TopComb.fillingRadius
+/-- info: 'TopComb.fillingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.fillingRadius
+#check TopComb.injective_of_lt_fillingRadius
+/-- info: 'TopComb.injective_of_lt_fillingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.injective_of_lt_fillingRadius
+#check TopComb.exists_dist_kuratowskiLinfty_lt
+/-- info: 'TopComb.exists_dist_kuratowskiLinfty_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.exists_dist_kuratowskiLinfty_lt

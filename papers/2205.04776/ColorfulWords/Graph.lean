@@ -345,4 +345,100 @@ theorem theorem_1 (d : ℕ) :
     theorem_14 hn hK hdd (theorem_4_forward hd' h)
   exact ⟨hw, fun h => hw h.isWeaklyTverberg⟩
 
+/-! ### Remark 6: general `d`-word-representable graphs -/
+
+section WordRepresentable
+
+variable {β : Type*} [DecidableEq β]
+
+/-- Oliveros–Torres (Remark 6 of arXiv:2205.04776): the word `W` represents the graph `G` in the
+sense of general `d`-word-representability: two distinct vertices `u, v` are adjacent if and only
+if `W` contains an alternating subword of length `d + 2` on `u` and `v`. -/
+def WordRepresents (d : ℕ) (G : SimpleGraph β) (W : List β) : Prop :=
+  ∀ u v, u ≠ v → (G.Adj u v ↔ alt u v (d + 2) <+ W ∨ alt v u (d + 2) <+ W)
+
+/-- **Remark 6 of arXiv:2205.04776** (Oliveros–Torres): `G` is general `d`-word-representable,
+that is, some word whose letters are the vertices of `G` represents it (`WordRepresents`). -/
+def IsWordRepresentable (d : ℕ) (G : SimpleGraph β) : Prop :=
+  ∃ W : List β, (∀ v, v ∈ W) ∧ WordRepresents d G W
+
+/-- A one-letter alphabet spans a `d`-colorful subword of `W` if and only if the letter occurs in
+`W`. -/
+theorem hasColorful_singleton_iff {d : ℕ} {v : β} {W : List β} :
+    HasColorful d {v} W ↔ v ∈ W := by
+  constructor
+  · rintro ⟨V, hV, hc⟩
+    obtain ⟨x, hx⟩ : ∃ x, x ∈ V := by
+      refine List.exists_mem_of_length_pos ?_
+      rw [hc.2.1]
+      omega
+    have hxv := Finset.mem_singleton.mp (hc.mem hx)
+    exact hxv ▸ hV.subset hx
+  · intro hv
+    exact ⟨[v], List.singleton_sublist.mpr hv, by simp, by simp, fun k _ => by simp [block]⟩
+
+/-- If `W` `d`-colorfully represents `Δ`, the vertices of `Δ` are the letters of `W`. -/
+theorem singleton_mem_iff_of_represents {d : ℕ} {Δ : Set (Finset β)} {W : List β}
+    (hΔ : Represents d Δ W) (v : β) : {v} ∈ Δ ↔ v ∈ W := by
+  rw [hΔ {v} (Finset.singleton_nonempty v), hasColorful_singleton_iff]
+
+/-- If `W` `d`-colorfully represents `Δ`, `W` represents `G` in the sense of general
+`d`-word-representability if and only if the edges of `G` are the two-element faces of `Δ`. -/
+theorem wordRepresents_iff_of_represents {d : ℕ} {Δ : Set (Finset β)} {W : List β}
+    (hΔ : Represents d Δ W) (G : SimpleGraph β) :
+    WordRepresents d G W ↔ ∀ u v, u ≠ v → (G.Adj u v ↔ {u, v} ∈ Δ) := by
+  unfold WordRepresents
+  refine forall₂_congr fun u v => imp_congr_right fun huv => ?_
+  rw [hΔ {u, v} (Finset.insert_nonempty _ _), hasColorful_pair_iff_alt huv]
+
+/-- **Remark 6 of arXiv:2205.04776**: the general `d`-word-representable graphs are exactly the
+1-skeleta of the `d`-colorfully representable complexes: `G` is general `d`-word-representable if
+and only if some `d`-colorfully representable `Δ` has every vertex of `G` as a vertex and the
+edges of `G` as its two-element faces. -/
+theorem remark_6 (d : ℕ) (G : SimpleGraph β) :
+    IsWordRepresentable d G ↔ ∃ Δ : Set (Finset β), ColorfullyRepresentable d Δ ∧
+      (∀ v, {v} ∈ Δ) ∧ ∀ u v, u ≠ v → ({u, v} ∈ Δ ↔ G.Adj u v) := by
+  constructor
+  · rintro ⟨W, hW, hG⟩
+    have hΔ : Represents d {σ | HasColorful d σ W} W := fun _ _ => Iff.rfl
+    exact ⟨_, ⟨W, hΔ⟩, fun v => (singleton_mem_iff_of_represents hΔ v).2 (hW v),
+      fun u v huv => (((wordRepresents_iff_of_represents hΔ G).1 hG) u v huv).symm⟩
+  · rintro ⟨Δ, ⟨W, hΔ⟩, hv, hG⟩
+    exact ⟨W, fun v => (singleton_mem_iff_of_represents hΔ v).1 (hv v),
+      (wordRepresents_iff_of_represents hΔ G).2 fun u v huv => (hG u v huv).symm⟩
+
+/-- **Remark 6 of arXiv:2205.04776, last sentence**: for a triangle-free graph `G` the two
+notions coincide: `G` is general `d`-word-representable if and only if `G`, as a simplicial
+complex, is `d`-colorfully representable. -/
+theorem remark_6_cliqueFree {d : ℕ} {G : SimpleGraph β} (hG : G.CliqueFree 3) :
+    IsWordRepresentable d G ↔ ColorfullyRepresentable d (graphComplex G) := by
+  constructor
+  · rintro ⟨W, hW, hrep⟩
+    have hΔ : Represents d {σ | HasColorful d σ W} W := fun _ _ => Iff.rfl
+    have hpair := (wordRepresents_iff_of_represents hΔ G).1 hrep
+    refine ⟨W, fun σ hσ => ⟨fun hmem => ?_, fun hc => ?_⟩⟩
+    · have h12 : σ.card = 1 ∨ σ.card = 2 := by
+        have := hσ.card_pos
+        have := hmem.1
+        omega
+      rcases h12 with h | h
+      · obtain ⟨v, rfl⟩ := Finset.card_eq_one.mp h
+        exact hasColorful_singleton_iff.2 (hW v)
+      · obtain ⟨u, v, huv, rfl⟩ := Finset.card_eq_two.mp h
+        exact (hpair u v huv).1 ((pair_mem_graphComplex huv).1 hmem)
+    · have hadj : ∀ x ∈ σ, ∀ y ∈ σ, x ≠ y → G.Adj x y := fun x hx y hy hxy =>
+        (hpair x y hxy).2 (hc.of_subset (by simp [Finset.insert_subset_iff, hx, hy])
+          (Finset.insert_nonempty _ _))
+      refine ⟨?_, fun x hx y hy hxy => hadj x hx y hy hxy⟩
+      by_contra hlt
+      obtain ⟨a, ha, b, hb, c, hc', hab, hac, hbc⟩ :=
+        Finset.two_lt_card.mp (show 2 < σ.card by omega)
+      exact hG {a, b, c} (SimpleGraph.is3Clique_triple_iff.2
+        ⟨hadj a ha b hb hab, hadj a ha c hc' hac, hadj b hb c hc' hbc⟩)
+  · rintro ⟨W, hΔ⟩
+    refine ⟨W, fun v => (singleton_mem_iff_of_represents hΔ v).1 ⟨by simp, by simp⟩,
+      (wordRepresents_iff_of_represents hΔ G).2 fun u v huv => (pair_mem_graphComplex huv).symm⟩
+
+end WordRepresentable
+
 end ColorfulWords

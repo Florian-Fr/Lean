@@ -82,6 +82,21 @@ import Trapezoid
 #guard_msgs (whitespace := lax) in
 #print axioms Trapezoid.theorem9Bound_four
 
+#check Trapezoid.theorem_9_le_three
+/-- info: 'Trapezoid.theorem_9_le_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Trapezoid.theorem_9_le_three
+
+#check Trapezoid.theorem_9_line
+/-- info: 'Trapezoid.theorem_9_line' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Trapezoid.theorem_9_line
+
+#check Trapezoid.theorem_9_four
+/-- info: 'Trapezoid.theorem_9_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Trapezoid.theorem_9_four
+
 #check Trapezoid.comparison_two_pow_sub_two
 /-- info: 'Trapezoid.comparison_two_pow_sub_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -141,6 +156,11 @@ import Trapezoid
 /-- info: 'Trapezoid.regularDimension_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Trapezoid.regularDimension_three
+
+#check Trapezoid.cohen_handel
+/-- info: 'Trapezoid.cohen_handel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Trapezoid.cohen_handel
 
 #check Trapezoid.weightedEvaluation_injOn
 /-- info: 'Trapezoid.weightedEvaluation_injOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/

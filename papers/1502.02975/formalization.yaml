@@ -1,0 +1,298 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Topology of the Grünbaum–Hadwiger–Ramos problem in Lean"
+  description: >-
+    Lean 4 formalization of arXiv:1502.02975: the Grünbaum–Hadwiger–Ramos hyperplane mass
+    partition problem, its configuration space and test map scheme, bounds and exact values.
+  authors:
+    - "AI coding agents under the direction of Florian Frick"
+  responsible_maintainers:
+    - "Florian Frick"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Topology of the Grünbaum–Hadwiger–Ramos hyperplane mass partition problem"
+    authors:
+      - "Pavle V. M. Blagojević"
+      - "Florian Frick"
+      - "Albert Haase"
+      - "Günter M. Ziegler"
+    id: "arXiv:1502.02975"
+    type: "article"
+    location: "v2, Sections 2–5 and 7."
+    relationship: "formalizes"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "../../lib"
+    relationship: "builds-on"
+    note: >-
+      TopComb provides the mass partition library (test maps, the Avis–Ramos lower bound, the
+      MLVŽ upper bound and the exact values for two hyperplanes).
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+classification:
+  arxiv: ["math.MG", "math.AT", "math.CO"]
+
+status:
+  scope: >-
+    Results of Sections 2–5 and 7; Section 6 and the discussion of Section 8 are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - {declaration: GHRTopology.proposition_2_1_1, file: GHRTopology/Scheme.lean, sorry_count: 0}
+    - {declaration: GHRTopology.proposition_2_1_2, file: GHRTopology/Scheme.lean, sorry_count: 0}
+    - {declaration: GHRTopology.theorem_3_1, file: GHRTopology/Bounds.lean, sorry_count: 0}
+    - {declaration: GHRTopology.theorem_3_2, file: GHRTopology/Bounds.lean, sorry_count: 0}
+    - {declaration: GHRTopology.reduction_3_1, file: GHRTopology/Bounds.lean, sorry_count: 0}
+    - {declaration: GHRTopology.proposition_3_3, file: GHRTopology/Bounds.lean, sorry_count: 0}
+    - {declaration: GHRTopology.theorem_3_4, file: GHRTopology/Bounds.lean, sorry_count: 0}
+    - {declaration: GHRTopology.theorem_4_1, file: GHRTopology/TwoTwo.lean, sorry_count: 0}
+    - {declaration: GHRTopology.theorem_4_4, file: GHRTopology/TwoTwo.lean, sorry_count: 0}
+    - {declaration: GHRTopology.corollary_4_5, file: GHRTopology/TwoTwo.lean, sorry_count: 0}
+    - {declaration: GHRTopology.theorem_5_1, file: GHRTopology/TwoPowPlusOne.lean, sorry_count: 0}
+    - {declaration: GHRTopology.lemma_5_2, file: GHRTopology/EquatorDegree.lean, sorry_count: 0}
+    - {declaration: GHRTopology.lemma_5_5, file: GHRTopology/TwoPowPlusOne.lean, sorry_count: 0}
+    - {declaration: GHRTopology.lemma_5_6, file: GHRTopology/StandardDegree.lean, sorry_count: 0}
+    - {declaration: GHRTopology.lemma_5_7, file: GHRTopology/TwoPowPlusOne.lean, sorry_count: 0}
+    - {declaration: GHRTopology.example_7_7, file: GHRTopology/RamosExample.lean, sorry_count: 0}
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build, an
+        axiom audit and a kernel replay.
+  notes: "The Lean code was written by AI coding agents under the direction of Florian Frick."
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements were compared with the arXiv version. Audit.lean checks transitive axioms
+    and scripts/verify.sh replays each paper module through the kernel.
+
+fidelity:
+  divergences: >-
+    Delta(j, k) and all bounds are stated for masses (finite measures for which hyperplanes are
+    null). Proposition 2.1, Proposition 3.3 and Theorem 3.4 state the absence of an equivariant
+    map to the sphere as the existence of a zero of every equivariant map, equivalent by radial
+    projection. Theorems 4.4 and 5.1 and the remark after Theorem 5.1 are derived from the
+    library's exact values of Delta(j, 2); the printed intermediate steps are not formalized.
+    Lemma 5.2 holds for every continuous map and every pair of orientations. Lemma 5.6 is stated
+    for j >= 3 with the computed degree, which agrees with the printed value modulo 8 for
+    j = 2^t + 1. Lemma 7.6 is encoded as a definition and refuted for (p, q) = (1, 3) by
+    Example 7.7, under the readings listed in the README.
+
+alignment:
+  namespace: "GHRTopology"
+  statements:
+    - source: "Section 2, the test map is a W_k-map"
+      lean: "testMap_isWkMap"
+      module: "GHRTopology/Scheme.lean"
+      status: "proved"
+    - source: "Proposition 2.1(1)"
+      lean: "proposition_2_1_1"
+      module: "GHRTopology/Scheme.lean"
+      status: "proved"
+      note: "For d ≥ 1, a zero of the test map on Y_{d,k} or on Z_{d,k} gives an equipartition."
+    - source: "Proposition 2.1(2)"
+      lean: "proposition_2_1_2"
+      module: "GHRTopology/Scheme.lean"
+      status: "proved"
+      note: >-
+        No W_k-map into the sphere S(U_k^{⊕j}) is stated as every W_k-map into U_k^{⊕j} has a zero,
+        equivalent by radial projection. This reading is confirmed by the author.
+    - source: "Section 2, remark after Proposition 2.1 (Y_{d,k} and Z_{d,k})"
+      lean: "exists_zero_testMap_iff_free"
+      module: "GHRTopology/Scheme.lean"
+      status: "proved"
+    - source: "Theorem 3.1 (Ramos)"
+      lean: "theorem_3_1"
+      module: "GHRTopology/Bounds.lean"
+      status: "proved"
+      note: >-
+        For masses (measures for which hyperplanes are null). This convention is confirmed by the
+        author.
+    - source: "Theorem 3.2 (Mani-Levitska, Vrećica, Živaljević)"
+      lean: "theorem_3_2"
+      module: "GHRTopology/Bounds.lean"
+      status: "proved"
+    - source: "Section 1.1, equipartitions by k hyperplanes need k ≤ d"
+      lean: "equipartition_le"
+      module: "GHRTopology/Bounds.lean"
+      status: "proved"
+      note: "For one arrangement and a mass of positive total measure; le_delta gives k ≤ Δ(j, k)."
+    - source: "Reduction (3.1)"
+      lean: "reduction_3_1"
+      module: "GHRTopology/Bounds.lean"
+      status: "proved"
+      note: "For k ≥ 2, as the paper implicitly does."
+    - source: "Reduction (3.2) (Matschke, cited)"
+      status: "not-formalized"
+      note: >-
+        Only the remark after Theorem 5.1 uses it, and the library's exact value of Δ(2^t, 2) gives
+        a stronger bound. This version is confirmed by the author.
+    - source: "Proposition 3.3"
+      lean: "proposition_3_3"
+      module: "GHRTopology/Bounds.lean"
+      status: "proved"
+      note: >-
+        With shifted indices, from Y_{d+1,k} and j + 1 masses; Y_{d,k} is the product of the
+        equators and the last block has vanishing Walsh coordinates at the singletons.
+    - {source: "Theorem 3.4", lean: theorem_3_4, module: GHRTopology/Bounds.lean, status: proved}
+    - source: "Theorem 4.1 (Hadwiger, cited)"
+      lean: "theorem_4_1"
+      module: "GHRTopology/TwoTwo.lean"
+      status: "proved"
+      note: >-
+        Derived from Δ(2, 2) ≤ 3 for the restrictions of Lebesgue measure. This version is confirmed
+        by the author.
+    - source: "Lemma 4.2 (equivariant Hopf theorem, cited)"
+      status: "not-formalized"
+      note: "Not needed, since Theorem 4.4 is proved from the library's D4 theorem."
+    - source: "Lemma 4.3"
+      status: "not-formalized"
+      note: "Not needed, since Theorem 4.4 is proved from the library's D4 theorem."
+    - source: "Theorem 4.4"
+      lean: "theorem_4_4"
+      module: "GHRTopology/TwoTwo.lean"
+      status: "proved"
+      note: >-
+        From the library's exact value, which rests on its D4 theorem (a different argument). This
+        version is confirmed by the author.
+    - source: "Corollary 4.5"
+      lean: "corollary_4_5"
+      module: "GHRTopology/TwoTwo.lean"
+      status: "proved"
+    - source: "Theorem 5.1"
+      lean: "theorem_5_1"
+      module: "GHRTopology/TwoPowPlusOne.lean"
+      status: "proved"
+      note: >-
+        From the library's exact value, which rests on its D4 theorem (a different argument). This
+        version is confirmed by the author.
+    - source: "Section 5, remark after Theorem 5.1"
+      lean: "remark_5_1"
+      module: "GHRTopology/TwoPowPlusOne.lean"
+      status: "proved"
+      note: >-
+        Derived from the exact value Δ(2^t, 2) = 3·2^{t−1} (remark_5_1_exact). This version is
+        confirmed by the author.
+    - source: "Theorem 5.3 (Kushkuley and Balanov, cited)"
+      status: "not-formalized"
+      note: "Not needed, since Theorem 5.1 is proved from the library's D4 theorem."
+    - source: "Corollary 5.4"
+      status: "not-formalized"
+      note: >-
+        Rests on Theorem 5.3; for k = 2 its conclusion for the standard configuration is Theorem
+        5.1.
+    - source: "Lemma 5.2"
+      lean: "lemma_5_2"
+      module: "GHRTopology/EquatorDegree.lean"
+      status: "proved"
+      note: >-
+        Written with d = n + 1; for the restriction of every continuous map on Y_{d,k} and every
+        pair of orientations (TauCeti's homological degree); the hypothesis Δ(j,k) > d, which serves
+        to produce the map, is not needed. Proof by the null-homotopy of the inclusion of the
+        equators, confirmed by the author.
+    - source: "Lemma 5.2, without the divisibility hypothesis"
+      lean: "lemma_5_2'"
+      module: "GHRTopology/EquatorDegree.lean"
+      status: "proved"
+    - source: "Lemma 5.5"
+      lean: "lemma_5_5"
+      module: "GHRTopology/TwoPowPlusOne.lean"
+      status: "proved"
+      note: >-
+        The masses are the library's standard configuration stdMass d j, the images under the moment
+        curve of the Lebesgue measure on the parameter intervals [2l+2, 2l+3], l = 0, …, j − 1.
+    - source: "Lemma 5.6"
+      lean: "lemma_5_6"
+      module: "GHRTopology/StandardDegree.lean"
+      status: "proved"
+      note: >-
+        Written with d = n + 1 and j ≥ 3; the case j = 1, d = 2 is not covered. This restriction is
+        confirmed by the author. Stated for every pair of orientations (TauCeti's homological
+        degree); the masses are those of Lemma 5.5 (stdMass d j). For d even the paper prints
+        deg φ̃ = 2·C(j, (j−1)/2), the number of zeros of the test map on W ≅ B^d × S^{d−1}, with the
+        local degrees at these zeros taken to be equal; additional details are needed for a full
+        Lean formalization of that step. The formal proof computes each local degree, and the degree
+        is 2κ·C((j−1)/2, (j−1)/4) with κ = ±1; for d odd it is 0, as printed. Both values are 4 mod
+        8 for j = 2^t + 1, t ≥ 2. This correction is confirmed by the author.
+    - source: "Lemma 5.6, for j = 2^t + 1"
+      lean: "lemma_5_6_two_pow_add_one"
+      module: "GHRTopology/StandardDegree.lean"
+      status: "proved"
+      note: >-
+        For t ≥ 2 the degree of the restricted test map is 4 mod 8, for every pair of orientations.
+    - source: "Lemma 5.7 (Kummer)"
+      lean: "lemma_5_7"
+      module: "GHRTopology/TwoPowPlusOne.lean"
+      status: "proved"
+      note: "The number of carries is carries p m (n − m)."
+    - source: "Proof of Theorem 5.1, 2·C(2^t + 1, 2^{t−1}) is not divisible by 8"
+      lean: "not_eight_dvd_two_mul_choose"
+      module: "GHRTopology/TwoPowPlusOne.lean"
+      status: "proved"
+    - source: >-
+        Theorems 6.1 and 6.3, Corollary 6.2, Lemma 6.4, the claim on the cohomological dimension of
+        Z_{d,k}
+      status: "not-formalized"
+      note: >-
+        Need Bredon-type equivariant cohomology, Smith theory, Poincaré–Lefschetz duality and a
+        nerve lemma for the type-B partition lattice. This version is confirmed by the author.
+    - source: "Proposition 7.1 (Ramos, Property 4.4)"
+      status: "not-formalized"
+      note: >-
+        Describes the test map of Ramos's paper, which needs a unique bisector of the first mass in
+        every direction; not used by Example 7.7.
+    - source: "Definition 7.2 (Ramos, antipodal maps)"
+      status: "not-formalized"
+      note: "Defined for products of balls; the instance used in Lemma 7.6 is IsAntipodalLast."
+    - source: "Proposition 7.3 (Ramos, Property 4.3)"
+      status: "not-formalized"
+      note: "Describes the antipodality matrix of Ramos's test map; not used by Example 7.7."
+    - source: "Section 7, the set (B^p)^q_≤, the sets C_{m,n}, the lids and β_{mn}"
+      lean: "ballLe"
+      module: "GHRTopology/RamosLemma.lean"
+      status: "defined"
+    - source: "Definition 7.4 (Ramos, NDPL maps)"
+      lean: "IsNDPL"
+      module: "GHRTopology/RamosLemma.lean"
+      status: "defined"
+      note: >-
+        The pseudomanifold is a finite family of simplices of some R^d that intersect in common
+        faces, every codimension-one face in at most two of them, with a map from their union onto
+        the domain that is continuous and injective on it.
+    - source: "Definition 7.5 (Ramos, symmetric for the zeros in the boundary)"
+      lean: "IsSymmetricBoundaryZeros"
+      module: "GHRTopology/RamosLemma.lean"
+      status: "defined"
+    - source: "Lemma 7.6 (Ramos, Lemma 6.2)"
+      lean: "Lemma_7_6"
+      module: "GHRTopology/RamosLemma.lean"
+      status: "not-asserted"
+      note: >-
+        Stated as a proposition for all p and q, with finite zero sets; Example 7.7 proves its
+        negation for p = 1, q = 3.
+    - source: "Example 7.7"
+      lean: "example_7_7"
+      module: "GHRTopology/RamosExample.lean"
+      status: "proved"
+      note: >-
+        With the explicit map (z - 1/2, x/3 + y - 8/15, x - 1/5) and a triangulation by eight
+        tetrahedra. This encoding is confirmed by the author.
+    - source: "Example 7.7, hypotheses and zeros of the map"
+      lean: "exampleMap_zeros"
+      module: "GHRTopology/RamosExample.lean"
+      status: "proved"
+    - source: "Section 8"
+      status: "not-formalized"
+      note: "Discussion of other papers without numbered results."

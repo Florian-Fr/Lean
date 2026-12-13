@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Convex.Combination
 /-!
 # Borsuk–Ulam for `Z̃(G)` and intersecting cliques
 
-The deterministic halves of Theorem 3 and Corollary 5 of arXiv:2210.11316, as derived in §4 of
+The deterministic halves of Theorem 3 and Corollary 5 of arXiv:2210.11316, as derived in §5 of
 the paper. If `|Z̃(G)|` is `d`-connected:
 
 * every map `|Z̃(G)| → ℝ^{d+1}` identifies some point `x` with `ι(x)`

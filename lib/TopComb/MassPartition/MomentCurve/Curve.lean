@@ -1,6 +1,7 @@
 module
 
 public import TopComb.MassPartition.TestMap
+public import TopComb.Convex.MomentCurve
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.Order.IntermediateValue
@@ -34,9 +35,10 @@ namespace TopComb.MassPartition
 
 open TopComb.Products
 
-/-- The moment curve `t ↦ (t, t², …, t^d)` in `ℝ^d`. -/
+/-- The moment curve `t ↦ (t, t², …, t^d)` in `ℝ^d`: the point `MomentCurve.point d t` as a
+vector of `EuclideanSpace ℝ (Fin d)`. -/
 def momentCurve (d : ℕ) (t : ℝ) : E d :=
-  WithLp.toLp 2 fun i : Fin d => t ^ (i.val + 1)
+  WithLp.toLp 2 (MomentCurve.point d t)
 
 /-- The polynomial `t ↦ ⟪u, γ(t)⟫ − a` along the moment curve `γ`. -/
 def curvePoly {d : ℕ} (u : E d) (a : ℝ) : ℝ[X] :=
@@ -48,7 +50,7 @@ theorem eval_curvePoly {d : ℕ} (u : E d) (a t : ℝ) :
   congr 1
   refine Finset.sum_congr rfl fun i _ => ?_
   simp only [eval_mul, eval_C, eval_pow, eval_X]
-  simp
+  simp [MomentCurve.point]
   ring
 
 theorem coeff_curvePoly_zero {d : ℕ} (u : E d) (a : ℝ) : (curvePoly u a).coeff 0 = -a := by
@@ -88,7 +90,7 @@ theorem natDegree_curvePoly_le {d : ℕ} (u : E d) (a : ℝ) : (curvePoly u a).n
 theorem momentCurve_injective {d : ℕ} (hd : 1 ≤ d) : Function.Injective (momentCurve d) := by
   intro x y h
   have := congrArg (fun z : E d => z ⟨0, hd⟩) h
-  simpa [momentCurve] using this
+  simpa [momentCurve, MomentCurve.point] using this
 
 /-- The polynomial of the oriented hyperplane `p = (u, a)` of `TestMap.lean` along the moment
 curve. -/

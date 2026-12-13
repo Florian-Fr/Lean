@@ -1,6 +1,10 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-Build completed successfully (20412 jobs).
+✔ [20412/20420] Built ErdosKneser.Section3 (3.2s)
+✔ [20414/20420] Built ErdosKneser.Section6 (3.9s)
+✔ [20416/20420] Built ErdosKneser.Section4 (2.7s)
+✔ [20418/20420] Built ErdosKneser (2.3s)
+Build completed successfully (20420 jobs).
 Declarations and transitive axioms
 ErdosKneser.MultiColoringOn {n L : ℕ} (r : ℕ) (s : Fin n → ℕ) (F : Set (Finset (Fin n))) (c : Finset (Fin n) → Fin L) :
   Prop
@@ -87,6 +91,22 @@ ErdosKneser.corollary_5_2_uniform_weak {r k n s L : ℕ} (hr : Nat.Prime r) (hk 
   (hL : (r - 1) * L < (s - 1) * n - r * (k - 1)) :
   ¬ErdosKneser.MultiColoringOn r (fun x => s - 1)
       {σ | σ ∈ TopComb.kSets n k ∧ ErdosKneser.IsWide ((r * (k - 4) + 3) / (s - 1)) σ} c
+ErdosKneser.liftWide {n : ℕ} (s : Fin n → ℕ) (k w : ℕ) : Set (Finset (Fin n))
+ErdosKneser.isWide_of_image_eq {n : ℕ} (s : Fin n → ℕ) {b T w : ℕ} (hs : ∀ (i : Fin n), s i ≤ b) (hT : T ≤ ∑ i, s i)
+  (hwT : w + 2 * (b - 1) ≤ T) {τ τ' : Finset (Fin (∑ i, s i))}
+  (himg : Finset.image (ErdosKneser.blockCol s) τ' = Finset.image (ErdosKneser.blockCol s) τ)
+  (hwide : ErdosKneser.IsWide T τ) : ErdosKneser.IsWide w τ'
+ErdosKneser.remark_6_1_of_dvd {n r L k b w : ℕ} (hr : Nat.Prime r) (hk : 1 ≤ k) (hn : k ≤ n) (s : Fin n → ℕ)
+  (hs : ∀ (i : Fin n), 1 ≤ s i ∧ s i ≤ b) (hb : b ≤ r - 1) (hdvd : r - 1 ∣ k - 1) (hw1 : 1 ≤ w)
+  (hw : ↑w + 2 * (↑b - 1) ≤ ↑r * (↑k - 3) + 2) (c : Finset (Fin n) → Fin L)
+  (hL : (r - 1) * L < ∑ i, s i - r * (k - 1)) : ¬ErdosKneser.MultiColoringOn r s (ErdosKneser.liftWide s k w) c
+ErdosKneser.remark_6_1_weak {n r L k b w : ℕ} (hr : Nat.Prime r) (hk : 1 ≤ k) (hn : k ≤ n) (s : Fin n → ℕ)
+  (hs : ∀ (i : Fin n), 1 ≤ s i ∧ s i ≤ b) (hb : b ≤ r - 1) (hw1 : 1 ≤ w) (hw : ↑w + 2 * (↑b - 1) ≤ ↑r * (↑k - 4) + 3)
+  (c : Finset (Fin n) → Fin L) (hL : (r - 1) * L < ∑ i, s i - r * (k - 1)) :
+  ¬ErdosKneser.MultiColoringOn r s (ErdosKneser.liftWide s k w) c
+ErdosKneser.remark_6_1_unit {n r L k : ℕ} (hr : Nat.Prime r) (hk : 3 ≤ k) (hn : k ≤ n) (hdvd : r - 1 ∣ k - 1)
+  (c : Finset (Fin n) → Fin L) (hL : (r - 1) * L < n - r * (k - 1)) :
+  ¬ErdosKneser.MultiColoringOn r (fun x => 1) (ErdosKneser.liftWide (fun x => 1) k (r * (k - 3) + 2)) c
 ErdosKneser.remark_6_2 {n r L : ℕ} (hr : Nat.Prime r) (s : Fin n → ℕ) (hs : ∀ (i : Fin n), 1 ≤ s i ∧ s i ≤ r - 1)
   {F : Set (Finset (Fin n))} {w : ℕ} (hw : TopComb.TcdWitness r (ErdosKneser.blowup s F) w) (c : Finset (Fin n) → Fin L)
   (hL : (r - 1) * L < w) : ¬ErdosKneser.MultiColoringOn r s F c
@@ -608,6 +628,74 @@ TopComb.finiteLinearAverage_eq {n r : ℕ} {G E : Type} [Group G] [Fintype G] [N
 TopComb.continuous_finiteLinearAverage {n r : ℕ} {G E : Type} [Group G] [Fintype G] [NormedAddCommGroup E]
   [NormedSpace ℝ E] (α : G →* Equiv.Perm (Fin r)) (ρ : G →* E ≃ₗᵢ[ℝ] E) {f : (Fin r → Fin (n + 1) → ℝ) → E}
   (hf : Continuous f) : Continuous (TopComb.finiteLinearAverage α ρ f)
+TopComb.krizWidth.{u_1} {α : Type u_1} [Fintype α] (r : ℕ) (G : Set (Finset α)) : ℕ
+TopComb.StableKneserConjecture (r : ℕ) : Prop
+TopComb.exists_disjoint_shrink.{u_1} {α : Type u_1} [DecidableEq α] {r : ℕ} (M : Fin r → Finset α) :
+  ∃ D,
+    (∀ (i : Fin r), D i ⊆ M i) ∧
+      (∀ (i j : Fin r), i ≠ j → Disjoint (D i) (D j)) ∧ Finset.univ.biUnion D = Finset.univ.biUnion M
+TopComb.maxKrizUnion_eq.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (r : ℕ) (G : Set (Finset α)) :
+  TopComb.maxKrizUnion r G = TopComb.maxAvoidingCardOn r Finset.univ G
+TopComb.krizWidth_eq_colorabilityDefect.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (r : ℕ) (G : Set (Finset α)) :
+  TopComb.krizWidth r G = TopComb.colorabilityDefect r G
+TopComb.not_familyColorable_of_krizWidth {n r c : ℕ} (hr : 2 ≤ r) {G : Set (Finset (Fin n))} (hG : ∅ ∉ G)
+  (hc : (r - 1) * c < TopComb.krizWidth r G) : ¬TopComb.FamilyColorable r c G
+TopComb.krizWidth_le_familyChromatic {n r : ℕ} (hr : 2 ≤ r) {G : Set (Finset (Fin n))} (hG : ∅ ∉ G) :
+  TopComb.krizWidth r G ≤ (r - 1) * TopComb.familyChromatic r G
+TopComb.orderEmbedding_mul_gap_le {m n p : ℕ} (e : Fin m ↪o Fin n)
+  (hstab : ∀ (i j : Fin m), i ≠ j → p ≤ (↑(e j) + n - ↑(e i)) % n) (d : ℕ) (a b : Fin m) :
+  ↑b = ↑a + d → p * d + ↑(e a) ≤ ↑(e b)
+TopComb.IsStable.map_orderEmbOfFin_mul {n p q : ℕ} {E : Finset (Fin n)} (hE : TopComb.IsStable p E)
+  {τ : Finset (Fin E.card)} (hτ : TopComb.IsStable q τ) :
+  TopComb.IsStable (p * q) (Finset.map (E.orderEmbOfFin ⋯).toEmbedding τ)
+TopComb.stableKneserBound_mul_stable {p q : ℕ} (hp : 2 ≤ p) (hq : 2 ≤ q)
+  (hP : ∀ (k : ℕ), 1 ≤ k → TopComb.StableKneserBound p p k) (hQ : ∀ (k : ℕ), 1 ≤ k → TopComb.StableKneserBound q q k)
+  {k : ℕ} (hk : 1 ≤ k) : TopComb.StableKneserBound (p * q) (p * q) k
+TopComb.StableKneserConjecture.stableKneserBound {r : ℕ} (hr : 2 ≤ r) (h : TopComb.StableKneserConjecture r) {k : ℕ}
+  (hk : 1 ≤ k) : TopComb.StableKneserBound r r k
+TopComb.stableKneserConjecture_of_bound {r : ℕ} (hr : 2 ≤ r) (h : ∀ (k : ℕ), 1 ≤ k → TopComb.StableKneserBound r r k) :
+  TopComb.StableKneserConjecture r
+TopComb.stableKneserConjecture_mul {p q : ℕ} (hp : 2 ≤ p) (hq : 2 ≤ q) (hP : TopComb.StableKneserConjecture p)
+  (hQ : TopComb.StableKneserConjecture q) : TopComb.StableKneserConjecture (p * q)
+TopComb.stableKneserConjecture_two : TopComb.StableKneserConjecture 2
+TopComb.stableKneserConjecture_two_pow {a : ℕ} (ha : 1 ≤ a) : TopComb.StableKneserConjecture (2 ^ a)
+TopComb.stableKneserConjecture_of_prime (h : ∀ (p : ℕ), Nat.Prime p → TopComb.StableKneserConjecture p) (r : ℕ) :
+  2 ≤ r → TopComb.StableKneserConjecture r
+TopComb.familyColorable_biUnion.{u_1, u_2} {α : Type u_1} {ι : Type u_2} {r : ℕ} (hr : 0 < r) (I : Finset ι)
+  (C : ι → Set (Finset α)) (hC : ∀ i ∈ I, TopComb.NoDisjointFamily r (C i)) :
+  TopComb.FamilyColorable r I.card (⋃ i ∈ I, C i)
+TopComb.SchrijverCritical.Stab.eq_image {m n : ℕ} {s : ℕ → ℕ} (h : TopComb.SchrijverCritical.Stab m n s)
+  {A : Finset (Fin m)} (hA : TopComb.IsStable 2 A) (hcard : A.card = n)
+  (hU : ∀ x ∈ A, ↑x ∈ TopComb.SchrijverCritical.cover m n s)
+  (htri :
+    ∀ (i : ℕ),
+      i + 1 < n →
+        s (i + 1) ≠ s i + 2 → (Finset.map Fin.valEmbedding A ∩ TopComb.SchrijverCritical.vals m n s i).card ≤ 1) :
+  Finset.map Fin.valEmbedding A = Finset.image s (Finset.range n)
+TopComb.SchrijverCritical.Stab.familyColorable {m n : ℕ} {s : ℕ → ℕ} (h : TopComb.SchrijverCritical.Stab m n s) :
+  TopComb.FamilyColorable 2 (m + 1 - 2 * n)
+    {A | A.card = n ∧ TopComb.IsStable 2 A ∧ Finset.map Fin.valEmbedding A ≠ Finset.image s (Finset.range n)}
+TopComb.familyColorable_isStable_ne {m n : ℕ} (hn : 1 ≤ n) (hm : 2 ≤ m) {S : Finset (Fin m)} (hS : S.card = n)
+  (hSst : TopComb.IsStable 2 S) :
+  TopComb.FamilyColorable 2 (m + 1 - 2 * n) {σ | σ ∈ TopComb.kSets m n ∧ TopComb.IsStable 2 σ ∧ σ ≠ S}
+TopComb.familyColorable_stable_ne {n k : ℕ} (hn : 1 ≤ n) {S : Finset (Fin (2 * n + k))}
+  (hS : S ∈ TopComb.kSets (2 * n + k) n) (hSst : TopComb.IsStable 2 S) :
+  TopComb.FamilyColorable 2 (k + 1) {σ | σ ∈ TopComb.kSets (2 * n + k) n ∧ TopComb.IsStable 2 σ ∧ σ ≠ S}
+TopComb.Cx.minNonfaces_cone {N : ℕ} (K : TopComb.Cx N) :
+  K.cone.minNonfaces (TopComb.Cx.full (N + 1)) =
+    (fun σ => Finset.map Fin.castSuccEmb σ) '' K.minNonfaces (TopComb.Cx.full N)
+TopComb.Cx.familyChromatic_minNonfaces_cone {N : ℕ} (r : ℕ) (K : TopComb.Cx N) :
+  TopComb.familyChromatic r (K.cone.minNonfaces (TopComb.Cx.full (N + 1))) =
+    TopComb.familyChromatic r (K.minNonfaces (TopComb.Cx.full N))
+TopComb.exists_coneEmbedding {N d : ℕ} (K : TopComb.Cx N) (h : ↑K.space ≃ₜ ↑(Metric.sphere 0 1)) :
+  ∃ f, ContinuousOn f K.cone.space ∧ Set.InjOn f K.cone.space
+TopComb.exists_face_card_ge_of_homeomorph_sphere {N : ℕ} (K : TopComb.Cx N) {n : ℕ}
+  (h : ↑K.space ≃ₜ ↑(Metric.sphere 0 1)) : ∃ σ ∈ K.faces, n + 1 ≤ σ.card
+TopComb.familyChromatic_minNonfaces_of_homeomorph_sphere {N : ℕ} (K : TopComb.Cx N) {d : ℕ}
+  (h : ↑K.space ≃ₜ ↑(Metric.sphere 0 1)) : TopComb.familyChromatic 2 (K.minNonfaces (TopComb.Cx.full N)) = N + 1 - d
+TopComb.Cx.familyChromatic_minNonfaces_anti {N r : ℕ} (hr : 2 ≤ r) {K L : TopComb.Cx N} (hKL : K.faces ⊆ L.faces) :
+  TopComb.familyChromatic r (L.minNonfaces (TopComb.Cx.full N)) ≤
+    TopComb.familyChromatic r (K.minNonfaces (TopComb.Cx.full N))
 Replaying the paper's modules through Lean's kernel
 replaying PaperLib.Combinatorics.SetFamily.ErdosKoRado
 passed PaperLib.Combinatorics.SetFamily.ErdosKoRado

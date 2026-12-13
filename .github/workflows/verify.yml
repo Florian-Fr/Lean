@@ -97,8 +97,10 @@ jobs:
         run: |
           (cd lib && for a in Audit/*.lean; do echo "lib/$a"; lake env lean -DwarningAsError=true "$a"; done)
           for p in papers/*/; do
-            echo "${p}Audit.lean"
-            (cd "$p" && lake env lean -DwarningAsError=true Audit.lean)
+            for a in "$p"Audit*.lean; do
+              echo "$a"
+              (cd "$p" && lake env lean -DwarningAsError=true "$(basename "$a")")
+            done
             if [ -f "${p}Examples.lean" ]; then
               echo "${p}Examples.lean"
               (cd "$p" && lake env lean -DwarningAsError=true Examples.lean)

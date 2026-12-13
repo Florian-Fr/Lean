@@ -91,6 +91,20 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.isConnBelow_poly_cycPre
 
+-- C_{2r}^{*k} * [r] for an odd number of coordinates, and cycles with a permutation conjugate to
+-- the rotation in each pair of coordinates (for Theorem 1.7 of arXiv:2310.17065).
+#check TopComb.isConnBelow_poly_cycPre_of_le
+
+/-- info: 'TopComb.isConnBelow_poly_cycPre_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.isConnBelow_poly_cycPre_of_le
+
+#check TopComb.isConnBelow_poly_cycPermPre
+
+/-- info: 'TopComb.isConnBelow_poly_cycPermPre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.isConnBelow_poly_cycPermPre
+
 -- Volovikov's lemma for linear representation spheres of (Z/p)^n (Lemma 3.3 of arXiv:1702.05466
 -- for Y = S(V) and a connectivity hypothesis).
 #check TopComb.exists_eq_zero_of_representation

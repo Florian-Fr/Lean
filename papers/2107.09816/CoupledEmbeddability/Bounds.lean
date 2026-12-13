@@ -1,6 +1,10 @@
-import CoupledEmbeddability.Main
-import TopComb.Embedding.Complexes
-import TopComb.Embedding.ProjectiveComplexes
+module
+
+public import CoupledEmbeddability.Main
+public import TopComb.Embedding.Complexes
+public import TopComb.Embedding.ProjectiveComplexes
+
+@[expose] public section
 
 /-!
 # Dimension lower bounds for coupled almost-embeddings

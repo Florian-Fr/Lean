@@ -1,13 +1,18 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [9312/9326] Built RandomInvolution.Defs (1.6s)
-✔ [9314/9326] Built RandomInvolution.Quotient (1.6s)
-✔ [9316/9326] Built RandomInvolution.Collapse (2.8s)
-✔ [9318/9326] Built RandomInvolution.Cover (2.3s)
-✔ [9320/9326] Built RandomInvolution.Homotopy (1.7s)
-✔ [9322/9326] Built RandomInvolution.BorsukUlam (2.7s)
-✔ [9324/9326] Built RandomInvolution (1.7s)
-Build completed successfully (9326 jobs).
+✔ [9439/9787] Built RandomInvolution.Connectivity (1.7s)
+✔ [10473/10513] Built RandomInvolution.BorsukUlam (2.2s)
+✔ [10478/10513] Built RandomInvolution.ZtildeHomology (1.6s)
+✔ [10480/10513] Built RandomInvolution.LinkLaw (3.1s)
+✔ [10481/10519] Built RandomInvolution.Consequences (1.0s)
+✔ [10493/10519] Built RandomInvolution.ZHomology (2.2s)
+✔ [10500/10519] Built RandomInvolution.CommonLink (2.2s)
+✔ [10501/10519] Built RandomInvolution.TwoParameter (5.2s)
+✔ [10507/10519] Built RandomInvolution.Theorem9 (1.8s)
+✔ [10509/10741] Built RandomInvolution.Bipartite (15s)
+✔ [11314/11326] Built RandomInvolution.LinkGap (16s)
+✔ [11322/11326] Built RandomInvolution.OpenProblems (1.5s)
+Build completed successfully (11326 jobs).
 Declarations and transitive axioms
 RandomInvolution.faces_sepData {V : Type} (G : SimpleGraph V) :
   (TopComb.FlagComplex.complex (RandomInvolution.sepData G) ⋯).faces =
@@ -59,11 +64,1204 @@ RandomInvolution.collapsesTo_deleteAll.{u_1, u_2} {ι : Type u_1} {α : Type u_2
   (hup : ∀ a ∈ T, up a ∈ K) (hss : ∀ a ∈ T, lo a ⊂ up a) (hsub : ∀ a ∈ T, ∀ b ∈ T, lo b ⊆ up a → b = a ∨ r b < r a)
   (hfree : ∀ a ∈ T, ∀ ω ∈ K, lo a ⊆ ω → ω = lo a ∨ ω = up a ∨ ∃ b ∈ T, r a < r b ∧ lo b ⊆ ω) :
   K.CollapsesTo (RandomInvolution.deleteAll K (lo '' ↑T))
+RandomInvolution.cliqueCx_ztGraph {V : Type} (G : SimpleGraph V) :
+  (TopComb.FlagComplex.complex (RandomInvolution.sepData G) ⋯).toPreAbstractSimplicialComplex =
+    TopComb.CliqueConn.cliqueCx (RandomInvolution.ztGraph G) Set.univ
+RandomInvolution.ztildeHomeomorph {V : Type} (G : SimpleGraph V) [Fintype V] :
+  ↑(RandomInvolution.Ztilde G) ≃ₜ TopComb.Nerve.Poly (TopComb.CliqueConn.cliqueCx (RandomInvolution.ztGraph G) Set.univ)
+RandomInvolution.isNConnected_Ztilde_iff {V : Type} (G : SimpleGraph V) [Fintype V] (d : ℕ) :
+  TopologicalSpace.IsNConnected d ↑(RandomInvolution.Ztilde G) ↔
+    TopologicalSpace.IsConnBelow (d + 1)
+      (TopComb.Nerve.Poly (TopComb.CliqueConn.cliqueCx (RandomInvolution.ztGraph G) Set.univ))
+RandomInvolution.lemma_12 {V : Type} (G : SimpleGraph V) [Fintype V] [DecidableEq V] (d : ℕ)
+  (hcard : 2 * d + 4 ≤ Fintype.card (TopComb.Signed.Label V))
+  (hCN :
+    ∀ (S : Finset (TopComb.Signed.Label V)),
+      TopComb.NerveConn.Adm RandomInvolution.antipodal S →
+        S.card ≤ 2 * d + 1 → ∃ x, ∀ s ∈ S, (RandomInvolution.ztGraph G).Adj x s)
+  (hCC :
+    ∀ (S : Finset (TopComb.Signed.Label V)),
+      TopComb.NerveConn.Adm RandomInvolution.antipodal S →
+        S.card = 2 * d →
+          TopologicalSpace.IsConnBelow 1
+            (TopComb.Nerve.Poly
+              (TopComb.CliqueConn.cliqueCx (RandomInvolution.ztGraph G)
+                ↑(TopComb.CliqueConn.commonNbhd (RandomInvolution.ztGraph G) Finset.univ S)))) :
+  TopologicalSpace.IsNConnected d ↑(RandomInvolution.Ztilde G)
+RandomInvolution.lemma_12_exact {V : Type} (G : SimpleGraph V) [Fintype V] [DecidableEq V] (d : ℕ) (hd : 1 ≤ d)
+  (hV : 2 * d + 1 ≤ Fintype.card V)
+  (hCN :
+    ∀ (S : Finset (TopComb.Signed.Label V)),
+      TopComb.NerveConn.Adm RandomInvolution.antipodal S →
+        S.card = 2 * d + 1 → ∃ x, ∀ s ∈ S, (RandomInvolution.ztGraph G).Adj x s)
+  (hCC :
+    ∀ (S : Finset (TopComb.Signed.Label V)),
+      TopComb.NerveConn.Adm RandomInvolution.antipodal S →
+        S.card = 2 * d →
+          TopologicalSpace.IsConnBelow 1
+            (TopComb.Nerve.Poly
+              (TopComb.CliqueConn.cliqueCx (RandomInvolution.ztGraph G)
+                ↑(TopComb.CliqueConn.commonNbhd (RandomInvolution.ztGraph G) Finset.univ S)))) :
+  TopologicalSpace.IsNConnected d ↑(RandomInvolution.Ztilde G)
+RandomInvolution.isNConnected_Ztilde_of_connected {V : Type} (G : SimpleGraph V) [Fintype V] [DecidableEq V] (d : ℕ)
+  (hcard : 2 * d + 4 ≤ Fintype.card (TopComb.Signed.Label V))
+  (hCN :
+    ∀ (S : Finset (TopComb.Signed.Label V)),
+      TopComb.NerveConn.Adm RandomInvolution.antipodal S →
+        S.card ≤ 2 * d + 1 → ∃ x, ∀ s ∈ S, (RandomInvolution.ztGraph G).Adj x s)
+  (hCC :
+    ∀ (S : Finset (TopComb.Signed.Label V)),
+      TopComb.NerveConn.Adm RandomInvolution.antipodal S →
+        S.card = 2 * d →
+          (SimpleGraph.induce (↑(TopComb.CliqueConn.commonNbhd (RandomInvolution.ztGraph G) Finset.univ S))
+              (RandomInvolution.ztGraph G)).Connected) :
+  TopologicalSpace.IsNConnected d ↑(RandomInvolution.Ztilde G)
+RandomInvolution.exists_adm_superset {V : Type} [Fintype V] [DecidableEq V] {S : Finset (TopComb.Signed.Label V)}
+  (hS : TopComb.NerveConn.Adm RandomInvolution.antipodal S) {n : ℕ} (hSn : S.card ≤ n) (hn : n ≤ Fintype.card V) :
+  ∃ T, S ⊆ T ∧ TopComb.NerveConn.Adm RandomInvolution.antipodal T ∧ T.card = n
+RandomInvolution.claim_14 {V : Type} [DecidableEq V] (d : ℕ) (W : Finset (TopComb.Signed.Label V))
+  (hW : 2 * d + 4 ≤ W.card) :
+  TopologicalSpace.IsConnBelow (d + 1)
+    (TopComb.Nerve.Poly (TopComb.CliqueConn.cliqueCx (RandomInvolution.crossGraph V) ↑W))
+RandomInvolution.theorem_9_1_of_commonNbhdConn {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {d : ℕ}
+  (hV : d + 2 ≤ Fintype.card V) (h : RandomInvolution.CommonNbhdConn G d) :
+  TopologicalSpace.IsNConnected d ↑(RandomInvolution.Ztilde G)
+RandomInvolution.theorem_1_1_of_commonNbhdConn {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] {d : ℕ} (hd : 1 ≤ d) (hV : d + 2 ≤ Fintype.card V) (h : RandomInvolution.CommonNbhdConn G d)
+  (y : ↑(RandomInvolution.Zpoints G)) :
+  Nonempty (FundamentalGroup (↑(RandomInvolution.Zpoints G)) y ≃* Multiplicative (ZMod 2))
+RandomInvolution.theorem_1_2_of_isNConnected {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] {d : ℕ} (h : TopologicalSpace.IsNConnected d ↑(RandomInvolution.Ztilde G)) {k : ℕ} (hk : 2 ≤ k)
+  (hkd : k ≤ d) (y : ↑(RandomInvolution.Zpoints G)) :
+  Subsingleton (HomotopyGroup.Pi k (↑(RandomInvolution.Zpoints G)) y)
+RandomInvolution.theorem_1_2_of_commonNbhdConn {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] {d : ℕ} (hV : d + 2 ≤ Fintype.card V) (h : RandomInvolution.CommonNbhdConn G d) {k : ℕ}
+  (hk : 2 ≤ k) (hkd : k ≤ d) (y : ↑(RandomInvolution.Zpoints G)) :
+  Subsingleton (HomotopyGroup.Pi k (↑(RandomInvolution.Zpoints G)) y)
+RandomInvolution.theorem_3_of_commonNbhdConn {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {d : ℕ}
+  (hV : d + 2 ≤ Fintype.card V) (h : RandomInvolution.CommonNbhdConn G d)
+  (f : C(↑(RandomInvolution.Ztilde G), EuclideanSpace ℝ (Fin (d + 1)))) : ∃ x, f x = f ((RandomInvolution.iota G) x)
+RandomInvolution.corollary_5_of_commonNbhdConn {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {d : ℕ}
+  (hV : d + 2 ≤ Fintype.card V) (h : RandomInvolution.CommonNbhdConn G d) (f : V → EuclideanSpace ℝ (Fin d)) :
+  ∃ C₁ C₂,
+    C₁.Nonempty ∧
+      C₂.Nonempty ∧
+        Disjoint C₁ C₂ ∧
+          G.IsClique ↑C₁ ∧
+            G.IsClique ↑C₂ ∧
+              (∀ v ∈ C₁, ∀ w ∈ C₂, ¬G.Adj v w) ∧ ((convexHull ℝ) (f '' ↑C₁) ∩ (convexHull ℝ) (f '' ↑C₂)).Nonempty
+RandomInvolution.lemma_18 {c : ℝ} (hc : 0 < c) {p₀ p₁ : ℕ → ↑unitInterval}
+  (hp : ∀ᶠ (n : ℕ) in Filter.atTop, ↑n ^ c ≤ ↑n * ↑(p₀ n) * ↑(p₁ n)) {ε : ℝ} (hε : 0 < ε) :
+  TopComb.RandomGraph.SuperPolySmall fun n =>
+    (RandomInvolution.twoParam n (p₀ n) (p₁ n)).real {G | ¬TopComb.Spectral.HasGap G (1 - ε)}
+RandomInvolution.twoParam_real (n : ℕ) (p₀ p₁ : ↑unitInterval) (E : Set (SimpleGraph (Fin n))) :
+  (RandomInvolution.twoParam n p₀ p₁).real E =
+    ∑ τ,
+      (∏ w, RandomInvolution.keepWeight p₀ (τ w)) *
+        (SimpleGraph.binomialRandom (Fin n) p₁).real (RandomInvolution.restrictTo (RandomInvolution.kept τ) ⁻¹' E)
+RandomInvolution.auxMeasure (W : Type) [Fintype W] (pA pB : ℝ) (peA peB peAB : ↑unitInterval) :
+  MeasureTheory.Measure ((W → RandomInvolution.Slot) × SimpleGraph W)
+RandomInvolution.isProbabilityMeasure_auxMeasure {W : Type} [Fintype W] {pA pB : ℝ} (hA : 0 ≤ pA) (hB : 0 ≤ pB)
+  (hAB : pA + pB ≤ 1) (peA peB peAB : ↑unitInterval) :
+  MeasureTheory.IsProbabilityMeasure (RandomInvolution.auxMeasure W pA pB peA peB peAB)
+RandomInvolution.map_linkData_binomialRandom {V : Type} [Fintype V] (P U : Finset V) (p : ↑unitInterval)
+  (hPU : Disjoint P U) (hne : (P ∪ U).Nonempty) :
+  MeasureTheory.Measure.map (fun G => RandomInvolution.linkData G P U) (SimpleGraph.binomialRandom V p) =
+    RandomInvolution.auxMeasure (RandomInvolution.Rest P U) (↑p ^ P.card * (1 - ↑p) ^ U.card)
+      (↑p ^ U.card * (1 - ↑p) ^ P.card) p p (unitInterval.symm p)
+RandomInvolution.aux_real_not_nonempty_le {W : Type} [Fintype W] {pA pB : ℝ} (hA : 0 ≤ pA) (hB : 0 ≤ pB)
+  (hAB : pA + pB ≤ 1) (peA peB peAB : ↑unitInterval) {s : RandomInvolution.Slot} (hs : s ≠ RandomInvolution.Slot.out) :
+  (RandomInvolution.auxMeasure W pA pB peA peB peAB).real {x | ¬RandomInvolution.AuxNonempty x} ≤
+    Real.exp (-(↑(Fintype.card W) * RandomInvolution.slotProb pA pB s / 2))
+RandomInvolution.aux_real_not_connected_le_asym {W : Type} [Fintype W] {pA pB : ℝ} (hA : 0 ≤ pA) (hB : 0 ≤ pB)
+  (hAB : pA + pB ≤ 1) (q : ↑unitInterval) {s : RandomInvolution.Slot} (hs : s ≠ RandomInvolution.Slot.out) (a0 : ℕ)
+  (ha0 : 1 ≤ a0) :
+  (RandomInvolution.auxMeasure W pA pB q q (unitInterval.symm q)).real {x | ¬RandomInvolution.AuxConnected x} ≤
+    Real.exp (↑a0 - ↑(Fintype.card W) * RandomInvolution.slotProb pA pB s / 2) +
+      (↑(Fintype.card W) ^ 2 * Real.exp (-(↑q * ↑a0 / 2)) + ↑(Fintype.card W) * ↑q ^ a0)
+RandomInvolution.aux_real_not_connected_le_sym {W : Type} [Fintype W] {pA pB : ℝ} (hA : 0 ≤ pA) (hB : 0 ≤ pB)
+  (hAB : pA + pB ≤ 1) (q : ↑unitInterval) (a0 : ℕ) (ha0 : 1 ≤ a0) :
+  (RandomInvolution.auxMeasure W pA pB q q (unitInterval.symm q)).real {x | ¬RandomInvolution.AuxConnected x} ≤
+    Real.exp (↑a0 - ↑(Fintype.card W) * pA / 2) + Real.exp (↑a0 - ↑(Fintype.card W) * pB / 2) +
+      (↑(Fintype.card W) ^ 2 * (1 - (1 - ↑q) ^ 2) ^ a0 + ↑(Fintype.card W) * ↑q ^ a0)
+RandomInvolution.lemma_16_nonempty_uniform {α : ℝ} {d : ℕ} (hα0 : 0 < α) {k ℓ : ℕ} (hkl : k + ℓ = 2 * d + 1) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (W : Type) [inst : Fintype W],
+      Fintype.card W = n - (2 * d + 1) →
+        (RandomInvolution.linkModel W (TopComb.RandomGraph.pw α n) k ℓ).real {x | ¬RandomInvolution.AuxNonempty x} ≤
+          Real.exp (-(1 / 8 * ↑n ^ (1 - ↑d * α)))
+RandomInvolution.lemma_16_connected_uniform {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) {k ℓ : ℕ}
+  (hkl : k + ℓ = 2 * d) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (W : Type) [inst : Fintype W],
+      Fintype.card W = n - 2 * d →
+        (RandomInvolution.linkModel W (TopComb.RandomGraph.pw α n) k ℓ).real {x | ¬RandomInvolution.AuxConnected x} ≤
+          8 * ↑n ^ 2 * Real.exp (-(Real.log 2 / 32 * ↑n ^ (1 - ↑d * α)))
+RandomInvolution.lemma_16 {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  (∀ (k ℓ : ℕ),
+      k + ℓ = 2 * d + 1 →
+        TopComb.RandomGraph.SuperPolySmall fun n =>
+          (RandomInvolution.linkModel (Fin (n - (2 * d + 1))) (TopComb.RandomGraph.pw α n) k ℓ).real
+            {x | ¬RandomInvolution.AuxNonempty x}) ∧
+    ∀ (k ℓ : ℕ),
+      k + ℓ = 2 * d →
+        TopComb.RandomGraph.SuperPolySmall fun n =>
+          (RandomInvolution.linkModel (Fin (n - 2 * d)) (TopComb.RandomGraph.pw α n) k ℓ).real
+            {x | ¬RandomInvolution.AuxConnected x}
+RandomInvolution.nonempty_commonNbr_of_auxNonempty {V : Type} [Fintype V] (G : SimpleGraph V)
+  (ω : Finset (TopComb.Signed.Label V)) (hne : ω.Nonempty)
+  (h : RandomInvolution.AuxNonempty (RandomInvolution.linkData G ω.toLeft ω.toRight)) :
+  (RandomInvolution.commonNbr G ω).Nonempty
+RandomInvolution.connected_commonLink_of_auxConnected {V : Type} [Fintype V] (G : SimpleGraph V)
+  (ω : Finset (TopComb.Signed.Label V)) (hne : ω.Nonempty)
+  (h : RandomInvolution.AuxConnected (RandomInvolution.linkData G ω.toLeft ω.toRight)) :
+  (RandomInvolution.commonLink G ω).Connected
+RandomInvolution.real_not_nonempty_commonNbr_le {V : Type} [Fintype V] (p : ↑unitInterval)
+  (ω : Finset (TopComb.Signed.Label V)) (hω : RandomInvolution.NoAntipodal ω) (hne : ω.Nonempty) :
+  (SimpleGraph.binomialRandom V p).real {G | ¬(RandomInvolution.commonNbr G ω).Nonempty} ≤
+    (RandomInvolution.linkModel (RandomInvolution.Rest ω.toLeft ω.toRight) p ω.toLeft.card ω.toRight.card).real
+      {x | ¬RandomInvolution.AuxNonempty x}
+RandomInvolution.real_not_connected_commonLink_le {V : Type} [Fintype V] (p : ↑unitInterval)
+  (ω : Finset (TopComb.Signed.Label V)) (hω : RandomInvolution.NoAntipodal ω) (hne : ω.Nonempty) :
+  (SimpleGraph.binomialRandom V p).real {G | ¬(RandomInvolution.commonLink G ω).Connected} ≤
+    (RandomInvolution.linkModel (RandomInvolution.Rest ω.toLeft ω.toRight) p ω.toLeft.card ω.toRight.card).real
+      {x | ¬RandomInvolution.AuxConnected x}
+RandomInvolution.wop_commonNbr_nonempty {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun n G =>
+    ∀ (ω : Finset (TopComb.Signed.Label (Fin n))),
+      ω.card = 2 * d + 1 → RandomInvolution.NoAntipodal ω → (RandomInvolution.commonNbr G ω).Nonempty
+RandomInvolution.wop_commonLink_connected {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun n G =>
+    ∀ (ω : Finset (TopComb.Signed.Label (Fin n))),
+      ω.card = 2 * d → RandomInvolution.NoAntipodal ω → (RandomInvolution.commonLink G ω).Connected
+RandomInvolution.sepGraph_eq_ztGraph {V : Type} (G : SimpleGraph V) :
+  RandomInvolution.sepGraph G = RandomInvolution.ztGraph G
+RandomInvolution.noAntipodal_iff_adm {V : Type} (ω : Finset (TopComb.Signed.Label V)) :
+  RandomInvolution.NoAntipodal ω ↔ TopComb.NerveConn.Adm RandomInvolution.antipodal ω
+RandomInvolution.coe_commonNbhd_ztGraph {V : Type} [Fintype V] (G : SimpleGraph V)
+  (ω : Finset (TopComb.Signed.Label V)) :
+  ↑(TopComb.CliqueConn.commonNbhd (RandomInvolution.ztGraph G) Finset.univ ω) = RandomInvolution.commonNbr G ω
+RandomInvolution.commonNbhdConn_of_commonNbr {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {d : ℕ}
+  (hV : 2 * d + 1 ≤ Fintype.card V)
+  (hN :
+    ∀ (ω : Finset (TopComb.Signed.Label V)),
+      ω.card = 2 * d + 1 → RandomInvolution.NoAntipodal ω → (RandomInvolution.commonNbr G ω).Nonempty)
+  (hC :
+    ∀ (ω : Finset (TopComb.Signed.Label V)),
+      ω.card = 2 * d → RandomInvolution.NoAntipodal ω → (RandomInvolution.commonLink G ω).Connected) :
+  RandomInvolution.CommonNbhdConn G d
+RandomInvolution.wop_commonNbhdConn {d : ℕ} {α : ℝ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun n G => d + 2 ≤ n ∧ RandomInvolution.CommonNbhdConn G d
+RandomInvolution.theorem_9_1 {d : ℕ} {α : ℝ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun x G =>
+    TopologicalSpace.IsNConnected d ↑(RandomInvolution.Ztilde G)
+RandomInvolution.theorem_1_1 {d : ℕ} {α : ℝ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+    PathConnectedSpace ↑(RandomInvolution.Zpoints G) ∧
+      ∀ (y : ↑(RandomInvolution.Zpoints G)),
+        Nonempty (FundamentalGroup (↑(RandomInvolution.Zpoints G)) y ≃* Multiplicative (ZMod 2))
+RandomInvolution.theorem_1_2 {d : ℕ} {α : ℝ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+    ∀ (k : ℕ),
+      2 ≤ k →
+        k ≤ d →
+          ∀ (y : ↑(RandomInvolution.Zpoints G)), Subsingleton (HomotopyGroup.Pi k (↑(RandomInvolution.Zpoints G)) y)
+RandomInvolution.theorem_3 {d : ℕ} {α : ℝ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+    ∀ (f : C(↑(RandomInvolution.Ztilde G), EuclideanSpace ℝ (Fin (d + 1)))),
+      ∃ x_1, f x_1 = f ((RandomInvolution.iota G) x_1)
+RandomInvolution.corollary_5 {d : ℕ} {α : ℝ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    ∀ (f : Fin n → EuclideanSpace ℝ (Fin d)),
+      ∃ C₁ C₂,
+        C₁.Nonempty ∧
+          C₂.Nonempty ∧
+            Disjoint C₁ C₂ ∧
+              G.IsClique ↑C₁ ∧
+                G.IsClique ↑C₂ ∧
+                  (∀ v ∈ C₁, ∀ w ∈ C₂, ¬G.Adj v w) ∧ ((convexHull ℝ) (f '' ↑C₁) ∩ (convexHull ℝ) (f '' ↑C₂)).Nonempty
+'RandomInvolution.twoParam_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+RandomInvolution.real_isSplitFace {V : Type} [Fintype V] (p : ↑unitInterval) {P U : Finset V} (hPU : Disjoint P U) :
+  (SimpleGraph.binomialRandom V p).real {G | RandomInvolution.IsSplitFace G P U} =
+    ↑p ^ (P.card.choose 2 + U.card.choose 2) * (1 - ↑p) ^ (P.card * U.card)
+RandomInvolution.variance_splitCount_le {V : Type} [Fintype V] (p : ↑unitInterval) (k ℓ : ℕ) :
+  ProbabilityTheory.variance (RandomInvolution.splitCount k ℓ) (SimpleGraph.binomialRandom V p) ≤
+    ∑ x ∈ RandomInvolution.splitIdx V k ℓ, (SimpleGraph.binomialRandom V p).real (RandomInvolution.splitEvent x) +
+      ∑ x ∈ RandomInvolution.splitIdx V k ℓ,
+        ∑ y ∈ RandomInvolution.splitIdx V k ℓ,
+          if 2 ≤ ((x.1 ∪ x.2) ∩ (y.1 ∪ y.2)).card then
+            ↑p ^ (RandomInvolution.samePairs x.1 x.2 ∪ RandomInvolution.samePairs y.1 y.2).card
+          else 0
+RandomInvolution.splitCount_lower {α : ℝ} (hα0 : 0 < α) {k ℓ K : ℕ} (hk : k ≤ K) (hl : ℓ ≤ K) (hm : 1 ≤ k + ℓ)
+  (hK : α * (↑K - 1) < 2) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    1 / (4 * 4 ^ (k + ℓ) * (↑k.factorial * ↑ℓ.factorial)) * ↑n ^ (k + ℓ) *
+        ↑(TopComb.RandomGraph.pw α n) ^ (k.choose 2 + ℓ.choose 2) ≤
+      RandomInvolution.splitCount k ℓ G
+RandomInvolution.faceCount_upper {α : ℝ} (hα0 : 0 < α) (m : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    RandomInvolution.faceCount m G ≤
+      ↑n ^ δ * ((↑m + 1) * ↑n ^ m * ↑(TopComb.RandomGraph.pw α n) ^ RandomInvolution.bal m)
+RandomInvolution.whp_rpow_mul_le {α : ℝ} (hα0 : 0 < α) {M A M' A' : ℕ} {c C γ : ℝ} (hc : 0 < c)
+  (hgap : γ + (↑M' - α * ↑A') < ↑M - α * ↑A) {X Y : (n : ℕ) → SimpleGraph (Fin n) → ℝ}
+  (hlow :
+    TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+      c * ↑n ^ M * ↑(TopComb.RandomGraph.pw α n) ^ A ≤ Y n G)
+  (hup :
+    ∀ (δ : ℝ),
+      0 < δ →
+        TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+          X n G ≤ ↑n ^ δ * (C * ↑n ^ M' * ↑(TopComb.RandomGraph.pw α n) ^ A')) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G => ↑n ^ γ * X n G ≤ Y n G
+RandomInvolution.theorem_28_lower {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hα : α * ↑d < 1) {i : ℕ} (hi : i ≤ 2 * d + 1) {γ : ℝ}
+  (hγ : γ < 1 - α * ↑(i / 2)) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    ↑n ^ γ * RandomInvolution.faceCount i G ≤ RandomInvolution.faceCount (i + 1) G
+RandomInvolution.theorem_28_upper {α : ℝ} (hα0 : 0 < α) {i : ℕ} (hi : 1 ≤ i) (hK : α * (↑((i + 1) / 2) - 1) < 2) {γ : ℝ}
+  (hγ : γ < α * ↑(i / 2) - 1) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    ↑n ^ γ * RandomInvolution.faceCount (i + 1) G ≤ RandomInvolution.faceCount i G
+RandomInvolution.theorem_28_upper_two_d_two {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hα : α * ↑d < 1) {γ : ℝ}
+  (hγ : γ < α * (↑d + 1) - 1) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    ↑n ^ γ * RandomInvolution.faceCount (2 * d + 3) G ≤ RandomInvolution.faceCount (2 * d + 2) G
+RandomInvolution.zFaceCount {V : Type} [Fintype V] (m : ℕ) (G : SimpleGraph V) : ℝ
+RandomInvolution.theorem_28_lower_Z {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hα : α * ↑d < 1) {i : ℕ} (hi1 : 1 ≤ i)
+  (hi : i ≤ 2 * d + 1) {γ : ℝ} (hγ : γ < 1 - α * ↑(i / 2)) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    ↑n ^ γ * RandomInvolution.zFaceCount i G ≤ RandomInvolution.zFaceCount (i + 1) G
+RandomInvolution.theorem_28_upper_Z {α : ℝ} {i : ℕ} (hα0 : 0 < α) (hi : 1 ≤ i) (hK : α * (↑((i + 1) / 2) - 1) < 2)
+  {γ : ℝ} (hγ : γ < α * ↑(i / 2) - 1) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    ↑n ^ γ * RandomInvolution.zFaceCount (i + 1) G ≤ RandomInvolution.zFaceCount i G
+RandomInvolution.faceCount_middle_dominates {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hα : α * ↑d < 1) (hα1 : 1 < α * (↑d + 1)) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+    RandomInvolution.faceCount (2 * d + 1) G + RandomInvolution.faceCount (2 * d + 3) G <
+      RandomInvolution.faceCount (2 * d + 2) G
+RandomInvolution.faceCount_eq_card {V : Type} [Fintype V] (k : ℕ) (G : SimpleGraph V) :
+  RandomInvolution.faceCount k G = ↑{ω | RandomInvolution.IsSplitFace G ω.toLeft ω.toRight ∧ ω.card = k}.card
+RandomInvolution.split_unique {V : Type} {G : SimpleGraph V} {τ₁ τ₂ σ₁ σ₂ : Finset V}
+  (h : RandomInvolution.IsSplitFace G τ₁ τ₂) (h' : RandomInvolution.IsSplitFace G σ₁ σ₂) (hu : σ₁ ∪ σ₂ = τ₁ ∪ τ₂) :
+  σ₁ = τ₁ ∧ σ₂ = τ₂ ∨ σ₁ = τ₂ ∧ σ₂ = τ₁
+RandomInvolution.faceCount_eq_two_mul {V : Type} [Fintype V] (G : SimpleGraph V) {k : ℕ} (hk : 1 ≤ k) :
+  RandomInvolution.faceCount k G = 2 * ↑{τ | τ ∈ RandomInvolution.Zfaces G ∧ τ.card = k}.card
+RandomInvolution.theorem_9_4 {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hα : α * ↑d < 1) (hα1 : 1 < α * (↑d + 1)) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+    ¬TopComb.SetChain.HZero ℚ (RandomInvolution.ztFaces G) (2 * d + 1) ∧
+      ¬TopComb.SetChain.HZero ℤ (RandomInvolution.ztFaces G) (2 * d + 1)
+RandomInvolution.theorem_9_4_singular {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hα : α * ↑d < 1) (hα1 : 1 < α * (↑d + 1)) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+    ¬Subsingleton
+          ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧↑(RandomInvolution.Ztilde G)) (2 * d + 1)) ∧
+      ¬Subsingleton
+          ↑(HomologicalComplex.homology ((TauCeti.singularChains ℤ).obj ↧↑(RandomInvolution.Ztilde G)) (2 * d + 1))
+RandomInvolution.theorem_1_4 {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hα : α * ↑d < 1) (hα1 : 1 < α * (↑d + 1)) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+    ¬TopComb.SetChain.HZero ℚ (RandomInvolution.zFaces G) (2 * d + 1) ∧
+      ¬TopComb.SetChain.HZero ℤ (RandomInvolution.zFaces G) (2 * d + 1)
+RandomInvolution.zfaces_cycleGraph_five :
+  RandomInvolution.Zfaces (SimpleGraph.cycleGraph 5) = RandomInvolution.generated RandomInvolution.mobiusFacets
+RandomInvolution.zfaces_k6MinusC5 :
+  RandomInvolution.Zfaces RandomInvolution.k6MinusC5 = RandomInvolution.generated RandomInvolution.rp2Facets
+RandomInvolution.real_cross_eq_zero {n m : ℕ} (p : ↑unitInterval) (U : Finset (Fin n)) (W : Finset (Fin m)) :
+  (SimpleGraph.binomialRandom (Fin (n + m)) p).real {G | RandomInvolution.cross G U W = 0} =
+    (1 - ↑p) ^ (U.card * W.card)
+RandomInvolution.real_exists_cross_dev_le {n m : ℕ} (p : ↑unitInterval) {s t B : ℝ} (hs : 0 ≤ s)
+  (hvar : ↑p * (1 - ↑p) ≤ s ^ 2) (ht : 0 ≤ t) (hB : 16 * s * √↑(n + m) + 96 * ↑(Nat.log 2 (n + m) + 1) ^ 2 + t ≤ B) :
+  (SimpleGraph.binomialRandom (Fin (n + m)) p).real
+      {G | ∃ U W, B * √(↑U.card * ↑W.card) < |↑(RandomInvolution.cross G U W) - ↑p * ↑U.card * ↑W.card|} ≤
+    2 * Real.exp (-t ^ 2 / 128)
+RandomInvolution.question_29 {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε < 1) : RandomInvolution.Question29 ε
+RandomInvolution.claim_30 {ε : ℝ} (hε : 1 / 2 ≤ ε) (hε1 : ε < 1) :
+  ∃ U W,
+    ∀ (δ : ℝ),
+      0 < δ →
+        ∀ (K c : ℝ),
+          0 < c →
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              Real.exp (-(c * ↑n)) ≤
+                (SimpleGraph.binomialRandom (Fin (n + RandomInvolution.bSize ε n)) (RandomInvolution.qProb ε n)).real
+                  {G |
+                    ↑(RandomInvolution.cross G (U n) (W n)) ≤
+                      ↑(RandomInvolution.qProb ε n) * ↑(U n).card * ↑(W n).card -
+                        K * ↑(RandomInvolution.bSize ε n) ^ (1 - δ) * √(↑(U n).card * ↑(W n).card)}
+def RandomInvolution.Question29 : ℝ → Prop :=
+fun ε =>
+  ∃ δ,
+    0 < δ ∧
+      ∃ K,
+        TopComb.RandomGraph.SuperPolySmall fun n =>
+          (SimpleGraph.binomialRandom (Fin (n + RandomInvolution.bSize ε n)) (RandomInvolution.qProb ε n)).real
+            {G |
+              ∃ U W,
+                K * ↑(RandomInvolution.bSize ε n) ^ (1 - δ) * √(↑U.card * ↑W.card) <
+                  |↑(RandomInvolution.cross G U W) - ↑(RandomInvolution.qProb ε n) * ↑U.card * ↑W.card|}
+def RandomInvolution.Conjecture4 : Prop :=
+∀ (d : ℕ),
+  1 ≤ d →
+    ∀ (α : ℝ),
+      1 / (↑d + 1) < α →
+        α < 1 / ↑d →
+          TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+            ∀ (f : C(↑(RandomInvolution.Ztilde G), EuclideanSpace ℝ (Fin (2 * d + 1)))),
+              ∃ x_1, f x_1 = f ((RandomInvolution.iota G) x_1)
+def RandomInvolution.QuestionIntegerVanishing : Prop :=
+∀ (d : ℕ),
+  1 ≤ d →
+    ∀ (α : ℝ),
+      1 / (↑d + 1) < α →
+        α < 1 / ↑d →
+          TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+            (∀ k ≤ 2 * d - 2, TopComb.SetChain.HZero ℤ (RandomInvolution.ztFaces G) k) ∧
+              TopComb.SetChain.HZero ℤ (RandomInvolution.ztFaces G) (2 * d)
+def RandomInvolution.QuestionMissingGroup : Prop :=
+∀ (d : ℕ),
+  1 ≤ d →
+    ∀ (α : ℝ),
+      1 / (↑d + 1) < α →
+        α < 1 / ↑d →
+          TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+            TopComb.SetChain.HZero ℚ (RandomInvolution.ztFaces G) (2 * d - 1)
+RandomInvolution.questionMissingGroup_true : RandomInvolution.QuestionMissingGroup
+RandomInvolution.ztilde_isAddTorsion_homotopyGroup_of_rat_homology {V : Type} [Fintype V] (G : SimpleGraph V)
+  [SimplyConnectedSpace ↑(RandomInvolution.Ztilde G)] {N : ℕ}
+  (hH :
+    ∀ (i : ℕ),
+      1 ≤ i →
+        i ≤ N →
+          Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧↑(RandomInvolution.Ztilde G)) i))
+  (k : ℕ) (hk : k + 1 ≤ N) (x : ↑(RandomInvolution.Ztilde G)) :
+  IsAddTorsion (Additive (HomotopyGroup.Pi (k + 1) (↑(RandomInvolution.Ztilde G)) x))
+RandomInvolution.subsingleton_rat_homology_of_isNConnected {X : Type} [TopologicalSpace X] {d : ℕ}
+  (h : TopologicalSpace.IsNConnected d X) (x : X) {i : ℕ} (hi1 : 1 ≤ i) (hid : i ≤ d) :
+  Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧X) i)
+RandomInvolution.theorem_9_2_of_isNConnected {V : Type} [Fintype V] (G : SimpleGraph V) {d : ℕ} (hd : 1 ≤ d)
+  (h : TopologicalSpace.IsNConnected d ↑(RandomInvolution.Ztilde G))
+  (hH :
+    ∀ (i : ℕ),
+      d + 1 ≤ i →
+        i ≤ 2 * d - 2 →
+          Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧↑(RandomInvolution.Ztilde G)) i))
+  {k : ℕ} (hk : k + 1 ≤ 2 * d - 2) (x : ↑(RandomInvolution.Ztilde G)) :
+  IsAddTorsion (Additive (HomotopyGroup.Pi (k + 1) (↑(RandomInvolution.Ztilde G)) x))
+RandomInvolution.theorem_1_3_of_isNConnected {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableEq V]
+  [DecidableRel G.Adj] {d : ℕ} (hd : 1 ≤ d) (h : TopologicalSpace.IsNConnected d ↑(RandomInvolution.Ztilde G))
+  (hH :
+    ∀ (i : ℕ),
+      d + 1 ≤ i →
+        i ≤ 2 * d - 2 →
+          Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧↑(RandomInvolution.Ztilde G)) i))
+  {k : ℕ} (hk1 : 1 ≤ k) (hk2 : k + 1 ≤ 2 * d - 2) (y : ↑(RandomInvolution.Zpoints G)) :
+  IsAddTorsion (Additive (HomotopyGroup.Pi (k + 1) (↑(RandomInvolution.Zpoints G)) y))
+RandomInvolution.Expansion.theorem_23_quadForm.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] {X : Finset V} (hX : RandomInvolution.Expansion.IsBipartition G X) (hXne : X.Nonempty)
+  (hYne : Xᶜ.Nonempty) {Δ δ δX δY ε : ℝ} (hΔ : ∀ (v : V), RandomInvolution.Expansion.deg G v ≤ Δ) (hδ : 0 < δ)
+  (hδle : ∀ (v : V), δ ≤ RandomInvolution.Expansion.deg G v) (hδX : 0 < δX)
+  (hδXle : ∀ v ∈ X, δX ≤ RandomInvolution.Expansion.deg G v) (hδY : 0 < δY)
+  (hδYle : ∀ v ∈ Xᶜ, δY ≤ RandomInvolution.Expansion.deg G v) (hε : 0 ≤ ε)
+  (hdisc :
+    ∀ U ⊆ X,
+      ∀ W ⊆ Xᶜ,
+        |RandomInvolution.Expansion.edges G U W -
+              ↑U.card * ↑W.card * RandomInvolution.Expansion.avgDeg G Xᶜ / ↑X.card| ≤
+          ε * √(↑U.card * ↑W.card))
+  (g : V → ℝ) (hgX : ∑ v ∈ X, g v * √(RandomInvolution.Expansion.deg G v) = 0)
+  (hgY : ∑ v ∈ Xᶜ, g v * √(RandomInvolution.Expansion.deg G v) = 0) (t : ℕ) :
+  |RandomInvolution.Expansion.normAdjForm G g| ≤
+    ((64 * ε * (↑t + 1) +
+            2 * (Δ + RandomInvolution.Expansion.avgDeg G X + RandomInvolution.Expansion.avgDeg G Xᶜ) / 2 ^ t) /
+          δ +
+        2 * RandomInvolution.Expansion.stdDev G X * RandomInvolution.Expansion.stdDev G Xᶜ / (δX * δY)) *
+      ∑ v, g v ^ 2
+RandomInvolution.Expansion.theorem_23.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] {X : Finset V} (hX : RandomInvolution.Expansion.IsBipartition G X) (hXne : X.Nonempty)
+  (hYne : Xᶜ.Nonempty) {Δ δ δX δY ε : ℝ} (hΔ : ∀ (v : V), RandomInvolution.Expansion.deg G v ≤ Δ) (hδ : 0 < δ)
+  (hδle : ∀ (v : V), δ ≤ RandomInvolution.Expansion.deg G v) (hδX : 0 < δX)
+  (hδXle : ∀ v ∈ X, δX ≤ RandomInvolution.Expansion.deg G v) (hδY : 0 < δY)
+  (hδYle : ∀ v ∈ Xᶜ, δY ≤ RandomInvolution.Expansion.deg G v) (hε : 0 < ε)
+  (hεK : ε ≤ Δ + RandomInvolution.Expansion.avgDeg G X + RandomInvolution.Expansion.avgDeg G Xᶜ)
+  (hdisc :
+    ∀ U ⊆ X,
+      ∀ W ⊆ Xᶜ,
+        |RandomInvolution.Expansion.edges G U W -
+              ↑U.card * ↑W.card * RandomInvolution.Expansion.avgDeg G Xᶜ / ↑X.card| ≤
+          ε * √(↑U.card * ↑W.card))
+  (g : V → ℝ) (hgX : ∑ v ∈ X, g v * √(RandomInvolution.Expansion.deg G v) = 0)
+  (hgY : ∑ v ∈ Xᶜ, g v * √(RandomInvolution.Expansion.deg G v) = 0) :
+  |RandomInvolution.Expansion.normAdjForm G g| ≤
+    (ε *
+            (130 +
+              64 *
+                Real.logb 2
+                  ((Δ + RandomInvolution.Expansion.avgDeg G X + RandomInvolution.Expansion.avgDeg G Xᶜ) / ε)) /
+          δ +
+        2 * RandomInvolution.Expansion.stdDev G X * RandomInvolution.Expansion.stdDev G Xᶜ / (δX * δY)) *
+      ∑ v, g v ^ 2
+RandomInvolution.Expansion.theorem_23_eigenvalue.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] {X : Finset V} (hX : RandomInvolution.Expansion.IsBipartition G X) (hXne : X.Nonempty)
+  (hYne : Xᶜ.Nonempty) {Δ δ δX δY ε : ℝ} (hΔ : ∀ (v : V), RandomInvolution.Expansion.deg G v ≤ Δ) (hδ : 0 < δ)
+  (hδle : ∀ (v : V), δ ≤ RandomInvolution.Expansion.deg G v) (hδX : 0 < δX)
+  (hδXle : ∀ v ∈ X, δX ≤ RandomInvolution.Expansion.deg G v) (hδY : 0 < δY)
+  (hδYle : ∀ v ∈ Xᶜ, δY ≤ RandomInvolution.Expansion.deg G v) (hε : 0 < ε)
+  (hεK : ε ≤ Δ + RandomInvolution.Expansion.avgDeg G X + RandomInvolution.Expansion.avgDeg G Xᶜ)
+  (hdisc :
+    ∀ U ⊆ X,
+      ∀ W ⊆ Xᶜ,
+        |RandomInvolution.Expansion.edges G U W -
+              ↑U.card * ↑W.card * RandomInvolution.Expansion.avgDeg G Xᶜ / ↑X.card| ≤
+          ε * √(↑U.card * ↑W.card))
+  {g : V → ℝ} (hg : g ≠ 0) (hgX : ∑ v ∈ X, g v * √(RandomInvolution.Expansion.deg G v) = 0)
+  (hgY : ∑ v ∈ Xᶜ, g v * √(RandomInvolution.Expansion.deg G v) = 0) {ν : ℝ}
+  (hν :
+    ∀ (u : V),
+      g u -
+          ∑ v,
+            RandomInvolution.Expansion.adj G u v /
+                (√(RandomInvolution.Expansion.deg G u) * √(RandomInvolution.Expansion.deg G v)) *
+              g v =
+        ν * g u) :
+  |1 - ν| ≤
+    ε *
+          (130 +
+            64 *
+              Real.logb 2 ((Δ + RandomInvolution.Expansion.avgDeg G X + RandomInvolution.Expansion.avgDeg G Xᶜ) / ε)) /
+        δ +
+      2 * RandomInvolution.Expansion.stdDev G X * RandomInvolution.Expansion.stdDev G Xᶜ / (δX * δY)
+RandomInvolution.Expansion.theorem_23_hasGap.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [DecidableRel G.Adj] {X : Finset V} (hX : RandomInvolution.Expansion.IsBipartition G X) (hXne : X.Nonempty)
+  (hYne : Xᶜ.Nonempty) {Δ δ δX δY ε : ℝ} (hΔ : ∀ (v : V), RandomInvolution.Expansion.deg G v ≤ Δ) (hδ : 0 < δ)
+  (hδle : ∀ (v : V), δ ≤ RandomInvolution.Expansion.deg G v) (hδX : 0 < δX)
+  (hδXle : ∀ v ∈ X, δX ≤ RandomInvolution.Expansion.deg G v) (hδY : 0 < δY)
+  (hδYle : ∀ v ∈ Xᶜ, δY ≤ RandomInvolution.Expansion.deg G v) (hε : 0 < ε)
+  (hεK : ε ≤ Δ + RandomInvolution.Expansion.avgDeg G X + RandomInvolution.Expansion.avgDeg G Xᶜ)
+  (hdisc :
+    ∀ U ⊆ X,
+      ∀ W ⊆ Xᶜ,
+        |RandomInvolution.Expansion.edges G U W -
+              ↑U.card * ↑W.card * RandomInvolution.Expansion.avgDeg G Xᶜ / ↑X.card| ≤
+          ε * √(↑U.card * ↑W.card)) :
+  TopComb.Spectral.HasGap G
+    (1 -
+      (ε *
+            (130 +
+              64 *
+                Real.logb 2
+                  ((Δ + RandomInvolution.Expansion.avgDeg G X + RandomInvolution.Expansion.avgDeg G Xᶜ) / ε)) /
+          δ +
+        2 * RandomInvolution.Expansion.stdDev G X * RandomInvolution.Expansion.stdDev G Xᶜ / (δX * δY)))
+RandomInvolution.hZero_piCx {V : Type} [Fintype V] [LinearOrder V] {G : SimpleGraph V} {a b : ℕ} (hab : 3 ≤ a + b)
+  {μ : ℝ} (hμ : 1 - 1 / ↑(a + b - 1) < μ)
+  (hcross :
+    ∀ (P M : Finset V),
+      RandomInvolution.InZt G P M →
+        P.card + 1 = a → M.card + 1 = b → TopComb.Spectral.HasGap (RandomInvolution.crossLk G P M) μ)
+  (hside :
+    ∀ (P M : Finset V),
+      RandomInvolution.InZt G P M →
+        P.card = a → M.card + 2 = b → TopComb.Spectral.HasGap (RandomInvolution.sideLk G P M) μ)
+  (hside' :
+    ∀ (P M : Finset V),
+      RandomInvolution.InZt G P M →
+        P.card + 2 = a → M.card = b → TopComb.Spectral.HasGap (RandomInvolution.sideLk G M P) μ) :
+  TopComb.SetChain.HZero ℚ (RandomInvolution.piCx G a b) (a + b - 2)
+RandomInvolution.acyc_piCx {V : Type} [Fintype V] [LinearOrder V] {G : SimpleGraph V} {d a b : ℕ} {μ : ℝ}
+  (hG : RandomInvolution.Good G d μ) (hμ : 1 - 1 / ↑(2 * d + 1) < μ) (hab : 3 ≤ a + b) (ha : a ≤ d + 1) (hb : b ≤ d + 1)
+  (hab' : a ≤ b + 1) (hba : b ≤ a + 1) : TopComb.SetChain.Acyc ℚ (RandomInvolution.piCx G a b) (a + b - 1)
+RandomInvolution.lemma_21_det {V : Type} [Fintype V] [LinearOrder V] {G : SimpleGraph V} {d : ℕ} {μ : ℝ}
+  (hG : RandomInvolution.Good G d μ) (hμ : 1 - 1 / ↑(2 * d + 1) < μ) {N : ℕ} (hN : N ≤ 2 * d + 2)
+  {z : Finset (V ⊕ₗ V) →₀ ℚ} (hz : TopComb.SetChain.supp ℚ (RandomInvolution.zt G) N z)
+  (hbz : (TopComb.SetChain.bd ℚ) z = 0) :
+  ∃ w,
+    TopComb.SetChain.supp ℚ (RandomInvolution.zt G) (N + 1) w ∧
+      TopComb.SetChain.Bnd ℚ (RandomInvolution.zt G) N (d + 1) (d + 1) (z - (TopComb.SetChain.bd ℚ) w)
+RandomInvolution.lemma_21_even_det {V : Type} [Fintype V] [LinearOrder V] {G : SimpleGraph V} {d : ℕ} {μ : ℝ}
+  (hG : RandomInvolution.Good G d μ) (hμ : 1 - 1 / ↑(2 * d + 1) < μ) {z : Finset (V ⊕ₗ V) →₀ ℚ}
+  (hz : TopComb.SetChain.supp ℚ (RandomInvolution.zt G) (2 * d + 1) z) (hbz : (TopComb.SetChain.bd ℚ) z = 0) :
+  ∃ w,
+    TopComb.SetChain.supp ℚ (RandomInvolution.zt G) (2 * d + 2) w ∧
+      TopComb.SetChain.supp ℚ (RandomInvolution.piCx G (d + 1) (d + 1)) (2 * d + 1) (z - (TopComb.SetChain.bd ℚ) w)
+RandomInvolution.lemma_21_odd_det {V : Type} [Fintype V] [LinearOrder V] {G : SimpleGraph V} {d : ℕ} (hd : 1 ≤ d)
+  {μ : ℝ} (hG : RandomInvolution.Good G d μ) (hμ : 1 - 1 / ↑(2 * d + 1) < μ) {z : Finset (V ⊕ₗ V) →₀ ℚ}
+  (hz : TopComb.SetChain.supp ℚ (RandomInvolution.zt G) (2 * d) z) (hbz : (TopComb.SetChain.bd ℚ) z = 0) :
+  ∃ w,
+    TopComb.SetChain.supp ℚ (RandomInvolution.zt G) (2 * d + 1) w ∧
+      TopComb.SetChain.supp ℚ (RandomInvolution.piCx G (d + 1) d ∪ RandomInvolution.piCx G d (d + 1)) (2 * d)
+        (z - (TopComb.SetChain.bd ℚ) w)
+RandomInvolution.theorem_17_even_det {V : Type} [Fintype V] [LinearOrder V] {G : SimpleGraph V} {d : ℕ} (hd : 1 ≤ d)
+  {μ : ℝ} (hG : RandomInvolution.Good G d μ) (hμ : 1 - 1 / ↑(2 * d + 1) < μ) :
+  TopComb.SetChain.HZero ℚ (RandomInvolution.zt G) (2 * d)
+RandomInvolution.theorem_17_odd_det {V : Type} [Fintype V] [LinearOrder V] {G : SimpleGraph V} {d : ℕ} (hd : 1 ≤ d)
+  {μ : ℝ} (hG : RandomInvolution.Good G d μ) (hμ : 1 - 1 / ↑(2 * d + 1) < μ) :
+  TopComb.SetChain.HZero ℚ (RandomInvolution.zt G) (2 * d - 1)
+RandomInvolution.sideLk_eq {V : Type} [Fintype V] [LinearOrder V] {G : SimpleGraph V} {P M : Finset V}
+  (hne : (P ∪ M).Nonempty) :
+  RandomInvolution.sideLk G P M =
+    SimpleGraph.map (⇑(Function.Embedding.subtype fun w => w ∉ P ∪ M))
+      (RandomInvolution.auxSide (RandomInvolution.linkData G P M))
+RandomInvolution.crossLk_eq {V : Type} [Fintype V] [LinearOrder V] {G : SimpleGraph V} {P M : Finset V}
+  (hne : (P ∪ M).Nonempty) :
+  RandomInvolution.crossLk G P M =
+    SimpleGraph.map (⇑(Function.Embedding.subtype fun w => w ∉ P ∪ M))
+      (RandomInvolution.auxCross (RandomInvolution.linkData G P M))
+RandomInvolution.eventually_side_le {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hdα : ↑d * α < 1) (K : ℕ) {k ℓ : ℕ} (hkl : 1 ≤ k + ℓ)
+  (hℓ : ℓ + 1 ≤ d) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (W : Type) [inst : Fintype W],
+      n - K ≤ Fintype.card W →
+        Fintype.card W ≤ n →
+          (RandomInvolution.linkModel W (TopComb.RandomGraph.pw α n) k ℓ).real
+              {x | ¬TopComb.Spectral.HasGap (RandomInvolution.auxSide x) (1 - ε)} ≤
+            Real.exp (-(1 / 16 * ↑n ^ (1 - ↑d * α))) + (↑n + 2) * Real.exp (-(1 / 256 * ↑n ^ (1 - ↑d * α)))
+RandomInvolution.eventually_cross_le {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hdα : ↑d * α < 1) (K : ℕ) {k ℓ : ℕ}
+  (hkl : 1 ≤ k + ℓ) (hk : k ≤ d) (hℓ : ℓ ≤ d) (hkℓ : k ≤ ℓ + 1) (hℓk : ℓ ≤ k + 1) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (W : Type) [inst : Fintype W],
+      n - K ≤ Fintype.card W →
+        Fintype.card W ≤ n →
+          (RandomInvolution.linkModel W (TopComb.RandomGraph.pw α n) k ℓ).real
+              {x | ¬TopComb.Spectral.HasGap (RandomInvolution.auxCross x) (1 - ε)} ≤
+            11 * ↑n * Real.exp (-(1 / 256 * ↑n ^ (1 - ↑d * α)))
+RandomInvolution.wop_ne {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hdα : ↑d * α < 1) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun n G =>
+    ∀ (P M : Finset (Fin n)),
+      Disjoint P M → 1 ≤ P.card + M.card → P.card ≤ 2 * d + 2 → M.card ≤ d → (RandomInvolution.bSet G P M).Nonempty
+RandomInvolution.wop_side {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hdα : ↑d * α < 1) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun n G =>
+    ∀ (P M : Finset (Fin n)),
+      Disjoint P M →
+        1 ≤ P.card + M.card →
+          P.card ≤ 2 * d + 2 → M.card + 1 ≤ d → TopComb.Spectral.HasGap (RandomInvolution.sideLk G P M) (1 - ε)
+RandomInvolution.wop_cross {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hdα : ↑d * α < 1) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun n G =>
+    ∀ (P M : Finset (Fin n)),
+      Disjoint P M →
+        1 ≤ P.card + M.card →
+          P.card ≤ d →
+            M.card ≤ d →
+              P.card ≤ M.card + 1 →
+                M.card ≤ P.card + 1 → TopComb.Spectral.HasGap (RandomInvolution.crossLk G P M) (1 - ε)
+RandomInvolution.wop_good {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hdα : ↑d * α < 1) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun x G => RandomInvolution.Good G d (1 - ε)
+RandomInvolution.real_not_nonempty_bSet_le {V : Type} [Fintype V] [LinearOrder V] {P M : Finset V} (p : ↑unitInterval)
+  (hPM : Disjoint P M) (hne : (P ∪ M).Nonempty) :
+  (SimpleGraph.binomialRandom V p).real {G | ¬(RandomInvolution.bSet G P M).Nonempty} ≤
+    (RandomInvolution.linkModel (RandomInvolution.Rest P M) p P.card M.card).real
+      {x | ∀ (w : RandomInvolution.Rest P M), x.1 w ≠ RandomInvolution.Slot.B}
+RandomInvolution.real_not_hasGap_sideLk_le {V : Type} [Fintype V] [LinearOrder V] {P M : Finset V} (p : ↑unitInterval)
+  (hPM : Disjoint P M) (hne : (P ∪ M).Nonempty) (μ : ℝ) :
+  (SimpleGraph.binomialRandom V p).real {G | ¬TopComb.Spectral.HasGap (RandomInvolution.sideLk G P M) μ} ≤
+    (RandomInvolution.linkModel (RandomInvolution.Rest P M) p P.card M.card).real
+      {x | ¬TopComb.Spectral.HasGap (RandomInvolution.auxSide x) μ}
+RandomInvolution.real_not_hasGap_crossLk_le {V : Type} [Fintype V] [LinearOrder V] {P M : Finset V} (p : ↑unitInterval)
+  (hPM : Disjoint P M) (hne : (P ∪ M).Nonempty) (μ : ℝ) :
+  (SimpleGraph.binomialRandom V p).real {G | ¬TopComb.Spectral.HasGap (RandomInvolution.crossLk G P M) μ} ≤
+    (RandomInvolution.linkModel (RandomInvolution.Rest P M) p P.card M.card).real
+      {x | ¬TopComb.Spectral.HasGap (RandomInvolution.auxCross x) μ}
+RandomInvolution.aux_real_noB_le {W : Type} [Fintype W] {pA pB : ℝ} (hA : 0 ≤ pA) (hB : 0 ≤ pB) (hAB : pA + pB ≤ 1)
+  (peA peB peAB : ↑unitInterval) :
+  (RandomInvolution.auxMeasure W pA pB peA peB peAB).real {x | ∀ (w : W), x.1 w ≠ RandomInvolution.Slot.B} ≤
+    Real.exp (-(↑(Fintype.card W) * pB / 2))
+RandomInvolution.aux_real_not_hasGap_side_le {W : Type} [Fintype W] {pA pB : ℝ} (hA : 0 ≤ pA) (hB : 0 ≤ pB)
+  (hAB : pA + pB ≤ 1) (peA peB peAB : ↑unitInterval) {μ a β : ℝ} (hβ : 0 ≤ β)
+  (hbound :
+    ∀ (m : ℕ),
+      a < ↑m →
+        m ≤ Fintype.card W → (SimpleGraph.binomialRandom (Fin m) peB).real {H | ¬TopComb.Spectral.HasGap H μ} ≤ β) :
+  (RandomInvolution.auxMeasure W pA pB peA peB peAB).real
+      {x | ¬TopComb.Spectral.HasGap (RandomInvolution.auxSide x) μ} ≤
+    Real.exp (a - ↑(Fintype.card W) * pB / 2) + β
+RandomInvolution.aux_real_not_hasGap_cross_le {W : Type} [Fintype W] {pA pB : ℝ} (hA : 0 ≤ pA) (hB : 0 ≤ pB)
+  (hAB : pA + pB ≤ 1) (peA peB peAB : ↑unitInterval) {a b δ sg t ε : ℝ} {c : ℕ} (hδ : 0 < δ) (ha : 2 * δ ≤ ↑peAB * a)
+  (hb : 2 * δ ≤ ↑peAB * b) (hsg : 0 ≤ sg) (hvar : ↑peAB * (1 - ↑peAB) ≤ sg ^ 2) (ht : 0 ≤ t) (hε : ε < 1)
+  (hM : 16 * sg * √↑c + 96 * ↑(Nat.log 2 c + 1) ^ 2 + t ≤ ε * δ) :
+  (RandomInvolution.auxMeasure W pA pB peA peB peAB).real
+      {x | ¬TopComb.Spectral.HasGap (RandomInvolution.auxCross x) (1 - ε)} ≤
+    Real.exp (a - ↑(Fintype.card W) * pA / 2) + Real.exp (b - ↑(Fintype.card W) * pB / 2) +
+        Real.exp (2 * (↑(Fintype.card W) * (pA + pB)) - (↑c + 1)) +
+      (↑c * Real.exp (-δ / 4) + 2 * Real.exp (-t ^ 2 / 128))
+RandomInvolution.theorem_17_hZero {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hdα : ↑d * α < 1) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun x G =>
+    TopComb.SetChain.HZero ℚ (RandomInvolution.zt G) (2 * d) ∧
+      TopComb.SetChain.HZero ℚ (RandomInvolution.zt G) (2 * d - 1)
+RandomInvolution.theorem_17_hZero_printed {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) :
+  (α < 1 / ↑d →
+      TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun x G =>
+        TopComb.SetChain.HZero ℚ (RandomInvolution.zt G) (2 * d)) ∧
+    (α < 1 / ↑(d + 1) →
+      TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun x G =>
+        TopComb.SetChain.HZero ℚ (RandomInvolution.zt G) (2 * d - 1))
+RandomInvolution.lemma_21 {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun n G =>
+    (∀ (z : Finset (Fin n ⊕ₗ Fin n) →₀ ℚ),
+        TopComb.SetChain.supp ℚ (RandomInvolution.zt G) (2 * d + 1) z →
+          (TopComb.SetChain.bd ℚ) z = 0 →
+            ∃ w,
+              TopComb.SetChain.supp ℚ (RandomInvolution.zt G) (2 * d + 2) w ∧
+                TopComb.SetChain.supp ℚ (RandomInvolution.piCx G (d + 1) (d + 1)) (2 * d + 1)
+                  (z - (TopComb.SetChain.bd ℚ) w)) ∧
+      ∀ (z : Finset (Fin n ⊕ₗ Fin n) →₀ ℚ),
+        TopComb.SetChain.supp ℚ (RandomInvolution.zt G) (2 * d) z →
+          (TopComb.SetChain.bd ℚ) z = 0 →
+            ∃ w,
+              TopComb.SetChain.supp ℚ (RandomInvolution.zt G) (2 * d + 1) w ∧
+                TopComb.SetChain.supp ℚ (RandomInvolution.piCx G (d + 1) d ∪ RandomInvolution.piCx G d (d + 1)) (2 * d)
+                  (z - (TopComb.SetChain.bd ℚ) w)
+RandomInvolution.lemma_24 {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) {δ : ℝ} (hδ : 0 < δ) :
+  TopComb.RandomGraph.SuperPolySmall fun n =>
+    (RandomInvolution.linkModel (Fin (n - 2 * d)) (TopComb.RandomGraph.pw α n) d d).real
+      {x | ¬TopComb.Spectral.HasGap (RandomInvolution.auxCross x) (1 - δ)}
+RandomInvolution.lemma_25 {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑(d + 1)) {δ : ℝ} (hδ : 0 < δ) :
+  TopComb.RandomGraph.SuperPolySmall fun n =>
+    (RandomInvolution.linkModel (Fin (n - (2 * d - 1))) (TopComb.RandomGraph.pw α n) (d - 1) d).real
+      {x | ¬TopComb.Spectral.HasGap (RandomInvolution.auxCross x) (1 - δ)}
+RandomInvolution.lemma_25_of_lt {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) {δ : ℝ} (hδ : 0 < δ) :
+  TopComb.RandomGraph.SuperPolySmall fun n =>
+    (RandomInvolution.linkModel (Fin (n - (2 * d - 1))) (TopComb.RandomGraph.pw α n) (d - 1) d).real
+      {x | ¬TopComb.Spectral.HasGap (RandomInvolution.auxCross x) (1 - δ)}
+RandomInvolution.zt_eq_ztFaces {V : Type} [Fintype V] [LinearOrder V] (G : SimpleGraph V) :
+  RandomInvolution.zt G = RandomInvolution.ztFaces G
+RandomInvolution.cxFaces_ztCx {V : Type} [Fintype V] [LinearOrder V] (G : SimpleGraph V) :
+  TopComb.SetChain.cxFaces (RandomInvolution.ztCx G) = RandomInvolution.zt G
+RandomInvolution.subsingleton_homology_iff_hZero {V : Type} [Fintype V] [LinearOrder V] (G : SimpleGraph V) (R : Type)
+  [CommRing R] (m : ℕ) :
+  Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains R).obj ↧↑(RandomInvolution.Ztilde G)) (m + 1)) ↔
+    TopComb.SetChain.HZero R (RandomInvolution.zt G) (m + 1)
+RandomInvolution.theorem_17 {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) :
+  (α < 1 / ↑d →
+      TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun x G =>
+        Subsingleton
+          ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧↑(RandomInvolution.Ztilde G)) (2 * d))) ∧
+    (α < 1 / ↑(d + 1) →
+      TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun x G =>
+        Subsingleton
+          ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧↑(RandomInvolution.Ztilde G)) (2 * d - 1)))
+RandomInvolution.theorem_17_of_lt {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun x G =>
+    Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧↑(RandomInvolution.Ztilde G)) (2 * d)) ∧
+      Subsingleton
+        ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧↑(RandomInvolution.Ztilde G)) (2 * d - 1))
+RandomInvolution.theorem_9_3 {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun x G =>
+    Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧↑(RandomInvolution.Ztilde G)) (2 * d))
+RandomInvolution.wop_rat_homology_vanishing {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WOP (TopComb.RandomGraph.pw α) fun x G =>
+    ∀ (i : ℕ),
+      d + 1 ≤ i →
+        i ≤ 2 * d - 2 →
+          Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧↑(RandomInvolution.Ztilde G)) i)
+RandomInvolution.theorem_9_2 {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+    ∀ (k : ℕ),
+      k + 1 ≤ 2 * d - 2 →
+        ∀ (x_1 : ↑(RandomInvolution.Ztilde G)),
+          IsAddTorsion (Additive (HomotopyGroup.Pi (k + 1) (↑(RandomInvolution.Ztilde G)) x_1))
+RandomInvolution.theorem_1_3 {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α) (hα : α < 1 / ↑d) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+    ∀ (k : ℕ),
+      1 ≤ k →
+        k + 1 ≤ 2 * d - 2 →
+          ∀ (y : ↑(RandomInvolution.Zpoints G)),
+            IsAddTorsion (Additive (HomotopyGroup.Pi (k + 1) (↑(RandomInvolution.Zpoints G)) y))
 Replaying the paper's modules through Lean's kernel
+replaying RandomInvolution.AuxModel
+replaying RandomInvolution.Bipartite
 replaying RandomInvolution.BorsukUlam
 replaying RandomInvolution.Collapse
+replaying RandomInvolution.CommonLink
+replaying RandomInvolution.Connectivity
+replaying RandomInvolution.Consequences
 replaying RandomInvolution.Cover
 replaying RandomInvolution.Defs
+replaying RandomInvolution.Examples
+replaying RandomInvolution.Expansion
+replaying RandomInvolution.FaceCount
 replaying RandomInvolution.Homotopy
+replaying RandomInvolution.Lemma16
+replaying RandomInvolution.Lemma16Asymptotic
+replaying RandomInvolution.LinkGap
+replaying RandomInvolution.LinkLaw
+replaying RandomInvolution.OpenProblems
+replaying RandomInvolution.PiComplex
 replaying RandomInvolution.Quotient
+replaying RandomInvolution.RationalHomotopy
+replaying RandomInvolution.Theorem17
+replaying RandomInvolution.Theorem17Singular
+replaying RandomInvolution.Theorem28
+replaying RandomInvolution.Theorem9
+replaying RandomInvolution.Theorem9Rational
+replaying RandomInvolution.TwoParameter
+replaying RandomInvolution.ZHomology
+replaying RandomInvolution.ZtildeHomology
+Library: the nerve theorem for connectivity and clique complexes
+Build completed successfully (9358 jobs).
+TopComb.isConnBelow_poly_biSup_of_antiRel.{u_1} {α : Type} {ι : Type u_1} [DecidableEq ι] {anti : ι → ι → Prop}
+  [DecidableRel anti] (ha : TopComb.NerveConn.AntiRel anti) (X : ι → PreAbstractSimplicialComplex α)
+  (hX : ∀ (i j : ι), anti i j → X i ⊓ X j = ⊥) (c : ℕ) (S : Finset ι)
+  (hS : (∃ i ∈ S, ∀ j ∈ S, ¬anti i j) ∨ 2 * c + 2 ≤ S.card)
+  (hint :
+    ∀ J ⊆ S,
+      J.Nonempty →
+        J.card ≤ c + 1 →
+          TopComb.NerveConn.Adm anti J →
+            TopologicalSpace.IsConnBelow (c + 1 - J.card) (TopComb.Nerve.Poly (⨅ i ∈ J, X i))) :
+  TopologicalSpace.IsConnBelow c (TopComb.Nerve.Poly (⨆ i ∈ S, X i))
+TopComb.CliqueConn.biInf_star_cases {β : Type} {Γ : SimpleGraph β} [DecidableEq β] (W J : Finset β) (hJ : J.Nonempty) :
+  (∃ d ∈ J, (⨅ v ∈ J, TopComb.CliqueConn.cliqueCx Γ (↑W ∩ TopComb.CliqueConn.cnbhd Γ v)).IsCone d) ∨
+    ⨅ v ∈ J, TopComb.CliqueConn.cliqueCx Γ (↑W ∩ TopComb.CliqueConn.cnbhd Γ v) =
+        TopComb.CliqueConn.cliqueCx Γ ↑(TopComb.CliqueConn.commonNbhd Γ W J) ∧
+      ∀ d ∈ J, d ∉ ⋂ v ∈ J, ↑W ∩ TopComb.CliqueConn.cnbhd Γ v
+TopComb.isConnBelow_cliqueCx_meshulam {β : Type} {Γ : SimpleGraph β} [DecidableEq β] (m : ℕ) (W : Finset β)
+  (h : ∀ S ⊆ W, S.card ≤ m → (TopComb.CliqueConn.commonNbhd Γ W S).Nonempty) :
+  TopologicalSpace.IsConnBelow (m / 2) (TopComb.Nerve.Poly (TopComb.CliqueConn.cliqueCx Γ ↑W))
+TopComb.isConnBelow_cliqueCx_of_commonNbhd {β : Type} {Γ : SimpleGraph β} [DecidableEq β] {anti : β → β → Prop}
+  [DecidableRel anti] (ha : TopComb.NerveConn.AntiRel anti) (hadj : ∀ (u v : β), anti u v → ¬Γ.Adj u v)
+  (hcn : ∀ (u v x : β), anti u v → ¬(Γ.Adj x u ∧ Γ.Adj x v)) (k : ℕ) (W : Finset β)
+  (hCN : ∀ S ⊆ W, TopComb.NerveConn.Adm anti S → S.card ≤ 2 * k + 1 → (TopComb.CliqueConn.commonNbhd Γ W S).Nonempty)
+  (hCC :
+    ∀ S ⊆ W,
+      TopComb.NerveConn.Adm anti S →
+        S.card = 2 * k →
+          TopologicalSpace.IsConnBelow 1
+            (TopComb.Nerve.Poly (TopComb.CliqueConn.cliqueCx Γ ↑(TopComb.CliqueConn.commonNbhd Γ W S))))
+  (hW : (∃ i ∈ W, ∀ j ∈ W, ¬anti i j) ∨ 2 * k + 4 ≤ W.card) :
+  TopologicalSpace.IsConnBelow (k + 1) (TopComb.Nerve.Poly (TopComb.CliqueConn.cliqueCx Γ ↑W))
+TopComb.isConnBelow_cliqueCx_of_adj_iff {β : Type} {Γ : SimpleGraph β} [DecidableEq β] {anti : β → β → Prop}
+  (ha : TopComb.NerveConn.AntiRel anti) (hΓ : ∀ (u w : β), Γ.Adj u w ↔ u ≠ w ∧ ¬anti u w) (W : Finset β)
+  (hW : W.Nonempty) :
+  TopologicalSpace.IsConnBelow (W.card / 2 - 1) (TopComb.Nerve.Poly (TopComb.CliqueConn.cliqueCx Γ ↑W))
+TopComb.isConnBelow_one_cliqueCx_of_connected {β : Type} {Γ : SimpleGraph β} [Finite β] {A : Set β}
+  (h : (SimpleGraph.induce A Γ).Connected) :
+  TopologicalSpace.IsConnBelow 1 (TopComb.Nerve.Poly (TopComb.CliqueConn.cliqueCx Γ A))
+replaying TopComb.Connectivity.NerveConn
+replaying TopComb.Connectivity.CliqueConn
+Library: set-indexed chains and Garland's method
+Build completed successfully (8046 jobs).
+@TopComb.SetChain.bd_bd : ∀ {α : Type u_1} [inst : LinearOrder α] (R : Type u_2) [inst_1 : CommRing R]
+  (c : Finset α →₀ R), (TopComb.SetChain.bd R) ((TopComb.SetChain.bd R) c) = 0
+@TopComb.SetChain.hZero_rat_of_cocycle_real : ∀ {α : Type u_1} [inst : LinearOrder α] (S : Set (Finset α)) (k : ℕ),
+  (∀ (φ : Finset α → ℝ),
+      (∀ t ∈ S, t.card = k + 2 → TopComb.SetChain.cobd φ t = 0) →
+        ∃ ψ, ∀ s ∈ S, s.card = k + 1 → φ s = TopComb.SetChain.cobd ψ s) →
+    TopComb.SetChain.HZero ℚ S k
+@TopComb.SetChain.hZero_rat_of_hZero_int : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Set (Finset α)} {k : ℕ},
+  TopComb.SetChain.HZero ℤ S k → TopComb.SetChain.HZero ℚ S k
+@TopComb.SetChain.not_hZero_of_card_lt : ∀ {α : Type u_1} [inst : LinearOrder α] {K : Type u_2} [inst_1 : Field K]
+  [Fintype α] (S : Set (Finset α)) (k : ℕ),
+  (∀ s ∈ S, ∀ t ⊆ s, t ∈ S) →
+    Nat.card ↑(TopComb.SetChain.faces S k) + Nat.card ↑(TopComb.SetChain.faces S (k + 2)) <
+        Nat.card ↑(TopComb.SetChain.faces S (k + 1)) →
+      ¬TopComb.SetChain.HZero K S k
+@TopComb.SetChain.isZero_homology_iff_hZero : ∀ {α : Type} [inst : LinearOrder α] {K : AbstractSimplicialComplex α}
+  (R : Type) [inst_1 : CommRing R] (m : ℕ),
+  CategoryTheory.Limits.IsZero (HomologicalComplex.homology (TauCeti.orderedSimplicialChainComplex K R) (m + 1)) ↔
+    TopComb.SetChain.HZero R (TopComb.SetChain.cxFaces K) (m + 1)
+@TopComb.SetChain.isZero_singularHomology_iff_hZero : ∀ {α : Type} [inst : LinearOrder α]
+  {K : AbstractSimplicialComplex α} (R : Type) [inst_1 : CommRing R] (m : ℕ),
+  CategoryTheory.Limits.IsZero
+      (((AlgebraicTopology.singularHomologyFunctor (ModuleCat R) (m + 1)).obj ↧R).obj ↧K.Realization) ↔
+    TopComb.SetChain.HZero R (TopComb.SetChain.cxFaces K) (m + 1)
+@TopComb.Spectral.hasGap_gap : ∀ {W : Type u_1} [inst : Fintype W] (G : SimpleGraph W),
+  TopComb.Spectral.HasGap G (TopComb.Spectral.gap G)
+@TopComb.Spectral.hasGap_iff_le_gap : ∀ {W : Type u_1} [inst : Fintype W] (G : SimpleGraph W) {μ : ℝ},
+  (∃ f, ∑ v, TopComb.Spectral.deg G v * f v = 0 ∧ TopComb.Spectral.degNormSq G f ≠ 0) →
+    (TopComb.Spectral.HasGap G μ ↔ μ ≤ TopComb.Spectral.gap G)
+@TopComb.SetChain.garland_cocycle : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : Fintype α] (S : Set (Finset α)),
+  (∀ s ∈ S, ∀ t ⊆ s, t ∈ S) →
+    ∀ (k : ℕ),
+      (∀ s ∈ S, s.card = k + 1 → ∃ t ∈ S, s ⊆ t ∧ t.card = k + 2) →
+        (∀ σ ∈ S, σ.card = k → ∃ μ, ↑k / (↑k + 1) < μ ∧ TopComb.Spectral.HasGap (TopComb.SetChain.linkGraph S σ) μ) →
+          ∀ (φ : Finset α → ℝ),
+            (∀ t ∈ S, t.card = k + 2 → TopComb.SetChain.cobd φ t = 0) →
+              ∃ ψ, ∀ s ∈ S, s.card = k + 1 → φ s = TopComb.SetChain.cobd ψ s
+@TopComb.SetChain.garland : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : Fintype α] (S : Set (Finset α)),
+  (∀ s ∈ S, ∀ t ⊆ s, t ∈ S) →
+    ∀ (d : ℕ),
+      1 ≤ d →
+        (∀ s ∈ S, s.card = d → ∃ t ∈ S, s ⊆ t ∧ t.card = d + 1) →
+          (∀ σ ∈ S, σ.card = d - 1 → ∃ μ, 1 - 1 / ↑d < μ ∧ TopComb.Spectral.HasGap (TopComb.SetChain.linkGraph S σ) μ) →
+            TopComb.SetChain.HZero ℚ S (d - 1)
+@TopComb.SetChain.garland_gap : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : Fintype α] (S : Set (Finset α)),
+  (∀ s ∈ S, ∀ t ⊆ s, t ∈ S) →
+    ∀ (d : ℕ),
+      1 ≤ d →
+        (∀ s ∈ S, s.card ≤ d + 1 → ∃ t ∈ S, s ⊆ t ∧ t.card = d + 1) →
+          (∀ σ ∈ S, σ.card = d - 1 → 1 - 1 / ↑d < TopComb.Spectral.gap (TopComb.SetChain.linkGraph S σ)) →
+            TopComb.SetChain.HZero ℚ S (d - 1)
+replaying TopComb.Simplicial.Homology.SetChains
+replaying TopComb.Simplicial.Homology.Bridge
+replaying TopComb.Simplicial.Garland
+Library: the gap criterion and spectral gaps of random graphs
+Build completed successfully (7128 jobs).
+@TopComb.Spectral.hasGap_of_split : ∀ {W : Type u_1} [inst : Fintype W] (G : SimpleGraph W) {θ : ℝ},
+  θ < 1 →
+    ∀ (y : W → ℝ) (Qr Qe : (W → ℝ) → ℝ),
+      (∀ (h : W → ℝ), TopComb.Spectral.adjForm G h = Qr h + Qe h) →
+        (∀ (h : W → ℝ), ∑ v, y v * h v = 0 → Qr h ≤ 0) →
+          (∀ (h : W → ℝ), Qe h ≤ θ * TopComb.Spectral.degNormSq G h) → TopComb.Spectral.HasGap G (1 - θ)
+@TopComb.RandomGraph.quadForm_le_opNorm : ∀ {N : ℕ} (X : Matrix (Fin N) (Fin N) ℝ) (h : Fin N → ℝ),
+  ∑ u, ∑ v, X u v * h u * h v ≤ ‖X‖ * ∑ v, h v ^ 2
+@TopComb.RandomGraph.hasGap_of_opNorm : ∀ {N : ℕ} (G : SimpleGraph (Fin N)) (P : Matrix (Fin N) (Fin N) ℝ)
+  (y : Fin N → ℝ),
+  (∀ (h : Fin N → ℝ), ∑ v, y v * h v = 0 → ∑ u, ∑ v, P u v * h u * h v ≤ 0) →
+    ∀ {δ θ : ℝ},
+      0 < δ →
+        (∀ (v : Fin N), δ ≤ TopComb.Spectral.deg G v) →
+          θ < 1 → ‖G.realAdjMatrix - P‖ ≤ θ * δ → TopComb.Spectral.HasGap G (1 - θ)
+@TopComb.RandomGraph.real_deg_le_half_le : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (p : Sym2 V → ↑unitInterval) (u : V),
+  (SimpleGraph.inhomogeneousRandomMeasure V p).real
+      {G | TopComb.Spectral.deg G u ≤ (1 - 1 / 2) * ∑ v ∈ Finset.univ.erase u, ↑(p s(u, v))} ≤
+    Real.exp ((-∑ v ∈ Finset.univ.erase u, ↑(p s(u, v))) * (1 / 2) ^ 2 / 2)
+@TopComb.RandomGraph.real_deg_lt_le : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (p : Sym2 V → ↑unitInterval) (u : V) {δ : ℝ},
+  2 * δ ≤ ∑ v ∈ Finset.univ.erase u, ↑(p s(u, v)) →
+    (SimpleGraph.inhomogeneousRandomMeasure V p).real {G | TopComb.Spectral.deg G u < δ} ≤ Real.exp (-δ / 4)
+@TopComb.RandomGraph.real_not_hasGap_le : ∀ {N : ℕ} (p : Sym2 (Fin N) → ↑unitInterval) (y : Fin N → ℝ),
+  (∀ (h : Fin N → ℝ), ∑ v, y v * h v = 0 → ∑ u, ∑ v, SimpleGraph.expectedAdjMatrix p u v * h u * h v ≤ 0) →
+    ∀ {δ σ t ε : ℝ},
+      0 < δ →
+        (∀ (u : Fin N), 2 * δ ≤ ∑ v ∈ Finset.univ.erase u, ↑(p s(u, v))) →
+          0 ≤ σ →
+            (∀ (i j : Fin N), i ≠ j → ↑(p s(i, j)) * (1 - ↑(p s(i, j))) ≤ σ ^ 2) →
+              0 ≤ t →
+                ε < 1 →
+                  16 * σ * √↑N + 96 * ↑(Nat.log 2 N + 1) ^ 2 + t ≤ ε * δ →
+                    (SimpleGraph.inhomogeneousRandomMeasure (Fin N) p).real {G | ¬TopComb.Spectral.HasGap G (1 - ε)} ≤
+                      ↑N * Real.exp (-δ / 4) + 2 * Real.exp (-t ^ 2 / 128)
+@TopComb.RandomGraph.binomialRandom_real_not_hasGap_le : ∀ {m : ℕ} (p : ↑unitInterval) {δ t ε : ℝ},
+  0 < δ →
+    2 * δ ≤ (↑m - 1) * ↑p →
+      0 ≤ t →
+        ε < 1 →
+          16 * √↑p * √↑m + 96 * ↑(Nat.log 2 m + 1) ^ 2 + t ≤ ε * δ →
+            (SimpleGraph.binomialRandom (Fin m) p).real {G | ¬TopComb.Spectral.HasGap G (1 - ε)} ≤
+              ↑m * Real.exp (-δ / 4) + 2 * Real.exp (-t ^ 2 / 128)
+@TopComb.RandomGraph.eventually_binomialRandom_real_not_hasGap_le : ∀ {ε c : ℝ},
+  0 < ε →
+    ε < 1 →
+      0 < c →
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          ∀ (p : ↑unitInterval),
+            ↑m ^ c ≤ ↑m * ↑p →
+              (SimpleGraph.binomialRandom (Fin m) p).real {G | ¬TopComb.Spectral.HasGap G (1 - ε)} ≤
+                (↑m + 2) * Real.exp (-(↑m * ↑p) / 16)
+@TopComb.RandomGraph.wop_hasGap : ∀ {p : ℕ → ↑unitInterval} {c : ℝ},
+  0 < c →
+    (∀ᶠ (n : ℕ) in Filter.atTop, ↑n ^ c ≤ ↑n * ↑(p n)) →
+      ∀ {ε : ℝ}, 0 < ε → TopComb.RandomGraph.WOP p fun x G => TopComb.Spectral.HasGap G (1 - ε)
+@TopComb.RandomGraph.quadForm_expected_crossProb_nonpos : ∀ {N : ℕ} (A : Finset (Fin N)) (q : ↑unitInterval)
+  (h : Fin N → ℝ),
+  ∑ v, 1 * h v = 0 → ∑ u, ∑ v, SimpleGraph.expectedAdjMatrix (TopComb.RandomGraph.crossProb A q) u v * h u * h v ≤ 0
+@TopComb.RandomGraph.crossProb_real_not_hasGap_le : ∀ {N : ℕ} (A : Finset (Fin N)) (q : ↑unitInterval) {δ σ t ε : ℝ},
+  0 < δ →
+    2 * δ ≤ ↑q * ↑A.card →
+      2 * δ ≤ ↑q * ↑Aᶜ.card →
+        0 ≤ σ →
+          ↑q * (1 - ↑q) ≤ σ ^ 2 →
+            0 ≤ t →
+              ε < 1 →
+                16 * σ * √↑N + 96 * ↑(Nat.log 2 N + 1) ^ 2 + t ≤ ε * δ →
+                  (SimpleGraph.inhomogeneousRandomMeasure (Fin N) (TopComb.RandomGraph.crossProb A q)).real
+                      {G | ¬TopComb.Spectral.HasGap G (1 - ε)} ≤
+                    ↑N * Real.exp (-δ / 4) + 2 * Real.exp (-t ^ 2 / 128)
+@TopComb.Spectral.hasGap_of_comap_equiv : ∀ {W : Type u_1} [inst : Fintype W] (G : SimpleGraph W) {W' : Type u_2}
+  [inst_1 : Fintype W'] (e : W' ≃ W) {μ : ℝ},
+  TopComb.Spectral.HasGap (SimpleGraph.comap (⇑e.toEmbedding) G) μ → TopComb.Spectral.HasGap G μ
+@TopComb.Spectral.hasGap_of_induce : ∀ {W : Type u_1} [inst : Fintype W] (G : SimpleGraph W) (S : Finset W),
+  (∀ (u v : W), G.Adj u v → u ∈ S) →
+    ∀ {μ : ℝ}, TopComb.Spectral.HasGap (SimpleGraph.induce (↑S) G) μ → TopComb.Spectral.HasGap G μ
+@TopComb.RandomGraph.binomialRandom_real_not_hasGap_induce_le : ∀ {V : Type u_1} [Fintype V] [DecidableEq V]
+  (q : ↑unitInterval) (S : Finset V) (μ : ℝ),
+  (SimpleGraph.binomialRandom V q).real {G | ¬TopComb.Spectral.HasGap (SimpleGraph.induce (↑S) G) μ} ≤
+    (SimpleGraph.binomialRandom (Fin S.card) q).real {H | ¬TopComb.Spectral.HasGap H μ}
+replaying TopComb.Simplicial.GapCriterion
+replaying TopComb.Probability.RandomGraph.Spectral
+Library: the random-graph layer (TopComb.Probability.RandomGraph) and its vendored closure
+Build completed successfully (7132 jobs).
+TopComb.RandomGraph.SuperPolySmall.const_mul_pow {f : ℕ → ℝ} (hf : TopComb.RandomGraph.SuperPolySmall f) {C : ℝ}
+  (hC : 0 ≤ C) (K : ℕ) : TopComb.RandomGraph.SuperPolySmall fun n => C * ↑n ^ K * f n
+TopComb.RandomGraph.SuperPolySmall.add {f g : ℕ → ℝ} (hf : TopComb.RandomGraph.SuperPolySmall f)
+  (hg : TopComb.RandomGraph.SuperPolySmall g) : TopComb.RandomGraph.SuperPolySmall (f + g)
+TopComb.RandomGraph.SuperPolySmall.sum_card_le.{u_1} {ι : ℕ → Type u_1} [(n : ℕ) → Fintype (ι n)]
+  {f : (n : ℕ) → ι n → ℝ} {q : ℕ → ℝ} (hq : TopComb.RandomGraph.SuperPolySmall q) (C K : ℕ)
+  (hcard : ∀ᶠ (n : ℕ) in Filter.atTop, Fintype.card (ι n) ≤ C * n ^ K)
+  (hf : ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (i : ι n), f n i ≤ q n) : TopComb.RandomGraph.SuperPolySmall fun n => ∑ i, f n i
+TopComb.RandomGraph.SuperPolySmall.exp_neg_rpow {c ε : ℝ} (hc : 0 < c) (hε : 0 < ε) :
+  TopComb.RandomGraph.SuperPolySmall fun n => Real.exp (-(c * ↑n ^ ε))
+TopComb.RandomGraph.SuperPolySmall.tendsto_zero {f : ℕ → ℝ} (hf : TopComb.RandomGraph.SuperPolySmall f)
+  (h0 : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ f n) : Filter.Tendsto f Filter.atTop (nhds 0)
+TopComb.RandomGraph.pw_coe {α : ℝ} (hα : 0 ≤ α) {n : ℕ} (hn : 1 ≤ n) : ↑(TopComb.RandomGraph.pw α n) = ↑n ^ (-α)
+TopComb.RandomGraph.pw_pow {α : ℝ} (hα : 0 ≤ α) {n : ℕ} (hn : 1 ≤ n) (k : ℕ) :
+  ↑(TopComb.RandomGraph.pw α n) ^ k = ↑n ^ (-(↑k * α))
+TopComb.RandomGraph.tendsto_pw {α : ℝ} (hα : 0 < α) :
+  Filter.Tendsto (fun n => ↑(TopComb.RandomGraph.pw α n)) Filter.atTop (nhds 0)
+TopComb.RandomGraph.eventually_one_sub_pw_pow_ge {α : ℝ} (hα : 0 < α) (ℓ : ℕ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, 1 / 2 ≤ (1 - ↑(TopComb.RandomGraph.pw α n)) ^ ℓ
+TopComb.RandomGraph.whp_iff_tendsto_zero {p : ℕ → ↑unitInterval} {P : (n : ℕ) → SimpleGraph (Fin n) → Prop} :
+  TopComb.RandomGraph.WHP p P ↔
+    Filter.Tendsto (fun n => (SimpleGraph.binomialRandom (Fin n) (p n)).real {G | ¬P n G}) Filter.atTop (nhds 0)
+TopComb.RandomGraph.WOP.whp {p : ℕ → ↑unitInterval} {P : (n : ℕ) → SimpleGraph (Fin n) → Prop}
+  (h : TopComb.RandomGraph.WOP p P) : TopComb.RandomGraph.WHP p P
+TopComb.RandomGraph.WOP.and {p : ℕ → ↑unitInterval} {P Q : (n : ℕ) → SimpleGraph (Fin n) → Prop}
+  (hP : TopComb.RandomGraph.WOP p P) (hQ : TopComb.RandomGraph.WOP p Q) :
+  TopComb.RandomGraph.WOP p fun n G => P n G ∧ Q n G
+TopComb.RandomGraph.WOP.forall_of_card_le.{u_1} {p : ℕ → ↑unitInterval} {ι : ℕ → Type u_1} [(n : ℕ) → Fintype (ι n)]
+  {P : (n : ℕ) → ι n → SimpleGraph (Fin n) → Prop} {q : ℕ → ℝ} (hq : TopComb.RandomGraph.SuperPolySmall q) (C K : ℕ)
+  (hcard : ∀ᶠ (n : ℕ) in Filter.atTop, Fintype.card (ι n) ≤ C * n ^ K)
+  (hP : ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (i : ι n), (SimpleGraph.binomialRandom (Fin n) (p n)).real {G | ¬P n i G} ≤ q n) :
+  TopComb.RandomGraph.WOP p fun n G => ∀ (i : ι n), P n i G
+TopComb.RandomGraph.WHP.and {p : ℕ → ↑unitInterval} {P Q : (n : ℕ) → SimpleGraph (Fin n) → Prop}
+  (hP : TopComb.RandomGraph.WHP p P) (hQ : TopComb.RandomGraph.WHP p Q) :
+  TopComb.RandomGraph.WHP p fun n G => P n G ∧ Q n G
+TopComb.RandomGraph.WHP.mono {p : ℕ → ↑unitInterval} {P Q : (n : ℕ) → SimpleGraph (Fin n) → Prop}
+  (h : TopComb.RandomGraph.WHP p P) (hPQ : ∀ (n : ℕ) (G : SimpleGraph (Fin n)), P n G → Q n G) :
+  TopComb.RandomGraph.WHP p Q
+TopComb.RandomGraph.map_comap_inhomogeneousRandomMeasure.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V]
+  [Fintype W] (f : W ↪ V) (p : Sym2 V → ↑unitInterval) :
+  MeasureTheory.Measure.map (SimpleGraph.comap ⇑f) (SimpleGraph.inhomogeneousRandomMeasure V p) =
+    SimpleGraph.inhomogeneousRandomMeasure W fun e => p (Sym2.map (⇑f) e)
+TopComb.RandomGraph.real_induce_inhomogeneousRandomMeasure.{u_1} {V : Type u_1} [Fintype V] (p : Sym2 V → ↑unitInterval)
+  (S : Set V) [Fintype ↑S] (E : Set (SimpleGraph ↑S)) :
+  (SimpleGraph.inhomogeneousRandomMeasure V p).real {G | SimpleGraph.induce S G ∈ E} =
+    (SimpleGraph.inhomogeneousRandomMeasure ↑S fun e => p (Sym2.map Subtype.val e)).real E
+TopComb.RandomGraph.inhomogeneousRandomMeasure_congr.{u_1} {V : Type u_1} [Fintype V] {p p' : Sym2 V → ↑unitInterval}
+  (h : ∀ (e : Sym2 V), ¬e.IsDiag → p e = p' e) :
+  SimpleGraph.inhomogeneousRandomMeasure V p = SimpleGraph.inhomogeneousRandomMeasure V p'
+TopComb.RandomGraph.real_iInter_inhomogeneousRandomMeasure.{u_1, u_3} {V : Type u_1} [Fintype V] {ι : Type u_3}
+  [Fintype ι] (p : Sym2 V → ↑unitInterval) {S : ι → Finset (Sym2 V)} (hdisj : Pairwise fun i j => Disjoint (S i) (S j))
+  (hS : ∀ (i : ι), ∀ e ∈ S i, ¬e.IsDiag) (E : ι → Set (SimpleGraph V))
+  (hE : ∀ (i : ι) (G G' : SimpleGraph V), G.edgeSet ∩ ↑(S i) = G'.edgeSet ∩ ↑(S i) → G ∈ E i → G' ∈ E i) :
+  (SimpleGraph.inhomogeneousRandomMeasure V p).real (⋂ i, E i) =
+    ∏ i, (SimpleGraph.inhomogeneousRandomMeasure V p).real (E i)
+TopComb.RandomGraph.real_forall_not_adj_inhomogeneousRandomMeasure.{u_1} {V : Type u_1} [Fintype V]
+  (p : Sym2 V → ↑unitInterval) (v : V) (S : Finset V) (hv : v ∉ S) :
+  (SimpleGraph.inhomogeneousRandomMeasure V p).real {G | ∀ s ∈ S, ¬G.Adj v s} = ∏ s ∈ S, (1 - ↑(p s(v, s)))
+TopComb.RandomGraph.binomialRandom_real_not_connected_le.{u_1} {V : Type u_1} [Fintype V] [Nonempty V]
+  (p : ↑unitInterval) :
+  (SimpleGraph.binomialRandom V p).real {G | ¬G.Connected} ≤
+    ↑(Fintype.card V) ^ 2 * Real.exp (-(↑p * ↑(Fintype.card V) / 2))
+TopComb.RandomGraph.real_not_connected_induce_le.{u_1} {V : Type u_1} [Fintype V] (p : Sym2 V → ↑unitInterval)
+  (S : Set V) [Fintype ↑S] [Nonempty ↑S] (q : ↑unitInterval) (hq : ∀ u ∈ S, ∀ v ∈ S, u ≠ v → p s(u, v) = q) :
+  (SimpleGraph.inhomogeneousRandomMeasure V p).real {G | ¬(SimpleGraph.induce S G).Connected} ≤
+    ↑(Fintype.card ↑S) ^ 2 * Real.exp (-(↑q * ↑(Fintype.card ↑S) / 2))
+TopComb.RandomGraph.sum_prod_mul_ite_card_le_le.{u_1, u_2} {W : Type u_1} {T : Type u_2} [Fintype W] [DecidableEq W]
+  [Fintype T] [DecidableEq T] (π : T → ℝ) (hπ : ∀ (t : T), 0 ≤ π t) (hsum : ∑ t, π t = 1) (S : Finset T) (a : ℝ) :
+  (∑ τ, (∏ w, π (τ w)) * if ↑{w | τ w ∈ S}.card ≤ a then 1 else 0) ≤
+    Real.exp (a - (↑(Fintype.card W) * ∑ t ∈ S, π t) / 2)
+TopComb.RandomGraph.real_forall_not_common_adj_inhomogeneousRandomMeasure.{u_1} {V : Type u_1} [Fintype V]
+  (p : Sym2 V → ↑unitInterval) {y y' : V} (hyy' : y ≠ y') (S : Finset V) (hy : y ∉ S) (hy' : y' ∉ S) :
+  (SimpleGraph.inhomogeneousRandomMeasure V p).real {G | ∀ x ∈ S, ¬(G.Adj y x ∧ G.Adj y' x)} =
+    ∏ x ∈ S, (1 - ↑(p s(y, x)) * ↑(p s(y', x)))
+replaying PaperLib.Combinatorics.SimpleGraph.LabeledConnected
+replaying PaperLib.Probability.Combinatorics.BinomialRandomGraph.Basic
+replaying PaperLib.Probability.Combinatorics.BinomialRandomGraph.Connectivity
+replaying PaperLib.Probability.Combinatorics.BinomialRandomGraph.Correlation
+replaying PaperLib.Probability.Combinatorics.BinomialRandomGraph.Inhomogeneous
+replaying PaperLib.Probability.Combinatorics.BinomialRandomGraph.InhomogeneousConcentration
+replaying PaperLib.Probability.Combinatorics.SetBernoulli.Basic
+replaying PaperLib.Probability.Combinatorics.SetBernoulli.SecondMoment
+replaying PaperLib.Probability.Concentration.Bennett
+replaying PaperLib.Probability.Concentration.FurediKomlos
+replaying PaperLib.Probability.Concentration.FurediKomlosBounds
+replaying PaperLib.Probability.Concentration.FurediKomlosWalks
+replaying PaperLib.Probability.Concentration.InhomogeneousSpectral
+replaying PaperLib.Probability.Concentration.MultiplicativeChernoff
+replaying PaperLib.Probability.Concentration.SubGamma
+replaying PaperLib.Probability.Concentration.TalagrandConvex
+replaying PaperLib.Probability.Concentration.TalagrandCorollaries
+replaying PaperLib.Probability.Concentration.TalagrandDistance
+replaying PaperLib.Probability.Concentration.TalagrandSharpness
+replaying PaperLib.Probability.Independence.BorelCantelli
+replaying PaperLib.Probability.Percolation.BernoulliProduct
+replaying PaperLib.Probability.Percolation.CorrelationInequality
+replaying PaperLib.Probability.RandomMatrix.EvenWalkCounting
+replaying PaperLib.Probability.RandomMatrix.EvenWalkNorm
+replaying TopComb.Probability.RandomGraph.Basic
+replaying TopComb.Probability.RandomGraph.Bipartite
+replaying TopComb.Probability.RandomGraph.Restrict
+replaying TopComb.Probability.RandomGraph.Spectral
+replaying TopComb.Probability.RandomGraph.Tail
+Library: the rational Hurewicz theorem in a range
+Build completed successfully (9874 jobs).
+TopComb.isAddTorsion_singularHomology_int_of_subsingleton_rat (X : TopCat) (n : ℕ)
+  (h : Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj X) n)) :
+  IsAddTorsion ↑(HomologicalComplex.homology ((TauCeti.singularChains ℤ).obj X) n)
+TopComb.isAddTorsion_homotopyGroup_of_subsingleton_rat {X : Type} [TopologicalSpace X] {x : X} {n : ℕ}
+  (hX : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X x))
+  (hn : Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧X) (n + 2))) :
+  IsAddTorsion (Additive (HomotopyGroup (Fin (n + 2)) X x))
+TopComb.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_forall_isUnit_addOrderOf (k : Type) [CommRing k]
+  {A : Type} [AddCommGroup A] (hA : ∀ (a : A), IsUnit ↑(addOrderOf a)) {n : ℕ} [NeZero n] {X : Type}
+  [TopologicalSpace X] {x : X} (hX : TauCeti.IsEilenbergMacLaneSpace (Multiplicative A) n X x) (i : ℕ) :
+  Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains k).obj ↧X) (i + 1))
+TopComb.isIso_singularHomologyMap_of_isEilenbergMacLaneSpace_fiber_of_isAddTorsion {A : Type} [AddCommGroup A]
+  (hA : IsAddTorsion A) {n : ℕ} [NeZero n] {E B : TopCat} {p : E ⟶ B} (hp : TauCeti.TopCat.serreFibrations p)
+  (hfib : ∀ (b : ↑B), ∃ y, TauCeti.IsEilenbergMacLaneSpace (Multiplicative A) n (↑(TopCat.Hom.fiber p b)) y) (i : ℕ) :
+  CategoryTheory.IsIso (((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℚ) i).obj ↧ℚ).map p)
+TopComb.isIso_singularHomologyMap_nConnectedCoverProj_rat (X : TopCat) [T2Space ↑X] [PathConnectedSpace ↑X] (x : ↑X)
+  (m : ℕ) (hX : ∀ (k : ℕ), k ≠ 0 → k < m + 2 → Subsingleton (HomotopyGroup.Pi k (↑X) x))
+  (hπ : IsAddTorsion (Additive (HomotopyGroup.Pi (m + 2) (↑X) x))) (i : ℕ) :
+  CategoryTheory.IsIso
+    (((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℚ) i).obj ↧ℚ).map (TauCeti.nConnectedCoverProj (m + 2) X x))
+TopComb.isAddTorsion_homotopyGroup_of_subsingleton_rat_homology {Y : Type} [TopologicalSpace Y] [SimplyConnectedSpace Y]
+  {N : ℕ}
+  (hY : ∀ (i : ℕ), i + 1 ≤ N → Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧Y) (i + 1)))
+  (y : Y) (n : ℕ) (hn : n + 1 ≤ N) : IsAddTorsion (Additive (HomotopyGroup.Pi (n + 1) Y y))
+TopComb.isAddTorsion_homotopyGroup_of_subsingleton_rat_homology_pathComponent {Y : Type} [TopologicalSpace Y] (y : Y)
+  [Subsingleton (FundamentalGroup Y y)] {N : ℕ}
+  (hY :
+    ∀ (i : ℕ),
+      i + 1 ≤ N →
+        Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℚ).obj ↧↑(pathComponent y)) (i + 1)))
+  (n : ℕ) (hn : n + 1 ≤ N) : IsAddTorsion (Additive (HomotopyGroup.Pi (n + 1) Y y))
+replaying TopComb.Homotopy.RationalHurewicz
+Library: Bilu–Linial
+Build completed successfully (5503 jobs).
+TopComb.BiluLinial.abs_bilin_le_of_disjoint.{u_1} {ι : Type u_1} [DecidableEq ι] {A : ι → ι → ℝ} {ε : ℝ}
+  (hA : TopComb.BiluLinial.Disc A ε) {x y : ι → ℝ} {Q R : Finset ι} (hQR : Disjoint Q R) {a b : ℝ}
+  (hx : ∀ k ∈ Q, |x k| ≤ a) (hy : ∀ l ∈ R, |y l| ≤ b) (hb : 0 ≤ b) :
+  |TopComb.BiluLinial.bilin A x y Q R| ≤ 4 * a * b * ε * √(↑Q.card * ↑R.card)
+TopComb.BiluLinial.abs_offDiag_le.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A : ι → ι → ℝ} {ε : ℝ}
+  (hA : TopComb.BiluLinial.Disc A ε) (hε : 0 ≤ ε) {x : ι → ℝ} {L : Finset ι} {a : ℝ} (ha : 0 ≤ a)
+  (hx : ∀ k ∈ L, |x k| ≤ a) : |∑ k ∈ L, ∑ l ∈ L with l ≠ k, x k * A k l * x l| ≤ 8 * a ^ 2 * ε * ↑L.card
+TopComb.BiluLinial.abs_quadForm_le.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A : ι → ι → ℝ} {K β ε : ℝ}
+  (hsymm : ∀ (k l : ι), A k l = A l k) (hrow : ∀ (k : ι), ∑ l, |A k l| ≤ K) (hdiag : ∀ (k : ι), |A k k| ≤ β)
+  (hA : TopComb.BiluLinial.Disc A ε) (hε : 0 ≤ ε) (x : ι → ℝ) (t : ℕ) :
+  |∑ k, ∑ l, x k * A k l * x l| ≤ (β + 32 * ε * (↑t + 1) + 2 * K / 2 ^ t) * ∑ k, x k ^ 2
+TopComb.BiluLinial.abs_quadForm_le_log.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {A : ι → ι → ℝ} {K β ε : ℝ}
+  (hsymm : ∀ (k l : ι), A k l = A l k) (hrow : ∀ (k : ι), ∑ l, |A k l| ≤ K) (hdiag : ∀ (k : ι), |A k k| ≤ β)
+  (hA : TopComb.BiluLinial.Disc A ε) (hε : 0 < ε) (hεK : ε ≤ K) (x : ι → ℝ) :
+  |∑ k, ∑ l, x k * A k l * x l| ≤ (β + ε * (66 + 32 * Real.logb 2 (K / ε))) * ∑ k, x k ^ 2
+TopComb.BiluLinial.abs_eigenvalues_le_of_quadForm.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ}
+  (hM : M.IsHermitian) {C : ℝ} (h : ∀ (x : ι → ℝ), |∑ k, ∑ l, x k * M k l * x l| ≤ C * ∑ k, x k ^ 2) (j : ι) :
+  |hM.eigenvalues j| ≤ C
+TopComb.BiluLinial.abs_eigenvalues_le.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ}
+  (hM : M.IsHermitian) {K β ε : ℝ} (hrow : ∀ (k : ι), ∑ l, |M k l| ≤ K) (hdiag : ∀ (k : ι), |M k k| ≤ β)
+  (hdisc : TopComb.BiluLinial.Disc (fun k l => M k l) ε) (hε : 0 < ε) (hεK : ε ≤ K) (j : ι) :
+  |hM.eigenvalues j| ≤ β + ε * (66 + 32 * Real.logb 2 (K / ε))
+replaying TopComb.LinAlg.BiluLinial
+Library: joins of set-indexed chains and random bipartite gaps
+Build completed successfully (7134 jobs).
+@TopComb.SetChain.bd_apply : ∀ {β : Type u_1} [inst : LinearOrder β] [inst_1 : Fintype β] (R : Type u_2)
+  [inst_2 : CommRing R] (c : Finset β →₀ R) (t : Finset β),
+  ((TopComb.SetChain.bd R) c) t = ∑ v ∈ Finset.univ \ t, TopComb.SetChain.sgn R (insert v t) v * c (insert v t)
+@TopComb.SetChain.bd_jf : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : Fintype α] (R : Type u_2)
+  [inst_2 : CommRing R] (c : Finset (α ⊕ₗ α) →₀ R) (P M : Finset α),
+  ((TopComb.SetChain.bd R) c) (TopComb.SetChain.jf P M) =
+    ∑ a ∈ Finset.univ \ P, TopComb.SetChain.sgn R (insert a P) a * c (TopComb.SetChain.jf (insert a P) M) +
+      (-1) ^ P.card *
+        ∑ b ∈ Finset.univ \ M, TopComb.SetChain.sgn R (insert b M) b * c (TopComb.SetChain.jf P (insert b M))
+TopComb.SetChain.hZero_iff_acyc : ∀ (R : Type u_1) [inst : CommRing R] {β : Type u_2} [inst_1 : LinearOrder β]
+  (S : Set (Finset β)) (k : ℕ), TopComb.SetChain.HZero R S k ↔ TopComb.SetChain.Acyc R S (k + 1)
+@TopComb.SetChain.reduce_plus_iter : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : Fintype α] {R : Type u_2}
+  [inst_2 : CommRing R] {S : Set (Finset (α ⊕ₗ α))},
+  (∀ s ∈ S, ∀ t ⊆ s, t ∈ S) →
+    ∀ {N t₀ b : ℕ},
+      N ≤ t₀ + b →
+        (∀ (t : ℕ),
+            t₀ < t →
+              t ≤ N →
+                ∀ (P : Finset α),
+                  P.card = t →
+                    TopComb.SetChain.jf P ∅ ∈ S → TopComb.SetChain.Acyc R (TopComb.SetChain.linkM S P) (N - t)) →
+          ∀ (m : ℕ),
+            t₀ + m ≤ N →
+              ∀ (z : Finset (α ⊕ₗ α) →₀ R),
+                TopComb.SetChain.Bnd R S N (t₀ + m) b z →
+                  (TopComb.SetChain.bd R) z = 0 →
+                    ∃ w,
+                      TopComb.SetChain.supp R S (N + 1) w ∧
+                        TopComb.SetChain.Bnd R S N t₀ b (z - (TopComb.SetChain.bd R) w)
+@TopComb.SetChain.reduce_minus_iter : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : Fintype α] {R : Type u_2}
+  [inst_2 : CommRing R] {S : Set (Finset (α ⊕ₗ α))},
+  (∀ s ∈ S, ∀ t ⊆ s, t ∈ S) →
+    ∀ {N t₀ a : ℕ},
+      N ≤ t₀ + a →
+        (∀ (t : ℕ),
+            t₀ < t →
+              t ≤ N →
+                ∀ (M : Finset α),
+                  M.card = t →
+                    TopComb.SetChain.jf ∅ M ∈ S → TopComb.SetChain.Acyc R (TopComb.SetChain.linkP S M) (N - t)) →
+          ∀ (m : ℕ),
+            t₀ + m ≤ N →
+              ∀ (z : Finset (α ⊕ₗ α) →₀ R),
+                TopComb.SetChain.Bnd R S N a (t₀ + m) z →
+                  (TopComb.SetChain.bd R) z = 0 →
+                    ∃ w,
+                      TopComb.SetChain.supp R S (N + 1) w ∧
+                        TopComb.SetChain.Bnd R S N a t₀ (z - (TopComb.SetChain.bd R) w)
+@TopComb.SetChain.reduce : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : Fintype α] {R : Type u_2}
+  [inst_2 : CommRing R] {S : Set (Finset (α ⊕ₗ α))},
+  (∀ s ∈ S, ∀ t ⊆ s, t ∈ S) →
+    ∀ {N a b : ℕ},
+      N ≤ a + b →
+        (∀ (t : ℕ),
+            a < t →
+              t ≤ N →
+                ∀ (P : Finset α),
+                  P.card = t →
+                    TopComb.SetChain.jf P ∅ ∈ S → TopComb.SetChain.Acyc R (TopComb.SetChain.linkM S P) (N - t)) →
+          (∀ (t : ℕ),
+              b < t →
+                t ≤ N →
+                  ∀ (M : Finset α),
+                    M.card = t →
+                      TopComb.SetChain.jf ∅ M ∈ S → TopComb.SetChain.Acyc R (TopComb.SetChain.linkP S M) (N - t)) →
+            ∀ {z : Finset (α ⊕ₗ α) →₀ R},
+              TopComb.SetChain.supp R S N z →
+                (TopComb.SetChain.bd R) z = 0 →
+                  ∃ w,
+                    TopComb.SetChain.supp R S (N + 1) w ∧ TopComb.SetChain.Bnd R S N a b (z - (TopComb.SetChain.bd R) w)
+TopComb.SetChain.acyc_union : ∀ (R : Type u_1) [inst : CommRing R] {β : Type u_2} [inst_1 : LinearOrder β]
+  {S₁ S₂ : Set (Finset β)},
+  (∀ s ∈ S₁, ∀ t ⊆ s, t ∈ S₁) →
+    (∀ s ∈ S₂, ∀ t ⊆ s, t ∈ S₂) →
+      ∀ {j : ℕ},
+        TopComb.SetChain.Acyc R S₁ (j + 1) →
+          TopComb.SetChain.Acyc R S₂ (j + 1) →
+            TopComb.SetChain.Acyc R (S₁ ∩ S₂) j → TopComb.SetChain.Acyc R (S₁ ∪ S₂) (j + 1)
+TopComb.SetChain.acyc_one_of_reach : ∀ (R : Type u_1) [inst : CommRing R] {β : Type u_2} [inst_1 : LinearOrder β]
+  [Fintype β] {S : Set (Finset β)} {r : β},
+  (∀ (v : β), {v} ∈ S → Relation.ReflTransGen (fun a b => {a, b} ∈ S) r v) → TopComb.SetChain.Acyc R S 1
+@TopComb.Spectral.hasGap_map : ∀ {W : Type u_1} [inst : Fintype W] {W' : Type u_2} [inst_1 : Fintype W']
+  {H : SimpleGraph W'} (f : W' ↪ W) {μ : ℝ},
+  TopComb.Spectral.HasGap H μ → TopComb.Spectral.HasGap (SimpleGraph.map (⇑f) H) μ
+@TopComb.RandomGraph.sum_prod_mul_ite_le_card_le : ∀ {W : Type u_1} {T : Type u_2} [inst : Fintype W]
+  [inst_1 : DecidableEq W] [inst_2 : Fintype T] [inst_3 : DecidableEq T] (π : T → ℝ),
+  (∀ (t : T), 0 ≤ π t) →
+    ∑ t, π t = 1 →
+      ∀ (S : Finset T) (a : ℝ),
+        (∑ τ, (∏ w, π (τ w)) * if a ≤ ↑{w | τ w ∈ S}.card then 1 else 0) ≤
+          Real.exp (2 * (↑(Fintype.card W) * ∑ t ∈ S, π t) - a)
+@TopComb.RandomGraph.map_inf_inhomogeneousRandomMeasure : ∀ {V : Type u_1} [inst : Fintype V]
+  (p : Sym2 V → ↑unitInterval) (F : SimpleGraph V),
+  MeasureTheory.Measure.map (fun x => x ⊓ F) (SimpleGraph.inhomogeneousRandomMeasure V p) =
+    SimpleGraph.inhomogeneousRandomMeasure V fun e => if e ∈ F.edgeSet then p e else 0
+@TopComb.RandomGraph.real_not_hasGap_induce_le_of_const : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  (p : Sym2 V → ↑unitInterval) (S : Finset V) (q : ↑unitInterval),
+  (∀ u ∈ S, ∀ v ∈ S, u ≠ v → p s(u, v) = q) →
+    ∀ (μ : ℝ),
+      (SimpleGraph.inhomogeneousRandomMeasure V p).real {G | ¬TopComb.Spectral.HasGap (SimpleGraph.induce (↑S) G) μ} ≤
+        (SimpleGraph.binomialRandom (Fin S.card) q).real {H | ¬TopComb.Spectral.HasGap H μ}
+@TopComb.RandomGraph.real_not_hasGap_inf_biGraph_le : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (p : Sym2 V → ↑unitInterval) (S A : Finset V),
+  A ⊆ S →
+    ∀ (q : ↑unitInterval),
+      (∀ u ∈ A, ∀ v ∈ S, v ∉ A → p s(u, v) = q) →
+        ∀ {δ sg t ε : ℝ},
+          0 < δ →
+            2 * δ ≤ ↑q * ↑A.card →
+              2 * δ ≤ ↑q * ↑(S \ A).card →
+                0 ≤ sg →
+                  ↑q * (1 - ↑q) ≤ sg ^ 2 →
+                    0 ≤ t →
+                      ε < 1 →
+                        16 * sg * √↑S.card + 96 * ↑(Nat.log 2 S.card + 1) ^ 2 + t ≤ ε * δ →
+                          (SimpleGraph.inhomogeneousRandomMeasure V p).real
+                              {H | ¬TopComb.Spectral.HasGap (H ⊓ TopComb.RandomGraph.biGraph S A) (1 - ε)} ≤
+                            ↑S.card * Real.exp (-δ / 4) + 2 * Real.exp (-t ^ 2 / 128)
+replaying TopComb.Simplicial.Homology.Join
+replaying TopComb.Simplicial.GapCriterion
+replaying TopComb.Probability.RandomGraph.Bipartite
 Paper verification passed.

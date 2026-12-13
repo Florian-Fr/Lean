@@ -94,6 +94,18 @@ import SecretPreferences
 #guard_msgs (whitespace := lax) in
 #print axioms SecretPreferences.sperner_parity
 
+#check SecretPreferences.bapat
+
+/-- info: 'SecretPreferences.bapat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SecretPreferences.bapat
+
+#check SecretPreferences.bapat_count
+
+/-- info: 'SecretPreferences.bapat_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SecretPreferences.bapat_count
+
 #check SecretPreferences.theorem_1_discrete
 
 /-- info: 'SecretPreferences.theorem_1_discrete' depends on axioms: [propext, Classical.choice, Quot.sound] -/

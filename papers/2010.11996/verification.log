@@ -1,20 +1,19 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [19648/19672] Built SpacesOfEmbeddings.Smooth (4.2s)
-✔ [19649/19672] Built SpacesOfEmbeddings.Configuration (4.3s)
-✔ [19650/19672] Built SpacesOfEmbeddings.Basic (3.0s)
-✔ [19652/19672] Built SpacesOfEmbeddings.Bounds (4.1s)
-✔ [19658/19672] Built SpacesOfEmbeddings.Isotopy (3.6s)
-✔ [19660/19672] Built SpacesOfEmbeddings.Main (3.8s)
-✔ [19662/19672] Built SpacesOfEmbeddings.Remarks (4.2s)
-✔ [19663/19672] Built SpacesOfEmbeddings.Figure (5.1s)
-✔ [19666/19672] Built SpacesOfEmbeddings.Chirality (4.0s)
+✔ [19666/19672] Built SpacesOfEmbeddings.Chirality (4.9s)
 ✔ [19668/19672] Built SpacesOfEmbeddings.Projective (4.2s)
-✔ [19670/19672] Built SpacesOfEmbeddings (3.8s)
+✔ [19670/19672] Built SpacesOfEmbeddings (3.5s)
 Build completed successfully (19672 jobs).
 Paper declarations and transitive axioms
 SpacesOfEmbeddings.emb_action_free_iff.{u_1} (X : Type u_1) [TopologicalSpace X] {d ℓ : ℕ} (hℓ : ℓ ≤ d) :
   (∀ (f : ↑(TopComb.Embedding.Emb X d)), TopComb.Embedding.embFlip X d ℓ f ≠ f) ↔ ¬∃ g, Topology.IsEmbedding ⇑g
+SpacesOfEmbeddings.rp2_embeddings_chiral (f : ↑(TopComb.Embedding.Emb (TauCeti.RealProjectiveSpace 2) 4)) :
+  ¬Joined f (TopComb.Embedding.embFlip (TauCeti.RealProjectiveSpace 2) 4 1 f)
+SpacesOfEmbeddings.rp2_embeddings_not_isotopic_mirror (f : ↑(TopComb.Embedding.Emb (TauCeti.RealProjectiveSpace 2) 4)) :
+  ¬∃ F,
+      (∀ (t : ↑unitInterval), Topology.IsEmbedding fun x => F (t, x)) ∧
+        (∀ (x : TauCeti.RealProjectiveSpace 2), F (0, x) = ↑f x) ∧
+          ∀ (x : TauCeti.RealProjectiveSpace 2), F (1, x) = (TopComb.Embedding.flipFirst 4 1) (↑f x)
 SpacesOfEmbeddings.corollary_1_1_rp2_manifold (d q : ℕ) :
   TopComb.CoindexGE (TopComb.Embedding.embFlip (TauCeti.RealProjectiveSpace 2) d d) q ↔ q + 1 ≤ 4 * (d / 4)
 SpacesOfEmbeddings.corollary_1_1_cp2_manifold_lower (d q : ℕ) (hq : q + 1 ≤ 8 * (d / 8)) :
@@ -424,7 +423,7 @@ TopComb.Embedding.differenceMap_isEmbedding {n : ℕ} (K : TopComb.Cx (n + 1)) (
 TopComb.Embedding.exists_isEmbedding_of_card_le {n : ℕ} (K : TopComb.Cx (n + 1)) (hK : ∀ σ ∈ K.faces, σ.card ≤ n) :
   ∃ ι, Topology.IsEmbedding ⇑ι
 Shared product and height declarations and transitive axioms
-Build completed successfully (9186 jobs).
+Build completed successfully (20706 jobs).
 TopComb.odd_choose_iff_disjointBits (a b : ℕ) : Odd ((a + b).choose a) ↔ TopComb.DisjointBits a b
 TopComb.odd_multinomial_iff {k : ℕ} (h : Fin k → ℕ) :
   Odd (Nat.multinomial Finset.univ h) ↔ Pairwise fun i j => TopComb.DisjointBits (h i) (h j)
@@ -692,6 +691,35 @@ TopComb.hopf_heightGE {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [Mu
   (hX : TopComb.Z2.HeightGE X p) (hY : TopComb.Z2.HeightGE Y q) (hbits : TopComb.DisjointBits p q)
   (F : X × Y → EuclideanSpace ℝ (Fin (p + q))) (hF : Continuous F) (hl : ∀ (x : X) (y : Y), F (-1 • x, y) = -F (x, y))
   (hr : ∀ (x : X) (y : Y), F (x, -1 • y) = -F (x, y)) : ∃ z, F z = 0
+TopComb.Products.pairProd_not_mem_span (k : ℕ) :
+  TopComb.Products.pairProd k ∉ Ideal.span (Set.range fun i => MvPolynomial.X i ^ (↑i + 1))
+TopComb.Products.exists_zero_stiefel_of_not_mem_span.{u_1} {k m : ℕ} {ι : Type u_1} [Fintype ι] (χ : ι → Finset (Fin k))
+  (hFH :
+    (∏ j, ∑ i ∈ χ j, MvPolynomial.X i) * TopComb.Products.pairProd k ∉
+      Ideal.span (Set.range fun i => MvPolynomial.X i ^ (m + 1)))
+  (F : TopComb.Z2.Stiefel k (m + 1) → ι → ℝ) (hF : Continuous F)
+  (heq :
+    ∀ (f : TopComb.Z2.Stiefel k (m + 1)) (i : Fin k) (j : ι),
+      F (TopComb.Z2.Stiefel.negAt i f) j = (if i ∈ χ j then -1 else 1) * F f j) :
+  ∃ f, F f = 0
+TopComb.Products.exists_zero_stiefel_le {k n : ℕ} (c : Fin k → ℕ) (hc : ∀ (j : Fin k), c j + ↑j + 1 ≤ n)
+  (F : TopComb.Z2.Stiefel k n → (j : Fin k) × Fin (c j) → ℝ) (hF : Continuous F)
+  (heq :
+    ∀ (f : TopComb.Z2.Stiefel k n) (i : Fin k) (p : (j : Fin k) × Fin (c j)),
+      F (TopComb.Z2.Stiefel.negAt i f) p = (if i = p.fst then -1 else 1) * F f p) :
+  ∃ f, F f = 0
+TopComb.Products.exists_zero_stiefel {k n : ℕ} (hk : k ≤ n)
+  (F : TopComb.Z2.Stiefel k n → (j : Fin k) × Fin (n - (↑j + 1)) → ℝ) (hF : Continuous F)
+  (heq :
+    ∀ (f : TopComb.Z2.Stiefel k n) (i : Fin k) (p : (j : Fin k) × Fin (n - (↑j + 1))),
+      F (TopComb.Z2.Stiefel.negAt i f) p = (if i = p.fst then -1 else 1) * F f p) :
+  ∃ f, F f = 0
+TopComb.Products.exists_zero_stiefel_fadellHusseini {k n : ℕ} (hk : k ≤ n)
+  (F : TopComb.Z2.Stiefel k n → Fin k × Fin (n - k) → ℝ) (hF : Continuous F)
+  (heq :
+    ∀ (f : TopComb.Z2.Stiefel k n) (i : Fin k) (p : Fin k × Fin (n - k)),
+      F (TopComb.Z2.Stiefel.negAt i f) p = (if i = p.1 then -1 else 1) * F f p) :
+  ∃ f, F f = 0
 Replaying the paper and shared modules through Lean's kernel
 replaying SpacesOfEmbeddings.Basic
 replaying SpacesOfEmbeddings.Bounds

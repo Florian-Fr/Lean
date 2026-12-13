@@ -1,10 +1,19 @@
 module
 
 public import IntersectionPatterns.Core
+public import IntersectionPatterns.CyclicGaps
+public import IntersectionPatterns.Cyclic
+public import IntersectionPatterns.StableAverage
 public import IntersectionPatterns.Colored
 public import IntersectionPatterns.Kneser
 public import IntersectionPatterns.Obstructions
 public import IntersectionPatterns.Equivariant
+public import IntersectionPatterns.Kriz
+public import IntersectionPatterns.StableKneser
+public import IntersectionPatterns.SchrijverCritical
+public import IntersectionPatterns.Spheres
+public import IntersectionPatterns.CyclicPolytopes
+public import IntersectionPatterns.CyclicIntervals
 
 /-!
 # Intersection patterns of finite sets and of convex sets

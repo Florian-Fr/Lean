@@ -1,7 +1,11 @@
-import CoupledEmbeddability.Bounds
-import TopComb.Embedding.HurwitzRadon
-import TopComb.Embedding.Lower
-import TopComb.Embedding.MomentCurve
+module
+
+public import CoupledEmbeddability.Bounds
+public import TopComb.Embedding.HurwitzRadon
+public import TopComb.Embedding.Lower
+public import TopComb.Embedding.MomentCurve
+
+@[expose] public section
 
 /-!
 # Sharp coupled embedding dimensions

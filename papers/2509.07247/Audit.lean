@@ -114,6 +114,28 @@ info: 'FanCovering.example_3_6_not_injOn' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms FanCovering.example_3_6_not_injOn
 
+#check FanCovering.labelingComplex
+#check FanCovering.labelingComplexZero
+#check FanCovering.neighborhoodComplex
+#check FanCovering.boxComplex
+#check FanCovering.matchingComplex
+
+#check FanCovering.example_4_5
+/--
+info: 'FanCovering.example_4_5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.example_4_5
+
+#check FanCovering.corollary_4_6_i
+/--
+info: 'FanCovering.corollary_4_6_i' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.corollary_4_6_i
+
 #check FanCovering.corollary_4_6_ii
 /--
 info: 'FanCovering.corollary_4_6_ii' depends on axioms:
@@ -129,6 +151,14 @@ info: 'FanCovering.corollary_4_6_ii_of_map' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms FanCovering.corollary_4_6_ii_of_map
+
+#check FanCovering.corollary_4_12
+/--
+info: 'FanCovering.corollary_4_12' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.corollary_4_12
 
 #check FanCovering.corollary_5_1
 /--

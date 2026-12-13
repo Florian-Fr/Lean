@@ -4,6 +4,9 @@ import TopComb.Index.Conn
 import TopComb.Index.Relations
 import TopComb.Index.GroupRelations
 import TopComb.Index.Use
+import TopComb.Index.JoinMaps
+import TopComb.Index.JoinQuotient
+import TopComb.Index.JoinRealization
 
 /-! # Axiom audit of the library: the uniform ℤ/2-invariants
 
@@ -293,6 +296,41 @@ the results it checks, not the root `TopComb`. -/
 /-- info: 'TopComb.Z2.min_coind_le_coind_prod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Z2.min_coind_le_coind_prod
+
+-- `S^a × S^b × [0,1] → S^(a+b+1)` is a quotient map (Index/JoinMaps.lean).
+#check TopComb.SphereJoin.isQuotientMap_map
+
+/-- info: 'TopComb.SphereJoin.isQuotientMap_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SphereJoin.isQuotientMap_map
+
+-- Coindex at least `a + b + 1` from maps on the sphere-join parameters (Index/JoinMaps.lean).
+#check TopComb.coindexGE_of_sphereJoin
+
+/-- info: 'TopComb.coindexGE_of_sphereJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.coindexGE_of_sphereJoin
+
+-- `|K| × |L| × [0,1] → |K * L|` is a quotient map (Index/JoinRealization.lean).
+#check TopComb.SimplicialJoin.isQuotientMap_point
+
+/-- info: 'TopComb.SimplicialJoin.isQuotientMap_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SimplicialJoin.isQuotientMap_point
+
+-- Index of a join quotient from index bounds of the factors (Index/JoinQuotient.lean).
+#check TopComb.indexLE_of_joinQuotient
+
+/-- info: 'TopComb.indexLE_of_joinQuotient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.indexLE_of_joinQuotient
+
+-- Coindex of a join from coindex bounds of the factors (Index/JoinQuotient.lean).
+#check TopComb.coindexGE_of_joinMap
+
+/-- info: 'TopComb.coindexGE_of_joinMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.coindexGE_of_joinMap
 
 -- Dold's theorem (Index/GroupRelations.lean).
 #check TopComb.le_of_equivariantMap_freeCells

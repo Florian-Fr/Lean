@@ -1,5 +1,9 @@
-import TopComb.Coupled.TestMap
-import TopComb.Coupled.Coindex
+module
+
+public import TopComb.Coupled.TestMap
+public import TopComb.Coupled.Coindex
+
+@[expose] public section
 
 /-!
 # Coupled nonembeddability from triangulations

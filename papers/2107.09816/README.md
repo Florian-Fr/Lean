@@ -3,10 +3,11 @@
 > F. Frick and M. Harrison, *Coupled embeddability*,
 > [arXiv:2107.09816](https://arxiv.org/abs/2107.09816).
 
-The package formalizes Theorem 1.9, the results of Section 2 on bilinear, biskew and
-configuration-space maps, and the combinatorial obstructions of Section 4. All five parts of
-Corollary 4.9 are formalized as exact dimensions, with the projective planes represented by their
-six- and nine-vertex triangulations. Results outside this scope are listed under "Not formalized".
+The package formalizes Theorem 1.9, the bilinear, biskew and configuration-space results of
+Section 2, and the combinatorial obstructions of Section 4. It includes Corollary 2.11, Example
+3.4, Proposition 3.9 in local coordinates, and the exact dimensions of Corollary 4.9 for finite
+complexes and for `ℝP²` paired with a sphere. For the manifold `ℂP²`, it formalizes the upper bound
+of Corollary 4.9(2) when `8 ∤ k`. Results outside this scope are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -31,7 +32,10 @@ machine-readable form.
 | Corollary 2.7 | `corollary_2_7` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
 | Lemma 2.9 | `lemma_2_9` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
 | Remark 2.10 | `remark_2_10` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Corollary 2.11 | `corollary_2_11` | [`Manifolds.lean`](CoupledEmbeddability/Manifolds.lean) |
 | Proposition 2.13 | `proposition_2_13` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Example 3.4 | `example_3_4` | [`ProjectiveManifolds.lean`](CoupledEmbeddability/ProjectiveManifolds.lean) |
+| Proposition 3.9, in local coordinates | `proposition_3_9`, `proposition_3_9_at` | [`Local.lean`](CoupledEmbeddability/Local.lean) |
 | Lemma 4.2 (Ramos, cited) | `lemma_4_2` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
 | Lemma 4.3 | `lemma_4_3` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
 | Corollary 4.4 | `corollary_4_4` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
@@ -40,7 +44,9 @@ machine-readable form.
 | Theorem 4.7 | `theorem_4_7`, `theorem_4_7_coloring` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
 | Corollary 4.8 | `corollary_4_8`, `corollary_4_8_coloring` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
 | Corollary 4.9(1), six-vertex complex | `corollary_4_9_1`, `corollary_4_9_1_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
+| Corollary 4.9(1), manifold `ℝP²` | `corollary_4_9_1_manifold` | [`ProjectiveManifolds.lean`](CoupledEmbeddability/ProjectiveManifolds.lean) |
 | Corollary 4.9(2), nine-vertex complex | `corollary_4_9_2_multiple`, `corollary_4_9_2`, `corollary_4_9_2_lower_multiple`, `corollary_4_9_2_lower_nonmultiple` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
+| Corollary 4.9(2), manifold `ℂP²`, upper bound | `corollary_4_9_2_manifold_upper` | [`ProjectiveManifolds.lean`](CoupledEmbeddability/ProjectiveManifolds.lean) |
 | Corollary 4.9(3) | `corollary_4_9_3`, `corollary_4_9_3_embedding`, `corollary_4_9_3_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
 | Corollary 4.9(4) | `corollary_4_9_4`, `corollary_4_9_4_embedding`, `corollary_4_9_4_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
 | Corollary 4.9(5), six-vertex complex | `corollary_4_9_5`, `corollary_4_9_5_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
@@ -48,13 +54,11 @@ machine-readable form.
 **Not formalized:** Problems 1.2, 1.3, 1.4 and 1.8, which are questions; Remark 1.6, which cites
 an embedding `ℝP² × ℝP³ → ℝ⁷` of Akhmetiev–Repovš–Skopenkov; Theorem 1.7, which needs smooth
 transversality and the strong Whitney embedding theorem; Remark 2.8, which cites a nonsingular
-biskew map of Gitler–Lam; Corollary 2.11, which needs an embedded sphere of dimension `dim X - 1`
-in a topological manifold `X`; in Section 3, Theorem 3.1, a multijet transversality theorem for
-smooth maps, and Remark 3.2, which applies it; Problem 3.3, a question; Example 3.4, which concerns
-the manifold `ℝP²`; Theorem 3.5, a cited theorem of Haefliger on smooth embeddings;
-Conjecture 3.6; Proposition 3.9, which concerns second derivatives of smooth maps; in
-Corollary 4.9(1), (2), (5), the identifications of the six- and nine-vertex triangulations with
-the manifolds `ℝP²` and `ℂP²`.
+biskew map of Gitler–Lam; in Section 3, Theorem 3.1, a multijet transversality theorem for smooth
+maps, and Remark 3.2, which applies it; Problem 3.3, a question; Theorem 3.5, a cited theorem of
+Haefliger on smooth embeddings; Conjecture 3.6; for the manifold `ℂP²`, the lower bounds in
+Corollary 4.9(2), which need a continuous injection from `cp2Nine.space` to `ℂP²`, and the upper
+bound when `8 ∣ k`, which needs an embedding `ℂP² → ℝ⁷`.
 
 ## Definitions
 
@@ -74,6 +78,8 @@ the manifolds `ℝP²` and `ℂP²`.
 | Kneser graph `KG(Σ)` of nonfaces | `TopComb.kneserGraph` | [`Family.lean`](../../lib/TopComb/Kneser/Family.lean) |
 | Join of three-point sets `[3]^{*(k+1)}` | `TopComb.Embedding.threeJoin` | [`Complexes.lean`](../../lib/TopComb/Embedding/Complexes.lean) |
 | `Σ_{ℝP²}`, `Σ_{ℂP²}` | `TopComb.Embedding.rp2Six`, `TopComb.Embedding.cp2Nine` | [`ProjectiveComplexes.lean`](../../lib/TopComb/Embedding/ProjectiveComplexes.lean) |
+| Definition 3.7, local coupled embedding | `IsLocalCoupledEmbeddingAt` | [`Local.lean`](CoupledEmbeddability/Local.lean) |
+| Definition 3.8, coupled nonsingular map | `IsCoupledNonsingularAt`, `mixedDeriv` | [`Local.lean`](CoupledEmbeddability/Local.lean) |
 
 **Finite complexes.** `Cx N` uses the ground set `Fin (N+1)`. A point of `K.space` is a
 nonnegative barycentric vector of total weight one whose support is a face of `K`. Disjoint
@@ -95,6 +101,20 @@ disjoint supports in the complex and distinct sphere points.
 targets are ordered as `V₋₋`, `V₋₊`, `V₊₋`; the paper uses a permutation of these blocks.
 `CoindexGE τ m` means that an equivariant map from the antipodal `m`-sphere to the space with
 involution `τ` exists. Proposition 2.13 is stated for any such two sphere-map witnesses.
+
+**Manifolds and projective planes.** Corollary 2.11 uses charted spaces modelled on Euclidean
+spaces. `TauCeti.RealProjectiveSpace 2` is the antipodal quotient of `S²`, and
+`TauCeti.ComplexProjectiveSpace 2` is the quotient of the unit sphere in `ℂ³` by unit scalars.
+The maps `rp2Embedding` and `cp2Embedding` embed these spaces into `ℝ⁴` and `ℝ⁸`, respectively.
+The map `hemiIcosahedronMap` is a continuous injection from `rp2Six.space` to the real projective
+plane.
+
+**Local coupled embeddings.** Definitions 3.7 and 3.8 and Proposition 3.9 are stated in local
+coordinates, for maps `f : ℝ^m × ℝ^n → ℝ^d`. `IsLocalCoupledEmbeddingAt f x y` asks for
+neighborhoods `U` of `x` and `V` of `y` such that `f` has no axis-aligned parallelogram with
+corners in `U × V`; every neighborhood of `(x, y)` contains such a product. `mixedDeriv f x y u v`
+is the second derivative of `f` at `(x, y)` on the pair `(u, 0)`, `(0, v)`, and
+`IsCoupledNonsingularAt f x y` asks that it be nonzero whenever `u ≠ 0` and `v ≠ 0`.
 
 ## Differences from the paper
 
@@ -125,6 +145,10 @@ dimensions at most `p` and `q`. This convention is confirmed by the author.
 are injective; for a compact source, such as a finite complex, a continuous injective map into
 `ℝ^d` is an embedding.
 
+**Corollary 2.11.** The statement `corollary_2_11` assumes nonempty manifolds of positive
+dimensions, as the paper implicitly does, written as charted spaces modelled on `ℝ^{p+1}` and
+`ℝ^{q+1}`; the spheres are `S^p` and `S^q`. This convention is confirmed by the author.
+
 **Corollary 4.4.** `corollary_4_4` assumes positive simplex dimensions, written as `m+1` and
 `n+1`. The binary condition is on `m,n`, and the target is `ℝ^(m+n)`. This convention is
 confirmed by the author.
@@ -133,10 +157,18 @@ confirmed by the author.
 continuous injective antipodal-difference slices are topological embeddings. The almost-embedding
 version is stated for finite complexes. This convention is confirmed by the author.
 
-**Corollary 4.9(1), (2), (5).** The paper states these dimensions for `ℝP²` and `ℂP²`. The Lean
-statements concern their six- and nine-vertex triangulations `rp2Six` and `cp2Nine`, which the
-paper's proof uses for the lower bounds. For `k % 8 ≠ 0`, the expression `8*(k/8+1)` is the
-paper's `8⌈k/8⌉`.
+**Proposition 3.9.** The printed definition of a coupled nonsingular map gives two formulations:
+`∂²f/∂x_i∂y_j ≠ 0` for all `i, j` in some local coordinates, and the second derivative nonzero on
+all pairs `(u,0)`, `(0,v)`. The statements `proposition_3_9` and `proposition_3_9_at` use the
+second, which the proof uses. They are stated in local coordinates, for maps that are twice
+continuously differentiable on an open subset of `ℝ^m × ℝ^n`, where the paper considers smooth
+maps on a product of manifolds. This reading is confirmed by the author.
+
+**Corollary 4.9(1) and (2).** The paper states these dimensions for `ℝP²` and `ℂP²`. The statements
+`corollary_4_9_1`, `corollary_4_9_2_multiple` and `corollary_4_9_2` concern the six- and
+nine-vertex triangulations `rp2Six` and `cp2Nine`. The statement `corollary_4_9_1_manifold` gives
+part (1) for the manifold `ℝP²`. For the manifold `ℂP²`, `corollary_4_9_2_manifold_upper` gives
+only the upper bound `8*(k/8+1)`, which is the paper's `8⌈k/8⌉` when `8 ∤ k`.
 
 ## Beyond the paper
 
@@ -155,7 +187,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb.Coupled`: rectangular differences, the printed decomposition, bilinear constructions,
   configuration maps, embedding-space coindex and the two-complex test map;
 * `TopComb.Embedding`: embedding spaces, nonsingular bilinear maps (polynomial and Hurwitz–Radon
-  multiplications), nonface constraint maps, the explicit complexes and the stretched moment curve;
+  multiplications), nonface constraint maps, the explicit complexes, the stretched moment curve,
+  sphere configurations in manifold charts and the projective-plane embeddings;
 * `TopComb.Kneser`: `kneserGraph`, `Cx.nonfaces` and the colorability lemmas
   `familyColorable_two_iff` and `familyColorable_zero_iff`;
 * `TopComb.Index.Products.Hopf`: `hopf` and `ramos_mixed`, with the binary-digit criterion
@@ -181,13 +214,16 @@ of this package through Lean's kernel with `leanchecker`. It also checks
 ## Layout
 
 ```
-CoupledEmbeddability.lean          package imports
-CoupledEmbeddability/Basic.lean    bilinear, biskew and configuration-space results
-CoupledEmbeddability/Main.lean     coloring constraints and embedding-space coindex
-CoupledEmbeddability/Bounds.lean   dimension lower bounds
-CoupledEmbeddability/Sharp.lean    exact and universal dimensions
-Audit.lean                         statements and axiom checks
-scripts/verify.sh                  verification of this package
+CoupledEmbeddability.lean                       package imports
+CoupledEmbeddability/Basic.lean                 bilinear, biskew and configuration-space results
+CoupledEmbeddability/Manifolds.lean             sphere maps from manifold charts
+CoupledEmbeddability/Local.lean                 local coupled embeddings
+CoupledEmbeddability/Main.lean                  coloring constraints and embedding-space coindex
+CoupledEmbeddability/Bounds.lean                dimension lower bounds
+CoupledEmbeddability/Sharp.lean                 exact and universal dimensions
+CoupledEmbeddability/ProjectiveManifolds.lean   coupled embeddings of projective planes
+Audit.lean                                      statements and axiom checks
+scripts/verify.sh                               verification of this package
 ```
 
 ## License and authorship

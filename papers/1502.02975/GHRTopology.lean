@@ -1,0 +1,18 @@
+module
+
+public import GHRTopology.Bounds
+public import GHRTopology.EquatorDegree
+public import GHRTopology.RamosExample
+public import GHRTopology.RamosLemma
+public import GHRTopology.Scheme
+public import GHRTopology.StandardDegree
+public import GHRTopology.TwoPowPlusOne
+public import GHRTopology.TwoTwo
+
+/-!
+# Topology of the Grünbaum–Hadwiger–Ramos hyperplane mass partition problem
+
+The formalization of P. V. M. Blagojević, F. Frick, A. Haase, G. M. Ziegler, *Topology of the
+Grünbaum–Hadwiger–Ramos hyperplane mass partition problem* (arXiv:1502.02975). This root module
+imports the files of the package; see `README.md`.
+-/

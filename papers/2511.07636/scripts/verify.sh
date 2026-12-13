@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Build the package with warnings as errors, audit the transitive axioms of the paper's results
+# and of the library modules written for it, and replay through Lean's kernel every module of
+# the package and the seven library modules written for it. Writes no tracked file.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+unset LEAN_PATH
+export LAKE_CONFIG="$PWD/../../scripts/lake-cache.toml"
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+echo "Toolchain"
+lake env lean --version
+lake --wfail build QuantifyingDiscontinuity
+echo "Paper declarations and transitive axioms"
+lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
+echo "Shared declarations and transitive axioms"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Discontinuity.lean
+echo "Replaying the paper and shared modules through Lean's kernel"
+# One process per module. The root `QuantifyingDiscontinuity` contains imports only and is
+# skipped; every declaration-bearing module of the package is found below.
+{
+  printf '%s\n' \
+    TopComb.Discontinuity.AngularSphere \
+    TopComb.Discontinuity.SphericalJung \
+    TopComb.Discontinuity.Approximation \
+    TopComb.Discontinuity.SphereMap \
+    TopComb.Discontinuity.Normalization \
+    TopComb.Tverberg.DeletedProduct \
+    TopComb.MetricThickening.Barycenter
+  find QuantifyingDiscontinuity -name "*.lean" |
+    sed -e "s/\.lean$//" -e "s|/|.|g" | sort
+} |
+  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" \
+    sh -c 'DISCONTINUITY_REPLAY_MODULE="$1" lean KernelReplay.lean' _
+echo "arXiv:2511.07636 verification passed."

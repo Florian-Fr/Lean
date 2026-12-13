@@ -4,6 +4,7 @@ public import ProjectiveCodes.CaratheodoryResults
 public import ProjectiveCodes.Moments
 public import TopComb.OddMaps.LatticeCodes
 public import TopComb.OddMaps.Hexacosichoron
+public import TopComb.OddMaps.CaratheodoryRips
 
 @[expose] public section
 
@@ -22,8 +23,8 @@ lines.
 For the circle, equally spaced lines give `p_m(ℝP¹) ≥ π/m` (`TopComb.OddMaps.projCode_circle`),
 and Lemma 2.1, applied to the symmetric trigonometric moment curve as a continuous odd map on the
 unit circle (`TopComb.Circle.smOnCircle`), gives the matching lower bound for `c_{2k}(S¹)`, so
-`c_{2k}(S¹) = 2πk/(2k+1)` (`caraNum_circle_even`) and `c_{2k+1}(S¹) ≥ 2πk/(2k+1)`
-(`le_caraNum_circle_odd`).
+`c_{2k}(S¹) = 2πk/(2k+1)` (`caraNum_circle_even`). The circle critical-scale bound supplies the
+upper bound in odd degree, giving `c_{2k+1}(S¹) = 2πk/(2k+1)` (`remark_4_2_circle`).
 -/
 
 noncomputable section
@@ -136,5 +137,10 @@ theorem caraNum_circle_even {k : ℕ} (hk : 1 ≤ k) :
 `c_{2k+1}(S¹) ≥ 2πk/(2k+1)`. -/
 theorem le_caraNum_circle_odd (k : ℕ) : 2 * π * k / (2 * k + 1) ≤ caraNum 1 (2 * k + 1) :=
   (le_caraNum_circle_even k).trans (caraNum_le_caraNum_succ 1 (2 * k))
+
+/-- Remark 4.2 of arXiv:2106.14677, the circle: `c_{2k+1}(S¹) = 2πk/(2k+1)`. -/
+theorem remark_4_2_circle (k : ℕ) :
+    caraNum 1 (2 * k + 1) = 2 * π * k / (2 * k + 1) :=
+  le_antisymm (caraNum_circle_odd_le k) (le_caraNum_circle_odd k)
 
 end ProjectiveCodes

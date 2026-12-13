@@ -7,10 +7,10 @@ For closed sets `A₁, …, A_m ⊆ Sᵈ` with `Aᵢ ∩ (−Aᵢ) = ∅` whose 
 `m` points in `ℝ^{d−1}`, some Radon pair `(S, T)` of the points has
 `⋂_{i∈S} Aᵢ ∩ ⋂_{i∈T} (−Aᵢ) ≠ ∅`. The formalization follows version 1 of the paper
 ([arXiv:2509.07247v1](https://arxiv.org/abs/2509.07247v1)) and covers Lemmas 2.1 and 2.4,
-Theorems 1.2 and 2.5, Examples 3.4–3.6, Corollaries 3.7 and 3.9, Remark 3.10, Corollary 4.6(ii),
-Corollary 5.1, Example 5.2 for `d` and for `d + 1` masses, Theorems 6.1–6.3 with the consequence
-of Theorem 6.3 for `m = 2d − 1`, and Theorem 7.1. The other results are listed under "Not
-formalized".
+Theorems 1.2 and 2.5, Examples 3.4–3.6, Corollaries 3.7 and 3.9, Remark 3.10, Example 4.5,
+Corollary 4.6(i) and (ii), Corollary 4.12, Corollary 5.1, Example 5.2 for `d` and for `d + 1`
+masses, Theorems 6.1–6.3 with the consequence of Theorem 6.3 for `m = 2d − 1`, and Theorem 7.1.
+The other results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -31,7 +31,10 @@ machine-readable form.
 | Corollary 3.7, odd maps without common zero | `corollary_3_7` | [`Corollaries.lean`](FanCovering/Corollaries.lean) |
 | Corollary 3.9, equivariant KKM | `corollary_3_9` | [`Corollaries.lean`](FanCovering/Corollaries.lean) |
 | Remark 3.10, every sign pattern for `m = d + 1` | `remark_3_10` | [`Corollaries.lean`](FanCovering/Corollaries.lean) |
+| Example 4.5, `N(G)` has no colorful face and `B(G) ⊆ Λ(N(G), f)` | `example_4_5` | [`LabelingComplex.lean`](FanCovering/LabelingComplex.lean) |
+| Corollary 4.6(i), labeled faces with intersecting hulls | `corollary_4_6_i` | [`LabelingComplex.lean`](FanCovering/LabelingComplex.lean) |
 | Corollary 4.6(ii), colorings and the box complex `B₀(G)` | `corollary_4_6_ii`, `corollary_4_6_ii_of_map` | [`Labeling.lean`](FanCovering/Labeling.lean) |
+| Corollary 4.12, systems of disjoint representatives with intersecting hulls | `corollary_4_12` | [`LabelingComplex.lean`](FanCovering/LabelingComplex.lean) |
 | Corollary 5.1, halfspace partitions of masses | `corollary_5_1` | [`Masses.lean`](FanCovering/Masses.lean) |
 | Example 5.2, the ham sandwich theorem | `example_5_2` | [`Masses.lean`](FanCovering/Masses.lean) |
 | Example 5.2, `d + 1` masses are well separated | `example_5_2_separated` | [`Masses.lean`](FanCovering/Masses.lean) |
@@ -43,10 +46,13 @@ machine-readable form.
 
 **Not formalized:** Theorem 1.1 (Fan, cited), which needs Gale's evenness criterion for points
 in cyclic position; Theorem 2.2 and Remark 2.3, which need the degree of maps between spheres;
-the rest of Section 4 (Remark 4.1, Theorems 4.2–4.4, 4.8 and 4.10, cited, Example 4.5,
-Corollary 4.6(i) and (iii), Remark 4.7, Lemmas 4.9 and 4.11, Corollary 4.12), which needs the
-labeling complexes `Λ(Σ, f)` and `Λ₀(Σ, f)`, suspensions of `ℤ/2`-complexes, and equivariant
-maps from `Sᵈ` built skeleton by skeleton; the colorful results Theorem 2.6, Remark 2.7,
+Remark 4.1 (Csorba, cited), the equivariant homotopy equivalence of `B₀(G)` with the suspension
+of `B(G)`, which no proof uses; Theorems 4.2–4.4, 4.8 and 4.10, which are cited; Remark 4.7,
+which derives Theorems 4.2 and 4.3 and needs Gale's evenness criterion and, for Theorem 4.2, an
+equivariant map from `S^{c−1}` to the box complex of a Kneser graph with colorability defect `c`;
+Corollary 4.6(iii), which needs the suspension of an equivariant map into `Λ(Σ, f)`; Lemma 4.9,
+which needs equivariant maps from `Sᵈ` built skeleton by skeleton; Lemma 4.11 (cited), a
+connectivity bound for flag complexes that the library does not have; the colorful results Theorem 2.6, Remark 2.7,
 Corollaries 3.1–3.3 and 5.3, Theorems 6.4 and 6.5, which need a colorful form of the covering
 argument; Theorem 3.8 (Komiya, cited); the statement of Example 5.2 on `d + 2` masses not pierced
 by a hyperplane, which needs point sets with prescribed Radon pairs; Theorems 7.2 and 7.3, which
@@ -67,6 +73,9 @@ need maps into the barycentric subdivision of `(Δ_{m−1})^{*2}_Δ`.
 | face `σ ∪ (−τ)` of a point of `(Δ_{m−1})^{*2}_Δ` | `TopComb.posSupp`, `TopComb.negSupp` | [`Index/Crosspolytope.lean`](../../lib/TopComb/Index/Crosspolytope.lean) |
 | `(d+1)`-fold join of a 3-point space | `TopComb.Embedding.threeJoin` | [`Embedding/Complexes.lean`](../../lib/TopComb/Embedding/Complexes.lean) |
 | simplicial complex `Λ` on `V × {−1, +1}` and its realization | `AbstractSimplicialComplex (V ⊕ V)`, `Realization` | TauCeti |
+| labeling complexes `Λ(Σ, f)` and `Λ₀(Σ, f)` | `labelingComplex`, `labelingComplexZero` | [`LabelingComplex.lean`](FanCovering/LabelingComplex.lean) |
+| neighborhood complex `N(G)`, box complex `B(G)` | `neighborhoodComplex`, `boxComplex` | [`LabelingComplex.lean`](FanCovering/LabelingComplex.lean) |
+| matching complex `M(F)` | `matchingComplex` | [`LabelingComplex.lean`](FanCovering/LabelingComplex.lean) |
 | box complex `B₀(G)`; a `ℤ/2`-map `Sᵈ → B₀(G)` | `TopComb.BoxComplex.involution`, `TopComb.CoindexGE` | [`Index/BoxComplex.lean`](../../lib/TopComb/Index/BoxComplex.lean), [`Index/Sphere.lean`](../../lib/TopComb/Index/Sphere.lean) |
 | mass on `ℝᵈ` | `IsMass` | [`Masses.lean`](FanCovering/Masses.lean) |
 | halfspaces `H⁺`, `H⁻` | `upperHalf`, `lowerHalf` | [`Masses.lean`](FanCovering/Masses.lean) |
@@ -92,11 +101,24 @@ group element is an involution.
 `threeJoin k` has the `k + 1` blocks `{3a, 3a + 1, 3a + 2}` of vertices of `Δ_{3k+2}`.
 
 **Complexes on `V × {±1}`.** The vertex `(v, +1)` is `Sum.inl v` and `(v, −1)` is `Sum.inr v`. In
-Lemma 2.4 the map `g : S^{e+1} → |Λ|` into the TauCeti realization is equivariant in barycentric
-coordinates, `g(−x)(v, ±1) = g(x)(v, ∓1)`. `CoindexGE (BoxComplex.involution G) d` says that there
-is a `ℤ/2`-map from `Sᵈ` to the realization of `B₀(G)`, the flag complex of the signed vertices
-`V ⊕ V` (`Index/BoxComplex.lean`), whose faces are the sets `σ × {+1} ∪ τ × {−1}` with `σ` and
-`τ` completely joined in `G`.
+Lemma 2.4 and Corollaries 4.6(i) and 4.12, the map `g : S^{e+1} → |Λ|` into the TauCeti
+realization is equivariant in barycentric coordinates, `g(−x)(v, ±1) = g(x)(v, ∓1)`.
+`CoindexGE (BoxComplex.involution G) d` says that there is a `ℤ/2`-map from `Sᵈ` to the
+realization of `B₀(G)`, the flag complex of the signed vertices `V ⊕ V`
+(`Index/BoxComplex.lean`), whose faces are the sets `σ × {+1} ∪ τ × {−1}` with `σ` and `τ`
+completely joined in `G`.
+
+**Labeling complexes.** For a complex `Σ` on `V` and a labeling `f`, `labelingComplex Σ f`
+has signed faces whose two parts are empty or faces of `Σ`, with disjoint label images.
+`labelingComplexZero Σ f` also contains every nonempty finite set lying entirely on one signed
+side, even when its underlying vertex set is not a face of `Σ`. Both complexes omit the empty face,
+following the convention of `AbstractSimplicialComplex`.
+
+**Graphs and families.** `neighborhoodComplex G hG` has the nonempty sets of vertices with a
+common neighbor; `boxComplex G hG` has the signed sets whose two parts are empty or faces of
+`N(G)` and completely joined in `G`. A family of sets is indexed, `A : V → Set α`; the faces of
+`matchingComplex A` are the nonempty sets of indices whose sets are pairwise disjoint. In
+`corollary_4_12` the representatives are `A (a i)` with `f (a i) = i` for `i ∈ S ∪ T`.
 
 **Masses.** `IsMass μ` says that `μ` is a probability measure on `EuclideanSpace ℝ (Fin d)`, that
 `μ Kᶜ = 0` for a compact `K`, and that `μ {x | ⟨x, z⟩ = b} = 0` for `z ≠ 0`. Measures of sets are
@@ -110,6 +132,11 @@ closed halfspaces of Section 6.
 **Lemma 2.4.** `lemma_2_4` does not assume that `(v, +1) ↦ (v, −1)` induces a simplicial action
 on `Λ`; it needs only the map `g` that is equivariant in barycentric coordinates. With such an
 action, this is equivariance in the usual sense.
+
+**Example 4.5.** Every vertex of an `AbstractSimplicialComplex` is a face, so `example_4_5`
+assumes that `G` has no isolated vertex (`hG`). Isolated vertices are vertices of neither `N(G)`
+nor `B(G)` in the paper. The conclusion that `N(G)` has no rainbow face is proved in the stronger
+form that no face of `N(G)` uses all colors.
 
 **Corollary 4.6(ii).** The conclusion `S ∩ T = ∅` uses that `f` is a proper coloring of `G`, as
 in the proof, which applies part (i) to `B₀(G) ⊆ Λ₀(N(G), f)`. `corollary_4_6_ii` takes a proper
@@ -165,7 +192,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   linear maps of the simplex (`TopComb.affMap`, `TopComb.affMap_image_face`), padding of faces
   (`TopComb.exists_pad`) and polyhedra of subcomplexes;
 * `TopComb/Tverberg/Constraints/Crosspolytope.lean`: the boundary of the crosspolytope;
-* TauCeti's realizations of abstract simplicial complexes, for Lemma 2.4.
+* TauCeti's realizations of abstract simplicial complexes, for Lemma 2.4 and Corollaries 4.6(i)
+  and 4.12.
 
 ## Building and checking
 
@@ -187,17 +215,18 @@ any mathematical module.
 ## Layout
 
 ```
-FanCovering/Defs.lean          antipodal coverings, the (ℤ/2)²-action on Sᵈ × S^{d−1}
-FanCovering/Radon.lean         Lemma 2.1, images of faces under linear maps
-FanCovering/Main.lean          Theorems 1.2, 2.5 and 7.1
-FanCovering/Product.lean       Theorems 6.1 and 6.2
-FanCovering/Corollaries.lean   Corollaries 3.7 and 3.9, Remark 3.10
-FanCovering/Examples.lean      Examples 3.4–3.6
-FanCovering/Masses.lean        masses, Corollary 5.1, Example 5.2, Theorem 6.3
-FanCovering/Labeling.lean      Lemma 2.4, Corollary 4.6(ii)
-Audit.lean                     statements and axiom checks
-KernelReplay.lean              kernel replay of one module, run by scripts/verify.sh
-scripts/verify.sh              verification of this package
+FanCovering/Defs.lean             antipodal coverings, the (ℤ/2)²-action on Sᵈ × S^{d−1}
+FanCovering/Radon.lean            Lemma 2.1, images of faces under linear maps
+FanCovering/Main.lean             Theorems 1.2, 2.5 and 7.1
+FanCovering/Product.lean          Theorems 6.1 and 6.2
+FanCovering/Corollaries.lean      Corollaries 3.7 and 3.9, Remark 3.10
+FanCovering/Examples.lean         Examples 3.4–3.6
+FanCovering/Masses.lean           masses, Corollary 5.1, Example 5.2, Theorem 6.3
+FanCovering/Labeling.lean         Lemma 2.4, Corollary 4.6(ii)
+FanCovering/LabelingComplex.lean  labeling complexes, Example 4.5, Corollaries 4.6(i) and 4.12
+Audit.lean                        statements and axiom checks
+KernelReplay.lean                 kernel replay of one module, run by scripts/verify.sh
+scripts/verify.sh                 verification of this package
 ```
 
 ## License and authorship

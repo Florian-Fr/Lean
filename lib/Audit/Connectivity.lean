@@ -8,6 +8,7 @@ import TopComb.Connectivity.JoinChains
 import TopComb.Connectivity.JoinLow
 import TopComb.Connectivity.Polyhedron
 import TopComb.Connectivity.TensorConn
+
 /-! # Axiom audit of the library: gluing and the connectivity of joins
 
 Prints the gluing lemma for connectivity (open covers of spaces and unions of subcomplexes), the

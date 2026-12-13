@@ -3,12 +3,12 @@
 > F. Frick, R. A. Jeffs, *Colorful Words and $d$-Tverberg Complexes*,
 > [arXiv:2205.04776](https://arxiv.org/abs/2205.04776).
 
-Version 3 of the paper ([arXiv:2205.04776v3](https://arxiv.org/abs/2205.04776v3)) is formalized:
-the graph that is not weakly `d'`-Tverberg for any `d' ≤ d` (Theorems 1 and 14), the direction
-"weakly `d`-Tverberg ⇒ `d`-colorfully representable" of Theorem 4 with Lemma 13, Example 5,
-Proposition 9, Lemma 15, Propositions 16 and 18, the first sentence of Proposition 20, and the
-fact behind Remark 6. The results that need Pór's universality theorem (Theorem 12) are listed
-under "Not formalized".
+Version 3 of the paper ([arXiv:2205.04776v3](https://arxiv.org/abs/2205.04776v3)) is formalized: the
+graph that is not weakly `d'`-Tverberg for any `d' ≤ d` (Theorems 1 and 14), the direction "weakly
+`d`-Tverberg ⇒ `d`-colorfully representable" of Theorem 4 with Lemma 13, Example 5, Proposition 9,
+Lemma 15, Propositions 16 and 18, the first sentence of Proposition 20, and Remark 6 (general
+`d`-word-representable graphs). The results that need Pór's universality theorem (Theorem 12) are
+listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -22,7 +22,8 @@ machine-readable form.
 | Theorem 1, a graph that is not weakly `d'`-Tverberg | `theorem_1` | [`Graph.lean`](ColorfulWords/Graph.lean) |
 | Theorem 4, direction "⇒" | `theorem_4_forward` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
 | Example 5, the word `121412432432` | `example_5` | [`Example.lean`](ColorfulWords/Example.lean) |
-| Remark 6, the fact behind it: two-letter colorful words | `isColorfulWord_pair_iff`, `hasColorful_pair_iff_alt` | [`Alternation.lean`](ColorfulWords/Alternation.lean) |
+| Remark 6, two-letter colorful words | `isColorfulWord_pair_iff`, `hasColorful_pair_iff_alt` | [`Alternation.lean`](ColorfulWords/Alternation.lean) |
+| Remark 6, general `d`-word-representable graphs are the 1-skeleta of `d`-colorfully representable complexes; the notions coincide for triangle-free graphs | `remark_6`, `remark_6_cliqueFree` | [`Graph.lean`](ColorfulWords/Graph.lean) |
 | Proposition 9 (Pór, cited) | `proposition_9` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
 | Lemma 13 | `lemma_13` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
 | Theorem 14, `G_d` is not `d'`-colorfully representable | `theorem_14`, `exists_two_le_choose_lt` | [`Graph.lean`](ColorfulWords/Graph.lean) |
@@ -35,8 +36,7 @@ machine-readable form.
 sentence of Proposition 20, which use Pór's Theorem 12 (every long sequence in general position
 has a long subsequence whose minimal Tverberg partitions are exactly the colorful ones);
 Theorem 12 (Pór, cited) and Definition 10 and Theorem 11, which serve only to state Theorem 12 for
-sets in general position; the notion of a general `d`-word-representable graph in Remark 6; the
-questions of Section 5.
+sets in general position; the questions of Section 5.
 
 ## Definitions
 
@@ -56,6 +56,7 @@ questions of Section 5.
 | minimal Tverberg partitions are the colorful ones | `MinimalColorful` | [`Stretched.lean`](ColorfulWords/Stretched.lean) |
 | cone | `IsCone` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
 | graph as a simplicial complex | `graphComplex` | [`Graph.lean`](ColorfulWords/Graph.lean) |
+| general `d`-word-representable graph (Oliveros–Torres, Remark 6) | `WordRepresents`, `IsWordRepresentable` | [`Graph.lean`](ColorfulWords/Graph.lean) |
 | `K(n)` | `KG` | [`Graph.lean`](ColorfulWords/Graph.lean) |
 | the graph `G_d` | `graphG` | [`Graph.lean`](ColorfulWords/Graph.lean) |
 
@@ -98,9 +99,17 @@ empty. These conventions are confirmed by the author. The definitions apply to a
 are stated; `ℝ^0` is a single point, so every complex is `0`-Tverberg. This convention is
 confirmed by the author.
 
-**Remark 6.** The formalization proves the fact the remark rests on: the `d`-colorful words on
-two letters are the alternating words of length `d + 2` (`isColorfulWord_pair_iff`,
-`hasColorful_pair_iff_alt`). The notion of a general `d`-word-representable graph is not defined.
+**Remark 6.** The `d`-colorful words on two letters are the alternating words of length `d + 2`
+(`isColorfulWord_pair_iff`, `hasColorful_pair_iff_alt`). A graph `G` on `β` is general
+`d`-word-representable (`IsWordRepresentable`) if some word `W` contains every vertex and, for
+`u ≠ v`, contains an alternating subword of length `d + 2` on `u, v` exactly when `uv` is an edge.
+The 1-skeleton of a complex is compared with `G` on the letters of `W`: a vertex that does not
+occur in `W` is not a vertex of the complex `W` represents (`singleton_mem_iff_of_represents`).
+This reading is confirmed by the author. `remark_6` states the first claim as: `G` is general
+`d`-word-representable if and only if some `d`-colorfully representable `Δ` has every vertex of
+`G` as a vertex and the edges of `G` as its two-element faces. `remark_6_cliqueFree` states the
+second: for `G` without triangles (`G.CliqueFree 3`), `G` is general `d`-word-representable if and
+only if `graphComplex G` is `d`-colorfully representable.
 
 **Theorem 14.** The paper fixes `d ≥ 1` and an `n` large enough that
 `2^n > binom(K(n), (d + 2)²)`. `theorem_14` holds for every `d` and every `n ≥ 2` with this
@@ -169,7 +178,7 @@ ColorfulWords/Propositions.lean   Propositions 16 and 20
 ColorfulWords/Alternation.lean    alternating words, the fact behind Remark 6
 ColorfulWords/Example.lean        Example 5
 ColorfulWords/Chunks.lean         chunks and insertion patterns, Claim 1 of Section 4
-ColorfulWords/Graph.lean          the graph G_d, Theorems 14 and 1
+ColorfulWords/Graph.lean          the graph G_d, Theorems 14 and 1, Remark 6
 Audit.lean                        statements and axiom checks
 KernelReplay.lean                 kernel replay driver used by scripts/verify.sh
 scripts/verify.sh                 verification of this package

@@ -1,11 +1,12 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [19966/19976] Built SkeletonBarycenters.Defs (4.1s)
-✔ [19968/19976] Built SkeletonBarycenters.Simplex (4.2s)
-✔ [19970/19976] Built SkeletonBarycenters.Inhomogeneous (4.4s)
-✔ [19972/19976] Built SkeletonBarycenters.Weights (4.8s)
-✔ [19974/19976] Built SkeletonBarycenters (3.6s)
+✔ [19966/19976] Built SkeletonBarycenters.Defs (2.5s)
+✔ [19968/19976] Built SkeletonBarycenters.Simplex (4.3s)
+✔ [19970/19976] Built SkeletonBarycenters.Inhomogeneous (3.0s)
+✔ [19972/19976] Built SkeletonBarycenters.Weights (3.8s)
+✔ [19974/19976] Built SkeletonBarycenters (2.8s)
 Build completed successfully (19976 jobs).
+Build completed successfully (19054 jobs).
 Declarations and transitive axioms
 SkeletonBarycenters.BarycenterProp (d : ℕ) {n : ℕ} (κ : Fin n → ℕ) : Prop
 SkeletonBarycenters.Lambda (n k : ℕ) : Set (Fin n → ℝ)
@@ -136,6 +137,52 @@ TopComb.Polytope.image_skeleton_of_injective.{u_1, u_2} {E : Type u_1} {E' : Typ
   [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
   {P : Set E} (hP : Convex.IsPolytope P) (g : E →ᵃ[ℝ] E') (hg : Function.Injective ⇑g) (k : ℕ) :
   ⇑g '' TopComb.Polytope.skeleton P k = TopComb.Polytope.skeleton (⇑g '' P) k
+TopComb.Polytope.image_bary_space.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {N : ℕ}
+  {p : Fin (N + 1) → E} (hint : (interior (TopComb.Polytope.hull p)).Nonempty) :
+  TopComb.Polytope.bary p '' (TopComb.Polytope.boundaryCx p).space = frontier (TopComb.Polytope.hull p)
+TopComb.Polytope.injOn_bary_space.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {N : ℕ}
+  {p : Fin (N + 1) → E} (hsimp : TopComb.Polytope.IsSimplicialConfig p) :
+  Set.InjOn (TopComb.Polytope.bary p) (TopComb.Polytope.boundaryCx p).space
+TopComb.Polytope.nonempty_homeomorph_sphere.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {N : ℕ}
+  {p : Fin (N + 1) → E} (hsimp : TopComb.Polytope.IsSimplicialConfig p)
+  (hint : (interior (TopComb.Polytope.hull p)).Nonempty) :
+  Nonempty (↑(TopComb.Polytope.boundaryCx p).space ≃ₜ ↑(Metric.sphere 0 1))
+TopComb.Polytope.isSimplicialConfig_of_isNeighborly.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {N : ℕ} [FiniteDimensional ℝ E] {p : Fin (N + 1) → E} {d : ℕ} (hdim : Module.finrank ℝ E = 2 * d)
+  (hn : TopComb.Polytope.IsNeighborly p d) : TopComb.Polytope.IsSimplicialConfig p
+TopComb.Polytope.gale_evenness {N : ℕ} {t : Fin (N + 1) → ℝ} (ht : StrictMono t) {D : ℕ} (hD1 : 1 ≤ D) (hD : D ≤ N)
+  {σ : Finset (Fin (N + 1))} (hcard : σ.card = D) :
+  σ ∈ (TopComb.Polytope.boundaryCx (TopComb.Polytope.cyclicPts D t)).faces ↔
+    ∀ (i j : Fin (N + 1)), i ∉ σ → j ∉ σ → i < j → Even {k ∈ σ | i < k ∧ k < j}.card
+TopComb.Polytope.isNeighborly_cyclicPts {N : ℕ} {t : Fin (N + 1) → ℝ} (ht : StrictMono t) {d : ℕ} (hd : d ≤ N) :
+  TopComb.Polytope.IsNeighborly (TopComb.Polytope.cyclicPts (2 * d) t) d
+TopComb.Polytope.isExactFace_cyclicPts_interval {N : ℕ} {t : Fin (N + 1) → ℝ} (ht : StrictMono t) {d : ℕ} (hd : 1 ≤ d)
+  (hN : 2 * d ≤ N) (a : Fin (N + 1)) :
+  TopComb.Polytope.IsExactFace (TopComb.Polytope.cyclicPts (2 * d) t)
+    (Finset.image (fun k => a + ↑k) (Finset.range (2 * d)))
+TopComb.Polytope.not_mem_boundaryCx_cyclicPts_of_stable {N : ℕ} {t : Fin (N + 1) → ℝ} (ht : StrictMono t) {d : ℕ}
+  (hd : 1 ≤ d) {σ : Finset (Fin (N + 1))} (hst : TopComb.IsStable 2 σ) (hcard : σ.card = d + 1) :
+  σ ∉ (TopComb.Polytope.boundaryCx (TopComb.Polytope.cyclicPts (2 * d) t)).faces
+TopComb.Polytope.mem_boundaryCx_cyclicPts_iff {N : ℕ} {t : Fin (N + 1) → ℝ} (ht : StrictMono t) {d : ℕ} (hd : 1 ≤ d)
+  (hN : 2 * d + 2 ≤ N + 1) {σ : Finset (Fin (N + 1))} (hcard : σ.card = d + 1) :
+  σ ∈ (TopComb.Polytope.boundaryCx (TopComb.Polytope.cyclicPts (2 * d) t)).faces ↔ ∃ i ∈ σ, i + 1 ∈ σ
+TopComb.Polytope.minNonfaces_boundaryCx_cyclicPts {N : ℕ} {t : Fin (N + 1) → ℝ} (ht : StrictMono t) {d : ℕ} (hd : 1 ≤ d)
+  (hN : 2 * d + 2 ≤ N + 1) :
+  (TopComb.Polytope.boundaryCx (TopComb.Polytope.cyclicPts (2 * d) t)).minNonfaces (TopComb.Cx.full N) =
+    {σ | σ.card = d + 1 ∧ TopComb.IsStable 2 σ}
+TopComb.Polytope.eq_zero_of_nonneg_off_face.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {N : ℕ}
+  {p : Fin (N + 1) → E} (hsimp : TopComb.Polytope.IsSimplicialConfig p) {τ : Finset (Fin (N + 1))}
+  (hτ : τ ∈ (TopComb.Polytope.boundaryCx p).faces) {w : Fin (N + 1) → ℝ} (hw : TopComb.Polytope.IsAffDep p w)
+  (hnn : ∀ v ∉ τ, 0 ≤ w v) : w = 0
+TopComb.Polytope.exists_affDep_of_not_mem_faces.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {N : ℕ}
+  {p : Fin (N + 1) → E} (hint : (interior (TopComb.Polytope.hull p)).Nonempty) {σ : Finset (Fin (N + 1))}
+  (hne : σ.Nonempty) (hσ : σ ∉ (TopComb.Polytope.boundaryCx p).faces) {j : Fin (N + 1)} (hj : j ∉ σ) :
+  ∃ w, TopComb.Polytope.IsAffDep p w ∧ (∀ v ∉ σ, 0 ≤ w v) ∧ 0 < w j
+TopComb.Polytope.card_eq_of_mem_minNonfaces.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {N : ℕ}
+  [FiniteDimensional ℝ E] {p : Fin (N + 1) → E} {d : ℕ} (hdim : Module.finrank ℝ E = 2 * d)
+  (hn : TopComb.Polytope.IsNeighborly p d) (hint : (interior (TopComb.Polytope.hull p)).Nonempty)
+  (hN : 2 * d + 2 ≤ N + 1) {σ : Finset (Fin (N + 1))}
+  (hσ : σ ∈ (TopComb.Polytope.boundaryCx p).minNonfaces (TopComb.Cx.full N)) : σ.card = d + 1
 Replaying the library and paper modules through Lean's kernel
 replaying TopComb.Polytope.Simplex
 replaying TopComb.Polytope.Image

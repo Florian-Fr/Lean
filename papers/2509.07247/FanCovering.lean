@@ -8,3 +8,4 @@ public import FanCovering.Corollaries
 public import FanCovering.Examples
 public import FanCovering.Masses
 public import FanCovering.Labeling
+public import FanCovering.LabelingComplex

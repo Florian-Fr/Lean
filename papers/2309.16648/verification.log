@@ -1,11 +1,17 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [8806/8818] Built HausdorffGH.Manifold (1.7s)
-✔ [8810/8818] Built HausdorffGH.Interleaving (3.0s)
-✔ [8812/8818] Built HausdorffGH.Ratio (4.1s)
-✔ [8814/8818] Built HausdorffGH.Circle (4.4s)
-✔ [8816/8818] Built HausdorffGH (1.4s)
-Build completed successfully (8818 jobs).
+✔ [8806/8815] Built HausdorffGH.Manifold (1.0s)
+✔ [8808/8817] Built HausdorffGH.Interleaving (1.9s)
+✔ [8811/8971] Built HausdorffGH.Circle (2.8s)
+✔ [8960/8971] Built HausdorffGH.Ratio (2.5s)
+✔ [8966/9235] Built HausdorffGH.Codistortion (941ms)
+✔ [9972/9981] Built HausdorffGH.NerveLemma (1.3s)
+✔ [9974/10045] Built HausdorffGH.CechHomotopy (1.7s)
+✔ [10102/10110] Built HausdorffGH.Riemannian (4.2s)
+✔ [10104/10110] Built HausdorffGH.FillingRadius (4.6s)
+✔ [10106/10110] Built HausdorffGH.Jung (5.2s)
+✔ [10108/10110] Built HausdorffGH (1.4s)
+Build completed successfully (10110 jobs).
 Declarations and transitive axioms
 HausdorffGH.lemma_2_1.{u_1} {Z : Type u_1} [MetricSpace Z] [DecidableEq Z] (X : Set Z) {r ε : ℝ}
   (hr : 2 * Metric.correspondenceEGHDist (↑X) Z < ENNReal.ofReal r) (hε : 0 < ε) :
@@ -90,6 +96,192 @@ HausdorffGH.remark_8_1_correspondenceEGHDist {ε : ℝ} (hε : 0 < ε) :
           X ⊆ Z ∧
             Metric.correspondenceEGHDist ↑((convexHull ℝ) X) ↑((convexHull ℝ) Z) <
               ENNReal.ofReal ε * Metric.hausdorffEDist ((convexHull ℝ) X) ((convexHull ℝ) Z)
+HausdorffGH.lemma_2_3.{u, v} {Z : Type u} [TopologicalSpace Z] [ParacompactSpace Z] [T2Space Z] {I : Type v}
+  (U : I → Set Z) (hopen : ∀ (i : I), IsOpen (U i)) (hU : ∀ (i : I), (U i).Nonempty) (hcover : ⋃ i, U i = Set.univ)
+  (hgood : ∀ (σ : Finset I), σ.Nonempty → (⋂ i ∈ σ, U i).Nonempty → ContractibleSpace ↑(⋂ i ∈ σ, U i)) :
+  Nonempty (ContinuousMap.HomotopyEquiv Z (AbstractSimplicialComplex.nerve U hU).Realization)
+HausdorffGH.lemma_2_3_functorial.{u} {Z : Type u} [TopologicalSpace Z] [ParacompactSpace Z] [T2Space Z] {I : Type u}
+  {U U' : I → Set Z} (hopen : ∀ (i : I), IsOpen (U i)) (hopen' : ∀ (i : I), IsOpen (U' i))
+  (hU : ∀ (i : I), (U i).Nonempty) (hU' : ∀ (i : I), (U' i).Nonempty) (hcover : ⋃ i, U i = Set.univ)
+  (hgood : ∀ (σ : Finset I), σ.Nonempty → (⋂ i ∈ σ, U i).Nonempty → ContractibleSpace ↑(⋂ i ∈ σ, U i))
+  (hgood' : ∀ (σ : Finset I), σ.Nonempty → (⋂ i ∈ σ, U' i).Nonempty → ContractibleSpace ↑(⋂ i ∈ σ, U' i))
+  (hUU' : ∀ (i : I), U i ⊆ U' i) : ∃ e, ⇑e.toFun = AbstractSimplicialComplex.realizationMap ⋯
+HausdorffGH.kalton_ostrovskii.{u_1, u_2} (X : Type u_1) (Y : Type u_2) [PseudoMetricSpace X] [PseudoMetricSpace Y] :
+  Metric.correspondenceEGHDist X Y =
+    (⨅ g, ⨅ h, max (max (Metric.mapEDistortion g) (Metric.mapEDistortion h)) (Metric.pairECodistortion g h)) / 2
+HausdorffGH.two_mul_correspondenceEGHDist_eq_iInf.{u_1, u_2} (X : Type u_1) (Y : Type u_2) [PseudoMetricSpace X]
+  [PseudoMetricSpace Y] :
+  2 * Metric.correspondenceEGHDist X Y =
+    ⨅ g, ⨅ h, max (max (Metric.mapEDistortion g) (Metric.mapEDistortion h)) (Metric.pairECodistortion g h)
+HausdorffGH.corollary_2_4_homotopyEquiv.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x]
+  [IsRiemannianManifold I M] [CompleteSpace M] {r : ℝ} (hr : 0 < r)
+  (hρ : ENNReal.ofReal r < TopComb.convexityRadius M) :
+  Nonempty (ContinuousMap.HomotopyEquiv M (AbstractSimplicialComplex.cechComplex Set.univ r hr).Realization)
+HausdorffGH.corollary_2_4_realizationMap.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x]
+  [IsRiemannianManifold I M] [CompleteSpace M] {r r' : ℝ} (hr : 0 < r) (hr' : 0 < r') (hrr' : r ≤ r')
+  (hρ : ENNReal.ofReal r' < TopComb.convexityRadius M) : ∃ e, ⇑e.toFun = AbstractSimplicialComplex.realizationMap ⋯
+HausdorffGH.isGoodBallCover_of_lt_convexityRadius.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  [I.Boundaryless] {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x]
+  [IsRiemannianManifold I M] [CompleteSpace M] {r : ℝ} (hr : 0 < r)
+  (hρ : ENNReal.ofReal r < TopComb.convexityRadius M) : TopComb.Nerve.IsGoodBallCover M r
+HausdorffGH.corollary_2_4 {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  (A : Set M) {t : ℝ} (ht : 0 < t) (htρ : ENNReal.ofReal t < TopComb.convexityRadius M)
+  (hcover : ∀ (z : M), ∃ a ∈ A, dist z a < t) (k : ℕ) :
+  (HausdorffGH.Hz2 k).obj ↧(AbstractSimplicialComplex.cechComplex A t ht).Realization ≅ (HausdorffGH.Hz2 k).obj ↧M
+HausdorffGH.corollary_2_4_inclusion {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  (A : Set M) [DecidableEq ↑A] {t t' : ℝ} (ht : 0 < t) (htt' : t ≤ t')
+  (ht'ρ : ENNReal.ofReal t' < TopComb.convexityRadius M) (hcover : ∀ (z : M), ∃ a ∈ A, dist z a < t) (k : ℕ) :
+  CategoryTheory.IsIso
+    ((HausdorffGH.Hz2 k).map (TopCat.ofHom (AbstractSimplicialComplex.cechComplexInclusion A ht ⋯ htt').realizationMap))
+HausdorffGH.theorem_1_a {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] (X : Set M) :
+  min (Metric.hausdorffEDist X Set.univ / 2) (TopComb.convexityRadius M / 6) ≤ Metric.correspondenceEGHDist (↑X) M
+HausdorffGH.theorem_1_a_toReal {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] {X : Set M} (hX : X.Nonempty) {ρ : ℝ} (hρ : ENNReal.ofReal ρ ≤ TopComb.convexityRadius M) :
+  min (Metric.hausdorffDist X Set.univ / 2) (ρ / 6) ≤ (Metric.correspondenceEGHDist (↑X) M).toReal
+HausdorffGH.theorem_1_b {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] (X Y : Set M) :
+  min (Metric.hausdorffEDist X Set.univ / 2 - Metric.hausdorffEDist Y Set.univ)
+      (TopComb.convexityRadius M / 6 - 2 / 3 * Metric.hausdorffEDist Y Set.univ) ≤
+    Metric.correspondenceEGHDist ↑X ↑Y
+HausdorffGH.theorem_1_b_toReal {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] {X Y : Set M} (hX : X.Nonempty) (hY : Y.Nonempty) {ρ : ℝ}
+  (hρ : ENNReal.ofReal ρ ≤ TopComb.convexityRadius M) :
+  min (Metric.hausdorffDist X Set.univ / 2 - Metric.hausdorffDist Y Set.univ)
+      (ρ / 6 - 2 / 3 * Metric.hausdorffDist Y Set.univ) ≤
+    (Metric.correspondenceEGHDist ↑X ↑Y).toReal
+HausdorffGH.remark_5_2 {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] {X Y : Set M} (e : ↑X ≃ᵢ ↑Y)
+  (hY : Metric.hausdorffEDist Y Set.univ < TopComb.convexityRadius M / 4) :
+  Metric.hausdorffEDist X Set.univ ≤ 2 * Metric.hausdorffEDist Y Set.univ
+HausdorffGH.remark_5_2_singleton {M : Type} [MetricSpace M] (x y : M) :
+  Metric.hausdorffEDist {x} Set.univ ≤ 2 * Metric.hausdorffEDist {y} Set.univ
+HausdorffGH.corollary_5_3 {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] {X Y : Set M} {ε : ENNReal} (hY : Metric.hausdorffEDist Y Set.univ ≤ ε) :
+  min (Metric.hausdorffEDist X Y / 2 - 3 / 2 * ε) (TopComb.convexityRadius M / 6 - 2 / 3 * ε) ≤
+    Metric.correspondenceEGHDist ↑X ↑Y
+HausdorffGH.theorem_3_a {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] (X : Set M) :
+  min (min (Metric.hausdorffEDist X Set.univ / 2) (TopComb.convexityRadius M / 2))
+      (TopComb.fillingRadius M (Module.finrank ℝ E) / 3) ≤
+    Metric.correspondenceEGHDist (↑X) M
+HausdorffGH.theorem_3_a_toReal {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] {X : Set M} (hX : X.Nonempty) {ρ φ : ℝ} (hρ : ENNReal.ofReal ρ ≤ TopComb.convexityRadius M)
+  (hφ : ENNReal.ofReal φ ≤ TopComb.fillingRadius M (Module.finrank ℝ E)) :
+  min (min (Metric.hausdorffDist X Set.univ / 2) (ρ / 2)) (φ / 3) ≤ (Metric.correspondenceEGHDist (↑X) M).toReal
+HausdorffGH.theorem_3_b {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] (X Y : Set M) :
+  min
+      (min (Metric.hausdorffEDist X Set.univ / 2 - Metric.hausdorffEDist Y Set.univ)
+        (TopComb.convexityRadius M / 2 - Metric.hausdorffEDist Y Set.univ))
+      (TopComb.fillingRadius M (Module.finrank ℝ E) / 3 - 2 / 3 * Metric.hausdorffEDist Y Set.univ) ≤
+    Metric.correspondenceEGHDist ↑X ↑Y
+HausdorffGH.theorem_3_b_toReal {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] {X Y : Set M} (hX : X.Nonempty) (hY : Y.Nonempty) {ρ φ : ℝ}
+  (hρ : ENNReal.ofReal ρ ≤ TopComb.convexityRadius M)
+  (hφ : ENNReal.ofReal φ ≤ TopComb.fillingRadius M (Module.finrank ℝ E)) :
+  min
+      (min (Metric.hausdorffDist X Set.univ / 2 - Metric.hausdorffDist Y Set.univ)
+        (ρ / 2 - Metric.hausdorffDist Y Set.univ))
+      (φ / 3 - 2 / 3 * Metric.hausdorffDist Y Set.univ) ≤
+    (Metric.correspondenceEGHDist ↑X ↑Y).toReal
+HausdorffGH.map_vietorisRipsInclusion_ne_zero_of_fillingRadius {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type}
+  [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] [DecidableEq M] {ε R : ℝ} (hε : 0 < ε) (hR : 0 < R) (h : ε ≤ R)
+  (hερ : ENNReal.ofReal (ε / 2) < TopComb.convexityRadius M)
+  (hRfr : ENNReal.ofReal (R / 2) < TopComb.fillingRadius M (Module.finrank ℝ E)) :
+  HausdorffGH.hmap (Module.finrank ℝ E) (AbstractSimplicialComplex.vietorisRipsInclusion M hε hR h) ≠ 0
+HausdorffGH.jungAlpha_le_one {n : ℕ} (hn : 1 ≤ n) (κ : ℝ) : HausdorffGH.jungAlpha n κ ≤ 1
+HausdorffGH.sqrt_two_div_pi_le_jungAlpha {n : ℕ} (hn : 1 ≤ n) (κ : ℝ) : √2 / Real.pi ≤ HausdorffGH.jungAlpha n κ
+HausdorffGH.antitone_jungAlpha (n : ℕ) : Antitone (HausdorffGH.jungAlpha n)
+HausdorffGH.tendsto_jungAlpha_zero (n : ℕ) :
+  Filter.Tendsto (HausdorffGH.jungAlpha n) (nhds 0) (nhds √((↑n + 1) / (2 * ↑n)))
+HausdorffGH.lemma_7_3 {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [Nonempty M] {κ : ℝ} (hK : TopComb.SectionalCurvatureLE I M κ) {A : Set M} (hA : IsCompact A)
+  (hdiam : ENNReal.ofReal (Metric.diam A) < HausdorffGH.jungScale κ (TopComb.convexityRadius M)) :
+  (∃ c, TopComb.IsCircumcenter A c) ∧
+    2 * HausdorffGH.jungAlpha (Module.finrank ℝ E) κ * TopComb.circumradius A ≤ Metric.diam A
+HausdorffGH.lemma_7_4 {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [Nonempty M] {κ : ℝ} (hK : TopComb.SectionalCurvatureLE I M κ) (hn : 1 ≤ Module.finrank ℝ E) (X : Set M) {r : ℝ}
+  (hr : 0 < r) (hrτ : ENNReal.ofReal r < HausdorffGH.jungScale κ (TopComb.convexityRadius M)) :
+  AbstractSimplicialComplex.vietorisRipsComplex (↑X) r hr ≤
+    AbstractSimplicialComplex.cechComplex X (r / (2 * HausdorffGH.jungAlpha (Module.finrank ℝ E) κ)) ⋯
+HausdorffGH.forall_exists_dist_lt_of_jung {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] (X Y : Set M) {α r δ ε : ℝ} (hα : 0 < α) (hα1 : α ≤ 1) (hε : 0 < ε)
+  (hr : 2 * Metric.correspondenceEGHDist ↑X ↑Y < ENNReal.ofReal r)
+  (hδ : 2 * Metric.hausdorffEDist Y Set.univ < ENNReal.ofReal δ)
+  (hVC :
+    ∀ (ha : 0 < r + (δ + ε)),
+      AbstractSimplicialComplex.vietorisRipsComplex (↑X) (r + (δ + ε)) ha ≤
+        AbstractSimplicialComplex.cechComplex X ((r + (δ + ε)) / (2 * α)) ⋯)
+  (hρ : ENNReal.ofReal (r + (r + (δ + ε)) / α) < TopComb.convexityRadius M) (z : M) :
+  ∃ x ∈ X, dist z x < (r + (δ + ε)) / (2 * α)
+HausdorffGH.theorem_4 {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] {κ : ℝ} (hK : TopComb.SectionalCurvatureLE I M κ) (hn : 1 ≤ Module.finrank ℝ E) {X Y : Set M}
+  (hX : X.Nonempty) (hY : Y.Nonempty) {τ : ℝ}
+  (hτ : ENNReal.ofReal τ ≤ HausdorffGH.jungScale κ (TopComb.convexityRadius M)) :
+  min (HausdorffGH.jungAlpha (Module.finrank ℝ E) κ * Metric.hausdorffDist X Set.univ - Metric.hausdorffDist Y Set.univ)
+      ((HausdorffGH.jungAlpha (Module.finrank ℝ E) κ * τ - 2 * Metric.hausdorffDist Y Set.univ) /
+        (2 * HausdorffGH.jungAlpha (Module.finrank ℝ E) κ + 2)) ≤
+    (Metric.correspondenceEGHDist ↑X ↑Y).toReal
 TopComb.correspondenceEGHDist_le_hausdorffEDist_range.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {F : Type u_3}
   [PseudoMetricSpace X] [PseudoMetricSpace Y] [PseudoMetricSpace F] {φ : X → F} {ψ : Y → F} (hφ : Isometry φ)
   (hψ : Isometry ψ) : Metric.correspondenceEGHDist X Y ≤ Metric.hausdorffEDist (Set.range φ) (Set.range ψ)
@@ -139,6 +331,27 @@ TopComb.AddCircle.not_isZero_singularHomology_one (R : Type) [Ring R] [Nontrivia
 TopComb.AddCircle.isZero_singularHomology_one_of_isOpen_ne_univ.{u_1} {Λ : Type u_1} [Ring Λ] (N : ModuleCat Λ)
   {U : Set (AddCircle (2 * Real.pi))} (hU : IsOpen U) (hne : U ≠ Set.univ) :
   CategoryTheory.Limits.IsZero (((AlgebraicTopology.singularHomologyFunctor (ModuleCat Λ) 1).obj N).obj ↧↑U)
+TopComb.exists_ne_zero_singularHomology_zmod_two {M : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ConnectedSpace M] (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
+  {n : ℕ} (hn : Module.finrank ℝ E = n) : ∃ μ, μ ≠ 0
+TopComb.singularHomologyZModTwoEquiv (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] {n : ℕ}
+  (hn : Module.finrank ℝ E = n) (x : M) : ↑(TopComb.topHomologyZModTwo M n) ≃ₗ[ZMod 2] ZMod 2
+TopComb.not_isZero_singularHomology_zmod_two {M : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ConnectedSpace M] (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
+  {n : ℕ} (hn : Module.finrank ℝ E = n) :
+  ¬CategoryTheory.Limits.IsZero
+      (((AlgebraicTopology.singularHomologyFunctor (ModuleCat (ZMod 2)) n).obj TopComb.zmodTwo).obj ↧M)
+TopComb.isometry_kuratowskiLinfty {M : Type} [MetricSpace M] [CompactSpace M] : Isometry (TopComb.kuratowskiLinfty M)
+TopComb.fillingRadius (M : Type) [MetricSpace M] [CompactSpace M] (n : ℕ) : ENNReal
+TopComb.injective_of_lt_fillingRadius {M : Type} [MetricSpace M] [CompactSpace M] {n : ℕ} {r : ℝ} (hr : 0 < r)
+  (h : ENNReal.ofReal r < TopComb.fillingRadius M n) :
+  Function.Injective
+    ⇑(ModuleCat.Hom.hom
+        (((AlgebraicTopology.singularHomologyFunctor (ModuleCat (ZMod 2)) n).obj ↧(ZMod 2)).map
+          (TopCat.ofHom (TopComb.fillingNbhdMap M hr))))
+TopComb.exists_dist_kuratowskiLinfty_lt {M : Type} [MetricSpace M] [CompactSpace M] (σ : Finset M) (hσ : σ.Nonempty)
+  {R : ℝ} (h : ∀ x ∈ σ, ∀ y ∈ σ, dist x y < R) : ∃ f, ∀ m ∈ σ, dist f (TopComb.kuratowskiLinfty M m) < R / 2
 Replaying the modules through Lean's kernel
 replaying PaperLib.Topology.Homotopy.SectionalCategory
 passed PaperLib.Topology.Homotopy.SectionalCategory
@@ -180,4 +393,302 @@ replaying HausdorffGH.Interleaving
 passed HausdorffGH.Interleaving
 replaying HausdorffGH.Manifold
 passed HausdorffGH.Manifold
+replaying HausdorffGH.Riemannian
+passed HausdorffGH.Riemannian
+replaying HausdorffGH.FillingRadius
+passed HausdorffGH.FillingRadius
+Functorial nerve lemma: library audit and kernel replay
+TopComb.Nerve.exists_homotopyEquiv_projSpace.{u, v} {X : Type u} [TopologicalSpace X] [ParacompactSpace X]
+  [NormalSpace X] {ι : Type v} (U : ι → Set X) (hopen : ∀ (i : ι), IsOpen (U i)) (hU : ∀ (i : ι), (U i).Nonempty)
+  (hcover : ⋃ i, U i = Set.univ) : ∃ e, e.toFun = AbstractSimplicialComplex.NerveHomotopyColimit.projSpace U hU
+TopComb.Nerve.exists_homotopyEquiv_projRealization.{u} {X : Type u} [TopologicalSpace X] {ι : Type u} (U : ι → Set X)
+  (hU : ∀ (i : ι), (U i).Nonempty)
+  (hgood : ∀ (σ : Finset ι), σ.Nonempty → (⋂ i ∈ σ, U i).Nonempty → ContractibleSpace ↑(⋂ i ∈ σ, U i)) :
+  ∃ e, e.toFun = AbstractSimplicialComplex.NerveHomotopyColimit.projRealization U hU
+TopComb.Nerve.exists_homotopyEquiv_of_homotopic.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (e : ContinuousMap.HomotopyEquiv X Y) (f : C(X, Y)) (h : f.Homotopic e.toFun) :
+  ∃ e', ⇑e'.toFun = ⇑f
+TopComb.Nerve.exists_homotopyEquiv_of_homotopic_comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (g : ContinuousMap.HomotopyEquiv Y Z)
+  (h : ContinuousMap.HomotopyEquiv X Z) (f : C(X, Y)) (H : (g.toFun.comp f).Homotopic h.toFun) : ∃ e, ⇑e.toFun = ⇑f
+TopComb.Nerve.exists_homotopyEquiv_of_comp_left.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {f : C(X, Y)} {g : C(Y, Z)} (hg : ∃ e, e.toFun = g)
+  (hgf : ∃ e, e.toFun = g.comp f) : ∃ e, e.toFun = f
+TopComb.Nerve.exists_homotopyEquiv_of_comp_right.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {f : C(X, Y)} {g : C(Y, Z)} (hf : ∃ e, e.toFun = f)
+  (hgf : ∃ e, e.toFun = g.comp f) : ∃ e, e.toFun = g
+TopComb.Nerve.exists_homotopyEquiv_realizationMap_nerve.{u} {X : Type u} [TopologicalSpace X] [ParacompactSpace X]
+  [NormalSpace X] {ι : Type u} {U U' : ι → Set X} (hopen : ∀ (i : ι), IsOpen (U i)) (hopen' : ∀ (i : ι), IsOpen (U' i))
+  (hU : ∀ (i : ι), (U i).Nonempty) (hU' : ∀ (i : ι), (U' i).Nonempty) (hcover : ⋃ i, U i = Set.univ)
+  (hgood : ∀ (σ : Finset ι), σ.Nonempty → (⋂ i ∈ σ, U i).Nonempty → ContractibleSpace ↑(⋂ i ∈ σ, U i))
+  (hgood' : ∀ (σ : Finset ι), σ.Nonempty → (⋂ i ∈ σ, U' i).Nonempty → ContractibleSpace ↑(⋂ i ∈ σ, U' i))
+  (hUU' : ∀ (i : ι), U i ⊆ U' i) : ∃ e, ⇑e.toFun = AbstractSimplicialComplex.realizationMap ⋯
+TopComb.Nerve.nonempty_homotopyEquiv_cechComplex.{u} {M : Type u} [PseudoMetricSpace M] {r : ℝ} (hr : 0 < r)
+  (h : TopComb.Nerve.IsGoodBallCover M r) :
+  Nonempty (ContinuousMap.HomotopyEquiv M (AbstractSimplicialComplex.cechComplex Set.univ r hr).Realization)
+TopComb.Nerve.exists_homotopyEquiv_realizationMap_cechComplex.{u} {M : Type u} [PseudoMetricSpace M] {r r' : ℝ}
+  (hr : 0 < r) (hr' : 0 < r') (hrr' : r ≤ r') (h : TopComb.Nerve.IsGoodBallCover M r)
+  (h' : TopComb.Nerve.IsGoodBallCover M r') : ∃ e, ⇑e.toFun = AbstractSimplicialComplex.realizationMap ⋯
+replaying PaperLib.AlgebraicTopology.SingularHomology.MappingCone
+passed PaperLib.AlgebraicTopology.SingularHomology.MappingCone
+replaying PaperLib.AlgebraicTopology.FundamentalGroup.Cone
+passed PaperLib.AlgebraicTopology.FundamentalGroup.Cone
+replaying PaperLib.AlgebraicTopology.FundamentalGroup.MappingCone
+passed PaperLib.AlgebraicTopology.FundamentalGroup.MappingCone
+replaying PaperLib.AlgebraicTopology.FundamentalGroup.Suspension
+passed PaperLib.AlgebraicTopology.FundamentalGroup.Suspension
+replaying PaperLib.Topology.Homotopy.CofiberGluing
+passed PaperLib.Topology.Homotopy.CofiberGluing
+replaying PaperLib.AlgebraicTopology.SimplicialComplex.NerveHomotopyColimit
+passed PaperLib.AlgebraicTopology.SimplicialComplex.NerveHomotopyColimit
+replaying PaperLib.AlgebraicTopology.SimplicialComplex.HomotopyNerve
+passed PaperLib.AlgebraicTopology.SimplicialComplex.HomotopyNerve
+replaying TopComb.Nerve.TwoOutOfThree
+passed TopComb.Nerve.TwoOutOfThree
+replaying TopComb.Nerve.HomotopyNerveMap
+passed TopComb.Nerve.HomotopyNerveMap
+replaying TopComb.Nerve.Functorial
+passed TopComb.Nerve.Functorial
+replaying TopComb.Nerve.CechHomotopy
+passed TopComb.Nerve.CechHomotopy
+replaying HausdorffGH.NerveLemma
+passed HausdorffGH.NerveLemma
+replaying HausdorffGH.Codistortion
+passed HausdorffGH.Codistortion
+replaying HausdorffGH.CechHomotopy
+passed HausdorffGH.CechHomotopy
+Riemannian geometry and Section 7: library audit and kernel replay
+TopComb.isMetricSegment_iff_isGeodesicSegment.{u_1} {M : Type u_1} [PseudoMetricSpace M] {γ : ↑unitInterval → M}
+  {x y : M} : TopComb.IsMetricSegment γ x y ↔ TauCeti.IsGeodesicSegment (Set.IccExtend ⋯ γ) x y
+TopComb.GeodesicallyConvex.biInter.{u_1, u_2} {M : Type u_1} [PseudoMetricSpace M] {ι : Type u_2} {s : Set ι}
+  (hs : s.Nonempty) {U : ι → Set M} (hU : ∀ i ∈ s, TopComb.GeodesicallyConvex (U i)) :
+  TopComb.GeodesicallyConvex (⋂ i ∈ s, U i)
+TopComb.GeodesicallyConvex.inter.{u_1} {M : Type u_1} [PseudoMetricSpace M] {A B : Set M}
+  (hA : TopComb.GeodesicallyConvex A) (hB : TopComb.GeodesicallyConvex B) : TopComb.GeodesicallyConvex (A ∩ B)
+TopComb.geodesicallyConvex_ball_of_lt_convexityRadius.{u_1} {M : Type u_1} [PseudoMetricSpace M] {s : ℝ} (hs : 0 < s)
+  (h : ENNReal.ofReal s < TopComb.convexityRadius M) (p : M) : TopComb.GeodesicallyConvex (Metric.ball p s)
+TopComb.le_convexityRadius.{u_1} {M : Type u_1} [PseudoMetricSpace M] {r : ENNReal}
+  (h : ∀ (p : M) (s : ℝ), 0 < s → ENNReal.ofReal s < r → TopComb.GeodesicallyConvex (Metric.ball p s)) :
+  r ≤ TopComb.convexityRadius M
+TopComb.geodesicallyConvex_biInter_ball.{u_1, u_2} {M : Type u_1} [PseudoMetricSpace M] {ι : Type u_2} (c : ι → M)
+  {s : ℝ} (hs : 0 < s) (h : ENNReal.ofReal s < TopComb.convexityRadius M) {t : Set ι} (ht : t.Nonempty) :
+  TopComb.GeodesicallyConvex (⋂ i ∈ t, Metric.ball (c i) s)
+TopComb.isMetricSegment_of_isGeodesicSegment.{u_1} {M : Type u_1} [PseudoMetricSpace M] {γ : ℝ → M} {x y : M}
+  (h : TauCeti.IsGeodesicSegment γ x y) : TopComb.IsMetricSegment (fun t => γ ↑t) x y
+TopComb.isMetricSegment_riemannianExp_smul.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x]
+  [IsRiemannianManifold I M] {p : M} {v : TangentSpace I p}
+  (hv : dist p (TauCeti.Manifold.riemannianExp I M p v) = ‖v‖) :
+  TopComb.IsMetricSegment (fun t => TauCeti.Manifold.riemannianExp I M p (↑t • v)) p
+    (TauCeti.Manifold.riemannianExp I M p v)
+TopComb.exists_isMetricSegment.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x]
+  [IsRiemannianManifold I M] [CompleteSpace M] (p q : M) :
+  ∃ v,
+    TauCeti.Manifold.riemannianExp I M p v = q ∧
+      ‖v‖ = dist p q ∧ TopComb.IsMetricSegment (fun t => TauCeti.Manifold.riemannianExp I M p (↑t • v)) p q
+TopComb.IsMetricSegment.contMDiffAt.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x]
+  [IsRiemannianManifold I M] {γ : ↑unitInterval → M} {p q : M} (hγ : TopComb.IsMetricSegment γ p q) {t : ℝ}
+  (ht : t ∈ Set.Ioo 0 1) : ContMDiffAt (modelWithCornersSelf ℝ ℝ) I (↑⊤) (Set.IccExtend ⋯ γ) t
+TopComb.eq_of_forall_riemannianExp_smul_eq.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x]
+  [T2Space M] {p : M} {v w : TangentSpace I p}
+  (h : ∀ t ∈ Set.Icc 0 1, TauCeti.Manifold.riemannianExp I M p (t • v) = TauCeti.Manifold.riemannianExp I M p (t • w)) :
+  v = w
+TopComb.GeodesicallyConvex.contractibleSpace.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x]
+  [IsRiemannianManifold I M] [CompleteSpace M] {A : Set M} (hA : TopComb.GeodesicallyConvex A)
+  (hbdd : Bornology.IsBounded A) (hne : A.Nonempty) : ContractibleSpace ↑A
+TopComb.contractibleSpace_biInter_ball.{u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x]
+  [IsRiemannianManifold I M] [CompleteSpace M] {ι : Type u_4} (c : ι → M) {s : ℝ} (hs : 0 < s)
+  (h : ENNReal.ofReal s < TopComb.convexityRadius M) (t : Finset ι) (ht : t.Nonempty)
+  (hne : (⋂ i ∈ t, Metric.ball (c i) s).Nonempty) : ContractibleSpace ↑(⋂ i ∈ t, Metric.ball (c i) s)
+TopComb.exists_isCircumcenter.{u_1} {X : Type u_1} [PseudoMetricSpace X] [CompactSpace X] [Nonempty X] {A : Set X}
+  (hA : Bornology.IsBounded A) : ∃ c, TopComb.IsCircumcenter A c
+TopComb.exists_finite_lt_circumradius.{u_1} {X : Type u_1} [PseudoMetricSpace X] [CompactSpace X] [Nonempty X]
+  {A : Set X} (hA : Bornology.IsBounded A) {r : ℝ} (hr : r < TopComb.circumradius A) :
+  ∃ A' ⊆ A, A'.Finite ∧ r < TopComb.circumradius A'
+TopComb.exists_isCircumcenter_of_proper.{u_1} {X : Type u_1} [PseudoMetricSpace X] [ProperSpace X] {A : Set X}
+  (hA : Bornology.IsBounded A) (hne : A.Nonempty) : ∃ c, TopComb.IsCircumcenter A c
+TopComb.circumradius_le_diam.{u_1} {X : Type u_1} [PseudoMetricSpace X] {A : Set X} (hA : Bornology.IsBounded A)
+  (hne : A.Nonempty) : TopComb.circumradius A ≤ Metric.diam A
+TopComb.Jung.exists_finrank_mul_inner_le_of_zero_mem_convexHull.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {s : Set E} {R : ℝ} (hs : ∀ v ∈ s, ‖v‖ = R)
+  (h0 : 0 ∈ (convexHull ℝ) s) : ∃ u ∈ s, ∃ v ∈ s, ↑(Module.finrank ℝ E) * inner ℝ u v ≤ -R ^ 2
+TopComb.Jung.exists_forall_inner_pos_of_zero_notMem_convexHull.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {S : Set E} (hS : IsCompact S) (h0 : 0 ∉ (convexHull ℝ) S) :
+  ∃ w, ∀ v ∈ S, 0 < inner ℝ w v
+TopComb.Jung.two_mul_finrank_succ_mul_sq_le_of_inner_le.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {u v : E} {R n : ℝ} (hu : ‖u‖ = R) (hv : ‖v‖ = R) (huv : n * inner ℝ u v ≤ -R ^ 2) :
+  2 * (n + 1) * R ^ 2 ≤ n * ‖u - v‖ ^ 2
+TopComb.Jung.euclidean_jung.{u_1} (E : Type u_1) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {A : Set E} (hA : IsCompact A) :
+  2 * (↑(Module.finrank ℝ E) + 1) * TopComb.circumradius A ^ 2 ≤ ↑(Module.finrank ℝ E) * Metric.diam A ^ 2
+TopComb.Jung.isCircumcenter_unique.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {A : Set E}
+  (hA : Bornology.IsBounded A) (hne : A.Nonempty) {c₁ c₂ : E} (h₁ : TopComb.IsCircumcenter A c₁)
+  (h₂ : TopComb.IsCircumcenter A c₂) : c₁ = c₂
+TopComb.Jung.zero_mem_convexHull_sub_of_isCircumcenter.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {A : Set E} (hA : IsCompact A) (hne : A.Nonempty) {c : E}
+  (hc : TopComb.IsCircumcenter A c) :
+  0 ∈ (convexHull ℝ) ((fun a => a - c) '' {a | a ∈ A ∧ dist a c = TopComb.radiusAt A c})
+TopComb.Jung.curvatureSine_mul_norm_le_norm_mfderiv_riemannianExp.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x]
+  [I.Boundaryless] {p : M} {v : TangentSpace I p} {κ : ℝ} (hK : TopComb.SectionalCurvatureLE I M κ)
+  (hv : v ∈ TauCeti.Manifold.expDomain I M p) (hbound : 0 < κ * ‖v‖ ^ 2 → 1 < Real.pi / √(κ * ‖v‖ ^ 2))
+  (w : TangentSpace I p) (hw : inner ℝ w v = 0) :
+  TauCeti.curvatureSine (κ * ‖v‖ ^ 2) 1 * ‖w‖ ≤ ‖(mfderiv% (TauCeti.Manifold.riemannianExp I M p) v) w‖
+TopComb.Jung.model_le_norm_sq_mfderiv_riemannianExp.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x]
+  [I.Boundaryless] {p : M} {v : TangentSpace I p} {κ : ℝ} (hK : TopComb.SectionalCurvatureLE I M κ)
+  (hv : v ∈ TauCeti.Manifold.expDomain I M p) (hbound : 0 < κ * ‖v‖ ^ 2 → 1 < Real.pi / √(κ * ‖v‖ ^ 2)) (hv0 : v ≠ 0)
+  (w : TangentSpace I p) :
+  inner ℝ w v ^ 2 / ‖v‖ ^ 2 + TauCeti.curvatureSine (κ * ‖v‖ ^ 2) 1 ^ 2 * ‖w - (inner ℝ w v / ‖v‖ ^ 2) • v‖ ^ 2 ≤
+    ‖(mfderiv% (TauCeti.Manifold.riemannianExp I M p) v) w‖ ^ 2
+TopComb.Jung.injective_mfderiv_riemannianExp.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3}
+  [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x]
+  [I.Boundaryless] {p : M} {v : TangentSpace I p} {κ : ℝ} (hK : TopComb.SectionalCurvatureLE I M κ)
+  (hv : v ∈ TauCeti.Manifold.expDomain I M p) (hbound : 0 < κ * ‖v‖ ^ 2 → 1 < Real.pi / √(κ * ‖v‖ ^ 2)) :
+  Function.Injective ⇑(mfderiv% (TauCeti.Manifold.riemannianExp I M p) v)
+TopComb.Jung.isNormalDomain_ball_of_unique.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M]
+  {c : M} {s : ℝ} (hs : 0 < s) (hexp : TauCeti.Manifold.expDomain I M c = Set.univ)
+  (huniq :
+    ∀ (v w : TangentSpace I c),
+      TauCeti.Manifold.riemannianExp I M c v = TauCeti.Manifold.riemannianExp I M c w →
+        ‖v‖ = dist c (TauCeti.Manifold.riemannianExp I M c v) →
+          ‖w‖ = dist c (TauCeti.Manifold.riemannianExp I M c w) → ‖v‖ < s → v = w)
+  (hinj : ∀ (v : TangentSpace I c), ‖v‖ < s → Function.Injective ⇑(mfderiv% (TauCeti.Manifold.riemannianExp I M c) v)) :
+  TauCeti.Manifold.IsNormalDomain I M c (Metric.ball 0 s)
+TopComb.Jung.isNormalDomain_ball_of_geodesicallyConvex.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless] {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M]
+  {c : M} {s : ℝ} (hs : 0 < s) (hexp : TauCeti.Manifold.expDomain I M c = Set.univ)
+  (hconv : TopComb.GeodesicallyConvex (Metric.ball c s))
+  (hinj : ∀ (v : TangentSpace I c), ‖v‖ < s → Function.Injective ⇑(mfderiv% (TauCeti.Manifold.riemannianExp I M c) v)) :
+  TauCeti.Manifold.IsNormalDomain I M c (Metric.ball 0 s)
+TopComb.Jung.eventually_dist_riemannianExp_smul_lt.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless] {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M]
+  {c : M} (hexp : TauCeti.Manifold.expDomain I M c = Set.univ) {v w : TangentSpace I c} (hwv : 0 < inner ℝ w v) :
+  ∀ᶠ (s : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    dist (TauCeti.Manifold.riemannianExp I M c (s • w)) (TauCeti.Manifold.riemannianExp I M c v) < ‖v‖
+TopComb.Jung.zero_mem_convexHull_of_isCircumcenter.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless] {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M]
+  {A : Set M} (hA : A.Finite) (hne : A.Nonempty) {c : M} (hc : TopComb.IsCircumcenter A c)
+  (hexp : TauCeti.Manifold.expDomain I M c = Set.univ) :
+  0 ∈
+    (convexHull ℝ)
+      {v |
+        TauCeti.Manifold.riemannianExp I M c v ∈ A ∧
+          dist (TauCeti.Manifold.riemannianExp I M c v) c = TopComb.radiusAt A c ∧ ‖v‖ = TopComb.radiusAt A c}
+TopComb.Jung.norm_sub_le_of_hinge.{u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] {F : Type u_4}
+  [NormedAddCommGroup F] [NormedSpace ℝ F] {c : M} {U : Set (TangentSpace I c)}
+  (hU : TauCeti.Manifold.IsNormalDomain I M c U) (Φ : TangentSpace I c → F)
+  (Φ' : TangentSpace I c → TangentSpace I c →L[ℝ] F) {D : Set (TangentSpace I c)} (hDU : D ⊆ U)
+  (hΦd : ∀ v ∈ D, HasFDerivAt Φ (Φ' v) v)
+  (hΦ : ∀ v ∈ D, ∀ (z : TangentSpace I c), ‖(Φ' v) z‖ ≤ ‖(mfderiv% (TauCeti.Manifold.riemannianExp I M c) v) z‖) {a : M}
+  (ha : TauCeti.Manifold.expDomain I M a = Set.univ) (u : TangentSpace I a)
+  (hσ :
+    ∀ t ∈ Set.Icc 0 1, ∃ v ∈ D, TauCeti.Manifold.riemannianExp I M c v = TauCeti.Manifold.riemannianExp I M a (t • u))
+  {va vb : TangentSpace I c} (hva : va ∈ U) (hva' : TauCeti.Manifold.riemannianExp I M c va = a) (hvb : vb ∈ U)
+  (hvb' : TauCeti.Manifold.riemannianExp I M c vb = TauCeti.Manifold.riemannianExp I M a u) : ‖Φ vb - Φ va‖ ≤ ‖u‖
+TopComb.Jung.norm_sub_le_of_hinge_id.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] {c : M}
+  {U : Set (TangentSpace I c)} (hU : TauCeti.Manifold.IsNormalDomain I M c U)
+  (hexp :
+    ∀ v ∈ U,
+      ∀ (z : TangentSpace (modelWithCornersSelf ℝ (TangentSpace I c)) v),
+        ‖z‖ ≤ ‖(mfderiv% (TauCeti.Manifold.riemannianExp I M c) v) z‖)
+  {a : M} (ha : TauCeti.Manifold.expDomain I M a = Set.univ) (u : TangentSpace I a)
+  (hσ : ∀ t ∈ Set.Icc 0 1, TauCeti.Manifold.riemannianExp I M a (t • u) ∈ TauCeti.Manifold.riemannianExp I M c '' U)
+  {va vb : TangentSpace I c} (hva : va ∈ U) (hva' : TauCeti.Manifold.riemannianExp I M c va = a) (hvb : vb ∈ U)
+  (hvb' : TauCeti.Manifold.riemannianExp I M c vb = TauCeti.Manifold.riemannianExp I M a u) : ‖vb - va‖ ≤ ‖u‖
+TopComb.Jung.exists_hasFDerivAt_orthoMap.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {κ : ℝ}
+  (hκ : 0 < κ) {v : V} (hv : v ≠ 0) :
+  ∃ D,
+    HasFDerivAt (TopComb.Jung.orthoMap κ) D v ∧
+      ∀ (z : V),
+        ‖D z‖ ^ 2 ≤ inner ℝ z v ^ 2 / ‖v‖ ^ 2 + TopComb.Jung.sincRatio κ ‖v‖ ^ 2 * ‖z - (inner ℝ z v / ‖v‖ ^ 2) • v‖ ^ 2
+TopComb.Jung.dekster_jung_nonpos.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M]
+  [CompactSpace M] (hK : TopComb.SectionalCurvatureLE I M 0) {A : Set M} (hA : IsCompact A)
+  (hdiam : ENNReal.ofReal (Metric.diam A) < TopComb.convexityRadius M) :
+  2 * (↑(Module.finrank ℝ E) + 1) * TopComb.circumradius A ^ 2 ≤ ↑(Module.finrank ℝ E) * Metric.diam A ^ 2
+TopComb.Jung.dekster_jung_nonpos_sqrt.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M]
+  [CompactSpace M] (hK : TopComb.SectionalCurvatureLE I M 0) {A : Set M} (hA : IsCompact A)
+  (hdiam : ENNReal.ofReal (Metric.diam A) < TopComb.convexityRadius M) (hn : 0 < Module.finrank ℝ E) :
+  2 * TopComb.circumradius A * √((↑(Module.finrank ℝ E) + 1) / (2 * ↑(Module.finrank ℝ E))) ≤ Metric.diam A
+TopComb.Jung.dekster_jung_pos.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M]
+  [CompactSpace M] {κ : ℝ} (hκ : 0 < κ) (hK : TopComb.SectionalCurvatureLE I M κ) {A : Set M} (hA : IsCompact A)
+  (hdiam : ENNReal.ofReal (Metric.diam A) < TopComb.convexityRadius M)
+  (hR : TopComb.circumradius A ≤ Real.pi / (2 * √κ)) :
+  2 * (↑(Module.finrank ℝ E) + 1) * Real.sin (√κ * TopComb.circumradius A) ^ 2 ≤
+    ↑(Module.finrank ℝ E) * κ * Metric.diam A ^ 2
+replaying TopComb.Riemannian.Convexity
+passed TopComb.Riemannian.Convexity
+replaying TopComb.Riemannian.ConvexContractible
+passed TopComb.Riemannian.ConvexContractible
+replaying TopComb.Manifold.FundamentalClassModTwo
+passed TopComb.Manifold.FundamentalClassModTwo
+replaying TopComb.GromovHausdorff.FillingRadius
+passed TopComb.GromovHausdorff.FillingRadius
+replaying TopComb.Riemannian.Jung.Circumradius
+passed TopComb.Riemannian.Jung.Circumradius
+replaying TopComb.Riemannian.Jung.Euclidean
+passed TopComb.Riemannian.Jung.Euclidean
+replaying TopComb.Riemannian.Jung.Rauch
+passed TopComb.Riemannian.Jung.Rauch
+replaying TopComb.Riemannian.Jung.NormalBall
+passed TopComb.Riemannian.Jung.NormalBall
+replaying TopComb.Riemannian.Jung.FirstVariation
+passed TopComb.Riemannian.Jung.FirstVariation
+replaying TopComb.Riemannian.Jung.Hinge
+passed TopComb.Riemannian.Jung.Hinge
+replaying TopComb.Riemannian.Jung.SphereModel
+passed TopComb.Riemannian.Jung.SphereModel
+replaying TopComb.Riemannian.Jung.Dekster
+passed TopComb.Riemannian.Jung.Dekster
+replaying TopComb.Riemannian.Jung.DeksterPos
+passed TopComb.Riemannian.Jung.DeksterPos
+replaying HausdorffGH.Jung
+passed HausdorffGH.Jung
 arXiv:2309.16648 verification passed.

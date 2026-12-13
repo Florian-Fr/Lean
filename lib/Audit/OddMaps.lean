@@ -3,6 +3,7 @@ module
 import TopComb.OddMaps.ProjCode
 import TopComb.OddMaps.Balanced
 import TopComb.OddMaps.Caratheodory
+import TopComb.OddMaps.CaratheodoryRips
 import TopComb.OddMaps.AntipodalCover
 import TopComb.OddMaps.Icosahedron
 import TopComb.OddMaps.RipsUpper
@@ -220,3 +221,15 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.OddMaps.arccos_inv_le_projCode
+
+#check TopComb.OddMaps.caraNum_le_cnk
+/-- info: 'TopComb.OddMaps.caraNum_le_cnk' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.OddMaps.caraNum_le_cnk
+
+#check TopComb.OddMaps.caraNum_circle_odd_le
+/-- info: 'TopComb.OddMaps.caraNum_circle_odd_le' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.OddMaps.caraNum_circle_odd_le

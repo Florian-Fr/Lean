@@ -1,12 +1,6 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [21288/22171] Built StableKneser.Reduction (25s)
-✔ [21290/22171] Built StableKneser.Alternating (26s)
-✔ [21335/22171] Built StableKneser.Basic (4.5s)
-✔ [22165/22171] Built StableKneser.Main (4.6s)
-✔ [22167/22171] Built StableKneser.Obstructions (5.8s)
-✔ [22169/22171] Built StableKneser (4.6s)
-Build completed successfully (22171 jobs).
+Build completed successfully (22179 jobs).
 Paper declarations and transitive axioms
 StableKneser.Conjecture_3_9 : Prop
 StableKneser.theorem_2_1 {r d N : ℕ} (hpp : IsPrimePow r) (hN : (r - 1) * (d + 1) ≤ N) (K : TopComb.Cx N)
@@ -130,6 +124,8 @@ StableKneser.example_5_3_chromatic {r c : ℕ} (hr : 2 ≤ r) (hc : 1 ≤ c) :
   TopComb.hypergraphChromatic {e | e.card = r} = c
 StableKneser.example_5_3_affine {r c : ℕ} (hr : 2 ≤ r) (hc : 2 ≤ c) :
   ¬∃ g, TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.boxSpace r {e | e.card = r}) (TopComb.Wne r (c - 1)) ⇑g
+StableKneser.example_5_3_no_map {r c : ℕ} (hr : IsPrimePow r) (hc : 2 ≤ c) :
+  ¬∃ f, TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.boxSpace r {e | e.card = r}) (TopComb.Wne r (c - 1)) f
 StableKneser.theorem_5_4 {r c n N : ℕ} (hr : Nat.Prime r)
   (ρ : Multiplicative (ZMod r) →* EuclideanSpace ℝ (Fin (N + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (N + 1)))
   (hρ : TopComb.FreeLinearSphereAction ρ) {K L : TopComb.Cx n} (hKL : K.faces ⊆ L.faces)
@@ -546,6 +542,25 @@ TopComb.not_exists_affine_J_map_Wne {r N d : ℕ} (hr : 1 ≤ r) (hN : (r - 1) *
   ¬∃ g, TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.J r N) (TopComb.Wne r d) ⇑g
 TopComb.not_exists_affine_complete_boxMap {r c : ℕ} (hr : 2 ≤ r) (hc : 2 ≤ c) :
   ¬∃ g, TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.boxSpace r {e | e.card = r}) (TopComb.Wne r (c - 1)) ⇑g
+TopComb.groupDeletedJoin.{u_3, u_4} (G : Type u_3) (V : Type u_4) [Fintype G] [Fintype V] : Set (G → V → ℝ)
+TopComb.partShift.{u_1, u_3} {G : Type u_1} [Group G] {α : Type u_3} (g : G) (x : G → α) : G → α
+TopComb.exists_zero_of_affine_groupDeletedJoin.{u_1, u_2, u_3} {G : Type u_1} {V : Type u_2} {U : Type u_3} [Group G]
+  [Fintype G] [Fintype V] [AddCommGroup U] [Module ℝ U] [FiniteDimensional ℝ U] (ρ : Representation ℝ G U)
+  (hfix : ∀ (u : U), (∀ (g : G), (ρ g) u = u) → u = 0) (hdim : Module.finrank ℝ U + 1 ≤ Fintype.card V)
+  (f : (G → V → ℝ) →ᵃ[ℝ] U)
+  (heq : ∀ (g : G), ∀ x ∈ TopComb.groupDeletedJoin G V, f (TopComb.partShift g x) = (ρ g) (f x)) :
+  ∃ x ∈ TopComb.groupDeletedJoin G V, f x = 0
+TopComb.exists_deletedJoinMap_of_constraint.{u_1} {n r : ℕ} {G E : Type} [Group G] [Fintype G] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [TietzeExtension E] (α : G →* Equiv.Perm (Fin r)) (ρ : G →* E ≃ₗᵢ[ℝ] E) {K L : TopComb.Cx n}
+  {E' : Type u_1} [Zero E'] (φ : (Fin r → Fin (n + 1) → ℝ) → E')
+  (hφ : ∀ z ∈ TopComb.deletedJoin r L, φ z = 0 → z ∈ TopComb.deletedJoin r K) (f : (Fin r → Fin (n + 1) → ℝ) → E)
+  (hf : ContinuousOn f (TopComb.deletedJoin r K))
+  (he : ∀ (g : G), ∀ z ∈ TopComb.deletedJoin r K, f (TopComb.tupAct (α g) z) = (ρ g) (f z))
+  (hne : ∀ z ∈ TopComb.deletedJoin r K, f z ≠ 0) :
+  ∃ F,
+    Continuous F ∧
+      (∀ (g : G) (z : Fin r → Fin (n + 1) → ℝ), F (TopComb.tupAct (α g) z) = (ρ g) (F z)) ∧
+        Set.EqOn F f (TopComb.deletedJoin r K) ∧ ∀ z ∈ TopComb.deletedJoin r L, (F z, φ z) ≠ 0
 TopComb.deletedJoinVertex {r N : ℕ} (i : Fin r) (v : Fin (N + 1)) : Fin r → Fin (N + 1) → ℝ
 TopComb.deletedJoinVertex_mem_J {r N : ℕ} (i : Fin r) (v : Fin (N + 1)) : TopComb.deletedJoinVertex i v ∈ TopComb.J r N
 TopComb.tupAct_deletedJoinVertex {r N : ℕ} (π : Equiv.Perm (Fin r)) (i : Fin r) (v : Fin (N + 1)) :
@@ -641,47 +656,157 @@ TopComb.finiteLinearAverage_eq {n r : ℕ} {G E : Type} [Group G] [Fintype G] [N
 TopComb.continuous_finiteLinearAverage {n r : ℕ} {G E : Type} [Group G] [Fintype G] [NormedAddCommGroup E]
   [NormedSpace ℝ E] (α : G →* Equiv.Perm (Fin r)) (ρ : G →* E ≃ₗᵢ[ℝ] E) {f : (Fin r → Fin (n + 1) → ℝ) → E}
   (hf : Continuous f) : Continuous (TopComb.finiteLinearAverage α ρ f)
+TopComb.krizWidth.{u_1} {α : Type u_1} [Fintype α] (r : ℕ) (G : Set (Finset α)) : ℕ
+TopComb.StableKneserConjecture (r : ℕ) : Prop
+TopComb.exists_disjoint_shrink.{u_1} {α : Type u_1} [DecidableEq α] {r : ℕ} (M : Fin r → Finset α) :
+  ∃ D,
+    (∀ (i : Fin r), D i ⊆ M i) ∧
+      (∀ (i j : Fin r), i ≠ j → Disjoint (D i) (D j)) ∧ Finset.univ.biUnion D = Finset.univ.biUnion M
+TopComb.maxKrizUnion_eq.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (r : ℕ) (G : Set (Finset α)) :
+  TopComb.maxKrizUnion r G = TopComb.maxAvoidingCardOn r Finset.univ G
+TopComb.krizWidth_eq_colorabilityDefect.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (r : ℕ) (G : Set (Finset α)) :
+  TopComb.krizWidth r G = TopComb.colorabilityDefect r G
+TopComb.not_familyColorable_of_krizWidth {n r c : ℕ} (hr : 2 ≤ r) {G : Set (Finset (Fin n))} (hG : ∅ ∉ G)
+  (hc : (r - 1) * c < TopComb.krizWidth r G) : ¬TopComb.FamilyColorable r c G
+TopComb.krizWidth_le_familyChromatic {n r : ℕ} (hr : 2 ≤ r) {G : Set (Finset (Fin n))} (hG : ∅ ∉ G) :
+  TopComb.krizWidth r G ≤ (r - 1) * TopComb.familyChromatic r G
+TopComb.orderEmbedding_mul_gap_le {m n p : ℕ} (e : Fin m ↪o Fin n)
+  (hstab : ∀ (i j : Fin m), i ≠ j → p ≤ (↑(e j) + n - ↑(e i)) % n) (d : ℕ) (a b : Fin m) :
+  ↑b = ↑a + d → p * d + ↑(e a) ≤ ↑(e b)
+TopComb.IsStable.map_orderEmbOfFin_mul {n p q : ℕ} {E : Finset (Fin n)} (hE : TopComb.IsStable p E)
+  {τ : Finset (Fin E.card)} (hτ : TopComb.IsStable q τ) :
+  TopComb.IsStable (p * q) (Finset.map (E.orderEmbOfFin ⋯).toEmbedding τ)
+TopComb.stableKneserBound_mul_stable {p q : ℕ} (hp : 2 ≤ p) (hq : 2 ≤ q)
+  (hP : ∀ (k : ℕ), 1 ≤ k → TopComb.StableKneserBound p p k) (hQ : ∀ (k : ℕ), 1 ≤ k → TopComb.StableKneserBound q q k)
+  {k : ℕ} (hk : 1 ≤ k) : TopComb.StableKneserBound (p * q) (p * q) k
+TopComb.StableKneserConjecture.stableKneserBound {r : ℕ} (hr : 2 ≤ r) (h : TopComb.StableKneserConjecture r) {k : ℕ}
+  (hk : 1 ≤ k) : TopComb.StableKneserBound r r k
+TopComb.stableKneserConjecture_of_bound {r : ℕ} (hr : 2 ≤ r) (h : ∀ (k : ℕ), 1 ≤ k → TopComb.StableKneserBound r r k) :
+  TopComb.StableKneserConjecture r
+TopComb.stableKneserConjecture_mul {p q : ℕ} (hp : 2 ≤ p) (hq : 2 ≤ q) (hP : TopComb.StableKneserConjecture p)
+  (hQ : TopComb.StableKneserConjecture q) : TopComb.StableKneserConjecture (p * q)
+TopComb.stableKneserConjecture_two : TopComb.StableKneserConjecture 2
+TopComb.stableKneserConjecture_two_pow {a : ℕ} (ha : 1 ≤ a) : TopComb.StableKneserConjecture (2 ^ a)
+TopComb.stableKneserConjecture_of_prime (h : ∀ (p : ℕ), Nat.Prime p → TopComb.StableKneserConjecture p) (r : ℕ) :
+  2 ≤ r → TopComb.StableKneserConjecture r
+TopComb.familyColorable_biUnion.{u_1, u_2} {α : Type u_1} {ι : Type u_2} {r : ℕ} (hr : 0 < r) (I : Finset ι)
+  (C : ι → Set (Finset α)) (hC : ∀ i ∈ I, TopComb.NoDisjointFamily r (C i)) :
+  TopComb.FamilyColorable r I.card (⋃ i ∈ I, C i)
+TopComb.SchrijverCritical.Stab.eq_image {m n : ℕ} {s : ℕ → ℕ} (h : TopComb.SchrijverCritical.Stab m n s)
+  {A : Finset (Fin m)} (hA : TopComb.IsStable 2 A) (hcard : A.card = n)
+  (hU : ∀ x ∈ A, ↑x ∈ TopComb.SchrijverCritical.cover m n s)
+  (htri :
+    ∀ (i : ℕ),
+      i + 1 < n →
+        s (i + 1) ≠ s i + 2 → (Finset.map Fin.valEmbedding A ∩ TopComb.SchrijverCritical.vals m n s i).card ≤ 1) :
+  Finset.map Fin.valEmbedding A = Finset.image s (Finset.range n)
+TopComb.SchrijverCritical.Stab.familyColorable {m n : ℕ} {s : ℕ → ℕ} (h : TopComb.SchrijverCritical.Stab m n s) :
+  TopComb.FamilyColorable 2 (m + 1 - 2 * n)
+    {A | A.card = n ∧ TopComb.IsStable 2 A ∧ Finset.map Fin.valEmbedding A ≠ Finset.image s (Finset.range n)}
+TopComb.familyColorable_isStable_ne {m n : ℕ} (hn : 1 ≤ n) (hm : 2 ≤ m) {S : Finset (Fin m)} (hS : S.card = n)
+  (hSst : TopComb.IsStable 2 S) :
+  TopComb.FamilyColorable 2 (m + 1 - 2 * n) {σ | σ ∈ TopComb.kSets m n ∧ TopComb.IsStable 2 σ ∧ σ ≠ S}
+TopComb.familyColorable_stable_ne {n k : ℕ} (hn : 1 ≤ n) {S : Finset (Fin (2 * n + k))}
+  (hS : S ∈ TopComb.kSets (2 * n + k) n) (hSst : TopComb.IsStable 2 S) :
+  TopComb.FamilyColorable 2 (k + 1) {σ | σ ∈ TopComb.kSets (2 * n + k) n ∧ TopComb.IsStable 2 σ ∧ σ ≠ S}
+TopComb.Cx.minNonfaces_cone {N : ℕ} (K : TopComb.Cx N) :
+  K.cone.minNonfaces (TopComb.Cx.full (N + 1)) =
+    (fun σ => Finset.map Fin.castSuccEmb σ) '' K.minNonfaces (TopComb.Cx.full N)
+TopComb.Cx.familyChromatic_minNonfaces_cone {N : ℕ} (r : ℕ) (K : TopComb.Cx N) :
+  TopComb.familyChromatic r (K.cone.minNonfaces (TopComb.Cx.full (N + 1))) =
+    TopComb.familyChromatic r (K.minNonfaces (TopComb.Cx.full N))
+TopComb.exists_coneEmbedding {N d : ℕ} (K : TopComb.Cx N) (h : ↑K.space ≃ₜ ↑(Metric.sphere 0 1)) :
+  ∃ f, ContinuousOn f K.cone.space ∧ Set.InjOn f K.cone.space
+TopComb.exists_face_card_ge_of_homeomorph_sphere {N : ℕ} (K : TopComb.Cx N) {n : ℕ}
+  (h : ↑K.space ≃ₜ ↑(Metric.sphere 0 1)) : ∃ σ ∈ K.faces, n + 1 ≤ σ.card
+TopComb.familyChromatic_minNonfaces_of_homeomorph_sphere {N : ℕ} (K : TopComb.Cx N) {d : ℕ}
+  (h : ↑K.space ≃ₜ ↑(Metric.sphere 0 1)) : TopComb.familyChromatic 2 (K.minNonfaces (TopComb.Cx.full N)) = N + 1 - d
+TopComb.Cx.familyChromatic_minNonfaces_anti {N r : ℕ} (hr : 2 ≤ r) {K L : TopComb.Cx N} (hKL : K.faces ⊆ L.faces) :
+  TopComb.familyChromatic r (L.minNonfaces (TopComb.Cx.full N)) ≤
+    TopComb.familyChromatic r (K.minNonfaces (TopComb.Cx.full N))
 Replaying the paper, shared modules, and Schrijver closure through Lean's kernel
 replaying StableKneser.Alternating
+passed StableKneser.Alternating
 replaying StableKneser.Basic
+passed StableKneser.Basic
 replaying StableKneser.Box
+passed StableKneser.Box
 replaying StableKneser.DeletedJoin
+passed StableKneser.DeletedJoin
 replaying StableKneser.Main
+passed StableKneser.Main
 replaying StableKneser.Obstructions
+passed StableKneser.Obstructions
 replaying StableKneser.Reduction
+passed StableKneser.Reduction
 replaying TopComb.Kneser.Stable
+passed TopComb.Kneser.Stable
 replaying TopComb.Kneser.Stretched
+passed TopComb.Kneser.Stretched
 replaying TopComb.Kneser.Defect
+passed TopComb.Kneser.Defect
 replaying TopComb.Kneser.AFL
+passed TopComb.Kneser.AFL
 replaying TopComb.Kneser.Transversal
+passed TopComb.Kneser.Transversal
 replaying TopComb.Kneser.Schrijver
+passed TopComb.Kneser.Schrijver
 replaying TopComb.Kneser.ColorabilityDefect
+passed TopComb.Kneser.ColorabilityDefect
 replaying TopComb.Kneser.UniformDefect
+passed TopComb.Kneser.UniformDefect
 replaying TopComb.Kneser.ColorfulStable
+passed TopComb.Kneser.ColorfulStable
 replaying TopComb.Kneser.Restriction
+passed TopComb.Kneser.Restriction
 replaying TopComb.Kneser.DefectRestriction
+passed TopComb.Kneser.DefectRestriction
 replaying TopComb.Kneser.Product
+passed TopComb.Kneser.Product
 replaying TopComb.Kneser.StableProduct
+passed TopComb.Kneser.StableProduct
 replaying TopComb.Kneser.AlmostDefect
+passed TopComb.Kneser.AlmostDefect
 replaying TopComb.Kneser.AlmostBounds
+passed TopComb.Kneser.AlmostBounds
 replaying TopComb.Kneser.StableBounds
+passed TopComb.Kneser.StableBounds
 replaying TopComb.Kneser.Box
+passed TopComb.Kneser.Box
 replaying TopComb.Kneser.CompleteBox
+passed TopComb.Kneser.CompleteBox
 replaying TopComb.Kneser.DeletedJoinConstraint
+passed TopComb.Kneser.DeletedJoinConstraint
 replaying TopComb.Kneser.DeletedJoinMap
+passed TopComb.Kneser.DeletedJoinMap
 replaying TopComb.Kneser.CyclicSphere
+passed TopComb.Kneser.CyclicSphere
 replaying TopComb.Kneser.SphereTransfer
+passed TopComb.Kneser.SphereTransfer
 replaying TopComb.Tverberg.ChessboardGraph
+passed TopComb.Tverberg.ChessboardGraph
 replaying TopComb.Tverberg.MatchingPartition
+passed TopComb.Tverberg.MatchingPartition
 replaying TopComb.Tverberg.HellMatching
+passed TopComb.Tverberg.HellMatching
 replaying PaperLib.Combinatorics.SetFamily.ErdosKoRado
+passed PaperLib.Combinatorics.SetFamily.ErdosKoRado
 replaying PaperLib.Combinatorics.SimpleGraph.Kneser
+passed PaperLib.Combinatorics.SimpleGraph.Kneser
 replaying PaperLib.Combinatorics.SimpleGraph.Schrijver.Defs
+passed PaperLib.Combinatorics.SimpleGraph.Schrijver.Defs
 replaying PaperLib.Combinatorics.SimpleGraph.Schrijver.Chromatic
+passed PaperLib.Combinatorics.SimpleGraph.Schrijver.Chromatic
 replaying PaperLib.Topology.BorsukUlam.AntipodalSphere
+passed PaperLib.Topology.BorsukUlam.AntipodalSphere
 replaying PaperLib.Topology.BorsukUlam.KuhnParity
+passed PaperLib.Topology.BorsukUlam.KuhnParity
 replaying PaperLib.Topology.BorsukUlam.OctahedralTucker
+passed PaperLib.Topology.BorsukUlam.OctahedralTucker
 replaying PaperLib.Topology.BorsukUlam.SphereCap
+passed PaperLib.Topology.BorsukUlam.SphereCap
 replaying PaperLib.Topology.BorsukUlam.SphereLabeling
+passed PaperLib.Topology.BorsukUlam.SphereLabeling
 replaying PaperLib.Topology.BorsukUlam.WindingDegree
+passed PaperLib.Topology.BorsukUlam.WindingDegree
 Paper, shared stable-Kneser modules, and Schrijver closure verification passed.

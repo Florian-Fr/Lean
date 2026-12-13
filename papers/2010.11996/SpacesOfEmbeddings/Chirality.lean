@@ -1,16 +1,22 @@
+import SpacesOfEmbeddings.Basic
 import SpacesOfEmbeddings.Main
 import TopComb.Embedding.Complexes
+import TopComb.Embedding.HemiIcosahedron
 import TopComb.Embedding.ProjectiveComplexes
 import TopComb.Embedding.MomentCurve
 import TopComb.Index.Joined
 import TopComb.Index.Connectivity
 
 /-!
-# Chiral almost-embeddings
+# Chiral embeddings and almost-embeddings
 
 The exact coindices of Corollaries 1.2 and 1.3 of arXiv:2010.11996, with their path
 formulations. The almost-embeddings of the six- and nine-vertex complexes send the vertices to
 the stretched moment curve.
+
+The Section 1.1 chirality claim for embeddings of `ℝP²` in `ℝ⁴` follows by restricting
+embeddings along the continuous injection from the six-vertex complex into `ℝP²`; its isotopy
+form follows by currying.
 
 The chirality claim for complete graphs in Section 2 is Theorem 1.5 with `ℓ = 1`, `m = 1`, and
 an `(n - 4)`-coloring of the Kneser graph of the nonfaces of `K_n`.
@@ -72,6 +78,28 @@ theorem corollary_1_2_rp2_path (f : AEmb rp2Six 4) :
   apply corollary_1_2_rp2_not_one
   exact (coindexGE_one_iff (continuous_aembFlip rp2Six 4 1)
     (aembFlip_involutive rp2Six 4 1)).mpr ⟨f, h⟩
+
+/-- Section 1.1 of arXiv:2010.11996: an embedding of `ℝP²` into `ℝ⁴` is not joined to
+its mirror image in the compact-open embedding space. -/
+theorem rp2_embeddings_chiral (f : Emb (TauCeti.RealProjectiveSpace 2) 4) :
+    ¬ Joined f (embFlip _ 4 1 f) := by
+  intro h
+  apply corollary_1_2_rp2_not_one
+  exact coindexGE_aemb_of_injective rp2Six hemiIcosahedronMap hemiIcosahedronMap_injective
+    ((lemma_2_1 (TauCeti.RealProjectiveSpace 2) 4 1).mpr ⟨f, h⟩)
+
+/-- Section 1.1 of arXiv:2010.11996 in isotopy form: no jointly continuous map
+`I × ℝP² → ℝ⁴` whose slices are embeddings joins an embedding of `ℝP²` into `ℝ⁴` to its
+mirror image. Currying such an isotopy gives a path in the compact-open embedding space. -/
+theorem rp2_embeddings_not_isotopic_mirror (f : Emb (TauCeti.RealProjectiveSpace 2) 4) :
+    ¬ ∃ F : C(unitInterval × TauCeti.RealProjectiveSpace 2, EuclideanSpace ℝ (Fin 4)),
+      (∀ t, Topology.IsEmbedding (fun x => F (t, x))) ∧ (∀ x, F (0, x) = f.val x) ∧
+      ∀ x, F (1, x) = flipFirst 4 1 (f.val x) := by
+  rintro ⟨F, he, h0, h1⟩
+  let g : C(unitInterval, Emb (TauCeti.RealProjectiveSpace 2) 4) :=
+    ⟨fun t => ⟨F.curry t, he t⟩, F.curry.continuous.subtype_mk _⟩
+  exact rp2_embeddings_chiral f
+    ⟨⟨g, Subtype.ext (ContinuousMap.ext h0), Subtype.ext (ContinuousMap.ext h1)⟩⟩
 
 /-- The path formulation of the complex-projective-complex assertion in Corollary 1.2
 of arXiv:2010.11996. -/

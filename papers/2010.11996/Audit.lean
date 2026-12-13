@@ -17,6 +17,24 @@ info: 'SpacesOfEmbeddings.emb_action_free_iff' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms SpacesOfEmbeddings.emb_action_free_iff
 
+#check SpacesOfEmbeddings.rp2_embeddings_chiral
+
+/--
+info: 'SpacesOfEmbeddings.rp2_embeddings_chiral' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms SpacesOfEmbeddings.rp2_embeddings_chiral
+
+#check SpacesOfEmbeddings.rp2_embeddings_not_isotopic_mirror
+
+/--
+info: 'SpacesOfEmbeddings.rp2_embeddings_not_isotopic_mirror' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms SpacesOfEmbeddings.rp2_embeddings_not_isotopic_mirror
+
 #check SpacesOfEmbeddings.corollary_1_1_rp2_manifold
 
 /--

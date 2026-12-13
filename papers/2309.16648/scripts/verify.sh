@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Build the package with warnings as errors, check the declarations and transitive axioms of the
 # paper's results and of the library results it uses, and replay through Lean's kernel the
-# modules of this paper: four in the package, six in the library and the ten vendored PaperLib
-# modules they rely on.
+# modules of this package and the library and vendored PaperLib modules they rely on.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -36,8 +35,52 @@ modules=(
   HausdorffGH.Circle
   HausdorffGH.Interleaving
   HausdorffGH.Manifold
+  HausdorffGH.Riemannian
+  HausdorffGH.FillingRadius
 )
 for module in "${modules[@]}"; do
+  HGH_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+done
+echo "Functorial nerve lemma: library audit and kernel replay"
+lake env lean -DwarningAsError=true ../../lib/Audit/NerveFunctorial.lean
+nerve_modules=(
+  PaperLib.AlgebraicTopology.SingularHomology.MappingCone
+  PaperLib.AlgebraicTopology.FundamentalGroup.Cone
+  PaperLib.AlgebraicTopology.FundamentalGroup.MappingCone
+  PaperLib.AlgebraicTopology.FundamentalGroup.Suspension
+  PaperLib.Topology.Homotopy.CofiberGluing
+  PaperLib.AlgebraicTopology.SimplicialComplex.NerveHomotopyColimit
+  PaperLib.AlgebraicTopology.SimplicialComplex.HomotopyNerve
+  TopComb.Nerve.TwoOutOfThree
+  TopComb.Nerve.HomotopyNerveMap
+  TopComb.Nerve.Functorial
+  TopComb.Nerve.CechHomotopy
+  HausdorffGH.NerveLemma
+  HausdorffGH.Codistortion
+  HausdorffGH.CechHomotopy
+)
+for module in "${nerve_modules[@]}"; do
+  HGH_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+done
+echo "Riemannian geometry and Section 7: library audit and kernel replay"
+lake env lean -DwarningAsError=true ../../lib/Audit/Riemannian.lean
+riemann_modules=(
+  TopComb.Riemannian.Convexity
+  TopComb.Riemannian.ConvexContractible
+  TopComb.Manifold.FundamentalClassModTwo
+  TopComb.GromovHausdorff.FillingRadius
+  TopComb.Riemannian.Jung.Circumradius
+  TopComb.Riemannian.Jung.Euclidean
+  TopComb.Riemannian.Jung.Rauch
+  TopComb.Riemannian.Jung.NormalBall
+  TopComb.Riemannian.Jung.FirstVariation
+  TopComb.Riemannian.Jung.Hinge
+  TopComb.Riemannian.Jung.SphereModel
+  TopComb.Riemannian.Jung.Dekster
+  TopComb.Riemannian.Jung.DeksterPos
+  HausdorffGH.Jung
+)
+for module in "${riemann_modules[@]}"; do
   HGH_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
 done
 echo "arXiv:2309.16648 verification passed."

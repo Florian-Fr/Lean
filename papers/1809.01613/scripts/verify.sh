@@ -9,6 +9,8 @@ export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 echo "Toolchain"
 lake env lean --version
 lake --wfail build SkeletonBarycenters
+# The library audit also checks the polytope modules of arXiv:1607.01003.
+lake build TopComb.Polytope.BoundaryCx TopComb.Polytope.Cyclic TopComb.Polytope.Neighborly
 echo "Declarations and transitive axioms"
 lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
 lake env lean -DwarningAsError=true ../../lib/Audit/Polytope.lean

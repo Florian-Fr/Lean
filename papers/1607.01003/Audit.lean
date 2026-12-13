@@ -3,11 +3,13 @@ import IntersectionPatterns.Colored
 import IntersectionPatterns.Kneser
 import IntersectionPatterns.Obstructions
 import IntersectionPatterns.Equivariant
+import IntersectionPatterns.Kriz
 
 /-!
-# Statement and axiom audit for arXiv:1607.01003
+# Statement and axiom audit for arXiv:1607.01003: Sections 2–4
 
-The indexed theorems use only the three foundational axioms listed in each guard.
+The indexed theorems use only the three foundational axioms listed in each guard. Example 4.9
+and Sections 5–6 are audited in `AuditPart2.lean`; each file imports only the modules it checks.
 -/
 
 #check IntersectionPatterns.Conjecture_4_12
@@ -247,3 +249,102 @@ info: 'IntersectionPatterns.corollary_4_15' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms IntersectionPatterns.corollary_4_15
+
+#check IntersectionPatterns.theorem_4_3
+
+/--
+info: 'IntersectionPatterns.theorem_4_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.theorem_4_3
+
+#check IntersectionPatterns.theorem_4_3_colorable
+
+/--
+info: 'IntersectionPatterns.theorem_4_3_colorable' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.theorem_4_3_colorable
+
+#check IntersectionPatterns.dolnikov
+
+/--
+info: 'IntersectionPatterns.dolnikov' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.dolnikov
+
+#check IntersectionPatterns.corollary_4_6_tverbergNumber
+
+/--
+info: 'IntersectionPatterns.corollary_4_6_tverbergNumber' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.corollary_4_6_tverbergNumber
+
+#check IntersectionPatterns.sum_card_le_of_faces
+
+/--
+info: 'IntersectionPatterns.sum_card_le_of_faces' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.sum_card_le_of_faces
+
+#check IntersectionPatterns.krizWidth_minNonfaces_le
+
+/--
+info: 'IntersectionPatterns.krizWidth_minNonfaces_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.krizWidth_minNonfaces_le
+
+#check IntersectionPatterns.kriz_le_corollary_4_7
+
+/--
+info: 'IntersectionPatterns.kriz_le_corollary_4_7' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.kriz_le_corollary_4_7
+
+#check IntersectionPatterns.example_4_8
+
+/--
+info: 'IntersectionPatterns.example_4_8' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.example_4_8
+
+#check IntersectionPatterns.example_4_8_corollary_4_7
+
+/--
+info: 'IntersectionPatterns.example_4_8_corollary_4_7' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.example_4_8_corollary_4_7
+
+#check IntersectionPatterns.example_4_8_chromatic
+
+/--
+info: 'IntersectionPatterns.example_4_8_chromatic' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.example_4_8_chromatic
+
+#check IntersectionPatterns.conjecture_4_12_of_isPrimePow
+
+/--
+info: 'IntersectionPatterns.conjecture_4_12_of_isPrimePow' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.conjecture_4_12_of_isPrimePow

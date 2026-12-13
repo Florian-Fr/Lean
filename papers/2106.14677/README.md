@@ -4,11 +4,12 @@
 > odd maps*, [arXiv:2106.14677](https://arxiv.org/abs/2106.14677).
 
 The package formalizes Theorems 1–5 (Theorems 2–4 for metric thickenings, with their coindex and
-cohomological-index clauses), Lemmas 2.1 and 2.2, Remark 3.1, the first sentence of Corollary 3.2,
-Corollaries 4.1 and 4.4, Remark 4.2, Example 4.5, Section 5 except Theorem 7, Theorems 9–15, and
-Remark 6.2 except its specialization of Remark 6.1. Theorem 4 uses an isometric action, and
-Lemma 5.3 is formalized in a corrected form, described under "Differences from the paper". The
-remaining results are listed under "Not formalized".
+cohomological-index clauses), Lemmas 2.1 and 2.2 with the latter's optimality, Remark 3.1, the
+first sentence of Corollary 3.2, Corollaries 4.1 and 4.4, Remark 4.2 for explicit codes and the
+circle, Example 4.5, Section 5 except Theorem 7, Theorems 9–15, and Remark 6.2 except its
+specialization of Remark 6.1. Theorem 4 uses an isometric action, and Lemma 5.3 is formalized in
+a corrected form, described under "Differences from the paper". The remaining results are listed
+under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -31,6 +32,7 @@ machine-readable form.
 | Lemma 2.1 (Adams–Bush–Frick, cited) | `lemma_2_1`, `TopComb.Circle.zero_notMem_convexHull_symTrigMoment` | [`Moments.lean`](ProjectiveCodes/Moments.lean), [`Circle/TrigMoment.lean`](../../lib/TopComb/Circle/TrigMoment.lean) |
 | Section 2.3, properties of `X_δ` | `TopComb.MetricThickening.isometry_dirac`, `TopComb.MetricThickening.continuous_linearExt`, `TopComb.MetricThickening.map_ne_self` | [`Metric.lean`](../../lib/TopComb/MetricThickening/Metric.lean), [`Continuity.lean`](../../lib/TopComb/MetricThickening/Continuity.lean) |
 | Lemma 2.2 | `lemma_2_2` | [`ThickeningCircle.lean`](ProjectiveCodes/ThickeningCircle.lean) |
+| Section 2.1, optimality of Lemma 2.2 | `lemma_2_2_optimal` | [`ThickeningCircle.lean`](ProjectiveCodes/ThickeningCircle.lean) |
 | Remark 3.1, scales with `ind(S^d_δ) ≥ n` | `remark_3_1` | [`Thresholds.lean`](ProjectiveCodes/Thresholds.lean) |
 | Remark 3.1, least scale `0` for `n = d` | `remark_3_1_isLeast`, `le_cohomIndex_sphereThickening`, `coindexGE_sphereThickening` | [`Thresholds.lean`](ProjectiveCodes/Thresholds.lean) |
 | Remark 3.1, Borsuk–Ulam at `δ = 0` | `remark_3_1_zero`, `remark_3_1_borsuk_ulam` | [`Thresholds.lean`](ProjectiveCodes/Thresholds.lean) |
@@ -43,6 +45,8 @@ machine-readable form.
 | Remark 4.2, cube | `remark_4_2_cube`, `remark_4_2_cube_cara` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
 | Remark 4.2, integer points | `remark_4_2_lattice`, `remark_4_2_lattice_cara`, `remark_4_2_lattice_asymptotic` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
 | Remark 4.2, 600-cell | `remark_4_2_hexacosichoron`, `remark_4_2_hexacosichoron_cara` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
+| Remark 4.2, `c_{2k+1}(S¹) = 2πk/(2k+1)` | `remark_4_2_circle` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
+| Section 5, circle coindex | `circle_coindexGE_odd` | [`ThickeningCircle.lean`](ProjectiveCodes/ThickeningCircle.lean) |
 | Theorem 8 | `theorem_8` | [`Circular.lean`](ProjectiveCodes/Circular.lean) |
 | Lemma 5.3 | `lemma_5_3_of_eq`, `lemma_5_3_cycleGraph_five` | [`Circular.lean`](ProjectiveCodes/Circular.lean) |
 | Lemma 5.4 | `lemma_5_4` | [`Circular.lean`](ProjectiveCodes/Circular.lean) |
@@ -61,14 +65,16 @@ machine-readable form.
 **Not formalized:** Theorem 6 (Bukh–Cox, cited), whose proof needs real mutually unbiased bases
 (Cameron–Seidel); the second sentence of Corollary 3.2, which bounds the required dimension
 through the asymptotics of Theorem 6; the homotopy types of metric thickenings cited in Sections 2
-and 3 (from Adamaszek–Adams–Frick, Moy and Adamaszek–Adams); the bound
-`c_{2kd+2d−1}(S^{2d−1}) ≤ 2πk/(2k+1)` of arXiv:1907.06276 cited in Remark 4.2, including its case
-`c_{2k+1}(S¹) ≤ 2πk/(2k+1)` (the reverse inequality is `le_caraNum_circle_odd`), and the
-comparisons of Remark 4.2 with it; Remark 4.3, which raises an open problem; Theorem 7
-(Simonyi–Tardos, cited), whose derivation in the paper uses Lemma 5.3 for all finite graphs, and
-whose proof by Simonyi and Tardos, through Ky Fan's lemma, is not formalized; Remark 6.1, which is
-stated without proof, and with it the specialization in Remark 6.2 of Remark 6.1's form of
-Theorem 10 to Theorem 9; and the questions of Section 8.
+and 3 (from Adamaszek–Adams–Frick, Moy and Adamaszek–Adams), whose proofs construct homotopy
+equivalences of Vietoris–Rips metric thickenings of spheres and of the circle, which the library
+does not have; the higher-dimensional bound `c_{2kd+2d−1}(S^{2d−1}) ≤ 2πk/(2k+1)` for `d ≥ 2` of
+arXiv:1907.06276 cited in Remark 4.2, which requires an orthogonal-circle join construction; the
+comparisons of Remark 4.2 with it, which rest on that bound (`c₅₉(S³) ≤ π − π/29` is its case
+`d = 2`, `k = 14`); Remark 4.3, which raises an open problem; Theorem 7 (Simonyi–Tardos, cited),
+whose derivation in the paper uses Lemma 5.3 for all finite graphs, and whose proof by Simonyi and
+Tardos, through Ky Fan's lemma, is not formalized; Remark 6.1, which is stated without proof, and
+with it the specialization in Remark 6.2 of Remark 6.1's form of Theorem 10 to Theorem 9; and the
+questions of Section 8.
 
 ## Definitions
 
@@ -182,6 +188,14 @@ the metric thickening. This correction is confirmed by the author.
 assumes that each pairwise distance is less than `2πk/(2k+1)`, which follows from the diameter
 bound, so the Lean statement is slightly stronger. This convention is confirmed by the author.
 
+**Section 2.1 (optimality of Lemma 2.2) and Section 5.** The optimality and parity remarks are
+stated as odd-map and coindex consequences. For `k ≥ 1`, `lemma_2_2_optimal` rules out an odd map
+`S¹_δ → S^{2k−1}` whenever `2πk/(2k+1) ≤ δ`, including the critical scale. For every `k ≥ 0`,
+`circle_coindexGE_odd` gives `coind(S¹_δ) ≥ 2k + 1` when `2πk/(2k+1) < δ < π`. For `k ≥ 1`,
+together with Lemma 2.2 this gives index at most `2k − 1` below the critical scale and at least
+`2k + 1` strictly above it. The coindex bound `2k + 1` is not asserted at equality, and the cited
+equivariant homotopy types are not formalized. This reading is confirmed by the author.
+
 **Remark 3.1.** The remark phrases Theorem 1 for the smallest `δ` with `ind(S^d_δ) ≥ n`.
 `remark_3_1` holds for every `δ` with `ind(S^d_δ) ≥ n`, which includes the smallest one when it
 exists; for `n = d` the least such `δ` is `0` (`remark_3_1_isLeast`). This reading is confirmed by
@@ -190,13 +204,13 @@ the author.
 **Corollary 4.1.** The statement assumes `n ≥ 1`, as for Theorem 1. This convention is confirmed
 by the author.
 
-**Remark 4.2.** The statements assume `d ≥ 2` and `n ≥ 1`. The paper fixes `d, n ≥ 1`; for `d = 1`
-the exponent `n^{d−2}` of the integer-point bound is not a natural number, and the cube gives a
-single line, so its bound would read `π/2 = arccos 0 ≤ p_1(ℝP⁰)`, which holds with the paper's
-`p_1 = +∞` but not with `projCode 0 1 = 0` (see "Projective codes" under "Definitions"). The
-asymptotic statement `π − c_{n^{d−2}}(S^{d−1}) = Ω(1/(dn²))` is formalized as the inequality
-`π − c_{n^{d−2}}(S^{d−1}) ≥ 1/(dn²)` (`remark_4_2_lattice_asymptotic`). This convention is confirmed
-by the author.
+**Remark 4.2.** The cube and integer-point statements assume `d ≥ 2` and `n ≥ 1`. The paper fixes
+`d, n ≥ 1`; for `d = 1` the exponent `n^{d−2}` of the integer-point bound is not a natural number,
+and the cube gives a single line, so its bound would read `π/2 = arccos 0 ≤ p_1(ℝP⁰)`, which holds
+with the paper's `p_1 = +∞` but not with `projCode 0 1 = 0` (see "Projective codes" under
+"Definitions"). The asymptotic statement `π − c_{n^{d−2}}(S^{d−1}) = Ω(1/(dn²))` is formalized
+as the inequality `π − c_{n^{d−2}}(S^{d−1}) ≥ 1/(dn²)` (`remark_4_2_lattice_asymptotic`). This
+convention is confirmed by the author.
 
 **Theorem 8.** For `k = 0` the statement assumes that `G` has a vertex (`hV : Nonempty V ∨ 1 ≤ k`),
 as the paper implicitly does, since for the graph without vertices `χ_c(CG) = 0` under Definition
@@ -252,13 +266,12 @@ that no two normals are antipodal. This convention is confirmed by the author.
 | Theorem 8 for odd maps `S^d → B₀(CG)`, every `d` | `TopComb.le_circularChromaticNumber_cone` | [`CircularColoring.lean`](../../lib/TopComb/Index/CircularColoring.lean) |
 | `χ_c(CG) = χ(G) + 1` | `TopComb.circularChromaticNumber_cone_eq` | [`CircularColoring.lean`](../../lib/TopComb/Index/CircularColoring.lean) |
 | `c_n(S^d) ≤ c_{n+1}(S^d)` | `TopComb.OddMaps.caraNum_le_caraNum_succ` | [`Caratheodory.lean`](../../lib/TopComb/OddMaps/Caratheodory.lean) |
+| `c_n(S^d)` at most the Rips critical scale of arXiv:2301.00246 | `TopComb.OddMaps.caraNum_le_cnk` | [`CaratheodoryRips.lean`](../../lib/TopComb/OddMaps/CaratheodoryRips.lean) |
 
 `theorem_1'` drops continuity, allows dimension at most `n`, and gives at most `n + 1` points with
 one probability vector that annihilates every function of the space. The Vietoris–Rips versions
 concern the geometric realization of the Vietoris–Rips complex of `S^d` at scale `δ`, a different
-space from the metric thickening `S^d_δ` of the paper. Remark 4.2 cites the bound
-`c_{2k+1}(S¹) ≤ 2πk/(2k+1)` of the authors' earlier work, with equality; `le_caraNum_circle_odd`
-is the lower bound of this equality, from Lemma 2.1, and `caraNum_circle_even` combines Lemma 2.1
+space from the metric thickening `S^d_δ` of the paper. `caraNum_circle_even` combines Lemma 2.1
 with equally spaced lines and Corollary 4.1. `TopComb.le_circularChromaticNumber_cone` gives
 `χ_c(CG) ≥ d + 1` from an odd map `S^d → B₀(CG)`: in an `r`-circular coloring of `CG` the apex is
 adjacent to every other vertex, which gives a proper coloring of `CG` with `⌊r⌋` colors, and
@@ -274,14 +287,16 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   icosahedral code `icosahedron_projCode`, the codes of Remark 4.2 (`arccos_le_projCode_cube`,
   `arccos_le_projCode_lattice`, `Hexacosichoron.pi_div_five_le_projCode`), the dimension
   monotonicity and positivity of projective codes (`ProjCodeDimension.lean`: `projCode_mono_dim`,
-  `projCode_pos`), the block-simplex code (`BlockSimplex.lean`), and the affine extension of
-  `RipsUpper.lean`;
+  `projCode_pos`), the block-simplex code (`BlockSimplex.lean`), the affine extension of
+  `RipsUpper.lean`, and the comparison with Rips critical scales and its circle upper bound
+  (`CaratheodoryRips.lean`: `caraNum_le_cnk`, `caraNum_circle_odd_le`);
 * `TopComb/Circle/`: the symmetric trigonometric moment curve and Lemma 2.1
   (`zero_notMem_convexHull_symTrigMoment`), with the separation of small subsets of the circle by
   products of linear forms (`circle_clique_separation`);
 * `TopComb/Rips/`: the sphere, angles and projective distance, the geodesic sphere `GeoSphere`
   (`Rips/Critical/GeoSphere.lean`), the centered regular simplex, Vietoris–Rips complexes of the
-  sphere, and the bounds `TopComb.Rips.packing_coindex` and `TopComb.Rips.index_le_covering`;
+  sphere, the bounds `TopComb.Rips.packing_coindex` and `TopComb.Rips.index_le_covering`, and
+  the critical-scale bounds `coindex_of_cnk_lt` and `cnk_circle_odd_le`;
 * `TopComb/Index/`: `CoindexGE`, `IndexLE` and the `ℤ/2`-index; odd maps to spheres including the
   empty sphere (`OddSphereMap.lean`); the canonical orbit double cover, its Stiefel–Whitney class,
   and the coindex and cohomological index (`Cohomological.lean`); box complexes, the cone over a
@@ -307,7 +322,8 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 of this package through Lean's kernel with `leanchecker`. [`verification.log`](verification.log)
 is the output of a run. It also checks the library audits `Thickening`, `ThickeningMeasure`,
 `Cohomological` and `OddMaps`, and replays the metric-thickening modules and their projective-code
-and index support modules. `REPLAY_JOBS` sets the number of parallel kernel processes.
+and index support modules, including `TopComb.OddMaps.CaratheodoryRips`. `REPLAY_JOBS` sets the
+number of parallel kernel processes.
 
 ## Layout
 
@@ -325,7 +341,7 @@ ProjectiveCodes/Thickening.lean             sphere thickening and Theorem 2
 ProjectiveCodes/ThickeningCover.lean        Theorem 3 for metric thickenings
 ProjectiveCodes/ThickeningPositive.lean     Theorem 4 and the thickening proof of Theorem 1
 ProjectiveCodes/ThickeningIndex.lean        cohomological index bounds
-ProjectiveCodes/ThickeningCircle.lean       Lemma 2.2
+ProjectiveCodes/ThickeningCircle.lean       Lemma 2.2, optimality and circle coindex
 ProjectiveCodes/HighCoindex.lean            Corollary 3.2
 ProjectiveCodes/Thresholds.lean             Remarks 3.1 and 6.2
 ProjectiveCodes/Classical.lean              Theorems 5, 9, 11, 13 and 14

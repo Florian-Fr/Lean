@@ -7,11 +7,15 @@ import TopComb.Polytope.Simplex
 import TopComb.Polytope.Image
 import TopComb.Barycenter.Config
 import TopComb.Barycenter.Dobbins
+import TopComb.Polytope.BoundaryCx
+import TopComb.Polytope.Cyclic
+import TopComb.Polytope.Neighborly
 
 /-! # Axiom audit of the library: polytope skeleta and barycenters
 
 Prints the main results on skeleta of polytopes and on barycenters in skeleta (Dobbins' theorem,
-arXiv:1312.4411, by the constraint method of arXiv:1411.4417) and checks that each depends on no
+arXiv:1312.4411, by the constraint method of arXiv:1411.4417), and on boundary complexes, cyclic
+and neighborly polytopes (Section 5 of arXiv:1607.01003), and checks that each depends on no
 axioms beyond `propext`, `Classical.choice` and `Quot.sound` (in particular on no `sorryAx`). Run
 with `lake env lean -DwarningAsError=true Audit/Polytope.lean`. The file imports only the modules
 of the results it checks, not the root `TopComb`. -/
@@ -192,3 +196,72 @@ of the results it checks, not the root `TopComb`. -/
 /-- info: 'TopComb.Polytope.image_skeleton_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Polytope.image_skeleton_of_injective
+
+-- The boundary of a simplicial polytope is a sphere [1607.01003, §5].
+#check TopComb.Polytope.image_bary_space
+/-- info: 'TopComb.Polytope.image_bary_space' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.image_bary_space
+
+#check TopComb.Polytope.injOn_bary_space
+/-- info: 'TopComb.Polytope.injOn_bary_space' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.injOn_bary_space
+
+#check TopComb.Polytope.nonempty_homeomorph_sphere
+/-- info: 'TopComb.Polytope.nonempty_homeomorph_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.nonempty_homeomorph_sphere
+
+-- Neighborly polytopes are simplicial [1607.01003, §5].
+#check TopComb.Polytope.isSimplicialConfig_of_isNeighborly
+/-- info: 'TopComb.Polytope.isSimplicialConfig_of_isNeighborly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.isSimplicialConfig_of_isNeighborly
+
+-- Cyclic polytopes and their missing faces [1607.01003, §5].
+#check TopComb.Polytope.gale_evenness
+/-- info: 'TopComb.Polytope.gale_evenness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.gale_evenness
+
+#check TopComb.Polytope.isNeighborly_cyclicPts
+/-- info: 'TopComb.Polytope.isNeighborly_cyclicPts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.isNeighborly_cyclicPts
+
+#check TopComb.Polytope.isExactFace_cyclicPts_interval
+/-- info: 'TopComb.Polytope.isExactFace_cyclicPts_interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.isExactFace_cyclicPts_interval
+
+#check TopComb.Polytope.not_mem_boundaryCx_cyclicPts_of_stable
+/-- info: 'TopComb.Polytope.not_mem_boundaryCx_cyclicPts_of_stable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.not_mem_boundaryCx_cyclicPts_of_stable
+
+#check TopComb.Polytope.mem_boundaryCx_cyclicPts_iff
+/-- info: 'TopComb.Polytope.mem_boundaryCx_cyclicPts_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.mem_boundaryCx_cyclicPts_iff
+
+#check TopComb.Polytope.minNonfaces_boundaryCx_cyclicPts
+/-- info: 'TopComb.Polytope.minNonfaces_boundaryCx_cyclicPts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.minNonfaces_boundaryCx_cyclicPts
+
+-- Shemer's theorem [1607.01003, Lemma 5.2].
+#check TopComb.Polytope.eq_zero_of_nonneg_off_face
+/-- info: 'TopComb.Polytope.eq_zero_of_nonneg_off_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.eq_zero_of_nonneg_off_face
+
+#check TopComb.Polytope.exists_affDep_of_not_mem_faces
+/-- info: 'TopComb.Polytope.exists_affDep_of_not_mem_faces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.exists_affDep_of_not_mem_faces
+
+#check TopComb.Polytope.card_eq_of_mem_minNonfaces
+/-- info: 'TopComb.Polytope.card_eq_of_mem_minNonfaces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.card_eq_of_mem_minNonfaces

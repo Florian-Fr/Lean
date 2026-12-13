@@ -5,6 +5,7 @@ import TopComb.FairDivision.OpenCover
 import TopComb.FairDivision.Sperner
 import TopComb.FairDivision.KKM
 import TopComb.FairDivision.Pseudomanifold
+import TopComb.FairDivision.Bapat
 import TopComb.FairDivision.FineTriangulation
 
 /-- info: 'TopComb.FairDivision.simplex_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -130,3 +131,27 @@ import TopComb.FairDivision.FineTriangulation
 /-- info: 'TopComb.FairDivision.exists_fine_triangulation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.FairDivision.exists_fine_triangulation
+
+/-- info: 'TopComb.FairDivision.sum_powerset_sum_piFinset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.sum_powerset_sum_piFinset
+
+/-- info: 'TopComb.FairDivision.det_cons_mul_det_cons_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.det_cons_mul_det_cons_neg
+
+/-- info: 'TopComb.FairDivision.sum_sign_mul_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.sum_sign_mul_det
+
+/-- info: 'TopComb.FairDivision.sum_sign_mul_colorDet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.sum_sign_mul_colorDet
+
+/-- info: 'TopComb.FairDivision.factorial_le_ncard_colorful' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.factorial_le_ncard_colorful
+
+/-- info: 'TopComb.FairDivision.exists_colorful_facet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FairDivision.exists_colorful_facet
