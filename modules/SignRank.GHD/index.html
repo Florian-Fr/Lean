@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignRank.GHD · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/SignRank/">SignRank</a><span>/</span>GHD</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2604.01510 &nbsp; / &nbsp; Module</span>
+<h1>The lower bound for Gap Hamming Distance</h1>
+<p>Section 4 of arXiv:2604.01510 and the main results of the introduction:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SignRank.GHD</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-045fab4ab9c4b13f">
+<h3><a href="#d-045fab4ab9c4b13f">SignRank.lt_of_two_mul_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem lt_of_two_mul_lt (h : 2 * k &lt; n) : k &lt; n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a704cf0dbe368f2">
+<h3><a href="#d-2a704cf0dbe368f2">SignRank.vrAction_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem vrAction_apply (hk : k &lt; n) (y : (vr n k).Realization) (v : Fin n → Bool) :
+    (vrAction hk y).1 v = y.1 (HammingVR.compl n v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41669daf82dd1d75">
+<h3><a href="#d-41669daf82dd1d75">SignRank.ghdCoord</a></h3>
+<p>The coordinates of h(y): y(x)/2 at x⁻ and y(x̄)/2 at x⁺, so that a vertex x goes to ½ x⁻ + ½ x̄⁺.</p><pre class="source" tabindex="0"><code>def ghdCoord (y : (vr n k).Realization) : Label (Fin n → Bool) → ℝ :=
+  Sum.elim (fun z =&gt; y.1 (HammingVR.compl n z) / 2) (fun z =&gt; y.1 z / 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-455ed2eeeaf6a1af">
+<h3><a href="#d-455ed2eeeaf6a1af">SignRank.ghdCoord_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem ghdCoord_mem (h : 2 * k &lt; n) (y : (vr n k).Realization) :
+    ghdCoord y ∈ Sign.points (ghd n k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30fd63726780fef7">
+<h3><a href="#d-30fd63726780fef7">SignRank.ghdMap</a></h3>
+<p>The map h : |VR(Q_n, k)| → |S(GHD_k^n)| of Theorem 17 and Lemma 20, affine on simplices with h(x) = ½ x⁻ + ½ x̄⁺ on vertices.</p><pre class="source" tabindex="0"><code>def ghdMap (h : 2 * k &lt; n) : C((vr n k).Realization, Sign.points (ghd n k)) where
+  toFun y := ⟨ghdCoord y, ghdCoord_mem h y⟩
+  continuous_toFun := by
+    refine Continuous.subtype_mk (continuous_pi fun l =&gt; ?_) _
+    have hc := (vr n k).continuous_realization_coe
+    rcases l with z | z
+    · exact ((continuous_apply _).comp hc).div_const _
+    · exact ((continuous_apply _).comp hc).div_const _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb5287f945d04fa2">
+<h3><a href="#d-eb5287f945d04fa2">SignRank.ghdMap_action</a></h3>
+<p>h is equivariant: h(ȳ) = −h(y).</p><pre class="source" tabindex="0"><code>theorem ghdMap_action (h : 2 * k &lt; n) (y : (vr n k).Realization) :
+    ghdMap h (vrAction (lt_of_two_mul_lt h) y) = Sign.neg (ghd n k) (ghdMap h y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/Audit.lean#L265">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d6d6befe62ab5d0b">
+<h3><a href="#d-d6d6befe62ab5d0b">SignRank.lemma_20</a></h3>
+<p>Lemma 20 of arXiv:2604.01510: for k &lt; n/2, coind(S(GHD_k^n)) ≥ coind(VR(Q_n, k)).</p><pre class="source" tabindex="0"><code>theorem lemma_20 (h : 2 * k &lt; n) {d : ℕ} (hd : CoindexGE (vrAction (lt_of_two_mul_lt h)) d) :
+    CoindexGE (Sign.neg (ghd n k)) d</code></pre>
+<div class="actions">
+<a href="../../results/2604.01510/d-d6d6befe62ab5d0b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/Audit.lean#L269">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f0610c14f7df77e3">
+<h3><a href="#d-f0610c14f7df77e3">SignRank.theorem_17</a></h3>
+<p>Theorem 17 of arXiv:2604.01510 (weak bound): for k &lt; n/2, coind(S(GHD_k^n)) ≥ k. The k-skeleton of the cube, (k − 1)-connected by Lemma 18, maps equivariantly to |VR(Q_n, k)| with each face of dimension at most k going to a simplex, and then by h to |S(GHD_k^n)|.</p><pre class="source" tabindex="0"><code>theorem theorem_17 (h : 2 * k &lt; n) : CoindexGE (Sign.neg (ghd n k)) k</code></pre>
+<div class="actions">
+<a href="../../results/2604.01510/d-f0610c14f7df77e3/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L134">Source · L134 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/Audit.lean#L273">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9d6fefcd20a70688">
+<h3><a href="#d-9d6fefcd20a70688">SignRank.tOf</a></h3>
+<p>The paper&#39;s t in the proof of Lemma 5: the largest t ≤ 2k with k &gt; t/2 + 2√(t log t) (0 if there is none, that is for k = 0).</p><pre class="source" tabindex="0"><code>def tOf (k : ℕ) : ℕ := Nat.findGreatest (fun t : ℕ =&gt; (t : ℝ) / 2 + 2 * √(t * log t) &lt; k) (2 * k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7071bbbf37c121be">
+<h3><a href="#d-7071bbbf37c121be">SignRank.tOf_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem tOf_le (k : ℕ) : tOf k ≤ 2 * k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e508391b000d9315">
+<h3><a href="#d-e508391b000d9315">SignRank.tOf_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem tOf_spec (h : tOf k ≠ 0) :
+    ((tOf k : ℕ) : ℝ) / 2 + 2 * √(tOf k * log (tOf k)) &lt; k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41753f336ee560b9">
+<h3><a href="#d-41753f336ee560b9">SignRank.le_tOf</a></h3>
+<p>The bound on t in the proof of Lemma 5: t ≥ 2k − 1 − 4√(2k log 2k).</p><pre class="source" tabindex="0"><code>theorem le_tOf (k : ℕ) : (2 * k : ℝ) - 1 - 4 * √(2 * k * log (2 * k)) ≤ tOf k</code></pre>
+<div class="actions">
+<a href="../../results/2604.01510/d-41753f336ee560b9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L153">Source · L153 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/Audit.lean#L277">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b82d9f66fc336d8d">
+<h3><a href="#d-b82d9f66fc336d8d">SignRank.connGE_carrier_tOf</a></h3>
+<p>The carriers of Lemma 5: for a face F of the cube of dimension at most tOf k, the full subcomplex of VR(Q_n, k) on the vertices of F is (dim F − 1)-connected (Claim 23).</p><pre class="source" tabindex="0"><code>theorem connGE_carrier_tOf (hk : k &lt; n) {F : CubeFace n} (hF : F.dim ≤ tOf k) :
+    ConnGE (HammingVR.carrier hk F) ((F.dim : ℤ) - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30a9e72b6bbb6cfb">
+<h3><a href="#d-30a9e72b6bbb6cfb">SignRank.lemma_5</a></h3>
+<p>Lemma 5 of arXiv:2604.01510 (Main lemma 2): for k &lt; n/2, coind(VR(Q_n, k)) ≥ t ≥ 2k − 1 − 4√(2k log 2k) = (1 − o_k(1))·2k, with t = tOf k.</p><pre class="source" tabindex="0"><code>theorem lemma_5 (h : 2 * k &lt; n) :
+    CoindexGE (vrAction (lt_of_two_mul_lt h)) (tOf k) ∧
+      (2 * k : ℝ) - 1 - 4 * √(2 * k * log (2 * k)) ≤ tOf k</code></pre>
+<div class="actions">
+<a href="../../results/2604.01510/d-30a9e72b6bbb6cfb/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L196">Source · L196 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/Audit.lean#L281">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c883819f547d087c">
+<h3><a href="#d-c883819f547d087c">SignRank.theorem_4</a></h3>
+<p>Theorem 4 of arXiv:2604.01510: for k &lt; n/2, coind(S(GHD_k^n)) ≥ t ≥ 2k − 1 − 4√(2k log 2k) = (1 − o_k(1))·2k, with t = tOf k.</p><pre class="source" tabindex="0"><code>theorem theorem_4 (h : 2 * k &lt; n) :
+    CoindexGE (Sign.neg (ghd n k)) (tOf k) ∧
+      (2 * k : ℝ) - 1 - 4 * √(2 * k * log (2 * k)) ≤ tOf k</code></pre>
+<div class="actions">
+<a href="../../results/2604.01510/d-c883819f547d087c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L206">Source · L206 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/Audit.lean#L289">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-143f1e1d1a593869">
+<h3><a href="#d-143f1e1d1a593869">SignRank.le_signRank_of_coindexGE</a></h3>
+<p>A coindex bound for S(GHD_k^n) bounds its sign rank: coind ≤ ind ≤ rank^± − 1.</p><pre class="source" tabindex="0"><code>theorem le_signRank_of_coindexGE {d : ℕ} (hd : CoindexGE (Sign.neg (ghd n k)) d) :
+    d + 1 ≤ signRank (ghd n k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-70a3a9ddf2153a27">
+<h3><a href="#d-70a3a9ddf2153a27">SignRank.theorem_3</a></h3>
+<p>Theorem 3 of arXiv:2604.01510 (Main application): for k &lt; n/2, rank^±(GHD_k^n) ≥ 2k − 4√(2k log 2k) = (1 − o_k(1))·2k.</p><pre class="source" tabindex="0"><code>theorem theorem_3 (h : 2 * k &lt; n) :
+    (2 * k : ℝ) - 4 * √(2 * k * log (2 * k)) ≤ signRank (ghd n k)</code></pre>
+<div class="actions">
+<a href="../../results/2604.01510/d-70a3a9ddf2153a27/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L220">Source · L220 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/Audit.lean#L293">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-47d12050a3b87f06">
+<h3><a href="#d-47d12050a3b87f06">SignRank.theorem_3_ratio</a></h3>
+<p>Theorem 3 of arXiv:2604.01510 with o_k(1) = 4√(log k / k): for 2 ≤ k &lt; n/2, rank^±(GHD_k^n) ≥ (1 − 4√(log k / k))·2k.</p><pre class="source" tabindex="0"><code>theorem theorem_3_ratio (hk : 2 ≤ k) (h : 2 * k &lt; n) :
+    (1 - 4 * √(log k / k)) * (2 * k) ≤ signRank (ghd n k)</code></pre>
+<div class="actions">
+<a href="../../results/2604.01510/d-47d12050a3b87f06/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L230">Source · L230 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/Audit.lean#L297">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6642f3e8b5dc3dd4">
+<h3><a href="#d-6642f3e8b5dc3dd4">SignRank.lemma_5_sharp</a></h3>
+<p>The remark after Lemma 5 of arXiv:2604.01510: the bound of Lemma 5 is essentially sharp, coind(VR(Q_n, k)) ≤ ind(VR(Q_n, k)) ≤ rank^±(GHD_k^n) − 1 ≤ 2k.</p><pre class="source" tabindex="0"><code>theorem lemma_5_sharp (h : 2 * k &lt; n) :
+    IndexLE (vrAction (lt_of_two_mul_lt h)) (2 * k) ∧
+      ∀ d : ℕ, CoindexGE (vrAction (lt_of_two_mul_lt h)) d → d ≤ 2 * k</code></pre>
+<div class="actions">
+<a href="../../results/2604.01510/d-6642f3e8b5dc3dd4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/GHD.lean#L254">Source · L254 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/Audit.lean#L285">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2604.01510/">A Z2-Topological Framework for Sign-rank Lower Bounds</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/2604.01510/">A Z2-Topological Framework for Sign-rank Lower Bounds</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SignRank.Rips/">SignRank.Rips</a><a class="ref" href="../../modules/SignRank.MainLemma/">SignRank.MainLemma</a><a class="ref" href="../../modules/SignRank.GHDUpper/">SignRank.GHDUpper</a><a class="ref" href="../../modules/SignRank.VC/">SignRank.VC</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SignRank.Questions/">SignRank.Questions</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperplaneEOT.GrayCodes · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/HyperplaneEOT/">HyperplaneEOT</a><span>/</span>GrayCodes</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1509.02959 &nbsp; / &nbsp; Module</span>
+<h1>arXiv:1509.02959: Gray codes and equiparting matrices</h1>
+<p>Definition 1.1 and Example 1.2 (ℓ-equiparting matrices), Lemma 4.4 (the two 2-bit Gray codes), Lemma 4.5 (the number of equiparting matrices for k = 2), Lemma 4.6 (Kummer), Lemma 4.7 (the 18 three-bit Gray codes from a vertex and their three classes), Proposition 4.8 (N(2, 3, 5) = 13), Enumeration 4.9 (N(4, 3, 10) = 2015) and the rows k = 3 and k = 4 of Table 1 (Remark 4.10).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import HyperplaneEOT.GrayCodes</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-99281afa7d29197d">
+<h3><a href="#d-99281afa7d29197d">HyperplaneEOT.definition_1_1</a></h3>
+<p>Definition 1.1 of arXiv:1509.02959: A = (A_1, …, A_j) is an ℓ-equiparting matrix if the blocks are Gray codes, the last column of A_i is the first column of A_{i+1}, and one row has transition count d − ℓ while all other rows have transition count d.</p><pre class="source" tabindex="0"><code>theorem definition_1_1 {j k d ℓ : ℕ} (A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2) :
+    IsEquipartingMatrix d ℓ A ↔
+      (∀ i, IsGrayCode (A i)) ∧
+      (∀ i : Fin j, ∀ h : i.1 + 1 &lt; j,
+        A i ⟨2 ^ k - 1, by have := Nat.two_pow_pos k; omega⟩ =
+          A ⟨i.1 + 1, h⟩ ⟨0, Nat.two_pow_pos k⟩) ∧
+      ∃ r, transitionCount A r = d - ℓ ∧ ∀ r&#39;, r&#39; ≠ r → transitionCount A r&#39; = d</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-99281afa7d29197d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L225">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b8f7cd66f9c42a79">
+<h3><a href="#d-b8f7cd66f9c42a79">HyperplaneEOT.exampleRows</a></h3>
+<p>The rows of the matrix of Example 1.2.</p><pre class="source" tabindex="0"><code>def exampleRows : Fin 3 → Fin 16 → ZMod 2 :=
+  ![![0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
+    ![0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1],
+    ![0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1]]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-366793887ce570b4">
+<h3><a href="#d-366793887ce570b4">HyperplaneEOT.exampleMatrix</a></h3>
+<p>The matrix (A_1, A_2) of Example 1.2.</p><pre class="source" tabindex="0"><code>def exampleMatrix : Fin 2 → Fin (2 ^ 3) → Fin 3 → ZMod 2 :=
+  fun i p r =&gt; exampleRows r ⟨8 * i.1 + p.1, by omega⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5e95c0dc9da8478f">
+<h3><a href="#d-5e95c0dc9da8478f">HyperplaneEOT.example_1_2</a></h3>
+<p>Example 1.2 of arXiv:1509.02959: for d = 5, j = 2, ℓ = 1, k = 3 the matrix exampleMatrix is a 1-equiparting matrix; its rows have transition counts 4, 5, 5.</p><pre class="source" tabindex="0"><code>theorem example_1_2 :
+    IsEquipartingMatrix 5 1 exampleMatrix ∧ transitionCount exampleMatrix = ![4, 5, 5]</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-5e95c0dc9da8478f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L230">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-11d8f1fc4c12509a">
+<h3><a href="#d-11d8f1fc4c12509a">HyperplaneEOT.lemma_4_4</a></h3>
+<p>Lemma 4.4 of arXiv:1509.02959: the 2-bit Gray codes starting with the column c are c + (0 1 1 0 / 0 0 1 1) and c + (0 0 1 1 / 0 1 1 0).</p><pre class="source" tabindex="0"><code>theorem lemma_4_4 (c : Fin 2 → ZMod 2) (g : Fin (2 ^ 2) → Fin 2 → ZMod 2) :
+    (IsGrayCode g ∧ g ⟨0, Nat.two_pow_pos 2⟩ = c) ↔
+      g = (fun i =&gt; c + ![![0, 0], ![1, 0], ![1, 1], ![0, 1]] i) ∨
+        g = (fun i =&gt; c + ![![0, 0], ![0, 1], ![1, 1], ![1, 0]] i)</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-11d8f1fc4c12509a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L235">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-af0bd711b7c9d720">
+<h3><a href="#d-af0bd711b7c9d720">HyperplaneEOT.lemma_4_5_i</a></h3>
+<p>Lemma 4.5(1) of arXiv:1509.02959: for j ≥ 1 and 2d = 3j (ℓ = 0) the number of non-equivalent 0-equiparting matrices is ½ C(j, j/2).</p><pre class="source" tabindex="0"><code>theorem lemma_4_5_i {j d : ℕ} (hj : 1 ≤ j) (hd : 2 * d = 3 * j) :
+    numEquiparting j 2 d 0 = j.choose (j / 2) / 2</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-af0bd711b7c9d720/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L240">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8acc546ec700caa9">
+<h3><a href="#d-8acc546ec700caa9">HyperplaneEOT.lemma_4_5_ii</a></h3>
+<p>Lemma 4.5(2) of arXiv:1509.02959: for 2d = 3j + 1 (ℓ = 1) the number of non-equivalent 1-equiparting matrices is C(j, (j+1)/2).</p><pre class="source" tabindex="0"><code>theorem lemma_4_5_ii {j d : ℕ} (hd : 2 * d = 3 * j + 1) :
+    numEquiparting j 2 d 1 = j.choose ((j + 1) / 2)</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-8acc546ec700caa9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L245">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e3385a4f6eb5e854">
+<h3><a href="#d-e3385a4f6eb5e854">HyperplaneEOT.numCarries</a></h3>
+<p>The number of carries when a and b are added in base p: the places i ≥ 1 into which a carry occurs, that is, where the last i digits of a and b add up to at least p^i.</p><pre class="source" tabindex="0"><code>def numCarries (p a b : ℕ) : ℕ :=
+  #{i ∈ Ico 1 (Nat.log p (a + b) + 1) | p ^ i ≤ a % p ^ i + b % p ^ i}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ec00cec19a5b933">
+<h3><a href="#d-0ec00cec19a5b933">HyperplaneEOT.lemma_4_6</a></h3>
+<p>Lemma 4.6 of arXiv:1509.02959 (Kummer): the exponent of the prime p in C(n, m) is the number of carries when m and n − m are added in base p.</p><pre class="source" tabindex="0"><code>theorem lemma_4_6 {p n m : ℕ} (hp : p.Prime) (hmn : m ≤ n) :
+    emultiplicity p (n.choose m) = numCarries p m (n - m)</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-0ec00cec19a5b933/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L250">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7af3321d912e69f7">
+<h3><a href="#d-7af3321d912e69f7">HyperplaneEOT.lemma_4_7_i</a></h3>
+<p>Lemma 4.7(i) of arXiv:1509.02959: there are 18 three-bit Gray codes starting with a given column c; their transition counts are (3,2,2), (3,3,1) or (4,2,1) up to the order of the rows.</p><pre class="source" tabindex="0"><code>theorem lemma_4_7_i (c : Fin 3 → ZMod 2) :
+    Fintype.card {g : Fin (2 ^ 3) → Fin 3 → ZMod 2 //
+        IsGrayCode g ∧ g ⟨0, Nat.two_pow_pos 3⟩ = c} = 18 ∧
+      ∀ g : Fin (2 ^ 3) → Fin 3 → ZMod 2, IsGrayCode g → ∃ σ : Equiv.Perm (Fin 3),
+        transitions g ∘ σ = ![3, 2, 2] ∨ transitions g ∘ σ = ![3, 3, 1] ∨
+          transitions g ∘ σ = ![4, 2, 1]</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-7af3321d912e69f7/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L255">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1e5354db57b63e4a">
+<h3><a href="#d-1e5354db57b63e4a">HyperplaneEOT.lemma_4_7_ii</a></h3>
+<p>Lemma 4.7(ii) of arXiv:1509.02959: there are 3 equivalence classes of 3-bit Gray codes (orbits of W_3), and two Gray codes are equivalent if and only if their transition counts agree up to the order of the rows.</p><pre class="source" tabindex="0"><code>theorem lemma_4_7_ii :
+    Nat.card (MulAction.orbitRel.Quotient (Wk 3) (grayCodes 3)) = 3 ∧
+      ∀ g g&#39; : Fin (2 ^ 3) → Fin 3 → ZMod 2, IsGrayCode g → IsGrayCode g&#39; →
+        ((∃ w : Wk 3, w • g = g&#39;) ↔ ∃ σ : Equiv.Perm (Fin 3), transitions g&#39; = transitions g ∘ σ)</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-1e5354db57b63e4a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L260">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-79375ead188ea065">
+<h3><a href="#d-79375ead188ea065">HyperplaneEOT.proposition_4_8</a></h3>
+<p>Proposition 4.8 of arXiv:1509.02959: there are 13 non-equivalent 1-equiparting matrices of size 3 × (2 · 2^3) (d = 5).</p><pre class="source" tabindex="0"><code>theorem proposition_4_8 : numEquiparting 2 3 5 1 = 13</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-79375ead188ea065/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L119">Source · L119 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L265">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-62cae65f3c7d0a13">
+<h3><a href="#d-62cae65f3c7d0a13">HyperplaneEOT.enumeration_4_9</a></h3>
+<p>Enumeration 4.9 of arXiv:1509.02959: there are 2015 non-equivalent 2-equiparting matrices of size 3 × (4 · 2^3) (d = 10).</p><pre class="source" tabindex="0"><code>theorem enumeration_4_9 : numEquiparting 4 3 10 2 = 2015</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-62cae65f3c7d0a13/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L270">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-485c4704cb671592">
+<h3><a href="#d-485c4704cb671592">HyperplaneEOT.numEquiparting_three_three</a></h3>
+<p>Table 1 of arXiv:1509.02959: N(3, 3, 7) = 60 (ℓ = 0).</p><pre class="source" tabindex="0"><code>theorem numEquiparting_three_three : numEquiparting 3 3 7 0 = 60</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L275">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-05226e83fcf9bc5b">
+<h3><a href="#d-05226e83fcf9bc5b">HyperplaneEOT.numEquiparting_five_three</a></h3>
+<p>Table 1 of arXiv:1509.02959: N(5, 3, 12) = 35040 (ℓ = 1).</p><pre class="source" tabindex="0"><code>theorem numEquiparting_five_three : numEquiparting 5 3 12 1 = 35040</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L133">Source · L133 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L280">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bea634a998e41e83">
+<h3><a href="#d-bea634a998e41e83">HyperplaneEOT.numEquiparting_six_three</a></h3>
+<p>Table 1 of arXiv:1509.02959: N(6, 3, 14) = 185130 (ℓ = 0).</p><pre class="source" tabindex="0"><code>theorem numEquiparting_six_three : numEquiparting 6 3 14 0 = 185130</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L138">Source · L138 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L285">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fdabdc0ef735fd1f">
+<h3><a href="#d-fdabdc0ef735fd1f">HyperplaneEOT.numEquiparting_seven_three</a></h3>
+<p>Table 1 of arXiv:1509.02959: N(7, 3, 17) = 7572908 (ℓ = 2).</p><pre class="source" tabindex="0"><code>theorem numEquiparting_seven_three : numEquiparting 7 3 17 2 = 7572908</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L290">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7d5e5ff302b83243">
+<h3><a href="#d-7d5e5ff302b83243">HyperplaneEOT.numEquiparting_eight_three</a></h3>
+<p>Table 1 of arXiv:1509.02959: N(8, 3, 19) = 132909840 (ℓ = 1).</p><pre class="source" tabindex="0"><code>theorem numEquiparting_eight_three : numEquiparting 8 3 19 1 = 132909840</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L148">Source · L148 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L295">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-280b6e46b1a3fef6">
+<h3><a href="#d-280b6e46b1a3fef6">HyperplaneEOT.numEquiparting_nine_three</a></h3>
+<p>Table 1 of arXiv:1509.02959: N(9, 3, 21) = 732952248 (ℓ = 0).</p><pre class="source" tabindex="0"><code>theorem numEquiparting_nine_three : numEquiparting 9 3 21 0 = 732952248</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L153">Source · L153 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L300">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6d488f599c6dbde6">
+<h3><a href="#d-6d488f599c6dbde6">HyperplaneEOT.numEquiparting_one_four</a></h3>
+<p>Table 1 (Remark 4.10), j = 1, k = 4: N(1, 4, 4) = 16 (ℓ = 1).</p><pre class="source" tabindex="0"><code>theorem numEquiparting_one_four : numEquiparting 1 4 4 1 = 16</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L305">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ffa76b4f3f2ebcdb">
+<h3><a href="#d-ffa76b4f3f2ebcdb">HyperplaneEOT.numEquiparting_two_four</a></h3>
+<p>Table 1 (Remark 4.10), j = 2, k = 4: N(2, 4, 8) = 37964 (ℓ = 2).</p><pre class="source" tabindex="0"><code>theorem numEquiparting_two_four : numEquiparting 2 4 8 2 = 37964</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L169">Source · L169 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L310">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2363c0c08aad455f">
+<h3><a href="#d-2363c0c08aad455f">HyperplaneEOT.remark_4_10</a></h3>
+<p>Remark 4.10 of arXiv:1509.02959, Table 1 for k = 3: N(j, 3, d) for j = 2, …, 9, with d = ⌈7j/3⌉ and ℓ = 3d − 7j.</p><pre class="source" tabindex="0"><code>theorem remark_4_10 :
+    numEquiparting 2 3 5 1 = 13 ∧ numEquiparting 3 3 7 0 = 60 ∧
+      numEquiparting 4 3 10 2 = 2015 ∧ numEquiparting 5 3 12 1 = 35040 ∧
+      numEquiparting 6 3 14 0 = 185130 ∧ numEquiparting 7 3 17 2 = 7572908 ∧
+      numEquiparting 8 3 19 1 = 132909840 ∧ numEquiparting 9 3 21 0 = 732952248</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-2363c0c08aad455f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L178">Source · L178 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L315">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-445bef7a2d786e32">
+<h3><a href="#d-445bef7a2d786e32">HyperplaneEOT.remark_4_10_four</a></h3>
+<p>Remark 4.10 of arXiv:1509.02959, Table 1 for k = 4: N(1, 4, 4) = 16 and N(2, 4, 8) = 37964, with d = ⌈15j/4⌉ and ℓ = 4d − 15j.</p><pre class="source" tabindex="0"><code>theorem remark_4_10_four : numEquiparting 1 4 4 1 = 16 ∧ numEquiparting 2 4 8 2 = 37964</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-445bef7a2d786e32/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/GrayCodes.lean#L189">Source · L189 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L320">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1509.02959/">Hyperplane mass partitions via relative equivariant obstruction theory</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1509.02959/">Hyperplane mass partitions via relative equivariant obstruction theory</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.GrayCodeValues/">TopComb.Combinatorics.GrayCodeValues</a><a class="ref" href="../../modules/TopComb.Combinatorics.GrayCodeFour/">TopComb.Combinatorics.GrayCodeFour</a><span class="ref muted">Mathlib.Data.Nat.Multiplicity</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

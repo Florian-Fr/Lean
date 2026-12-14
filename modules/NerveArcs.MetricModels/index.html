@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NerveArcs.MetricModels · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/NerveArcs/">NerveArcs</a><span>/</span>MetricModels</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1410.4336 &nbsp; / &nbsp; Module</span>
+<h1>Closed metric models on the circle</h1>
+<p>Equations (2) and (3) of arXiv:1410.4336 use the quotient metric on ℝ/ℤ and closed balls. The definitions here keep the vertices indexed, so the equally spaced point family identifies the metric models with complexes on Fin n, including radius zero.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NerveArcs.MetricModels</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b3fa35b2ed392e69">
+<h3><a href="#d-b3fa35b2ed392e69">NerveArcs.closedCechComplex</a></h3>
+<p>The closed Čech complex of an indexed family, using balls in the ambient metric space.</p><pre class="source" tabindex="0"><code>def closedCechComplex {ι X : Type*} [PseudoMetricSpace X]
+    (p : ι → X) (r : ℝ) (hr : 0 ≤ r) : AbstractSimplicialComplex ι :=
+  nerve (fun i =&gt; Metric.closedBall (p i) r) fun i =&gt;
+    ⟨p i, Metric.mem_closedBall_self hr⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-671e623805d77ba8">
+<h3><a href="#d-671e623805d77ba8">NerveArcs.closedRipsComplex</a></h3>
+<p>The closed Vietoris–Rips complex of an indexed family; its distance condition is ≤ r.</p><pre class="source" tabindex="0"><code>def closedRipsComplex {ι X : Type*} [PseudoMetricSpace X]
+    (p : ι → X) (r : ℝ) (hr : 0 ≤ r) : AbstractSimplicialComplex ι where
+  faces := {σ | σ.Nonempty ∧ ∀ i ∈ σ, ∀ j ∈ σ, dist (p i) (p j) ≤ r}
+  isRelLowerSet_faces := fun {_} ⟨hne, hσ⟩ =&gt;
+    ⟨hne, fun _ hτσ hτ =&gt; ⟨hτ, fun i hi j hj =&gt; hσ i (hτσ hi) j (hτσ hj)⟩⟩
+  singleton_mem i := by simpa using hr</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f6be0276dce94a65">
+<h3><a href="#d-f6be0276dce94a65">NerveArcs.evenPoint</a></h3>
+<p>The equally spaced points i/n in the circle of circumference one.</p><pre class="source" tabindex="0"><code>def evenPoint (n : ℕ) [NeZero n] : Fin n →+ UnitAddCircle :=
+  (ZMod.toAddCircle (N := n)).comp (ZMod.finEquiv n).toAddMonoidHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56464edf41a4f1ee">
+<h3><a href="#d-56464edf41a4f1ee">NerveArcs.evenPoint_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem evenPoint_apply {n : ℕ} [NeZero n] (i : Fin n) :
+    evenPoint n i = ((i.val / n : ℝ) : UnitAddCircle)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9598a13eb8584514">
+<h3><a href="#d-9598a13eb8584514">NerveArcs.evenPoint_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem evenPoint_injective (n : ℕ) [NeZero n] : Function.Injective (evenPoint n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd164bdadbee2862">
+<h3><a href="#d-fd164bdadbee2862">NerveArcs.dist_evenPoint</a></h3>
+<p>Circle distance between two evenly spaced points, measured in steps around the cycle.</p><pre class="source" tabindex="0"><code>theorem dist_evenPoint {n : ℕ} [NeZero n] (i j : Fin n) :
+    dist (evenPoint n i) (evenPoint n j) =
+      (min (i - j).val (n - (i - j).val) : ℕ) / (n : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a865b557d12f6e0">
+<h3><a href="#d-6a865b557d12f6e0">NerveArcs.dist_evenPoint_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_evenPoint_le {n k : ℕ} [NeZero n] (i j : Fin n) :
+    dist (evenPoint n i) (evenPoint n j) ≤ (k : ℝ) / n ↔
+      (j - i).val ≤ k ∨ (i - j).val ≤ k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-759079a5613831cc">
+<h3><a href="#d-759079a5613831cc">NerveArcs.equation_3_rips</a></h3>
+<p>Equation (3) of arXiv:1410.4336, the closed metric Vietoris–Rips identification.</p><pre class="source" tabindex="0"><code>theorem equation_3_rips (n k : ℕ) [NeZero n] :
+    closedRipsComplex (evenPoint n) ((k : ℝ) / n) (by positivity) = cliqueComplex n k</code></pre>
+<div class="actions">
+<a href="../../results/1410.4336/d-759079a5613831cc/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L212">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b079b7b0a321895f">
+<h3><a href="#d-b079b7b0a321895f">NerveArcs.cliqueModel_simplex</a></h3>
+<p>The simplex regime after Equation (3) of arXiv:1410.4336.</p><pre class="source" tabindex="0"><code>theorem cliqueModel_simplex {n k : ℕ} [NeZero n] (h : n / 2 ≤ k) :
+    cliquePre n k = simplex Finset.univ</code></pre>
+<div class="actions">
+<a href="../../results/1410.4336/d-b079b7b0a321895f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L230">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-505f68965932a043">
+<h3><a href="#d-505f68965932a043">NerveArcs.nerveModel_le_cliqueModel</a></h3>
+<p>The first inclusion of Remark 8.6 of arXiv:1410.4336.</p><pre class="source" tabindex="0"><code>theorem nerveModel_le_cliqueModel (n k : ℕ) [NeZero n] :
+    nervePre n k ≤ cliquePre n k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L239">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f67e46f99e5a003e">
+<h3><a href="#d-f67e46f99e5a003e">NerveArcs.cliqueModel_le_nerveModel</a></h3>
+<p>The second inclusion of Remark 8.6 of arXiv:1410.4336.</p><pre class="source" tabindex="0"><code>theorem cliqueModel_le_nerveModel (n k : ℕ) [NeZero n] :
+    cliquePre n k ≤ nervePre n (2 * k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L115">Source · L115 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L248">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8d8895807550c7c4">
+<h3><a href="#d-8d8895807550c7c4">NerveArcs.remark_8_6</a></h3>
+<p>Remark 8.6 of arXiv:1410.4336: N(n,k) ≤ N̄(n,k) ≤ N(n,2k).</p><pre class="source" tabindex="0"><code>theorem remark_8_6 (n k : ℕ) [NeZero n] :
+    nervePre n k ≤ cliquePre n k ∧ cliquePre n k ≤ nervePre n (2 * k)</code></pre>
+<div class="actions">
+<a href="../../results/1410.4336/d-8d8895807550c7c4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L138">Source · L138 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L257">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-70a4a861f1b3fdc4">
+<h3><a href="#d-70a4a861f1b3fdc4">NerveArcs.closedBall_eq_image_Icc</a></h3>
+<p>Closed balls in ℝ/ℤ are images of real closed intervals, including radius zero.</p><pre class="source" tabindex="0"><code>theorem closedBall_eq_image_Icc (c r : ℝ) :
+    Metric.closedBall (c : UnitAddCircle) r =
+      (fun t : ℝ =&gt; (t : UnitAddCircle)) &#39;&#39; Set.Icc (c - r) (c + r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L266">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6b1eb8f12d2a7191">
+<h3><a href="#d-6b1eb8f12d2a7191">NerveArcs.evenArc</a></h3>
+<p>The evenly spaced closed arc [i/n,(i+k)/n] in Equations (2) and (3).</p><pre class="source" tabindex="0"><code>def evenArc (n k : ℕ) [NeZero n] (i : Fin n) : Set UnitAddCircle :=
+  (fun t : ℝ =&gt; (t : UnitAddCircle)) &#39;&#39;
+    Set.Icc ((i.val : ℝ) / n) (((i.val : ℝ) + k) / n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba5a36c0bde54307">
+<h3><a href="#d-ba5a36c0bde54307">NerveArcs.evenArc_eq_closedBall</a></h3>
+<pre class="source" tabindex="0"><code>theorem evenArc_eq_closedBall {n k : ℕ} [NeZero n] (i : Fin n) :
+    evenArc n k i = Metric.closedBall
+      (evenPoint n i + ((k / (2 * n) : ℝ) : UnitAddCircle)) (k / (2 * n) : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f9d476a16b84aa17">
+<h3><a href="#d-f9d476a16b84aa17">NerveArcs.evenArc_nonempty</a></h3>
+<pre class="source" tabindex="0"><code>theorem evenArc_nonempty {n k : ℕ} [NeZero n] (i : Fin n) :
+    (evenArc n k i).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b01aceab7df78471">
+<h3><a href="#d-b01aceab7df78471">NerveArcs.nerve_evenArc_eq_closedCech</a></h3>
+<p>A uniform rotation identifies the arc nerve with the closed-ball nerve in Equation (2).</p><pre class="source" tabindex="0"><code>theorem nerve_evenArc_eq_closedCech (n k : ℕ) [NeZero n] :
+    nerve (evenArc n k) evenArc_nonempty =
+      closedCechComplex (evenPoint n) (k / (2 * n) : ℝ) (by positivity)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L275">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8a0576b3e966a8f7">
+<h3><a href="#d-8a0576b3e966a8f7">NerveArcs.equation_2_cech</a></h3>
+<p>Equation (2) of arXiv:1410.4336: the closed Čech complex at radius k/(2n) on n equally spaced points is N(n,k).</p><pre class="source" tabindex="0"><code>theorem equation_2_cech {n k : ℕ} [NeZero n] (hk : k &lt; n) :
+    closedCechComplex (evenPoint n) (k / (2 * n) : ℝ) (by positivity) = nerveComplex n k</code></pre>
+<div class="actions">
+<a href="../../results/1410.4336/d-8a0576b3e966a8f7/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L209">Source · L209 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L194">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-944ebd663592ef74">
+<h3><a href="#d-944ebd663592ef74">NerveArcs.equation_2_arcs</a></h3>
+<p>Equation (2) of arXiv:1410.4336, the equally spaced arc nerve identification.</p><pre class="source" tabindex="0"><code>theorem equation_2_arcs {n k : ℕ} [NeZero n] (hk : k &lt; n) :
+    nerve (evenArc n k) evenArc_nonempty = nerveComplex n k</code></pre>
+<div class="actions">
+<a href="../../results/1410.4336/d-944ebd663592ef74/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L268">Source · L268 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L203">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-31b3b84f140b8b6e">
+<h3><a href="#d-31b3b84f140b8b6e">NerveArcs.nerveModel_oneSkeleton</a></h3>
+<p>The graph of the standard nerve is the distance power of the cycle.</p><pre class="source" tabindex="0"><code>theorem nerveModel_oneSkeleton (n k : ℕ) [NeZero n] :
+    (nerveComplex n k).oneSkeleton = cyclePower n k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L273">Source · L273 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27de60b6e3642b19">
+<h3><a href="#d-27de60b6e3642b19">NerveArcs.equation_3_arcs</a></h3>
+<p>Equation (3) of arXiv:1410.4336, the equally spaced arc clique identification.</p><pre class="source" tabindex="0"><code>theorem equation_3_arcs {n k : ℕ} [NeZero n] (hk : k &lt; n) :
+    (nerve (evenArc n k) evenArc_nonempty).flagClosure = cliqueComplex n k</code></pre>
+<div class="actions">
+<a href="../../results/1410.4336/d-27de60b6e3642b19/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/MetricModels.lean#L280">Source · L280 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L221">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1410.4336/">Nerve complexes of circular arcs</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1410.4336/">Nerve complexes of circular arcs</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NerveArcs.Models/">NerveArcs.Models</a><a class="ref" href="../../modules/TopComb.Circle.Arcs/">TopComb.Circle.Arcs</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NerveArcs.Examples/">NerveArcs.Examples</a><a class="ref" href="../../modules/NerveArcs.HomotopyTypes/">NerveArcs.HomotopyTypes</a><a class="ref" href="../../modules/NerveArcs.MetricArcs/">NerveArcs.MetricArcs</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

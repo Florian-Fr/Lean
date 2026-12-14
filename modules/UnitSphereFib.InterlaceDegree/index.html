@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnitSphereFib.InterlaceDegree · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/UnitSphereFib/">UnitSphereFib</a><span>/</span>InterlaceDegree</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2210.13981 &nbsp; / &nbsp; Module</span>
+<h1>Interlacing with a fixed fiber is locally constant</h1>
+<p>Let S₁, S₂ be disjoint unit n-spheres in ℝ^d, n + 2 ≤ d, let e parametrize S₁ and let T : ℝ × W₂ᗮ → ℝ^{n+1} be an injective linear map. With Ψ = T ∘ normalMap S₂, which vanishes exactly on S₂, the map y ↦ Ψ(c₁ + e y) / ‖Ψ(c₁ + e y)‖ of the unit sphere of ℝ^{n+1} has odd degree iff S₁ and S₂ are interlaced: if they are, the degree is odd (UnitSphere.odd_sphereDegree_of_isInterlaced); if not, S₁ contracts in ℝ^d ∖ S₂ (UnitSphere.nullhomotopicIn_of_not_isInterlaced) and the degree is 0.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import UnitSphereFib.InterlaceDegree</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2210.13981/UnitSphereFib/InterlaceDegree.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-0664bb142075600f">
+<h3><a href="#d-0664bb142075600f">UnitSphereFib.UnitSphere.odd_sphereDegree_iff_isInterlaced</a></h3>
+<p>The degree criterion for interlacing. Let S₁, S₂ be disjoint unit n-spheres in ℝ^d, n + 2 ≤ d, e a parametrization of S₁ and T : ℝ × W₂ᗮ → ℝ^{n+1} an injective linear map. The map y ↦ Ψ(c₁ + e y) / ‖Ψ(c₁ + e y)‖, Ψ = T ∘ normalMap S₂, of the unit sphere of ℝ^{n+1} to itself has odd degree iff S₁ and S₂ are interlaced.</p><pre class="source" tabindex="0"><code>theorem odd_sphereDegree_iff_isInterlaced (hd : n + 2 ≤ d)
+    (hdisj : Disjoint S₁.carrier S₂.carrier) {e : Euc (n + 1) →ₗᵢ[ℝ] Euc d} (he : S₁.IsParam e)
+    (T : (ℝ × S₂.planeᗮ) →L[ℝ] Euc (n + 1)) (hT : Function.Injective T)
+    (φ : C(sphere (0 : Euc (n + 1)) 1, sphere (0 : Euc (n + 1)) 1))
+    (hφ : ∀ y, (φ y : Euc (n + 1)) =
+      ‖T (S₂.normalMap (S₁.param e y))‖⁻¹ • T (S₂.normalMap (S₁.param e y))) :
+    Odd φ.sphereDegree ↔ IsInterlaced S₁ S₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2210.13981/UnitSphereFib/InterlaceDegree.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-87af3a82e94dd48a">
+<h3><a href="#d-87af3a82e94dd48a">UnitSphereFib.UnitSphere.normalTransfer</a></h3>
+<p>The linear map (r, b) ↦ A (r, π_{W₀ᗮ} b) on ℝ × Wᗮ, W the subspace of S.</p><pre class="source" tabindex="0"><code>def normalTransfer {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (W₀ : Submodule ℝ (Euc d)) (A : (ℝ × W₀ᗮ) →L[ℝ] V) (S : UnitSphere d n) :
+    (ℝ × S.planeᗮ) →L[ℝ] V :=
+  A.comp ((ContinuousLinearMap.id ℝ ℝ).prodMap
+    (W₀ᗮ.orthogonalProjectionOnto.comp S.planeᗮ.subtypeL))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2210.13981/UnitSphereFib/InterlaceDegree.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9370f2cac55bac59">
+<h3><a href="#d-9370f2cac55bac59">UnitSphereFib.UnitSphere.normalTransfer_normalMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem normalTransfer_normalMap {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (W₀ : Submodule ℝ (Euc d)) (A : (ℝ × W₀ᗮ) →L[ℝ] V) (S : UnitSphere d n) (z : Euc d) :
+    normalTransfer W₀ A S (S.normalMap z) =
+      A (‖S.plane.starProjection (z - S.center)‖ ^ 2 - 1,
+        W₀ᗮ.orthogonalProjectionOnto
+          (z - S.center - S.plane.starProjection (z - S.center)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2210.13981/UnitSphereFib/InterlaceDegree.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3193c9475548ceb2">
+<h3><a href="#d-3193c9475548ceb2">UnitSphereFib.UnitSphere.injective_orthogonalProjectionOnto_comp</a></h3>
+<p>If the projection onto the subspace of S is close to the projection onto W₀, then the projection onto W₀ᗮ is injective on the orthogonal complement of the subspace of S.</p><pre class="source" tabindex="0"><code>theorem injective_orthogonalProjectionOnto_comp (W₀ : Submodule ℝ (Euc d)) (S : UnitSphere d n)
+    (h : ‖S.plane.starProjection - W₀.starProjection‖ &lt; 1) :
+    Function.Injective (W₀ᗮ.orthogonalProjectionOnto.comp S.planeᗮ.subtypeL)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2210.13981/UnitSphereFib/InterlaceDegree.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95bb47d320ed8313">
+<h3><a href="#d-95bb47d320ed8313">UnitSphereFib.UnitSphere.injective_normalTransfer</a></h3>
+<pre class="source" tabindex="0"><code>theorem injective_normalTransfer {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (W₀ : Submodule ℝ (Euc d)) {A : (ℝ × W₀ᗮ) →L[ℝ] V} (hA : Function.Injective A)
+    (S : UnitSphere d n) (h : ‖S.plane.starProjection - W₀.starProjection‖ &lt; 1) :
+    Function.Injective (normalTransfer W₀ A S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2210.13981/UnitSphereFib/InterlaceDegree.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-68f7fa6fdda3f95d">
+<h3><a href="#d-68f7fa6fdda3f95d">UnitSphereFib.IsFibration.disjoint_carrier</a></h3>
+<p>A point of E off the fiber F p lies on a fiber disjoint from F p.</p><pre class="source" tabindex="0"><code>theorem disjoint_carrier (hF : IsFibration E n F) {p x : Euc d} (hp : p ∈ E) (hx : x ∈ E)
+    (hxp : x ∉ (F p).carrier) : Disjoint (F p).carrier (F x).carrier</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2210.13981/UnitSphereFib/InterlaceDegree.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85ed75c4d36b4182">
+<h3><a href="#d-85ed75c4d36b4182">UnitSphereFib.IsFibration.eventually_isInterlaced_iff</a></h3>
+<p>Near a point x₀ ∈ E ∖ F p, the fibers are interlaced with F p iff F x₀ is.</p><pre class="source" tabindex="0"><code>theorem eventually_isInterlaced_iff (hd : d = 2 * n + 1) (hn : 1 ≤ n) (hE : IsOpen E)
+    (hF : IsFibration E n F) {p x₀ : Euc d} (hp : p ∈ E) (hx₀ : x₀ ∈ E)
+    (hx₀p : x₀ ∉ (F p).carrier) :
+    ∀ᶠ x in 𝓝 x₀, (IsInterlaced (F p) (F x) ↔ IsInterlaced (F p) (F x₀))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2210.13981/UnitSphereFib/InterlaceDegree.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b01824dcef531b3">
+<h3><a href="#d-1b01824dcef531b3">UnitSphereFib.isLocallyConstant_isInterlaced</a></h3>
+<p>Interlacing with a fiber is locally constant. In a unit n-sphere fibration of an open E ⊆ ℝ^{2n+1}, n ≥ 1, whether the fiber through x is interlaced with a fixed fiber F p is locally constant on E ∖ F p.</p><pre class="source" tabindex="0"><code>theorem isLocallyConstant_isInterlaced {E : Set (Euc (2 * n + 1))}
+    {F : Euc (2 * n + 1) → UnitSphere (2 * n + 1) n} (hn : 1 ≤ n) (hE : IsOpen E)
+    (hF : IsFibration E n F) {p : Euc (2 * n + 1)} (hp : p ∈ E) :
+    IsLocallyConstant (fun x : ↥(E \ (F p).carrier) =&gt; IsInterlaced (F p) (F x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2210.13981/UnitSphereFib/InterlaceDegree.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2210.13981/">Unit sphere fibrations in Euclidean space</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/UnitSphereFib.LinkingDegree/">UnitSphereFib.LinkingDegree</a><a class="ref" href="../../modules/UnitSphereFib.Transversal/">UnitSphereFib.Transversal</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/UnitSphereFib.Punctured/">UnitSphereFib.Punctured</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

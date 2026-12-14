@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Obstruction.LocalIndex · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>LocalIndex</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Brouwer degree as a sum of local indices</h1>
+<p>For a continuous map on an open subset of a finite-dimensional real normed space, the Brouwer degree at a point with finite preimage is the sum of the local homological indices at its preimages. Together with the boundary-degree formula, this is the local-degree identity of Lemma 2.1 of arXiv:1902.00935.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Obstruction.LocalIndex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Obstruction/LocalIndex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-ac6eff0e9926ef60">
+<h3><a href="#d-ac6eff0e9926ef60">TopComb.brouwerCoordinateDomain</a></h3>
+<p>An open domain in the fixed Euclidean coordinates used to compute degree.</p><pre class="source" tabindex="0"><code>def brouwerCoordinateDomain {Ω : Set E} (hΩ : IsOpen Ω) :
+    Opens (EuclideanSpace ℝ (Fin (finrank ℝ E))) :=
+  ⟨euclidCoord E &#39;&#39; Ω, (euclidCoord E).toHomeomorph.isOpen_image.mpr hΩ⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Obstruction/LocalIndex.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd869aadd24f795b">
+<h3><a href="#d-dd869aadd24f795b">TopComb.brouwerCoordinateMap</a></h3>
+<p>The restriction of a continuous map to its open domain in Euclidean coordinates.</p><pre class="source" tabindex="0"><code>def brouwerCoordinateMap {f : E → E} {Ω : Set E} (hΩ : IsOpen Ω)
+    (hf : ContinuousOn f Ω) :
+    C(brouwerCoordinateDomain hΩ, EuclideanSpace ℝ (Fin (finrank ℝ E))) :=
+  ⟨fun y =&gt; euclidCoord E (f ((euclidCoord E).symm y.val)),
+    (euclidCoord E).continuous.comp &lt;| hf.comp_continuous
+      ((euclidCoord E).symm.continuous.comp continuous_subtype_val) fun y =&gt; by
+        obtain ⟨x, hx, hxy⟩ := y.property
+        rwa [← hxy, ContinuousLinearEquiv.symm_apply_apply]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Obstruction/LocalIndex.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b94cf780618a450b">
+<h3><a href="#d-b94cf780618a450b">TopComb.brouwerLocalIndex</a></h3>
+<p>The local homological index of a map on an open domain, with value zero outside the domain. The same Euclidean orientation is used on source and target.</p><pre class="source" tabindex="0"><code>def brouwerLocalIndex {f : E → E} {Ω : Set E} (hΩ : IsOpen Ω)
+    (hf : ContinuousOn f Ω) (x : E) : ℤ := by
+  classical
+  exact if hx : x ∈ Ω then
+    ((euclidOrientation (finrank ℝ E)).comap
+      (brouwerCoordinateDomain hΩ).isOpenEmbedding&#39;).localIndex
+        (euclidOrientation (finrank ℝ E)) (brouwerCoordinateMap hΩ hf)
+        ⟨euclidCoord E x, ⟨x, hx, rfl⟩⟩
+  else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Obstruction/LocalIndex.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/RamosDegree.lean#L16">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-81ac0cb9afb73192">
+<h3><a href="#d-81ac0cb9afb73192">TopComb.brouwerDegree_eq_sum_localIndex</a></h3>
+<p>The local-index sum in Lemma 2.1 of arXiv:1902.00935. Finiteness of the fiber suffices; the map need not be differentiable or a local homeomorphism at its preimages.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_eq_sum_localIndex {f : E → E} {Ω : Set E} {p : E}
+    (hΩ : IsOpen Ω) (hf : ContinuousOn f Ω) (hfin : {x ∈ Ω | f x = p}.Finite) :
+    brouwerDegree f Ω p = ∑ x ∈ hfin.toFinset, brouwerLocalIndex hΩ hf x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Obstruction/LocalIndex.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/RamosDegree.lean#L24">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Obstruction.DegreeCalculus/">TopComb.Obstruction.DegreeCalculus</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/StiefelBU.Degree/">StiefelBU.Degree</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

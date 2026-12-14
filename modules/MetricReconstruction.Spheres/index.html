@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.Spheres · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span>/</span>Spheres</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>Vietoris–Rips thickenings of spheres at small scales: Proposition 5.3 of arXiv:1706.04876</h1>
+<p>Let S be the unit sphere of a finite-dimensional real inner product space E of positive dimension, with the geodesic (angular) metric (TopComb.Discontinuity.AngSphere E); for E = ℝ^{n+1} this is S^n. For a law μ = Σ λᵢ δ_{xᵢ} on S, f(μ) = Σ λᵢ xᵢ ∈ E (sphereMean), and π is the radial projection. Proposition 5.3 says that πf is a homotopy equivalence from VR^m(S; r) to S, with homotopy inverse the Dirac embedding, for 0 &lt; r below the regular-simplex angle.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.Spheres</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9983a02ae8719cc1">
+<h3><a href="#d-9983a02ae8719cc1">MetricReconstruction.sphereMean</a></h3>
+<p>The vector Σ λᵢ xᵢ ∈ E of a law Σ λᵢ δ_{xᵢ} on the unit sphere of E (the map f of Section 5 of arXiv:1706.04876).</p><pre class="source" tabindex="0"><code>def sphereMean (μ : FiniteProbability (AngSphere E)) : E :=
+  μ.weights.sum fun x t =&gt; t • (x : E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0743438c6245a43c">
+<h3><a href="#d-0743438c6245a43c">MetricReconstruction.inner_sphereMean</a></h3>
+<pre class="source" tabindex="0"><code>theorem inner_sphereMean (v : E) (μ : FiniteProbability (AngSphere E)) :
+    inner ℝ v (sphereMean μ) = μ.linearExt fun x : AngSphere E =&gt; inner ℝ v (x : E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc58fcc7abbd68d4">
+<h3><a href="#d-cc58fcc7abbd68d4">MetricReconstruction.norm_sphereMean_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_sphereMean_le (μ : FiniteProbability (AngSphere E)) : ‖sphereMean μ‖ ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e2be7b7a4b22570">
+<h3><a href="#d-6e2be7b7a4b22570">MetricReconstruction.dist_normalize_sphereMean_le</a></h3>
+<p>If the support of a law on the sphere has angular diameter at most ρ ≤ π/2 and its mean is nonzero, the radial projection of the mean is within angle ρ of every support point.</p><pre class="source" tabindex="0"><code>theorem dist_normalize_sphereMean_le (μ : FiniteProbability (AngSphere E)) {ρ : ℝ}
+    (hρ : ρ ≤ π / 2) (hμ : ∀ x ∈ μ.weights.support, ∀ y ∈ μ.weights.support, dist x y ≤ ρ)
+    (hm : sphereMean μ ≠ 0) {x : AngSphere E} (hx : x ∈ μ.weights.support) :
+    dist x (AngSphere.normalize (sphereMean μ) hm) ≤ ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/Audit.lean#L586">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a0253bc50c95f480">
+<h3><a href="#d-a0253bc50c95f480">MetricReconstruction.half_pi_lt_arccos</a></h3>
+<p>π/2 lies below the regular-simplex angle arccos(−1/dim E).</p><pre class="source" tabindex="0"><code>theorem half_pi_lt_arccos (hdim : 0 &lt; Module.finrank ℝ E) :
+    π / 2 &lt; arccos (-1 / (Module.finrank ℝ E : ℝ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e5105cb095b9cf7">
+<h3><a href="#d-0e5105cb095b9cf7">MetricReconstruction.toMetricThickening</a></h3>
+<p>A law of K^m as a law of VR^m_≤(S; r), when the faces of K have diameter at most r.</p><pre class="source" tabindex="0"><code>def toMetricThickening (μ : ComplexThickening K) : MetricThickening (AngSphere E) r :=
+  ⟨μ.1, hK _ μ.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9be5ea9053795f78">
+<h3><a href="#d-9be5ea9053795f78">MetricReconstruction.continuous_toMetricThickening</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_toMetricThickening : Continuous (toMetricThickening K hK)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e83ccc26f9ac6ca3">
+<h3><a href="#d-e83ccc26f9ac6ca3">MetricReconstruction.sphereMean_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereMean_ne_zero (hdim : 0 &lt; Module.finrank ℝ E)
+    (hr : r &lt; arccos (-1 / (Module.finrank ℝ E : ℝ))) (μ : ComplexThickening K) :
+    sphereMean μ.1 ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-87f75c8e7dc6e4db">
+<h3><a href="#d-87f75c8e7dc6e4db">MetricReconstruction.sphereProjection</a></h3>
+<p>The map πf : K^m → S, μ ↦ f(μ)/‖f(μ)‖.</p><pre class="source" tabindex="0"><code>def sphereProjection (hdim : 0 &lt; Module.finrank ℝ E)
+    (hr : r &lt; arccos (-1 / (Module.finrank ℝ E : ℝ))) : C(ComplexThickening K, AngSphere E) :=
+  (MetricThickening.normalizedBarycenter hdim hr).comp
+    ⟨toMetricThickening K hK, continuous_toMetricThickening K hK⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6416d51daefc83a">
+<h3><a href="#d-e6416d51daefc83a">MetricReconstruction.sphereProjection_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereProjection_apply (hdim : 0 &lt; Module.finrank ℝ E)
+    (hr : r &lt; arccos (-1 / (Module.finrank ℝ E : ℝ))) (μ : ComplexThickening K) :
+    sphereProjection K hK hdim hr μ =
+      AngSphere.normalize (sphereMean μ.1) (sphereMean_ne_zero K hK hdim hr μ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c580f1a6ee4ba00a">
+<h3><a href="#d-c580f1a6ee4ba00a">MetricReconstruction.sphereHomotopyEquiv</a></h3>
+<p>πf is a homotopy equivalence with homotopy inverse the Dirac embedding, when every simplex σ of K together with the point πf(μ) of a law μ supported on σ is a simplex.</p><pre class="source" tabindex="0"><code>def sphereHomotopyEquiv (hdim : 0 &lt; Module.finrank ℝ E) (hr0 : 0 ≤ r)
+    (hr : r &lt; arccos (-1 / (Module.finrank ℝ E : ℝ))) (hsing : ∀ x : AngSphere E, {x} ∈ K)
+    (hstar : ∀ μ : ComplexThickening K,
+      μ.1.weights.support ∪ {sphereProjection K hK hdim hr μ} ∈ K) :
+    ComplexThickening K ≃ₕ AngSphere E := by
+  classical
+  exact retractionHomotopyEquiv K hsing (sphereProjection K hK hdim hr)
+    (fun x =&gt; MetricThickening.normalizedBarycenter_dirac hdim hr hr0 x) hstar</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L130">Source · L130 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/Audit.lean#L595">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9350da57cc0052f6">
+<h3><a href="#d-9350da57cc0052f6">MetricReconstruction.dist_le_of_mem_union_singleton</a></h3>
+<p>A finite set together with a point within distance ρ of all its points has diameter at most ρ when the set does.</p><pre class="source" tabindex="0"><code>theorem dist_le_of_mem_union_singleton [DecidableEq (AngSphere E)] {s : Finset (AngSphere E)}
+    {z : AngSphere E} {ρ : ℝ} (hρ : 0 ≤ ρ) (hs : ∀ x ∈ s, ∀ y ∈ s, dist x y ≤ ρ)
+    (hz : ∀ x ∈ s, dist x z ≤ ρ) : ∀ x ∈ s ∪ {z}, ∀ y ∈ s ∪ {z}, dist x y ≤ ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6b91292b987cfd1">
+<h3><a href="#d-e6b91292b987cfd1">MetricReconstruction.proposition_5_3_le</a></h3>
+<p>Proposition 5.3 of arXiv:1706.04876 for 0 &lt; r ≤ π/2, convention ≤: the map πf : VR^m_≤(S; r) → S is a homotopy equivalence, with homotopy inverse the Dirac embedding.</p><pre class="source" tabindex="0"><code>theorem proposition_5_3_le (hdim : 0 &lt; Module.finrank ℝ E) {r : ℝ} (hr0 : 0 &lt; r)
+    (hr : r ≤ π / 2) :
+    ∃ e : ComplexThickening (vietorisRipsLe (AngSphere E) r) ≃ₕ AngSphere E,
+      (∀ μ, ∃ hm : sphereMean μ.1 ≠ 0, e.toFun μ = AngSphere.normalize (sphereMean μ.1) hm) ∧
+      ∀ x, e.invFun x = ComplexThickening.diracMap (singleton_mem_vietorisRipsLe hr0.le) x</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-e6b91292b987cfd1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L152">Source · L152 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/Audit.lean#L604">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0b708796da89106c">
+<h3><a href="#d-0b708796da89106c">MetricReconstruction.proposition_5_3_lt</a></h3>
+<p>Proposition 5.3 of arXiv:1706.04876 for 0 &lt; r ≤ π/2, convention &lt;: the map πf : VR^m_&lt;(S; r) → S is a homotopy equivalence, with homotopy inverse the Dirac embedding.</p><pre class="source" tabindex="0"><code>theorem proposition_5_3_lt (hdim : 0 &lt; Module.finrank ℝ E) {r : ℝ} (hr0 : 0 &lt; r)
+    (hr : r ≤ π / 2) :
+    ∃ e : ComplexThickening (vietorisRipsLt (AngSphere E) r) ≃ₕ AngSphere E,
+      (∀ μ, ∃ hm : sphereMean μ.1 ≠ 0, e.toFun μ = AngSphere.normalize (sphereMean μ.1) hm) ∧
+      ∀ x, e.invFun x = ComplexThickening.diracMap (singleton_mem_vietorisRipsLt hr0) x</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-0b708796da89106c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/Audit.lean#L613">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-50fabf5c8a4464a7">
+<h3><a href="#d-50fabf5c8a4464a7">MetricReconstruction.half_angle_mem_Icc</a></h3>
+<p>The chordal distance is 2 sin(θ/2) for the angle θ, and θ/2 lies in [−π/2, π/2].</p><pre class="source" tabindex="0"><code>theorem half_angle_mem_Icc (x y : Metric.sphere (0 : E) 1) :
+    dist (AngSphere.ofSphere x) (AngSphere.ofSphere y) / 2 ∈ Set.Icc (-(π / 2)) (π / 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e1ddb5c72924faf">
+<h3><a href="#d-4e1ddb5c72924faf">MetricReconstruction.chord_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem chord_eq (x y : Metric.sphere (0 : E) 1) :
+    dist x y = 2 * sin (dist (AngSphere.ofSphere x) (AngSphere.ofSphere y) / 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c9f79083a957767">
+<h3><a href="#d-0c9f79083a957767">MetricReconstruction.arcsin_half_mem_Icc</a></h3>
+<pre class="source" tabindex="0"><code>theorem arcsin_half_mem_Icc (c : ℝ) : arcsin (c / 2) ∈ Set.Icc (-(π / 2)) (π / 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-548300a37de741b4">
+<h3><a href="#d-548300a37de741b4">MetricReconstruction.chord_le_iff</a></h3>
+<p>For 0 ≤ c ≤ 2, a chordal distance is at most c exactly when the angle is at most 2 arcsin(c/2).</p><pre class="source" tabindex="0"><code>theorem chord_le_iff {c : ℝ} (hc0 : 0 ≤ c) (hc : c ≤ 2) (x y : Metric.sphere (0 : E) 1) :
+    dist x y ≤ c ↔ dist (AngSphere.ofSphere x) (AngSphere.ofSphere y) ≤ 2 * arcsin (c / 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3bde601aecc69c9">
+<h3><a href="#d-e3bde601aecc69c9">MetricReconstruction.chord_lt_iff</a></h3>
+<p>For 0 ≤ c ≤ 2, a chordal distance is less than c exactly when the angle is less than 2 arcsin(c/2).</p><pre class="source" tabindex="0"><code>theorem chord_lt_iff {c : ℝ} (hc0 : 0 ≤ c) (hc : c ≤ 2) (x y : Metric.sphere (0 : E) 1) :
+    dist x y &lt; c ↔ dist (AngSphere.ofSphere x) (AngSphere.ofSphere y) &lt; 2 * arcsin (c / 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L227">Source · L227 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bbd5e87a36afdf53">
+<h3><a href="#d-bbd5e87a36afdf53">MetricReconstruction.arcsin_scale_mem</a></h3>
+<p>For 0 &lt; c ≤ √2, the geodesic scale 2 arcsin(c/2) lies in (0, π/2].</p><pre class="source" tabindex="0"><code>theorem arcsin_scale_mem {c : ℝ} (hc0 : 0 &lt; c) (hc : c ≤ √2) :
+    0 &lt; 2 * arcsin (c / 2) ∧ 2 * arcsin (c / 2) ≤ π / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L237">Source · L237 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a7fa46f61e5df1f">
+<h3><a href="#d-8a7fa46f61e5df1f">MetricReconstruction.chordAngleHomeomorph</a></h3>
+<p>The identity of the sphere induces a homeomorphism between the thickenings of a complex K for the chordal metric and a complex L for the geodesic metric with the same faces.</p><pre class="source" tabindex="0"><code>def chordAngleHomeomorph {K : PreAbstractSimplicialComplex (Metric.sphere (0 : E) 1)}
+    {L : PreAbstractSimplicialComplex (AngSphere E)}
+    (hKL : ∀ σ ∈ K, σ.image AngSphere.ofSphere ∈ L)
+    (hLK : ∀ τ ∈ L, τ.image AngSphere.toSphere ∈ K) :
+    ComplexThickening K ≃ₜ ComplexThickening L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L250">Source · L250 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-92234770db138a83">
+<h3><a href="#d-92234770db138a83">MetricReconstruction.exists_chord_homotopyEquiv</a></h3>
+<p>The homotopy equivalence of a chordal thickening with the sphere obtained from a geodesic one through chordAngleHomeomorph, and the description of its two maps.</p><pre class="source" tabindex="0"><code>theorem exists_chord_homotopyEquiv {K : PreAbstractSimplicialComplex (Metric.sphere (0 : E) 1)}
+    {L : PreAbstractSimplicialComplex (AngSphere E)}
+    (hKL : ∀ σ ∈ K, σ.image AngSphere.ofSphere ∈ L)
+    (hLK : ∀ τ ∈ L, τ.image AngSphere.toSphere ∈ K)
+    (hsK : ∀ x, ({x} : Finset _) ∈ K) (hsL : ∀ x, ({x} : Finset _) ∈ L)
+    (e₀ : ComplexThickening L ≃ₕ AngSphere E)
+    (h₁ : ∀ μ, ∃ hm : sphereMean μ.1 ≠ 0, e₀.toFun μ = AngSphere.normalize (sphereMean μ.1) hm)
+    (h₂ : ∀ x, e₀.invFun x = ComplexThickening.diracMap hsL x) :
+    ∃ e : ComplexThickening K ≃ₕ Metric.sphere (0 : E) 1,
+      (∀ μ, ∃ hm : sphereMean (FiniteProbability.map AngSphere.ofSphere μ.1) ≠ 0,
+        e.toFun μ = (AngSphere.normalize _ hm).toSphere) ∧
+      ∀ x, e.invFun x = ComplexThickening.diracMap hsK x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L274">Source · L274 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36738ffbf5f60497">
+<h3><a href="#d-36738ffbf5f60497">MetricReconstruction.proposition_5_3_chordal_le</a></h3>
+<p>Proposition 5.3 of arXiv:1706.04876 for the chordal metric and 0 &lt; c ≤ √2, convention ≤: the map πf : VR^m_≤(S; c) → S is a homotopy equivalence, with homotopy inverse the Dirac embedding.</p><pre class="source" tabindex="0"><code>theorem proposition_5_3_chordal_le (hdim : 0 &lt; Module.finrank ℝ E) {c : ℝ} (hc0 : 0 &lt; c)
+    (hc : c ≤ √2) :
+    ∃ e : ComplexThickening (vietorisRipsLe (Metric.sphere (0 : E) 1) c) ≃ₕ
+        Metric.sphere (0 : E) 1,
+      (∀ μ, ∃ hm : sphereMean (FiniteProbability.map AngSphere.ofSphere μ.1) ≠ 0,
+        e.toFun μ = (AngSphere.normalize _ hm).toSphere) ∧
+      ∀ x, e.invFun x = ComplexThickening.diracMap (singleton_mem_vietorisRipsLe hc0.le) x</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-36738ffbf5f60497/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L304">Source · L304 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/Audit.lean#L624">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dbe1803faf524332">
+<h3><a href="#d-dbe1803faf524332">MetricReconstruction.proposition_5_3_chordal_lt</a></h3>
+<p>Proposition 5.3 of arXiv:1706.04876 for the chordal metric and 0 &lt; c ≤ √2, convention &lt;: the map πf : VR^m_&lt;(S; c) → S is a homotopy equivalence, with homotopy inverse the Dirac embedding.</p><pre class="source" tabindex="0"><code>theorem proposition_5_3_chordal_lt (hdim : 0 &lt; Module.finrank ℝ E) {c : ℝ} (hc0 : 0 &lt; c)
+    (hc : c ≤ √2) :
+    ∃ e : ComplexThickening (vietorisRipsLt (Metric.sphere (0 : E) 1) c) ≃ₕ
+        Metric.sphere (0 : E) 1,
+      (∀ μ, ∃ hm : sphereMean (FiniteProbability.map AngSphere.ofSphere μ.1) ≠ 0,
+        e.toFun μ = (AngSphere.normalize _ hm).toSphere) ∧
+      ∀ x, e.invFun x = ComplexThickening.diracMap (singleton_mem_vietorisRipsLt hc0) x</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-dbe1803faf524332/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Spheres.lean#L328">Source · L328 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/Audit.lean#L633">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricReconstruction.Basic/">MetricReconstruction.Basic</a><a class="ref" href="../../modules/TopComb.MetricThickening.Barycenter/">TopComb.MetricThickening.Barycenter</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.Circle/">MetricReconstruction.Circle</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

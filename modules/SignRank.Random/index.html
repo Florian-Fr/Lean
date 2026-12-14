@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignRank.Random · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/SignRank/">SignRank</a><span>/</span>Random</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2604.01510 &nbsp; / &nbsp; Module</span>
+<h1>Random sign matrices</h1>
+<p>A uniformly random N × N sign matrix is a uniformly random element of Fin N → Fin N → Bool (true for the entry 1); &#34;with probability 1 − o(1)&#34; means that the fraction of the 2^{N²} matrices without the property tends to 0.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SignRank.Random</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-95d847c315bdc2f7">
+<h3><a href="#d-95d847c315bdc2f7">SignRank.cell</a></h3>
+<p>The cell C(T, s): the columns j with A_{ij} = s(i) for all rows i ∈ T.</p><pre class="source" tabindex="0"><code>def cell {N : ℕ} (A : Fin N → Fin N → Bool) (T : Finset (Fin N)) (s : Fin N → Bool) :
+    Finset (Fin N) :=
+  univ.filter fun j =&gt; ∀ i ∈ T, A i j = s i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d59c202bb0e211d6">
+<h3><a href="#d-d59c202bb0e211d6">SignRank.largeCell</a></h3>
+<p>The matrices with a large cell: at least a rows and more than b columns.</p><pre class="source" tabindex="0"><code>def largeCell (N : ℕ) (a b : ℝ) : Finset (Fin N → Fin N → Bool) :=
+  univ.filter fun A =&gt; ∃ (T : Finset (Fin N)) (s : Fin N → Bool),
+    a ≤ T.card ∧ b &lt; (cell A T s).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ffe756aae036772">
+<h3><a href="#d-9ffe756aae036772">SignRank.card_fixed_le</a></h3>
+<p>Fixing the entries on T × S leaves at most 2^{N² - |T||S|} matrices.</p><pre class="source" tabindex="0"><code>theorem card_fixed_le {N : ℕ} (T S : Finset (Fin N)) (s : Fin N → Bool) :
+    (univ.filter fun A : Fin N → Fin N → Bool =&gt; ∀ i ∈ T, ∀ j ∈ S, A i j = s i).card ≤
+      2 ^ (N * N - T.card * S.card)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0e83b0d79f0d982">
+<h3><a href="#d-a0e83b0d79f0d982">SignRank.card_largeCell_le</a></h3>
+<p>The union bound: matrices with a cell of exactly t rows and at least L columns.</p><pre class="source" tabindex="0"><code>theorem card_largeCell_le {N : ℕ} (t L : ℕ) :
+    (univ.filter fun A : Fin N → Fin N → Bool =&gt; ∃ (T : Finset (Fin N)) (s : Fin N → Bool),
+      T.card = t ∧ L ≤ (cell A T s).card).card ≤
+      N.choose t * 2 ^ t * N.choose L * 2 ^ (N * N - t * L)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac7e3136852ed8e5">
+<h3><a href="#d-ac7e3136852ed8e5">SignRank.lemma_30</a></h3>
+<p>Lemma 30 of arXiv:2604.01510: for every ε &gt; 0 there is C₁ &gt; 0 such that, with probability 1 − o(1), every cell C(T, s) of a random N × N sign matrix with |T| ≥ (1 + ε) log₂ N has at most C₁ log₂ N columns.</p><pre class="source" tabindex="0"><code>theorem lemma_30 (ε : ℝ) (hε : 0 &lt; ε) : ∃ C₁ : ℝ, 0 &lt; C₁ ∧
+    Tendsto (fun N : ℕ =&gt; ((largeCell N ((1 + ε) * Real.logb 2 N)
+      (C₁ * Real.logb 2 N)).card : ℝ) / 2 ^ (N * N)) atTop (𝓝 0)</code></pre>
+<div class="actions">
+<a href="../../results/2604.01510/d-ac7e3136852ed8e5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/Audit.lean#L197">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-275c1c95698fe4fd">
+<h3><a href="#d-275c1c95698fe4fd">SignRank.toSign</a></h3>
+<p>The real sign matrix of a Boolean matrix: true is 1 and false is -1.</p><pre class="source" tabindex="0"><code>def toSign {N : ℕ} (A : Fin N → Fin N → Bool) : Fin N → Fin N → ℝ :=
+  fun i j =&gt; if A i j then 1 else -1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L221">Source · L221 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0a62a563111f7b9">
+<h3><a href="#d-c0a62a563111f7b9">SignRank.constRows</a></h3>
+<p>The rows that are constant on a set S of columns.</p><pre class="source" tabindex="0"><code>def constRows {N : ℕ} (A : Fin N → Fin N → Bool) (S : Set (Fin N)) : Finset (Fin N) :=
+  univ.filter fun i =&gt; ∀ j ∈ S, ∀ j&#39; ∈ S, A i j = A i j&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L226">Source · L226 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-854d8e7e7b2a39fb">
+<h3><a href="#d-854d8e7e7b2a39fb">SignRank.mem_constRows</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_constRows {N : ℕ} {A : Fin N → Fin N → Bool} {S : Set (Fin N)} {i : Fin N} :
+    i ∈ constRows A S ↔ ∀ j ∈ S, ∀ j&#39; ∈ S, A i j = A i j&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L229">Source · L229 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e9d114d30d8598c4">
+<h3><a href="#d-e9d114d30d8598c4">SignRank.shore_toSign</a></h3>
+<pre class="source" tabindex="0"><code>theorem shore_toSign {N : ℕ} {A : Fin N → Fin N → Bool} {T : Set (Fin N)}
+    (h : T ∈ shores (toSign A)) : ∃ i b, T = {j | A i j = b}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7c09c0d99be2102">
+<h3><a href="#d-f7c09c0d99be2102">SignRank.eq_cell_of_mem_interFamily</a></h3>
+<p>A member of 𝓘(A) is the cell of the rows constant on it, with their values at any of its columns, and some row is constant on it.</p><pre class="source" tabindex="0"><code>theorem eq_cell_of_mem_interFamily {N : ℕ} {A : Fin N → Fin N → Bool} {S : Set (Fin N)}
+    (hS : S ∈ interFamily (toSign A)) {j₀ : Fin N} (hj₀ : j₀ ∈ S) :
+    S = ↑(cell A (constRows A S) fun i =&gt; A i j₀) ∧ (constRows A S).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L245">Source · L245 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4a1c1f0065f5673">
+<h3><a href="#d-f4a1c1f0065f5673">SignRank.constRows_ssubset</a></h3>
+<p>Along a strict inclusion in 𝓘(A) the set of constant rows shrinks strictly.</p><pre class="source" tabindex="0"><code>theorem constRows_ssubset {N : ℕ} {A : Fin N → Fin N → Bool} {S S&#39; : Set (Fin N)}
+    (hS : S ∈ interFamily (toSign A)) (hS&#39; : S&#39; ∈ interFamily (toSign A)) (h : S ⊂ S&#39;) :
+    constRows A S&#39; ⊂ constRows A S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L266">Source · L266 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a3cc889e9ef674e2">
+<h3><a href="#d-a3cc889e9ef674e2">SignRank.hasChain_le_of_not_mem_largeCell</a></h3>
+<p>On a matrix without large cells, a strict chain in 𝓘(A) has at most (a + C₁) log₂ N members: the sets of constant rows shrink along the chain; members with at least a log₂ N constant rows are cells with at most C₁ log₂ N columns, and the others have between 1 and a log₂ N constant rows.</p><pre class="source" tabindex="0"><code>theorem hasChain_le_of_not_mem_largeCell {N : ℕ} {A : Fin N → Fin N → Bool} {a C₁ : ℝ}
+    (ha : 0 ≤ a) (hC₁ : 0 ≤ C₁) (hℓ : 0 ≤ Real.logb 2 N)
+    (hA : A ∉ largeCell N (a * Real.logb 2 N) (C₁ * Real.logb 2 N))
+    {k : ℕ} (h : HasChain (toSign A) k) : (k : ℝ) ≤ (a + C₁) * Real.logb 2 N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L279">Source · L279 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-079d5620ff20ea68">
+<h3><a href="#d-079d5620ff20ea68">SignRank.theorem_29</a></h3>
+<p>Theorem 29 of arXiv:2604.01510: there is C &gt; 0 such that a random N × N sign matrix has height h(A) ≤ C log₂ N with probability 1 − o(1).</p><pre class="source" tabindex="0"><code>theorem theorem_29 : ∃ C : ℝ, 0 &lt; C ∧
+    Tendsto (fun N : ℕ =&gt; ((univ.filter fun A : Fin N → Fin N → Bool =&gt;
+      C * Real.logb 2 N &lt; height (toSign A)).card : ℝ) / 2 ^ (N * N)) atTop (𝓝 0)</code></pre>
+<div class="actions">
+<a href="../../results/2604.01510/d-079d5620ff20ea68/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/Random.lean#L342">Source · L342 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/Audit.lean#L201">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2604.01510/">A Z2-Topological Framework for Sign-rank Lower Bounds</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/2604.01510/">A Z2-Topological Framework for Sign-rank Lower Bounds</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SignRank.Height/">SignRank.Height</a><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Log.Base</span><span class="ref muted">Mathlib.Analysis.SpecificLimits.Basic</span><span class="ref muted">Mathlib.Data.Nat.Choose.Bounds</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SignRank.IndexBounds/">SignRank.IndexBounds</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

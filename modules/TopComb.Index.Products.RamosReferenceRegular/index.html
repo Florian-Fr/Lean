@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.Products.RamosReferenceRegular · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>RamosReferenceRegular</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Regularity of the Ramos moment-curve reference map</h1>
+<p>The derivative at a reference zero has one nonzero block in each row: the factor selected by its root allocation. A kernel vector would give a polynomial with the same maximal root set as each sphere factor, hence would be radial. Tangency to the unit sphere then forces that vector to vanish. This proves regularity of the zeros used in the reference degree computation for arXiv:1902.00935, Section 2.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.Products.RamosReferenceRegular</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1b03c44742eab84a">
+<h3><a href="#d-1b03c44742eab84a">TopComb.Products.RamosReference.evaluationCLM</a></h3>
+<p>Evaluation of the coefficient polynomial, as a continuous linear functional.</p><pre class="source" tabindex="0"><code>def evaluationCLM (d : ℕ) (t : ℝ) : EuclideanSpace ℝ (Fin (d + 1)) →L[ℝ] ℝ :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun v =&gt; (refPoly d 0 v).eval t
+      map_add&#39; := fun v w =&gt; by
+        simp only [eval_refPoly, PiLp.add_apply, add_mul, sum_add_distrib]
+      map_smul&#39; := fun r v =&gt; by
+        simp only [eval_refPoly, PiLp.smul_apply, smul_eq_mul, RingHom.id_apply]
+        rw [Finset.mul_sum]
+        exact sum_congr rfl fun _ _ =&gt; mul_assoc _ _ _ }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6874ec6fc826584">
+<h3><a href="#d-d6874ec6fc826584">TopComb.Products.RamosReference.evaluationCLM_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem evaluationCLM_apply (d : ℕ) (t : ℝ)
+    (v : EuclideanSpace ℝ (Fin (d + 1))) :
+    evaluationCLM d t v = (refPoly d 0 v).eval t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37a36f828ec0c724">
+<h3><a href="#d-37a36f828ec0c724">TopComb.Products.RamosReference.refPoly_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem refPoly_injective (d : ℕ) :
+    Function.Injective (refPoly d 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1148f982853bb726">
+<h3><a href="#d-1148f982853bb726">TopComb.Products.RamosReference.exists_smul_of_sample_roots</a></h3>
+<p>Vectors satisfying a full set of independent moment-curve equations lie on the same line. This follows from the polynomial root bound.</p><pre class="source" tabindex="0"><code>theorem exists_smul_of_sample_roots {d : ℕ} (a : Fin N → ℝ) (ha : Function.Injective a)
+    (x : Examples.Sphere d) (v : EuclideanSpace ℝ (Fin (d + 1))) (S : Finset (Fin N))
+    (hS : S.card = d) (hx : ∀ j ∈ S, (refPoly d 0 x).eval (a j) = 0)
+    (hv : ∀ j ∈ S, (refPoly d 0 v).eval (a j) = 0) :
+    ∃ r : ℝ, v = r • (x : EuclideanSpace ℝ (Fin (d + 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5133427e8ddd2c4d">
+<h3><a href="#d-5133427e8ddd2c4d">TopComb.Products.RamosReference.differential</a></h3>
+<p>The derivative of a product of evaluations, applied to an ambient tangent vector.</p><pre class="source" tabindex="0"><code>def differential (n : Fin k → ℕ) (χ : Fin N → Finset (Fin k)) (a : Fin N → ℝ)
+    (x : ∀ i, Examples.Sphere (n i))
+    (v : ∀ i, EuclideanSpace ℝ (Fin (n i + 1))) (j : Fin N) : ℝ :=
+  ∑ i ∈ χ j, (∏ l ∈ (χ j).erase i, (refPoly (n l) 0 (x l)).eval (a j)) *
+    (refPoly (n i) 0 (v i)).eval (a j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff901b029758dacc">
+<h3><a href="#d-ff901b029758dacc">TopComb.Products.RamosReference.differential_tangent_injective</a></h3>
+<p>At a reference zero, the differential has trivial kernel on the product of sphere tangent spaces.</p><pre class="source" tabindex="0"><code>theorem differential_tangent_injective (n : Fin k → ℕ) (χ : Fin N → Finset (Fin k))
+    (a : Fin N → ℝ) (ha : Function.Injective a) (hN : N = ∑ i, n i)
+    (x : ∀ i, Examples.Sphere (n i)) (hx : referenceMap n χ a x = 0)
+    (v : ∀ i, EuclideanSpace ℝ (Fin (n i + 1)))
+    (htan : ∀ i, ⟪(x i).val, v i⟫ = 0)
+    (hv : ∀ j, differential n χ a x v j = 0) : v = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f55eecb3264689d9">
+<h3><a href="#d-f55eecb3264689d9">TopComb.Products.RamosReference.contDiffOn_referenceMap_chartB</a></h3>
+<pre class="source" tabindex="0"><code>theorem contDiffOn_referenceMap_chartB (n : Fin k → ℕ)
+    (χ : Fin N → Finset (Fin k)) (a : Fin N → ℝ) (r : WithTop ℕ∞) :
+    ContDiffOn ℝ r (referenceMap n χ a ∘ chartB n) (ball (0 : DegreeSpace n) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d12b1eaa40277652">
+<h3><a href="#d-d12b1eaa40277652">TopComb.Products.RamosReference.hasFDerivAt_chartB</a></h3>
+<pre class="source" tabindex="0"><code>theorem hasFDerivAt_chartB (n : Fin k → ℕ) (i : Fin k) (w : DegreeSpace n)
+    (hw : w ∈ ball (0 : DegreeSpace n) 1) :
+    HasFDerivAt (fun z =&gt; (chartB n z i).val)
+      (fderiv ℝ (fun z =&gt; (chartB n z i).val) w) w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a45838361c7c25c">
+<h3><a href="#d-1a45838361c7c25c">TopComb.Products.RamosReference.inner_chartB_fderiv_eq_zero</a></h3>
+<p>The derivative of a sphere-valued chart is tangent to the sphere.</p><pre class="source" tabindex="0"><code>theorem inner_chartB_fderiv_eq_zero (n : Fin k → ℕ) (i : Fin k) (w : DegreeSpace n)
+    (hw : w ∈ ball (0 : DegreeSpace n) 1) (v : DegreeSpace n) :
+    ⟪(chartB n w i).val, fderiv ℝ (fun z =&gt; (chartB n z i).val) w v⟫ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-258a1676656ecf3b">
+<h3><a href="#d-258a1676656ecf3b">TopComb.Products.RamosReference.fderiv_chartB_first</a></h3>
+<p>Projection to the first coordinates is a left inverse of the chart derivative.</p><pre class="source" tabindex="0"><code>theorem fderiv_chartB_first (n : Fin k → ℕ) (i : Fin k) (w : DegreeSpace n)
+    (hw : w ∈ ball (0 : DegreeSpace n) 1) (v : DegreeSpace n) (j : Fin (n i)) :
+    fderiv ℝ (fun z =&gt; (chartB n z i).val) w v j.castSucc = v i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c68502d3a6ae9388">
+<h3><a href="#d-c68502d3a6ae9388">TopComb.Products.RamosReference.fderiv_referenceMap_chartB_injective</a></h3>
+<p>Every reference zero is regular in the hemisphere coordinates, for every linear identification of the target with the coordinate space.</p><pre class="source" tabindex="0"><code>theorem fderiv_referenceMap_chartB_injective (n : Fin k → ℕ)
+    (χ : Fin N → Finset (Fin k)) (a : Fin N → ℝ) (ha : Function.Injective a)
+    (hN : N = ∑ i, n i) (L : EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n)
+    (w : DegreeSpace n) (hw : w ∈ ball (0 : DegreeSpace n) 1)
+    (hz : referenceMap n χ a (chartB n w) = 0) :
+    Function.Injective (fderiv ℝ (L ∘ referenceMap n χ a ∘ chartB n) w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean#L189">Source · L189 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/RamosDegree.lean#L222">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d8888b9930aba2cb">
+<h3><a href="#d-d8888b9930aba2cb">TopComb.Products.RamosReference.isLocalHomeomorphOn_referenceMap_chartB</a></h3>
+<p>The reference map is a local homeomorphism at every zero in the open product of hemispheres, by its invertible derivative.</p><pre class="source" tabindex="0"><code>theorem isLocalHomeomorphOn_referenceMap_chartB (n : Fin k → ℕ)
+    (χ : Fin N → Finset (Fin k)) (a : Fin N → ℝ) (ha : Function.Injective a)
+    (hN : N = ∑ i, n i) (L : EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n) :
+    IsLocalHomeomorphOn (L ∘ referenceMap n χ a ∘ chartB n)
+      {w ∈ ball (0 : DegreeSpace n) 1 | referenceMap n χ a (chartB n w) = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosReferenceRegular.lean#L230">Source · L230 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/RamosDegree.lean#L230">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.Products.RamosReference/">TopComb.Index.Products.RamosReference</a><a class="ref" href="../../modules/TopComb.Index.Products.RamosDegree.Chart/">TopComb.Index.Products.RamosDegree.Chart</a><span class="ref muted">Mathlib.Analysis.Calculus.FDeriv.Mul</span><span class="ref muted">Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff</span><span class="ref muted">Mathlib.Topology.IsLocalHomeomorph</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Index.Products.RamosReferenceDegree/">TopComb.Index.Products.RamosReferenceDegree</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

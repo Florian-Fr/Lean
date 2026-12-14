@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Combinatorics.GraphMinor.RobertsonSeymour.Statement · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>Statement</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The graph minor theorem: the statement</h1>
+<p>This file defines the relation &#34;is isomorphic to a minor of&#34; that appears in the graph minor theorem. Robertson and Seymour state the theorem as a conjecture of Wagner in</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Combinatorics.GraphMinor.RobertsonSeymour.Statement</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Statement.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-9f308eda721f7432">
+<h3><a href="#d-9f308eda721f7432">PaperLib.GraphMinor.contract</a></h3>
+<p>The graph obtained from G by contracting the edges in C. A vertex v of G becomes the set of vertices that v can reach in G along edges in C, that is, the vertex set of the component containing v of the graph with vertex set V(G) and edge set C. The edges are those of G that are not in C. An edge of G with ends x and y gets the components of x and y as ends, so it becomes a loop if x and y are in the same component.</p><pre class="source" tabindex="0"><code>def contract (G : Graph α β) (C : Set β) : Graph (Set α) β :=
+  (G.map fun v ↦ {w | Relation.ReflTransGen (fun x y ↦ ∃ e ∈ C, G.IsLink e x y) v w}).deleteEdges C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Statement.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df7dcb48a5286639">
+<h3><a href="#d-df7dcb48a5286639">PaperLib.GraphMinor.Iso</a></h3>
+<p>An isomorphism from H to G: a bijection between the vertex sets and a bijection between the edge sets such that an edge e of H has ends x and y exactly when the edge of G that corresponds to e has as ends the vertices that correspond to x and y.</p><pre class="source" tabindex="0"><code>structure Iso (H : Graph α&#39; β&#39;) (G : Graph α β) where
+   
+  vertexEquiv : V(H) ≃ V(G)
+   
+  edgeEquiv : E(H) ≃ E(G)
+   
+  isLink_iff (e : E(H)) (x y : V(H)) :
+    H.IsLink e x y ↔ G.IsLink (edgeEquiv e) (vertexEquiv x) (vertexEquiv y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Statement.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0817f63cf5957578">
+<h3><a href="#d-0817f63cf5957578">PaperLib.GraphMinor.IsIsoMinor</a></h3>
+<p>H is isomorphic to a minor of G: there are a subgraph G&#39; of G and a set C of edges of G&#39; such that H is isomorphic to the graph obtained from G&#39; by contracting the edges in C.</p><pre class="source" tabindex="0"><code>def IsIsoMinor (H : Graph α&#39; β&#39;) (G : Graph α β) : Prop :=
+  ∃ G&#39; ≤ G, ∃ C ⊆ E(G&#39;), Nonempty (Iso H (contract G&#39; C))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Statement.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Combinatorics.Graph.Delete</span><span class="ref muted">Mathlib.Combinatorics.Graph.Maps</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/PaperLib.Combinatorics.GraphMinor.RobertsonSeymour.Surface.Defs/">PaperLib.Combinatorics.GraphMinor.RobertsonSeymour.Surface.Defs</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Nerve.LevelN · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>LevelN</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Homotopy groups through a level of the nerve</h1>
+<p>Let W : ι → Set Y be an open cover of a topological space by nonempty sets, and suppose that every nonempty intersection of at most n members of W is contractible. This file shows that the homotopy groups π_k(Y) with 2 ^ k + 1 ≤ n are computed by Hatcher&#39;s homotopy colimit ΔY ⊆ Y × |N(W)| cut down to the points whose barycentric support has at most 2 ^ k + 1 vertices, and deduces a comparison theorem for a surjective map f : Y&#39; → Y and the pulled-back cover f⁻¹ ∘ W:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Nerve.LevelN</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2e149362680a1734">
+<h3><a href="#d-2e149362680a1734">TopComb.Nerve.realizationMk</a></h3>
+<p>A point of a realization, from barycentric coordinates supported on a face.</p><pre class="source" tabindex="0"><code>def realizationMk {K : AbstractSimplicialComplex ι} (x : ι →₀ ℝ) (τ : Finset ι) (hτ : τ ∈ K)
+    (h0 : ∀ i, 0 ≤ x i) (h1 : x.sum (fun _ r ↦ r) = 1) (hs : x.support ⊆ τ) :
+    K.Realization :=
+  ⟨x, mem_realization_iff.2 ⟨τ, hτ, by
+    simpa only [Finset.coe_image] using (mem_standardSimplex_iff (ι := ι)).2
+      ⟨h0, h1, hs⟩⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b543f8dcdc6d91da">
+<h3><a href="#d-b543f8dcdc6d91da">TopComb.Nerve.realizationMk_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem realizationMk_val {K : AbstractSimplicialComplex ι} (x : ι →₀ ℝ) (τ : Finset ι)
+    (hτ : τ ∈ K) (h0 : ∀ i, 0 ≤ x i) (h1 : x.sum (fun _ r ↦ r) = 1) (hs : x.support ⊆ τ) :
+    (realizationMk x τ hτ h0 h1 hs).1 = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b771e98e49f848b9">
+<h3><a href="#d-b771e98e49f848b9">TopComb.Nerve.continuous_realization_of_support_subset</a></h3>
+<p>A map into a realization is continuous when its barycentric coordinates are continuous and all its values are supported on one finite set of vertices.</p><pre class="source" tabindex="0"><code>theorem continuous_realization_of_support_subset {Z : Type*} [TopologicalSpace Z]
+    {K : AbstractSimplicialComplex ι} {F : Z → K.Realization} (S : Finset ι)
+    (hS : ∀ z, (F z).1.support ⊆ S) (hF : ∀ i, Continuous fun z ↦ (F z).1 i) :
+    Continuous F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bbd71669a869fcea">
+<h3><a href="#d-bbd71669a869fcea">TopComb.Nerve.realizationLine</a></h3>
+<p>The straight line between two points of a realization whose supports span a face.</p><pre class="source" tabindex="0"><code>def realizationLine [DecidableEq ι] {K : AbstractSimplicialComplex ι} (s : I) (x y : K.Realization)
+    (h : x.1.support ∪ y.1.support ∈ K) : K.Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-39523394aeca3697">
+<h3><a href="#d-39523394aeca3697">TopComb.Nerve.realizationLine_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem realizationLine_apply [DecidableEq ι] {K : AbstractSimplicialComplex ι} (s : I)
+    (x y : K.Realization) (h : x.1.support ∪ y.1.support ∈ K) (i : ι) :
+    (realizationLine s x y h).1 i = (1 - (s : ℝ)) * x.1 i + (s : ℝ) * y.1 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1395213239b00694">
+<h3><a href="#d-1395213239b00694">TopComb.Nerve.support_realizationLine_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem support_realizationLine_subset [DecidableEq ι] {K : AbstractSimplicialComplex ι} (s : I)
+    (x y : K.Realization) (h : x.1.support ∪ y.1.support ∈ K) :
+    (realizationLine s x y h).1.support ⊆ x.1.support ∪ y.1.support</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea6503a999aee363">
+<h3><a href="#d-ea6503a999aee363">TopComb.Nerve.realizationLine_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem realizationLine_zero [DecidableEq ι] {K : AbstractSimplicialComplex ι}
+    (x y : K.Realization) (h : x.1.support ∪ y.1.support ∈ K) :
+    realizationLine 0 x y h = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1dc01d822b91216f">
+<h3><a href="#d-1dc01d822b91216f">TopComb.Nerve.realizationLine_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem realizationLine_one [DecidableEq ι] {K : AbstractSimplicialComplex ι}
+    (x y : K.Realization) (h : x.1.support ∪ y.1.support ∈ K) :
+    realizationLine 1 x y h = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12775488661ad375">
+<h3><a href="#d-12775488661ad375">TopComb.Nerve.realizationLine_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem realizationLine_self [DecidableEq ι] {K : AbstractSimplicialComplex ι} (s : I)
+    (x : K.Realization) (h : x.1.support ∪ x.1.support ∈ K) :
+    realizationLine s x x h = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-406bc89b2c4cbb90">
+<h3><a href="#d-406bc89b2c4cbb90">TopComb.Nerve.lineHomotopy</a></h3>
+<p>Straight-line homotopies in a realization. Two maps from a compact space into a realization whose supports span a face at every point are homotopic, relative to the set where they agree.</p><pre class="source" tabindex="0"><code>def lineHomotopy [DecidableEq ι] {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    {K : AbstractSimplicialComplex ι} (F G : C(X, K.Realization))
+    (hFG : ∀ x, (F x).1.support ∪ (G x).1.support ∈ K) (S : Set X)
+    (hS : ∀ x ∈ S, F x = G x) : ContinuousMap.HomotopyRel F G S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2b2feeddcf59d05">
+<h3><a href="#d-f2b2feeddcf59d05">TopComb.Nerve.nonempty_support_coord</a></h3>
+<pre class="source" tabindex="0"><code>theorem nonempty_support_coord (z : NerveHomotopyColimit W hW) : z.coord.1.support.Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f25046c5fb7dec16">
+<h3><a href="#d-f25046c5fb7dec16">TopComb.Nerve.continuous_nerveHomotopyColimit</a></h3>
+<p>A map into Hatcher&#39;s homotopy colimit is continuous when its point and its barycentric coordinates are continuous and, near every point of the domain, all supports lie in one finite set of indices τ whose members all contain the point.</p><pre class="source" tabindex="0"><code>theorem continuous_nerveHomotopyColimit {Z : Type*} [TopologicalSpace Z]
+    {F : Z → NerveHomotopyColimit W hW} (hp : Continuous fun z ↦ (F z).point)
+    (hc : ∀ i, Continuous fun z ↦ (F z).coord.1 i)
+    (hloc : ∀ z₀, ∃ τ : Finset ι, ∀ᶠ z in 𝓝 z₀,
+      (F z).coord.1.support ⊆ τ ∧ ∀ i ∈ τ, (F z).point ∈ W i) :
+    Continuous F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4718f44c51c4291b">
+<h3><a href="#d-4718f44c51c4291b">TopComb.Nerve.liftCoord</a></h3>
+<p>The barycentric coordinates of a lift: the normalized sum of the family raw, the member v placed at the index idx v.</p><pre class="source" tabindex="0"><code>def liftCoord [DecidableEq ι] (idx : V → ι) (raw : V → Z → ℝ) (z : Z) : ι →₀ ℝ :=
+  ∑ v, Finsupp.single (idx v) (raw v z / ∑ w, raw w z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-28af61acf3b56d40">
+<h3><a href="#d-28af61acf3b56d40">TopComb.Nerve.liftCoord_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftCoord_apply [DecidableEq ι] (idx : V → ι) (raw : V → Z → ℝ) (z : Z) (i : ι) :
+    liftCoord idx raw z i = ∑ v, if idx v = i then raw v z / ∑ w, raw w z else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L234">Source · L234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90e680ef3a7dd82e">
+<h3><a href="#d-90e680ef3a7dd82e">TopComb.Nerve.liftCoord_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftCoord_sum [DecidableEq ι] (idx : V → ι) (raw : V → Z → ℝ) {z : Z}
+    (hpos : 0 &lt; ∑ v, raw v z) : (liftCoord idx raw z).sum (fun _ r ↦ r) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L239">Source · L239 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ace3b740c43af47">
+<h3><a href="#d-0ace3b740c43af47">TopComb.Nerve.exists_ne_zero_of_mem_support_liftCoord</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_ne_zero_of_mem_support_liftCoord [DecidableEq ι] (idx : V → ι)
+    (raw : V → Z → ℝ) {z : Z} {i : ι} (hi : i ∈ (liftCoord idx raw z).support) :
+    ∃ v, idx v = i ∧ raw v z ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d50a537a2c00d21">
+<h3><a href="#d-2d50a537a2c00d21">TopComb.Nerve.liftCoord_eq_single</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftCoord_eq_single [DecidableEq ι] (idx : V → ι) (raw : V → Z → ℝ) {z : Z}
+    (hpos : 0 &lt; ∑ v, raw v z) {i₀ : ι} (h : ∀ v, raw v z ≠ 0 → idx v = i₀) :
+    liftCoord idx raw z = Finsupp.single i₀ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8134f8497940ac68">
+<h3><a href="#d-8134f8497940ac68">TopComb.Nerve.exists_lift</a></h3>
+<p>Lifting along a subordinate family. A continuous map γ : Z → Y lifts to Hatcher&#39;s homotopy colimit of an open cover W as soon as a finite family of continuous nonnegative functions with positive sum has closed supports subordinate to γ⁻¹ ∘ W along an index map idx. The lift has at most as many support vertices as there are nonzero members at the point, and its coordinates are a single vertex i₀ wherever all nonzero members are indexed by i₀.</p><pre class="source" tabindex="0"><code>theorem exists_lift (hWo : ∀ i, IsOpen (W i)) {γ : Z → Y} (hγ : Continuous γ) (idx : V → ι)
+    (raw : V → Z → ℝ) (hraw : ∀ v, Continuous (raw v)) (h0 : ∀ v z, 0 ≤ raw v z)
+    (hsub : ∀ v, tsupport (raw v) ⊆ γ ⁻¹&#39; W (idx v)) (hpos : ∀ z, 0 &lt; ∑ v, raw v z) :
+    ∃ F : C(Z, NerveHomotopyColimit W hW), (∀ z, (F z).point = γ z) ∧
+      (∀ z, (F z).coord.1.support.card ≤ (Finset.univ.filter fun v ↦ raw v z ≠ 0).card) ∧
+      (∀ z i₀, (∀ v, raw v z ≠ 0 → idx v = i₀) → (F z).coord.1 = Finsupp.single i₀ 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L274">Source · L274 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-219d9d37f2444d88">
+<h3><a href="#d-219d9d37f2444d88">TopComb.Nerve.card_filter_abs_sub_lt_one_le_two</a></h3>
+<p>An open interval of length two contains at most two integers from Fin n.</p><pre class="source" tabindex="0"><code>theorem card_filter_abs_sub_lt_one_le_two (n : ℕ) (t : ℝ) :
+    (Finset.univ.filter fun j : Fin n ↦ |t - ((j : ℕ) : ℝ)| &lt; 1).card ≤ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L346">Source · L346 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a3218db0707a2b7c">
+<h3><a href="#d-a3218db0707a2b7c">TopComb.Nerve.exists_cube_partition</a></h3>
+<p>Cube partitions. For an open cover O of the cube M → I, there is a finite family of continuous nonnegative functions with positive sum, each with closed support inside a member of the cover, such that at most 2 ^ card M of them are nonzero at any point. The functions are tents of radius 1 / R around the points of the grid (1 / R) ℤ^M.</p><pre class="source" tabindex="0"><code>theorem exists_cube_partition {M : Type*} [Fintype M] [DecidableEq M] {κ : Type*}
+    (O : κ → Set (M → I))
+    (hO : ∀ i, IsOpen (O i)) (hcov : ∀ x, ∃ i, x ∈ O i) :
+    ∃ R : ℕ, ∃ idx : (M → Fin (R + 1)) → κ, ∃ raw : (M → Fin (R + 1)) → (M → I) → ℝ,
+      (∀ v, Continuous (raw v)) ∧ (∀ v z, 0 ≤ raw v z) ∧ (∀ v, tsupport (raw v) ⊆ O (idx v)) ∧
+      (∀ z, 0 &lt; ∑ v, raw v z) ∧
+      ∀ z, (Finset.univ.filter fun v ↦ raw v z ≠ 0).card ≤ 2 ^ Fintype.card M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L371">Source · L371 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96fa8104be5b6911">
+<h3><a href="#d-96fa8104be5b6911">TopComb.Nerve.exists_lift_cube</a></h3>
+<p>Lifting cubes. A map from a cube to Y lifts to Hatcher&#39;s homotopy colimit of an open cover with barycentric supports of at most 2 ^ card M + 1 vertices. On a closed set that the map sends to a point y ∈ W i₀, the lift has the single coordinate i₀.</p><pre class="source" tabindex="0"><code>theorem exists_lift_cube (hWo : ∀ i, IsOpen (W i)) (hcov : ∀ y, ∃ i, y ∈ W i)
+    {M : Type*} [Fintype M] [DecidableEq M] (γ : C(M → I, Y)) {B : Set (M → I)}
+    (hB : IsClosed B) {i₀ : ι} {y : Y} (hy : y ∈ W i₀) (hγB : ∀ z ∈ B, γ z = y) :
+    ∃ F : C(M → I, NerveHomotopyColimit W hW), (∀ z, (F z).point = γ z) ∧
+      (∀ z, (F z).coord.1.support.card ≤ 2 ^ Fintype.card M + 1) ∧
+      ∀ z ∈ B, (F z).coord.1 = Finsupp.single i₀ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L461">Source · L461 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63d0c3d70491fbf9">
+<h3><a href="#d-63d0c3d70491fbf9">TopComb.Nerve.Stage</a></h3>
+<p>The part of Hatcher&#39;s homotopy colimit whose barycentric supports have at most m vertices.</p><pre class="source" tabindex="0"><code>abbrev Stage (m : ℕ) : Set (NerveHomotopyColimit W hW) := {z | z.coord.1.support.card ≤ m}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L543">Source · L543 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c91cf2c295ec4854">
+<h3><a href="#d-c91cf2c295ec4854">TopComb.Nerve.stageProj</a></h3>
+<p>The projection of a stage of the homotopy colimit to the space.</p><pre class="source" tabindex="0"><code>def stageProj (m : ℕ) : C(Stage W hW m, Y) :=
+  (NerveHomotopyColimit.projSpace W hW).comp ⟨Subtype.val, continuous_subtype_val⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L546">Source · L546 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6683a9e1d86ac52a">
+<h3><a href="#d-6683a9e1d86ac52a">TopComb.Nerve.stageCoord</a></h3>
+<p>The projection of a stage of the homotopy colimit to the realization of the nerve.</p><pre class="source" tabindex="0"><code>def stageCoord (m : ℕ) : C(Stage W hW m, (nerve W hW).Realization) :=
+  (NerveHomotopyColimit.projRealization W hW).comp ⟨Subtype.val, continuous_subtype_val⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L550">Source · L550 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-142645ef5fb38603">
+<h3><a href="#d-142645ef5fb38603">TopComb.Nerve.stageProj_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem stageProj_apply {m : ℕ} (z : Stage W hW m) : stageProj W hW m z = z.1.point</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L553">Source · L553 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94d76c43abce0dc0">
+<h3><a href="#d-94d76c43abce0dc0">TopComb.Nerve.stageCoord_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem stageCoord_apply {m : ℕ} (z : Stage W hW m) : stageCoord W hW m z = z.1.coord</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L555">Source · L555 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5e14e3c28b2a964d">
+<h3><a href="#d-5e14e3c28b2a964d">TopComb.Nerve.singleton_mem_nerve</a></h3>
+<pre class="source" tabindex="0"><code>theorem singleton_mem_nerve {y : Y} {i₀ : ι} (hy : y ∈ W i₀) : ({i₀} : Finset ι) ∈ nerve W hW</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L558">Source · L558 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d8c69f8b52d7fe8f">
+<h3><a href="#d-d8c69f8b52d7fe8f">TopComb.Nerve.nerveVertex</a></h3>
+<p>The vertex i₀ of the realization of the nerve.</p><pre class="source" tabindex="0"><code>def nerveVertex {i₀ : ι} (h : ({i₀} : Finset ι) ∈ nerve W hW) : (nerve W hW).Realization :=
+  realizationMk (Finsupp.single i₀ 1) {i₀} h
+    (fun i ↦ by
+      classical
+      rw [Finsupp.single_apply]
+      split_ifs &lt;;&gt; norm_num)
+    (Finsupp.sum_single_index rfl) Finsupp.support_single_subset</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L562">Source · L562 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d716a2850ad398a7">
+<h3><a href="#d-d716a2850ad398a7">TopComb.Nerve.basePoint</a></h3>
+<p>The base point (y, i₀) of the homotopy colimit, for y ∈ W i₀.</p><pre class="source" tabindex="0"><code>def basePoint {y : Y} {i₀ : ι} (hy : y ∈ W i₀) : NerveHomotopyColimit W hW :=
+  ⟨y, nerveVertex W hW (singleton_mem_nerve W hW hy), fun i hi ↦ by
+    have : i = i₀ := Finset.mem_singleton.1 (Finsupp.support_single_subset hi)
+    exact this ▸ hy⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L571">Source · L571 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fead3b45bcce6496">
+<h3><a href="#d-fead3b45bcce6496">TopComb.Nerve.basePoint_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem basePoint_card {y : Y} {i₀ : ι} (hy : y ∈ W i₀) {m : ℕ} (hm : 1 ≤ m) :
+    (basePoint W hW hy).coord.1.support.card ≤ m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L577">Source · L577 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fba8de57d8152034">
+<h3><a href="#d-fba8de57d8152034">TopComb.Nerve.union_support_mem_nerve</a></h3>
+<p>Two points of the homotopy colimit over the same point of the space have barycentric supports spanning a face of the nerve.</p><pre class="source" tabindex="0"><code>theorem union_support_mem_nerve [DecidableEq ι] (z w : NerveHomotopyColimit W hW)
+    (h : z.point = w.point) : z.coord.1.support ∪ w.coord.1.support ∈ nerve W hW</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L586">Source · L586 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa925db8c0755d19">
+<h3><a href="#d-fa925db8c0755d19">TopComb.Nerve.homotopicRel_stageCoord</a></h3>
+<p>Two generalized loops in a stage whose projections to the space are homotopic rel boundary have homotopic projections to the realization of the nerve.</p><pre class="source" tabindex="0"><code>theorem homotopicRel_stageCoord (hWo : ∀ i, IsOpen (W i)) (hcov : ∀ y, ∃ i, y ∈ W i)
+    {N : Type*} [Fintype N] [DecidableEq N] {m : ℕ} {y : Y} {i₀ : ι} (hy : y ∈ W i₀)
+    (hm : 1 ≤ m) (α β : Ω^ N (Stage W hW m) ⟨basePoint W hW hy, basePoint_card W hW hy hm⟩)
+    (H : ContinuousMap.HomotopyRel ((stageProj W hW m).comp α.1) ((stageProj W hW m).comp β.1)
+      (Cube.boundary N)) :
+    ((stageCoord W hW m).comp α.1).HomotopicRel ((stageCoord W hW m).comp β.1)
+      (Cube.boundary N)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L596">Source · L596 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a957e7cd80d56825">
+<h3><a href="#d-a957e7cd80d56825">TopComb.Nerve.bijective_homotopyGroupMap_stageCoord</a></h3>
+<p>The projection of a stage of the homotopy colimit to the realization of the nerve is bijective on π_N when card N + 2 ≤ m and all intersections of at most m members are contractible.</p><pre class="source" tabindex="0"><code>theorem bijective_homotopyGroupMap_stageCoord
+    (N : Type*) [Fintype N] {m : ℕ} (hm : Fintype.card N + 2 ≤ m)
+    (hgood : ∀ τ : Finset ι, τ.Nonempty → τ.card ≤ m → (⋂ i ∈ τ, W i).Nonempty →
+      ContractibleSpace ↥(⋂ i ∈ τ, W i)) (z : Stage W hW m) :
+    Function.Bijective
+      (HomotopyGroup.map (N := N) (stageCoord W hW m) (stageCoord_apply W hW z))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L666">Source · L666 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/NerveFunctorial.lean#L68">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-302384fd3239a909">
+<h3><a href="#d-302384fd3239a909">TopComb.Nerve.bijective_homotopyGroupMap_stageProj</a></h3>
+<p>Homotopy groups through a level of the nerve. Let W be an open cover of Y by nonempty sets whose nonempty intersections of at most m members are contractible, and let 2 ^ card N + 1 ≤ m. Then the projection to Y of the part of Hatcher&#39;s homotopy colimit with at most m support vertices induces a bijection on π_N at every base point (y, i₀).</p><pre class="source" tabindex="0"><code>theorem bijective_homotopyGroupMap_stageProj (hWo : ∀ i, IsOpen (W i))
+    (hcov : ∀ y, ∃ i, y ∈ W i) (N : Type*) [Fintype N] [DecidableEq N] {m : ℕ}
+    (hm : 2 ^ Fintype.card N + 1 ≤ m)
+    (hgood : ∀ τ : Finset ι, τ.Nonempty → τ.card ≤ m → (⋂ i ∈ τ, W i).Nonempty →
+      ContractibleSpace ↥(⋂ i ∈ τ, W i))
+    {y : Y} {i₀ : ι} (hy : y ∈ W i₀) :
+    Function.Bijective (HomotopyGroup.map (N := N) (stageProj W hW m)
+      (x := ⟨basePoint W hW hy, basePoint_card W hW hy ((Nat.le_add_left 1 _).trans hm)⟩)
+      (stageProj_apply W hW _))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L718">Source · L718 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/NerveFunctorial.lean#L64">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dd2174ef09a00e34">
+<h3><a href="#d-dd2174ef09a00e34">TopComb.Nerve.nonempty_equiv_homotopyGroup_nerve</a></h3>
+<p>Homotopy groups of a space and of the nerve of a cover. Let W be an open cover of Y by nonempty sets whose nonempty intersections of at most m members are contractible, and let 2 ^ card N + 1 ≤ m. Then π_N(Y, y) is in bijection with π_N of the realization of the nerve at the vertex of any member containing y.</p><pre class="source" tabindex="0"><code>theorem nonempty_equiv_homotopyGroup_nerve (hWo : ∀ i, IsOpen (W i))
+    (hcov : ∀ y, ∃ i, y ∈ W i) (N : Type*) [Fintype N] [DecidableEq N] {m : ℕ}
+    (hm : 2 ^ Fintype.card N + 1 ≤ m)
+    (hgood : ∀ τ : Finset ι, τ.Nonempty → τ.card ≤ m → (⋂ i ∈ τ, W i).Nonempty →
+      ContractibleSpace ↥(⋂ i ∈ τ, W i))
+    {y : Y} {i₀ : ι} (hy : y ∈ W i₀) :
+    Nonempty (HomotopyGroup N Y y ≃
+      HomotopyGroup N (nerve W hW).Realization (nerveVertex W hW (singleton_mem_nerve W hW hy)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L766">Source · L766 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/NerveFunctorial.lean#L72">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d6670327eb731d74">
+<h3><a href="#d-d6670327eb731d74">TopComb.Nerve.nonempty_mulEquiv_homotopyGroup_nerve</a></h3>
+<p>In positive dimensions, the bijection of nonempty_equiv_homotopyGroup_nerve can be chosen to be a group isomorphism.</p><pre class="source" tabindex="0"><code>theorem nonempty_mulEquiv_homotopyGroup_nerve (hWo : ∀ i, IsOpen (W i))
+    (hcov : ∀ y, ∃ i, y ∈ W i) (N : Type*) [Fintype N] [DecidableEq N] [Nonempty N] {m : ℕ}
+    (hm : 2 ^ Fintype.card N + 1 ≤ m)
+    (hgood : ∀ τ : Finset ι, τ.Nonempty → τ.card ≤ m → (⋂ i ∈ τ, W i).Nonempty →
+      ContractibleSpace ↥(⋂ i ∈ τ, W i))
+    {y : Y} {i₀ : ι} (hy : y ∈ W i₀) :
+    Nonempty (HomotopyGroup N Y y ≃*
+      HomotopyGroup N (nerve W hW).Realization (nerveVertex W hW (singleton_mem_nerve W hW hy)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L783">Source · L783 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/NerveFunctorial.lean#L76">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ee5ba39202654b61">
+<h3><a href="#d-ee5ba39202654b61">TopComb.Nerve.bijective_homotopyGroupMap_iff_of_eq</a></h3>
+<p>Moving the base point along an equation does not change bijectivity of the induced map.</p><pre class="source" tabindex="0"><code>theorem bijective_homotopyGroupMap_iff_of_eq {N X Z : Type*} [TopologicalSpace X]
+    [TopologicalSpace Z] (g : C(X, Z)) {x₁ x₂ : X} (h : x₁ = x₂) {z₁ z₂ : Z} (h₁ : g x₁ = z₁)
+    (h₂ : g x₂ = z₂) :
+    Function.Bijective (HomotopyGroup.map (N := N) g h₁) ↔
+      Function.Bijective (HomotopyGroup.map (N := N) g h₂)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L806">Source · L806 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6f8a4ffe337bd1e">
+<h3><a href="#d-d6f8a4ffe337bd1e">TopComb.Nerve.nonempty_preimage</a></h3>
+<pre class="source" tabindex="0"><code>theorem nonempty_preimage (hf : Function.Surjective f) (i : ι) : (f ⁻¹&#39; W i).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L818">Source · L818 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ed2e86fa39eb346">
+<h3><a href="#d-7ed2e86fa39eb346">TopComb.Nerve.nerve_preimage_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem nerve_preimage_le (hW&#39; : ∀ i, (f ⁻¹&#39; W i).Nonempty) :
+    nerve (fun i ↦ f ⁻¹&#39; W i) hW&#39; ≤ nerve W hW</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L823">Source · L823 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a37837f921716b25">
+<h3><a href="#d-a37837f921716b25">TopComb.Nerve.le_nerve_preimage</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_nerve_preimage (hf : Function.Surjective f) (hW&#39; : ∀ i, (f ⁻¹&#39; W i).Nonempty) :
+    nerve W hW ≤ nerve (fun i ↦ f ⁻¹&#39; W i) hW&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L827">Source · L827 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5e801ccab327c6b">
+<h3><a href="#d-a5e801ccab327c6b">TopComb.Nerve.preimageHomotopyColimitMap</a></h3>
+<p>The map of homotopy colimits induced by f and the inclusion of nerves.</p><pre class="source" tabindex="0"><code>def preimageHomotopyColimitMap (hW&#39; : ∀ i, (f ⁻¹&#39; W i).Nonempty) :
+    C(NerveHomotopyColimit (fun i ↦ f ⁻¹&#39; W i) hW&#39;, NerveHomotopyColimit W hW)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L833">Source · L833 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d8505decd473b221">
+<h3><a href="#d-d8505decd473b221">TopComb.Nerve.nerveRealizationHomeomorph</a></h3>
+<p>The homeomorphism of realizations of the nerves of W and of f⁻¹ ∘ W, for surjective f.</p><pre class="source" tabindex="0"><code>def nerveRealizationHomeomorph (hf : Function.Surjective f) (hW&#39; : ∀ i, (f ⁻¹&#39; W i).Nonempty) :
+    (nerve (fun i ↦ f ⁻¹&#39; W i) hW&#39;).Realization ≃ₜ (nerve W hW).Realization where
+  toFun := AbstractSimplicialComplex.realizationMap (nerve_preimage_le hW&#39;)
+  invFun := AbstractSimplicialComplex.realizationMap (le_nerve_preimage hf hW&#39;)
+  left_inv t := Subtype.ext (by simp only [AbstractSimplicialComplex.realizationMap_val])
+  right_inv t := Subtype.ext (by simp only [AbstractSimplicialComplex.realizationMap_val])
+  continuous_toFun := AbstractSimplicialComplex.continuous_realizationMap _
+  continuous_invFun := AbstractSimplicialComplex.continuous_realizationMap _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L857">Source · L857 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c05d17d8151cd9e">
+<h3><a href="#d-1c05d17d8151cd9e">TopComb.Nerve.bijective_homotopyGroupMap_of_levelN</a></h3>
+<p>Comparison through a level of the nerve. Let f : Y&#39; → Y be a surjective map and W an open cover of Y by nonempty sets. If, for W and for f⁻¹ ∘ W, every nonempty intersection of at most m members is contractible, where 2 ^ card N + 1 ≤ m, then f induces a bijection π_N(Y&#39;, y&#39;) → π_N(Y, f y&#39;) at every point y&#39;.</p><pre class="source" tabindex="0"><code>theorem bijective_homotopyGroupMap_of_levelN (hWo : ∀ i, IsOpen (W i)) (hcov : ∀ y, ∃ i, y ∈ W i)
+    (hf : Function.Surjective f) (N : Type*) [Fintype N] [DecidableEq N] {m : ℕ}
+    (hm : 2 ^ Fintype.card N + 1 ≤ m)
+    (hgood : ∀ τ : Finset ι, τ.Nonempty → τ.card ≤ m → (⋂ i ∈ τ, W i).Nonempty →
+      ContractibleSpace ↥(⋂ i ∈ τ, W i))
+    (hgood&#39; : ∀ τ : Finset ι, τ.Nonempty → τ.card ≤ m → (⋂ i ∈ τ, f ⁻¹&#39; W i).Nonempty →
+      ContractibleSpace ↥(⋂ i ∈ τ, f ⁻¹&#39; W i))
+    (y&#39; : Y&#39;) : Function.Bijective (HomotopyGroup.map (N := N) f (rfl : f y&#39; = f y&#39;))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/LevelN.lean#L871">Source · L871 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/NerveFunctorial.lean#L80">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (9)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Nerve.HomotopyNerveMap/">TopComb.Nerve.HomotopyNerveMap</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Compact</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Restriction</span><span class="ref muted">TauCeti.AlgebraicTopology.Homotopy.Relative.Skeleton</span><span class="ref muted">TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv</span><span class="ref muted">TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence</span><span class="ref muted">Mathlib.Topology.UrysohnsLemma</span><span class="ref muted">TauCeti.Topology.PiCurry</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/VietorisThickening.WeakEquivalence/">VietorisThickening.WeakEquivalence</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.KTheory.Clutching.TwistedDegree · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>TwistedDegree</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Degree in the fibre coordinate</h1>
+<p>Atiyah–Bott, *On the periodicity theorem for complex vector bundles* (1964), §2; Atiyah, *K-Theory*, §2.2. Let V be a line bundle over X. The circle acts on the sphere bundle S(V) by rotating the fibres, and a function F on S(V) is *homogeneous of degree k* if F(x, c v) = c^k F(x, v) for |c| = 1. Functions of degree ≤ d are sums of homogeneous functions of degrees 0, …, d; for instance the polynomials of degree ≤ d in v with coefficients in C(X). The average over the fibre rotations picks out th…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.KTheory.Clutching.TwistedDegree</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-955453ab79a49fa4">
+<h3><a href="#d-955453ab79a49fa4">TopComb.KTheory.Proj.homSub</a></h3>
+<p>Functions on the sphere bundle homogeneous of degree k in the fibre coordinate.</p><pre class="source" tabindex="0"><code>def homSub (k : ℕ) : Submodule ℂ C(P.sphereBundle, ℂ) where
+  carrier := {F | ∀ (c : Circle) s, F (P.sphRot c s) = (c : ℂ) ^ k * F s}
+  add_mem&#39; {F G} hF hG c s := by
+    simp only [Set.mem_ofPred_eq] at hF hG
+    simp only [ContinuousMap.add_apply, hF c s, hG c s, mul_add]
+  zero_mem&#39; c s := by simp
+  smul_mem&#39; a F hF c s := by
+    simp only [Set.mem_ofPred_eq] at hF
+    simp only [ContinuousMap.smul_apply, hF c s, smul_eq_mul]
+    ring</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14654fe8f36ef0cc">
+<h3><a href="#d-14654fe8f36ef0cc">TopComb.KTheory.Proj.hdeg</a></h3>
+<p>Functions of degree ≤ d in the fibre coordinate.</p><pre class="source" tabindex="0"><code>def hdeg (d : ℕ) : Submodule ℂ C(P.sphereBundle, ℂ) := ⨆ k : Fin (d + 1), P.homSub k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7db7bbdbcc416123">
+<h3><a href="#d-7db7bbdbcc416123">TopComb.KTheory.Proj.mem_homSub</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_homSub {k : ℕ} {F : C(P.sphereBundle, ℂ)} :
+    F ∈ P.homSub k ↔ ∀ (c : Circle) s, F (P.sphRot c s) = (c : ℂ) ^ k * F s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4bdd55dc65a9ef77">
+<h3><a href="#d-4bdd55dc65a9ef77">TopComb.KTheory.Proj.homSub_le_hdeg</a></h3>
+<pre class="source" tabindex="0"><code>theorem homSub_le_hdeg {k d : ℕ} (h : k ≤ d) : P.homSub k ≤ P.hdeg d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e1b646a944cce2f">
+<h3><a href="#d-2e1b646a944cce2f">TopComb.KTheory.Proj.hdeg_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem hdeg_mono {d e : ℕ} (h : d ≤ e) : P.hdeg d ≤ P.hdeg e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aedb9a147f788848">
+<h3><a href="#d-aedb9a147f788848">TopComb.KTheory.Proj.homSub_mul_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem homSub_mul_le (k l : ℕ) : P.homSub k * P.homSub l ≤ P.homSub (k + l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0558a741610cfc08">
+<h3><a href="#d-0558a741610cfc08">TopComb.KTheory.Proj.hdeg_mul_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem hdeg_mul_le (d e : ℕ) : P.hdeg d * P.hdeg e ≤ P.hdeg (d + e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0d0d0c823aef9f7">
+<h3><a href="#d-c0d0d0c823aef9f7">TopComb.KTheory.Proj.mul_mem_hdeg</a></h3>
+<pre class="source" tabindex="0"><code>theorem mul_mem_hdeg {d e : ℕ} {F G : C(P.sphereBundle, ℂ)} (hF : F ∈ P.hdeg d)
+    (hG : G ∈ P.hdeg e) : F * G ∈ P.hdeg (d + e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5247c74914629744">
+<h3><a href="#d-5247c74914629744">TopComb.KTheory.Proj.baseFun_mem_homSub</a></h3>
+<pre class="source" tabindex="0"><code>theorem baseFun_mem_homSub (g : C(X, ℂ)) : P.baseFun g ∈ P.homSub 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf15e4383e26c0f6">
+<h3><a href="#d-bf15e4383e26c0f6">TopComb.KTheory.Proj.baseFun_mem_hdeg</a></h3>
+<pre class="source" tabindex="0"><code>theorem baseFun_mem_hdeg (g : C(X, ℂ)) (d : ℕ) : P.baseFun g ∈ P.hdeg d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-467658b494ffe235">
+<h3><a href="#d-467658b494ffe235">TopComb.KTheory.Proj.vfun_mem_homSub</a></h3>
+<pre class="source" tabindex="0"><code>theorem vfun_mem_homSub (i : Fin N) : P.vfun i ∈ P.homSub 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3667e3a161602fda">
+<h3><a href="#d-3667e3a161602fda">TopComb.KTheory.Proj.vhat_mem_hdeg</a></h3>
+<pre class="source" tabindex="0"><code>theorem vhat_mem_hdeg (o : Option (Fin N)) : P.vhat o ∈ P.hdeg 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6ab2688848d3e6e">
+<h3><a href="#d-c6ab2688848d3e6e">TopComb.KTheory.Proj.star_vfun_mul_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem star_vfun_mul_mem {k : ℕ} {F : C(P.sphereBundle, ℂ)} (hF : F ∈ P.homSub (k + 1))
+    (i : Fin N) : star (P.vfun i) * F ∈ P.homSub k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-62954b5811a7ddf3">
+<h3><a href="#d-62954b5811a7ddf3">TopComb.KTheory.Proj.comp_mem_homSub</a></h3>
+<pre class="source" tabindex="0"><code>theorem comp_mem_homSub (f : C(Y, X)) {k : ℕ} {F : C(P.sphereBundle, ℂ)}
+    (hF : F ∈ P.homSub k) : F.comp (P.sphereMap f) ∈ (P.comp f).homSub k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-909d96b66252d2cb">
+<h3><a href="#d-909d96b66252d2cb">TopComb.KTheory.Proj.comp_mem_hdeg</a></h3>
+<pre class="source" tabindex="0"><code>theorem comp_mem_hdeg (f : C(Y, X)) {d : ℕ} {F : C(P.sphereBundle, ℂ)} (hF : F ∈ P.hdeg d) :
+    F.comp (P.sphereMap f) ∈ (P.comp f).hdeg d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07382c59a8296186">
+<h3><a href="#d-07382c59a8296186">TopComb.KTheory.Proj.continuous_sphRot_exp</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_sphRot_exp (s : P.sphereBundle) :
+    Continuous fun θ : ℝ =&gt; P.sphRot (Circle.exp θ) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1166e848d4cd8f0d">
+<h3><a href="#d-1166e848d4cd8f0d">TopComb.KTheory.Proj.avg</a></h3>
+<p>The average (2π)⁻¹ ∫ F(x, e^{iθ} v) dθ over the fibre rotations.</p><pre class="source" tabindex="0"><code>def avg (P : Proj X N) (F : C(P.sphereBundle, ℂ)) : C(P.sphereBundle, ℂ) :=
+  ⟨fun s =&gt; (2 * π : ℂ)⁻¹ * ∫ θ in (0 : ℝ)..2 * π, F (P.sphRot (Circle.exp θ) s), by
+    refine continuous_const.mul
+      (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous&#39; ?_ _ _)
+    exact F.continuous.comp (P.continuous_sphRot.comp
+      ((Circle.exp.continuous.comp continuous_snd).prodMk continuous_fst))⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e0b374685aa05230">
+<h3><a href="#d-e0b374685aa05230">TopComb.KTheory.Proj.avg_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem avg_apply (F : C(P.sphereBundle, ℂ)) (s : P.sphereBundle) :
+    P.avg F s = (2 * π : ℂ)⁻¹ * ∫ θ in (0 : ℝ)..2 * π, F (P.sphRot (Circle.exp θ) s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d136b63df38c0b0">
+<h3><a href="#d-7d136b63df38c0b0">TopComb.KTheory.Proj.intervalIntegrable_rot</a></h3>
+<pre class="source" tabindex="0"><code>theorem intervalIntegrable_rot (F : C(P.sphereBundle, ℂ)) (s : P.sphereBundle) (a b : ℝ) :
+    IntervalIntegrable (fun θ : ℝ =&gt; F (P.sphRot (Circle.exp θ) s)) MeasureTheory.volume a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58f6cefb72e005d0">
+<h3><a href="#d-58f6cefb72e005d0">TopComb.KTheory.Proj.avg_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem avg_add (F G : C(P.sphereBundle, ℂ)) : P.avg (F + G) = P.avg F + P.avg G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f116fecd09bd415">
+<h3><a href="#d-1f116fecd09bd415">TopComb.KTheory.Proj.avg_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem avg_zero : P.avg 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d23222f4b43fa87">
+<h3><a href="#d-1d23222f4b43fa87">TopComb.KTheory.Proj.avg_comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem avg_comp (f : C(Y, X)) (F : C(P.sphereBundle, ℂ)) :
+    (P.comp f).avg (F.comp (P.sphereMap f)) = (P.avg F).comp (P.sphereMap f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a921a3aa58c6333">
+<h3><a href="#d-0a921a3aa58c6333">TopComb.KTheory.Proj.integral_circle_exp_pow</a></h3>
+<pre class="source" tabindex="0"><code>theorem integral_circle_exp_pow (k : ℕ) :
+    ∫ θ in (0 : ℝ)..2 * π, ((Circle.exp θ : ℂ)) ^ (k + 1) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80abd7f73cbf5976">
+<h3><a href="#d-80abd7f73cbf5976">TopComb.KTheory.Proj.avg_of_mem_homSub_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem avg_of_mem_homSub_zero {F : C(P.sphereBundle, ℂ)} (hF : F ∈ P.homSub 0) :
+    P.avg F = F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L171">Source · L171 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-530c6577729754c5">
+<h3><a href="#d-530c6577729754c5">TopComb.KTheory.Proj.avg_of_mem_homSub_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem avg_of_mem_homSub_succ {k : ℕ} {F : C(P.sphereBundle, ℂ)}
+    (hF : F ∈ P.homSub (k + 1)) : P.avg F = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-babeebcad6adc2f7">
+<h3><a href="#d-babeebcad6adc2f7">TopComb.KTheory.Proj.avg_mem_homSub_zero</a></h3>
+<p>The fibre average of a function of finite degree is invariant under the rotations.</p><pre class="source" tabindex="0"><code>theorem avg_mem_homSub_zero {d : ℕ} {F : C(P.sphereBundle, ℂ)} (hF : F ∈ P.hdeg d) :
+    P.avg F ∈ P.homSub 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L189">Source · L189 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72d673c1666c4435">
+<h3><a href="#d-72d673c1666c4435">TopComb.KTheory.Proj.avg_mem_hdeg</a></h3>
+<pre class="source" tabindex="0"><code>theorem avg_mem_hdeg {d : ℕ} {F : C(P.sphereBundle, ℂ)} (hF : F ∈ P.hdeg d) (e : ℕ) :
+    P.avg F ∈ P.hdeg e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a79e6717885c7785">
+<h3><a href="#d-a79e6717885c7785">TopComb.KTheory.Proj.star_vfun_mul_sub_avg_mem</a></h3>
+<p>v̄ᵢ (F - avg F) has degree one less than F.</p><pre class="source" tabindex="0"><code>theorem star_vfun_mul_sub_avg_mem {d : ℕ} {F : C(P.sphereBundle, ℂ)} (hF : F ∈ P.hdeg (d + 1))
+    (i : Fin N) : star (P.vfun i) * (F - P.avg F) ∈ P.hdeg d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9effe37eb90f306d">
+<h3><a href="#d-9effe37eb90f306d">TopComb.KTheory.Proj.polyF_mem_hdeg</a></h3>
+<p>Polynomials of degree ≤ d have degree ≤ d.</p><pre class="source" tabindex="0"><code>theorem polyF_mem_hdeg {d : ℕ} {F : C(P.sphereBundle, ℂ)} (h : P.PolyF d F) : F ∈ P.hdeg d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L220">Source · L220 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c7ba4838b1269da">
+<h3><a href="#d-6c7ba4838b1269da">TopComb.KTheory.Proj.vprod_mem_hdeg</a></h3>
+<pre class="source" tabindex="0"><code>theorem vprod_mem_hdeg {m : ℕ} (γ : Fin m → Fin N) : P.vprod γ ∈ P.hdeg m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-79bce7d4b2f5381e">
+<h3><a href="#d-79bce7d4b2f5381e">TopComb.KTheory.Proj.HTame</a></h3>
+<p>All products F v_{γ 0} ⋯ v_{γ (m-1)} have degree ≤ d for a common d.</p><pre class="source" tabindex="0"><code>def HTame (P : Proj X N) (m : ℕ) (F : C(P.sphereBundle, ℂ)) : Prop :=
+  ∃ d, ∀ γ : Fin m → Fin N, F * P.vprod γ ∈ P.hdeg d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L245">Source · L245 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8fa93c0bf95e972f">
+<h3><a href="#d-8fa93c0bf95e972f">TopComb.KTheory.Proj.htame_of_mem_hdeg</a></h3>
+<pre class="source" tabindex="0"><code>theorem htame_of_mem_hdeg {d : ℕ} {F : C(P.sphereBundle, ℂ)} (hF : F ∈ P.hdeg d) (m : ℕ) :
+    P.HTame m F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L248">Source · L248 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21b63e9a30e02225">
+<h3><a href="#d-21b63e9a30e02225">TopComb.KTheory.Proj.HTame.add</a></h3>
+<pre class="source" tabindex="0"><code>theorem HTame.add {m : ℕ} {F G : C(P.sphereBundle, ℂ)} (hF : P.HTame m F) (hG : P.HTame m G) :
+    P.HTame m (F + G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L252">Source · L252 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60e3d122f831c759">
+<h3><a href="#d-60e3d122f831c759">TopComb.KTheory.Proj.HTame.sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem HTame.sub {m : ℕ} {F G : C(P.sphereBundle, ℂ)} (hF : P.HTame m F) (hG : P.HTame m G) :
+    P.HTame m (F - G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L260">Source · L260 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49a4afe31f3c893f">
+<h3><a href="#d-49a4afe31f3c893f">TopComb.KTheory.Proj.HTame.sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem HTame.sum {m : ℕ} {α : Type*} (t : Finset α) {F : α → C(P.sphereBundle, ℂ)}
+    (h : ∀ a ∈ t, P.HTame m (F a)) : P.HTame m (∑ a ∈ t, F a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6af3ee07ba8d84cc">
+<h3><a href="#d-6af3ee07ba8d84cc">TopComb.KTheory.Proj.HTame.mul_left</a></h3>
+<pre class="source" tabindex="0"><code>theorem HTame.mul_left {m e : ℕ} {F G : C(P.sphereBundle, ℂ)} (hF : P.HTame m F)
+    (hG : G ∈ P.hdeg e) : P.HTame m (G * F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L277">Source · L277 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9fbc0d2399208457">
+<h3><a href="#d-9fbc0d2399208457">TopComb.KTheory.Proj.HTame.succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem HTame.succ {m : ℕ} {F : C(P.sphereBundle, ℂ)} (h : P.HTame m F) : P.HTame (m + 1) F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L282">Source · L282 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-324577385978b5a0">
+<h3><a href="#d-324577385978b5a0">TopComb.KTheory.Proj.HTame.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem HTame.mono {m m&#39; : ℕ} (hm : m ≤ m&#39;) {F : C(P.sphereBundle, ℂ)} (h : P.HTame m F) :
+    P.HTame m&#39; F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L292">Source · L292 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0b05373a2dd7ae1">
+<h3><a href="#d-b0b05373a2dd7ae1">TopComb.KTheory.Proj.HTame.vfun_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem HTame.vfun_mul {m : ℕ} {F : C(P.sphereBundle, ℂ)} (h : P.HTame (m + 1) F) (i : Fin N) :
+    P.HTame m (P.vfun i * F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L298">Source · L298 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-010a638b6c5022c6">
+<h3><a href="#d-010a638b6c5022c6">TopComb.KTheory.Proj.HTame.of_tame</a></h3>
+<pre class="source" tabindex="0"><code>theorem HTame.of_tame {m : ℕ} {F : C(P.sphereBundle, ℂ)} (h : P.Tame m F) : P.HTame m F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L309">Source · L309 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0efac3a54f96a915">
+<h3><a href="#d-0efac3a54f96a915">TopComb.KTheory.Proj.HTame.comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem HTame.comp {m : ℕ} {F : C(P.sphereBundle, ℂ)} (h : P.HTame m F) (f : C(Y, X)) :
+    (P.comp f).HTame m (F.comp (P.sphereMap f))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L313">Source · L313 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-10ecc51a470f0957">
+<h3><a href="#d-10ecc51a470f0957">TopComb.KTheory.Proj.BaseClosed</a></h3>
+<p>A submodule of functions on the sphere bundle containing the functions on the base and closed under multiplication by them.</p><pre class="source" tabindex="0"><code>structure BaseClosed (M : Submodule ℂ C(P.sphereBundle, ℂ)) : Prop where
+  base_mul : ∀ (g : C(X, ℂ)) F, F ∈ M → P.baseFun g * F ∈ M
+  base_mem : ∀ g : C(X, ℂ), P.baseFun g ∈ M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L324">Source · L324 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-345a675490d2d7fb">
+<h3><a href="#d-345a675490d2d7fb">TopComb.KTheory.Proj.baseClosed_hdeg</a></h3>
+<pre class="source" tabindex="0"><code>theorem baseClosed_hdeg (d : ℕ) : BaseClosed (P.hdeg d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L328">Source · L328 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f2598fa48597223">
+<h3><a href="#d-3f2598fa48597223">TopComb.KTheory.Proj.htame</a></h3>
+<p>The functions satisfying HTame m.</p><pre class="source" tabindex="0"><code>def htame (m : ℕ) : Submodule ℂ C(P.sphereBundle, ℂ) where
+  carrier := {F | P.HTame m F}
+  add_mem&#39; := HTame.add
+  zero_mem&#39; := htame_of_mem_hdeg (zero_mem (P.hdeg 0)) m
+  smul_mem&#39; c F hF := by
+    obtain ⟨d, hd⟩ := hF
+    exact ⟨d, fun γ =&gt; by rw [smul_mul_assoc]; exact Submodule.smul_mem _ c (hd γ)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L334">Source · L334 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-339c4ae77f65b3b6">
+<h3><a href="#d-339c4ae77f65b3b6">TopComb.KTheory.Proj.baseClosed_htame</a></h3>
+<pre class="source" tabindex="0"><code>theorem baseClosed_htame (m : ℕ) : BaseClosed (P.htame m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L342">Source · L342 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4c79967b766f259">
+<h3><a href="#d-f4c79967b766f259">TopComb.KTheory.Proj.MatIn</a></h3>
+<p>Matrix-valued functions all of whose entries are (the values of) functions in M.</p><pre class="source" tabindex="0"><code>def MatIn (M : Submodule ℂ C(P.sphereBundle, ℂ)) {m n : Type}
+    (W : P.sphereBundle → Matrix m n ℂ) : Prop :=
+  ∀ a b, ∃ G ∈ M, ∀ s, G s = W s a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L348">Source · L348 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a95bf71fe7621eb7">
+<h3><a href="#d-a95bf71fe7621eb7">TopComb.KTheory.Proj.MatHDeg</a></h3>
+<p>Matrix functions all of whose entries have degree ≤ d.</p><pre class="source" tabindex="0"><code>abbrev MatHDeg (P : Proj X N) (d : ℕ) {m n : Type} (W : P.sphereBundle → Matrix m n ℂ) :
+    Prop :=
+  P.MatIn (P.hdeg d) W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L353">Source · L353 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b8fc60509cee608f">
+<h3><a href="#d-b8fc60509cee608f">TopComb.KTheory.Proj.MatHTame</a></h3>
+<p>Matrix functions all of whose entries satisfy HTame m.</p><pre class="source" tabindex="0"><code>abbrev MatHTame (P : Proj X N) (m : ℕ) {k n : Type} (W : P.sphereBundle → Matrix k n ℂ) :
+    Prop :=
+  P.MatIn (P.htame m) W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L358">Source · L358 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8c4806f362809d24">
+<h3><a href="#d-8c4806f362809d24">TopComb.KTheory.Proj.matIn_iff_entryFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem matIn_iff_entryFun (W : C(P.sphereBundle, Matrix m n ℂ)) :
+    P.MatIn M W ↔ ∀ a b, entryFun W a b ∈ M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L366">Source · L366 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ecd3b6f2e37a7f97">
+<h3><a href="#d-ecd3b6f2e37a7f97">TopComb.KTheory.Proj.MatIn.of_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatIn.of_eq {W W&#39; : P.sphereBundle → Matrix m n ℂ} (h : ∀ s, W&#39; s = W s)
+    (hW : P.MatIn M W) : P.MatIn M W&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L373">Source · L373 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96fb447fe660e2e5">
+<h3><a href="#d-96fb447fe660e2e5">TopComb.KTheory.Proj.MatIn.add</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatIn.add {W W₁ W₂ : P.sphereBundle → Matrix m n ℂ} (h : ∀ s, W s = W₁ s + W₂ s)
+    (h₁ : P.MatIn M W₁) (h₂ : P.MatIn M W₂) : P.MatIn M W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L378">Source · L378 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f357ff98755de8b">
+<h3><a href="#d-8f357ff98755de8b">TopComb.KTheory.Proj.MatIn.neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatIn.neg {W W₁ : P.sphereBundle → Matrix m n ℂ} (h : ∀ s, W s = -W₁ s)
+    (h₁ : P.MatIn M W₁) : P.MatIn M W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L384">Source · L384 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e5e8aaf8c6760de">
+<h3><a href="#d-9e5e8aaf8c6760de">TopComb.KTheory.Proj.MatIn.sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatIn.sub {W W₁ W₂ : P.sphereBundle → Matrix m n ℂ} (h : ∀ s, W s = W₁ s - W₂ s)
+    (h₁ : P.MatIn M W₁) (h₂ : P.MatIn M W₂) : P.MatIn M W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L389">Source · L389 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-139a73bf9c89bcc3">
+<h3><a href="#d-139a73bf9c89bcc3">TopComb.KTheory.Proj.MatIn.base_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatIn.base_smul (hM : BaseClosed M) (g : C(X, ℂ)) {W W₁ : P.sphereBundle → Matrix m n ℂ}
+    (h : ∀ s, W s = g s.1.1 • W₁ s) (h₁ : P.MatIn M W₁) : P.MatIn M W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L395">Source · L395 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c870dfe338b1e069">
+<h3><a href="#d-c870dfe338b1e069">TopComb.KTheory.Proj.MatIn.base_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatIn.base_mul [Fintype l] (hM : BaseClosed M) (C : C(X, Matrix m l ℂ))
+    {W : P.sphereBundle → Matrix m n ℂ} {W₁ : P.sphereBundle → Matrix l n ℂ}
+    (h : ∀ s, W s = C s.1.1 * W₁ s) (h₁ : P.MatIn M W₁) : P.MatIn M W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L400">Source · L400 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aad1311f1baea8aa">
+<h3><a href="#d-aad1311f1baea8aa">TopComb.KTheory.Proj.MatIn.base</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatIn.base (hM : BaseClosed M) (C : C(X, Matrix m n ℂ))
+    {W : P.sphereBundle → Matrix m n ℂ} (h : ∀ s, W s = C s.1.1) : P.MatIn M W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L408">Source · L408 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad3b3f04c3c52aef">
+<h3><a href="#d-ad3b3f04c3c52aef">TopComb.KTheory.Proj.MatIn.const</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatIn.const (hM : BaseClosed M) (C : Matrix m n ℂ) {W : P.sphereBundle → Matrix m n ℂ}
+    (h : ∀ s, W s = C) : P.MatIn M W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L413">Source · L413 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34d9a83b14564e0f">
+<h3><a href="#d-34d9a83b14564e0f">TopComb.KTheory.Proj.MatIn.fromBlocks</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatIn.fromBlocks {α β γ δ : Type} {W : P.sphereBundle → Matrix (α ⊕ β) (γ ⊕ δ) ℂ}
+    {W₁ : P.sphereBundle → Matrix α γ ℂ} {W₂ : P.sphereBundle → Matrix α δ ℂ}
+    {W₃ : P.sphereBundle → Matrix β γ ℂ} {W₄ : P.sphereBundle → Matrix β δ ℂ}
+    (h : ∀ s, W s = Matrix.fromBlocks (W₁ s) (W₂ s) (W₃ s) (W₄ s)) (h₁ : P.MatIn M W₁)
+    (h₂ : P.MatIn M W₂) (h₃ : P.MatIn M W₃) (h₄ : P.MatIn M W₄) : P.MatIn M W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L417">Source · L417 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8168ba3df865f7b6">
+<h3><a href="#d-8168ba3df865f7b6">TopComb.KTheory.Proj.MatIn.of_continuousMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatIn.of_continuousMap (W : C(P.sphereBundle, Matrix m n ℂ))
+    (h : ∀ a b, entryFun W a b ∈ M) : P.MatIn M W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L428">Source · L428 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35df2a032a2a5032">
+<h3><a href="#d-35df2a032a2a5032">TopComb.KTheory.Proj.MatHDeg.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatHDeg.mono {d e : ℕ} (hde : d ≤ e) {m n : Type} {W : P.sphereBundle → Matrix m n ℂ}
+    (h : P.MatHDeg d W) : P.MatHDeg e W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L434">Source · L434 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e0e8cad9a902fe81">
+<h3><a href="#d-e0e8cad9a902fe81">TopComb.KTheory.Proj.MatHDeg.matHTame</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatHDeg.matHTame {d : ℕ} {m n : Type} {W : P.sphereBundle → Matrix m n ℂ}
+    (h : P.MatHDeg d W) (k : ℕ) : P.MatHTame k W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L439">Source · L439 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72a609a8cb048a34">
+<h3><a href="#d-72a609a8cb048a34">TopComb.KTheory.Proj.MatHTame.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatHTame.mono {k k&#39; : ℕ} (hk : k ≤ k&#39;) {m n : Type}
+    {W : P.sphereBundle → Matrix m n ℂ} (h : P.MatHTame k W) : P.MatHTame k&#39; W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L444">Source · L444 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa13a89f2c0bb07d">
+<h3><a href="#d-aa13a89f2c0bb07d">TopComb.KTheory.Proj.MatHDeg.comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatHDeg.comp {d : ℕ} {m n : Type} {W : P.sphereBundle → Matrix m n ℂ}
+    (h : P.MatHDeg d W) (f : C(Y, X)) : (P.comp f).MatHDeg d fun s =&gt; W (P.sphereMap f s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L449">Source · L449 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6be3cf0639c6594c">
+<h3><a href="#d-6be3cf0639c6594c">TopComb.KTheory.Proj.MatHTame.comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatHTame.comp {k : ℕ} {m n : Type} {W : P.sphereBundle → Matrix m n ℂ}
+    (h : P.MatHTame k W) (f : C(Y, X)) : (P.comp f).MatHTame k fun s =&gt; W (P.sphereMap f s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L455">Source · L455 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14ef276b4e985b3e">
+<h3><a href="#d-14ef276b4e985b3e">TopComb.KTheory.Proj.MatHDeg.mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatHDeg.mul {d e : ℕ} {m n l : Type} [Fintype l] {W : P.sphereBundle → Matrix m n ℂ}
+    {W₁ : P.sphereBundle → Matrix m l ℂ} {W₂ : P.sphereBundle → Matrix l n ℂ}
+    (h : ∀ s, W s = W₁ s * W₂ s) (h₁ : P.MatHDeg d W₁) (h₂ : P.MatHDeg e W₂) :
+    P.MatHDeg (d + e) W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L461">Source · L461 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d96187ec333b8b06">
+<h3><a href="#d-d96187ec333b8b06">TopComb.KTheory.Proj.matHDeg_vcol</a></h3>
+<pre class="source" tabindex="0"><code>theorem matHDeg_vcol (κ : Type) [DecidableEq κ] {W : P.sphereBundle → Matrix (Fin N × κ) κ ℂ}
+    (h : ∀ s, W s = vcol κ (sphVec s)) : P.MatHDeg 1 W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L471">Source · L471 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f189a7694613f050">
+<h3><a href="#d-f189a7694613f050">TopComb.KTheory.Proj.MatHTame.vcol_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem MatHTame.vcol_mul {k : ℕ} {κ n : Type} [Fintype κ] [DecidableEq κ]
+    {W : P.sphereBundle → Matrix (Fin N × κ) n ℂ} {W₁ : P.sphereBundle → Matrix κ n ℂ}
+    (h : ∀ s, W s = vcol κ (sphVec s) * W₁ s) (h₁ : P.MatHTame (k + 1) W₁) : P.MatHTame k W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L479">Source · L479 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6cd62bdf0f36f771">
+<h3><a href="#d-6cd62bdf0f36f771">TopComb.KTheory.Proj.matHTame_zero_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem matHTame_zero_iff {k n : Type} [Finite k] [Finite n] {W : P.sphereBundle → Matrix k n ℂ} :
+    P.MatHTame 0 W ↔ ∃ d, P.MatHDeg d W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L487">Source · L487 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf1e3d72e7bb9419">
+<h3><a href="#d-cf1e3d72e7bb9419">TopComb.KTheory.SMap.lin_of_mem_hdeg_one</a></h3>
+<p>The scalar form of linearity.</p><pre class="source" tabindex="0"><code>theorem lin_of_mem_hdeg_one {F : C(P.sphereBundle, ℂ)} (hF : F ∈ P.hdeg 1) (c : Circle)
+    (s : P.sphereBundle) : F (P.sphRot c s) = (2 : ℂ)⁻¹ * (F s + F (P.sphRot (-1) s)) +
+      (c : ℂ) * ((2 : ℂ)⁻¹ * (F s - F (P.sphRot (-1) s)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L510">Source · L510 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d21b7677e369c8b8">
+<h3><a href="#d-d21b7677e369c8b8">TopComb.KTheory.SMap.isLin_iff</a></h3>
+<p>Linear clutching functions are those whose entries have degree ≤ 1.</p><pre class="source" tabindex="0"><code>theorem isLin_iff (A : SMap P ι κ) : A.IsLin ↔ P.MatHDeg 1 A.W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/KTheory/Clutching/TwistedDegree.lean#L525">Source · L525 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Thom.lean#L127">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.KTheory.Clutching.TwistedNu/">TopComb.KTheory.Clutching.TwistedNu</a><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Integrals.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.KTheory.Clutching.TwistedReduce/">TopComb.KTheory.Clutching.TwistedReduce</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

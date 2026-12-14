@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Circle.TrigPoly · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>TrigPoly</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Homogeneous trigonometric polynomials and the Gilbert–Smyth bound</h1>
+<p>* TopComb.Circle.trigMomentCurve d t: the trigonometric moment curve γ̃_{2d}(t) = (cos 2πt, sin 2πt, cos 4πt, sin 4πt, …, cos 2πdt, sin 2πdt) in ℝ^{2d} (Definition 5.3 of arXiv:1410.4336). * TopComb.Circle.homTrigPoly z t = ⟪z, γ̃_{2d}(t)⟫: the homogeneous trigonometric polynomial of degree d with coefficient vector z (Definition 5.5 of arXiv:1410.4336). * TopComb.Circle.homTrigSpace d: the space of these functions, the span of the coordinates of γ̃_{2d}; it is invariant under translation (homTr…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Circle.TrigPoly</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c7161ac31fb155db">
+<h3><a href="#d-c7161ac31fb155db">TopComb.Circle.trigMomentCurve</a></h3>
+<p>The trigonometric moment curve γ̃_{2d} (Definition 5.3 of arXiv:1410.4336): coordinate 2j is cos (2π (j + 1) t) and coordinate 2j + 1 is sin (2π (j + 1) t).</p><pre class="source" tabindex="0"><code>def trigMomentCurve (d : ℕ) (t : ℝ) : EuclideanSpace ℝ (Fin (2 * d)) :=
+  WithLp.toLp 2 fun i =&gt;
+    if i.val % 2 = 0 then cos (2 * π * (i.val / 2 + 1 : ℕ) * t)
+    else sin (2 * π * (i.val / 2 + 1 : ℕ) * t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0f87c48a95b7b01">
+<h3><a href="#d-b0f87c48a95b7b01">TopComb.Circle.homTrigPoly</a></h3>
+<p>The homogeneous trigonometric polynomial p_z(t) = ⟪z, γ̃_{2d}(t)⟫ of degree d (Definition 5.5 of arXiv:1410.4336).</p><pre class="source" tabindex="0"><code>def homTrigPoly {d : ℕ} (z : EuclideanSpace ℝ (Fin (2 * d))) (t : ℝ) : ℝ :=
+  inner ℝ z (trigMomentCurve d t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-191545a47b416e19">
+<h3><a href="#d-191545a47b416e19">TopComb.Circle.homTrigPoly_eq_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem homTrigPoly_eq_sum {d : ℕ} (z : EuclideanSpace ℝ (Fin (2 * d))) (t : ℝ) :
+    homTrigPoly z t = ∑ i, z i * trigMomentCurve d t i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0550224dd121720d">
+<h3><a href="#d-0550224dd121720d">TopComb.Circle.homTrigPoly_zero</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem homTrigPoly_zero {d : ℕ} (t : ℝ) :
+    homTrigPoly (0 : EuclideanSpace ℝ (Fin (2 * d))) t = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6971e88d655d042e">
+<h3><a href="#d-6971e88d655d042e">TopComb.Circle.homTrigSpace</a></h3>
+<p>The space of homogeneous trigonometric polynomials of degree d, spanned by the coordinates of γ̃_{2d}.</p><pre class="source" tabindex="0"><code>def homTrigSpace (d : ℕ) : Submodule ℝ (ℝ → ℝ) :=
+  span ℝ (range fun i : Fin (2 * d) =&gt; fun t =&gt; trigMomentCurve d t i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32c77bb2618b1ed5">
+<h3><a href="#d-32c77bb2618b1ed5">TopComb.Circle.mem_homTrigSpace_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_homTrigSpace_iff {d : ℕ} {f : ℝ → ℝ} :
+    f ∈ homTrigSpace d ↔ ∃ z : EuclideanSpace ℝ (Fin (2 * d)), ∀ t, f t = homTrigPoly z t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L71">Source · L71 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/TrigPoly.lean#L25">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fdb290cd34bc62f1">
+<h3><a href="#d-fdb290cd34bc62f1">TopComb.Circle.homTrigPoly_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem homTrigPoly_mem {d : ℕ} (z : EuclideanSpace ℝ (Fin (2 * d))) :
+    homTrigPoly z ∈ homTrigSpace d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8104eda93bba351d">
+<h3><a href="#d-8104eda93bba351d">TopComb.Circle.cos_mem_homTrigSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem cos_mem_homTrigSpace {d j : ℕ} (h₁ : 1 ≤ j) (h₂ : j ≤ d) :
+    (fun t : ℝ =&gt; cos (2 * π * j * t)) ∈ homTrigSpace d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33707d03cf825b05">
+<h3><a href="#d-33707d03cf825b05">TopComb.Circle.sin_mem_homTrigSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem sin_mem_homTrigSpace {d j : ℕ} (h₁ : 1 ≤ j) (h₂ : j ≤ d) :
+    (fun t : ℝ =&gt; sin (2 * π * j * t)) ∈ homTrigSpace d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e4c8f6cef822409">
+<h3><a href="#d-6e4c8f6cef822409">TopComb.Circle.trigMomentCurve_apply</a></h3>
+<p>The coordinates of γ̃_{2d} are cos (2π j t) or sin (2π j t) with 1 ≤ j ≤ d.</p><pre class="source" tabindex="0"><code>theorem trigMomentCurve_apply {d : ℕ} (i : Fin (2 * d)) :
+    ∃ j : ℕ, 1 ≤ j ∧ j ≤ d ∧ ((fun t =&gt; trigMomentCurve d t i) = (fun t =&gt; cos (2 * π * j * t)) ∨
+      (fun t =&gt; trigMomentCurve d t i) = (fun t =&gt; sin (2 * π * j * t)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c791ea1edd80cc61">
+<h3><a href="#d-c791ea1edd80cc61">TopComb.Circle.homTrigSpace_le</a></h3>
+<p>A property of all homogeneous trigonometric polynomials of degree d that holds for the functions cos (2π j t), sin (2π j t) (1 ≤ j ≤ d) and is linear.</p><pre class="source" tabindex="0"><code>theorem homTrigSpace_le {d : ℕ} {W : Submodule ℝ (ℝ → ℝ)}
+    (hcos : ∀ j : ℕ, 1 ≤ j → j ≤ d → (fun t : ℝ =&gt; cos (2 * π * j * t)) ∈ W)
+    (hsin : ∀ j : ℕ, 1 ≤ j → j ≤ d → (fun t : ℝ =&gt; sin (2 * π * j * t)) ∈ W) :
+    homTrigSpace d ≤ W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47c58532b4c45089">
+<h3><a href="#d-47c58532b4c45089">TopComb.Circle.homTrigSpace_translate</a></h3>
+<p>Translation invariance.</p><pre class="source" tabindex="0"><code>theorem homTrigSpace_translate {d : ℕ} {f : ℝ → ℝ} (hf : f ∈ homTrigSpace d) (c : ℝ) :
+    (fun t =&gt; f (t + c)) ∈ homTrigSpace d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L122">Source · L122 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/TrigPoly.lean#L30">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d42950208dd86479">
+<h3><a href="#d-d42950208dd86479">TopComb.Circle.sum_cos_sin_nodes</a></h3>
+<p>For 0 &lt; j &lt; N, the sums of cos (2πj (s + m/N)) and sin (2πj (s + m/N)) over m = 0, …, N - 1 vanish (geometric sums of an N-th root of unity ≠ 1).</p><pre class="source" tabindex="0"><code>theorem sum_cos_sin_nodes {j N : ℕ} (h₁ : 1 ≤ j) (h₂ : j &lt; N) (s : ℝ) :
+    ∑ m ∈ range N, cos (2 * π * j * (s + m / N)) = 0 ∧
+      ∑ m ∈ range N, sin (2 * π * j * (s + m / N)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-571ca524b1abaef7">
+<h3><a href="#d-571ca524b1abaef7">TopComb.Circle.sum_nodes_eq_zero</a></h3>
+<p>Quadrature at d + 1 nodes. The values of a homogeneous trigonometric polynomial of degree d at the nodes s + m/(d+1), m = 0, …, d, sum to 0.</p><pre class="source" tabindex="0"><code>theorem sum_nodes_eq_zero {d : ℕ} {f : ℝ → ℝ} (hf : f ∈ homTrigSpace d) (s : ℝ) :
+    ∑ m ∈ range (d + 1), f (s + m / (d + 1 : ℕ)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L197">Source · L197 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/TrigPoly.lean#L35">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4bc450d3a5eb1a1c">
+<h3><a href="#d-4bc450d3a5eb1a1c">TopComb.Circle.not_forall_pos_homTrigPoly</a></h3>
+<p>Theorem 5.6 of arXiv:1410.4336, second part (Gilbert–Smyth): no homogeneous trigonometric polynomial of degree d is positive on [0, d/(d+1)].</p><pre class="source" tabindex="0"><code>theorem not_forall_pos_homTrigPoly {d : ℕ} (z : EuclideanSpace ℝ (Fin (2 * d))) :
+    ¬ ∀ t ∈ Icc (0 : ℝ) (d / (d + 1)), 0 &lt; homTrigPoly z t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L210">Source · L210 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/TrigPoly.lean#L40">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-19ca97bc88fb252b">
+<h3><a href="#d-19ca97bc88fb252b">TopComb.Circle.mul_sin_sub_mem_span_trigGen</a></h3>
+<p>Multiplying by sin (u - c) raises the degree by one.</p><pre class="source" tabindex="0"><code>theorem mul_sin_sub_mem_span_trigGen {r : ℕ} {f : ℝ → ℝ} (hf : f ∈ span ℝ (trigGen r)) (c : ℝ) :
+    (fun u =&gt; f u * sin (u - c)) ∈ span ℝ (trigGen (r + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-86b9f4065e19cd42">
+<h3><a href="#d-86b9f4065e19cd42">TopComb.Circle.prod_sin_mem_span_trigGen</a></h3>
+<p>The product of sines sin u · sin (u − a) · ∏_{m&lt;k} sin² (u − b m).</p><pre class="source" tabindex="0"><code>theorem prod_sin_mem_span_trigGen (a : ℝ) (b : ℕ → ℝ) (k : ℕ) :
+    (fun u =&gt; sin u * sin (u - a) * ∏ m ∈ range k, sin (u - b m) ^ 2) ∈
+      span ℝ (trigGen (2 + 2 * k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L236">Source · L236 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98f85c0f3685fa14">
+<h3><a href="#d-98f85c0f3685fa14">TopComb.Circle.exists_const_add_of_mem_span_trigGen</a></h3>
+<p>A trigonometric polynomial in the angle u with even frequencies at most 2d is, at u = πt, a constant plus a homogeneous trigonometric polynomial of degree d in t.</p><pre class="source" tabindex="0"><code>theorem exists_const_add_of_mem_span_trigGen {d : ℕ} {F : ℝ → ℝ}
+    (hF : F ∈ span ℝ (trigGen (2 * d))) :
+    ∃ c : ℝ, ∃ h ∈ homTrigSpace d, ∀ t, F (π * t) = c + h t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L254">Source · L254 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-340ab5cef3907108">
+<h3><a href="#d-340ab5cef3907108">TopComb.Circle.gilbertSmythProd</a></h3>
+<p>The polynomial P(t) = sin(πt) sin(π(t − d/N)) ∏_{m=1}^{d−1} sin²(π(t − m/N)), N = d + 1.</p><pre class="source" tabindex="0"><code>def gilbertSmythProd (t : ℝ) : ℝ :=
+  sin (π * t) * sin (π * t - π * d / (d + 1 : ℕ)) *
+    ∏ m ∈ range (d - 1), sin (π * t - π * (m + 1 : ℕ) / (d + 1 : ℕ)) ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L312">Source · L312 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d11edc8dca4d98d7">
+<h3><a href="#d-d11edc8dca4d98d7">TopComb.Circle.gilbertSmythProd_node</a></h3>
+<pre class="source" tabindex="0"><code>theorem gilbertSmythProd_node {m : ℕ} (hm : m ≤ d) :
+    gilbertSmythProd d (m / (d + 1 : ℕ)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L318">Source · L318 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c71a57cd82442356">
+<h3><a href="#d-c71a57cd82442356">TopComb.Circle.exists_int_of_sin_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_int_of_sin_eq_zero {t : ℝ} {N : ℕ} (hN : 0 &lt; N) (a : ℕ)
+    (h : sin (π * t - π * a / N) = 0) : ∃ m : ℤ, t * N = m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L334">Source · L334 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e186d0bf6eb3190">
+<h3><a href="#d-6e186d0bf6eb3190">TopComb.Circle.gilbertSmythProd_nonpos</a></h3>
+<p>P ≤ 0 on [0, d/(d+1)].</p><pre class="source" tabindex="0"><code>theorem gilbertSmythProd_nonpos {t : ℝ} (h₀ : 0 ≤ t) (h₁ : t ≤ d / (d + 1 : ℕ)) :
+    gilbertSmythProd d t ≤ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L348">Source · L348 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f706ef3ba3d642a6">
+<h3><a href="#d-f706ef3ba3d642a6">TopComb.Circle.exists_int_of_gilbertSmythProd_eq_zero</a></h3>
+<p>The zeros of P are multiples of 1/(d+1).</p><pre class="source" tabindex="0"><code>theorem exists_int_of_gilbertSmythProd_eq_zero {t : ℝ} (h : gilbertSmythProd d t = 0) :
+    ∃ m : ℤ, t * (d + 1 : ℕ) = m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L368">Source · L368 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c1d6e269c029f01">
+<h3><a href="#d-1c1d6e269c029f01">TopComb.Circle.gilbertSmythProd_mem</a></h3>
+<p>P is a homogeneous trigonometric polynomial of degree d (d ≥ 1).</p><pre class="source" tabindex="0"><code>theorem gilbertSmythProd_mem (hd : 1 ≤ d) : gilbertSmythProd d ∈ homTrigSpace d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L379">Source · L379 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a710821ee9ed6403">
+<h3><a href="#d-a710821ee9ed6403">TopComb.Circle.exists_mem_homTrigSpace_pos</a></h3>
+<p>A homogeneous trigonometric polynomial of degree d ≥ 1 positive on [0, θ], for 0 ≤ θ &lt; d/(d+1).</p><pre class="source" tabindex="0"><code>theorem exists_mem_homTrigSpace_pos (hd : 1 ≤ d) {θ : ℝ} (hθ : θ &lt; d / (d + 1)) :
+    ∃ f ∈ homTrigSpace d, ∀ t ∈ Icc 0 θ, 0 &lt; f t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L400">Source · L400 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71d14ad923de0bca">
+<h3><a href="#d-71d14ad923de0bca">TopComb.Circle.exists_homTrigPoly_pos</a></h3>
+<p>Theorem 5.6 of arXiv:1410.4336, first part (Gilbert–Smyth): for d ≥ 1 and every θ &lt; d/(d+1) there is a homogeneous trigonometric polynomial of degree d positive on [0, θ].</p><pre class="source" tabindex="0"><code>theorem exists_homTrigPoly_pos (hd : 1 ≤ d) {θ : ℝ} (hθ : θ &lt; d / (d + 1)) :
+    ∃ z : EuclideanSpace ℝ (Fin (2 * d)), z ≠ 0 ∧ ∀ t ∈ Icc 0 θ, 0 &lt; homTrigPoly z t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L434">Source · L434 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/TrigPoly.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bd0d12fb9ceda82d">
+<h3><a href="#d-bd0d12fb9ceda82d">TopComb.Circle.exists_homTrigPoly_pos_Icc</a></h3>
+<p>Corollary 5.7 of arXiv:1410.4336: for d ≥ 1 and a closed interval [x, y] of length less than d/(d+1) there is z ≠ 0 with ⟪z, γ̃_{2d}(t)⟫ &gt; 0 on [x, y], so the hyperplane z^⊥ has γ̃_{2d}([x, y]) strictly on one side.</p><pre class="source" tabindex="0"><code>theorem exists_homTrigPoly_pos_Icc (hd : 1 ≤ d) {x y : ℝ} (hxy : y - x &lt; d / (d + 1)) :
+    ∃ z : EuclideanSpace ℝ (Fin (2 * d)), z ≠ 0 ∧ ∀ t ∈ Icc x y, 0 &lt; homTrigPoly z t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L449">Source · L449 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/TrigPoly.lean#L50">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c08dc92bcf93f5d4">
+<h3><a href="#d-c08dc92bcf93f5d4">TopComb.Circle.continuous_homTrigPoly</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_homTrigPoly {d : ℕ} (z : EuclideanSpace ℝ (Fin (2 * d))) :
+    Continuous (homTrigPoly z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L467">Source · L467 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-862deed0e29d9a54">
+<h3><a href="#d-862deed0e29d9a54">TopComb.Circle.homTrigPoly_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem homTrigPoly_neg {d : ℕ} (z : EuclideanSpace ℝ (Fin (2 * d))) (t : ℝ) :
+    homTrigPoly (-z) t = -homTrigPoly z t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L475">Source · L475 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8be7ea9bfb961fac">
+<h3><a href="#d-8be7ea9bfb961fac">TopComb.Circle.pos_on_Icc_of_ne_zero_on_Ioo</a></h3>
+<p>A continuous function without zeros on (x, y) that is positive at c ∈ (x, y) is positive on [c, c + L] if c + L &lt; y.</p><pre class="source" tabindex="0"><code>theorem pos_on_Icc_of_ne_zero_on_Ioo {g : ℝ → ℝ} (hg : Continuous g) {x y c L : ℝ}
+    (hgap : ∀ t ∈ Ioo x y, g t ≠ 0) (hc : x &lt; c) (hcL : c + L &lt; y) (hpos : 0 &lt; g c) :
+    ∀ t ∈ Icc c (c + L), 0 &lt; g t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L481">Source · L481 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a2368888ee793b1f">
+<h3><a href="#d-a2368888ee793b1f">TopComb.Circle.sub_le_of_ne_zero_on_Ioo</a></h3>
+<p>Successive roots (Theorem 5.12 of arXiv:1410.4336): if a homogeneous trigonometric polynomial of degree d has no zero on (x, y), then y - x ≤ d/(d+1). In particular two successive roots are at most d/(d+1) apart.</p><pre class="source" tabindex="0"><code>theorem sub_le_of_ne_zero_on_Ioo {d : ℕ} (z : EuclideanSpace ℝ (Fin (2 * d))) {x y : ℝ}
+    (hgap : ∀ t ∈ Ioo x y, homTrigPoly z t ≠ 0) : y - x ≤ d / (d + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Circle/TrigPoly.lean#L493">Source · L493 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/TrigPoly.lean#L55">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Circle.TrigMoment/">TopComb.Circle.TrigMoment</a><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Complex.Log</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NerveArcs.TrigPolynomials/">NerveArcs.TrigPolynomials</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

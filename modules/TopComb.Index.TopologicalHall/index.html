@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.TopologicalHall · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>TopologicalHall</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The topological Hall theorem</h1>
+<p>Let K be a simplicial complex on a finite set V with a labeling f : V → [n] such that for every nonempty A ⊆ [n] the subcomplex K[f⁻¹(A)] induced on the vertices with labels in A is (|A| − 2)-connected. Then:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.TopologicalHall</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-12ab247051998b0d">
+<h3><a href="#d-12ab247051998b0d">TopComb.TopologicalHall.crossCx</a></h3>
+<p>The boundary of the crosspolytope ∂◇_n as a simplicial complex on [n] × {±1} (here Fin n ⊕ Fin n): the nonempty sets that contain no pair (i, +1), (i, −1). The encoding on Fin n ⊕ Fin n matches the signed vertices of Λ(K, f); the same complex is Nerve.crossBoundary (on Fin n × Bool, Nerve/Models.lean), and its geometric realization is CrosspolytopeBoundary (Tverberg/Constraints/Crosspolytope.lean).</p><pre class="source" tabindex="0"><code>def crossCx (n : ℕ) : AbstractSimplicialComplex (Fin n ⊕ Fin n) where
+  faces := {s | s.Nonempty ∧ Disjoint s.toLeft s.toRight}
+  isRelLowerSet_faces := by
+    rintro s ⟨hs, hd⟩
+    exact ⟨hs, fun t hts ht =&gt; ⟨ht, hd.mono (Finset.toLeft_subset_toLeft hts)
+      (Finset.toRight_subset_toRight hts)⟩⟩
+  singleton_mem v := by
+    refine ⟨Finset.singleton_nonempty v, ?_⟩
+    rcases v with v | v
+    · rw [Finset.disjoint_left]; intro i hi hi&#39;; simp at hi&#39;
+    · rw [Finset.disjoint_left]; intro i hi; simp at hi</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/TopologicalHall.lean#L31">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3a7b619e7d0d0240">
+<h3><a href="#d-3a7b619e7d0d0240">TopComb.TopologicalHall.mem_crossCx</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_crossCx {n : ℕ} {s : Finset (Fin n ⊕ Fin n)} :
+    s ∈ crossCx n ↔ s.Nonempty ∧ Disjoint s.toLeft s.toRight</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc780bc1c1898259">
+<h3><a href="#d-dc780bc1c1898259">TopComb.TopologicalHall.swapMap</a></h3>
+<p>The swap of signs as a simplicial map of a complex on α ⊕ α closed under it.</p><pre class="source" tabindex="0"><code>def swapMap {α : Type*} [DecidableEq α] (L : AbstractSimplicialComplex (α ⊕ α))
+    (hL : ∀ s ∈ L, s.image Sum.swap ∈ L) :
+    SimplicialMap L.toPreAbstractSimplicialComplex L.toPreAbstractSimplicialComplex :=
+  ⟨Sum.swap, fun _ hs =&gt; hL _ hs⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c7f0293595e3443">
+<h3><a href="#d-5c7f0293595e3443">TopComb.TopologicalHall.swapMap_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem swapMap_val {α : Type*} [DecidableEq α] {L : AbstractSimplicialComplex (α ⊕ α)}
+    {hL : ∀ s ∈ L, s.image Sum.swap ∈ L} (p : L.Realization) (l : α ⊕ α) :
+    ((swapMap L hL).realizationMap p).1 l = p.1 l.swap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ff3552458a778b1">
+<h3><a href="#d-4ff3552458a778b1">TopComb.TopologicalHall.swapMap_swapMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem swapMap_swapMap {α : Type*} [DecidableEq α] {L : AbstractSimplicialComplex (α ⊕ α)}
+    {hL : ∀ s ∈ L, s.image Sum.swap ∈ L} (p : L.Realization) :
+    (swapMap L hL).realizationMap ((swapMap L hL).realizationMap p) = p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8daaef8756103683">
+<h3><a href="#d-8daaef8756103683">TopComb.TopologicalHall.image_swap_mem_crossCx</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_swap_mem_crossCx {n : ℕ} {s : Finset (Fin n ⊕ Fin n)} (hs : s ∈ crossCx n) :
+    s.image Sum.swap ∈ crossCx n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d04bed1920d15662">
+<h3><a href="#d-d04bed1920d15662">TopComb.TopologicalHall.crossInvolution</a></h3>
+<p>The antipodal involution of |∂◇_n|.</p><pre class="source" tabindex="0"><code>def crossInvolution (n : ℕ) : CarrierExtension.Involution (crossCx n) where
+  ν := Sum.swap
+  ν_ν := Sum.swap_swap
+  N := (swapMap (crossCx n) fun _ hs =&gt; image_swap_mem_crossCx hs).realizationMap
+  N_N := swapMap_swapMap
+  support_N p := TauCeti.PreAbstractSimplicialComplex.SimplicialMap.support_realizationMap _ p
+  map_face _ hs := image_swap_mem_crossCx hs
+  free s hs h := by
+    obtain ⟨⟨l, hl⟩, hd⟩ := hs
+    have hl&#39; : l.swap ∈ s := h ▸ Finset.mem_image_of_mem _ hl
+    rcases l with i | i
+    · exact Finset.disjoint_left.1 hd (Finset.mem_toLeft.2 hl) (Finset.mem_toRight.2 hl&#39;)
+    · exact Finset.disjoint_left.1 hd (Finset.mem_toLeft.2 hl&#39;) (Finset.mem_toRight.2 hl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f50c02d1d8cfa3ed">
+<h3><a href="#d-f50c02d1d8cfa3ed">TopComb.TopologicalHall.sphereVec</a></h3>
+<p>The coordinate vector of a point of the sphere.</p><pre class="source" tabindex="0"><code>def sphereVec {d : ℕ} (y : Sphere d) : Fin (d + 1) → ℝ := fun i =&gt; y.1 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-745535fd6f2ddac1">
+<h3><a href="#d-745535fd6f2ddac1">TopComb.TopologicalHall.sphereVec_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereVec_ne_zero {d : ℕ} (y : Sphere d) : sphereVec y ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3c58241eb55bc71">
+<h3><a href="#d-d3c58241eb55bc71">TopComb.TopologicalHall.sphereVec_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereVec_neg {d : ℕ} (y : Sphere d) : sphereVec (-y) = -sphereVec y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5eb992dd3a6492c8">
+<h3><a href="#d-5eb992dd3a6492c8">TopComb.TopologicalHall.continuous_sphereVec</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_sphereVec {d : ℕ} : Continuous (sphereVec (d := d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-268512b388d2fd81">
+<h3><a href="#d-268512b388d2fd81">TopComb.TopologicalHall.crossCoord</a></h3>
+<p>The barycentric coordinates max(±zᵢ, 0) of the radial projection z = y / ‖y‖₁ (crossNormalize) of y to the boundary of the crosspolytope.</p><pre class="source" tabindex="0"><code>def crossCoord {d : ℕ} (y : Sphere d) : Fin (d + 1) ⊕ Fin (d + 1) → ℝ :=
+  Sum.elim (fun i =&gt; max (crossNormalize (sphereVec y) i) 0)
+    (fun i =&gt; max (-crossNormalize (sphereVec y) i) 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-211da15780922c74">
+<h3><a href="#d-211da15780922c74">TopComb.TopologicalHall.crossCoord_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossCoord_nonneg {d : ℕ} (y : Sphere d) (l : Fin (d + 1) ⊕ Fin (d + 1)) :
+    0 ≤ crossCoord y l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5fb37d3fba055080">
+<h3><a href="#d-5fb37d3fba055080">TopComb.TopologicalHall.sum_crossCoord</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_crossCoord {d : ℕ} (y : Sphere d) : ∑ l, crossCoord y l = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30d803f18d8ad5fa">
+<h3><a href="#d-30d803f18d8ad5fa">TopComb.TopologicalHall.crossCoord_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossCoord_neg {d : ℕ} (y : Sphere d) (l : Fin (d + 1) ⊕ Fin (d + 1)) :
+    crossCoord (-y) l = crossCoord y l.swap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-426fe3dbbc430ad1">
+<h3><a href="#d-426fe3dbbc430ad1">TopComb.TopologicalHall.crossPoint</a></h3>
+<p>The point of |∂◇_{d+1}| with barycentric coordinates crossCoord y.</p><pre class="source" tabindex="0"><code>def crossPoint {d : ℕ} (y : Sphere d) : (crossCx (d + 1)).Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12c0a956e4c3b124">
+<h3><a href="#d-12c0a956e4c3b124">TopComb.TopologicalHall.crossPoint_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossPoint_val {d : ℕ} (y : Sphere d) (l : Fin (d + 1) ⊕ Fin (d + 1)) :
+    (crossPoint y).1 l = crossCoord y l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ec46c8a64c7eb52">
+<h3><a href="#d-8ec46c8a64c7eb52">TopComb.TopologicalHall.continuous_crossPoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_crossPoint {d : ℕ} : Continuous (crossPoint (d := d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d9e8397a7084788">
+<h3><a href="#d-6d9e8397a7084788">TopComb.TopologicalHall.crossPoint_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossPoint_neg {d : ℕ} (y : Sphere d) :
+    crossPoint (-y) = (crossInvolution (d + 1)).N (crossPoint y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L195">Source · L195 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/TopologicalHall.lean#L36">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2e874137df26ee2e">
+<h3><a href="#d-2e874137df26ee2e">TopComb.TopologicalHall.carrier</a></h3>
+<p>The points of |Λ(K, f)| whose vertices (v, ±1) have (f v, ±1) in s.</p><pre class="source" tabindex="0"><code>def carrier {m : ℕ} (K : AbstractSimplicialComplex V) (f : V → Fin m)
+    (s : Finset (Fin m ⊕ Fin m)) : Set (labelingComplex K f).Realization :=
+  {q | ∀ l ∈ q.1.support, Sum.map f f l ∈ s}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb23588bb9db1455">
+<h3><a href="#d-eb23588bb9db1455">TopComb.TopologicalHall.carrier_eq_poly</a></h3>
+<p>The carrier of s is the polyhedron of the join of the subcomplexes induced on the labels of s with sign +1 and with sign −1.</p><pre class="source" tabindex="0"><code>theorem carrier_eq_poly {m : ℕ} (K : AbstractSimplicialComplex V) (f : V → Fin m)
+    (s : Finset (Fin m ⊕ Fin m)) :
+    carrier K f s = poly (labelingComplex K f)
+      ((fullSub K.toPreAbstractSimplicialComplex (f ⁻¹&#39; s.toLeft)).join
+        (fullSub K.toPreAbstractSimplicialComplex (f ⁻¹&#39; s.toRight)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9343b0152c45d7c8">
+<h3><a href="#d-9343b0152c45d7c8">TopComb.TopologicalHall.join_fullSub_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem join_fullSub_le {m : ℕ} (K : AbstractSimplicialComplex V) (f : V → Fin m)
+    {s : Finset (Fin m ⊕ Fin m)} (hs : Disjoint s.toLeft s.toRight) :
+    (fullSub K.toPreAbstractSimplicialComplex (f ⁻¹&#39; s.toLeft)).join
+      (fullSub K.toPreAbstractSimplicialComplex (f ⁻¹&#39; s.toRight)) ≤
+      (labelingComplex K f).toPreAbstractSimplicialComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L243">Source · L243 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14a6fe5b6b4ae23e">
+<h3><a href="#d-14a6fe5b6b4ae23e">TopComb.TopologicalHall.joinBotHomeomorph</a></h3>
+<p>The polyhedron of P ∗ ∅ is that of P.</p><pre class="source" tabindex="0"><code>def joinBotHomeomorph (P : PreAbstractSimplicialComplex V) :
+    Nerve.Poly P ≃ₜ Nerve.Poly (P.join (⊥ : PreAbstractSimplicialComplex V)) :=
+  (Nerve.relabelHomeomorph P Function.Embedding.inl).trans
+    (Nerve.congrHomeomorph (by rw [PreAbstractSimplicialComplex.join_bot]; rfl))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L266">Source · L266 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fcc3965d779d7689">
+<h3><a href="#d-fcc3965d779d7689">TopComb.TopologicalHall.botJoinHomeomorph</a></h3>
+<p>The polyhedron of ∅ ∗ P is that of P.</p><pre class="source" tabindex="0"><code>def botJoinHomeomorph (P : PreAbstractSimplicialComplex V) :
+    Nerve.Poly P ≃ₜ Nerve.Poly ((⊥ : PreAbstractSimplicialComplex V).join P) :=
+  (Nerve.relabelHomeomorph P Function.Embedding.inr).trans
+    (Nerve.congrHomeomorph (by rw [PreAbstractSimplicialComplex.bot_join]; rfl))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L272">Source · L272 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4673bffd4b7cf3cf">
+<h3><a href="#d-4673bffd4b7cf3cf">TopComb.TopologicalHall.HallCondition</a></h3>
+<p>The hypothesis of the topological Hall theorem: for every nonempty set A of labels, the subcomplex induced on f⁻¹(A) is (|A| − 2)-connected.</p><pre class="source" tabindex="0"><code>def HallCondition {m : ℕ} (K : AbstractSimplicialComplex V) (f : V → Fin m) : Prop :=
+  ∀ A : Finset (Fin m), A.Nonempty →
+    IsConnBelow (A.card - 1) (Nerve.Poly (fullSub K.toPreAbstractSimplicialComplex (f ⁻¹&#39; A)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L279">Source · L279 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-953fd0ded2d3ebd5">
+<h3><a href="#d-953fd0ded2d3ebd5">TopComb.TopologicalHall.isConnBelow_carrier</a></h3>
+<p>Under the Hall condition, the carrier of a face of ∂◇_m with k vertices is (k − 2)-connected.</p><pre class="source" tabindex="0"><code>theorem isConnBelow_carrier {m : ℕ} {K : AbstractSimplicialComplex V} {f : V → Fin m}
+    (hK : HallCondition K f) {s : Finset (Fin m ⊕ Fin m)} (hs : s ∈ crossCx m) :
+    IsConnBelow (s.card - 1) (carrier K f s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L285">Source · L285 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/TopologicalHall.lean#L41">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-11f69507bd375ccd">
+<h3><a href="#d-11f69507bd375ccd">TopComb.TopologicalHall.exists_equivariant_map_of_hallCondition</a></h3>
+<p>Lemma 4.9 of arXiv:2509.07247. Let f : V → [d + 1] label the vertices of K such that for every nonempty A ⊆ [d + 1] the subcomplex induced on f⁻¹(A) is (|A| − 2)-connected. Then there is a map g : Sᵈ → |Λ(K, f)| that is equivariant for the exchange (v, +1) ↔ (v, −1), in barycentric coordinates.</p><pre class="source" tabindex="0"><code>theorem exists_equivariant_map_of_hallCondition {d : ℕ} (K : AbstractSimplicialComplex V)
+    (f : V → Fin (d + 1)) (hK : HallCondition K f) :
+    ∃ g : C(Sphere d, (labelingComplex K f).Realization),
+      ∀ y l, (g (-y)).1 l = (g y).1 l.swap</code></pre>
+<div class="actions">
+<a href="../../results/2509.07247/d-11f69507bd375ccd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L329">Source · L329 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/TopologicalHall.lean#L46">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-333040613c1a4158">
+<h3><a href="#d-333040613c1a4158">TopComb.TopologicalHall.exists_image_eq_univ</a></h3>
+<p>The topological Hall theorem (Aharoni–Haxell, Meshulam; Theorem 4.4 of arXiv:2509.07247). Let f : V → [d] label the vertices of K (here d = e + 1) such that for every nonempty A ⊆ [d] the subcomplex induced on f⁻¹(A) is (|A| − 2)-connected. Then some face σ of K has f(σ) = [d].</p><pre class="source" tabindex="0"><code>theorem exists_image_eq_univ {e : ℕ} (K : AbstractSimplicialComplex V) (f : V → Fin (e + 1))
+    (hK : HallCondition K f) : ∃ σ ∈ K, σ.image f = Finset.univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/TopologicalHall.lean#L363">Source · L363 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/TopologicalHall.lean#L51">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/2509.07247/">Covering and labeling generalizations of the Borsuk-Ulam theorem</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (8)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.LabelingComplex/">TopComb.Index.LabelingComplex</a><a class="ref" href="../../modules/TopComb.Index.CarrierExtension/">TopComb.Index.CarrierExtension</a><a class="ref" href="../../modules/TopComb.Index.Conn/">TopComb.Index.Conn</a><a class="ref" href="../../modules/TopComb.Index.Crosspolytope/">TopComb.Index.Crosspolytope</a><a class="ref" href="../../modules/TopComb.Nerve.MappingCylinder/">TopComb.Nerve.MappingCylinder</a><a class="ref" href="../../modules/TopComb.Connectivity.Join/">TopComb.Connectivity.Join</a><a class="ref" href="../../modules/TopComb.Nerve.Polyhedron/">TopComb.Nerve.Polyhedron</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/FanCovering.TopologicalHall/">FanCovering.TopologicalHall</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

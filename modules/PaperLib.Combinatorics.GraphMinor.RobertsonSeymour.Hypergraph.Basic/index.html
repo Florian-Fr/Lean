@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Combinatorics.GraphMinor.RobertsonSeymour.Hypergraph.Basic · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>Basic</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Hypergraphs, separations and rooted hypergraphs</h1>
+<p>This file gives the basic definitions of Graph Minors IV, Section 3 (page 233), which Graph Minors XVIII and XX repeat:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Combinatorics.GraphMinor.RobertsonSeymour.Hypergraph.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-55b56f9b75927a51">
+<h3><a href="#d-55b56f9b75927a51">PaperLib.GraphMinor.Hypergraph</a></h3>
+<p>A hypergraph (Graph Minors IV, Section 3): a finite set of vertices, a finite set of edges, and an incidence relation between them, stored as the set incSet of pairs (e, v) such that the vertex v is an end of the edge e. G.Inc e v (defined below) says that (e, v) ∈ G.incSet. An edge may have any number of ends.</p><pre class="source" tabindex="0"><code>structure Hypergraph (α β : Type*) where
+   
+  vertexSet : Set α
+   
+  edgeSet : Set β
+   
+  incSet : Set (β × α)
+   
+  vertex_mem_of_inc : ∀ ⦃e : β⦄ ⦃v : α⦄, (e, v) ∈ incSet → v ∈ vertexSet
+   
+  edge_mem_of_inc : ∀ ⦃e : β⦄ ⦃v : α⦄, (e, v) ∈ incSet → e ∈ edgeSet
+   
+  vertexSet_finite : vertexSet.Finite
+   
+  edgeSet_finite : edgeSet.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-503a0395a120289a">
+<h3><a href="#d-503a0395a120289a">PaperLib.GraphMinor.Hypergraph.Inc</a></h3>
+<p>G.Inc e v: the vertex v is an end of the edge e.</p><pre class="source" tabindex="0"><code>def Inc (G : Hypergraph α β) (e : β) (v : α) : Prop := (e, v) ∈ G.incSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b4b2b4deed4dd0b">
+<h3><a href="#d-6b4b2b4deed4dd0b">PaperLib.GraphMinor.Hypergraph.incOf</a></h3>
+<p>The incidence set given by a relation r: the pairs (e, v) with r e v. Hypergraphs are built with incSet := Hypergraph.incOf fun e v ↦ ....</p><pre class="source" tabindex="0"><code>def incOf (r : β → α → Prop) : Set (β × α) := {p | match p with | (e, v) =&gt; r e v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb1bb3f443330791">
+<h3><a href="#d-eb1bb3f443330791">PaperLib.GraphMinor.Hypergraph.mem_incOf</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_incOf (r : β → α → Prop) (e : β) (v : α) : (e, v) ∈ incOf r ↔ r e v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-efb306d0e5541d63">
+<h3><a href="#d-efb306d0e5541d63">PaperLib.GraphMinor.Hypergraph.inc_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem inc_mk (V : Set α) (E : Set β) (I : Set (β × α)) (h₁ h₂ h₃ h₄) (e : β) (v : α) :
+    (Hypergraph.mk V E I h₁ h₂ h₃ h₄).Inc e v ↔ (e, v) ∈ I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d4908ace8ab28d8">
+<h3><a href="#d-3d4908ace8ab28d8">PaperLib.GraphMinor.Hypergraph.ext</a></h3>
+<p>Two hypergraphs are equal when they have the same vertices, edges, and incidences.</p><pre class="source" tabindex="0"><code>theorem ext {x y : Hypergraph α β} (vertexSet : x.vertexSet = y.vertexSet)
+    (edgeSet : x.edgeSet = y.edgeSet) (Inc : x.Inc = y.Inc) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-789bdccb92304367">
+<h3><a href="#d-789bdccb92304367">PaperLib.GraphMinor.Hypergraph.ends</a></h3>
+<p>V(e), the set of ends of the edge e.</p><pre class="source" tabindex="0"><code>def ends (G : Hypergraph α β) (e : β) : Set α := {v | G.Inc e v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c99414c64e26d46">
+<h3><a href="#d-2c99414c64e26d46">PaperLib.GraphMinor.Hypergraph.IsSubhypergraph</a></h3>
+<p>H ⊆ G: H is a subhypergraph of G. That is, V(H) ⊆ V(G), E(H) ⊆ E(G), and every edge of H has the same ends in H as in G.</p><pre class="source" tabindex="0"><code>structure IsSubhypergraph (H G : Hypergraph α β) : Prop where
+  vertexSet_subset : H.vertexSet ⊆ G.vertexSet
+  edgeSet_subset : H.edgeSet ⊆ G.edgeSet
+  ends_eq : ∀ e ∈ H.edgeSet, G.ends e = H.ends e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0c1b5b478da22f8">
+<h3><a href="#d-a0c1b5b478da22f8">PaperLib.GraphMinor.Hypergraph.biUnion</a></h3>
+<p>The union ⋃ (G i : i ∈ s) of finitely many hypergraphs. For subhypergraphs of a hypergraph G it is the subhypergraph of G whose vertices and edges are those of the G i.</p><pre class="source" tabindex="0"><code>def biUnion {ι : Type*} (s : Finset ι) (G : ι → Hypergraph α β) : Hypergraph α β where
+  vertexSet := ⋃ i ∈ s, (G i).vertexSet
+  edgeSet := ⋃ i ∈ s, (G i).edgeSet
+  incSet := Hypergraph.incOf fun e v ↦ ∃ i ∈ s, (G i).Inc e v
+  vertex_mem_of_inc _ _ h := by
+    obtain ⟨i, hi, h⟩ := h
+    exact Set.mem_biUnion hi ((G i).vertex_mem_of_inc h)
+  edge_mem_of_inc _ _ h := by
+    obtain ⟨i, hi, h⟩ := h
+    exact Set.mem_biUnion hi ((G i).edge_mem_of_inc h)
+  vertexSet_finite := Set.Finite.biUnion s.finite_toSet fun i _ ↦ (G i).vertexSet_finite
+  edgeSet_finite := Set.Finite.biUnion s.finite_toSet fun i _ ↦ (G i).edgeSet_finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-70fcc26046a981d0">
+<h3><a href="#d-70fcc26046a981d0">PaperLib.GraphMinor.Hypergraph.deleteEdges</a></h3>
+<p>G \ F: the subhypergraph of G with the same vertex set and edge set E(G) - F.</p><pre class="source" tabindex="0"><code>def deleteEdges (G : Hypergraph α β) (F : Set β) : Hypergraph α β where
+  vertexSet := G.vertexSet
+  edgeSet := G.edgeSet \ F
+  incSet := Hypergraph.incOf fun e v ↦ G.Inc e v ∧ e ∉ F
+  vertex_mem_of_inc _ _ h := G.vertex_mem_of_inc h.1
+  edge_mem_of_inc _ _ h := ⟨G.edge_mem_of_inc h.1, h.2⟩
+  vertexSet_finite := G.vertexSet_finite
+  edgeSet_finite := G.edgeSet_finite.subset Set.sdiff_subset</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aaa412069c0a9b97">
+<h3><a href="#d-aaa412069c0a9b97">PaperLib.GraphMinor.Hypergraph.IsGraph</a></h3>
+<p>G is a graph: every edge has one or two ends.</p><pre class="source" tabindex="0"><code>def IsGraph (G : Hypergraph α β) : Prop :=
+  ∀ e ∈ G.edgeSet, (G.ends e).Nonempty ∧ (G.ends e).ncard ≤ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c4babd363b8665b">
+<h3><a href="#d-3c4babd363b8665b">PaperLib.GraphMinor.Hypergraph.IsSeparation</a></h3>
+<p>(G₁, G₂) is a separation of G: G₁ and G₂ are subhypergraphs of G, G₁ ∪ G₂ = G, and E(G₁ ∩ G₂) = ∅.</p><pre class="source" tabindex="0"><code>structure IsSeparation (G G₁ G₂ : Hypergraph α β) : Prop where
+  left_le : G₁ ≤ G
+  right_le : G₂ ≤ G
+  union_eq : G₁ ∪ G₂ = G
+  edgeSet_inter_eq : (G₁ ∩ G₂).edgeSet = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L197">Source · L197 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-244484771d82f355">
+<h3><a href="#d-244484771d82f355">PaperLib.GraphMinor.Hypergraph.separationOrder</a></h3>
+<p>The order |V(G₁ ∩ G₂)| of a separation (G₁, G₂).</p><pre class="source" tabindex="0"><code>noncomputable def separationOrder (G₁ G₂ : Hypergraph α β) : ℕ := (G₁ ∩ G₂).vertexSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95103e487d5c9580">
+<h3><a href="#d-95103e487d5c9580">PaperLib.GraphMinor.Hypergraph.skeleton</a></h3>
+<p>The 1-skeleton of G: the simple graph on α in which distinct vertices are adjacent when some edge of G is incident with both. Its edges join vertices of G only.</p><pre class="source" tabindex="0"><code>def skeleton (G : Hypergraph α β) : SimpleGraph α where
+  Adj x y := x ≠ y ∧ ∃ e, G.Inc e x ∧ G.Inc e y
+  symm := ⟨fun _ _ ⟨hxy, e, hx, hy⟩ ↦ ⟨hxy.symm, e, hy, hx⟩⟩
+  loopless := ⟨fun _ h ↦ h.1 rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5e2a7089051322cd">
+<h3><a href="#d-5e2a7089051322cd">PaperLib.GraphMinor.PathFromTo</a></h3>
+<p>A path of the simple graph K from X to Y: a path of K whose first vertex is in X and whose last vertex is in Y. It may have a single vertex, in X ∩ Y.</p><pre class="source" tabindex="0"><code>structure PathFromTo (K : SimpleGraph α) (X Y : Set α) where
+   
+  first : α
+   
+  last : α
+   
+  walk : K.Walk first last
+  isPath : walk.IsPath
+  first_mem : first ∈ X
+  last_mem : last ∈ Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbfb20f5511ceebb">
+<h3><a href="#d-fbfb20f5511ceebb">PaperLib.GraphMinor.HasDisjointPaths</a></h3>
+<p>There are k mutually vertex-disjoint paths of K from X to Y.</p><pre class="source" tabindex="0"><code>def HasDisjointPaths (K : SimpleGraph α) (X Y : Set α) (k : ℕ) : Prop :=
+  ∃ P : Fin k → PathFromTo K X Y,
+    Pairwise fun i j ↦ Disjoint {x | x ∈ (P i).walk.support} {x | x ∈ (P j).walk.support}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L229">Source · L229 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61815c9ea137824f">
+<h3><a href="#d-61815c9ea137824f">PaperLib.GraphMinor.MengerStatement</a></h3>
+<p>Menger&#39;s theorem, in the form used in the proof of Graph Minors IV, (6.1): for sets X, Y of vertices of a hypergraph G and k ≥ 0, every separation (G₁, G₂) of G with X ⊆ V(G₁) and Y ⊆ V(G₂) has order at least k if and only if there are k mutually vertex-disjoint paths of the 1-skeleton of G from X to Y.</p><pre class="source" tabindex="0"><code>def MengerStatement : Prop :=
+  ∀ {α β : Type*} (G : Hypergraph α β) (X Y : Set α), X ⊆ G.vertexSet → Y ⊆ G.vertexSet →
+    ∀ k : ℕ,
+      (∀ G₁ G₂ : Hypergraph α β, G.IsSeparation G₁ G₂ → X ⊆ G₁.vertexSet → Y ⊆ G₂.vertexSet →
+          k ≤ Hypergraph.separationOrder G₁ G₂) ↔
+        HasDisjointPaths G.skeleton X Y k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L237">Source · L237 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a1428c4672a5acf">
+<h3><a href="#d-9a1428c4672a5acf">PaperLib.GraphMinor.RootedHypergraph</a></h3>
+<p>A rooted hypergraph G = (G⁻, π(G)) (Graph Minors IV, Section 3): a hypergraph G⁻, here G.toHypergraph, and a march π(G) in V(G⁻), here G.roots, a list of distinct vertices. V(G) = V(G⁻) and E(G) = E(G⁻).</p><pre class="source" tabindex="0"><code>structure RootedHypergraph (α β : Type*) extends Hypergraph α β where
+   
+  roots : List α
+  roots_nodup : roots.Nodup
+  roots_subset : ∀ v ∈ roots, v ∈ vertexSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L247">Source · L247 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d446dae2791ce62b">
+<h3><a href="#d-d446dae2791ce62b">PaperLib.GraphMinor.RootedHypergraph.rootSet</a></h3>
+<p>π̄(G), the set of terms of the march π(G).</p><pre class="source" tabindex="0"><code>def rootSet (G : RootedHypergraph α β) : Set α := {v | v ∈ G.roots}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a7f9924ce56f4e6f">
+<h3><a href="#d-a7f9924ce56f4e6f">PaperLib.GraphMinor.RootedHypergraph.IsSeparation</a></h3>
+<p>(G₁, G₂) is a separation of the rooted hypergraph G: (G₁⁻, G₂⁻) is a separation of G⁻, π(G₂) = π(G) and π̄(G₁) = V(G₁⁻ ∩ G₂⁻). Its order is Hypergraph.separationOrder G₁.toHypergraph G₂.toHypergraph.</p><pre class="source" tabindex="0"><code>structure IsSeparation (G G₁ G₂ : RootedHypergraph α β) : Prop where
+  isSeparation : G.toHypergraph.IsSeparation G₁.toHypergraph G₂.toHypergraph
+  roots_right : G₂.roots = G.roots
+  rootSet_left : G₁.rootSet = (G₁.toHypergraph ∩ G₂.toHypergraph).vertexSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d949881e7d93efa">
+<h3><a href="#d-5d949881e7d93efa">PaperLib.GraphMinor.Hypergraph.toRooted</a></h3>
+<p>The rooted hypergraph (G, 0), where 0 is the null march.</p><pre class="source" tabindex="0"><code>def Hypergraph.toRooted (G : Hypergraph α β) : RootedHypergraph α β where
+  toHypergraph := G
+  roots := []
+  roots_nodup := List.nodup_nil
+  roots_subset _ h := absurd h List.not_mem_nil</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Hypergraph/Basic.lean#L269">Source · L269 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Paths</span><span class="ref muted">Mathlib.Data.Set.Card</span><span class="ref muted">Mathlib.Data.Set.Finite.Lattice</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/PaperLib.Combinatorics.GraphMinor.RobertsonSeymour.Surface.Defs/">PaperLib.Combinatorics.GraphMinor.RobertsonSeymour.Surface.Defs</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

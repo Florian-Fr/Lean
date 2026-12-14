@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Combinatorics.GrayCodeValues · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>GrayCodeValues</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Two- and three-bit Gray codes and the numbers of equiparting matrices</h1>
+<p>Section 4 of arXiv:1509.02959 (P. V. M. Blagojević, F. Frick, A. Haase, G. M. Ziegler, *Hyperplane mass partitions via relative equivariant obstruction theory*). The counts are kernel computations (decide +kernel) through numEquiparting_eq_of_tableSum.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Combinatorics.GrayCodeValues</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-3c796167ca0a68b6">
+<h3><a href="#d-3c796167ca0a68b6">TopComb.GrayCode.isGrayCode_from_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isGrayCode_from_iff (c : Fin k → ZMod 2) (g : Fin (2 ^ k) → Fin k → ZMod 2) :
+    (IsGrayCode g ∧ g ⟨0, Nat.two_pow_pos k⟩ = c) ↔
+      (IsGrayCode (fun i =&gt; c + g i) ∧ c + g ⟨0, Nat.two_pow_pos k⟩ = 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e58749d755b425d">
+<h3><a href="#d-9e58749d755b425d">TopComb.GrayCode.grayCodesFromEquiv</a></h3>
+<p>The Gray codes with first column c are the translates by c of the codes from 0.</p><pre class="source" tabindex="0"><code>def grayCodesFromEquiv (c : Fin k → ZMod 2) :
+    {g : Fin (2 ^ k) → Fin k → ZMod 2 // IsGrayCode g ∧ g ⟨0, Nat.two_pow_pos k⟩ = c} ≃
+      GrayCodeFromZero k where
+  toFun g := ⟨fun i =&gt; c + g.1 i, (isGrayCode_from_iff c g.1).1 g.2⟩
+  invFun g := ⟨fun i =&gt; c + g.1 i, by
+    rw [isGrayCode_from_iff]
+    simp only [bits_add_cancel_left]
+    exact g.2⟩
+  left_inv g := Subtype.ext (funext fun i =&gt; bits_add_cancel_left _ _)
+  right_inv g := Subtype.ext (funext fun i =&gt; bits_add_cancel_left _ _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-146cb8bffbe2ff92">
+<h3><a href="#d-146cb8bffbe2ff92">TopComb.GrayCode.grayCodeTwoA</a></h3>
+<p>The 2-bit Gray code with rows (0 1 1 0) and (0 0 1 1).</p><pre class="source" tabindex="0"><code>def grayCodeTwoA : Fin (2 ^ 2) → Fin 2 → ZMod 2 := ![![0, 0], ![1, 0], ![1, 1], ![0, 1]]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dee5906a71da6370">
+<h3><a href="#d-dee5906a71da6370">TopComb.GrayCode.grayCodeTwoB</a></h3>
+<p>The 2-bit Gray code with rows (0 0 1 1) and (0 1 1 0).</p><pre class="source" tabindex="0"><code>def grayCodeTwoB : Fin (2 ^ 2) → Fin 2 → ZMod 2 := ![![0, 0], ![0, 1], ![1, 1], ![1, 0]]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b609879a1f468b09">
+<h3><a href="#d-b609879a1f468b09">TopComb.GrayCode.grayPaths_two</a></h3>
+<pre class="source" tabindex="0"><code>theorem grayPaths_two : grayPaths 2 = [[0, 1, 3, 2], [0, 2, 3, 1]]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57c7c5074d86f783">
+<h3><a href="#d-57c7c5074d86f783">TopComb.GrayCode.isGrayCode_zero_two_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isGrayCode_zero_two_iff (g : Fin (2 ^ 2) → Fin 2 → ZMod 2) :
+    (IsGrayCode g ∧ g ⟨0, Nat.two_pow_pos 2⟩ = 0) ↔ g = grayCodeTwoA ∨ g = grayCodeTwoB</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd7817e146df41c4">
+<h3><a href="#d-fd7817e146df41c4">TopComb.GrayCode.isGrayCode_two_iff</a></h3>
+<p>Lemma 4.4 of arXiv:1509.02959: the two 2-bit Gray codes with first column c.</p><pre class="source" tabindex="0"><code>theorem isGrayCode_two_iff (c : Fin 2 → ZMod 2) (g : Fin (2 ^ 2) → Fin 2 → ZMod 2) :
+    (IsGrayCode g ∧ g ⟨0, Nat.two_pow_pos 2⟩ = c) ↔
+      g = (fun i =&gt; c + grayCodeTwoA i) ∨ g = (fun i =&gt; c + grayCodeTwoB i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L108">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8364d2d949808939">
+<h3><a href="#d-8364d2d949808939">TopComb.GrayCode.length_grayPaths_three</a></h3>
+<pre class="source" tabindex="0"><code>theorem length_grayPaths_three : (grayPaths 3).length = 18</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06241ad47d0f9d4f">
+<h3><a href="#d-06241ad47d0f9d4f">TopComb.GrayCode.card_grayCodes_three_from</a></h3>
+<p>Lemma 4.7(i) of arXiv:1509.02959: 18 three-bit Gray codes start with any given column.</p><pre class="source" tabindex="0"><code>theorem card_grayCodes_three_from (c : Fin 3 → ZMod 2) :
+    Fintype.card {g : Fin (2 ^ 3) → Fin 3 → ZMod 2 //
+      IsGrayCode g ∧ g ⟨0, Nat.two_pow_pos 3⟩ = c} = 18</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L107">Source · L107 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L113">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cac8c2765fa65a49">
+<h3><a href="#d-cac8c2765fa65a49">TopComb.GrayCode.IsThreeBitCount</a></h3>
+<p>The transition counts of a 3-bit Gray code, up to the order of the rows.</p><pre class="source" tabindex="0"><code>def IsThreeBitCount (v : Fin 3 → ℕ) : Prop :=
+  ∃ σ : Equiv.Perm (Fin 3), v ∘ σ = ![3, 2, 2] ∨ v ∘ σ = ![3, 3, 1] ∨ v ∘ σ = ![4, 2, 1]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49e920ebbad2d29a">
+<h3><a href="#d-49e920ebbad2d29a">TopComb.GrayCode.all_grayPaths_three</a></h3>
+<pre class="source" tabindex="0"><code>theorem all_grayPaths_three :
+    ∀ L ∈ grayPaths 3, IsThreeBitCount fun r =&gt; pathTransitions L r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01f41b83cfdcece7">
+<h3><a href="#d-01f41b83cfdcece7">TopComb.GrayCode.transitions_grayCodeFromZero</a></h3>
+<pre class="source" tabindex="0"><code>theorem transitions_grayCodeFromZero (g : GrayCodeFromZero k) :
+    transitions g.1 = fun r : Fin k =&gt; pathTransitions (pathOfCode g.1) r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e8909c3a40a71b7">
+<h3><a href="#d-1e8909c3a40a71b7">TopComb.GrayCode.exists_perm_transitions_three</a></h3>
+<p>Lemma 4.7(i) of arXiv:1509.02959: every 3-bit Gray code has transition counts (3,2,2), (3,3,1) or (4,2,1) up to the order of the rows.</p><pre class="source" tabindex="0"><code>theorem exists_perm_transitions_three {g : Fin (2 ^ 3) → Fin 3 → ZMod 2} (hg : IsGrayCode g) :
+    IsThreeBitCount (transitions g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L130">Source · L130 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L118">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f497feb449487e26">
+<h3><a href="#d-f497feb449487e26">TopComb.GrayCode.card_grayCodeFromZero_filter</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_grayCodeFromZero_filter (P : (Fin k → ℕ) → Prop) [DecidablePred P] :
+    Fintype.card {g : GrayCodeFromZero k // P (transitions g.1)} =
+      ((grayPaths k).map fun L =&gt;
+        if P (fun r : Fin k =&gt; pathTransitions L r) then 1 else 0).sum</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5cdfa8389bc176b">
+<h3><a href="#d-a5cdfa8389bc176b">TopComb.GrayCode.card_grayCodes_three_class</a></h3>
+<p>Six 3-bit Gray codes from 0 of each kind.</p><pre class="source" tabindex="0"><code>theorem card_grayCodes_three_class :
+    Fintype.card {g : GrayCodeFromZero 3 //
+        ∃ σ : Equiv.Perm (Fin 3), transitions g.1 ∘ σ = ![3, 2, 2]} = 6 ∧
+      Fintype.card {g : GrayCodeFromZero 3 //
+        ∃ σ : Equiv.Perm (Fin 3), transitions g.1 ∘ σ = ![3, 3, 1]} = 6 ∧
+      Fintype.card {g : GrayCodeFromZero 3 //
+        ∃ σ : Equiv.Perm (Fin 3), transitions g.1 ∘ σ = ![4, 2, 1]} = 6</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L155">Source · L155 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L123">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3148543daf3f37b7">
+<h3><a href="#d-3148543daf3f37b7">TopComb.GrayCode.card_grayCodes_three_quotient</a></h3>
+<p>Lemma 4.7(ii) of arXiv:1509.02959: there are 3 classes of 3-bit Gray codes up to equivalence (permuting and inverting rows).</p><pre class="source" tabindex="0"><code>theorem card_grayCodes_three_quotient :
+    Nat.card (MulAction.orbitRel.Quotient (Wk 3) (grayCodes 3)) = 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L128">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5f56583920d3beca">
+<h3><a href="#d-5f56583920d3beca">TopComb.GrayCode.grayPaths_three_perm</a></h3>
+<pre class="source" tabindex="0"><code>theorem grayPaths_three_perm :
+    ∀ L ∈ grayPaths 3, ∀ L&#39; ∈ grayPaths 3,
+      (∃ σ : Equiv.Perm (Fin 3), (fun r : Fin 3 =&gt; pathTransitions L&#39; r) =
+        (fun r : Fin 3 =&gt; pathTransitions L r) ∘ σ) →
+      ∃ τ : Equiv.Perm (Fin 3), codeOfPath 3 L&#39; = Wk.perm τ • codeOfPath 3 L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c23f9c967738d744">
+<h3><a href="#d-c23f9c967738d744">TopComb.GrayCode.exists_smul_eq_iff_three</a></h3>
+<p>Lemma 4.7(ii) of arXiv:1509.02959: two 3-bit Gray codes are equivalent if and only if their transition counts agree up to the order of the rows.</p><pre class="source" tabindex="0"><code>theorem exists_smul_eq_iff_three {g g&#39; : Fin (2 ^ 3) → Fin 3 → ZMod 2} (hg : IsGrayCode g)
+    (hg&#39; : IsGrayCode g&#39;) :
+    (∃ w : Wk 3, w • g = g&#39;) ↔
+      ∃ σ : Equiv.Perm (Fin 3), transitions g&#39; = transitions g ∘ σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L184">Source · L184 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L133">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c2b4d67038cdd8ae">
+<h3><a href="#d-c2b4d67038cdd8ae">TopComb.GrayCode.numEquiparting_two_three</a></h3>
+<p>Proposition 4.8 of arXiv:1509.02959: there are 13 non-equivalent 1-equiparting matrices of size 3 × 2 · 2^3 (d = 5).</p><pre class="source" tabindex="0"><code>theorem numEquiparting_two_three : numEquiparting 2 3 5 1 = 13</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L217">Source · L217 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6efe725151b8d423">
+<h3><a href="#d-6efe725151b8d423">TopComb.GrayCode.numEquiparting_four_three</a></h3>
+<p>Enumeration 4.9 of arXiv:1509.02959: there are 2015 non-equivalent 2-equiparting matrices of size 3 × 4 · 2^3 (d = 10).</p><pre class="source" tabindex="0"><code>theorem numEquiparting_four_three : numEquiparting 4 3 10 2 = 2015</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L223">Source · L223 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L153">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c31040d3d2649492">
+<h3><a href="#d-c31040d3d2649492">TopComb.GrayCode.grayTwoA</a></h3>
+<p>The Gray code grayCodeTwoA as a code from 0.</p><pre class="source" tabindex="0"><code>def grayTwoA : GrayCodeFromZero 2 := ⟨grayCodeTwoA, (isGrayCode_zero_two_iff _).2 (Or.inl rfl)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ecd8d6f77779b4a8">
+<h3><a href="#d-ecd8d6f77779b4a8">TopComb.GrayCode.grayTwoB</a></h3>
+<p>The Gray code grayCodeTwoB as a code from 0.</p><pre class="source" tabindex="0"><code>def grayTwoB : GrayCodeFromZero 2 := ⟨grayCodeTwoB, (isGrayCode_zero_two_iff _).2 (Or.inr rfl)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f3d1094b49f78d6">
+<h3><a href="#d-3f3d1094b49f78d6">TopComb.GrayCode.grayTwo_cases</a></h3>
+<pre class="source" tabindex="0"><code>theorem grayTwo_cases (g : GrayCodeFromZero 2) : g = grayTwoA ∨ g = grayTwoB</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd6be98cacae75d2">
+<h3><a href="#d-fd6be98cacae75d2">TopComb.GrayCode.grayTwoA_ne_grayTwoB</a></h3>
+<pre class="source" tabindex="0"><code>theorem grayTwoA_ne_grayTwoB : grayTwoA ≠ grayTwoB</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30dab69e019d4d38">
+<h3><a href="#d-30dab69e019d4d38">TopComb.GrayCode.transitions_grayTwo</a></h3>
+<pre class="source" tabindex="0"><code>theorem transitions_grayTwo (g : GrayCodeFromZero 2) :
+    transitions g.1 0 = (if g = grayTwoA then 1 else 0) + 1 ∧
+      transitions g.1 1 + (if g = grayTwoA then 1 else 0) = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L245">Source · L245 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ba201c546df2a4a">
+<h3><a href="#d-1ba201c546df2a4a">TopComb.GrayCode.grayTwoTupleEquiv</a></h3>
+<p>A tuple of 2-bit Gray codes from 0 is the set of the places of grayCodeTwoA.</p><pre class="source" tabindex="0"><code>def grayTwoTupleEquiv (j : ℕ) : (Fin j → GrayCodeFromZero 2) ≃ Finset (Fin j) where
+  toFun t := {i | t i = grayTwoA}
+  invFun S i := if i ∈ S then grayTwoA else grayTwoB
+  left_inv t := funext fun i =&gt; by
+    rcases grayTwo_cases (t i) with h | h
+    · simp [h]
+    · simp [h, grayTwoA_ne_grayTwoB.symm]
+  right_inv S := by
+    ext i
+    by_cases h : i ∈ S &lt;;&gt; simp [h, grayTwoA_ne_grayTwoB.symm]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L253">Source · L253 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0be4b7809825d45e">
+<h3><a href="#d-0be4b7809825d45e">TopComb.GrayCode.sum_transitions_grayTwo</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_transitions_grayTwo {j : ℕ} (t : Fin j → GrayCodeFromZero 2) :
+    (∑ i, transitions (t i).1 0) = j + (grayTwoTupleEquiv j t).card ∧
+      (∑ i, transitions (t i).1 1) + (grayTwoTupleEquiv j t).card = 2 * j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b455e7cf2d0becb0">
+<h3><a href="#d-b455e7cf2d0becb0">TopComb.GrayCode.numEquiparting_two_mul_two</a></h3>
+<pre class="source" tabindex="0"><code>theorem numEquiparting_two_mul_two {j d ℓ : ℕ} (hj : 0 &lt; j) :
+    numEquiparting j 2 d ℓ * 2 = Fintype.card {S : Finset (Fin j) //
+      (j + S.card = d - ℓ ∧ 2 * j - S.card = d) ∨ (2 * j - S.card = d - ℓ ∧ j + S.card = d)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L277">Source · L277 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9191dcaf9744845e">
+<h3><a href="#d-9191dcaf9744845e">TopComb.GrayCode.numEquiparting_two_zero</a></h3>
+<p>Lemma 4.5(1) of arXiv:1509.02959: for 2d = 3j (j ≥ 1) there are ½ C(j, j/2) non-equivalent 0-equiparting matrices of size 2 × 4j.</p><pre class="source" tabindex="0"><code>theorem numEquiparting_two_zero {j d : ℕ} (hj : 0 &lt; j) (hd : 2 * d = 3 * j) :
+    numEquiparting j 2 d 0 = j.choose (j / 2) / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L296">Source · L296 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L138">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6d092659d2c384de">
+<h3><a href="#d-6d092659d2c384de">TopComb.GrayCode.numEquiparting_two_one</a></h3>
+<p>Lemma 4.5(2) of arXiv:1509.02959: for 2d = 3j + 1 there are C(j, (j+1)/2) non-equivalent 1-equiparting matrices of size 2 × 4j.</p><pre class="source" tabindex="0"><code>theorem numEquiparting_two_one {j d : ℕ} (hd : 2 * d = 3 * j + 1) :
+    numEquiparting j 2 d 1 = j.choose ((j + 1) / 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeValues.lean#L310">Source · L310 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L143">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.GrayCodeTable/">TopComb.Combinatorics.GrayCodeTable</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MassPartition.OddEquiparting/">TopComb.MassPartition.OddEquiparting</a><a class="ref" href="../../modules/HyperplaneEOT.GrayCodes/">HyperplaneEOT.GrayCodes</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

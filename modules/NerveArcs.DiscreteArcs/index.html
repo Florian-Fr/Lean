@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NerveArcs.DiscreteArcs · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/NerveArcs/">NerveArcs</a><span>/</span>DiscreteArcs</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1410.4336 &nbsp; / &nbsp; Module</span>
+<h1>Finite circular arcs and their nerves</h1>
+<p>The nerve of a family of discrete circular intervals has an intersection witness at the opening endpoint of one of its arcs. Restriction to the opening endpoints consequently preserves the nerve. Increasing maps of finite cycles preserve the order of points measured from any base point.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NerveArcs.DiscreteArcs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ab2e664d53da9da7">
+<h3><a href="#d-ab2e664d53da9da7">NerveArcs.Dominated</a></h3>
+<p>Vertex i is dominated by the distinct vertex j when adjoining j preserves every face containing i.</p><pre class="source" tabindex="0"><code>def Dominated (K : AbstractSimplicialComplex ι) (i j : ι) : Prop := by
+  classical
+  exact i ≠ j ∧ ∀ s ∈ K, i ∈ s → insert j s ∈ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2059b7e0bbd9effa">
+<h3><a href="#d-2059b7e0bbd9effa">NerveArcs.IsMinimal</a></h3>
+<p>A complex is minimal when none of its vertices is dominated, as in Section 2 of arXiv:1410.4336.</p><pre class="source" tabindex="0"><code>def IsMinimal (K : AbstractSimplicialComplex ι) : Prop := ∀ i j, ¬Dominated K i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-86934a3f1a6e0455">
+<h3><a href="#d-86934a3f1a6e0455">NerveArcs.discreteNerve</a></h3>
+<p>The nerve of a finite family of intervals in a finite cycle.</p><pre class="source" tabindex="0"><code>def discreteNerve [NeZero m] (a : ι → Fin m) (k : ι → ℕ) :
+    AbstractSimplicialComplex ι :=
+  nerve (fun i =&gt; (cyclicInterval m (a i) (k i) : Set (Fin m)))
+    (fun i =&gt; ⟨a i, mem_cyclicInterval_self _ _⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7ca17c7b518a0f1">
+<h3><a href="#d-f7ca17c7b518a0f1">NerveArcs.mem_discreteNerve</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_discreteNerve [NeZero m] {a : ι → Fin m} {k : ι → ℕ} {s : Finset ι} :
+    s ∈ discreteNerve a k ↔
+      s.Nonempty ∧ ∃ x, ∀ i ∈ s, x ∈ cyclicInterval m (a i) (k i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1570221c87828eae">
+<h3><a href="#d-1570221c87828eae">NerveArcs.cyclicInterval_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem cyclicInterval_mono [NeZero m] (a : Fin m) {k l : ℕ} (h : k ≤ l) :
+    cyclicInterval m a k ⊆ cyclicInterval m a l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c37d082d75ffff18">
+<h3><a href="#d-c37d082d75ffff18">NerveArcs.dominated_discreteNerve_of_subset</a></h3>
+<p>Containment of arcs implies domination of the corresponding vertices.</p><pre class="source" tabindex="0"><code>theorem dominated_discreteNerve_of_subset [NeZero m] {a : ι → Fin m} {k : ι → ℕ}
+    {i j : ι} (hij : i ≠ j)
+    (h : cyclicInterval m (a i) (k i) ⊆ cyclicInterval m (a j) (k j)) :
+    Dominated (discreteNerve a k) i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ef5197b72d62e10">
+<h3><a href="#d-0ef5197b72d62e10">NerveArcs.injective_start_of_minimal</a></h3>
+<p>A minimal arc nerve has distinct opening endpoints.</p><pre class="source" tabindex="0"><code>theorem injective_start_of_minimal [NeZero m] {a : ι → Fin m} {k : ι → ℕ}
+    (hmin : IsMinimal (discreteNerve a k)) : Function.Injective a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c82c7e0f790b479">
+<h3><a href="#d-5c82c7e0f790b479">NerveArcs.exists_start_mem_intersection</a></h3>
+<p>A nonempty intersection of discrete arcs contains an opening endpoint of one of its arcs.</p><pre class="source" tabindex="0"><code>theorem exists_start_mem_intersection [NeZero m] {a : ι → Fin m} {k : ι → ℕ}
+    {s : Finset ι} (hs : s.Nonempty) {x : Fin m}
+    (hx : ∀ i ∈ s, x ∈ cyclicInterval m (a i) (k i)) :
+    ∃ j ∈ s, ∀ i ∈ s, a j ∈ cyclicInterval m (a i) (k i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L490">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d062a89d3ddc4b0a">
+<h3><a href="#d-d062a89d3ddc4b0a">NerveArcs.mem_discreteNerve_iff_start</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_discreteNerve_iff_start [NeZero m] {a : ι → Fin m} {k : ι → ℕ}
+    {s : Finset ι} :
+    s ∈ discreteNerve a k ↔
+      s.Nonempty ∧ ∃ j, ∀ i ∈ s, a j ∈ cyclicInterval m (a i) (k i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f04d2ca5aa9d2b9">
+<h3><a href="#d-3f04d2ca5aa9d2b9">NerveArcs.sub_val_le_sub_val_iff_of_strictMono</a></h3>
+<p>An increasing embedding of finite cycles preserves their order measured from a base point.</p><pre class="source" tabindex="0"><code>theorem sub_val_le_sub_val_iff_of_strictMono {f : Fin n → Fin m} (hf : StrictMono f)
+    (i x y : Fin n) :
+    (f x - f i).val ≤ (f y - f i).val ↔ (x - i).val ≤ (y - i).val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6874ba39e43a54fc">
+<h3><a href="#d-6874ba39e43a54fc">NerveArcs.exists_restricted_length</a></h3>
+<p>Restricting an arc to an increasing sequence that contains its opening endpoint gives an arc in the smaller cycle with the same opening endpoint.</p><pre class="source" tabindex="0"><code>theorem exists_restricted_length [NeZero m] [NeZero n] {f : Fin n → Fin m}
+    (hf : StrictMono f) (i : Fin n) (k : ℕ) :
+    ∃ l &lt; n, ∀ j, f j ∈ cyclicInterval m (f i) k ↔
+      j ∈ cyclicInterval n i l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L499">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d9f621ea55e873de">
+<h3><a href="#d-d9f621ea55e873de">NerveArcs.cyclicInterval_succ_subset</a></h3>
+<p>Moving the opening endpoint forward by one preserves containment when the length decreases by at least one.</p><pre class="source" tabindex="0"><code>theorem cyclicInterval_succ_subset [NeZero n] (i : Fin n) {k l : ℕ} (h : l + 1 ≤ k) :
+    cyclicInterval n (i + 1) l ⊆ cyclicInterval n i k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04023d89cf097538">
+<h3><a href="#d-04023d89cf097538">NerveArcs.mem_cyclicInterval_dual</a></h3>
+<p>Reversing the incidence relation for intervals of a fixed length gives another interval of that length.</p><pre class="source" tabindex="0"><code>theorem mem_cyclicInterval_dual [NeZero n] {k : ℕ} (hk : k &lt; n) (i x : Fin n) :
+    x ∈ cyclicInterval n i k ↔ i ∈ cyclicInterval n (x - (k : Fin n)) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27d6884e79e821f9">
+<h3><a href="#d-27d6884e79e821f9">NerveArcs.discreteNerve_id_eq</a></h3>
+<p>The nerve of all equal-length intervals of a finite cycle is N(n,k).</p><pre class="source" tabindex="0"><code>theorem discreteNerve_id_eq [NeZero n] {k : ℕ} (hk : k &lt; n) :
+    discreteNerve (id : Fin n → Fin n) (fun _ =&gt; k) = nerveComplex n k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L162">Source · L162 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L508">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-629678c042dc53f4">
+<h3><a href="#d-629678c042dc53f4">NerveArcs.length_eq_of_minimal</a></h3>
+<p>If arcs are indexed by their opening endpoints and their nerve is minimal, all their lengths are equal.</p><pre class="source" tabindex="0"><code>theorem length_eq_of_minimal [NeZero n] {k : Fin n → ℕ}
+    (hmin : IsMinimal (discreteNerve (id : Fin n → Fin n) k)) (i j : Fin n) : k i = k j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/DiscreteArcs.lean#L180">Source · L180 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L517">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1410.4336/">Nerve complexes of circular arcs</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Nerve.Circular.Clique/">TopComb.Nerve.Circular.Clique</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.MetricComplex/">PaperLib.AlgebraicTopology.SimplicialComplex.MetricComplex</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.LocallyInjective/">PaperLib.AlgebraicTopology.SimplicialComplex.LocallyInjective</a><span class="ref muted">Mathlib.Data.Finset.Sort</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NerveArcs.ClosedArcs/">NerveArcs.ClosedArcs</a><a class="ref" href="../../modules/NerveArcs.FiniteModel/">NerveArcs.FiniteModel</a><a class="ref" href="../../modules/NerveArcs.Minimal/">NerveArcs.Minimal</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

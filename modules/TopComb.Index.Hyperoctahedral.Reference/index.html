@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.Hyperoctahedral.Reference · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Reference</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The set θ_{k,ℓ} of Lemma 3.13 and the hypotheses on a reference map</h1>
+<p>For k + 1 hyperplanes and ℓ &lt; d (ℓ : Fin d), with coordinates from 0 (arXiv:1509.02959, Lemma 3.13):</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.Hyperoctahedral.Reference</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Hyperoctahedral/Reference.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-11a1f918a1a40317">
+<h3><a href="#d-11a1f918a1a40317">TopComb.Hyperoctahedral.sliceK</a></h3>
+<p>The slice of (S^d)^{k+1} where the first ℓ coordinates of x₀ vanish.</p><pre class="source" tabindex="0"><code>def sliceK (ℓ : Fin d) : Set (Fin (k + 1) → Examples.Sphere d) :=
+  {x | ∀ i, i &lt; ℓ.castSucc → (x 0 : EuclideanSpace ℝ (Fin (d + 1))) i = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Hyperoctahedral/Reference.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a723e6169ae27fa7">
+<h3><a href="#d-a723e6169ae27fa7">TopComb.Hyperoctahedral.thetaK</a></h3>
+<p>The set θ_{k,ℓ} of arXiv:1509.02959, Lemma 3.13, with coordinates from 0: the tuples of unit normals in the slice with x₀,ℓ &gt; 0 whose first coordinates increase.</p><pre class="source" tabindex="0"><code>def thetaK (ℓ : Fin d) : Set (Fin (k + 1) → Examples.Sphere d) :=
+  {x | x ∈ sliceK ℓ ∧ 0 &lt; (x 0 : EuclideanSpace ℝ (Fin (d + 1))) ℓ.castSucc ∧
+    ∀ r : Fin k, (x r.castSucc : EuclideanSpace ℝ (Fin (d + 1))) 0 &lt;
+      (x r.succ : EuclideanSpace ℝ (Fin (d + 1))) 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Hyperoctahedral/Reference.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b833d30aaaeb489">
+<h3><a href="#d-7b833d30aaaeb489">TopComb.Hyperoctahedral.IsReferenceK</a></h3>
+<p>Reference hypotheses on the cell θ_{k,ℓ}. A strictly shielded W_{k+1}-map with no zeros on the boundary of the closed cell in the slice, whose zeros in θ_{k,ℓ} are finitely many, odd in number, and locally injective on the slice.</p><pre class="source" tabindex="0"><code>structure IsReferenceK (ℓ : Fin d) (φ : (Fin (k + 1) → Examples.Sphere d) → WkTarget j (k + 1)) :
+    Prop where
+  isWkMap : IsWkMapOn univ φ
+  isStrictShielded : IsStrictShieldedK φ
+  wall : ∀ x ∈ sliceK ℓ, 0 ≤ (x 0 : EuclideanSpace ℝ (Fin (d + 1))) ℓ.castSucc →
+    (∀ r : Fin k, (x r.castSucc : EuclideanSpace ℝ (Fin (d + 1))) 0 ≤
+      (x r.succ : EuclideanSpace ℝ (Fin (d + 1))) 0) →
+    ((x 0 : EuclideanSpace ℝ (Fin (d + 1))) ℓ.castSucc = 0 ∨
+      ∃ r : Fin k, (x r.castSucc : EuclideanSpace ℝ (Fin (d + 1))) 0 =
+        (x r.succ : EuclideanSpace ℝ (Fin (d + 1))) 0) →
+    φ x ≠ 0
+  finite : {x | x ∈ thetaK ℓ ∧ φ x = 0}.Finite
+  odd_ncard : Odd {x | x ∈ thetaK ℓ ∧ φ x = 0}.ncard
+  locInj : ∀ x ∈ thetaK ℓ, φ x = 0 → ∃ U ∈ 𝓝 x, InjOn φ (U ∩ sliceK ℓ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Hyperoctahedral/Reference.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.Hyperoctahedral.Cell/">TopComb.Index.Hyperoctahedral.Cell</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Index.Hyperoctahedral.Count/">TopComb.Index.Hyperoctahedral.Count</a><a class="ref" href="../../modules/TopComb.MassPartition.MomentCurve.ReferenceKBasic/">TopComb.MassPartition.MomentCurve.ReferenceKBasic</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

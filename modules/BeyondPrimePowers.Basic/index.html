@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeyondPrimePowers.Basic · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/BeyondPrimePowers/">BeyondPrimePowers</a><span>/</span>Basic</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2005.05251 &nbsp; / &nbsp; Module</span>
+<h1>The setting of §§2 and 4 of arXiv:2005.05251</h1>
+<p>* corollary_2_4: Corollary 2.4, Dold&#39;s theorem for ℤ/p acting on (ℝ^n)^p by shifting the copies, for any space with a continuous ℤ/p-action; * IsShiftInvariant, IsIndependent: property (i) of §4 and the independent sets of property (ii), for a complex Σ on [p] = Fin p; * joinCoords S n: the iterated join Σ^{*(n+1)} in coordinates z j v (j ∈ [p], v a vertex of Δ_n), and DiagonalProperty S n d, property (iii) of §4 on it; * the action of ℤ/p on the realization of Σ^{*(n+1)} (iJoinSmul), the coordi…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import BeyondPrimePowers.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1326bd3f24c80abe">
+<h3><a href="#d-1326bd3f24c80abe">BeyondPrimePowers.corollary_2_4</a></h3>
+<p>Corollary 2.4 of arXiv:2005.05251: let p be a prime and let X be a ((p−1)n − 1)-connected space with a continuous action of ℤ/p = ⟨(0 1 ⋯ p−1)⟩. Every continuous ℤ/p-map X → (ℝ^n)^p, for the action shifting the copies of ℝ^n, maps some point to the diagonal.</p><pre class="source" tabindex="0"><code>theorem corollary_2_4 (hp : p.Prime) {n : ℕ} {X : Type} [TopologicalSpace X]
+    [MulAction (Subgroup.zpowers (finRotate p)) X]
+    [ContinuousConstSMul (Subgroup.zpowers (finRotate p)) X]
+    (hX : IsConnBelow ((p - 1) * n) X) {f : X → Fin p → Fin n → ℝ} (hf : Continuous f)
+    (hfe : ∀ (h : Subgroup.zpowers (finRotate p)) (x : X),
+      f (h • x) = tupAct (h : Equiv.Perm (Fin p)) (f x)) :
+    ∃ x, ∀ i j, f x i = f x j</code></pre>
+<div class="actions">
+<a href="../../results/2005.05251/d-1326bd3f24c80abe/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/Audit.lean#L27">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-51427fb9f6d6ada0">
+<h3><a href="#d-51427fb9f6d6ada0">BeyondPrimePowers.IsShiftInvariant</a></h3>
+<p>Property (i) of §4: Σ is invariant under the shift j ↦ j + 1 mod p.</p><pre class="source" tabindex="0"><code>def IsShiftInvariant (S : AbstractSimplicialComplex (Fin p)) : Prop :=
+  ∀ σ ∈ S, σ.map (finRotate p).toEmbedding ∈ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2dcf39d74659526e">
+<h3><a href="#d-2dcf39d74659526e">BeyondPrimePowers.IsIndependent</a></h3>
+<p>An independent set of Σ (property (ii) of §4 asks for one of size q): no two of its elements form an edge.</p><pre class="source" tabindex="0"><code>def IsIndependent (S : AbstractSimplicialComplex (Fin p)) (I : Finset (Fin p)) : Prop :=
+  ∀ i ∈ I, ∀ j ∈ I, i ≠ j → ({i, j} : Finset (Fin p)) ∉ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce8649c5e2dbe471">
+<h3><a href="#d-ce8649c5e2dbe471">BeyondPrimePowers.joinCoords</a></h3>
+<p>The iterated join Σ^{*(n+1)} in coordinates: a point x₁ * ⋯ * x_{n+1} (x_v ∈ |Σ|, with weights) is recorded as z j v, the coefficient of the label j ∈ [p] at the vertex v of Δ_n. So z ≥ 0 has total sum one, and for every v the labels j with z j v ≠ 0 form a face of Σ or no set.</p><pre class="source" tabindex="0"><code>def joinCoords (S : AbstractSimplicialComplex (Fin p)) (n : ℕ) :
+    Set (Fin p → Fin (n + 1) → ℝ) :=
+  {z | (∀ j v, 0 ≤ z j v) ∧ ∑ j, ∑ v, z j v = 1 ∧
+    ∀ v, (univ.filter fun j =&gt; z j v ≠ 0).Nonempty → (univ.filter fun j =&gt; z j v ≠ 0) ∈ S}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ed58a088307c1c8">
+<h3><a href="#d-8ed58a088307c1c8">BeyondPrimePowers.DiagonalProperty</a></h3>
+<p>Property (iii) of §4: every continuous map Σ^{*(n+1)} → (ℝ^{d+1})^p that is equivariant for the shift of [p] and of the p copies of ℝ^{d+1} maps some point to the diagonal.</p><pre class="source" tabindex="0"><code>def DiagonalProperty (S : AbstractSimplicialComplex (Fin p)) (n d : ℕ) : Prop :=
+  ∀ g : (Fin p → Fin (n + 1) → ℝ) → Fin p → Fin (d + 1) → ℝ, ContinuousOn g (joinCoords S n) →
+    (∀ z ∈ joinCoords S n, ∀ k : ℕ,
+      g (tupAct (finRotate p ^ k) z) = tupAct (finRotate p ^ k) (g z)) →
+    ∃ z ∈ joinCoords S n, ∀ i j, g z i = g z j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c049472ba21998b9">
+<h3><a href="#d-c049472ba21998b9">BeyondPrimePowers.joinCoords_subset_simplexJoin</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinCoords_subset_simplexJoin (S : AbstractSimplicialComplex (Fin p)) (n : ℕ) :
+    joinCoords S n ⊆ SimplexJoin p n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3a1826dfa18593e">
+<h3><a href="#d-b3a1826dfa18593e">BeyondPrimePowers.IsShiftInvariant.pow</a></h3>
+<p>A shift-invariant complex is invariant under every power of the shift.</p><pre class="source" tabindex="0"><code>theorem IsShiftInvariant.pow {S : AbstractSimplicialComplex (Fin p)} (hS : IsShiftInvariant S)
+    (k : ℕ) : ∀ σ ∈ S, σ.map (finRotate p ^ k).toEmbedding ∈ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff04510ebf47c5ce">
+<h3><a href="#d-ff04510ebf47c5ce">BeyondPrimePowers.IsShiftInvariant.mem_zpowers</a></h3>
+<p>A shift-invariant complex is invariant under every element of ℤ/p = ⟨(0 1 ⋯ p−1)⟩.</p><pre class="source" tabindex="0"><code>theorem IsShiftInvariant.mem_zpowers {S : AbstractSimplicialComplex (Fin p)}
+    (hS : IsShiftInvariant S) {h : Equiv.Perm (Fin p)} (hh : h ∈ Subgroup.zpowers (finRotate p))
+    {σ : Finset (Fin p)} (hσ : σ ∈ S) : σ.map h.toEmbedding ∈ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41305bb35edcdc94">
+<h3><a href="#d-41305bb35edcdc94">BeyondPrimePowers.tupAct_mem_joinCoords</a></h3>
+<pre class="source" tabindex="0"><code>theorem tupAct_mem_joinCoords {S : AbstractSimplicialComplex (Fin p)} (hS : IsShiftInvariant S)
+    {n : ℕ} {h : Equiv.Perm (Fin p)} (hh : h ∈ Subgroup.zpowers (finRotate p))
+    {z : Fin p → Fin (n + 1) → ℝ} (hz : z ∈ joinCoords S n) : tupAct h z ∈ joinCoords S n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-825f6fa3fb5f0849">
+<h3><a href="#d-825f6fa3fb5f0849">BeyondPrimePowers.joinPow</a></h3>
+<p>The iterated join Σ^{*(n+1)} on the vertices ⟨v, j⟩ (vertex v of Δ_n, label j).</p><pre class="source" tabindex="0"><code>abbrev joinPow : AbstractSimplicialComplex (Σ _ : Fin (n + 1), Fin p) :=
+  iJoin fun _ : Fin (n + 1) =&gt; S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab6273c568ada050">
+<h3><a href="#d-ab6273c568ada050">BeyondPrimePowers.isSimplicialAction_joinPow</a></h3>
+<p>For a shift-invariant Σ, the shift of the labels acts simplicially on Σ^{*(n+1)}.</p><pre class="source" tabindex="0"><code>theorem isSimplicialAction_joinPow (hS : IsShiftInvariant S) :
+    (joinPow S n).IsSimplicialAction (Subgroup.zpowers (finRotate p))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-86e4b194843b92d7">
+<h3><a href="#d-86e4b194843b92d7">BeyondPrimePowers.iJoinSmul</a></h3>
+<p>The action of ℤ/p on |Σ^{*(n+1)}|, for a shift-invariant Σ.</p><pre class="source" tabindex="0"><code>def iJoinSmul (hS : IsShiftInvariant S) :
+    MulAction (Subgroup.zpowers (finRotate p)) (joinPow S n).Realization :=
+  haveI := isSimplicialAction_joinPow (n := n) hS
+  (joinPow S n).realizationMulAction (Subgroup.zpowers (finRotate p))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-482c034f4a9324c7">
+<h3><a href="#d-482c034f4a9324c7">BeyondPrimePowers.continuousConstSMul_iJoinSmul</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousConstSMul_iJoinSmul (hS : IsShiftInvariant S) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc24b5629423190b">
+<h3><a href="#d-bc24b5629423190b">BeyondPrimePowers.iJoinCoords</a></h3>
+<p>The coordinates z j v = x_{⟨v, j⟩} of a point of |Σ^{*(n+1)}|.</p><pre class="source" tabindex="0"><code>def iJoinCoords (x : (joinPow S n).Realization) : Fin p → Fin (n + 1) → ℝ :=
+  fun j v =&gt; x.1 ⟨v, j⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de8086e7cb6ecd83">
+<h3><a href="#d-de8086e7cb6ecd83">BeyondPrimePowers.continuous_iJoinCoords</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_iJoinCoords : Continuous (iJoinCoords (S := S) (n := n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4fc8c57017592348">
+<h3><a href="#d-4fc8c57017592348">BeyondPrimePowers.iJoinCoords_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem iJoinCoords_mem (x : (joinPow S n).Realization) : iJoinCoords x ∈ joinCoords S n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a2aee1087210d79">
+<h3><a href="#d-6a2aee1087210d79">BeyondPrimePowers.iJoinCoords_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem iJoinCoords_smul (hS : IsShiftInvariant S) (g : Subgroup.zpowers (finRotate p))
+    (x : (joinPow S n).Realization) :
+    iJoinCoords (letI := iJoinSmul (n := n) hS; g • x) =
+      tupAct (g : Equiv.Perm (Fin p)) (iJoinCoords x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6e1b7a5c1f4566f">
+<h3><a href="#d-e6e1b7a5c1f4566f">BeyondPrimePowers.diagonalProperty_of_isConnBelow</a></h3>
+<p>Property (iii) from connectivity (arXiv:2005.05251, §4, with Corollary 2.4): for p prime and a shift-invariant Σ on [p] such that |Σ^{*(n+1)}| is ((p−1)(d+1) − 1)-connected, Σ has property (iii).</p><pre class="source" tabindex="0"><code>theorem diagonalProperty_of_isConnBelow (hp : p.Prime) (hS : IsShiftInvariant S) {d : ℕ}
+    (h : IsConnBelow ((p - 1) * (d + 1)) (joinPow S n).Realization) :
+    DiagonalProperty S n d</code></pre>
+<div class="actions">
+<a href="../../results/2005.05251/d-e6e1b7a5c1f4566f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L214">Source · L214 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/Audit.lean#L35">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5a828248f0e3f373">
+<h3><a href="#d-5a828248f0e3f373">BeyondPrimePowers.Theorem11</a></h3>
+<p>The statement of Theorem 1.1 of arXiv:2005.05251 for q and d: every continuous map Δ_{q(d+1)−1} → ℝ^d maps some q pairwise disjoint faces to sets with a common point.</p><pre class="source" tabindex="0"><code>def Theorem11 (q d : ℕ) : Prop := TverbergAt q d (q * (d + 1) - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50d7a1ff7168da62">
+<h3><a href="#d-50d7a1ff7168da62">BeyondPrimePowers.Conjecture_6_3</a></h3>
+<p>Conjecture 6.3 of arXiv:2005.05251 (Bárány–Larman, in topological form): for q ≥ 2, d ≥ 1, pairwise disjoint sets C₁, …, C_{d+1} of q vertices each of Δ_{q(d+1)−1} and every continuous map f : Δ_{q(d+1)−1} → ℝ^d, there are q pairwise disjoint faces, each with at most one vertex in every Cⱼ, whose images under f meet. This definition records the conjecture, not a theorem.</p><pre class="source" tabindex="0"><code>def Conjecture_6_3 : Prop :=
+  ∀ q d : ℕ, 2 ≤ q → 1 ≤ d →
+    ∀ C : Fin (d + 1) → Finset (Fin (q * (d + 1) - 1 + 1)), (∀ j, (C j).card = q) →
+      (∀ j k, j ≠ k → Disjoint (C j) (C k)) →
+      ∀ f : (Fin (q * (d + 1) - 1 + 1) → ℝ) → Fin d → ℝ,
+        ContinuousOn f (Simplex (q * (d + 1) - 1)) →
+        ∃ σ : Fin q → Finset (Fin (q * (d + 1) - 1 + 1)), (∀ i, (σ i).Nonempty) ∧
+          (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) ∧ ImagesMeet f σ ∧
+          ∀ i j, (σ i ∩ C j).card ≤ 1</code></pre>
+<div class="actions">
+<a href="../../results/2005.05251/d-50d7a1ff7168da62/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Basic.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2005.05251/">The topological Tverberg problem beyond prime powers</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/2005.05251/">The topological Tverberg problem beyond prime powers</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Connectivity.IJoin/">TopComb.Connectivity.IJoin</a><a class="ref" href="../../modules/TopComb.Tverberg.JoinTestMap/">TopComb.Tverberg.JoinTestMap</a><a class="ref" href="../../modules/TopComb.Tverberg.NumberBasic/">TopComb.Tverberg.NumberBasic</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/BeyondPrimePowers.Section3/">BeyondPrimePowers.Section3</a><a class="ref" href="../../modules/BeyondPrimePowers.Section4/">BeyondPrimePowers.Section4</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

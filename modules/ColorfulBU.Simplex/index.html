@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ColorfulBU.Simplex · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/ColorfulBU/">ColorfulBU</a><span>/</span>Simplex</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2309.14539 &nbsp; / &nbsp; Module</span>
+<h1>Simplex maps and the Radon–KKM alternative</h1>
+<p>The coordinates of the deleted join give the alternative in Theorem 4.3 of arXiv:2309.14539. A zero gives a Radon partition, and a nonzero diagonal value gives a point in every cover set. The topological Radon theorem is stated with source dimension d + 1 and target dimension d.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ColorfulBU.Simplex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-10af881c8e8b0bca">
+<h3><a href="#d-10af881c8e8b0bca">ColorfulBU.SimplexPoint</a></h3>
+<p>The standard d-simplex, with its subspace topology.</p><pre class="source" tabindex="0"><code>abbrev SimplexPoint (d : ℕ) := ↥(TopComb.Simplex d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9abd022a6b4eef5a">
+<h3><a href="#d-9abd022a6b4eef5a">ColorfulBU.simplexFace</a></h3>
+<p>The face of the standard simplex supported on a set of vertices.</p><pre class="source" tabindex="0"><code>def simplexFace {d : ℕ} (J : Finset (Fin (d + 1))) : Set (SimplexPoint d) :=
+  {x | ∀ i, i ∉ J → x.val i = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bbe11773fe6fb9eb">
+<h3><a href="#d-bbe11773fe6fb9eb">ColorfulBU.HasRadonPartition</a></h3>
+<p>A Radon partition consists of complementary faces with meeting images.</p><pre class="source" tabindex="0"><code>def HasRadonPartition {d : ℕ} {Y : Type*} (f : SimplexPoint d → Y) : Prop :=
+  ∃ J : Finset (Fin (d + 1)),
+    ∃ x ∈ simplexFace J, ∃ y ∈ simplexFace Jᶜ, f x = f y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd57bc5e9f6e1508">
+<h3><a href="#d-fd57bc5e9f6e1508">ColorfulBU.hasRadonPartition_of_disjoint</a></h3>
+<p>Equal images of points with disjoint supports give a Radon partition.</p><pre class="source" tabindex="0"><code>theorem hasRadonPartition_of_disjoint {d : ℕ} {Y : Type*}
+    (f : SimplexPoint d → Y) (x y : SimplexPoint d)
+    (hdisj : Disjoint (supp x.val) (supp y.val)) (hxy : f x = f y) :
+    HasRadonPartition f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-292d789c0662e662">
+<h3><a href="#d-292d789c0662e662">ColorfulBU.simplexExtension</a></h3>
+<p>The coordinate extension of a simplex map; values outside the simplex are zero.</p><pre class="source" tabindex="0"><code>def simplexExtension {d : ℕ} (f : C(SimplexPoint d, SimplexPoint d))
+    (x : Fin (d + 1) → ℝ) : Fin (d + 1) → ℝ := by
+  classical
+  exact if hx : x ∈ TopComb.Simplex d then (f ⟨x, hx⟩).val else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6dbdc248fd72d5c">
+<h3><a href="#d-b6dbdc248fd72d5c">ColorfulBU.simplexExtension_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem simplexExtension_apply {d : ℕ} (f : C(SimplexPoint d, SimplexPoint d))
+    (x : SimplexPoint d) : simplexExtension f x.val = (f x).val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b879dd60be70fa8">
+<h3><a href="#d-2b879dd60be70fa8">ColorfulBU.continuousOn_simplexExtension</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousOn_simplexExtension {d : ℕ} (f : C(SimplexPoint d, SimplexPoint d)) :
+    ContinuousOn (simplexExtension f) (TopComb.Simplex d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60316ad7e09cbd1e">
+<h3><a href="#d-60316ad7e09cbd1e">ColorfulBU.simplexExtension_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexExtension_nonneg {d : ℕ} (f : C(SimplexPoint d, SimplexPoint d))
+    {x : Fin (d + 1) → ℝ} (hx : x ∈ TopComb.Simplex d) (i : Fin (d + 1)) :
+    0 ≤ simplexExtension f x i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d975c60f14e4e800">
+<h3><a href="#d-d975c60f14e4e800">ColorfulBU.simplexExtension_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexExtension_sum {d : ℕ} (f : C(SimplexPoint d, SimplexPoint d))
+    {x : Fin (d + 1) → ℝ} (hx : x ∈ TopComb.Simplex d) :
+    ∑ i, simplexExtension f x i = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-972a1f5713e50300">
+<h3><a href="#d-972a1f5713e50300">ColorfulBU.simplexHalfJoin_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexHalfJoin_nonneg {d : ℕ} (f : C(SimplexPoint d, SimplexPoint d))
+    (z : Fin (d + 1) → ℝ) (i : Fin (d + 1)) :
+    0 ≤ simplexHalfJoin (simplexExtension f) z i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-03ebc087ce3c2409">
+<h3><a href="#d-03ebc087ce3c2409">ColorfulBU.sum_simplexHalfJoin</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_simplexHalfJoin {d : ℕ} (f : C(SimplexPoint d, SimplexPoint d))
+    (z : Fin (d + 1) → ℝ) :
+    ∑ i, simplexHalfJoin (simplexExtension f) z i = posMass z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a8d7214b42f631a">
+<h3><a href="#d-8a8d7214b42f631a">ColorfulBU.simplexJoinSphereMap</a></h3>
+<p>The odd map of the deleted join into the coordinate space of the simplex.</p><pre class="source" tabindex="0"><code>def simplexJoinSphereMap {d : ℕ} (f : C(SimplexPoint d, SimplexPoint d)) :
+    C(Sphere d, Fin (d + 1) → ℝ) :=
+  ⟨fun x =&gt; (simplexJoinMap (simplexExtension f) (fun i =&gt; x.val i)).1,
+    (continuous_simplexJoinMap (continuousOn_simplexExtension f)).fst.comp (by fun_prop)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2d8951dc144ca52">
+<h3><a href="#d-e2d8951dc144ca52">ColorfulBU.simplexJoinSphereMap_odd</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexJoinSphereMap_odd {d : ℕ} (f : C(SimplexPoint d, SimplexPoint d))
+    (x : Sphere d) : simplexJoinSphereMap f (-x) = -simplexJoinSphereMap f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-15dbb5ec78f57faa">
+<h3><a href="#d-15dbb5ec78f57faa">ColorfulBU.sum_simplexJoinMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_simplexJoinMap {d : ℕ} (f : C(SimplexPoint d, SimplexPoint d))
+    (z : Fin (d + 1) → ℝ) :
+    ∑ i, (simplexJoinMap (simplexExtension f) z).1 i =
+      (simplexJoinMap (simplexExtension f) z).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e48da674ac1d6132">
+<h3><a href="#d-e48da674ac1d6132">ColorfulBU.hasRadonPartition_of_join_zero</a></h3>
+<p>A zero of the deleted-join map gives the Radon branch of the alternative.</p><pre class="source" tabindex="0"><code>theorem hasRadonPartition_of_join_zero {d : ℕ} (f : C(SimplexPoint d, SimplexPoint d))
+    {z : Fin (d + 1) → ℝ} (hz : z ≠ 0)
+    (hzero : (simplexJoinMap (simplexExtension f) z).1 = 0) : HasRadonPartition f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58b4799929294f05">
+<h3><a href="#d-58b4799929294f05">ColorfulBU.exists_pos_of_join_pos</a></h3>
+<p>A positive point of the join map lies over a point where every simplex coordinate is positive.</p><pre class="source" tabindex="0"><code>theorem exists_pos_of_join_pos {d : ℕ} (f : C(SimplexPoint d, SimplexPoint d))
+    {z : Fin (d + 1) → ℝ}
+    (hz : ∀ i, 0 &lt; (simplexJoinMap (simplexExtension f) z).1 i) :
+    ∃ x : SimplexPoint d, ∀ i, 0 &lt; (f x).val i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2de71ac8fc0b5c9b">
+<h3><a href="#d-2de71ac8fc0b5c9b">ColorfulBU.theorem_4_3</a></h3>
+<p>Theorem 4.3 of arXiv:2309.14539: a subordinate partition of unity has a Radon partition, or the members of the open cover have a common point.</p><pre class="source" tabindex="0"><code>theorem theorem_4_3 {d : ℕ} (A : Fin (d + 1) → Set (SimplexPoint d))
+    (_hA : ∀ i, IsOpen (A i)) (_hcov : ∀ x, ∃ i, x ∈ A i)
+    (f : C(SimplexPoint d, SimplexPoint d))
+    (hsub : ∀ x i, 0 &lt; (f x).val i → x ∈ A i) :
+    HasRadonPartition f ∨ ∃ x, ∀ i, x ∈ A i</code></pre>
+<div class="actions">
+<a href="../../results/2309.14539/d-2de71ac8fc0b5c9b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L161">Source · L161 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/Audit.lean#L105">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-18b2c7b6e5ba590b">
+<h3><a href="#d-18b2c7b6e5ba590b">ColorfulBU.theorem_4_1</a></h3>
+<p>Theorem 4.1 of arXiv:2309.14539 (Bajmóczy–Bárány): a continuous map from a simplex to a space of one lower dimension has a Radon partition.</p><pre class="source" tabindex="0"><code>theorem theorem_4_1 {d : ℕ} (f : C(SimplexPoint (d + 1), Fin d → ℝ)) :
+    HasRadonPartition f</code></pre>
+<div class="actions">
+<a href="../../results/2309.14539/d-18b2c7b6e5ba590b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/ColorfulBU/Simplex.lean#L190">Source · L190 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2309.14539/Audit.lean#L96">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2309.14539/">Colorful Borsuk–Ulam theorems and applications</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/2309.14539/">Colorful Borsuk–Ulam theorems and applications</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/ColorfulBU.Basic/">ColorfulBU.Basic</a><a class="ref" href="../../modules/TopComb.Index.Crosspolytope/">TopComb.Index.Crosspolytope</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/ColorfulBU.Envy/">ColorfulBU.Envy</a><a class="ref" href="../../modules/ColorfulBU.FaceMaps/">ColorfulBU.FaceMaps</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VietorisThickening.WeakEquivalence · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/VietorisThickening/">VietorisThickening</a><span>/</span>WeakEquivalence</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2206.08812 &nbsp; / &nbsp; Module</span>
+<h1>The Vietoris complex and the Vietoris thickening are weakly homotopy equivalent</h1>
+<p>For a cover 𝒰 of a metric space X by bounded open sets, the barycentric map |𝒱(𝒰)| → 𝒱^m(𝒰) (TopComb.ComplexThickening.toThickening) from the weak realization of the Vietoris complex is a weak homotopy equivalence (isWeakHomotopyEquivalence_toThickening).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import VietorisThickening.WeakEquivalence</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2b79a3dd21cf9ba8">
+<h3><a href="#d-2b79a3dd21cf9ba8">VietorisThickening.toRealization</a></h3>
+<p>A law whose support is a face of K, as a point of the weak realization |K|.</p><pre class="source" tabindex="0"><code>def toRealization (μ : FiniteProbability X) (hμ : μ.weights.support ∈ K) : Realization K :=
+  ⟨μ.weights, mem_realization_iff.mpr ⟨μ.weights.support, hμ, by
+    simpa only [Finset.coe_image] using
+      mem_standardSimplex_iff.mpr ⟨μ.nonneg, μ.total, subset_rfl⟩⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-006ddcfa5ed2faf1">
+<h3><a href="#d-006ddcfa5ed2faf1">VietorisThickening.toRealization_val</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem toRealization_val (μ : FiniteProbability X) (hμ : μ.weights.support ∈ K) :
+    ((toRealization μ hμ : Realization K) : X →₀ ℝ) = μ.weights</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-206831a8d27ab779">
+<h3><a href="#d-206831a8d27ab779">VietorisThickening.ofRealization_toRealization</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem ofRealization_toRealization (μ : FiniteProbability X)
+    (hμ : μ.weights.support ∈ K) :
+    (ComplexThickening.ofRealization K (toRealization μ hμ)).1 = μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b76d3a6319d78859">
+<h3><a href="#d-b76d3a6319d78859">VietorisThickening.continuous_toRealization</a></h3>
+<p>A map into the laws on the faces of K, defined on a parameter space times an open subset of |K|, lifts continuously to |K| when it maps the points of each closed simplex to laws supported in a fixed finite set.</p><pre class="source" tabindex="0"><code>theorem continuous_toRealization {P : Type*} [TopologicalSpace P] [LocallyCompactSpace P]
+    {A : Set (Realization K)} (hA : IsOpen A) (Φ : P × A → FiniteProbability X)
+    (hΦ : Continuous Φ) (hK : ∀ q, (Φ q).weights.support ∈ K)
+    (hsupp : ∀ ρ : Finset X, ∃ τ : Finset X, ∀ q : P × A,
+      (q.2 : X →₀ ℝ).support ⊆ ρ → (Φ q).weights.support ⊆ τ) :
+    Continuous fun q =&gt; toRealization (Φ q) (hK q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1502245352954a6">
+<h3><a href="#d-c1502245352954a6">VietorisThickening.realizationPreimage</a></h3>
+<p>The points of |K| whose laws lie in S.</p><pre class="source" tabindex="0"><code>abbrev realizationPreimage (K : AbstractSimplicialComplex X) (S : Set (FiniteProbability X)) :
+    Set (Realization K) :=
+  {x | (ComplexThickening.ofRealization K x).1 ∈ S}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b50865d89d5a4e4">
+<h3><a href="#d-0b50865d89d5a4e4">VietorisThickening.toRealization_mem_realizationPreimage</a></h3>
+<pre class="source" tabindex="0"><code>theorem toRealization_mem_realizationPreimage {μ : FiniteProbability X}
+    (hμ : μ.weights.support ∈ K) (h : μ ∈ S) : toRealization μ hμ ∈ realizationPreimage K S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b9267caf6cafc89">
+<h3><a href="#d-3b9267caf6cafc89">VietorisThickening.liftMap</a></h3>
+<p>A continuous family of laws in S that keeps supports within a fixed finite set on each closed simplex, as a map into the points of |K| whose laws lie in S.</p><pre class="source" tabindex="0"><code>def liftMap (hSK : ∀ μ ∈ S, μ.weights.support ∈ K) (hSo : IsOpen (realizationPreimage K S))
+    (Φ : I × realizationPreimage K S → FiniteProbability X) (hΦ : Continuous Φ)
+    (hΦS : ∀ q, Φ q ∈ S)
+    (hsupp : ∀ ρ : Finset X, ∃ τ : Finset X, ∀ q : I × realizationPreimage K S,
+      (q.2 : X →₀ ℝ).support ⊆ ρ → (Φ q).weights.support ⊆ τ) :
+    C(I × realizationPreimage K S, realizationPreimage K S) where
+  toFun q := ⟨toRealization (Φ q) (hSK _ (hΦS q)),
+    toRealization_mem_realizationPreimage _ (hΦS q)⟩
+  continuous_toFun := (continuous_toRealization hSo Φ hΦ _ hsupp).subtype_mk _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ccce0cc71f5486b">
+<h3><a href="#d-3ccce0cc71f5486b">VietorisThickening.contractibleSpace_realization</a></h3>
+<p>Let S be a set of laws on the faces of K with open preimage in |K|, and let a be a map, continuous on S, that does not enlarge supports. If the linear homotopies from μ to a(μ) and from a(μ) to a Dirac mass stay in S, the preimage of S in |K| is contractible.</p><pre class="source" tabindex="0"><code>theorem contractibleSpace_realization (hSK : ∀ μ ∈ S, μ.weights.support ∈ K)
+    (hSo : IsOpen (realizationPreimage K S)) {w : X} (a : FiniteProbability X → FiniteProbability X)
+    (hw : dirac w ∈ S) (ha : ContinuousOn a S)
+    (has : ∀ μ, (a μ).weights.support ⊆ μ.weights.support)
+    (h1 : ∀ μ ∈ S, ∀ t : I, mix t μ (a μ) ∈ S) (h2 : ∀ μ ∈ S, ∀ t : I, mix t (a μ) (dirac w) ∈ S) :
+    ContractibleSpace (realizationPreimage K S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3e4deb8567c619b">
+<h3><a href="#d-d3e4deb8567c619b">VietorisThickening.isWeakHomotopyEquivalence_toThickening_of_nonempty</a></h3>
+<p>The barycentric map |𝒱(𝒰)| → 𝒱^m(𝒰) is a weak homotopy equivalence for a cover by nonempty bounded open sets indexed in the universe of X.</p><pre class="source" tabindex="0"><code>theorem isWeakHomotopyEquivalence_toThickening_of_nonempty {ι : Type u} (U : ι → Set X)
+    (hU : ⋃ i, U i = univ) (hUo : ∀ i, IsOpen (U i)) (hB : ∀ i, Bornology.IsBounded (U i))
+    (hne : ∀ i, (U i).Nonempty) :
+    (ComplexThickening.toThickening (vietorisComplex U hU)).IsWeakHomotopyEquivalence</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b28b0de310c39d6a">
+<h3><a href="#d-b28b0de310c39d6a">VietorisThickening.isWeakHomotopyEquivalence_toThickening</a></h3>
+<p>The Vietoris complex and the Vietoris thickening. For a cover 𝒰 of X by bounded open sets, the barycentric map |𝒱(𝒰)| → 𝒱^m(𝒰) is a weak homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem isWeakHomotopyEquivalence_toThickening {ι : Type*} (U : ι → Set X)
+    (hU : ⋃ i, U i = univ) (hUo : ∀ i, IsOpen (U i)) (hB : ∀ i, Bornology.IsBounded (U i)) :
+    (ComplexThickening.toThickening (vietorisComplex U hU)).IsWeakHomotopyEquivalence</code></pre>
+<div class="actions">
+<a href="../../results/2206.08812/d-b28b0de310c39d6a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L231">Source · L231 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/Audit.lean#L297">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fb2b7a985c1a50ec">
+<h3><a href="#d-fb2b7a985c1a50ec">VietorisThickening.HomotopyGroupsIso</a></h3>
+<p>Isomorphic homotopy groups in the sense of the paper: a bijection of the path components such that the homotopy groups in positive dimensions at points of corresponding components are isomorphic.</p><pre class="source" tabindex="0"><code>def HomotopyGroupsIso (Y Y&#39; : Type*) [TopologicalSpace Y] [TopologicalSpace Y&#39;] : Prop :=
+  ∃ e : ZerothHomotopy Y ≃ ZerothHomotopy Y&#39;, ∀ (y : Y) (y&#39; : Y&#39;),
+    e (ZerothHomotopy.mk y) = ZerothHomotopy.mk y&#39; →
+      ∀ k : ℕ, Nonempty (HomotopyGroup (Fin (k + 1)) Y y ≃* HomotopyGroup (Fin (k + 1)) Y&#39; y&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d91382728b0a9ce">
+<h3><a href="#d-5d91382728b0a9ce">VietorisThickening.homotopyGroupsIso_of_isWeakHomotopyEquivalence</a></h3>
+<p>A weak homotopy equivalence Y&#39; → Y gives isomorphic homotopy groups.</p><pre class="source" tabindex="0"><code>theorem homotopyGroupsIso_of_isWeakHomotopyEquivalence {Y Y&#39; : Type*} [TopologicalSpace Y]
+    [TopologicalSpace Y&#39;] {f : C(Y&#39;, Y)} (hf : f.IsWeakHomotopyEquivalence) :
+    HomotopyGroupsIso Y Y&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L274">Source · L274 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d85b4c56e3b6761c">
+<h3><a href="#d-d85b4c56e3b6761c">VietorisThickening.theorem_1</a></h3>
+<p>Theorem 1. For a uniformly bounded open cover 𝒰 of X, the Vietoris thickening 𝒱^m(𝒰) and the Vietoris complex 𝒱(𝒰) have isomorphic homotopy groups.</p><pre class="source" tabindex="0"><code>theorem theorem_1 {ι : Type*} {U : ι → Set X} (hU : ⋃ i, U i = univ) (hUo : ∀ i, IsOpen (U i))
+    (hb : UniformlyBounded U) :
+    HomotopyGroupsIso (Thickening U hU) (Realization (vietorisComplex U hU))</code></pre>
+<div class="actions">
+<a href="../../results/2206.08812/d-d85b4c56e3b6761c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L301">Source · L301 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/Audit.lean#L311">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1f2233231edde893">
+<h3><a href="#d-1f2233231edde893">VietorisThickening.homotopyGroupsIso_of_eq_vietorisComplex</a></h3>
+<p>For a complex K that is the Vietoris complex of a cover by bounded open sets, K^m and the weak realization |K| have isomorphic homotopy groups.</p><pre class="source" tabindex="0"><code>theorem homotopyGroupsIso_of_eq_vietorisComplex {ι : Type*} {U : ι → Set X}
+    (hU : ⋃ i, U i = univ) (hUo : ∀ i, IsOpen (U i)) (hB : ∀ i, Bornology.IsBounded (U i))
+    {K : AbstractSimplicialComplex X} (hK : vietorisComplex U hU = K) :
+    HomotopyGroupsIso (ComplexThickening K) (Realization K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L311">Source · L311 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/Audit.lean#L304">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e9dc4c38d4e07379">
+<h3><a href="#d-e9dc4c38d4e07379">VietorisThickening.theorem_1_vietorisRips</a></h3>
+<p>Theorem 1 for Vietoris–Rips complexes. For r &gt; 0, the Vietoris–Rips thickening VR^m(X; r) and the Vietoris–Rips complex VR(X; r) have isomorphic homotopy groups.</p><pre class="source" tabindex="0"><code>theorem theorem_1_vietorisRips {r : ℝ} (hr : 0 &lt; r) :
+    HomotopyGroupsIso (ComplexThickening (vietorisRipsLtComplex X hr))
+      (Realization (vietorisRipsLtComplex X hr))</code></pre>
+<div class="actions">
+<a href="../../results/2206.08812/d-e9dc4c38d4e07379/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L321">Source · L321 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/Audit.lean#L318">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-112a2edf48c8a672">
+<h3><a href="#d-112a2edf48c8a672">VietorisThickening.theorem_1_cech</a></h3>
+<p>Theorem 1 for Čech complexes. For r &gt; 0, the Čech thickening Č^m(X; r) and the Čech complex Č(X; r) have isomorphic homotopy groups.</p><pre class="source" tabindex="0"><code>theorem theorem_1_cech {r : ℝ} (hr : 0 &lt; r) :
+    HomotopyGroupsIso (ComplexThickening (cechLtComplex X hr)) (Realization (cechLtComplex X hr))</code></pre>
+<div class="actions">
+<a href="../../results/2206.08812/d-112a2edf48c8a672/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L329">Source · L329 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/Audit.lean#L325">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f6bffeca6b286dd4">
+<h3><a href="#d-f6bffeca6b286dd4">VietorisThickening.lemma_5_1</a></h3>
+<p>Lemma 5.1, for 2 ^ k + 1 ≤ n. Let 𝒰 be a cover of X by nonempty bounded open sets, and 1 − 1/n &lt; p &lt; 1. Then π_k(𝒱^m(𝒰), μ) is in bijection with π_k of the realization of the nerve of the cover (M̃_{U i}) at the vertex of any M̃_{U i} containing μ.</p><pre class="source" tabindex="0"><code>theorem lemma_5_1 (hUo : ∀ i, IsOpen (U i)) (hB : ∀ i, Bornology.IsBounded (U i)) {n : ℕ}
+    {p : ℝ} (hpn : 1 - 1 / (n : ℝ) &lt; p) (hp1 : p &lt; 1)
+    (hne : ∀ i, (U i).Nonempty) (k : ℕ) (hk : 2 ^ k + 1 ≤ n)
+    {μ : Thickening U hU} {i₀ : ι} (hμ : μ ∈ mTildeOpen U hU hUo p i₀) :
+    Nonempty (HomotopyGroup (Fin k) (Thickening U hU) μ ≃
+      HomotopyGroup (Fin k)
+        (nerve (mTildeOpen U hU hUo p) (nonempty_mTildeOpen hUo hne)).Realization
+        (TopComb.Nerve.nerveVertex _ _ (TopComb.Nerve.singleton_mem_nerve _ _ hμ)))</code></pre>
+<div class="actions">
+<a href="../../results/2206.08812/d-f6bffeca6b286dd4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L343">Source · L343 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/Audit.lean#L283">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b896a95da35e7000">
+<h3><a href="#d-b896a95da35e7000">VietorisThickening.lemma_5_1_mulEquiv</a></h3>
+<p>Lemma 5.1 in positive dimensions, for 2 ^ k + 1 ≤ n: the bijection is a group isomorphism.</p><pre class="source" tabindex="0"><code>theorem lemma_5_1_mulEquiv (hUo : ∀ i, IsOpen (U i)) (hB : ∀ i, Bornology.IsBounded (U i))
+    {n : ℕ} {p : ℝ} (hpn : 1 - 1 / (n : ℝ) &lt; p) (hp1 : p &lt; 1)
+    (hne : ∀ i, (U i).Nonempty) (k : ℕ) (hk : 2 ^ (k + 1) + 1 ≤ n)
+    {μ : Thickening U hU} {i₀ : ι} (hμ : μ ∈ mTildeOpen U hU hUo p i₀) :
+    Nonempty (HomotopyGroup (Fin (k + 1)) (Thickening U hU) μ ≃*
+      HomotopyGroup (Fin (k + 1))
+        (nerve (mTildeOpen U hU hUo p) (nonempty_mTildeOpen hUo hne)).Realization
+        (TopComb.Nerve.nerveVertex _ _ (TopComb.Nerve.singleton_mem_nerve _ _ hμ)))</code></pre>
+<div class="actions">
+<a href="../../results/2206.08812/d-b896a95da35e7000/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/WeakEquivalence.lean#L358">Source · L358 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/Audit.lean#L290">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2206.08812/">Vietoris thickenings and complexes have isomorphic homotopy groups</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/2206.08812/">Vietoris thickenings and complexes have isomorphic homotopy groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/VietorisThickening.OpenCover/">VietorisThickening.OpenCover</a><a class="ref" href="../../modules/TopComb.Nerve.LevelN/">TopComb.Nerve.LevelN</a><a class="ref" href="../../modules/TopComb.MetricThickening.RealizationComplex/">TopComb.MetricThickening.RealizationComplex</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Homotopy</span><span class="ref muted">TauCeti.Topology.Homotopy.HomotopyGroup.BasepointChange</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

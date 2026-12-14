@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Tverberg.HellPaths · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>HellPaths</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Hell&#39;s connectivity lemma for paths</h1>
+<p>S. Hell, *Tverberg&#39;s theorem with constraints* (arXiv:0704.2713), Lemma &#34;conn-constr-comp-path&#34;, used for Theorem 3.3 of arXiv:1710.09434: for a disjoint union of paths G on n vertices and q ≥ 4, the independence complex of G □ K_q is (n - 2)-connected.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Tverberg.HellPaths</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/HellPaths.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-d1ee313c178b026d">
+<h3><a href="#d-d1ee313c178b026d">TopComb.IndCx.HellInv</a></h3>
+<p>Hell&#39;s invariant for disjoint unions of paths: every remaining vertex has a copy; among the vertices with a remaining neighbour at most one has fewer than four copies, and that one has one remaining neighbour and at least two copies.</p><pre class="source" tabindex="0"><code>def HellInv (U : Finset V) (S : Finset (Σ _ : V, Fin q)) : Prop :=
+  (∀ z ∈ U, 0 &lt; copies S z) ∧
+  (∀ z ∈ U, 1 ≤ (nbr G U z).card → copies S z &lt; 4 →
+    (nbr G U z).card ≤ 1 ∧ 2 ≤ copies S z) ∧
+  (∀ z ∈ U, ∀ z&#39; ∈ U, z ≠ z&#39; → 1 ≤ (nbr G U z).card → 1 ≤ (nbr G U z&#39;).card →
+    copies S z &lt; 4 → 4 ≤ copies S z&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/HellPaths.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-283fbd313e8a0774">
+<h3><a href="#d-283fbd313e8a0774">TopComb.IndCx.eq_of_mem_nbr</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_of_mem_nbr {U : Finset V} {v w w&#39; : V} (hv : (nbr G U v).card ≤ 1)
+    (hw : w ∈ U) (hw&#39; : w&#39; ∈ U) (h : G.Adj v w) (h&#39; : G.Adj v w&#39;) : w = w&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/HellPaths.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbb83887f12b7467">
+<h3><a href="#d-dbb83887f12b7467">TopComb.IndCx.card_nbr_erase_of_not_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_nbr_erase_of_not_adj {U : Finset V} {w z : V} (h : ¬ G.Adj z w) :
+    (nbr G (U.erase w) z).card = (nbr G U z).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/HellPaths.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41246a8b9b44d00f">
+<h3><a href="#d-41246a8b9b44d00f">TopComb.IndCx.boxConn_of_hellInv</a></h3>
+<p>Hell&#39;s lemma for paths for induced subcomplexes: for a graph whose induced subgraphs have maximum degree at most two and a vertex of degree at most one (a disjoint union of paths), if the copies in S belong to the n + 1 vertices of U and satisfy Hell&#39;s invariant, the independence complex of G □ K_q on S is (n - 1)-connected.</p><pre class="source" tabindex="0"><code>theorem boxConn_of_hellInv (hdeg : ∀ (U : Finset V) z, (nbr G U z).card ≤ 2)
+    (hleaf : ∀ U : Finset V, U.Nonempty → ∃ v ∈ U, (nbr G U v).card ≤ 1) :
+    ∀ (n : ℕ) (U : Finset V) (S : Finset (Σ _ : V, Fin q)), U.card = n + 1 →
+      (∀ y ∈ S, y.1 ∈ U) → HellInv G U S → BoxConn G q n S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/HellPaths.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96ac6eef40717d5a">
+<h3><a href="#d-96ac6eef40717d5a">TopComb.IndCx.isConnBelow_indCx_boxGraph_of_paths</a></h3>
+<p>Hell&#39;s lemma for paths (arXiv:0704.2713, Lemma &#34;conn-constr-comp-path&#34;; Theorem 3.3 of arXiv:1710.09434): for a graph G on n vertices whose induced subgraphs have maximum degree at most two and a vertex of degree at most one (a disjoint union of paths) and q ≥ 4, the independence complex of G □ K_q is (n - 2)-connected.</p><pre class="source" tabindex="0"><code>theorem isConnBelow_indCx_boxGraph_of_paths [Fintype V] [Nonempty V] (hq : 4 ≤ q)
+    (hdeg : ∀ (U : Finset V) z, (nbr G U z).card ≤ 2)
+    (hleaf : ∀ U : Finset V, U.Nonempty → ∃ v ∈ U, (nbr G U v).card ≤ 1) :
+    IsConnBelow (Fintype.card V - 1) (indCx (boxGraph G q)).Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/HellPaths.lean#L219">Source · L219 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Kneser.lean#L1073">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c47cd9f345e84abd">
+<h3><a href="#d-c47cd9f345e84abd">TopComb.IndCx.pathConditions_of_rank</a></h3>
+<p>A graph with an injective rank in which every vertex has at most one neighbour of larger rank and at most one of smaller rank is a disjoint union of paths: every induced subgraph has maximum degree at most two, and its vertex of largest rank has degree at most one.</p><pre class="source" tabindex="0"><code>theorem pathConditions_of_rank (φ : V → ℕ) (hφ : Function.Injective φ)
+    (hup : ∀ x y z, G.Adj x y → G.Adj x z → φ x &lt; φ y → φ x &lt; φ z → y = z)
+    (hdown : ∀ x y z, G.Adj x y → G.Adj x z → φ y &lt; φ x → φ z &lt; φ x → y = z) :
+    (∀ (U : Finset V) z, (nbr G U z).card ≤ 2) ∧
+      ∀ U : Finset V, U.Nonempty → ∃ v ∈ U, (nbr G U v).card ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/HellPaths.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Tverberg.Engstrom/">TopComb.Tverberg.Engstrom</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Tverberg.GraphTverberg/">TopComb.Tverberg.GraphTverberg</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EuclideanRips.Sampling · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/EuclideanRips/">EuclideanRips</a><span>/</span>Sampling</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1602.04131 &nbsp; / &nbsp; Module</span>
+<h1>Finite samples and covers</h1>
+<p>Finite samples can be chosen simultaneously dense in finitely many bounded subsets of a proper metric space. A Lebesgue number for a relatively open cover ensures that every sufficiently small Rips simplex lies in one member of that cover. These are the sampling and covering steps of Theorem 5.4 of arXiv:1602.04131.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import EuclideanRips.Sampling</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1602.04131/EuclideanRips/Sampling.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5c698d8f08494e46">
+<h3><a href="#d-5c698d8f08494e46">EuclideanRips.exists_dense_sample</a></h3>
+<p>A finite sample of a bounded subset can be chosen inside that subset.</p><pre class="source" tabindex="0"><code>theorem exists_dense_sample [ProperSpace E] {F : Set E} (hF : Bornology.IsBounded F)
+    {δ : ℝ} (hδ : 0 &lt; δ) :
+    ∃ X : Finset E, (X : Set E) ⊆ F ∧ ∀ y ∈ F, ∃ x ∈ X, dist x y &lt; δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1602.04131/EuclideanRips/Sampling.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-afa2355744dc0558">
+<h3><a href="#d-afa2355744dc0558">EuclideanRips.exists_simultaneous_samples</a></h3>
+<p>A single finite sample meets each of finitely many bounded sets densely.</p><pre class="source" tabindex="0"><code>theorem exists_simultaneous_samples [ProperSpace E] {ι : Type*} [Fintype ι]
+    (F : ι → Set E) (δ : ι → ℝ) (hδ : ∀ i, 0 &lt; δ i)
+    (hF : ∀ i, Bornology.IsBounded (F i)) {S : Set E} (hFS : ∀ i, F i ⊆ S) :
+    ∃ X : Finset E, (X : Set E) ⊆ S ∧
+      ∀ i, ∀ y ∈ F i, ∃ x ∈ X, x ∈ F i ∧ dist x y &lt; δ i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1602.04131/EuclideanRips/Sampling.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11c99f71f9667ef7">
+<h3><a href="#d-11c99f71f9667ef7">EuclideanRips.exists_scale_for_cover</a></h3>
+<p>A Lebesgue number for a relative cover also covers every sufficiently small Rips face.</p><pre class="source" tabindex="0"><code>theorem exists_scale_for_cover {ι : Type*} {S : Set E} (hS : IsCompact S)
+    (U : ι → Set E) (hU : ∀ i, IsOpen ((Subtype.val : S → E) ⁻¹&#39; U i))
+    (hcover : ∀ x ∈ S, ∃ i, x ∈ U i) :
+    ∃ ε₀ &gt; 0, ∀ ε, 0 &lt; ε → ε ≤ ε₀ → ∀ X : Finset E, (X : Set E) ⊆ S →
+      ∀ s ∈ Rips X ε, ∃ i, ∀ x ∈ s, x ∈ U i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1602.04131/EuclideanRips/Sampling.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3b2692a522ecf9e">
+<h3><a href="#d-f3b2692a522ecf9e">EuclideanRips.iInf_Rips_filter</a></h3>
+<p>Intersections of finite Rips subcomplexes are computed by intersecting their point sets.</p><pre class="source" tabindex="0"><code>theorem iInf_Rips_filter {ι : Type*} [DecidableEq E] (X : Finset E) (r : ℝ)
+    (U : ι → Set E) (σ : Finset ι) (hσ : σ.Nonempty) :
+    (⨅ i ∈ σ, Rips (X.filter (· ∈ U i)) r) =
+      Rips (X.filter (fun x =&gt; ∀ i ∈ σ, x ∈ U i)) r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1602.04131/EuclideanRips/Sampling.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1602.04131/">On homotopy types of Euclidean Rips complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/EuclideanRips.Basic/">EuclideanRips.Basic</a><a class="ref" href="../../modules/TopComb.Nerve.NerveLemma/">TopComb.Nerve.NerveLemma</a><span class="ref muted">Mathlib.Topology.MetricSpace.Bounded</span><span class="ref muted">Mathlib.Topology.MetricSpace.Pseudo.Lemmas</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/EuclideanRips.NerveModel/">EuclideanRips.NerveModel</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperplaneEOT.Reference · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/HyperplaneEOT/">HyperplaneEOT</a><span>/</span>Reference</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1509.02959 &nbsp; / &nbsp; Module</span>
+<h1>arXiv:1509.02959, Lemma 3.13 and Remark 4.3: the cell θ and the action on the target</h1>
+<p>An arrangement of k + 1 oriented linear hyperplanes in ℝ^{d+1} is a tuple x : Fin (k + 1) → S^d of unit normal vectors in the paper&#39;s coordinates (c₀, …, c_d); binSph is the change to the library&#39;s encoding (u, a) of affine hyperplanes ⟪u, y⟫ = a in ℝ^d, and hypValue (binSph (x r)) (γ.point t) is the value ⟨x_r, γ(t)⟩ of the hyperplane at the point γ(t) = (1, t, C(t, 2), …, C(t, d)) of the binomial moment curve (binomialCurve d). The hyperplanes are numbered from 0, so H₁ of the paper is x 0. Th…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import HyperplaneEOT.Reference</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/Reference.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-472c799e49f19cca">
+<h3><a href="#d-472c799e49f19cca">HyperplaneEOT.lemma_3_13</a></h3>
+<p>Lemma 3.13 of arXiv:1509.02959: for the binomial moment curve γ, an arrangement x of k + 1 oriented hyperplanes lies in the cell θ exactly when γ(0), …, γ(ℓ − 1) lie on the first hyperplane, γ(ℓ) lies on its positive side, γ(0) lies on the positive side of the other hyperplanes, and the values ⟨x_r, γ(0)⟩ increase with r.</p><pre class="source" tabindex="0"><code>theorem lemma_3_13 {d k : ℕ} {ℓ : Fin d} (x : Fin (k + 1) → TopComb.Examples.Sphere d) :
+    x ∈ thetaK ℓ ↔
+      (∀ n : ℕ, n &lt; ℓ → hypValue (binSph (x 0) : EuclideanSpace ℝ (Fin (d + 1)))
+        ((binomialCurve d).point n) = 0) ∧
+      0 &lt; hypValue (binSph (x 0) : EuclideanSpace ℝ (Fin (d + 1)))
+        ((binomialCurve d).point (ℓ : ℕ)) ∧
+      (∀ r : Fin (k + 1), r ≠ 0 → 0 &lt; hypValue (binSph (x r) : EuclideanSpace ℝ (Fin (d + 1)))
+        ((binomialCurve d).point 0)) ∧
+      ∀ r : Fin k, hypValue (binSph (x r.castSucc) : EuclideanSpace ℝ (Fin (d + 1)))
+          ((binomialCurve d).point 0) &lt;
+        hypValue (binSph (x r.succ) : EuclideanSpace ℝ (Fin (d + 1)))
+          ((binomialCurve d).point 0)</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-472c799e49f19cca/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/Reference.lean#L37">Source · L37 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L220">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-829aaf3521893e7c">
+<h3><a href="#d-829aaf3521893e7c">HyperplaneEOT.remark_4_3</a></h3>
+<p>Remark 4.3 of arXiv:1509.02959: on W_k ⊕ U_k^{⊕j}, every ε_i acts with determinant 1 for k ≥ 2; every transposition τ_{i,t} acts with determinant −1 for k ≥ 3, and with determinant (−1)^{j+1} for k = 2.</p><pre class="source" tabindex="0"><code>theorem remark_4_3 {j k : ℕ} :
+    (2 ≤ k → ∀ i : Fin k, (jtActSub (j := j) (Wk.flip i)).det = 1) ∧
+    (3 ≤ k → ∀ i t : Fin k, i ≠ t →
+      (jtActSub (j := j) (Wk.perm (Equiv.swap i t))).det = -1) ∧
+    (∀ i t : Fin 2, i ≠ t →
+      (jtActSub (j := j) (Wk.perm (Equiv.swap i t))).det = (-1) ^ (j + 1))</code></pre>
+<div class="actions">
+<a href="../../results/1509.02959/d-829aaf3521893e7c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/HyperplaneEOT/Reference.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1509.02959/Audit.lean#L90">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1509.02959/">Hyperplane mass partitions via relative equivariant obstruction theory</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1509.02959/">Hyperplane mass partitions via relative equivariant obstruction theory</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MassPartition.MomentCurve.ReferenceKBasic/">TopComb.MassPartition.MomentCurve.ReferenceKBasic</a><a class="ref" href="../../modules/TopComb.Index.Hyperoctahedral.TargetSigns/">TopComb.Index.Hyperoctahedral.TargetSigns</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

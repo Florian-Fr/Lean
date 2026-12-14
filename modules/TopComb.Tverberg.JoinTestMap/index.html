@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Tverberg.JoinTestMap · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>JoinTestMap</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The test map on the join of p copies of a simplex</h1>
+<p>The join (Δ_n)^{*p} of p copies of Δ_n is recorded, like the deleted join J p n, by z i = λᵢ xᵢ for the point λ₁x₁ + ⋯ + λ_p x_p (λᵢ ≥ 0, ∑ λᵢ = 1, xᵢ ∈ Δ_n): the set SimplexJoin p n of nonnegative z with total sum one. The supports of the z i need not be disjoint. For a map f : Δ_n → ℝ^d the test map of arXiv:2005.05251, proof of Theorem 4.3, is</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Tverberg.JoinTestMap</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-464e826895b53748">
+<h3><a href="#d-464e826895b53748">TopComb.SimplexJoin</a></h3>
+<p>The join (Δ_n)^{*p} of p copies of Δ_n: z i = λᵢ xᵢ with λᵢ ≥ 0, ∑ λᵢ = 1 and xᵢ ∈ Δ_n; that is, z ≥ 0 with total sum one.</p><pre class="source" tabindex="0"><code>def SimplexJoin (p n : ℕ) : Set (Fin p → Fin (n + 1) → ℝ) :=
+  {z | (∀ i v, 0 ≤ z i v) ∧ ∑ i, ∑ v, z i v = 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9cf673941f6661c1">
+<h3><a href="#d-9cf673941f6661c1">TopComb.J_subset_simplexJoin</a></h3>
+<p>The deleted join is a subset of the join.</p><pre class="source" tabindex="0"><code>theorem J_subset_simplexJoin : J p n ⊆ SimplexJoin p n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1396073cea73fbd4">
+<h3><a href="#d-1396073cea73fbd4">TopComb.joinWeight</a></h3>
+<p>The weight λᵢ = ∑_v z i v of the i-th copy.</p><pre class="source" tabindex="0"><code>def joinWeight (z : Fin p → Fin (n + 1) → ℝ) (i : Fin p) : ℝ := ∑ v, z i v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4b2b42d45903135">
+<h3><a href="#d-a4b2b42d45903135">TopComb.simplexJoinTestMap</a></h3>
+<p>The test map z ↦ (λᵢ, λᵢ f(z i / λᵢ))ᵢ of arXiv:2005.05251, proof of Theorem 4.3.</p><pre class="source" tabindex="0"><code>def simplexJoinTestMap (f : (Fin (n + 1) → ℝ) → Fin d → ℝ) (z : Fin p → Fin (n + 1) → ℝ) :
+    Fin p → Fin (d + 1) → ℝ :=
+  fun i =&gt; Fin.cons (joinWeight z i)
+    (if 0 &lt; joinWeight z i then joinWeight z i • f ((joinWeight z i)⁻¹ • z i) else 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ed2faec7dfdf549d">
+<h3><a href="#d-ed2faec7dfdf549d">TopComb.continuous_joinWeight</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_joinWeight (i : Fin p) :
+    Continuous fun z : Fin p → Fin (n + 1) → ℝ =&gt; joinWeight z i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f4e36642a48927c">
+<h3><a href="#d-5f4e36642a48927c">TopComb.joinWeight_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinWeight_nonneg {z : Fin p → Fin (n + 1) → ℝ} (hz : z ∈ SimplexJoin p n) (i : Fin p) :
+    0 ≤ joinWeight z i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a6fba1d6d3ce4e6">
+<h3><a href="#d-8a6fba1d6d3ce4e6">TopComb.inv_smul_mem_simplex</a></h3>
+<p>The normalized copy z i / λᵢ is a point of Δ_n when λᵢ &gt; 0.</p><pre class="source" tabindex="0"><code>theorem inv_smul_mem_simplex {z : Fin p → Fin (n + 1) → ℝ} (hz : z ∈ SimplexJoin p n)
+    {i : Fin p} (hi : 0 &lt; joinWeight z i) : (joinWeight z i)⁻¹ • z i ∈ Simplex n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c5a18a957bb9f463">
+<h3><a href="#d-c5a18a957bb9f463">TopComb.continuousOn_simplexJoinTestMap</a></h3>
+<p>Continuity of the join test map on (Δ_n)^{*p}, for f continuous on Δ_n.</p><pre class="source" tabindex="0"><code>theorem continuousOn_simplexJoinTestMap {f : (Fin (n + 1) → ℝ) → Fin d → ℝ}
+    (hf : ContinuousOn f (Simplex n)) :
+    ContinuousOn (simplexJoinTestMap (p := p) f) (SimplexJoin p n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/JoinTestMap.lean#L15">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-712f41261f71454e">
+<h3><a href="#d-712f41261f71454e">TopComb.joinWeight_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinWeight_tupAct (π : Equiv.Perm (Fin p)) (z : Fin p → Fin (n + 1) → ℝ) (i : Fin p) :
+    joinWeight (tupAct π z) i = joinWeight z (π.symm i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b64fb087f4838d4">
+<h3><a href="#d-8b64fb087f4838d4">TopComb.simplexJoinTestMap_tupAct</a></h3>
+<p>Equivariance of the join test map for the permutations of the copies.</p><pre class="source" tabindex="0"><code>theorem simplexJoinTestMap_tupAct (π : Equiv.Perm (Fin p)) (f : (Fin (n + 1) → ℝ) → Fin d → ℝ)
+    (z : Fin p → Fin (n + 1) → ℝ) :
+    simplexJoinTestMap f (tupAct π z) = tupAct π (simplexJoinTestMap f z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L103">Source · L103 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/JoinTestMap.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e0c8580df28e7a7e">
+<h3><a href="#d-e0c8580df28e7a7e">TopComb.tupAct_mem_simplexJoin</a></h3>
+<pre class="source" tabindex="0"><code>theorem tupAct_mem_simplexJoin (π : Equiv.Perm (Fin p)) {z : Fin p → Fin (n + 1) → ℝ}
+    (hz : z ∈ SimplexJoin p n) : tupAct π z ∈ SimplexJoin p n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-02915a5a8a8ec99e">
+<h3><a href="#d-02915a5a8a8ec99e">TopComb.imagesMeet_of_simplexJoinTestMap_eq</a></h3>
+<p>The diagonal of the join test map: if the p entries of simplexJoinTestMap f z agree, then every λᵢ is 1/p, the supports of the z i are nonempty, and their images under f meet (arXiv:2005.05251, proof of Theorem 4.3).</p><pre class="source" tabindex="0"><code>theorem imagesMeet_of_simplexJoinTestMap_eq {f : (Fin (n + 1) → ℝ) → Fin d → ℝ}
+    {z : Fin p → Fin (n + 1) → ℝ} (hz : z ∈ SimplexJoin p n)
+    (heq : ∀ i j, simplexJoinTestMap f z i = simplexJoinTestMap f z j) :
+    (∀ i, (supp (z i)).Nonempty) ∧ ImagesMeet f fun i =&gt; supp (z i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/JoinTestMap.lean#L27">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5b1e8d421887158d">
+<h3><a href="#d-5b1e8d421887158d">TopComb.exists_imagesMeet_of_cyclic</a></h3>
+<p>Faces with meeting images from a ℤ/p-space (Dold&#39;s theorem with the join test map; the argument of Theorems 3.1 and 4.3 of arXiv:2005.05251): let p be prime and let X be a ((p−1)(d+1) − 1)-connected space with a continuous action of ℤ/p = ⟨(0 1 ⋯ p−1)⟩ and a continuous equivariant map ι : X → (Δ_n)^{*p}. For every map f : Δ_n → ℝ^d there is x ∈ X such that the supports of the p coordinates of ι x are nonempty faces whose images meet.</p><pre class="source" tabindex="0"><code>theorem exists_imagesMeet_of_cyclic (hp : p.Prime) {X : Type} [TopologicalSpace X]
+    [MulAction (Subgroup.zpowers (finRotate p)) X]
+    [ContinuousConstSMul (Subgroup.zpowers (finRotate p)) X]
+    (hX : TopologicalSpace.IsConnBelow ((p - 1) * (d + 1)) X)
+    {ι : X → Fin p → Fin (n + 1) → ℝ} (hι : Continuous ι) (hιS : ∀ x, ι x ∈ SimplexJoin p n)
+    (hιe : ∀ (h : Subgroup.zpowers (finRotate p)) (x : X),
+      ι (h • x) = tupAct (h : Equiv.Perm (Fin p)) (ι x))
+    {f : (Fin (n + 1) → ℝ) → Fin d → ℝ} (hf : ContinuousOn f (Simplex n)) :
+    ∃ x, (∀ i, (supp (ι x i)).Nonempty) ∧ ImagesMeet f fun i =&gt; supp (ι x i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Tverberg/JoinTestMap.lean#L166">Source · L166 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/JoinTestMap.lean#L33">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Prime.Cyclic/">TopComb.Prime.Cyclic</a><a class="ref" href="../../modules/TopComb.Prescribable.Complex/">TopComb.Prescribable.Complex</a><a class="ref" href="../../modules/TopComb.Basic.Continuity/">TopComb.Basic.Continuity</a><a class="ref" href="../../modules/TopComb.Volovikov.Ozaydin/">TopComb.Volovikov.Ozaydin</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/BeyondPrimePowers.Basic/">BeyondPrimePowers.Basic</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

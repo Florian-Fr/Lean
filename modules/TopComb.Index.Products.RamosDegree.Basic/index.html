@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.Products.RamosDegree.Basic · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Basic</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Degree parity on a product of upper hemispheres</h1>
+<p>Section 2 of arXiv:1902.00935 defines the parity invariant by normalizing a map on the boundary of a product of hemispheres. The chart identifies that product with the unit ball for a product norm. Lemma 2.1 identifies its boundary degree with Brouwer degree on this ball. The parity is independent of the linear identification of the target with the coordinate space. For a map that is a local homeomorphism at its finitely many zeros, it is the parity of the number of zeros.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.Products.RamosDegree.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-51516af2168f3535">
+<h3><a href="#d-51516af2168f3535">TopComb.continuousOn_norm_inv_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousOn_norm_inv_smul {f : E → E} {s : Set E} (hf : ContinuousOn f s)
+    (hne : ∀ x ∈ s, f x ≠ 0) : ContinuousOn (fun x =&gt; ‖f x‖⁻¹ • f x) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53a3db70cd5cc363">
+<h3><a href="#d-53a3db70cd5cc363">TopComb.normalize_mem_sphere</a></h3>
+<pre class="source" tabindex="0"><code>theorem normalize_mem_sphere {y : E} (hy : y ≠ 0) : ‖y‖⁻¹ • y ∈ sphere (0 : E) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-825d23ef1c7e7a69">
+<h3><a href="#d-825d23ef1c7e7a69">TopComb.normalizedSphereMap</a></h3>
+<p>Normalization of a nowhere-zero map on the unit sphere.</p><pre class="source" tabindex="0"><code>def normalizedSphereMap (f : E → E) (hf : ContinuousOn f (sphere (0 : E) 1))
+    (hne : ∀ x ∈ sphere (0 : E) 1, f x ≠ 0) :
+    C(sphere (0 : E) 1, sphere (0 : E) 1) :=
+  BrouwerDegree.sphereMapOfMapsTo (fun x =&gt; ‖f x‖⁻¹ • f x)
+    (continuousOn_norm_inv_smul hf hne) (fun _ hx =&gt; normalize_mem_sphere (hne _ hx))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d814ad5d08e1ab7">
+<h3><a href="#d-8d814ad5d08e1ab7">TopComb.brouwerDegree_ball_eq_normalizedSphereDegree</a></h3>
+<p>Lemma 2.1 of arXiv:1902.00935 on a unit ball in any finite-dimensional real normed space of positive dimension. The boundary sphere may be the sphere of a product norm.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_ball_eq_normalizedSphereDegree [FiniteDimensional ℝ E] [Nontrivial E]
+    (f : E → E) (hf : ContinuousOn f (closedBall (0 : E) 1))
+    (hne : ∀ x ∈ sphere (0 : E) 1, f x ≠ 0) :
+    brouwerDegree f (ball 0 1) 0 =
+      (normalizedSphereMap f (hf.mono sphere_subset_closedBall) hne).sphereDegree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/RamosDegree.lean#L48">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-235e0bf5ea54e845">
+<h3><a href="#d-235e0bf5ea54e845">TopComb.mapsTo_smul_unitSphere</a></h3>
+<pre class="source" tabindex="0"><code>theorem mapsTo_smul_unitSphere {R : ℝ} (hR : 0 &lt; R) :
+    MapsTo (fun x : E =&gt; R • x) (sphere (0 : E) 1) (sphere (0 : E) R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4bc45142dd055e8f">
+<h3><a href="#d-4bc45142dd055e8f">TopComb.normalizedBoundaryMap</a></h3>
+<p>The normalized boundary map of a positive-radius ball, parametrized by the unit sphere.</p><pre class="source" tabindex="0"><code>def normalizedBoundaryMap (f : E → E) {R : ℝ} (hR : 0 &lt; R)
+    (hf : ContinuousOn f (sphere (0 : E) R))
+    (hne : ∀ x ∈ sphere (0 : E) R, f x ≠ 0) :
+    C(sphere (0 : E) 1, sphere (0 : E) 1) :=
+  normalizedSphereMap (fun x =&gt; f (R • x))
+    (hf.comp (continuous_const.smul continuous_id).continuousOn (mapsTo_smul_unitSphere hR))
+    (fun _x hx =&gt; hne _ (mapsTo_smul_unitSphere hR hx))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e13020b5c43bf008">
+<h3><a href="#d-e13020b5c43bf008">TopComb.brouwerDegree_ball_eq_normalizedBoundaryDegree</a></h3>
+<p>Lemma 2.1 of arXiv:1902.00935 on a ball of arbitrary positive radius.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_ball_eq_normalizedBoundaryDegree
+    [FiniteDimensional ℝ E] [Nontrivial E] (f : E → E) {R : ℝ} (hR : 0 &lt; R)
+    (hf : ContinuousOn f (closedBall (0 : E) R))
+    (hne : ∀ x ∈ sphere (0 : E) R, f x ≠ 0) :
+    brouwerDegree f (ball 0 R) 0 =
+      (normalizedBoundaryMap f hR (hf.mono sphere_subset_closedBall) hne).sphereDegree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/RamosDegree.lean#L56">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a4b86b584f839192">
+<h3><a href="#d-a4b86b584f839192">TopComb.Products.finrank_degreeSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem finrank_degreeSpace (n : Fin k → ℕ) :
+    Module.finrank ℝ (DegreeSpace n) = ∑ i, n i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f848e69ba9764a9">
+<h3><a href="#d-3f848e69ba9764a9">TopComb.Products.nontrivial_degreeSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem nontrivial_degreeSpace (n : Fin k → ℕ) (hn : 0 &lt; ∑ i, n i) :
+    Nontrivial (DegreeSpace n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-081eeb9fb7dfc38a">
+<h3><a href="#d-081eeb9fb7dfc38a">TopComb.Products.IsAdmissible</a></h3>
+<p>Admissible equivariant maps in Section 2 of arXiv:1902.00935. The boundary condition does not impose a discreteness or regularity condition on interior zeros.</p><pre class="source" tabindex="0"><code>structure IsAdmissible (n : Fin k → ℕ) (χ : Fin N → Finset (Fin k))
+    (F : SphereProduct n → EuclideanSpace ℝ (Fin N)) : Prop where
+  continuous : Continuous F
+  equivariant : ∀ x i j, F (Function.update x i (-x i)) j =
+    (if i ∈ χ j then -1 else 1) * F x j
+  boundary_ne : ∀ x ∈ boundaryBset n, F x ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ea8827d673a9cec">
+<h3><a href="#d-9ea8827d673a9cec">TopComb.Products.degreeTargetEquiv</a></h3>
+<p>A target identification exists precisely when the target and product ball have the same dimension.</p><pre class="source" tabindex="0"><code>def degreeTargetEquiv (n : Fin k → ℕ) (hN : N = ∑ i, n i) :
+    EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n :=
+  (LinearEquiv.ofFinrankEq (EuclideanSpace ℝ (Fin N)) (DegreeSpace n) (by
+    simpa only [DegreeSpace, Module.finrank_pi_fintype, finrank_euclideanSpace_fin] using
+      hN)).toContinuousLinearEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ac3f81407c8bae9">
+<h3><a href="#d-7ac3f81407c8bae9">TopComb.Products.degreeMap</a></h3>
+<p>A map written in the coordinates of the product of hemispheres.</p><pre class="source" tabindex="0"><code>def degreeMap (n : Fin k → ℕ) (L : EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n)
+    (F : SphereProduct n → EuclideanSpace ℝ (Fin N)) : DegreeSpace n → DegreeSpace n :=
+  L ∘ F ∘ chartB n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6440a6ac08c3a782">
+<h3><a href="#d-6440a6ac08c3a782">TopComb.Products.continuous_degreeMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_degreeMap (n : Fin k → ℕ)
+    (L : EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n)
+    {F : SphereProduct n → EuclideanSpace ℝ (Fin N)} (hF : Continuous F) :
+    Continuous (degreeMap n L F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de21f4f70856eac1">
+<h3><a href="#d-de21f4f70856eac1">TopComb.Products.degParity</a></h3>
+<p>The degree parity of Section 2 of arXiv:1902.00935, using a linear target identification. The value is independent of that identification.</p><pre class="source" tabindex="0"><code>def degParity (n : Fin k → ℕ) (L : EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n)
+    (F : SphereProduct n → EuclideanSpace ℝ (Fin N)) : ZMod 2 :=
+  (brouwerDegree (degreeMap n L F) (ball 0 1) 0 : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf9a66a914587682">
+<h3><a href="#d-bf9a66a914587682">TopComb.Products.degParity_independent_targetEquiv</a></h3>
+<p>Changing the linear identification of the target does not affect degree parity.</p><pre class="source" tabindex="0"><code>theorem degParity_independent_targetEquiv (n : Fin k → ℕ)
+    (L₁ L₂ : EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n)
+    (F : SphereProduct n → EuclideanSpace ℝ (Fin N)) :
+    degParity n L₁ F = degParity n L₂ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/RamosDegree.lean#L80">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e51ec587c586345f">
+<h3><a href="#d-e51ec587c586345f">TopComb.Products.degreeMap_ne_zero_on_sphere</a></h3>
+<pre class="source" tabindex="0"><code>theorem degreeMap_ne_zero_on_sphere (n : Fin k → ℕ)
+    (L : EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n)
+    {F : SphereProduct n → EuclideanSpace ℝ (Fin N)}
+    (hF : ∀ x ∈ boundaryBset n, F x ≠ 0) :
+    ∀ w ∈ sphere (0 : DegreeSpace n) 1, degreeMap n L F w ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-15812e6151e573dc">
+<h3><a href="#d-15812e6151e573dc">TopComb.Products.boundaryDegreeMap</a></h3>
+<p>The normalized boundary map in the product hemisphere coordinates.</p><pre class="source" tabindex="0"><code>def boundaryDegreeMap (n : Fin k → ℕ)
+    (L : EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n)
+    (F : SphereProduct n → EuclideanSpace ℝ (Fin N)) (hF : Continuous F)
+    (hne : ∀ x ∈ boundaryBset n, F x ≠ 0) :
+    C(sphere (0 : DegreeSpace n) 1, sphere (0 : DegreeSpace n) 1) :=
+  normalizedSphereMap (degreeMap n L F) (continuous_degreeMap n L hF).continuousOn
+    (degreeMap_ne_zero_on_sphere n L hne)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6282ef106b4f336">
+<h3><a href="#d-a6282ef106b4f336">TopComb.Products.brouwerDegree_chartB_eq_sphereDegree</a></h3>
+<p>Lemma 2.1 of arXiv:1902.00935 for the product of upper hemispheres.</p><pre class="source" tabindex="0"><code>theorem brouwerDegree_chartB_eq_sphereDegree (n : Fin k → ℕ) [Nontrivial (DegreeSpace n)]
+    (L : EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n)
+    (F : SphereProduct n → EuclideanSpace ℝ (Fin N)) (hF : Continuous F)
+    (hne : ∀ x ∈ boundaryBset n, F x ≠ 0) :
+    brouwerDegree (degreeMap n L F) (ball 0 1) 0 =
+      (boundaryDegreeMap n L F hF hne).sphereDegree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L177">Source · L177 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/RamosDegree.lean#L64">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8dd7a08bfccb9d39">
+<h3><a href="#d-8dd7a08bfccb9d39">TopComb.Products.degParity_eq_boundaryDegree</a></h3>
+<p>The Brouwer-degree definition has the normalized-boundary-degree parity printed in Section 2 of arXiv:1902.00935.</p><pre class="source" tabindex="0"><code>theorem degParity_eq_boundaryDegree (n : Fin k → ℕ) [Nontrivial (DegreeSpace n)]
+    (L : EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n)
+    (F : SphereProduct n → EuclideanSpace ℝ (Fin N)) (hF : Continuous F)
+    (hne : ∀ x ∈ boundaryBset n, F x ≠ 0) :
+    degParity n L F = ((boundaryDegreeMap n L F hF hne).sphereDegree : ZMod 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L188">Source · L188 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/RamosDegree.lean#L72">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-43af0a1c06dbcf37">
+<h3><a href="#d-43af0a1c06dbcf37">TopComb.Products.chartB_bijOn_zeros</a></h3>
+<p>The hemisphere chart preserves the zero set and its cardinality.</p><pre class="source" tabindex="0"><code>theorem chartB_bijOn_zeros (n : Fin k → ℕ)
+    (F : SphereProduct n → EuclideanSpace ℝ (Fin N)) :
+    Set.BijOn (chartB n) {w ∈ ball (0 : DegreeSpace n) 1 | F (chartB n w) = 0}
+      {x ∈ Bset n | F x = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L197">Source · L197 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b785d5632b8a1e9">
+<h3><a href="#d-4b785d5632b8a1e9">TopComb.Products.degParity_eq_one_iff_odd_zeros</a></h3>
+<p>Lemma 2.4, first sentence, of arXiv:1902.00935, with the local-homeomorphism condition expressed in the hemisphere coordinates.</p><pre class="source" tabindex="0"><code>theorem degParity_eq_one_iff_odd_zeros (n : Fin k → ℕ)
+    (L : EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n)
+    (F : SphereProduct n → EuclideanSpace ℝ (Fin N)) (hF : Continuous F)
+    (hfin : {x ∈ Bset n | F x = 0}.Finite)
+    (hloc : IsLocalHomeomorphOn (degreeMap n L F)
+      {w ∈ ball (0 : DegreeSpace n) 1 | F (chartB n w) = 0}) :
+    degParity n L F = 1 ↔ Odd {x ∈ Bset n | F x = 0}.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L217">Source · L217 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/RamosDegree.lean#L88">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e89555613e71283c">
+<h3><a href="#d-e89555613e71283c">TopComb.Products.degParity_eq_ncard_zeros</a></h3>
+<p>Counting the isolated local-homeomorphism zeros computes the degree parity, as in Lemma 2.4 of arXiv:1902.00935.</p><pre class="source" tabindex="0"><code>theorem degParity_eq_ncard_zeros (n : Fin k → ℕ)
+    (L : EuclideanSpace ℝ (Fin N) ≃L[ℝ] DegreeSpace n)
+    (F : SphereProduct n → EuclideanSpace ℝ (Fin N)) (hF : Continuous F)
+    (hfin : {x ∈ Bset n | F x = 0}.Finite)
+    (hloc : IsLocalHomeomorphOn (degreeMap n L F)
+      {w ∈ ball (0 : DegreeSpace n) 1 | F (chartB n w) = 0}) :
+    degParity n L F = ({x ∈ Bset n | F x = 0}.ncard : ZMod 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Products/RamosDegree/Basic.lean#L235">Source · L235 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/RamosDegree.lean#L96">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.Products.RamosDegree.Chart/">TopComb.Index.Products.RamosDegree.Chart</a><a class="ref" href="../../modules/TopComb.Obstruction.DegreeCalculus/">TopComb.Obstruction.DegreeCalculus</a><a class="ref" href="../../modules/PaperLib.Analysis.BrouwerDegree.Sphere/">PaperLib.Analysis.BrouwerDegree.Sphere</a><span class="ref muted">Mathlib.Data.ZMod.Basic</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Index.Products.RamosDegree.Invariant/">TopComb.Index.Products.RamosDegree.Invariant</a><a class="ref" href="../../modules/TopComb.Index.Products.RamosReferenceDegree/">TopComb.Index.Products.RamosReferenceDegree</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

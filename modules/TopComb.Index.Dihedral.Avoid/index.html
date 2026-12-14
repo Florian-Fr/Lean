@@ -27,30 +27,78 @@
 <h1>Equivariant avoidance of small sets</h1>
 <p>Let D₄ act linearly on finite-dimensional real spaces X and Y, by generators ε₀, ε₁, τ with ε₀² = ε₁² = τ² = 1, ε₀ε₁ = ε₁ε₀, τε₀ = ε₁τ (D4Act), and let H : ℝ × X → Y be a continuous homotopy, equivariant in the second variable. If S ⊆ X is compact, the group acts freely on S, and every differentiable g : ℝ × X → Y maps [0, 1] × S to a set with dense complement (for instance because dimH (g &#39;&#39; ([0, 1] × S)) &lt; dim Y), then H is uniformly approximated by equivariant homotopies with no zeros on [0, …</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
 <pre tabindex="0"><code>import TopComb.Index.Dihedral.Avoid</code></pre></div>
-<p><a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean">View module source ↗</a></p>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean">View module source ↗</a></p>
 <h2>Declarations</h2>
 <p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
-<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e65adedf14795f1e">
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2682df0b6bd04f94">
+<h3><a href="#d-2682df0b6bd04f94">TopComb.SymAvoid</a></h3>
+<p>Symmetrization data for equivariant avoidance. An equivariance predicate on homotopies ℝ × X → Y, a symmetrization sym into equivariant maps with norm bound K, and the free balls, on which the symmetrization of a map supported in the ball is the map itself; for instance a linear action of D₄ (Dihedral.D4Act.toSymAvoid). The avoidance argument (SymAvoid.avoid_step, SymAvoid.avoid_finset, SymAvoid.exists_avoid) only uses these properties.</p><pre class="source" tabindex="0"><code>structure SymAvoid (X Y : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76a039bac783dc14">
+<h3><a href="#d-76a039bac783dc14">TopComb.SymAvoid.avoid_step</a></h3>
+<p>One avoidance step, on a free ball B(z₀, r): an equivariant differentiable h with no zeros on a compact set C is moved by less than η to one with no zeros on C and none on the points of R over closedBall z₀ (r / 2), provided h &#39;&#39; R has dense complement.</p><pre class="source" tabindex="0"><code>theorem avoid_step [FiniteDimensional ℝ X] {h : ℝ × X → Y} (hd : Differentiable ℝ h)
+    (he : D.Equivariant h) {C : Set (ℝ × X)} (hC : IsCompact C) (hCh : ∀ p ∈ C, h p ≠ 0)
+    {R : Set (ℝ × X)} (hR : Dense (h &#39;&#39; R)ᶜ) {z₀ : X} {r : ℝ} (hr : 0 &lt; r)
+    (hB : D.FreeBall z₀ r) {η : ℝ} (hη : 0 &lt; η) :
+    ∃ h&#39; : ℝ × X → Y, Differentiable ℝ h&#39; ∧ D.Equivariant h&#39; ∧ (∀ p, ‖h&#39; p - h p‖ &lt; η) ∧
+      (∀ p ∈ C, h&#39; p ≠ 0) ∧ ∀ p ∈ R, p.2 ∈ closedBall z₀ (r / 2) → h&#39; p ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L71">Source · L71 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L580">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-75c5c13e812a14ce">
+<h3><a href="#d-75c5c13e812a14ce">TopComb.SymAvoid.avoid_finset</a></h3>
+<p>Iterated avoidance over finitely many free balls.</p><pre class="source" tabindex="0"><code>theorem avoid_finset [FiniteDimensional ℝ X] {ι : Type*} (s : Finset ι) (z : ι → X) (r : ι → ℝ)
+    (hr : ∀ i ∈ s, 0 &lt; r i) (hB : ∀ i ∈ s, D.FreeBall (z i) (r i)) {R : Set (ℝ × X)}
+    (hR : ∀ g : ℝ × X → Y, Differentiable ℝ g → Dense (g &#39;&#39; R)ᶜ)
+    (hRc : ∀ i ∈ s, IsCompact {p ∈ R | p.2 ∈ closedBall (z i) (r i / 2)}) :
+    ∀ {h : ℝ × X → Y}, Differentiable ℝ h → D.Equivariant h → ∀ {C : Set (ℝ × X)},
+      IsCompact C → (∀ p ∈ C, h p ≠ 0) → ∀ {η : ℝ}, 0 &lt; η →
+      ∃ h&#39; : ℝ × X → Y, Differentiable ℝ h&#39; ∧ D.Equivariant h&#39; ∧ (∀ p, ‖h&#39; p - h p‖ &lt; η) ∧
+        (∀ p ∈ C, h&#39; p ≠ 0) ∧ ∀ i ∈ s, ∀ p ∈ R, p.2 ∈ closedBall (z i) (r i / 2) → h&#39; p ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L585">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-680d87843e4ac5ab">
+<h3><a href="#d-680d87843e4ac5ab">TopComb.SymAvoid.exists_avoid</a></h3>
+<p>Equivariant avoidance. Let H be a homotopy that is uniformly approximated by differentiable equivariant ones, S ⊆ X compact and covered by free balls, and suppose every differentiable g : ℝ × X → Y maps [0, 1] × S to a set with dense complement. Then for every η &gt; 0 there is a continuous equivariant H&#39; with ‖H&#39; − H‖ &lt; η and no zeros on [0, 1] × S.</p><pre class="source" tabindex="0"><code>theorem exists_avoid [FiniteDimensional ℝ X] {H : ℝ × X → Y}
+    (hnear : ∀ η &gt; 0, ∃ h : ℝ × X → Y, Differentiable ℝ h ∧ D.Equivariant h ∧
+      ∀ p, ‖h p - H p‖ &lt; η)
+    {S : Set X} (hS : IsCompact S) (hball : ∀ z ∈ S, ∃ r &gt; 0, D.FreeBall z r)
+    (hR : ∀ g : ℝ × X → Y, Differentiable ℝ g → Dense (g &#39;&#39; (Icc (0 : ℝ) 1 ×ˢ S))ᶜ)
+    {η : ℝ} (hη : 0 &lt; η) :
+    ∃ H&#39; : ℝ × X → Y, Continuous H&#39; ∧ D.Equivariant H&#39; ∧ (∀ p, ‖H&#39; p - H p‖ &lt; η) ∧
+      ∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ S, H&#39; (t, z) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L166">Source · L166 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L590">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e65adedf14795f1e">
 <h3><a href="#d-e65adedf14795f1e">TopComb.Dihedral.D4Act</a></h3>
 <p>A linear action of D₄ on X and Y, given by the generators ε₀, ε₁, τ and their relations.</p><pre class="source" tabindex="0"><code>structure D4Act (X Y : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L37">Source · L37 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L199">Source · L199 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-8fdfa364f3e95f61">
 <h3><a href="#d-8fdfa364f3e95f61">TopComb.Dihedral.D4Act.Aτ_A₁</a></h3>
 <pre class="source" tabindex="0"><code>theorem Aτ_A₁ (z : X) : D.Aτ (D.A₁ z) = D.A₀ (D.Aτ z)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L67">Source · L67 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L496">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L229">Source · L229 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L496">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-3ca57356ab050ccc">
 <h3><a href="#d-3ca57356ab050ccc">TopComb.Dihedral.D4Act.Tτ_T₁</a></h3>
 <pre class="source" tabindex="0"><code>theorem Tτ_T₁ (y : Y) : D.Tτ (D.T₁ y) = D.T₀ (D.Tτ y)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L72">Source · L72 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L501">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L234">Source · L234 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L501">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-1e61c2c858c30b32">
 <h3><a href="#d-1e61c2c858c30b32">TopComb.Dihedral.D4Act.Equivariant</a></h3>
@@ -59,7 +107,7 @@
   map_A₁ : ∀ t z, h (t, D.A₁ z) = D.T₁ (h (t, z))
   map_Aτ : ∀ t z, h (t, D.Aτ z) = D.Tτ (h (t, z))</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L240">Source · L240 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-0aebc57930ccd1de">
@@ -68,7 +116,7 @@
   f p + D.T₀ (f (p.1, D.A₀ p.2)) + D.T₁ (f (p.1, D.A₁ p.2)) +
     D.T₀ (D.T₁ (f (p.1, D.A₀ (D.A₁ p.2))))</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L246">Source · L246 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-1ed7f9bb4d2b0084">
@@ -76,7 +124,7 @@
 <p>The sum over D₄ of the translates g⁻¹ ∘ f ∘ g.</p><pre class="source" tabindex="0"><code>def sym (f : ℝ × X → Y) (p : ℝ × X) : Y :=
   D.sym₁ f p + D.Tτ (D.sym₁ f (p.1, D.Aτ p.2))</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L251">Source · L251 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-d36d175aff536f0e">
@@ -84,77 +132,77 @@
 <pre class="source" tabindex="0"><code>theorem sym₁_A₀ (f : ℝ × X → Y) (t : ℝ) (z : X) :
     D.sym₁ f (t, D.A₀ z) = D.T₀ (D.sym₁ f (t, z))</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L92">Source · L92 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L506">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L254">Source · L254 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L506">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-f9b6b90e293e0571">
 <h3><a href="#d-f9b6b90e293e0571">TopComb.Dihedral.D4Act.sym₁_A₁</a></h3>
 <pre class="source" tabindex="0"><code>theorem sym₁_A₁ (f : ℝ × X → Y) (t : ℝ) (z : X) :
     D.sym₁ f (t, D.A₁ z) = D.T₁ (D.sym₁ f (t, z))</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L97">Source · L97 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L511">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L259">Source · L259 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L511">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-ce9b49c032288ce7">
 <h3><a href="#d-ce9b49c032288ce7">TopComb.Dihedral.D4Act.sym_equivariant</a></h3>
 <pre class="source" tabindex="0"><code>theorem sym_equivariant (f : ℝ × X → Y) : D.Equivariant (D.sym f)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L102">Source · L102 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L516">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L264">Source · L264 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L516">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-3b9bfde119b6f325">
 <h3><a href="#d-3b9bfde119b6f325">TopComb.Dihedral.D4Act.sym_of_equivariant</a></h3>
 <pre class="source" tabindex="0"><code>theorem sym_of_equivariant {f : ℝ × X → Y} (hf : D.Equivariant f) (p : ℝ × X) :
     D.sym f p = (8 : ℝ) • f p</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L111">Source · L111 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L521">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L273">Source · L273 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L521">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-8731f0f659407eb4">
 <h3><a href="#d-8731f0f659407eb4">TopComb.Dihedral.D4Act.sym_sub</a></h3>
 <pre class="source" tabindex="0"><code>theorem sym_sub (f g : ℝ × X → Y) (p : ℝ × X) :
     D.sym (fun q =&gt; f q - g q) p = D.sym f p - D.sym g p</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L121">Source · L121 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L526">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L283">Source · L283 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L526">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-5f188bb8301528e3">
 <h3><a href="#d-5f188bb8301528e3">TopComb.Dihedral.D4Act.K</a></h3>
 <p>A bound for the norm of the symmetrization.</p><pre class="source" tabindex="0"><code>def K : ℝ := (1 + ‖D.Tτ‖) * (1 + ‖D.T₀‖ + ‖D.T₁‖ + ‖D.T₀‖ * ‖D.T₁‖)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L127">Source · L127 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L289">Source · L289 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-2d01f8b7850aaa2b">
 <h3><a href="#d-2d01f8b7850aaa2b">TopComb.Dihedral.D4Act.one_le_K</a></h3>
 <pre class="source" tabindex="0"><code>theorem one_le_K : 1 ≤ D.K</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L129">Source · L129 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L531">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L291">Source · L291 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L531">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-e49f1fd09ed68916">
 <h3><a href="#d-e49f1fd09ed68916">TopComb.Dihedral.D4Act.norm_sym₁_le</a></h3>
 <pre class="source" tabindex="0"><code>theorem norm_sym₁_le {f : ℝ × X → Y} {δ : ℝ} (hf : ∀ q, ‖f q‖ ≤ δ) (p : ℝ × X) :
     ‖D.sym₁ f p‖ ≤ (1 + ‖D.T₀‖ + ‖D.T₁‖ + ‖D.T₀‖ * ‖D.T₁‖) * δ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L136">Source · L136 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L536">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L298">Source · L298 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L536">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-ea17e503f623ac6d">
 <h3><a href="#d-ea17e503f623ac6d">TopComb.Dihedral.D4Act.norm_sym_le</a></h3>
 <pre class="source" tabindex="0"><code>theorem norm_sym_le {f : ℝ × X → Y} {δ : ℝ} (hf : ∀ q, ‖f q‖ ≤ δ) (p : ℝ × X) :
     ‖D.sym f p‖ ≤ D.K * δ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L153">Source · L153 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L541">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L315">Source · L315 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L541">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-87cdfca7d15e36f0">
 <h3><a href="#d-87cdfca7d15e36f0">TopComb.Dihedral.D4Act.differentiable_sym</a></h3>
 <pre class="source" tabindex="0"><code>theorem differentiable_sym {f : ℝ × X → Y} (hf : Differentiable ℝ f) :
     Differentiable ℝ (D.sym f)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L162">Source · L162 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L546">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L324">Source · L324 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L546">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-21e43abc6adf9cd3">
 <h3><a href="#d-21e43abc6adf9cd3">TopComb.Dihedral.D4Act.Free</a></h3>
@@ -162,7 +210,7 @@
   D.A₀ z ≠ z ∧ D.A₁ z ≠ z ∧ D.A₀ (D.A₁ z) ≠ z ∧ D.Aτ z ≠ z ∧ D.A₀ (D.Aτ z) ≠ z ∧
     D.A₁ (D.Aτ z) ≠ z ∧ D.A₀ (D.A₁ (D.Aτ z)) ≠ z</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L176">Source · L176 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L338">Source · L338 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-4d5269b6917c6121">
@@ -172,7 +220,7 @@
     D.Aτ z ∉ ball z₀ r ∧ D.A₀ (D.Aτ z) ∉ ball z₀ r ∧ D.A₁ (D.Aτ z) ∉ ball z₀ r ∧
     D.A₀ (D.A₁ (D.Aτ z)) ∉ ball z₀ r</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L181">Source · L181 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L343">Source · L343 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-3f1df2cb13d031a1">
@@ -180,8 +228,8 @@
 <pre class="source" tabindex="0"><code>theorem exists_ball_of_ne (g : X →L[ℝ] X) {z₀ : X} (h : g z₀ ≠ z₀) :
     ∃ r &gt; 0, ∀ z ∈ ball z₀ r, r ≤ ‖g z - z₀‖</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L187">Source · L187 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L551">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L349">Source · L349 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L551">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-81b2a8f0cc6ac7d8">
 <h3><a href="#d-81b2a8f0cc6ac7d8">TopComb.Dihedral.D4Act.notMem_ball_of_le</a></h3>
@@ -189,15 +237,15 @@
     (h : ∀ z ∈ ball z₀ r, r ≤ ‖g z - z₀‖) (hr&#39; : r&#39; ≤ r) (hz : z ∈ ball z₀ r&#39;) :
     g z ∉ ball z₀ r&#39;</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L206">Source · L206 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L556">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L368">Source · L368 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L556">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-20992512dfefcd5d">
 <h3><a href="#d-20992512dfefcd5d">TopComb.Dihedral.D4Act.Free.exists_freeBall</a></h3>
 <pre class="source" tabindex="0"><code>theorem Free.exists_freeBall {z₀ : X} (hz : D.Free z₀) : ∃ r &gt; 0, D.FreeBall z₀ r</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L214">Source · L214 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L561">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L376">Source · L376 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L561">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-8ef2da1cb94a6a6e">
 <h3><a href="#d-8ef2da1cb94a6a6e">TopComb.Dihedral.D4Act.sym_eq_self</a></h3>
@@ -205,8 +253,8 @@
     (hf : ∀ p : ℝ × X, p.2 ∉ ball z₀ r → f p = 0) {p : ℝ × X} (hp : p.2 ∈ ball z₀ r) :
     D.sym f p = f p</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L234">Source · L234 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L566">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L396">Source · L396 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L566">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-a7209606f67c7894">
 <h3><a href="#d-a7209606f67c7894">TopComb.Dihedral.D4Act.exists_differentiable_equivariant_near</a></h3>
@@ -214,8 +262,33 @@
     (hH : Continuous H) (he : D.Equivariant H) {η : ℝ} (hη : 0 &lt; η) :
     ∃ h : ℝ × X → Y, Differentiable ℝ h ∧ D.Equivariant h ∧ ∀ p, ‖h p - H p‖ &lt; η</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L243">Source · L243 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L575">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L405">Source · L405 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L575">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9f643fd1c5456c72">
+<h3><a href="#d-9f643fd1c5456c72">TopComb.Dihedral.D4Act.equivariant_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem equivariant_add {h g : ℝ × X → Y} (hh : D.Equivariant h) (hg : D.Equivariant g) :
+    D.Equivariant fun p =&gt; h p + g p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L427">Source · L427 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L595">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c3c440bc61985a95">
+<h3><a href="#d-c3c440bc61985a95">TopComb.Dihedral.D4Act.toSymAvoid</a></h3>
+<p>The symmetrization data of the action, for the avoidance argument of SymAvoid.</p><pre class="source" tabindex="0"><code>def toSymAvoid : SymAvoid X Y where
+  Equivariant := D.Equivariant
+  sym := D.sym
+  K := D.K
+  FreeBall := D.FreeBall
+  one_le_K := D.one_le_K
+  sym_equivariant := D.sym_equivariant
+  equivariant_add := D.equivariant_add
+  norm_sym_le := D.norm_sym_le
+  differentiable_sym := D.differentiable_sym
+  sym_eq_self := D.sym_eq_self</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L434">Source · L434 ↗</a>
+</div>
 </section>
 <section class="declaration" data-item id="d-a7f9276a3bb2466e">
 <h3><a href="#d-a7f9276a3bb2466e">TopComb.Dihedral.D4Act.avoid_step</a></h3>
@@ -226,8 +299,8 @@
     ∃ h&#39; : ℝ × X → Y, Differentiable ℝ h&#39; ∧ D.Equivariant h&#39; ∧ (∀ p, ‖h&#39; p - h p‖ &lt; η) ∧
       (∀ p ∈ C, h&#39; p ≠ 0) ∧ ∀ p ∈ R, p.2 ∈ closedBall z₀ (r / 2) → h&#39; p ≠ 0</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L268">Source · L268 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L580">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L449">Source · L449 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L600">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-dd908a2d21895641">
 <h3><a href="#d-dd908a2d21895641">TopComb.Dihedral.D4Act.avoid_finset</a></h3>
@@ -240,8 +313,8 @@
       ∃ h&#39; : ℝ × X → Y, Differentiable ℝ h&#39; ∧ D.Equivariant h&#39; ∧ (∀ p, ‖h&#39; p - h p‖ &lt; η) ∧
         (∀ p ∈ C, h&#39; p ≠ 0) ∧ ∀ i ∈ s, ∀ p ∈ R, p.2 ∈ closedBall (z i) (r i / 2) → h&#39; p ≠ 0</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L324">Source · L324 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L585">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L458">Source · L458 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L605">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-7cc7ec389827f172">
 <h3><a href="#d-7cc7ec389827f172">TopComb.Dihedral.D4Act.exists_avoid</a></h3>
@@ -252,19 +325,19 @@
     ∃ H&#39; : ℝ × X → Y, Continuous H&#39; ∧ D.Equivariant H&#39; ∧ (∀ p, ‖H&#39; p - H p‖ &lt; η) ∧
       ∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ S, H&#39; (t, z) ≠ 0</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/TopComb/Index/Dihedral/Avoid.lean#L366">Source · L366 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/00ca91a359bfcfe2fda1dbf094209751a446e2bf/lib/Audit/Dihedral.lean#L590">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Index/Dihedral/Avoid.lean#L472">Source · L472 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Dihedral.lean#L610">Audit ↗</a></div>
 </section>
 <p class="empty" hidden>No declarations matched.</p>
 </article><aside>
 <h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
-<details open><summary>Imports (2)</summary><span class="ref muted">Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension</span><span class="ref muted">Mathlib.Geometry.Manifold.SmoothApprox</span></details>
-<details><summary>Imported by (1)</summary><a class="ref" href="../../modules/TopComb.Index.Dihedral.Homotopy/">TopComb.Index.Dihedral.Homotopy</a></details>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension</span><span class="ref muted">Mathlib.Geometry.Manifold.SmoothApprox</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Index.Dihedral.Homotopy/">TopComb.Index.Dihedral.Homotopy</a><a class="ref" href="../../modules/TopComb.Index.Hyperoctahedral.Avoid/">TopComb.Index.Hyperoctahedral.Avoid</a></details>
 </aside></div></div>
 </main>
 <footer><div class="wrap">
 <div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
-<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/00ca91a359bfcfe2fda1dbf094209751a446e2bf">00ca91a</a></p></div>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
 <nav aria-label="Footer">
 <a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
 <a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>

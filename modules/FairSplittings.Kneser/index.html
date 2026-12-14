@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairSplittings.Kneser · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/FairSplittings/">FairSplittings</a><span>/</span>Kneser</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1809.03268 &nbsp; / &nbsp; Module</span>
+<h1>Almost fair splittings and Kneser hypergraphs</h1>
+<p>The reduction from the chromatic number of path-stable Kneser hypergraphs to almost fair splittings in Section 7 of arXiv:1809.03268. The coloring argument first gives exact quotas for part sizes congruent to q - 1 modulo q, followed by a restriction from an elongated path.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import FairSplittings.Kneser</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e772b02448060b1d">
+<h3><a href="#d-e772b02448060b1d">FairSplittings.AMUnbalancedConjecture</a></h3>
+<p>Conjecture 7.1 of arXiv:1809.03268.</p><pre class="source" tabindex="0"><code>def AMUnbalancedConjecture (q : ℕ) : Prop :=
+  ∀ n m (c : Fin n → Fin m), (∀ j, q - 1 ≤ (part c j).card) →
+    ∃ S : Fin q → Finset (Fin n), (∀ i, IsPathStable q (S i)) ∧
+      IsAlmostFairSplitting c S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-044808b813784d69">
+<h3><a href="#d-044808b813784d69">FairSplittings.AMConjecture</a></h3>
+<p>Conjecture 6.1 of arXiv:1809.03268.</p><pre class="source" tabindex="0"><code>def AMConjecture (q : ℕ) : Prop :=
+  ∀ n m (c : Fin n → Fin m), (∀ j, q - 1 ≤ (part c j).card) →
+    ∃ S : Fin q → Finset (Fin n), (∀ i, IsPathStable q (S i)) ∧
+      IsAlmostFairSplitting c S ∧ IsBalanced S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7998f00b16a1bdfb">
+<h3><a href="#d-7998f00b16a1bdfb">FairSplittings.PathStableChromaticFormula</a></h3>
+<p>The path-stable Kneser chromatic formula in the hypothesis of Theorem 7.2.</p><pre class="source" tabindex="0"><code>def PathStableChromaticFormula (q : ℕ) : Prop :=
+  ∀ k n, 1 ≤ k → q * k ≤ n →
+    familyChromatic q {σ | σ ∈ kSets n k ∧ IsPathStable q σ} =
+      (n - q * (k - 1) + q - 2) / (q - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0e078442e9579ed">
+<h3><a href="#d-f0e078442e9579ed">FairSplittings.exact_splitting_of_chromatic</a></h3>
+<p>Equal residue classes of part sizes give exact quotas by the coloring in Theorem 7.2.</p><pre class="source" tabindex="0"><code>theorem exact_splitting_of_chromatic {q n m : ℕ} (hq : 2 ≤ q)
+    (hχ : PathStableChromaticFormula q) (c : Fin n → Fin m) (a : Fin m → ℕ)
+    (hpart : ∀ j, (part c j).card = q * (a j + 1) - 1) :
+    ∃ S : Fin q → Finset (Fin n), (∀ i, IsPathStable q (S i)) ∧
+      (∀ i j, i ≠ j → Disjoint (S i) (S j)) ∧
+      ∀ i j, (S i ∩ part c j).card = a j</code></pre>
+<div class="actions">
+<a href="../../results/1809.03268/d-f0e078442e9579ed/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/Audit.lean#L253">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4f9457ced3bdc718">
+<h3><a href="#d-4f9457ced3bdc718">FairSplittings.paddedColor</a></h3>
+<p>The coloring on a path after appending one block for each part.</p><pre class="source" tabindex="0"><code>def paddedColor {n m : ℕ} (c : Fin n → Fin m) (t : Fin m → ℕ) :
+    Fin (n + ∑ j, t j) → Fin m :=
+  fun v =&gt; Sum.elim c (fun w =&gt; (finSigmaFinEquiv.symm w).1) (finSumFinEquiv.symm v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e972214b4bdad813">
+<h3><a href="#d-e972214b4bdad813">FairSplittings.paddingEmb</a></h3>
+<p>The positions of the block appended for label j.</p><pre class="source" tabindex="0"><code>def paddingEmb (n : ℕ) {m : ℕ} (t : Fin m → ℕ) (j : Fin m) :
+    Fin (t j) ↪ Fin (n + ∑ j, t j) :=
+  ((Function.Embedding.sigmaMk j).trans finSigmaFinEquiv.toEmbedding).trans
+    (Fin.natAddEmb n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0bea833131f14735">
+<h3><a href="#d-0bea833131f14735">FairSplittings.paddingBlock</a></h3>
+<p>The block appended for label j.</p><pre class="source" tabindex="0"><code>def paddingBlock (n : ℕ) {m : ℕ} (t : Fin m → ℕ) (j : Fin m) :
+    Finset (Fin (n + ∑ j, t j)) := univ.map (paddingEmb n t j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f55c4080ae740ee">
+<h3><a href="#d-8f55c4080ae740ee">FairSplittings.restrictInitial</a></h3>
+<p>Restriction of a set to the original path.</p><pre class="source" tabindex="0"><code>def restrictInitial {n M : ℕ} (S : Finset (Fin (n + M))) : Finset (Fin n) :=
+  univ.filter fun v =&gt; Fin.castAdd M v ∈ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e51bd0955acd1af3">
+<h3><a href="#d-e51bd0955acd1af3">FairSplittings.mem_restrictInitial</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_restrictInitial {n M : ℕ} {S : Finset (Fin (n + M))} {v : Fin n} :
+    v ∈ restrictInitial S ↔ Fin.castAdd M v ∈ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a440c7ae8413df56">
+<h3><a href="#d-a440c7ae8413df56">FairSplittings.paddedColor_castAdd</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem paddedColor_castAdd {n m : ℕ} (c : Fin n → Fin m)
+    (t : Fin m → ℕ) (v : Fin n) : paddedColor c t (Fin.castAdd (∑ j, t j) v) = c v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6df54ac6096db16a">
+<h3><a href="#d-6df54ac6096db16a">FairSplittings.paddedColor_paddingEmb</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem paddedColor_paddingEmb {n m : ℕ} (c : Fin n → Fin m)
+    (t : Fin m → ℕ) (j : Fin m) (v : Fin (t j)) :
+    paddedColor c t (paddingEmb n t j v) = j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbb090337077f817">
+<h3><a href="#d-fbb090337077f817">FairSplittings.card_paddingBlock</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem card_paddingBlock (n : ℕ) {m : ℕ} (t : Fin m → ℕ) (j : Fin m) :
+    (paddingBlock n t j).card = t j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-91ee7557c86a2f61">
+<h3><a href="#d-91ee7557c86a2f61">FairSplittings.paddingEmb_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem paddingEmb_val (n : ℕ) {m : ℕ} (t : Fin m → ℕ) (j : Fin m) (v : Fin (t j)) :
+    (paddingEmb n t j v).val = n + (∑ i : Fin j.val, t (Fin.castLE j.isLt.le i)) + v.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7343786d57a167d">
+<h3><a href="#d-b7343786d57a167d">FairSplittings.initial_part_disjoint_padding</a></h3>
+<pre class="source" tabindex="0"><code>theorem initial_part_disjoint_padding {n m : ℕ} (c : Fin n → Fin m)
+    (t : Fin m → ℕ) (j : Fin m) :
+    Disjoint ((part c j).map (Fin.castAddEmb (∑ j, t j))) (paddingBlock n t j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-88558bb67d91ac88">
+<h3><a href="#d-88558bb67d91ac88">FairSplittings.part_paddedColor</a></h3>
+<pre class="source" tabindex="0"><code>theorem part_paddedColor {n m : ℕ} (c : Fin n → Fin m) (t : Fin m → ℕ) (j : Fin m) :
+    part (paddedColor c t) j =
+      (part c j).map (Fin.castAddEmb (∑ j, t j)) ∪ paddingBlock n t j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4046836e4d7a09c">
+<h3><a href="#d-f4046836e4d7a09c">FairSplittings.card_part_paddedColor</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_part_paddedColor {n m : ℕ} (c : Fin n → Fin m)
+    (t : Fin m → ℕ) (j : Fin m) :
+    (part (paddedColor c t) j).card = (part c j).card + t j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L231">Source · L231 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f4e8457047a47c1">
+<h3><a href="#d-6f4e8457047a47c1">FairSplittings.card_restrictInitial_inter</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_restrictInitial_inter {n m : ℕ} (c : Fin n → Fin m) (t : Fin m → ℕ)
+    (S : Finset (Fin (n + ∑ j, t j))) (j : Fin m) :
+    (restrictInitial S ∩ part c j).card + (S ∩ paddingBlock n t j).card =
+      (S ∩ part (paddedColor c t) j).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L237">Source · L237 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7099c2b51c30be2">
+<h3><a href="#d-b7099c2b51c30be2">FairSplittings.pathStable_restrictInitial</a></h3>
+<pre class="source" tabindex="0"><code>theorem pathStable_restrictInitial {n M q : ℕ} {S : Finset (Fin (n + M))}
+    (hS : IsPathStable q S) : IsPathStable q (restrictInitial S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L254">Source · L254 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2bfe7ca96ae7334">
+<h3><a href="#d-c2bfe7ca96ae7334">FairSplittings.disjoint_restrictInitial</a></h3>
+<pre class="source" tabindex="0"><code>theorem disjoint_restrictInitial {n M : ℕ} {S T : Finset (Fin (n + M))}
+    (hST : Disjoint S T) : Disjoint (restrictInitial S) (restrictInitial T)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L260">Source · L260 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e327592094237c7">
+<h3><a href="#d-2e327592094237c7">FairSplittings.card_inter_paddingBlock_le_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_inter_paddingBlock_le_one {n m q : ℕ} (t : Fin m → ℕ) (j : Fin m)
+    (ht : t j ≤ q) {S : Finset (Fin (n + ∑ j, t j))} (hS : IsPathStable q S) :
+    (S ∩ paddingBlock n t j).card ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L266">Source · L266 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2532b96e50f4df69">
+<h3><a href="#d-2532b96e50f4df69">FairSplittings.uncovered_restrictInitial_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem uncovered_restrictInitial_le {n m q : ℕ} (c : Fin n → Fin m)
+    (t : Fin m → ℕ) (S : Fin q → Finset (Fin (n + ∑ j, t j))) (j : Fin m) :
+    (part c j \ univ.biUnion (fun i =&gt; restrictInitial (S i))).card ≤
+      (part (paddedColor c t) j \ univ.biUnion S).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L281">Source · L281 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a692bdc6ce4f8663">
+<h3><a href="#d-a692bdc6ce4f8663">FairSplittings.paddingSizes</a></h3>
+<p>The padding needed to make each part size congruent to q - 1 modulo q.</p><pre class="source" tabindex="0"><code>def paddingSizes {n m : ℕ} (q : ℕ) (c : Fin n → Fin m) (j : Fin m) : ℕ :=
+  q - 1 - (part c j).card % q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L296">Source · L296 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7ee3964e3102e78">
+<h3><a href="#d-d7ee3964e3102e78">FairSplittings.padding_sizes_identity</a></h3>
+<pre class="source" tabindex="0"><code>theorem padding_sizes_identity {n m q : ℕ} (hq : 1 ≤ q)
+    (c : Fin n → Fin m) (j : Fin m) :
+    (part c j).card + paddingSizes q c j = q * ((part c j).card / q + 1) - 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L299">Source · L299 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ddad8c992f03256">
+<h3><a href="#d-8ddad8c992f03256">FairSplittings.almostFair_restrict_padding</a></h3>
+<p>Restricting an exact splitting of the elongated path gives the quotas in Theorem 7.2.</p><pre class="source" tabindex="0"><code>theorem almostFair_restrict_padding {n m q : ℕ} (hq : 1 ≤ q) (c : Fin n → Fin m)
+    (S : Fin q → Finset (Fin (n + ∑ j, paddingSizes q c j)))
+    (hstable : ∀ i, IsPathStable q (S i))
+    (hd : ∀ i j, i ≠ j → Disjoint (S i) (S j))
+    (hcount : ∀ i j, (S i ∩ part (paddedColor c (paddingSizes q c)) j).card =
+      (part c j).card / q) :
+    IsAlmostFairSplitting c (fun i =&gt; restrictInitial (S i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L326">Source · L326 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77631144a66063d8">
+<h3><a href="#d-77631144a66063d8">FairSplittings.theorem_7_2</a></h3>
+<p>Theorem 7.2 of arXiv:1809.03268: the path-stable chromatic formula implies Conjecture 7.1.</p><pre class="source" tabindex="0"><code>theorem theorem_7_2 {q : ℕ} (hq : 2 ≤ q) (hχ : PathStableChromaticFormula q) :
+    AMUnbalancedConjecture q</code></pre>
+<div class="actions">
+<a href="../../results/1809.03268/d-77631144a66063d8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Kneser.lean#L357">Source · L357 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/Audit.lean#L261">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1809.03268/">Fair splittings by independent sets in sparse graphs</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1809.03268/">Fair splittings by independent sets in sparse graphs</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/FairSplittings.Defs/">FairSplittings.Defs</a><a class="ref" href="../../modules/TopComb.Kneser.AFL/">TopComb.Kneser.AFL</a><span class="ref muted">Mathlib.Algebra.BigOperators.Fin</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/FairSplittings.KneserChromatic/">FairSplittings.KneserChromatic</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

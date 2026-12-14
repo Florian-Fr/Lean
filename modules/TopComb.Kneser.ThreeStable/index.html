@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Kneser.ThreeStable · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>ThreeStable</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Chromatic numbers of 3-stable Kneser hypergraphs</h1>
+<p>Theorem 3.8 of arXiv:1710.09434: for r ≥ 4, r ∉ {6, 12}, k ≥ 1 and n ≥ r k (with n even or k ≢ 2 mod 3 when r = 4), χ(KG^r(n, k)_{3-stab}) = ⌈(n - r(k - 1)) / (r - 1)⌉.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Kneser.ThreeStable</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-948e447bd61d99da">
+<h3><a href="#d-948e447bd61d99da">TopComb.IsColorfulTuple.eq_of_mem_window</a></h3>
+<p>A part of a colorful tuple of the stretched moment curve on M points meets the first r points at most once and the last r points at most once (the proof of Theorem 3.8 of arXiv:1710.09434).</p><pre class="source" tabindex="0"><code>theorem IsColorfulTuple.eq_of_mem_window {r d M : ℕ} (hr : 2 ≤ r)
+    {S : Fin r → Finset (Fin M)} (hS : IsColorfulTuple r d S) {q : Fin r} {u v : Fin M}
+    (hu : u ∈ S q) (hv : v ∈ S q)
+    (hwin : (u.val &lt; r ∧ v.val &lt; r) ∨ (M ≤ u.val + r ∧ M ≤ v.val + r)) : u = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1aea6afc1821f2e2">
+<h3><a href="#d-1aea6afc1821f2e2">TopComb.tsEdge</a></h3>
+<p>The forbidden pairs of offsets in [n] for Theorem 3.8 of arXiv:1710.09434: the pairs {i, i + 2} with 2 ≤ i ≤ n - 4, the pairs {0, n - 1}, {1, n - 1}, {0, n - 2}, and {1, 3} when β = 1.</p><pre class="source" tabindex="0"><code>def tsEdge (n β i j : ℕ) : Prop :=
+  (2 ≤ i ∧ j = i + 2 ∧ i + 4 ≤ n) ∨ (i = 0 ∧ j = n - 1) ∨ (i = 1 ∧ j = n - 1) ∨
+    (i = 0 ∧ j = n - 2) ∨ (β = 1 ∧ i = 1 ∧ j = 3)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d40fa5b10ecba6b">
+<h3><a href="#d-1d40fa5b10ecba6b">TopComb.tsRank</a></h3>
+<p>The rank along the paths of tsEdge: 2, 3, …, n - 2, then 0, n - 1, 1; for β = 1 the odd offsets from 3 on come after 1.</p><pre class="source" tabindex="0"><code>def tsRank (n β i : ℕ) : ℕ :=
+  if i = 0 then n else if i = 1 then n + 2 else if i = n - 1 then n + 1
+  else if β = 1 ∧ i % 2 = 1 then n + 2 + i else i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3f1e6a62007de98">
+<h3><a href="#d-f3f1e6a62007de98">TopComb.tsEdge_rank_unique</a></h3>
+<p>Each offset has at most one tsEdge-neighbour of larger rank and at most one of smaller rank (for β = 1 when n is even).</p><pre class="source" tabindex="0"><code>theorem tsEdge_rank_unique {n β i j j&#39; : ℕ} (hn : 6 ≤ n) (hβ : β = 1 → n % 2 = 0)
+    (hi : i &lt; n) (hj : j &lt; n) (hj&#39; : j&#39; &lt; n)
+    (h : tsEdge n β i j ∨ tsEdge n β j i) (h&#39; : tsEdge n β i j&#39; ∨ tsEdge n β j&#39; i)
+    (hord : (tsRank n β i &lt; tsRank n β j ∧ tsRank n β i &lt; tsRank n β j&#39;) ∨
+      (tsRank n β j &lt; tsRank n β i ∧ tsRank n β j&#39; &lt; tsRank n β i)) : j = j&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f2242be690d4e19">
+<h3><a href="#d-6f2242be690d4e19">TopComb.tsRank_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem tsRank_lt {n β i : ℕ} (hi : i &lt; n) : tsRank n β i &lt; 2 * n + 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-390b0b1f508b4cf1">
+<h3><a href="#d-390b0b1f508b4cf1">TopComb.tsRank_injOn</a></h3>
+<pre class="source" tabindex="0"><code>theorem tsRank_injOn {n β i j : ℕ} (hi : i &lt; n) (hj : j &lt; n)
+    (h : tsRank n β i = tsRank n β j) : i = j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d328ae55f9f4a76d">
+<h3><a href="#d-d328ae55f9f4a76d">TopComb.threeStableGraph</a></h3>
+<p>The path graph of Theorem 3.8 of arXiv:1710.09434 on the N + 1 points of the stretched curve, with the offsets of tsEdge read from position p, the first vertex of [n].</p><pre class="source" tabindex="0"><code>def threeStableGraph (n β p N : ℕ) : SimpleGraph (Fin (N + 1)) where
+  Adj x y := x ≠ y ∧ p ≤ x.val ∧ p ≤ y.val ∧ x.val &lt; p + n ∧ y.val &lt; p + n ∧
+    (tsEdge n β (x.val - p) (y.val - p) ∨ tsEdge n β (y.val - p) (x.val - p))
+  symm := ⟨fun _ _ h =&gt; ⟨Ne.symm h.1, h.2.2.1, h.2.1, h.2.2.2.2.1, h.2.2.2.1, h.2.2.2.2.2.symm⟩⟩
+  loopless := ⟨fun _ h =&gt; h.1 rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b0d0b0325699f40">
+<h3><a href="#d-2b0d0b0325699f40">TopComb.threeStableGraph_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem threeStableGraph_adj {n β p N : ℕ} {x y : Fin (N + 1)} :
+    (threeStableGraph n β p N).Adj x y ↔ x.val ≠ y.val ∧ p ≤ x.val ∧ p ≤ y.val ∧
+      x.val &lt; p + n ∧ y.val &lt; p + n ∧
+      (tsEdge n β (x.val - p) (y.val - p) ∨ tsEdge n β (y.val - p) (x.val - p))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8e955ee1c65b9d3">
+<h3><a href="#d-a8e955ee1c65b9d3">TopComb.tsPointRank</a></h3>
+<p>The rank of a point of the stretched curve: tsRank on [n], then the extra points.</p><pre class="source" tabindex="0"><code>def tsPointRank (n β p N : ℕ) (x : Fin (N + 1)) : ℕ :=
+  if p ≤ x.val ∧ x.val &lt; p + n then tsRank n β (x.val - p) else x.val + 2 * n + 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-19cc218a3528bcc8">
+<h3><a href="#d-19cc218a3528bcc8">TopComb.tverbergCx_threeStableGraph</a></h3>
+<p>For a prime power r ≥ 4, forbidding the edges of threeStableGraph preserves the Tverberg property of every simplex of dimension at least (r - 1) * (D + 1).</p><pre class="source" tabindex="0"><code>theorem tverbergCx_threeStableGraph {r D n β p N : ℕ} (hpp : IsPrimePow r) (hr : 4 ≤ r)
+    (hN : (r - 1) * (D + 1) ≤ N) (hn : 6 ≤ n) (hβ : β = 1 → n % 2 = 0) :
+    TverbergCx r D (Cx.avoidEdges (threeStableGraph n β p N))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Kneser.lean#L1163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-40fea59b1dac4829">
+<h3><a href="#d-40fea59b1dac4829">TopComb.three_le_cycOff_of_window</a></h3>
+<p>The case analysis of Theorem 3.8 of arXiv:1710.09434: two offsets in [n] at cyclic distance at most two are consecutive, an edge of the path graph, or in one window.</p><pre class="source" tabindex="0"><code>theorem three_le_cycOff_of_window {n β p r M a b : ℕ} (ha : a &lt; n) (hb : b &lt; n) (hab : a ≠ b)
+    (hn : 6 ≤ n) (hβ01 : β = 0 ∨ β = 1) (hw1 : β = 1 → p + 3 ≤ r) (hw0 : β ≠ 1 → p + 4 ≤ r)
+    (hwb : M + 3 ≤ p + n + r) (hedge : ¬ (tsEdge n β a b ∨ tsEdge n β b a))
+    (h1 : a + p + 1 ≠ b + p) (h2 : b + p + 1 ≠ a + p)
+    (hw : ¬ ((a + p &lt; r ∧ b + p &lt; r) ∨ (M ≤ a + p + r ∧ M ≤ b + p + r))) :
+    3 ≤ cycOff n a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-422e0c5cdbf2ef8a">
+<h3><a href="#d-422e0c5cdbf2ef8a">TopComb.not_familyColorable_threeStable_primePow</a></h3>
+<p>Theorem 3.8 of arXiv:1710.09434 for prime powers in colorability form: for a prime power r ≥ 4, k ≥ 2 and n ≥ r k (with n even or k ≢ 2 mod 3 when r = 4), the 3-stable k-subsets of [n] have no proper r-uniform coloring with c colors when (r - 1) c &lt; n - r(k - 1).</p><pre class="source" tabindex="0"><code>theorem not_familyColorable_threeStable_primePow {r n k c : ℕ} (hpp : IsPrimePow r)
+    (hr : 4 ≤ r) (hk : 2 ≤ k) (hn : r * k ≤ n) (h4 : r = 4 → n % 2 = 0 ∨ k % 3 ≠ 2)
+    (hc : (r - 1) * c &lt; n - r * (k - 1)) :
+    ¬ FamilyColorable r c {σ ∈ kSets n k | IsStable 3 σ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L204">Source · L204 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Kneser.lean#L1172">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-39078a07b35651bc">
+<h3><a href="#d-39078a07b35651bc">TopComb.eight_dvd_or_nine_dvd_or_dvd_twelve</a></h3>
+<p>A number whose prime factors are 2 and 3 is divisible by 8 or 9, or divides 12.</p><pre class="source" tabindex="0"><code>theorem eight_dvd_or_nine_dvd_or_dvd_twelve {r : ℕ} (hr : 1 ≤ r)
+    (h : ∀ p, p.Prime → p ∣ r → p = 2 ∨ p = 3) : 8 ∣ r ∨ 9 ∣ r ∨ r ∣ 12</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L357">Source · L357 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1bf88082c078f1c9">
+<h3><a href="#d-1bf88082c078f1c9">TopComb.exists_primePow_dvd_of_not_isPrimePow</a></h3>
+<p>A number r ≥ 4 other than 6 and 12 that is not a prime power has a proper prime-power divisor q ≥ 5.</p><pre class="source" tabindex="0"><code>theorem exists_primePow_dvd_of_not_isPrimePow {r : ℕ} (hr : 4 ≤ r) (h6 : r ≠ 6) (h12 : r ≠ 12)
+    (hpp : ¬ IsPrimePow r) : ∃ q a, IsPrimePow q ∧ 5 ≤ q ∧ 2 ≤ a ∧ r = a * q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L382">Source · L382 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d07ba3eea04d58e">
+<h3><a href="#d-7d07ba3eea04d58e">TopComb.not_familyColorable_threeStable</a></h3>
+<p>The lower bound of Theorem 3.8 of arXiv:1710.09434.</p><pre class="source" tabindex="0"><code>theorem not_familyColorable_threeStable {r n k c : ℕ} (hr : 4 ≤ r) (h6 : r ≠ 6) (h12 : r ≠ 12)
+    (hk : 1 ≤ k) (hn : r * k ≤ n) (h4 : r = 4 → n % 2 = 0 ∨ k % 3 ≠ 2)
+    (hc : (r - 1) * c &lt; n - r * (k - 1)) :
+    ¬ FamilyColorable r c {σ ∈ kSets n k | IsStable 3 σ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L411">Source · L411 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Kneser.lean#L1181">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b8ca24c2873804fa">
+<h3><a href="#d-b8ca24c2873804fa">TopComb.familyChromatic_threeStable_kSets</a></h3>
+<p>Theorem 3.8 of arXiv:1710.09434: for r ≥ 4, r ∉ {6, 12}, k ≥ 1 and n ≥ r k, with n even or k ≢ 2 (mod 3) when r = 4, the r-uniform Kneser hypergraph of 3-stable k-subsets of [n] has chromatic number ⌈(n - r(k - 1)) / (r - 1)⌉.</p><pre class="source" tabindex="0"><code>theorem familyChromatic_threeStable_kSets {r n k : ℕ} (hr : 4 ≤ r) (h6 : r ≠ 6) (h12 : r ≠ 12)
+    (hk : 1 ≤ k) (hn : r * k ≤ n) (h4 : r = 4 → n % 2 = 0 ∨ k % 3 ≠ 2) :
+    familyChromatic r {σ ∈ kSets n k | IsStable 3 σ} = (n - r * (k - 1) + r - 2) / (r - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Kneser/ThreeStable.lean#L436">Source · L436 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Kneser.lean#L1190">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Kneser.StableDefect/">TopComb.Kneser.StableDefect</a><a class="ref" href="../../modules/TopComb.Kneser.StableBounds/">TopComb.Kneser.StableBounds</a><a class="ref" href="../../modules/TopComb.Kneser.StableProduct/">TopComb.Kneser.StableProduct</a><a class="ref" href="../../modules/TopComb.Kneser.Restriction/">TopComb.Kneser.Restriction</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/StableKneser.Main/">StableKneser.Main</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

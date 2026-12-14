@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Combinatorics.GrayCodeCanonical · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>GrayCodeCanonical</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Canonical Gray codes</h1>
+<p>For arXiv:1509.02959 (P. V. M. Blagojević, F. Frick, A. Haase, G. M. Ziegler, *Hyperplane mass partitions via relative equivariant obstruction theory*), Section 4: the symmetric group S_k permutes the rows of the Gray codes from 0 freely, and each orbit contains exactly one code whose rows first become 1 in the order 0, 1, …, k − 1. This reduces the counts of equiparting matrices to tuples whose first code is of this form.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Combinatorics.GrayCodeCanonical</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-aef2205cad4b431c">
+<h3><a href="#d-aef2205cad4b431c">TopComb.GrayCode.firstOne</a></h3>
+<p>The first index at which row r of g is 1 (0 if there is none).</p><pre class="source" tabindex="0"><code>noncomputable def firstOne (g : Fin (2 ^ k) → Fin k → ZMod 2) (r : Fin k) : ℕ :=
+  sInf {i | ∃ h : i &lt; 2 ^ k, g ⟨i, h⟩ r ≠ 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-10591ab050b2f89a">
+<h3><a href="#d-10591ab050b2f89a">TopComb.GrayCode.IsCanonical</a></h3>
+<p>A code is canonical if its rows first become 1 in the order 0, 1, …, k − 1.</p><pre class="source" tabindex="0"><code>def IsCanonical (g : Fin (2 ^ k) → Fin k → ZMod 2) : Prop := StrictMono (firstOne g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a54f55bc1596cddd">
+<h3><a href="#d-a54f55bc1596cddd">TopComb.GrayCode.exists_ne_zero_row</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_ne_zero_row (g : GrayCodeFromZero k) (r : Fin k) :
+    ∃ i : Fin (2 ^ k), g.1 i r ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1c142aea6ced382">
+<h3><a href="#d-d1c142aea6ced382">TopComb.GrayCode.firstOne_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem firstOne_spec (g : GrayCodeFromZero k) (r : Fin k) :
+    ∃ h : firstOne g.1 r &lt; 2 ^ k, g.1 ⟨firstOne g.1 r, h⟩ r ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bdfebc1a6fec7882">
+<h3><a href="#d-bdfebc1a6fec7882">TopComb.GrayCode.firstOne_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem firstOne_le {g : Fin (2 ^ k) → Fin k → ZMod 2} {r : Fin k} {i : Fin (2 ^ k)}
+    (h : g i r ≠ 0) : firstOne g r ≤ i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f7387348f7c3b76">
+<h3><a href="#d-9f7387348f7c3b76">TopComb.GrayCode.eq_zero_of_lt_firstOne</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_zero_of_lt_firstOne {g : Fin (2 ^ k) → Fin k → ZMod 2} {r : Fin k} {i : Fin (2 ^ k)}
+    (h : (i : ℕ) &lt; firstOne g r) : g i r = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90cc7289c3df0a1f">
+<h3><a href="#d-90cc7289c3df0a1f">TopComb.GrayCode.firstOne_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem firstOne_pos (g : GrayCodeFromZero k) (r : Fin k) : 0 &lt; firstOne g.1 r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bd2933522e82264">
+<h3><a href="#d-5bd2933522e82264">TopComb.GrayCode.firstOne_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem firstOne_injective (g : GrayCodeFromZero k) : Injective (firstOne g.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2289e9f0d201db9e">
+<h3><a href="#d-2289e9f0d201db9e">TopComb.GrayCode.permCode</a></h3>
+<p>Relabelling the rows of a code from 0 by σ.</p><pre class="source" tabindex="0"><code>def permCode (σ : Equiv.Perm (Fin k)) (g : GrayCodeFromZero k) : GrayCodeFromZero k :=
+  ⟨Wk.perm σ • g.1, g.2.1.smul _, by
+    funext r
+    simpa [Pi.smul_apply, wk_smul_apply, Wk.perm] using congrFun g.2.2 (σ.symm r)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b36b9aa2a9e0edd4">
+<h3><a href="#d-b36b9aa2a9e0edd4">TopComb.GrayCode.permCode_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem permCode_apply (σ : Equiv.Perm (Fin k)) (g : GrayCodeFromZero k) (i : Fin (2 ^ k))
+    (r : Fin k) : (permCode σ g).1 i r = g.1 i (σ.symm r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b718402e22e0f34">
+<h3><a href="#d-3b718402e22e0f34">TopComb.GrayCode.permCode_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem permCode_mul (σ τ : Equiv.Perm (Fin k)) (g : GrayCodeFromZero k) :
+    permCode σ (permCode τ g) = permCode (σ * τ) g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c193fc131622889">
+<h3><a href="#d-0c193fc131622889">TopComb.GrayCode.permCode_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem permCode_one (g : GrayCodeFromZero k) : permCode 1 g = g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-66ef753a8dada48f">
+<h3><a href="#d-66ef753a8dada48f">TopComb.GrayCode.firstOne_permCode</a></h3>
+<pre class="source" tabindex="0"><code>theorem firstOne_permCode (σ : Equiv.Perm (Fin k)) (g : GrayCodeFromZero k) :
+    firstOne (permCode σ g).1 = firstOne g.1 ∘ σ.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d716f84dcea5309">
+<h3><a href="#d-6d716f84dcea5309">TopComb.GrayCode.transitions_permCode</a></h3>
+<pre class="source" tabindex="0"><code>theorem transitions_permCode (σ : Equiv.Perm (Fin k)) (g : GrayCodeFromZero k) (r : Fin k) :
+    transitions (permCode σ g).1 r = transitions g.1 (σ.symm r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-681d7b2add8fba12">
+<h3><a href="#d-681d7b2add8fba12">TopComb.GrayCode.eq_one_of_isCanonical</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_one_of_isCanonical {g : GrayCodeFromZero k} {σ : Equiv.Perm (Fin k)}
+    (hg : IsCanonical g.1) (hσ : IsCanonical (permCode σ g).1) : σ = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-020e5a89e4235bac">
+<h3><a href="#d-020e5a89e4235bac">TopComb.GrayCode.canonPerm</a></h3>
+<p>The relabelling of the rows that makes a code canonical.</p><pre class="source" tabindex="0"><code>noncomputable def canonPerm (g : GrayCodeFromZero k) : Equiv.Perm (Fin k) :=
+  Tuple.sort (firstOne g.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0aad4edeac587612">
+<h3><a href="#d-0aad4edeac587612">TopComb.GrayCode.isCanonical_permCode_canonPerm</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCanonical_permCode_canonPerm (g : GrayCodeFromZero k) :
+    IsCanonical (permCode (canonPerm g)⁻¹ g).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f6226895fbc82e4d">
+<h3><a href="#d-f6226895fbc82e4d">TopComb.GrayCode.permCode_canonPerm</a></h3>
+<pre class="source" tabindex="0"><code>theorem permCode_canonPerm (g : GrayCodeFromZero k) :
+    permCode (canonPerm g) (permCode (canonPerm g)⁻¹ g) = g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48846767dfaa3334">
+<h3><a href="#d-48846767dfaa3334">TopComb.GrayCode.canonPerm_permCode</a></h3>
+<pre class="source" tabindex="0"><code>theorem canonPerm_permCode {c : GrayCodeFromZero k} (hc : IsCanonical c.1)
+    (σ : Equiv.Perm (Fin k)) : canonPerm (permCode σ c) = σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e97713fde6070bf2">
+<h3><a href="#d-e97713fde6070bf2">TopComb.GrayCode.isEquipartingCount_comp_perm</a></h3>
+<pre class="source" tabindex="0"><code>theorem isEquipartingCount_comp_perm {d ℓ : ℕ} (v : Fin k → ℕ) (σ : Equiv.Perm (Fin k)) :
+    IsEquipartingCount d ℓ (v ∘ σ) ↔ IsEquipartingCount d ℓ v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2b905ce3e33300a">
+<h3><a href="#d-d2b905ce3e33300a">TopComb.GrayCode.canonTupleEquiv</a></h3>
+<p>Splitting off the relabelling of the rows that makes the first code canonical.</p><pre class="source" tabindex="0"><code>noncomputable def canonTupleEquiv (hj : 0 &lt; j) (P : (Fin k → ℕ) → Prop)
+    (hP : ∀ (v : Fin k → ℕ) (σ : Equiv.Perm (Fin k)), P (v ∘ σ) ↔ P v) :
+    {t : Fin j → GrayCodeFromZero k //
+        IsCanonical (t ⟨0, hj⟩).1 ∧ P (fun r =&gt; ∑ i, transitions (t i).1 r)} ×
+      Equiv.Perm (Fin k) ≃
+    {t : Fin j → GrayCodeFromZero k // P (fun r =&gt; ∑ i, transitions (t i).1 r)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76585357931b3736">
+<h3><a href="#d-76585357931b3736">TopComb.GrayCode.numEquiparting_eq_card_canonical</a></h3>
+<p>For j ≥ 1, N(j, k, d) counts the j-tuples of Gray codes from 0 with canonical first code whose transition counts sum to a vector with one entry d − ℓ and all others d.</p><pre class="source" tabindex="0"><code>theorem numEquiparting_eq_card_canonical (hj : 0 &lt; j) (d ℓ : ℕ) :
+    numEquiparting j k d ℓ = Nat.card {t : Fin j → GrayCodeFromZero k //
+      IsCanonical (t ⟨0, hj⟩).1 ∧
+        IsEquipartingCount d ℓ (fun r =&gt; ∑ i, transitions (t i).1 r)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L190">Source · L190 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-103f4219eee1bbf6">
+<h3><a href="#d-103f4219eee1bbf6">TopComb.GrayCode.canonProdPermEquiv</a></h3>
+<p>The Gray codes from 0 are the relabellings of the canonical ones, each in exactly one way.</p><pre class="source" tabindex="0"><code>noncomputable def canonProdPermEquiv (k : ℕ) :
+    {c : GrayCodeFromZero k // IsCanonical c.1} × Equiv.Perm (Fin k) ≃ GrayCodeFromZero k where
+  toFun p := permCode p.2 p.1.1
+  invFun g := (⟨permCode (canonPerm g)⁻¹ g, isCanonical_permCode_canonPerm g⟩, canonPerm g)
+  left_inv p := by
+    obtain ⟨⟨c, hc⟩, σ⟩ := p
+    have : canonPerm (permCode σ c) = σ := canonPerm_permCode hc σ
+    ext : 2
+    · simp only [this, permCode_mul, inv_mul_cancel, permCode_one]
+    · simp only [this]
+  right_inv g := permCode_canonPerm g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-544fa81e52ed1b38">
+<h3><a href="#d-544fa81e52ed1b38">TopComb.GrayCode.sum_grayCodeFromZero_eq_sum_canonical</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_grayCodeFromZero_eq_sum_canonical {M : Type*} [AddCommMonoid M]
+    (F : (Fin k → ℕ) → M) :
+    ∑ g : GrayCodeFromZero k, F (fun r =&gt; transitions g.1 r) =
+      ∑ c : {c : GrayCodeFromZero k // IsCanonical c.1}, ∑ σ : Equiv.Perm (Fin k),
+        F (fun r =&gt; transitions c.1.1 (σ.symm r))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L213">Source · L213 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L158">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d91d9d2ecba3de72">
+<h3><a href="#d-d91d9d2ecba3de72">TopComb.GrayCode.numEquiparting_succ_eq_tableSum</a></h3>
+<p>N(n + 1, k, d) as an iterated sum against histograms H₀ of the canonical Gray codes from 0 and H of all Gray codes from 0.</p><pre class="source" tabindex="0"><code>theorem numEquiparting_succ_eq_tableSum {n B d : ℕ} (ℓ : ℕ) {H₀ H : List (ℕ × ℕ)}
+    (h₀ : ∀ G, tableSum H₀ G =
+      ∑ c : {c : GrayCodeFromZero k // IsCanonical c.1},
+        G (encodeVec B fun r =&gt; transitions c.1.1 r))
+    (h : ∀ G, tableSum H G = ∑ g : GrayCodeFromZero k, G (encodeVec B fun r =&gt; transitions g.1 r))
+    (hB : (n + 1) * 2 ^ k &lt; B) (hd : d &lt; B) :
+    numEquiparting (n + 1) k d ℓ =
+      tableSum H₀ (fun u =&gt; tableSum (powT H n) (fun w =&gt; eqIndicator k B d ℓ (u + w)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Combinatorics/GrayCodeCanonical.lean#L223">Source · L223 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCode.lean#L168">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.GrayCodeTable/">TopComb.Combinatorics.GrayCodeTable</a><span class="ref muted">Mathlib.Data.Fin.Tuple.Sort</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.GrayCodeFour/">TopComb.Combinatorics.GrayCodeFour</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

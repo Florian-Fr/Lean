@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MassPartition.MomentCurve.GrayZeros · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>GrayZeros</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The zero structure of k polynomials equiparting j intervals</h1>
+<p>Let I_l = [a_l, b_l] (l &lt; j) be ordered disjoint intervals, P₁, …, P_k polynomials of degree at most d, and Q a set of points left of all intervals at which P_{r₀} vanishes, with k d = (2^k − 1) j + |Q|. The *sign matrix* signMatrix P a b records in column c of block l the sign pattern of the Pᵢ at the midpoint of the gap c of the dyadic subdivision of I_l into 2^k pieces.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MassPartition.MomentCurve.GrayZeros</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-febea3e4a51adabb">
+<h3><a href="#d-febea3e4a51adabb">TopComb.MassPartition.signMatrix</a></h3>
+<p>The sign matrix of the polynomials Pᵢ on the intervals [a_l, b_l]: column c of block l is the sign pattern at the midpoint of the gap c of the dyadic subdivision of [a_l, b_l] into 2^k pieces.</p><pre class="source" tabindex="0"><code>def signMatrix (P : Fin k → ℝ[X]) (a b : Fin j → ℝ) : Fin j → Fin (2 ^ k) → Fin k → ZMod 2 :=
+  fun l c =&gt; signVec P (dyadicMid (a l) (b l) k c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d32b36af932d05c">
+<h3><a href="#d-8d32b36af932d05c">TopComb.MassPartition.matrixRoots</a></h3>
+<p>The roots prescribed by row i of the matrix A: the dyadic point c + 1 of [a_l, b_l] whenever row i changes from column c to column c + 1 of block l, and, for i = r₀, the points of Q.</p><pre class="source" tabindex="0"><code>def matrixRoots (a b : Fin j → ℝ) (A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2) (Q : Finset ℝ)
+    (r₀ i : Fin k) : Finset ℝ :=
+  ((univ : Finset (Fin j × Fin (2 ^ k))).filter fun p =&gt;
+      ∃ h : p.2.1 + 1 &lt; 2 ^ k, A p.1 p.2 i ≠ A p.1 ⟨p.2.1 + 1, h⟩ i).image
+    (fun p =&gt; dyadicPt (a p.1) (b p.1) k (p.2.1 + 1)) ∪ if i = r₀ then Q else ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7db1699ad704eb0f">
+<h3><a href="#d-7db1699ad704eb0f">TopComb.MassPartition.mem_matrixRoots</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_matrixRoots {a b : Fin j → ℝ} {Q : Finset ℝ} {r₀ : Fin k}
+    {A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2} {i : Fin k} {z : ℝ} :
+    z ∈ matrixRoots a b A Q r₀ i ↔
+      (∃ (l : Fin j) (c : Fin (2 ^ k)) (hc : c.1 + 1 &lt; 2 ^ k),
+        A l c i ≠ A l ⟨c.1 + 1, hc⟩ i ∧ dyadicPt (a l) (b l) k (c.1 + 1) = z) ∨
+      (i = r₀ ∧ z ∈ Q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-360ae1deeb090c27">
+<h3><a href="#d-360ae1deeb090c27">TopComb.MassPartition.GrayZeros</a></h3>
+<p>The zero structure of k polynomials equiparting j intervals (arXiv:1509.02959, Lemma 4.2): every Pᵢ has degree d and d distinct roots; every root is an interior dyadic point of an interval or, for P_{r₀}, a point of Q; no point is a root of two of the polynomials; every interior dyadic point is a root; P_{r₀} vanishes on Q.</p><pre class="source" tabindex="0"><code>structure GrayZeros (P : Fin k → ℝ[X]) (a b : Fin j → ℝ) (Q : Finset ℝ) (r₀ : Fin k) (d : ℕ) :
+    Prop where
+  ne_zero : ∀ i, P i ≠ 0
+  natDegree_eq : ∀ i, (P i).natDegree = d
+  card_roots : ∀ i, (P i).roots.toFinset.card = d
+  root_cases : ∀ i z, (P i).eval z = 0 →
+    (∃ l c, 0 &lt; c ∧ c &lt; 2 ^ k ∧ z = dyadicPt (a l) (b l) k c) ∨ (i = r₀ ∧ z ∈ Q)
+  root_unique : ∀ i i&#39; z, (P i).eval z = 0 → (P i&#39;).eval z = 0 → i = i&#39;
+  dyadic_root : ∀ l c, 0 &lt; c → c &lt; 2 ^ k → ∃ i, (P i).eval (dyadicPt (a l) (b l) k c) = 0
+  root_of_mem : ∀ z ∈ Q, (P r₀).eval z = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e60234315edf33c9">
+<h3><a href="#d-e60234315edf33c9">TopComb.MassPartition.GrayZeros.eq_C_mul_rootPoly</a></h3>
+<p>The polynomials have simple roots: Pᵢ is a multiple of ∏_{z root} (X − z).</p><pre class="source" tabindex="0"><code>theorem eq_C_mul_rootPoly (h : GrayZeros P a b Q r₀ d) (i : Fin k) :
+    P i = C (P i).leadingCoeff * rootPoly (P i).roots.toFinset</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6760ee4f6fa9c0b">
+<h3><a href="#d-c6760ee4f6fa9c0b">TopComb.MassPartition.GrayZeros.eval_dyadicMid_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem eval_dyadicMid_ne_zero (h : GrayZeros P a b Q r₀ d) (hI : Intervals a b)
+    (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l) (l : Fin j) {c : ℕ} (hc : c &lt; 2 ^ k) (i : Fin k) :
+    (P i).eval (dyadicMid (a l) (b l) k c) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45fd2168a6550a9e">
+<h3><a href="#d-45fd2168a6550a9e">TopComb.MassPartition.GrayZeros.eval_ne_zero_of_mem_window</a></h3>
+<p>Between the midpoints of the gaps c and c + 1 of I_l, only the dyadic point c + 1 can be a root.</p><pre class="source" tabindex="0"><code>theorem eval_ne_zero_of_mem_window (h : GrayZeros P a b Q r₀ d) (hI : Intervals a b)
+    (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l) (l : Fin j) {c : ℕ} (hc : c + 1 &lt; 2 ^ k) (i : Fin k) {z : ℝ}
+    (hz : z ∈ Set.Icc (dyadicMid (a l) (b l) k c) (dyadicMid (a l) (b l) k (c + 1)))
+    (hne : z ≠ dyadicPt (a l) (b l) k (c + 1)) : (P i).eval z ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-babaa68220f55feb">
+<h3><a href="#d-babaa68220f55feb">TopComb.MassPartition.GrayZeros.eval_ne_zero_of_mem_chain</a></h3>
+<p>Between the last gap of I_l and the first gap of I_{l+1} there are no roots.</p><pre class="source" tabindex="0"><code>theorem eval_ne_zero_of_mem_chain (h : GrayZeros P a b Q r₀ d) (hI : Intervals a b)
+    (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l) (l : Fin j) (hl : l.1 + 1 &lt; j) (i : Fin k) {z : ℝ}
+    (hz : z ∈ Set.Icc (dyadicMid (a l) (b l) k (2 ^ k - 1))
+      (dyadicMid (a ⟨l.1 + 1, hl⟩) (b ⟨l.1 + 1, hl⟩) k 0)) : (P i).eval z ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4558a3da89634390">
+<h3><a href="#d-4558a3da89634390">TopComb.MassPartition.GrayZeros.signMatrix_succ_eq_iff</a></h3>
+<p>Bit changes are roots. Row i of the sign matrix changes from column c to column c + 1 of block l exactly when the dyadic point c + 1 of I_l is a root of Pᵢ.</p><pre class="source" tabindex="0"><code>theorem signMatrix_succ_eq_iff (h : GrayZeros P a b Q r₀ d) (hI : Intervals a b)
+    (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l) (l : Fin j) (c : Fin (2 ^ k)) (hc : c.1 + 1 &lt; 2 ^ k)
+    (i : Fin k) :
+    signMatrix P a b l c i = signMatrix P a b l ⟨c.1 + 1, hc⟩ i ↔
+      (P i).eval (dyadicPt (a l) (b l) k (c.1 + 1)) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8e4fd3a640ab75f">
+<h3><a href="#d-c8e4fd3a640ab75f">TopComb.MassPartition.GrayZeros.signMatrix_chain</a></h3>
+<p>Chaining: the last column of block l is the first column of block l + 1.</p><pre class="source" tabindex="0"><code>theorem signMatrix_chain (h : GrayZeros P a b Q r₀ d) (hI : Intervals a b)
+    (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l) (l : Fin j) (hl : l.1 + 1 &lt; j) :
+    signMatrix P a b l ⟨2 ^ k - 1, by have</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6677315009fc0d25">
+<h3><a href="#d-6677315009fc0d25">TopComb.MassPartition.GrayZeros.hammingDist_signMatrix_succ</a></h3>
+<p>Consecutive columns of a block of the sign matrix differ in exactly one bit.</p><pre class="source" tabindex="0"><code>theorem hammingDist_signMatrix_succ (h : GrayZeros P a b Q r₀ d) (hI : Intervals a b)
+    (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l) (l : Fin j) (c : Fin (2 ^ k)) (hc : c.1 + 1 &lt; 2 ^ k) :
+    hammingDist (signMatrix P a b l c) (signMatrix P a b l ⟨c.1 + 1, hc⟩) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1d5b88f0974626c">
+<h3><a href="#d-a1d5b88f0974626c">TopComb.MassPartition.GrayZeros.isGrayCode_signMatrix</a></h3>
+<p>With injective blocks, the blocks of the sign matrix are Gray codes.</p><pre class="source" tabindex="0"><code>theorem isGrayCode_signMatrix (h : GrayZeros P a b Q r₀ d) (hI : Intervals a b)
+    (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l) (l : Fin j) (hinj : Function.Injective (signMatrix P a b l)) :
+    IsGrayCode (signMatrix P a b l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L238">Source · L238 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6ef78ab8fb5f1cd">
+<h3><a href="#d-a6ef78ab8fb5f1cd">TopComb.MassPartition.GrayZeros.roots_eq</a></h3>
+<p>The roots are read off from the sign matrix: the roots of Pᵢ are those prescribed by row i of the sign matrix.</p><pre class="source" tabindex="0"><code>theorem roots_eq (h : GrayZeros P a b Q r₀ d) (hI : Intervals a b)
+    (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l) (i : Fin k) :
+    (P i).roots.toFinset = matrixRoots a b (signMatrix P a b) Q r₀ i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L246">Source · L246 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCount.lean#L75">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e1e4f977cd3432ab">
+<h3><a href="#d-e1e4f977cd3432ab">TopComb.MassPartition.concatBlocks_apply_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem concatBlocks_apply_mk {n : ℕ} (A : Fin j → Fin n → Fin k → ZMod 2) (l : Fin j)
+    (c : Fin n) (h : c.1 + n * l.1 &lt; j * n) : concatBlocks A ⟨c.1 + n * l.1, h⟩ = A l c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2db1aa71e9d87736">
+<h3><a href="#d-2db1aa71e9d87736">TopComb.MassPartition.transitionCount_eq_sum_transitions</a></h3>
+<p>For a matrix whose blocks are chained (the last column of each block is the first column of the next), the transition count of a row is the sum of its transition counts in the blocks.</p><pre class="source" tabindex="0"><code>theorem transitionCount_eq_sum_transitions {A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2}
+    (hchain : ∀ l : Fin j, ∀ h : l.1 + 1 &lt; j,
+      A l ⟨2 ^ k - 1, by have := Nat.two_pow_pos k; omega⟩ =
+        A ⟨l.1 + 1, h⟩ ⟨0, Nat.two_pow_pos k⟩) (r : Fin k) :
+    transitionCount A r = ∑ l, transitions (A l) r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L277">Source · L277 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCount.lean#L60">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7cf720ff5d665bf3">
+<h3><a href="#d-7cf720ff5d665bf3">TopComb.MassPartition.card_matrixRoots_image</a></h3>
+<p>The dyadic points at the bit changes of row i are as many as the bit changes.</p><pre class="source" tabindex="0"><code>theorem card_matrixRoots_image (hI : Intervals a b) (A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2)
+    (i : Fin k) :
+    (((univ : Finset (Fin j × Fin (2 ^ k))).filter fun p =&gt;
+      ∃ h : p.2.1 + 1 &lt; 2 ^ k, A p.1 p.2 i ≠ A p.1 ⟨p.2.1 + 1, h⟩ i).image
+      (fun p =&gt; dyadicPt (a p.1) (b p.1) k (p.2.1 + 1))).card = ∑ l, transitions (A l) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L334">Source · L334 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-19923d3e07d9869c">
+<h3><a href="#d-19923d3e07d9869c">TopComb.MassPartition.disjoint_matrixRoots_image</a></h3>
+<p>The dyadic points of the intervals are not in Q.</p><pre class="source" tabindex="0"><code>theorem disjoint_matrixRoots_image (hI : Intervals a b) (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l)
+    (A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2) (i : Fin k) :
+    Disjoint (((univ : Finset (Fin j × Fin (2 ^ k))).filter fun p =&gt;
+      ∃ h : p.2.1 + 1 &lt; 2 ^ k, A p.1 p.2 i ≠ A p.1 ⟨p.2.1 + 1, h⟩ i).image
+      (fun p =&gt; dyadicPt (a p.1) (b p.1) k (p.2.1 + 1))) Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L355">Source · L355 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54361fe61f8d6fe5">
+<h3><a href="#d-54361fe61f8d6fe5">TopComb.MassPartition.card_matrixRoots</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_matrixRoots (hI : Intervals a b) (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l)
+    (A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2) (r₀ i : Fin k) :
+    (matrixRoots a b A Q r₀ i).card =
+      ∑ l, transitions (A l) i + if i = r₀ then Q.card else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L366">Source · L366 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f63990ed86a63267">
+<h3><a href="#d-f63990ed86a63267">TopComb.MassPartition.GrayZeros.transitionCount_signMatrix</a></h3>
+<p>The transition counts of the rows of the sign matrix: d − |Q| for row r₀, d for the others.</p><pre class="source" tabindex="0"><code>theorem transitionCount_signMatrix (h : GrayZeros P a b Q r₀ d) (hI : Intervals a b)
+    (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l) (i : Fin k) :
+    transitionCount (signMatrix P a b) i = d - if i = r₀ then Q.card else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L382">Source · L382 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e51098dadf481eea">
+<h3><a href="#d-e51098dadf481eea">TopComb.MassPartition.GrayZeros.isEquipartingMatrix_signMatrix</a></h3>
+<p>The sign matrix is equiparting (Definition 1.1 of arXiv:1509.02959 with ℓ = |Q|), if its blocks are injective.</p><pre class="source" tabindex="0"><code>theorem isEquipartingMatrix_signMatrix (h : GrayZeros P a b Q r₀ d) (hI : Intervals a b)
+    (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l) (hinj : ∀ l, Function.Injective (signMatrix P a b l)) :
+    IsEquipartingMatrix d Q.card (signMatrix P a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L392">Source · L392 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCount.lean#L70">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d3cf7c082e39fa42">
+<h3><a href="#d-d3cf7c082e39fa42">TopComb.MassPartition.GrayZeros.measureReal_signRegion</a></h3>
+<p>Lemma 4.1 of arXiv:1509.02959, analytic part: the zero structure with injective blocks of the sign matrix equiparts every interval.</p><pre class="source" tabindex="0"><code>theorem measureReal_signRegion (h : GrayZeros P a b Q r₀ d) (hI : Intervals a b)
+    (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l) (hinj : ∀ l, Function.Injective (signMatrix P a b l))
+    (l : Fin j) (β : Fin k → ZMod 2) :
+    volume.real (signRegion P (a l) (b l) β) = (b l - a l) / 2 ^ k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L401">Source · L401 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCount.lean#L80">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1e51f527c8d02a8a">
+<h3><a href="#d-1e51f527c8d02a8a">TopComb.MassPartition.GrayZeros.of_measureReal_signRegion</a></h3>
+<p>Lemma 4.2 of arXiv:1509.02959, analytic part. Let P₁, …, P_k be nonzero of degree at most d, let P_{r₀} vanish on a set Q left of the ordered disjoint intervals I_l, with k d = (2^k − 1) j + |Q|, and let every region of every interval have measure |I_l|/2^k. Then the roots have the zero structure GrayZeros and the blocks of the sign matrix are injective.</p><pre class="source" tabindex="0"><code>theorem of_measureReal_signRegion (hI : Intervals a b) (hP : ∀ i, P i ≠ 0)
+    (hdeg : ∀ i, (P i).natDegree ≤ d) (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l)
+    (hQ : ∀ z ∈ Q, (P r₀).eval z = 0) (hd : k * d = (2 ^ k - 1) * j + Q.card)
+    (hreg : ∀ l β, volume.real (signRegion P (a l) (b l) β) = (b l - a l) / 2 ^ k) :
+    GrayZeros P a b Q r₀ d ∧ ∀ l, Function.Injective (signMatrix P a b l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L416">Source · L416 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCount.lean#L65">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f3592b0a0fae7552">
+<h3><a href="#d-f3592b0a0fae7552">TopComb.MassPartition.dyadicPt_mem_matrixRoots_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem dyadicPt_mem_matrixRoots_iff (hI : Intervals a b) (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l)
+    {A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2} {r₀ i : Fin k} (l : Fin j) (c : Fin (2 ^ k))
+    (hc : c.1 + 1 &lt; 2 ^ k) :
+    dyadicPt (a l) (b l) k (c.1 + 1) ∈ matrixRoots a b A Q r₀ i ↔
+      A l c i ≠ A l ⟨c.1 + 1, hc⟩ i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L551">Source · L551 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-458b5c15b62f5074">
+<h3><a href="#d-458b5c15b62f5074">TopComb.MassPartition.rowSign</a></h3>
+<p>The sign of the polynomial of row i: it makes the first column of the first block the sign pattern at the midpoint of the first gap.</p><pre class="source" tabindex="0"><code>def rowSign (a b : Fin j → ℝ) (A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2) (Q : Finset ℝ)
+    (r₀ i : Fin k) : ℝ :=
+  if h : 0 &lt; j then
+    if signBit ((rootPoly (matrixRoots a b A Q r₀ i)).eval
+        (dyadicMid (a ⟨0, h⟩) (b ⟨0, h⟩) k 0)) = A ⟨0, h⟩ ⟨0, Nat.two_pow_pos k⟩ i then 1 else -1
+  else 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L573">Source · L573 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0f84a0091816e63c">
+<h3><a href="#d-0f84a0091816e63c">TopComb.MassPartition.matrixPoly</a></h3>
+<p>The polynomials of a matrix: Pᵢ = ± ∏ (X − z) over the roots prescribed by row i.</p><pre class="source" tabindex="0"><code>def matrixPoly (a b : Fin j → ℝ) (A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2) (Q : Finset ℝ)
+    (r₀ : Fin k) : Fin k → ℝ[X] :=
+  fun i =&gt; C (rowSign a b A Q r₀ i) * rootPoly (matrixRoots a b A Q r₀ i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L581">Source · L581 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67021eca72d0d13e">
+<h3><a href="#d-67021eca72d0d13e">TopComb.MassPartition.rowSign_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowSign_ne_zero (a b : Fin j → ℝ) (A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2)
+    (Q : Finset ℝ) (r₀ i : Fin k) : rowSign a b A Q r₀ i ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L585">Source · L585 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc596c91d90b63f2">
+<h3><a href="#d-bc596c91d90b63f2">TopComb.MassPartition.eval_matrixPoly_eq_zero_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem eval_matrixPoly_eq_zero_iff (a b : Fin j → ℝ) (A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2)
+    (Q : Finset ℝ) (r₀ i : Fin k) (z : ℝ) :
+    (matrixPoly a b A Q r₀ i).eval z = 0 ↔ z ∈ matrixRoots a b A Q r₀ i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L589">Source · L589 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9fbc1c69fc4536e4">
+<h3><a href="#d-9fbc1c69fc4536e4">TopComb.MassPartition.zmod_two_eq_of_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem zmod_two_eq_of_iff {x y x&#39; y&#39; : ZMod 2} (h : x = y ↔ x&#39; = y&#39;) (hx : x = x&#39;) : y = y&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L594">Source · L594 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-269d2601cb215ba7">
+<h3><a href="#d-269d2601cb215ba7">TopComb.MassPartition.grayZeros_matrixPoly</a></h3>
+<p>Lemma 4.1 of arXiv:1509.02959, polynomial part. The polynomials of an |Q|-equiparting matrix A (with |Q| ≤ d) have the zero structure, and their sign matrix is A.</p><pre class="source" tabindex="0"><code>theorem grayZeros_matrixPoly (hI : Intervals a b) (hQa : ∀ z ∈ Q, ∀ l, z ≤ a l)
+    {A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2} {r₀ : Fin k} (hgray : ∀ l, IsGrayCode (A l))
+    (hchain : ∀ l : Fin j, ∀ h : l.1 + 1 &lt; j,
+      A l ⟨2 ^ k - 1, by have := Nat.two_pow_pos k; omega⟩ =
+        A ⟨l.1 + 1, h⟩ ⟨0, Nat.two_pow_pos k⟩)
+    (hcount : ∀ i, transitionCount A i + (if i = r₀ then Q.card else 0) = d) :
+    GrayZeros (matrixPoly a b A Q r₀) a b Q r₀ d ∧ signMatrix (matrixPoly a b A Q r₀) a b = A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MassPartition/MomentCurve/GrayZeros.lean#L602">Source · L602 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/GrayCount.lean#L85">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MassPartition.MomentCurve.SignRegions/">TopComb.MassPartition.MomentCurve.SignRegions</a><a class="ref" href="../../modules/TopComb.Combinatorics.GrayCode/">TopComb.Combinatorics.GrayCode</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MassPartition.MomentCurve.GrayCount/">TopComb.MassPartition.MomentCurve.GrayCount</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

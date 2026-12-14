@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.Crushing · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span>/</span>Crushing</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>Crushings: Lemma B.1 of arXiv:1706.04876</h1>
+<p>A crushing from a metric space X onto a subset A (Hausmann) is a continuous map F : X × [0, 1] → X with F(x, 1) = x, F(x, 0) ∈ A, F(a, t) = a for a ∈ A, and d(F(x, t&#39;), F(y, t&#39;)) ≤ d(F(x, t), F(y, t)) for t&#39; ≤ t (Crushing). It has bounded speed c when d(F(x, t), F(x, t&#39;)) ≤ c |t − t&#39;|. Lemma B.1: then the inclusions VR^m(A; r) → VR^m(X; r) and Č^m(A; r) → Č^m(X; r) are homotopy equivalences, with homotopy inverse induced by f₀ = F(·, 0), and the homotopy t ↦ f̃_t induced by f_t = F(·, t).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.Crushing</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ae9a4866819b8477">
+<h3><a href="#d-ae9a4866819b8477">MetricReconstruction.Crushing</a></h3>
+<p>A crushing from X onto A ⊆ X (Hausmann).</p><pre class="source" tabindex="0"><code>structure Crushing (X : Type*) [MetricSpace X] (A : Set X) where
+   
+  toFun : X → unitInterval → X
+  continuous_toFun : Continuous fun p : X × unitInterval =&gt; toFun p.1 p.2
+  map_one : ∀ x, toFun x 1 = x
+  map_zero_mem : ∀ x, toFun x 0 ∈ A
+  map_mem : ∀ a ∈ A, ∀ t, toFun a t = a
+  dist_le : ∀ x y : X, ∀ t t&#39; : unitInterval, t&#39; ≤ t →
+    dist (toFun x t&#39;) (toFun y t&#39;) ≤ dist (toFun x t) (toFun y t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-658810543d6ad507">
+<h3><a href="#d-658810543d6ad507">MetricReconstruction.Crushing.BoundedSpeed</a></h3>
+<p>A crushing has bounded speed c if d(F(x, t), F(x, t&#39;)) ≤ c |t − t&#39;|.</p><pre class="source" tabindex="0"><code>def BoundedSpeed (c : NNReal) : Prop :=
+  ∀ x : X, ∀ t t&#39; : unitInterval, dist (F.toFun x t) (F.toFun x t&#39;) ≤ c * |(t : ℝ) - t&#39;|</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c7ecf260610a40fd">
+<h3><a href="#d-c7ecf260610a40fd">MetricReconstruction.Crushing.dist_toFun_le</a></h3>
+<p>Each f_t is 1-Lipschitz.</p><pre class="source" tabindex="0"><code>theorem dist_toFun_le (x y : X) (t : unitInterval) :
+    dist (F.toFun x t) (F.toFun y t) ≤ dist x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1b80cbb171ec07f">
+<h3><a href="#d-b1b80cbb171ec07f">MetricReconstruction.Crushing.retraction</a></h3>
+<p>The retraction f₀ : X → A.</p><pre class="source" tabindex="0"><code>def retraction (x : X) : A := ⟨F.toFun x 0, F.map_zero_mem x⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b05654fe39521637">
+<h3><a href="#d-b05654fe39521637">MetricReconstruction.Crushing.retraction_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem retraction_val (a : A) : F.retraction a = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18efacb33ac4351a">
+<h3><a href="#d-18efacb33ac4351a">MetricReconstruction.continuous_crushingMap</a></h3>
+<p>(t, μ) ↦ f̃_t(μ) is continuous: d(f̃_t μ, f̃_{t&#39;} μ&#39;) ≤ d(μ, μ&#39;) + c |t − t&#39;|.</p><pre class="source" tabindex="0"><code>theorem continuous_crushingMap :
+    Continuous fun p : unitInterval × ComplexThickening KX =&gt;
+      ComplexThickening.map (F.toFun · p.1) (hF p.1) p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6de9bf115a7e2f2">
+<h3><a href="#d-b6de9bf115a7e2f2">MetricReconstruction.crushingInclusion</a></h3>
+<p>The inclusion K_A^m → K_X^m induced by A ⊆ X.</p><pre class="source" tabindex="0"><code>def crushingInclusion : C(ComplexThickening KA, ComplexThickening KX) :=
+  ⟨ComplexThickening.map Subtype.val hι,
+    (ComplexThickening.lipschitzWith_map (c := 1) (LipschitzWith.of_dist_le_mul fun x y =&gt; by
+      simp [Subtype.dist_eq]) hι).continuous⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d107383ab08d26a">
+<h3><a href="#d-9d107383ab08d26a">MetricReconstruction.crushingRetraction</a></h3>
+<p>The map f̃₀ : K_X^m → K_A^m induced by f₀.</p><pre class="source" tabindex="0"><code>def crushingRetraction : C(ComplexThickening KX, ComplexThickening KA) :=
+  ⟨ComplexThickening.map F.retraction h₀,
+    (ComplexThickening.lipschitzWith_map (c := 1) (LipschitzWith.of_dist_le_mul fun x y =&gt; by
+      rw [NNReal.coe_one, one_mul]; exact F.dist_toFun_le x y 0) h₀).continuous⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57ba7edfa52411bc">
+<h3><a href="#d-57ba7edfa52411bc">MetricReconstruction.crushingHomotopyEquiv</a></h3>
+<p>The inclusion K_A^m → K_X^m is a homotopy equivalence with homotopy inverse f̃₀, for a crushing of bounded speed from X onto A, when the inclusion, every f_t and f₀ send faces to faces (the argument of Lemma B.1 of arXiv:1706.04876).</p><pre class="source" tabindex="0"><code>def crushingHomotopyEquiv : ComplexThickening KA ≃ₕ ComplexThickening KX</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/Audit.lean#L714">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c8760b4b6e885940">
+<h3><a href="#d-c8760b4b6e885940">MetricReconstruction.image_mem_vietorisRipsLt_of_dist_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_mem_vietorisRipsLt_of_dist_le (hσ : σ ∈ vietorisRipsLt X r) :
+    σ.image g ∈ vietorisRipsLt Y r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-605e076d9edcf0ff">
+<h3><a href="#d-605e076d9edcf0ff">MetricReconstruction.image_mem_vietorisRipsLe_of_dist_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_mem_vietorisRipsLe_of_dist_le (hσ : σ ∈ vietorisRipsLe X r) :
+    σ.image g ∈ vietorisRipsLe Y r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd2a6bfeff7656dc">
+<h3><a href="#d-fd2a6bfeff7656dc">MetricReconstruction.image_mem_cechLt_of_dist_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_mem_cechLt_of_dist_le (hσ : σ ∈ cechLt X r) : σ.image g ∈ cechLt Y r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93d482a49ee80286">
+<h3><a href="#d-93d482a49ee80286">MetricReconstruction.image_mem_cechLe_of_dist_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_mem_cechLe_of_dist_le (hσ : σ ∈ cechLe X r) : σ.image g ∈ cechLe Y r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-869574c64d5c0341">
+<h3><a href="#d-869574c64d5c0341">MetricReconstruction.Crushing.dist_retraction_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem Crushing.dist_retraction_le (x y : X) :
+    dist (F.retraction x) (F.retraction y) ≤ dist x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L197">Source · L197 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d26db38671a9ee9">
+<h3><a href="#d-2d26db38671a9ee9">MetricReconstruction.lemma_B_1_vietorisRipsLt</a></h3>
+<p>Lemma B.1 of arXiv:1706.04876 for VR_&lt;: for a crushing of bounded speed from X onto A, the inclusion VR^m_&lt;(A; r) → VR^m_&lt;(X; r) is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem lemma_B_1_vietorisRipsLt :
+    ∃ e : ComplexThickening (vietorisRipsLt A r) ≃ₕ ComplexThickening (vietorisRipsLt X r),
+      ∀ μ, (e.toFun μ).1 = FiniteProbability.map Subtype.val μ.1</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-2d26db38671a9ee9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L205">Source · L205 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/Audit.lean#L723">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-838e57c223426dcb">
+<h3><a href="#d-838e57c223426dcb">MetricReconstruction.lemma_B_1_vietorisRipsLe</a></h3>
+<p>Lemma B.1 of arXiv:1706.04876 for VR_≤: for a crushing of bounded speed from X onto A, the inclusion VR^m_≤(A; r) → VR^m_≤(X; r) is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem lemma_B_1_vietorisRipsLe :
+    ∃ e : ComplexThickening (vietorisRipsLe A r) ≃ₕ ComplexThickening (vietorisRipsLe X r),
+      ∀ μ, (e.toFun μ).1 = FiniteProbability.map Subtype.val μ.1</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-838e57c223426dcb/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L216">Source · L216 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/Audit.lean#L732">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b6635437951ccfde">
+<h3><a href="#d-b6635437951ccfde">MetricReconstruction.lemma_B_1_cechLt</a></h3>
+<p>Lemma B.1 of arXiv:1706.04876 for Č_&lt;: for a crushing of bounded speed from X onto A, the inclusion Č^m_&lt;(A; r) → Č^m_&lt;(X; r) is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem lemma_B_1_cechLt :
+    ∃ e : ComplexThickening (cechLt A r) ≃ₕ ComplexThickening (cechLt X r),
+      ∀ μ, (e.toFun μ).1 = FiniteProbability.map Subtype.val μ.1</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-b6635437951ccfde/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/Audit.lean#L741">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3cac2c4601854917">
+<h3><a href="#d-3cac2c4601854917">MetricReconstruction.lemma_B_1_cechLe</a></h3>
+<p>Lemma B.1 of arXiv:1706.04876 for Č_≤: for a crushing of bounded speed from X onto A, the inclusion Č^m_≤(A; r) → Č^m_≤(X; r) is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem lemma_B_1_cechLe :
+    ∃ e : ComplexThickening (cechLe A r) ≃ₕ ComplexThickening (cechLe X r),
+      ∀ μ, (e.toFun μ).1 = FiniteProbability.map Subtype.val μ.1</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-3cac2c4601854917/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/MetricReconstruction/Crushing.lean#L238">Source · L238 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1706.04876/Audit.lean#L750">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MetricThickening.Complex/">TopComb.MetricThickening.Complex</a><span class="ref muted">Mathlib.Topology.Homotopy.Equiv</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.Completeness/">MetricReconstruction.Completeness</a><a class="ref" href="../../modules/MetricReconstruction.CrushingExamples/">MetricReconstruction.CrushingExamples</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

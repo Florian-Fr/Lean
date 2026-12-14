@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Nerve.NerveLemma · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>NerveLemma</nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The nerve lemma</h1>
+<p>* TopComb.Nerve.nonempty_homotopyEquiv_nerve: the nerve lemma for finite covers by subcomplexes (Theorem 10.6 of Björner, *Topological methods*; Theorem 4.3 of arXiv:1005.0538): let P be a finite precomplex covered by subcomplexes U i, i ∈ ι finite, such that every nonempty intersection ⋂ i ∈ τ, U i (τ nonempty) has contractible polyhedron. Then the polyhedron of P is homotopy equivalent to the polyhedron of the nerve of the cover, the vendored AbstractSimplicialComplex.nerve of the face sets (U…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Nerve.NerveLemma</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/NerveLemma.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-aaaf4484063fcb25">
+<h3><a href="#d-aaaf4484063fcb25">TopComb.Nerve.map_orderComplex_orderDual</a></h3>
+<p>The order complex of the opposite poset, relabeled along ofDual, is the order complex.</p><pre class="source" tabindex="0"><code>theorem map_orderComplex_orderDual (X : Type*) [PartialOrder X] [DecidableEq X] :
+    (orderComplex Xᵒᵈ).toPreAbstractSimplicialComplex.map
+        (OrderDual.ofDual.toEmbedding : Xᵒᵈ ↪ X) =
+      (orderComplex X).toPreAbstractSimplicialComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/NerveLemma.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9460e26c2be2adbf">
+<h3><a href="#d-9460e26c2be2adbf">TopComb.Nerve.orderComplexOrderDualHomeomorph</a></h3>
+<p>The order complexes of a poset and of its opposite have homeomorphic polyhedra.</p><pre class="source" tabindex="0"><code>def orderComplexOrderDualHomeomorph (X : Type*) [PartialOrder X] [DecidableEq X] :
+    Poly (orderComplex Xᵒᵈ).toPreAbstractSimplicialComplex ≃ₜ
+      Poly (orderComplex X).toPreAbstractSimplicialComplex :=
+  (relabelHomeomorph _ _).trans (congrHomeomorph (map_orderComplex_orderDual X))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/NerveLemma.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3824389343fbd757">
+<h3><a href="#d-3824389343fbd757">TopComb.Nerve.mem_iInf_finset</a></h3>
+<p>A face of ⨅ i ∈ τ, U i is a nonempty set that is a face of every U i, i ∈ τ.</p><pre class="source" tabindex="0"><code>theorem mem_iInf_finset {ι : Type*} {U : ι → PreAbstractSimplicialComplex α} {τ : Finset ι}
+    {σ : Finset α} : σ ∈ ⨅ i ∈ τ, U i ↔ σ.Nonempty ∧ ∀ i ∈ τ, σ ∈ U i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/NerveLemma.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f09590173a5a22f0">
+<h3><a href="#d-f09590173a5a22f0">TopComb.Nerve.coverFaceOrderHom</a></h3>
+<p>The map σ ↦ {i | σ ∈ U i} from the face poset of P to the opposite of the face poset of the nerve of a finite cover of P (arXiv:1005.0538, proof of Theorem 4.3).</p><pre class="source" tabindex="0"><code>def coverFaceOrderHom [Fintype ι] (hU : ∀ i, (U i).faces.Nonempty)
+    (hcover : ∀ σ ∈ P, ∃ i, σ ∈ U i) :
+    Face P →o (Face (nerve (fun i =&gt; (U i).faces) hU).toPreAbstractSimplicialComplex)ᵒᵈ where
+  toFun σ := OrderDual.toDual ⟨Finset.univ.filter fun i =&gt; σ.1 ∈ U i, by
+    obtain ⟨i, hi⟩ := hcover σ.1 σ.2
+    refine ⟨⟨i, Finset.mem_filter.2 ⟨Finset.mem_univ i, hi⟩⟩, σ.1, ?_⟩
+    simp only [Set.mem_iInter, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact fun j hj =&gt; hj⟩
+  monotone&#39; σ σ&#39; h := by
+    change (⟨_, _⟩ : Face _) ≤ ⟨_, _⟩
+    refine face_le_iff.2 fun i hi =&gt; ?_
+    rw [Finset.mem_filter] at hi ⊢
+    exact ⟨hi.1, ((U i).isRelLowerSet_faces hi.2).2 (face_le_iff.1 h)
+      (P.isRelLowerSet_faces σ.2).1⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/NerveLemma.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae797d646f4b3aa7">
+<h3><a href="#d-ae797d646f4b3aa7">TopComb.Nerve.mem_coverFaceOrderHom_iff</a></h3>
+<p>i lies in the image of σ under coverFaceOrderHom iff σ is a face of U i.</p><pre class="source" tabindex="0"><code>theorem mem_coverFaceOrderHom_iff [Fintype ι] (hU : ∀ i, (U i).faces.Nonempty)
+    (hcover : ∀ σ ∈ P, ∃ i, σ ∈ U i) (σ : Face P) (i : ι) :
+    i ∈ (OrderDual.ofDual (coverFaceOrderHom hU hcover σ)).1 ↔ σ.1 ∈ U i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/NerveLemma.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-170c826e6d9d2775">
+<h3><a href="#d-170c826e6d9d2775">TopComb.Nerve.coverFiberOrderIso</a></h3>
+<p>The fiber of coverFaceOrderHom over a face τ of the nerve is the face poset of ⋂ i ∈ τ, U i (arXiv:1005.0538, proof of Theorem 4.3).</p><pre class="source" tabindex="0"><code>def coverFiberOrderIso [Fintype ι] (hUP : ∀ i, U i ≤ P) (hU : ∀ i, (U i).faces.Nonempty)
+    (hcover : ∀ σ ∈ P, ∃ i, σ ∈ U i)
+    (y : (Face (nerve (fun i =&gt; (U i).faces) hU).toPreAbstractSimplicialComplex)ᵒᵈ) :
+    {σ : Face P // coverFaceOrderHom hU hcover σ ≤ y} ≃o
+      Face (⨅ i ∈ (OrderDual.ofDual y).1, U i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/NerveLemma.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14bcbbc398768fc1">
+<h3><a href="#d-14bcbbc398768fc1">TopComb.Nerve.nonempty_homotopyEquiv_nerve</a></h3>
+<p>The nerve lemma for finite covers by subcomplexes (Theorem 10.6 of Björner, *Topological methods*; Theorem 4.3 of arXiv:1005.0538): if the finite precomplex P is the union of subcomplexes U i, i ∈ ι finite, and every nonempty intersection ⋂ i ∈ τ, U i (that is, every face τ of the nerve) has contractible polyhedron, then the polyhedron of P is homotopy equivalent to the polyhedron of the nerve of the cover.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_nerve [Finite ι] (hP : P.faces.Finite) (hUP : ∀ i, U i ≤ P)
+    (hcover : ∀ σ ∈ P, ∃ i, σ ∈ U i) (hU : ∀ i, (U i).faces.Nonempty)
+    (hcontr : ∀ τ ∈ nerve (fun i =&gt; (U i).faces) hU, ContractibleSpace (Poly (⨅ i ∈ τ, U i))) :
+    Nonempty (Poly P ≃ₕ Poly (nerve (fun i =&gt; (U i).faces) hU).toPreAbstractSimplicialComplex)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/NerveLemma.lean#L145">Source · L145 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Nerve.lean#L321">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-182da135d13e8fc1">
+<h3><a href="#d-182da135d13e8fc1">TopComb.Nerve.nonempty_homotopyEquiv_realization_nerve</a></h3>
+<p>The nerve lemma (Theorem 10.6 of Björner, *Topological methods*) for a finite simplicial complex K covered by subcomplexes, as a homotopy equivalence of realizations.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_realization_nerve [Finite ι] {K : AbstractSimplicialComplex α}
+    (hK : K.faces.Finite) (hUK : ∀ i, U i ≤ K.toPreAbstractSimplicialComplex)
+    (hcover : ∀ σ ∈ K, ∃ i, σ ∈ U i) (hU : ∀ i, (U i).faces.Nonempty)
+    (hcontr : ∀ τ ∈ nerve (fun i =&gt; (U i).faces) hU, ContractibleSpace (Poly (⨅ i ∈ τ, U i))) :
+    Nonempty (Realization K ≃ₕ Realization (nerve (fun i =&gt; (U i).faces) hU))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Nerve/NerveLemma.lean#L164">Source · L164 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Nerve.lean#L328">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Nerve.FiberLemma/">TopComb.Nerve.FiberLemma</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.MetricComplex/">PaperLib.AlgebraicTopology.SimplicialComplex.MetricComplex</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NerveArcs.Models/">NerveArcs.Models</a><a class="ref" href="../../modules/EuclideanRips.Sampling/">EuclideanRips.Sampling</a><a class="ref" href="../../modules/SignRank.Background/">SignRank.Background</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

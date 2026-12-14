@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignRank.SignComplex · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/SignRank/">SignRank</a><span>/</span>SignComplex</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2604.01510 &nbsp; / &nbsp; Module</span>
+<h1>The sign complex as an abstract simplicial complex</h1>
+<p>The sign complex S(A) of a partial sign matrix as a Mathlib AbstractSimplicialComplex on its vertices, the signed columns hit by some signed row (Vert A), with the free simplicial involution j^± ↦ j^∓ (flipMap A, and signInvolution A in the form of arXiv:2609.10402).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SignRank.SignComplex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-021880ebffd2134e">
+<h3><a href="#d-021880ebffd2134e">SignRank.hit_flip_right</a></h3>
+<pre class="source" tabindex="0"><code>theorem hit_flip_right (A : I → J → ℝ) (a : Label I) (x : Label J) :
+    Sign.hit A a (flip J x) ↔ Sign.hit A (flip I a) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c095d41067f25fc">
+<h3><a href="#d-9c095d41067f25fc">SignRank.not_hit_flip</a></h3>
+<p>No signed row hits both x and its negative.</p><pre class="source" tabindex="0"><code>theorem not_hit_flip {A : I → J → ℝ} {a : Label I} {x : Label J} (h : Sign.hit A a x) :
+    ¬ Sign.hit A a (flip J x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-afb2eea0c6b89136">
+<h3><a href="#d-afb2eea0c6b89136">SignRank.Vert</a></h3>
+<p>The vertices of S(A): the signed columns hit by some signed row.</p><pre class="source" tabindex="0"><code>abbrev Vert (A : I → J → ℝ) : Type _ := {x : Label J // ∃ a : Label I, Sign.hit A a x}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-963b0a6ca544f2f7">
+<h3><a href="#d-963b0a6ca544f2f7">SignRank.signComplex</a></h3>
+<p>The sign complex S(A) as an abstract simplicial complex on its vertices: the nonempty sets of vertices hit by one signed row.</p><pre class="source" tabindex="0"><code>def signComplex (A : I → J → ℝ) : AbstractSimplicialComplex (Vert A) where
+  faces := {σ | σ.Nonempty ∧ ∃ a : Label I, ∀ x ∈ σ, Sign.hit A a x.1}
+  isRelLowerSet_faces := fun {_} ⟨_, a, ha⟩ =&gt;
+    ⟨‹_›, fun _ hτ hτne =&gt; ⟨hτne, a, fun x hx =&gt; ha x (hτ hx)⟩⟩
+  singleton_mem v := ⟨Finset.singleton_nonempty v, v.2.choose, fun x hx =&gt; by
+    rw [Finset.mem_singleton.mp hx]
+    exact v.2.choose_spec⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-034eff0d8454ea11">
+<h3><a href="#d-034eff0d8454ea11">SignRank.mem_signComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_signComplex {A : I → J → ℝ} {σ : Finset (Vert A)} :
+    σ ∈ signComplex A ↔ σ.Nonempty ∧ ∃ a : Label I, ∀ x ∈ σ, Sign.hit A a x.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37f638dab9405006">
+<h3><a href="#d-37f638dab9405006">SignRank.vflip</a></h3>
+<p>The vertex involution j^± ↦ j^∓.</p><pre class="source" tabindex="0"><code>def vflip (A : I → J → ℝ) (x : Vert A) : Vert A :=
+  ⟨flip J x.1, flip I x.2.choose, (Sign.hit_flip A _ _).mpr x.2.choose_spec⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0dea931d9e424632">
+<h3><a href="#d-0dea931d9e424632">SignRank.vflip_val</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem vflip_val (A : I → J → ℝ) (x : Vert A) : (vflip A x).1 = flip J x.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20f018dce8883210">
+<h3><a href="#d-20f018dce8883210">SignRank.vflip_vflip</a></h3>
+<pre class="source" tabindex="0"><code>theorem vflip_vflip (A : I → J → ℝ) (x : Vert A) : vflip A (vflip A x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21cd866189dfd4fb">
+<h3><a href="#d-21cd866189dfd4fb">SignRank.vflip_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem vflip_injective (A : I → J → ℝ) : Function.Injective (vflip A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f2983c1257a8a52">
+<h3><a href="#d-4f2983c1257a8a52">SignRank.image_vflip_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_vflip_mem [DecidableEq J] {A : I → J → ℝ} {σ : Finset (Vert A)}
+    (h : σ ∈ signComplex A) : σ.image (vflip A) ∈ signComplex A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6bf4c3b444d85bbe">
+<h3><a href="#d-6bf4c3b444d85bbe">SignRank.flipMap</a></h3>
+<p>The free involution of S(A) as a simplicial map.</p><pre class="source" tabindex="0"><code>def flipMap [DecidableEq J] (A : I → J → ℝ) :
+    PreAbstractSimplicialComplex.SimplicialMap (signComplex A).toPreAbstractSimplicialComplex
+      (signComplex A).toPreAbstractSimplicialComplex where
+  toFun := vflip A
+  map_face&#39; _ h := image_vflip_mem h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b3e9ac515c33f00">
+<h3><a href="#d-5b3e9ac515c33f00">SignRank.flipMap_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem flipMap_apply [DecidableEq J] (A : I → J → ℝ) (x : Vert A) :
+    flipMap A x = vflip A x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-efbc776f5423e21b">
+<h3><a href="#d-efbc776f5423e21b">SignRank.vflip_not_mem</a></h3>
+<p>The action is free: no face contains a vertex and its negative.</p><pre class="source" tabindex="0"><code>theorem vflip_not_mem {A : I → J → ℝ} {σ : Finset (Vert A)} (h : σ ∈ signComplex A)
+    {v : Vert A} (hv : v ∈ σ) : vflip A v ∉ σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e675ddc7585bbc69">
+<h3><a href="#d-e675ddc7585bbc69">SignRank.signInvolution</a></h3>
+<p>S(A) with its free involution, as a free simplicial involution in the sense of arXiv:2609.10402.</p><pre class="source" tabindex="0"><code>def signInvolution {I J : Type} [DecidableEq J] (A : I → J → ℝ) :
+    Algorithms.Involution (signComplex A) where
+  s := ⟨vflip A, vflip A, vflip_vflip A, vflip_vflip A⟩
+  ss := vflip_vflip A
+  simplicial _ h := image_vflip_mem h
+  noPair _ h _ hv := vflip_not_mem h hv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a67f3c5a3d78d6fe">
+<h3><a href="#d-a67f3c5a3d78d6fe">SignRank.signInvolution_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem signInvolution_map {I J : Type} [DecidableEq J] (A : I → J → ℝ) :
+    (signInvolution A).map = (flipMap A).realizationMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de2ef70dab82bc46">
+<h3><a href="#d-de2ef70dab82bc46">SignRank.points_mem_range</a></h3>
+<p>A point of Sign.points A is a point of the realization of signComplex A, written in barycentric coordinates.</p><pre class="source" tabindex="0"><code>theorem points_mem_range (A : I → J → ℝ) (p : Sign.points A) :
+    (fun v : Vert A =&gt; p.1 v.1) ∈
+      range fun x : (signComplex A).Realization =&gt; (x.1 : Vert A → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d8af582280aaea2e">
+<h3><a href="#d-d8af582280aaea2e">SignRank.finite_faces_signComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_faces_signComplex (A : I → J → ℝ) : (signComplex A).faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a1f0af5c4c630f8">
+<h3><a href="#d-1a1f0af5c4c630f8">SignRank.realizationOfPoints</a></h3>
+<p>The barycentric realization Sign.points A mapped into the realization of signComplex A (a homeomorphism onto it).</p><pre class="source" tabindex="0"><code>def realizationOfPoints (A : I → J → ℝ) : C(Sign.points A, (signComplex A).Realization) :=
+  ⟨fun p =&gt; ((signComplex A).realizationHomeomorphRange (finite_faces_signComplex A)).symm
+      ⟨_, points_mem_range A p⟩,
+    ((signComplex A).realizationHomeomorphRange (finite_faces_signComplex A)).symm.continuous.comp
+      ((continuous_pi fun v =&gt; (continuous_apply v.1).comp continuous_subtype_val).subtype_mk _)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c7790e12e1a4b4a4">
+<h3><a href="#d-c7790e12e1a4b4a4">SignRank.realizationOfPoints_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem realizationOfPoints_apply (A : I → J → ℝ) (p : Sign.points A) (v : Vert A) :
+    (realizationOfPoints A p).1 v = p.1 v.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b383c673853992db">
+<h3><a href="#d-b383c673853992db">SignRank.realizationOfPoints_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem realizationOfPoints_neg [DecidableEq J] (A : I → J → ℝ) (p : Sign.points A) :
+    realizationOfPoints A (Sign.neg A p) =
+      (flipMap A).realizationMap (realizationOfPoints A p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fad22de716b6e81f">
+<h3><a href="#d-fad22de716b6e81f">SignRank.indexLE_neg_of_flipMap</a></h3>
+<p>An index bound for the realization of signComplex A with its free involution is one for the sign complex Sign.points A.</p><pre class="source" tabindex="0"><code>theorem indexLE_neg_of_flipMap [DecidableEq J] {A : I → J → ℝ} {d : ℕ}
+    (h : IndexLE (flipMap A).realizationMap d) : IndexLE (Sign.neg A) d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/SignRank/SignComplex.lean#L175">Source · L175 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2604.01510/Audit.lean#L309">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2604.01510/">A Z2-Topological Framework for Sign-rank Lower Bounds</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SignRank.Defs/">SignRank.Defs</a><a class="ref" href="../../modules/TopComb.Index.Subdivision/">TopComb.Index.Subdivision</a><a class="ref" href="../../modules/TopologicalFLM.FacetAction/">TopologicalFLM.FacetAction</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SignRank.ChainHeight/">SignRank.ChainHeight</a><a class="ref" href="../../modules/SignRank.ProjectivePlane/">SignRank.ProjectivePlane</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

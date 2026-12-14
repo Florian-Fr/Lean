@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairSplittings.Cliques · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/FairSplittings/">FairSplittings</a><span>/</span>Cliques</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1809.03268 &nbsp; / &nbsp; Module</span>
+<h1>Splittings in unions of cliques and a path</h1>
+<p>The deleted-product obstruction of Blagojević, Matschke, and Ziegler supplies the form of Theorem 5.2 used in arXiv:1809.03268. Vertex permutations identify arbitrary disjoint cliques with blocks of the standard BMZ coloring.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import FairSplittings.Cliques</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Cliques.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-64fceaf21a61c508">
+<h3><a href="#d-64fceaf21a61c508">FairSplittings.IsCliqueUnion</a></h3>
+<p>A graph consisting of n disjoint cliques of size q - 1 and one isolated vertex.</p><pre class="source" tabindex="0"><code>def IsCliqueUnion (G : SimpleGraph V) (q n : ℕ) : Prop :=
+  ∃ C : Fin n → Finset V,
+    (∀ i, (C i).card = q - 1) ∧
+    (∀ i j, i ≠ j → Disjoint (C i) (C j)) ∧
+    (∀ v w, G.Adj v w ↔ v ≠ w ∧ ∃ i, v ∈ C i ∧ w ∈ C i) ∧
+    (univ \ univ.biUnion C).card = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Cliques.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d0a158b9cd6c81d">
+<h3><a href="#d-5d0a158b9cd6c81d">FairSplittings.IsCliqueSubunion</a></h3>
+<p>A graph consisting of pairwise disjoint cliques of size q - 1 and isolated vertices.</p><pre class="source" tabindex="0"><code>def IsCliqueSubunion (G : SimpleGraph V) (q : ℕ) : Prop :=
+  ∃ (t : ℕ) (C : Fin t → Finset V),
+    (∀ i, (C i).card = q - 1) ∧
+    (∀ i j, i ≠ j → Disjoint (C i) (C j)) ∧
+    ∀ v w, G.Adj v w ↔ v ≠ w ∧ ∃ i, v ∈ C i ∧ w ∈ C i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Cliques.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8c3b6b32fa74934d">
+<h3><a href="#d-8c3b6b32fa74934d">FairSplittings.IsCliqueUnion.to_subunion</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCliqueUnion.to_subunion {G : SimpleGraph V} (hG : IsCliqueUnion G q n) :
+    IsCliqueSubunion G q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Cliques.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d62626f141733d6">
+<h3><a href="#d-9d62626f141733d6">FairSplittings.not_exists_srMap_zero</a></h3>
+<p>A tuple of distinct singleton vertices cannot be mapped to a zero-dimensional representation sphere.</p><pre class="source" tabindex="0"><code>theorem not_exists_srMap_zero (G : SimpleGraph (Fin (N + 1))) (hqN : q ≤ N + 1) :
+    ¬ ∃ F, IsSrMap tupAct tupAct (PiK (indCx G) (fun _ : Fin q =&gt; N)) (SW q 0) F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Cliques.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a1b01ddc83cf127">
+<h3><a href="#d-0a1b01ddc83cf127">FairSplittings.not_exists_srMap_of_bmz_embedding</a></h3>
+<p>A vertex embedding that sends graph edges into BMZ color classes transports the deleted-product obstruction.</p><pre class="source" tabindex="0"><code>theorem not_exists_srMap_of_bmz_embedding (hq : q.Prime) (hd : 1 ≤ d)
+    (G : SimpleGraph (Fin (N + 1)))
+    (e : Fin ((q - 1) * (d + 1) + 1) ↪ Fin (N + 1))
+    (he : ∀ v w, G.Adj (e v) (e w) → bmzCol q d v = bmzCol q d w) :
+    ¬ ∃ F, IsSrMap tupAct tupAct (PiK (indCx G) (fun _ : Fin q =&gt; N)) (SW q d) F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Cliques.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-781980d5bbca4c28">
+<h3><a href="#d-781980d5bbca4c28">FairSplittings.exists_bmz_permutation_of_cliques</a></h3>
+<p>Disjoint cliques can be assigned to any sufficiently large collection of standard blocks.</p><pre class="source" tabindex="0"><code>theorem exists_bmz_permutation_of_cliques
+    (G : SimpleGraph (Fin ((q - 1) * (d + 1) + 1)))
+    (C : Fin t → Finset (Fin ((q - 1) * (d + 1) + 1)))
+    (hcard : ∀ i, (C i).card = q - 1)
+    (hdisj : ∀ i j, i ≠ j → Disjoint (C i) (C j))
+    (hedges : ∀ v w, G.Adj v w → ∃ i, v ∈ C i ∧ w ∈ C i) (ht : t ≤ d + 1) :
+    ∃ e : Equiv.Perm (Fin ((q - 1) * (d + 1) + 1)),
+      ∀ v w, G.Adj (e v) (e w) → bmzCol q d v = bmzCol q d w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Cliques.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4cb92b08caed5d91">
+<h3><a href="#d-4cb92b08caed5d91">FairSplittings.theorem_5_2_prod</a></h3>
+<p>Theorem 5.2 of arXiv:1809.03268 in deleted-product form.</p><pre class="source" tabindex="0"><code>theorem theorem_5_2_prod (hq : q.Prime) (hn : 1 ≤ n)
+    (G : SimpleGraph (Fin ((q - 1) * n + 1))) (hG : IsCliqueUnion G q n) :
+    ¬ ∃ F, IsSrMap tupAct tupAct
+      (PiK (indCx G) (fun _ : Fin q =&gt; (q - 1) * n)) (SW q (n - 1)) F</code></pre>
+<div class="actions">
+<a href="../../results/1809.03268/d-4cb92b08caed5d91/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Cliques.lean#L145">Source · L145 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/Audit.lean#L213">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7a2257109fdef77a">
+<h3><a href="#d-7a2257109fdef77a">FairSplittings.not_exists_srMap_cliqueSubunion</a></h3>
+<p>The same obstruction holds when there are fewer disjoint cliques.</p><pre class="source" tabindex="0"><code>theorem not_exists_srMap_cliqueSubunion (hq : q.Prime) (hn : 1 ≤ n)
+    (G : SimpleGraph (Fin ((q - 1) * n + 1))) (hG : IsCliqueSubunion G q) :
+    ¬ ∃ F, IsSrMap tupAct tupAct
+      (PiK (indCx G) (fun _ : Fin q =&gt; (q - 1) * n)) (SW q (n - 1)) F</code></pre>
+<div class="actions">
+<a href="../../results/1809.03268/d-7a2257109fdef77a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Cliques.lean#L162">Source · L162 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/Audit.lean#L221">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-609ba1dfe135f33b">
+<h3><a href="#d-609ba1dfe135f33b">FairSplittings.theorem_5_3_b</a></h3>
+<p>Theorem 5.3(b) of arXiv:1809.03268: the edge-disjoint union of a path and pairwise disjoint cliques of size q - 1, for prime q, has an almost fair splitting by independent sets.</p><pre class="source" tabindex="0"><code>theorem theorem_5_3_b (hq : q.Prime) (hn : m + 1 ≤ n)
+    (G P C : SimpleGraph (Fin ((q - 1) * n + 1)))
+    (c : Fin ((q - 1) * n + 1) → Fin m)
+    (hV : ∀ j, q - 1 ≤ (part c j).card)
+    (hP : IsSimplePath P) (hC : IsCliqueSubunion C q)
+    (hG : G = P ⊔ C) (_hdisjoint : Disjoint P C) :
+    ∃ S : Fin q → Finset (Fin ((q - 1) * n + 1)), (∀ i, IsIndep G (S i)) ∧
+      IsAlmostFairSplitting c S</code></pre>
+<div class="actions">
+<a href="../../results/1809.03268/d-609ba1dfe135f33b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/FairSplittings/Cliques.lean#L199">Source · L199 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1809.03268/Audit.lean#L229">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1809.03268/">Fair splittings by independent sets in sparse graphs</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1809.03268/">Fair splittings by independent sets in sparse graphs</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/FairSplittings.Path/">FairSplittings.Path</a><a class="ref" href="../../modules/TopComb.ColoredTverberg.Core/">TopComb.ColoredTverberg.Core</a><a class="ref" href="../../modules/TopComb.Prescribable.Exact/">TopComb.Prescribable.Exact</a><span class="ref muted">Mathlib.Logic.Equiv.Fintype</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

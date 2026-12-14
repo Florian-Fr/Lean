@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NerveArcs.Realization · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/NerveArcs/">NerveArcs</a><span>/</span>Realization</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1410.4336 &nbsp; / &nbsp; Module</span>
+<h1>Realizations of arc-nerve isomorphisms and restrictions</h1>
+<p>Simplicial equivalences induce homeomorphisms of realizations and equivalences of flag closures. Relabeling a vertex restriction identifies its polyhedron with the corresponding full subcomplex. Inclusion homotopy equivalences of those polyhedra give the realized vertex inclusions.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NerveArcs.Realization</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/Realization.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9ed94c2502fda104">
+<h3><a href="#d-9ed94c2502fda104">NerveArcs.simplicialEquivRealizationHomeomorph</a></h3>
+<p>A simplicial equivalence induces a homeomorphism of weak realizations.</p><pre class="source" tabindex="0"><code>def simplicialEquivRealizationHomeomorph
+    (e : SimplicialEquiv K.toPreAbstractSimplicialComplex L.toPreAbstractSimplicialComplex) :
+    Realization K ≃ₜ Realization L :=
+  e.toSimplicialMap.realizationHomeomorph e.symm.toSimplicialMap
+    (by
+      apply DFunLike.ext
+      intro x
+      rw [SimplicialMap.comp_apply, SimplicialMap.coe_id]
+      exact e.symm_apply_apply x)
+    (by
+      apply DFunLike.ext
+      intro x
+      rw [SimplicialMap.comp_apply, SimplicialMap.coe_id]
+      exact e.apply_symm_apply x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/Realization.lean#L27">Source · L27 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L714">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-102c46ea36ff3711">
+<h3><a href="#d-102c46ea36ff3711">NerveArcs.simplicialEquivRealizationHomeomorph_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplicialEquivRealizationHomeomorph_apply
+    (e : SimplicialEquiv K.toPreAbstractSimplicialComplex L.toPreAbstractSimplicialComplex)
+    (x : Realization K) :
+    simplicialEquivRealizationHomeomorph e x = e.toSimplicialMap.realizationMap x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/Realization.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f024016368bbfd89">
+<h3><a href="#d-f024016368bbfd89">NerveArcs.oneSkeletonEquiv</a></h3>
+<p>A simplicial equivalence gives an isomorphism of the one-skeletons.</p><pre class="source" tabindex="0"><code>def oneSkeletonEquiv
+    (e : SimplicialEquiv K.toPreAbstractSimplicialComplex L.toPreAbstractSimplicialComplex) :
+    K.oneSkeleton ≃g L.oneSkeleton where
+  toEquiv := e.toEquiv
+  map_rel_iff&#39; {i j} := by
+    classical
+    rw [AbstractSimplicialComplex.oneSkeleton_adj, AbstractSimplicialComplex.oneSkeleton_adj]
+    refine and_congr e.toEquiv.injective.ne_iff ?_
+    change ({e i, e j} : Finset κ) ∈ L.toPreAbstractSimplicialComplex ↔
+      ({i, j} : Finset ι) ∈ K.toPreAbstractSimplicialComplex
+    simpa only [Finset.map_insert, Finset.map_singleton, Equiv.coe_toEmbedding,
+      SimplicialEquiv.coe_toEquiv] using e.map_mem_iff ({i, j} : Finset ι)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/Realization.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-22ca0b255a1313dc">
+<h3><a href="#d-22ca0b255a1313dc">NerveArcs.flagClosureEquiv</a></h3>
+<p>A simplicial equivalence induces an equivalence of the clique complexes of the one-skeletons.</p><pre class="source" tabindex="0"><code>def flagClosureEquiv
+    (e : SimplicialEquiv K.toPreAbstractSimplicialComplex L.toPreAbstractSimplicialComplex) :
+    SimplicialEquiv K.flagClosure.toPreAbstractSimplicialComplex
+      L.flagClosure.toPreAbstractSimplicialComplex :=
+  (oneSkeletonEquiv e).toCliqueComplexEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/Realization.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L723">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bdd0438079e5024e">
+<h3><a href="#d-bdd0438079e5024e">NerveArcs.flagClosureEquiv_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem flagClosureEquiv_apply
+    (e : SimplicialEquiv K.toPreAbstractSimplicialComplex L.toPreAbstractSimplicialComplex)
+    (i : ι) : flagClosureEquiv e i = e i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/Realization.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18b3505e65365984">
+<h3><a href="#d-18b3505e65365984">NerveArcs.map_restrict_eq_fullSub</a></h3>
+<p>Mapping a vertex restriction into the original vertex type gives the full subcomplex.</p><pre class="source" tabindex="0"><code>theorem map_restrict_eq_fullSub (K : AbstractSimplicialComplex ι) (S : Set ι) :
+    (K.restrict S).toPreAbstractSimplicialComplex.map (Function.Embedding.subtype (· ∈ S)) =
+      fullSub K.toPreAbstractSimplicialComplex S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/Realization.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e67174575de87dff">
+<h3><a href="#d-e67174575de87dff">NerveArcs.restrictPolyHomeomorph</a></h3>
+<p>The polyhedron of the restriction is homeomorphic to the polyhedron of the full subcomplex on the original ambient vertex type.</p><pre class="source" tabindex="0"><code>def restrictPolyHomeomorph (K : AbstractSimplicialComplex ι) (S : Set ι) :
+    Poly (K.restrict S).toPreAbstractSimplicialComplex ≃ₜ
+      Poly (fullSub K.toPreAbstractSimplicialComplex S) :=
+  (relabelHomeomorph _ (Function.Embedding.subtype (· ∈ S))).trans
+    (congrHomeomorph (map_restrict_eq_fullSub K S))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/Realization.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L732">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d2c48071b3e5743c">
+<h3><a href="#d-d2c48071b3e5743c">NerveArcs.restrictPolyHomeomorph_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictPolyHomeomorph_val (K : AbstractSimplicialComplex ι) (S : Set ι)
+    (x : Poly (K.restrict S).toPreAbstractSimplicialComplex) :
+    (restrictPolyHomeomorph K S x).1.1 = Finsupp.mapDomain (Subtype.val : S → ι) x.1.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/Realization.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-226e8860a8db1066">
+<h3><a href="#d-226e8860a8db1066">NerveArcs.realizationHomeomorph_val</a></h3>
+<p>The identification of a realization with its polyhedron preserves barycentric coordinates.</p><pre class="source" tabindex="0"><code>theorem realizationHomeomorph_val (K : AbstractSimplicialComplex ι) (x : Realization K) :
+    (realizationHomeomorph K x).1.1 = x.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/Realization.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1bbc07a1ac292b0">
+<h3><a href="#d-b1bbc07a1ac292b0">NerveArcs.realizationHomeomorph_symm_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem realizationHomeomorph_symm_val (K : AbstractSimplicialComplex ι)
+    (x : Poly K.toPreAbstractSimplicialComplex) :
+    ((realizationHomeomorph K).symm x).1 = x.1.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/Realization.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1b952c7e993982c">
+<h3><a href="#d-b1b952c7e993982c">NerveArcs.exists_homotopyEquiv_restrictInclusion</a></h3>
+<p>An inclusion homotopy equivalence for a full subcomplex gives a homotopy equivalence whose forward map is exactly the simplicial realization of the vertex inclusion.</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_restrictInclusion (K : AbstractSimplicialComplex ι) (S : Set ι)
+    (h : InclusionHomotopyEquiv (fullSub K.toPreAbstractSimplicialComplex S)
+      K.toPreAbstractSimplicialComplex) :
+    ∃ e : Realization (K.restrict S) ≃ₕ Realization K,
+      e.toFun = (K.restrictInclusion S).realizationMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/NerveArcs/Realization.lean#L116">Source · L116 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1410.4336/Audit.lean#L741">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1410.4336/">Nerve complexes of circular arcs</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NerveArcs.Reduction/">NerveArcs.Reduction</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NerveArcs.Main/">NerveArcs.Main</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

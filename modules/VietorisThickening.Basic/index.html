@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VietorisThickening.Basic · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/VietorisThickening/">VietorisThickening</a><span>/</span>Basic</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2206.08812 &nbsp; / &nbsp; Module</span>
+<h1>Vietoris complexes, Vietoris thickenings and masses of sets: Section 2 of arXiv:2206.08812</h1>
+<p>H. Adams, F. Frick, Ž. Virk, *Vietoris thickenings and complexes have isomorphic homotopy groups*. For a cover 𝒰 = (U i)_{i : ι} of a metric space X, the Vietoris complex 𝒱(𝒰) has as faces the nonempty finite sets contained in some U i (vietorisComplex), and the Vietoris thickening 𝒱^m(𝒰) is its metric thickening, the space of finitely supported probability laws whose support lies in some U i, with the first Wasserstein metric (TopComb.ComplexThickening). A cover is uniformly bounded if the dist…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import VietorisThickening.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0c8934886af910dc">
+<h3><a href="#d-0c8934886af910dc">VietorisThickening.vietorisComplex</a></h3>
+<p>The Vietoris complex 𝒱(𝒰) of a cover: the nonempty finite sets contained in a set of the cover.</p><pre class="source" tabindex="0"><code>def vietorisComplex (U : ι → Set X) (hU : ⋃ i, U i = univ) : AbstractSimplicialComplex X where
+  faces := {σ | σ.Nonempty ∧ ∃ i, (σ : Set X) ⊆ U i}
+  isRelLowerSet_faces := fun _ ⟨hσ, i, hi⟩ =&gt;
+    ⟨hσ, fun _ hτσ hτ =&gt; ⟨hτ, i, (Finset.coe_subset.mpr hτσ).trans hi⟩⟩
+  singleton_mem x := by
+    obtain ⟨i, hi⟩ := mem_iUnion.mp (hU ▸ mem_univ x : x ∈ ⋃ i, U i)
+    exact ⟨Finset.singleton_nonempty x, i, by simpa using hi⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a8a39fecdff6ed5">
+<h3><a href="#d-0a8a39fecdff6ed5">VietorisThickening.mem_vietorisComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_vietorisComplex {U : ι → Set X} {hU : ⋃ i, U i = univ} {σ : Finset X} :
+    σ ∈ vietorisComplex U hU ↔ σ.Nonempty ∧ ∃ i, (σ : Set X) ⊆ U i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6170f2de7f79019f">
+<h3><a href="#d-6170f2de7f79019f">VietorisThickening.Thickening</a></h3>
+<p>The Vietoris thickening 𝒱^m(𝒰).</p><pre class="source" tabindex="0"><code>abbrev Thickening (U : ι → Set X) (hU : ⋃ i, U i = univ) : Type _ :=
+  ComplexThickening (vietorisComplex U hU)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-845e9e2762702b45">
+<h3><a href="#d-845e9e2762702b45">VietorisThickening.UniformlyBounded</a></h3>
+<p>A cover is uniformly bounded if the distances within its sets have a common bound.</p><pre class="source" tabindex="0"><code>def UniformlyBounded (U : ι → Set X) : Prop :=
+  ∃ D, ∀ i, ∀ x ∈ U i, ∀ y ∈ U i, dist x y ≤ D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56dc371c15d7a7a8">
+<h3><a href="#d-56dc371c15d7a7a8">VietorisThickening.M</a></h3>
+<p>M_Y: the finitely supported probability laws supported in Y.</p><pre class="source" tabindex="0"><code>def M (Y : Set X) : Set (FiniteProbability X) := {μ | (μ.weights.support : Set X) ⊆ Y}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53cf48d857e473af">
+<h3><a href="#d-53cf48d857e473af">VietorisThickening.mem_M</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_M {Y : Set X} {μ : FiniteProbability X} :
+    μ ∈ M Y ↔ (μ.weights.support : Set X) ⊆ Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-88b72861d358c33f">
+<h3><a href="#d-88b72861d358c33f">VietorisThickening.M_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem M_mono {Y Z : Set X} (h : Y ⊆ Z) : M Y ⊆ M Z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7156334c5e5bf90b">
+<h3><a href="#d-7156334c5e5bf90b">VietorisThickening.M_inter</a></h3>
+<pre class="source" tabindex="0"><code>theorem M_inter (Y Z : Set X) : M (Y ∩ Z) = M Y ∩ M Z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34cd162051ce4e33">
+<h3><a href="#d-34cd162051ce4e33">VietorisThickening.M_iInter</a></h3>
+<pre class="source" tabindex="0"><code>theorem M_iInter {κ : Type*} (Y : κ → Set X) : M (⋂ k, Y k) = ⋂ k, M (Y k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f585e157ebc7dd0b">
+<h3><a href="#d-f585e157ebc7dd0b">VietorisThickening.dirac_mem_M</a></h3>
+<pre class="source" tabindex="0"><code>theorem dirac_mem_M {Y : Set X} {x : X} : FiniteProbability.dirac x ∈ M Y ↔ x ∈ Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7baaea8319cdc02c">
+<h3><a href="#d-7baaea8319cdc02c">VietorisThickening.M_nonempty</a></h3>
+<pre class="source" tabindex="0"><code>theorem M_nonempty {Y : Set X} : (M Y).Nonempty ↔ Y.Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0bb847fba7cabbc">
+<h3><a href="#d-b0bb847fba7cabbc">VietorisThickening.FiniteProbability.mass</a></h3>
+<p>The mass μ(Y) of a set: the integral of its indicator.</p><pre class="source" tabindex="0"><code>def mass (μ : FiniteProbability X) (Y : Set X) : ℝ := linearExt (Y.indicator 1) μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c5c0530943cad2b">
+<h3><a href="#d-2c5c0530943cad2b">VietorisThickening.FiniteProbability.mass_eq_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem mass_eq_sum (μ : FiniteProbability X) (Y : Set X) [DecidablePred (· ∈ Y)] :
+    mass μ Y = ∑ x ∈ μ.weights.support with x ∈ Y, μ.weights x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b01d889097b67077">
+<h3><a href="#d-b01d889097b67077">VietorisThickening.FiniteProbability.mass_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem mass_nonneg (μ : FiniteProbability X) (Y : Set X) : 0 ≤ mass μ Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-068984b9fc0fc175">
+<h3><a href="#d-068984b9fc0fc175">VietorisThickening.FiniteProbability.mass_le_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem mass_le_one (μ : FiniteProbability X) (Y : Set X) : mass μ Y ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a23f857e514c822a">
+<h3><a href="#d-a23f857e514c822a">VietorisThickening.FiniteProbability.mass_of_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem mass_of_subset {μ : FiniteProbability X} {Y : Set X} (h : μ ∈ M Y) : mass μ Y = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f8014a275641956">
+<h3><a href="#d-4f8014a275641956">VietorisThickening.FiniteProbability.mass_compl</a></h3>
+<pre class="source" tabindex="0"><code>theorem mass_compl (μ : FiniteProbability X) (Y : Set X) : mass μ Yᶜ = 1 - mass μ Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e3e31b7fea2905b">
+<h3><a href="#d-4e3e31b7fea2905b">VietorisThickening.FiniteProbability.mass_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem mass_mono (μ : FiniteProbability X) {Y Z : Set X} (h : Y ⊆ Z) : mass μ Y ≤ mass μ Z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30ca325b09d5be31">
+<h3><a href="#d-30ca325b09d5be31">VietorisThickening.FiniteProbability.mass_mix</a></h3>
+<pre class="source" tabindex="0"><code>theorem mass_mix (s : unitInterval) (μ ν : FiniteProbability X) (Y : Set X) :
+    mass (mix s μ ν) Y = (1 - (s : ℝ)) * mass μ Y + s * mass ν Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbf61c25a7827a87">
+<h3><a href="#d-cbf61c25a7827a87">VietorisThickening.FiniteProbability.exists_mem_support_of_mass_pos</a></h3>
+<p>A law of positive mass on Y has a support point in Y.</p><pre class="source" tabindex="0"><code>theorem exists_mem_support_of_mass_pos {μ : FiniteProbability X} {Y : Set X}
+    (h : 0 &lt; mass μ Y) : ∃ x ∈ μ.weights.support, x ∈ Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-340170cb640e2fc9">
+<h3><a href="#d-340170cb640e2fc9">VietorisThickening.FiniteProbability.mass_eq_zero</a></h3>
+<p>The mass of a set that contains no support point vanishes.</p><pre class="source" tabindex="0"><code>theorem mass_eq_zero {μ : FiniteProbability X} {Y : Set X}
+    (h : ∀ x ∈ μ.weights.support, x ∉ Y) : mass μ Y = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8e8f5ecbfff89ff">
+<h3><a href="#d-e8e8f5ecbfff89ff">VietorisThickening.FiniteProbability.mass_sub_mul_le_dist</a></h3>
+<p>Moving the mass μ(U) − ν(U) out of U costs at least ε per unit when every point of supp μ ∩ U is at distance at least ε from the complement of U.</p><pre class="source" tabindex="0"><code>theorem mass_sub_mul_le_dist {μ ν : FiniteProbability X} {U : Set X} {ε : ℝ} (hε : 0 ≤ ε)
+    (hsep : ∀ x ∈ μ.weights.support, x ∈ U → ∀ y ∉ U, ε ≤ dist x y) :
+    (mass μ U - mass ν U) * ε ≤ dist μ ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4aab5e20fa7ef11">
+<h3><a href="#d-f4aab5e20fa7ef11">VietorisThickening.FiniteProbability.exists_pos_sep</a></h3>
+<p>A positive separation from the complement for the finitely many points of s in an open set.</p><pre class="source" tabindex="0"><code>theorem exists_pos_sep (s : Finset X) {U : Set X} (hU : IsOpen U) :
+    ∃ ε &gt; 0, ∀ x ∈ s, x ∈ U → ∀ y ∉ U, ε ≤ dist x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L188">Source · L188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40b38392863e532b">
+<h3><a href="#d-40b38392863e532b">VietorisThickening.FiniteProbability.lt_mass_of_dist_lt</a></h3>
+<p>A law within (μ(U) − p) ε of μ has mass more than p on U when the points of supp μ ∩ U are at distance at least ε from the complement of U.</p><pre class="source" tabindex="0"><code>theorem lt_mass_of_dist_lt {μ ν : FiniteProbability X} {U : Set X} {ε p : ℝ} (hε : 0 &lt; ε)
+    (hsep : ∀ x ∈ μ.weights.support, x ∈ U → ∀ y ∉ U, ε ≤ dist x y)
+    (h : dist μ ν &lt; (mass μ U - p) * ε) : p &lt; mass ν U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-75a21e613af6aa7d">
+<h3><a href="#d-75a21e613af6aa7d">VietorisThickening.FiniteProbability.isOpen_lt_mass</a></h3>
+<p>Having mass more than p on an open set is an open condition.</p><pre class="source" tabindex="0"><code>theorem isOpen_lt_mass {U : Set X} (hU : IsOpen U) (p : ℝ) :
+    IsOpen {μ : FiniteProbability X | p &lt; mass μ U}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L215">Source · L215 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-adf5faeec1974401">
+<h3><a href="#d-adf5faeec1974401">VietorisThickening.ripsCover</a></h3>
+<p>The cover 𝒰_r of X by the open sets of diameter less than r.</p><pre class="source" tabindex="0"><code>def ripsCover (r : ℝ) : {V : Set X // IsOpen V ∧ Bornology.IsBounded V ∧ diam V &lt; r} → Set X :=
+  Subtype.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L228">Source · L228 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ba0b0d5b2d09c04">
+<h3><a href="#d-9ba0b0d5b2d09c04">VietorisThickening.iUnion_ripsCover</a></h3>
+<pre class="source" tabindex="0"><code>theorem iUnion_ripsCover {r : ℝ} (hr : 0 &lt; r) : ⋃ i, ripsCover X r i = univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L231">Source · L231 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1bee261b2c08e7f3">
+<h3><a href="#d-1bee261b2c08e7f3">VietorisThickening.uniformlyBounded_ripsCover</a></h3>
+<pre class="source" tabindex="0"><code>theorem uniformlyBounded_ripsCover (r : ℝ) : UniformlyBounded (ripsCover X r)</code></pre>
+<div class="actions">
+<a href="../../results/2206.08812/d-1bee261b2c08e7f3/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L235">Source · L235 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/Audit.lean#L122">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d2a64235eec292a5">
+<h3><a href="#d-d2a64235eec292a5">VietorisThickening.vietorisComplex_ripsCover</a></h3>
+<p>The Vietoris–Rips complex VR(X; r) (finite sets of diameter less than r) is the Vietoris complex of the cover by the open sets of diameter less than r.</p><pre class="source" tabindex="0"><code>theorem vietorisComplex_ripsCover {r : ℝ} (hr : 0 &lt; r) :
+    vietorisComplex (ripsCover X r) (iUnion_ripsCover hr) = vietorisRipsLtComplex X hr</code></pre>
+<div class="actions">
+<a href="../../results/2206.08812/d-d2a64235eec292a5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L240">Source · L240 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/Audit.lean#L115">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ab869b9656e34caf">
+<h3><a href="#d-ab869b9656e34caf">VietorisThickening.ballCover</a></h3>
+<p>The cover of X by the open balls of radius r, indexed by their centers.</p><pre class="source" tabindex="0"><code>def ballCover (r : ℝ) : X → Set X := fun x =&gt; ball x r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L276">Source · L276 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-234f0d8fc81c16c0">
+<h3><a href="#d-234f0d8fc81c16c0">VietorisThickening.iUnion_ballCover</a></h3>
+<pre class="source" tabindex="0"><code>theorem iUnion_ballCover {r : ℝ} (hr : 0 &lt; r) : ⋃ x, ballCover X r x = univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L278">Source · L278 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec30c6a451b3c095">
+<h3><a href="#d-ec30c6a451b3c095">VietorisThickening.uniformlyBounded_ballCover</a></h3>
+<pre class="source" tabindex="0"><code>theorem uniformlyBounded_ballCover (r : ℝ) : UniformlyBounded (ballCover X r)</code></pre>
+<div class="actions">
+<a href="../../results/2206.08812/d-ec30c6a451b3c095/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L281">Source · L281 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/Audit.lean#L143">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9371289e887fd636">
+<h3><a href="#d-9371289e887fd636">VietorisThickening.vietorisComplex_ballCover</a></h3>
+<p>The Čech complex Č(X; r) (finite sets whose open r-balls meet) is the Vietoris complex of the cover by open r-balls.</p><pre class="source" tabindex="0"><code>theorem vietorisComplex_ballCover {r : ℝ} (hr : 0 &lt; r) :
+    vietorisComplex (ballCover X r) (iUnion_ballCover hr) = cechLtComplex X hr</code></pre>
+<div class="actions">
+<a href="../../results/2206.08812/d-9371289e887fd636/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L290">Source · L290 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/Audit.lean#L129">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b81aba306cd9f22b">
+<h3><a href="#d-b81aba306cd9f22b">VietorisThickening.nerve_ballCover</a></h3>
+<p>The Čech complex Č(X; r) is the nerve of the cover by open r-balls.</p><pre class="source" tabindex="0"><code>theorem nerve_ballCover {r : ℝ} (hr : 0 &lt; r) :
+    AbstractSimplicialComplex.nerve (ballCover X r) (fun x =&gt; ⟨x, mem_ball_self hr⟩) =
+      cechLtComplex X hr</code></pre>
+<div class="actions">
+<a href="../../results/2206.08812/d-b81aba306cd9f22b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/VietorisThickening/Basic.lean#L299">Source · L299 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2206.08812/Audit.lean#L136">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2206.08812/">Vietoris thickenings and complexes have isomorphic homotopy groups</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/2206.08812/">Vietoris thickenings and complexes have isomorphic homotopy groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MetricThickening.Complex/">TopComb.MetricThickening.Complex</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.MetricComplex/">PaperLib.AlgebraicTopology.SimplicialComplex.MetricComplex</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/VietorisThickening.Coupling/">VietorisThickening.Coupling</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

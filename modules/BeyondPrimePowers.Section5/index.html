@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeyondPrimePowers.Section5 · TopComb</title>
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/BeyondPrimePowers/">BeyondPrimePowers</a><span>/</span>Section5</nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2005.05251 &nbsp; / &nbsp; Module</span>
+<h1>Section 5: linear complexes of stable sets</h1>
+<p>Fix q ≥ 1. A set τ of natural numbers is q-stable if any two of its elements differ by at least q (IsLinStable). The complexes of §5 of arXiv:2005.05251 are downward closures (closurePre) of families of stable sets:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import BeyondPrimePowers.Section5</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-89e092bef7241155">
+<h3><a href="#d-89e092bef7241155">BeyondPrimePowers.IsLinStable</a></h3>
+<p>A set of natural numbers is q-stable if any two of its elements differ by at least q.</p><pre class="source" tabindex="0"><code>def IsLinStable (q : ℕ) (τ : Finset ℕ) : Prop := ∀ i ∈ τ, ∀ j ∈ τ, i &lt; j → i + q ≤ j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d34663aec830b6e">
+<h3><a href="#d-0d34663aec830b6e">BeyondPrimePowers.IsCycStable</a></h3>
+<p>A subset of {1, …, p} is cyclically q-stable (as a subset of ℤ/p) if any two of its elements have cyclic distance at least q. Lib&#39;s TopComb.IsStable is the same notion on Fin p, with the vertices 0, …, p − 1.</p><pre class="source" tabindex="0"><code>def IsCycStable (q p : ℕ) (τ : Finset ℕ) : Prop :=
+  ∀ i ∈ τ, ∀ j ∈ τ, i &lt; j → i + q ≤ j ∧ j + q ≤ i + p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3bfebc5fa219dd4">
+<h3><a href="#d-f3bfebc5fa219dd4">BeyondPrimePowers.closurePre</a></h3>
+<p>The downward closure of a family G of finite sets: the nonempty subsets of its members.</p><pre class="source" tabindex="0"><code>def closurePre (G : Finset ℕ → Prop) : PreAbstractSimplicialComplex ℕ where
+  faces := {σ | σ.Nonempty ∧ ∃ τ, σ ⊆ τ ∧ G τ}
+  isRelLowerSet_faces := by
+    rintro σ ⟨hne, τ, hστ, hτ⟩
+    exact ⟨hne, fun ρ hρσ hρ =&gt; ⟨hρ, τ, hρσ.trans hστ, hτ⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd8e5d3399c2f0ba">
+<h3><a href="#d-bd8e5d3399c2f0ba">BeyondPrimePowers.mem_closurePre</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_closurePre {G : Finset ℕ → Prop} {σ : Finset ℕ} :
+    σ ∈ closurePre G ↔ σ.Nonempty ∧ ∃ τ, σ ⊆ τ ∧ G τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa37e0705ba9be0f">
+<h3><a href="#d-fa37e0705ba9be0f">BeyondPrimePowers.LinGood</a></h3>
+<p>The q-stable subsets of {lo, …, hi} with at least a elements.</p><pre class="source" tabindex="0"><code>def LinGood (q a lo hi : ℕ) (τ : Finset ℕ) : Prop := τ ⊆ Icc lo hi ∧ IsLinStable q τ ∧ a ≤ τ.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5e48b2385725755">
+<h3><a href="#d-b5e48b2385725755">BeyondPrimePowers.linStablePre</a></h3>
+<p>The complex L^a on {lo, …, hi} of §5: q-stable sets that extend to a q-stable subset of {lo, …, hi} with at least a elements. The paper&#39;s L^a_r is linStablePre q a 1 r, and L_r is linStablePre q 0 1 r.</p><pre class="source" tabindex="0"><code>def linStablePre (q a lo hi : ℕ) : PreAbstractSimplicialComplex ℕ := closurePre (LinGood q a lo hi)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b34f0346ae9e8bb">
+<h3><a href="#d-3b34f0346ae9e8bb">BeyondPrimePowers.cycStablePre</a></h3>
+<p>The complex C^a_p of §5 on the vertices 1, …, p (for ℤ/p): cyclically q-stable sets that extend to a cyclically q-stable set with at least a elements.</p><pre class="source" tabindex="0"><code>def cycStablePre (q a p : ℕ) : PreAbstractSimplicialComplex ℕ :=
+  closurePre fun τ =&gt; τ ⊆ Icc 1 p ∧ IsCycStable q p τ ∧ a ≤ τ.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f618d0de4fb2f302">
+<h3><a href="#d-f618d0de4fb2f302">BeyondPrimePowers.eq_bot_iff_forall</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_bot_iff_forall {P : PreAbstractSimplicialComplex ℕ} : P = ⊥ ↔ ∀ σ, σ ∉ P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de25cdeacbfbdf49">
+<h3><a href="#d-de25cdeacbfbdf49">BeyondPrimePowers.closurePre_sup</a></h3>
+<pre class="source" tabindex="0"><code>theorem closurePre_sup (G H : Finset ℕ → Prop) :
+    closurePre G ⊔ closurePre H = closurePre fun τ =&gt; G τ ∨ H τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-55d3b72a7a2b48c3">
+<h3><a href="#d-55d3b72a7a2b48c3">BeyondPrimePowers.linStablePre_add</a></h3>
+<p>The translate L^a_r + s of the paper is L^a on {1 + s, …, r + s}.</p><pre class="source" tabindex="0"><code>theorem linStablePre_add (q a lo hi s : ℕ) :
+    linStablePre q a (lo + s) (hi + s) = (linStablePre q a lo hi).map (· + s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L97">Source · L97 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/Audit.lean#L147">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a089c85187198a07">
+<h3><a href="#d-a089c85187198a07">BeyondPrimePowers.linStar</a></h3>
+<p>The faces of L^a on {lo, …, hi} that extend to a set containing i.</p><pre class="source" tabindex="0"><code>def linStar (q a lo hi i : ℕ) : PreAbstractSimplicialComplex ℕ :=
+  closurePre fun τ =&gt; i ∈ τ ∧ LinGood q a lo hi τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b2be57d008c2c055">
+<h3><a href="#d-b2be57d008c2c055">BeyondPrimePowers.linStarUnion</a></h3>
+<p>The union of linStar q a lo hi i over lo ≤ i &lt; lo + k.</p><pre class="source" tabindex="0"><code>def linStarUnion (q a lo hi k : ℕ) : PreAbstractSimplicialComplex ℕ :=
+  closurePre fun τ =&gt; (∃ i ∈ τ, lo ≤ i ∧ i &lt; lo + k) ∧ LinGood q a lo hi τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9767a25350662349">
+<h3><a href="#d-9767a25350662349">BeyondPrimePowers.linStar_isCone</a></h3>
+<pre class="source" tabindex="0"><code>theorem linStar_isCone {i : ℕ} (h : linStar q a lo hi i ≠ ⊥) :
+    PreAbstractSimplicialComplex.IsCone (linStar q a lo hi i) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4f3b1789f1eba4e">
+<h3><a href="#d-d4f3b1789f1eba4e">BeyondPrimePowers.linStarUnion_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem linStarUnion_zero : linStarUnion q a lo hi 0 = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L171">Source · L171 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c777c1167ea9ddb0">
+<h3><a href="#d-c777c1167ea9ddb0">BeyondPrimePowers.linStarUnion_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem linStarUnion_succ (k : ℕ) :
+    linStarUnion q a lo hi (k + 1) = linStarUnion q a lo hi k ⊔ linStar q a lo hi (lo + k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db3cb0c4c53d5ef4">
+<h3><a href="#d-db3cb0c4c53d5ef4">BeyondPrimePowers.linStar_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem linStar_le (i : ℕ) : linStar q a lo hi i ≤ linStablePre q a lo hi</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1e1b4c479563afb">
+<h3><a href="#d-d1e1b4c479563afb">BeyondPrimePowers.linStarUnion_q</a></h3>
+<p>L^a on {lo, …, hi} is the union of the A_i, lo ≤ i &lt; lo + q: a stable set without an element below lo + q extends by lo.</p><pre class="source" tabindex="0"><code>theorem linStarUnion_q (hq : 1 ≤ q) (ha : 1 ≤ a) :
+    linStarUnion q a lo hi q = linStablePre q a lo hi</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L197">Source · L197 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dcf86e40f8c42119">
+<h3><a href="#d-dcf86e40f8c42119">BeyondPrimePowers.linGood_erase</a></h3>
+<p>Removing the element lo + k (k &lt; q) from a good set leaves a good set on {lo + k + q, …, hi} with one element less.</p><pre class="source" tabindex="0"><code>theorem linGood_erase {k : ℕ} (hk : k &lt; q) {τ : Finset ℕ} (hk&#39; : lo + k ∈ τ)
+    (hτ : LinGood q a lo hi τ) :
+    LinGood q (a - 1) (lo + k + q) hi (τ.erase (lo + k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b1b83c8c2be00f7">
+<h3><a href="#d-2b1b83c8c2be00f7">BeyondPrimePowers.inf_eq_linStablePre</a></h3>
+<p>The intersection in the proof of Claim 5.2: for 1 ≤ k &lt; q, (A_lo ∪ ⋯ ∪ A_{lo+k−1}) ∩ A_{lo+k} is L^{a−1} on {lo + k + q, …, hi}.</p><pre class="source" tabindex="0"><code>theorem inf_eq_linStablePre (ha : 1 ≤ a) {k : ℕ} (hk1 : 1 ≤ k) (hk : k &lt; q) :
+    linStarUnion q a lo hi k ⊓ linStar q a lo hi (lo + k) =
+      linStablePre q (a - 1) (lo + k + q) hi</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L239">Source · L239 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9680268c05c2d5f">
+<h3><a href="#d-c9680268c05c2d5f">BeyondPrimePowers.linStablePre_ne_bot</a></h3>
+<p>If A_{lo+k} is not empty (k &lt; q, a ≥ 2), then L^{a−1} on {lo + k + q, …, hi} is not empty.</p><pre class="source" tabindex="0"><code>theorem linStablePre_ne_bot (ha : 2 ≤ a) {k : ℕ} (hk : k &lt; q)
+    (h : linStar q a lo hi (lo + k) ≠ ⊥) : linStablePre q (a - 1) (lo + k + q) hi ≠ ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L274">Source · L274 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b50ea5b8ba72d0e">
+<h3><a href="#d-6b50ea5b8ba72d0e">BeyondPrimePowers.isConnBelow_linStar</a></h3>
+<pre class="source" tabindex="0"><code>theorem isConnBelow_linStar {i : ℕ} (h : linStar q a lo hi i ≠ ⊥) (m : ℕ) :
+    IsConnBelow m (Nerve.Poly (linStar q a lo hi i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-687b500b4f0c9469">
+<h3><a href="#d-687b500b4f0c9469">BeyondPrimePowers.linStablePre_eq_bot_or_isConnBelow</a></h3>
+<p>Claim 5.2 for every interval: L^a on {lo, …, hi} is empty or (a − 2)-connected.</p><pre class="source" tabindex="0"><code>theorem linStablePre_eq_bot_or_isConnBelow (hq : 1 ≤ q) (ha : 1 ≤ a) (lo hi : ℕ) :
+    linStablePre q a lo hi = ⊥ ∨ IsConnBelow (a - 1) (Nerve.Poly (linStablePre q a lo hi))</code></pre>
+<div class="actions">
+<a href="../../results/2005.05251/d-687b500b4f0c9469/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L288">Source · L288 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/Audit.lean#L155">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b17668a1c1a35a44">
+<h3><a href="#d-b17668a1c1a35a44">BeyondPrimePowers.claim_5_2</a></h3>
+<p>Claim 5.2 of arXiv:2005.05251: for q, a ≥ 1, the complex L^a_r is empty or (a − 2)-connected.</p><pre class="source" tabindex="0"><code>theorem claim_5_2 (hq : 1 ≤ q) (ha : 1 ≤ a) (r : ℕ) :
+    linStablePre q a 1 r = ⊥ ∨ IsConnBelow (a - 1) (Nerve.Poly (linStablePre q a 1 r))</code></pre>
+<div class="actions">
+<a href="../../results/2005.05251/d-b17668a1c1a35a44/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L344">Source · L344 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/Audit.lean#L163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-269fc3534b2b3ecd">
+<h3><a href="#d-269fc3534b2b3ecd">BeyondPrimePowers.exists_stable_superset_card</a></h3>
+<p>Every q-stable subset of {lo, …, hi} extends to a q-stable subset τ&#39; of {lo, …, hi} with hi + 1 − lo ≤ (2q − 1) |τ&#39;|: in a maximal one every point of the interval is within distance q − 1 of an element (proof of Corollary 5.3 of arXiv:2005.05251).</p><pre class="source" tabindex="0"><code>theorem exists_stable_superset_card {q : ℕ} (hq : 1 ≤ q) {lo hi : ℕ} {τ : Finset ℕ}
+    (hτI : τ ⊆ Icc lo hi) (hτs : IsLinStable q τ) :
+    ∃ τ&#39;, τ ⊆ τ&#39; ∧ τ&#39; ⊆ Icc lo hi ∧ IsLinStable q τ&#39; ∧ hi + 1 - lo ≤ (2 * q - 1) * τ&#39;.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L355">Source · L355 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/Audit.lean#L171">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-be23e446b3023f0a">
+<h3><a href="#d-be23e446b3023f0a">BeyondPrimePowers.corollary_5_3</a></h3>
+<p>Corollary 5.3 of arXiv:2005.05251: for q, r ≥ 1, the complex L_r of q-stable subsets of {1, …, r} is (⌊r/(2q−1)⌋ − 2)-connected.</p><pre class="source" tabindex="0"><code>theorem corollary_5_3 {q r : ℕ} (hq : 1 ≤ q) (hr : 1 ≤ r) :
+    IsConnBelow (r / (2 * q - 1) - 1) (Nerve.Poly (linStablePre q 0 1 r))</code></pre>
+<div class="actions">
+<a href="../../results/2005.05251/d-be23e446b3023f0a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L396">Source · L396 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/Audit.lean#L179">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5e92e4ea17ce2fa9">
+<h3><a href="#d-5e92e4ea17ce2fa9">BeyondPrimePowers.claim_5_6</a></h3>
+<p>Claim 5.6 of arXiv:2005.05251: for q ≥ 1, every a and every r ≥ 1, C^a_{r+q−1} = ⋃_{j=0}^{q−1} (L^a_r + j).</p><pre class="source" tabindex="0"><code>theorem claim_5_6 {q a r : ℕ} (hq : 1 ≤ q) (hr : 1 ≤ r) :
+    cycStablePre q a (r + q - 1) = ⨆ j : Fin q, linStablePre q a (1 + j) (r + j)</code></pre>
+<div class="actions">
+<a href="../../results/2005.05251/d-5e92e4ea17ce2fa9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section5.lean#L424">Source · L424 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/Audit.lean#L187">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2005.05251/">The topological Tverberg problem beyond prime powers</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/2005.05251/">The topological Tverberg problem beyond prime powers</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Connectivity.GlueComplex/">TopComb.Connectivity.GlueComplex</a><a class="ref" href="../../modules/TopComb.Nerve.Polyhedron/">TopComb.Nerve.Polyhedron</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
