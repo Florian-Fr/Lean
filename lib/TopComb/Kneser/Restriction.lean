@@ -51,7 +51,9 @@ private theorem orderEmbedding_gap_le {m n : ℕ} (e : Fin m ↪o Fin n) (i j : 
     exact Fin.ext (by omega)
   simpa only [Fintype.card_fin] using Fintype.card_le_of_injective f hf
 
-private theorem orderEmbedding_endpoint_bounds {m n : ℕ} (e : Fin m ↪o Fin n)
+/-- An order embedding `Fin m ↪o Fin n` moves the `i`-th point at least `i` up and leaves at least
+`m - 1 - i` points after it. -/
+theorem orderEmbedding_endpoint_bounds {m n : ℕ} (e : Fin m ↪o Fin n)
     (i : Fin m) : i.val ≤ (e i).val ∧ (e i).val + m ≤ n + i.val := by
   have hm : 0 < m := lt_of_le_of_lt (Nat.zero_le _) i.isLt
   let first : Fin m := ⟨0, hm⟩

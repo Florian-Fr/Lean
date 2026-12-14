@@ -3,6 +3,7 @@ module
 public import CoupledEmbeddability.Bounds
 public import TopComb.Embedding.HemiIcosahedron
 public import TopComb.Embedding.HurwitzRadon
+public import TopComb.Embedding.ProjectivePlaneSeven
 
 @[expose] public section
 
@@ -10,7 +11,8 @@ public import TopComb.Embedding.HurwitzRadon
 
 Example 3.4 and the manifold cases of Corollary 4.9 of arXiv:2107.09816. Quaternionic
 bilinear maps give the exact coupled embedding dimension of `ℝP² × S^k`. Octonionic bilinear
-maps give the stated upper bound for `ℂP² × S^k` when `k` is not divisible by eight.
+maps give the stated upper bound for `ℂP² × S^k` when `k` is not divisible by eight, and
+polynomial multiplication with the embedding `ℂP² → ℝ⁷` gives it when `k` is divisible by eight.
 -/
 
 noncomputable section
@@ -66,5 +68,14 @@ theorem corollary_4_9_2_manifold_upper {k d : ℕ} (hd : 8 * (k / 8 + 1) ≤ d) 
     ⟨fun y => A y.val, A.continuous.comp continuous_subtype_val⟩
   exact (coupledEmbeddable_of_nonsingular B hB cp2Embedding cp2Embedding_injective g
     (A.injective.comp Subtype.val_injective)).mono hd
+
+/-- The upper bound of Corollary 4.9(2) of arXiv:2107.09816 for the manifold `ℂP²` and sphere
+dimensions divisible by eight: coupled embeddings in every dimension `d ≥ 8q + 7`. -/
+theorem corollary_4_9_2_manifold_upper_multiple {q d : ℕ} (hd : 8 * q + 7 ≤ d) :
+    CoupledEmbeddable (TauCeti.ComplexProjectiveSpace 2) (Sphere (8 * q)) d := by
+  obtain ⟨B, hB⟩ := exists_nonsingular_polynomial 6 (8 * q)
+  let g : C(Sphere (8 * q), E (8 * q + 1)) := ⟨Subtype.val, continuous_subtype_val⟩
+  exact (coupledEmbeddable_of_nonsingular B hB cp2Embedding7 cp2Embedding7_injective g
+    Subtype.val_injective).mono (by omega)
 
 end CoupledEmbeddability

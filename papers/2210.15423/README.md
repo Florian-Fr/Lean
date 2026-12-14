@@ -4,11 +4,11 @@
 > equipartitions*, Int. Math. Res. Not. IMRN 2024(7) (2024), 5586–5618,
 > [arXiv:2210.15423](https://arxiv.org/abs/2210.15423).
 
-The package formalizes Theorems 1.1–1.3 and 1.5–1.9, Theorem 1.4(i)–(iv), the remark on `d + 4`
-points after Theorem 1.9, Propositions 2.1, 2.2, 4.2 and 7.1, Lemma 3.1, Theorems 3.3, 4.1, 5.1
-and 6.1, Remarks 3.2 and 3.4, the lower bound of Avis and Ramos recalled in Section 1.1, and the
-extension of Theorems 1.2, 1.5 and 1.6 to convex sets. The remaining results, the intermediate
-steps of Sections 5 and 6 and Theorem 1.4(v)–(vi), are listed under "Not formalized"; result
+The package formalizes Theorems 1.1–1.9, the remark on `d + 4` points after Theorem 1.9,
+Propositions 2.1, 2.2, 4.2 and 7.1, Lemma 3.1, Theorems 3.3, 4.1, 5.1 and 6.1, Remarks 3.2 and
+3.4, the lower bound of Avis and Ramos and the passage from measures to finite point sets recalled
+in Section 1.1, and the extension of Theorems 1.2, 1.5 and 1.6 to convex sets. The remaining
+results, the intermediate steps of Sections 5 and 6, are listed under "Not formalized"; result
 numbers refer to arXiv v3.
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
@@ -27,6 +27,8 @@ in machine-readable form.
 | Theorem 1.3 (Mani-Levitska–Vrećica–Živaljević, cited) | `theorem_1_3`, `theorem_1_3_le` | [`RadonPairs.lean`](TransversalEquipartitions/RadonPairs.lean) |
 | Theorem 1.4(i) | `theorem_1_4_i` | [`AvisRamos.lean`](TransversalEquipartitions/AvisRamos.lean) |
 | Theorem 1.4(ii)–(iv) | `theorem_1_4_ii`, `theorem_1_4_iii`, `theorem_1_4_iv` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
+| Theorem 1.4(v)–(vi) | `theorem_1_4_v`, `theorem_1_4_vi` | [`Measures.lean`](TransversalEquipartitions/Measures.lean) |
+| Section 1.1, from measures to finite point sets by approximation | `pointEquipartProp_of_equipartPropK` | [`Measures.lean`](TransversalEquipartitions/Measures.lean) |
 | Theorem 1.5 | `theorem_1_5` | [`RadonPairs.lean`](TransversalEquipartitions/RadonPairs.lean) |
 | Theorem 1.5, convex sets | `theorem_1_5_convex` | [`Convex.lean`](TransversalEquipartitions/Convex.lean) |
 | Theorem 1.6 | `theorem_1_6`, `theorem_1_6_t_zero`, `theorem_1_6_t_one` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
@@ -57,9 +59,9 @@ Balanov, cited), the degree computations (5.1)–(5.3), Proposition 6.2, Remark 
 (cited) and Propositions 6.5–6.7, the intermediate results of the proofs of Theorems 5.1 and 6.1,
 because the formal proofs of these theorems use a different argument: the `D_4`-equivariant
 degree computation of the library on two cells of the join (`TopComb.Dihedral.exists_zero` in
-[`Index/Dihedral/`](../../lib/TopComb/Index/Dihedral/ExistsZero.lean)); and the upper bounds in
-Theorem 1.4(v)–(vi), cited results of Blagojević, Frick, Haase and Ziegler for three hyperplanes,
-one resting on a computer enumeration (the lower bounds are `avis_ramos_pointDelta`).
+[`Index/Dihedral/`](../../lib/TopComb/Index/Dihedral/ExistsZero.lean)); the direction from
+finite point sets to measures of the approximation remark of Section 1.1 (only the other direction
+is used).
 
 ## Definitions
 
@@ -134,6 +136,13 @@ sets by approximation. `theorem_1_2_convex`, `theorem_1_5_convex`, `theorem_1_6_
 cases `theorem_1_6_t_neg_one_convex`, `theorem_1_6_three_convex`, `theorem_1_6_t_zero_convex` and
 `theorem_1_6_t_one_convex` hold for finite families of convex sets, without compactness.
 
+**Section 1.1, measures and point sets.** The paper notes that approximation arguments show the
+problems for finite point sets and for finite Borel measures to be equivalent.
+`pointEquipartProp_of_equipartPropK` proves the direction used for Theorem 1.4(v)–(vi): common
+equipartitions of any `m` absolutely continuous probability measures on `ℝ^c` give common
+equipartitions of any `m` finite point sets, for `c ≥ 1` (in dimension zero there is no nonzero
+hyperplane normal). The proof takes a limit of equipartitions of smoothed point measures.
+
 **Text after Theorem 1.9.** The paper speaks of two partitions `A ⊔ B` and `C ⊔ D` of `d + 4`
 points of `ℝ^d` with intersecting convex hulls whose four intersections have at most
 `(d + 4)/4` points. `two_radon_pairs` gives two Radon pairs `(A, B)` and `(C, D)` with this
@@ -207,7 +216,15 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   `TopComb.Dihedral.Admissible m c`;
 * `TopComb.MassPartition.MomentCurve.Curve` and `TopComb.MassPartition.MomentCurve.AvisRamos` for
   the moment curve, the roots of hyperplanes along it and the hyperplanes as points of `ℝ^{c+1}`
-  (`momentCurve`, `curveRoots`, `exists_root_between`, `hypPoint`);
+  (`momentCurve`, `curveRoots`, `exists_root_between`, `hypPoint`), and the limit of
+  equipartitions of smoothed measures (`tendsto_cond_ball_orthant`, with `smoothMeasure` of
+  `TopComb.MassPartition.Masses`);
+* `TopComb.MassPartition.OddEquiparting` for `Δ(2, 3) = 5` and `Δ(4, 3) = 10` for masses
+  (`TopComb.MassPartition.massDelta_two_three`, `TopComb.MassPartition.massDelta_four_three`;
+  Theorem 1.6 of arXiv:1509.02959), which rests on the counts of equiparting matrices
+  (`TopComb.Combinatorics.GrayCode{,Count,Enum,Table,Values}`), the reference maps for `k`
+  hyperplanes (`TopComb.MassPartition.MomentCurve.ReferenceK*`) and the degree argument for maps
+  equivariant under the hyperoctahedral group (`TopComb.Index.Hyperoctahedral`);
 * Mathlib's finite-dimensional linear algebra, finite sets, convex hulls and convex halfspaces.
 
 ## Building and checking
@@ -223,11 +240,15 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 of this package through Lean's kernel with `leanchecker`. It also replays the library modules
 behind Theorems 4.1, 5.1 and 6.1 and the moment curve: `TopComb.Tverberg.MultiRadon`,
 `TopComb.Tverberg.MultiRadonDihedral`, `TopComb.Obstruction.DegreeCalculus` and the modules of
-`TopComb/Index/Dihedral/` and `TopComb/MassPartition/MomentCurve/`.
+`TopComb/Index/Dihedral/` and `TopComb/MassPartition/MomentCurve/`, and the library modules behind
+Theorem 1.4(v)–(vi): `TopComb.MassPartition.{Masses,TestMap,OddEquiparting}`,
+`TopComb/Combinatorics/GrayCode{,Count,Enum,Table,Values}.lean` and
+`TopComb/Index/Hyperoctahedral/` but `TargetSigns.lean`.
 [`verification.log`](verification.log) is the output of a run. The shared library statements are
 checked in [`Gale.lean`](../../lib/Audit/Gale.lean), [`Kneser.lean`](../../lib/Audit/Kneser.lean),
-[`Tverberg.lean`](../../lib/Audit/Tverberg.lean), [`Dihedral.lean`](../../lib/Audit/Dihedral.lean)
-and [`MomentCurve.lean`](../../lib/Audit/MomentCurve.lean).
+[`Tverberg.lean`](../../lib/Audit/Tverberg.lean), [`Dihedral.lean`](../../lib/Audit/Dihedral.lean),
+[`MomentCurve.lean`](../../lib/Audit/MomentCurve.lean) and
+[`ReferenceK.lean`](../../lib/Audit/ReferenceK.lean).
 
 ## Layout
 
@@ -246,6 +267,7 @@ TransversalEquipartitions/AvisRamos.lean      Avis–Ramos bound, Remark 3.4, Th
 TransversalEquipartitions/TopReduction.lean   Proposition 7.1
 TransversalEquipartitions/Convex.lean         Theorems 1.2, 1.5 and 1.6 for convex sets
 TransversalEquipartitions/TwoRadonPairs.lean  Theorems 5.1, 6.1, 1.6, 1.7, 1.9, 1.4(ii)–(iv)
+TransversalEquipartitions/Measures.lean       measures to point sets, Theorem 1.4(v)–(vi)
 Audit.lean                                    statements and axiom checks
 scripts/verify.sh                             verification of this package
 verification.log                              output of a run of scripts/verify.sh

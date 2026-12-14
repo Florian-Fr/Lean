@@ -211,7 +211,7 @@ theorem tverbergCx_avoidMatching (hpp : IsPrimePow r) (hr : 3 ≤ r)
       have : 0 < (r - 1) * (d + 1) := Nat.mul_pos (by omega) (by omega)
       omega)
   have hmem := matchingJoinToJ_mem_SigmaK (r := r) hM hmatch
-  apply not_isNConnected_of_map_Wne hpp (Volovikov.volovikovInput r (d + 1))
+  apply not_isNConnected_of_map_Wne hpp (Volovikov.not_equivariant_of_isNConnected r (d + 1))
     (hF.continuousOn.comp_continuous continuous_matchingJoinToJ hmem)
     (fun x => hF.mapsTo (hmem x)) (fun π x => ?_) hconn
   have hx := matchingJoinToJ_eq_tupAct π x (π • x)

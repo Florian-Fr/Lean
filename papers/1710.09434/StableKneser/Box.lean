@@ -82,6 +82,6 @@ theorem example_5_3_no_map {r c : ℕ} (hr : IsPrimePow r) (hc : 2 ≤ c) :
   have hs := exists_srMap_SW_iff.mpr hf
   have hdim : c - 1 = (c - 2) + 1 := by omega
   rw [hdim] at hs
-  exact ozaydinInput r (c - 2) hr hs
+  exact not_exists_srMap_of_isPrimePow r (c - 2) hr hs
 
 end StableKneser

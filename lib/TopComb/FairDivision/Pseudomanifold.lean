@@ -31,6 +31,7 @@ The geometric arguments are elementary.
 noncomputable section
 
 -- The fair-division library uses Mathlib's set-valued standard simplex.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 open Set Filter Topology

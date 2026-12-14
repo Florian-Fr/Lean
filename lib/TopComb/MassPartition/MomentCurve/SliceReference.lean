@@ -142,10 +142,8 @@ theorem norm_le_one_of_sqv {k : ℕ} {w : Fin k → ℝ} (h : sqv w ≤ 1) : ‖
   push Not at hlt
   nlinarith [sq_abs (w j), abs_nonneg (w j)]
 
-theorem isBounded_sliceDom₁ {n : ℕ} : Bornology.IsBounded (sliceDom₁ n) := by
-  refine (Metric.isBounded_iff_subset_closedBall 0).2 ⟨1, fun v hv => ?_⟩
-  rw [Metric.mem_closedBall, dist_zero_right, norm_prod_le_iff]
-  exact ⟨norm_le_one_of_sqv hv.1.le, norm_le_one_of_sqv hv.2.le⟩
+theorem isBounded_sliceDom₁ {n : ℕ} : Bornology.IsBounded (sliceDom₁ n) :=
+  Dihedral.isBounded_sliceDom₁
 
 theorem frontier_sliceDom₁ {n : ℕ} {v : Sl n} (hv : v ∈ frontier (sliceDom₁ n)) :
     sqv v.1 ≤ 1 ∧ sqv v.2 ≤ 1 ∧ (sqv v.1 = 1 ∨ sqv v.2 = 1) := by

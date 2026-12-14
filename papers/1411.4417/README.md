@@ -113,7 +113,7 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   (`Prime/Volovikov.lean`) and `TopComb.exists_tupAct_ne_of_transitive` (`Prime/Regular.lean`);
 * `TopComb/Prime/Regular.lean` and `TopComb/Volovikov/Assembly.lean`: no `𝔖_n`-map from an
   `((n−1)D − 1)`-connected space to `W_n^{⊕D} ∖ 0` for `n` a prime power
-  (`TopComb.not_isNConnected_of_map_Wne`, `TopComb.Volovikov.volovikovInput`);
+  (`TopComb.not_isNConnected_of_map_Wne`, `TopComb.Volovikov.not_equivariant_of_isNConnected`);
 * vendored code: the face theory of polytopes and `n`-connectivity from PaperLib in `lib/Vendor/`
   ([NOTICE](../../lib/Vendor/PaperLib/NOTICE)).
 

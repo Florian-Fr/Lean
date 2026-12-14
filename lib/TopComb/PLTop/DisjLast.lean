@@ -8,7 +8,7 @@ public import TopComb.PLTop.DisjFinal
 # The last step: C5 and the margin (Thm 6.1)
 
 After the Whitney move `W : Whit S ρ₁` (`i + 2 = r`), `W.gt` (`DisjFinal.lean`) has no
-coincidence over `U` on any cell (`Whit.no_coin`). C5 (`GPApproxRelInput`), fixed on
+coincidence over `U` on any cell (`Whit.no_coin`). C5 (`GPApproxRelStatement`), fixed on
 `A = |K| ∩ {max (h ∘ g) cut ≥ 0}` (where `W.gt = g`, which is in strong general position,
 `IsStrongGP.isPieceInjOn`), within the margin `m` of the coincidence tuples of `W.gt` with a point
 in the compact `P = Tp(b_F)` (`exists_margin_of_isCompact`: no `m`-close common value): the result
@@ -178,7 +178,7 @@ private theorem perm_of_le (hg : D.StepInv i g) {ρ₁ : ℝ} (W : S.Whit ρ₁)
     exact ⟨s, hbij, hνs, Or.inr hs⟩
 
 /-- **The last step**, after the Whitney move (C5 and the margin). -/
-theorem final_of_whit (hC5 : GPApproxRelInput d) (hg : D.StepInv i g) (hi2 : i + 2 = r)
+theorem final_of_whit (hC5 : GPApproxRelStatement d) (hg : D.StepInv i g) (hi2 : i + 2 = r)
     (L : S.Loc) (W : S.Whit L.ρ₁) : ∃ f', D.Concl f' := by
   have hgpl : TauCeti.IsPiecewiseAffineOn g D.K.space := hg.gp.1.isPiecewiseAffineOn
   have hφpl : TauCeti.IsPiecewiseAffineOn (fun p => max (W.h (g p)) (S.cut p)) D.K.space :=
@@ -322,7 +322,7 @@ theorem final_of_whit (hC5 : GPApproxRelInput d) (hg : D.StepInv i g) (hi2 : i +
 end StepPre
 
 /-- **The last step** (step `r - 1`). -/
-theorem final (hC5 : GPApproxRelInput d)
+theorem final (hC5 : GPApproxRelStatement d)
     {i : ℕ} (hi2 : i + 2 = r) {g : (Fin (D.N + 1) → ℝ) → Fin d → ℝ} (hg : D.StepInv i g) :
     ∃ f', D.Concl f' := by
   obtain ⟨δ, wX, wY, AX, AY, hδ⟩ := hg.ball

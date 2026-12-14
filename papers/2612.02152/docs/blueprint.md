@@ -23,10 +23,11 @@ listed in the package README (`../README.md`).
 ### 0.2 The two literature inputs
 
 The proof uses two published results. Their precise forms are in §7.0 and §8.0. Both are proved
-in the formalization: (OZ) as `ozaydinInput`, from Volovikov's theorem
-(`Volovikov.volovikovInput`), and (AKS) as `AKS.aksInput`. So Theorem 1.3 is proved with no
-hypotheses beyond those of the paper (`Final.theorem_1_3`). This blueprint covers the proof of
-Theorem 1.3 from (OZ) and (AKS), and the proof of (OZ) for primes (Appendix C).
+in the formalization: (OZ) as `not_exists_srMap_of_isPrimePow`, from Volovikov's theorem
+(`Volovikov.not_equivariant_of_isNConnected`), and (AKS) as
+`AKS.exists_srMap_offDiag_of_not_isPrimePow`. So Theorem 1.3 is proved with no hypotheses beyond
+those of the paper (`Final.theorem_1_3`). This blueprint covers the proof of Theorem 1.3 from (OZ)
+and (AKS), and the proof of (OZ) for primes (Appendix C).
 
 * **(OZ)** Özaydin [paper ref. 32, Thm. 4.2]; also a consequence of Volovikov's theorem
   [paper ref. 47]. If $r$ is a prime power, there is no $\mathfrak S_r$-map
@@ -821,8 +822,9 @@ $W\setminus0$.
 **Corollary 9.3 ($r=p$ prime).** For every prime $r$ the conclusion holds with no hypotheses
 beyond those of the theorem: (OZ$_{p,d+1}$) holds by Appendix C, and (AKS$_p$) is vacuous.
 
-(OZ) for all prime powers and (AKS) are also proved in the formalization (`ozaydinInput`,
-`AKS.aksInput`), so Theorem 1.3 holds for every $r$ (`Final.theorem_1_3`).
+(OZ) for all prime powers and (AKS) are also proved in the formalization
+(`not_exists_srMap_of_isPrimePow`, `AKS.exists_srMap_offDiag_of_not_isPrimePow`), so Theorem 1.3
+holds for every $r$ (`Final.theorem_1_3`).
 
 **[paper, Theorem 8.1] from (OZ).** Let $r$ be a prime power, $d'$ balanced with
 $\sum d'_i=(r-1)d$, and $f:\Delta_{(r-1)(d+2)}\to\mathbb R^d$ continuous. Then some $r$ points in

@@ -31,4 +31,23 @@ lake env bash -eu -c '
       sed -e "s/\.lean$//" -e "s|/|.|g" | sort)
   } | xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 '
+echo "Replaying the library modules of Theorem 1.4(v)-(vi) through Lean's kernel"
+# The values Δ(2, 3) = 5 and Δ(4, 3) = 10 for masses of arXiv:1509.02959
+# (MassPartition/OddEquiparting, with Masses and TestMap): the counts of equiparting matrices
+# (Combinatorics/GrayCode*) and the degree argument for maps equivariant under the hyperoctahedral
+# group (Index/Hyperoctahedral); their reference maps are in MassPartition/MomentCurve, replayed
+# above.
+lake env bash -eu -c '
+  {
+    echo TopComb.MassPartition.Masses
+    echo TopComb.MassPartition.TestMap
+    echo TopComb.MassPartition.OddEquiparting
+    for m in Avoid Cell Collar Count ExistsZero Homotopy Join Reference; do
+      echo "TopComb.Index.Hyperoctahedral.$m"
+    done
+    for m in GrayCode GrayCodeCount GrayCodeEnum GrayCodeTable GrayCodeValues; do
+      echo "TopComb.Combinatorics.$m"
+    done
+  } | xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+'
 echo "Paper verification passed."

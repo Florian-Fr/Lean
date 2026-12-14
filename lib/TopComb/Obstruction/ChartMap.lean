@@ -1,6 +1,7 @@
 module
 
 public import TopComb.Obstruction.Chart
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 @[expose] public section
 

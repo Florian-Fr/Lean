@@ -1,6 +1,7 @@
 module
 
 public import PaperLib.Combinatorics.Configuration.BorsukUlam
+public import TopComb.BorsukUlam
 public import TopComb.Index.Basic
 public import TopComb.Index.Antipodal
 public import Mathlib.Topology.TietzeExtension
@@ -11,9 +12,10 @@ public import TauCeti.Analysis.InnerProductSpace.PiL2
 /-!
 # Borsuk–Ulam: the index of the sphere
 
-The antipodal `d`-sphere has no equivariant map to a lower-dimensional sphere (`sphere_obstruction`,
-from PaperLib's Borsuk–Ulam theorem), so its index is `d` (`index_sphere`). `CoindexGE τ d`: an
-equivariant map from the antipodal `d`-sphere; it bounds the index from below
+The antipodal `d`-sphere has an equivariant map to itself, the inclusion into `ℝᵈ⁺¹`
+(`indexLE_antipode`), and none to a lower-dimensional sphere (`sphere_obstruction`, from the
+Borsuk–Ulam theorem of `TopComb/BorsukUlam.lean`), so its index is `d` (`index_sphere`).
+`CoindexGE τ d`: an equivariant map from the antipodal `d`-sphere; it bounds the index from below
 (`CoindexGE.le_index`) and is monotone in `d` (`CoindexGE.of_le`); every continuous map to
 `ℝ^d` then agrees at some point and its image under `τ` (`CoindexGE.exists_eq`).
 `CubeBoundary.radial`: the radial projection from the boundary of the cube, the domain of
@@ -48,31 +50,19 @@ def CubeBoundary.radial (n : ℕ) : C(CubeBoundary n, Sphere n) := by
   · exact ((hf.norm.inv₀ (fun x => norm_ne_zero_iff.mpr (CubeBoundary.toLp_ne_zero x))).smul
       hf).subtype_mk _
 
+/-- The inclusion `S^d ⊆ ℝᵈ⁺¹` is an equivariant map to the antipodal `d`-sphere. The proof
+through the finite CW structure of `ℝPᵈ` is `Examples.sphere_via_quotient`. -/
+theorem indexLE_antipode (d : ℕ) : IndexLE (antipode d) d :=
+  ⟨⟨Subtype.val, continuous_subtype_val⟩, fun x => mem_sphere_zero_iff_norm.mp x.property,
+    fun _ => rfl⟩
+
+/-- **Borsuk–Ulam**: there is no equivariant map from the antipodal `d`-sphere to a
+lower-dimensional sphere (`BorsukUlam.exists_zero_of_odd_euclidean`). -/
 theorem sphere_obstruction {d k : ℕ} (h : IndexLE (antipode d) k) : d ≤ k := by
   by_contra! hk
-  obtain ⟨u,hu,ho⟩ := h
-  let F : C(CubeBoundary d, Fin d → ℝ) := ⟨fun x i =>
-    if h : i.val < k+1 then u (CubeBoundary.radial d x) ⟨i.val,h⟩ else 0, by
-      apply continuous_pi
-      intro i
-      split_ifs <;> fun_prop⟩
-  obtain ⟨g,hg⟩ := F.exists_restrict_eq (isClosed_eq continuous_norm continuous_const)
-  have eq (x : Fin (d+1) → ℝ) (hx : ‖x‖ = 1) : g x = F ⟨x,hx⟩ := DFunLike.congr_fun hg ⟨x,hx⟩
-  obtain ⟨x,hx,hzero⟩ := PaperLib.Configuration.borsuk_ulam g.continuous (by
-    intro x hx
-    have hn : ‖-x‖ = 1 := by simpa using hx
-    rw [eq _ hn, eq _ hx]
-    have he : CubeBoundary.radial d ⟨-x,hn⟩ = antipode d (CubeBoundary.radial d ⟨x,hx⟩) :=
-      Subtype.ext (NormedSpace.normalize_neg _)
-    funext i
-    simp only [F, ContinuousMap.coe_mk, Pi.neg_apply, he, ho]
-    split_ifs <;> simp)
-  rw [eq _ hx] at hzero
-  have hu0 : u (CubeBoundary.radial d ⟨x,hx⟩) = 0 := by
-    ext i
-    have hh := congrFun hzero (⟨i.val, i.isLt.trans_le hk⟩ : Fin d)
-    simpa [F, Nat.le_of_lt_succ i.isLt] using hh
-  simpa [hu0] using hu (CubeBoundary.radial d ⟨x,hx⟩)
+  obtain ⟨u, hu, ho⟩ := h
+  obtain ⟨x, hx⟩ := BorsukUlam.exists_zero_of_odd_euclidean hk u.continuous ho
+  simpa [hx] using hu x
 
 variable {X : Type*} [TopologicalSpace X]
 /-- Coindex at least d, in its map-existence formulation. -/
@@ -104,31 +94,16 @@ theorem CoindexGE.of_le {τ : X → X} {d k : ℕ} (h : CoindexGE τ d) (hk : k 
   exact (congrArg f hι).trans (hf (ι x))
 
 /-- **Borsuk–Ulam for a coindex bound.** If `CoindexGE τ d`, every continuous map `X → ℝ^d`
-agrees at some point and its image under `τ`: otherwise the differences `f (g x) - f (g (-x))`
-along an equivariant map `g` from the antipodal `d`-sphere would be an odd map `S^d → ℝ^d`
-without zeros, against `sphere_obstruction`. -/
+agrees at some point and its image under `τ`: apply `BorsukUlam.exists_antipodal_eq` to its
+composite with an equivariant map from the antipodal `d`-sphere. -/
 theorem CoindexGE.exists_eq {τ : X → X} {d : ℕ} (h : CoindexGE τ d) {f : X → Fin d → ℝ}
     (hf : Continuous f) : ∃ x, f x = f (τ x) := by
   obtain ⟨g, hg⟩ := h
-  cases d with
-  | zero =>
-    obtain ⟨x⟩ := sphere_nonempty 0
-    exact ⟨g x, Subsingleton.elim _ _⟩
-  | succ k =>
-    by_contra! hne
-    let u : C(Sphere (k + 1), EuclideanSpace ℝ (Fin (k + 1))) :=
-      ⟨fun x => WithLp.toLp 2 (f (g x) - f (g (-x))), by fun_prop⟩
-    have hi : IndexLE (antipode (k + 1)) k := by
-      refine indexLE_of_nonzero u (fun x hx => hne (g x) ?_) fun x => ?_
-      · rw [← hg]
-        exact sub_eq_zero.mp (WithLp.toLp_injective 2 (by simpa [u] using hx))
-      · ext i
-        simp [u, antipode]
-    have := sphere_obstruction hi
-    omega
+  obtain ⟨x, hx⟩ := BorsukUlam.exists_antipodal_eq le_rfl (hf.comp g.continuous)
+  exact ⟨g x, hx.trans (congrArg f (hg x))⟩
 
 theorem index_sphere (d : ℕ) : index (antipode d) = ↑(d : ℝ) :=
-  le_antisymm ((sphere_via_quotient d).index_le le_rfl)
+  le_antisymm ((indexLE_antipode d).index_le le_rfl)
     (CoindexGE.le_index ⟨ContinuousMap.id _,fun _ => rfl⟩)
 
 end TopComb

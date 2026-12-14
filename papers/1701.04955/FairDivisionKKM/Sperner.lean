@@ -6,6 +6,7 @@ public import TopComb.FairDivision.KKM
 @[expose] public section
 
 -- The statements use Mathlib's set-valued standard simplex, as `SecretPreferences` does.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 /-!

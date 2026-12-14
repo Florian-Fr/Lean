@@ -56,7 +56,7 @@ theorem exists_cosine_form (D : ℕ) (a : ℝ) :
 theorem exists_short_arc_lifts (x y : Rips.S 1) :
     ∃ u v : ℝ, circlePoint u = x ∧ circlePoint v = y ∧ |v-u| = Rips.θ x y := by
   obtain ⟨u,rfl⟩ := circlePoint_surjective x
-  obtain ⟨a,⟨ha,ha'⟩,hy⟩ := exists_halfTurn_rep u y
+  obtain ⟨a,⟨ha,ha'⟩,hy⟩ := TopComb.Circle.exists_halfTurn_rep u y
   have len : Rips.θ (circlePoint u) (circlePoint (u+a)) = a := by
     rw [angle_circlePoint (by linarith) (by linarith)]
     ring

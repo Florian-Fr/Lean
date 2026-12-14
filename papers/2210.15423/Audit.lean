@@ -9,6 +9,7 @@ import TransversalEquipartitions.AvisRamos
 import TransversalEquipartitions.TopReduction
 import TransversalEquipartitions.Convex
 import TransversalEquipartitions.TwoRadonPairs
+import TransversalEquipartitions.Measures
 
 /-!
 # Statement and axiom audit for arXiv:2210.15423
@@ -509,6 +510,33 @@ info: 'TransversalEquipartitions.theorem_1_4_iv' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TransversalEquipartitions.theorem_1_4_iv
+
+#check TransversalEquipartitions.theorem_1_4_v
+
+/--
+info: 'TransversalEquipartitions.theorem_1_4_v' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.theorem_1_4_v
+
+#check TransversalEquipartitions.theorem_1_4_vi
+
+/--
+info: 'TransversalEquipartitions.theorem_1_4_vi' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.theorem_1_4_vi
+
+#check TransversalEquipartitions.pointEquipartProp_of_equipartPropK
+
+/--
+info: 'TransversalEquipartitions.pointEquipartProp_of_equipartPropK' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.pointEquipartProp_of_equipartPropK
 
 #check TopComb.exists_radonPairs_of_admissibleOdd
 

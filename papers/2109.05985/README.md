@@ -108,7 +108,7 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   of the library's Borsuk–Ulam theorem for products of spheres;
 * `TopComb/Combinatorics/Binary.lean`: binary digits and Lucas's criterion for odd binomial
   coefficients (`TopComb.DisjointBits`, `TopComb.odd_choose_iff_disjointBits`);
-* `TopComb/Index/Antipodal.lean`: spheres and the antipodal action;
+* `TopComb/BorsukUlam.lean`: spheres and the antipodal action;
 * TauCeti, `TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain`: invariance of domain;
 * vendored code: `PaperLib.LinearAlgebra.QuadraticForm.HurwitzRadon` in `lib/Vendor/`, the
   Hurwitz–Radon sum-of-squares theorem ([NOTICE](../../lib/Vendor/PaperLib/NOTICE)).

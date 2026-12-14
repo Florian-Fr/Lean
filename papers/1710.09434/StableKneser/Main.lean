@@ -1,11 +1,12 @@
 import TopComb.Kneser.StableBounds
+import TopComb.Kneser.ThreeStable
 import StableKneser.Alternating
 
 /-!
 # Stable Kneser chromatic numbers and colorability defects
 
-Theorems 3.6 and 3.10, Corollary 3.11, Theorems 4.1–4.3 and 4.6–4.7, and Lemma 4.5
-of arXiv:1710.09434. Topological-defect inequalities are stated for every witness.
+Theorems 3.6, 3.8 and 3.10, Corollary 3.11, Theorems 4.1–4.3, 4.6–4.7 and 4.9, Corollary 4.10
+and Lemma 4.5 of arXiv:1710.09434. Topological-defect inequalities are stated for every witness.
 -/
 
 noncomputable section
@@ -19,6 +20,14 @@ theorem theorem_3_6 {r n k : ℕ} (hr : 2 ≤ r) (hk : 1 ≤ k) (hn : r * k ≤ 
     familyChromatic r {σ | σ ∈ kSets n k ∧ IsStable 2 σ} =
       (n - r * (k - 1) + r - 2) / (r - 1) :=
   familyChromatic_two_stable_kSets hr hk hn
+
+/-- Theorem 3.8 of arXiv:1710.09434: the chromatic number of the `3`-stable Kneser hypergraph
+for `r ≥ 4`, `r ∉ {6, 12}`, with `n` even or `k ≢ 2 (mod 3)` when `r = 4`. -/
+theorem theorem_3_8 {r n k : ℕ} (hr : 4 ≤ r) (h6 : r ≠ 6) (h12 : r ≠ 12) (hk : 1 ≤ k)
+    (hn : r * k ≤ n) (h4 : r = 4 → Even n ∨ k % 3 ≠ 2) :
+    familyChromatic r {σ ∈ kSets n k | IsStable 3 σ} = (n - r * (k - 1) + r - 2) / (r - 1) :=
+  familyChromatic_threeStable_kSets hr h6 h12 hk hn fun h =>
+    (h4 h).imp Nat.even_iff.1 id
 
 /-- Theorem 3.10 of arXiv:1710.09434: almost stable transversals for prime `r`. -/
 theorem theorem_3_10 {r n k : ℕ} (hr : r.Prime) (hk : 1 ≤ k) (hn : r * k ≤ n)
@@ -104,5 +113,20 @@ theorem theorem_4_7_chromatic {r n w : ℕ} (hr : r.Prime) {ι : Type*} [Decidab
   by_contra h
   exact theorem_4_7 hr col hcol hw (Nat.lt_of_not_ge h)
     (familyColorable_familyChromatic hr.two_le (fun h => hF h.1))
+
+/-- Theorem 4.9 of arXiv:1710.09434, for every topological-defect witness: for `s ≥ 2` and a
+prime power `r > 6s - 6`, the `s`-stable members of `F` have no proper coloring with `c` colors
+when `(r - 1) c < w`. -/
+theorem theorem_4_9 {r n w c s : ℕ} (hs : 2 ≤ s) (hpp : IsPrimePow r) (hr : 6 * s - 6 < r)
+    {F : Set (Finset (Fin n))} (h : TcdWitness r F w) (hc : (r - 1) * c < w) :
+    ¬ FamilyColorable r c {σ | σ ∈ F ∧ IsStable s σ} :=
+  not_familyColorable_stable_of_tcdWitness hs hpp hr h hc
+
+/-- Corollary 4.10 of arXiv:1710.09434: the chromatic number of the `s`-stable Kneser hypergraph
+for `s ≥ 2` and a prime power `r > 6s - 6`. -/
+theorem corollary_4_10 {r n k s : ℕ} (hs : 2 ≤ s) (hpp : IsPrimePow r) (hr : 6 * s - 6 < r)
+    (hk : 1 ≤ k) (hn : r * k ≤ n) :
+    familyChromatic r {σ ∈ kSets n k | IsStable s σ} = (n - r * (k - 1) + r - 2) / (r - 1) :=
+  familyChromatic_stable_kSets hs hpp hr hk hn
 
 end StableKneser

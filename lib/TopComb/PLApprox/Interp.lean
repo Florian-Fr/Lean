@@ -2,11 +2,12 @@ module
 
 public import TopComb.PLApprox.Hat
 public import TopComb.PL.Intersection
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 
 /-!
-# The edgewise subdivision of `Δ_N` and PL interpolation (PLApproxInput, step 2)
+# The edgewise subdivision of `Δ_N` and PL interpolation (PLApproxStatement, step 2)
 
 Fix `m ≥ 1`. The cumulative coordinates `u(x)ᵢ = m (x₀ + ⋯ + xᵢ)` (`i < N`) identify the
 hyperplane `∑ x = 1` with `ℝ^N`; on `Δ_N` they are monotone with values in `[0, m]`. The lattice

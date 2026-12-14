@@ -2,6 +2,7 @@ module
 
 public import TopComb.Unknot.Standard
 public import TopComb.Unknot.CubeBridge
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Range
 
 @[expose] public section
 

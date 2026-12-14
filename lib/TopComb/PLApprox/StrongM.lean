@@ -12,8 +12,8 @@ public import TopComb.PL.Inputs
 `isStrongGP_interp`: if the lattice values `Y` are generic (`Y ∈ Gen N d r m`) and transverse
 (`TransverseAt (Lat N m) Y`, the Core Lemma at `Y`), then `interp m Y` is strongly in general
 position (`IsStrongGP`, all `m`-fold clauses). Hence `plApprox_of_transverse :
-TransverseInput d → PLApproxInput r d`. This generalises `Strong2.lean` (`m = 2`, which needs no
-Core Lemma).
+TransverseStatement d → PLApproxStatement r d`. This generalises `Strong2.lean` (`m = 2`, which
+needs no Core Lemma).
 
 Proof. Fix the carriers `A₁, …, A_k` of the points `z₁, …, z_k`. Their
 barycentric coordinates `q_j = ψ(z_j)|_{A_j}` lie in the solution space
@@ -57,7 +57,7 @@ theorem exists_isOpen_dense_subset_gen (hr : 1 ≤ r) (m : ℕ) :
   exact Fintype.mem_piFinset.2 fun i => mem_powerset.2 (hD.1 i)
 
 /-- **Generic and transverse interpolations approximate.** -/
-theorem exists_transverse_interp (hT : TransverseInput d) (hr : 1 ≤ r) (K : Cx N)
+theorem exists_transverse_interp (hT : TransverseStatement d) (hr : 1 ≤ r) (K : Cx N)
     {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (hf : ContinuousOn f K.space) {ε : ℝ} (hε : 0 < ε) :
     ∃ m > 0, ∃ Y ∈ Gen N d r m, TransverseAt (Lat N m) Y ∧
       ∀ x ∈ K.space, ‖interp m Y x - f x‖ < ε := by
@@ -329,9 +329,9 @@ theorem isStrongGP_interp (hm : 0 < m) (hr : 2 ≤ r) (K : Cx N) {Y : (Fin N →
 
 end PLApprox
 
-/-- **`PLApproxInput` from the Core Lemma.** General-position approximation with strong general
-position, assuming only the Core Lemma `TransverseInput d` (proved: `transverseInput`). -/
-theorem plApprox_of_transverse {r d : ℕ} (hT : TransverseInput d) : PLApproxInput r d := by
+/-- **`PLApproxStatement` from the Core Lemma.** General-position approximation with strong general
+position, assuming only the Core Lemma `TransverseStatement d` (proved: `dense_transverseAt`). -/
+theorem plApprox_of_transverse {r d : ℕ} (hT : TransverseStatement d) : PLApproxStatement r d := by
   intro dd hr hdd N K f hf ε hε
   obtain ⟨m, hm, Y, hY, hYT, happrox⟩ :=
     PLApprox.exists_transverse_interp (r := r) hT (by omega) K hf hε

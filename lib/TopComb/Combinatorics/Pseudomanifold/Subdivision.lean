@@ -345,8 +345,8 @@ theorem coneCarrier_of_mem {ρ : Finset ι} (hvρ : v ∈ ρ) :
     coneCarrier B v W' κ' ρ = insert v (κ' (ρ.erase v)) := by
   simp [coneCarrier, hvρ]
 
-theorem notMem_of_mem_link {ρ : Finset ι} (hρ : ρ ∈ link B {v}) : v ∉ ρ := fun h =>
-  Finset.disjoint_singleton_right.mp (mem_link_nonempty.mp hρ).2.1 h
+theorem notMem_of_mem_link {ρ : Finset ι} (hρ : ρ ∈ link B {v}) : v ∉ ρ :=
+  notMem_of_mem_link_singleton hρ
 
 theorem coneCarrier_of_mem_link {ρ : Finset ι} (hρ : ρ ∈ link B {v}) :
     coneCarrier B v W' κ' ρ = κ' ρ := by
@@ -356,14 +356,12 @@ theorem coneCarrier_of_notMem_link {ρ : Finset ι} (hρ : ρ ∈ B) (hvρ : v �
     (hlk : ρ ∉ link B {v}) : coneCarrier B v W' κ' ρ = W' := by
   simp [coneCarrier, hvρ, hlk, nonempty_of_mem hρ]
 
-theorem insert_mem_of_mem_link {ρ : Finset ι} (hρ : ρ ∈ link B {v}) : insert v ρ ∈ B := by
-  rw [← Finset.union_singleton]
-  exact (mem_link_nonempty.mp hρ).2.2
+theorem insert_mem_of_mem_link {ρ : Finset ι} (hρ : ρ ∈ link B {v}) : insert v ρ ∈ B :=
+  insert_mem_link_singleton hρ
 
 theorem mem_link_of_insert_mem {ρ : Finset ι} (hne : ρ.Nonempty) (hvρ : v ∉ ρ)
     (h : insert v ρ ∈ B) : ρ ∈ link B {v} :=
-  mem_link_nonempty.mpr ⟨hne, Finset.disjoint_singleton_right.mpr hvρ,
-    by rwa [Finset.union_singleton]⟩
+  mem_link_singleton_of hne hvρ h
 
 theorem erase_mem_link {ρ : Finset ι} (hρ : ρ ∈ B) (hvρ : v ∈ ρ) (hne : (ρ.erase v).Nonempty) :
     ρ.erase v ∈ link B {v} :=

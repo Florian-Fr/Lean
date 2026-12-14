@@ -237,7 +237,7 @@ All numbered results are checked below.
 #check TverbergConstraints.Question_1
 
 #check TverbergConstraints.example_2_no_auxiliary_integer
-#check TopComb.BMZInput
+#check TopComb.BMZStatement
 
 #check TopComb.TvUnavoidable
 #check TopComb.Admissible

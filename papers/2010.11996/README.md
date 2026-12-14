@@ -7,7 +7,7 @@ The package formalizes Theorems 1.5 and 4.1, all lemmas, Proposition 3.2, Coroll
 1.4, 5.3 and 5.5, Remark 6.1 and every row of Figure 1, with the unnumbered claims of Sections 1,
 2 and 5 on free actions, chirality and configuration spaces of manifolds, including the chirality
 of embeddings `ℝP² → ℝ⁴`. Corollary 1.1 is formalized for the manifold `ℝP²` and for the six- and
-nine-vertex complexes, and for the manifold `ℂP²` its lower bound; the rest is listed under "Not
+nine-vertex complexes, and for the manifold `ℂP²` its lower bounds; the rest is listed under "Not
 formalized". Corollary 5.3 is stated with an additional hypothesis, an embedding of `M` into
 `ℝ^{p+1}`; see "Differences from the paper".
 
@@ -21,9 +21,10 @@ machine-readable form.
 | Paper | Lean | File |
 | --- | --- | --- |
 | Section 1, free action on `Emb_ℓ` | `emb_action_free_iff` | [`Basic.lean`](SpacesOfEmbeddings/Basic.lean) |
+| Section 1, odd `d` and chirality | `coindexGE_one_emb_odd`, `section_1_odd` | [`Basic.lean`](SpacesOfEmbeddings/Basic.lean) |
 | Section 1.1, chirality of `ℝP² → ℝ⁴` | `rp2_embeddings_chiral`, `rp2_embeddings_not_isotopic_mirror` | [`Chirality.lean`](SpacesOfEmbeddings/Chirality.lean) |
 | Corollary 1.1, manifold `ℝP²` | `corollary_1_1_rp2_manifold` | [`Projective.lean`](SpacesOfEmbeddings/Projective.lean) |
-| Corollary 1.1, manifold `ℂP²`, lower bound | `corollary_1_1_cp2_manifold_lower` | [`Projective.lean`](SpacesOfEmbeddings/Projective.lean) |
+| Corollary 1.1, manifold `ℂP²`, lower bounds | `corollary_1_1_cp2_manifold_lower_full`, `corollary_1_1_cp2_manifold_lower` | [`Projective.lean`](SpacesOfEmbeddings/Projective.lean) |
 | Corollary 1.1, six-vertex complex | `corollary_1_1_rp2` | [`Projective.lean`](SpacesOfEmbeddings/Projective.lean) |
 | Corollary 1.1, nine-vertex complex | `corollary_1_1_cp2` | [`Projective.lean`](SpacesOfEmbeddings/Projective.lean) |
 | Corollary 1.2, six-vertex complex | `corollary_1_2_rp2`, `corollary_1_2_rp2_not_one`, `corollary_1_2_rp2_path` | [`Chirality.lean`](SpacesOfEmbeddings/Chirality.lean) |
@@ -52,18 +53,13 @@ machine-readable form.
 | Remark 6.1 | `remark_6_1` | [`Remarks.lean`](SpacesOfEmbeddings/Remarks.lean) |
 | Figure 1 | `figure_1_row`, `figure_1` | [`Figure.lean`](SpacesOfEmbeddings/Figure.lean) |
 
-**Not formalized:** Corollary 1.1 for the manifold `ℂP²` beyond the lower bound `8⌊d/8⌋ − 1`,
-that is, the upper bounds and the value `8k` for `d = 8k + 7`, because it requires the
-Kühnel–Banchoff homeomorphism `|Σ_{ℂP²}| ≅ ℂP²` (or a continuous injection `|Σ_{ℂP²}| → ℂP²`) and
-the resulting embedding `ℂP² → ℝ⁷`; the cited facts of Remark 6.1 (the 15-vertex
-triangulations of Brehm and Kühnel, Lutz's count, the cohomology of these manifolds, the
-Brehm–Kühnel conjecture and the theorem of Arnoux and Marin), because they concern triangulated
-manifolds beyond the combinatorial properties `remark_6_1` assumes; the remark of Section 1
-relating `coind Emb_d(X, ℝ^d) = 0` for odd `d` to chirality, which is not part of this
-formalization (with the reading of "mirror image" used in Section 2, it would follow from Lemma 2.1,
-since for odd `d` the composite of two reflections negates an even number of coordinates and is
-joined to the identity by rotations); the cited chirality claim for `ℂP² → ℝ⁷` in Section 1.1,
-because the transfer from the nine-vertex complex requires a continuous injection
+**Not formalized:** the upper bounds of Corollary 1.1 for the manifold `ℂP²`, because they require
+the Kühnel–Banchoff homeomorphism `|Σ_{ℂP²}| ≅ ℂP²` (or a continuous injection
+`|Σ_{ℂP²}| → ℂP²`); the cited facts of Remark 6.1 (the 15-vertex triangulations of Brehm and
+Kühnel, Lutz's count, the cohomology of these manifolds, the Brehm–Kühnel conjecture and the
+theorem of Arnoux and Marin), because they concern triangulated manifolds beyond the combinatorial
+properties `remark_6_1` assumes; the cited chirality claim for `ℂP² → ℝ⁷` in Section 1.1, because
+the transfer from the nine-vertex complex requires a continuous injection
 `|Σ_{ℂP²}| → ℂP²`; the other cited background (results of Simon, Flapan, Flapan–Weaver and
 Skopenkov on chirality, isotopy extension in the smooth category, that every knot is isotopic to
 the unknot, that every homeomorphism of `ℝP²` is isotopic to the identity, Smale's sphere
@@ -141,6 +137,13 @@ confirmed by the author.
 `rowLevel p d = 0` stands for the blank entries `d ≤ p`, read as coindex `−1`: the space of
 almost-embeddings is empty. `figure1Table` is the printed table, with `−1` for the blank entries.
 
+**Embedding `ℂP² → ℝ⁷`.** `TopComb.Embedding.cp2Embedding7` composes `cp2Embedding`,
+`[z] ↦ z z*` in the coordinates `p = (|z₀|², |z₁|², z₀z̄₁, z₀z̄₂, z₁z̄₂)` of `ℝ⁸`, with the
+stereographic projection `p ↦ (p₀ − p₁, p₂, …, p₇) / (4 − 3(p₀ + p₁))` from the one point of the
+quadric `(p₀ − p₁)² + 4(p₂² + ⋯ + p₇²) = s(4 − 3s)`, `s = p₀ + p₁`, that the image misses. The paper
+obtains an embedding `ℂP² → ℝ⁷` from Kühnel's nine-vertex complex; the lower bound `8k` at
+`d = 8k + 7` in `corollary_1_1_cp2_manifold_lower_full` uses `cp2Embedding7` instead.
+
 ## Differences from the paper
 
 **Section 1.1, chirality of `ℝP² → ℝ⁴`.** The paper states that no embedding of `ℝP²` into `ℝ⁴`
@@ -156,8 +159,19 @@ in Lemma 2.1. This reading is confirmed by the author.
 for `d ≥ 1` and notes that they hold for the almost-embedding spaces of the minimal
 triangulations. `corollary_1_1_rp2_manifold` states the formula for `ℝP²`, and
 `corollary_1_1_rp2` and `corollary_1_1_cp2` state both formulas for `AEmb_d` of the complexes
-`rp2Six` and `cp2Nine`, for every `d`. For `ℂP²`, `corollary_1_1_cp2_manifold_lower` states the
-lower bound `coind Emb_d(ℂP², ℝ^d) ≥ 8⌊d/8⌋ − 1`; the rest is listed under "Not formalized".
+`rp2Six` and `cp2Nine`, for every `d`. For `ℂP²`, `corollary_1_1_cp2_manifold_lower_full` states
+the lower bounds `coind Emb_d(ℂP², ℝ^d) ≥ 8k` for `d = 8k + 7` and `≥ 8⌊d/8⌋ − 1` otherwise, and
+`corollary_1_1_cp2_manifold_lower` the bound `8⌊d/8⌋ − 1` for every `d`; the upper bounds are
+listed under "Not formalized".
+
+**Section 1, odd `d`.** The paper states that for odd `d`, `coind Emb_d(X, ℝ^d) = 0` is equivalent
+to every embedding being chiral, since `−f` is also a mirror image of `f`. `section_1_odd` states
+this with the reading of mirror images and isotopies used for `rp2_embeddings_chiral` above: the
+coindex is at least `0` and not at least `1` exactly when embeddings `X → ℝ^d` exist and none is
+joined to `embFlip X d 1 f` by a path in the compact-open embedding space. `coindexGE_one_emb_odd`
+states the underlying equivalence of `coind Emb_d ≥ 1` and `coind Emb_1 ≥ 1`. The statement for
+`coind = 0` includes the existence of an embedding, since the paper's convention gives the empty
+space coindex `−1`. This reading is confirmed by the author.
 
 **Theorems 1.5 and 4.1.** The paper defines `m = d − n + χ(KG(Σ)) + 2` as an integer.
 `theorem_1_5`, `theorem_1_5_emb`, `theorem_1_5_coloring` and `theorem_4_1` take `m` as a natural
@@ -238,6 +252,7 @@ by the author.
 | Coindex of `AEmb_d(∂Δ_{p+1}, ℝ^d)` from matching bounds | `coindex_boundarySimplex_of` | [`Figure.lean`](SpacesOfEmbeddings/Figure.lean) |
 | Continuous injection `|Σ_{ℝP²}| → ℝP²` | `TopComb.Embedding.hemiIcosahedronMap_injective` | [`HemiIcosahedron.lean`](../../lib/TopComb/Embedding/HemiIcosahedron.lean) |
 | Embeddings `ℝP² → ℝ⁴` and `ℂP² → ℝ⁸` | `TopComb.Embedding.rp2Embedding_isEmbedding`, `TopComb.Embedding.cp2Embedding_isEmbedding` | [`ProjectivePlanes.lean`](../../lib/TopComb/Embedding/ProjectivePlanes.lean) |
+| Embedding `ℂP² → ℝ⁷` by stereographic projection | `TopComb.Embedding.cp2Embedding7_isEmbedding` | [`ProjectivePlaneSeven.lean`](../../lib/TopComb/Embedding/ProjectivePlaneSeven.lean) |
 
 ## Dependencies
 
@@ -247,9 +262,9 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb.Embedding`: the embedding spaces, nonsingular bilinear constructions and their direct
   sums, constraint maps, coindex bounds, moment-curve almost-embeddings, finite complexes,
   transfers between embedding spaces (`Transfer.lean`), the embeddings of `ℝP²` and `ℂP²`
-  (`ProjectivePlanes.lean`), the injection `|Σ_{ℝP²}| → ℝP²` (`HemiIcosahedron.lean`), embeddings
-  of complexes of codimension two (`Schlegel.lean`), configuration spaces (`Configuration.lean`)
-  and spaces of immersions (`Immersion.lean`);
+  (`ProjectivePlanes.lean`, `ProjectivePlaneSeven.lean`), the injection `|Σ_{ℝP²}| → ℝP²`
+  (`HemiIcosahedron.lean`), embeddings of complexes of codimension two (`Schlegel.lean`),
+  configuration spaces (`Configuration.lean`) and spaces of immersions (`Immersion.lean`);
 * `TopComb.Kneser`: `kneserGraph`, `Cx.nonfaces` and the colorability lemmas
   `familyColorable_two_iff`, `familyColorable_one_of_card_le` and
   `colorable_iff_intersecting_cover`;

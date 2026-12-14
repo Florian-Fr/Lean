@@ -1,6 +1,7 @@
 module
 
 public import TopComb.PLTop.PLKit.FrameChain
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 @[expose] public section
 

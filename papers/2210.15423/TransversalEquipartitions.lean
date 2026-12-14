@@ -10,6 +10,7 @@ public import TransversalEquipartitions.AvisRamos
 public import TransversalEquipartitions.TopReduction
 public import TransversalEquipartitions.Convex
 public import TransversalEquipartitions.TwoRadonPairs
+public import TransversalEquipartitions.Measures
 
 /-!
 # Transversal generalizations of hyperplane equipartitions

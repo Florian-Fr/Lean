@@ -1,0 +1,331 @@
+# Hyperplane mass partitions via relative equivariant obstruction theory
+
+> P. V. M. Blagojević, F. Frick, A. Haase, G. M. Ziegler, *Hyperplane mass partitions via relative
+> equivariant obstruction theory*, Doc. Math. 21 (2016), 735–771,
+> [arXiv:1509.02959](https://arxiv.org/abs/1509.02959).
+
+This package formalizes the main results of the paper on the Grünbaum–Hadwiger–Ramos problem:
+the count of equipartitions of intervals on a moment curve by equiparting matrices
+(Theorem 1.3), the criterion of an odd number of equiparting matrices (Theorem 1.4), the values
+of `Δ(j, 2)` (Theorem 1.5) and of `Δ(2, 3)`, `Δ(4, 3)` (Theorem 1.6), Corollary 1.7, the product
+and join schemes of Section 2, the stratifications of Section 3 without CW structures, and the
+Gray-code counts of Section 4, Table 1 included, by kernel computation. The results not
+formalized are listed under "Not formalized", and the readings of the statements under
+"Differences from the paper".
+
+Every result is proved without `sorry` and without literature hypotheses, and depends only on the
+axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
+`HyperplaneEOT`; the definitions of Section 3 are in `HyperplaneEOT.Strata`.
+[`formalization.yaml`](formalization.yaml) records the same information in machine-readable form.
+
+## Results
+
+| Paper | Lean | File |
+| --- | --- | --- |
+| Definition 1.1 | `definition_1_1` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
+| Example 1.2 | `example_1_2` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
+| Theorem 1.3 | `theorem_1_3` | [`Theorem13.lean`](HyperplaneEOT/Theorem13.lean) |
+| Theorem 1.4 | `theorem_1_4` | [`Theorem14.lean`](HyperplaneEOT/Theorem14.lean) |
+| Theorem 1.5 | `theorem_1_5_i`, `theorem_1_5_ii`, `theorem_1_5_iii` | [`Intro.lean`](HyperplaneEOT/Intro.lean) |
+| Theorem 1.6 | `theorem_1_6` | [`Theorem14.lean`](HyperplaneEOT/Theorem14.lean) |
+| Corollary 1.7 | `corollary_1_7` | [`Theorem14.lean`](HyperplaneEOT/Theorem14.lean) |
+| Proposition 2.1 | `proposition_2_1_i`, `proposition_2_1_ii` | [`Scheme.lean`](HyperplaneEOT/Scheme.lean) |
+| Proposition 2.2 | `proposition_2_2_i`, `proposition_2_2_ii`, `proposition_2_2_iii` | [`Scheme.lean`](HyperplaneEOT/Scheme.lean) |
+| Theorem 2.3 | `theorem_2_3_i`, `theorem_2_3_ii` | [`Scheme.lean`](HyperplaneEOT/Scheme.lean) |
+| Definition 3.1 | `definition_3_1` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Example 3.2 | `example_3_2` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Definition 3.3 | `definition_3_3` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Lemma 3.4 | `lemma_3_4` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Proposition 3.5 | `proposition_3_5` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Example 3.6 | `example_3_6` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Section 3.2, `𝒞` and `𝒞 = 𝒞'` | `section_3_2_coneStrat_eq_coneFamily` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Section 3.2, the dimension of `C^S_I(σ)` | `section_3_2_cone_dim` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Section 3.2, meeting cones are equal | `section_3_2_cone_eq_of_mem` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Lemma 3.8 | `lemma_3_8` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Example 3.9 | `example_3_9`, `example_3_9_dim` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Example 3.10 | `example_3_10` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Theorem 3.11, strata and dimensions | `theorem_3_11_strata`, `theorem_3_11_dim` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Theorem 3.11, formulas (3.3) and (3.4) | `theorem_3_11_action_perm`, `theorem_3_11_action_flip` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Theorem 3.11, top and codimension-one strata | `theorem_3_11_top_orbit`, `theorem_3_11_codim_one_orbits` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Theorem 3.11, the strata of `X^{>1}_{d,k}` | `theorem_3_11_nonFree` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Example 3.12, the cell `θ` | `example_3_12_theta` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Example 3.12, the boundary cells `γ_i` | `example_3_12_gamma_1_2`, `example_3_12_gamma_wall`, `example_3_12_gamma_sign`, `example_3_12_gamma_33` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Lemma 3.13 | `lemma_3_13` | [`Reference.lean`](HyperplaneEOT/Reference.lean) |
+| Lemma 4.1 | `lemma_4_1` | [`Theorem13.lean`](HyperplaneEOT/Theorem13.lean) |
+| Lemma 4.2 | `lemma_4_2` | [`Theorem13.lean`](HyperplaneEOT/Theorem13.lean) |
+| Remark 4.3 | `remark_4_3` | [`Reference.lean`](HyperplaneEOT/Reference.lean) |
+| Lemma 4.4 | `lemma_4_4` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
+| Lemma 4.5 | `lemma_4_5_i`, `lemma_4_5_ii` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
+| Lemma 4.6 (Kummer, cited) | `lemma_4_6` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
+| Lemma 4.7 | `lemma_4_7_i`, `lemma_4_7_ii` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
+| Proposition 4.8 | `proposition_4_8` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
+| Enumeration 4.9 | `enumeration_4_9` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
+| Remark 4.10 (Table 1), `k = 3` | `remark_4_10` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
+| Remark 4.10 (Table 1), `k = 4` | `remark_4_10_four` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
+
+**Not formalized:** Proposition 3.7 and the statement of Theorem 3.11 that the strata are the
+open cells of a regular `W_k`-CW structure on `X_{d,k}`, the three formulas for the cellular
+boundary `∂e_θ` in Example 3.12, and the statements of Section 2.6 on obstruction cocycles and
+equivariant cohomology (the cocycle `𝔬(g)`, its value on `e_θ` and the coboundary argument), since
+regular CW complexes and cellular chains with twisted coefficients are not available in the
+libraries; the proofs of Theorems 1.4 and 1.6 use a degree argument instead (see "Differences from
+the paper"). The results cited in the introduction (the bounds of Avis, Ramos and
+Mani-Levitska–Vrećica–Živaljević, and the reduction `Δ(j, k) ≤ Δ(2j, k − 1)` of Hadwiger and
+Ramos) are used through the library and not restated.
+
+## Definitions
+
+| Paper | Lean | File |
+| --- | --- | --- |
+| a mass on `ℝ^d` | `TopComb.MassPartition.IsMass` | [`Masses.lean`](../../lib/TopComb/MassPartition/Masses.lean) |
+| `k` affine hyperplanes equipart a mass | `TopComb.MassPartition.IsEquipartitionK` | [`Masses.lean`](../../lib/TopComb/MassPartition/Masses.lean) |
+| `Δ(j, k)` | `TopComb.MassPartition.massDelta j k` | [`Masses.lean`](../../lib/TopComb/MassPartition/Masses.lean) |
+| `⌈(2^k − 1) j/k⌉` | `TopComb.MassPartition.ramosBound j k` | [`Masses.lean`](../../lib/TopComb/MassPartition/Masses.lean) |
+| the transition count of a row | `TopComb.GrayCode.transitions`, `TopComb.GrayCode.transitionCount` | [`GrayCode.lean`](../../lib/TopComb/Combinatorics/GrayCode.lean) |
+| a `k`-bit Gray code | `TopComb.GrayCode.IsGrayCode` | [`GrayCode.lean`](../../lib/TopComb/Combinatorics/GrayCode.lean) |
+| an `ℓ`-equiparting matrix | `TopComb.GrayCode.IsEquipartingMatrix d ℓ` | [`GrayCode.lean`](../../lib/TopComb/Combinatorics/GrayCode.lean) |
+| the number `N(j, k, d)` of non-equivalent `ℓ`-equiparting matrices | `TopComb.GrayCode.numEquiparting j k d ℓ` | [`GrayCode.lean`](../../lib/TopComb/Combinatorics/GrayCode.lean) |
+| the number of carries in a base-`p` addition | `numCarries` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
+| the group `W_k = (ℤ/2)^k ⋊ 𝔖_k`, `ε_i`, `τ` | `TopComb.MassPartition.Wk k`, `Wk.flip i`, `Wk.perm τ` | [`Scheme.lean`](../../lib/TopComb/MassPartition/Scheme.lean) |
+| `Y_{d,k} = (S^d)^k` and its free part | `Fin k → Examples.Sphere d`, `freeConfig d k` | [`Scheme.lean`](../../lib/TopComb/MassPartition/Scheme.lean) |
+| `U_k^{⊕j}` and the product test map `φ_M` | `WkTarget j k`, `testMap μ` | [`Scheme.lean`](../../lib/TopComb/MassPartition/Scheme.lean) |
+| `X_{d,k} = (S^d)^{∗k}` and `X_{d,k}^{>1}` | `joinSphere d k`, `joinNonFree d k` | [`Join.lean`](../../lib/TopComb/Index/Hyperoctahedral/Join.lean) |
+| `W_k ⊕ U_k^{⊕j}` and the join test map `ψ_M` | `JTgt j k`, `joinMapK (testMap μ)` | [`Join.lean`](../../lib/TopComb/Index/Hyperoctahedral/Join.lean) |
+| `W_k`-maps and `W_k`-homotopies | `IsWkMapOn`, `IsJoinMap`, `IsWkHomotopyOn`, `IsJoinHomotopyOn` | [`Scheme.lean`](../../lib/TopComb/MassPartition/Scheme.lean), [`Join.lean`](../../lib/TopComb/Index/Hyperoctahedral/Join.lean) |
+| a curve `(b₁(t), …, b_d(t))` with `(1, b₁, …, b_d)` a basis of the polynomials of degree `≤ d` | `TopComb.MassPartition.PolyCurve d` | [`PolyCurve.lean`](../../lib/TopComb/MassPartition/MomentCurve/PolyCurve.lean) |
+| the moment curve, the binomial moment curve | `PolyCurve.moment d`, `binomialCurve d` | [`PolyCurve.lean`](../../lib/TopComb/MassPartition/MomentCurve/PolyCurve.lean), [`ReferenceKBasic.lean`](../../lib/TopComb/MassPartition/MomentCurve/ReferenceKBasic.lean) |
+| `j` disjoint intervals on the curve | `Intervals a b` | [`Classify.lean`](../../lib/TopComb/MassPartition/MomentCurve/Classify.lean) |
+| the arrangements that equipart the intervals, one hyperplane through `γ(q_1), …, γ(q_ℓ)` | `intervalEquiparts γ a b q` | [`GrayCount.lean`](../../lib/TopComb/MassPartition/MomentCurve/GrayCount.lean) |
+| the matrix of an arrangement in Lemmas 4.1, 4.2: its sign matrix on the intervals | `curveSignMatrix γ a b x` | [`GrayCount.lean`](../../lib/TopComb/MassPartition/MomentCurve/GrayCount.lean) |
+| a stratification by cones associated to an arrangement | `Strata.IsConeStratification` | [`StrataBasic.lean`](HyperplaneEOT/StrataBasic.lean) |
+| a relatively open polyhedral cone | `Strata.IsRelOpenPolyCone` | [`StrataBasic.lean`](HyperplaneEOT/StrataBasic.lean) |
+| the common refinement | `Strata.commonRefinement` | [`StrataBasic.lean`](HyperplaneEOT/StrataBasic.lean) |
+| the flag stratification of Example 3.2 | `Strata.flagStrata φ`, `Strata.flagSubspace φ` | [`StrataBasic.lean`](HyperplaneEOT/StrataBasic.lean) |
+| `C^S_I(σ)` and the families `𝒞`, `𝒞'` | `Strata.cone σ I S`, `Strata.coneStrat d k`, `Strata.coneFamily d k` | [`StrataCones.lean`](HyperplaneEOT/StrataCones.lean) |
+| `D^S_I(σ)` and its dimension | `Strata.cell σ I S`, `Strata.cellDim σ I S` | [`StrataModel.lean`](HyperplaneEOT/StrataModel.lean) |
+| the cell `θ` of Example 3.12 | `Strata.ex312Theta d ℓ` | [`StrataExamples.lean`](HyperplaneEOT/StrataExamples.lean) |
+| the set `θ` of Lemma 3.13 | `TopComb.Hyperoctahedral.thetaK ℓ` | [`Reference.lean`](../../lib/TopComb/Index/Hyperoctahedral/Reference.lean) |
+| the linear action of `W_k` on `W_k ⊕ U_k^{⊕j}` | `TopComb.Hyperoctahedral.jtActSub` | [`TargetSigns.lean`](../../lib/TopComb/Index/Hyperoctahedral/TargetSigns.lean) |
+
+**Matrices.** A binary `k × n` matrix is `Fin n → Fin k → ZMod 2` (column, row), and a
+`k × j 2^k` matrix `(A_1, …, A_j)` is `A : Fin j → Fin (2^k) → Fin k → ZMod 2` (block, column,
+row). `W_k` acts on matrices by permuting the rows and inverting the bits of rows; two matrices are
+equivalent when they lie in one orbit, and `numEquiparting j k d ℓ` is the number of orbits of
+`ℓ`-equiparting matrices.
+
+**Arrangements.** An oriented affine hyperplane in `ℝ^d`, or the hyperplane at infinity, is a
+point of `S^d`, and an arrangement of `k` of them is a point of `(S^d)^k`; `W_k` acts by
+renumbering and reorienting. The join `X_{d,k} = (S^d)^{∗k}` is the unit sphere of
+`(ℝ^{d+1})^k`, a point `z` being the formal convex combination `λ₁v₁ + ⋯ + λ_kv_k` with
+`λ_i = |z_i|²` and `v_i = z_i/|z_i|`, and `ψ_M(z) = (λ_i − 1/k)_i ⊕ (λ₁ ⋯ λ_k) · φ_M(v)`.
+
+**The two sets `θ`.** `ex312Theta d ℓ` is the cell `θ` of Example 3.12, a subset of the join
+`X_{d,k}`. `thetaK ℓ` is the set of `(k + 1)`-tuples of unit normals that Lemma 3.13 describes,
+ordered by their first coordinates (see "Lemma 3.13" below). The two sets differ: `thetaK ℓ` is
+not the image of `θ` under `z_i ↦ z_i/|z_i|`.
+
+**Carries and classes.** The exponent of `p` in `C(n, m)` is `emultiplicity p (C(n, m))`, and the
+number of carries is the number of places `i ≥ 1` with `p^i ≤ (m mod p^i) + ((n − m) mod p^i)`
+(Lemma 4.6). "Up to the order of the rows" is a permutation of the transition-count vector, and
+the three equivalence classes of Lemma 4.7 are the three `W_3`-orbits on the `3`-bit Gray codes.
+
+## Differences from the paper
+
+**Masses (Theorems 1.4–1.6, Corollary 1.7, Section 2).** The paper's masses are Borel probability
+measures on `ℝ^d` for which every hyperplane is null. `IsMass` admits all finite Borel measures for
+which every affine hyperplane is null; since equipartitions do not change when a measure is scaled,
+`Δ(j, k)` is the same for both classes. Stating Theorems 1.4–1.6 and Corollary 1.7 for masses is
+confirmed by the author. The results that use the normalization (Propositions 2.2(ii), (iii) and
+Theorem 2.3) assume `μ(ℝ^d) = 1`, and Proposition 2.2(i) assumes that not all masses are zero.
+
+**Definition 1.1.** The paper defines `ℓ`-equiparting matrices under the standing hypotheses
+`dk = (2^k − 1) j + ℓ` and `0 ≤ ℓ ≤ d − 1`. `IsEquipartingMatrix d ℓ` is the matrix condition
+alone, for all `j, k, d, ℓ`; the results that use the relation assume it.
+
+**Theorem 1.3.** The paper states Theorem 1.3 for a moment curve, `d ≥ 1`, `k ≥ 2` and
+`0 ≤ ℓ ≤ d − 1`. `theorem_1_3` holds for every curve `γ = (b₁, …, b_d)` such that
+`(1, b₁, …, b_d)` is a basis of the polynomials of degree at most `d`, which includes the moment
+curve and the binomial moment curve; each interval `[a_l, b_l]` of the parameter line carries the
+normalized Lebesgue measure, pushed forward along `γ`. This reading is confirmed by the author.
+The number of arrangements up to renumbering and orientation change is the number of
+`W_k`-orbits of arrangements, and the number of non-equivalent matrices the number of
+`W_k`-orbits of matrices. This reading is confirmed by the author. The theorem assumes `j ≥ 1`,
+`dk = (2^k − 1) j + ℓ` and `ℓ ≤ d` (in place of `ℓ ≤ d − 1`), and neither `k ≥ 2` nor `d ≥ 1`.
+The intervals are ordered from left to right and may share endpoints (`b_l ≤ a_{l+1}`), the
+parameters `q_1, …, q_ℓ` are distinct with `q_m ≤ a_l` for all `m` and `l`, and "one of the
+hyperplanes passes through the points" reads: for some `r`, every `γ(q_m)` lies on `H_r`.
+
+**Lemmas 4.1 and 4.2.** The hypotheses are those of `theorem_1_3`, except that Lemma 4.1 needs
+only `ℓ ≤ d` and Lemma 4.2 only `dk = (2^k − 1) j + ℓ`. `lemma_4_2` also states that every point
+`a_l + c (b_l − a_l)/2^k`, `0 < c < 2^k`, lies on one of the hyperplanes, a fact from its proof.
+
+**Theorem 1.5.** The proof does not use the obstruction cocycle of Section 2.6. It is the
+library's degree argument on the cell `θ` of the join for two hyperplanes (the `D₄` theorem
+`TopComb.Dihedral.exists_zero`), applied to masses (`massDelta_two_pow_sub_one`,
+`massDelta_two_pow`, `massDelta_two_pow_add_one`). In §4.3.3, case (3), the local degrees at the
+zeros of the reference map are taken to be equal, which gives the count `±C(2^s+1, 2^{s−1})`. The
+formal proof computes each local sign: it is `(−1)^{inv S}` up to a common sign. The count is then
+`±C(2^{s−1}, 2^{s−2})` (`brouwerDegree_sliceRef_two_pow_add_one`). Both counts are `≡ 2 mod 4`,
+which is all that Theorem 1.5(iii) uses. Additional details are needed for a full Lean
+formalization of that step. This different argument is confirmed by the author.
+
+**Theorems 1.4 and 1.6.** `theorem_1_4` is stated as printed, for `k ≥ 3` and `j ≥ 1`, with
+`d = ⌈(2^k − 1) j/k⌉` (`ramosBound j k`) and `ℓ = dk − (2^k − 1) j`. In place of the obstruction
+cocycle of Section 2.6, the proof compares the degree of a `W_k`-map on the set `θ` of Lemma 3.13
+with that of a reference map, the test map of intervals on the binomial moment curve
+(`TopComb.Hyperoctahedral.exists_zero_of_isReferenceK`). This different argument is confirmed by
+the author.
+
+**Propositions 2.1, 2.2 and Theorem 2.3.** The join `X_{d,k}` is the unit sphere of
+`(ℝ^{d+1})^k` with `λ_i = |z_i|²`, keeping the formula for `ψ_M`. This encoding is confirmed by
+the author. "There is no `W_k`-map `Y_{d,k} → S(U_k^{⊕j})`" reads: there is no `W_k`-map
+`Y_{d,k} → U_k^{⊕j}` with values of norm one, and likewise for `X_{d,k}`. In Theorem 2.3 the maps
+are `W_k`-maps without zeros, and "the restriction to `Y^{>1}_{d,k}` is `W_k`-homotopic to
+`ρ ∘ φ_M`" reads: there is a `W_k`-homotopy without zeros on `Y^{>1}_{d,k}`, over the time
+interval `[0, 1]`, from `φ_M` to the map; the radial projections `ρ` and `ν` are not needed.
+Proposition 2.2(ii) and (iii) state that the straight-line homotopy is such a homotopy. The
+hypotheses `d ≥ 1`, `j ≥ 1` and `k ≥ 1` are assumed where the proofs use them. This convention is
+confirmed by the author.
+
+**Definition 3.1, Lemma 3.4, Proposition 3.5.** Stratifications are defined in a real normed
+space `V`; a relatively open polyhedral cone is a set
+`{x | f x = 0 (f ∈ F), g x > 0 (g ∈ G)}` for finite sets `F`, `G` of linear functionals. Lemma 3.4
+and Proposition 3.5 assume that `V` is finite-dimensional, and Lemma 3.4 is stated for relatively
+open convex sets (convex sets equal to their intrinsic interior).
+
+**Example 3.2.** The flag `V ⊃ L^{(1)} ⊃ ⋯ ⊃ L^{(r)}` is given by jointly surjective functionals
+`φ_1, …, φ_r` with `L^{(i)} = ker φ_1 ∩ ⋯ ∩ ker φ_i`, so that `dim L^{(i)} = dim V − i`; the strata
+are named by their sign vectors.
+
+**Section 3.2.** The paper states that two cones `C^S_I(σ)` with the same `σ` are equal or
+disjoint; `section_3_2_cone_eq_of_mem` states it for any two symbols.
+
+**Theorem 3.11.** The CW part is listed under "Not formalized". The dimension of the stratum
+`D^S_I(σ)` is the dimension of the cone `C^S_I(σ)` minus one (`cellDim`). "The strata of
+dimension `N₁` form one free orbit" is stated as: every such stratum is `g · D_top` for a unique
+`g ∈ W_k`, for `k ≥ 1`; "the strata of dimension `N₁ − 1` form `k` free orbits" as: every such
+stratum is `g · D_t` for a unique `t` and a unique `g`, for `d ≥ 1`. `X^{>1}_{d,k}` is the set of
+points with `z_i = 0` for some `i` or `z_r = ±z_s` for some `r ≠ s`; `theorem_3_11_nonFree`
+identifies the union of the strata with some `i_s = d + 2` with the set of points of `X_{d,k}`
+with a nontrivial stabilizer. This convention is confirmed by the author.
+
+**Formula (3.4).** In the cone `C^S_I(σ)` the sign `s_t` belongs to the position `t`, which holds
+the column `σ_t`, so the antipodal map `ε_r` of the column `r` changes the sign `s_{σ⁻¹(r)}`:
+`ε_r · D^S_I(σ) = D^{S'}_I(σ)` with `S'` differing from `S` at the position `σ⁻¹(r)`
+(`theorem_3_11_action_flip`). For `σ = id` this is the printed
+`ε_t · D^{…,s_t,…}_I(σ) = D^{…,−s_t,…}_I(σ)`, which `theorem_3_11_action_flip` also states. This
+reading is confirmed by the author.
+
+**Example 3.12.** The statements are the set identities and inclusions of the example: the
+description of `θ` and its dimension `N₁ − ℓ` and the inclusion of its boundary in
+`V_1 ∪ ⋯ ∪ V_k` (for `ℓ ≤ d + 1`), and the identities `γ_2 = ε_1 · γ_1`,
+`γ_{2i} = τ_{i−1,i} · γ_{2i−1}` (for `i ≥ 3`, or `ℓ ≤ 1`) and `γ_4 = ε_2 · γ_3` (for `ℓ ≥ 1`)
+with the inclusions of the cells `γ` in the walls `V`, for every `k ≥ 1`. The cell
+`γ_{33} = D^{−,+,…,+}_{2,2,1,…,1}(2,1,3,…,k)` is the image of `γ_3` under
+`τ_{1,2} ε_1 = ε_2 τ_{1,2}`, where `ε_i` is the antipodal map of the column `i`; the paper writes
+`ε_1 τ_{1,2} · γ_3`, which with this convention is a different cell, and which agrees with
+`ε_2 τ_{1,2} · γ_3` when `ε_1` is read as the change of the first sign of the symbol, as in
+formula (3.4). This reading is confirmed by the author.
+
+**Lemma 3.13.** The hyperplanes are numbered from `0` and there are `k + 1` of them, and `ℓ < d`.
+A hyperplane is given by its unit normal vector `x_r ∈ S^d` in the paper's coordinates, and
+`binSph` changes it to the library's encoding of affine hyperplanes. `lemma_3_13` characterizes
+the arrangements in the cell `θ`, with orientations and order fixed, by the conditions of the
+lemma: `⟨x_0, q_1⟩ = ⋯ = ⟨x_0, q_ℓ⟩ = 0`, `⟨x_0, q_{ℓ+1}⟩ > 0`, `⟨x_r, q_1⟩ > 0` for `r ≠ 0`,
+and `⟨x_0, q_1⟩ < ⟨x_1, q_1⟩ < ⋯ < ⟨x_k, q_1⟩`, where `q_i = γ(i − 1)` on the binomial moment
+curve. This convention is confirmed by the author.
+
+**Remark 4.3.** The action of `ε_i` and `τ_{i,t}` on `π_{N₂}(S(W_k ⊕ U_k^{⊕j})) ≅ ℤ` is stated as
+the sign of the determinant of their linear action on `W_k ⊕ U_k^{⊕j}`, the degree of the
+restriction to the unit sphere. This reading is confirmed by the author.
+
+**Lemma 4.4.** The lemma is stated for every first column `c`, not only `c = 0`.
+
+**Lemma 4.5.** The paper assumes `d = ⌈3j/2⌉` and `ℓ = 2d − 3j ≤ 1`. `lemma_4_5_i` assumes
+`2d = 3j` and `j ≥ 1` (the case `ℓ = 0`), and `lemma_4_5_ii` assumes `2d = 3j + 1` (the case
+`ℓ = 1`). This convention is confirmed by the author.
+
+## Beyond the paper
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Theorem 1.4 for every `k ≥ 1` | `TopComb.MassPartition.massDelta_eq_ramosBound_of_odd` | [`OddEquiparting.lean`](../../lib/TopComb/MassPartition/OddEquiparting.lean) |
+| Formula (3.4) for every `σ` | `theorem_3_11_action_flip` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Zero of every shielded `W_k`-map, given a reference map | `TopComb.Hyperoctahedral.exists_zero_of_isReferenceK` | [`ExistsZero.lean`](../../lib/TopComb/Index/Hyperoctahedral/ExistsZero.lean) |
+
+For `k = 1` the library form of Theorem 1.4 gives the ham sandwich theorem `Δ(j, 1) = j`, as
+noted after Theorem 1.4 in the paper.
+
+## Dependencies
+
+This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
+[TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
+
+* masses, `Δ(j, k)`, the lower bound `⌈(2^k − 1) j/k⌉ ≤ Δ(j, k)` of Avis and Ramos
+  (`TopComb.MassPartition.ramosBound_le_massDelta`) and the values of `Δ(j, 2)` used for
+  Theorem 1.5 (`massDelta_two_pow_sub_one`, `massDelta_two_pow`, `massDelta_two_pow_add_one`), in
+  `TopComb/MassPartition/Masses.lean`; the reduction `Δ(j, k + 1) ≤ Δ(2j, k)`
+  (`massDelta_succ_le_two_mul` in `TopComb/MassPartition/Reductions.lean`); and the product scheme
+  (`TopComb/MassPartition/Scheme.lean`);
+* Gray codes, equiparting matrices and their counts,
+  [`Combinatorics/GrayCode.lean`](../../lib/TopComb/Combinatorics/GrayCode.lean),
+  `GrayCodeCount.lean`, `GrayCodeEnum.lean`, `GrayCodeTable.lean`, `GrayCodeValues.lean`,
+  `GrayCodeCanonical.lean` and `GrayCodeFour.lean` (`numEquiparting_two_three`,
+  `numEquiparting_four_three`), with the audit
+  [`Audit/GrayCode.lean`](../../lib/Audit/GrayCode.lean);
+* equipartitions of intervals on polynomial curves and Theorem 1.3
+  (`TopComb.MassPartition.card_orbits_intervalEquiparts`), in
+  `TopComb/MassPartition/MomentCurve/PolyCurve.lean`, `SignRegions.lean`, `GrayZeros.lean` and
+  `GrayCount.lean`, with the audit [`Audit/GrayCount.lean`](../../lib/Audit/GrayCount.lean);
+* the join scheme and the degree argument for `W_k`-maps,
+  `TopComb/Index/Hyperoctahedral/Join.lean`, `Avoid.lean`, `Collar.lean`, `Homotopy.lean`,
+  `Cell.lean`, `Reference.lean`, `Count.lean`, `ExistsZero.lean` and `TargetSigns.lean`, with the
+  audit [`Audit/Hyperoctahedral.lean`](../../lib/Audit/Hyperoctahedral.lean);
+* the reference maps of the binomial moment curve and Theorems 1.4, 1.6 and Corollary 1.7
+  (`TopComb.MassPartition.isReferenceK_refMapK`, `massDelta_eq_ramosBound_of_odd`), in
+  `TopComb/MassPartition/MomentCurve/ReferenceKBasic.lean`, `ReferenceKCount.lean`,
+  `ReferenceKLocal.lean`, `ReferenceKGeneric.lean`, `ReferenceK.lean` and
+  `TopComb/MassPartition/OddEquiparting.lean`, with the audit
+  [`Audit/ReferenceK.lean`](../../lib/Audit/ReferenceK.lean).
+
+## Building and checking
+
+```bash
+../../scripts/fetch-cache.sh    # prebuilt Mathlib and TauCeti oleans (shared .lake/packages)
+lake build                      # this package and the packages it requires
+scripts/verify.sh               # build, axiom audit, kernel replay of this package's modules
+```
+
+`scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
+(the statement of every result and a `#print axioms` guard for each), and replays the modules
+of this package through Lean's kernel with `leanchecker`. It also builds, audits and replays the
+library modules on Gray codes, equipartitions of intervals, the degree argument for `W_k`-maps and
+the reference maps listed under "Dependencies". [`verification.log`](verification.log) is the
+output of a run.
+
+## Layout
+
+```
+HyperplaneEOT.lean                    root module; imports the files below
+HyperplaneEOT/Intro.lean              Theorem 1.5
+HyperplaneEOT/Scheme.lean             Propositions 2.1, 2.2 and Theorem 2.3
+HyperplaneEOT/StrataBasic.lean        stratifications by cones (Section 3.1)
+HyperplaneEOT/StrataCones.lean        the cones C^S_I(σ) and the stratifications 𝒞, 𝒞'
+HyperplaneEOT/StrataModel.lean        the strata D^S_I(σ), Theorem 3.11 without CW structures
+HyperplaneEOT/StrataExamples.lean     Examples 3.9, 3.10 and 3.12
+HyperplaneEOT/StrataStatements.lean   the results of Section 3 under the paper's numbering
+HyperplaneEOT/Reference.lean          Lemma 3.13 and Remark 4.3
+HyperplaneEOT/Theorem13.lean          Theorem 1.3 and Lemmas 4.1, 4.2
+HyperplaneEOT/Theorem14.lean          Theorems 1.4, 1.6 and Corollary 1.7
+HyperplaneEOT/GrayCodes.lean          Definition 1.1, Example 1.2, Lemmas 4.4–4.7,
+                                      Proposition 4.8, Enumeration 4.9, Remark 4.10
+Audit.lean                            statements and axiom checks
+scripts/verify.sh                     verification of this package
+```
+
+## License and authorship
+
+Released under the Apache License 2.0 ([`LICENSE`](LICENSE)). The Lean code was written by AI
+coding agents under the direction of Florian Frick. Its correctness is checked by machine (build,
+axiom audit, kernel replay); the correspondence of the Lean statements with the paper is
+described above.

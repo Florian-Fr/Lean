@@ -2,6 +2,7 @@ module
 
 public import TopComb.RelCore.Main
 public import TopComb.CoreLemma.Deduction
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 @[expose] public section
 

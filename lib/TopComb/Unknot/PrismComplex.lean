@@ -126,11 +126,17 @@ theorem image_enum_erase (i : Fin (k + 1)) :
 
 end Enum
 
-/-- **Cells over affinely independent faces are collapse cells.** -/
-theorem isCollapseCell_cell [FiniteDimensional ℝ F] {s : Finset F}
-    (hs : AffineIndependent ℝ ((↑) : s → F)) (hne : s.Nonempty) {β γ : F →ᵃ[ℝ] ℝ}
-    (hle : ∀ y ∈ convexHull ℝ (s : Set F), β y ≤ γ y) (hlt : ∀ y ∈ openHull s, β y < γ y) :
-    IsCollapseCell (cell β γ s) (cellKept β γ s) := by
+/-- **Enumerating a prism cell.** For an affinely independent nonempty `s`, an affinely independent
+enumeration `p` of `s` turns `cell β γ s` and `cellKept β γ s` into the geometric prism
+`geomPrism p β γ` and its kept part, and carries points of the model simplex with positive
+coordinates into the open face of `s`. (The common preparation of `isCollapseCell_cell`,
+`exists_prism_image_cell` and `L20Contact.isCellR_cell`.) -/
+theorem exists_enum_cell {s : Finset F} (hs : AffineIndependent ℝ ((↑) : s → F))
+    (hne : s.Nonempty) (β γ : F →ᵃ[ℝ] ℝ) :
+    ∃ (k : ℕ) (p : Fin (k + 1) → F), AffineIndependent ℝ p ∧
+      convexHull ℝ (range p) = convexHull ℝ (s : Set F) ∧ geomPrism p β γ = cell β γ s ∧
+      geomKept p β γ = cellKept β γ s ∧
+      ∀ x ∈ modelSimplex k, (∀ i, 0 < x i) → simplexBaryMap p x ∈ openHull s := by
   classical
   obtain ⟨k, hk⟩ : ∃ k, s.card = k + 1 := ⟨s.card - 1, by have := hne.card_pos; omega⟩
   set p := enum hk
@@ -189,6 +195,14 @@ theorem isCollapseCell_cell [FiniteDimensional ℝ F] {s : Finset F}
         rw [← image_enum_erase hk i, convexHull_image_eq] at this
         obtain ⟨x, ⟨hx, hxS⟩, hxq⟩ := this
         exact ⟨i, x, ⟨hx, hxS i (Finset.notMem_erase i _)⟩, hxq⟩
+  exact ⟨k, p, hp, hrange, hcell, hkept, hopen⟩
+
+/-- **Cells over affinely independent faces are collapse cells.** -/
+theorem isCollapseCell_cell [FiniteDimensional ℝ F] {s : Finset F}
+    (hs : AffineIndependent ℝ ((↑) : s → F)) (hne : s.Nonempty) {β γ : F →ᵃ[ℝ] ℝ}
+    (hle : ∀ y ∈ convexHull ℝ (s : Set F), β y ≤ γ y) (hlt : ∀ y ∈ openHull s, β y < γ y) :
+    IsCollapseCell (cell β γ s) (cellKept β γ s) := by
+  obtain ⟨k, p, hp, hrange, hcell, hkept, hopen⟩ := exists_enum_cell hs hne β γ
   rw [← hcell, ← hkept]
   refine isCollapseCell_geomPrism hp (fun y hy => hle y (hrange ▸ hy)) ?_
   intro x hx hpos

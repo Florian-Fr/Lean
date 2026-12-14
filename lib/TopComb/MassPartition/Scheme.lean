@@ -381,7 +381,7 @@ def testMap (μ : Fin j → Measure (E d)) (x : Fin k → Examples.Sphere d) : W
     (μ l).real univ / 2 ^ k
 
 theorem sphere_ne_zero (v : Examples.Sphere d) : (v : EuclideanSpace ℝ (Fin (d + 1))) ≠ 0 :=
-  fun h => by simpa [h] using v.2
+  ne_zero_of_mem_unit_sphere v
 
 /-- **The test map of masses is a `W_k`-map** on `Y_{d,k}`. -/
 theorem isWkMapOn_testMap {μ : Fin j → Measure (E d)} (hμ : ∀ l, IsMass (μ l)) :

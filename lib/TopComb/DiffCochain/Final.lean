@@ -6,12 +6,12 @@ public import TopComb.Obstruction.Homotopy
 @[expose] public section
 
 /-!
-# `DifferenceCochainInput` is a theorem
+# `DifferenceCochainStatement` is a theorem
 
 `eqHomApprox`: the generic PL approximation `exists_genericApprox` (`Obstruction/Homotopy.lean`),
 with the regularity lemmas `isRegZ_G0`, `isRegZ_G1`, `isRegZ_Gt` (`Obstruction/Regular.lean`),
 gives `EqHomApprox m d`. With `differenceCochainInput_of_eqHomApprox` this proves
-`DifferenceCochainInput r d` (tom Dieck II.3.14, crossing form): `differenceCochainInput`.
+`DifferenceCochainStatement r d` (tom Dieck II.3.14, crossing form): `exists_difference_cochain`.
 -/
 
 noncomputable section
@@ -35,9 +35,11 @@ theorem eqHomApprox (m d : ℕ) : EqHomApprox m d := by
 end DiffCochain
 
 /-- **Difference cochains, crossing form** (tom Dieck, *Transformation Groups*, Lem. II.3.14, with
-[MW14, Lem. 41(b)]): `DifferenceCochainInput r d` holds. -/
-theorem differenceCochainInput (r d : ℕ) : DifferenceCochainInput r d :=
+[MW14, Lem. 41(b)]): `DifferenceCochainStatement r d` holds. -/
+theorem exists_difference_cochain (r d : ℕ) : DifferenceCochainStatement r d :=
   DiffCochain.differenceCochainInput_of_eqHomApprox r d (DiffCochain.eqHomApprox (r - 1) d)
+
+@[deprecated (since := "2026-12-13")] alias differenceCochainInput := exists_difference_cochain
 
 end TopComb
 

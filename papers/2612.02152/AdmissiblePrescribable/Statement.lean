@@ -10,15 +10,16 @@ public import TopComb.Basic.Defs
 This file and `TopComb/Basic/Defs.lean` of the library `lib/` are the trusted surface of the
 formalization. Together they contain every definition that occurs in the statement of the main
 theorem (`theorem_1_3` in `AdmissiblePrescribable/Main.lean`) and in the two literature inputs
-`OzaydinInput` and `AKSInput`, and nothing else. The library file has the general definitions
-(the action `tupAct`, `𝔖_r`-maps `IsSrMap`, `W`, `SW`, `supp`, the simplex, the deleted product `X`,
-the deleted join `J`, `Cone`, `Join`, `k1`, `Realization` and the two inputs); this file has the
-objects of Theorem 1.3 (the poset `Q`, the order complex `Y`, the model `Hocolim` of `hocolim(G)`,
-its action `hAct` and its dimension `cellDim`). Section numbers refer to the blueprint,
-`docs/blueprint.md`.
+`OzaydinStatement` and `AKSStatement`, and nothing else. The library file has the general
+definitions (the action `tupAct`, `𝔖_r`-maps `IsSrMap`, `W`, `SW`, `supp`, the simplex, the deleted
+product `X`, the deleted join `J`, `Cone`, `Join`, `k1`, `Realization` and the two inputs); this
+file has the objects of Theorem 1.3 (the poset `Q`, the order complex `Y`, the model `Hocolim` of
+`hocolim(G)`, its action `hAct` and its dimension `cellDim`). Section numbers refer to the
+blueprint, `docs/blueprint.md`.
 
-Both inputs are proved (`ozaydinInput`, `AKS.aksInput`); `Final.theorem_1_3` in
-`Results/Final.lean` is Theorem 1.3 without them.
+Both inputs are proved (`not_exists_srMap_of_isPrimePow`,
+`AKS.exists_srMap_offDiag_of_not_isPrimePow`); `Final.theorem_1_3` in `Results/Final.lean` is
+Theorem 1.3 without them.
 
 All spaces are subsets of finite-dimensional real vector spaces (functions on finite types) with
 the subspace topology. An `𝔖_r`-map between such subsets is a function on the ambient space that

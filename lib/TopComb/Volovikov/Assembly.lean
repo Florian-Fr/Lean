@@ -7,15 +7,15 @@ public import TopComb.Volovikov.CharacterFamily
 /-!
 # Assembly of Volovikov's theorem (part E)
 
-The proof of `VolovikovInput` has five parts: A, characters of `H` and a cover of
+The proof of `VolovikovStatement` has five parts: A, characters of `H` and a cover of
 `S(W_r^{⊕D})` (`Volovikov/Characters.lean`); B, vanishing on Borel constructions of covered
 spaces, and C, injectivity from connectivity (`Volovikov/Borel.lean`); D1, periodicity of
 `H^*(Bℤ/p; 𝔽_p)` (`Volovikov/Periodicity.lean`); D2, reduction to a cyclic factor
 (`Volovikov/Kunneth.lean`); and E, the assembly in this file.
 
-* `volovikovInput`: `VolovikovInput r D`. Part A (`exists_character_cover`) gives characters
-  `χ_j` and functions `φ_j` on `S(W_r^{⊕D})` without common zero; composed with the map
-  `g : X → S(W_r^{⊕D})` they contradict Volovikov's theorem for a family of characters
+* `not_equivariant_of_isNConnected`: `VolovikovStatement r D`. Part A (`exists_character_cover`)
+  gives characters `χ_j` and functions `φ_j` on `S(W_r^{⊕D})` without common zero; composed with the
+  map `g : X → S(W_r^{⊕D})` they contradict Volovikov's theorem for a family of characters
   (`exists_common_zero`, `Volovikov/CharacterFamily.lean`), which assembles parts B–D.
 -/
 
@@ -23,8 +23,8 @@ noncomputable section
 
 namespace TopComb.Volovikov
 
-/-- **Volovikov's theorem** (`VolovikovInput r D`) for every `r` and `D`. -/
-theorem volovikovInput (r D : ℕ) : VolovikovInput r D := by
+/-- **Volovikov's theorem** (`VolovikovStatement r D`) for every `r` and `D`. -/
+theorem not_equivariant_of_isNConnected (r D : ℕ) : VolovikovStatement r D := by
   classical
   intro p hp H hcomm hpow hfix X _ _ _ hconn g hgc hgS hgeq
   have : Fact p.Prime := ⟨hp⟩
@@ -38,5 +38,7 @@ theorem volovikovInput (r D : ℕ) : VolovikovInput r D := by
     (fun j h x ↦ by rw [hgeq, hφeq]) (fun h2 j x ↦ hreal h2 _ _)
   obtain ⟨j, hj⟩ := hcov (g x) (hgS x)
   exact hj (hx j)
+
+@[deprecated (since := "2026-12-13")] alias volovikovInput := not_equivariant_of_isNConnected
 
 end TopComb.Volovikov

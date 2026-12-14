@@ -387,8 +387,6 @@ theorem cellToSlice_sliceToCell {v : Sl n} (hv : v ∈ sliceDom₁ n) :
 
 theorem contDiff_sqn : ContDiff ℝ 1 (sqn (n := n)) := by unfold sqn; fun_prop
 
-theorem contDiff_sqv {k : ℕ} : ContDiff ℝ 1 (sqv (k := k)) := by unfold sqv; fun_prop
-
 theorem contDiffAt_cellToSlice {u : ℝ × Dom n} (hu : u ∈ cellDom₁ n) :
     ContDiffAt ℝ 1 cellToSlice u := by
   have hX := nX_pos hu
@@ -550,25 +548,6 @@ theorem sign_jacCell {u : ℝ × Dom n} (hu : u ∈ cellDom₁ n) :
 
 /-! ### The slice domain -/
 
-theorem sq_le_sqv {k : ℕ} (v : Fin k → ℝ) (j : Fin k) : v j ^ 2 ≤ sqv v :=
-  Finset.single_le_sum (f := fun j' => v j' ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ j)
-
-theorem isOpen_sliceDom₁ : IsOpen (sliceDom₁ n) :=
-  (isOpen_lt (contDiff_sqv.continuous.comp continuous_fst) continuous_const).inter
-    (isOpen_lt (contDiff_sqv.continuous.comp continuous_snd) continuous_const)
-
-theorem norm_le_one_of_sqv {k : ℕ} {v : Fin k → ℝ} (h : sqv v < 1) : ‖v‖ ≤ 1 := by
-  rw [pi_norm_le_iff_of_nonneg zero_le_one]
-  intro j
-  have := sq_le_sqv v j
-  rw [Real.norm_eq_abs]
-  nlinarith [abs_nonneg (v j), sq_abs (v j)]
-
-theorem isBounded_sliceDom₁ : Bornology.IsBounded (sliceDom₁ n) := by
-  refine (Metric.isBounded_closedBall (x := (0 : Sl n)) (r := 1)).subset fun v hv => ?_
-  rw [mem_closedBall_zero_iff, Prod.norm_def]
-  exact max_le (norm_le_one_of_sqv hv.1) (norm_le_one_of_sqv hv.2)
-
 theorem closure_sliceDom₁_subset :
     closure (sliceDom₁ n) ⊆ {v | sqv v.1 ≤ 1 ∧ sqv v.2 ≤ 1} :=
   closure_minimal (fun v (hv : sqv v.1 < 1 ∧ sqv v.2 < 1) => ⟨hv.1.le, hv.2.le⟩)
@@ -583,15 +562,6 @@ theorem frontier_sliceDom₁_subset {v : Sl n} (hv : v ∈ frontier (sliceDom₁
   by_contra h
   push Not at h
   exact hn ⟨lt_of_le_of_ne hc.1 h.1, lt_of_le_of_ne hc.2 h.2⟩
-
-theorem continuous_sliceVec : Continuous (sliceVec (n := n)) := by
-  have hq : ∀ {k : ℕ}, Continuous fun v : Fin k → ℝ => √(1 - sqv v) := fun {_} =>
-    (continuous_const.sub contDiff_sqv.continuous).sqrt
-  refine continuous_pi fun i => ?_
-  fin_cases i
-  · exact continuous_col.comp (continuous_const.prodMk
-      ((hq.comp continuous_fst).finCons continuous_fst))
-  · exact continuous_col.comp ((hq.comp continuous_snd).prodMk continuous_snd)
 
 theorem continuous_coordMap {φ : Pt (n + 1) → Fin m → (Fin 2 → ZMod 2) → ℝ}
     {ψ : Pt (n + 1) → Fin 2 → Fin e → ℝ} (hφ : Continuous φ) (hψ : Continuous ψ) :

@@ -5,9 +5,9 @@ project:
   description: Lean 4 formalization of the main theorem of arXiv:2106.14677 on zeros of odd
     maps from spheres, the projective-code bounds for metric thickenings with their coindex and
     cohomological index conclusions, the corollaries on the Z/2-Carathéodory number, the bounds
-    from explicit codes, the circle Carathéodory equality and sharp odd-map threshold, the
-    topological bounds for the circular chromatic number of cones, and the generalized log
-    bundle, ham sandwich and covering theorems.
+    from explicit codes and the bound for odd spheres, the circle Carathéodory equality and sharp
+    odd-map threshold, the topological bounds for the circular chromatic number of cones, and the
+    generalized log bundle, ham sandwich and covering theorems.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -22,8 +22,8 @@ sources:
   id: arXiv:2106.14677
   type: article
   location: arXiv v3, Theorems 1–5, Lemmas 2.1 and 2.2, Remark 3.1, Corollary 3.2 (first
-    sentence), Corollaries 4.1 and 4.4, Remark 4.2, Example 4.5, Theorem 8, Lemmas 5.3 and 5.4,
-    Theorems 9–15, Remark 6.2, and the unnumbered circle claims in Sections 2.1 and 5.
+    sentence), Corollaries 4.1 and 4.4, Remark 4.2, Example 4.5, Theorems 7 and 8, Lemmas 5.3 and
+    5.4, Theorems 9–15, Remark 6.2, and the unnumbered circle claims in Sections 2.1 and 5.
   relationship: formalizes
   author_endorsement: participated
   note: Result numbers follow arXiv version 3.
@@ -35,9 +35,9 @@ related_formalizations:
     scales and its circle upper bound; `TopComb.MetricThickening` supplies
     finite Wasserstein transport, continuous linear extensions and comparison maps;
     `TopComb.Rips` and `TopComb.Index` supply the geodesic sphere, Vietoris–Rips complexes of
-    spheres, packing and covering bounds, circle critical scales, the Z/2-index, the coindex and
-    cohomological index, box complexes and circular colorings; `TopComb.Circle` supplies the
-    trigonometric moment curve.
+    spheres, packing and covering bounds, circle critical scales, bounds on odd-sphere critical
+    scales, the Z/2-index, the coindex and cohomological index, box complexes and circular
+    colorings; `TopComb.Circle` supplies the trigonometric moment curve.
 - id: https://github.com/leanprover-community/mathlib4
   relationship: builds-on
   note: Pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842; Lean 4.36.0.
@@ -47,13 +47,13 @@ related_formalizations:
 status:
   scope: Theorems 1–5 (Theorems 2–4 for metric thickenings, with their coindex and
     cohomological-index clauses), Lemmas 2.1 and 2.2 with the latter's optimality, Remark 3.1,
-    the first sentence of Corollary 3.2, Corollaries 4.1 and 4.4, Remark 4.2 for explicit codes
-    and the circle, Example 4.5, Section 5 except Theorem 7, Theorems 9–15, and Remark 6.2 except
-    its specialization of Remark 6.1; Theorem 4 with an isometric action and Lemma 5.3 in a
-    corrected form. Theorems 6 and 7, the second sentence of Corollary 3.2, Remarks 4.3 and 6.1,
-    the homotopy types of metric thickenings cited in Sections 2 and 3, the higher-dimensional
-    bound of arXiv:1907.06276 cited in Remark 4.2 and the comparisons with it, and the questions
-    of Section 8 are not formalized; README.md lists the reasons.
+    the first sentence of Corollary 3.2, Corollaries 4.1 and 4.4, Remark 4.2 for explicit codes,
+    odd spheres and the circle, Example 4.5, Section 5, Theorems 9–15, and Remark 6.2 except its
+    specialization of Remark 6.1; Theorem 4 with an isometric action and Lemma 5.3 in a corrected
+    form. Theorem 6, the second sentence of Corollary 3.2,
+    Remarks 4.3 and 6.1, the homotopy types of metric thickenings cited in Sections 2 and 3, the
+    qualitative and asymptotic comparisons in Remark 4.2, and the questions of Section 8 are not
+    formalized; README.md lists the reasons.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -124,6 +124,9 @@ status:
   - declaration: ProjectiveCodes.exists_bisecting
     file: ProjectiveCodes/Classical.lean
     sorry_count: 0
+  - declaration: ProjectiveCodes.remark_4_2_odd_sphere
+    file: ProjectiveCodes/Remark42.lean
+    sorry_count: 0
   - declaration: ProjectiveCodes.remark_4_2_cube
     file: ProjectiveCodes/Remark42.lean
     sorry_count: 0
@@ -143,6 +146,9 @@ status:
     file: ProjectiveCodes/Remark42.lean
     sorry_count: 0
   - declaration: ProjectiveCodes.remark_4_2_hexacosichoron_cara
+    file: ProjectiveCodes/Remark42.lean
+    sorry_count: 0
+  - declaration: ProjectiveCodes.remark_4_2_hexacosichoron_circles
     file: ProjectiveCodes/Remark42.lean
     sorry_count: 0
   - declaration: ProjectiveCodes.remark_4_2_circle
@@ -168,6 +174,9 @@ status:
     sorry_count: 0
   - declaration: TopComb.OddMaps.Hexacosichoron.pi_div_five_le_projCode
     file: ../../lib/TopComb/OddMaps/Hexacosichoron.lean
+    sorry_count: 0
+  - declaration: ProjectiveCodes.theorem_7
+    file: ProjectiveCodes/Circular.lean
     sorry_count: 0
   - declaration: ProjectiveCodes.theorem_8
     file: ProjectiveCodes/Circular.lean
@@ -372,8 +381,10 @@ review:
   notes: Compared against arXiv v3. `scripts/verify.sh` runs a strict build, checks the
     statements and transitive axioms in `Audit.lean` and in four library audits, and replays
     the paper modules, the metric-thickening library modules and their support modules,
-    including `TopComb.OddMaps.CaratheodoryRips`, through Lean's kernel. The rest of the library
-    has separate audits and kernel checks. `verification.log` is the output of a run.
+    including `TopComb.OddMaps.CaratheodoryRips` and `TopComb.Rips.OrthogonalCircles`, through
+    Lean's kernel. `KernelReplay.lean` calls `leanchecker`'s `replayFromImports` directly.
+    The rest of the library has separate audits and kernel checks. `verification.log` is the
+    output of a run.
 alignment:
   namespace: ProjectiveCodes
   statements:
@@ -463,10 +474,18 @@ alignment:
     status: proved
     note: The cube and integer-point bounds assume `d ≥ 2` and `n ≥ 1`. The asymptotic bound
       is the explicit inequality `π − c_{n^{d−2}}(S^{d−1}) ≥ 1/(dn²)`. This convention is
-      confirmed by the author. The cited bound `c_{2kd+2d−1}(S^{2d−1}) ≤ 2πk/(2k+1)` for
-      `d ≥ 2` of arXiv:1907.06276 needs an orthogonal-circle join construction. The comparisons
-      with it rest on that bound (`c₅₉(S³) ≤ π − π/29` is its case `d = 2`, `k = 14`). These
-      are not formalized.
+      confirmed by the author.
+  - source: Remark 4.2, odd spheres
+    lean: remark_4_2_odd_sphere
+    module: ProjectiveCodes/Remark42.lean
+    status: proved
+    note: '`c_{2kd+2d−1}(S^{2d−1}) ≤ 2πk/(2k+1)` for `d ≥ 1` and `k ≥ 0`, by
+      `TopComb.OddMaps.caraNum_le_cnk` and `TopComb.Rips.cnk_sphere_odd_le`.'
+  - source: Remark 4.2, cited bound on `S³`
+    lean: remark_4_2_hexacosichoron_circles
+    module: ProjectiveCodes/Remark42.lean
+    status: proved
+    note: '`c₅₉(S³) ≤ π − π/29`, the case `d = 2`, `k = 14` of the cited bound.'
   - source: Remark 4.2, the circle
     lean: remark_4_2_circle
     module: ProjectiveCodes/Remark42.lean
@@ -474,6 +493,12 @@ alignment:
     note: '`c_{2k+1}(S¹) = 2πk/(2k+1)`. The upper bound is
       `TopComb.OddMaps.caraNum_circle_odd_le`, from the general comparison `caraNum_le_cnk`
       with Rips critical scales; the lower bound is `le_caraNum_circle_odd`.'
+  - source: Remark 4.2, comparisons
+    lean: ''
+    module: ''
+    status: not-formalized
+    note: The qualitative and `Ω(1/n^{d−2})` comparisons concern the relative strength of the
+      estimates.
   - source: Remark 4.3
     lean: ''
     module: ''
@@ -500,11 +525,11 @@ alignment:
     note: '`ℝP¹` is `AddCircle π`; `χ_c` is a real infimum, which is `0` for a graph without
       edges. This convention is confirmed by the author.'
   - source: Theorem 7
-    lean: ''
-    module: ''
-    status: not-formalized
-    note: Simonyi–Tardos, cited. The derivation in the paper uses Lemma 5.3 for all finite
-      graphs, and the proof of Simonyi and Tardos, through Ky Fan's lemma, is not formalized.
+    lean: theorem_7, TopComb.le_circularChromaticNumber_of_coindexGE
+    module: ProjectiveCodes/Circular.lean, ../../lib/TopComb/Index/SimonyiTardos.lean
+    status: proved
+    note: Simonyi–Tardos, cited. The proof uses the topological Radon theorem for box complexes
+      (Corollary 4.6(ii) of arXiv:2509.07247) with the vertices on the moment curve.
   - source: Section 5, the circle index increases by two
     lean: circle_coindexGE_odd
     module: ProjectiveCodes/ThickeningCircle.lean

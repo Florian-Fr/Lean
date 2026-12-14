@@ -1,6 +1,7 @@
 module
 
 public import ColorfulWords.Stretched
+public import Mathlib.Data.List.ReduceOption
 
 @[expose] public section
 

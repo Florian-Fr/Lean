@@ -32,9 +32,9 @@ Thm. 4.2 (Mabillard–Wagner), which gives `theorem_8_4_codim3`.
 Proof [paper, proof of Thm. 8.4]: the test map of `f` is an `𝔖_r`-map `Π → W_r^{⊕d} ∖ 0`
 (`isSrMap_testPi`), and Lemma 2.3 (`exists_srMap_Sigma_of_Pi`) turns it into an `𝔖_r`-map
 `Σ → W_r^{⊕(d+1)} ∖ 0`. Restricted to the regular `(ℤ/p)^α ≤ 𝔖_r`, which has no fixed point on
-the sphere, Volovikov's theorem (`VolovikovInput`; Dold's theorem for `r` prime) rules this out if
-`Σ` is `m`-connected (`not_isNConnected_of_map_Wne`). A pure shellable `(k+1)`-dimensional complex
-is homotopy equivalent to a bouquet of `(k+1)`-spheres [Kozlov, Thm. 12.3(2)] (PaperLib's
+the sphere, Volovikov's theorem (`VolovikovStatement`; Dold's theorem for `r` prime) rules this out
+if `Σ` is `m`-connected (`not_isNConnected_of_map_Wne`). A pure shellable `(k+1)`-dimensional
+complex is homotopy equivalent to a bouquet of `(k+1)`-spheres [Kozlov, Thm. 12.3(2)] (PaperLib's
 `realizationHomotopyEquivSphereBouquet`), hence `k`-connected (`isNConnected_sphereBouquet`); with
 `k + 1 ≥ m + 1` this contradicts the first part.
 
@@ -65,7 +65,7 @@ theorem exists_srMap_SigmaSet_of_not_topPrescribableAt (hr : 1 ≤ r) {N : ℕ} 
 
 /-- **Theorem 8.4**, connectivity, from any `𝔖_r`-map `Σ_{N+1,r}^{d₁+1,…,d_r+1} → W_r^{⊕(d+1)} ∖ 0`:
 then `Σ` is not `m`-connected, `m = (r-1)(d+1) - 1`, in both models. -/
-theorem not_isNConnected_sigma_of_srMap (hr : IsPrimePow r) (vol : VolovikovInput r (d + 1))
+theorem not_isNConnected_sigma_of_srMap (hr : IsPrimePow r) (vol : VolovikovStatement r (d + 1))
     {N : ℕ} {dd : Fin r → ℕ} {L : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin (d + 1) → ℝ}
     (hL : IsSrMap tupAct tupAct (SigmaSet r N dd) (Wne r (d + 1)) L) :
     ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (sigmaCx r N dd).Realization ∧
@@ -84,7 +84,7 @@ theorem not_isNConnected_sigma_of_srMap (hr : IsPrimePow r) (vol : VolovikovInpu
 /-- **Theorem 8.4**, connectivity: if some `f : Δ_N → ℝ^d` has no `r`-fold coincidence of
 pairwise disjoint faces of dimensions `≤ dᵢ`, then `Σ_{N+1,r}^{d₁+1,…,d_r+1}` is not
 `m`-connected, `m = (r-1)(d+1) - 1`, in both models. -/
-theorem not_isNConnected_sigma (hr : IsPrimePow r) (vol : VolovikovInput r (d + 1)) {N : ℕ}
+theorem not_isNConnected_sigma (hr : IsPrimePow r) (vol : VolovikovStatement r (d + 1)) {N : ℕ}
     {dd : Fin r → ℕ} (h : ¬ TopPrescribableAt r d N dd) :
     ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (sigmaCx r N dd).Realization ∧
       ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (SigmaSet r N dd) := by
@@ -142,7 +142,7 @@ theorem not_isShellable_sigmaCx_of_not_isNConnected (hr2 : 2 ≤ r) {N : ℕ} {d
 /-- **Theorem 8.4**, non-shellability: under the hypotheses of `not_isNConnected_sigma`, if
 `∑ dᵢ ≥ (r-1)d` and `N ≥ m + 1`, then `Σ_{N+1,r}^{d₁+1,…,d_r+1}` is not shellable (in any
 dimension). -/
-theorem not_isShellable_sigmaCx (hr : IsPrimePow r) (vol : VolovikovInput r (d + 1)) {N : ℕ}
+theorem not_isShellable_sigmaCx (hr : IsPrimePow r) (vol : VolovikovStatement r (d + 1)) {N : ℕ}
     {dd : Fin r → ℕ} (h : ¬ TopPrescribableAt r d N dd) (hsum : (r - 1) * d ≤ ∑ i, dd i)
     (hN : (r - 1) * (d + 1) ≤ N) (k : ℕ) : ¬ (sigmaCx r N dd).IsShellable k :=
   not_isShellable_sigmaCx_of_not_isNConnected hr.two_le (not_isNConnected_sigma hr vol h).1 hsum
@@ -155,7 +155,7 @@ every `N` the complex `Σ_{N+1,r}^{d₁+1,…,d_r+1}` is not `m`-connected, and 
 pure `(m+1)`-dimensional and not shellable.
 
 Superseded by `Final.theorem_8_4` (`Results/Final.lean`), the final form. -/
-theorem theorem_8_4 (hr : IsPrimePow r) (vol : VolovikovInput r (d + 1)) {dd : Fin r → ℕ}
+theorem theorem_8_4 (hr : IsPrimePow r) (vol : VolovikovStatement r (d + 1)) {dd : Fin r → ℕ}
     (hsum : ∑ i, dd i = (r - 1) * d) (h : ¬ TopPrescribable r d dd) (N : ℕ) :
     ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (sigmaCx r N dd).Realization ∧
       ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (SigmaSet r N dd) ∧
@@ -200,7 +200,7 @@ An unbalanced tuple has `∑ d̂ᵢ < ∑ dᵢ = (r-1)d` (`sum_dhat_lt_of_not_ba
 gives an `𝔖_r`-map `Π → S(W_r^{⊕d})`; the paper's proof then goes through unchanged.
 
 Superseded by `Final.theorem_8_4_unbalanced` (`Results/Final.lean`), the final form. -/
-theorem theorem_8_4_unbalanced (hr : IsPrimePow r) (vol : VolovikovInput r (d + 1))
+theorem theorem_8_4_unbalanced (hr : IsPrimePow r) (vol : VolovikovStatement r (d + 1))
     {dd : Fin r → ℕ} (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ TopComb.Balanced dd) (N : ℕ) :
     ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (sigmaCx r N dd).Realization ∧
       ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (SigmaSet r N dd) ∧
@@ -213,7 +213,7 @@ theorem theorem_8_4_unbalanced (hr : IsPrimePow r) (vol : VolovikovInput r (d + 
   exact ⟨hnc.1, hnc.2, fun hN => ⟨isPure_sigmaCx_of_sum_eq hr.one_lt.le hsum hN,
     not_isShellable_sigmaCx_of_not_isNConnected hr.two_le hnc.1 hsum.ge hN⟩⟩
 
-/-- **Theorem 8.4 for every unbalanced tuple, `r` prime**, without `VolovikovInput`: Volovikov's
+/-- **Theorem 8.4 for every unbalanced tuple, `r` prime**, without `VolovikovStatement`: Volovikov's
 theorem is replaced by Dold's (`volovikovInput_prime`).
 
 Superseded by `Final.theorem_8_4_unbalanced` (`Results/Final.lean`), the final form. -/
@@ -232,8 +232,9 @@ theorem theorem_8_4_unbalanced_prime (hr : r.Prime) {dd : Fin r → ℕ}
 no `MWInput`; kept as a check that the paper's route via the counterexample also works.
 
 Superseded by `Final.theorem_8_4_unbalanced` (`Results/Final.lean`), the final form. -/
-theorem theorem_8_4_codim3 (mw : MWInput r d) (hr : IsPrimePow r) (vol : VolovikovInput r (d + 1))
-    (hd : 2 ≤ d) {dd : Fin r → ℕ} (hdd : ∀ i, 2 ≤ dd i ∧ (r + 1) * dd i + 3 ≤ r * d)
+theorem theorem_8_4_codim3 (mw : MWInput r d) (hr : IsPrimePow r)
+    (vol : VolovikovStatement r (d + 1)) (hd : 2 ≤ d) {dd : Fin r → ℕ}
+    (hdd : ∀ i, 2 ≤ dd i ∧ (r + 1) * dd i + 3 ≤ r * d)
     (hsum : ∑ i, dd i = (r - 1) * d) (hunb : ¬ TopComb.Balanced dd) (N : ℕ) :
     ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (sigmaCx r N dd).Realization ∧
       ¬ TopologicalSpace.IsNConnected ((r - 1) * (d + 1) - 1) (SigmaSet r N dd) ∧

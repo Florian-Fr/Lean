@@ -14,6 +14,7 @@ import TopComb.Embedding.MomentCurve
 import TopComb.Embedding.Transfer
 import TopComb.Embedding.Configuration
 import TopComb.Embedding.ProjectivePlanes
+import TopComb.Embedding.ProjectivePlaneSeven
 import TopComb.Embedding.Immersion
 import TopComb.Embedding.HemiIcosahedron
 import TopComb.Embedding.BilinearSum
@@ -766,6 +767,24 @@ info: 'TopComb.Embedding.cp2Embedding_isEmbedding' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Embedding.cp2Embedding_isEmbedding
+
+#check TopComb.Embedding.cp2Embedding7_injective
+
+/--
+info: 'TopComb.Embedding.cp2Embedding7_injective' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.cp2Embedding7_injective
+
+#check TopComb.Embedding.cp2Embedding7_isEmbedding
+
+/--
+info: 'TopComb.Embedding.cp2Embedding7_isEmbedding' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.cp2Embedding7_isEmbedding
 
 /-! ## Restrictions and direct sums of nonsingular bilinear maps -/
 

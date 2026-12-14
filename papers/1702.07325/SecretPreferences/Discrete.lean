@@ -21,6 +21,7 @@ one-cent error margins (`theorem_1_one_cent`).
 noncomputable section
 
 -- The paper uses Mathlib's set of barycentric coordinates.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 open Set

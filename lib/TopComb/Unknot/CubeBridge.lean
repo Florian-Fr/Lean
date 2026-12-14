@@ -1,6 +1,7 @@
 module
 
 public import TopComb.PLMfd.PLEquiv
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 @[expose] public section
 

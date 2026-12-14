@@ -1,6 +1,8 @@
 module
 
 public import TopComb.Basic.Action
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Real
 
 @[expose] public section
 

@@ -4,6 +4,7 @@ public import FewVertices.Defs
 public import FewVertices.SupportingSlice
 public import Mathlib.Analysis.Convex.Exposed
 public import Mathlib.Analysis.Convex.Strict.Extreme
+public import Mathlib.Analysis.InnerProductSpace.Convex
 
 /-! # Realizations as subcomplexes of inscribed polytopes -/
 

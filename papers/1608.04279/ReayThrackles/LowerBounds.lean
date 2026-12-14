@@ -54,7 +54,7 @@ theorem cardinal_bound_of_strongGenPos {a : Fin n → Fin d → ℝ}
 /-- Theorem 2.4 of arXiv:1608.04279, with denominators cleared. -/
 theorem theorem_2_4 (hk : 2 ≤ k) (hkr : k ≤ r) :
     r * ((k - 1) * d + k) ≤ k * T d r k := by
-  obtain ⟨a, ha⟩ := perlesSigronInput d (T d r k)
+  obtain ⟨a, ha⟩ := exists_strongGenPos d (T d r k)
   obtain ⟨P, hP⟩ := reayProp_T (d := d) (k := k) (by omega : 1 ≤ r) a
   exact cardinal_bound_of_strongGenPos ha hP (by omega) hkr
 
@@ -62,7 +62,7 @@ theorem theorem_2_4 (hk : 2 ≤ k) (hkr : k ≤ r) :
 the sharp Tverberg cardinality. -/
 theorem T_self (d : ℕ) (hr : 2 ≤ r) : T d r r = (r - 1) * (d + 1) + 1 := by
   apply le_antisymm (T_le_tverberg (by omega))
-  obtain ⟨a, ha⟩ := perlesSigronInput d (T d r r)
+  obtain ⟨a, ha⟩ := exists_strongGenPos d (T d r r)
   obtain ⟨P, hP⟩ := reayProp_T (d := d) (k := r) (by omega : 1 ≤ r) a
   have h := cardinal_bound_of_strongGenPos ha hP (by omega) le_rfl
   have hle := Nat.le_of_mul_le_mul_left h (by omega : 0 < r)

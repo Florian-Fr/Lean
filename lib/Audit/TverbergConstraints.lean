@@ -159,17 +159,23 @@ the proved BMZ theorem and unconditional public interface are audited in Colored
 #guard_msgs in
 #print axioms TopComb.borsuk_ulam_crosspolytope
 
-#check TopComb.BMZInput.equal_constraints
+#check TopComb.BMZStatement.equal_constraints
 
-/-- info: 'TopComb.BMZInput.equal_constraints' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.BMZStatement.equal_constraints' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.BMZInput.equal_constraints
+#print axioms TopComb.BMZStatement.equal_constraints
 
-#check TopComb.BMZInput.mixed
+#check TopComb.BMZStatement.mixed_of_bounded
 
-/-- info: 'TopComb.BMZInput.mixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.BMZStatement.mixed_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.BMZInput.mixed
+#print axioms TopComb.BMZStatement.mixed_of_bounded
+
+#check TopComb.BMZStatement.mixed
+
+/-- info: 'TopComb.BMZStatement.mixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.BMZStatement.mixed
 
 #check TopComb.exists_bmz_dimension_bound
 

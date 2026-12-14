@@ -67,7 +67,7 @@ theorem theorem_3_4 (hr : 6 ≤ r) (hnpp : ¬ IsPrimePow r) (hk : 3 ≤ k)
       IsSrMap tupAct tupAct (TverbergCounterexamples.deletedProduct K) (SW r (r * k)) g := by
   obtain ⟨g, hg⟩ := AdmissiblePrescribable.MWPos.Results.exists_srMap_PiK_SW
     (d := r * k) (dd := fun _ : Fin r => (r - 1) * k)
-    (by omega) (by nlinarith) (Or.inr hnpp) (AKS.aksInput r) K
+    (by omega) (by nlinarith) (Or.inr hnpp) (AKS.exists_srMap_offDiag_of_not_isPrimePow r) K
   rw [TverbergCounterexamples.PiK_eq_deletedProduct K hK] at hg
   exact ⟨g, hg⟩
 

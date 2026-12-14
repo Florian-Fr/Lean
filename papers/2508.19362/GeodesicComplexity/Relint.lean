@@ -34,6 +34,7 @@ lemma sum_eq_one_of_mem_affineSpan {i : ℕ} {t : Fin (i + 1) → ℝ} (ht : t �
     affineSpan_le.mpr fun s hs => mem_sumOneHyperplane.mpr hs.2
   exact mem_sumOneHyperplane.mp (this ht)
 
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false in
 /-- **Definitions 2.1 and 2.2** for the standard simplex: its relative interior (the interior in
 its affine hull) is the set of its points with all coordinates positive. -/

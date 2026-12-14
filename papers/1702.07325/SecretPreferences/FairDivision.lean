@@ -6,6 +6,7 @@ public import TopComb.FairDivision.KKM
 @[expose] public section
 
 -- The paper uses the set of barycentric coordinates for the simplex and its faces.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 /-!

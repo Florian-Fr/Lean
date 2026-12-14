@@ -5,11 +5,11 @@
 
 The package formalizes Theorems 1–5 (Theorems 2–4 for metric thickenings, with their coindex and
 cohomological-index clauses), Lemmas 2.1 and 2.2 with the latter's optimality, Remark 3.1, the
-first sentence of Corollary 3.2, Corollaries 4.1 and 4.4, Remark 4.2 for explicit codes and the
-circle, Example 4.5, Section 5 except Theorem 7, Theorems 9–15, and Remark 6.2 except its
-specialization of Remark 6.1. Theorem 4 uses an isometric action, and Lemma 5.3 is formalized in
-a corrected form, described under "Differences from the paper". The remaining results are listed
-under "Not formalized".
+first sentence of Corollary 3.2, Corollaries 4.1 and 4.4, Remark 4.2 for explicit codes, odd
+spheres and the circle, Example 4.5, Section 5, Theorems 9–15, and Remark 6.2 except its
+specialization of Remark 6.1. Theorem 4 uses an isometric action, and Lemma 5.3 is
+formalized in a corrected form, described under "Differences from the paper". The remaining results
+are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -42,11 +42,14 @@ machine-readable form.
 | Corollary 4.4, Carathéodory number | `corollary_4_4_cara`, `corollary_4_4_cara_hulls` | [`CaratheodoryResults.lean`](ProjectiveCodes/CaratheodoryResults.lean) |
 | Section 4, `c_d(S^d) = 0` | `caraNum_self` | [`Classical.lean`](ProjectiveCodes/Classical.lean) |
 | Example 4.5 | `example_4_5` | [`Icosahedron.lean`](ProjectiveCodes/Icosahedron.lean) |
+| Remark 4.2, odd spheres | `remark_4_2_odd_sphere` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
 | Remark 4.2, cube | `remark_4_2_cube`, `remark_4_2_cube_cara` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
 | Remark 4.2, integer points | `remark_4_2_lattice`, `remark_4_2_lattice_cara`, `remark_4_2_lattice_asymptotic` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
 | Remark 4.2, 600-cell | `remark_4_2_hexacosichoron`, `remark_4_2_hexacosichoron_cara` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
+| Remark 4.2, cited bound on `S³` | `remark_4_2_hexacosichoron_circles` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
 | Remark 4.2, `c_{2k+1}(S¹) = 2πk/(2k+1)` | `remark_4_2_circle` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
 | Section 5, circle coindex | `circle_coindexGE_odd` | [`ThickeningCircle.lean`](ProjectiveCodes/ThickeningCircle.lean) |
+| Theorem 7 (Simonyi–Tardos, cited) | `theorem_7`, `TopComb.le_circularChromaticNumber_of_coindexGE` | [`Circular.lean`](ProjectiveCodes/Circular.lean), [`Index/SimonyiTardos.lean`](../../lib/TopComb/Index/SimonyiTardos.lean) |
 | Theorem 8 | `theorem_8` | [`Circular.lean`](ProjectiveCodes/Circular.lean) |
 | Lemma 5.3 | `lemma_5_3_of_eq`, `lemma_5_3_cycleGraph_five` | [`Circular.lean`](ProjectiveCodes/Circular.lean) |
 | Lemma 5.4 | `lemma_5_4` | [`Circular.lean`](ProjectiveCodes/Circular.lean) |
@@ -67,14 +70,10 @@ machine-readable form.
 through the asymptotics of Theorem 6; the homotopy types of metric thickenings cited in Sections 2
 and 3 (from Adamaszek–Adams–Frick, Moy and Adamaszek–Adams), whose proofs construct homotopy
 equivalences of Vietoris–Rips metric thickenings of spheres and of the circle, which the library
-does not have; the higher-dimensional bound `c_{2kd+2d−1}(S^{2d−1}) ≤ 2πk/(2k+1)` for `d ≥ 2` of
-arXiv:1907.06276 cited in Remark 4.2, which requires an orthogonal-circle join construction; the
-comparisons of Remark 4.2 with it, which rest on that bound (`c₅₉(S³) ≤ π − π/29` is its case
-`d = 2`, `k = 14`); Remark 4.3, which raises an open problem; Theorem 7 (Simonyi–Tardos, cited),
-whose derivation in the paper uses Lemma 5.3 for all finite graphs, and whose proof by Simonyi and
-Tardos, through Ky Fan's lemma, is not formalized; Remark 6.1, which is stated without proof, and
-with it the specialization in Remark 6.2 of Remark 6.1's form of Theorem 10 to Theorem 9; and the
-questions of Section 8.
+does not have; the qualitative and `Ω(1/n^{d−2})` comparisons in Remark 4.2, which concern the
+relative strength of the estimates; Remark 4.3, which raises an open problem; Remark 6.1, which is
+stated without proof, and with it the specialization in Remark 6.2 of Remark 6.1's form of
+Theorem 10 to Theorem 9; and the questions of Section 8.
 
 ## Definitions
 
@@ -296,12 +295,17 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb/Rips/`: the sphere, angles and projective distance, the geodesic sphere `GeoSphere`
   (`Rips/Critical/GeoSphere.lean`), the centered regular simplex, Vietoris–Rips complexes of the
   sphere, the bounds `TopComb.Rips.packing_coindex` and `TopComb.Rips.index_le_covering`, and
-  the critical-scale bounds `coindex_of_cnk_lt` and `cnk_circle_odd_le`;
+  the critical-scale bounds `coindex_of_cnk_lt`, `cnk_circle_odd_le` and `cnk_sphere_odd_le`
+  (`OrthogonalCircles.lean`);
 * `TopComb/Index/`: `CoindexGE`, `IndexLE` and the `ℤ/2`-index; odd maps to spheres including the
   empty sphere (`OddSphereMap.lean`); the canonical orbit double cover, its Stiefel–Whitney class,
   and the coindex and cohomological index (`Cohomological.lean`); box complexes, the cone over a
   graph and the suspension `BoxComplex.coindexGE_cone`; circular colorings and the circular
-  chromatic number (`CircularColoring.lean`);
+  chromatic number (`CircularColoring.lean`); the topological Radon theorem for box complexes
+  (`BoxComplexRadon.lean`: `BoxComplex.exists_complete_convexHull_meet`) and the Simonyi–Tardos
+  bound (`SimonyiTardos.lean`: `le_circularChromaticNumber_of_coindexGE`);
+* `TopComb/Convex/MomentCurve.lean`: alternating subsets of two finite sets of points of the
+  moment curve whose convex hulls meet (`MomentCurve.exists_alternating`);
 * `TopComb/MetricThickening/`: finite couplings, the first Wasserstein metric, continuous linear
   extensions, the weak-realization comparison, and the positive-test, convex-hull and covering
   constructions;
@@ -321,8 +325,11 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. [`verification.log`](verification.log)
 is the output of a run. It also checks the library audits `Thickening`, `ThickeningMeasure`,
-`Cohomological` and `OddMaps`, and replays the metric-thickening modules and their projective-code
-and index support modules, including `TopComb.OddMaps.CaratheodoryRips`. `REPLAY_JOBS` sets the
+`Cohomological`, `OddMaps` and `CircularColoring`, and replays the metric-thickening modules and
+their projective-code and index support modules, including `TopComb.OddMaps.CaratheodoryRips`,
+`TopComb.Rips.OrthogonalCircles`, `TopComb.Index.BoxComplexRadon` and
+`TopComb.Index.SimonyiTardos`. [`KernelReplay.lean`](KernelReplay.lean) calls `leanchecker`'s
+`replayFromImports` directly to avoid the CLI's recursive search-path scan. `REPLAY_JOBS` sets the
 number of parallel kernel processes.
 
 ## Layout
@@ -346,9 +353,10 @@ ProjectiveCodes/HighCoindex.lean            Corollary 3.2
 ProjectiveCodes/Thresholds.lean             Remarks 3.1 and 6.2
 ProjectiveCodes/Classical.lean              Theorems 5, 9, 11, 13 and 14
 ProjectiveCodes/Moments.lean                Lemma 2.1
-ProjectiveCodes/Remark42.lean               Remark 4.2, Carathéodory numbers of the circle
-ProjectiveCodes/Circular.lean               Theorem 8, Lemmas 5.3 and 5.4
+ProjectiveCodes/Remark42.lean               Remark 4.2, explicit codes and odd spheres
+ProjectiveCodes/Circular.lean               Theorems 7 and 8, Lemmas 5.3 and 5.4
 Audit.lean                                  statements and axiom checks
+KernelReplay.lean                           driver for leanchecker kernel replay
 scripts/verify.sh                           verification of this package
 ```
 

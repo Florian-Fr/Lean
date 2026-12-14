@@ -34,7 +34,11 @@ needs:
   there is a homotopy equivalence `ΔX ≃ₕ X` whose underlying map is `projSpace`;
 * `TopComb.Nerve.exists_homotopyEquiv_projRealization`: for a good cover (`X` and `ι` in the same
   universe), there is a homotopy equivalence `ΔX ≃ₕ |N(U)|` whose underlying map is
-  `projRealization`.
+  `projRealization`;
+* `TopComb.Nerve.exists_homotopyEquiv_stage`: if the nonempty intersections of at most `m` sets
+  are contractible, then for `n ≤ m` the points of `ΔX` whose nerve coordinate has at most `n`
+  vertices in its support are homotopy equivalent, through `projRealization`, to the points of
+  `|N(U)|` with at most `n` vertices in their support.
 
 The private constructions below are copied from google-deepmind/formal-papers, commit
 7308d778fb017668cbed66cd6ebb2cd693f6d181, files
@@ -867,9 +871,9 @@ private def projStage (n : ℕ) :
     ((NerveHomotopyColimit.projRealization U hU).continuous.comp
       continuous_subtype_val).subtype_mk _⟩
 
-private lemma exists_stageHomotopyEquiv
-    (hgood : ∀ σ : Finset ι, σ.Nonempty → (⋂ i ∈ σ, U i).Nonempty →
-      ContractibleSpace ↥(⋂ i ∈ σ, U i)) (n : ℕ) :
+private lemma exists_stageHomotopyEquiv (m : ℕ)
+    (hgood : ∀ σ : Finset ι, σ.Nonempty → σ.card ≤ m → (⋂ i ∈ σ, U i).Nonempty →
+      ContractibleSpace ↥(⋂ i ∈ σ, U i)) (n : ℕ) (hn : n ≤ m) :
     ∃ e : stageSet U hU n ≃ₕ
         (RelCWComplex.skeletonLT (Set.univ : Set (nerve U hU).Realization) (n : ℕ∞) :
           Set (nerve U hU).Realization),
@@ -900,7 +904,7 @@ private lemma exists_stageHomotopyEquiv
         rw [show (projStage U hU 0).comp (⟨isEmptyElim, continuous_of_discreteTopology⟩ : C(_, _)) =
           ContinuousMap.id _ from ContinuousMap.ext isEmptyElim] }, rfl⟩
   | succ n ih =>
-    obtain ⟨eₙ, heₙ⟩ := ih
+    obtain ⟨eₙ, heₙ⟩ := ih (Nat.le_of_succ_le hn)
     have hA_cof := deltaBoundaryMap_cofibration U hU n
     have hB_cof := isClosedEmbedding_and_hep_sigmaMap
       (fun _ : RelCWComplex.cell (Set.univ : Set (nerve U hU).Realization) n ↦
@@ -909,7 +913,8 @@ private lemma exists_stageHomotopyEquiv
       (fun _ ↦ hasHomotopyExtensionProperty_range_diskBoundaryInclusion n)
     have hcontr : ∀ j : RelCWComplex.cell (Set.univ : Set (nerve U hU).Realization) n,
         ContractibleSpace ↥(⋂ i ∈ (cellFace U hU j).1.1, U i) :=
-      fun j ↦ hgood (cellFace U hU j).1.1 (cellFace U hU j).1.2.1 (cellFace U hU j).1.2.2
+      fun j ↦ hgood (cellFace U hU j).1.1 (cellFace U hU j).1.2.1
+        ((cellFace U hU j).2.le.trans hn) (cellFace U hU j).1.2.2
     let euFam : ∀ j : RelCWComplex.cell (Set.univ : Set (nerve U hU).Realization) n,
         (TopCat.of (↥(⋂ i ∈ (cellFace U hU j).1.1, U i) × TopCat.diskBoundary.{w} n) :
           TopCat.{w}) ≃ₕ (TopCat.diskBoundary.{w} n : TopCat.{w}) :=
@@ -962,7 +967,8 @@ private theorem nerveHomotopyColimit_homotopyEquiv_realization_ordered
       ContractibleSpace ↥(⋂ i ∈ σ, U i)) :
     ∃ e : NerveHomotopyColimit U hU ≃ₕ (nerve U hU).Realization,
       e.toFun = NerveHomotopyColimit.projRealization U hU := by
-  choose e he using exists_stageHomotopyEquiv U hU hgood
+  choose e he using fun n ↦
+    exists_stageHomotopyEquiv U hU n (fun σ hσ _ hne ↦ hgood σ hσ hne) n le_rfl
   obtain ⟨h, hh, -⟩ := TauCeti.exists_homotopyEquiv_of_isCoherentWith
     (A := stageSet U hU)
     (B := fun n : ℕ ↦ (RelCWComplex.skeletonLT (Set.univ : Set (nerve U hU).Realization)
@@ -1193,5 +1199,31 @@ theorem exists_homotopyEquiv_projRealization
     ∃ e : NerveHomotopyColimit U hU ≃ₕ (nerve U hU).Realization,
       e.toFun = NerveHomotopyColimit.projRealization U hU :=
   nerveHomotopyColimit_homotopyEquiv_realization_sameUniv U hU hgood
+
+/-- **The stages of Hatcher's homotopy colimit up to a level are homotopy equivalent to the
+skeleta of the nerve**: for a family `U` of nonempty subsets of `X` whose nonempty intersections
+of at most `m` members are contractible, and `n ≤ m`, the points of `NerveHomotopyColimit U hU`
+whose barycentric coordinate has at most `n` vertices form a space homotopy equivalent, by the
+nerve projection, to the points of `|N(U)|` with at most `n` vertices in their support. Here `X`
+and the index type are in the same universe. -/
+theorem exists_homotopyEquiv_stage
+    {X : Type u} [TopologicalSpace X] {ι : Type u} (U : ι → Set X) (hU : ∀ i, (U i).Nonempty)
+    (m : ℕ) (hgood : ∀ σ : Finset ι, σ.Nonempty → σ.card ≤ m → (⋂ i ∈ σ, U i).Nonempty →
+      ContractibleSpace ↥(⋂ i ∈ σ, U i)) {n : ℕ} (hn : n ≤ m) :
+    ∃ e : {z : NerveHomotopyColimit U hU | z.coord.1.support.card ≤ n} ≃ₕ
+        {t : (nerve U hU).Realization | t.1.support.card ≤ n},
+      ∀ z, (e.toFun z : (nerve U hU).Realization) = z.1.coord := by
+  let : LinearOrder ι := canonicalLinearOrder ι
+  let : CWComplex (Set.univ : Set (nerve U hU).Realization) := realizationCWComplex _
+  obtain ⟨e, he⟩ := exists_stageHomotopyEquiv U hU m hgood n hn
+  have hsk : (RelCWComplex.skeletonLT (Set.univ : Set (nerve U hU).Realization) (n : ℕ∞) :
+      Set (nerve U hU).Realization) = {t | t.1.support.card ≤ n} := by
+    rw [skeletonLT_realizationCWComplex]
+    ext t
+    simp only [Set.mem_ofPred_eq, Nat.cast_le]
+  refine ⟨e.trans (Homeomorph.setCongr hsk).toHomotopyEquiv, fun z ↦ ?_⟩
+  change ((Homeomorph.setCongr hsk) (e.toFun z) : (nerve U hU).Realization) = _
+  rw [he]
+  rfl
 
 end TopComb.Nerve

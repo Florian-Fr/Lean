@@ -53,23 +53,8 @@ def bmzMissingColor [NeZero r]
 theorem exists_missing_bmzColor (hr : 2 ≤ r)
     {μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))}
     (hdisj : ∀ i j, i ≠ j → Disjoint (μ i) (μ j)) (c : Fin (d + 1)) :
-    ∃ i, ∀ v ∈ μ i, bmzCol r d v ≠ c.castSucc := by
-  classical
-  by_contra hn
-  push Not at hn
-  choose v hv hc using hn
-  have hinj : Function.Injective v := by
-    intro i j he
-    by_contra hij
-    exact Finset.disjoint_left.mp (hdisj i j hij) (hv i) (he.symm ▸ hv j)
-  have hsub : univ.image v ⊆ univ.filter (fun w => bmzCol r d w = c.castSucc) := by
-    intro w hw
-    obtain ⟨i, _, rfl⟩ := mem_image.mp hw
-    exact mem_filter.mpr ⟨mem_univ _, hc i⟩
-  have hcard := card_le_card hsub
-  rw [card_image_of_injective _ hinj, card_univ, Fintype.card_fin, card_bmzCol_fiber hr c]
-    at hcard
-  omega
+    ∃ i, ∀ v ∈ μ i, bmzCol r d v ≠ c.castSucc :=
+  exists_row_missing_color (bmzCol r d) (by rw [card_bmzCol_fiber hr c]; omega) μ hdisj
 
 theorem bmzMissingColor_spec [NeZero r] (hr : 2 ≤ r)
     {μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1))}

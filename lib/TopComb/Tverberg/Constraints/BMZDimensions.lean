@@ -10,7 +10,7 @@ public import TopComb.Tverberg.Constraints.FaceInclusion
 # The dimension-bound deduction from optimal colored Tverberg
 
 The generic deduction behind Theorem 9.3 of *Tverberg plus constraints* takes
-`BMZInput r (d+1)` explicitly. For prime `r`, `TopComb.bmzInput` in
+`BMZStatement r (d+1)` explicitly. For prime `r`, `TopComb.exists_colored_tverberg_partition` in
 `TopComb.ColoredTverberg.Main` proves this input. Restriction to the minimal
 simplex is necessary before applying the skeleton constraint.
 -/
@@ -25,7 +25,7 @@ variable {r d k N c : ℕ}
 
 /-- The skeleton constraint applied to a BMZ partition at the minimal
 simplex size preserves its rainbow property. -/
-theorem bmz_dimension_bound_minimal (hr : 2 ≤ r) (hBMZ : BMZInput r (d + 1))
+theorem bmz_dimension_bound_minimal (hr : 2 ≤ r) (hBMZ : BMZStatement r (d + 1))
     (hk : (r - 1) * d ≤ r * k)
     (col : Fin ((r - 1) * (d + 2) + 1) → Fin c)
     (hcol : ∀ t, (univ.filter fun v => col v = t).card ≤ r - 1)
@@ -56,7 +56,7 @@ theorem bmz_dimension_bound_minimal (hr : 2 ≤ r) (hBMZ : BMZInput r (d + 1))
 
 /-- Colored Tverberg with the sharp uniform face-dimension bound,
 conditional on BMZ in one higher dimension. -/
-theorem exists_bmz_dimension_bound (hr : 2 ≤ r) (hBMZ : BMZInput r (d + 1))
+theorem exists_bmz_dimension_bound (hr : 2 ≤ r) (hBMZ : BMZStatement r (d + 1))
     (hk : (r - 1) * d ≤ r * k) (hN : (r - 1) * (d + 2) ≤ N)
     (col : Fin (N + 1) → Fin c)
     (hcol : ∀ t, (univ.filter fun v => col v = t).card ≤ r - 1)

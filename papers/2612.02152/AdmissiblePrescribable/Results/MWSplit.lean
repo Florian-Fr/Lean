@@ -4,6 +4,7 @@ public import AdmissiblePrescribable.Results.Codim2
 public import TopComb.PLTop.Finger
 public import TopComb.PLTop.Disjunction
 public import TopComb.Prescribable.Complex
+public import Mathlib.Data.Fin.Tuple.Sort
 
 @[expose] public section
 
@@ -14,16 +15,16 @@ public import TopComb.Prescribable.Complex
 [arXiv:1704.00143v5, Thm. 4.1]. Let `w = ∑ dᵢ - (r - 1)d`, the dimension of a generic `r`-fold
 intersection `f(σ₁) ∩ ⋯ ∩ f(σ_r)`. Only the case `w > 0` needs that citation:
 
-* `w < 0`: `exists_noCoincidence_of_sum_lt`. A general-position map (`PLApproxInput`) has no
+* `w < 0`: `exists_noCoincidence_of_sum_lt`. A general-position map (`PLApproxStatement`) has no
   `r`-fold coincidences at all; the `𝔖_r`-map is not used.
 * `w = 0`: `exists_noCoincidence_of_sum_eq`. In the range of `MWInput` every factor then has
   codimension `≥ 3` and `d ≥ 3r` (`mwRange_of_sum_eq`), so the statement is a case of the paper's
   own Theorem 1.6 (b) (`theorem_1_6_b`), after sorting `dd`.
 * `w > 0`: `MWPosInput`, taken as a hypothesis.
 
-`mwInput_of_parts` assembles `MWInput` from `PLApproxInput`, `ObstructionInput`,
-`DifferenceCochainInput`, `GlobalDisjunctionStmt3` (the paper's Theorem 6.1 in codimension `≥ 3`)
-and `MWPosInput`. So `MWInput` is a theorem from `MWPosInput`, the one input that stays a
+`mwInput_of_parts` assembles `MWInput` from `PLApproxStatement`, `ObstructionStatement`,
+`DifferenceCochainStatement`, `GlobalDisjunctionStmt3` (the paper's Theorem 6.1 in codimension
+`≥ 3`) and `MWPosInput`. So `MWInput` is a theorem from `MWPosInput`, the one input that stays a
 hypothesis.
 
 The paper's two explicit counterexamples to the topological AP-conjecture have `w = 0` and lie in
@@ -83,7 +84,7 @@ theorem mwRange_of_sum_eq {dd : Fin r → ℕ} (hr : 2 ≤ r)
 
 /-- **`w < 0`.** If `∑ dᵢ < (r-1)d`, a general-position map has no `r`-fold coincidences on
 faces of dimensions `≤ dᵢ`: every cell of `Π_r^{dd}(K)` has dimension `< (r-1)d`. -/
-theorem exists_noCoincidence_of_sum_lt (pl : PLApproxInput r d) (hr : 2 ≤ r) {dd : Fin r → ℕ}
+theorem exists_noCoincidence_of_sum_lt (pl : PLApproxStatement r d) (hr : 2 ≤ r) {dd : Fin r → ℕ}
     (hdd : ∀ i, dd i ≤ d) (hlt : ∑ i, dd i < (r - 1) * d) (K : Cx N) :
     ∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidence K dd f := by
   obtain ⟨g, hg, -, -⟩ := pl dd hr hdd N K (fun _ => 0) continuousOn_const 1 one_pos
@@ -97,8 +98,8 @@ theorem exists_noCoincidence_of_sum_lt (pl : PLApproxInput r d) (hr : 2 ≤ r) {
 `2 ≤ dᵢ ≤ (rd-3)/(r+1)`, an `𝔖_r`-map `Π_r^{dd}(K) → S(W_r^{⊕d})` yields a map without `r`-fold
 coincidences on faces of dimensions `≤ dᵢ`, given the codimension-2 inputs and the paper's
 Theorem 6.1 in codimension `≥ 3`. -/
-theorem exists_noCoincidence_of_sum_eq (pl : PLApproxInput r d) (ob : ObstructionInput r d)
-    (dc : DifferenceCochainInput r d) (gd : GlobalDisjunctionStmt3 r d) (hr : 2 ≤ r)
+theorem exists_noCoincidence_of_sum_eq (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
+    (dc : DifferenceCochainStatement r d) (gd : GlobalDisjunctionStmt3 r d) (hr : 2 ≤ r)
     {dd : Fin r → ℕ} (hdd : ∀ i, 2 ≤ dd i ∧ (r + 1) * dd i + 3 ≤ r * d)
     (hsum : ∑ i, dd i = (r - 1) * d) (K : Cx N)
     (hg : ∃ g : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin d → ℝ,
@@ -132,8 +133,8 @@ codimension-2 inputs and the paper's Theorem 6.1 in codimension `≥ 3`; the
 Mabillard–Wagner/Skopenkov theorem is needed only for `∑ dᵢ > (r-1)d` (`MWPosInput`).
 
 Superseded by `Final.mwInput` (`Results/Final.lean`), the final form. -/
-theorem mwInput_of_parts (pl : PLApproxInput r d) (ob : ObstructionInput r d)
-    (dc : DifferenceCochainInput r d) (gd : GlobalDisjunctionStmt3 r d)
+theorem mwInput_of_parts (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
+    (dc : DifferenceCochainStatement r d) (gd : GlobalDisjunctionStmt3 r d)
     (mwp : MWPosInput r d) : MWInput r d := by
   intro dd hr hd hdd N K hg
   rcases lt_trichotomy (∑ i, dd i) ((r - 1) * d) with hlt | heq | hgt
@@ -144,12 +145,12 @@ theorem mwInput_of_parts (pl : PLApproxInput r d) (ob : ObstructionInput r d)
 /-! ### The explicit counterexamples without `MWInput` -/
 
 /-- **Theorem 1.4 (b) in codimension `≥ 3`** [paper]: as `theorem_1_4_b`, for `dᵢ ≤ d - 3`, from
-Theorem 6.1 in codimension `≥ 3` (`GlobalDisjunctionStmt3`) and the inputs `PLApproxInput`,
-`ObstructionInput`, `DifferenceCochainInput`, `AKSInput`.
+Theorem 6.1 in codimension `≥ 3` (`GlobalDisjunctionStmt3`) and the inputs `PLApproxStatement`,
+`ObstructionStatement`, `DifferenceCochainStatement`, `AKSStatement`.
 
 Superseded by `Final.theorem_1_4_b` (`Results/Final.lean`), the final form. -/
-theorem theorem_1_4_b_codim3 (pl : PLApproxInput r d) (ob : ObstructionInput r d)
-    (dc : DifferenceCochainInput r d) (gd : GlobalDisjunctionStmt3 r d) (aks : AKSInput r)
+theorem theorem_1_4_b_codim3 (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
+    (dc : DifferenceCochainStatement r d) (gd : GlobalDisjunctionStmt3 r d) (aks : AKSStatement r)
     (hr : 2 ≤ r) (hd : 5 ≤ d) {dd : Fin r → ℕ} (hadm : Admissible r d dd)
     (hrange : ∀ i, dd i + 3 ≤ d) (hsum : ∑ i, dd i = (r - 1) * d)
     (h : ¬ IsPrimePow r ∨ ¬ Admissible r d (dhat dd)) :
@@ -166,8 +167,8 @@ theorem theorem_1_4_b_codim3 (pl : PLApproxInput r d) (ob : ObstructionInput r d
 suffice.
 
 Superseded by `Final.not_topAPConjecture_3_20` (`Results/Final.lean`), the final form. -/
-theorem not_topAPConjecture_of_codim2_3_20 (pl : PLApproxInput 3 20)
-    (ob : ObstructionInput 3 20) (dc : DifferenceCochainInput 3 20)
+theorem not_topAPConjecture_of_codim2_3_20 (pl : PLApproxStatement 3 20)
+    (ob : ObstructionStatement 3 20) (dc : DifferenceCochainStatement 3 20)
     (gd : GlobalDisjunctionStmt3 3 20) : ¬ TopAPConjecture := by
   intro hconj
   have hmono : Monotone (![12, 14, 14] : Fin 3 → ℕ) := by
@@ -180,7 +181,7 @@ theorem not_topAPConjecture_of_codim2_3_20 (pl : PLApproxInput 3 20)
   have hnot : ¬ Admissible 3 20 (dhat ![12, 14, 14]) := fun h => by
     have := h.2.2
     simp [Fin.sum_univ_three, dhat, hk1] at this
-  have aks : AKSInput 3 := fun _ h => absurd Nat.prime_three.isPrimePow h
+  have aks : AKSStatement 3 := fun _ h => absurd Nat.prime_three.isPrimePow h
   exact theorem_1_4_b_codim3 pl ob dc gd aks (by norm_num) (by norm_num) hadm (by decide)
     (by simp [Fin.sum_univ_three]) (Or.inr hnot) (hconj 3 20 _ (by norm_num) (by norm_num) hadm)
 
@@ -189,9 +190,9 @@ theorem not_topAPConjecture_of_codim2_3_20 (pl : PLApproxInput 3 20)
 `dᵢ = d - 3`.
 
 Superseded by `Final.not_topAPConjecture_6_18` (`Results/Final.lean`), the final form. -/
-theorem not_topAPConjecture_of_codim2_AKS_6_18 (pl : PLApproxInput 6 18)
-    (ob : ObstructionInput 6 18) (dc : DifferenceCochainInput 6 18)
-    (gd : GlobalDisjunctionStmt3 6 18) (aks : AKSInput 6) : ¬ TopAPConjecture := by
+theorem not_topAPConjecture_of_codim2_AKS_6_18 (pl : PLApproxStatement 6 18)
+    (ob : ObstructionStatement 6 18) (dc : DifferenceCochainStatement 6 18)
+    (gd : GlobalDisjunctionStmt3 6 18) (aks : AKSStatement 6) : ¬ TopAPConjecture := by
   intro hconj
   have hadm : Admissible 6 18 (fun _ => 15) :=
     ⟨monotone_const, by decide, by simp⟩

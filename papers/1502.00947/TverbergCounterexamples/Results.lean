@@ -32,11 +32,11 @@ The proofs follow the paper. Its cited inputs are proved in the repository: Theo
 `TverbergCounterexamples.mw14_deleted_product_criterion` (from Theorem 4.3 of arXiv:2612.02152,
 case `∑ dᵢ = (r−1)d`); the existence of the `𝔖_r`-map in the proof of Corollary 3, which the paper
 obtains from Özaydin's Lemma 2, comes from [AKS, Thm 2.2]
-(`TopComb.AKS.aksInput`, through `AdmissiblePrescribable.exists_srMap_PiK_SW`). Theorem 4 is the
-constraint lemma `TopComb.constraint_lemma'`, whose extra coordinate is
-`ρ(x) = ∑_{|S| = (r−1)k+2} ∏_{v ∈ S} x_v` instead of the distance to the `(r−1)k`-skeleton; both
-vanish on `Δ_N` exactly on that skeleton. The remarks use Lovász's join step
-`TopComb.exists_isAlmostEmb_succ`.
+(`TopComb.AKS.exists_srMap_offDiag_of_not_isPrimePow`, through
+`AdmissiblePrescribable.exists_srMap_PiK_SW`). Theorem 4 is the constraint lemma
+`TopComb.constraint_lemma'`, whose extra coordinate is `ρ(x) = ∑_{|S| = (r−1)k+2} ∏_{v ∈ S} x_v`
+instead of the distance to the `(r−1)k`-skeleton; both vanish on `Δ_N` exactly on that skeleton. The
+remarks use Lovász's join step `TopComb.exists_isAlmostEmb_succ`.
 
 ## References
 
@@ -95,7 +95,7 @@ theorem corollary_3 {k : ℕ} (hr : 6 ≤ r) (hnpp : ¬ IsPrimePow r) (hk : 3 �
   -- an `𝔖_r`-map `K^{×r}_{Δ(2)} → S(W_r^{⊕rk})` exists since `r` is not a prime power
   obtain ⟨g, hg⟩ := AdmissiblePrescribable.MWPos.Results.exists_srMap_PiK_SW (d := r * k)
     (dd := fun _ : Fin r => (r - 1) * k) (by omega) (by nlinarith) (Or.inr hnpp)
-    (AKS.aksInput r) K
+    (AKS.exists_srMap_offDiag_of_not_isPrimePow r) K
   rw [PiK_eq_deletedProduct K hK] at hg
   -- Theorem 1 gives `f` on `K`; extend it to `Δ_N`
   obtain ⟨f, hf, hno⟩ := (theorem_1 (by omega) hk K hK).1 ⟨g, hg⟩

@@ -63,6 +63,24 @@ info: 'StableKneser.theorem_3_3_matching' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms StableKneser.theorem_3_3_matching
 
+#check StableKneser.theorem_3_3_paths
+
+/--
+info: 'StableKneser.theorem_3_3_paths' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.theorem_3_3_paths
+
+#check StableKneser.theorem_3_3_cycles
+
+/--
+info: 'StableKneser.theorem_3_3_cycles' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.theorem_3_3_cycles
+
 #check StableKneser.theorem_3_4
 
 /--
@@ -89,6 +107,15 @@ info: 'StableKneser.theorem_3_6' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms StableKneser.theorem_3_6
+
+#check StableKneser.theorem_3_8
+
+/--
+info: 'StableKneser.theorem_3_8' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.theorem_3_8
 
 #check StableKneser.theorem_3_10
 
@@ -304,6 +331,51 @@ info: 'StableKneser.remark_after_4_7' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms StableKneser.remark_after_4_7
+
+#check StableKneser.theorem_4_8
+
+/--
+info: 'StableKneser.theorem_4_8' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.theorem_4_8
+
+#check StableKneser.theorem_4_9
+
+/--
+info: 'StableKneser.theorem_4_9' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.theorem_4_9
+
+#check StableKneser.corollary_4_10
+
+/--
+info: 'StableKneser.corollary_4_10' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.corollary_4_10
+
+#check StableKneser.tcd_two_sub_cd_two
+
+/--
+info: 'StableKneser.tcd_two_sub_cd_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.tcd_two_sub_cd_two
+
+#check StableKneser.exists_tcd_two_sub_cd_two
+
+/--
+info: 'StableKneser.exists_tcd_two_sub_cd_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.exists_tcd_two_sub_cd_two
 
 #check StableKneser.lemma_5_1
 

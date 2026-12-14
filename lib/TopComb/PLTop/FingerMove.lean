@@ -20,8 +20,8 @@ codimension-one cell of `Π_r^{d₁,…,d_r}(K)`. Then there is a general-positi
   orbit of `μ`;
 * on `I × μ` it meets the diagonal in a single transverse crossing of prescribed sign `s`.
 
-`fingerMove_of_inputs` is [paper, Step 3] in crossing form. By `DifferenceCochainInput`
-(tom Dieck [tD87, Lem. II.3.14], `PLTop/Crossing.lean`; proved: `differenceCochainInput`), the
+`fingerMove_of_inputs` is [paper, Step 3] in crossing form. By `DifferenceCochainStatement`
+(tom Dieck [tD87, Lem. II.3.14], `PLTop/Crossing.lean`; proved: `exists_difference_cochain`), the
 difference cochain `e` vanishes off the orbit of `μ`, so `e = e(μ) • c_μ`
 (`eq_smul_orbitCochain`). Its value is `e(μ) = κ(μ) · s`, and the choice `s = ε κ(μ)` gives
 `φ_g = φ_f + ε δ c_μ`. The paper's construction (auxiliary spheres
@@ -89,7 +89,7 @@ theorem IsCell.disjoint_upCone_of_codim_one {K : Cx N} {dd : Fin r → ℕ} (hr 
   omega
 
 /-- **Finger construction** (the homotopy for [paper, Lemma 5.1]; constructed in
-`PLTop/Finger.lean` from `PLApproxInput`). Let `μ` be a codimension-one cell and `s = ±1`. There
+`PLTop/Finger.lean` from `PLApproxStatement`). Let `μ` be a codimension-one cell and `s = ±1`. There
 are a general-position PL map `g` (also strongly, `IsStrongGP`) and a homotopy `H : f ≃ g` on
 `|K|` such that
 * `H^{×r}` misses the diagonal on `I × τ` for every cell `τ` of dimension `< (r-1)d` that is not
@@ -109,7 +109,7 @@ def FingerConstructionInput (r d : ℕ) : Prop :=
 
 /-- **Lemma 5.1** [paper], Step 3 in crossing form: the `r`-fold finger move, from the finger
 construction and tom Dieck's difference cochains. -/
-theorem fingerMove_of_inputs (hDC : DifferenceCochainInput r d)
+theorem fingerMove_of_inputs (hDC : DifferenceCochainStatement r d)
     (hFC : FingerConstructionInput r d) : FingerMove r d := by
   intro dd hr _hmono hup hsum N K hK f hf μ hμ ε hε
   have hr0 : 0 < r := by omega

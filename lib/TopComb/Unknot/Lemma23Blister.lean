@@ -21,8 +21,8 @@ blisters constructed in `BlisterProof.lean`:
 In case 1 of `BlisterProof.lean` the blister has bottom `a·B`, top `a·b·Ḃ` and frontier `a·Ḃ`. In
 case 2 the bottom `a±·B` is a neighbourhood of `B̊` in the face `vE`.
 
-* `TopComb.BlisterFrStmt`: `BlisterStmt` with (Fr1), (Fr2); verbatim `BlisterStmt`, which states
-  both clauses.
+* `TopComb.BlisterFrStmt`: `BlisterStmt` with (Fr1), (Fr2); defined as `BlisterStmt`, which
+  states both clauses.
 * `TopComb.blisterStmt_of_blisterFr`: it implies `BlisterStmt`.
 * `TopComb.Stage23.IsBlisterFamily`: the conclusion, as a structure, and
   `TopComb.Stage23.exists_isBlisterFamily` to obtain it.
@@ -34,58 +34,12 @@ open Set Geometry Metric
 
 namespace TopComb
 
-/-- **Hanging blisters with the frontier clauses** (interface). `BlisterStmt`
-together with (Fr1) `Ḃ ⊆ top B` and (Fr2) `bot B \ top B` is open in `|C₀|`. See the module
-docstring. -/
+/-- **Hanging blisters with the frontier clauses** (interface). `BlisterStmt`, which includes
+(Fr1) `Ḃ ⊆ top B` and (Fr2) `bot B \ top B` is open in `|C₀|`. See the module docstring. -/
 def BlisterFrStmt : Prop :=
-  ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [DecidableEq E]
-    (C : SimplicialComplex ℝ E) (v : E) (c : ℕ), IsConeComplex C v (c + 1) →
-    ∀ (T TL : SimplicialComplex ℝ E), T.faces.Finite → TL ≤ T →
-      T.space = coneSkelSpace C v c →
-      (∀ s ∈ T.faces, ∃ f ∈ C.faces, (f.erase v).card ≤ c ∧
-        convexHull ℝ (s : Set E) ⊆ convexHull ℝ (f : Set E)) →
-      (∀ s ∈ TL.faces, s.card ≤ c) →
-      v ∉ TL.space → (∀ y, y ≠ v → {t : ℝ | v + t • (y - v) ∈ TL.space}.Finite) →
-    ∀ δ > (0 : ℝ), ∃ (D : Finset E → Finset E) (Z bot top : Finset E → Set E)
-      (e : Finset E → E → E),
-      ∀ B ∈ TL.faces, B.card = c →
-        -- the blister lives in the top simplex `Σ_B = v * D B` of `C`
-        (v ∉ D B ∧ (D B).card = c + 1 ∧ insert v (D B) ∈ C.faces ∧
-          Z B ⊆ convexHull ℝ (insert v (D B) : Set E)) ∧
-        -- shape: the hull of `B` and finitely many points within `δ` of the centroid of `B`
-        (∃ W : Finset E, (W : Set E) ⊆ ball (finsetCentroid B) δ ∧
-          Z B = convexHull ℝ ((B : Set E) ∪ (W : Set E))) ∧
-        convexHull ℝ (B : Set E) ⊆ bot B ∧ bot B ⊆ Z B ∧ top B ⊆ Z B ∧
-        top B ∩ convexHull ℝ (B : Set E) ⊆ ⋃ x ∈ B, convexHull ℝ ((B.erase x : Finset E) : Set E) ∧
-        -- (Fr1) `Ḃ ⊆ top`
-        (∀ x ∈ B, convexHull ℝ ((B.erase x : Finset E) : Set E) ⊆ top B) ∧
-        -- (Fr2) the frontier of the bottom in `|C₀|` lies in the top
-        (∀ x ∈ bot B \ top B, ∃ ε > (0 : ℝ), ball x ε ∩ coneSkelSpace C v c ⊆ bot B) ∧
-        -- (H)
-        (∀ p ∈ Z B, ∃ s : ℝ, 0 ≤ s ∧ p + s • (v - finsetCentroid (D B)) ∈ bot B ∧
-          segment ℝ p (p + s • (v - finsetCentroid (D B))) ⊆ Z B ∧
-          ∀ t > s, p + t • (v - finsetCentroid (D B)) ∉ convexHull ℝ (insert v (D B) : Set E)) ∧
-        -- (F), in interior form: a point strictly inside a `u_B`-segment of `Z B` is an interior
-        -- point of `Z B` relative to the affine span of `Σ_B`
-        (∀ p ∈ Z B, ∀ t : ℝ, 0 < t → p + t • (v - finsetCentroid (D B)) ∈ Z B →
-          ∀ s ∈ Ioo (0 : ℝ) t, ∃ ε > (0 : ℝ), ∀ w ∈ vectorSpan ℝ (insert v (D B) : Set E),
-            ‖w‖ < ε → p + s • (v - finsetCentroid (D B)) + w ∈ Z B) ∧
-        -- (T) step S5: a direction `u'` in `aff Σ_B` along which the topmost points of `Z B` are
-        -- exactly its top (case 1: `u' = (a + b)/2 − B̂`; case 2: `u' = −u_B`), and the top is
-        -- closed
-        (∃ u' ∈ vectorSpan ℝ (insert v (D B) : Set E), u' ≠ 0 ∧
-          Cyl.topSet (Z B) u' = top B) ∧ IsClosed (top B) ∧
-        -- (B1)
-        (∀ B' ∈ TL.faces, B'.card = c → B' ≠ B →
-          Z B ∩ Z B' ⊆ convexHull ℝ (B : Set E) ∩ convexHull ℝ (B' : Set E)) ∧
-        -- (B2), (B3)
-        Z B ∩ coneSkelSpace C v c = bot B ∧ Z B ∩ TL.space = convexHull ℝ (B : Set E) ∧
-        -- the raising map: PL, injective, bottom onto top, fixing their common part
-        (∃ Tb : SimplicialComplex ℝ E, Tb.faces.Finite ∧ Tb.space = bot B ∧
-          ∀ s ∈ Tb.faces, ∃ A : E →ᵃ[ℝ] E, EqOn (e B) A (convexHull ℝ (s : Set E))) ∧
-        InjOn (e B) (bot B) ∧ e B '' bot B = top B ∧ ∀ x ∈ bot B ∩ top B, e B x = x
+  BlisterStmt
 
-/-- `BlisterFrStmt` is `BlisterStmt`, verbatim. -/
+/-- `BlisterFrStmt` is `BlisterStmt`. -/
 theorem blisterStmt_of_blisterFr (h : BlisterFrStmt) : BlisterStmt := h
 
 namespace Stage23

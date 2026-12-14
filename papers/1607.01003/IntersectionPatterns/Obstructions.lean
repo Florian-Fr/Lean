@@ -56,7 +56,8 @@ theorem theorem_4_14 (hr : 2 ≤ r) (hd : 1 ≤ d) (K : Cx N)
         (fun _ => ⟨hm2, hm⟩) N K
       rwa [TverbergCounterexamples.PiK_eq_deletedProduct K hK]
     · have hm1 : m ≤ 1 := by omega
-      apply AdmissiblePrescribable.exists_noCoincidence_of_sum_lt (plApproxInput r d) hr
+      apply AdmissiblePrescribable.exists_noCoincidence_of_sum_lt
+        (exists_isGP_isStrongGP_approx r d) hr
         (fun _ => show m ≤ d by omega) _ K
       simpa using mul_lt_of_small_mwRange hr hd hm hm1
   obtain ⟨f, hf, hno⟩ := hex

@@ -1,6 +1,8 @@
 module
 
 public import TopComb.Obstruction.FacetSign
+public import Mathlib.Analysis.InnerProductSpace.NormDet
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 
 @[expose] public section
 

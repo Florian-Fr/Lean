@@ -1,11 +1,12 @@
 module
 
 public import SecretPreferences.FairDivision
-public import SecretPreferences.Bapat
+public import TopComb.FairDivision.Bapat
 
 @[expose] public section
 
 -- The statements use Mathlib's set-valued standard simplex, as `SecretPreferences` does.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 /-!
@@ -63,7 +64,7 @@ theorem theorem_3_5 {d : ℕ} {K : Geometry.SimplicialComplex ℝ (Fin (d + 1) �
     (c : Fin (d + 1) → (Fin (d + 1) → ℝ) → Fin (d + 1)) (hc : ∀ j, IsSpernerLabeling K (c j)) :
     ∃ σ ∈ K.faces, σ.card = d + 1 ∧ ∃ v : Fin (d + 1) → Fin (d + 1) → ℝ,
       Finset.univ.image v = σ ∧ Finset.univ.image (fun j => c j (v j)) = Finset.univ :=
-  SecretPreferences.bapat hfin hspace c hc
+  exists_colorful_facet hfin hspace c hc
 
 /-- **Bapat's count** (the remark after Theorem 3.5): there are at least `(d+1)!` pairs of a facet
 `σ` and an ordering `v₀, …, v_d` of its vertices such that `{c₀(v₀), …, c_d(v_d)}` consists of
@@ -74,7 +75,7 @@ theorem theorem_3_5_count {d : ℕ} {K : Geometry.SimplicialComplex ℝ (Fin (d 
     (d + 1).factorial ≤ {p : Finset (Fin (d + 1) → ℝ) × (Fin (d + 1) → Fin (d + 1) → ℝ) |
       p.1 ∈ K.faces ∧ p.1.card = d + 1 ∧ Finset.univ.image p.2 = p.1 ∧
         Finset.univ.image (fun j => c j (p.2 j)) = Finset.univ}.ncard :=
-  SecretPreferences.bapat_count hfin hspace c hc
+  factorial_le_ncard_colorful hfin hspace c hc
 
 /-- **Theorem 3.6** (strong colorful KKM). For `d` closed KKM covers `C i` of the `d`-simplex there
 is a point `x` such that, whichever label `j₀` is deleted, the covers can be matched bijectively

@@ -88,7 +88,7 @@ private theorem Ext.eq_near_Tp (hgn : Ext M gn) {u₀ : Fin (#(D.σ ⟨i + 1, hi
 end StepPre
 
 /-- **A middle step.** -/
-theorem step (hC1 : SurgeryCone d) (hC4 : GPExtendInput d) {i : ℕ}
+theorem step (hC1 : SurgeryCone d) (hC4 : GPExtendStatement d) {i : ℕ}
     (hi : i + 2 < r) {g : (Fin (D.N + 1) → ℝ) → Fin d → ℝ} (hg : D.StepInv i g) :
     ∃ g' : (Fin (D.N + 1) → ℝ) → Fin d → ℝ, D.StepInv (i + 1) g' := by
   have hi1 : i + 1 < r := by omega

@@ -9,7 +9,7 @@ import TopComb.Nerve.Circular.HomotopyType
 import TopComb.Nerve.Circular.Clique
 import TopComb.Rips.CircleSample
 import TopComb.Nerve.FiberLemma
-
+import TopComb.Nerve.NerveLemma
 /-! # Axiom audit of the library: the nerve toolkit
 
 Prints the main results of `TopComb/Nerve/` (the gluing lemma, stable equivalence, the
@@ -312,3 +312,17 @@ and `TopComb/Nerve/NerveLemma.lean`. -/
 /-- info: 'TopComb.Nerve.inclusionHomotopyEquiv_fullSub_diff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Nerve.inclusionHomotopyEquiv_fullSub_diff
+
+-- The nerve lemma, Theorem 4.3 of arXiv:1005.0538 (Nerve/NerveLemma.lean).
+#check TopComb.Nerve.nonempty_homotopyEquiv_nerve
+
+/-- info: 'TopComb.Nerve.nonempty_homotopyEquiv_nerve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.nonempty_homotopyEquiv_nerve
+
+-- The nerve lemma for realizations (Nerve/NerveLemma.lean).
+#check TopComb.Nerve.nonempty_homotopyEquiv_realization_nerve
+
+/-- info: 'TopComb.Nerve.nonempty_homotopyEquiv_realization_nerve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.nonempty_homotopyEquiv_realization_nerve

@@ -16,6 +16,7 @@ the mass that its columns can carry.
 -/
 
 -- This package follows the paper's set-valued standard simplex convention.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 noncomputable section

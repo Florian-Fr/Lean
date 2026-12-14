@@ -292,7 +292,7 @@ theorem t_eq_hi {t : ℝ} (ht : P.μ ≤ t) : t = 2 * P.μ - P.dep t + (1 - 2 * 
 
 variable (P) in
 theorem sP_mem' (t : ℝ) : P.sP t ∈ Icc (0 : ℝ) 1 :=
-  ⟨le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
+  sP_mem t
 
 /-- **The shifted extended base is injective** for small shifts `(v, σ)` (`λ = 1 + εc σ`). -/
 theorem base_injOn {ε₁ : ℝ} (hε : ε₁ ∈ Ioc 0 P.ε₀) {R : Matrix (Fin k) (Fin k) ℝ}
@@ -484,12 +484,10 @@ theorem base_injOn {ε₁ : ℝ} (hε : ε₁ ∈ Ioc 0 P.ε₀) {R : Matrix (Fi
 /-! ### PL facts and the cells -/
 
 theorem pl_fst' : TauCeti.IsPiecewiseAffineOn (fun y : ℝ × (Fin k → ℝ) => y.1) univ :=
-  TauCeti.isPiecewiseAffineOn_continuousAffineMap
-    (ContinuousLinearMap.fst ℝ ℝ (Fin k → ℝ)).toContinuousAffineMap univ
+  Box.Data.pl_t
 
 theorem pl_snd' : TauCeti.IsPiecewiseAffineOn (fun y : ℝ × (Fin k → ℝ) => y.2) univ :=
-  TauCeti.isPiecewiseAffineOn_continuousAffineMap
-    (ContinuousLinearMap.snd ℝ ℝ (Fin k → ℝ)).toContinuousAffineMap univ
+  Box.Data.pl_y
 
 variable (P) in
 theorem isPL_taper (A : Params k q d) : TauCeti.IsPiecewiseAffineOn (P.taper A) univ := by
@@ -551,12 +549,8 @@ def tubeK (r : ℝ) : Set (((Fin q → ℝ) × ℝ) × (Fin nN → ℝ)) :=
     ‖z.2‖ ≤ 1}
 
 theorem abs_cons_le {a : ℝ} {y : Fin nN → ℝ} (ha : |a| ≤ 1) (hy : ‖y‖ ≤ 1)
-    (i : Fin (nN + 1)) : |(Fin.cons a y : Fin (nN + 1) → ℝ) i| ≤ 1 := by
-  refine Fin.cases ?_ (fun j => ?_) i
-  · simpa using ha
-  · simp only [Fin.cons_succ]
-    rw [← Real.norm_eq_abs]
-    exact (norm_le_pi_norm y j).trans hy
+    (i : Fin (nN + 1)) : |(Fin.cons a y : Fin (nN + 1) → ℝ) i| ≤ 1 :=
+  Box.abs_cons_le ha hy i
 
 theorem isPL_Ξc : TauCeti.IsPiecewiseAffineOn P.Ξc (P.tubeK (nN := nN) P.rT) := by
   have h11 : TauCeti.IsPiecewiseAffineOn

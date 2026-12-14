@@ -1,6 +1,7 @@
 module
 
 public import TopComb.Basic.Rep
+public import Mathlib.GroupTheory.PGroup
 
 @[expose] public section
 

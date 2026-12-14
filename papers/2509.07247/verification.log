@@ -1,13 +1,12 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [19396/19410] Built FanCovering.Radon (4.1s)
-✔ [19398/19410] Built FanCovering.Main (2.8s)
-✔ [19400/19410] Built FanCovering.Corollaries (3.4s)
-✔ [19402/19410] Built FanCovering.Product (3.9s)
-✔ [19404/19410] Built FanCovering.Examples (3.8s)
-✔ [19406/19410] Built FanCovering.Masses (4.4s)
-✔ [19408/19410] Built FanCovering (2.5s)
-Build completed successfully (19410 jobs).
+✔ [10011/10021] Built FanCovering.Cyclic (2.1s)
+✔ [10014/10536] Built FanCovering.Masses (3.6s)
+✔ [10528/10536] Built FanCovering.LabelingComplex (2.1s)
+✔ [10530/10536] Built FanCovering.Komiya (1.4s)
+✔ [10532/10536] Built FanCovering.TopologicalHall (2.2s)
+✔ [10534/10536] Built FanCovering (1.6s)
+Build completed successfully (10536 jobs).
 Declarations and transitive axioms
 FanCovering.lemma_2_1 {M e : ℕ} (x : Fin (M + 1) → Fin e → ℝ) {S T : Finset (Fin (M + 1))} (hST : Disjoint S T) :
   ((convexHull ℝ) (x '' ↑S) ∩ (convexHull ℝ) (x '' ↑T)).Nonempty ↔
@@ -206,6 +205,54 @@ FanCovering.continuous_measureReal_setOf_forall_nonneg.{u_1, u_2, u_3} {P : Type
   [Fintype ι] (μ : MeasureTheory.Measure α) [MeasureTheory.IsFiniteMeasure μ] (g : ι → P → α → ℝ)
   (hg : ∀ (k : ι), Continuous (Function.uncurry (g k))) (hnull : ∀ (p : P) (k : ι), μ {x | g k p x = 0} = 0) :
   Continuous fun p => μ.real {x | ∀ (k : ι), 0 ≤ g k p x}
+FanCovering.theorem_1_1 {d M : ℕ} (C : FanCovering.AntipodalCover d M) :
+  ∃ i, StrictMono i ∧ ∃ y, ∀ (j : Fin (d + 1)), (if Even ↑j then -y else y) ∈ C.A (i j)
+FanCovering.localChromaticNumber.{u_1} {V : Type u_1} [Finite V] (G : SimpleGraph V) : ℕ
+FanCovering.theorem_4_3_coloring.{u_1} {V : Type u_1} [Fintype V] {e : ℕ} (G : SimpleGraph V)
+  (hG : TopComb.CoindexGE (TopComb.BoxComplex.involution G) (e + 1)) (c : G.Coloring ℕ) :
+  ∃ v, (e + 3) / 2 ≤ (⇑c '' G.neighborSet v).ncard
+FanCovering.theorem_4_3.{u_1} {V : Type u_1} [Fintype V] {e : ℕ} (G : SimpleGraph V)
+  (hG : TopComb.CoindexGE (TopComb.BoxComplex.involution G) (e + 1)) :
+  (e + 3) / 2 + 1 ≤ FanCovering.localChromaticNumber G
+FanCovering.corollary_4_6_iii.{u_1} {V : Type u_1} [Fintype V] {e : ℕ} (K : AbstractSimplicialComplex V)
+  (f : V → Fin (e + 1)) (g : C(TopComb.Examples.Sphere e, (FanCovering.labelingComplex K f).Realization))
+  (hg : ∀ (y : TopComb.Examples.Sphere e) (l : V ⊕ V), ↑(g (-y)) l = ↑(g y) l.swap) :
+  ∃ σ ∈ K, Finset.image f σ = Finset.univ
+FanCovering.lemma_4_9 {V : Type} [Fintype V] [DecidableEq V] {d : ℕ} (K : AbstractSimplicialComplex V)
+  (f : V → Fin (d + 1))
+  (hK :
+    ∀ (A : Finset (Fin (d + 1))),
+      A.Nonempty →
+        TopologicalSpace.IsConnBelow (A.card - 1)
+          (TopComb.Nerve.Poly (TopComb.Nerve.fullSub K.toPreAbstractSimplicialComplex (f ⁻¹' ↑A)))) :
+  ∃ g, ∀ (y : TopComb.Examples.Sphere d) (l : V ⊕ V), ↑(g (-y)) l = ↑(g y) l.swap
+FanCovering.theorem_4_4 {V : Type} [Fintype V] [DecidableEq V] {e : ℕ} (K : AbstractSimplicialComplex V)
+  (f : V → Fin (e + 1))
+  (hK :
+    ∀ (A : Finset (Fin (e + 1))),
+      A.Nonempty →
+        TopologicalSpace.IsConnBelow (A.card - 1)
+          (TopComb.Nerve.Poly (TopComb.Nerve.fullSub K.toPreAbstractSimplicialComplex (f ⁻¹' ↑A)))) :
+  ∃ σ ∈ K, Finset.image f σ = Finset.univ
+FanCovering.width.{u_1} {α : Type u_1} (F : Set (Set α)) : ℕ∞
+FanCovering.lemma_4_11 {β : Type} (Γ : SimpleGraph β) (W : Finset β) {k : ℕ} (hk : 2 ≤ k)
+  (h : ∀ S ⊆ W, S.card ≤ 2 * k - 2 → ∃ x ∈ W, ∀ v ∈ S, Γ.Adj x v) :
+  TopologicalSpace.IsConnBelow (k - 1) (TopComb.Nerve.Poly (TopComb.CliqueConn.cliqueCx Γ ↑W))
+FanCovering.lemma_4_11_matching {V α : Type} [Fintype V] (B : V → Set α) {k : ℕ} (hk : 2 ≤ k)
+  (hw : ↑(2 * k - 1) ≤ FanCovering.width (Set.range B)) :
+  TopologicalSpace.IsConnBelow (k - 1) (FanCovering.matchingComplex B).Realization
+FanCovering.theorem_4_10 {α : Type} {d : ℕ} (F : Fin d → Set (Set α)) (hfin : ∀ (i : Fin d), (F i).Finite)
+  (hw : ∀ (I : Finset (Fin d)), ↑(2 * I.card - 1) ≤ FanCovering.width (⋃ i ∈ I, F i)) :
+  ∃ A, (∀ (i : Fin d), A i ∈ F i) ∧ Pairwise fun i j => Disjoint (A i) (A j)
+FanCovering.theorem_3_8 {d : ℕ} {P : Set (EuclideanSpace ℝ (Fin d))} (hP : Convex.IsPolytope P) (hne : P.Nonempty)
+  (hdim : Convex.affineDim P = d) (y : TopComb.Polytope.NonemptyFace P → EuclideanSpace ℝ (Fin d))
+  (hy : ∀ (σ : TopComb.Polytope.NonemptyFace P), y σ ∈ ↑σ)
+  (A : TopComb.Polytope.NonemptyFace P → Set (EuclideanSpace ℝ (Fin d)))
+  (hA : ∀ (σ : TopComb.Polytope.NonemptyFace P), IsClosed (A σ))
+  (_hAP : ∀ (σ : TopComb.Polytope.NonemptyFace P), A σ ⊆ P)
+  (hcov : ∀ (σ : TopComb.Polytope.NonemptyFace P), ↑σ ⊆ ⋃ τ, ⋃ (_ : ↑τ ⊆ ↑σ), A τ) :
+  ∃ k σ,
+    y (TopComb.Polytope.NonemptyFace.top hne) ∈ (convexHull ℝ) (Set.range fun i => y (σ i)) ∧ (⋂ i, A (σ i)).Nonempty
 TopComb.posMass_pos_of_sum_eq_zero.{u_1} {ι : Type u_1} [Fintype ι] {z : ι → ℝ} (hs : ∑ i, z i = 0) (hne : z ≠ 0) :
   0 < TopComb.posMass z
 TopComb.supp_inv_posMass_smul_subset.{u_1} {ι : Type u_1} [Fintype ι] (z : ι → ℝ) :
@@ -261,11 +308,111 @@ TopComb.exists_pattern_of_odd {n M : ℕ} (A : Fin (M + 1) → Set (TopComb.Exam
   (P : Finset (Fin (M + 1)) → Finset (Fin (M + 1)) → Prop)
   (hP : ∀ (z : Fin (M + 1) → ℝ), z ≠ 0 → f z = 0 → P (TopComb.posSupp z) (TopComb.negSupp z)) :
   ∃ S T, P S T ∧ ∃ y, (∀ i ∈ S, y ∈ A i) ∧ ∀ i ∈ T, -y ∈ A i
+TopComb.MomentCurve.iff_even_of_alternating {n : ℕ} {P : Fin (n + 1) → Prop}
+  (h : ∀ (k : Fin n), P k.castSucc ↔ ¬P k.succ) (k : Fin (n + 1)) : P k ↔ (Even ↑k ↔ P 0)
+TopComb.MomentCurve.exists_strictMono_alternating {d : ℕ} {A B : Finset ℝ} (hAB : Disjoint A B)
+  (h :
+    ((convexHull ℝ) (TopComb.MomentCurve.point d '' ↑A) ∩
+        (convexHull ℝ) (TopComb.MomentCurve.point d '' ↑B)).Nonempty) :
+  ∃ t,
+    StrictMono t ∧
+      (((∀ (k : Fin (d + 2)), Even ↑k → t k ∈ A) ∧ ∀ (k : Fin (d + 2)), ¬Even ↑k → t k ∈ B) ∨
+          (∀ (k : Fin (d + 2)), Even ↑k → t k ∈ B) ∧ ∀ (k : Fin (d + 2)), ¬Even ↑k → t k ∈ A) ∧
+        ((convexHull ℝ) (TopComb.MomentCurve.point d '' (↑A ∩ Set.range t)) ∩
+            (convexHull ℝ) (TopComb.MomentCurve.point d '' (↑B ∩ Set.range t))).Nonempty
+TopComb.LabelingComplex.labelingComplex.{u_1} {V : Type u_1} {m : ℕ} (K : AbstractSimplicialComplex V) (f : V → Fin m) :
+  AbstractSimplicialComplex (V ⊕ V)
+TopComb.LabelingComplex.exists_image_eq_univ_of_map.{u_1} {V : Type u_1} [Fintype V] {e : ℕ}
+  (K : AbstractSimplicialComplex V) (f : V → Fin (e + 1))
+  (g : C(TopComb.Examples.Sphere e, (TopComb.LabelingComplex.labelingComplex K f).Realization))
+  (hg : ∀ (y : TopComb.Examples.Sphere e) (l : V ⊕ V), ↑(g (-y)) l = ↑(g y) l.swap) :
+  ∃ σ ∈ K, Finset.image f σ = Finset.univ
+TopComb.CarrierExtension.exists_ballHomeomorph.{u_1} {ι : Type u_1} [DecidableEq ι] {K : AbstractSimplicialComplex ι}
+  {s : Finset ι} (hs : s ∈ K) {n : ℕ} (hcard : s.card = n + 1) :
+  ∃ Φ, ∀ (z : ↑(Metric.closedBall 0 1)), ‖↑z‖ = 1 ↔ (↑↑(Φ z)).support ≠ s
+TopComb.CarrierExtension.exists_extension_face.{u_1, u_2} {ι : Type u_1} [DecidableEq ι]
+  {K : AbstractSimplicialComplex ι} {Y : Type u_2} [TopologicalSpace Y] {s : Finset ι} (hs : s ∈ K) {n : ℕ}
+  (hcard : s.card = n + 2) {Z : Set Y} (hZ : ∀ (g : C(TopComb.Examples.Sphere n, ↑Z)), g.Nullhomotopic)
+  {h : K.Realization → Y} (hcont : ContinuousOn h {p | (↑p).support ⊂ s})
+  (hmaps : ∀ (p : K.Realization), (↑p).support ⊂ s → h p ∈ Z) :
+  ∃ G,
+    ContinuousOn G (TopComb.CarrierExtension.closedFace K s) ∧
+      (∀ p ∈ TopComb.CarrierExtension.closedFace K s, G p ∈ Z) ∧ ∀ (p : K.Realization), (↑p).support ⊂ s → G p = h p
+TopComb.CarrierExtension.exists_equivariant.{u_1, u_2} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  {K : AbstractSimplicialComplex ι} {Y : Type u_2} [TopologicalSpace Y] (I : TopComb.CarrierExtension.Involution K)
+  {C : Finset ι → Set Y} (hmono : ∀ (s t : Finset ι), s ⊆ t → C s ⊆ C t) (h0 : ∀ s ∈ K, s.card = 1 → (C s).Nonempty)
+  (hconn : ∀ s ∈ K, ∀ (n : ℕ), s.card = n + 2 → ∀ (g : C(TopComb.Examples.Sphere n, ↑(C s))), g.Nullhomotopic)
+  (τ : C(Y, Y)) (hτ : ∀ (y : Y), τ (τ y) = y) (hτC : ∀ (s : Finset ι), ∀ y ∈ C s, τ y ∈ C (Finset.image I.ν s)) :
+  ∃ h, (∀ (p : K.Realization), h p ∈ C (↑p).support) ∧ ∀ (p : K.Realization), h (I.N p) = τ (h p)
+TopComb.TopologicalHall.crossCx (n : ℕ) : AbstractSimplicialComplex (Fin n ⊕ Fin n)
+TopComb.TopologicalHall.crossPoint_neg {d : ℕ} (y : TopComb.Examples.Sphere d) :
+  TopComb.TopologicalHall.crossPoint (-y) =
+    (TopComb.TopologicalHall.crossInvolution (d + 1)).N (TopComb.TopologicalHall.crossPoint y)
+TopComb.TopologicalHall.isConnBelow_carrier {V : Type} [Fintype V] [DecidableEq V] {m : ℕ}
+  {K : AbstractSimplicialComplex V} {f : V → Fin m} (hK : TopComb.TopologicalHall.HallCondition K f)
+  {s : Finset (Fin m ⊕ Fin m)} (hs : s ∈ TopComb.TopologicalHall.crossCx m) :
+  TopologicalSpace.IsConnBelow (s.card - 1) ↑(TopComb.TopologicalHall.carrier K f s)
+TopComb.TopologicalHall.exists_equivariant_map_of_hallCondition {V : Type} [Fintype V] [DecidableEq V] {d : ℕ}
+  (K : AbstractSimplicialComplex V) (f : V → Fin (d + 1)) (hK : TopComb.TopologicalHall.HallCondition K f) :
+  ∃ g, ∀ (y : TopComb.Examples.Sphere d) (l : V ⊕ V), ↑(g (-y)) l = ↑(g y) l.swap
+TopComb.TopologicalHall.exists_image_eq_univ {V : Type} [Fintype V] [DecidableEq V] {e : ℕ}
+  (K : AbstractSimplicialComplex V) (f : V → Fin (e + 1)) (hK : TopComb.TopologicalHall.HallCondition K f) :
+  ∃ σ ∈ K, Finset.image f σ = Finset.univ
+TopComb.MassPartition.continuous_measureReal_setOf_forall_nonneg.{u_1, u_2, u_3} {P : Type u_1} {α : Type u_2}
+  {ι : Type u_3} [TopologicalSpace P] [FirstCountableTopology P] [TopologicalSpace α] [MeasurableSpace α]
+  [OpensMeasurableSpace α] [Fintype ι] (μ : MeasureTheory.Measure α) [MeasureTheory.IsFiniteMeasure μ]
+  (g : ι → P → α → ℝ) (hg : ∀ (k : ι), Continuous (Function.uncurry (g k)))
+  (hnull : ∀ (p : P) (k : ι), μ {x | g k p x = 0} = 0) : Continuous fun p => μ.real {x | ∀ (k : ι), 0 ≤ g k p x}
+TopComb.MassPartition.continuous_measure_upperHalf {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  [MeasureTheory.IsFiniteMeasure μ] (hμ : TopComb.MassPartition.NullHyperplanes μ) :
+  Continuous fun u =>
+    μ.real
+      (TopComb.MassPartition.upperHalf (TopComb.MassPartition.sphereNormal u) (TopComb.MassPartition.sphereOffset u))
+TopComb.MassPartition.continuous_halfDiff {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  [MeasureTheory.IsFiniteMeasure μ] (hμ : TopComb.MassPartition.NullHyperplanes μ) :
+  Continuous fun u =>
+    TopComb.MassPartition.halfDiff μ (TopComb.MassPartition.sphereNormal u) (TopComb.MassPartition.sphereOffset u)
+TopComb.MassPartition.measure_upperHalf_add_lowerHalf {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  [MeasureTheory.IsFiniteMeasure μ] (hμ : TopComb.MassPartition.NullHyperplanes μ) {z : EuclideanSpace ℝ (Fin d)}
+  {b : ℝ} (hzb : z ≠ 0 ∨ b ≠ 0) :
+  μ.real (TopComb.MassPartition.upperHalf z b) + μ.real (TopComb.MassPartition.lowerHalf z b) = μ.real Set.univ
+TopComb.MassPartition.exists_far_hyperplane.{u_1} {d : ℕ} (hd : 0 < d) {ι : Type u_1} [Finite ι]
+  {μ : ι → MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))} (hbounded : ∀ (i : ι), Bornology.IsBounded (μ i).support)
+  {b : ℝ} (hb : b ≠ 0) :
+  ∃ z,
+    z ≠ 0 ∧
+      ∃ b',
+        ∀ (i : ι),
+          TopComb.MassPartition.upperHalf z b' =ᵐ[μ i] TopComb.MassPartition.upperHalf 0 b ∧
+            TopComb.MassPartition.lowerHalf z b' =ᵐ[μ i] TopComb.MassPartition.lowerHalf 0 b
+TopComb.MassPartition.exists_hyperplane_ae_eq.{u_1} {d : ℕ} (hd : 0 < d) {ι : Type u_1} [Finite ι]
+  {μ : ι → MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))} (hbounded : ∀ (i : ι), Bornology.IsBounded (μ i).support)
+  (u : TopComb.Examples.Sphere d) :
+  ∃ z,
+    z ≠ 0 ∧
+      ∃ b,
+        ∀ (i : ι),
+          TopComb.MassPartition.upperHalf z b =ᵐ[μ i]
+              TopComb.MassPartition.upperHalf (TopComb.MassPartition.sphereNormal u)
+                (TopComb.MassPartition.sphereOffset u) ∧
+            TopComb.MassPartition.lowerHalf z b =ᵐ[μ i]
+              TopComb.MassPartition.lowerHalf (TopComb.MassPartition.sphereNormal u)
+                (TopComb.MassPartition.sphereOffset u)
 Replaying the paper's modules through Lean's kernel
 replaying TopComb.Tverberg.Constraints.Crosspolytope
 passed TopComb.Tverberg.Constraints.Crosspolytope
 replaying TopComb.Index.Crosspolytope
 passed TopComb.Index.Crosspolytope
+replaying TopComb.Convex.MomentRadon
+passed TopComb.Convex.MomentRadon
+replaying TopComb.Index.LabelingComplex
+passed TopComb.Index.LabelingComplex
+replaying TopComb.Index.CarrierExtension
+passed TopComb.Index.CarrierExtension
+replaying TopComb.Index.TopologicalHall
+passed TopComb.Index.TopologicalHall
+replaying TopComb.MassPartition.HalfSpace
+passed TopComb.MassPartition.HalfSpace
 replaying FanCovering.Defs
 passed FanCovering.Defs
 replaying FanCovering.Radon
@@ -284,4 +431,10 @@ replaying FanCovering.Labeling
 passed FanCovering.Labeling
 replaying FanCovering.LabelingComplex
 passed FanCovering.LabelingComplex
+replaying FanCovering.Cyclic
+passed FanCovering.Cyclic
+replaying FanCovering.TopologicalHall
+passed FanCovering.TopologicalHall
+replaying FanCovering.Komiya
+passed FanCovering.Komiya
 arXiv:2509.07247 verification passed.

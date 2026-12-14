@@ -43,9 +43,8 @@ theorem Steps.exists_disp_le_norm {d p : ℕ} (S : Steps d p) :
     ((Real.norm_eq_abs _).symm ▸ norm_le_pi_norm z (S.col k))
 
 theorem mulVec_cons_one {d n : ℕ} (M : Matrix (Fin d) (Fin (n + 1)) ℝ) :
-    M *ᵥ (Fin.cons 1 0 : Fin (n + 1) → ℝ) = Push.col0 M := by
-  ext a
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Push.col0]
+    M *ᵥ (Fin.cons 1 0 : Fin (n + 1) → ℝ) = Push.col0 M :=
+  Push.mulVec_cons_one M
 
 theorem col0_ncol {d p n : ℕ} (L : (Fin p → ℝ) →ₗ[ℝ] Fin d → ℝ) (s : ℝ) (e : Fin p → ℝ)
     (H : Matrix (Fin p) (Fin n) ℝ) :
@@ -53,10 +52,8 @@ theorem col0_ncol {d p n : ℕ} (L : (Fin p → ℝ) →ₗ[ℝ] Fin d → ℝ) 
   rw [← mulVec_cons_one, ← Matrix.mulVec_mulVec, ncol_mulVec, LinearMap.toMatrix'_mulVec]
   simp
 
-theorem isCompact_segment_fin {n : ℕ} (a b : Fin n → ℝ) : IsCompact (segment ℝ a b) := by
-  rw [segment_eq_image_lineMap]
-  exact isCompact_Icc.image
-    (AffineMap.continuous_of_finiteDimensional (AffineMap.lineMap a b : ℝ →ᵃ[ℝ] _))
+theorem isCompact_segment_fin {n : ℕ} (a b : Fin n → ℝ) : IsCompact (segment ℝ a b) :=
+  isCompact_segment' a b
 
 /-- **The margin around the cone.** If a `2κ`-neighbourhood of `cone(c, Λ)` is in `{h < 0}`, the
 apex `c′` is within `κ/4` of `c` and every base point is within `κ/2` of `Λ`, then a
@@ -74,10 +71,7 @@ theorem margin_of_near {d : ℕ} {h : (Fin d → ℝ) → ℝ} {c c' : Fin d →
   exact hthick z _ ⟨x, hx, t, ht, rfl⟩ (by linarith)
 
 theorem norm_cons_le {n : ℕ} (a : ℝ) : ‖(Fin.cons a 0 : Fin (n + 1) → ℝ)‖ ≤ |a| :=
-  (pi_norm_le_iff_of_nonneg (abs_nonneg a)).2 fun i => by
-    refine Fin.cases ?_ (fun j => ?_) i
-    · simp
-    · simp
+  Box.norm_cons_le le_rfl (by simp)
 
 theorem cons_eq_smul {n : ℕ} (a : ℝ) : (Fin.cons a 0 : Fin (n + 1) → ℝ) = a • Fin.cons 1 0 := by
   ext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp

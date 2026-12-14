@@ -32,7 +32,7 @@ hypotheses.
 Superseded by `Final.theorem_1_3_bk` (`Results/Final.lean`), the final form. -/
 theorem theorem_1_3_bk {r d N : ℕ} (hr : 2 ≤ r) (hd : 3 ≤ d) (dd : Fin r → ℕ)
     (hmono : Monotone dd) (hle : ∀ i, dd i ≤ d) (hN : r * (d + 2) ≤ N)
-    (oz : OzaydinInput r (d + 1)) (aks : AKSInput r) :
+    (oz : OzaydinStatement r (d + 1)) (aks : AKSStatement r) :
     (¬ ∃ f : HocolimG r N dd → (Fin r → Fin d → ℝ), Continuous f ∧ (∀ z, f z ∈ SW r d) ∧
         ∀ π z, f (bkAct r N dd π z) = tupAct π (f z)) ↔
       (((r - 1) * d : ℕ) ≤ cellDim r N dd ∧ IsPrimePow r) := by
@@ -62,12 +62,12 @@ theorem theorem_1_3_primePow_bk {r d N : ℕ} (hr : IsPrimePow r) (hd : 3 ≤ d)
   rw [exists_srMap_HocolimG_iff hr.one_lt.le (X_nonempty (le_succ_of_mul_add_two_le hN)) d]
   exact theorem_1_3_primePow hr hd dd hmono hle hN
 
-/-- **Theorem 1.3** with `AKSInput r` as the only input, for the paper's model of
+/-- **Theorem 1.3** with `AKSStatement r` as the only input, for the paper's model of
 `hocolim(G)`.
 
 Superseded by `Final.theorem_1_3_bk` (`Results/Final.lean`), the final form. -/
 theorem theorem_1_3'_bk {r d N : ℕ} (hr : 2 ≤ r) (hd : 3 ≤ d) (dd : Fin r → ℕ)
-    (hmono : Monotone dd) (hle : ∀ i, dd i ≤ d) (hN : r * (d + 2) ≤ N) (aks : AKSInput r) :
+    (hmono : Monotone dd) (hle : ∀ i, dd i ≤ d) (hN : r * (d + 2) ≤ N) (aks : AKSStatement r) :
     (¬ ∃ f : HocolimG r N dd → (Fin r → Fin d → ℝ), Continuous f ∧ (∀ z, f z ∈ SW r d) ∧
         ∀ π z, f (bkAct r N dd π z) = tupAct π (f z)) ↔
       (((r - 1) * d : ℕ) ≤ cellDim r N dd ∧ IsPrimePow r) := by

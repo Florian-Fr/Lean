@@ -21,7 +21,8 @@ the `≤`-forms `TopPrescribable`, `AffPrescribable`. Here:
 * `TopOccurs c f` and `TopBLN r d`: the continuous relaxation of the first half of
   Conjecture 2.3 (Bukh–Loh–Nivasch): every colorful partition (`TopComb.Colorful`) occurs as a
   Tverberg partition for every continuous map `Δ_N → ℝ^d`, `N` large. The affine first half,
-  for generic point sequences, is `TopComb.PorInput` (Pór's theorem, proved: `porInput`).
+  for generic point sequences, is `TopComb.PorStatement` (Pór's theorem, proved:
+  `exists_dense_occurs_of_colorful`).
 * `Conjecture_2_3 r d`: Conjecture 2.3 (Bukh–Loh–Nivasch), both halves, for generic sequences:
   sequences whose lift `(1, xᵢ)` is in general position (`TopComb.GP`, `TopComb.lift`).
 * `Problem_2_6 r d dd`: the question of Problem 2.6 for one tuple.

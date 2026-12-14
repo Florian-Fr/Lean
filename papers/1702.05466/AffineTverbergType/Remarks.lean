@@ -238,7 +238,7 @@ theorem theorem_2_8_tame {dd : Fin r → ℕ} {i : Fin r} (hi : r * dd i < (r - 
   · simp at hi
   obtain ⟨n, rfl⟩ : ∃ n, d = n + 1 := ⟨d - 1, by omega⟩
   simp only [Nat.add_sub_cancel] at hi
-  obtain ⟨p, hp⟩ := perlesSigronInput n (N + 1)
+  obtain ⟨p, hp⟩ := exists_strongGenPos n (N + 1)
   set k := dd i
   let w : Finset (Fin (N + 1)) → Fin (n + 1) → ℝ := fun S j =>
     if hj : (j : ℕ) < n then (∑ v ∈ S, p v ⟨j, hj⟩) / #S else if k + 1 < #S then 1 else 0

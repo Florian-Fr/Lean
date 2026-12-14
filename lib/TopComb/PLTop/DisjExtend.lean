@@ -9,7 +9,7 @@ public import TopComb.PLTop.DisjSurgery
 
 After the surgery `M : Surg S ρ₁`, let `φ = max (h ∘ g) cut` and `P = |K| ∩ {φ ≤ 0}` (inside
 `upCone σ_{i+1}`, with `P ∩ σ_{i+1} = Tp(b_F)`), `A = (P ∩ {φ = 0}) ∪ Tp(b_F)`. Put
-`h_ext = F' ∘ Tp⁻¹` on `Tp(b_F)` and `g` elsewhere. C4′ (`GPExtendInput`), on the faces of `K`,
+`h_ext = F' ∘ Tp⁻¹` on `Tp(b_F)` and `g` elsewhere. C4′ (`GPExtendStatement`), on the faces of `K`,
 extends `h_ext|_A` over `P` into `U`, taking `P \ A` into `int U`, in general position: the fixed
 part is in general position by `gpOn_union_of_gpRel` (`Surg.F'_rel`: clause 3♭ of C1♭
 (`SurgeryCone`), completed by C5, on the fixed part `{φ ≥ 0}`) and `h_ext` is non-degenerate on
@@ -63,7 +63,7 @@ structure Ext (M : S.Surg ρ₁) (gn : (Fin (D.N + 1) → ℝ) → Fin d → ℝ
   maps : ∀ p ∈ D.K.space, max (M.h (g p)) (S.cut p) ≤ 0 → M.h (gn p) ≤ 0
 
 /-- **The extension of a middle step** (C4′). -/
-theorem exists_ext (hC4 : GPExtendInput d) (hg : D.StepInv i g) (M : S.Surg ρ₁) :
+theorem exists_ext (hC4 : GPExtendStatement d) (hg : D.StepInv i g) (M : S.Surg ρ₁) :
     ∃ gn, Ext M gn := by
   classical
   have hσK : D.σ ⟨i + 1, hi⟩ ∈ D.K.faces := D.exact.1 _

@@ -40,7 +40,7 @@ All declarations below are in namespace `TopComb`.
 | Theorem 2.2, standard coloring in positive target dimension | `bmz_core` | `Core` |
 | Theorem 2.1, arbitrary coloring, with the strengthened domain and dimension range above | `optimal_colored_tverberg` | `Main` |
 | Whole-simplex formulation | `optimal_colored_tverberg_simplex` | `Main` |
-| The interface `BMZInput` used in Section 9 of arXiv:1401.0690, for prime multiplicities | `bmzInput` | `Main` |
+| The interface `BMZStatement` used in Section 9 of arXiv:1401.0690, for prime multiplicities | `exists_colored_tverberg_partition` | `Main` |
 | Corollary 2.3, the prime-successor partition conclusion | `colored_tverberg_of_succ_prime` | `Corollaries` |
 | Corollary 2.4(i), the factor-two bound for arbitrary multiplicities | `colored_tverberg_two_mul` | `Bertrand` |
 | Nonzero obstruction, deleted-product formulation of the nonexistence argument | `not_isEqCoboundary_bmz` | `NonCoboundary` |
@@ -54,8 +54,8 @@ vertices in each class suffice for an `r`-part rainbow partition. Its proof uses
 Mathlib's Bertrand postulate, the prime-successor result, and restriction to
 selected vertices and parts.
 
-`BMZInput` has the finite-color, whole-simplex form used by
-`TopComb.Tverberg.Constraints`. Its proof is `bmzInput`. The stronger
+`BMZStatement` has the finite-color, whole-simplex form used by
+`TopComb.Tverberg.Constraints`. Its proof is `exists_colored_tverberg_partition`. The stronger
 arbitrary-color-type, rainbow-domain statement is available directly as
 `optimal_colored_tverberg`.
 
@@ -127,13 +127,13 @@ ambient simplices. The padding also covers `d=0`.
 
 ## Use in Tverberg plus constraints
 
-The package [`papers/1401.0690`](../../../papers/1401.0690) uses `bmzInput` for
-`TverbergConstraints.theorem_9_1`, `theorem_9_2` and `theorem_9_3`; the generic
-deduction lemmas in `TopComb.Tverberg.Constraints` take `BMZInput` as a hypothesis.
+The package [`papers/1401.0690`](../../../papers/1401.0690) uses `exists_colored_tverberg_partition`
+for `TverbergConstraints.theorem_9_1`, `theorem_9_2` and `theorem_9_3`; the generic
+deduction lemmas in `TopComb.Tverberg.Constraints` take `BMZStatement` as a hypothesis.
 
 ## Fidelity
 
-- `BMZInput` keeps the form used by *Tverberg plus constraints* (`Fin c` colors,
+- `BMZStatement` keeps the form used by *Tverberg plus constraints* (`Fin c` colors,
   continuity on the whole simplex), confirmed by the author. The stronger form
   (any color type, continuity only on the rainbow complex) is
   `optimal_colored_tverberg`.

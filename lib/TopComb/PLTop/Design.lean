@@ -1,6 +1,8 @@
 module
 
 public import TopComb.PL.Intersection
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 @[expose] public section
 

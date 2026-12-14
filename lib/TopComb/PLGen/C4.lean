@@ -6,10 +6,10 @@ public import TopComb.PLGen.C5
 @[expose] public section
 
 /-!
-# C4′ (`GPExtendInput`): extension into a ball, in general position
+# C4′ (`GPExtendStatement`): extension into a ball, in general position
 
-`gpExtendInput d : GPExtendInput d`. Given cells `C i`, polyhedra `A ⊆ P ⊆ ⋃ C i`, a PL map `h`
-on `F = ⋃ C i \ (P \ A)` and a PL ball `U = φ(cube)` with `h(A) ⊆ U`:
+`exists_pl_extension_into_ball d : GPExtendStatement d`. Given cells `C i`, polyhedra
+`A ⊆ P ⊆ ⋃ C i`, a PL map `h` on `F = ⋃ C i \ (P \ A)` and a PL ball `U = φ(cube)` with `h(A) ⊆ U`:
 
 1. triangulate `⋃ C i` with the cells, the convex pieces of `P` and `A`, the pieces of `h`, the
    pieces of `ψ ∘ h` (`ψ` the chart inverse, `exists_chart_pieces`) and the injectivity pieces of
@@ -36,7 +36,7 @@ namespace TopComb.PLGen
 open PLApprox (liftw)
 
 /-- **C4′ is a theorem.** -/
-theorem gpExtendInput (d : ℕ) : GPExtendInput d := by
+theorem exists_pl_extension_into_ball (d : ℕ) : GPExtendStatement d := by
   intro M ι _ C n hC P A hP hA hAP hPC h hh U hU hhA
   classical
   set F : Set (Fin M → ℝ) := (⋃ i, C i) \ (P \ A) with hF
@@ -839,12 +839,16 @@ theorem gpExtendInput (d : ℕ) : GPExtendInput d := by
   rw [hsplit fun j => (#(τ j \ Cs j) : ℤ), hsplit fun j => (n (kk j) : ℤ)]
   linarith [heS, heSc, hr, hmd]
 
+@[deprecated (since := "2026-12-13")] alias gpExtendInput := exists_pl_extension_into_ball
+
 end TopComb.PLGen
 
 namespace TopComb
 
 /-- **C4′** (extension into a PL ball in general position), proved. -/
-theorem gpExtendInput (d : ℕ) : GPExtendInput d :=
-  PLGen.gpExtendInput d
+theorem exists_pl_extension_into_ball (d : ℕ) : GPExtendStatement d :=
+  PLGen.exists_pl_extension_into_ball d
+
+@[deprecated (since := "2026-12-13")] alias gpExtendInput := exists_pl_extension_into_ball
 
 end TopComb

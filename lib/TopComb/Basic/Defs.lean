@@ -1,6 +1,8 @@
 module
 
-public import Mathlib
+public import Mathlib.Algebra.IsPrimePow
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.GroupTheory.Perm.Basic
 
 @[expose] public section
 
@@ -23,8 +25,8 @@ Conventions:
 * `Fin (N + 1)` is the vertex set `{0, …, N}` of the simplex `Δ_N`;
 * `𝔖_r = Equiv.Perm (Fin r)` acts on `r`-tuples by `(π • x) i = x (π⁻¹ i)` (`tupAct`).
 
-Both inputs are proved: `ozaydinInput` (`Volovikov/Ozaydin.lean`) and `AKS.aksInput`
-(`AKS/General.lean`).
+Both inputs are proved: `not_exists_srMap_of_isPrimePow` (`Volovikov/Ozaydin.lean`) and
+`AKS.exists_srMap_offDiag_of_not_isPrimePow` (`AKS/General.lean`).
 -/
 
 noncomputable section
@@ -104,10 +106,12 @@ def k1 {r : ℕ} (dd : Fin r → ℕ) : ℕ :=
 /-- **(OZ_{r,D})** Özaydin [paper ref. 32, Thm. 4.2]; Volovikov. If `r` is a prime power, there is
 no `𝔖_r`-map `(Δ_{(r-1)(D+1)})^{*r}_Δ → S(W_r^{⊕(D+1)})`.
 
-Proved: `ozaydinInput` (`Volovikov/Ozaydin.lean`). -/
-def OzaydinInput (r D : ℕ) : Prop :=
+Proved: `not_exists_srMap_of_isPrimePow` (`Volovikov/Ozaydin.lean`). -/
+def OzaydinStatement (r D : ℕ) : Prop :=
   IsPrimePow r → ¬ ∃ f : (Fin r → Fin ((r - 1) * (D + 1) + 1) → ℝ) → (Fin r → Fin (D + 1) → ℝ),
     IsSrMap tupAct tupAct (J r ((r - 1) * (D + 1))) (SW r (D + 1)) f
+
+@[deprecated (since := "2026-12-13")] alias OzaydinInput := OzaydinStatement
 
 /-- The geometric realization of a collection `K` of faces on a finite vertex set `U`:
 probability vectors on `U` whose support is a face. -/
@@ -120,10 +124,10 @@ prime power, then every finite simplicial complex with a free `𝔖_r`-action ad
 subsets and under the action; freeness means that only `π = 1` maps a face onto itself.
 
 The hypothesis `2 ≤ r` is needed: `1` is not a prime power, a point is a free `𝔖_1`-complex, and
-`(ℝ²)^1` minus the diagonal is empty, so without it `AKSInput 1` would be false.
+`(ℝ²)^1` minus the diagonal is empty, so without it `AKSStatement 1` would be false.
 
-Proved: `AKS.aksInput` (`AKS/General.lean`). -/
-def AKSInput (r : ℕ) : Prop :=
+Proved: `AKS.exists_srMap_offDiag_of_not_isPrimePow` (`AKS/General.lean`). -/
+def AKSStatement (r : ℕ) : Prop :=
   2 ≤ r → ¬ IsPrimePow r → ∀ (U : Type) [Fintype U] [MulAction (Equiv.Perm (Fin r)) U]
     (K : Set (Finset U)),
     (∀ c ∈ K, c.Nonempty) →
@@ -132,6 +136,8 @@ def AKSInput (r : ℕ) : Prop :=
     (∀ (π : Equiv.Perm (Fin r)), ∀ c ∈ K, c.map ⟨(π • ·), MulAction.injective π⟩ = c → π = 1) →
     ∃ f : (U → ℝ) → (Fin r → Fin 2 → ℝ),
       IsSrMap (fun π p u => p (π⁻¹ • u)) tupAct (Realization K) {y | ¬ ∀ i j, y i = y j} f
+
+@[deprecated (since := "2026-12-13")] alias AKSInput := AKSStatement
 
 end TopComb
 

@@ -4,11 +4,13 @@
 > J. Appl. Comput. Topol. 10 (2026), 31, [arXiv:2511.07636](https://arxiv.org/abs/2511.07636).
 
 The formalization follows version 3 of the paper and covers Theorems 1.2–1.5, the supporting
-embedding and continuity results of Section 3, the prime-power obstructions and thickness bounds
-of Section 4, and the critical-scale results of Section 2 listed below. Lemma 4.8 is formalized
-as a lower bound for every prime power and an equality for two factors. Theorem 3.3 is proved
-for metrizable rather than compact spaces (see "Differences from the paper"); the other results
-are listed under "Not formalized".
+embedding and continuity results of Section 3, the equivariant obstructions, existence results
+and thickness bounds of Section 4, and the critical-scale results of Section 2 listed below.
+Lemma 4.8 is formalized as a lower bound for every prime power, an equality for two factors, and,
+for `d ≥ 2`, a zero infimum, attained at scale `0`, when `r` is not a prime power; Proposition
+4.7 is formalized in both directions for `d ≥ 2` and in its prime-power direction for every
+`d ≥ 1`. Theorem 3.3 is proved for metrizable rather than compact spaces (see "Differences from
+the paper"); the other results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -43,8 +45,11 @@ in machine-readable form.
 | Theorem 4.3, quantified topological Tverberg | `theorem_4_3` | [`Tverberg.lean`](QuantifyingDiscontinuity/Tverberg.lean) |
 | Remark 4.6, continuous almost injective functions | `remark_4_6` | [`TverbergDefs.lean`](QuantifyingDiscontinuity/TverbergDefs.lean) |
 | Proposition 4.7, prime-power nonexistence | `proposition_4_7` | [`Tverberg.lean`](QuantifyingDiscontinuity/Tverberg.lean) |
+| Proposition 4.7, existence for `r` not a prime power, `d ≥ 2` | `proposition_4_7_exists` | [`TverbergExistence.lean`](QuantifyingDiscontinuity/TverbergExistence.lean) |
+| Proposition 4.7, both directions, `d ≥ 2` | `proposition_4_7_iff` | [`TverbergExistence.lean`](QuantifyingDiscontinuity/TverbergExistence.lean) |
 | Lemma 4.8, lower bound | `lemma_4_8_le` | [`Tverberg.lean`](QuantifyingDiscontinuity/Tverberg.lean) |
 | Lemma 4.8, exact value for two factors | `lemma_4_8_two` | [`CriticalScale.lean`](QuantifyingDiscontinuity/CriticalScale.lean) |
+| Lemma 4.8, zero infimum attained at `0` for `r` not a prime power, `d ≥ 2` | `lemma_4_8_not_isPrimePow`, `lemma_4_8_not_isPrimePow_sInf` | [`TverbergExistence.lean`](QuantifyingDiscontinuity/TverbergExistence.lean) |
 | Lemma 4.10, radial normalization estimate | `lemma_4_10` | [`Normalization.lean`](QuantifyingDiscontinuity/Normalization.lean) |
 | Lemma 4.11, modulus under radial normalization | `lemma_4_11` | [`Normalization.lean`](QuantifyingDiscontinuity/Normalization.lean) |
 | Lemma 4.12, Euclidean product modulus | `lemma_4_12` | [`ThicknessLemmas.lean`](QuantifyingDiscontinuity/ThicknessLemmas.lean) |
@@ -55,10 +60,11 @@ in machine-readable form.
 **Not formalized:** Theorem 1.1, which needs the characteristic-class obstruction for real
 projective spaces; Theorem 3.1 and Corollary 3.4, which need the Haefliger–Weber embedding
 theorem; the equality in Lemma 4.8 for `r ≥ 3`, which needs equivariant obstruction theory and
-the homotopy type of the thickening at the critical scale; the existence half of Proposition
-4.7 and the non-prime-power assertion of Lemma 4.8, which need Özaydin's existence theorem for
-`r` not a prime power, which the library does not contain; the tightness of the Dubins–Schwarz
-bound and of the odd-function bound in Section 2, which are proved in
+the homotopy type of the thickening at the critical scale; the existence half of Proposition 4.7
+and the non-prime-power assertion of Lemma 4.8 for `d = 1`, which need Özaydin's construction by
+equivariant obstruction theory (the library's route through the Avvakumov–Karasev–Skopenkov
+theorem gives maps to `(ℝ²)ʳ` minus the diagonal and so covers `d ≥ 2`); the tightness of the
+Dubins–Schwarz bound and of the odd-function bound in Section 2, which are proved in
 [`papers/2301.00246`](../2301.00246/README.md) (`dubinsSchwarz_attained_all`,
 `odd_modDisc_iInf_eq_cnk`) and are not in the library; the other cited background in Section 2,
 including Gillespie's weak equivalence, the homotopy types of spherical thickenings, the
@@ -155,6 +161,8 @@ as in the subsequent thickness estimates. This reading is confirmed by the autho
 | Equivariant sphere maps below the simplex angle | `TopComb.Discontinuity.exists_continuous_equivariant_sphereMap`, `TopComb.Discontinuity.exists_continuous_odd_sphereMap` | [`Discontinuity/SphereMap.lean`](../../lib/TopComb/Discontinuity/SphereMap.lean) |
 | Continuous vector integration on metric thickenings | `TopComb.MetricThickening.continuous_linearExtVec` | [`MetricThickening/Barycenter.lean`](../../lib/TopComb/MetricThickening/Barycenter.lean) |
 | Equivariant normalized barycenter below the simplex angle | `TopComb.MetricThickening.normalizedBarycenter`, `TopComb.MetricThickening.normalizedBarycenter_map` | [`MetricThickening/Barycenter.lean`](../../lib/TopComb/MetricThickening/Barycenter.lean) |
+| Staircase coordinates of deleted products in a free complex | `TopComb.Staircase.Theta_mem_realization`, `TopComb.Staircase.IsFace.eq_one_of_map_eq` | [`Spaces/Staircase.lean`](../../lib/TopComb/Spaces/Staircase.lean) |
+| Equivariant maps from deleted products for `r` not a prime power | `TopComb.AKS.exists_srMap_X_offDiag_of_not_isPrimePow`, `TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow`, `TopComb.AKS.exists_srMap_X_SW_of_not_isPrimePow` | [`AKS/DeletedProduct.lean`](../../lib/TopComb/AKS/DeletedProduct.lean) |
 
 ## Dependencies
 
@@ -170,6 +178,9 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb/Tverberg/DeletedProduct.lean`: the prime-power and van Kampen–Flores deleted-product
   obstructions, using the deleted-join lift, Özaydin's theorem, Volovikov's theorem and symmetric
   chessboard connectivity;
+* `TopComb/AKS` and `TopComb/Spaces/Staircase.lean`: the Avvakumov–Karasev–Skopenkov theorem
+  and its form for deleted products, through staircase coordinates, for the existence half of
+  Proposition 4.7;
 * `TopComb/MetricThickening`: finite probability laws, their Wasserstein metric, isometric
   pushforward, the realization transfer `coindexGE_thickening` and normalized barycenters;
 * `TopComb/Embedding/Complexes.lean`: embeddings of finite skeleta into Euclidean space;
@@ -189,9 +200,11 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also runs
-[`../../lib/Audit/Discontinuity.lean`](../../lib/Audit/Discontinuity.lean) and replays the seven
-shared modules in `TopComb/Discontinuity`, `TopComb/Tverberg/DeletedProduct.lean` and
-`TopComb/MetricThickening/Barycenter.lean`. The replay uses
+[`../../lib/Audit/Discontinuity.lean`](../../lib/Audit/Discontinuity.lean) and
+[`../../lib/Audit/AKSDeletedProduct.lean`](../../lib/Audit/AKSDeletedProduct.lean), and replays
+the nine shared modules in `TopComb/Discontinuity`, `TopComb/Tverberg/DeletedProduct.lean`,
+`TopComb/MetricThickening/Barycenter.lean`, `TopComb/Spaces/Staircase.lean` and
+`TopComb/AKS/DeletedProduct.lean`. The replay uses
 [`KernelReplay.lean`](KernelReplay.lean), which calls the installed `leanchecker` routine
 `replayFromImports` directly, one module per process; it is not imported by any mathematical
 module. [`verification.log`](verification.log) is the output of a run.
@@ -210,6 +223,7 @@ QuantifyingDiscontinuity/Representation.lean    permutations and orthogonal proj
 QuantifyingDiscontinuity/ThickeningAction.lean  permutations on metric thickenings
 QuantifyingDiscontinuity/TverbergDefs.lean      almost r-injectivity, α⁽ʳ⁾ and thickness
 QuantifyingDiscontinuity/Tverberg.lean          Tverberg bounds and equivariant nonexistence
+QuantifyingDiscontinuity/TverbergExistence.lean equivariant maps for r not a prime power
 QuantifyingDiscontinuity/RepresentationTwo.lean exact-scale equivariant maps for two factors
 QuantifyingDiscontinuity/CriticalScale.lean     Lemma 4.8 for two factors
 QuantifyingDiscontinuity/Normalization.lean     Lemmas 4.10 and 4.11

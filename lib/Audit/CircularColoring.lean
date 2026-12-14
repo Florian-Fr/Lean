@@ -2,6 +2,7 @@ module
 
 import TopComb.Index.BoxCone
 import TopComb.Index.CircularColoring
+import TopComb.Index.SimonyiTardos
 
 /-! # Axiom audit of the library: circular colorings and the box complex of a cone
 
@@ -10,7 +11,8 @@ Prints the principal statements and checks that each depends on no axioms beyond
 Run with `lake env lean -DwarningAsError=true Audit/CircularColoring.lean`.
 The file imports only the modules of the results it checks, not the root `TopComb`.
 
-From the formalization of arXiv:2106.14677 (Definitions 5.1 and 5.2, Theorem 8 and Lemma 5.4). -/
+From the formalization of arXiv:2106.14677 (Definitions 5.1 and 5.2, Theorems 7 and 8 and
+Lemma 5.4). -/
 
 #check TopComb.coneGraph
 /-- info: 'TopComb.coneGraph' does not depend on any axioms -/
@@ -66,3 +68,28 @@ From the formalization of arXiv:2106.14677 (Definitions 5.1 and 5.2, Theorem 8 a
 /-- info: 'TopComb.le_circularChromaticNumber_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.le_circularChromaticNumber_cone
+
+#check TopComb.exists_convexHull_meet_of_odd
+/-- info: 'TopComb.exists_convexHull_meet_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.exists_convexHull_meet_of_odd
+
+#check TopComb.BoxComplex.exists_complete_convexHull_meet
+/-- info: 'TopComb.BoxComplex.exists_complete_convexHull_meet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BoxComplex.exists_complete_convexHull_meet
+
+#check TopComb.SimonyiTardos.two_mul_card_mul_le_pi
+/-- info: 'TopComb.SimonyiTardos.two_mul_card_mul_le_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SimonyiTardos.two_mul_card_mul_le_pi
+
+#check TopComb.two_mul_le_of_isCircularColoring
+/-- info: 'TopComb.two_mul_le_of_isCircularColoring' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.two_mul_le_of_isCircularColoring
+
+#check TopComb.le_circularChromaticNumber_of_coindexGE
+/-- info: 'TopComb.le_circularChromaticNumber_of_coindexGE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.le_circularChromaticNumber_of_coindexGE

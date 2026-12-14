@@ -1,6 +1,7 @@
 module
 
 public import TopComb.Basic.Action
+public import Mathlib.Data.Fintype.Fin
 
 @[expose] public section
 

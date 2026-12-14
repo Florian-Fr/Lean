@@ -43,9 +43,8 @@ theorem bmzOrientation_mul_self (μ : Fin r → Finset (Fin (N + 1))) :
 
 namespace BMZOrientation
 
-theorem neg_one_pow_mul_self (a : ℕ) : (-1 : ℤ) ^ a * (-1) ^ a = 1 := by
-  rw [← mul_pow]
-  norm_num
+theorem neg_one_pow_mul_self (a : ℕ) : (-1 : ℤ) ^ a * (-1) ^ a = 1 :=
+  TopComb.neg_one_pow_mul_self a
 
 theorem crossInv_insert_left {s t : Finset (Fin (N + 1))} {u : Fin (N + 1)}
     (hu : u ∉ s) : crossInv (insert u s) t = crossInv s t + (t.filter (· < u)).card := by

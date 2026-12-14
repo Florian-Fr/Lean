@@ -21,7 +21,7 @@ constant vector with coordinate sum `0` is `0`.
 * `exists_tupAct_ne_of_transitive`: no fixed point on `S(W_r^{⊕D})`;
 * `not_isNConnected_of_map_Wne`: for `r` a prime power, an `m`-connected `𝔖_r`-space
   (`m = (r-1)D - 1`) has no `𝔖_r`-map to `W_r^{⊕D} ∖ 0`: restrict to the regular `(ℤ/p)^α`,
-  normalize to the sphere, and apply `VolovikovInput`.
+  normalize to the sphere, and apply `VolovikovStatement`.
 -/
 
 noncomputable section
@@ -102,9 +102,9 @@ theorem exists_tupAct_ne_of_transitive {r D : ℕ} {H : Subgroup (Equiv.Perm (Fi
   simp [hzero] at h1
 
 /-- For `r` a prime power and `m = (r-1)D - 1`, an `m`-connected space with a continuous
-`𝔖_r`-action has no `𝔖_r`-map to `W_r^{⊕D} ∖ 0` (via `VolovikovInput`, restricted to the regular
+`𝔖_r`-action has no `𝔖_r`-map to `W_r^{⊕D} ∖ 0` (via `VolovikovStatement`, restricted to the regular
 `(ℤ/p)^α ≤ 𝔖_r`). -/
-theorem not_isNConnected_of_map_Wne {r D : ℕ} (hr : IsPrimePow r) (vol : VolovikovInput r D)
+theorem not_isNConnected_of_map_Wne {r D : ℕ} (hr : IsPrimePow r) (vol : VolovikovStatement r D)
     {X : Type} [TopologicalSpace X] [MulAction (Equiv.Perm (Fin r)) X]
     [ContinuousConstSMul (Equiv.Perm (Fin r)) X] {g : X → Fin r → Fin D → ℝ}
     (hg : Continuous g) (hgW : ∀ x, g x ∈ Wne r D)

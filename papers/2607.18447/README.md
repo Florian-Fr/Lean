@@ -9,8 +9,10 @@ The formalization follows version 1 of the paper
 sup-norm, the Gromov–Hausdorff distance from a subset to the space equals the Hausdorff
 distance), the Jung constant and the relative Jung constant with the facts of Section 2 and
 Remark 2.7, the weak estimate of Section 3 (Theorem 3.1 with Lemmas 3.2–3.4 and Corollaries 3.5,
-3.6), Lemmas 4.1 and 4.2 on the intersection property, Lemmas 5.1–5.3, and the strong estimate,
-Theorem 6.1. The remaining results are listed under "Not formalized".
+3.6), Lemmas 4.1–4.4 on the intersection property (the paper cites Lemmas 4.3 and 4.4 from
+D. A. Ilyukhin, arXiv:2606.27583), Lemmas 5.1–5.3, and the strong estimate, Theorem 6.1, with
+Corollary 6.2 for cylindrical norms and normed planes. The remaining results are listed under
+"Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -40,10 +42,13 @@ machine-readable form.
 | Corollary 3.6 | `corollary_3_6_le_two`, `corollary_3_6` | [`SupNorm.lean`](NormedGH/SupNorm.lean) |
 | Lemma 4.1, Euclidean spaces | `lemma_4_1` | [`Intersection.lean`](NormedGH/Intersection.lean) |
 | Lemma 4.2, the sup-norm | `lemma_4_2` | [`Intersection.lean`](NormedGH/Intersection.lean) |
+| Lemma 4.3, normed planes (Ilyukhin, cited) | `lemma_4_3` | [`Planar.lean`](NormedGH/Planar.lean) |
+| Lemma 4.4, cylindrical norms (Ilyukhin, cited) | `lemma_4_4` | [`Cylindrical.lean`](NormedGH/Cylindrical.lean) |
 | Lemma 5.1 (Hatcher, cited) | `lemma_5_1` | [`NerveLemma.lean`](NormedGH/NerveLemma.lean) |
 | Lemma 5.2 (Chazal, de Silva, Oudot, cited) | `lemma_5_2` | [`Inclusions.lean`](NormedGH/Inclusions.lean) |
 | Lemma 5.3 | `lemma_5_3` | [`Inclusions.lean`](NormedGH/Inclusions.lean) |
 | Theorem 6.1 | `theorem_6_1` | [`Strong.lean`](NormedGH/Strong.lean) |
+| Corollary 6.2 | `corollary_6_2` | [`Corollary.lean`](NormedGH/Corollary.lean) |
 
 **Not formalized:** Theorem 2.4 (Burago, Burago, Ivanov, cited), since the Gromov–Hausdorff distance
 is defined by correspondences; Theorem 2.6 (Gulevich, cited), which the proof of Theorem 3.1 here
@@ -51,8 +56,8 @@ does not use, and the Gulevich number `G(V)` with the measure of nonconvexity `�
 which only Theorem 2.6 uses; Theorem 2.9 (Klee, Garkavi, cited) and the values of Jung constants
 quoted from the literature in Section 2 (inner-product spaces, Bohnenblust, Amir, Dol'nikov,
 Routledge, Berdyshev), which no proof here uses; Remarks 2.5 and 2.8, which are remarks on notation
-and on the literature; Lemmas 4.3 and 4.4 (Ilyukhin, cited) and Corollary 6.2, which rests on them;
-Remark 4.5, whose examples are illustrated by figures without proofs; Problem 4.6, which is open.
+and on the literature; Remark 4.5, whose examples are illustrated by figures without proofs;
+Problem 4.6, which is open.
 
 ## Definitions
 
@@ -66,6 +71,7 @@ Remark 4.5, whose examples are illustrated by figures without proofs; Problem 4.
 | Jung constant `J(Z)` | `jungConst` | [`Jung.lean`](NormedGH/Jung.lean) |
 | relative Jung constant `J_s(V)` | `relJungConst` | [`Jung.lean`](NormedGH/Jung.lean) |
 | intersection property | `IntersectionProperty` | [`Jung.lean`](NormedGH/Jung.lean) |
+| cylindrical norm | `IsCylindrical` | [`Corollary.lean`](NormedGH/Corollary.lean) |
 | ambient Čech complex `Č(X; r)` | `AbstractSimplicialComplex.cechComplex` | [`MetricComplex.lean`](../../lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/MetricComplex.lean) |
 | Vietoris–Rips complex `VR(X; r)` | `AbstractSimplicialComplex.vietorisRipsComplex` | [`MetricComplex.lean`](../../lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/MetricComplex.lean) |
 | nerve of a cover | `AbstractSimplicialComplex.nerve` | [`MetricComplex.lean`](../../lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/MetricComplex.lean) |
@@ -97,6 +103,18 @@ family is a nonempty `Finset (V × ℝ)` of centers and radii; `IntersectionProp
 the form for a family indexed by a finite set of any type. For the empty family the set would be
 `V ∖ B̄(0; t')`; the formalization requires the family to be nonempty, as the paper implicitly
 does. This convention is confirmed by the author.
+
+**Cylindrical norms.** Lemma 4.4 concerns the norm on `ℝⁿ` whose unit ball is `B² × K^{n−2}`, for
+the unit ball `B²` of a norm on the plane and the cube `K^{n−2}`. It is stated for `P × ℝᵏ`, where
+`P` is a two-dimensional real normed space (`finrank ℝ P = 2`), `ℝᵏ = Fin k → ℝ` has the sup-norm
+and `k = n − 2`: Mathlib's norm on a product is the maximum of the norms, so
+`‖(u, z)‖ = max (‖u‖, |z₁|, …, |zₖ|)`, as in Theorem 3.6 of D. A. Ilyukhin, arXiv:2606.27583, and
+the unit ball is the product of the unit ball of `P` with `[-1, 1]ᵏ`. The cube is centered at
+`0`, as the unit ball of a norm is. Every such cube is a linear image of `[-1, 1]^{n−2}`, and the
+intersection property passes along linear isometries
+(`IntersectionProperty.of_linearIsometryEquiv`), so `lemma_4_4` covers every such norm. In
+Corollary 6.2, the norm of `V` is cylindrical (`IsCylindrical V`) when `V` is linearly isometric
+to such a space `P × ℝᵏ`.
 
 **Covers and complexes.** Čech complexes are ambient: a nonempty finite `σ ⊆ X` is a face of
 `Č(X; r)` when some `z ∈ Z` has `|zx| < r` for all `x ∈ σ`. A face of `VR(X; r)` is a nonempty
@@ -151,6 +169,9 @@ universe (`V : Type`), since the homological nerve theorem used in the proof nee
 of the covers, `V ⊕ Unit` and `X ⊕ Unit`, in the universe of the space. Every
 finite-dimensional normed space is linearly isometric to one on `Fin n → ℝ`.
 
+**Corollary 6.2.** As for Theorem 6.1, `corollary_6_2` states `d_H(X, V) ≤ 2 J(V) d_GH(X, V)` in
+`[0, ∞]`, for `V : Type`.
+
 ## Beyond the paper
 
 | Result | Lean | File |
@@ -159,6 +180,7 @@ finite-dimensional normed space is linearly isometric to one on `Fin n → ℝ`.
 | `d_GH(V, X) = d_H(V, X)` for all `X ⊆ ℝⁿ`, sup-norm | `correspondenceEGHDist_eq_hausdorffEDist_pi` | [`SupNorm.lean`](NormedGH/SupNorm.lean) |
 | Lemma 4.1 for every real inner product space | `intersectionProperty_of_innerProductSpace` | [`Intersection.lean`](NormedGH/Intersection.lean) |
 | Theorem 6.1 without the hypothesis `d_H(X, V) < ∞` | `theorem_6_1_general` | [`Strong.lean`](NormedGH/Strong.lean) |
+| Corollary 6.2 without the hypothesis `d_H(X, V) < ∞` | `corollary_6_2_general` | [`Corollary.lean`](NormedGH/Corollary.lean) |
 
 ## Dependencies
 
@@ -167,6 +189,12 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 
 * `TopComb/GromovHausdorff/Hausdorff.lean`: `d_GH ≤ d_H`
   (`TopComb.correspondenceEGHDist_le_hausdorffEDist_range`);
+* `TopComb/Convex/RadialContraction.lean`: an open set whose sections by the rays from a point
+  are convex and whose cone from that point is convex is contractible
+  (`TopComb.contractibleSpace_of_convex_radialCone`), a preconnected cone without opposite
+  directions in a plane is convex (`TopComb.convex_of_isPreconnected_of_finrank_eq_two`), and
+  `(Y × T) ∪ (D × W)` is contractible for `Y ⊆ D`, `W ⊆ T`, convex `D`, `T` and star-convex `W`
+  (`TopComb.contractibleSpace_prod_union`);
 * `TopComb/Manifold/OpenSubset.lean`: `Hₖ(U) = 0` for `k ≥ n` and an open proper subset `U` of a
   connected `n`-manifold (`TopComb.isZero_singularHomology_opens_of_ne_univ`);
 * `TopComb/Manifold/FundamentalClassModTwo.lean`: `Hₙ(M; ℤ/2) ≠ 0` for a closed connected
@@ -208,7 +236,10 @@ NormedGH/NerveLemma.lean    Lemma 5.1
 NormedGH/SupNorm.lean       Corollary 3.6
 NormedGH/Inclusions.lean    Lemmas 5.2, 5.3
 NormedGH/Intersection.lean  Lemmas 4.1, 4.2
+NormedGH/Planar.lean        Lemma 4.3 (normed planes)
+NormedGH/Cylindrical.lean   Lemma 4.4 (cylindrical norms)
 NormedGH/Strong.lean        good covers of OnePoint V; Theorems 6.1, 1.1
+NormedGH/Corollary.lean     cylindrical norms; Corollary 6.2
 Audit.lean                  statements and axiom checks
 scripts/verify.sh           verification of this package
 ```

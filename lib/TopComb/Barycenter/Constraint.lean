@@ -16,8 +16,8 @@ in a closed set `F`, contains a tuple with all coordinates in `F`.
 
 The proof is the constraint method of arXiv:1411.4417 and arXiv:1510.07984. The map
 `x ↦ (dist(xᵢ, F) − (1/n) ∑ⱼ dist(xⱼ, F))ᵢ` is an `𝔖_n`-map `Q → W_n`. By Volovikov's theorem
-(`not_isNConnected_of_map_Wne` with `Volovikov.volovikovInput`) it has a zero. At a zero all
-distances are equal, and one of them is `0`.
+(`not_isNConnected_of_map_Wne` with `Volovikov.not_equivariant_of_isNConnected`) it has a zero. At a
+zero all distances are equal, and one of them is `0`.
 
 * `exists_mem_forall_mem_of_constraint`: the lemma, with a point of `Q` as conclusion;
 * `exists_sum_eq_zero_of_constraint`: the printed form, for `Q` inside `W_n^{⊕d}`.
@@ -108,7 +108,8 @@ theorem exists_mem_forall_mem_of_constraint {E : Type} [NormedAddCommGroup E]
     exact hi (forall_mem_of_distMap_eq_zero hF h0 hi₀ i)
   have hconn' : TopologicalSpace.IsNConnected ((n - 1) * 1 - 1) Q := by
     rwa [Nat.mul_one, Nat.sub_sub]
-  exact not_isNConnected_of_map_Wne hn (Volovikov.volovikovInput n 1) hg hgW hge hconn'
+  exact not_isNConnected_of_map_Wne hn (Volovikov.not_equivariant_of_isNConnected n 1) hg hgW hge
+    hconn'
 
 /-- **Constrained zero sums**, the form printed in arXiv:1411.4417, Theorem 5 (for prime powers,
 as remarked there; constraint method of P. V. M. Blagojević, F. Frick, G. M. Ziegler): if an

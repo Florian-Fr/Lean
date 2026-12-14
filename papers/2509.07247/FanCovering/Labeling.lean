@@ -1,8 +1,7 @@
 module
 
 public import FanCovering.Defs
-public import TopComb.Index.BoxComplex
-public import TopComb.Index.Products.Hopf
+public import TopComb.Index.BoxComplexRadon
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 
 @[expose] public section
@@ -14,8 +13,10 @@ A point of a simplicial complex on `V × {±1}` has barycentric coordinates `p (
 depend continuously and equivariantly on a point of `S^{e+1}`, the Borsuk–Ulam theorem applied
 to `p ↦ (∑ (p(v, +1) − p(v, −1)) (f v, 1))` gives a point whose two halves `V × {+1}` and
 `V × {−1}` carry half of the weight each, with the same center of mass under `f : V → ℝᵉ`
-(`exists_convexHull_meet_of_odd`, the argument of Lemma 2.1). Lemma 2.4 of arXiv:2509.07247 is
-this for the realization of a complex `Λ`, and Corollary 4.6(ii) for the box complex `B₀(G)`.
+(`TopComb.exists_convexHull_meet_of_odd`, the argument of Lemma 2.1, in the library's
+`TopComb.Index.BoxComplexRadon`). Lemma 2.4 of arXiv:2509.07247 is this for the realization of a
+complex `Λ`, and Corollary 4.6(ii) for the box complex `B₀(G)`
+(`TopComb.BoxComplex.exists_complete_convexHull_meet`).
 -/
 
 noncomputable section
@@ -24,62 +25,13 @@ open Set TopComb TopComb.Examples
 
 namespace FanCovering
 
-/-- A convex combination with weights `wᵢ / ∑ w` lies in the convex hull of the points of nonzero
-weight. -/
-theorem inv_sum_smul_sum_mem_convexHull {ι E : Type*} [Fintype ι] [AddCommGroup E] [Module ℝ E]
-    {w : ι → ℝ} (hw0 : ∀ i, 0 ≤ w i) (hws : 0 < ∑ i, w i) (z : ι → E) :
-    (∑ i, w i)⁻¹ • ∑ i, w i • z i ∈ convexHull ℝ (z '' {i | w i ≠ 0}) := by
-  classical
-  have h := Finset.centerMass_mem_convexHull (s := z '' {i | w i ≠ 0})
-    (Finset.univ.filter fun i => w i ≠ 0) (fun i _ => hw0 i)
-    (by rwa [Finset.sum_filter_ne_zero]) fun i hi => ⟨i, (Finset.mem_filter.1 hi).2, rfl⟩
-  rwa [Finset.centerMass, Finset.sum_filter_ne_zero,
-    Finset.sum_filter_of_ne (p := fun i => w i ≠ 0) fun i _ h hw => h (by simp [hw])] at h
+/- The former local copies of the library's topological Radon argument
+(`TopComb.Index.BoxComplexRadon`). -/
+@[deprecated (since := "2026-12-13")]
+alias inv_sum_smul_sum_mem_convexHull := TopComb.inv_sum_smul_sum_mem_convexHull_ne_zero
 
-/-- Let `p x` be probability weights on `V ⊕ V` (`inl v` for `(v, +1)`, `inr v` for `(v, −1)`)
-depending continuously on `x ∈ S^{e+1}`, with `p (−x) (v, ±1) = p x (v, ∓1)`. Then for every
-`f : V → ℝᵉ` some `x` has `conv f{v | p x (v, +1) ≠ 0} ∩ conv f{v | p x (v, −1) ≠ 0} ≠ ∅`. -/
-theorem exists_convexHull_meet_of_odd {V : Type*} [Fintype V] {e : ℕ}
-    (p : Sphere (e + 1) → V ⊕ V → ℝ) (hp : Continuous p) (hnn : ∀ x l, 0 ≤ p x l)
-    (hsum : ∀ x, ∑ l, p x l = 1) (hodd : ∀ x v, p (-x) (.inl v) = p x (.inr v))
-    (f : V → Fin e → ℝ) :
-    ∃ x, (convexHull ℝ (f '' {v | p x (.inl v) ≠ 0}) ∩
-      convexHull ℝ (f '' {v | p x (.inr v) ≠ 0})).Nonempty := by
-  have hodd' : ∀ x v, p (-x) (.inr v) = p x (.inl v) := fun x v => by
-    simpa using (hodd (-x) v).symm
-  -- the odd map `x ↦ (∑ (p⁺ᵥ − p⁻ᵥ) f v, ∑ (p⁺ᵥ − p⁻ᵥ))`
-  let H : Sphere (e + 1) → Fin (e + 1) → ℝ := fun x => Fin.snoc (α := fun _ => ℝ)
-    (∑ v, (p x (.inl v) - p x (.inr v)) • f v) (∑ v, (p x (.inl v) - p x (.inr v)))
-  have hH : Continuous H := by
-    refine continuous_pi fun i => ?_
-    refine Fin.lastCases ?_ (fun j => ?_) i
-    · simp only [H, Fin.snoc_last]; fun_prop
-    · simp only [H, Fin.snoc_castSucc]; fun_prop
-  have hHodd : ∀ x, H (-x) = -H x := fun x => by
-    funext i
-    refine Fin.lastCases ?_ (fun j => ?_) i
-    · simp only [H, Fin.snoc_last, hodd, hodd', Pi.neg_apply, ← Finset.sum_neg_distrib, neg_sub]
-    · simp only [H, Fin.snoc_castSucc, hodd, hodd', Pi.neg_apply, Finset.sum_apply,
-        Pi.smul_apply, ← Finset.sum_neg_distrib, ← neg_smul, neg_sub]
-  let F : C(Sphere (e + 1), EuclideanSpace ℝ (Fin (e + 1))) :=
-    ⟨fun x => (EuclideanSpace.equiv (Fin (e + 1)) ℝ).symm (H x),
-      (EuclideanSpace.equiv (Fin (e + 1)) ℝ).symm.continuous.comp hH⟩
-  obtain ⟨x, hx⟩ := oddSphere_zero F fun x => by
-    change (EuclideanSpace.equiv (Fin (e + 1)) ℝ).symm (H (-x)) =
-      -(EuclideanSpace.equiv (Fin (e + 1)) ℝ).symm (H x)
-    rw [hHodd, map_neg]
-  have hx0 : H x = 0 := (EuclideanSpace.equiv (Fin (e + 1)) ℝ).symm.map_eq_zero_iff.1 hx
-  have hl := congrFun hx0 (Fin.last e)
-  simp only [H, Fin.snoc_last, Pi.zero_apply, Finset.sum_sub_distrib, sub_eq_zero] at hl
-  have hc : ∑ v, (p x (.inl v) - p x (.inr v)) • f v = 0 := funext fun j => by
-    simpa [H] using congrFun hx0 (Fin.castSucc j)
-  simp only [sub_smul, Finset.sum_sub_distrib, sub_eq_zero] at hc
-  have htot := hsum x
-  rw [Fintype.sum_sum_type] at htot
-  have hpos : 0 < ∑ v, p x (.inl v) := by linarith
-  refine ⟨x, _, inv_sum_smul_sum_mem_convexHull (fun v => hnn x _) hpos f, ?_⟩
-  rw [hl, hc]
-  exact inv_sum_smul_sum_mem_convexHull (fun v => hnn x _) (hl ▸ hpos) f
+@[deprecated (since := "2026-12-13")]
+alias exists_convexHull_meet_of_odd := TopComb.exists_convexHull_meet_of_odd
 
 open AbstractSimplicialComplex in
 /-- **Lemma 2.4.** Let `Λ` be a simplicial complex on `V × {±1}` (here `V ⊕ V`, with `inl v` for
@@ -93,7 +45,7 @@ theorem lemma_2_4 {V : Type*} [Fintype V] {e : ℕ} (Λ : AbstractSimplicialComp
     ∃ σ ∈ Λ, (convexHull ℝ (f '' {l | l ∈ σ ∧ l.isLeft}) ∩
       convexHull ℝ (f '' {l | l ∈ σ ∧ l.isRight})).Nonempty := by
   classical
-  obtain ⟨x, hx⟩ := exists_convexHull_meet_of_odd (fun x l => (g x).1 l)
+  obtain ⟨x, hx⟩ := TopComb.exists_convexHull_meet_of_odd (fun x l => (g x).1 l)
     ((continuous_realization_coe Λ).comp g.continuous) (fun x l => Realization.nonneg Λ _ l)
     (fun x => by
       have h := Realization.sum_eq_one Λ (g x)
@@ -131,19 +83,10 @@ theorem corollary_4_6_ii_of_map {V : Type*} [Fintype V] {e M : ℕ} (G : SimpleG
       (convexHull ℝ (x '' S) ∩ convexHull ℝ (x '' T)).Nonempty ∧
       σ.image f = S ∧ τ.image f = T := by
   classical
-  obtain ⟨g, hg⟩ := hG
-  obtain ⟨y, hy⟩ := exists_convexHull_meet_of_odd (fun y => (g y).val)
-    (continuous_subtype_val.comp g.continuous) (fun y l => (g y).property.1.1 l)
-    (fun y => (g y).property.1.2) (fun y v => by rw [hg]; exact BoxComplex.flip_inl G _ v)
-    (fun v => x (f v))
-  set σ := Finset.univ.filter fun v => (g y).val (.inl v) ≠ 0
-  set τ := Finset.univ.filter fun v => (g y).val (.inr v) ≠ 0
-  have hadj : ∀ u ∈ σ, ∀ w ∈ τ, G.Adj u w := fun u hu w hw =>
-    (g y).property.2 (.inl u) (.inr w) (Finset.mem_filter.1 hu).2 (Finset.mem_filter.1 hw).2
+  obtain ⟨σ, τ, hadj, hmeet⟩ := BoxComplex.exists_complete_convexHull_meet G hG fun v => x (f v)
   refine ⟨σ.image f, τ.image f, σ, τ, Finset.disjoint_left.2 fun v hv hv' =>
     G.loopless.irrefl v (hadj v hv v hv'), hadj, ?_, rfl, rfl⟩
-  simpa only [Finset.coe_image, Set.image_image, σ, τ, Finset.coe_filter, Finset.mem_univ,
-    true_and] using hy
+  simpa only [Finset.coe_image, Set.image_image] using hmeet
 
 /-- **Corollary 4.6(ii).** Let `G` be a graph on `V` with an equivariant map `S^{e+1} → B₀(G)`
 (`d = e + 1`), let `f : V → [M + 1]` be a proper coloring of `G`, and let `x₀, …, x_M ∈ ℝᵉ`. Then

@@ -5,6 +5,9 @@ public import Mathlib.Algebra.Module.Submodule.Union
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Topology.Baire.LocallyCompactRegular
 
 @[expose] public section
 

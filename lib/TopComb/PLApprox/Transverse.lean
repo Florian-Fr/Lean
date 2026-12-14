@@ -7,11 +7,11 @@ public import TopComb.PLApprox.GP
 /-!
 # The Core Lemma: transversality of open simplices on generic points
 
-`TransverseInput d` is the Core Lemma. It is **proved** as `transverseInput`
+`TransverseStatement d` is the Core Lemma. It is **proved** as `dense_transverseAt`
 (`Results/CoreLemma.lean`, from `CoreLemma.coreLemma_dense`), via the Dilworth-truncation half of
 Brakensiek–Gopi–Makam (STOC 2023, Thm 1.16). With
-`plApprox_of_transverse : TransverseInput d → PLApproxInput r d` (`PLApprox/StrongM.lean`) it
-proves the `m`-fold clause of `IsStrongGP`, hence `plApproxInput`.
+`plApprox_of_transverse : TransverseStatement d → PLApproxStatement r d` (`PLApprox/StrongM.lean`)
+it proves the `m`-fold clause of `IsStrongGP`, hence `exists_isGP_isStrongGP_approx`.
 
 Statement. For generic points `p : ι → ℝ^d` (a dense set of `p`, for each finite `U ⊆ ι`), every
 family of pairwise distinct sets `L_j ⊆ U` (indexed by any finite type `κ`) with `#L_j ≤ d` whose
@@ -54,10 +54,12 @@ end PLApprox
 
 /-- **The Core Lemma.** For every finite set `U` of indices, the points `p : ι → ℝ^d` at which
 all families of distinct simplices on `U` with at most `d` vertices meet transversally whenever
-their open simplices share a point are dense. Proved: `transverseInput`
+their open simplices share a point are dense. Proved: `dense_transverseAt`
 (`Results/CoreLemma.lean`). -/
-def TransverseInput (d : ℕ) : Prop :=
+def TransverseStatement (d : ℕ) : Prop :=
   ∀ (ι : Type) (U : Finset ι), Dense {p : ι → Fin d → ℝ | PLApprox.TransverseAt U p}
+
+@[deprecated (since := "2026-12-13")] alias TransverseInput := TransverseStatement
 
 end TopComb
 

@@ -184,7 +184,7 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb/HobbyRice/` and `TopComb/MotionPlanning/BorsukUlam.lean`: signed sphere cuts and
   `TopComb.MotionPlanning.exists_zero_of_continuous_odd_sphere`;
 * `TopComb/Basic/` and `TopComb/Volovikov/Ozaydin.lean`: deleted joins, the representation
-  projection and `TopComb.ozaydinInput`;
+  projection and `TopComb.not_exists_srMap_of_isPrimePow`;
 * `TopComb/Necklace/`: `exists_alternating_increment_partition`, `Splits.mul`, and `splits`;
 * `TopComb/Loops/`: distinctness, the converse British flag identity, cumulative arc length,
   and the displacement and length partition;

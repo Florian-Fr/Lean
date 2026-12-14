@@ -43,6 +43,21 @@ lake env bash -euo pipefail -c '
   } | sed -e "s/\.lean$//" -e "s|/|.|g" | LC_ALL=C sort |
     xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 '
+echo "Replaying the library modules behind Theorem 2.2 for k = 3 through Lean's kernel"
+# The values Δ(2, 3) = 5 and Δ(4, 3) = 10 of arXiv:1509.02959 (`MassPartition/OddEquiparting`): the
+# counts of equiparting matrices (`Combinatorics/GrayCode*`) and the degree argument for maps
+# equivariant under the hyperoctahedral group (`Index/Hyperoctahedral`); their reference maps are in
+# `MassPartition/MomentCurve`, replayed above.
+lake env bash -euo pipefail -c '
+  { for m in Avoid Cell Collar Count ExistsZero Homotopy Join Reference; do
+      echo "TopComb.Index.Hyperoctahedral.$m"
+    done
+    for m in GrayCode GrayCodeCount GrayCodeEnum GrayCodeTable GrayCodeValues; do
+      echo "TopComb.Combinatorics.$m"
+    done
+    echo TopComb.MassPartition.OddEquiparting
+  } | LC_ALL=C sort | xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+'
 echo "Replaying the library modules behind Theorem 4.1 through Lean's kernel"
 # Pebble families of polytopes (`Polytope/Pebbles`), the polytopal Sperner lemma of De Loera,
 # Peterson and Su (`Polytope/Sperner`), and the vertex interpolation it uses.

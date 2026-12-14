@@ -29,7 +29,7 @@ differs as follows:
 * **clause 3♭**: the new sheet is in general position relative to a given background, but only on
   a polyhedron `P`; the rest of `b_F` lies in a compact `K_O ⊆ int I^p ∩ {h ∘ F < 0}` whose image
   misses `G(b_G)`. The use site completes this to relative general position with C5
-  (`gpApproxRelInput`), in `StepPre.exists_adapt` (`PLTop/DisjSurgery.lean`).
+  (`exists_gpOn_approx_rel`), in `StepPre.exists_adapt` (`PLTop/DisjSurgery.lean`).
 
 Injectivity of `G` on `b_G` is needed: a fold of `G` puts a second sheet of `G` through the
 Whitney circle, and clause 5 fails.

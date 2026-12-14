@@ -16,6 +16,7 @@ public import QuantifyingDiscontinuity.Thickness
 public import QuantifyingDiscontinuity.ThicknessLemmas
 public import QuantifyingDiscontinuity.Tverberg
 public import QuantifyingDiscontinuity.TverbergDefs
+public import QuantifyingDiscontinuity.TverbergExistence
 
 /-!
 # Quantifying discontinuity

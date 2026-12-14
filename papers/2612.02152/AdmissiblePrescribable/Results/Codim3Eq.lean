@@ -12,8 +12,9 @@ Let `w = ∑ dᵢ - (r - 1)d`. The results of `Results/Codim3.lean` take `MWInpu
 `mwInput_of_parts` proves from `MWPosInput` (the case `w > 0`) and the codimension-2 inputs. In
 the case `w = 0` (`∑ dᵢ = (r - 1)d`) they need no `MWPosInput`:
 `exists_noCoincidence_of_sum_eq` proves the "if" direction of Theorem 4.3 there from
-`PLApproxInput`, `ObstructionInput`, `DifferenceCochainInput` and `GlobalDisjunctionStmt3`, all
-of which `Codim2Inputs` provides, and `Codim2Inputs.of_C` builds from C1♭, C4′, C5.
+`PLApproxStatement`, `ObstructionStatement`, `DifferenceCochainStatement` and
+`GlobalDisjunctionStmt3`, all of which `Codim2Inputs` provides, and `Codim2Inputs.of_C` builds from
+C1♭, C4′, C5.
 
 * `theorem_4_3_eq`, `theorem_1_6_a_eq`: Theorem 4.3 / 1.6 (a) for `∑ dᵢ = (r - 1)d`;
 * `theorem_4_2_eq`: Theorem 4.2 for `∑ dᵢ = (r - 1)d`;
@@ -110,7 +111,7 @@ theorem theorem_4_2_eq (h : Codim2Inputs r d) (hr : 2 ≤ r) {dd : Fin r → ℕ
   h.exists_noCoincidence_simplex_eq hr hdd hsum (theorem_3_1 hr hhat)
 
 /-- **Theorem 1.4 (a) for `∑ dᵢ = (r - 1)d`** from the codimension-2 inputs, without `MWInput`
-or `AKSInput`.
+or `AKSStatement`.
 
 Superseded by `Final.theorem_1_4_a_eq` (`Results/Final.lean`), the final form. -/
 theorem theorem_1_4_a_eq (h : Codim2Inputs r d) (hr : 2 ≤ r) (hd : 5 ≤ d) {dd : Fin r → ℕ}
@@ -122,10 +123,10 @@ theorem theorem_1_4_a_eq (h : Codim2Inputs r d) (hr : 2 ≤ r) (hd : 5 ≤ d) {d
   have h' : ∑ i, dhat dd i < (r - 1) * d ∨ ¬ IsPrimePow r :=
     hnot.symm.imp_left (sum_dhat_lt_of_not_admissible hadm)
   exact h.not_topPrescribable_of_srMap_eq hr hdd hsum fun N =>
-    exists_srMap_PiSet_SW (N := N) hr (by omega) h' (AKS.aksInput r)
+    exists_srMap_PiSet_SW (N := N) hr (by omega) h' (AKS.exists_srMap_offDiag_of_not_isPrimePow r)
 
 /-- **Theorem 1.2 (ii.a) for `∑ dᵢ = (r - 1)d`** from the codimension-2 inputs, without
-`MWInput` or `AKSInput`.
+`MWInput` or `AKSStatement`.
 
 Superseded by `Final.theorem_1_2_ii_a_eq` (`Results/Final.lean`), the final form. -/
 theorem theorem_1_2_ii_a_eq (h : Codim2Inputs r d) (hr : 2 ≤ r) {dd : Fin r → ℕ}
@@ -136,14 +137,14 @@ theorem theorem_1_2_ii_a_eq (h : Codim2Inputs r d) (hr : 2 ≤ r) {dd : Fin r �
   have h' : ∑ i, dhat dd i < (r - 1) * d ∨ ¬ IsPrimePow r :=
     hnot.imp_left (sum_dhat_lt_of_not_admissible hadm)
   exact h.not_topPrescribable_of_srMap_eq hr hrange hsum fun N =>
-    exists_srMap_PiSet_SW (N := N) hr (by omega) h' (AKS.aksInput r)
+    exists_srMap_PiSet_SW (N := N) hr (by omega) h' (AKS.exists_srMap_offDiag_of_not_isPrimePow r)
 
 /-! ### From C1♭, C4′, C5 only -/
 
 section C
 
-variable (surgery : SurgeryCone d) (gpExtend : GPExtendInput d)
-  (gpApproxRel : GPApproxRelInput d)
+variable (surgery : SurgeryCone d) (gpExtend : GPExtendStatement d)
+  (gpApproxRel : GPApproxRelStatement d)
 
 include surgery gpExtend gpApproxRel
 

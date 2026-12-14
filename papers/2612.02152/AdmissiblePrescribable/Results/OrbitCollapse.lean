@@ -27,7 +27,8 @@ An affine map `[r]^{*(n+1)} → ℝ^d` is determined by its vertex images `p i v
   `ozaydinInput_of_prime`.
 * `theorem_9_7`: for `r` prime the same holds for continuous maps.
 * `theorem_9_8`: for composite `r ≥ 4` and `d ≥ 3` it fails for continuous maps (given Özaydin's
-  `ℤ/r`-map, `OzaydinCyclicInput`; proved: `ozaydinCyclicInput`, `TopComb/Cyclic/Map.lean`).
+  `ℤ/r`-map, `OzaydinCyclicStatement`; proved: `exists_cyclic_equivariant_map_of_not_prime`,
+  `TopComb/Cyclic/Map.lean`).
 -/
 
 noncomputable section
@@ -242,7 +243,7 @@ no `ℤ/r`-orbit, given Özaydin's `ℤ/r`-map.
 
 Superseded by `Final.theorem_9_8` (`Results/Final.lean`), the final form. -/
 theorem theorem_9_8 (hr : 4 ≤ r) (hnp : ¬ r.Prime) (hd : 3 ≤ d) (hn : n ≤ (r - 1) * d)
-    (oz : OzaydinCyclicInput r d) :
+    (oz : OzaydinCyclicStatement r d) :
     ∃ f : (Fin r → Fin (n + 1) → ℝ) → Fin d → ℝ, ContinuousOn f (J r n) ∧
       ∀ z ∈ J r n, ¬ CollapsesOrbit f z := by
   have : NeZero r := ⟨by omega⟩

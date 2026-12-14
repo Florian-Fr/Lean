@@ -1,6 +1,7 @@
 module
 
 public import TopComb.Embedding.Spaces
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 @[expose] public section
 

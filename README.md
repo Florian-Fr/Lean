@@ -16,23 +16,31 @@ Lean declarations and explains where the formal statements differ from the print
 | Folder | Paper | Lake package | Requires |
 | --- | --- | --- | --- |
 | [`papers/1401.0690`](papers/1401.0690/) | Blagojević, Frick, Ziegler, *Tverberg plus constraints*, [arXiv:1401.0690](https://arxiv.org/abs/1401.0690) | `tverbergConstraints` | `lib/` |
+| [`papers/1410.4336`](papers/1410.4336/) | Adamaszek et al., *Nerve complexes of circular arcs*, [arXiv:1410.4336](https://arxiv.org/abs/1410.4336) | `nerveArcs` | `lib/` |
 | [`papers/1411.4417`](papers/1411.4417/) | Blagojevic, Frick, Ziegler, *Barycenters of points that are constrained to a polytope skeleton*, [arXiv:1411.4417](https://arxiv.org/abs/1411.4417) | `constrainedBarycenters` | `lib/` |
 | [`papers/1502.00947`](papers/1502.00947/) | Frick, *Counterexamples to the topological Tverberg conjecture*, [arXiv:1502.00947](https://arxiv.org/abs/1502.00947) | `tverbergCounterexamples` | `papers/2612.02152/` |
 | [`papers/1502.02975`](papers/1502.02975/) | Blagojević, Frick, Haase, Ziegler, *Topology of the Grünbaum–Hadwiger–Ramos hyperplane mass partition problem*, [arXiv:1502.02975](https://arxiv.org/abs/1502.02975) | `ghrTopology` | `lib/` |
+| [`papers/1509.02959`](papers/1509.02959/) | Blagojević, Frick, Haase, Ziegler, *Hyperplane mass partitions via relative equivariant obstruction theory*, [arXiv:1509.02959](https://arxiv.org/abs/1509.02959) | `hyperplaneEOT` | `lib/` |
 | [`papers/1510.07984`](papers/1510.07984/) | Blagojevic, Frick, Ziegler, *Barycenters of Polytope Skeleta and Counterexamples to the Topological Tverberg Conjecture, via Constraints*, [arXiv:1510.07984](https://arxiv.org/abs/1510.07984) | `tverbergViaConstraints` | `papers/1502.00947/` |
+| [`papers/1602.04131`](papers/1602.04131/) | Adamaszek, Frick, Vakili, *On homotopy types of Euclidean Rips complexes*, [arXiv:1602.04131](https://arxiv.org/abs/1602.04131) | `euclideanRips` | `lib/` |
 | [`papers/1607.01003`](papers/1607.01003/) | Frick, *Intersection patterns of finite sets and of convex sets*, [arXiv:1607.01003](https://arxiv.org/abs/1607.01003) | `intersectionPatterns` | `papers/1502.00947/` |
 | [`papers/1607.07814`](papers/1607.07814/) | Frick, Sanyal, *Minkowski complexes and convex threshold dimension*, [arXiv:1607.07814](https://arxiv.org/abs/1607.07814) | `minkowskiComplexes` | Mathlib only |
 | [`papers/1608.04279`](papers/1608.04279/) | Asada et al., *On Reay's relaxed Tverberg conjecture and generalizations of Conway's thrackle conjecture*, [arXiv:1608.04279](https://arxiv.org/abs/1608.04279) | `reayThrackles` | `lib/` |
 | [`papers/1701.04955`](papers/1701.04955/) | Asada et al., *Fair division and generalizations of Sperner- and KKM-type results*, [arXiv:1701.04955](https://arxiv.org/abs/1701.04955) | `fairDivisionKKM` | `papers/1702.07325/` |
 | [`papers/1702.05466`](papers/1702.05466/) | Frick, *On affine Tverberg-type results without continuous generalization*, [arXiv:1702.05466](https://arxiv.org/abs/1702.05466) | `affineTverbergType` | `papers/2612.02152/` |
 | [`papers/1702.07325`](papers/1702.07325/) | Frick, Houston-Edwards, Meunier, *Achieving rental harmony with a secretive roommate*, [arXiv:1702.07325](https://arxiv.org/abs/1702.07325) | `secretPreferences` | `lib/` |
+| [`papers/1706.04876`](papers/1706.04876/) | Adamaszek, Adams, Frick, *Metric reconstruction via optimal transport*, [arXiv:1706.04876](https://arxiv.org/abs/1706.04876) | `metricReconstruction` | `lib/` |
 | [`papers/1710.07722`](papers/1710.07722/) | Frick, Zerbib, *Colorful coverings of polytopes and piercing numbers of colorful d-intervals*, [arXiv:1710.07722](https://arxiv.org/abs/1710.07722) | `colorfulKomiya` | `lib/` |
 | [`papers/1710.09434`](papers/1710.09434/) | Frick, *Chromatic numbers of stable Kneser hypergraphs via topological Tverberg-type theorems*, [arXiv:1710.09434](https://arxiv.org/abs/1710.09434) | `stableKneser` | `lib/`, `papers/1607.01003/` |
 | [`papers/1712.03456`](papers/1712.03456/) | Aslam et al., *On the generalized Erdos-Kneser conjecture: proofs and reductions*, [arXiv:1712.03456](https://arxiv.org/abs/1712.03456) | `erdosKneser` | `lib/` |
 | [`papers/1806.02484`](papers/1806.02484/) | Aslam et al., *Splitting loops and necklaces: Variants of the square peg problem*, [arXiv:1806.02484](https://arxiv.org/abs/1806.02484) | `splittingLoops` | `lib/` |
 | [`papers/1809.01613`](papers/1809.01613/) | Dobbins, Frick, *Barycenters of points in polytope skeleta*, [arXiv:1809.01613](https://arxiv.org/abs/1809.01613) | `skeletonBarycenters` | `lib/` |
+| [`papers/1809.03268`](papers/1809.03268/) | Black et al., *Fair splittings by independent sets in sparse graphs*, [arXiv:1809.03268](https://arxiv.org/abs/1809.03268) | `fairSplittings` | `lib/` |
+| [`papers/1902.00935`](papers/1902.00935/) | Chan, Chen, Frick, Hull, *Borsuk-Ulam theorems for products of spheres and Stiefel manifolds revisited*, [arXiv:1902.00935](https://arxiv.org/abs/1902.00935) | `stiefelBU` | `lib/` |
 | [`papers/1906.04417`](papers/1906.04417/) | Frick, Superdock, *A nonlinear Lazarev-Lieb theorem: L2-orthogonality via motion planning*, [arXiv:1906.04417](https://arxiv.org/abs/1906.04417) | `nonlinearLL` | `lib/` |
 | [`papers/1907.06276`](papers/1907.06276/) | Adams, Bush, Frick, *Metric thickenings, Borsuk–Ulam theorems, and orbitopes*, [arXiv:1907.06276](https://arxiv.org/abs/1907.06276) | `thickeningsOrbitopes` | `lib/` |
+| [`papers/2004.01049`](papers/2004.01049/) | Frick, Peng, *What can you draw?*, [arXiv:2004.01049](https://arxiv.org/abs/2004.01049) | `drawable` | `lib/` |
+| [`papers/2005.05251`](papers/2005.05251/) | Frick, Soberón, *The topological Tverberg problem beyond prime powers*, [arXiv:2005.05251](https://arxiv.org/abs/2005.05251) | `beyondPrimePowers` | `lib/` |
 | [`papers/2010.11996`](papers/2010.11996/) | Frick, Harrison, *Spaces of embeddings: Nonsingular bilinear maps, chirality, and their generalizations*, [arXiv:2010.11996](https://arxiv.org/abs/2010.11996) | `spacesOfEmbeddings` | `lib/` |
 | [`papers/2106.14677`](papers/2106.14677/) | Adams, Bush, Frick, *The topology of projective codes and the distribution of zeros of odd maps*, [arXiv:2106.14677](https://arxiv.org/abs/2106.14677) | `projectiveCodes` | `lib/` |
 | [`papers/2107.09816`](papers/2107.09816/) | Frick, Harrison, *Coupled embeddability*, [arXiv:2107.09816](https://arxiv.org/abs/2107.09816) | `coupledEmbeddability` | `lib/` |
@@ -40,9 +48,12 @@ Lean declarations and explains where the formal statements differ from the print
 | [`papers/2109.05985`](papers/2109.05985/) | Frick, Harrison, *On inscribed trapezoids and affinely 3-regular maps*, [arXiv:2109.05985](https://arxiv.org/abs/2109.05985) | `inscribedTrapezoids` | `lib/` |
 | [`papers/2109.11952`](papers/2109.11952/) | Frick, Superdock, *Vertex numbers of simplicial complexes with free abelian fundamental group*, [arXiv:2109.11952](https://arxiv.org/abs/2109.11952) | `freeAbelianPi1` | `lib/` |
 | [`papers/2205.04776`](papers/2205.04776/) | Frick, Jeffs, *Colorful Words and d-Tverberg Complexes*, [arXiv:2205.04776](https://arxiv.org/abs/2205.04776) | `colorfulWords` | `lib/` |
+| [`papers/2206.08812`](papers/2206.08812/) | Adams, Frick, Virk, *Vietoris thickenings and complexes have isomorphic homotopy groups*, [arXiv:2206.08812](https://arxiv.org/abs/2206.08812) | `vietorisThickening` | `lib/` |
 | [`papers/2210.11316`](papers/2210.11316/) | Frick, Newman, *Random complexes with free involution*, [arXiv:2210.11316](https://arxiv.org/abs/2210.11316) | `randomInvolution` | `lib/` |
+| [`papers/2210.13981`](papers/2210.13981/) | Asimov, Frick, Harrison, Pegden, *Unit sphere fibrations in Euclidean space*, [arXiv:2210.13981](https://arxiv.org/abs/2210.13981) | `unitSphereFib` | `lib/` |
 | [`papers/2210.15423`](papers/2210.15423/) | Frick, Murray, Simon, Stemmler, *Transversal generalizations of hyperplane equipartitions*, [arXiv:2210.15423](https://arxiv.org/abs/2210.15423) | `transversalEquipartitions` | `lib/` |
 | [`papers/2301.00246`](papers/2301.00246/) | Adams et al., *Gromov–Hausdorff distances, Borsuk–Ulam theorems, and Vietoris–Rips complexes*, [arXiv:2301.00246](https://arxiv.org/abs/2301.00246) | `ghSpheres` | `lib/` |
+| [`papers/2309.14539`](papers/2309.14539/) | Frick, Wellner, *Colorful Borsuk–Ulam theorems and applications*, [arXiv:2309.14539](https://arxiv.org/abs/2309.14539) | `colorfulBU` | `lib/` |
 | [`papers/2309.16648`](papers/2309.16648/) | Adams, Frick, Majhi, McBride, *Hausdorff vs Gromov–Hausdorff distances*, [arXiv:2309.16648](https://arxiv.org/abs/2309.16648) | `hausdorffGH` | `lib/` |
 | [`papers/2310.17065`](papers/2310.17065/) | Frick et al., *Topological methods in zero-sum Ramsey theory*, [arXiv:2310.17065](https://arxiv.org/abs/2310.17065) | `zeroSumRamsey` | `lib/` |
 | [`papers/2407.02589`](papers/2407.02589/) | Frick, Newman, Pegden, *Youden’s demon is Sylvester’s problem*, [arXiv:2407.02589](https://arxiv.org/abs/2407.02589) | `youdensDemon` | `lib/` |
@@ -51,6 +62,7 @@ Lean declarations and explains where the formal statements differ from the print
 | [`papers/2509.07247`](papers/2509.07247/) | Frick, Wellner, *Covering and labeling generalizations of the Borsuk-Ulam theorem*, [arXiv:2509.07247](https://arxiv.org/abs/2509.07247) | `fanCovering` | `lib/` |
 | [`papers/2511.07636`](papers/2511.07636/) | Adams et al., *Quantifying discontinuity*, [arXiv:2511.07636](https://arxiv.org/abs/2511.07636) | `quantifyingDiscontinuity` | `lib/` |
 | [`papers/2512.14934`](papers/2512.14934/) | Adams, Frick, *An optimal Brouwer's fixed point theorem for discontinuous functions*, [arXiv:2512.14934](https://arxiv.org/abs/2512.14934) | `optimalBrouwer` | `lib/` |
+| [`papers/2604.01510`](papers/2604.01510/) | Frick, Hosseini, Vasileuski, *A Z2-Topological Framework for Sign-rank Lower Bounds*, [arXiv:2604.01510](https://arxiv.org/abs/2604.01510) | `signRank` | `papers/2609.10402/`, `lib/` |
 | [`papers/2607.18447`](papers/2607.18447/) | Adams et al., *Gromov–Hausdorff distance and Jung constant of finite-dimensional normed spaces*, [arXiv:2607.18447](https://arxiv.org/abs/2607.18447) | `normedGH` | `lib/` |
 | [`papers/2609.10402`](papers/2609.10402/) | Frick et al., *A Topological Figiel–Lindenstrauss–Milman Theorem and its Applications*, [arXiv:2609.10402](https://arxiv.org/abs/2609.10402) | `topologicalFLM` | `lib/` |
 | [`papers/2609.26723`](papers/2609.26723/) | Frick, *Counterexamples to the Ramos conjecture for two hyperplanes*, [arXiv:2609.26723](https://arxiv.org/abs/2609.26723) | `ramosCounterexamples` | `lib/` |
@@ -63,7 +75,7 @@ everything that is not specific to one paper, such as equivariant topology and T
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes,
 the Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
 intersections. This release contains the part of the library that the papers above use, and all of `TopComb.ColoredTverberg`, and all of `TopComb.MetricThickening.Measure`, and all of `TopComb.MetricThickening.Isometry`:
-1,497 modules, about 324,000 lines, plus 162 modules vendored
+1,621 modules, about 363,000 lines, plus 170 modules vendored
 from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`).

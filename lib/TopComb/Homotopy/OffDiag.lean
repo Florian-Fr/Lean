@@ -5,6 +5,7 @@ public import TopComb.Basic.Action
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 @[expose] public section
 

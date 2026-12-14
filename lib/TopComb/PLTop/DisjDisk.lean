@@ -112,7 +112,7 @@ variable {i : ℕ} {hi : i + 1 < r} {g : (Fin (D.N + 1) → ℝ) → Fin d → �
 structure Disk (P : D.Paths i hi g δ wX wY AX AY) where
   apex : Fin d → ℝ
   disk_ball : IsPLBallIn 2 (coneOver apex P.Λ)
-  /-- The disk is a cone disk, the form of C3(b) (`RegNbhdConeInput`). -/
+  /-- The disk is a cone disk, the form of C3(b) (`RegNbhdConeStatement`). -/
   disk_cone : IsConeDisk (coneOver apex P.Λ)
   /-- The apex is on no line through two points of `λ`. -/
   apex_line : ∀ z ∈ P.Λ, ∀ z' ∈ P.Λ, ∀ r : ℝ, apex ≠ AffineMap.lineMap z' z r

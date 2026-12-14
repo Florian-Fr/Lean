@@ -22,9 +22,9 @@ neighbourhoods of `S` for the radius `ρ₁`, and applies the surgery lemma C1�
 * `Q = ((X + V_X) ∩ B̄(X, ρ₁) ∩ U) ∪ ((Y + V_Y) ∩ B̄(Y, ρ₁) ∩ U)`.
 
 C1♭ gives general position only on a polyhedron `P` (clause 3♭). The use-site adapter `exists_adapt`
-perturbs the new map by C5 (`gpApproxRelInput`) off the points it maps into `G(b_G) ∪ Q`, which
-gives general position relative to the faces of `K` on the fixed part `{max (h ∘ g) cut ≥ 0}` of the
-extension (`Surg.F'_rel`), as `DisjExtend` needs.
+perturbs the new map by C5 (`exists_gpOn_approx_rel`) off the points it maps into `G(b_G) ∪ Q`,
+which gives general position relative to the faces of `K` on the fixed part `{max (h ∘ g) cut ≥ 0}`
+of the extension (`Surg.F'_rel`), as `DisjExtend` needs.
 
 The result `Surg S ρ₁` records `h`, the thinness at `U`, the new map `F'` on `b_F`, and the new
 ball `δ'` with its sheets and signs (the signs by `exists_sheetSign_merge`, `sheetSign_comp`,
@@ -472,8 +472,8 @@ end Sheets
 Let `F'` on `b_F = {u ∈ I | h (F u) ≤ 0}` satisfy clause 1 (sublevel form) and clause 3♭ of
 `SurgeryCone`: `F'` is in general position relative to the faces of `K` on `P`, and
 `b_F ⊆ P ∪ K_O` for a compact `K_O ⊆ {h ∘ F < 0}` whose image misses a closed set `Ω`. Then a
-C5-perturbation `F''` of `F'` (`gpApproxRelInput`, on cells refining the faces of `K` on the fixed
-part `{φ ≥ 0}`, `φ = max (h ∘ g) cut`):
+C5-perturbation `F''` of `F'` (`exists_gpOn_approx_rel`, on cells refining the faces of `K` on the
+fixed part `{φ ≥ 0}`, `φ = max (h ∘ g) cut`):
 * is PL on `b_F`, and equals `F'` where `F'` hits `Ω`, on the frontier of `b_F`, and near the
   points of `int b_F` that `F'` maps into `Ω`;
 * where it differs from `F'`, it maps off `Ω` and into `{h < 0}`;
@@ -742,7 +742,7 @@ theorem exists_adapt (hg : D.StepInv i g) {h : (Fin d → ℝ) → ℝ}
       · rintro _ ⟨u, hu, rfl⟩
         rw [hext_T u (hA'b hu), Function.comp_apply, S.Tpinv_Tp]
   -- C5
-  obtain ⟨g₅, hg₅pl, hg₅eq, hg₅near, hg₅gp⟩ := PLGen.gpApproxRelInput d (D.N + 1) _ C₅ n₅
+  obtain ⟨g₅, hg₅pl, hg₅eq, hg₅near, hg₅gp⟩ := PLGen.exists_gpOn_approx_rel d (D.N + 1) _ C₅ n₅
     hcells hext (hextpl.mono hU₅) A₅ hA₅poly hgpA₅ hinjA₅ (η₂ / 2) hη
   have hfix : ∀ u ∈ A', g₅ (S.Tp u) = F' u := fun u hu => by
     rw [hg₅eq (Or.inr ⟨u, hu, rfl⟩), hext_T u (hA'b hu)]

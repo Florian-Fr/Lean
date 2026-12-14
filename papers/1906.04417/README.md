@@ -134,12 +134,13 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 
 * `lib/TopComb/MotionPlanning/`: the abstract lifted motion-planning theorem and sphere geometry;
   `TopComb/MotionPlanning/BorsukUlam.lean` supplies the Euclidean-sphere and
-  finite-dimensional-target interfaces of Borsuk–Ulam;
+  finite-dimensional-target forms of Borsuk–Ulam, applications of `TopComb/BorsukUlam.lean`;
 * `lib/TopComb/HobbyRice/`: the Hobby–Rice theorem (`Theorem.lean`, `Cuts.lean`,
   `SignPrefix.lean`, `SignChanges.lean`, `StepIntegral.lean`);
-* `lib/TopComb/Index/`: the spheres (`TopComb.Examples.Sphere`), the radial projection from the
-  cube (`TopComb.CubeBoundary.radial`) and the coindex (`TopComb.CoindexGE`), which use TauCeti;
-* vendored code: Borsuk–Ulam from `PaperLib.Combinatorics.Configuration.BorsukUlam` in
+* `lib/TopComb/BorsukUlam.lean`: the spheres (`TopComb.Examples.Sphere`) and the Borsuk–Ulam
+  theorem for a single sphere;
+* `lib/TopComb/Index/`: the coindex (`TopComb.CoindexGE`), which uses TauCeti;
+* vendored code: Borsuk–Ulam from `PaperLib.Topology.BorsukUlam.OctahedralTucker` in
   `lib/Vendor/` ([NOTICE](../../lib/Vendor/PaperLib/NOTICE)).
 
 ## Building and checking

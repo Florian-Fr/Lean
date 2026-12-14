@@ -3,6 +3,7 @@ module
 public import TopComb.Spaces.Basic
 public import PaperLib.Topology.BorsukUlam.SimplicialDold
 public import PaperLib.AlgebraicTopology.SimplicialComplex.IndexedJoinConnectivity
+public import Mathlib.Algebra.Group.Action.Sigma
 
 @[expose] public section
 

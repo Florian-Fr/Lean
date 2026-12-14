@@ -2,6 +2,7 @@ import TopComb.Nerve.TwoOutOfThree
 import TopComb.Nerve.HomotopyNerveMap
 import TopComb.Nerve.Functorial
 import TopComb.Nerve.CechHomotopy
+import TopComb.Nerve.LevelN
 
 /-! # Axiom audit of the library: the functorial nerve lemma
 
@@ -52,3 +53,28 @@ Comments cite the numbering of the paper a result first served ("[2309.16648, ..
 /-- info: 'TopComb.Nerve.exists_homotopyEquiv_realizationMap_cechComplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Nerve.exists_homotopyEquiv_realizationMap_cechComplex
+-- Homotopy groups through a level of the nerve [2206.08812, Lemma 5.1 and Theorem 1].
+#check TopComb.Nerve.exists_homotopyEquiv_stage
+/-- info: 'TopComb.Nerve.exists_homotopyEquiv_stage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.exists_homotopyEquiv_stage
+#check TopComb.Nerve.bijective_homotopyGroupMap_stageProj
+/-- info: 'TopComb.Nerve.bijective_homotopyGroupMap_stageProj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.bijective_homotopyGroupMap_stageProj
+#check TopComb.Nerve.bijective_homotopyGroupMap_stageCoord
+/-- info: 'TopComb.Nerve.bijective_homotopyGroupMap_stageCoord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.bijective_homotopyGroupMap_stageCoord
+#check TopComb.Nerve.nonempty_equiv_homotopyGroup_nerve
+/-- info: 'TopComb.Nerve.nonempty_equiv_homotopyGroup_nerve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.nonempty_equiv_homotopyGroup_nerve
+#check TopComb.Nerve.nonempty_mulEquiv_homotopyGroup_nerve
+/-- info: 'TopComb.Nerve.nonempty_mulEquiv_homotopyGroup_nerve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.nonempty_mulEquiv_homotopyGroup_nerve
+#check TopComb.Nerve.bijective_homotopyGroupMap_of_levelN
+/-- info: 'TopComb.Nerve.bijective_homotopyGroupMap_of_levelN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.bijective_homotopyGroupMap_of_levelN

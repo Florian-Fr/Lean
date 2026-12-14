@@ -18,7 +18,7 @@ The vertex set is `Vtx r d = Option (Fin d × (Fin h × Fin 2 ⊕ Fin e))`, `h =
 * `effc`, `effr`: the efficient slot values (`pval` of the two vertices, `vval` of the vertex).
 * The tight blocks: `exists_map_even` (`r` even, `r ≥ 6`), `exists_map_four` (`r = 4`, `d ≥ 3`),
   `exists_map_odd` (`r` odd composite, `d ≥ 2`).
-* `ozaydinCyclicInput`: `OzaydinCyclicInput r d` for all `r`, `d`.
+* `exists_cyclic_equivariant_map_of_not_prime`: `OzaydinCyclicStatement r d` for all `r`, `d`.
 -/
 
 noncomputable section
@@ -91,7 +91,7 @@ theorem pad_mem_cone {n : ℕ} (e : Fin (n + 1) ↪ Vtx r d) {z : Fin r → Fin 
 variable [NeZero r]
 
 /-- **Assembly.** Slot values with the right characters, continuous, and vanishing on the cone only
-at zero weights, give `OzaydinCyclicInput`'s map for every `n ≤ (r-1)d`. -/
+at zero weights, give `OzaydinCyclicStatement`'s map for every `n ≤ (r-1)d`. -/
 theorem exists_map_of_slots
     (vc : (Fin r → Vtx r d → ℝ) → Fin d → Fin ((r - 1) / 2) → ℂ)
     (vr : (Fin r → Vtx r d → ℝ) → Fin d → Fin ((r - 1) % 2) → ℂ)
@@ -478,7 +478,7 @@ namespace TopComb
 
 /-- **(OZ^cyc_{r,d})** for every `r` and `d`: an explicit `ℤ/r`-map `J_n → S(W_r^{⊕d})` for
 composite `r ≥ 4`, `d ≥ 3`, `n ≤ (r-1)d`. -/
-theorem ozaydinCyclicInput (r d : ℕ) : OzaydinCyclicInput r d := by
+theorem exists_cyclic_equivariant_map_of_not_prime (r d : ℕ) : OzaydinCyclicStatement r d := by
   intro hr hnp hd n hn
   have : NeZero r := ⟨by omega⟩
   rcases Nat.even_or_odd r with hev | hodd
@@ -503,5 +503,8 @@ theorem ozaydinCyclicInput (r d : ℕ) : OzaydinCyclicInput r d := by
       rw [hb, sq] at hsq
       exact Nat.le_of_mul_le_mul_left hsq (by omega)
     exact Cyclic.exists_map_odd hpodd hp3 (by omega) hb.symm (Nat.odd_iff.mp hodd) (by omega) n hn
+
+@[deprecated (since := "2026-12-13")] alias ozaydinCyclicInput :=
+  exists_cyclic_equivariant_map_of_not_prime
 
 end TopComb

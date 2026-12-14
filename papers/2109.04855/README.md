@@ -169,6 +169,10 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 
 * `TopComb/Tverberg/Tverberg.lean`: the prime-power topological Tverberg theorem
   (`topological_tverberg'`) and the van Kampen–Flores theorem (`van_kampen_flores`);
+* `TopComb/Kneser/Family.lean`: the Kneser graph of a set family (`TopComb.kneserGraph`) and the
+  equivalence of its colorings with covers by intersecting families
+  (`TopComb.colorable_iff_intersecting_cover`), which `kneserGraph` and
+  `colorable_iff_intersecting_cover` specialize to `Fin n`;
 * `TopComb/Prescribable/Complex.lean`, `TopComb/PLTop/PolyBasic.lean`,
   `TopComb/PLApprox/Map.lean`, `TopComb/Tverberg/JoinPower.lean`: simplex realizations and
   continuous extensions.

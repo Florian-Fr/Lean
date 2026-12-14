@@ -181,16 +181,15 @@ lemma lt_norm_iff_exists_lt_abs {t : ℝ} (ht : 0 ≤ t) (x : Fin n → ℝ) :
   rw [← not_le, pi_norm_le_iff_of_nonneg ht]
   simp [Real.norm_eq_abs]
 
-/-- **The geometric content of Lemma 4.2 of arXiv:2607.18447.** In `ℝⁿ` with the sup-norm, for a
-nonempty finite family of open balls `B(cᵢ; rᵢ)` with `rᵢ ≤ ρ < t`, the set
-`(⋂ᵢ B(cᵢ; rᵢ)) ∖ B̄(0; t)`, if nonempty, is contractible. The intersection of the balls is an open
-box `∏ⱼ (aⱼ, bⱼ)` of width less than `2t` in each coordinate, so it meets at most one of the two
-half-spaces `{xⱼ > t}`, `{xⱼ < -t}` for each `j`; the set is star-shaped about a point of the box
-whose `j`-th coordinate lies in that half-space whenever the box meets it. -/
-theorem contractibleSpace_iInter_ball_diff_closedBall_pi {ι : Type*} (s : Finset ι)
+/-- In `ℝⁿ` with the sup-norm, for a nonempty finite family of open balls `B(cᵢ; rᵢ)` with
+`rᵢ ≤ ρ < t`, the set `(⋂ᵢ B(cᵢ; rᵢ)) ∖ B̄(0; t)`, if nonempty, is star-convex. The intersection of
+the balls is an open box `∏ⱼ (aⱼ, bⱼ)` of width less than `2t` in each coordinate, so it meets at
+most one of the two half-spaces `{xⱼ > t}`, `{xⱼ < -t}` for each `j`; the set is star-shaped about
+a point of the box whose `j`-th coordinate lies in that half-space whenever the box meets it. -/
+theorem exists_starConvex_iInter_ball_diff_closedBall_pi {ι : Type*} (s : Finset ι)
     (hs : s.Nonempty) (c : ι → Fin n → ℝ) (r : ι → ℝ) {ρ t : ℝ} (hr : ∀ i ∈ s, r i ≤ ρ)
     (ht : ρ < t) (hne : ((⋂ i ∈ s, ball (c i) (r i)) \ closedBall 0 t).Nonempty) :
-    ContractibleSpace ↥((⋂ i ∈ s, ball (c i) (r i)) \ closedBall 0 t) := by
+    ∃ e, StarConvex ℝ e ((⋂ i ∈ s, ball (c i) (r i)) \ closedBall 0 t) := by
   set P := ⋂ i ∈ s, ball (c i) (r i) with hPdef
   obtain ⟨x₀, hx₀P, hx₀t⟩ := hne
   have hr0 : ∀ i ∈ s, 0 < r i := fun i hi ↦
@@ -272,7 +271,18 @@ theorem contractibleSpace_iInter_ball_diff_closedBall_pi {ι : Type*} (s : Finse
       rcases hα.eq_or_lt with h0 | h0
       · subst h0; nlinarith
       · nlinarith [mul_pos h0 (sub_pos.mpr hek), mul_nonneg hβ (sub_pos.mpr hk).le]
-  exact hstar.contractibleSpace ⟨x₀, hx₀P, hx₀t⟩
+  exact ⟨e, hstar⟩
+
+/-- **The geometric content of Lemma 4.2 of arXiv:2607.18447.** In `ℝⁿ` with the sup-norm, for a
+nonempty finite family of open balls `B(cᵢ; rᵢ)` with `rᵢ ≤ ρ < t`, the set
+`(⋂ᵢ B(cᵢ; rᵢ)) ∖ B̄(0; t)`, if nonempty, is contractible, since it is star-convex
+(`exists_starConvex_iInter_ball_diff_closedBall_pi`). -/
+theorem contractibleSpace_iInter_ball_diff_closedBall_pi {ι : Type*} (s : Finset ι)
+    (hs : s.Nonempty) (c : ι → Fin n → ℝ) (r : ι → ℝ) {ρ t : ℝ} (hr : ∀ i ∈ s, r i ≤ ρ)
+    (ht : ρ < t) (hne : ((⋂ i ∈ s, ball (c i) (r i)) \ closedBall 0 t).Nonempty) :
+    ContractibleSpace ↥((⋂ i ∈ s, ball (c i) (r i)) \ closedBall 0 t) :=
+  let ⟨_, he⟩ := exists_starConvex_iInter_ball_diff_closedBall_pi s hs c r hr ht hne
+  he.contractibleSpace hne
 
 end Sup
 

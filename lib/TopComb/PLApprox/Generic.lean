@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 @[expose] public section
 
 /-!
-# Generic values (PLApproxInput, step 4)
+# Generic values (PLApproxStatement, step 4)
 
 For a tuple `D = (D₁, …, D_r)` of finite sets of lattice points and values `Y`, `InjD Y D` says
 that the lifted values `Ŷ b = (Y b, 1) ∈ ℝ^{d+1}` satisfy: if `∑_{b ∈ Dᵢ} cᵢ b • Ŷ b = v` for all

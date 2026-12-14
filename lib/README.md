@@ -13,16 +13,17 @@ this library.
 * Lake package `topcomb` (this directory), library `TopComb`, namespace `TopComb`;
 * Lean `v4.36.0`, Mathlib `fc4f59e5`, [TauCeti](https://github.com/TauCetiProject/TauCeti)
   `d91980bd` (the revisions used by `google-deepmind/formal-papers`);
-* 1,497 modules, about 324,000 lines, plus 155 vendored PaperLib modules;
+* 1,621 modules, about 363,000 lines, plus 163 vendored PaperLib modules;
 * no `sorry`, no `axiom`: every result depends only on `propext`, `Classical.choice` and
   `Quot.sound` (the files `Audit/*.lean` check the main results; `scripts/verify.sh` replays every
   module through Lean's kernel).
 
 ## Contents
 
-Paths are relative to `TopComb/`. "Input" names a statement from the literature, formalized as a
-`Prop`; in the parts from arXiv:2612.02152 the theorem of the same name in lower camel case proves
-it (`PorInput`, `porInput`).
+Paths are relative to `TopComb/`. A statement from the literature that the parts from
+arXiv:2612.02152 first took as an input is a `Prop` named `…Statement`, and a theorem with a
+descriptive name proves it (`PorStatement`, `exists_dense_occurs_of_colorful`). The former names
+`…Input` (`PorInput`, `porInput`) are deprecated aliases; `MWInput` and `MWPosInput` keep theirs.
 
 ### Equivariant maps and the basic spaces
 
@@ -30,7 +31,9 @@ it (`PorInput`, `porInput`).
   `𝔖_r`-maps `IsSrMap`, the representation `W r d = W_r^{⊕d}` and its sphere `SW r d`, supports
   `supp`, the simplex `Simplex N = Δ_N`, the deleted product `X r N k = (sk_k Δ_N)^{×r}_Δ`, the
   deleted join `J r N = (Δ_N)^{*r}_Δ`, `Cone`, `Join`, geometric realizations `Realization`, and
-  the statements `OzaydinInput` and `AKSInput`.
+  the statements `OzaydinStatement` and `AKSStatement`. It imports only the parts of Mathlib it
+  uses (1,434 of its 8,713 modules), as do `Basic/Continuity.lean` and
+  `LinAlg/GeneralPosition.lean`; a file that needs more of Mathlib imports it explicitly.
 * `Basic/`: `Action.lean` (lemmas on `tupAct`, `IsSrMap`, `supp`), `Rep.lean` (`pr`, `Wne`,
   `normalize`), `Average.lean` (averaging; `exists_equivariant_extension`), `AverageGroup.lean`
   (averaging over a finite group acting through functions `IsGroupAct`, `IsLinearGroupAct`;
@@ -43,6 +46,10 @@ it (`PorInput`, `porInput`).
   coordinates), `Chessboard.lean` (the chessboard complex `sigmaCx`, `isPure_sigmaCx`),
   `JoinLift.lean` (the deleted-join lift `exists_srMap_Sigma_of_Pi`,
   `exists_srMap_SigmaK_of_PiK`), `Constraint.lean` (the constraint map `exists_constraint_map`),
+  `ConstraintGeneral.lean` and `BlockConstraint.lean` (the support constraints of Lemma 4.2 of
+  arXiv:1809.03268, with lower threshold zero allowed and restrictions to vertex blocks:
+  `ConstraintGeneral.phi`, `BlockConstraint.phi`, `BlockConstraint.phi_eq_zero_iff`; audit
+  `Audit/BlockConstraint.lean`),
   `CycleJoin.lean` (the joins `C_{2r}^{*k} ⊆ [r]^{*2k}` of cycles of arXiv:1702.05466, after
   Theorem 4.4, and arXiv:2612.02152, §9.1: the precomplex `cycPre`, its connectivity
   `isConnBelow_poly_cycPre`, the subset `CycleJoin` of `J r n`, invariant under `ℤ/r` and proper
@@ -55,6 +62,13 @@ it (`PorInput`, `porInput`).
 
 ### Tverberg-type theory and prescribable dimensions
 
+* `Tverberg/JoinTestMap.lean`: the join `SimplexJoin p n = (Δ_n)^{*p}` of `p` copies of a simplex
+  (the supports need not be disjoint) and the test map `simplexJoinTestMap f`,
+  `λ₁x₁ + ⋯ + λ_p x_p ↦ (λᵢ, λᵢ f(xᵢ))ᵢ`, of arXiv:2005.05251 (proof of Theorem 4.3): continuity,
+  equivariance, and nonempty faces with meeting images where its entries agree
+  (`imagesMeet_of_simplexJoinTestMap_eq`). With Dold's theorem, `exists_imagesMeet_of_cyclic`
+  gives such faces, with supports from the space, for every `((p−1)(d+1) − 1)`-connected
+  `ℤ/p`-space over `(Δ_n)^{*p}`. The audit is `Audit/JoinTestMap.lean`.
 * `Tverberg/NumberBasic.lean`, `Number.lean`, `NumberLower.lean`: the Tverberg property
   `TverbergAt`, its actual least simplex dimension `tverbergNumber`, deletion of vertices,
   the prime-power upper bound, the affine lower bound and exact prime-power values, and
@@ -86,7 +100,7 @@ it (`PorInput`, `porInput`).
 * `Prescribable/TestMap.lean`: the deleted-product test map `testPi`.
 * `Prescribable/Inputs.lean`: `NoCoincidence`, and the statements `MWInput`, `MWPosInput`
   (Skopenkov's theorem, case `∑ dᵢ > (r-1)d`; proved by `mwPosInput`, `MW/Main/LMLFinal.lean`),
-  `PerlesSigronInput`, `PorInput`, `OzaydinCyclicInput`, `VolovikovInput`.
+  `PerlesSigronStatement`, `PorStatement`, `OzaydinCyclicStatement`, `VolovikovStatement`.
 * `Combinatorics/Tuple.lean` (`dhat`, `lower`, `Fits`), `Combinatorics/Colorful.lean`
   (`exists_colorful`: colorful partitions with prescribed class sizes).
 * `Combinatorics/Chessboard/`: the multiple chessboard complex `multiChessCx`, the rook-face
@@ -108,11 +122,12 @@ it (`PorInput`, `porInput`).
   (connectivity).
 * [`ColoredTverberg/`](TopComb/ColoredTverberg/README.md): the optimal colored Tverberg theorem
   of Blagojević–Matschke–Ziegler (`optimal_colored_tverberg`), its standard-coloring theorem
-  (`bmz_core`), the whole-simplex interface (`bmzInput`), the prime-successor corollary, and
-  the factor-two bound for arbitrary multiplicity (`colored_tverberg_two_mul`).
-  The proof constructs the reference map, verifies its intersection signs, and evaluates
-  the equivariant obstruction on the full rainbow deleted product. The main theorem includes
-  `d=0`, arbitrary color types, larger simplices, and maps continuous only on the rainbow complex.
+  (`bmz_core`), the whole-simplex interface (`exists_colored_tverberg_partition`), the
+  prime-successor corollary, and the factor-two bound for arbitrary multiplicity
+  (`colored_tverberg_two_mul`). The proof constructs the reference map, verifies its intersection
+  signs, and evaluates the equivariant obstruction on the full rainbow deleted product. The main
+  theorem includes `d=0`, arbitrary color types, larger simplices, and maps continuous only on the
+  rainbow complex.
 
 ### Kneser hypergraphs and color constraints
 
@@ -170,7 +185,29 @@ it (`PorInput`, `porInput`).
   `2`-stable Kneser chromatic equality for every `r ≥ 2`.
 * `Tverberg/ChessboardGraph.lean`, `Tverberg/MatchingPartition.lean`, and
   `Tverberg/HellMatching.lean`: connectivity of matching-constrained joins and Hell's theorem
-  `tverbergCx_avoidMatching` for prime powers `r ≥ 3`.
+  `tverbergCx_avoidMatching` for prime powers `r ≥ 3`; `Tverberg/GraphTverberg.lean` generalizes
+  it from matchings to arbitrary graph constraints.
+* `Tverberg/GraphConstraint.lean`: independence complexes (`IndCx.indCx`) and their induced
+  subcomplexes, Engström's reductions 1 and 2 (`IndCx.isConnBelow_of_link`,
+  `IndCx.isConnBelow_of_clique_nbhd`, arXiv:1002.3447, §3), the box product `G □ K_q`
+  (`IndCx.boxGraph`) and one level of Engström's induction (`IndCx.boxConn_level`).
+* `Tverberg/Engstrom.lean`: Engström's local criterion (Theorem 3.7 of arXiv:1002.3447): if
+  `2|N(v)| + |N²(v)| < q` for every vertex `v` of `G`, then `Ind(G □ K_q)` is `(n - 2)`-connected
+  (`IndCx.isConnBelow_indCx_boxGraph_of_engstrom`).
+* `Tverberg/HellPaths.lean`: Hell's connectivity lemma for disjoint unions of paths and `q ≥ 4`
+  (`IndCx.isConnBelow_indCx_boxGraph_of_paths`, arXiv:0704.2713), with paths given by an
+  injective rank (`IndCx.pathConditions_of_rank`).
+* `Tverberg/GraphTverberg.lean`: Tverberg's theorem with graph constraints. The equivariant
+  obstruction `not_exists_srMap_deletedJoin_avoidEdges` and Hell's reduction
+  `tverbergCx_avoidGraph` give Engström's theorem `tverbergCx_engstrom` (Theorem 4.8 of
+  arXiv:1710.09434), graphs of maximum degree two for `r ≥ 7` (`tverbergCx_avoidMaxDegTwo`) and
+  Hell's theorem for paths and `r ≥ 4` (`tverbergCx_avoidPaths`, `tverbergCx_avoidLinearForest`).
+* `Kneser/StableDefect.lean`: the `s`-stable defect bound for prime powers `r > 6s - 6`
+  (`not_familyColorable_stable_of_tcdWitness`, Theorem 4.9 of arXiv:1710.09434) and the
+  chromatic number of `s`-stable Kneser hypergraphs (`familyChromatic_stable_kSets`, Corollary
+  4.10).
+* `Kneser/ThreeStable.lean`: the chromatic number of `3`-stable Kneser hypergraphs for `r ≥ 4`,
+  `r ∉ {6, 12}` (`familyChromatic_threeStable_kSets`, Theorem 3.8 of arXiv:1710.09434).
 * `Kneser/Box.lean`: finite hypergraph colorings, the box-complex realization and its equivariant
   linear map from a coloring, the connectivity lower bound for chromatic number, and the
   chromatic number of complete uniform hypergraphs.
@@ -226,8 +263,8 @@ permutation `HallZeroSum.exchPerm`, with the splitting of a cycle by a transposi
   cyclic shift on `W_p^{⊕D}`, every `ℤ/p`-map from a `((p−1)D − 1)`-connected space to
   `W_p^{⊕D}` has a zero (`exists_eq_zero_of_cyclic_map`, `not_isNConnected_of_cyclic_map_Wne`;
   arXiv:1411.4417, Lemma 4, in the form used there).
-* `Volovikov/`: Volovikov's theorem `Volovikov.volovikovInput` (characters of elementary abelian
-  subgroups, Borel constructions, Künneth, periodicity of `H*(B(ℤ/p); 𝔽_p)`);
+* `Volovikov/`: Volovikov's theorem `Volovikov.not_equivariant_of_isNConnected` (characters of
+  elementary abelian subgroups, Borel constructions, Künneth, periodicity of `H*(B(ℤ/p); 𝔽_p)`);
   `Volovikov/CharacterFamily.lean`: its form for any family of nontrivial characters,
   `Volovikov.exists_common_zero` (continuous `φ_j` on a `(|ι| n − 1)`-connected `G`-space,
   `φ_j` transforming by `χ_j`, have a common zero; `n = 1` for `p = 2`, `n = 2` otherwise);
@@ -241,11 +278,60 @@ permutation `HallZeroSum.exchPerm`, with the splitting of a cycle by a transposi
   (`Volovikov.exists_charFamily`), and Volovikov's lemma for linear representation spheres, every
   `G`-map from a `(dim V − 1)`-connected space to such a representation `V` has a zero
   (`exists_eq_zero_of_representation`; arXiv:1702.05466, Lemma 3.3);
-  `Volovikov/Ozaydin.lean`: Özaydin's theorem for prime powers `ozaydinInput`, and the
-  connectivity lemmas `isConnBelow_succ_iff_isNConnected`, `isNConnected_of_homotopyEquiv`,
+  `Volovikov/Ozaydin.lean`: Özaydin's theorem for prime powers `not_exists_srMap_of_isPrimePow`, and
+  the connectivity lemmas `isConnBelow_succ_iff_isNConnected`, `isNConnected_of_homotopyEquiv`,
   `isNConnected_of_isShellable` (Kozlov).
-* `AKS/`: Avvakumov–Karasev–Skopenkov, Theorem 2.2 (`r` not a prime power): `AKS.aksInput`.
-* `Cyclic/`: Özaydin's `ℤ/r`-map for composite `r`: `ozaydinCyclicInput`.
+* `AKS/`: Avvakumov–Karasev–Skopenkov, Theorem 2.2 (`r` not a prime power):
+  `AKS.exists_srMap_offDiag_of_not_isPrimePow`.
+* `AKS/DeletedProduct.lean` (namespace `TopComb.AKS`): the Avvakumov–Karasev–Skopenkov theorem
+  for deleted products. If `r ≥ 2` is not a prime power, every deleted product
+  `X r N k = (sk_k Δ_N)^{×r}_Δ` has an `𝔖_r`-map to `(ℝ²)^r` minus the diagonal
+  (`exists_srMap_X_offDiag_of_not_isPrimePow`), and, for `d ≥ 2`, to `W_r^{⊕d} ∖ 0` and to
+  `S(W_r^{⊕d})` (`exists_srMap_X_Wne_of_not_isPrimePow`, `exists_srMap_X_SW_of_not_isPrimePow`).
+  The deleted product maps into a free simplicial complex by staircase coordinates
+  (`Spaces/Staircase.lean`), to which `AKS.exists_srMap_offDiag_of_not_isPrimePow` applies.
+  Used by Proposition 4.7 and Lemma 4.8 of arXiv:2511.07636.
+* `Spaces/Staircase.lean` (namespace `TopComb.Staircase`): the staircase coordinates
+  `Θ(A)(w) = (min_i Σ_{u ≤ w i} A i u − max_i Σ_{u < w i} A i u)₊` of the staircase
+  triangulation of `(Δ_N)^r` (`Theta`; continuous, `continuous_Theta`; equivariant,
+  `Theta_tupAct_apply`; summing to the common row sum, `sum_Theta`; supported on a chain,
+  `isChain_Theta_pos`), and the deleted staircase complex `faces r N` of nonempty chains with
+  pairwise disjoint coordinate projections, a simplicial complex with a free `𝔖_r`-action
+  (`IsFace.mono`, `IsFace.map`, `IsFace.eq_one_of_map_eq`) whose realization contains `Θ` of the
+  deleted product (`Theta_mem_realization`). This follows the staircase coordinates of
+  `papers/2612.02152` (`AdmissiblePrescribable.Theta`, `IsStairFace`), without the dimension bound
+  on faces.
+* `Cyclic/`: Özaydin's `ℤ/r`-map for composite `r`: `exists_cyclic_equivariant_map_of_not_prime`.
+
+### Borsuk–Ulam for a single sphere
+
+`BorsukUlam.lean` (namespace `TopComb.BorsukUlam`) is the small import for the ordinary
+Borsuk–Ulam theorem on the unit sphere `Examples.Sphere n` of `EuclideanSpace ℝ (Fin (n + 1))`. It
+imports only the vendored `PaperLib.Topology.BorsukUlam.OctahedralTucker` (2,194 Mathlib modules
+and no other library module) and wraps its root-level theorems for continuous maps; the sphere
+`Examples.Sphere n`, the antipodal map `Examples.antipode n` and `sphere_nonempty` are defined
+here. Prefer it to the index or product theorems when a proof needs only one sphere:
+
+```lean
+open TopComb TopComb.Examples in
+example {n : ℕ} (f : C(Sphere n, EuclideanSpace ℝ (Fin n))) : ∃ x, f x = f (-x) :=
+  BorsukUlam.exists_antipodal_eq_euclidean le_rfl f.continuous
+```
+
+| Result | Lean name |
+|---|---|
+| A continuous odd map `Sⁿ → ℝᵏ`, `k ≤ n`, has a zero; targets `Fin k → ℝ`, `EuclideanSpace ℝ (Fin k)`, real normed spaces of dimension `≤ n` | `BorsukUlam.exists_zero_of_odd`, `BorsukUlam.exists_zero_of_odd_euclidean`, `BorsukUlam.exists_zero_of_odd_finrank` |
+| Every continuous map `Sⁿ → ℝᵏ`, `k ≤ n`, identifies an antipodal pair; the same targets | `BorsukUlam.exists_antipodal_eq`, `BorsukUlam.exists_antipodal_eq_euclidean`, `BorsukUlam.exists_antipodal_eq_finrank` |
+| No continuous odd map `Sᵈ → Sᵏ` for `k < d` | `BorsukUlam.no_odd_map` |
+| Every continuous odd self-map of `Sᵈ` is surjective | `BorsukUlam.surjective_of_odd` (`BorsukUlamSurjective.lean`) |
+
+The index facts for spheres (`sphere_obstruction`, `CoindexGE.exists_eq`, `Index/Sphere.lean`),
+the group-action form `Z2.CoindexGE.exists_zero` (`Index/Use.lean`), the motion-planning forms
+(`MotionPlanning/BorsukUlam.lean`) and the covering theorem `exists_pattern_of_odd`
+(`Index/Crosspolytope.lean`) are applications. Other domains keep their own proofs: the sup-norm
+cube (`PaperLib.Configuration.borsuk_ulam`), the crosspolytope with continuity on the boundary
+only (`borsuk_ulam_crosspolytope`) and products of spheres (below). `Audit/BorsukUlam.lean`
+guards the axioms.
 
 ### Borsuk–Ulam for products of spheres
 
@@ -256,6 +342,7 @@ sign under generator `i` if and only if `i ∈ χ_j`). If `N = ∑ nᵢ` and the
 zero. The proof covers the base `∏ ℝP^{nᵢ}` by the images of the sets `{F_j ≠ 0}`, on which the
 classes of the characters vanish, and compares the resulting product of classes with its Künneth
 expansion. Namespace `TopComb.Products` for the main theorems, `TopComb` for the corollaries.
+For a single sphere, the smaller `BorsukUlam.lean` above suffices.
 
 | Result | Lean name | File |
 |---|---|---|
@@ -329,6 +416,186 @@ Over `𝔽₂` that product is a Vandermonde determinant, with coefficient one a
 
 `Audit/Products.lean` guards these results.
 
+**Ramos parity.** `Products.ramosParity n χ` is the coefficient of `uⁿ` in
+`∏ j, ∑ i ∈ χ j, uᵢ` over `ZMod 2`, for a finite character index type: the parity of E. A. Ramos
+(*Equipartition of mass distributions by hyperplanes*, Discrete Comput. Geom. 15 (1996)). Its
+recursion omits terms whose sphere dimension is zero. For every admissible equivariant map, the
+degree parity on the product of upper hemispheres equals this coefficient. The comparison uses a
+paired radial collar and a moment-curve reference map with regular zeros.
+
+| Result | Lean name | File |
+|---|---|---|
+| Coefficient parity equals the choice count modulo two | `Products.ramosParity_eq_choiceCount` | `Index/Products/Ramos.lean` |
+| Reindexing character summands and sphere factors | `Products.ramosParity_reindex`, `Products.ramosParity_reindex_factors` | `Index/Products/Ramos.lean` |
+| Ramos recursion, singleton characters and zero-dimensional factors | `Products.ramosParity_snoc`, `Products.ramosParity_snoc_singleton`, `Products.ramosParity_snoc_singleton_zero`, `Products.ramosParity_zero_factor` | `Index/Products/Ramos.lean` |
+| Parity one implies a zero of every equivariant representation-valued map | `Products.exists_zero_of_ramosParity` | `Index/Products/Ramos.lean` |
+| Equivariant extension from a closed invariant subset of a Stiefel manifold | `Z2.Stiefel.exists_equivariant_extension` | `Index/Products/StiefelExtension.lean` |
+| Product of upper hemispheres as a norm ball; boundary-degree and zero-count formulas | `Products.closedBallHomeomorphB`, `Products.degParity_eq_boundaryDegree`, `Products.degParity_eq_ncard_zeros` | `Index/Products/RamosDegree/Chart.lean`, `Index/Products/RamosDegree/Basic.lean` |
+| Brouwer degree as a finite sum of local homological indices | `brouwerLocalIndex`, `brouwerDegree_eq_sum_localIndex` | `Obstruction/LocalIndex.lean` |
+| Degree parity is independent of the admissible map | `Products.degParity_eq_of_admissible` | `Index/Products/RamosDegree/Invariant.lean` |
+| Degree parity equals the Ramos coefficient | `Products.degParity_eq_ramosParity` | `Index/Products/RamosDegreeComparison.lean` |
+| Equivariant avoidance for products of spheres (from `Hyperoctahedral.GrpAct.exists_avoid`) | `Products.RamosAvoid.exists_avoiding_homotopy` | `Index/Products/RamosDegree/Avoid.lean` |
+| Dimension bounds for coordinate strata of sphere products | `Products.SphereStratum.dimH_image_Icc_prod_le` | `Index/Products/SphereStrata.lean` |
+| Degree comparison by paired radial collar pieces | `RadialCollar.even_sub_degrees`, `Products.RamosCollar.even_degree_difference` | `Obstruction/RadialCollar.lean`, `Index/Products/RamosInvariance.lean` |
+| Reference zeros, local homeomorphisms and degree parity | `Products.RamosReference.ncard_referenceZeros`, `Products.RamosReference.isLocalHomeomorphOn_referenceMap_chartB`, `Products.RamosReference.degParity_referenceMap_eq_ramosParity` | `Index/Products/RamosReference.lean`, `Index/Products/RamosReferenceRegular.lean`, `Index/Products/RamosReferenceDegree.lean` |
+
+`Audit/Ramos.lean` and `Audit/RamosDegree.lean` guard these results. The numbered statements and
+restricted frame space of Corollary 3.5 are in
+[`papers/1902.00935`](../papers/1902.00935/README.md).
+
+### Topological K-theory and odd families of invertible matrices
+
+`Adams/` (namespace `TopComb.Adams`) proves that an odd continuous family `S^{q-1} → GL_q(ℝ)`
+exists only for `q ∈ {1, 2, 4, 8}` (J. F. Adams, *On the non-existence of elements of Hopf
+invariant one*, 1960, and *Vector fields on spheres*, 1962), by the complex K-theory of
+`ℝP^{2k+1}` (M. F. Atiyah, *K-Theory*, §2.7; Adams–Atiyah, *K-theory and the Hopf invariant*,
+1966). `KTheory/` (namespace `TopComb.KTheory`) builds complex topological K-theory of compact
+Hausdorff spaces from continuous families of projections, with relative groups, excision and
+clutching. Bott periodicity is proved as the Thom isomorphism for complex line bundles
+(Atiyah–Bott, *On the periodicity theorem for complex vector bundles*, 1964); its sphere forms
+`K̃(S^{2r}) ≅ ℤ`, `K̃(S^{2r+1}) = 0` and the free form of `K(X × S²)` are not formalized here.
+These modules are used by `papers/2210.13981` (Lemma 2.3 and Theorem 1.2 for `d = 2n + 1`).
+
+| Result | Lean name | File |
+|---|---|---|
+| Odd families `S^{q-1} → GL_q(ℝ)` force `q` to be a power of two (H. Hopf, 1941) | `Adams.exists_eq_two_pow_of_oddGL` | `Adams/Hopf.lean` |
+| Odd families `S^{2k+1} → GL_a(ℂ)` force `2ᵏ ∣ a` | `Adams.two_pow_dvd_of_oddGL_complex` | `Adams/OddGL.lean` |
+| Odd families `S^{q-1} → GL_q(ℝ)` force `q ∈ {1, 2, 4, 8}`; likewise bilinear maps without zero divisors; `n` odd independent tangent fields on `Sⁿ` force `n ∈ {0, 1, 3, 7}` | `Adams.eq_one_or_two_or_four_or_eight_of_oddGL`, `Adams.eq_one_or_two_or_four_or_eight_of_bilinear`, `Adams.eq_zero_or_one_or_three_or_seven_of_frame` | `Adams/OddGL.lean` |
+| Thom isomorphism `K(X) ≅ K(D(V), S(V))`, `a ↦ π^* a · λ_V`, for a complex line bundle `V` | `KTheory.thomHom_bijective` | `KTheory/Thom.lean` |
+| `K(ℂPᵏ) ≅ ℤ[y]/(y^{k+1})`, `y = [H] - 1` | `KTheory.cpRingEquiv` | `KTheory/ComplexProjectiveRing.lean` |
+| `[L_ℂ] - 1` has additive order `2ᵏ` in `K(ℝP^{2k+1})` | `KTheory.addOrderOf_rpLineC_sub_one` | `KTheory/RealProjective.lean` |
+
+**Odd families of invertible matrices.** `Adams/Hopf.lean` proves Hopf's theorem for odd
+families `S^{q-1} → GL_q(ℝ)` (`Adams.OddGL ℝ (q - 1) q`), for maps `S^{q-1} × S^{q-1} → ℝ^q ∖ 0`
+odd in each variable (`Adams.exists_eq_two_pow_of_odd_odd`) and for bilinear maps
+`ℝ^q × ℝ^q → ℝ^q` without zero divisors (`Adams.exists_eq_two_pow_of_bilinear`): for
+`q = 2^t + r` with `0 < r < 2^t`, the map `(u, x) ↦ M u x` restricted to equatorial subspheres
+`S^{2^t} × S^r` contradicts `hopf`. `Adams/Arithmetic.lean` proves that for even `q > 0`,
+`2^{q/2 - 1} ∣ q` iff `q ∈ {2, 4, 8}` (`Adams.two_pow_half_sub_one_dvd_iff`,
+`Adams.eq_one_or_two_or_four_or_eight_of_oddGL_of_dvd`). `Adams/Families.lean` constructs odd
+families: the complexification (`Adams.OddGL.complexify`, `OddGL.toComplexOdd` onto `S^{2k+1}`),
+`u ↦ μ(u, ·)` for a bilinear map without zero divisors (`OddGL.ofBilinear`), and
+`u ↦ [v₁(u) ⋯ vₙ(u) | u]` for odd, pointwise independent tangent fields on `Sⁿ`
+(`OddGL.ofFrame`). `Adams/OddGL.lean` combines these with the order of `[L_ℂ] - 1` in
+`K(ℝP^{2k+1})`.
+
+**The K-ring.** `KTheory/Projection.lean` defines continuous families of orthogonal projections
+`P : X → M_N(ℂ)` (`KTheory.Proj X N`), the model of complex vector bundles, and their homotopies
+(`KTheory.Proj.Homotopic`); `KTheory/Homotopy.lean` shows that homotopy is an equivalence
+relation compatible with pullback. `KTheory/Retract.lean` retracts near-projections onto
+projections by continuous functional calculus (`KTheory.Proj.ofNear`), so families with
+`‖P x - Q x‖ ≤ 1/2` are homotopic (`Proj.homotopic_of_norm_sub_le`). `KTheory/MvN.lean`:
+Murray–von Neumann equivalence `KTheory.MvNEquiv` (`p = vᴴ v`, `q = v vᴴ`), block sums
+`Proj.blockSum` and Kronecker products `Proj.kron` with their laws up to equivalence,
+`P ⊕ (1 - P) ~ 1`, and the rotation trick (`Proj.homotopic_blockSum_zero_of_mvnEquiv`).
+`KTheory/Polar.lean`: by the polar decomposition, homotopic families on a compact space are
+equivalent (`Proj.Homotopic.mvnEquiv`), and stable homotopy `Proj.StablyHomotopic` is
+Murray–von Neumann equivalence (`Proj.stablyHomotopic_iff_mvnEquiv`).
+
+`KTheory/Monoid.lean` gives the commutative semiring `KTheory.Vect X` of equivalence classes under
+block sum and Kronecker product, and `KTheory/Basic.lean` the K-ring `KTheory.K X`, its
+Grothendieck ring (TauCeti's `Algebra.GrothendieckAddGroup` ring structure), with classes
+`Proj.toK`: `[P] = [Q]` iff `P ⊕ 1_n ~ Q ⊕ 1_n` (`Proj.toK_eq_toK_iff`), homotopy invariance on
+compact spaces (`Proj.Homotopic.toK_eq`), and every class is `[P] - n`
+(`K.exists_eq_toK_sub_natCast`). `KTheory/Pull.lean`: the ring homomorphisms `KTheory.pull f`,
+functorial and homotopy invariant on compact spaces (`pull_eq_of_homotopic`), the rank
+`K.rankAt x : K X →+* ℤ`, and the reduced group `KTheory.Ktilde x₀`. `KTheory/OddMap.lean`: an
+odd family `Sᵏ → GL_a(ℂ)` (or its real form) gives, with the unitary part `M (Mᴴ M)^{-1/2}`
+(`KTheory.unitaryPart`), an equivalence between `L_ℂ ⊗ 1_a` and `1_a` on `ℝPᵏ`
+(`Adams.OddGL.mvnEquiv_rpLineC_kronecker`), hence `a · ([L_ℂ] − 1) = 0` in `K(ℝPᵏ)`
+(`Adams.OddGL.natCast_mul_rpLineC_sub_one`, `natCast_mul_rpLineC_sub_one_real`).
+
+**Relative groups and excision.** `KTheory/Relative.lean` defines `KTheory.KRel X A` by
+difference elements (`KTheory.Triple`: families of projections `p`, `q` on `X` with a family of
+partial isometries `v` from `p` to `q` on `A`), modulo isomorphism and trivial elements (those
+whose `v` extends to `X`), with `KRel.toK : K(X, A) → K(X)`, `[p, q, v] ↦ [p] - [q]`,
+half-exactness of `K(X, A) → K(X) → K(A)` (`KRel.range_toK`), pullback along maps of pairs
+(`KRel.pull`), and the `K(X)`-module structure (`KRel.toK_smul`). `KTheory/Excision.lean`: on a
+normal space with closed `A`, inverses (`Triple.cls_neg`: `[q, p, vᴴ] = -[p, q, v]`, via
+Whitehead's lemma for partial isometries), so every element is one class (`KRel.exists_eq_cls`);
+extension of isometric embeddings (`exists_partialIsometry_extension`); and excision for a closed
+cover `X = B ∪ C`, `KRel.excision : K(X, C) ≃+ K(B, B ∩ C)`. `KTheory/DiscBundle.lean`: for the
+disc and sphere bundles `D(V)`, `S(V)` of a bundle on a compact space, `K(X) ≃+* K(D(V))`
+(`Proj.discRingEquiv`) and the exactness of `K(D(V), S(V)) → K(X) → K(S(V))`
+(`Proj.range_toKZero`). `KTheory/Contractible.lean`: on a compact contractible space every class
+is its rank (`KTheory.K.eq_rankAt_of_contractible`); for a closed contractible subspace `A` of a
+normal space, `K(X, A) → K(X)` is injective (`KTheory.KRel.toK_injective_of_contractible`) and
+`K(X) ≃+ ℤ × K(X, A)` (`KTheory.KRel.contractibleSplit`).
+
+**Clutching over `X × S²`.** `KTheory/Clutching/` works with idempotent families
+`X → M_α(ℂ)` (`KTheory.IdemFamily`, `Clutching/Idempotent.lean`: algebraic equivalence and the
+Kaplansky projection; their classes `IdemFamily.toK` in `Clutching/Class.lean`).
+`Clutching/Lifting.lean` lifts paths of idempotents to paths of invertible matrices
+(`KTheory.exists_lift_idem`); `Clutching/Sphere.lean` writes `S²` as the suspension of the circle
+(`KTheory.descendS2`); `Clutching/Construction.lean` defines clutching paths
+`KTheory.ClutchPath`, shows that every family is clutched (`ClutchPath.exists_idem_eq`) and
+reduces every clutching to a standard one `KTheory.clutch G`
+(`ClutchPath.equivalent_clutch_reduce`).
+`Clutching/Riesz.lean` (Riesz projections of pencils, `KTheory.rieszProj_mul_rieszProj`) and
+`Clutching/Linear.lean` (`KTheory.exists_toK_clutch_linear`) reduce to linear clutching;
+`Clutching/Product.lean` gives the Bott class `KTheory.bottK` with `([H] - 1)² = 0`
+(`bottK_sub_one_sq`).
+
+**The Thom isomorphism.** For a line bundle `V` (`KTheory.Proj.IsLine`), the modules
+`KTheory/Clutching/Twisted*.lean` describe `K(D(V), S(V))` by clutching data over `S(V)`:
+`TwistedBasic.lean` (difference elements `KTheory.SIso`, homotopy invariance, `SIso.cls_comp`),
+`TwistedPolar.lean` (injective clutching functions `KTheory.SMap`, normalised by
+`KTheory.polarPart`), `TwistedNormal.lean` (every element is such a class,
+`KTheory.SMap.exists_eq_cls`), `TwistedLinear.lean` (the Thom class `KTheory.thomClass`, the Thom
+homomorphism `KTheory.thomHom`, and linear clutching data in its image,
+`KTheory.SMap.cls_mem_range_of_linear`), `TwistedPoly.lean` (polynomial and tame functions by
+Stone–Weierstrass, `KTheory.SMap.cls_mem_range`), `TwistedPull.lean` (pullback,
+`KTheory.SIso.cls_pull`), `TwistedTrivial.lean` (class zero gives a homotopy to data constant on
+the fibres, `KTheory.SIso.exists_homotopy_const_of_cls_eq_zero`), `TwistedRiesz.lean` (Riesz
+projections of matrix pencils, `KTheory.rieszPt`), `TwistedNu.lean` (the Atiyah–Bott index `ν`,
+`KTheory.SMap.nuLin`), `TwistedDegree.lean` (degree along the fibre rotations,
+`KTheory.Proj.hdeg`) and `TwistedReduce.lean` (the reduction `[[0, (v̂ q)], [-T, 1]]`,
+`KTheory.SMap.lin`, and the invariance of `ν` along chains of homotopies,
+`KTheory.SMap.nuLin_eq_of_joined_true`). `KTheory/Thom.lean`: the Thom class restricts to
+`1 - [V]` on the zero section (`KTheory.toKZero_thomClass`), every element of `K(D(V), S(V))` is
+`π^* a · λ_V` (`KTheory.exists_eq_smul_thomClass`), the kernel of `K(X) → K(S(V))` consists of
+the multiples of `1 - [V]` (`KTheory.pull_sphereProj_eq_zero_iff_of_isLine`), and the Thom
+homomorphism is bijective (`KTheory.thomHom_bijective`).
+
+**Projective spaces.** `KTheory/LineBundles.lean` gives the line bundles as rank-one projection
+families (`KTheory.rankOne`, `KTheory.Proj.ofUnitVec`): the tautological real line bundle on
+`ℝPⁿ` (`KTheory.rpLine`) and its complexification `L_ℂ` (`KTheory.rpLineC`), the tautological
+bundle `H` on `ℂPⁿ` (`KTheory.cpLine`) and `H² = H ⊗ H` (`KTheory.cpLineSq`), and the disc and
+sphere bundles of a projection family (`KTheory.Proj.discBundle`, `Proj.sphereBundle`), with the
+disc bundle deformation retracting onto the zero section (`Proj.discHomotopyEquiv`).
+`KTheory/RealProjectiveGeometry.lean` identifies `ℝP^{2k+1}` with the circle bundle `S(H²)` over
+`ℂPᵏ` (`KTheory.rpSphereBundleHomeomorph`), with the pullback of `H` equivalent to `L_ℂ`
+(`KTheory.rpLinePartialIsometry`). `KTheory/ComplexProjectiveGeometry.lean` trivializes `H` on
+the affine charts (`KTheory.cpChartSection`) and decomposes `ℂP^{k+1}` into a contractible cap
+(`KTheory.cpCapHomeomorph`) and a tube homeomorphic to the disc bundle `D(H)` over `ℂPᵏ`
+(`KTheory.cpTubeHomeomorph`).
+
+`KTheory/ComplexProjective.lean`: excision `KTheory.cpExcision k : K(ℂP^{k+1}, cap) ≃+
+K(D(H), S(H))`, compatible with the module structures (`cpExcision_smul`), the splitting
+`KTheory.cpCellSplit k`, and `y^{k+1} = 0` in `K(ℂPᵏ)` for `y = [H] - 1`
+(`KTheory.cpY_pow_eq_zero`). `KTheory/ComplexProjectiveRing.lean`: excision sends the cap class
+to the Thom class of `H` (`KTheory.cpExcision_cpCapClass`), whose image in `K(ℂP^{k+1})` is `-y`
+(`KTheory.cpRelToK_thomClass`), so `K(ℂPᵏ)` is generated by `y` (`KTheory.cpPolyHom_surjective`)
+with the single relation `y^{k+1} = 0` (`KTheory.cpEval_eq_zero_iff`), and
+`KTheory.cpRingEquiv k : ℤ[y]/(y^{k+1}) ≃+* K(ℂPᵏ)` sends `y` to `[H] - 1`.
+`KTheory/RealProjective.lean`: along `π : ℝP^{2k+1} → ℂPᵏ`, `π^* [H] = [L_ℂ]`
+(`KTheory.pull_rpToCP_cpLine`) and `[L_ℂ]² = 1` (`KTheory.toK_rpLineC_sq`); by the Gysin
+sequence the kernel of `π^*` is the ideal `(2y + y²)`
+(`KTheory.pull_rpToCP_eq_zero_iff_exists_mul`), so `n ([L_ℂ] - 1) = 0` forces `2ᵏ ∣ n`
+(`KTheory.two_pow_dvd_of_intCast_mul_rpLineC_sub_one`) and `[L_ℂ] - 1` has order exactly `2ᵏ`
+(`KTheory.addOrderOf_rpLineC_sub_one`). `KTheory/ProjectiveAlgebra.lean` supplies the algebra:
+the class of `y` in `ℤ[y]/(y^{k+1}, 2y + y²)` has additive order `2ᵏ`
+(`KTheory.addOrderOf_X_quot`, `KTheory.addOrderOf_eq_two_pow_of_ker_eq`,
+`KTheory.two_pow_dvd_of_intCast_mul_mem_span`).
+
+`Audit/Adams.lean` guards the theorems of `Adams/Hopf.lean` and `Adams/OddGL.lean`;
+`Audit/AdamsProjective.lean` the arithmetic, the odd families and the geometry of projective
+spaces; `Audit/KTheoryCore.lean` the K-ring; `Audit/KTheoryRelative.lean` the relative groups and
+excision; `Audit/Clutching.lean` clutching over `X × S²`;
+`Audit/TwistedClutching.lean` and `Audit/Thom.lean` the Thom isomorphism;
+`Audit/KTheoryComplexProjective.lean` the K-theory of `ℂPᵏ`; and
+`Audit/KTheoryRealProjective.lean` that of `ℝP^{2k+1}`.
+
 ### The crosspolytope boundary and Fan-type covering theorems
 
 * `Index/Crosspolytope.lean` (arXiv:2010.11996 and arXiv:2509.07247): constructions on the
@@ -342,15 +609,44 @@ Over `𝔽₂` that product is a Vandermonde determinant, with coefficient one a
   over thinner thickenings; and the covering theorem `exists_pattern_of_odd`: for closed
   `Aᵢ ⊆ Sⁿ` with `Aᵢ ∩ −Aᵢ = ∅` whose copies `±Aᵢ` cover `Sⁿ`, and an odd map
   `f : ℝ^{M+1} ∖ 0 → ℝⁿ`, some zero of `f` has sign pattern `(S, T)` with
-  `⋂_S Aᵢ ∩ ⋂_T (−Aᵢ) ≠ ∅` (arXiv:2509.07247). `sum_abs_pos` is in
+  `⋂_S Aᵢ ∩ ⋂_T (−Aᵢ) ≠ ∅` (arXiv:2509.07247), from the single-sphere theorem
+  `BorsukUlam.exists_zero_of_odd`. `sum_abs_pos` is in
   `Tverberg/Constraints/Crosspolytope.lean`. The audit is `Audit/Crosspolytope.lean`.
+* `Index/LabelingComplex.lean` (namespace `TopComb.LabelingComplex`): the labeling complex
+  `Λ(K, f)` on `V ⊕ V` of a labeled complex (Section 4.1 of arXiv:2509.07247,
+  `labelingComplex`, used by `papers/2509.07247` as `FanCovering.labelingComplex`), its simp
+  lemmas and sign exchange (`image_swap_mem_labelingComplex_iff`), and Corollary 4.6(iii) of
+  arXiv:2509.07247 with `Λ(K, f)` (`exists_image_eq_univ_of_map`): an equivariant map
+  `S^{n−1} → |Λ(K, f)|` for `f : V → [n]` gives a face of `K` with all `n` labels (Borsuk–Ulam
+  for the consecutive differences of the label weights). `Audit/LabelingComplex.lean` guards it.
+* `Index/CarrierExtension.lean` (namespace `TopComb.CarrierExtension`): equivariant maps with
+  connected carriers (`exists_equivariant`): for a finite complex `K` with a free simplicial
+  involution and sets `C s` of a space `Y`, monotone in the face `s`, with `C s` nonempty for a
+  vertex and every map `Sⁿ → C s` null-homotopic when `|s| = n + 2`, and an involution `τ` of `Y`
+  compatible with `C`, there is an equivariant map `h : |K| → Y` with `h p ∈ C (supp p)`. The map
+  is built over the skeleta: on a face it extends the map on the boundary sphere over TauCeti's
+  ball model of the closed simplex (`exists_ballHomeomorph`, `exists_extension_face`), one face of
+  each antipodal pair is extended and the other is defined by symmetry, and the pieces glue over
+  the finite closed cover by closed faces (`continuousOn_skel`).
+* `Index/TopologicalHall.lean` (namespace `TopComb.TopologicalHall`): Lemma 4.9 of
+  arXiv:2509.07247 (`exists_equivariant_map_of_hallCondition`): if the subcomplexes `K[f⁻¹(A)]`
+  (`Nerve.fullSub`) induced on the vertices with labels in `A` are `(|A| − 2)`-connected for all
+  nonempty `A ⊆ [n]` (`HallCondition`), there is an equivariant map `S^{n−1} → |Λ(K, f)|`;
+  and the topological Hall theorem of Aharoni–Haxell and Meshulam (`exists_image_eq_univ`,
+  Theorem 4.4 of arXiv:2509.07247): some face carries all labels. The domain is the boundary of
+  the crosspolytope (`crossCx`, the `Fin n ⊕ Fin n` encoding of `Nerve.crossBoundary`, with the
+  odd radial map `crossPoint` from the sphere, through `crossNormalize`); the carrier of a face
+  `Ã` is the join of the subcomplexes induced on its positive and negative labels
+  (`carrier_eq_poly`), `(|Ã| − 2)`-connected by `isConnBelow_poly_join` (`isConnBelow_carrier`).
+  Vertex types are in `Type` (as in `Connectivity/Join.lean`). `Audit/TopologicalHall.lean`
+  guards these results and those of `Index/CarrierExtension.lean`.
 
 ### Convex geometry and linear algebra
 
-* `Por/`: Pór's theorem, occurrence direction: `porInput`, `occurs_of_generic`, with universality
-  (`universal`, `stage`, `plines`), the finite Ramsey theorem (`ramsey_fin`) and density of
-  general position (`dense_generic`); `Por/Occurs.lean`: the limiting argument
-  `isClosed_occurs`. `Por/Theorem.lean`: both halves of Pór's theorem (Theorem 1.6 of
+* `Por/`: Pór's theorem, occurrence direction: `exists_dense_occurs_of_colorful`,
+  `occurs_of_generic`, with universality (`universal`, `stage`, `plines`), the finite Ramsey theorem
+  (`ramsey_fin`) and density of general position (`dense_generic`); `Por/Occurs.lean`: the limiting
+  argument `isClosed_occurs`. `Por/Theorem.lean`: both halves of Pór's theorem (Theorem 1.6 of
   arXiv:1805.07197) for generic sequences: every colorful partition occurs in every long enough
   generic sequence (`por_occurs`), every other partition fails to occur in generic sequences of
   every length (`por_not_occurs`, from the stretched moment curve), and `por_iff`.
@@ -368,6 +664,12 @@ Over `𝔽₂` that product is a Vandermonde determinant, with coefficient one a
   convex hulls of disjoint point sets on the moment curve contain alternating subsets of sizes
   `⌊d/2⌋ + 1` and `⌈d/2⌉ + 1` with meeting hulls. `Polytope.momentPt` is `point` as a vector of
   `EuclideanSpace ℝ (Fin d)`. `Audit/Convex.lean` guards these results.
+* `Convex/MomentRadon.lean` (namespace `TopComb.MomentCurve`): Gale's evenness condition for
+  Radon pairs on the moment curve (`exists_strictMono_alternating`): meeting convex hulls of
+  disjoint finite point sets on the moment curve in `ℝ^d` contain parameters
+  `t₀ < ⋯ < t_{d+1}` alternating between the two sets, whose two classes have meeting hulls; it
+  reads `exists_alternating` along the curve and is the form used for Fan's theorem
+  (Theorem 1.1 of arXiv:2509.07247). `Audit/MomentRadon.lean` guards it.
 * `Convex/Gale.lean` (namespace `TopComb.Gale`): Gale duality for finite point configurations,
   from Section 2.1 of arXiv:2210.15423. A Gale transform is described by its coordinate rows,
   which form a basis of the space of affine relations of the dual configuration
@@ -380,7 +682,7 @@ Over `𝔽₂` that product is a Vandermonde determinant, with coefficient one a
   hyperplane-transversal applications are in [`papers/2210.15423`](../papers/2210.15423/README.md).
 * `LinAlg/GeneralPosition.lean`: equivariant general position.
 * `LinAlg/PerlesSigron.lean`: Perles–Sigron, strong general position exists:
-  `perlesSigronInput`.
+  `exists_strongGenPos`.
 * `LinAlg/StrongGenPosFaces.lean`: the codimension count for affine maps in strong general
   position: `r` pairwise disjoint faces with fewer than `(r - 1) d + r` vertices have images
   without a common point (`StrongGenPos.not_imagesMeet_affMap`, `exists_affMap_not_imagesMeet`;
@@ -432,7 +734,7 @@ points has a coordinate in `P^{(k)}`; Volovikov's theorem (`not_isNConnected_of_
 to the distances of the coordinates to `P^{(k)}` gives a point with all coordinates in `P^{(k)}`.
 General `n` follows by induction over the factorization. The statements hold for every polytope
 with `dim P ≤ n k` and all `n`, `k`; the constraint lemma and Dobbins' theorem assume `E : Type`,
-the universe of `VolovikovInput`. `Audit/Polytope.lean` guards these results.
+the universe of `VolovikovStatement`. `Audit/Polytope.lean` guards these results.
 
 The pebble families are built by induction on the dimension: the pebbles of a facet `H`, generic
 with respect to the affine spans of sets of vertices of `H`, are pushed slightly into `P`, all but
@@ -588,16 +890,17 @@ These modules are in namespace `TopComb.Pseudomanifold` and are used by `papers/
 
 * `PL/`: cells and equivariant cellular cochains of `Π_r^{d₁,…,d_r}(K)`, the coboundary
   `cobdry`, general position `IsGP` and strong general position `IsStrongGP`, local signs
-  `localSign`, the intersection cochain `phi`; the statements `PLApproxInput`, `ObstructionInput`,
-  `FingerMove` and `GlobalDisjunction`; `corollary_5_2`, `exists_noCoincidence_of_phi_eq_zero`.
+  `localSign`, the intersection cochain `phi`; the statements `PLApproxStatement`,
+  `ObstructionStatement`, `FingerMove` and `GlobalDisjunction`; `corollary_5_2`,
+  `exists_noCoincidence_of_phi_eq_zero`.
 * `PLApprox/`, `CoreLemma/`: PL approximation in strong general position. The Core Lemma
-  (`TransverseInput`, proved by `CoreLemma.coreLemma_dense`), `plApprox_of_transverse`;
-  `PLApprox/Unconditional.lean`: `transverseInput`, `plApproxInput`, and the `r`-fold finger move
-  `fingerMove_unconditional`.
+  (`TransverseStatement`, proved by `CoreLemma.coreLemma_dense`), `plApprox_of_transverse`;
+  `PLApprox/Unconditional.lean`: `dense_transverseAt`, `exists_isGP_isStrongGP_approx`, and the
+  `r`-fold finger move `fingerMove_unconditional`.
 * `PLGen/`, `RelCore/`: relative general position: the relative Core Lemma `RelCore.relCore`,
-  extension into a ball `gpExtendInput` (C4′, `PLGen/C4.lean`) and relative approximation
-  `gpApproxRelInput` (C5, `PLGen/C5.lean`).
-* `RegNbhd/`: regular neighbourhoods of cone disks: `regNbhdConeInput`.
+  extension into a ball `exists_pl_extension_into_ball` (C4′, `PLGen/C4.lean`) and relative
+  approximation `exists_gpOn_approx_rel` (C5, `PLGen/C5.lean`).
+* `RegNbhd/`: regular neighbourhoods of cone disks: `exists_regNbhd_of_isConeDisk`.
 * `PLTop/`: the finger move (`fingerConstruction`, `fingerMove_of_dc_pl`); global disjunction of
   `r`-fold points (an `r`-fold Whitney trick; Theorem 6.1 of 2612.02152): `GlobalDisjunctionStmt`,
   `globalDisjunctionStmt_of_inputs`, `globalDisjunction_of_inputs`; surgery of intersection
@@ -638,19 +941,19 @@ These modules are in namespace `TopComb.Pseudomanifold` and are used by `papers/
   unavoidable subcomplexes, weak colored results, sharp uniform and nonuniform dimensions,
   j-wise disjoint partitions, affine constraints for all multiplicities, equal barycentric
   coordinates, and the crosspolytope Borsuk–Ulam corollary. The generic mixed-color and
-  colored-dimension deductions take `BMZInput` as a hypothesis, which `TopComb.bmzInput`
-  (`ColoredTverberg/Main.lean`) proves for every prime `r`; the numbered results of
-  `papers/1401.0690` use it. `Tverberg/Constraints/Sarkaria.lean`: Sarkaria's configuration
-  (`exists_sarkaria_config`, `exists_sarkaria_config_two`), which shows the bounds for
-  `j`-wise disjoint faces of dimension less than `d` to be necessary (arXiv:1401.0690, before
-  Theorem 6.3) and `(r−1)(d+2)+1` points to be optimal (arXiv:2612.02152, before Problem 9.3).
-  The audit is `Audit/TverbergConstraints.lean`.
+  colored-dimension deductions take `BMZStatement` as a hypothesis, which
+  `TopComb.exists_colored_tverberg_partition` (`ColoredTverberg/Main.lean`) proves for every prime
+  `r`; the numbered results of `papers/1401.0690` use it. `Tverberg/Constraints/Sarkaria.lean`:
+  Sarkaria's configuration (`exists_sarkaria_config`, `exists_sarkaria_config_two`), which shows the
+  bounds for `j`-wise disjoint faces of dimension less than `d` to be necessary (arXiv:1401.0690,
+  before Theorem 6.3) and `(r−1)(d+2)+1` points to be optimal (arXiv:2612.02152, before Problem
+  9.3). The audit is `Audit/TverbergConstraints.lean`.
 
 ### Obstruction theory
 
 * `Obstruction/`: tom Dieck's obstruction theory (II.3.10) for `𝔖_r`-maps on `Π(K)`:
-  `obstructionInput`, with `Obstruction.brouwerDegree_eq_interNum`.
-* `DiffCochain/`: difference cochains (tom Dieck II.3.14): `differenceCochainInput`.
+  `isEqCoboundary_phi_of_exists_srMap`, with `Obstruction.brouwerDegree_eq_interNum`.
+* `DiffCochain/`: difference cochains (tom Dieck II.3.14): `exists_difference_cochain`.
 * `Obstruction/SubgroupDefs.lean`, `SubgroupGeneric.lean`, `SubgroupDegree.lean` and
   `SubgroupHomotopy.lean`: equivariance restricted to a permutation subgroup, generic
   equivariant approximation and the obstruction coboundary
@@ -667,23 +970,33 @@ multipartite Kirchberger theorem and the moment curve of arXiv:1607.01003), `PL`
 `CyclicObstruction` for the subgroup and cyclic obstructions, and `Index`,
 `Cohomology`, `SphericalCodes` for the part from arXiv:2609.10402, and `MW`, `LML`, `Unknot`,
 `PLMfd`, `Homotopy`, `Tverberg` for Skopenkov's theorem and the PL topology it uses,
-`WeightedVariance` for the part from arXiv:2512.14934, `FairDivision` for the part from
-arXiv:1702.07325, `MotionPlanning`, `HobbyRice` for the part from arXiv:1906.04417,
-`TverbergConstraints` for the part from arXiv:1401.0690, `Crosspolytope` for the
+`WeightedVariance` for the part from arXiv:2512.14934, `FairDivision` for the
+part from arXiv:1702.07325, `MotionPlanning`, `HobbyRice` for the part from
+arXiv:1906.04417, `TverbergConstraints` for the part from arXiv:1401.0690,
+`JoinTestMap` for the join test map of arXiv:2005.05251, `Crosspolytope` for the
 crosspolytope boundary and Fan-type covering theorems (arXiv:2010.11996, arXiv:2509.07247),
+`MomentRadon`, `LabelingComplex`, `TopologicalHall` for the labeling complex, Fan's theorem
+and the topological Hall theorem of arXiv:2509.07247,
 `Products` for the Borsuk–Ulam theorem for products of spheres, its ideal form, the parity
-lemma of arXiv:math/0310377 and the Stiefel manifold theorems of arXiv:1902.00935,
+lemma of arXiv:math/0310377 and the Stiefel manifold theorems of arXiv:1902.00935, `Adams` for
+the theorems of Hopf and Adams on odd families of invertible matrices, `AdamsProjective`,
+`KTheoryCore`, `KTheoryRelative`, `Clutching`, `TwistedClutching`, `Thom`,
+`KTheoryComplexProjective`, `KTheoryRealProjective` for complex topological K-theory (namespace
+`KTheory`),
 `ColoredTverberg` for the part from arXiv:0910.4987, `Necklace`, `Loops` for the part from
 arXiv:1806.02484, `OddMaps`, `Circle`, `CircularColoring`,
 `Thickening`, `ThickeningMeasure` and `Cohomological` for the part from arXiv:2106.14677,
 `ThickeningsBorsukUlam`, `ThickeningsLinearHomotopy` for the part from arXiv:1907.06276,
+`ThickeningComplex` for the part from arXiv:1706.04876, `GromovHausdorffGluing`
+for the gluing along a correspondence (arXiv:1706.04876),
+`HammingCube` for the part from arXiv:2604.01510,
 `PhaseRetrieval`, `MassPartition` for the part from arXiv:2609.26723,
 `Presentations` for the part from arXiv:2109.11952,
 `Dihedral`, `MomentCurve` for the two-hyperplane results of arXiv:1509.02959 and arXiv:1502.02975,
 `Reay`, `ThrackleIncidence` for the part from arXiv:1608.04279,
 `Gaussian` for the Gaussian quadrant formula, `Kneser` for the parts from arXiv:1607.01003,
 arXiv:1710.09434 and arXiv:1712.03456, `ZeroSum` for M. Hall's theorem on zero-sum sequences,
-`GromovHausdorff`, `NerveFunctorial`, `Riemannian` for the
+`GromovHausdorff`, `NerveFunctorial`, `Riemannian`, `FlatTorus` for the
 part from arXiv:2309.16648, `Gale` for Gale duality, `Chessboard` for the shellability of multiple
 chessboard complexes (arXiv:1702.05466), `Polytope` for polytope skeleta, skeleta of simplices,
 affine images, Dobbins' theorem and the polytopes of arXiv:1607.01003, `PolytopeSperner`,
@@ -693,13 +1006,16 @@ simplicial polytopes, `PolytopeKomiya` for the colorful polytopal KKMS theorem o
 arXiv:1710.07722, `Furedi` for Füredi's rank bound, `Pseudomanifold` for
 pseudomanifolds, carried subdivisions and rainbow facets, `Masses` for equipartitions of masses by
 `k` hyperplanes, `Connectivity` for gluing, the connectivity of joins and of chessboard complexes,
-`Embedding` for the part from arXiv:2010.11996, `Coupled` for the part from arXiv:2107.09816,
+`Embedding` for the part from arXiv:2010.11996, `RadialContraction` for the part from
+arXiv:2607.18447, `Coupled` for the part from arXiv:2107.09816,
 `Nerve` for gluing, stable equivalences, the fiber and nerve lemmas and the complexes of
-arXiv:1410.4336, `Spheres` for the codistortion formula and the coverings of spheres of
+arXiv:1410.4336, `TrigPoly` for homogeneous trigonometric polynomials and the
+Gilbert–Smyth theorem (arXiv:1410.4336), `Spheres` for the codistortion formula and the coverings of spheres of
 arXiv:2301.00246, `Invariants` for the uniform ℤ/2-invariants and their relations, and `Garland`,
 `RandomGraph`, `RandomGraphSpectral`, `BiluLinial`, `NerveConnectivity`, `JoinChains` and
 `RationalHurewicz` for the part from arXiv:2210.11316, `Discontinuity` for the part from
-arXiv:2511.07636), each importing only the modules it checks.
+arXiv:2511.07636, `AKSDeletedProduct` for the Avvakumov–Karasev–Skopenkov theorem for deleted
+products and the staircase coordinates), each importing only the modules it checks.
 
 ## Skopenkov's theorem
 
@@ -731,7 +1047,7 @@ in `papers/1502.00947`. The audits are `Audit/{MW,LML,Unknot,PLMfd,Homotopy,Tver
 
 ## Vendored code
 
-`Vendor/PaperLib/` holds 155 modules copied unmodified from
+`Vendor/PaperLib/` holds 163 modules copied unmodified from
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) under the Apache
 License 2.0 (`Vendor/PaperLib/LICENSE`; provenance in `Vendor/PaperLib/NOTICE`): the simplicial Dold
 theorem, indexed-join connectivity, Bárány's colorful Carathéodory theorem, Kozlov's theorem on
@@ -785,6 +1101,10 @@ Connectivity}.lean`,
 and Hatcher's homotopy colimit of a cover and his homotopy nerve theorem
 (`AlgebraicTopology/SimplicialComplex/{NerveHomotopyColimit,HomotopyNerve}.lean` and their
 closure, commit `7308d778`, for `TopComb/Nerve/` and `papers/2309.16648`),
+and the Jordan curve theorem for O-arcs in the plane and the sphere
+(`Combinatorics/GraphMinor/RobertsonSeymour/Surface/{Defs,TopologyStatements,PlaneLog,
+PlaneSeparation,JordanPlane,Jordan}.lean` and their closure, commit `7308d778`, for
+`papers/2004.01049`),
 and hypergraph matchings, fractional matchings with their linear-programming duality, and Füredi's
 fractional Ryser bound for partite hypergraphs
 (`Combinatorics/Hypergraph/{Defs,Component,BergePath,Metric,Transversal,PartiteMatching,
@@ -807,9 +1127,9 @@ Everything else here is released under the Apache License 2.0 ([`LICENSE`](LICEN
 * Namespace `TopComb`. Declarations that extend another namespace keep it (for example
   `TauCeti.IsPiecewiseAffineOn.min`).
 * No `sorry` and no `axiom` declarations. Literature results enter as `Prop`-valued definitions
-  named `…Input` (or `SurgeryCone`, `WhitneyCone`, …), used as explicit hypotheses and never as
-  axioms. Each of them is proved in the library (for example `MWPosInput` by `mwPosInput`, and
-  `BMZInput r d` for prime `r` by `bmzInput`).
+  named `…Statement` (older ones `…Input`, `SurgeryCone`, `WhitneyCone`, …), used as explicit
+  hypotheses and never as axioms. Each of them is proved in the library (for example `MWPosInput` by `mwPosInput`, and
+  `BMZStatement r d` for prime `r` by `exists_colored_tverberg_partition`).
 * Lean's module system: every file starts with `module`, imports with `public import`, and
   declarations are in an `@[expose] public section`. Options: `autoImplicit = false`,
   `warningAsError = true` (`lakefile.toml`).
@@ -856,7 +1176,7 @@ the pins. In Lean, import the modules you use (`TopComb.PLTop.Codim`; not the ro
   in namespace `TopComb`; results that serve one paper stay in that paper's package.
 * Add the module to `TopComb.lean`. Add a `#print axioms` guard for a main result to the file of
   its area in `Audit/` (or a new file there), importing the module that proves it.
-* State a literature result that is not proved yet as a `Prop` (`…Input`) and use it as a
+* State a literature result that is not proved yet as a `Prop` (`…Statement`) and use it as a
   hypothesis.
 * Run `scripts/verify.sh` before committing.
 
@@ -888,9 +1208,11 @@ human; each module's header names its source.
 Paths are relative to `TopComb/`.
 
 * `Index/`: the Z/2-index. `Basic.lean` (`IndexLE τ d`, `index τ`), `Sphere.lean` (Borsuk–Ulam:
-  `sphere_obstruction`, `index_sphere`; `CoindexGE`, `CoindexGE.le_index`, `CoindexGE.exists_eq`;
-  the radial projection `CubeBoundary.radial` from the cube boundary to the sphere),
-  `Antipodal.lean` (`Examples.Sphere`, `Examples.RP`, the antipodal double cover),
+  `indexLE_antipode`, `sphere_obstruction`, `index_sphere`; `CoindexGE`, `CoindexGE.le_index`,
+  `CoindexGE.exists_eq`, from `BorsukUlam.lean`; the radial projection `CubeBoundary.radial` from
+  the cube boundary to the sphere), `Antipodal.lean` (`Examples.RP`, the antipodal double cover
+  and the index bound through it, `Examples.sphere_via_quotient`; `Examples.Sphere` is in
+  `BorsukUlam.lean`),
   `DoubleCover.lean` (`IsDoubleCover`; the index is at most the dimension of a CW model of the
   base, `IsDoubleCover.indexLE_of_cwModel`), `OrbitCover.lean` (orbit spaces of free involutions),
   `Connectivity.lean` (`ConnectedCover.ConnectedBelow`, `ConnectedCover.coindex`; Borsuk–Ulam
@@ -901,7 +1223,11 @@ Paths are relative to `TopComb/`.
   `χ(G) ≥ ind + 1 ≥ coind + 1 ≥ ω(G)`, `BoxComplex.coloring_index`, `BoxComplex.clique_coindex`),
   `BoxCone.lean` (the cone `coneGraph G`; `B₀(CG)` is a suspension of `B₀(G)`,
   `BoxComplex.coindexGE_cone`), `CircularColoring.lean` (circular colorings and the circular
-  chromatic number of arXiv:2106.14677, §5).
+  chromatic number of arXiv:2106.14677, §5), `BoxComplexRadon.lean` (a topological Radon theorem
+  for box complexes, `BoxComplex.exists_complete_convexHull_meet`, from arXiv:2509.07247, whose
+  Lemma 2.4 and Corollary 4.6(ii) apply it),
+  `SimonyiTardos.lean` (`χ_c(G) ≥ 2k` from an odd map `S^{2k−1} → B₀(G)`,
+  `le_circularChromaticNumber_of_coindexGE`).
 * `Rips/`: Vietoris–Rips complexes of spheres. `Basic.lean` (`Rips.Model`, `Rips.vr`),
   `Angular.lean`, the Adams–Bush–Frick bounds `Rips.packing_coindex` (`Coindex.lean`) and
   `Rips.index_le_covering` (`CoverIndex.lean`), and evenly spaced samples of the circle
@@ -911,7 +1237,10 @@ Paths are relative to `TopComb/`.
   infimum of the scales with an odd map `S^k → VR(S^n; r)`), the modulus of discontinuity
   `Rips.modDisc`, and the circle and regular simplex values `Rips.cnk_circle` (Theorem 5.1),
   `Rips.cnk_simplex` (Theorem 5.2), with Theorems 1.3 and 7.9 and Remark 5.6 of arXiv:2301.00246;
-  moved from `papers/2301.00246`, which restates them.
+  moved from `papers/2301.00246`, which restates them. The separation step of Theorem 5.1 is
+  `Circle.circle_clique_separation` (`Circle/Separation.lean`); `CircleSignedSupport.lean`,
+  `CircleTransitions.lean`, `CircleCutProduct.lean` and `Rips.circle_clique_separation` keep its
+  former names as deprecated aliases.
 * `CW/Cells.lean` (cells, vertices, facets of a CW complex), `CW/Hemispheres.lean` (the
   hemisphere CW structure on `Sⁿ`), `Simplicial/Stars.lean` (open vertex stars).
 * `Cohomology/`: singular cohomology. `Singular.lean` (`Postnikov.H`, `Postnikov.pull`),
@@ -967,27 +1296,35 @@ under `open TopComb`); the paper's own declarations are under `TopologicalFLM.Bo
 
 ### Known duplicates
 
-Some notions have more than one definition:
+Some notions have more than one definition, and a few lemmas have more than one proof. Each entry
+says why both stay (cleanup K1 merged the others):
 
-* `simplex K` (`Index/FlagComplex.lean`, the probability simplex in `K → ℝ`), Mathlib's
-  `stdSimplex ℝ K` and `Simplex N` (`Basic/Defs.lean`);
-* `ConnectedCover.ConnectedBelow` (`Index/Connectivity.lean`), Mathlib's `IsNConnected` and
-  PaperLib's `IsConnBelow` (bridged by `isConnBelow_succ_iff_isNConnected`);
-* `Examples.Sphere n` (`Index/Antipodal.lean`) and the spheres `SW r d` of `Basic/Defs.lean`;
-* `rainbowComplex` (`Tverberg/Constraints/RainbowComplex.lean`, colors `Fin s`) and
-  `Cx.rainbow` (`ColoredTverberg/Rainbow.lean`, colors in any type): the same complex of nonempty
-  rainbow faces.
-* `TopComb.Circle.circle_clique_separation` and the lemmas before it in `Circle/Separation.lean`
-  have the same statements and proofs as `GHSpheres.circle_clique_separation` and the lemmas of
-  `GHSpheres/Circle{SignedSupport,Transitions,CutProduct}.lean` in `papers/2301.00246`.
+* `simplex K` (`Index/FlagComplex.lean`, the probability simplex in `K → ℝ`) and `Simplex N`
+  (`Basic/Defs.lean`) are bridged by `Simplex_eq_simplex` (`Index/SimplexBridge.lean`); `Simplex N`
+  is the `Δ_N` of the deleted products, used by most of the library. Mathlib's `stdSimplex ℝ K`
+  has the same definition but is deprecated in favour of the type `StdSimplex`, a different model.
+* `ConnectedCover.ConnectedBelow` (`Index/Connectivity.lean`: maps from spheres are
+  nullhomotopic), Mathlib's `IsNConnected` and PaperLib's `IsConnBelow` (homotopy groups): the
+  last two are bridged by `isConnBelow_succ_iff_isNConnected`; the first is a different
+  definition, with no bridge.
+* `Examples.Sphere n` (`BorsukUlam.lean`, the unit sphere of `ℝ^{n+1}`) and `SW r d`
+  (`Basic/Defs.lean`, the unit sphere of the sum-zero subspace `W_r^{⊕d}` of `(ℝ^d)^r`, in the
+  paper's coordinates): different models.
 * `rootsBelow`, `rootsBelow_mono`, `rootsBelow_le` and `rootsBelow_lt`
   (`MassPartition/MomentCurve/AvisRamos.lean`) have copies with the same names in
   `TransversalEquipartitions/AvisRamos.lean` of `papers/2210.15423`, for hyperplanes given as
-  pairs `(u, a)` there and as points of `ℝ^{d+1}` here.
-* `TopComb.Pseudomanifold.IsConnectedComplex` (`Combinatorics/Pseudomanifold/Basic.lean`) and
-  PaperLib's `PreAbstractSimplicialComplex.IsConnected` (`Contiguity.lean`): the same notion of a
-  connected complex, written with singletons and edges in the first and with `vertices` and `Adj`
-  in the second.
+  pairs `(u, a)` there and as points of `ℝ^{d+1}` here: different encodings.
+* `MassPartition/HalfSpace.lean` writes an oriented hyperplane as a point `u` of
+  `Examples.Sphere d` with normal `sphereNormal u` and offset `sphereOffset u`, and a measure
+  vanishing on affine hyperplanes as `NullHyperplanes`; `MassPartition/TestMap.lean` and
+  `MassPartition/Masses.lean` use `hypNormal`, `hypValue` on points of `ℝ^{d+1}` and `IsMass`.
+  Bridged by `sphereNormal_eq_hypNormal`, `upperHalf_sphere_eq` and `isMass_iff_nullHyperplanes`
+  (`MassPartition/Masses.lean`).
+* `TopComb.Pseudomanifold.IsConnectedComplex` (`Combinatorics/Pseudomanifold/Basic.lean`, with
+  singletons and edges) and PaperLib's `PreAbstractSimplicialComplex.IsConnected`
+  (`Contiguity.lean`, with `vertices` and `Adj`) are bridged by
+  `isConnectedComplex_iff_isConnected` (`Combinatorics/Pseudomanifold/Bridge.lean`); the first
+  keeps the pseudomanifold modules free of the contiguity module.
 * `TopComb.Pseudomanifold.chainSubdivision` (`Combinatorics/Pseudomanifold/Barycentric.lean`,
   vertices the faces as `Finset`s) and TauCeti's `barycentricSubdivision` (vertices of type
   `SetLike.Face K`, used in `Polytope/BoundarySphere.lean`): the barycentric subdivision. The
@@ -997,7 +1334,8 @@ Some notions have more than one definition:
   `Triangulation.encard_incidentFacets_le_two`, `Triangulation.isWeakPseudomanifold`, for any
   convex space) generalizes the lemmas of `FairDivision/Pseudomanifold.lean` (`eq_of_same_side`,
   `encard_incidentFacets_le_two`, for triangulations of the standard simplex) and Bapat's
-  `eq_of_three_apexes` (`FairDivision/Bapat.lean`).
+  `eq_of_three_apexes` (`FairDivision/Bapat.lean`); not yet merged (the `FairDivision` files were
+  being renamed at the same time).
 * `TopComb.Pseudomanifold.IsKKMCover` (`Combinatorics/Pseudomanifold/KKM.lean`, covers of a
   realization of a pseudomanifold) and `TopComb.FairDivision.IsKKMCover` (`FairDivision/KKM.lean`,
   covers of the standard simplex) share a short name for different notions; their mesh bounds for
@@ -1009,32 +1347,45 @@ Some notions have more than one definition:
 * `NerveConn.mem_biSup_finset` and `NerveConn.mem_biInf_finset` (`Connectivity/NerveConn.lean`,
   index types in any universe) and `mem_biSup_iff` and `mem_biInf_iff`
   (`Connectivity/GlueCover.lean`, index types in `Type`; `mem_biInf_iff` assumes a nonempty index
-  set): faces of finite unions and intersections of precomplexes. `isConnBelow_poly_biSup`
-  (`GlueCover.lean`, a cover whose nerve is a full simplex, in any `|K|`) is the case of
-  `isConnBelow_poly_biSup_of_antiRel` (`NerveConn.lean`, a nerve containing every admissible set of
-  size `≤ c + 1` for an antipodal pairing) with no pairs and `K = ⊤` (`Nerve.Poly P = poly ⊤ P`).
+  set): faces of finite unions and intersections of precomplexes; the modules do not import each
+  other. `isConnBelow_poly_biSup` (`GlueCover.lean`, a cover whose nerve is a full simplex, in
+  any `|K|`) and `isConnBelow_poly_biSup_of_antiRel` (`NerveConn.lean`, a nerve containing every
+  admissible set of size `≤ c + 1` for an antipodal pairing, `K = ⊤`) generalize in different
+  directions.
 * `SetChain` (`Simplicial/Homology/SetChains.lean`, chains on finite sets of a linearly ordered
   vertex type, with the empty face in degree `0`) and TauCeti's ordered chains
   (`orderedSimplicialChainComplex`): simplicial chains, bridged by
   `SetChain.isZero_homology_iff_hZero` (`Simplicial/Homology/Bridge.lean`).
-* `TopComb.Rips.zero_notMem_convexHull_of_inner` (`Rips/Critical/SimplexLower.lean`, unit vectors
-  in `ℝ^{n+1}`) is, in contrapositive form, the unit-norm case of Jung's lemma
-  `TopComb.Jung.exists_finrank_mul_inner_le_of_zero_mem_convexHull`
-  (`Riemannian/Jung/Euclidean.lean`, vectors of equal norm in a finite-dimensional inner product
-  space); the two are separate proofs.
-* `TopComb.OrientationCalculus.localDegree_comp_of_fiber` (`Index/OrientationCalculus.lean`,
-  three manifolds modelled on possibly different spaces) generalizes
-  `TopComb.HomologicalOrientation.localDegree_comp_of_fiber` (`Obstruction/DegreeCalculus.lean`,
-  a self-map `h`): the local degree of `h ∘ g` at `h y` is the product of the local degrees.
 * `TopComb.Rips.exists_finset_diam_le_of_cnk_le` (`Rips/ConvexZero.lean`, odd maps on
   `GeoSphere d` to a Euclidean space) is in substance `TopComb.OddMaps.caraNum_le_cnk`
   (`OddMaps/CaratheodoryRips.lean`) with `TopComb.OddMaps.exists_at_caraNum`
-  (`OddMaps/Caratheodory.lean`, odd maps on `S d` to `Fin n → ℝ`).
-* `TopComb.exists_weights_of_zero_mem_convexHull` (`Convex/LimitCombination.lean`, any
-  finite-dimensional real normed space) generalizes `TopComb.OddMaps.exists_tuple_of_mem_convexHull`
-  (`OddMaps/Caratheodory.lean`, `Fin n → ℝ`).
+  (`OddMaps/Caratheodory.lean`, odd maps on `S d` to `Fin n → ℝ`): different models of the sphere.
 * `TopComb.Rips.cnk_sphere_odd_le' k 0` (`Rips/OrthogonalCircles.lean`, from orthogonal circle
-  samples) is `TopComb.Rips.cnk_circle_odd_le k` (`Rips/Critical/CircleUpper.lean`).
+  samples), `TopComb.Rips.cnk_circle_odd_le k` (`Rips/Critical/CircleUpper.lean`, a direct proof)
+  and `TopComb.Rips.cnk_circle_odd_le_circleSample` (`Rips/Critical/CirclePacking.lean`, from
+  finite samples): the same bound, three deliberate proofs.
+* The lemmas on closed faces and spaces of complexes `Cx N` (`isClosed_face`, `isCompact_face`,
+  `Cx.face_subset_space`, `Cx.space_eq_biUnion`, `Cx.isCompact_space`) are proved separately in
+  `Prescribable/Complex.lean`, `PLTop/Margin.lean`, `PLTop/Star.lean`, `PLApprox/Map.lean`,
+  `DiffCochain/Margin.lean`, `Obstruction/Homotopy.lean` and `Polytope/BoundaryCx.lean`; their
+  common home `Prescribable/Defs.lean` is imported by most of the library, so the merge waits for
+  the import cleanup (K3).
+* `Spaces/Constraint.lean` (`Constraint.psi`, thresholds `κ + 1`, `κ + 2`, zero set given by
+  `Fits`) and `Spaces/ConstraintGeneral.lean` (`ConstraintGeneral.psi`, thresholds `a`, `a + 1`
+  with `a ≥ 0`, zero set given by `ConstraintGeneral.SupportBounds`): the same superlevel
+  construction; two passages of 12 and 15 lines repeat. `Constraint.psi` at `κ` is the general
+  map at `a = κ + 1` once `Fits` is generalized; not yet merged.
+* Short lemmas proved twice in modules that do not import each other, kept: `join_inf`,
+  `join_sup` (`Connectivity/JoinLow.lean`) and `Nerve.join_inf_right`, `Nerve.join_sup_right`
+  (`Nerve/Stable.lean`); `exists_mulVec_bound` (`PLTop/Whitney/ProofAux.lean`,
+  `PLTop/Surgery/GBase.lean`); `MassPartition.sign_inv'` and `Obstruction.sign_inv_eq`;
+  `Polytope.convex_Simplex` and `Polytope.convex_simplex`; `minV_mem` (`PLTop/Finger.lean`,
+  `Obstruction/ChartDeg.lean`, `PLApprox/GP.lean`); `StretchedTuples.sum_card_filter` and
+  `sum_card_fiber`.
+* `TopComb.vietorisRipsLtComplex X hr` (`MetricThickening/Complex.lean`, built on the
+  `PreAbstractSimplicialComplex` `vietorisRipsLt X r`, which is defined for every real `r`) has the
+  faces of the vendored `vietorisRipsComplex X r hr` (`Vendor/PaperLib/.../MetricComplex.lean`);
+  not bridged, since `Complex.lean` does not import the vendored homology modules.
 
 ### Further modules from arXiv:2609.10402
 
@@ -1064,11 +1415,11 @@ Further general modules from 2609.10402 (129 modules). Paths are relative to `To
   the step of [2609.10402, Lemma 10]).
 * `SphericalCodes/`: zonal harmonics, the Delsarte linear programming bound
   (`Zonal.sphere_lp`), the Kabatiansky–Levenshtein bound (`Rips.kabatiansky_levenshtein`,
-  `Rips.codeInput`), the Welch bound, caps and coverings of the sphere.
+  `Rips.eventually_card_le_of_code`), the Welch bound, caps and coverings of the sphere.
 * `Simplicial/VertexComponents.lean`.
 
 `Audit/SphericalCodes.lean` guards `Zonal.sphere_lp`, `Rips.kabatiansky_levenshtein` and
-`Rips.codeInput`. Notes:
+`Rips.eventually_card_le_of_code`. Notes:
 
 * The module-system exceptions above apply here too; `Geometry.DegreeThreeOperation.Detected` is
   `@[expose]`, and a few lemmas are public because the paper package uses them
@@ -1106,13 +1457,12 @@ requires an initial point, excluding the empty-space case.
 `GeometryExtra.lean`, and `Extension.lean` implement the sphere-to-ball extension;
 `Theorem.lean` proves the induction. `Cap.lean` and `FirstCoordinate.lean` support
 the quantitative refinement in Section 5. `BorsukUlam.lean` supplies Euclidean
-sphere and finite-dimensional target forms of the vendored theorem in
-`PaperLib.Combinatorics.Configuration.BorsukUlam`.
+sphere and finite-dimensional target forms of the Borsuk–Ulam theorem, as applications of the
+library's single-sphere interface `TopComb/BorsukUlam.lean`.
 
-The spheres are the library's `Examples.Sphere n` (`Index/Antipodal.lean`), and
-`BorsukUlam.lean` uses the radial projection `CubeBoundary.radial` of
-`Index/Sphere.lean`; otherwise these modules depend only on Mathlib and that
-PaperLib module, and they use no literature inputs. `Audit/MotionPlanning.lean`
+The spheres are the library's `Examples.Sphere n` (`TopComb/BorsukUlam.lean`); otherwise these
+modules depend only on Mathlib and the vendored PaperLib proof of Borsuk–Ulam, and they use no
+literature inputs. `Audit/MotionPlanning.lean`
 guards the transitive axioms of the public results. The application is
 [`papers/1906.04417`](../papers/1906.04417/README.md).
 
@@ -1151,7 +1501,7 @@ describes the proof and the modules.
 |---|---|---|
 | BMZ, Theorem 2.1: for `r` prime, `N ≥ (r−1)(d+1)` and color classes of size `≤ r−1`, a rainbow Tverberg `r`-partition; continuity only on the rainbow complex, any `d`, any color type | `TopComb.optimal_colored_tverberg` | `Main.lean` |
 | The whole-simplex form (Theorem 9.1 of arXiv:1401.0690) | `TopComb.optimal_colored_tverberg_simplex` | `Main.lean` |
-| The interface `BMZInput r d`, for every prime `r` | `TopComb.bmzInput` | `Main.lean` |
+| The interface `BMZStatement r d`, for every prime `r` | `TopComb.exists_colored_tverberg_partition` | `Main.lean` |
 | BMZ, Theorem 2.2: the standard coloring, `d ≥ 1` | `TopComb.bmz_core` | `Core.lean` |
 | BMZ, Corollary 2.3 (prime successor) | `TopComb.colored_tverberg_of_succ_prime` | `Corollaries.lean` |
 | BMZ, Corollary 2.4(i): the factor-two bound for every `r ≥ 2` | `TopComb.colored_tverberg_two_mul` | `Bertrand.lean` |
@@ -1274,7 +1624,8 @@ hull misses the origin (`zero_notMem_convexHull_symTrigMoment`). A product of `r
 (`prod_mem_span_trigGen`); the separating products come from `Circle/Separation.lean`, the
 separation step of Theorem 5.1 of arXiv:2301.00246 (`circle_clique_separation`: a finite subset of
 the circle with pairwise angles less than `2πl/(2l+1)` is separated from its antipode by an odd
-product of at most `2l − 1` linear forms). `smOnCircle` is the same curve as a continuous odd map on
+product of at most `2l − 1` linear forms), which counts the sign changes on a half-turn with
+`Circle/Transitions.lean`. `smOnCircle` is the same curve as a continuous odd map on
 the unit circle.
 
 `OddMaps/LatticeCodes.lean` and `OddMaps/Hexacosichoron.lean` give the explicit codes of Remark 4.2
@@ -1299,6 +1650,16 @@ with `⌊r⌋ − 1` colors (`colorable_of_isCircularColoring_cone`); hence `χ_
 (`circularChromaticNumber_cone_eq`) and an odd map `S^d → B₀(CG)` gives `χ_c(CG) ≥ d + 1`
 (`le_circularChromaticNumber_cone`, Theorem 8 of the paper). `BoxComplex.coindexGE_cone` is Lemma
 5.4: `coind B₀(CG) ≥ coind B₀(G) + 1`.
+
+`Index/SimonyiTardos.lean` proves the theorem of Simonyi and Tardos, Theorem 7 of the paper: an odd
+map `S^{2k−1} → B₀(G)` gives `χ_c(G) ≥ 2k` for a finite graph `G`
+(`le_circularChromaticNumber_of_coindexGE`). The proof puts the vertices on the moment curve in
+`ℝ^{2k−2}` at the parameters of their colors in `[0, π)`. The topological Radon theorem for box
+complexes (`Index/BoxComplexRadon.lean`, `BoxComplex.exists_complete_convexHull_meet`, the
+argument of Corollary 4.6(ii) of arXiv:2509.07247) gives two vertex sets, complete to each other,
+with meeting convex hulls; `MomentCurve.exists_alternating` extracts `k` colors from each that
+alternate around the circle, and the `2k` gaps between them are each at least `π/r`
+(`SimonyiTardos.two_mul_card_mul_le_pi`).
 
 `Audit/OddMaps.lean`, `Audit/Circle.lean` and `Audit/CircularColoring.lean` check these results and
 guard their axioms (`Audit/Spheres.lean` checks the 600-cell). The [paper
@@ -1522,6 +1883,63 @@ for mass partitions of P. V. M. Blagojević, F. Frick, A. Haase and G. M. Ziegle
   equipartitions puts a point of every arc into every orthant. For two hyperplanes
   `EquipartPropK m 2 d` is `EquipartProp m d` (`equipartPropK_two_iff`), so `3m ≤ 2d`
   (`three_mul_le_of_equipartProp`).
+* `SignRegions.lean`: for polynomials `P₁, …, P_k` and an interval `(s, t)`, the sign regions
+  `signRegion P s t β` (the points with `(-1)^{βᵢ} Pᵢ > 0`) and the dyadic points
+  `dyadicPt s t k c = s + c (t − s)/2^k`. If all `2^k` regions are nonempty, the `Pᵢ` have at least
+  `2^k − 1` roots in `(s, t)` (`two_pow_le_card_rootsBetween`); with at most `2^k − 1` roots and
+  all regions of measure `(t − s)/2^k`, the roots are the interior dyadic points and the sign
+  patterns at the gap midpoints are distinct (`rootsBetween_eq_dyadic`); conversely such roots
+  equipart the interval (`measureReal_signRegion_of_dyadic`).
+* `PolyCurve.lean`: polynomial curves `γ = (b₁, …, b_d)` with `1, b₁, …, b_d` a basis of the
+  polynomials of degree at most `d` (`PolyCurve d`, with the moment curve `PolyCurve.moment`).
+  The value of the oriented hyperplane `p` along `γ` is the polynomial `γ.valPoly p`, and
+  `p ↦ γ.valPoly p` is a linear isomorphism onto the polynomials of degree at most `d`
+  (`valPoly_injective`, `exists_valPoly_eq`). The interval masses `γ.intervalMass s t`
+  (normalized Lebesgue measure on `[s, t]` pushed along `γ`) are masses
+  (`isMass_intervalMass`), and an orthant has mass `2^{-k}` iff the sign region of the
+  polynomials has length `(t − s)/2^k` (`intervalMass_orthant_eq_iff`).
+* `GrayZeros.lean`: the zero structure of `k` polynomials of degree at most `d` equiparting `j`
+  ordered intervals, one of them vanishing on a set `Q` left of the intervals, with
+  `k d = (2^k − 1) j + |Q|` (`GrayZeros`, Lemma 4.2 of arXiv:1509.02959,
+  `GrayZeros.of_measureReal_signRegion`): all roots simple, the interior dyadic points of the
+  intervals each a root of exactly one polynomial, and the points of `Q`. The sign matrix
+  `signMatrix P a b` (sign patterns at the gap midpoints) is then an `|Q|`-equiparting matrix
+  (`GrayZeros.isEquipartingMatrix_signMatrix`), the roots are read off from it
+  (`GrayZeros.roots_eq`), and conversely the polynomials `matrixPoly` of an equiparting matrix
+  have the zero structure and the given sign matrix (`grayZeros_matrixPoly`) and equipart the
+  intervals (`GrayZeros.measureReal_signRegion`, Lemma 4.1).
+* `GrayCount.lean`: Theorem 1.3 of arXiv:1509.02959. `W_k` acts on `k`-tuples of oriented
+  hyperplanes (`instMulActionWkSphereTuple`); the equipartitions of `j` intervals on a polynomial
+  curve with one hyperplane through `ℓ` prescribed points left of them (`intervalEquiparts`)
+  correspond `W_k`-equivariantly to the `ℓ`-equiparting matrices by the sign matrix
+  (`isEquipartingMatrix_curveSignMatrix`, `exists_mem_intervalEquiparts`,
+  `curveSignMatrix_injOn`, `intervalEquipartsEquiv`), so the number of their orbits is
+  `numEquiparting j k d ℓ` (`card_orbits_intervalEquiparts`).
+* `ReferenceKBasic.lean`: the binomial moment curve `binomialCurve d`
+  (`t ↦ (t, C(t, 2), …, C(t, d))`, Section 3.4 of arXiv:1509.02959), the change `binSph` from the
+  paper's coordinates `(c₀, …, c_d)` of a hyperplane to the library's encoding `(u, a)`, the
+  polynomial `binVal c = ∑ c_m C(X, m)` of a hyperplane (its value at `n ∈ ℕ` is triangular in
+  `c`, `eval_binVal_natCast_of_lt`), the reference map `refMapK a b` (the test map of `j` interval
+  masses read in the paper's coordinates; a strictly shielded `W_k`-map, `isWkMapOn_refMapK`,
+  `isStrictShieldedK_refMapK`) and Lemma 3.13 (`mem_thetaK_iff`, the parametrization of the set
+  `θ_{k,ℓ}`).
+* `ReferenceKCount.lean`: the zeros of the reference map in the slice `sliceK ℓ` have the zero
+  structure of Lemma 4.2 (`grayZeros_of_refMapK_eq_zero`); for generic intervals
+  (`RefGenericK`: the values `|x_{r,0}|` of a zero are distinct) there are no zeros on the
+  boundary of the cell (`refMapK_ne_zero_of_wall`), every `W_{k+1}`-orbit of zeros meets
+  `θ_{k,ℓ}` exactly once (`eq_of_mem_thetaK_of_wkAct_mem`, `exists_wkAct_mem_thetaK`), and there
+  are `numEquiparting j (k + 1) d ℓ` zeros in `θ_{k,ℓ}` (`ncard_zeros_thetaK`).
+* `ReferenceKLocal.lean`: near a zero in the slice the polynomials keep one root in the window
+  around each dyadic root (`GrayZeros.exists_rootMap`), the sign regions are the gaps between
+  these roots (`measureReal_signRegion_of_gaps`, `GrayZeros.measureReal_signRegion_cutPts`), so
+  the reference map is injective on the slice near its zeros (`refMapK_locInj`).
+* `ReferenceKGeneric.lean`: scaling ordered intervals right of `ℓ` by a suitable `κ ≥ 1` makes
+  them generic (`exists_refGenericK`): `|x_{r,0}|⁻¹` is the norm of the binomial coordinates of
+  `∏ (1 − X/z)` over the roots, whose square is a polynomial in `κ⁻¹` that separates distinct
+  root sets (`normPoly_ne`).
+* `ReferenceK.lean`: for an odd `numEquiparting j (k + 1) d ℓ`, the reference map is a reference
+  map on `θ_{k,ℓ}` in the sense of `IsReferenceK` (`isReferenceK_refMapK`,
+  `exists_isReferenceK`).
 
 `MassPartition/TwoHyperplanes.lean` applies the `D₄` theorems of `Index/Dihedral/` to the orthant
 test map of `TestMap.lean` (`equipartProp_of_exists_zero`): any `2^s` absolutely continuous
@@ -1535,7 +1953,10 @@ reference map of `SliceReference.lean` on the cell `θ₁`). `delta2 m` is the l
 `three_mul_le_delta2`. `Δ(m, 2)` here is over absolutely continuous probability measures; the
 papers' masses vanish on hyperplanes.
 
-`Audit/MomentCurve.lean` checks these results and guards their axioms.
+`Audit/MomentCurve.lean` checks these results and guards their axioms. `Audit/GrayCount.lean`
+does the same for `SignRegions.lean`, `PolyCurve.lean`, `GrayZeros.lean` and `GrayCount.lean`.
+`Audit/ReferenceK.lean` does the same for `ReferenceK*.lean`, `OddEquiparting.lean` and
+`Index/Hyperoctahedral/TargetSigns.lean`.
 
 ## The dihedral engine for two hyperplanes
 
@@ -1551,6 +1972,7 @@ degree `TauCeti.brouwerDegree` that it uses.
 
 * `DegreeCalculus.lean`: additivity of the local degree over two open embeddings and its
   multiplicativity under a map injective over a point (`HomologicalOrientation.localDegree_eq_add`,
+  `OrientationCalculus.localDegree_comp_of_fiber`, for three manifolds, and its case of a self-map
   `HomologicalOrientation.localDegree_comp_of_fiber`); additivity of the degree over two open sets
   (`brouwerDegree_eq_add`),
   invariance under homeomorphisms and linear equivalences (`brouwerDegree_comp_homeomorph`,
@@ -1578,7 +2000,9 @@ degree `TauCeti.brouwerDegree` that it uses.
   moved by less than any `η > 0` to a continuous equivariant one without zeros on `[0, 1] × S`,
   for `S` compact and free, provided the images of `[0, 1] × S` under differentiable maps have
   dense complement (`D4Act.exists_avoid`): smooth equivariant approximation, then bump
-  perturbations on free balls by vectors off these images.
+  perturbations on free balls by vectors off these images. The perturbation steps use only the
+  properties of the symmetrization collected in `TopComb.SymAvoid` (`D4Act.toSymAvoid`,
+  `SymAvoid.avoid_step`, `SymAvoid.avoid_finset`, `SymAvoid.exists_avoid`).
 * `Strata.lean`: the images of `[0, 1] ×` (a subspace `V` cut with the join) under differentiable
   maps have Hausdorff dimension at most `dim V` (`dimH_image_Icc_prod_le`).
 * `Homotopy.lean`: the equivariant homotopy from the joined map of one shielded `D₄`-map to that of
@@ -1671,8 +2095,123 @@ Grünbaum–Hadwiger–Ramos hyperplane mass partition problem*).
   criterion `massEquipartPropK_of_forall_exists_zero`: if every `W_k`-map on `S` has a zero in `S`,
   then `Δ(j, k) ≤ d` (`d ≥ 1`).
 
-These are used by `papers/1502.02975`. `Audit/MassPartitionScheme.lean` checks these results and
-guards their axioms.
+These are used by `papers/1502.02975` and `papers/1509.02959`. `Audit/MassPartitionScheme.lean`
+checks these results and guards their axioms.
+
+## The join scheme and the hyperoctahedral engine for `k` hyperplanes
+
+`TopComb/Index/Hyperoctahedral/` (namespace `TopComb.Hyperoctahedral`) holds the join
+configuration space / test map scheme of Sections 2.4 and 2.5 of P. V. M. Blagojević, F. Frick,
+A. Haase, G. M. Ziegler, *Hyperplane mass partitions via relative equivariant obstruction theory*
+(arXiv:1509.02959), on top of `MassPartition/Scheme.lean`.
+
+* `Join.lean`: the join `X_{d,k}` as the unit sphere `joinSphere d k` of `Amb d k = (ℝ^{d+1})^k`
+  (`λᵢ = |zᵢ|²`), the join map `joinMapK F z = (λᵢ − 1/k)ᵢ ⊕ (∏ λᵢ) · F(ẑ)` (continuous,
+  equivariant, with values in `W_k ⊕ U_k^{⊕j}` on the join, `continuous_joinMapK`,
+  `joinMapK_wkAct`, `joinMapK_mem_joinTgtSub`; its zeros, `joinMapK_eq_zero_iff`), the Walsh
+  coordinate `±μ_l(ℝ^d)` of a pair on the non-free part of the test map (`walsh_testMap_of_eq`,
+  `walsh_testMap_of_eq_neg`), the straight-line homotopies without zeros on the non-free parts
+  (`testMap_lineMap_ne_zero`, `joinMapK_lineMap_ne_zero`, Proposition 2.2), the criterion for the
+  join (`massEquipartPropK_of_forall_exists_zero_join`, Proposition 2.1(ii)) and the relative
+  criteria `massEquipartPropK_of_not_exists_homotopy`,
+  `massEquipartPropK_of_not_exists_homotopy_join` (Theorem 2.3(i), (ii)), with maps into the
+  unit sphere encoded as maps without zeros (`forall_exists_zero_iff_not_exists_sphere_join`).
+* `Avoid.lean`: equivariant avoidance for a finite group acting linearly (`GrpAct`): a continuous
+  equivariant homotopy is uniformly approximated by equivariant homotopies without zeros on
+  `[0, 1] × S` for a compact free set `S` whose images under differentiable maps have dense
+  complement (`GrpAct.exists_avoid`). The symmetrization is `|G|` times the group average of
+  `Basic/AverageGroup.lean` (`GrpAct.sym_apply`), and the argument is the one of
+  `Index/Dihedral/Avoid.lean` (`GrpAct.toSymAvoid`, `SymAvoid.exists_avoid`).
+* `Collar.lean`: finite additivity of the degree (`brouwerDegree_eq_sum`) and the collar identity
+  for a cell `(0, c)^N × B` with `N` walls (`CollarHypN.collar_identityN`); with pairing data for
+  every wall (`WallPair`) the cell has even degree (`CollarHypN.even_brouwerDegree_cellN`).
+* `Homotopy.lean`: shielded and strictly shielded maps (`IsShieldedK`, `IsStrictShieldedK`; test
+  maps of probability masses are strictly shielded), the straight-line homotopy of join maps
+  `joinHom` on all of `(ℝ^{d+1})^k` without zeros on the non-free part
+  (`joinHom_ne_zero_of_mem_joinNonFree`), the target `YK j k = ℝ^k × U_k^{⊕j}` of dimension
+  `k + j (2^k − 1)` with its `W_k`-action (`wkGrpAct`, `finrank_YK`).
+* `Cell.lean`: the gap coordinates `gapK`, the linear chart `chartL ℓ (g, w) = cellSec ℓ g + w`
+  of the slice of the cell `θ_{k,ℓ}` (`gapK_chartL`, `chartL_injective`, `chartL_gap`,
+  `jnK_chartL`), and for each of the `k + 1` walls a pairing element of `W_{k+1}` fixing the wall,
+  preserving `K`, and negating a separating functional (`pairEl_cellSec`, `pairEl_mem_KSub`,
+  `sepAmb_pairEl`).
+* `Reference.lean`: the slice `sliceK ℓ`, the set `thetaK ℓ = θ_{k,ℓ}` of Lemma 3.13 (the
+  `(k + 1)`-tuples of unit normals in the slice ordered by their first coordinates; it is not the
+  image of the cell `θ` of Example 3.12 under `zᵢ ↦ zᵢ/|zᵢ|`), and the hypotheses
+  `IsReferenceK ℓ φ` on a reference map (strictly shielded, no zeros on the boundary of the
+  closed cell, an odd finite number of locally injective zeros in the cell).
+* `Count.lean`: the cell `cellDomK ℓ = (0, 3)^{k+1} × {w ∈ K | jnK w < 9}` of the chart; the zeros
+  of the joined map of `φ` there correspond bijectively to the zeros of `φ` in `θ_{k,ℓ}`, so the
+  joined map of a reference map has odd degree on the cell (`odd_brouwerDegree_joinMapY`).
+* `ExistsZero.lean`: the final parity theorem: if `(k + 1) d = (2^{k+1} − 1) j + ℓ`, `j ≥ 1`, and
+  `φ` is a reference map on `θ_{k,ℓ}`, then every shielded `W_{k+1}`-map has a zero
+  (`exists_zero_of_isReferenceK`). The homotopy of the joined maps is made to avoid the strata of
+  codimension `2` (two walls, or a wall and the hyperplane of its pairing) by
+  `GrpAct.exists_avoid`, and the collar identity with the wall pairings makes the degree even.
+* `TargetSigns.lean`: the determinants of the generators of `W_k` on `W_k ⊕ U_k^{⊕j}`
+  (`jtActSub`, Remark 4.3 of arXiv:1509.02959): `det ε_i = 1` for `k ≥ 2`
+  (`det_jtActSub_flip`), `det τ_{i,t} = −1` for `k ≥ 3` (`det_jtActSub_swap`) and `(−1)^{j+1}`
+  for `k = 2` (`det_jtActSub_swap_two`).
+
+`MassPartition/OddEquiparting.lean` combines `exists_zero_of_isReferenceK` with the reference map
+of `MassPartition/MomentCurve/ReferenceK.lean`: if `(k + 1) d = (2^{k+1} − 1) j + ℓ`, `ℓ < d`,
+and `numEquiparting j (k + 1) d ℓ` is odd, then any `j` masses on `ℝ^d` have a common
+equipartition by `k + 1` hyperplanes (`massEquipartPropK_of_odd`); hence Theorem 1.4 of
+arXiv:1509.02959 for all `k ≥ 1` (`massDelta_eq_ramosBound_of_odd`), Theorem 1.6
+(`massDelta_two_three`, `massDelta_four_three`) and Corollary 1.7
+(`four_le_massDelta_one_four`, `massDelta_one_four_le`, `eight_le_massDelta_two_four`,
+`massDelta_two_four_le`).
+
+`Audit/Hyperoctahedral.lean` checks these results and guards their axioms.
+
+## Gray codes and equiparting matrices (arXiv:1509.02959)
+
+`Combinatorics/GrayCode*.lean` (namespace `TopComb.GrayCode`) formalize Definition 1.1 and the
+Gray-code counts of Section 4 of arXiv:1509.02959 (P. V. M. Blagojević, F. Frick, A. Haase,
+G. M. Ziegler, *Hyperplane mass partitions via relative equivariant obstruction theory*).
+
+* `GrayCode.lean`: binary matrices are maps `Fin n → Fin k → ZMod 2` (column, row);
+  `IsGrayCode g` (`g : Fin (2^k) → Fin k → ZMod 2` bijective, consecutive columns at Hamming
+  distance one), `transitions s r` (bit changes along row `r`), `concatBlocks A` and
+  `transitionCount A r` for `A : Fin j → Fin (2^k) → Fin k → ZMod 2`, `IsEquipartingMatrix d ℓ A`
+  (Gray code blocks, the last column of each block the first column of the next,
+  `IsEquipartingCount d ℓ (transitionCount A)`: one row count `d − ℓ`, the others `d`). The
+  group `Wk k` of `MassPartition/Scheme.lean` acts on bit vectors by
+  `((β ⋊ σ) • c)_r = β_r + c_{σ⁻¹ r}` (`instMulActionWkBits`), hence on matrices by permuting
+  and inverting rows (`transitionCount_smul`); `equipartingMatrices j k d ℓ` is the invariant
+  set of equiparting matrices and `numEquiparting j k d ℓ` the number of its orbits.
+* `GrayCodeCount.lean`: translation by a bit vector (`transitions_add_left`,
+  `IsGrayCode.add_left`), transition counts of chained blocks (`transitionCount_eq_sum`), the
+  free action (`stabilizer_eq_bot_of_surjective`) and
+  `numEquiparting_mul_factorial`: `k! · N(j, k, d)` is the number of `j`-tuples of Gray codes
+  from `0` (`GrayCodeFromZero k`) whose transition counts sum to one entry `d − ℓ` and the others
+  `d` (`j ≥ 1`); `card_grayCodes_quotient_mul_factorial` for single codes.
+* `GrayCodeEnum.lean`: a depth-first enumeration `grayPaths k` of the Gray codes from `0` as
+  paths of numbers (`mem_grayPaths_iff`, `grayCodeEquivPaths`, `sum_grayCodeFromZero`), with
+  their transition counts on the lists (`transitions_codeOfPath`).
+* `GrayCodeTable.lean`: lists of (key, coefficient) pairs, their sorted merge and convolution
+  powers `powT` (`tableSum_powT`), the histogram `grayHistogram k B` of the encoded transition
+  counts (`tableSum_grayHistogram`) and `numEquiparting_eq_of_tableSum`, which reads off
+  `N(j, k, d)` from a kernel computation.
+* `GrayCodeValues.lean`: Lemma 4.4 (`isGrayCode_two_iff`), Lemma 4.5
+  (`numEquiparting_two_zero`, `numEquiparting_two_one`), Lemma 4.7 (`card_grayCodes_three_from`,
+  `exists_perm_transitions_three`, `card_grayCodes_three_quotient`, `exists_smul_eq_iff_three`),
+  Proposition 4.8 (`numEquiparting_two_three`) and Enumeration 4.9 (`numEquiparting_four_three`),
+  by `decide +kernel`.
+* `GrayCodeCanonical.lean`: `S_k` permutes the rows of the Gray codes from `0` freely and each
+  orbit contains exactly one canonical code, whose rows first become `1` in the order
+  `0, 1, …, k − 1` (`IsCanonical`, `permCode`, `canonProdPermEquiv`,
+  `sum_grayCodeFromZero_eq_sum_canonical`); hence `N(j, k, d)` counts the tuples with canonical
+  first code (`numEquiparting_eq_card_canonical`) and is an iterated sum against the histograms of
+  the canonical codes and of all codes from `0` (`numEquiparting_succ_eq_tableSum`).
+* `GrayCodeFour.lean`: a depth-first search for the canonical Hamiltonian paths of the cube from
+  `0` (`canonLeaves k`, `mem_canonLeaves`, `canonPath_iff_isCanonical`,
+  `sum_canonical_eq_sum_canonLeaves`), the histograms `canonHist k B` and `fullHist k B`
+  (`tableSum_canonHist`, `tableSum_fullHist`), with list functions written with the recursors
+  (`RecList`) for the kernel.
+
+These are used by `papers/1509.02959`, which computes the other values of Table 1 with them.
+`Audit/GrayCode.lean` checks these results and guards their axioms.
 
 ## The Gaussian quadrant formula
 
@@ -1834,7 +2373,7 @@ Borsuk–Ulam Theorem*, Proposition 5.3.2(iii), and Proposition 3.1(3) and footn
 | Use | Lean name | File |
 |---|---|---|
 | `coind X > ind Y` (or `ht X > ht Y`): no equivariant map `X → Y` | `Z2.isEmpty_equivariantMap_of_lt`, `Z2.isEmpty_equivariantMap_of_ind_lt_coind`, `Z2.isEmpty_equivariantMap_of_heightGE` | `Use.lean` |
-| `coind X ≥ d` or `ht X ≥ d`: every odd map `X → ℝ^d` has a zero | `Z2.CoindexGE.exists_zero`, `Z2.HeightGE.exists_zero` | `Use.lean` |
+| `coind X ≥ d` or `ht X ≥ d`: every odd map `X → ℝ^d` has a zero (for `coind`, from `TopComb/BorsukUlam.lean`) | `Z2.CoindexGE.exists_zero`, `Z2.HeightGE.exists_zero` | `Use.lean` |
 | `coind X ≥ d` or `ht X ≥ d`: every map `X → ℝ^d` has `f x = f (-x)` | `Z2.CoindexGE.exists_eq_smul`, `Z2.HeightGE.exists_eq_smul` | `Use.lean` |
 | Involution form: `CoindexGE τ d` gives `f x = f (τ x)` for every map `f : X → ℝ^d`; so does `d`-connectivity of `X` for maps to `ℝ^{d+1}` | `CoindexGE.exists_eq`, `ConnectedCover.exists_eq_of_connectedBelow` | `Sphere.lean`, `Connectivity.lean` |
 | Lyusternik–Shnirelman–Borsuk: one of `d + 1` closed sets covering `X` contains an orbit | `Z2.CoindexGE.exists_mem_smul_mem`, `Z2.HeightGE.exists_mem_smul_mem` | `Use.lean` |
@@ -1950,6 +2489,30 @@ Rauch comparison theorem, for sectional curvature `K ≤ 0` and, in chord form, 
 
 `Audit/Riemannian.lean` guards the transitive axioms of their main results.
 
+
+## The flat torus (arXiv:2309.16648, Example 7.5)
+
+`Riemannian/FlatTorus.lean` (namespace `TopComb.FlatTorus`) builds the flat torus
+`Tⁿ = S¹ × ⋯ × S¹` (circles of circumference `2π`) as a closed Riemannian manifold in the setting
+of `Riemannian/`: `FlatTorus n` is the quotient of `ℝⁿ` (`EuclideanSpace ℝ (Fin n)`) by the
+lattice `2π ℤⁿ` (`lattice n`), with TauCeti's quotient manifold structure, the Riemannian metric
+descended from the Euclidean metric (`flatMetric`, by TauCeti's
+`Bundle.ContMDiffRiemannianMetric.descend`) and its Riemannian distance as metric
+(`TauCeti.MetricSpace.ofRiemannianMetric`), so `IsRiemannianManifold`, `CompactSpace` and
+`ConnectedSpace` hold.
+
+* The projection `mk : ℝⁿ → Tⁿ` is a local Riemannian isometry (`isLocalRiemannianIsometry_mk`).
+  It intertwines the exponential maps, so every distance `d(x̄, q)` is the length of a lift
+  (`exists_mk_add_eq`), and the distance is the quotient distance
+  `d(x̄, ȳ) = min_{l ∈ 2π ℤⁿ} ‖x - y + l‖` (`dist_mk_mk`); up to `π` the projection is isometric
+  (`dist_mk_eq`).
+* Metric segments (`IsMetricSegment`) of length `< π` are the projections of Euclidean segments
+  (`isMetricSegment_mk`, `eq_of_isMetricSegment`); balls of radius `≤ π/2` are geodesically
+  convex (`geodesicallyConvex_ball`), and `ρ(Tⁿ) = π/2` for `n ≥ 1` (`convexityRadius_eq`).
+* The sectional curvatures are `0` (`sectionalCurvature_eq_zero`, `sectionalCurvatureLE_zero`),
+  by TauCeti's naturality of curvature under local isometries.
+
+`Audit/FlatTorus.lean` guards the transitive axioms of its main results.
 ## Embedding spaces and chirality (arXiv:2010.11996)
 
 `Embedding/` contains compact-open embedding and almost-embedding spaces with the involution
@@ -1974,6 +2537,7 @@ is equivalent to the condition on pairs of disjoint faces.
 | Almost-embeddings and embeddings on the stretched moment curve | `momentCurveMap`, `momentCurveMap_eq_of_card_le`, `momentCurveMap_mem_aemb`, `momentCurveMap_isEmbedding` | `Embedding/MomentCurve.lean` |
 | Monotonicity of `Emb` in `d`; precomposition with embeddings and injections; fixed points of the reflection | `coindexGE_emb_mono`, `coindexGE_emb_of_isEmbedding`, `coindexGE_aemb_of_injective`, `embFlip_fixedPoint_iff` | `Embedding/Transfer.lean` |
 | Embeddings `ℝP² → ℝ⁴` and `ℂP² → ℝ⁸` | `rp2Veronese`, `rp2Embedding`, `rp2Embedding_isEmbedding`, `cp2Hermitian`, `cp2Embedding`, `cp2Embedding_isEmbedding` | `Embedding/ProjectivePlanes.lean` |
+| Embedding `ℂP² → ℝ⁷` (stereographic projection of `cp2Embedding`) | `cp2Hermitian_quadric`, `cp2Stereo`, `cp2Stereo_injOn`, `cp2Embedding7`, `cp2Embedding7_injective`, `cp2Embedding7_isEmbedding` | `Embedding/ProjectivePlaneSeven.lean` |
 | Continuous injection of the six-vertex complex `rp2Six` into `ℝP²` (radial projection of a perturbed icosahedron) | `hemiIcosahedronMap`, `hemiIcosahedronMap_injective` | `Embedding/HemiIcosahedron.lean` |
 | Complexes on `n + 2` vertices with no face containing `1, …, n+1` (for instance faces of at most `n` vertices) embed into `ℝ^n` | `differenceMap`, `differenceMap_isEmbedding`, `exists_isEmbedding_of_card_le` | `Embedding/Schlegel.lean` |
 | Two-point configuration spaces; coindex and height of manifolds; Hopf obstruction for embedding spaces | `Config2`, `coindexGE_config2_of_chartedSpace`, `heightGE_config2_of_chartedSpace`, `not_coindexGE_emb_of_heightGE` | `Embedding/Configuration.lean` |
@@ -2066,6 +2630,9 @@ suspensions, so iterated suspensions need no topological suspension functor.
 | Zeros on cliques (the finite-sample step of Theorem 1.3 of arXiv:2503.19729): for `p` prime, `2k < pm` and `l/(2l+1) < k/(pm) < (l+1)/(2l+3)`, every vertex map `F : Fin (pm) → E` with `F(i + m) = ρ(1) F(i)`, for a representation `ρ` of `ℤ/p` without nonzero fixed vectors on a space of dimension at most `2l + 1`, has `0` in the convex hull of its values on a face of `N̄(pm, k)` (Volovikov's theorem on the realization, which is `2l`-connected) | `Circular.exists_mem_cliqueComplex_zero_mem_convexHull` | `Nerve/Circular/Shift.lean` |
 | The Vietoris–Rips complex of `N` evenly spaced points of `S¹` at scale `2πj/N ≤ r < 2π(j+1)/N` is `N̄(N, j)` (arXiv:1410.4336, equation (3)) | `Rips.circleSample`, `Rips.angle_samplePoint`, `Rips.vr_circleSample_eq_map` | `Rips/CircleSample.lean` |
 | For even `N` in the odd regime of Theorem 8.2, that Rips complex is `2l`-connected (the finite-sample analogue of Theorem 8 of arXiv:1907.06276 (Adamaszek–Adams) used for its Theorems 1–2) | `Rips.connectedBelow_vr_circleSample` | `Rips/CircleSample.lean` |
+| arXiv:1410.4336, Definitions 5.3 and 5.5: the trigonometric moment curve `γ̃_{2d}` and the homogeneous trigonometric polynomial `p_z(t) = ⟪z, γ̃_{2d}(t)⟫` of degree `d`; their space is the span of the coordinates of `γ̃_{2d}`, invariant under translation; the values at `d + 1` equally spaced nodes sum to `0` | `Circle.trigMomentCurve`, `Circle.homTrigPoly`, `Circle.homTrigSpace`, `Circle.mem_homTrigSpace_iff`, `Circle.homTrigSpace_translate`, `Circle.sum_nodes_eq_zero` | `Circle/TrigPoly.lean` |
+| arXiv:1410.4336, Theorem 5.6 (Gilbert–Smyth, Corollary 1): for `d ≥ 1` and `θ < d/(d+1)` some `p_z`, `z ≠ 0`, is positive on `[0, θ]`; no `p_z` is positive on `[0, d/(d+1)]`. Corollary 5.7: for `d ≥ 1` and `y − x < d/(d+1)` some `p_z`, `z ≠ 0`, is positive on `[x, y]` | `Circle.exists_homTrigPoly_pos`, `Circle.not_forall_pos_homTrigPoly`, `Circle.exists_homTrigPoly_pos_Icc` | `Circle/TrigPoly.lean` |
+| arXiv:1410.4336, Theorem 5.12: a homogeneous trigonometric polynomial of degree `d` without zeros on `(x, y)` has `y − x ≤ d/(d+1)`; in particular successive roots are at most `d/(d+1)` apart | `Circle.sub_le_of_ne_zero_on_Ioo` | `Circle/TrigPoly.lean` |
 
 Definitions and conventions:
 
@@ -2088,9 +2655,16 @@ Definitions and conventions:
   of Theorem 4.2 there (not simple homotopy) is formalized, for finite complexes.
 * The angle on `S¹` is the geodesic distance `Rips.θ` of circumference `2π`, and Vietoris–Rips
   complexes contain the edges at distance `≤ r` (`Rips.vr`).
+* Theorem 5.6 of arXiv:1410.4336 is proved by an elementary argument: the upper bound by the
+  quadrature at the nodes `m/(d+1)`, the existence by the product of sines
+  `sin(πt) sin(π(t − d/(d+1))) ∏_{m=1}^{d−1} sin²(π(t − m/(d+1)))` (a homogeneous trigonometric
+  polynomial by `Circle.prod_sin_mem_span_trigGen`, built from `Circle.mul_sin_mem_span_trigGen`
+  and `Circle.mul_cos_mem_span_trigGen`, and the quadrature), shifted and added to itself.
+  Theorem 5.12 (successive roots are at most `d/(d+1)` apart) follows from the second part of
+  Theorem 5.6 by translation and the intermediate value theorem.
 
 `Audit/Nerve.lean` checks these results and guards their axioms; `Audit/NerveShift.lean` checks
-those of `Nerve/Circular/Shift.lean`.
+those of `Nerve/Circular/Shift.lean` and `Audit/TrigPoly.lean` those of `Circle/TrigPoly.lean`.
 
 ## The functorial nerve lemma for open covers (arXiv:2309.16648)
 
@@ -2109,6 +2683,9 @@ functorial nerve lemma and its form for Čech complexes of good ball covers (Lem
 | Two-out-of-three for homotopy equivalences; a map homotopic to a homotopy equivalence is one (shared with the fiber lemma) | `TopComb.Nerve.exists_homotopyEquiv_of_comp_left`, `TopComb.Nerve.exists_homotopyEquiv_of_comp_right`, `TopComb.Nerve.exists_homotopyEquiv_of_homotopic_comp`, `TopComb.Nerve.exists_homotopyEquiv_of_homotopic` | `Nerve/TwoOutOfThree.lean` |
 | Functorial nerve lemma: for good open covers `U i ⊆ U' i` of a paracompact normal space, the inclusion `\|N(U)\| → \|N(U')\|` is a homotopy equivalence | `TopComb.Nerve.exists_homotopyEquiv_realizationMap_nerve` | `Nerve/Functorial.lean` |
 | If the balls of radius `r > 0` form a good cover of a pseudometric space `M`, then `M ≃ₕ \|Č(M; r)\|`; for good ball covers at `r ≤ r'`, the inclusion `\|Č(M; r)\| → \|Č(M; r')\|` is a homotopy equivalence | `TopComb.Nerve.IsGoodBallCover`, `TopComb.Nerve.nonempty_homotopyEquiv_cechComplex`, `TopComb.Nerve.exists_homotopyEquiv_realizationMap_cechComplex` | `Nerve/CechHomotopy.lean` |
+| For a family of nonempty sets whose nonempty intersections of at most `m` members are contractible, the part of `ΔX` with at most `n ≤ m` support vertices is homotopy equivalent, over the nerve, to the points of `\|N(U)\|` with at most `n` support vertices | `TopComb.Nerve.exists_homotopyEquiv_stage` | `Nerve/HomotopyNerveMap.lean` |
+| Under the same hypothesis with `2 ^ k + 1 ≤ m`, the projections of that part of `ΔX` to `X` and to `\|N(U)\|` are bijective on `π_k` (`k = card N`), so `π_k(X, x)` and `π_k(\|N(U)\|)` at a vertex of a member containing `x` correspond, as groups for `k ≥ 1` [2206.08812, Lemma 5.1 for `2 ^ k + 1 ≤ m`] | `TopComb.Nerve.bijective_homotopyGroupMap_stageProj`, `TopComb.Nerve.bijective_homotopyGroupMap_stageCoord`, `TopComb.Nerve.nonempty_equiv_homotopyGroup_nerve`, `TopComb.Nerve.nonempty_mulEquiv_homotopyGroup_nerve` | `Nerve/LevelN.lean` |
+| A surjective map `f : Y' → Y` with an open cover `W` of `Y` such that the nonempty intersections of at most `m` members of `W` and of `f⁻¹ W` are contractible is bijective on `π_k` for `2 ^ k + 1 ≤ m` [2206.08812, Theorem 1] | `TopComb.Nerve.bijective_homotopyGroupMap_of_levelN` | `Nerve/LevelN.lean` |
 
 Definitions and conventions:
 
@@ -2121,6 +2698,11 @@ Definitions and conventions:
   `∃ e : A ≃ₕ B, ⇑e = f` (or `e.toFun = f`).
 * `Č(M; r)` is the vendored `cechComplex (Set.univ : Set M) r hr`, the nerve of the open balls of
   radius `r` (`cechComplex_eq_nerve`).
+* `Nerve/LevelN.lean` lifts maps of cubes to `ΔX` with at most `2 ^ k + 1` support vertices
+  (Lebesgue number of the cover, partition of unity on a grid of the cube), and compares the
+  truncated nerve with its skeleton by TauCeti's connectivity of skeleta of CW complexes. Its
+  results need no paracompactness or normality of `X`; the space and the index type are in one
+  universe.
 
 `Audit/NerveFunctorial.lean` checks these results and guards their axioms.
 
@@ -2461,7 +3043,8 @@ For Adams, Frick, Harrison, Sadovek and Superdock, *Quantifying discontinuity*
 * `Discontinuity/SphericalJung.lean`: the spherical Jung bound in any finite-dimensional real
   inner product space, including subspaces with the induced inner product
   (`zero_notMem_convexHull_of_inner_finrank`, `zero_notMem_convexHull_of_dist_lt`,
-  `zero_notMem_convexHull_of_dist_le`); it generalizes `Rips.zero_notMem_convexHull_of_inner`.
+  `zero_notMem_convexHull_of_dist_le`); it generalizes `Rips.zero_notMem_convexHull_of_inner`, and
+  both are the unit-norm case of Jung's lemma (`Riemannian/Jung/Euclidean.lean`).
 * `Discontinuity/Approximation.lean`: equivariant local convex approximation of an equivariant
   function on a metric space with an isometric action of a finite group
   (`exists_continuous_equivariant_mem_convexHull_goodBall`).
@@ -2521,7 +3104,7 @@ For Section 5 of the same paper:
   (`FiniteProbability.dist_mix_le`) and is continuous (`FiniteProbability.continuous_mix`); in
   `VR^m(X; δ)` it is defined for pairs whose supports together have diameter at most `δ`
   (`MetricThickening.Compatible`, `MetricThickening.mix`) and continuous there
-  (`MetricThickening.continuous_mix`, Lemma 3.8 of Adamaszek–Adams–Frick, arXiv:1706.04876);
+  (`MetricThickening.continuous_mix`, Lemma 3.9 of Adamaszek–Adams–Frick, arXiv:1706.04876);
   `MetricThickening.linearHomotopy` is the linear homotopy between two such families of laws.
   A law is joined to the Dirac mass at a point of its support by such a segment
   (`MetricThickening.mixPath`), so `VR^m(X; δ)` is path-connected when `X` is and `δ ≥ 0`
@@ -2533,3 +3116,143 @@ For Section 5 of the same paper:
   parameters (`MetricThickening.continuous_simplexLawThick`).
 
 `Audit/ThickeningsLinearHomotopy.lean` checks these results and guards their axioms.
+
+## Metric thickenings of simplicial complexes (arXiv:1706.04876)
+
+For Adamaszek, Adams and Frick, *Metric reconstruction via optimal transport*
+([`papers/1706.04876`](../papers/1706.04876/README.md)).
+
+* `GromovHausdorff/RThickening.lean` (namespace `TopComb`): Gromov's `r`-thickenings, encoded by
+  an isometric embedding `f : X → Z` with every point of `Z` within extended distance `r` of its
+  range (`IsRThickening`); an `r`-thickening is within correspondence Gromov–Hausdorff distance
+  `r` (`IsRThickening.correspondenceEGHDist_le`).
+* `MetricThickening/Complex.lean` (namespace `TopComb`): the metric thickening `K^m` of a
+  simplicial complex `K` on a metric space `X`, the laws whose support is a face, for any type of
+  finite vertex sets (`ComplexThickening`); the Dirac embedding is isometric
+  (`ComplexThickening.isometry_diracMap`, with `FiniteProbability.dist_dirac_right`), and `K^m` is
+  an `r`-thickening of `X` when every face has diameter at most `r`
+  (`ComplexThickening.isRThickening_diracMap`); push-forward along a `c`-Lipschitz map is
+  `c`-Lipschitz (`FiniteProbability.lipschitzWith_map_of_lipschitzWith`,
+  `ComplexThickening.lipschitzWith_map`); convex combinations that stay in `K^m` are continuous
+  (`ComplexThickening.continuous_mix_of_continuous`). The Vietoris–Rips and Čech complexes
+  `vietorisRipsLt`, `vietorisRipsLe`, `cechLt`, `cechLe` are defined for every real scale; the
+  faces of the Čech complexes have diameter at most `2r` (`dist_le_of_mem_cechLe`),
+  `VR^m_≤(X; r)` is isometric to `MetricThickening X r` (`vietorisRipsLeIsometryEquiv`),
+  `VR^m_<(X; r)` is empty for `r ≤ 0` (`isEmpty_vietorisRipsLt`) and `VR^m_≤(X; 0)` is isometric
+  to `X` (`vietorisRipsLeZeroIsometryEquiv`). For positive scales the four complexes are also
+  Mathlib simplicial complexes containing every vertex (`vietorisRipsLtComplex`,
+  `vietorisRipsLeComplex`, `cechLtComplex`, `cechLeComplex`; edges
+  `exists_mem_vietorisRipsLtComplex`).
+  The push-forwards of a law along two maps are within the integral of the distance of the maps
+  (`FiniteProbability.dist_map_map_le`).
+* `MetricThickening/Mass.lean`: a law keeps at least as many support points under small
+  perturbations (`FiniteProbability.isOpen_lt_card_support`), which makes the skeleta of `K^m`
+  closed (Section D of arXiv:1706.04876).
+* `MetricThickening/RealizationComplex.lean` (namespace `TopComb.ComplexThickening`): the
+  barycentric map from TauCeti's weak realization `|K|` to `K^m` is a continuous bijection
+  (`ofRealization_bijective`, `continuous_ofRealization`), and a homeomorphism for a finite vertex
+  set (`realizationHomeomorph`, `isHomeomorph_ofRealization`).
+* `GromovHausdorff/Gluing.lean` (namespace `TopComb`): the metric on `X ⊕ Y` glued along a
+  nonempty relation `R` (a correspondence) of distortion at most `2ε`, `ε > 0`, with
+  `d(x, y) = inf_{(x', y') ∈ R} (d(x, x') + d(y', y)) + ε` (`correspondenceGlueMetric`, through
+  Mathlib's `Metric.glueMetricApprox`; Burago–Burago–Ivanov, Theorem 7.3.25); both inclusions are
+  isometric (`isometry_inl_correspondenceGlue`, `isometry_inr_correspondenceGlue`) and the pairs of
+  `R` are at distance `ε` (`dist_inl_inr_correspondenceGlue`). If `d_GH(X, Y) < ε`, then `X` and
+  `Y` embed isometrically in a common metric space through a correspondence whose pairs are within
+  `ε` (`exists_isometry_of_correspondenceEGHDist_lt`), the ambient space of Lemmas A.1 and A.3 of
+  arXiv:1706.04876.
+
+`Audit/ThickeningComplex.lean` and `Audit/GromovHausdorffGluing.lean` check these results and
+guard their axioms.
+
+## Cubes, Hamming Vietoris–Rips complexes and index bounds (arXiv:2604.01510)
+
+For Frick, Hosseini and Vasileuski, *A ℤ₂–Topological Framework for Sign-rank Lower Bounds*
+(arXiv:2604.01510). 6 modules, about 1,900 lines.
+
+* `Polytope/Cube.lean` (namespace `TopComb.Polytope`): the cube `cube n = [-1, 1]ⁿ` (closed unit
+  ball of `Fin n → ℝ`, a polytope by `isPolytope_Icc`), its faces as sign vectors
+  `CubeFace n = Fin n → SignType` (`toSet`, `free`, `dim`, the order by inclusion, `-F`), each an
+  exposed face of affine dimension `dim` (`isFace_toSet`, `affineDim_toSet`) parametrized by the
+  cube of `Fin F.dim → ℝ` (`param`, `coord`, `image_param_closedBall`); the cube itself as the
+  largest face `⊤` (`CubeFace.dim_top`); the smallest face `ofPoint x`; the `r`-skeleton is the set of points with at most `r` coordinates of absolute
+  value below `1` (`mem_skeleton_cube`, `mem_skeleton_cube_iff_exists`), invariant and free under
+  `x ↦ -x` for `r < n` (`skeletonNeg`, `neg_ne_self_of_mem_skeleton_cube`). The `r`-skeleton of
+  a nonempty polytope is `(r - 1)`-connected (`connGE_skeleton`); for the cubes `[-1, 1]ⁿ` and
+  `[0, 1]ⁿ` this is Lemma 18 of arXiv:2604.01510 (`connGE_skeleton_cube`, `connGE_skeleton_Icc`).
+* `Index/CubeCarrier.lean` (namespace `TopComb.Polytope`): the equivariant carrier extension. For a
+  continuous involution `τ` of `Y` and sets `C F ⊆ Y` for the faces of the cube, monotone, with
+  `τ (C F) ⊆ C (-F)` and `C F` `(dim F - 1)`-connected for `dim F ≤ t < n`, there is an
+  equivariant map from the `t`-skeleton to `Y` sending each face into its carrier
+  (`exists_equivariant_map_cubeSkeleton`), so `τ` has coindex at least `t`
+  (`coindexGE_of_cubeCarrier`). It rests on the extension of maps from the boundary of a cube into
+  an `(m - 1)`-connected set (`TopComb.exists_extension_closedBall_of_connGE`).
+* `Connectivity/CliqueDegree.lean` (namespace `TopComb`): if every vertex of `W` has at most
+  `Δ ≥ 1` non-neighbours in `W`, the clique complex on `W` is `(⌈|W|/(2Δ)⌉ - 2)`-connected
+  (`connGE_cliqueCx_of_nonAdj_card_le`; natural form `isConnBelow_cliqueCx_of_nonAdj_card_le`), by
+  deleting the non-neighbours of a vertex one at a time and gluing cones.
+* `Rips/Hamming.lean` (namespace `TopComb.HammingVR`): `VR(Q_n, k)` (Definition 19 of
+  arXiv:2604.01510) as `vr n k` for all `n` and `k`, a simplex for `n ≤ k` (`connGE_vr_of_le`);
+  for `k < n` the flag complex `complex` of `data n k hk` (Hamming distance at most `k`, complement
+  as free involution), equal to `vr n k` (`complex_eq_vr`), with its involution `action`
+  (`action_apply`); the carriers `carrier hk F` of the faces of the cube (full subcomplexes on
+  the `2^{dim F}` vertices of `F`, `card_vertices`), monotone and compatible with the involution
+  (`carrier_mono`, `image_action_carrier`); every vertex of `F` has
+  `∑_{k < i ≤ dim F} C(dim F, i)` vertices of `F` at distance more than `k`
+  (`card_far_vertices`). Theorem 21 of arXiv:2604.01510 (Bendersky–Grbić, here proved by the
+  clique-complex bound): `connGE_carrier` for faces, `connGE_realization` (`⌈α_{n,k}⌉ - 2`) and
+  `connGE_realization_of_le` (the printed form); `coindexGE_of_connGE_carrier` combines the
+  carriers with the carrier extension.
+* `Combinatorics/BinomialTail.lean` (namespace `TopComb`): the Chernoff bound
+  `∑_{i ≥ a} C(m, i) ≤ 2^m exp(-2 (a - m/2)²/m)` for `m/2 ≤ a` (`sum_choose_filter_le`,
+  `sum_choose_Ioc_le`), by the exponential moment method (`sum_choose_filter_le_exp_mul`).
+* `Index/Subdivision.lean` (namespace `TopComb`): a free simplicial involution of a finite complex
+  whose faces have at most `d + 1` vertices has index at most `d`
+  (`indexLE_realizationMap_of_free`, by the moment map); the subdivision homeomorphism
+  `|sd K| ≃ |K|` commutes with injective simplicial maps
+  (`barycentricSubdivisionRealizationMap_realizationMap`, `indexLE_of_barycentricSubdivision`);
+  order complexes of free posets are free (`indexLE_orderComplex_of_free`) and equivariant
+  monotone maps induce equivariant maps of order complexes (`orderComplexMap_comp_eq_of_commute`,
+  Lemma 28 of arXiv:2604.01510), hence index bounds (`indexLE_orderComplex_of_monotone`);
+  `indexLE_realizationMap_of_faceMonotone` combines them.
+
+`Audit/HammingCube.lean` checks these results and guards their axioms.
+
+## Radial contractions and cones in the plane (arXiv:2607.18447)
+
+General tools for the contractibility of subsets of real normed spaces, written for Ilyukhin's
+lemmas on intersections of balls with the complement of a large ball (Lemmas 4.3 and 4.4 of
+arXiv:2607.18447, [`papers/2607.18447`](../papers/2607.18447/README.md)).
+
+| Result | Lean name | File |
+|---|---|---|
+| Radial contraction: an open set `Z` whose sections by the rays from a point `c` are convex and whose cone from `c` is convex is contractible (if nonempty) | `TopComb.contractibleSpace_of_convex_radialCone` | `Convex/RadialContraction.lean` |
+| The cone from `c` over a convex set is convex; a criterion for the cone over any set | `TopComb.convex_radialCone`, `TopComb.convex_radialCone_of` | `Convex/RadialContraction.lean` |
+| The parameters of a ray in a convex set form a convex set | `TopComb.convex_ray_preimage` | `Convex/RadialContraction.lean` |
+| In a two-dimensional space, a preconnected set closed under positive scaling, without `0` and without pairs `w, -w`, is convex | `TopComb.convex_of_isPreconnected_of_finrank_eq_two` | `Convex/RadialContraction.lean` |
+| For `Y ⊆ D`, `W ⊆ T` with `D`, `T` convex and `W` star-convex about a point of `W`, `(Y × T) ∪ (D × W)` is contractible | `TopComb.contractibleSpace_prod_union` | `Convex/RadialContraction.lean` |
+
+The radial contraction picks a point on each ray continuously with a partition of unity
+(Mathlib's `exists_continuous_forall_mem_convex_of_local_const`), deforms `Z` along the rays onto
+the image of this section, and contracts the convex cone.
+
+The module depends only on Mathlib. `Audit/RadialContraction.lean` checks these results and guards
+their axioms.
+
+## Colorful Borsuk–Ulam matching and half-space masses
+
+`Combinatorics/SignedMatching.lean` proves positive matchings for square nonnegative matrices
+with row sums one and column sums at most one. Its signed version allows positive and negative
+weights whose row totals are one and whose signed column sums are a common nonnegative value,
+provided opposite signs in one column cannot occur in different rows. These are the matching
+results used in Theorem 3.3 of arXiv:2309.14539. `Audit/SignedMatching.lean` checks their axioms.
+
+`MassPartition/HalfSpace.lean` contains continuity of half-space masses for finite measures
+vanishing on affine hyperplanes. It defines the sphere parametrization, proves the mass and
+antipodal identities, and replaces a pole by an affine hyperplane outside bounded supports
+(`exists_far_hyperplane`, and `exists_hyperplane_ae_eq` for every sphere parameter). Its sphere
+parameters are the oriented hyperplanes of `MassPartition/TestMap.lean` (`hypNormal`,
+`hypValue`), and `NullHyperplanes` is `IsMass` for finite measures; the bridges are in
+`MassPartition/Masses.lean` and checked by `Audit/Masses.lean`. The module is used by
+`papers/2309.14539` and `papers/2509.07247`. `Audit/HalfSpace.lean` checks these results and
+their axioms.

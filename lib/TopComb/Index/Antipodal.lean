@@ -1,5 +1,6 @@
 module
 
+public import TopComb.BorsukUlam
 public import TopComb.Index.DoubleCover
 public import TauCeti.Topology.CWComplex.Classical.RealProjective
 public import TopComb.Index.Basic
@@ -9,8 +10,9 @@ public import TopComb.Index.Basic
 /-!
 # The antipodal sphere and real projective space
 
-`Examples.Sphere d` (the unit sphere of `ℝᵈ⁺¹`), the antipodal map, `Examples.RP d` and the
-antipodal double cover `Examples.projectiveDoubleCover`; `sphere_nonempty`.
+`Examples.RP d` and the antipodal double cover `Examples.projectiveDoubleCover` of
+`Examples.Sphere d`. The sphere `Examples.Sphere d` (the unit sphere of `ℝᵈ⁺¹`), the antipodal map
+and `sphere_nonempty` are in `BorsukUlam.lean`, with the ordinary Borsuk–Ulam theorem.
 
 From the formalization of arXiv:2609.10402 (`papers/2609.10402`): `TopologicalFLM/Examples.lean`.
 -/
@@ -19,17 +21,16 @@ From the formalization of arXiv:2609.10402 (`papers/2609.10402`): `TopologicalFL
 # Testing the double-cover theorem on the antipodal quotient
 
 We deliberately use the finite CW structure of real projective space and
-the covering theorem, so this tests the entire construction.
+the covering theorem, so this tests the entire construction. The index bound itself has a
+one-line proof by the inclusion `S^n ⊆ ℝⁿ⁺¹` (`indexLE_antipode`, `Index/Sphere.lean`).
 -/
 
 noncomputable section
 open Set Topology Metric
 namespace TopComb.Examples
 
-abbrev Sphere (n : ℕ) := ↥(sphere (0 : EuclideanSpace ℝ (Fin (n+1))) 1)
 abbrev RP := TauCeti.RealProjectiveSpace
 
-def antipode (n : ℕ) : C(Sphere n, Sphere n) := ⟨fun x => -x, by fun_prop⟩
 def projection (n : ℕ) : C(Sphere n, RP n) :=
   ⟨TauCeti.RealProjectiveSpace.mk n, (TauCeti.RealProjectiveSpace.isCoveringMap_mk n).continuous⟩
 
@@ -63,11 +64,3 @@ theorem antipodal_circle : IndexLE (antipode 1) 1 := sphere_via_quotient 1
 theorem swapped_pair : IndexLE (antipode 0) 0 := sphere_via_quotient 0
 
 end TopComb.Examples
-
-namespace TopComb
-
-open Examples
-
-theorem sphere_nonempty (d : ℕ) : Nonempty (Sphere d) := ⟨⟨EuclideanSpace.single 0 1,by simp⟩⟩
-
-end TopComb

@@ -14,6 +14,7 @@ will be closed subsets of this simplex, allowing ties.
 
 -- The paper uses the set of barycentric coordinates, rather than the bundled
 -- convex-space simplex. Keep Mathlib's legacy set API throughout this package.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 open Set

@@ -72,8 +72,8 @@ def N2Along (G : (Fin q → ℝ) → Fin d → ℝ) (a b : Fin q → ℝ) : Prop
       (∀ w ∈ U, 0 ≤ φ w → G w = A₁ w) ∧ (∀ w ∈ U, φ w ≤ 0 → G w = A₂ w)
 
 theorem lineMap_mem_segment {a b : Fin q → ℝ} {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
-    AffineMap.lineMap a b s ∈ segment ℝ a b := by
-  rw [segment_eq_image_lineMap]; exact ⟨s, hs, rfl⟩
+    AffineMap.lineMap a b s ∈ segment ℝ a b :=
+  _root_.lineMap_mem_segment ℝ a b hs
 
 /-- **The local structure along the segment**, from (N2). -/
 theorem straight_loc {G : (Fin q → ℝ) → Fin d → ℝ} {a b : Fin q → ℝ} (hN2 : N2Along G a b)

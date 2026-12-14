@@ -4,6 +4,7 @@ public import ColorfulKomiya.Defs
 public import ColorfulKomiya.DIntervals
 public import ColorfulKomiya.Matchings
 public import TopComb.Polytope.Simplex
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 @[expose] public section
 

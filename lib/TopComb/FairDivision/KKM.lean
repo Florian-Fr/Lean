@@ -22,6 +22,7 @@ The cover sets live in the ambient coordinate space `Fin (d + 1) → ℝ`, and t
 -/
 
 -- Mathlib's set-valued standard simplex, as in the rest of `TopComb.FairDivision`.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 noncomputable section

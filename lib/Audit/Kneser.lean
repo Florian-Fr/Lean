@@ -7,6 +7,7 @@ import TopComb.Kneser.StableProduct
 import TopComb.Kneser.CompleteBox
 import TopComb.Kneser.SphereTransfer
 import TopComb.Tverberg.HellMatching
+import TopComb.Kneser.ThreeStable
 import TopComb.Kneser.KrizWidth
 import TopComb.Kneser.StableConjecture
 import TopComb.Kneser.SchrijverCritical
@@ -18,9 +19,9 @@ import TopComb.Kneser.SphereKneser
 The main library statements from arXiv:1607.01003, arXiv:1710.09434, arXiv:1712.03456 and
 arXiv:2310.17065 depend only on the axioms listed in the guards. Those from arXiv:1710.09434 and
 arXiv:1712.03456 cover ordinary and topological colorability defects, stable and transversal
-families, matching constraints, box complexes, and sphere maps from deleted joins; those from
-arXiv:2310.17065 cover Sarkaria's linear Borsuk–Ulam theorem and deleted-join maps with an
-abstract constraint.
+families, matching, path and graph constraints (Hell, Engström), box complexes, and sphere maps
+from deleted joins; those from arXiv:2310.17065 cover Sarkaria's linear Borsuk–Ulam theorem and
+deleted-join maps with an abstract constraint.
 -/
 
 #check TopComb.NoDisjointFamily
@@ -515,6 +516,15 @@ info: 'TopComb.IsStable.exists_between' depends on axioms:
 #print axioms TopComb.IsStable.exists_between
 
 #check TopComb.mem_liftFamily
+
+#check TopComb.liftFamily_refl
+
+/--
+info: 'TopComb.liftFamily_refl' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.liftFamily_refl
 
 #check TopComb.TcdWitness.mono
 
@@ -1043,6 +1053,141 @@ info: 'TopComb.tverbergCx_avoidEdge' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.tverbergCx_avoidEdge
+
+#check TopComb.IndCx.isConnBelow_indCx_boxGraph_of_engstrom
+
+/--
+info: 'TopComb.IndCx.isConnBelow_indCx_boxGraph_of_engstrom' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.IndCx.isConnBelow_indCx_boxGraph_of_engstrom
+
+#check TopComb.IndCx.isConnBelow_indCx_boxGraph_of_paths
+
+/--
+info: 'TopComb.IndCx.isConnBelow_indCx_boxGraph_of_paths' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.IndCx.isConnBelow_indCx_boxGraph_of_paths
+
+#check TopComb.not_exists_srMap_deletedJoin_avoidEdges
+
+/--
+info: 'TopComb.not_exists_srMap_deletedJoin_avoidEdges' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.not_exists_srMap_deletedJoin_avoidEdges
+
+#check TopComb.tverbergCx_avoidGraph
+
+/--
+info: 'TopComb.tverbergCx_avoidGraph' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.tverbergCx_avoidGraph
+
+#check TopComb.tverbergCx_engstrom
+
+/--
+info: 'TopComb.tverbergCx_engstrom' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.tverbergCx_engstrom
+
+#check TopComb.tverbergCx_avoidMaxDegTwo
+
+/--
+info: 'TopComb.tverbergCx_avoidMaxDegTwo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.tverbergCx_avoidMaxDegTwo
+
+#check TopComb.tverbergCx_avoidPaths
+
+/--
+info: 'TopComb.tverbergCx_avoidPaths' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.tverbergCx_avoidPaths
+
+#check TopComb.tverbergCx_avoidPaths_of_rank
+
+/--
+info: 'TopComb.tverbergCx_avoidPaths_of_rank' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.tverbergCx_avoidPaths_of_rank
+
+#check TopComb.tverbergCx_avoidLinearForest
+
+/--
+info: 'TopComb.tverbergCx_avoidLinearForest' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.tverbergCx_avoidLinearForest
+
+#check TopComb.not_familyColorable_stable_of_tcdWitness
+
+/--
+info: 'TopComb.not_familyColorable_stable_of_tcdWitness' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.not_familyColorable_stable_of_tcdWitness
+
+#check TopComb.familyChromatic_stable_kSets
+
+/--
+info: 'TopComb.familyChromatic_stable_kSets' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.familyChromatic_stable_kSets
+
+#check TopComb.tverbergCx_threeStableGraph
+
+/--
+info: 'TopComb.tverbergCx_threeStableGraph' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.tverbergCx_threeStableGraph
+
+#check TopComb.not_familyColorable_threeStable_primePow
+
+/--
+info: 'TopComb.not_familyColorable_threeStable_primePow' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.not_familyColorable_threeStable_primePow
+
+#check TopComb.not_familyColorable_threeStable
+
+/--
+info: 'TopComb.not_familyColorable_threeStable' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.not_familyColorable_threeStable
+
+#check TopComb.familyChromatic_threeStable_kSets
+
+/--
+info: 'TopComb.familyChromatic_threeStable_kSets' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.familyChromatic_threeStable_kSets
 
 /-! ### Box complexes and chromatic bounds -/
 

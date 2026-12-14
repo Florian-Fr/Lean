@@ -1,6 +1,9 @@
 module
 
 public import TopComb.PL.Cochain
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 @[expose] public section
 
@@ -31,7 +34,7 @@ dimension `(r-1)d`, [paper, (5.2)] defines the equivariant obstruction cocycle b
   `f(σ₁) ∩ ⋯ ∩ f(σ_r) = ∅` for the cells `σ` of `Π` of dimension `< (r-1)d`; and for the cells
   of dimension `(r-1)d` the coincidences are finitely many, lie in the open faces, where `f` is
   affine, and are transverse (`localSign ≠ 0`). These are the standard consequences of general
-  position for PL maps that §§5–7 use; see `PLApproxInput` for the approximation statement.
+  position for PL maps that §§5–7 use; see `PLApproxStatement` for the approximation statement.
 * `interNum f σ = ∑_{x} localSign f σ x` and `phi K dd f`, the cochain `φ_f`.
 
 `localSign_tupAct` is the orientation computation behind equivariance: permuting the factors

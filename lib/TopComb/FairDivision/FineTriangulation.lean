@@ -24,6 +24,7 @@ distance by the factor `n / (n + 1)` (`exists_subdivision_mesh_le`).
 noncomputable section
 
 -- The fair-division library uses Mathlib's set-valued standard simplex.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 open Set Finset Geometry.SimplicialComplex

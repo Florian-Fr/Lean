@@ -3,6 +3,7 @@ module
 public import TopComb.Unknot.Pair
 public import TopComb.PLMfd.Cone
 public import TopComb.PLMfd.Sphere
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 @[expose] public section
 

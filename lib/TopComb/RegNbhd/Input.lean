@@ -7,9 +7,9 @@ public import TopComb.RegNbhd.ArcBall
 /-!
 # C3(b) for cone disks
 
-`regNbhdConeInput d : RegNbhdConeInput d`. Take the neighbourhood function `ρ` of the cone disk
-`D` (`exists_coneDisk_fn`: PL, vanishing exactly on `D`, every `{ρ ≤ ε}` a PL ball with interior
-`{ρ < ε}`) and `h = ρ - ε` for a small `ε > 0`:
+`exists_regNbhd_of_isConeDisk d : RegNbhdConeStatement d`. Take the neighbourhood function `ρ` of
+the cone disk `D` (`exists_coneDisk_fn`: PL, vanishing exactly on `D`, every `{ρ ≤ ε}` a PL ball
+with interior `{ρ < ε}`) and `h = ρ - ε` for a small `ε > 0`:
 * `{ρ ≤ ε}` lies in `O` for small `ε` (compactness);
 * each pullback `{u ∈ I^m | ρ (g u) ≤ ε}` is a ball in the interior of the cube with interior
   `{ρ ∘ g < ε}` for small `ε`, because `ρ ∘ g ≥ 0` is PL and vanishes exactly on the point or arc
@@ -64,7 +64,7 @@ theorem RegNbhd.eventually_sublevel_subset_open {d : ℕ} {P : Set (Fin d → �
   linarith [hx.2]
 
 /-- **C3(b) for cone disks.** -/
-theorem regNbhdConeInput (d : ℕ) : RegNbhdConeInput d := by
+theorem exists_regNbhd_of_isConeDisk (d : ℕ) : RegNbhdConeStatement d := by
   intro D O hD hO hDO ι _ m g hg hgA hgi
   obtain ⟨ρ, hρ, hρn, hρZ, hρB⟩ := exists_coneDisk_fn hD
   -- the pullbacks
@@ -113,5 +113,7 @@ theorem regNbhdConeInput (d : ℕ) : RegNbhdConeInput d := by
       simp [sub_neg]
     rw [hle', hlt']
     exact ⟨hball, hsub, hint⟩
+
+@[deprecated (since := "2026-12-13")] alias regNbhdConeInput := exists_regNbhd_of_isConeDisk
 
 end TopComb

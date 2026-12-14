@@ -11,15 +11,16 @@ public import AdmissiblePrescribable.Main
 /-!
 # Consequences of Volovikov's theorem: Theorems 1.3, 8.1, 1.2 (i) and 8.4 for prime powers
 
-`VolovikovInput` is proved for all `r` and `D` (`Volovikov.volovikovInput`, `Volovikov/`). It
-implies Özaydin's input `OzaydinInput r D` (`ozaydinInput`): the join `|[r]^{*(n+1)}|` is
-`(n-1)`-connected with an `𝔖_r`-action, and `not_isNConnected_of_map_Wne` restricts to the regular
-`(ℤ/p)^α ≤ 𝔖_r`. This file records the resulting unconditional forms.
+`VolovikovStatement` is proved for all `r` and `D` (`Volovikov.not_equivariant_of_isNConnected`,
+`Volovikov/`). It implies Özaydin's input `OzaydinStatement r D` (`not_exists_srMap_of_isPrimePow`):
+the join `|[r]^{*(n+1)}|` is `(n-1)`-connected with an `𝔖_r`-action, and
+`not_isNConnected_of_map_Wne` restricts to the regular `(ℤ/p)^α ≤ 𝔖_r`. This file records the
+resulting unconditional forms.
 
-* `ozaydinInput`: (OZ_{r,D}) for every `r` and `D` (in the library:
+* `not_exists_srMap_of_isPrimePow`: (OZ_{r,D}) for every `r` and `D` (in the library:
   `TopComb/Volovikov/Ozaydin.lean`).
 * `theorem_1_3_primePow`: Theorem 1.3 for `r` a prime power, unconditional (AKS is vacuous).
-* `theorem_1_3'`: Theorem 1.3 with `AKSInput r` only.
+* `theorem_1_3'`: Theorem 1.3 with `AKSStatement r` only.
 * `theorem_8_1'`, `theorem_8_1_of_le'`, `theorem_1_2_i'`: unconditional for prime powers.
 
 * `theorem_8_4'`: Theorem 8.4 for `r` a prime power, given only the counterexample.
@@ -34,7 +35,7 @@ namespace AdmissiblePrescribable
 open TopComb
 
 /-- **Theorem 8.4** [paper] for `r` a prime power, with Volovikov's theorem proved
-(`Volovikov.volovikovInput`): the only hypothesis is the counterexample.
+(`Volovikov.not_equivariant_of_isNConnected`): the only hypothesis is the counterexample.
 
 Superseded by `Final.theorem_8_4` (`Results/Final.lean`), the final form. -/
 theorem theorem_8_4' {r d : ℕ} (hr : IsPrimePow r) {dd : Fin r → ℕ}
@@ -44,7 +45,7 @@ theorem theorem_8_4' {r d : ℕ} (hr : IsPrimePow r) {dd : Fin r → ℕ}
       ((r - 1) * (d + 1) ≤ N →
         (sigmaCx r N dd).toPreAbstractSimplicialComplex.IsPure ((r - 1) * (d + 1)) ∧
           ∀ k, ¬ (sigmaCx r N dd).IsShellable k) :=
-  theorem_8_4 hr (Volovikov.volovikovInput r (d + 1)) hsum h N
+  theorem_8_4 hr (Volovikov.not_equivariant_of_isNConnected r (d + 1)) hsum h N
 
 /-- **Theorem 8.4 for every unbalanced tuple**, `r` a prime power: no hypothesis at all.
 
@@ -56,7 +57,7 @@ theorem theorem_8_4_unbalanced' {r d : ℕ} (hr : IsPrimePow r) {dd : Fin r → 
       ((r - 1) * (d + 1) ≤ N →
         (sigmaCx r N dd).toPreAbstractSimplicialComplex.IsPure ((r - 1) * (d + 1)) ∧
           ∀ k, ¬ (sigmaCx r N dd).IsShellable k) :=
-  theorem_8_4_unbalanced hr (Volovikov.volovikovInput r (d + 1)) hsum hunb N
+  theorem_8_4_unbalanced hr (Volovikov.not_equivariant_of_isNConnected r (d + 1)) hsum hunb N
 
 /-- **Theorem 8.4 in the codimension-3 range**, `r` a prime power (`MWInput` only).
 
@@ -69,35 +70,35 @@ theorem theorem_8_4_codim3' {r d : ℕ} (mw : MWInput r d) (hr : IsPrimePow r) (
       ((r - 1) * (d + 1) ≤ N →
         (sigmaCx r N dd).toPreAbstractSimplicialComplex.IsPure ((r - 1) * (d + 1)) ∧
           ∀ k, ¬ (sigmaCx r N dd).IsShellable k) :=
-  theorem_8_4_codim3 mw hr (Volovikov.volovikovInput r (d + 1)) hd hdd hsum hunb N
+  theorem_8_4_codim3 mw hr (Volovikov.not_equivariant_of_isNConnected r (d + 1)) hd hdd hsum hunb N
 
-/-- **Theorem 1.3 for `r` a prime power, unconditional**: (OZ) is `ozaydinInput`, and (AKS) is
-vacuous for prime powers.
+/-- **Theorem 1.3 for `r` a prime power, unconditional**: (OZ) is `not_exists_srMap_of_isPrimePow`,
+and (AKS) is vacuous for prime powers.
 
 Superseded by `Final.theorem_1_3` (`Results/Final.lean`), the final form. -/
 theorem theorem_1_3_primePow {r d N : ℕ} (hr : IsPrimePow r) (hd : 3 ≤ d) (dd : Fin r → ℕ)
     (hmono : Monotone dd) (hle : ∀ i, dd i ≤ d) (hN : r * (d + 2) ≤ N) :
     (¬ ∃ f, IsSrMap hAct tupAct (Hocolim r N dd) (SW r d) f) ↔
       (((r - 1) * d : ℕ) ≤ cellDim r N dd) := by
-  have h := theorem_1_3 hr.two_le hd dd hmono hle hN (ozaydinInput r (d + 1))
+  have h := theorem_1_3 hr.two_le hd dd hmono hle hN (not_exists_srMap_of_isPrimePow r (d + 1))
     (fun _ hnpp ↦ absurd hr hnpp)
   rw [h, and_iff_left hr]
 
-/-- **Theorem 1.3** with `AKSInput r` as the only input.
+/-- **Theorem 1.3** with `AKSStatement r` as the only input.
 
 Superseded by `Final.theorem_1_3` (`Results/Final.lean`), the final form. -/
 theorem theorem_1_3' {r d N : ℕ} (hr : 2 ≤ r) (hd : 3 ≤ d) (dd : Fin r → ℕ)
-    (hmono : Monotone dd) (hle : ∀ i, dd i ≤ d) (hN : r * (d + 2) ≤ N) (aks : AKSInput r) :
+    (hmono : Monotone dd) (hle : ∀ i, dd i ≤ d) (hN : r * (d + 2) ≤ N) (aks : AKSStatement r) :
     (¬ ∃ f, IsSrMap hAct tupAct (Hocolim r N dd) (SW r d) f) ↔
       (((r - 1) * d : ℕ) ≤ cellDim r N dd ∧ IsPrimePow r) :=
-  theorem_1_3 hr hd dd hmono hle hN (ozaydinInput r (d + 1)) aks
+  theorem_1_3 hr hd dd hmono hle hN (not_exists_srMap_of_isPrimePow r (d + 1)) aks
 
 /-- **Theorem 8.1** (balanced AP-conjecture) for every prime power `r`, unconditional.
 
 Superseded by `Final.theorem_8_1` (`Results/Final.lean`), the final form. -/
 theorem theorem_8_1' {r d : ℕ} (hpp : IsPrimePow r) {dd : Fin r → ℕ} (hbal : TopComb.Balanced dd)
     (hsum : ∑ i, dd i = (r - 1) * d) : TopPrescribableAt r d ((r - 1) * (d + 2)) dd :=
-  theorem_8_1 hpp (ozaydinInput r (d + 1)) hbal hsum
+  theorem_8_1 hpp (not_exists_srMap_of_isPrimePow r (d + 1)) hbal hsum
 
 /-- Theorem 8.1 for balanced tuples with `∑ dᵢ ≥ (r - 1)d`, `r` a prime power, unconditional.
 
@@ -105,14 +106,14 @@ Superseded by `Final.theorem_8_1` (`Results/Final.lean`), the final form. -/
 theorem theorem_8_1_of_le' {r d : ℕ} (hpp : IsPrimePow r) {dd : Fin r → ℕ}
     (hbal : TopComb.Balanced dd)
     (hsum : (r - 1) * d ≤ ∑ i, dd i) : TopPrescribableAt r d ((r - 1) * (d + 2)) dd :=
-  theorem_8_1_of_le hpp (ozaydinInput r (d + 1)) hbal hsum
+  theorem_8_1_of_le hpp (not_exists_srMap_of_isPrimePow r (d + 1)) hbal hsum
 
 /-- **Theorem 1.2 (i)** for every prime power `r`, unconditional.
 
 Superseded by `Final.theorem_1_2_i` (`Results/Final.lean`), the final form. -/
 theorem theorem_1_2_i' {r d : ℕ} {dd : Fin r → ℕ} (hhat : Admissible r d (dhat dd))
     (hpp : IsPrimePow r) : TopPrescribable r d dd :=
-  theorem_1_2_i hhat hpp (ozaydinInput r (d + 1))
+  theorem_1_2_i hhat hpp (not_exists_srMap_of_isPrimePow r (d + 1))
 
 end AdmissiblePrescribable
 

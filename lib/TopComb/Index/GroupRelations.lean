@@ -61,9 +61,9 @@ end Dold
 
 /-- **Volovikov's theorem** in integer form. For `r` a prime power and a `𝔖_r`-space `X` with
 `conn X ≥ (r - 1) D - 1`, there is no continuous `𝔖_r`-map `X → W_r^{⊕D} ∖ {0}`
-(`not_isNConnected_of_map_Wne` with `Volovikov.volovikovInput`; for `D = 0` the target is empty).
-A. Yu. Volovikov, *On a topological generalization of the Tverberg theorem*, Math. Notes 59
-(1996). -/
+(`not_isNConnected_of_map_Wne` with `Volovikov.not_equivariant_of_isNConnected`; for `D = 0` the
+target is empty). A. Yu. Volovikov, *On a topological generalization of the Tverberg theorem*, Math.
+Notes 59 (1996). -/
 theorem not_connGE_of_map_Wne {r D : ℕ} (hr : IsPrimePow r) {X : Type} [TopologicalSpace X]
     [MulAction (Equiv.Perm (Fin r)) X] [ContinuousConstSMul (Equiv.Perm (Fin r)) X]
     {g : X → Fin r → Fin D → ℝ} (hg : Continuous g) (hgW : ∀ x, g x ∈ Wne r D)
@@ -81,7 +81,8 @@ theorem not_connGE_of_map_Wne {r D : ℕ} (hr : IsPrimePow r) {X : Type} [Topolo
       push_cast
       ring
     rw [hcast, connGE_natCast_iff, hn] at hc
-    exact not_isNConnected_of_map_Wne hr (Volovikov.volovikovInput r D) hg hgW hge hc
+    exact not_isNConnected_of_map_Wne hr (Volovikov.not_equivariant_of_isNConnected r D) hg hgW hge
+      hc
 
 /-- **Volovikov's theorem for a family of characters**, in integer form: for `G` commutative of
 exponent `p` prime and `conn X ≥ |ι| n - 1` (`n = periodicityDegree p`), continuous functions

@@ -9,13 +9,13 @@ public import AdmissiblePrescribable.Results.Codim3Eq
 /-!
 # C4′ proved: Theorems 7.1 and 1.6 (b) from C1♭
 
-`gpExtendInput d : GPExtendInput d` (`TopComb/PLGen/C4.lean`) proves C4′ from the relative Core
-Lemma (`RelCore/`), as `gpApproxRelInput` (`TopComb/PLGen/C5.lean`) proves C5. The theorems
-therefore need only C1♭ (`SurgeryCone`; C2♭ is proved, `whitneyCone`): `Codim2Inputs.of_C12`,
-`theorem_7_1_C12`, `theorem_1_6_b_C12`, and the `w = 0` instances of `Results/Codim3Eq.lean`
-(`theorem_4_3_eq_C12`, …). (Every `*_cited` corollary of `Results/Codim2Cited.lean` follows from
-`Codim2Inputs.of_C12`.) C1♭ is proved too (`surgeryCone`), and `Results/Final.lean` applies
-`Codim2Inputs.of_C12 (surgeryCone d)`.
+`exists_pl_extension_into_ball d : GPExtendStatement d` (`TopComb/PLGen/C4.lean`) proves C4′ from
+the relative Core Lemma (`RelCore/`), as `exists_gpOn_approx_rel` (`TopComb/PLGen/C5.lean`) proves
+C5. The theorems therefore need only C1♭ (`SurgeryCone`; C2♭ is proved, `whitneyCone`):
+`Codim2Inputs.of_C12`, `theorem_7_1_C12`, `theorem_1_6_b_C12`, and the `w = 0` instances of
+`Results/Codim3Eq.lean` (`theorem_4_3_eq_C12`, …). (Every `*_cited` corollary of
+`Results/Codim2Cited.lean` follows from `Codim2Inputs.of_C12`.) C1♭ is proved too (`surgeryCone`),
+and `Results/Final.lean` applies `Codim2Inputs.of_C12 (surgeryCone d)`.
 -/
 
 open Finset
@@ -26,7 +26,7 @@ open TopComb
 /-- `Codim2Inputs` from C1♭ (`SurgeryCone`) alone. -/
 theorem Codim2Inputs.of_C12 {r d : ℕ} (surgery : SurgeryCone d) :
     Codim2Inputs r d :=
-  Codim2Inputs.of_C124 surgery (gpExtendInput d)
+  Codim2Inputs.of_C124 surgery (exists_pl_extension_into_ball d)
 
 /-- **Theorem 7.1** from the PL input C1♭ only.
 
@@ -37,7 +37,7 @@ theorem theorem_7_1_C12 {r N d : ℕ} (surgery : SurgeryCone d)
     (∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidenceEq K dd f) ↔
       ∃ g : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin d → ℝ,
         IsSrMap tupAct tupAct (PiK K dd) (SW r d) g :=
-  theorem_7_1_C124 surgery (gpExtendInput d) hr hmono hdd h3 hsum K
+  theorem_7_1_C124 surgery (exists_pl_extension_into_ball d) hr hmono hdd h3 hsum K
 
 /-- **Theorem 1.6 (b)** from the PL input C1♭ only.
 
@@ -48,7 +48,7 @@ theorem theorem_1_6_b_C12 {r N d : ℕ} (surgery : SurgeryCone d)
     (∃ g : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin d → ℝ,
         IsSrMap tupAct tupAct (PiK K dd) (SW r d) g) ↔
       ∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidence K dd f :=
-  theorem_1_6_b_C124 surgery (gpExtendInput d) hr hd hmono hdd hsum K
+  theorem_1_6_b_C124 surgery (exists_pl_extension_into_ball d) hr hd hmono hdd hsum K
 
 section C12
 

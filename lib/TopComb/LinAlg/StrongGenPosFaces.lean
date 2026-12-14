@@ -15,7 +15,7 @@ intersect in codimension `min(∑ codim, d + 1) = d + 1`, so they do not meet.
 * `affMap_mem_affineSpan_of_mem_face`: the affine map sends a face into the affine hull of the
   images of its vertices.
 * `StrongGenPos.not_imagesMeet_affMap`: the codimension count.
-* `exists_affMap_not_imagesMeet`: points in strong general position exist (`perlesSigronInput`),
+* `exists_affMap_not_imagesMeet`: points in strong general position exist (`exists_strongGenPos`),
   so some affine map has the conclusion for all small tuples of disjoint faces at once.
 -/
 
@@ -77,7 +77,7 @@ theorem exists_affMap_not_imagesMeet (N d r : ℕ) :
     ∃ p : Fin (N + 1) → Fin d → ℝ, ∀ σ : Fin r → Finset (Fin (N + 1)),
       (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) → ∑ i, #(σ i) < (r - 1) * d + r →
         ¬ ImagesMeet (affMap p) σ := by
-  obtain ⟨p, hp⟩ := perlesSigronInput d (N + 1)
+  obtain ⟨p, hp⟩ := exists_strongGenPos d (N + 1)
   exact ⟨p, fun _ hdisj hcard => hp.not_imagesMeet_affMap hdisj hcard⟩
 
 end TopComb

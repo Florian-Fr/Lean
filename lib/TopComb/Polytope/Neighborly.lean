@@ -2,6 +2,7 @@ module
 
 public import TopComb.Polytope.BoundaryCx
 public import TopComb.Kneser.Complex
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 /-!
 # Missing faces of neighborly polytopes

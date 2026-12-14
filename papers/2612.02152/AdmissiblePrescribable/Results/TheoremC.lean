@@ -497,12 +497,12 @@ theorem not_topPrescribable_of_sum_dhat_lt {r d : ℕ} {dd : Fin r → ℕ}
   exact hno σ hσ hm
 
 /-- If `dd` is admissible but its balanced replacement `d̂` is not, then `dd` is not
-topologically Tverberg prescribable. No `MWInput`, `AKSInput` or range hypothesis. -/
+topologically Tverberg prescribable. No `MWInput`, `AKSStatement` or range hypothesis. -/
 theorem not_topPrescribable_of_not_admissible_dhat {r d : ℕ} {dd : Fin r → ℕ}
     (hadm : Admissible r d dd) (h : ¬ Admissible r d (dhat dd)) : ¬ TopPrescribable r d dd :=
   not_topPrescribable_of_sum_dhat_lt (sum_dhat_lt_of_not_admissible hadm h)
 
-/-- **Theorem 1.4 (a)**, the disjunct "`d̂` not admissible", without `MWInput`, `AKSInput` and
+/-- **Theorem 1.4 (a)**, the disjunct "`d̂` not admissible", without `MWInput`, `AKSStatement` and
 the hypotheses `r ≥ 2`, `d ≥ 5`, `(r+1)dᵢ + 3 ≤ rd` (via Theorem C, not in the paper).
 
 Superseded by `Final.theorem_1_4_a_dhat` (`Results/Final.lean`), the final form. -/
@@ -510,7 +510,7 @@ theorem theorem_1_4_a_noMW {r d : ℕ} {dd : Fin r → ℕ} (hadm : Admissible r
     (h : ¬ Admissible r d (dhat dd)) : ¬ TopPrescribable r d dd :=
   not_topPrescribable_of_not_admissible_dhat hadm h
 
-/-- **Theorem 1.2 (ii.a)**, the disjunct "`d̂` not admissible", without `MWInput`, `AKSInput`
+/-- **Theorem 1.2 (ii.a)**, the disjunct "`d̂` not admissible", without `MWInput`, `AKSStatement`
 and the range hypothesis (via Theorem C, not in the paper).
 
 Superseded by `Final.theorem_1_2_ii_a_dhat` (`Results/Final.lean`), the final form. -/

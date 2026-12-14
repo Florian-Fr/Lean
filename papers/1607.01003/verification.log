@@ -1,6 +1,20 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-Build completed successfully (22182 jobs).
+✔ [20957/22184] Built IntersectionPatterns.SchrijverCritical (1.4s)
+✔ [21043/22184] Built IntersectionPatterns.Colored (5.8s)
+✔ [21110/22184] Built IntersectionPatterns.Spheres (6.2s)
+✔ [21218/22184] Built IntersectionPatterns.Core (7.6s)
+✔ [21314/22184] Built IntersectionPatterns.CyclicGaps (22s)
+✔ [21315/22184] Built IntersectionPatterns.Kriz (7.0s)
+✔ [21316/22184] Built IntersectionPatterns.Kneser (10s)
+✔ [21381/22184] Built IntersectionPatterns.CyclicPolytopes (6.1s)
+✔ [21383/22184] Built IntersectionPatterns.StableKneser (5.4s)
+✔ [21384/22184] Built IntersectionPatterns.StableAverage (3.4s)
+✔ [21385/22184] Built IntersectionPatterns.Cyclic (5.9s)
+✔ [22178/22184] Built IntersectionPatterns.CyclicIntervals (3.3s)
+✔ [22180/22184] Built IntersectionPatterns.Equivariant (2.8s)
+✔ [22182/22184] Built IntersectionPatterns (3.3s)
+Build completed successfully (22184 jobs).
 Declarations and transitive axioms
 IntersectionPatterns.Conjecture_4_12 (r : ℕ) : Prop
 IntersectionPatterns.counterexampleComplex (r k : ℕ) : TopComb.Cx ((r - 1) * (r * k + 2))
@@ -319,7 +333,7 @@ replaying IntersectionPatterns.Spheres
 replaying IntersectionPatterns.StableAverage
 replaying IntersectionPatterns.StableKneser
 Build completed successfully (20104 jobs).
-Build completed successfully (20488 jobs).
+Build completed successfully (20502 jobs).
 Shared declarations and transitive axioms (Kneser, Polytope and Convex audits)
 TopComb.NoDisjointFamily.{u_1} {α : Type u_1} (r : ℕ) (F : Set (Finset α)) : Prop
 TopComb.FamilyColorable.{u_1} {α : Type u_1} (r k : ℕ) (F : Set (Finset α)) : Prop
@@ -494,6 +508,7 @@ TopComb.IsStable.exists_between {n : ℕ} {σ : Finset (Fin n)} (h : TopComb.IsS
   (hy : y ∈ σ) (hxy : x < y) : (∃ z, x < z ∧ z < y) ∧ ∃ z, z < x ∨ y < z
 TopComb.mem_liftFamily {n M : ℕ} (h : n ≤ M) {F : Set (Finset (Fin n))} {τ : Finset (Fin M)} :
   τ ∈ TopComb.liftFamily h F ↔ ∃ υ ∈ F, Finset.map (Fin.castLEEmb h) υ = τ
+TopComb.liftFamily_refl {n : ℕ} (F : Set (Finset (Fin n))) : TopComb.liftFamily ⋯ F = F
 TopComb.TcdWitness.mono {r n : ℕ} {F : Set (Finset (Fin n))} {w w' : ℕ} (h : TopComb.TcdWitness r F w) (hw : w' ≤ w) :
   TopComb.TcdWitness r F w'
 TopComb.TcdWitness.of_subset {r n : ℕ} {F G : Set (Finset (Fin n))} {w : ℕ} (h : TopComb.TcdWitness r F w)
@@ -663,6 +678,63 @@ TopComb.tverbergCx_avoidMatching {r N d : ℕ} (hpp : IsPrimePow r) (hr : 3 ≤ 
   TopComb.TverbergCx r d ((TopComb.Cx.full N).avoid M)
 TopComb.tverbergCx_avoidEdge {r N d : ℕ} (hpp : IsPrimePow r) (hr : 3 ≤ r) (hN : (r - 1) * (d + 1) ≤ N)
   (e : Finset (Fin (N + 1))) (he : e.card = 2) : TopComb.TverbergCx r d ((TopComb.Cx.full N).avoid {e})
+TopComb.IndCx.isConnBelow_indCx_boxGraph_of_engstrom {V : Type} {G : SimpleGraph V} [DecidableEq V] [DecidableRel G.Adj]
+  {q : ℕ} [Fintype V] [Nonempty V]
+  (h : ∀ (z : V), 2 * (TopComb.IndCx.nbr G Finset.univ z).card + (TopComb.IndCx.nbr2 G Finset.univ z).card < q) :
+  TopologicalSpace.IsConnBelow (Fintype.card V - 1) (TopComb.IndCx.indCx (TopComb.IndCx.boxGraph G q)).Realization
+TopComb.IndCx.isConnBelow_indCx_boxGraph_of_paths {V : Type} {G : SimpleGraph V} [DecidableEq V] [DecidableRel G.Adj]
+  {q : ℕ} [Fintype V] [Nonempty V] (hq : 4 ≤ q) (hdeg : ∀ (U : Finset V) (z : V), (TopComb.IndCx.nbr G U z).card ≤ 2)
+  (hleaf : ∀ (U : Finset V), U.Nonempty → ∃ v ∈ U, (TopComb.IndCx.nbr G U v).card ≤ 1) :
+  TopologicalSpace.IsConnBelow (Fintype.card V - 1) (TopComb.IndCx.indCx (TopComb.IndCx.boxGraph G q)).Realization
+TopComb.not_exists_srMap_deletedJoin_avoidEdges {r N : ℕ} (hpp : IsPrimePow r) {k : ℕ} (hk : 1 ≤ k)
+  (G : SimpleGraph (Fin (N + 1)))
+  (hconn : TopologicalSpace.IsConnBelow ((r - 1) * k) (TopComb.graphBoxCx G r).Realization) :
+  ¬∃ F,
+      TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.SigmaK (TopComb.Cx.avoidEdges G) fun x => N)
+        (TopComb.Wne r k) F
+TopComb.tverbergCx_avoidGraph {r N d : ℕ} (hpp : IsPrimePow r) (hN : (r - 1) * (d + 1) ≤ N)
+  (G : SimpleGraph (Fin (N + 1))) (hconn : TopologicalSpace.IsConnBelow N (TopComb.graphBoxCx G r).Realization) :
+  TopComb.TverbergCx r d (TopComb.Cx.avoidEdges G)
+TopComb.tverbergCx_engstrom {r N d : ℕ} (hpp : IsPrimePow r) (hN : (r - 1) * (d + 1) ≤ N)
+  (G : SimpleGraph (Fin (N + 1))) [DecidableRel G.Adj]
+  (h :
+    ∀ (v : Fin (N + 1)), 2 * (TopComb.IndCx.nbr G Finset.univ v).card + (TopComb.IndCx.nbr2 G Finset.univ v).card < r) :
+  TopComb.TverbergCx r d (TopComb.Cx.avoidEdges G)
+TopComb.tverbergCx_avoidMaxDegTwo {r N d : ℕ} (hpp : IsPrimePow r) (hr : 7 ≤ r) (hN : (r - 1) * (d + 1) ≤ N)
+  (G : SimpleGraph (Fin (N + 1))) [DecidableRel G.Adj]
+  (hdeg : ∀ (v : Fin (N + 1)), (TopComb.IndCx.nbr G Finset.univ v).card ≤ 2) :
+  TopComb.TverbergCx r d (TopComb.Cx.avoidEdges G)
+TopComb.tverbergCx_avoidPaths {r N d : ℕ} (hpp : IsPrimePow r) (hr : 4 ≤ r) (hN : (r - 1) * (d + 1) ≤ N)
+  (G : SimpleGraph (Fin (N + 1))) [DecidableRel G.Adj]
+  (hdeg : ∀ (U : Finset (Fin (N + 1))) (z : Fin (N + 1)), (TopComb.IndCx.nbr G U z).card ≤ 2)
+  (hleaf : ∀ (U : Finset (Fin (N + 1))), U.Nonempty → ∃ v ∈ U, (TopComb.IndCx.nbr G U v).card ≤ 1) :
+  TopComb.TverbergCx r d (TopComb.Cx.avoidEdges G)
+TopComb.tverbergCx_avoidPaths_of_rank {r N d : ℕ} (hpp : IsPrimePow r) (hr : 4 ≤ r) (hN : (r - 1) * (d + 1) ≤ N)
+  (G : SimpleGraph (Fin (N + 1))) [DecidableRel G.Adj] (φ : Fin (N + 1) → ℕ) (hφ : Function.Injective φ)
+  (hup : ∀ (x y z : Fin (N + 1)), G.Adj x y → G.Adj x z → φ x < φ y → φ x < φ z → y = z)
+  (hdown : ∀ (x y z : Fin (N + 1)), G.Adj x y → G.Adj x z → φ y < φ x → φ z < φ x → y = z) :
+  TopComb.TverbergCx r d (TopComb.Cx.avoidEdges G)
+TopComb.tverbergCx_avoidLinearForest {r N d : ℕ} (hpp : IsPrimePow r) (hr : 4 ≤ r) (hN : (r - 1) * (d + 1) ≤ N)
+  (G : SimpleGraph (Fin (N + 1))) [DecidableRel G.Adj] (hacyc : G.IsAcyclic)
+  (hdeg : ∀ (v : Fin (N + 1)), G.degree v ≤ 2) : TopComb.TverbergCx r d (TopComb.Cx.avoidEdges G)
+TopComb.not_familyColorable_stable_of_tcdWitness {n r s c w : ℕ} (hs : 2 ≤ s) (hpp : IsPrimePow r) (hr : 6 * s - 6 < r)
+  {F : Set (Finset (Fin n))} (h : TopComb.TcdWitness r F w) (hc : (r - 1) * c < w) :
+  ¬TopComb.FamilyColorable r c {σ | σ ∈ F ∧ TopComb.IsStable s σ}
+TopComb.familyChromatic_stable_kSets {n r s k : ℕ} (hs : 2 ≤ s) (hpp : IsPrimePow r) (hr : 6 * s - 6 < r) (hk : 1 ≤ k)
+  (hn : r * k ≤ n) :
+  TopComb.familyChromatic r {σ | σ ∈ TopComb.kSets n k ∧ TopComb.IsStable s σ} = (n - r * (k - 1) + r - 2) / (r - 1)
+TopComb.tverbergCx_threeStableGraph {r D n β p N : ℕ} (hpp : IsPrimePow r) (hr : 4 ≤ r) (hN : (r - 1) * (D + 1) ≤ N)
+  (hn : 6 ≤ n) (hβ : β = 1 → n % 2 = 0) :
+  TopComb.TverbergCx r D (TopComb.Cx.avoidEdges (TopComb.threeStableGraph n β p N))
+TopComb.not_familyColorable_threeStable_primePow {r n k c : ℕ} (hpp : IsPrimePow r) (hr : 4 ≤ r) (hk : 2 ≤ k)
+  (hn : r * k ≤ n) (h4 : r = 4 → n % 2 = 0 ∨ k % 3 ≠ 2) (hc : (r - 1) * c < n - r * (k - 1)) :
+  ¬TopComb.FamilyColorable r c {σ | σ ∈ TopComb.kSets n k ∧ TopComb.IsStable 3 σ}
+TopComb.not_familyColorable_threeStable {r n k c : ℕ} (hr : 4 ≤ r) (h6 : r ≠ 6) (h12 : r ≠ 12) (hk : 1 ≤ k)
+  (hn : r * k ≤ n) (h4 : r = 4 → n % 2 = 0 ∨ k % 3 ≠ 2) (hc : (r - 1) * c < n - r * (k - 1)) :
+  ¬TopComb.FamilyColorable r c {σ | σ ∈ TopComb.kSets n k ∧ TopComb.IsStable 3 σ}
+TopComb.familyChromatic_threeStable_kSets {r n k : ℕ} (hr : 4 ≤ r) (h6 : r ≠ 6) (h12 : r ≠ 12) (hk : 1 ≤ k)
+  (hn : r * k ≤ n) (h4 : r = 4 → n % 2 = 0 ∨ k % 3 ≠ 2) :
+  TopComb.familyChromatic r {σ | σ ∈ TopComb.kSets n k ∧ TopComb.IsStable 3 σ} = (n - r * (k - 1) + r - 2) / (r - 1)
 TopComb.exists_hypergraphColorable {V : Type} [Fintype V] (H : Set (Finset V)) (hH : ∀ e ∈ H, 2 ≤ e.card) :
   ∃ c, TopComb.HypergraphColorable H c
 TopComb.hypergraphColorable_chromatic {V : Type} [Fintype V] (H : Set (Finset V)) (hH : ∀ e ∈ H, 2 ≤ e.card) :
@@ -723,6 +795,25 @@ TopComb.not_exists_affine_J_map_Wne {r N d : ℕ} (hr : 1 ≤ r) (hN : (r - 1) *
   ¬∃ g, TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.J r N) (TopComb.Wne r d) ⇑g
 TopComb.not_exists_affine_complete_boxMap {r c : ℕ} (hr : 2 ≤ r) (hc : 2 ≤ c) :
   ¬∃ g, TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.boxSpace r {e | e.card = r}) (TopComb.Wne r (c - 1)) ⇑g
+TopComb.groupDeletedJoin.{u_3, u_4} (G : Type u_3) (V : Type u_4) [Fintype G] [Fintype V] : Set (G → V → ℝ)
+TopComb.partShift.{u_1, u_3} {G : Type u_1} [Group G] {α : Type u_3} (g : G) (x : G → α) : G → α
+TopComb.exists_zero_of_affine_groupDeletedJoin.{u_1, u_2, u_3} {G : Type u_1} {V : Type u_2} {U : Type u_3} [Group G]
+  [Fintype G] [Fintype V] [AddCommGroup U] [Module ℝ U] [FiniteDimensional ℝ U] (ρ : Representation ℝ G U)
+  (hfix : ∀ (u : U), (∀ (g : G), (ρ g) u = u) → u = 0) (hdim : Module.finrank ℝ U + 1 ≤ Fintype.card V)
+  (f : (G → V → ℝ) →ᵃ[ℝ] U)
+  (heq : ∀ (g : G), ∀ x ∈ TopComb.groupDeletedJoin G V, f (TopComb.partShift g x) = (ρ g) (f x)) :
+  ∃ x ∈ TopComb.groupDeletedJoin G V, f x = 0
+TopComb.exists_deletedJoinMap_of_constraint.{u_1} {n r : ℕ} {G E : Type} [Group G] [Fintype G] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [TietzeExtension E] (α : G →* Equiv.Perm (Fin r)) (ρ : G →* E ≃ₗᵢ[ℝ] E) {K L : TopComb.Cx n}
+  {E' : Type u_1} [Zero E'] (φ : (Fin r → Fin (n + 1) → ℝ) → E')
+  (hφ : ∀ z ∈ TopComb.deletedJoin r L, φ z = 0 → z ∈ TopComb.deletedJoin r K) (f : (Fin r → Fin (n + 1) → ℝ) → E)
+  (hf : ContinuousOn f (TopComb.deletedJoin r K))
+  (he : ∀ (g : G), ∀ z ∈ TopComb.deletedJoin r K, f (TopComb.tupAct (α g) z) = (ρ g) (f z))
+  (hne : ∀ z ∈ TopComb.deletedJoin r K, f z ≠ 0) :
+  ∃ F,
+    Continuous F ∧
+      (∀ (g : G) (z : Fin r → Fin (n + 1) → ℝ), F (TopComb.tupAct (α g) z) = (ρ g) (F z)) ∧
+        Set.EqOn F f (TopComb.deletedJoin r K) ∧ ∀ z ∈ TopComb.deletedJoin r L, (F z, φ z) ≠ 0
 TopComb.deletedJoinVertex {r N : ℕ} (i : Fin r) (v : Fin (N + 1)) : Fin r → Fin (N + 1) → ℝ
 TopComb.deletedJoinVertex_mem_J {r N : ℕ} (i : Fin r) (v : Fin (N + 1)) : TopComb.deletedJoinVertex i v ∈ TopComb.J r N
 TopComb.tupAct_deletedJoinVertex {r N : ℕ} (π : Equiv.Perm (Fin r)) (i : Fin r) (v : Fin (N + 1)) :
@@ -1011,10 +1102,10 @@ TopComb.Polytope.card_eq_of_mem_minNonfaces.{u_1} {E : Type u_1} [NormedAddCommG
   (hn : TopComb.Polytope.IsNeighborly p d) (hint : (interior (TopComb.Polytope.hull p)).Nonempty)
   (hN : 2 * d + 2 ≤ N + 1) {σ : Finset (Fin (N + 1))}
   (hσ : σ ∈ (TopComb.Polytope.boundaryCx p).minNonfaces (TopComb.Cx.full N)) : σ.card = d + 1
-TopComb.perlesSigronInput (n : ℕ) : TopComb.PerlesSigronInput n
+TopComb.exists_strongGenPos (n : ℕ) : TopComb.PerlesSigronStatement n
 TopComb.isClosed_occurs {r n : ℕ} (c : Fin n → Fin r) (M d : ℕ) : IsClosed {x | TopComb.Occurs c x}
-TopComb.porInput_one (d : ℕ) : TopComb.PorInput 1 d
-TopComb.porInput (r d : ℕ) : TopComb.PorInput r d
+TopComb.porInput_one (d : ℕ) : TopComb.PorStatement 1 d
+TopComb.exists_dense_occurs_of_colorful (r d : ℕ) : TopComb.PorStatement r d
 TopComb.occurs_of_generic {r d : ℕ} (hr : 2 ≤ r) {c : Fin ((r - 1) * (d + 1) + 1) → Fin r}
   (hc : TopComb.Colorful r d c) :
   ∃ M, ∀ (x : Fin M → Fin d → ℝ), (∀ p ≤ d + 1, TopComb.GP p (TopComb.lift x)) → TopComb.Occurs c x

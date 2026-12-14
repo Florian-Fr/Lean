@@ -13,7 +13,7 @@ The product homotopy `H^{×r}` avoids the diagonal on the codimension-two skelet
 the equivariant difference cochain `d(f, H, g)`. By [MW14, Lem. 41(b)] its value on a
 codimension-one cell `τ` is the intersection number `H^{×r}(I × τ) · D_r(ℝ^d)`
 [paper, (eq:d(tau))]. This statement, in a form that counts crossings, is
-`DifferenceCochainInput` (`PLTop/Crossing.lean`; proved: `differenceCochainInput`).
+`DifferenceCochainStatement` (`PLTop/Crossing.lean`; proved: `exists_difference_cochain`).
 
 `homInterPts H τ` is the set of coincidences of `H^{×r}` on `I × τ`.
 

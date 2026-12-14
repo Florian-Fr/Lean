@@ -37,7 +37,7 @@ variable {r : ℕ}
 `d' = lower r ((r - 1) d)` is the balanced tuple with sum `(r - 1)d`. This is the core of the
 proof of the balanced AP-conjecture [paper, Thm. 8.1]. -/
 theorem not_exists_srMap_PiSet_lower {d : ℕ} (hr : 2 ≤ r) (hpp : IsPrimePow r)
-    (oz : OzaydinInput r (d + 1)) :
+    (oz : OzaydinStatement r (d + 1)) :
     ¬ ∃ g, IsSrMap tupAct tupAct (PiSet r ((r - 1) * (d + 2)) (lower r ((r - 1) * d)))
       (Wne r d) g := by
   rintro ⟨g, hg⟩
@@ -68,7 +68,7 @@ theorem not_exists_srMap_PiSet_lower {d : ℕ} (hr : 2 ≤ r) (hpp : IsPrimePow 
 `𝓗 → W_r^{⊕d} ∖ 0`. -/
 theorem not_exists_srMap_of_le_sum_dhat {d N : ℕ} (hr : 2 ≤ r) {dd : Fin r → ℕ}
     (hmono : Monotone dd) (hge : (r - 1) * d ≤ ∑ i, dhat dd i) (hN : (r - 1) * (d + 2) ≤ N)
-    (hpp : IsPrimePow r) (oz : OzaydinInput r (d + 1)) :
+    (hpp : IsPrimePow r) (oz : OzaydinStatement r (d + 1)) :
     ¬ ∃ F, IsSrMap hAct tupAct (Hocolim r N dd) (Wne r d) F := by
   rintro ⟨F, hF⟩
   -- Step 1: `g = F ∘ Ψ` (Prop. 8.1); then steps 2–5.

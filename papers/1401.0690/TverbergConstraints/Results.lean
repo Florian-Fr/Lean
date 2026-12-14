@@ -13,7 +13,8 @@ constraints*, Bull. London Math. Soc. 46 (2014), 953–967, arXiv:1401.0690, num
 Theorems, lemmas and corollaries are numbered by section; definitions, remarks and examples have
 global counters. The package proves every numbered theorem, lemma and corollary of Sections 3–9;
 Theorems 9.2 and 9.3 use the optimal colored Tverberg theorem (Theorem 9.1), which the library
-proves (`TopComb.optimal_colored_tverberg_simplex`, `TopComb.bmzInput`); see the package README.
+proves (`TopComb.optimal_colored_tverberg_simplex`, `TopComb.exists_colored_tverberg_partition`);
+see the package README.
 
 This module holds the statements that are short terms over the library:
 

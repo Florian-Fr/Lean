@@ -125,8 +125,8 @@ def stdF (n m : ℕ) (x : Pt n) : Fin m → (Fin 2 → ZMod 2) → ℝ :=
 /-- The zero map to `(ℝ^e)²`. -/
 def zeroG (n e : ℕ) (_x : Pt n) : Fin 2 → Fin e → ℝ := 0
 
-theorem walshSign_add_one (a : ZMod 2) : walshSign (a + 1) = -walshSign a := by
-  rw [walshSign_add, walshSign_one, mul_neg_one]
+theorem walshSign_add_one (a : ZMod 2) : walshSign (a + 1) = -walshSign a :=
+  Products.walshSign_add_one a
 
 theorem sum_walshSign_add : ∑ β : Fin 2 → ZMod 2, walshSign (β 0 + β 1) = 0 := by
   have h := walsh_translate (fun _ : Fin 2 → ZMod 2 => (1 : ℝ)) (0 : Fin 2) Finset.univ

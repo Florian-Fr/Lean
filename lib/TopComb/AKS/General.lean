@@ -8,12 +8,12 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 @[expose] public section
 
 /-!
-# `AKSInput r` for every `r`
+# `AKSStatement r` for every `r`
 
 * `choose_pow_mul_modEq`: `C(p^a m, p^a) ≡ m (mod p)` (Lucas);
 * `exists_binom_comb`: if `r ≥ 2` is not a prime power, then `1 + ∑_{k=1}^{r-1} c_k C(r, k) = 0`
   for some integers `c_k`;
-* `aksInput`: `AKSInput r` for every `r`.
+* `exists_srMap_offDiag_of_not_isPrimePow`: `AKSStatement r` for every `r`.
 
 The proof follows §3 of [AKS] (Avvakumov–Karasev–Skopenkov, arXiv:1908.08731). The identity of
 `exists_binom_comb` gives an `𝔖_r`-equivariant self-map of `S(W_r ⊕ W_r)` of degree `0`
@@ -88,7 +88,7 @@ theorem exists_binom_comb {r : ℕ} (hr : 2 ≤ r) (hnp : ¬ IsPrimePow r) :
   exact hpm ((Nat.modEq_zero_iff_dvd.1 (hmod.symm.trans (Nat.modEq_zero_iff_dvd.2 h))))
 
 /-- **(AKS_r)**, proved for every `r`. -/
-theorem aksInput (r : ℕ) : AKSInput r := by
+theorem exists_srMap_offDiag_of_not_isPrimePow (r : ℕ) : AKSStatement r := by
   intro hr hnp U _ _ K h1 h2 h3 h4
   obtain ⟨c, hc⟩ := exists_binom_comb hr hnp
   -- steps: `|c j|` copies of size `j + 1`, twisted iff `c j > 0`
@@ -125,5 +125,7 @@ theorem aksInput (r : ℕ) : AKSInput r := by
       push_cast
       rw [abs_of_nonpos (not_lt.1 hj)]
       ring
+
+@[deprecated (since := "2026-12-13")] alias aksInput := exists_srMap_offDiag_of_not_isPrimePow
 
 end TopComb.AKS

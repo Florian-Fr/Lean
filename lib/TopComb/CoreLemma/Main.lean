@@ -16,7 +16,7 @@ family of distinct sets `L_j ⊆ U` with `#L_j ≤ d` whose open simplices (equi
 cones of the lifted points `(p u, 1)`) share a point meets transversally,
 `dim ⋂ⱼ span (p(L_j), 1) + (#κ - 1)(d + 1) ≤ ∑ⱼ #L_j`, are dense.
 
-The statement is, verbatim, `TransverseInput d` of `PLApprox/Transverse.lean`
+The statement is, verbatim, `TransverseStatement d` of `PLApprox/Transverse.lean`
 (`∀ ι U, Dense {p | PLApprox.TransverseAt U p}` with `TransverseAt` unfolded).
 
 Proof (following the upper bound of Brakensiek–Gopi–Makam [arXiv:2206.05256, Thm. 1.16]):
@@ -422,7 +422,7 @@ theorem exists_dense_all :
     omega
   exact hOP ⟨⟨k, hk⟩, A⟩ p (hp _ (mem_univ _)) hsz hinj hv
 
-/-- **The Core Lemma.** This is `TransverseInput d` (`PLApprox/Transverse.lean`) with
+/-- **The Core Lemma.** This is `TransverseStatement d` (`PLApprox/Transverse.lean`) with
 `TransverseAt` unfolded. -/
 theorem coreLemma_dense (d : ℕ) :
     ∀ (ι : Type) (U : Finset ι), Dense {p : ι → Fin d → ℝ |

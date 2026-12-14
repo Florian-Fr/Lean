@@ -2,7 +2,7 @@ module
 
 public import TopComb.Basic.Continuity
 public import TopComb.Index.Antipodal
-public import TopComb.Index.Products.Hopf
+public import TopComb.BorsukUlam
 public import TopComb.Prescribable.Complex
 public import TopComb.Tverberg.Constraints.Crosspolytope
 
@@ -159,10 +159,8 @@ theorem crossNormalize_mem {M : ℕ} {z : Fin (M + 1) → ℝ} (hz : z ≠ 0) :
 
 open Examples
 
-theorem sphere_vector_ne_zero {p : ℕ} (x : Sphere p) : x.val ≠ 0 := by
-  intro h
-  have := x.property
-  simp [h] at this
+theorem sphere_vector_ne_zero {p : ℕ} (x : Sphere p) : x.val ≠ 0 :=
+  ne_zero_of_mem_unit_sphere x
 
 /-- The coordinates `(x₀, …, x_p)` of a point of the sphere do not all vanish. -/
 theorem sphere_coords_ne_zero {p : ℕ} (x : Sphere p) : (fun i => x.val i) ≠ 0 := fun h =>
@@ -568,15 +566,10 @@ theorem exists_pattern_of_odd {n M : ℕ} (A : Fin (M + 1) → Set (Sphere n))
   have hφ0 : ∀ y, φ y ≠ 0 := coverMap_ne_zero hδ hne (hthick δ (min_le_right _ _)) fun y => by
     obtain ⟨i, hi⟩ := hcov y; exact ⟨i, hi⟩
   have hφodd : ∀ y, φ (-y) = -φ y := coverMap_apply_of_infDist hd₁ hd₂
-  let F : C(Sphere n, EuclideanSpace ℝ (Fin n)) :=
-    ⟨fun y => (EuclideanSpace.equiv (Fin n) ℝ).symm (f (φ y)),
-      (EuclideanSpace.equiv (Fin n) ℝ).symm.continuous.comp
-        (hf.comp_continuous (continuous_coverMap _ _ _) hφ0)⟩
-  obtain ⟨y, hy⟩ := oddSphere_zero F fun y => by
-    change (EuclideanSpace.equiv (Fin n) ℝ).symm (f (φ (-y))) =
-      -(EuclideanSpace.equiv (Fin n) ℝ).symm (f (φ y))
-    rw [hφodd, hodd _ (hφ0 y), map_neg]
-  have hfy : f (φ y) = 0 := (EuclideanSpace.equiv (Fin n) ℝ).symm.map_eq_zero_iff.1 hy
+  obtain ⟨y, hfy⟩ := BorsukUlam.exists_zero_of_odd le_rfl
+    (hf.comp_continuous (continuous_coverMap _ _ _) hφ0) fun y => by
+      change f (φ (-y)) = -f (φ y)
+      rw [hφodd, hodd _ (hφ0 y)]
   refine ⟨_, _, hP _ (hφ0 y) hfy, y, fun i hi => ?_, fun i hi => ?_⟩
   · exact thickening_mono (min_le_left _ _) _
       (mem_thickening_of_coverMap_pos hne (mem_posSupp.1 hi))

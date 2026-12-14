@@ -29,7 +29,7 @@ theorem theorem_9_2 {r d N ℓ k : ℕ} (hprime : Nat.Prime r)
     (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f (Simplex N)) :
     ∃ σ : Fin r → Finset (Fin (N + 1)), IsTvPartition f σ ∧
       ∀ i, Set.InjOn col (σ i : Set (Fin (N + 1))) :=
-  (bmzInput hprime (d + k)).mixed hprime.two_le col hsmall hlarge
+  (exists_colored_tverberg_partition hprime (d + k)).mixed hprime.two_le col hsmall hlarge
     ((mixed_mass_condition_iff hprime.two_le _).mp hmass) f hf
 
 end TverbergConstraints

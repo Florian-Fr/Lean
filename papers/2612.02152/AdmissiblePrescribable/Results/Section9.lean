@@ -32,9 +32,9 @@ not in `Results/Final.lean`:
   (`TopComb.isConnBelow_poly_cycPre`);
 * `theorem_9_8_basuGhosh`: the remark after Theorem 9.8 (Basu–Ghosh), for `r` not a prime power
   and `d ≥ 4`: an `𝔖_r`-map `[r]^{*(n+1)} → S(W_r^{⊕d})` for every `n`, from the library's
-  `𝔖_r`-maps on deleted products (Avvakumov–Karasev–Skopenkov, `TopComb.AKS.aksInput`) and the
-  deleted-join lift (`TopComb.exists_srMap_Sigma_of_Pi`), and hence a continuous map that collapses
-  no `ℤ/r`-orbit.
+  `𝔖_r`-maps on deleted products (Avvakumov–Karasev–Skopenkov,
+  `TopComb.AKS.exists_srMap_offDiag_of_not_isPrimePow`) and the deleted-join lift
+  (`TopComb.exists_srMap_Sigma_of_Pi`), and hence a continuous map that collapses no `ℤ/r`-orbit.
 -/
 
 noncomputable section
@@ -238,7 +238,7 @@ theorem theorem_9_8_basuGhosh (hr : 2 ≤ r) (hnpp : ¬ IsPrimePow r) (hd : 4 �
         ∀ z ∈ J r n, ¬ CollapsesOrbit f z := by
   obtain ⟨e, rfl⟩ : ∃ e, d = e + 1 := ⟨d - 1, by omega⟩
   obtain ⟨g₀, hg₀⟩ := exists_srMap_PiSet_SW_of_not_isPrimePow (N := n) (d := e) hr (by omega)
-    (fun _ => n) hnpp (AKS.aksInput r)
+    (fun _ => n) hnpp (AKS.exists_srMap_offDiag_of_not_isPrimePow r)
   obtain ⟨L, hL⟩ := exists_srMap_Sigma_of_Pi (by omega) (hg₀.mono subset_rfl SW_subset_Wne)
   rw [sigmaSet_const_eq_J] at hL
   have : NeZero r := ⟨by omega⟩

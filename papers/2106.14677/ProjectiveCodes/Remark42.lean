@@ -5,6 +5,7 @@ public import ProjectiveCodes.Moments
 public import TopComb.OddMaps.LatticeCodes
 public import TopComb.OddMaps.Hexacosichoron
 public import TopComb.OddMaps.CaratheodoryRips
+public import TopComb.Rips.OrthogonalCircles
 
 @[expose] public section
 
@@ -25,6 +26,10 @@ and Lemma 2.1, applied to the symmetric trigonometric moment curve as a continuo
 unit circle (`TopComb.Circle.smOnCircle`), gives the matching lower bound for `c_{2k}(S¹)`, so
 `c_{2k}(S¹) = 2πk/(2k+1)` (`caraNum_circle_even`). The circle critical-scale bound supplies the
 upper bound in odd degree, giving `c_{2k+1}(S¹) = 2πk/(2k+1)` (`remark_4_2_circle`).
+
+Orthogonal circle samples give `c_{2kd+2d−1}(S^{2d−1}) ≤ 2πk/(2k+1)` for every `d ≥ 1`,
+the bound from arXiv:1907.06276 cited in Remark 4.2. Its specialization at `d = 2`, `k = 14`
+is `c₅₉(S³) ≤ π − π/29`.
 -/
 
 noncomputable section
@@ -142,5 +147,19 @@ theorem le_caraNum_circle_odd (k : ℕ) : 2 * π * k / (2 * k + 1) ≤ caraNum 1
 theorem remark_4_2_circle (k : ℕ) :
     caraNum 1 (2 * k + 1) = 2 * π * k / (2 * k + 1) :=
   le_antisymm (caraNum_circle_odd_le k) (le_caraNum_circle_odd k)
+
+/-! ### Odd spheres -/
+
+/-- Remark 4.2 of arXiv:2106.14677, the bound cited from arXiv:1907.06276:
+`c_{2kd+2d−1}(S^{2d−1}) ≤ 2πk/(2k+1)` for `d ≥ 1`. -/
+theorem remark_4_2_odd_sphere (k : ℕ) {d : ℕ} (hd : 1 ≤ d) :
+    caraNum (2 * d - 1) (2 * k * d + 2 * d - 1) ≤ 2 * π * k / (2 * k + 1) :=
+  (caraNum_le_cnk (2 * d - 1) (2 * k * d + 2 * d - 1)).trans (cnk_sphere_odd_le k hd)
+
+/-- Remark 4.2 of arXiv:2106.14677, the comparison with the 600-cell bound:
+`c₅₉(S³) ≤ π − π/29`, from the cited odd-sphere bound with `d = 2` and `k = 14`. -/
+theorem remark_4_2_hexacosichoron_circles : caraNum 3 59 ≤ π - π / 29 := by
+  have h := remark_4_2_odd_sphere 14 (d := 2) (by norm_num)
+  convert h using 1; norm_num; ring
 
 end ProjectiveCodes

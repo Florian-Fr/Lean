@@ -4,6 +4,7 @@ import TopComb.Index.Conn
 import TopComb.Index.Relations
 import TopComb.Index.GroupRelations
 import TopComb.Index.Use
+import TopComb.Index.Spaces
 import TopComb.Index.JoinMaps
 import TopComb.Index.JoinQuotient
 import TopComb.Index.JoinRealization
@@ -485,3 +486,66 @@ the results it checks, not the root `TopComb`. -/
 /-- info: 'TopComb.FlagComplex.continuous_action' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.FlagComplex.continuous_action
+
+-- The k-skeleton of the cross-polytope has index k (Index/Spaces.lean).
+#check TopComb.Z2.ind_crossSkeleton
+
+/-- info: 'TopComb.Z2.ind_crossSkeleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.ind_crossSkeleton
+
+-- The k-skeleton of the cross-polytope has height k (Index/Spaces.lean).
+#check TopComb.Z2.ht_crossSkeleton
+
+/-- info: 'TopComb.Z2.ht_crossSkeleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.ht_crossSkeleton
+
+-- The two-fold deleted join of a simplex has height N (Index/Spaces.lean).
+#check TopComb.Z2.ht_simplexDeletedJoin
+
+/-- info: 'TopComb.Z2.ht_simplexDeletedJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.ht_simplexDeletedJoin
+
+-- The deleted join of the n-skeleton of the (2n+2)-simplex has index at most 2n + 1 (Index/Spaces.lean).
+#check TopComb.Z2.indexLE_skeletonDeletedJoin
+
+/-- info: 'TopComb.Z2.indexLE_skeletonDeletedJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.indexLE_skeletonDeletedJoin
+
+-- Stiefel manifolds: coindex at least n - k (Index/Spaces.lean).
+#check TopComb.Z2.coindexGE_stiefel
+
+/-- info: 'TopComb.Z2.coindexGE_stiefel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.coindexGE_stiefel
+
+-- Stiefel manifolds: index at most n - 1 (Index/Spaces.lean).
+#check TopComb.Z2.indexLE_stiefel
+
+/-- info: 'TopComb.Z2.indexLE_stiefel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.indexLE_stiefel
+
+-- Conf_2(R^(k+1)) has index at most k (Index/Spaces.lean).
+#check TopComb.Z2.indexLE_confTwo
+
+/-- info: 'TopComb.Z2.indexLE_confTwo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.indexLE_confTwo
+
+-- Conf_2(R^(k+1)) has coindex at least k (Index/Spaces.lean).
+#check TopComb.Z2.coindexGE_confTwo
+
+/-- info: 'TopComb.Z2.coindexGE_confTwo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.coindexGE_confTwo
+
+-- Boundaries of centrally symmetric convex bodies are antipodal spheres (Index/Spaces.lean).
+#check TopComb.Z2.exists_equivariantMaps_symmFrontier
+
+/-- info: 'TopComb.Z2.exists_equivariantMaps_symmFrontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.exists_equivariantMaps_symmFrontier

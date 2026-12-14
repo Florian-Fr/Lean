@@ -12,17 +12,17 @@ public import TopComb.Prescribable.Complex
 * `theorem_7_1`: for `r ≥ 2`, `d₁ ≤ ⋯ ≤ d_r ≤ d - 2`, `d_r ≥ 3` and `∑ dᵢ = (r-1)d`, a complex
   `K` admits a continuous `f : |K| → ℝ^d` with `f(σ₁) ∩ ⋯ ∩ f(σ_r) = ∅` for all pairwise disjoint
   faces with `dim σᵢ = dᵢ` iff there is an `𝔖_r`-map `Π_r^{d₁,…,d_r}(K) → S(W_r^{⊕d})`.
-  * (1) ⇒ (2) (`exists_srMap_of_noCoincidenceEq`) needs only `PLApproxInput`: the condition is
+  * (1) ⇒ (2) (`exists_srMap_of_noCoincidenceEq`) needs only `PLApproxStatement`: the condition is
     open (`exists_pos_noCoincidenceEq_of_near`), so a general-position approximation keeps it,
     and the test map of the approximation is nonzero.
   * (2) ⇒ (1) (`exists_noCoincidence_of_srMap`) gives `dim σᵢ ≤ dᵢ`. Restrict to the
-    `d_r`-skeleton (`PiK_skel`), take a general-position map, then `ObstructionInput`,
+    `d_r`-skeleton (`PiK_skel`), take a general-position map, then `ObstructionStatement`,
     `corollary_5_2` (`FingerMove`) and `exists_noCoincidence_of_phi_eq_zero`
     (`GlobalDisjunction`), and extend back to `|K|` (`exists_continuous_extension`).
 * `theorem_1_6_b`: Theorem 1.6 (b), the same with `2 ≤ dᵢ`, `d ≥ 5` and `dim σᵢ ≤ dᵢ`.
 * `theorem_7_2`: for unbalanced such tuples every `K` admits such an `f` (Theorem 3.1 gives the
   `𝔖_r`-map); `theorem_7_2_of_not_isPrimePow`: also for balanced tuples if `r` is not a prime
-  power (`AKSInput`).
+  power (`AKSStatement`).
 * `theorem_1_4_b`, `theorem_1_2_ii_b`: failure of the topological AP-conjecture in this range when
   the balanced replacement is not admissible or `r` is not a prime power;
   `not_topAPConjecture_of_codim2_3_8`: the instance `r = 3`, `d = 8`, `(4, 6, 6)`, outside the
@@ -30,10 +30,11 @@ public import TopComb.Prescribable.Complex
 
 The paper's `⌊d/2⌋ ≤ d₁` (in Theorems 7.1 and 7.2) is not assumed; see the remark after
 [paper, Thm. 7.1] and `TopComb/PL/Moves.lean`. `FingerMove` and `GlobalDisjunction` are the paper's
-own Lemma 5.1 and Theorem 6.1. They enter here as hypotheses, like `PLApproxInput` and
-`ObstructionInput`. All four are proved (`fingerMove_unconditional`, `Final.theorem_6_1`,
-`plApproxInput`, `obstructionInput`). `Results/Codim2Cited.lean` derives Lemma 5.1 and Theorem 6.1
-from the inputs `Codim2Inputs`, and `Results/Final.lean` states the final forms.
+own Lemma 5.1 and Theorem 6.1. They enter here as hypotheses, like `PLApproxStatement` and
+`ObstructionStatement`. All four are proved (`fingerMove_unconditional`, `Final.theorem_6_1`,
+`exists_isGP_isStrongGP_approx`, `isEqCoboundary_phi_of_exists_srMap`). `Results/Codim2Cited.lean`
+derives Lemma 5.1 and Theorem 6.1 from the inputs `Codim2Inputs`, and `Results/Final.lean` states
+the final forms.
 -/
 
 noncomputable section
@@ -126,8 +127,8 @@ theorem exists_pos_noCoincidenceEq_of_near {K : Cx N} {dd : Fin r → ℕ}
 `f(σ₁) ∩ ⋯ ∩ f(σ_r) = ∅` for pairwise disjoint faces with `dim σᵢ = dᵢ`, then there is an
 `𝔖_r`-map `Π_r^{d₁,…,d_r}(K) → S(W_r^{⊕d})`. A general-position approximation keeps the open
 condition, has no coincidences on the cells of dimension `< (r-1)d`, and so its test map works.
-Only `PLApproxInput` is needed. -/
-theorem exists_srMap_of_noCoincidenceEq (pl : PLApproxInput r d) (hr : 2 ≤ r)
+Only `PLApproxStatement` is needed. -/
+theorem exists_srMap_of_noCoincidenceEq (pl : PLApproxStatement r d) (hr : 2 ≤ r)
     {dd : Fin r → ℕ} (hdd : ∀ i, dd i ≤ d) (hsum : ∑ i, dd i = (r - 1) * d) (K : Cx N)
     {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (hf : ContinuousOn f K.space)
     (hno : NoCoincidenceEq K dd f) :
@@ -145,7 +146,8 @@ theorem exists_srMap_of_noCoincidenceEq (pl : PLApproxInput r d) (hr : 2 ≤ r)
 /-- **Theorem 7.1, (2) ⇒ (1)** [paper], with `dim σᵢ ≤ dᵢ` as at the end of the paper's proof:
 an `𝔖_r`-map `Π_r^{d₁,…,d_r}(K) → S(W_r^{⊕d})` yields a continuous `f : |K| → ℝ^d` with
 `f(σ₁) ∩ ⋯ ∩ f(σ_r) = ∅` for all pairwise disjoint faces with `dim σᵢ ≤ dᵢ`. -/
-theorem exists_noCoincidence_of_srMap_at (pl : PLApproxInput r d) (ob : ObstructionInput r d)
+theorem exists_noCoincidence_of_srMap_at (pl : PLApproxStatement r d)
+    (ob : ObstructionStatement r d)
     (fm : FingerMove r d) {dd : Fin r → ℕ} (gd : GlobalDisjunctionAt r d dd) (hr : 2 ≤ r)
     (hmono : Monotone dd) (hdd : ∀ i, dd i + 2 ≤ d) (hsum : ∑ i, dd i = (r - 1) * d) (K : Cx N)
     (hg : ∃ g : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin d → ℝ,
@@ -180,7 +182,7 @@ theorem exists_noCoincidence_of_srMap_at (pl : PLApproxInput r d) (ob : Obstruct
 
 /-- **Theorem 7.1, (2) ⇒ (1)**, from `GlobalDisjunction` (`exists_noCoincidence_of_srMap_at`, which
 uses Theorem 6.1 only for `dd`). -/
-theorem exists_noCoincidence_of_srMap (pl : PLApproxInput r d) (ob : ObstructionInput r d)
+theorem exists_noCoincidence_of_srMap (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
     (fm : FingerMove r d) (gd : GlobalDisjunction r d) (hr : 2 ≤ r) {dd : Fin r → ℕ}
     (hmono : Monotone dd) (hdd : ∀ i, dd i + 2 ≤ d) (h3 : ∃ i, 3 ≤ dd i)
     (hsum : ∑ i, dd i = (r - 1) * d) (K : Cx N)
@@ -198,7 +200,8 @@ iff there is an `𝔖_r`-map `Π_r^{d₁,…,d_r}(K) → S(W_r^{⊕d})`. The pap
 `⌊d/2⌋ ≤ d₁`, which is not needed (remark after Thm. 7.1).
 
 Superseded by `Final.theorem_7_1` (`Results/Final.lean`), the final form. -/
-theorem theorem_7_1 (pl : PLApproxInput r d) (ob : ObstructionInput r d) (fm : FingerMove r d)
+theorem theorem_7_1 (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
+    (fm : FingerMove r d)
     (gd : GlobalDisjunction r d) (hr : 2 ≤ r) {dd : Fin r → ℕ} (hmono : Monotone dd)
     (hdd : ∀ i, dd i + 2 ≤ d) (h3 : ∃ i, 3 ≤ dd i) (hsum : ∑ i, dd i = (r - 1) * d) (K : Cx N) :
     (∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidenceEq K dd f) ↔
@@ -216,7 +219,8 @@ theorem theorem_7_1 (pl : PLApproxInput r d) (ob : ObstructionInput r d) (fm : F
 (from `f` to the `𝔖_r`-map) needs no hypotheses (`exists_srMap_of_noCoincidence`).
 
 Superseded by `Final.theorem_1_6_b` (`Results/Final.lean`), the final form. -/
-theorem theorem_1_6_b (pl : PLApproxInput r d) (ob : ObstructionInput r d) (fm : FingerMove r d)
+theorem theorem_1_6_b (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
+    (fm : FingerMove r d)
     (gd : GlobalDisjunction r d) (hr : 2 ≤ r) (hd : 5 ≤ d) {dd : Fin r → ℕ} (hmono : Monotone dd)
     (hdd : ∀ i, 2 ≤ dd i ∧ dd i + 2 ≤ d) (hsum : ∑ i, dd i = (r - 1) * d) (K : Cx N) :
     (∃ g : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin d → ℝ,
@@ -238,7 +242,8 @@ theorem theorem_1_6_b (pl : PLApproxInput r d) (ob : ObstructionInput r d) (fm :
 `⌊d/2⌋ ≤ d₁`, which is not needed.
 
 Superseded by `Final.theorem_7_2` (`Results/Final.lean`), the final form. -/
-theorem theorem_7_2 (pl : PLApproxInput r d) (ob : ObstructionInput r d) (fm : FingerMove r d)
+theorem theorem_7_2 (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
+    (fm : FingerMove r d)
     (gd : GlobalDisjunction r d) (hr : 2 ≤ r) {dd : Fin r → ℕ} (hmono : Monotone dd)
     (hdd : ∀ i, dd i + 2 ≤ d) (h3 : ∃ i, 3 ≤ dd i) (hsum : ∑ i, dd i = (r - 1) * d)
     (hunb : ¬ TopComb.Balanced dd) (K : Cx N) :
@@ -247,12 +252,12 @@ theorem theorem_7_2 (pl : PLApproxInput r d) (ob : ObstructionInput r d) (fm : F
     (theorem_3_1_cx hr (hsum ▸ sum_dhat_lt_of_not_balanced hunb) K)
 
 /-- [paper, remark after Thm. 7.2]: if `r` is not a prime power, the conclusion of Theorem 7.2
-holds without assuming `dd` unbalanced; the `𝔖_r`-map comes from `AKSInput` (the paper cites
+holds without assuming `dd` unbalanced; the `𝔖_r`-map comes from `AKSStatement` (the paper cites
 Özaydin).
 
 Superseded by `Final.theorem_7_2_of_not_isPrimePow` (`Results/Final.lean`), the final form. -/
-theorem theorem_7_2_of_not_isPrimePow (pl : PLApproxInput r d) (ob : ObstructionInput r d)
-    (fm : FingerMove r d) (gd : GlobalDisjunction r d) (aks : AKSInput r) (hr : 2 ≤ r)
+theorem theorem_7_2_of_not_isPrimePow (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
+    (fm : FingerMove r d) (gd : GlobalDisjunction r d) (aks : AKSStatement r) (hr : 2 ≤ r)
     (hnpp : ¬ IsPrimePow r) {dd : Fin r → ℕ} (hmono : Monotone dd) (hdd : ∀ i, dd i + 2 ≤ d)
     (h3 : ∃ i, 3 ≤ dd i) (hsum : ∑ i, dd i = (r - 1) * d) (K : Cx N) :
     ∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidence K dd f := by
@@ -265,7 +270,7 @@ theorem theorem_7_2_of_not_isPrimePow (pl : PLApproxInput r d) (ob : Obstruction
 /-- The codimension-2 counterexample step: if `Π_{N,r}^{d₁,…,d_r} → S(W_r^{⊕d})` has an
 `𝔖_r`-map for every `N`, then `dd` is not topologically Tverberg prescribable (Theorem 7.1 for
 `K = Δ_N`), using Theorem 6.1 only for `dd`. -/
-theorem not_topPrescribable_of_srMap_at (pl : PLApproxInput r d) (ob : ObstructionInput r d)
+theorem not_topPrescribable_of_srMap_at (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
     (fm : FingerMove r d) {dd : Fin r → ℕ} (gd : GlobalDisjunctionAt r d dd) (hr : 2 ≤ r)
     (hmono : Monotone dd) (hdd : ∀ i, dd i + 2 ≤ d) (hsum : ∑ i, dd i = (r - 1) * d)
     (hg : ∀ N : ℕ, ∃ g : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin d → ℝ,
@@ -279,7 +284,8 @@ theorem not_topPrescribable_of_srMap_at (pl : PLApproxInput r d) (ob : Obstructi
 
 /-- The codimension-2 counterexample step from `GlobalDisjunction`
 (`not_topPrescribable_of_srMap_at`). -/
-theorem not_topPrescribable_of_srMap_codim2 (pl : PLApproxInput r d) (ob : ObstructionInput r d)
+theorem not_topPrescribable_of_srMap_codim2 (pl : PLApproxStatement r d)
+    (ob : ObstructionStatement r d)
     (fm : FingerMove r d) (gd : GlobalDisjunction r d) (hr : 2 ≤ r) {dd : Fin r → ℕ}
     (hmono : Monotone dd) (hdd : ∀ i, dd i + 2 ≤ d) (h3 : ∃ i, 3 ≤ dd i)
     (hsum : ∑ i, dd i = (r - 1) * d)
@@ -294,8 +300,8 @@ theorem not_topPrescribable_of_srMap_codim2 (pl : PLApproxInput r d) (ob : Obstr
 (`GlobalDisjunctionAt`).
 
 Superseded by `Final.theorem_1_4_b` (`Results/Final.lean`), the final form. -/
-theorem theorem_1_4_b_at (pl : PLApproxInput r d) (ob : ObstructionInput r d)
-    (fm : FingerMove r d) {dd : Fin r → ℕ} (gd : GlobalDisjunctionAt r d dd) (aks : AKSInput r)
+theorem theorem_1_4_b_at (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
+    (fm : FingerMove r d) {dd : Fin r → ℕ} (gd : GlobalDisjunctionAt r d dd) (aks : AKSStatement r)
     (hr : 2 ≤ r) (hd : 3 ≤ d) (hadm : Admissible r d dd) (hrange : ∀ i, dd i + 2 ≤ d)
     (hsum : ∑ i, dd i = (r - 1) * d) (h : ¬ IsPrimePow r ∨ ¬ Admissible r d (dhat dd)) :
     ¬ TopPrescribable r d dd := by
@@ -309,8 +315,9 @@ theorem theorem_1_4_b_at (pl : PLApproxInput r d) (ob : ObstructionInput r d)
 replacement `d̂` is not admissible, then `dd` is not topologically Tverberg prescribable.
 
 Superseded by `Final.theorem_1_4_b` (`Results/Final.lean`), the final form. -/
-theorem theorem_1_4_b (pl : PLApproxInput r d) (ob : ObstructionInput r d) (fm : FingerMove r d)
-    (gd : GlobalDisjunction r d) (aks : AKSInput r) (hr : 2 ≤ r) (hd : 5 ≤ d) {dd : Fin r → ℕ}
+theorem theorem_1_4_b (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
+    (fm : FingerMove r d)
+    (gd : GlobalDisjunction r d) (aks : AKSStatement r) (hr : 2 ≤ r) (hd : 5 ≤ d) {dd : Fin r → ℕ}
     (hadm : Admissible r d dd) (hrange : ∀ i, dd i + 2 ≤ d) (hsum : ∑ i, dd i = (r - 1) * d)
     (h : ¬ IsPrimePow r ∨ ¬ Admissible r d (dhat dd)) :
     ¬ TopPrescribable r d dd :=
@@ -324,8 +331,8 @@ or `r` is not a prime power. (For `d ≤ 4` the only such tuple is `r = 2`, `d =
 is balanced with `r` prime, so then there is nothing to prove.)
 
 Superseded by `Final.theorem_1_2_ii_b` (`Results/Final.lean`), the final form. -/
-theorem theorem_1_2_ii_b (pl : PLApproxInput r d) (ob : ObstructionInput r d)
-    (fm : FingerMove r d) (gd : GlobalDisjunction r d) (aks : AKSInput r) (hr : 2 ≤ r)
+theorem theorem_1_2_ii_b (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
+    (fm : FingerMove r d) (gd : GlobalDisjunction r d) (aks : AKSStatement r) (hr : 2 ≤ r)
     {dd : Fin r → ℕ} (hadm : Admissible r d dd) (hrange : ∀ i, 2 ≤ dd i ∧ dd i + 2 ≤ d)
     (hsum : ∑ i, dd i = (r - 1) * d) (h : ¬ Admissible r d (dhat dd) ∨ ¬ IsPrimePow r) :
     ¬ TopPrescribable r d dd := by
@@ -351,7 +358,8 @@ its balanced replacement `(4, 5, 5)` has sum `14 < 16`. Given Lemma 5.1 and Theo
 `(r, d) = (3, 8)` and the inputs of Theorem 7.1, the topological AP-conjecture fails.
 
 Superseded by `Final.not_topAPConjecture_3_8` (`Results/Final.lean`), the final form. -/
-theorem not_topAPConjecture_of_codim2_3_8 (pl : PLApproxInput 3 8) (ob : ObstructionInput 3 8)
+theorem not_topAPConjecture_of_codim2_3_8 (pl : PLApproxStatement 3 8)
+    (ob : ObstructionStatement 3 8)
     (fm : FingerMove 3 8) (gd : GlobalDisjunction 3 8) : ¬ TopAPConjecture := by
   intro hconj
   have hmono : Monotone (![4, 6, 6] : Fin 3 → ℕ) := by
@@ -363,7 +371,7 @@ theorem not_topAPConjecture_of_codim2_3_8 (pl : PLApproxInput 3 8) (ob : Obstruc
   have hnot : ¬ Admissible 3 8 (dhat ![4, 6, 6]) := fun h => by
     have := h.2.2
     simp [Fin.sum_univ_three, dhat, hk1] at this
-  have aks : AKSInput 3 := fun _ h => absurd Nat.prime_three.isPrimePow h
+  have aks : AKSStatement 3 := fun _ h => absurd Nat.prime_three.isPrimePow h
   exact theorem_1_2_ii_b pl ob fm gd aks (by norm_num) hadm (by decide)
     (by simp [Fin.sum_univ_three]) (Or.inl hnot) (hconj 3 8 _ (by norm_num) (by norm_num) hadm)
 

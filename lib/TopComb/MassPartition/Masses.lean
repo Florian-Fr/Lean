@@ -1,5 +1,6 @@
 module
 
+public import TopComb.MassPartition.HalfSpace
 public import TopComb.MassPartition.TwoHyperplanes
 
 /-!
@@ -114,6 +115,35 @@ theorem IsMass.measure_hypValue_eq_zero {μ : Measure (E d)} (hμ : IsMass μ)
 theorem isMass_of_absolutelyContinuous {μ : Measure (E d)} [IsFiniteMeasure μ]
     (hμ : μ ≪ volume) : IsMass μ :=
   ⟨inferInstance, fun _ hu a => hμ (volume_setOf_inner_eq hu a)⟩
+
+/-! ### The sphere parameters of `HalfSpace.lean`
+
+`HalfSpace.lean` writes a point `u` of `S^d` as the normal `sphereNormal u` and the offset
+`sphereOffset u`, and a mass condition as `NullHyperplanes`. These are `hypNormal`, the last
+coordinate and `IsMass` of this file, up to the order in `inner`. -/
+
+theorem sphereNormal_eq_hypNormal (u : TopComb.Examples.Sphere d) :
+    sphereNormal u = hypNormal (u : EuclideanSpace ℝ (Fin (d + 1))) := by
+  ext i
+  simp [sphereNormal, hypNormal]
+
+theorem sphereOffset_eq_last (u : TopComb.Examples.Sphere d) :
+    sphereOffset u = (u : EuclideanSpace ℝ (Fin (d + 1))) (Fin.last d) := rfl
+
+/-- The positive half-space of a sphere parameter is where `hypValue` is nonnegative. -/
+theorem upperHalf_sphere_eq (u : TopComb.Examples.Sphere d) :
+    upperHalf (sphereNormal u) (sphereOffset u) = {y | 0 ≤ hypValue (u : E (d + 1)) y} := by
+  ext y
+  simp [upperHalf, hypValue, sphereNormal_eq_hypNormal, sphereOffset_eq_last, real_inner_comm]
+
+/-- `IsMass` is a finite measure with `NullHyperplanes`. -/
+theorem isMass_iff_nullHyperplanes (μ : Measure (E d)) :
+    IsMass μ ↔ IsFiniteMeasure μ ∧ NullHyperplanes μ := by
+  have h : ∀ (u : E d) (a : ℝ), {y : E d | inner ℝ u y = a} = {y | inner ℝ y u = a} :=
+    fun u a => by ext y; simp [real_inner_comm]
+  refine and_congr Iff.rfl ⟨fun hμ z hz b => ?_, fun hμ u hu a => ?_⟩
+  · rw [← h]; exact hμ z hz b
+  · rw [h]; exact hμ u hu a
 
 /-! ### Approximating a mass by absolutely continuous measures -/
 

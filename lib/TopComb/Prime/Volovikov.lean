@@ -7,14 +7,14 @@ public import TopComb.Prime.TargetComplex
 @[expose] public section
 
 /-!
-# Volovikov's theorem for `r` prime (fidelity check of `VolovikovInput`)
+# Volovikov's theorem for `r` prime (fidelity check of `VolovikovStatement`)
 
-* `volovikovInput_prime`: for `r = p` prime, `VolovikovInput p D` holds. A nontrivial element
+* `volovikovInput_prime`: for `r = p` prime, `VolovikovStatement p D` holds. A nontrivial element
   `h` with `h^p = 1` of `𝔖_p` is a `p`-cycle, so it moves every face of the target complex `K`
   of `Prime/TargetComplex.lean`. Hence `H` acts freely on `|K|`, and PaperLib's simplicial Dold
   theorem applies to the composite `X → S(W_p^{⊕D}) → |K|` (radial projection). This checks the
-  statement of `VolovikovInput` against Dold's theorem in the case `α = 1`. For every `r`,
-  `VolovikovInput` is proved in `Volovikov/` (`Volovikov.volovikovInput`).
+  statement of `VolovikovStatement` against Dold's theorem in the case `α = 1`. For every `r`,
+  `VolovikovStatement` is proved in `Volovikov/` (`Volovikov.not_equivariant_of_isNConnected`).
 -/
 
 noncomputable section
@@ -96,8 +96,8 @@ theorem transitive_of_forall_SW {p D : ℕ} (hD : 0 < D) {H : Subgroup (Equiv.Pe
   funext i j
   simp only [tupAct_apply, y, hOinv h hh i]
 
-/-- **Volovikov's theorem for `r` prime** is Dold's theorem: `VolovikovInput p D` holds. -/
-theorem volovikovInput_prime {p : ℕ} (hp : p.Prime) (D : ℕ) : VolovikovInput p D := by
+/-- **Volovikov's theorem for `r` prime** is Dold's theorem: `VolovikovStatement p D` holds. -/
+theorem volovikovInput_prime {p : ℕ} (hp : p.Prime) (D : ℕ) : VolovikovStatement p D := by
   classical
   intro q hq H hcomm hpow hfix X _ _ _ hconn g hgc hgS hgeq
   have hp2 : 2 ≤ p := hp.two_le

@@ -5,11 +5,11 @@ public import TopComb.PLApprox.GP
 @[expose] public section
 
 /-!
-# General-position approximation (PLApproxInput without `IsStrongGP`)
+# General-position approximation (PLApproxStatement without `IsStrongGP`)
 
 `plApprox_isGP`: every continuous `f : |K| → ℝ^d` is uniformly approximated by PL maps in
 general position for `Π_r^{d₁,…,d_r}(K)` (`IsGP K dd`), for `r ≥ 2` and `dᵢ ≤ d`. This is the
-input `PLApproxInput r d` (`PL/Inputs.lean`) without its strong general-position clause
+input `PLApproxStatement r d` (`PL/Inputs.lean`) without its strong general-position clause
 `IsStrongGP`. The full input is proved in `PLApprox/StrongM.lean` (`plApprox_of_transverse`).
 
 Construction: the PL interpolation `interp m Y` on the edgewise subdivision of mesh `1/m`
@@ -45,7 +45,7 @@ theorem exists_generic_interp (hr : 1 ≤ r) (K : Cx N) {f : (Fin (N + 1) → �
 
 end PLApprox
 
-/-- **General-position approximation** (`PLApproxInput` without `IsStrongGP`). Let `r ≥ 2` and
+/-- **General-position approximation** (`PLApproxStatement` without `IsStrongGP`). Let `r ≥ 2` and
 `dᵢ ≤ d`. Every continuous `f : |K| → ℝ^d` is uniformly approximated by PL maps in general
 position for `Π_r^{d₁,…,d_r}(K)`. -/
 theorem plApprox_isGP (r d : ℕ) :

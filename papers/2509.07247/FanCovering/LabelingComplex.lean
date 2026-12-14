@@ -1,14 +1,14 @@
 module
 
 public import FanCovering.Labeling
-public import Mathlib.Data.Finset.Sum
+public import TopComb.Index.LabelingComplex
 
 /-!
 # Labeling complexes, Example 4.5, Corollary 4.6(i) and Corollary 4.12
 
-The labeling complexes `Λ(K, f)` and `Λ₀(K, f)` of arXiv:2509.07247 have signed vertices
-`V ⊕ V`. A mixed face has two faces of `K` with disjoint sets of labels. In `Λ₀`, every nonempty
-set of vertices on one side is a face. Corollary 4.6(i) applies Lemma 2.4 to `Λ₀`: an intersection
+The labeling complexes `Λ(K, f)` (the library's `TopComb.LabelingComplex.labelingComplex`) and
+`Λ₀(K, f)` of arXiv:2509.07247 have signed vertices `V ⊕ V`. A mixed face has two faces of `K`
+with disjoint sets of labels. In `Λ₀`, every nonempty set of vertices on one side is a face. Corollary 4.6(i) applies Lemma 2.4 to `Λ₀`: an intersection
 of the two convex hulls forces both sides to be nonempty and hence to be faces of `K`.
 Corollary 4.12 is Corollary 4.6(i) for the matching complex `M(F)`, and Example 4.5 compares the
 box complex `B(G)` with `Λ(N(G), f)` for a proper coloring `f`.
@@ -23,50 +23,12 @@ open scoped ContinuousMap
 
 namespace FanCovering
 
-@[simp] private theorem toLeft_singleton_inl {V : Type*} (v : V) :
-    ({Sum.inl v} : Finset (V ⊕ V)).toLeft = {v} := by
-  ext w
-  simp
-
-@[simp] private theorem toRight_singleton_inl {V : Type*} (v : V) :
-    ({Sum.inl v} : Finset (V ⊕ V)).toRight = ∅ := by
-  ext w
-  simp
-
-@[simp] private theorem toLeft_singleton_inr {V : Type*} (v : V) :
-    ({Sum.inr v} : Finset (V ⊕ V)).toLeft = ∅ := by
-  ext w
-  simp
-
-@[simp] private theorem toRight_singleton_inr {V : Type*} (v : V) :
-    ({Sum.inr v} : Finset (V ⊕ V)).toRight = {v} := by
-  ext w
-  simp
-
-private theorem empty_or_face_of_subset {V : Type*} (K : AbstractSimplicialComplex V)
-    {σ τ : Finset V} (hστ : σ ⊆ τ) (hτ : τ = ∅ ∨ τ ∈ K) : σ = ∅ ∨ σ ∈ K := by
-  rcases σ.eq_empty_or_nonempty with hσ | hσ
-  · exact Or.inl hσ
-  · refine Or.inr ((K.isRelLowerSet_faces ?_).2 hστ hσ)
-    rcases hτ with rfl | hτ
-    · exact (hσ.ne_empty (Finset.subset_empty.mp hστ)).elim
-    · exact hτ
-
-/-- The labeling complex `Λ(K, f)` of Section 4.1 of arXiv:2509.07247. Its two signed halves
-are faces of `K` or empty, and their sets of labels are disjoint. -/
-def labelingComplex {V : Type*} {m : ℕ} (K : AbstractSimplicialComplex V)
-    (f : V → Fin m) : AbstractSimplicialComplex (V ⊕ V) where
-  faces := {s | s.Nonempty ∧ (s.toLeft = ∅ ∨ s.toLeft ∈ K) ∧
-    (s.toRight = ∅ ∨ s.toRight ∈ K) ∧ Disjoint (s.toLeft.image f) (s.toRight.image f)}
-  isRelLowerSet_faces := by
-    rintro s ⟨hs, hl, hr, hd⟩
-    refine ⟨hs, fun t hts ht => ⟨ht, ?_, ?_, ?_⟩⟩
-    · exact empty_or_face_of_subset K (Finset.toLeft_subset_toLeft hts) hl
-    · exact empty_or_face_of_subset K (Finset.toRight_subset_toRight hts) hr
-    · exact hd.mono (Finset.image_subset_image (Finset.toLeft_subset_toLeft hts))
-        (Finset.image_subset_image (Finset.toRight_subset_toRight hts))
-  singleton_mem v := by
-    cases v <;> simp <;> exact K.singleton_mem _
+/-- The labeling complex `Λ(K, f)` of Section 4.1 of arXiv:2509.07247
+(`TopComb.LabelingComplex.labelingComplex`). Its two signed halves are faces of `K` or empty, and
+their sets of labels are disjoint. -/
+abbrev labelingComplex {V : Type*} {m : ℕ} (K : AbstractSimplicialComplex V)
+    (f : V → Fin m) : AbstractSimplicialComplex (V ⊕ V) :=
+  LabelingComplex.labelingComplex K f
 
 /-- The labeling complex `Λ₀(K, f)` of Section 4.1 of arXiv:2509.07247. All nonempty pure
 signed subsets are faces; a mixed face has two faces of `K` with disjoint sets of labels. -/
@@ -104,16 +66,6 @@ theorem labelingComplex_le_labelingComplexZero {V : Type*} {m : ℕ}
   intro s hs
   exact ⟨hs.1, fun hl hr => ⟨hs.2.1.resolve_left hl.ne_empty,
     hs.2.2.1.resolve_left hr.ne_empty, hs.2.2.2⟩⟩
-
-/-- Exchanging the two signs preserves the faces of `Λ(K, f)`. -/
-theorem image_swap_mem_labelingComplex_iff {V : Type*} [DecidableEq V] {m : ℕ}
-    {K : AbstractSimplicialComplex V} {f : V → Fin m} {s : Finset (V ⊕ V)} :
-    s.image Sum.swap ∈ labelingComplex K f ↔ s ∈ labelingComplex K f := by
-  classical
-  simp only [mem_labelingComplex, Finset.image_nonempty, Finset.toLeft_image_swap,
-    Finset.toRight_image_swap]
-  exact ⟨fun h => ⟨h.1, h.2.2.1, h.2.1, h.2.2.2.symm⟩,
-    fun h => ⟨h.1, h.2.2.1, h.2.1, h.2.2.2.symm⟩⟩
 
 /-- Exchanging the two signs preserves the faces of `Λ₀(K, f)`. -/
 theorem image_swap_mem_labelingComplexZero_iff {V : Type*} [DecidableEq V] {m : ℕ}
@@ -248,8 +200,8 @@ def boxComplex {V : Type*} (G : SimpleGraph V) (hG : ∀ v, ∃ w, G.Adj v w) :
   isRelLowerSet_faces := by
     rintro s ⟨hs, hl, hr, hadj⟩
     refine ⟨hs, fun t hts ht => ⟨ht, ?_, ?_, fun v hv w hw => ?_⟩⟩
-    · exact empty_or_face_of_subset _ (Finset.toLeft_subset_toLeft hts) hl
-    · exact empty_or_face_of_subset _ (Finset.toRight_subset_toRight hts) hr
+    · exact LabelingComplex.empty_or_face_of_subset _ (Finset.toLeft_subset_toLeft hts) hl
+    · exact LabelingComplex.empty_or_face_of_subset _ (Finset.toRight_subset_toRight hts) hr
     · exact hadj v (Finset.toLeft_subset_toLeft hts hv) w (Finset.toRight_subset_toRight hts hw)
   singleton_mem v := by
     cases v with

@@ -5,6 +5,7 @@ public import TauCeti.Topology.PL.Cone
 public import TauCeti.Topology.PL.Compact
 public import TauCeti.Topology.PL.Product
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Combinatorial
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 @[expose] public section
 

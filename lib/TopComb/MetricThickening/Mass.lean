@@ -8,7 +8,8 @@ public import TopComb.MetricThickening.Wasserstein
 # Support separation in the Wasserstein metric
 
 A positive mass cannot disappear without nearby mass in a nearby law. Consequently
-the condition that a support avoids a fixed open ball is closed.
+the condition that a support avoids a fixed open ball is closed, and a law keeps at least as many
+support points under small perturbations (`isOpen_lt_card_support`).
 -/
 
 noncomputable section
@@ -65,5 +66,45 @@ theorem isClosed_support_avoid_ball (x : X) (ε : ℝ) :
   have htri := dist_triangle z y x
   rw [dist_comm z y] at htri
   exact not_le_of_gt (by linarith)
+
+/-- Under a small perturbation, a law keeps at least as many support points. -/
+theorem isOpen_lt_card_support (k : ℕ) :
+    IsOpen {μ : FiniteProbability X | k < μ.weights.support.card} := by
+  classical
+  refine Metric.isOpen_iff.mpr fun μ hμ => ?_
+  set s := μ.weights.support
+  have hs : s.Nonempty := μ.support_nonempty
+  -- a separation `η` of the support and the least mass `w`
+  obtain ⟨η, hη, hsep⟩ : ∃ η > 0, ∀ x ∈ s, ∀ y ∈ s, x ≠ y → η ≤ dist x y := by
+    by_cases h : s.offDiag.Nonempty
+    · refine ⟨s.offDiag.inf' h fun p => dist p.1 p.2, ?_, fun x hx y hy hxy => ?_⟩
+      · obtain ⟨p, hp, hpe⟩ := s.offDiag.exists_mem_eq_inf' h fun p => dist p.1 p.2
+        rw [hpe]
+        exact dist_pos.mpr (Finset.mem_offDiag.mp hp).2.2
+      · exact Finset.inf'_le (fun p : X × X => dist p.1 p.2) (b := (x, y))
+          (Finset.mem_offDiag.mpr ⟨hx, hy, hxy⟩)
+    · exact ⟨1, one_pos, fun x hx y hy hxy =>
+        (h ⟨(x, y), Finset.mem_offDiag.mpr ⟨hx, hy, hxy⟩⟩).elim⟩
+  have hw : 0 < s.inf' hs μ.weights := by
+    obtain ⟨x, hx, hxe⟩ := s.exists_mem_eq_inf' hs μ.weights
+    rw [hxe]
+    exact lt_of_le_of_ne (μ.nonneg x) (Ne.symm (Finsupp.mem_support_iff.mp hx))
+  refine ⟨s.inf' hs μ.weights * (η / 2), mul_pos hw (half_pos hη), fun ν hν => ?_⟩
+  have hnear (x : X) (hx : x ∈ s) : ∃ z ∈ ν.weights.support, dist x z < η / 2 := by
+    refine FiniteProbability.exists_mem_support_dist_lt (μ := μ) ?_
+    rw [dist_comm]
+    exact (Metric.mem_ball.mp hν).trans_le
+      (mul_le_mul_of_nonneg_right (Finset.inf'_le _ hx) (half_pos hη).le)
+  choose! g hg hgd using hnear
+  refine hμ.trans_le (Finset.card_le_card_of_injOn g (fun x hx => hg x hx) ?_)
+  intro x hx y hy hxy
+  by_contra hne
+  have h1 := hgd x hx
+  have h2 := hgd y hy
+  have h3 := hsep x hx y hy hne
+  have h4 := dist_triangle x (g x) y
+  rw [hxy, dist_comm (g y) y] at h4
+  rw [show g x = g y from hxy] at h1
+  linarith
 
 end TopComb.FiniteProbability

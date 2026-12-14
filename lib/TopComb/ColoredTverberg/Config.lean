@@ -3,6 +3,8 @@ module
 public import TopComb.ColoredTverberg.Rainbow
 public import TopComb.PL.Intersection
 public import TopComb.Tverberg.Constraints.ColorMass
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 @[expose] public section
 
@@ -129,20 +131,8 @@ theorem bmzMass_eq_of_map_eq (hr : 2 ≤ r)
 theorem exists_bmzColor_absent (hr : 2 ≤ r)
     (μ : Fin r → Finset (Fin ((r - 1) * (d + 1) + 1)))
     (hdisj : ∀ i j, i ≠ j → Disjoint (μ i) (μ j)) (c : Fin (d + 1)) :
-    ∃ i, ∀ v ∈ μ i, bmzCol r d v ≠ c.castSucc := by
-  classical
-  by_contra h
-  push Not at h
-  choose v hv hc using h
-  have hinj : Function.Injective v := by
-    intro i j hij
-    by_contra hne
-    exact disjoint_left.mp (hdisj i j hne) (hv i) (hij ▸ hv j)
-  have hcard := card_le_card_of_injOn v
-    (s := univ) (t := univ.filter (fun v => bmzCol r d v = c.castSucc))
-    (fun i _ => mem_filter.mpr ⟨mem_univ _, hc i⟩) hinj.injOn
-  rw [card_univ, Fintype.card_fin, card_bmzCol_fiber hr] at hcard
-  omega
+    ∃ i, ∀ v ∈ μ i, bmzCol r d v ≠ c.castSucc :=
+  exists_row_missing_color (bmzCol r d) (by rw [card_bmzCol_fiber hr c]; omega) μ hdisj
 
 theorem colorMass_eq_zero_of_absent
     {ι : Type*} [DecidableEq ι] (col : Fin (N + 1) → ι)

@@ -43,83 +43,13 @@ section ImageCell
 variable {F E : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Images of prism cells are affine prism cells (`isCollapseCell_image_cell`, with the prism
-data kept). -/
+/-- Images of prism cells are affine prism cells (`exists_prism_image_cell`). -/
 theorem isPrismCell_image_cell {s : Finset F} (hs : AffineIndependent ℝ ((↑) : s → F))
     (hne : s.Nonempty) {β γ : F →ᵃ[ℝ] ℝ}
     (hle : ∀ y ∈ convexHull ℝ (s : Set F), β y ≤ γ y) (hlt : ∀ y ∈ openHull s, β y < γ y)
     (A : F × ℝ →ᵃ[ℝ] E) (hA : InjOn A (cell β γ s)) :
-    IsPrismCell (A '' cell β γ s) (A '' cellKept β γ s) := by
-  classical
-  obtain ⟨k, hk⟩ : ∃ k, s.card = k + 1 := ⟨s.card - 1, by have := hne.card_pos; omega⟩
-  set p := enum hk
-  have hp : AffineIndependent ℝ p := affineIndependent_enum hk hs
-  have hrange : convexHull ℝ (range p) = convexHull ℝ (s : Set F) := by rw [range_enum hk]
-  have hcell : geomPrism p β γ = cell β γ s := by
-    ext q
-    rw [mem_geomPrism, hrange]
-    rfl
-  have hopen : ∀ x ∈ modelSimplex k, (∀ i, 0 < x i) → simplexBaryMap p x ∈ openHull s := by
-    intro x hx hpos
-    refine ⟨hrange ▸ (simplexBaryMap_image_modelSimplex p ▸ mem_image_of_mem _ hx), ?_⟩
-    simp only [mem_iUnion, exists_prop, not_exists, not_and]
-    intro t hts hyt
-    obtain ⟨v, hvs, hvt⟩ := Finset.exists_of_ssubset hts
-    obtain ⟨i, rfl⟩ := exists_enum_eq hk hvs
-    have hsub : (t : Set F) ⊆ ↑(s.erase (p i)) := by
-      intro y hy
-      exact Finset.mem_erase.2
-        ⟨fun h => hvt (by have h' : enum hk i = y := h.symm; rw [h']; exact hy), hts.1 hy⟩
-    have := convexHull_mono hsub hyt
-    rw [← image_enum_erase hk i] at this
-    refine not_mem_convexHull_image_of_pos hp hx hpos ?_ this
-    intro h
-    have hi := Finset.mem_univ i
-    rw [← h] at hi
-    exact Finset.notMem_erase i _ hi
-  have hkept : geomKept p β γ = cellKept β γ s := by
-    ext q
-    rw [mem_geomKept hp]
-    constructor
-    · rintro ⟨hq, h | ⟨i, hi⟩⟩
-      · exact ⟨hcell ▸ hq, Or.inl h⟩
-      · refine ⟨hcell ▸ hq, Or.inr ?_⟩
-        rw [not_mem_openFace_iff (hcell ▸ hq).1]
-        refine ⟨s.erase (p i), Finset.erase_ssubset (enum_mem hk i), ?_⟩
-        rw [← image_enum_erase hk i, convexHull_image_eq]
-        obtain ⟨x, ⟨hx, hxi⟩, hxq⟩ := hi
-        refine ⟨x, ⟨hx, fun j hj => ?_⟩, hxq⟩
-        have hji : j = i := by
-          by_contra hji
-          exact hj (Finset.mem_erase.2 ⟨hji, Finset.mem_univ j⟩)
-        rw [hji]
-        exact hxi
-    · rintro ⟨hq, h | h⟩
-      · exact ⟨hcell.symm ▸ hq, Or.inl h⟩
-      · refine ⟨hcell.symm ▸ hq, Or.inr ?_⟩
-        rw [not_mem_openFace_iff hq.1] at h
-        obtain ⟨t, hts, hyt⟩ := h
-        obtain ⟨v, hvs, hvt⟩ := Finset.exists_of_ssubset hts
-        obtain ⟨i, rfl⟩ := exists_enum_eq hk hvs
-        have hsub : (t : Set F) ⊆ ↑(s.erase (p i)) := fun y hy =>
-          Finset.mem_erase.2
-            ⟨fun h => hvt (by have h' : enum hk i = y := h.symm; rw [h']; exact hy), hts.1 hy⟩
-        have := convexHull_mono hsub hyt
-        rw [← image_enum_erase hk i, convexHull_image_eq] at this
-        obtain ⟨x, ⟨hx, hxS⟩, hxq⟩ := this
-        exact ⟨i, x, ⟨hx, hxS i (Finset.notMem_erase i _)⟩, hxq⟩
-  rw [← hcell, ← hkept, geomPrism, geomKept, image_image, image_image]
-  have hinj : InjOn (A.comp (prismMap p)) (prism (β.comp (simplexBaryMap p))
-      (γ.comp (simplexBaryMap p))) := by
-    intro q hq q' hq' h
-    have h1 : prismMap p q ∈ cell β γ s := hcell ▸ mem_image_of_mem _ hq
-    have h2 : prismMap p q' ∈ cell β γ s := hcell ▸ mem_image_of_mem _ hq'
-    have h3 := hA h1 h2 h
-    rw [prismMap_apply, prismMap_apply, Prod.mk.injEq] at h3
-    exact Prod.ext (injOn_simplexBaryMap hp hq.1 hq'.1 h3.1) h3.2
-  exact ⟨k, A.comp (prismMap p), _, _,
-    ⟨fun x hx => hle _ (hrange ▸ simplexBaryMap_image_modelSimplex p ▸ mem_image_of_mem _ hx),
-      fun x hx hpos => hlt _ (hopen x hx hpos)⟩, hinj, rfl, rfl⟩
+    IsPrismCell (A '' cell β γ s) (A '' cellKept β γ s) :=
+  exists_prism_image_cell hs hne hle hlt A hA
 
 end ImageCell
 

@@ -11,10 +11,9 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.RegularValue
 Rules for TauCeti's homological orientations, local degrees and local indices, used to compute
 local degrees in charts:
 
-* `localDegree_comp_of_fiber`: the local degree of `h ∘ g` at `h y` is the product of the local
-  degrees of `g` at `y` and of `h` at `h y`, for `h` injective over `y` (the three manifolds may be
-  modelled on different spaces; `TopComb.HomologicalOrientation.localDegree_comp_of_fiber` is the
-  case of a self-map `h`);
+* `localDegree_comp_of_fiber` (in `Obstruction/DegreeCalculus.lean`): the local degree of `h ∘ g`
+  at `h y` is the product of the local degrees of `g` at `y` and of `h` at `h y`, for `h`
+  injective over `y` (the three manifolds may be modelled on different spaces);
 * `localDegree_homeomorph_eq_one_or`: a homeomorphism has local degree `±1`;
 * `localDegree_comp_homeomorph`: composing with a homeomorphism of the target multiplies the local
   degree by the local degree of the homeomorphism;
@@ -42,32 +41,6 @@ variable {M N P E F G : Type} [TopologicalSpace M] [T2Space M] [TopologicalSpace
   {n : ℕ} (o : HomologicalOrientation M E n) (o' : HomologicalOrientation N F n)
   (o'' : HomologicalOrientation P G n) (hE : finrank ℝ E = n) (hF : finrank ℝ F = n)
   (hG : finrank ℝ G = n)
-
-include hG in
-/-- **Composition with a map injective over a point.** For `h : N → P` with `h⁻¹(h y) = {y}` and
-a compact fibre `g⁻¹(y)`, the local degree of `h ∘ g` at `h y` is the local degree of `g` at `y`
-times the local degree of `h` at `h y`. -/
-theorem localDegree_comp_of_fiber (g : C(M, N)) (h : C(N, P)) {y : N}
-    (hfib : h ⁻¹' {h y} = {y}) (hK : IsCompact (g ⁻¹' {y})) :
-    o.localDegree o'' hE (h.comp g) (h y) =
-      o.localDegree o' hE g y * o'.localDegree o'' hF h (h y) := by
-  set T := h ⁻¹' {h y} with hTdef
-  have hT : IsCompact T := hfib ▸ isCompact_singleton
-  have hgT : IsCompact (g ⁻¹' T) := by rw [hfib]; exact hK
-  have hcls : localHomologyMap (ModuleCat.of ℤ (ULift.{0} ℤ)) g subset_rfl n
-      (o.fundamentalClassOn hE hgT) = o.localDegree o' hE g y • o'.fundamentalClassOn hF hT := by
-    rw [← sub_eq_zero]
-    refine eq_zero_of_forall_localHomologyRestriction_eq_zero _ hF hT _ fun x hx => ?_
-    have hxy : x = y := by
-      have : x ∈ ({y} : Set N) := hfib ▸ hx
-      exact this
-    subst hxy
-    rw [map_sub, map_zsmul, o.localHomologyRestriction_localHomologyMap_fundamentalClassOn o' hE
-      g hgT hx, o'.localHomologyRestriction_fundamentalClassOn hF hT hx, sub_self]
-  have hK' : IsCompact ((h.comp g) ⁻¹' {h y}) := hgT
-  rw [localDegree_eq_iff o o'' hE hG _ hK', mul_zsmul,
-    ← localHomologyMap_fundamentalClassOn_preimage_singleton o' o'' hF h hT, ← map_zsmul,
-    ← hcls, ← ConcreteCategory.comp_apply, localHomologyMap_comp]
 
 include hG in
 /-- **A homeomorphism has local degree `±1`.** -/

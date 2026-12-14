@@ -8,17 +8,18 @@ public import TopComb.PLApprox.Unconditional
 @[expose] public section
 
 /-!
-# The codimension-2 inputs without `DifferenceCochainInput`
+# The codimension-2 inputs without `DifferenceCochainStatement`
 
-`DifferenceCochainInput` is a theorem (`differenceCochainInput`, `TopComb/DiffCochain/Final.lean`).
-So Lemma 5.1 needs only `PLApproxInput` (`fingerMove_of_pl`), and the bundle `Codim2Inputs` can be
-built without its `dc` field (`Codim2Inputs.of_noDC`). Every `_cited` theorem of
-`Results/Codim2Cited.lean` then holds without `DifferenceCochainInput`, by composing it with
-`Codim2Inputs.of_noDC`.
+`DifferenceCochainStatement` is a theorem (`exists_difference_cochain`,
+`TopComb/DiffCochain/Final.lean`). So Lemma 5.1 needs only `PLApproxStatement` (`fingerMove_of_pl`),
+and the bundle `Codim2Inputs` can be built without its `dc` field (`Codim2Inputs.of_noDC`). Every
+`_cited` theorem of `Results/Codim2Cited.lean` then holds without `DifferenceCochainStatement`, by
+composing it with `Codim2Inputs.of_noDC`.
 
-`ObstructionInput` is a theorem too (`obstructionInput`, `TopComb/Obstruction/Input.lean`). So
-`Codim2Inputs.of_pl` builds the bundle from `PLApproxInput` and the PL inputs C1♭, C4′, C5 alone.
-Examples: `theorem_7_1_pl` and `theorem_1_6_b_pl`.
+`ObstructionStatement` is a theorem too (`isEqCoboundary_phi_of_exists_srMap`,
+`TopComb/Obstruction/Input.lean`). So `Codim2Inputs.of_pl` builds the bundle from
+`PLApproxStatement` and the PL inputs C1♭, C4′, C5 alone. Examples: `theorem_7_1_pl` and
+`theorem_1_6_b_pl`.
 -/
 
 open Finset
@@ -26,24 +27,24 @@ open Finset
 namespace AdmissiblePrescribable
 open TopComb
 
-/-- `Codim2Inputs` without the field `dc : DifferenceCochainInput r d`, which is a theorem. -/
-theorem Codim2Inputs.of_noDC {r d : ℕ} (pl : PLApproxInput r d) (ob : ObstructionInput r d)
-    (surgery : SurgeryCone d) (gpExtend : GPExtendInput d) (gpApproxRel : GPApproxRelInput d) : Codim2Inputs r d :=
-  ⟨pl, ob, differenceCochainInput r d, surgery, gpExtend, gpApproxRel⟩
+/-- `Codim2Inputs` without the field `dc : DifferenceCochainStatement r d`, which is a theorem. -/
+theorem Codim2Inputs.of_noDC {r d : ℕ} (pl : PLApproxStatement r d) (ob : ObstructionStatement r d)
+    (surgery : SurgeryCone d) (gpExtend : GPExtendStatement d) (gpApproxRel : GPApproxRelStatement d) : Codim2Inputs r d :=
+  ⟨pl, ob, exists_difference_cochain r d, surgery, gpExtend, gpApproxRel⟩
 
-/-- `Codim2Inputs` from `PLApproxInput` and C1♭, C4′, C5 alone: `ObstructionInput` and
-`DifferenceCochainInput` are theorems. -/
-theorem Codim2Inputs.of_pl {r d : ℕ} (pl : PLApproxInput r d) (surgery : SurgeryCone d)
-    (gpExtend : GPExtendInput d)
-    (gpApproxRel : GPApproxRelInput d) : Codim2Inputs r d :=
-  Codim2Inputs.of_noDC pl (obstructionInput r d) surgery gpExtend gpApproxRel
+/-- `Codim2Inputs` from `PLApproxStatement` and C1♭, C4′, C5 alone: `ObstructionStatement` and
+`DifferenceCochainStatement` are theorems. -/
+theorem Codim2Inputs.of_pl {r d : ℕ} (pl : PLApproxStatement r d) (surgery : SurgeryCone d)
+    (gpExtend : GPExtendStatement d)
+    (gpApproxRel : GPApproxRelStatement d) : Codim2Inputs r d :=
+  Codim2Inputs.of_noDC pl (isEqCoboundary_phi_of_exists_srMap r d) surgery gpExtend gpApproxRel
 
-/-- **Theorem 7.1** from `PLApproxInput` and C1♭, C4′, C5 only (`theorem_7_1_cited`).
+/-- **Theorem 7.1** from `PLApproxStatement` and C1♭, C4′, C5 only (`theorem_7_1_cited`).
 
 Superseded by `Final.theorem_7_1` (`Results/Final.lean`), the final form. -/
-theorem theorem_7_1_pl {r N d : ℕ} (pl : PLApproxInput r d) (surgery : SurgeryCone d)
-    (gpExtend : GPExtendInput d)
-    (gpApproxRel : GPApproxRelInput d) (hr : 2 ≤ r) {dd : Fin r → ℕ}
+theorem theorem_7_1_pl {r N d : ℕ} (pl : PLApproxStatement r d) (surgery : SurgeryCone d)
+    (gpExtend : GPExtendStatement d)
+    (gpApproxRel : GPApproxRelStatement d) (hr : 2 ≤ r) {dd : Fin r → ℕ}
     (hmono : Monotone dd) (hdd : ∀ i, dd i + 2 ≤ d) (h3 : ∃ i, 3 ≤ dd i)
     (hsum : ∑ i, dd i = (r - 1) * d) (K : Cx N) :
     (∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidenceEq K dd f) ↔
@@ -52,12 +53,12 @@ theorem theorem_7_1_pl {r N d : ℕ} (pl : PLApproxInput r d) (surgery : Surgery
   theorem_7_1_cited (Codim2Inputs.of_pl pl surgery gpExtend gpApproxRel) hr
     hmono hdd h3 hsum K
 
-/-- **Theorem 1.6 (b)** from `PLApproxInput` and C1♭, C4′, C5 only (`theorem_1_6_b_cited`).
+/-- **Theorem 1.6 (b)** from `PLApproxStatement` and C1♭, C4′, C5 only (`theorem_1_6_b_cited`).
 
 Superseded by `Final.theorem_1_6_b` (`Results/Final.lean`), the final form. -/
-theorem theorem_1_6_b_pl {r N d : ℕ} (pl : PLApproxInput r d) (surgery : SurgeryCone d)
-    (gpExtend : GPExtendInput d)
-    (gpApproxRel : GPApproxRelInput d) (hr : 2 ≤ r) (hd : 5 ≤ d) {dd : Fin r → ℕ}
+theorem theorem_1_6_b_pl {r N d : ℕ} (pl : PLApproxStatement r d) (surgery : SurgeryCone d)
+    (gpExtend : GPExtendStatement d)
+    (gpApproxRel : GPApproxRelStatement d) (hr : 2 ≤ r) (hd : 5 ≤ d) {dd : Fin r → ℕ}
     (hmono : Monotone dd) (hdd : ∀ i, 2 ≤ dd i ∧ dd i + 2 ≤ d)
     (hsum : ∑ i, dd i = (r - 1) * d) (K : Cx N) :
     (∃ g : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin d → ℝ,

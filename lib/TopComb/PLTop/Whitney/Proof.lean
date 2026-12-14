@@ -6,6 +6,7 @@ public import TopComb.PLTop.Whitney.ProofAux
 public import TopComb.PLTop.Whitney.Choices
 public import TopComb.PLTop.DiskCone
 public import TopComb.PLTop.GPTransfer
+public import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 
 @[expose] public section
 
@@ -38,8 +39,8 @@ theorem isCompact_segment' {n : ℕ} (a b : Fin n → ℝ) : IsCompact (segment 
   exact isCompact_Icc.image (AffineMap.lineMap_continuous)
 
 theorem lineMap_mem_segment' {n : ℕ} (a b : Fin n → ℝ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    AffineMap.lineMap a b t ∈ segment ℝ a b := by
-  rw [segment_eq_image_lineMap]; exact ⟨t, ht, rfl⟩
+    AffineMap.lineMap a b t ∈ segment ℝ a b :=
+  _root_.lineMap_mem_segment ℝ a b ht
 
 theorem exists_small (l : List ℝ) (hl : ∀ x ∈ l, 0 < x) : ∃ T > 0, ∀ x ∈ l, T < x := by
   induction l with

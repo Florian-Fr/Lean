@@ -1,6 +1,9 @@
 module
 
 public import TopComb.Basic.Action
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

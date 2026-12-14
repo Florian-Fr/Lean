@@ -17,6 +17,24 @@ info: 'SpacesOfEmbeddings.emb_action_free_iff' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms SpacesOfEmbeddings.emb_action_free_iff
 
+#check SpacesOfEmbeddings.coindexGE_one_emb_odd
+
+/--
+info: 'SpacesOfEmbeddings.coindexGE_one_emb_odd' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms SpacesOfEmbeddings.coindexGE_one_emb_odd
+
+#check SpacesOfEmbeddings.section_1_odd
+
+/--
+info: 'SpacesOfEmbeddings.section_1_odd' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms SpacesOfEmbeddings.section_1_odd
+
 #check SpacesOfEmbeddings.rp2_embeddings_chiral
 
 /--
@@ -52,6 +70,15 @@ info: 'SpacesOfEmbeddings.corollary_1_1_cp2_manifold_lower' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms SpacesOfEmbeddings.corollary_1_1_cp2_manifold_lower
+
+#check SpacesOfEmbeddings.corollary_1_1_cp2_manifold_lower_full
+
+/--
+info: 'SpacesOfEmbeddings.corollary_1_1_cp2_manifold_lower_full' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms SpacesOfEmbeddings.corollary_1_1_cp2_manifold_lower_full
 
 #check SpacesOfEmbeddings.corollary_1_1_rp2
 

@@ -7,10 +7,10 @@ public import TopComb.Tverberg.Constraints.Partition
 /-!
 # The explicit optimal colored Tverberg input
 
-`BMZInput r d` is the conclusion of the Blagojević–Matschke–Ziegler theorem
+`BMZStatement r d` is the conclusion of the Blagojević–Matschke–Ziegler theorem
 at fixed multiplicity and target dimension. Its proof for prime `r` is
-`TopComb.bmzInput` in `TopComb.ColoredTverberg.Main`. The generic implication
-below keeps the interface as a hypothesis so it can be reused independently.
+`TopComb.exists_colored_tverberg_partition` in `TopComb.ColoredTverberg.Main`. The generic
+implication below keeps the interface as a hypothesis so it can be reused independently.
 -/
 
 noncomputable section
@@ -23,7 +23,7 @@ namespace TopComb
 *Tverberg plus constraints*. In its cited theorem `r` is prime. Every color
 class has at most `r-1` vertices and the simplex dimension is at least
 `(r-1)(d+1)`. Empty color classes are harmless. -/
-def BMZInput (r d : ℕ) : Prop :=
+def BMZStatement (r d : ℕ) : Prop :=
   ∀ (N c : ℕ), (r - 1) * (d + 1) ≤ N →
     ∀ col : Fin (N + 1) → Fin c,
       (∀ t, (univ.filter fun v => col v = t).card ≤ r - 1) →
@@ -32,9 +32,11 @@ def BMZInput (r d : ℕ) : Prop :=
       ∃ σ : Fin r → Finset (Fin (N + 1)), IsTvPartition f σ ∧
         ∀ i, Set.InjOn col (σ i : Set (Fin (N + 1)))
 
+@[deprecated (since := "2026-12-13")] alias BMZInput := BMZStatement
+
 /-- A conditional colored version of the simultaneous-constraint lemma.
 It preserves the rainbow faces supplied by BMZ in the enlarged target. -/
-theorem BMZInput.equal_constraints {r d c N m : ℕ} (h : BMZInput r (d + c))
+theorem BMZStatement.equal_constraints {r d c N m : ℕ} (h : BMZStatement r (d + c))
     (hN : (r - 1) * (d + 1 + c) ≤ N) (col : Fin (N + 1) → Fin m)
     (hcol : ∀ t, (univ.filter fun v => col v = t).card ≤ r - 1)
     (f : (Fin (N + 1) → ℝ) → Fin d → ℝ)
@@ -61,5 +63,8 @@ theorem BMZInput.equal_constraints {r d c N m : ℕ} (h : BMZInput r (d + c))
     fun i j => funext fun k => ?_, hrain⟩
   · simpa only [F, Fin.append_left] using congrFun (hFx i j) (Fin.castAdd c k)
   · simpa only [F, Fin.append_right] using congrFun (hFx i j) (Fin.natAdd d k)
+
+@[deprecated (since := "2026-12-13")] alias BMZInput.equal_constraints :=
+  BMZStatement.equal_constraints
 
 end TopComb

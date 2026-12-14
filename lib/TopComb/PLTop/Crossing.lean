@@ -16,13 +16,13 @@ the open face `relint τᵢ`, such that near `(t, xᵢ)` the map `(t', z) ↦ H 
 (`PL/Intersection.lean`), with one more column `∂ₜ H^{×r}`, labelled `timeIdx r d = (⊤, d)`.
 That label comes after the `d` diagonal columns `(⊤, k)`.
 
-`DifferenceCochainInput` is tom Dieck's difference cochain [tD87, Lem. II.3.14] with the
+`DifferenceCochainStatement` is tom Dieck's difference cochain [tD87, Lem. II.3.14] with the
 identification [MW14, Lem. 41(b)] `d(f, H, g)(τ) = H^{×r}(I × τ) · D_r(ℝ^d)`
 ([paper, proof of Lemma 5.1, Step 3, (eq:d(tau))]). When `H^{×r}` meets the diagonal on `I × τ` in
 finitely many transverse crossings, this intersection number is the sum of their signs. The
 sign `κ τ = ±1` collects three orientation conventions: the cell `τ`, the time factor `I`, and
-`e = ±d(f, H, g)`. These depend on `τ` only, not on `f`, `g` or `H`. `DifferenceCochainInput` is
-proved: `differenceCochainInput` (`DiffCochain/Final.lean`).
+`e = ±d(f, H, g)`. These depend on `τ` only, not on `f`, `g` or `H`. `DifferenceCochainStatement` is
+proved: `exists_difference_cochain` (`DiffCochain/Final.lean`).
 -/
 
 noncomputable section
@@ -101,14 +101,14 @@ homotopy on `|K|` whose product homotopy misses the diagonal on `I × τ` for ev
 `Π_r^{d₁,…,d_r}(K)` of dimension `≤ (r-1)d - 2`. Then there is an equivariant
 `((r-1)d - 1)`-cochain `e` with `φ_g = φ_f + δ e`. Moreover
 `e(τ) = κ τ · ∑ crossSign` for every cell `τ` of dimension `(r-1)d - 1` on which `H^{×r}` meets
-the diagonal in finitely many transverse crossings. Proved: `differenceCochainInput`.
+the diagonal in finitely many transverse crossings. Proved: `exists_difference_cochain`.
 
 In tom Dieck's notation, `e = -d(f^{×r}, H^{×r}, g^{×r})`. The value `d(τ)` is the intersection
 number `H^{×r}(I × τ) · D_r(ℝ^d)` [paper, (eq:d(tau))], which at transverse affine crossings is the
 sum of the local signs. The sign `κ τ` absorbs the orientation of `I × τ` relative to the column
 order of `crossMatrix`, and the sign of `e`. The case of no crossings is the vanishing of the
 difference cochain on cells that the homotopy keeps off the diagonal. -/
-def DifferenceCochainInput (r d : ℕ) : Prop :=
+def DifferenceCochainStatement (r d : ℕ) : Prop :=
   ∀ dd : Fin r → ℕ, 2 ≤ r → 2 ≤ d → (∀ i, dd i ≤ d) → ∑ i, dd i = (r - 1) * d →
     ∀ (N : ℕ) (K : Cx N), ∃ κ : (Fin r → Finset (Fin (N + 1))) → ℤ, (∀ τ, κ τ = 1 ∨ κ τ = -1) ∧
       ∀ (f g : (Fin (N + 1) → ℝ) → Fin d → ℝ) (H : ℝ → (Fin (N + 1) → ℝ) → Fin d → ℝ),
@@ -119,6 +119,8 @@ def DifferenceCochainInput (r d : ℕ) : Prop :=
             (∀ p ∈ homInterPts H τ, IsTransverseCrossing H τ p) →
             e τ = κ τ * ∑ᶠ p ∈ homInterPts H τ, crossSign H τ p) ∧
           phi K dd g = phi K dd f + cobdry K dd e
+
+@[deprecated (since := "2026-12-13")] alias DifferenceCochainInput := DifferenceCochainStatement
 
 end TopComb
 

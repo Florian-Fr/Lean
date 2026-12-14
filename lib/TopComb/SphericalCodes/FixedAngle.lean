@@ -27,16 +27,21 @@ def Rate (r : ℝ) (hr : r < π) (h : 0 ≤ r) (c : ℝ) :=
 def Code (δ : ℝ) {d : ℕ} (T : Finset (S d)) := ∀ x ∈ T,∀ y ∈ T,x ≠ y → δ ≤ θ x y
 /-- Kabatiansky–Levenshtein (reference [44] of [2609.10402]) at a fixed angle for spherical
 codes. -/
-def CodeInput := ∀ δ : ℝ,0 < δ → δ < π/2 → ∀ b > klRate (sin δ),∀ᶠ d : ℕ in atTop,
+def CodeStatement := ∀ δ : ℝ,0 < δ → δ < π/2 → ∀ b > klRate (sin δ),∀ᶠ d : ℕ in atTop,
   ∀ T : Finset (S d),Code δ T → (T.card:ℝ) ≤ exp (b*d)
+
+@[deprecated (since := "2026-12-13")] alias CodeInput := CodeStatement
 
 /-- The Kabatiansky–Levenshtein bound, from the linear programming bound
 `Zonal.sphere_lp` (see `kabatiansky_levenshtein`). -/
-theorem codeInput : CodeInput := fun _ h0 h1 _ hb => kabatiansky_levenshtein h0 h1 hb
+theorem eventually_card_le_of_code : CodeStatement :=
+  fun _ h0 h1 _ hb => kabatiansky_levenshtein h0 h1 hb
+
+@[deprecated (since := "2026-12-13")] alias codeInput := eventually_card_le_of_code
 
 theorem code_transfer {s b : ℝ} (hs : 0 < s) (hs' : s < π/2) (hb : klRate (sin s) < b) :
     ∀ᶠ d : ℕ in atTop,∀ t ≥ s,(packing d t:ℝ) ≤ exp (b*d) := by
-  filter_upwards [codeInput s hs hs' b hb] with d h t ht
+  filter_upwards [eventually_card_le_of_code s hs hs' b hb] with d h t ht
   obtain ⟨C,hC,he⟩ := packing_attained d (hs.trans_le ht)
   have hc : Code s (C.image rep) := by
     rintro _ hx _ hy hn

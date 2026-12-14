@@ -4,6 +4,7 @@ public import AdmissiblePrescribable.Results.Existence
 public import TopComb.Prescribable.TestMap
 public import TopComb.Prescribable.Inputs
 public import TopComb.Prescribable.Complex
+public import Mathlib.Data.Nat.Factorization.PrimePow
 
 @[expose] public section
 
@@ -135,7 +136,7 @@ theorem theorem_4_2 (mw : MWInput r d) (hr : 2 ≤ r) (hd : 2 ≤ d) {dd : Fin r
 `d̂` is not admissible, then `dd` is not topologically Tverberg prescribable.
 
 Superseded by `Final.theorem_1_4_a` (`Results/Final.lean`), the final form. -/
-theorem theorem_1_4_a (mw : MWInput r d) (aks : AKSInput r) (hr : 2 ≤ r) (hd : 5 ≤ d)
+theorem theorem_1_4_a (mw : MWInput r d) (aks : AKSStatement r) (hr : 2 ≤ r) (hd : 5 ≤ d)
     {dd : Fin r → ℕ} (hadm : Admissible r d dd) (hrange : ∀ i, (r + 1) * dd i + 3 ≤ r * d)
     (h : ¬ IsPrimePow r ∨ ¬ Admissible r d (dhat dd)) :
     ¬ TopPrescribable r d dd := by
@@ -151,7 +152,7 @@ topological AP-conjecture fails if the balanced replacement is not admissible or
 prime power.
 
 Superseded by `Final.theorem_1_2_ii_a` (`Results/Final.lean`), the final form. -/
-theorem theorem_1_2_ii_a (mw : MWInput r d) (aks : AKSInput r) (hr : 2 ≤ r) {dd : Fin r → ℕ}
+theorem theorem_1_2_ii_a (mw : MWInput r d) (aks : AKSStatement r) (hr : 2 ≤ r) {dd : Fin r → ℕ}
     (hadm : Admissible r d dd) (hrange : ∀ i, 2 ≤ dd i ∧ (r + 1) * dd i + 3 ≤ r * d)
     (h : ¬ Admissible r d (dhat dd) ∨ ¬ IsPrimePow r) :
     ¬ TopPrescribable r d dd := by
@@ -183,7 +184,7 @@ theorem not_topAPConjecture_of_MW_3_20 (mw : MWInput 3 20) : ¬ TopAPConjecture 
   have hnot : ¬ Admissible 3 20 (dhat ![12, 14, 14]) := fun h => by
     have := h.2.2
     simp [Fin.sum_univ_three, dhat, hk1] at this
-  have aks : AKSInput 3 := fun _ h => absurd (Nat.prime_three.isPrimePow) h
+  have aks : AKSStatement 3 := fun _ h => absurd (Nat.prime_three.isPrimePow) h
   exact theorem_1_2_ii_a mw aks (by norm_num) hadm (by decide) (Or.inl hnot)
     (hconj 3 20 _ (by norm_num) (by norm_num) hadm)
 
@@ -191,7 +192,7 @@ theorem not_topAPConjecture_of_MW_3_20 (mw : MWInput 3 20) : ¬ TopAPConjecture 
 Avvakumov–Karasev–Skopenkov.
 
 Superseded by `Final.not_topAPConjecture_6_18` (`Results/Final.lean`), the final form. -/
-theorem not_topAPConjecture_of_MW_AKS_6_18 (mw : MWInput 6 18) (aks : AKSInput 6) :
+theorem not_topAPConjecture_of_MW_AKS_6_18 (mw : MWInput 6 18) (aks : AKSStatement 6) :
     ¬ TopAPConjecture := by
   intro hconj
   have hadm : Admissible 6 18 (fun _ => 15) :=

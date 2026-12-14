@@ -33,6 +33,12 @@ shared_modules=(
   TopComb.Tverberg.ChessboardGraph
   TopComb.Tverberg.MatchingPartition
   TopComb.Tverberg.HellMatching
+  TopComb.Tverberg.GraphConstraint
+  TopComb.Tverberg.Engstrom
+  TopComb.Tverberg.HellPaths
+  TopComb.Tverberg.GraphTverberg
+  TopComb.Kneser.StableDefect
+  TopComb.Kneser.ThreeStable
 )
 vendor_modules=(
   PaperLib.Combinatorics.SetFamily.ErdosKoRado

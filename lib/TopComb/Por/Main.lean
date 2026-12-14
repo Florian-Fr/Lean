@@ -17,8 +17,8 @@ The occurrence half of [Pór, Thm 1.6], the part of [paper, Thm 9.1] that the pa
   `p ≤ d + 1`), for some `M`. Proof: universality (`universal`) gives a subsequence and an injective
   linear map `T` making the lifted points `q`-ordered; for `q`-ordered points the colouring is a
   Tverberg partition (`tverberg_of_ordQ`); `T` is injective, so the Tverberg relations pull back.
-* `porInput`: `PorInput r d` holds for all `r` and `d`, by density of general position
-  (`dense_generic`).
+* `exists_dense_occurs_of_colorful`: `PorStatement r d` holds for all `r` and `d`, by density of
+  general position (`dense_generic`).
 
 The consequences in 2612.02152 (Theorems 9.2 and 1.8, the affine AP-conjecture, without
 hypotheses: `theorem_9_2'`, `theorem_9_2_admissible'`, `theorem_1_8'`) are in that paper's
@@ -97,7 +97,7 @@ theorem occurs_of_generic {r d : ℕ} (hr : 2 ≤ r) {c : Fin ((r - 1) * (d + 1)
     · simp [h]
 
 /-- **Pór's theorem** as used by the paper ([Pór, Thm 1.6], [paper, Thm 9.1]): proved. -/
-theorem porInput (r d : ℕ) : PorInput r d := by
+theorem exists_dense_occurs_of_colorful (r d : ℕ) : PorStatement r d := by
   rcases Nat.lt_or_ge r 2 with h | h
   · interval_cases r
     · intro c _
@@ -106,5 +106,7 @@ theorem porInput (r d : ℕ) : PorInput r d := by
   · intro c hc
     obtain ⟨M, hM⟩ := occurs_of_generic h hc
     exact ⟨M, (dense_generic M d).mono fun x hx => hM x hx⟩
+
+@[deprecated (since := "2026-12-13")] alias porInput := exists_dense_occurs_of_colorful
 
 end TopComb

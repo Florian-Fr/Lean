@@ -133,7 +133,7 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 [TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
 
 * `PaperLib.Geometry.Convex.Tverberg`, with `Convex.tverberg_partition`;
-* `TopComb.LinAlg.PerlesSigron`, with `TopComb.perlesSigronInput`, and
+* `TopComb.LinAlg.PerlesSigron`, with `TopComb.exists_strongGenPos`, and
   `TopComb.LinAlg.AffineCodimensionBound`, for strong general position and codimension counting;
 * `TopComb.Convex.HyperplaneFace`, for convex hulls on a supporting hyperplane in the dimension
   inductions;

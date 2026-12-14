@@ -38,7 +38,7 @@ theorem not_exists_srMap_PiSet_Wne_of_isPrimePow {r : ℕ} (hpp : IsPrimePow r) 
     refine ⟨hz, 1, fun i => ?_⟩
     simp only [suppCard_apply]
     exact (card_le_univ _).trans (by simp)
-  exact ozaydinInput r d hpp (exists_srMap_SW_iff.2 ⟨L, hL.mono hJ subset_rfl⟩)
+  exact not_exists_srMap_of_isPrimePow r d hpp (exists_srMap_SW_iff.2 ⟨L, hL.mono hJ subset_rfl⟩)
 
 /-- Proposition 4.7 of arXiv:2511.07636 in the constant-skeleton deleted-product notation. -/
 theorem not_exists_srMap_X_Wne_of_isPrimePow {r : ℕ} (hpp : IsPrimePow r) (d : ℕ) :
@@ -65,7 +65,7 @@ theorem not_exists_srMap_PiSet_Wne_vanKampenFlores (d : ℕ) :
     simpa using isNConnected_of_isShellable (k := 2 * d)
       (sigmaCx 2 (2 * d + 2) (fun _ => d)) hsh
   apply not_isNConnected_of_map_Wne Nat.prime_two.isPrimePow
-    (Volovikov.volovikovInput 2 (2 * d + 1))
+    (Volovikov.not_equivariant_of_isNConnected 2 (2 * d + 1))
     (g := fun x : (sigmaCx 2 (2 * d + 2) (fun _ => d)).Realization => L (sigmaToSet x))
     (hL.continuousOn.comp_continuous continuous_sigmaToSet sigmaToSet_mem)
     (fun x => hL.mapsTo (sigmaToSet_mem x)) (fun π x => ?_) hconn

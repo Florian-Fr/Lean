@@ -29,12 +29,12 @@ Prints main results of the library and checks that each of them depends on no ax
 Comments cite the numbering of the paper a result first served ("Thm. 6.1", "Blueprint" for
 arXiv:2612.02152, "[2609.10402, ...]"). -/
 
--- Perles–Sigron: strong general position exists (= PerlesSigronInput), proved.
-#check TopComb.perlesSigronInput
+-- Perles–Sigron: strong general position exists (= PerlesSigronStatement), proved.
+#check TopComb.exists_strongGenPos
 
-/-- info: 'TopComb.perlesSigronInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.exists_strongGenPos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.perlesSigronInput
+#print axioms TopComb.exists_strongGenPos
 
 -- The limiting argument: occurring partitions form a closed set.
 #check TopComb.isClosed_occurs
@@ -43,19 +43,19 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.isClosed_occurs
 
--- Sanity check: PorInput holds for r = 1.
+-- Sanity check: PorStatement holds for r = 1.
 #check TopComb.porInput_one
 
 /-- info: 'TopComb.porInput_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.porInput_one
 
--- Pór's theorem, occurrence direction (= PorInput), proved for all r, d.
-#check TopComb.porInput
+-- Pór's theorem, occurrence direction (= PorStatement), proved for all r, d.
+#check TopComb.exists_dense_occurs_of_colorful
 
-/-- info: 'TopComb.porInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.exists_dense_occurs_of_colorful' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.porInput
+#print axioms TopComb.exists_dense_occurs_of_colorful
 
 -- Pór: colourful colourings occur in every long sequence in general position.
 #check TopComb.occurs_of_generic

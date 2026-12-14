@@ -10,8 +10,9 @@ public import AdmissiblePrescribable.Results.Final
 # §2: the Tverberg admissible-prescribable problem
 
 * Theorem 2.7 (`theorem_2_7`): the first half of Conjecture 2.3 (colorful partitions occur,
-  `PorInput`) implies the affine AP conjecture; with Pór's theorem (`porInput`) the affine AP
-  conjecture holds (`affAPConjEq`). Theorem 2.5 (`theorem_2_5`, `d ≤ 3`) is a special case.
+  `PorStatement`) implies the affine AP conjecture; with Pór's theorem
+  (`exists_dense_occurs_of_colorful`) the affine AP conjecture holds (`affAPConjEq`). Theorem 2.5
+  (`theorem_2_5`, `d ≤ 3`) is a special case.
 * Theorem 2.8 (`theorem_2_8`): prescribable tuples have `dᵢ ≥ (r-1)(d-1)/r`.
 * Corollary 2.9: for `d = 3` and every `r ≥ 3`, `(1, 2, 3, …, 3)` is Tverberg admissible and
   affinely prescribable but not prescribable (`corollary_2_9`, `corollary_2_9_tup123`); so the AP
@@ -40,16 +41,16 @@ variable {r d : ℕ}
 
 /-! ### Theorems 2.7 and 2.5: the affine AP conjecture -/
 
-/-- Given the first half of Conjecture 2.3 (`PorInput r d`), every tuple with
+/-- Given the first half of Conjecture 2.3 (`PorStatement r d`), every tuple with
 `⌊d/2⌋ ≤ dᵢ ≤ d` and `∑ dᵢ = (r-1)d`, in any order, is affinely Tverberg prescribable. -/
-theorem affPrescribableEq_of_porInput (hr : 2 ≤ r) (por : PorInput r d) {dd : Fin r → ℕ}
+theorem affPrescribableEq_of_porInput (hr : 2 ≤ r) (por : PorStatement r d) {dd : Fin r → ℕ}
     (hdd : ∀ i, d / 2 ≤ dd i ∧ dd i ≤ d) (hsum : ∑ i, dd i = (r - 1) * d) :
     AffPrescribableEq r d dd :=
   affPrescribableEq_iff_points.2 (AdmissiblePrescribable.theorem_9_2 hr por hdd hsum)
 
 /-- **Theorem 2.7**: Conjecture 2.3 (its first half, that colorful partitions occur:
-`∀ r d, PorInput r d`) implies Conjecture 2.2 (the affine AP conjecture). -/
-theorem theorem_2_7 (por : ∀ r d, PorInput r d) : AffAPConjEq :=
+`∀ r d, PorStatement r d`) implies Conjecture 2.2 (the affine AP conjecture). -/
+theorem theorem_2_7 (por : ∀ r d, PorStatement r d) : AffAPConjEq :=
   fun r d _ hr _ h => affPrescribableEq_of_porInput hr (por r d) h.2.1 h.2.2
 
 /-- Every tuple with `⌊d/2⌋ ≤ dᵢ ≤ d` and `∑ dᵢ = (r-1)d`, in any order, is affinely Tverberg
@@ -57,12 +58,12 @@ prescribable (Theorem 2.7 with Pór's theorem). -/
 theorem affPrescribableEq_of_bounds (hr : 2 ≤ r) {dd : Fin r → ℕ}
     (hdd : ∀ i, d / 2 ≤ dd i ∧ dd i ≤ d) (hsum : ∑ i, dd i = (r - 1) * d) :
     AffPrescribableEq r d dd :=
-  affPrescribableEq_of_porInput hr (porInput r d) hdd hsum
+  affPrescribableEq_of_porInput hr (exists_dense_occurs_of_colorful r d) hdd hsum
 
 /-- **Conjecture 2.2 holds** (the affine AP conjecture): Theorem 2.7 with Pór's theorem
-(`porInput`), the first half of Conjecture 2.3. -/
+(`exists_dense_occurs_of_colorful`), the first half of Conjecture 2.3. -/
 theorem affAPConjEq : AffAPConjEq :=
-  theorem_2_7 porInput
+  theorem_2_7 exists_dense_occurs_of_colorful
 
 /-- **Theorem 2.5**: the affine AP conjecture holds in dimensions `d ≤ 3`. -/
 theorem theorem_2_5 : ∀ (r d : ℕ) (dd : Fin r → ℕ), 2 ≤ r → 1 ≤ d → d ≤ 3 →
@@ -157,7 +158,7 @@ large simplex (Pór's theorem and the limiting argument). With `corollary_2_9_no
 the affine–continuous divide of Corollary 2.9 for Conjecture 2.3. -/
 theorem topBLN_affine (c : Fin ((r - 1) * (d + 1) + 1) → Fin r) (hc : Colorful r d c) :
     ∃ N : ℕ, ∀ p : Fin (N + 1) → Fin d → ℝ, TopOccurs c (affMap p) := by
-  obtain ⟨M, hM⟩ := porInput r d c hc
+  obtain ⟨M, hM⟩ := exists_dense_occurs_of_colorful r d c hc
   have huniv : {x : Fin M → Fin d → ℝ | Occurs c x} = Set.univ := by
     rw [← (isClosed_occurs c M d).closure_eq, hM.closure_eq]
   have hocc : ∀ x : Fin M → Fin d → ℝ, Occurs c x := fun x => by
@@ -188,7 +189,7 @@ theorem lemma_2_11 (hpp : IsPrimePow r) {N : ℕ} (hN : (r - 1) * (d + 2) ≤ N)
     ¬ ∃ f : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin (d + 2) → ℝ,
       IsSrMap tupAct tupAct (J r N) (SW r (d + 2)) f := by
   rintro ⟨f, hf⟩
-  exact ozaydinInput r (d + 1) hpp
+  exact not_exists_srMap_of_isPrimePow r (d + 1) hpp
     ⟨f ∘ pushJ (Fin.castLEEmb (Nat.add_le_add_right hN 1)), hf.comp_pushJ _⟩
 
 /-- **Theorem 2.12** (Jojić–Vrećica–Živaljević; the balanced case of the AP conjecture): for `r`

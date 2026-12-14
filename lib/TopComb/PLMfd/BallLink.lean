@@ -4,6 +4,7 @@ public import TopComb.PLMfd.SphereNotBall
 public import TopComb.PLMfd.BallBoundary
 public import TopComb.Unknot.AmbientStar
 public import TopComb.Unknot.LinkPair
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
 @[expose] public section
 

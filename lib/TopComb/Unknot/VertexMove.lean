@@ -3,6 +3,7 @@ module
 public import TopComb.Unknot.VerticalGP
 public import TopComb.PLMfd.Geometric
 public import TauCeti.Analysis.Normed.Affine.AddTorsor.Bases
+public import Mathlib.Topology.MetricSpace.Contracting
 
 @[expose] public section
 

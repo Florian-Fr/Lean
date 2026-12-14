@@ -4,6 +4,7 @@ public import TopComb.Por.Defs
 public import TopComb.Por.Occurs
 public import Mathlib.LinearAlgebra.Vandermonde
 public import Mathlib.LinearAlgebra.AffineSpace.Independent
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 @[expose] public section
 

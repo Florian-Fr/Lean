@@ -2,6 +2,7 @@ module
 
 public import TopComb.Prescribable.Inputs
 public import TopComb.Prescribable.TestMap
+public import Mathlib.Topology.TietzeExtension
 
 @[expose] public section
 

@@ -64,14 +64,16 @@ theorem theorem_1_4_a_of_local {Reg : FamilyClass r d} (h : LocalInputs r d Reg)
     (hc : MWCodim3 r d) (hr : 2 ≤ r) (hd : 5 ≤ d) {dd : Fin r → ℕ} (hadm : Admissible r d dd)
     (hrange : ∀ i, (r + 1) * dd i + 3 ≤ r * d) (hh : ¬ IsPrimePow r ∨ ¬ Admissible r d (dhat dd)) :
     ¬ TopPrescribable r d dd :=
-  theorem_1_4_a (mwInput_of_local h hc) (AKS.aksInput r) hr hd hadm hrange hh
+  theorem_1_4_a (mwInput_of_local h hc) (AKS.exists_srMap_offDiag_of_not_isPrimePow r) hr hd hadm
+    hrange hh
 
 /-- [paper, Thm 1.2 (ii.a)] from the interfaces. -/
 theorem theorem_1_2_ii_a_of_local {Reg : FamilyClass r d} (h : LocalInputs r d Reg)
     (hc : MWCodim3 r d) (hr : 2 ≤ r) {dd : Fin r → ℕ} (hadm : Admissible r d dd)
     (hrange : ∀ i, 2 ≤ dd i ∧ (r + 1) * dd i + 3 ≤ r * d)
     (hh : ¬ Admissible r d (dhat dd) ∨ ¬ IsPrimePow r) : ¬ TopPrescribable r d dd :=
-  theorem_1_2_ii_a (mwInput_of_local h hc) (AKS.aksInput r) hr hadm hrange hh
+  theorem_1_2_ii_a (mwInput_of_local h hc) (AKS.exists_srMap_offDiag_of_not_isPrimePow r) hr hadm
+    hrange hh
 
 /-! ### Second routing: 2612.02152's split with C1 -/
 

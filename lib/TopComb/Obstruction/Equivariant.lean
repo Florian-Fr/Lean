@@ -1,6 +1,7 @@
 module
 
 public import TopComb.Obstruction.Collar
+public import Mathlib.LinearAlgebra.Matrix.Permutation
 
 @[expose] public section
 
@@ -83,8 +84,8 @@ theorem det_permCLE (σ : Equiv.Perm (Fin n)) :
     rfl
   rw [ContinuousLinearMap.det, h, LinearMap.det_toLin', Matrix.det_permutation]
 
-theorem sign_units (u : ℤˣ) : ((SignType.sign ((u : ℤ) : ℝ) : SignType) : ℤ) = u := by
-  rcases Int.units_eq_one_or u with rfl | rfl <;> simp
+theorem sign_units (u : ℤˣ) : ((SignType.sign ((u : ℤ) : ℝ) : SignType) : ℤ) = u :=
+  sign_units_cast u
 
 /-- The permutation of `Fin n` fixing the time index and moving the edge coordinates by `e`. -/
 def liftPerm {a b : ℕ} (ha : a + 1 = n) (hb : b + 1 = n) (e : Fin a ≃ Fin b) :

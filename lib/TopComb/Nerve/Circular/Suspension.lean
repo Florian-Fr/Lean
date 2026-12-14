@@ -36,8 +36,8 @@ open Fin.NatCast
 
 variable {n k : ℕ} [NeZero n]
 
-theorem val_natCast_of_lt' {j : ℕ} (h : j < n) : ((j : Fin n)).val = j := by
-  rw [Fin.val_natCast, Nat.mod_eq_of_lt h]
+theorem val_natCast_of_lt' {j : ℕ} (h : j < n) : ((j : Fin n)).val = j :=
+  Fin.val_cast_of_lt h
 
 /-- Membership in the arc `[i, i + k]_n` for `i, k < n`, in coordinates. -/
 theorem mem_arc {i : ℕ} (hi : i < n) (hk : k < n) {x : Fin n} :

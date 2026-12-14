@@ -14,6 +14,9 @@ maps `M : Z → F` (the frames of the push-off). Assume the frames near `s₀` a
 every `L_λ = (1 - λ) A₁ + λ A₂`, `λ ∈ [0, 1]`.
 
 `collar`: then there is `r₀ > 0` with `G(γ s) + M z ∉ G(K)` for `0 < ‖z‖ ≤ r₀`.
+`collar_family` is the same statement for a continuous family `γ : X → E` of base points over a
+compact subset of any topological space (the chart of C1♭ uses base points in a thin
+neighbourhood of the path).
 
 Two points on opposite sides of the wall differ under `G` by `L_λ` applied to their difference
 (`sub_eq_of_two_piece`): split the segment at the wall.
@@ -114,10 +117,11 @@ theorem exists_pos_forall_of_compact {X : Type*} [TopologicalSpace X] {S : Set X
   · obtain ⟨r, hr, hev⟩ := hloc x hx
     exact ⟨{y | P r y}, hev, r, hr, fun y hy => hy⟩
 
-/-- **The pushed collar misses `G`.** -/
-theorem collar {G : E → F} {K : Set E} (hK : IsCompact K) (hGc : ContinuousOn G K)
-    (hinj : InjOn G K) {S : Set ℝ} (hS : IsCompact S) {γ : ℝ → E} (hγ : ContinuousOn γ S)
-    (hγK : ∀ s ∈ S, γ s ∈ K) {𝓜 : ℝ → Set (Z →L[ℝ] F)} {C : ℝ}
+/-- **The pushed collar misses `G`, for a family of base points.** As `Collar.collar`, with the
+base points `γ x` (`x` in a compact set `S` of any topological space) instead of `γ s`, `s ∈ ℝ`. -/
+theorem collar_family {X : Type*} [TopologicalSpace X] {G : E → F} {K : Set E} (hK : IsCompact K)
+    (hGc : ContinuousOn G K) (hinj : InjOn G K) {S : Set X} (hS : IsCompact S) {γ : X → E}
+    (hγ : ContinuousOn γ S) (hγK : ∀ s ∈ S, γ s ∈ K) {𝓜 : X → Set (Z →L[ℝ] F)} {C : ℝ}
     (hC : ∀ s ∈ S, ∀ M ∈ 𝓜 s, ‖M‖ ≤ C)
     (hloc : ∀ s₀ ∈ S, ∃ r > 0, ∃ (φ : E →ᴬ[ℝ] ℝ) (A₁ A₂ : E →ᴬ[ℝ] F),
       (∀ x ∈ ball (γ s₀) r, (φ x ≤ 0 → G x = A₁ x) ∧ (0 ≤ φ x → G x = A₂ x)) ∧
@@ -179,6 +183,18 @@ theorem collar {G : E → F} {K : Set E} (hK : IsCompact K) (hGc : ContinuousOn 
   refine hsM M hM l hl z (γ s - v) ?_
   rw [← hdiff, hv]
   abel
+
+/-- **The pushed collar misses `G`.** The case of `collar_family` for a path. -/
+theorem collar {G : E → F} {K : Set E} (hK : IsCompact K) (hGc : ContinuousOn G K)
+    (hinj : InjOn G K) {S : Set ℝ} (hS : IsCompact S) {γ : ℝ → E} (hγ : ContinuousOn γ S)
+    (hγK : ∀ s ∈ S, γ s ∈ K) {𝓜 : ℝ → Set (Z →L[ℝ] F)} {C : ℝ}
+    (hC : ∀ s ∈ S, ∀ M ∈ 𝓜 s, ‖M‖ ≤ C)
+    (hloc : ∀ s₀ ∈ S, ∃ r > 0, ∃ (φ : E →ᴬ[ℝ] ℝ) (A₁ A₂ : E →ᴬ[ℝ] F),
+      (∀ x ∈ ball (γ s₀) r, (φ x ≤ 0 → G x = A₁ x) ∧ (0 ≤ φ x → G x = A₂ x)) ∧
+      ∀ᶠ s in 𝓝[S] s₀, ∀ M ∈ 𝓜 s, ∀ l ∈ Icc (0 : ℝ) 1, ∀ z w,
+        M z + linMix A₁ A₂ l w = 0 → z = 0) :
+    ∃ r₀ > 0, ∀ s ∈ S, ∀ M ∈ 𝓜 s, ∀ z, z ≠ 0 → ‖z‖ ≤ r₀ → ∀ v ∈ K, G v ≠ G (γ s) + M z :=
+  collar_family hK hGc hinj hS hγ hγK hC hloc
 
 end Collar
 

@@ -21,7 +21,8 @@ The paper's proof, which we follow:
   equivariantly to the deleted join;
 * pairing with the constraint map of Lemma 8.2 gives an `𝔖_r`-map
   `(Δ_N)^{*r}_Δ → W_r^{⊕(d+2)} ∖ 0`;
-* this contradicts Özaydin's theorem (`OzaydinInput r (d + 1)`; proved: `ozaydinInput`).
+* this contradicts Özaydin's theorem (`OzaydinStatement r (d + 1)`; proved:
+  `not_exists_srMap_of_isPrimePow`).
 
 Steps 2–5 are `not_exists_srMap_PiSet_lower`, shared with the "if" direction of Theorem 1.3.
 
@@ -49,7 +50,7 @@ satisfies `∑ d̂ᵢ ≥ (r - 1)d`, then (given (OZ_{r,d+1})) every continuous 
 `Δ_{(r-1)(d+2)} → ℝ^d` maps `r` pairwise disjoint faces of dimensions `≤ dᵢ` to sets with a common
 point. The tuple need not be sorted. -/
 theorem topPrescribableAt_of_le_sum_dhat {dd : Fin r → ℕ} (hge : (r - 1) * d ≤ ∑ i, dhat dd i)
-    (hpp : IsPrimePow r) (oz : OzaydinInput r (d + 1)) :
+    (hpp : IsPrimePow r) (oz : OzaydinStatement r (d + 1)) :
     TopPrescribableAt r d ((r - 1) * (d + 2)) dd := by
   have hr := hpp.two_le
   -- Sort the tuple; then `d' = lower r ((r - 1) d) ≤ d̂ ≤ dd` pointwise (Lemma 2.2).
@@ -70,7 +71,7 @@ and `d₁, …, d_r` balanced with `∑ dᵢ = (r - 1)d`. Then, given (OZ_{r,d+1
 a common point.
 
 Superseded by `Final.theorem_8_1` (`Results/Final.lean`), the final form. -/
-theorem theorem_8_1 (hpp : IsPrimePow r) (oz : OzaydinInput r (d + 1)) {dd : Fin r → ℕ}
+theorem theorem_8_1 (hpp : IsPrimePow r) (oz : OzaydinStatement r (d + 1)) {dd : Fin r → ℕ}
     (hbal : TopComb.Balanced dd) (hsum : ∑ i, dd i = (r - 1) * d) :
     TopPrescribableAt r d ((r - 1) * (d + 2)) dd := by
   refine topPrescribableAt_of_le_sum_dhat ?_ hpp oz
@@ -80,7 +81,7 @@ theorem theorem_8_1 (hpp : IsPrimePow r) (oz : OzaydinInput r (d + 1)) {dd : Fin
 /-- Theorem 8.1 for balanced tuples with `∑ dᵢ ≥ (r - 1)d` (remark after its proof [paper]).
 
 Superseded by `Final.theorem_8_1` (`Results/Final.lean`), the final form. -/
-theorem theorem_8_1_of_le (hpp : IsPrimePow r) (oz : OzaydinInput r (d + 1)) {dd : Fin r → ℕ}
+theorem theorem_8_1_of_le (hpp : IsPrimePow r) (oz : OzaydinStatement r (d + 1)) {dd : Fin r → ℕ}
     (hbal : TopComb.Balanced dd) (hsum : (r - 1) * d ≤ ∑ i, dd i) :
     TopPrescribableAt r d ((r - 1) * (d + 2)) dd := by
   refine topPrescribableAt_of_le_sum_dhat ?_ hpp oz
@@ -100,7 +101,7 @@ the tuple itself need not be admissible or sorted.
 
 Superseded by `Final.theorem_1_2_i` (`Results/Final.lean`), the final form. -/
 theorem theorem_1_2_i {dd : Fin r → ℕ} (hhat : Admissible r d (dhat dd)) (hpp : IsPrimePow r)
-    (oz : OzaydinInput r (d + 1)) : TopPrescribable r d dd :=
+    (oz : OzaydinStatement r (d + 1)) : TopPrescribable r d dd :=
   ⟨_, topPrescribableAt_of_le_sum_dhat hhat.2.2 hpp oz⟩
 
 /-- **Theorem 1.2 (i) for prime `r`, unconditional.**

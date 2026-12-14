@@ -3,6 +3,7 @@ module
 public import ZeroMeanRoots.Theorem11
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 @[expose] public section
 

@@ -6,6 +6,7 @@ public import TransversalEquipartitions.Lifting
 public import TransversalEquipartitions.Polytopes
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 /-!
 # Several hyperplanes and several Radon pairs: Lemma 3.1, Remark 3.2, Theorem 3.3

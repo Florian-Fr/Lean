@@ -15,8 +15,8 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
   `exists_colorful` and the limiting argument `isClosed_occurs`).
 * `theorem_9_2_admissible`: every admissible tuple is affinely prescribable (lower the tuple to sum
   `(r-1)d` first, keeping `⌊d/2⌋ ≤ dᵢ`).
-* `theorem_1_8`: the affine AP-conjecture holds, given Pór's theorem (`PorInput`; proved:
-  `porInput`, `TopComb/Por/Main.lean` of the library).
+* `theorem_1_8`: the affine AP-conjecture holds, given Pór's theorem (`PorStatement`; proved:
+  `exists_dense_occurs_of_colorful`, `TopComb/Por/Main.lean` of the library).
 * `theorem_9_2'`, `theorem_9_2_admissible'`, `theorem_1_8'`: the same without hypotheses.
 
 The limiting argument (`isClosed_occurs`, `mem_convexHull_image_iff`, `porInput_one`) is in the
@@ -37,7 +37,7 @@ every sequence of `M` points of `ℝ^d` (for some `M`) has pairwise disjoint ind
 `|Xᵢ| = dᵢ + 1` and `conv(p(X₁)) ∩ ⋯ ∩ conv(p(X_r)) ≠ ∅`.
 
 Superseded by `Final.theorem_9_2` (`Results/Final.lean`), the final form. -/
-theorem theorem_9_2 (hr : 2 ≤ r) (por : PorInput r d) {dd : Fin r → ℕ}
+theorem theorem_9_2 (hr : 2 ≤ r) (por : PorStatement r d) {dd : Fin r → ℕ}
     (hdd : ∀ i, d / 2 ≤ dd i ∧ dd i ≤ d) (hsum : ∑ i, dd i = (r - 1) * d) :
     ∃ M : ℕ, ∀ p : Fin M → Fin d → ℝ, ∃ X : Fin r → Finset (Fin M),
       (∀ i j, i ≠ j → Disjoint (X i) (X j)) ∧ (∀ i, #(X i) = dd i + 1) ∧
@@ -74,7 +74,7 @@ theorem mul_half_le (hr : 2 ≤ r) (d : ℕ) : r * (d / 2) ≤ (r - 1) * d := by
 prescribable, given Pór's theorem.
 
 Superseded by `Final.theorem_9_2_admissible` (`Results/Final.lean`), the final form. -/
-theorem theorem_9_2_admissible (hr : 2 ≤ r) (por : PorInput r d) {dd : Fin r → ℕ}
+theorem theorem_9_2_admissible (hr : 2 ≤ r) (por : PorStatement r d) {dd : Fin r → ℕ}
     (hadm : Admissible r d dd) : AffPrescribable r d dd := by
   obtain ⟨-, hdd, hsum⟩ := hadm
   obtain ⟨dd', hL, hU, hsum'⟩ := exists_le_le_sum_eq (L := fun _ => d / 2) (U := dd)
@@ -106,7 +106,7 @@ theorem theorem_9_2_admissible (hr : 2 ≤ r) (por : PorInput r d) {dd : Fin r �
 /-- **Theorem 1.8**: the affine AP-conjecture holds, given Pór's theorem.
 
 Superseded by `Final.theorem_1_8` (`Results/Final.lean`), the final form. -/
-theorem theorem_1_8 (por : ∀ r d, PorInput r d) : AffAPConjecture := by
+theorem theorem_1_8 (por : ∀ r d, PorStatement r d) : AffAPConjecture := by
   intro r d dd hr _ hadm
   rcases Nat.lt_or_ge r 2 with h | h
   · obtain rfl : r = 1 := by omega
@@ -123,20 +123,20 @@ theorem theorem_9_2' {r d : ℕ} (hr : 2 ≤ r) {dd : Fin r → ℕ}
     ∃ M : ℕ, ∀ p : Fin M → Fin d → ℝ, ∃ X : Fin r → Finset (Fin M),
       (∀ i j, i ≠ j → Disjoint (X i) (X j)) ∧ (∀ i, #(X i) = dd i + 1) ∧
       (⋂ i, convexHull ℝ (p '' (X i : Set (Fin M)))).Nonempty :=
-  theorem_9_2 hr (porInput r d) hdd hsum
+  theorem_9_2 hr (exists_dense_occurs_of_colorful r d) hdd hsum
 
 /-- **Theorem 9.2** for admissible tuples, unconditionally.
 
 Superseded by `Final.theorem_9_2_admissible` (`Results/Final.lean`), the final form. -/
 theorem theorem_9_2_admissible' {r d : ℕ} (hr : 2 ≤ r) {dd : Fin r → ℕ}
     (hadm : Admissible r d dd) : AffPrescribable r d dd :=
-  theorem_9_2_admissible hr (porInput r d) hadm
+  theorem_9_2_admissible hr (exists_dense_occurs_of_colorful r d) hadm
 
 /-- **Theorem 1.8**: the affine AP-conjecture holds.
 
 Superseded by `Final.theorem_1_8` (`Results/Final.lean`), the final form. -/
 theorem theorem_1_8' : AffAPConjecture :=
-  theorem_1_8 porInput
+  theorem_1_8 exists_dense_occurs_of_colorful
 
 end AdmissiblePrescribable
 

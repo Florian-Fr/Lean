@@ -67,7 +67,7 @@ theorem pAct_one (p : U → ℝ) : pAct (1 : G) p = p := by funext u; simp [pAct
 theorem sum_pAct [Fintype U] (π : G) (p : U → ℝ) : ∑ u, pAct π p u = ∑ u, p u :=
   Fintype.sum_equiv (MulAction.toPerm π⁻¹) _ _ fun _ => rfl
 
-/-- The hypotheses of `AKSInput` on `K`. -/
+/-- The hypotheses of `AKSStatement` on `K`. -/
 structure FreeCx (G : Type*) [Group G] {U : Type*} [MulAction G U]
     (K : Set (Finset U)) : Prop where
   nonempty : ∀ c ∈ K, c.Nonempty

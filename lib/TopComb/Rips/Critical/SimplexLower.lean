@@ -4,6 +4,7 @@ public import TopComb.Rips.Critical.CriticalScale
 public import TopComb.Rips.Coindex
 import Mathlib.Analysis.Convex.Caratheodory
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import TopComb.Riemannian.Jung.Euclidean
 
 @[expose] public section
 
@@ -11,9 +12,9 @@ import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 # The regular simplex threshold as a lower bound on the critical scale
 
 Below the regular simplex angle, the linear realization of every Rips simplex
-in Euclidean space misses the origin. Carathéodory reduces a putative zero to
-at most n+2 positive barycentric coordinates. Taking an inner product with
-each vertex forces every weight to be strictly less than 1/(n+2).
+in Euclidean space misses the origin: by Jung's lemma
+(`Riemannian/Jung/Euclidean.lean`), unit vectors with the origin in their convex
+hull include two with inner product at most -1/(n+1).
 -/
 
 noncomputable section
@@ -24,52 +25,17 @@ open TopComb TopComb.Examples Real Set Finset
 /-- Angular edge length of the regular simplex with n+2 vertices in Sⁿ. -/
 def simplexAngle (n : ℕ) : ℝ := arccos (-1/((n:ℝ)+1))
 
-/-- Spherical Jung bound at the origin, stated for arbitrary sets of unit vectors. -/
+/-- Spherical Jung bound at the origin, stated for arbitrary sets of unit vectors: the unit-norm
+case of Jung's lemma `TopComb.Jung.exists_finrank_mul_inner_le_of_zero_mem_convexHull`. -/
 theorem zero_notMem_convexHull_of_inner {n : ℕ} {A : Set (EuclideanSpace ℝ (Fin (n+1)))}
     (unit : ∀ x ∈ A, ‖x‖ = 1)
     (pair : ∀ x ∈ A, ∀ y ∈ A, -1/((n:ℝ)+1) < inner ℝ x y) : 0 ∉ convexHull ℝ A := by
-  classical
   intro hzero
-  obtain ⟨ι,_,z,w,subset,ind,hpos,mass,hz⟩ := eq_pos_convex_span_of_mem_convexHull hzero
-  have mem (i : ι) : z i ∈ A := subset ⟨i,rfl⟩
-  have count : Fintype.card ι ≤ n+2 := by
-    have dim := (vectorSpan ℝ (Set.range z)).finrank_le
-    rw [finrank_euclideanSpace_fin] at dim
-    exact ind.card_le_finrank_succ.trans (by omega)
-  have huniv : (univ : Finset ι).Nonempty := by
-    by_contra! h
-    simp [h] at mass
-  have small (i : ι) : w i*((n:ℝ)+2) < 1 := by
-    let L (j : ι) := w j * (((n:ℝ)+1) * inner ℝ (z i) (z j)+1)
-    have positivity (j : ι) : 0<L j := by
-      have h := (div_lt_iff₀ (by positivity : 0 < (n:ℝ)+1)).mp (pair _ (mem i) _ (mem j))
-      exact mul_pos (hpos _) (by linarith)
-    have row : ∑ j, w j*inner ℝ (z i) (z j) = 0 := by
-      have h := congrArg (inner ℝ (z i)) hz
-      simpa only [inner_sum,real_inner_smul_right,inner_zero_right] using h
-    have sum : ∑ j, L j = 1 := by
-      calc
-        _ = ∑ j, (((n:ℝ)+1)*(w j*inner ℝ (z i) (z j)) + w j) := by
-          apply sum_congr rfl; intro j _; dsimp [L]; ring
-        _ = 1 := by rw [sum_add_distrib,← mul_sum,row,mass]; ring
-    have diag : L i = w i*((n:ℝ)+2) := by
-      unfold L
-      rw [inner_self_eq_one_of_norm_eq_one (unit _ (mem i))]
-      ring
-    by_cases other : ∃ j, j ≠ i
-    · obtain ⟨j,hj⟩ := other
-      simpa only [diag,sum] using single_lt_sum hj (mem_univ i) (mem_univ j) (positivity j)
-        (fun j _ _ => (positivity j).le)
-    · have hu : (univ : Finset ι) = {i} := by
-        ext j; simp only [Finset.mem_univ,Finset.mem_singleton,true_iff]; exact by_contra fun h => other ⟨j,h⟩
-      rw [hu,sum_singleton] at hz
-      have nz : z i ≠ 0 := by intro eq; simpa [eq] using unit _ (mem i)
-      exact False.elim ((smul_ne_zero (hpos i).ne' nz) hz)
-  have lt := sum_lt_sum_of_nonempty huniv fun i _ => small i
-  rw [← sum_mul,mass,one_mul] at lt
-  simp only [sum_const,card_univ,nsmul_eq_mul,mul_one] at lt
-  have upper : (Fintype.card ι : ℝ) ≤ n+2 := by exact_mod_cast count
-  linarith
+  obtain ⟨u, hu, v, hv, h⟩ := Jung.exists_finrank_mul_inner_le_of_zero_mem_convexHull unit hzero
+  rw [finrank_euclideanSpace_fin] at h
+  have hlt := (div_lt_iff₀ (by positivity : (0:ℝ) < (n:ℝ)+1)).mp (pair u hu v hv)
+  push_cast at h
+  nlinarith
 
 private def vertexSum (n : ℕ) := Finsupp.linearCombination ℝ
   (fun x : Sphere n => (x.val : EuclideanSpace ℝ (Fin (n+1))))

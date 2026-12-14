@@ -3,6 +3,7 @@ module
 public import TopComb.PLMfd.Cone
 public import TopComb.PLMfd.Geometric
 public import TauCeti.Analysis.Convex.SimplicialComplex.Carrier
+public import Mathlib.Analysis.Convex.Join
 
 @[expose] public section
 

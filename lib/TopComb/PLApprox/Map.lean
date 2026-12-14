@@ -5,7 +5,7 @@ public import TopComb.PLApprox.Interp
 @[expose] public section
 
 /-!
-# PL interpolation is PL, continuous and approximating (PLApproxInput, step 3)
+# PL interpolation is PL, continuous and approximating (PLApproxStatement, step 3)
 
 `interp m Y x = ∑_{b ∈ Lat} ψ b x • Y b` is the PL interpolation of the values `Y b ∈ ℝ^d` at the
 lattice points `pt b` of the edgewise subdivision of `Δ_N`.

@@ -1,0 +1,240 @@
+# Nerve complexes of circular arcs
+
+> M. Adamaszek, H. Adams, F. Frick, C. Peterson, C. Previte-Johnson, *Nerve complexes of
+> circular arcs*, Discrete Comput. Geom. 56 (2016), 251–273,
+> [arXiv:1410.4336](https://arxiv.org/abs/1410.4336).
+
+This package formalizes the circular nerve and clique classifications in Sections 3 and 8,
+Corollary 4.2 on circular complete graphs, Gale's evenness condition (Theorem 5.2), the theorem
+of Gilbert and Smyth on positive homogeneous trigonometric polynomials (Theorem 5.6) with
+Corollary 5.7 and Theorem 5.12, the automorphism group of the circular nerves (Lemma 7.1), and the
+classification of arbitrary finite circular-arc families in Section 9. It includes the finite
+nerve theorem, the metric identifications and examples, the endpoint domination criteria, and the
+existence statement of Theorem 9.7.
+The other results are listed under "Not formalized".
+
+Every result is proved without `sorry` and without literature hypotheses, and depends only on the
+axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
+`NerveArcs`. [`formalization.yaml`](formalization.yaml) records the same information in
+machine-readable form.
+
+## Results
+
+| Paper | Lean | File |
+| --- | --- | --- |
+| Theorem 2.2 (Björner, cited) | `theorem_2_2` | [`Models.lean`](NerveArcs/Models.lean) |
+| After Definition 3.2 | `nerveModel_zero`, `nerveModel_simplex`, `nerveModel_boundary`, `nerveModel_circle` | [`Models.lean`](NerveArcs/Models.lean) |
+| Equation (2) | `equation_2_cech`, `equation_2_arcs` | [`MetricModels.lean`](NerveArcs/MetricModels.lean) |
+| Example 3.3, homotopy type | `example_3_3` | [`Models.lean`](NerveArcs/Models.lean) |
+| Example 3.3, intersection and maximal faces | `example_3_3_intersection`, `example_3_3_maximal_faces` | [`Examples.lean`](NerveArcs/Examples.lean) |
+| Lemma 3.4 | `lemma_3_4`, `lemma_3_4_stable` | [`Models.lean`](NerveArcs/Models.lean) |
+| Proposition 3.5 | `proposition_3_5`, `proposition_3_5_stable` | [`Models.lean`](NerveArcs/Models.lean) |
+| Theorem 3.6 | `theorem_3_6_odd`, `theorem_3_6_even`, `theorem_3_6_regimes` | [`Models.lean`](NerveArcs/Models.lean) |
+| Section 4, chromatic number | `chromaticNumber_circularComplete`, `chromaticNumber_circularComplete_eq_ceil` | [`CircularGraph.lean`](NerveArcs/CircularGraph.lean) |
+| Section 4, neighborhood complex | `neighborhoodPre_circularComplete` | [`CircularGraph.lean`](NerveArcs/CircularGraph.lean) |
+| Corollary 4.2 | `corollary_4_2`, `corollary_4_2_ite` | [`Connectivity.lean`](NerveArcs/Connectivity.lean) |
+| Equation (3) | `equation_3_rips`, `equation_3_arcs` | [`MetricModels.lean`](NerveArcs/MetricModels.lean) |
+| After Equation (3), simplex regime | `cliqueModel_simplex` | [`MetricModels.lean`](NerveArcs/MetricModels.lean) |
+| Theorem 5.2 (Gale, cited) | `theorem_5_2` | [`CyclicPolytopes.lean`](NerveArcs/CyclicPolytopes.lean) |
+| Theorem 5.6 (Gilbert–Smyth, cited) | `theorem_5_6` | [`TrigPolynomials.lean`](NerveArcs/TrigPolynomials.lean) |
+| Corollary 5.7 | `corollary_5_7` | [`TrigPolynomials.lean`](NerveArcs/TrigPolynomials.lean) |
+| Theorem 5.12 | `theorem_5_12` | [`TrigPolynomials.lean`](NerveArcs/TrigPolynomials.lean) |
+| Lemma 7.1 | `lemma_7_1`, `lemma_7_1_eq` | [`Automorphisms.lean`](NerveArcs/Automorphisms.lean) |
+| Theorem 8.2 (Adamaszek, cited) | `theorem_8_2_odd`, `theorem_8_2_even` | [`Models.lean`](NerveArcs/Models.lean) |
+| Example 8.3, homotopy type | `example_8_3` | [`Models.lean`](NerveArcs/Models.lean) |
+| Example 8.3, maximal faces | `example_8_3_tetrahedra`, `example_8_3_triangles`, `example_8_3_maximal_faces` | [`Examples.lean`](NerveArcs/Examples.lean) |
+| Theorem 8.5 | `theorem_8_5` | [`Models.lean`](NerveArcs/Models.lean) |
+| Remark 8.6 | `remark_8_6` | [`MetricModels.lean`](NerveArcs/MetricModels.lean) |
+| Lemma 9.1 | `lemma_9_1` | [`ClosedArcs.lean`](NerveArcs/ClosedArcs.lean) |
+| Proposition 9.2, distinct endpoint representation | `exists_closed_distinct_model` | [`ClosedModel.lean`](NerveArcs/ClosedModel.lean) |
+| Proposition 9.2 | `proposition_9_2`, `proposition_9_2_card` | [`Main.lean`](NerveArcs/Main.lean) |
+| Lemma 9.3 | `lemma_9_3` | [`Reduction.lean`](NerveArcs/Reduction.lean) |
+| Theorem 9.4 | `theorem_9_4`, `theorem_9_4_types` | [`Main.lean`](NerveArcs/Main.lean) |
+| Corollary 9.6 | `corollary_9_6` | [`Main.lean`](NerveArcs/Main.lean) |
+| Theorem 9.7, subfamily existence | `theorem_9_7` | [`Main.lean`](NerveArcs/Main.lean) |
+
+**Not formalized:**
+
+* Section 5: Proposition 5.4 (Gale, cited), Lemma 5.8, Theorem 5.9 and Remark 5.10 need the
+  trigonometric cyclic polytope, which the library does not contain.
+* Conjecture 5.11 is open.
+* Proposition 6.1, Remark 6.2 and Propositions 7.2, 7.3 need oriented simplicial chains with
+  signed simplicial maps, which the library does not contain.
+* Remark 3.7 describes the boundary manifolds by PL manifold recognition, which the library does
+  not contain.
+* Theorem 4.1 (Lovász, cited) is not needed: Corollary 4.2 is proved by a direct calculation.
+* Remark 8.4 and the gluing description in Example 8.3 are informal and not used by the
+  classifications.
+* Remarks 9.5 and 9.8, the running time in Theorem 9.7 and Corollary 9.9 need a model of
+  computational cost.
+
+## Definitions
+
+| Paper | Lean | File |
+| --- | --- | --- |
+| Definition 2.1, nerve | `AbstractSimplicialComplex.nerve` | [`MetricComplex.lean`](../../lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/MetricComplex.lean) |
+| Definition 2.3, clique complex of a nerve | `cliqueOfNerve` | [`Models.lean`](NerveArcs/Models.lean) |
+| Section 2, domination and minimality | `Dominated`, `IsMinimal` | [`DiscreteArcs.lean`](NerveArcs/DiscreteArcs.lean) |
+| Definition 3.1, cyclic interval | `discreteInterval` | [`Models.lean`](NerveArcs/Models.lean) |
+| Definition 3.2, circular nerve | `nerveModel` | [`Models.lean`](NerveArcs/Models.lean) |
+| Definition 8.1, circular clique complex | `cliqueModel` | [`Models.lean`](NerveArcs/Models.lean) |
+| Section 4, circular complete graph | `circularComplete`, `neighborhoodPre`, `neighborhoodComplex` | [`CircularGraph.lean`](NerveArcs/CircularGraph.lean) |
+| Definition 5.1, cyclic polytope `C_d(n)` | `cyclicPolytope`, `TopComb.Polytope.momentPt` | [`CyclicPolytopes.lean`](NerveArcs/CyclicPolytopes.lean) |
+| Definition 5.3, trigonometric moment curve `γ̃_{2d}` | `TopComb.Circle.trigMomentCurve` | [`TrigPoly.lean`](../../lib/TopComb/Circle/TrigPoly.lean) |
+| Definition 5.5, homogeneous trigonometric polynomial `p_z` | `TopComb.Circle.homTrigPoly` | [`TrigPoly.lean`](../../lib/TopComb/Circle/TrigPoly.lean) |
+| Section 7, dihedral group `D_{2n}` | `DihedralGroup n` (Mathlib), `dihedralAut` | [`Automorphisms.lean`](NerveArcs/Automorphisms.lean) |
+| Section 9, circular arcs | `UnitAddCircle` (Mathlib), `IsArc` | [`Arcs.lean`](NerveArcs/Arcs.lean) |
+| Section 9, closed arcs and endpoint order | `closedArc`, `clockwiseIco`, `clockwiseIoc`, `ArcLE` | [`ClosedArcs.lean`](NerveArcs/ClosedArcs.lean) |
+| Corollary 9.6, metric complexes | `closedCechComplex`, `closedRipsComplex` | [`MetricModels.lean`](NerveArcs/MetricModels.lean) |
+| Theorem 9.4, homotopy types | `HasArcHomotopyType` | [`HomotopyTypes.lean`](NerveArcs/HomotopyTypes.lean) |
+
+**Circular models.** The ratio conditions of `theorem_3_6_odd`, `theorem_3_6_even`,
+`theorem_8_2_odd` and `theorem_8_2_even` are written with the positive denominators cleared, as
+equalities and inequalities of natural numbers.
+
+**Clique complexes.** `cliqueOfNerve U hU` (Definition 2.3) is `(nerve U hU).flagClosure` by
+definition, and `K.flagClosure` is the clique complex `K.oneSkeleton.cliqueComplex` of the
+one-skeleton by definition; the results are stated with `flagClosure`.
+
+**Neighborhood complex.** `neighborhoodPre G` has the nonempty vertex sets with a common
+neighbor; `neighborhoodComplex G` is the same complex for a graph without isolated vertices.
+Corollary 4.2 is stated with its polyhedron `TopComb.Nerve.Poly (neighborhoodPre G)` in the
+weak realization of the full simplex.
+
+**Cyclic polytopes.** `cyclicPolytope N d` lists the vertices `γ(0), …, γ(N)` of `C_d(n)`,
+`n = N + 1`. Its boundary complex `TopComb.Polytope.boundaryCx` has as faces the nonempty vertex
+sets in a supporting hyperplane; in `theorem_5_2` the maximal simplices of `∂C_d(n)` are its faces
+with `d` vertices, and "simplicial" is `TopComb.Polytope.IsSimplicialConfig` (the vertices of every
+face are affinely independent).
+
+**Trigonometric polynomials.** `trigMomentCurve d t` lies in `EuclideanSpace ℝ (Fin (2 * d))`;
+its coordinates `2j` and `2j + 1` (from `0`) are `cos (2π (j + 1) t)` and `sin (2π (j + 1) t)`.
+`homTrigPoly z t` is the inner product `⟪z, trigMomentCurve d t⟫`. In Corollary 5.7 a hyperplane
+`H` with `γ̃_{2d}(I)` strictly on one side is given by a normal vector `z ≠ 0` with
+`⟪z, γ̃_{2d}(t)⟫ > 0` for `t ∈ I`, as in the paragraph before Definition 5.5.
+
+**Automorphisms.** The automorphism group of `N(n,k)` in `lemma_7_1` is the vendored
+`PreAbstractSimplicialComplex.SimplicialAut` of `nerveModel n k` (its underlying precomplex
+`nervePre n k`, the name used by `lemma_7_1_eq` and `dihedralAut`), the group of bijections of
+`Fin n` that preserve and reflect faces. The rotation `r i` of `DihedralGroup n` acts by
+`x ↦ x + i`, the reflection `sr i` by `x ↦ -x - i`; the paper's generators are `g = r 1` and
+`ε = sr 0`.
+
+**Circular arcs.** The circle is Mathlib's `UnitAddCircle`, that is `AddCircle (1 : ℝ)`, with
+circumference one. `IsArc U` means that `U` is the nonempty image of an order-connected interval
+of `ℝ`. Endpoint arcs use clockwise coordinates in `[0,1)`, with `closedArc a a = {a}`.
+Complexes have nonempty faces; the realizations are weak simplicial realizations.
+
+**Subfamilies.** A finite subfamily is a `Finset` of the original index type. Its nerve is the
+restriction to the corresponding subtype, identified with the nerve of the restricted family
+by `nerve_restrict`. In `theorem_9_7` the first model parameter is the cardinality of that subtype,
+and the homotopy equivalence's forward map equals `restrictInclusion.realizationMap`.
+
+**Metric complexes.** `closedCechComplex p r hr` is the nerve of the closed balls of radius `r`.
+`closedRipsComplex p r hr` has all nonempty faces whose pairwise distances are at most `r`.
+`HasArcHomotopyType` states contractibility, a homotopy equivalence to an odd-dimensional
+sphere, or a homotopy equivalence to a wedge of `m ≥ 1` even-dimensional spheres. Dimension zero
+is included.
+
+## Differences from the paper
+
+**Theorem 2.2.** `theorem_2_2` assumes a finite simplicial complex and a finite covering family,
+the finite form used by the circular models. This version is confirmed by the author.
+
+**Lemma 3.4.** `lemma_3_4` uses the simplicial suspension, so a void intersection has suspension
+equal to two points. The statement includes that case. This convention is confirmed by the author.
+
+**Corollary 4.2.** The paper defines `conn(Y)` as the minimum `k` such that `Y` is
+`k`-connected; the formalization uses the intended largest such `k` (`TopComb.conn`, in
+`WithTop ℤ`), and assumes `d ≥ 1`, as the paper implicitly does. `corollary_4_2` states that the
+chromatic number is finite and compares it, coerced to `WithTop ℤ`, with the connectivity. This
+reading is confirmed by the author.
+
+**Theorem 5.6 and Corollary 5.7.** `theorem_5_6` and `corollary_5_7` assume `d ≥ 1`, as the
+paper implicitly does: for `d = 0` there is no nonzero coefficient vector `z ∈ ℝ^0`. This
+convention is confirmed by the author.
+
+**Theorem 5.12.** `theorem_5_12` is stated as printed. The formal proof uses a different
+argument: it derives the bound from the second part of Theorem 5.6 by translation and the
+intermediate value theorem, instead of the paper's argument with the cyclic polytope.
+
+**Section 9.** In `lemma_9_1`, `proposition_9_2` and `theorem_9_4` an arc is the image in
+`ℝ/ℤ` of a nonempty interval of `ℝ` (closed, open or half-open, points and the whole circle
+included), and the closed arc `[a,a]` is `{a}`. This convention is confirmed by the author.
+
+**Theorem 9.7.** `theorem_9_7` states the existence of a subfamily with its nerve isomorphic to
+`N(|𝒰′|,k)` and whose inclusion is a homotopy equivalence. It does not assert the printed
+running-time bound. This version is confirmed by the author.
+
+## Beyond the paper
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Circle metric classification at every nonnegative scale | `circle_metric_classification` | [`Main.lean`](NerveArcs/Main.lean) |
+| Simultaneous inclusion equivalences for arbitrary finite complexes | `exists_minimal_restriction` | [`Reduction.lean`](NerveArcs/Reduction.lean) |
+| Exact connectivity of spheres and finite bouquets | `conn_sphere`, `conn_sphereBouquet` | [`Connectivity.lean`](NerveArcs/Connectivity.lean) |
+
+## Dependencies
+
+This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
+[TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
+
+* `TopComb.Nerve.Circular` for the circular models, suspension recurrence, sphere and bouquet
+  classifications, and the specified map of Theorem 8.5;
+* `TopComb.Nerve.NerveLemma`, `Gluing`, and `MappingCylinder` for the finite nerve theorem and
+  the homotopy equivalences induced by deleting dominated vertices;
+* `TopComb.Index.Conn`, sphere connectivity, and reduced homology of sphere bouquets for the
+  exact connectivity in Corollary 4.2;
+* `TopComb.Circle.Arcs` (`TopComb.AddCircle.exists_coe_eq_sub`, `dist_coe_coe`,
+  `norm_coe_le_abs`) for the metric of `ℝ/ℤ`;
+* `TopComb.Polytope.Cyclic` (`gale_evenness`, `isSimplicialConfig_cyclicPts`) for Theorem 5.2;
+* `TopComb.Circle.TrigPoly` for homogeneous trigonometric polynomials and the theorem of Gilbert
+  and Smyth (Theorem 5.6, Corollary 5.7 and Theorem 5.12);
+* the metric, clique, simplicial-map, and homology code in the vendored PaperLib modules,
+  described in [`lib/Vendor/PaperLib/NOTICE`](../../lib/Vendor/PaperLib/NOTICE).
+
+## Building and checking
+
+```bash
+../../scripts/fetch-cache.sh    # prebuilt Mathlib and TauCeti oleans (shared .lake/packages)
+lake build                      # this package and the packages it requires
+scripts/verify.sh               # build, axiom audit, kernel replay of this package's modules
+```
+
+`scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
+(the statement of every result and a `#print axioms` guard for each), and replays the modules
+of this package through Lean's kernel with `leanchecker`.
+[`verification.log`](verification.log) is the output of a run.
+
+## Layout
+
+```
+NerveArcs/Models.lean             numbered standard-model results
+NerveArcs/MetricModels.lean       circle metric identifications and inclusions
+NerveArcs/Examples.lean           intersections and maximal-face counts
+NerveArcs/CircularGraph.lean      graph coloring and the neighborhood complex
+NerveArcs/Connectivity.lean       exact connectivity and Corollary 4.2
+NerveArcs/Arcs.lean               finite witnesses and cyclic traces of arcs
+NerveArcs/FiniteModel.lean        nerve-preserving finite models
+NerveArcs/ClosedArcs.lean         endpoint order and Lemma 9.1
+NerveArcs/ClosedRealization.lean  realization of discrete endpoint intervals
+NerveArcs/ClosedModel.lean        closed models with pairwise distinct endpoints
+NerveArcs/DiscreteArcs.lean       finite interval and domination definitions
+NerveArcs/Minimal.lean            classification of minimal discrete arc nerves
+NerveArcs/Reduction.lean          simultaneous deletion of dominated vertices
+NerveArcs/Realization.lean        realization maps and subfamily inclusions
+NerveArcs/HomotopyTypes.lean      standard model homotopy types
+NerveArcs/MetricArcs.lean         closed balls and the half-scale Rips identification
+NerveArcs/Main.lean               classification and metric corollaries
+NerveArcs/CyclicPolytopes.lean    cyclic polytopes and Gale's evenness condition (Theorem 5.2)
+NerveArcs/TrigPolynomials.lean    Theorems 5.6, 5.12 and Corollary 5.7
+NerveArcs/Automorphisms.lean      automorphisms of the circular nerves (Lemma 7.1)
+Audit.lean                        statements and axiom checks
+scripts/verify.sh                 verification of this package
+```
+
+## License and authorship
+
+Released under the Apache License 2.0 ([`LICENSE`](LICENSE)). The Lean code was written by AI coding
+agents under the direction of Florian Frick. Its correctness is checked by machine (build, axiom
+audit, kernel replay); the correspondence of the Lean statements with the paper is described above.

@@ -1,6 +1,7 @@
 module
 
 public import TopComb.Index.CircularColoring
+public import TopComb.Index.SimonyiTardos
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 
 @[expose] public section
@@ -12,6 +13,11 @@ Section 5 of arXiv:2106.14677. Circular colorings, the circular chromatic number
 and the box complex `B₀(G)` are in the library (`TopComb/Index/CircularColoring.lean`,
 `TopComb/Index/BoxCone.lean`, `TopComb/Index/BoxComplex.lean`).
 
+* Theorem 7 (`theorem_7`), of Simonyi and Tardos: an odd map `S^{2k−1} → B₀(G)` gives
+  `χ_c(G) ≥ 2k`. The proof is in the library (`TopComb.le_circularChromaticNumber_of_coindexGE`);
+  it uses the topological Radon theorem for box complexes with the vertices placed on the moment
+  curve at the parameters of their colors, in place of the paper's derivation through Theorem 8
+  and Lemmas 5.3 and 5.4.
 * Theorem 8 (`theorem_8`): an odd map `S^{2k} → B₀(CG)` gives `χ_c(CG) ≥ 2k + 1`. The proof uses
   a different argument from the paper's, which passes through the metric thickening `S¹_δ` and
   Lemma 2.2: in an `r`-circular coloring of `CG` the apex is adjacent to every other vertex, which
@@ -26,6 +32,13 @@ noncomputable section
 open Real SimpleGraph TopComb
 
 namespace ProjectiveCodes
+
+/-- **Theorem 7 of arXiv:2106.14677** (Simonyi–Tardos). For a finite graph `G`, if there is a
+continuous odd map `S^{2k−1} → B₀(G)`, then `χ_c(G) ≥ 2k`. -/
+theorem theorem_7 {V : Type*} [Fintype V] {G : SimpleGraph V} {k : ℕ}
+    (h : CoindexGE (BoxComplex.involution G) (2 * k - 1)) :
+    (2 * k : ℝ) ≤ circularChromaticNumber G :=
+  le_circularChromaticNumber_of_coindexGE h
 
 /-- **Theorem 8 of arXiv:2106.14677.** If there is a continuous odd map `S^{2k} → B₀(CG)`, then
 `χ_c(CG) ≥ 2k + 1`. For `k = 0`, `G` is assumed to have a vertex. -/

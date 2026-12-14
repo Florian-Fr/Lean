@@ -8,6 +8,7 @@ public import Mathlib.Basic.Real.Basic
 public import TopComb.Rips.Angular
 public import TopComb.OddMaps.Balanced
 public import TopComb.OddMaps.ProjCode
+import TopComb.Convex.LimitCombination
 
 @[expose] public section
 
@@ -30,62 +31,21 @@ namespace TopComb.OddMaps
 
 open Rips
 
-/-- A convex-hull witness in `ℝⁿ` can be padded to `n+1` points of the original set.
-All added weights are zero and all added points repeat one of the original points. -/
+/-- A convex-hull witness in `ℝⁿ` can be padded to `n+1` points of the original set
+(`exists_weights_of_zero_mem_convexHull` for `ℝⁿ`). -/
 theorem exists_tuple_of_mem_convexHull {X : Type*} {n : ℕ}
     (f : X → Fin n → ℝ) {A : Set X}
     (h : (0 : Fin n → ℝ) ∈ convexHull ℝ (f '' A)) :
     ∃ (x : Fin (n+1) → X) (w : Fin (n+1) → ℝ),
       (∀ i, x i ∈ A) ∧ (∀ i, 0 ≤ w i) ∧ (∑ i, w i = 1) ∧
       ∑ i, w i • f (x i) = 0 := by
-  classical
-  obtain ⟨ι, _, z, u, hz, hind, hu, hsum, hzero⟩ :=
-    eq_pos_convex_span_of_mem_convexHull h
-  have hcard : Fintype.card ι ≤ n + 1 := calc
-    Fintype.card ι ≤ Module.finrank ℝ (vectorSpan ℝ (Set.range z)) + 1 :=
-      hind.card_le_finrank_succ
-    _ ≤ Module.finrank ℝ (Fin n → ℝ) + 1 :=
-      Nat.add_le_add_right (Submodule.finrank_le _) 1
-    _ = n + 1 := by simp
-  have hne : Nonempty ι := by
-    by_contra he
-    have : IsEmpty ι := not_nonempty_iff.mp he
-    simp at hsum
-  let i₀ : ι := Classical.choice hne
-  choose y hy heq using fun i => hz (Set.mem_range_self i)
-  obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le
-    (β := Fin (n+1)) (by simpa using hcard)
-  let x := Function.extend e y (fun _ => y i₀)
-  let w := Function.extend e u (fun _ => 0)
-  have hx (i : ι) : x (e i) = y i := e.injective.extend_apply _ _ i
-  have hw (i : ι) : w (e i) = u i := e.injective.extend_apply _ _ i
-  have hw0 (j : Fin (n+1)) (hj : j ∉ Set.range e) : w j = 0 :=
-    Function.extend_apply' _ _ j hj
-  have hs : ∑ j, w j = 1 := by
-    rw [← Fintype.sum_of_injective e e.injective u w hw0 (fun i => (hw i).symm)]
-    exact hsum
-  refine ⟨x, w, ?_, ?_, hs, ?_⟩
-  · intro j
-    by_cases hj : ∃ i, e i = j
-    · obtain ⟨i, rfl⟩ := hj
-      rw [hx]
-      exact hy i
-    · rw [show x j = y i₀ from Function.extend_apply' _ _ j hj]
-      exact hy i₀
-  · intro j
-    by_cases hj : ∃ i, e i = j
-    · obtain ⟨i, rfl⟩ := hj
-      rw [hw]
-      exact (hu i).le
-    · rw [hw0 j hj]
-  · calc
-      ∑ j, w j • f (x j) = ∑ i, u i • f (y i) :=
-        (Fintype.sum_of_injective e e.injective
-          (fun i => u i • f (y i)) (fun j => w j • f (x j))
-          (fun j hj => by rw [hw0 j hj, zero_smul])
-          (fun i => by rw [hx, hw])).symm
-      _ = ∑ i, u i • z i := by simp_rw [heq]
-      _ = 0 := hzero
+  obtain ⟨x, w, ⟨hw0, hw1⟩, hsum, hx⟩ := exists_weights_of_zero_mem_convexHull h
+  let e : Fin (n + 1) ≃ Fin (Module.finrank ℝ (Fin n → ℝ) + 1) := finCongr (by simp)
+  refine ⟨x ∘ e, w ∘ e, fun i => hx _, fun i => hw0 _, ?_, ?_⟩
+  · rw [← hw1]
+    exact e.sum_comp w
+  · rw [← hsum]
+    exact e.sum_comp fun i => w i • f (x i)
 
 /-- A radius has the antipodal Carathéodory property if every continuous odd map
 has a zero convex combination on a set of at most that angular diameter. -/

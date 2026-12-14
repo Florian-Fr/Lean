@@ -363,9 +363,8 @@ theorem continuous_refF (a b : Fin m → ℝ) (l : Fin m) (β : Fin 2 → ZMod 2
   rw [this]
   exact (hint.div_const _).sub (hs.div_const _)
 
-theorem walshSign_add_one (b : ZMod 2) : walshSign (b + 1) = -walshSign b := by
-  rw [walshSign_add, walshSign_one]
-  ring
+theorem walshSign_add_one (b : ZMod 2) : walshSign (b + 1) = -walshSign b :=
+  Products.walshSign_add_one b
 
 theorem refRegion_neg_left (a b : Fin m → ℝ) (P Q : ℝ[X]) (l : Fin m) (β : Fin 2 → ZMod 2) :
     refRegion a b (-P) Q l β = refRegion a b P Q l (β + Pi.single 0 1) := by

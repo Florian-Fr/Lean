@@ -23,7 +23,7 @@ unique `σᵢ ∈ H` with `σᵢ 0 = i`. The test map `z ↦ (f(σᵢ⁻¹ · z)
 `H`-equivariant, and it vanishes exactly at points whose `H`-orbit `f` collapses. A transitive
 subgroup has no fixed point on `S(W_r^{⊕d})` (`exists_tupAct_ne_of_transitive`), and the
 realization of `[r]^{*(n+1)}` is `(n-1)`-connected (`isConnBelow_joinCx`), so Volovikov's
-theorem (`Volovikov.volovikovInput`) gives a zero.
+theorem (`Volovikov.not_equivariant_of_isNConnected`) gives a zero.
 -/
 
 noncomputable section
@@ -121,7 +121,7 @@ theorem exists_collapse_of_map {p : ℕ} (hp : p.Prime)
     intro h x
     simp only [F]
     rw [hιe, hΦ _ h.2, pr_tupAct]
-  refine Volovikov.volovikovInput r d p hp H hcomm hpow
+  refine Volovikov.not_equivariant_of_isNConnected r d p hp H hcomm hpow
     (fun y hy => exists_tupAct_ne_of_transitive htrans hy) X hX (normalize ∘ F)
     (continuousOn_normalize.comp_continuous hFc hFne) (fun x => normalize_mem_SW (hFne x)) ?_
   intro h x

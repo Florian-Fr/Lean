@@ -3,6 +3,7 @@ module
 public import ZeroMeanRoots.Scheme
 public import TopComb.Connectivity.IJoin
 public import TopComb.Index.JoinAction
+public import Mathlib.MeasureTheory.Function.L2Space
 
 @[expose] public section
 

@@ -34,8 +34,8 @@ All three are corollaries of the 2612.02152 project:
 
 They use the PL inputs of 2612.02152's codimension-2 chain, all proved there: **C1** (`SurgeryCone`,
 AMSW's surgery of intersection, `PLTop/Surgery/Statement.lean`; proved as `surgeryCone`,
-`PLTop/Surgery/SAsm.lean`), C2 (`whitneyCone`), C4′ (`gpExtendInput`), C5 (`gpApproxRelInput`).
-Each result comes in two forms:
+`PLTop/Surgery/SAsm.lean`), C2 (`whitneyCone`), C4′ (`exists_pl_extension_into_ball`), C5
+(`exists_gpOn_approx_rel`). Each result comes in two forms:
 * `…_of_inputs`, with `Codim2Inputs r d` (2612.02152's own bundle) as an explicit hypothesis;
 * the main form, with the type class `[TverbergCounterexamples.CodimTwoPL d]`, which holds C1 at `d`. The instance
   `TverbergCounterexamples.codimTwoPL` (from `surgeryCone`) provides it at every `d`, so every main form is
@@ -66,8 +66,8 @@ variable {r : ℕ}
 `PLTop/Surgery/Statement.lean`): AMSW's surgery of intersection [AMSW, Lemma 2.1 (a)], strengthened.
 Proved in 2612.02152 (`surgeryCone`, `PLTop/Surgery/SAsm.lean`), so the instance `codimTwoPL` below
 holds at every `d`. The other PL inputs of its codimension-2 chain are proved there too: C2
-(`whitneyCone`), C4′ (`gpExtendInput`), C5 (`gpApproxRelInput`). A type class, so that the theorems
-stated with `[CodimTwoPL d]` are unconditional through that instance. -/
+(`whitneyCone`), C4′ (`exists_pl_extension_into_ball`), C5 (`exists_gpOn_approx_rel`). A type class,
+so that the theorems stated with `[CodimTwoPL d]` are unconditional through that instance. -/
 class CodimTwoPL (d : ℕ) : Prop where
   /-- C1: surgery of intersection [AMSW, Lemma 2.1 (a)], as stated in 2612.02152. -/
   surgery : SurgeryCone d

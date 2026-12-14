@@ -11,13 +11,13 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 * `mem_convexHull_image_iff`: weights for a point of the convex hull of an indexed family.
 * `isClosed_occurs`: the set of sequences in which a partition occurs is closed. With the density
-  from Pór's theorem (`PorInput`), a colorful partition then occurs in **every** sequence of length
-  `M` (the "standard limiting argument" of arXiv:2612.02152, §9), including sequences with repeated
-  points.
+  from Pór's theorem (`PorStatement`), a colorful partition then occurs in **every** sequence of
+  length `M` (the "standard limiting argument" of arXiv:2612.02152, §9), including sequences with
+  repeated points.
 * `porInput_one`: sanity check, Pór's input holds trivially for `r = 1`.
 
 These were proved for 2612.02152 (`Results/Affine.lean` of that formalization), where they give
-Theorems 9.2 and 1.8; `porInput` (`Por/Main.lean`) is Pór's theorem.
+Theorems 9.2 and 1.8; `exists_dense_occurs_of_colorful` (`Por/Main.lean`) is Pór's theorem.
 -/
 
 noncomputable section
@@ -148,9 +148,9 @@ theorem isClosed_occurs {n : ℕ} (c : Fin n → Fin r) (M d : ℕ) :
   exact isClosed_iUnion_of_finite fun e =>
     (isClosed_occursAt c d).preimage (continuous_pi fun k => continuous_apply (e k))
 
-/-- Sanity check of `PorInput`: for `r = 1` there is a single class, which occurs in every
+/-- Sanity check of `PorStatement`: for `r = 1` there is a single class, which occurs in every
 sequence of length `1`. -/
-theorem porInput_one (d : ℕ) : PorInput 1 d := by
+theorem porInput_one (d : ℕ) : PorStatement 1 d := by
   intro c _
   refine ⟨1, ?_⟩
   have h : (1 - 1) * (d + 1) + 1 = 1 := by simp

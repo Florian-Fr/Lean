@@ -8,10 +8,10 @@ The formalization follows version 5 of the paper
 and on the ratio of the two distances: Theorem 2 with its equality case, Theorem 5 and Remark 8.1,
 together with Lemmas 2.1, 2.5, 4.1, 4.3, 4.4 and Remark 4.2. On closed Riemannian manifolds it
 covers Theorems 1 and 3, Definition 2.2, Lemma 2.3 (the nerve lemma, with its functorial form),
-Corollary 2.4, Remark 5.2 and Corollary 5.3, and Section 7 up to Example 7.5: Theorem 4,
-Definition 7.2 with its remarks, Lemmas 7.3 and 7.4, and Theorem 7.1 for `κ = 0` (and in that form
-for `κ < 0`) and in a chord form for `κ > 0`; it also covers the Kalton–Ostrovskii formula of
-Section 9. The remaining results are listed under "Not formalized".
+Corollary 2.4, Remark 5.2 and Corollary 5.3, and Section 7: Theorem 4, Definition 7.2 with its
+remarks, Lemmas 7.3 and 7.4, Theorem 7.1 for `κ = 0` (and in that form for `κ < 0`) and in a chord
+form for `κ > 0`, and Example 7.5 on the flat torus; it also covers the Kalton–Ostrovskii formula
+of Section 9. The remaining results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -51,6 +51,10 @@ machine-readable form.
 | Remarks after Definition 7.2: continuity at `κ = 0`, monotonicity in `κ`, `√2/π ≤ α ≤ 1` | `tendsto_jungAlpha_zero`, `antitone_jungAlpha`, `sqrt_two_div_pi_le_jungAlpha`, `jungAlpha_le_one` | [`Jung.lean`](HausdorffGH/Jung.lean) |
 | Lemma 7.3 | `lemma_7_3` | [`Jung.lean`](HausdorffGH/Jung.lean) |
 | Lemma 7.4 | `lemma_7_4` | [`Jung.lean`](HausdorffGH/Jung.lean) |
+| Example 7.5, the flat torus has sectional curvatures `0` | `TopComb.FlatTorus.sectionalCurvature_eq_zero`, `TopComb.FlatTorus.sectionalCurvatureLE_zero` | [`Riemannian/FlatTorus.lean`](../../lib/TopComb/Riemannian/FlatTorus.lean) |
+| Example 7.5, `α(n, 0) = √((n+1)/(2n))` | `jungAlpha_of_nonpos` | [`FlatTorus.lean`](HausdorffGH/FlatTorus.lean) |
+| Example 7.5, `ρ(Tⁿ) = π/2` | `TopComb.FlatTorus.convexityRadius_eq` | [`Riemannian/FlatTorus.lean`](../../lib/TopComb/Riemannian/FlatTorus.lean) |
+| Example 7.5, the lower bound for `d_GH(X, Y)` on `Tⁿ` | `example_7_5` | [`FlatTorus.lean`](HausdorffGH/FlatTorus.lean) |
 | Remark 8.1, convex hulls | `remark_8_1_hausdorffEDist_eq`, `remark_8_1`, `remark_8_1_correspondenceEGHDist` | [`Ratio.lean`](HausdorffGH/Ratio.lean) |
 | Section 9, the Kalton–Ostrovskii formula | `kalton_ostrovskii`, `two_mul_correspondenceEGHDist_eq_iInf` | [`Codistortion.lean`](HausdorffGH/Codistortion.lean) |
 
@@ -67,10 +71,8 @@ geodesically convex domain containing `A`), which is not needed since every boun
 compact manifold has a circumcenter (`TopComb.exists_isCircumcenter`); the printed forms of
 Theorem 7.1 for `κ < 0` (with `sinh⁻¹` and `sinh`) and for `κ > 0` (with `sin⁻¹`), since the hinge
 comparison proved is against the Euclidean model and against chords of the model sphere, not
-against hyperbolic and spherical distances, and no result uses these forms; Example 7.5, which
-needs the flat torus `Tⁿ` as a Riemannian manifold whose metric is its Riemannian distance
-(TauCeti has the round circle metric and product metrics, but no `IsRiemannianManifold` torus),
-with curvature `0` and `ρ(Tⁿ) = π/2`; Questions 1–9, which are open.
+against hyperbolic and spherical distances, and no result uses these forms; Questions 1–9, which
+are open.
 
 ## Definitions
 
@@ -93,6 +95,7 @@ with curvature `0` and `ρ(Tⁿ) = π/2`; Questions 1–9, which are open.
 | sectional curvatures bounded above by `κ` | `TopComb.SectionalCurvatureLE I M κ` | [`Riemannian/Jung/Rauch.lean`](../../lib/TopComb/Riemannian/Jung/Rauch.lean) |
 | `α(n, κ)`, Definition 7.2 | `jungAlpha n κ` | [`Jung.lean`](HausdorffGH/Jung.lean) |
 | `τ` of Lemmas 7.3, 7.4 and Theorem 4 | `jungScale κ (convexityRadius M)` | [`Jung.lean`](HausdorffGH/Jung.lean) |
+| flat torus `Tⁿ = S¹ × ⋯ × S¹`, Example 7.5 | `TopComb.FlatTorus n` (`ℝⁿ / 2π ℤⁿ`), with projection `TopComb.FlatTorus.mk` | [`Riemannian/FlatTorus.lean`](../../lib/TopComb/Riemannian/FlatTorus.lean) |
 | the sets `X ⊆ Z` and the isometry `f` of the proof of Theorem 5 | `ratioX`, `ratioZ`, `ratioPoint`, `(ratioShiftEquiv m).symm` | [`Ratio.lean`](HausdorffGH/Ratio.lean) |
 
 **Distances.** `d_GH(X, Y)` is the correspondence formulation `½ inf_C dis(C)` of the paper
@@ -139,6 +142,14 @@ around the image of `M`.
 on a compact `M` one exists for every bounded `A`. "Sectional curvatures bounded above by `κ`" is
 `SectionalCurvatureLE I M κ`: TauCeti's sectional curvature of the Levi-Civita connection is at
 most `κ` on every pair of linearly independent tangent vectors at every point.
+
+**The flat torus.** `Tⁿ` is `FlatTorus n`, the quotient of `ℝⁿ` (`EuclideanSpace ℝ (Fin n)`) by
+the lattice `2π ℤⁿ`, with TauCeti's quotient manifold structure, the Riemannian metric descended
+from the Euclidean metric along the projection `ℝⁿ → Tⁿ`, and its Riemannian distance as metric.
+Its distance is the quotient distance `d(x̄, ȳ) = min_{l ∈ 2π ℤⁿ} ‖x - y + l‖`
+(`TopComb.FlatTorus.dist_mk_mk`). Since the infimum splits over coordinates, `Tⁿ` is isometric
+to the `ℓ²` product of `n` circles of circumference `2π`, the product `S¹ × ⋯ × S¹` of the paper
+with its flat metric.
 
 ## Differences from the paper
 
@@ -237,6 +248,11 @@ is `ENNReal.ofReal r < τ`. This convention is confirmed by the author.
 **Lemma 7.4.** `lemma_7_4` assumes `n ≥ 1`, as the paper implicitly does, so that `α(n, κ) > 0`
 and `r/(2α)` is defined as in the paper. This convention is confirmed by the author.
 
+**Example 7.5.** `example_7_5` is stated with the conventions of Theorem 4: nonempty
+`X, Y ⊆ Tⁿ`, real distances, and `n ≥ 1`, as the paper implicitly does (`α(n, κ)` is defined for
+`n ≥ 1`); `TopComb.FlatTorus.convexityRadius_eq` also assumes `n ≥ 1` (for `n = 0` the torus is a
+point and `ρ(T⁰) = ∞`). These are the conventions of Theorem 4, confirmed by the author.
+
 ## Beyond the paper
 
 | Result | Lean | File |
@@ -255,6 +271,7 @@ and `r/(2α)` is defined as in the paper. This convention is confirmed by the au
 | a ball with unique minimizers and no conjugate points is a normal ball | `TopComb.Jung.isNormalDomain_ball_of_unique` | [`Riemannian/Jung/NormalBall.lean`](../../lib/TopComb/Riemannian/Jung/NormalBall.lean) |
 | the first variation inequality and the circumcenter condition on a Riemannian manifold | `TopComb.Jung.eventually_dist_riemannianExp_smul_lt`, `TopComb.Jung.zero_mem_convexHull_of_isCircumcenter` | [`Riemannian/Jung/FirstVariation.lean`](../../lib/TopComb/Riemannian/Jung/FirstVariation.lean) |
 | hinge comparison through a normal domain | `TopComb.Jung.norm_sub_le_of_hinge` | [`Riemannian/Jung/Hinge.lean`](../../lib/TopComb/Riemannian/Jung/Hinge.lean) |
+| on the flat torus, metric segments of length `< π` are unique, and balls of radius `≤ π/2` are geodesically convex | `TopComb.FlatTorus.eq_of_isMetricSegment`, `TopComb.FlatTorus.geodesicallyConvex_ball` | [`Riemannian/FlatTorus.lean`](../../lib/TopComb/Riemannian/FlatTorus.lean) |
 
 ## Dependencies
 
@@ -286,6 +303,10 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   `DeksterPos.lean`): circumcenters, the Euclidean Jung theorem, the Rauch bounds for the
   exponential map, the hinge comparison and Dekster's theorem, from TauCeti's Rauch comparison
   theorem;
+* `TopComb/Riemannian/FlatTorus.lean`: the flat torus as a closed Riemannian manifold, its
+  distance, convexity radius and curvature, from TauCeti's quotient manifolds by discrete
+  submodules, descended metrics, local Riemannian isometries (curvature and the exponential map)
+  and minimizing geodesics;
 * vendored code: `PaperLib.Topology.MetricSpace.Correspondence` and
   `PaperLib.AlgebraicTopology.SimplicialComplex.{MetricComplex,NerveTheorem}` in `lib/Vendor/`,
   with the Vietoris–Rips interleavings of Lemmas 4.1 and 4.3, contiguity in singular homology
@@ -305,8 +326,9 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also runs the library's audits
 [`Audit/GromovHausdorff.lean`](../../lib/Audit/GromovHausdorff.lean),
-[`Audit/NerveFunctorial.lean`](../../lib/Audit/NerveFunctorial.lean) and
-[`Audit/Riemannian.lean`](../../lib/Audit/Riemannian.lean), which check the library results used,
+[`Audit/NerveFunctorial.lean`](../../lib/Audit/NerveFunctorial.lean),
+[`Audit/Riemannian.lean`](../../lib/Audit/Riemannian.lean) and
+[`Audit/FlatTorus.lean`](../../lib/Audit/FlatTorus.lean), which check the library results used,
 and replays the library modules listed under "Dependencies" and the vendored PaperLib modules
 they import, one module per process ([`KernelReplay.lean`](KernelReplay.lean)).
 [`verification.log`](verification.log) is the output of a run.
@@ -325,6 +347,7 @@ HausdorffGH/Codistortion.lean     the Kalton–Ostrovskii formula of Section 9
 HausdorffGH/Riemannian.lean       Corollary 2.4, Theorem 1, Remark 5.2, Corollary 5.3
 HausdorffGH/FillingRadius.lean    Theorem 3
 HausdorffGH/Jung.lean             Definition 7.2, Lemmas 7.3, 7.4, Theorem 4
+HausdorffGH/FlatTorus.lean        Example 7.5
 Audit.lean                        statements and axiom checks
 KernelReplay.lean                 kernel replay of one module, used by scripts/verify.sh
 scripts/verify.sh                 verification of this package

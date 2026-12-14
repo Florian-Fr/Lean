@@ -2,6 +2,7 @@ module
 
 public import ProjectiveCodes.Covering
 public import ProjectiveCodes.HamSandwich
+public import TopComb.BorsukUlam
 public import TopComb.Index.Sphere
 public import Mathlib.MeasureTheory.Integral.Indicator
 
@@ -13,8 +14,8 @@ public import Mathlib.MeasureTheory.Integral.Indicator
 Theorem 5 (Borsuk–Ulam), Theorems 9 and 11 (Ham Sandwich in `ℝ^d` and on `S^d`), and
 Theorems 13 and 14 (Lyusternik–Shnirel'man–Borsuk) of arXiv:2106.14677, the classical results
 that Theorems 1, 10, 12 and 15 generalize. The Borsuk–Ulam theorem is the library's
-`TopComb.sphere_obstruction`; in the language of Section 4 it says `c_d(S^d) = 0`
-(`caraNum_self`), and Theorem 14 is then Theorem 15 at `n = d`.
+`TopComb.BorsukUlam.exists_zero_of_odd` and `TopComb.BorsukUlam.no_odd_map`; in the language of
+Section 4 it says `c_d(S^d) = 0` (`caraNum_self`), and Theorem 14 is then Theorem 15 at `n = d`.
 
 Both Ham Sandwich theorems come from `exists_bisecting`: for finite measures `μ_1, …, μ_d` on a
 space `X` and a continuous map `φ : X → ℝ^{d+1}` such that every set `{x | ⟪φ x, a⟫ = 0}` is
@@ -36,23 +37,13 @@ namespace ProjectiveCodes
 /-- Theorem 5 of arXiv:2106.14677 (Borsuk–Ulam): every continuous odd map `S^d → ℝ^d` has a
 zero. -/
 theorem theorem_5 {d : ℕ} (f : C(S d, Fin d → ℝ)) (hf : ∀ x, f (-x) = -f x) :
-    ∃ x, f x = 0 := by
-  have hc : CoindexGE (Examples.antipode d) d := ⟨ContinuousMap.id _, fun _ => rfl⟩
-  obtain ⟨x, hx⟩ := hc.exists_eq f.continuous
-  refine ⟨x, ?_⟩
-  have h : f x = -f x := hx.trans (hf x)
-  have h2 : (2 : ℝ) • f x = 0 := by rw [two_smul]; nth_rewrite 1 [h]; exact neg_add_cancel _
-  exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
+    ∃ x, f x = 0 :=
+  BorsukUlam.exists_zero_of_odd le_rfl f.continuous hf
 
 /-- Theorem 5 of arXiv:2106.14677, second form: there is no continuous odd map
 `S^{d+1} → S^d`. -/
-theorem theorem_5_sphere {d : ℕ} (g : C(S (d + 1), S d)) : ¬ ∀ x, g (-x) = -g x := by
-  intro hg
-  have hi : IndexLE (Examples.antipode (d + 1)) d :=
-    ⟨(ContinuousMap.mk Subtype.val continuous_subtype_val).comp g, fun x => by simp,
-      fun x => by simp [Examples.antipode, hg]⟩
-  have := sphere_obstruction hi
-  omega
+theorem theorem_5_sphere {d : ℕ} (g : C(S (d + 1), S d)) : ¬ ∀ x, g (-x) = -g x :=
+  BorsukUlam.no_odd_map (Nat.lt_succ_self d) g.continuous
 
 /-- Points of the sphere at angle `0` coincide. -/
 theorem eq_of_θ_le_zero {d : ℕ} {a b : S d} (h : θ a b ≤ 0) : a = b := by

@@ -2,6 +2,7 @@ module
 
 public import TopComb.Tverberg.Constraints.Projection
 public import TopComb.Basic.Action
+public import Mathlib.Algebra.BigOperators.Fin
 
 @[expose] public section
 

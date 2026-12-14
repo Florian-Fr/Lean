@@ -47,7 +47,7 @@ theorem exists_eq_zero_of_transitive_subgroup {r D p : ℕ} (hp : p.Prime)
     ∃ x, g x = 0 := by
   by_contra h0
   push Not at h0
-  refine Volovikov.volovikovInput r D p hp H hcomm hpow
+  refine Volovikov.not_equivariant_of_isNConnected r D p hp H hcomm hpow
     (fun y hy => exists_tupAct_ne_of_transitive htrans hy) X hconn (normalize ∘ g)
     (continuousOn_normalize.comp_continuous hg fun x => ⟨hgW x, h0 x⟩)
     (fun x => normalize_mem_SW ⟨hgW x, h0 x⟩) ?_

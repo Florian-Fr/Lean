@@ -1,6 +1,8 @@
 module
 
 public import TopComb.Basic.Rep
+public import Mathlib.Topology.TietzeExtension
+public import Mathlib.Data.Fintype.Perm
 
 @[expose] public section
 

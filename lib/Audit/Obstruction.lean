@@ -19,7 +19,7 @@ Prints main results of the library and checks that each of them depends on no ax
 Comments cite the numbering of the paper a result first served ("Thm. 6.1", "Blueprint" for
 arXiv:2612.02152, "[2609.10402, ...]"). -/
 
--- ObstructionInput (O7): `φ_f(σ)` on a top cell is the Brouwer degree of `(f xᵢ - f x_m)ᵢ`
+-- ObstructionStatement (O7): `φ_f(σ)` on a top cell is the Brouwer degree of `(f xᵢ - f x_m)ᵢ`
 -- in the edge-vector chart of the open cell.
 #check TopComb.Obstruction.brouwerDegree_eq_interNum
 
@@ -27,7 +27,7 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.Obstruction.brouwerDegree_eq_interNum
 
--- ObstructionInput (O1): the Kuhn interpolation on `[0,1] × Δ_N^r` is a partition of unity,
+-- ObstructionStatement (O1): the Kuhn interpolation on `[0,1] × Δ_N^r` is a partition of unity,
 -- local (carriers lie in the closed faces of the supports), and equivariant.
 #check TopComb.Obstruction.sum_Ψ
 #check TopComb.Obstruction.pt_blk_mem_face
@@ -41,15 +41,15 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.Obstruction.pt_blk_mem_face
 
--- `ObstructionInput`, proved: the obstruction cocycle of a map in general position is an
+-- `ObstructionStatement`, proved: the obstruction cocycle of a map in general position is an
 -- equivariant coboundary if `Π` has an `𝔖_r`-map to `S(W_r^{⊕d})`.
-#check TopComb.obstructionInput
+#check TopComb.isEqCoboundary_phi_of_exists_srMap
 
-/-- info: 'TopComb.obstructionInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.isEqCoboundary_phi_of_exists_srMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.obstructionInput
+#print axioms TopComb.isEqCoboundary_phi_of_exists_srMap
 
--- ObstructionInput (O6, O7b): the facet zero counts are equivariant; `φ_f = δ c` from a good homotopy.
+-- ObstructionStatement (O6, O7b): the facet zero counts are equivariant; `φ_f = δ c` from a good homotopy.
 #check TopComb.Obstruction.cz_tupAct
 #check TopComb.Obstruction.isEqCoboundary_phi_of_isGoodH
 
@@ -57,7 +57,7 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.Obstruction.isEqCoboundary_phi_of_isGoodH
 
--- ObstructionInput (O2, O3): generic symmetrized values, regular zeros of the interpolation, a good homotopy.
+-- ObstructionStatement (O2, O3): generic symmetrized values, regular zeros of the interpolation, a good homotopy.
 #check TopComb.Obstruction.exists_generic
 #check TopComb.Obstruction.isRegZ_Hint
 #check TopComb.Obstruction.exists_isGoodH
@@ -66,7 +66,7 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.Obstruction.exists_isGoodH
 
--- ObstructionInput (O2, general form): generic equivariant PL approximation of a continuous equivariant
+-- ObstructionStatement (O2, general form): generic equivariant PL approximation of a continuous equivariant
 -- homotopy on `[0,1] × Π`; regular zeros at time 1 on the top cells.
 #check TopComb.Obstruction.isRegZ_G1
 
@@ -74,15 +74,15 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.Obstruction.exists_genericApprox
 
--- `DifferenceCochainInput`, proved (tom Dieck II.3.14, crossing form): the difference cochain
+-- `DifferenceCochainStatement`, proved (tom Dieck II.3.14, crossing form): the difference cochain
 -- of a homotopy between general-position maps, as a signed crossing count on `I × τ`.
-#check TopComb.differenceCochainInput
+#check TopComb.exists_difference_cochain
 
-/-- info: 'TopComb.differenceCochainInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.exists_difference_cochain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.differenceCochainInput
+#print axioms TopComb.exists_difference_cochain
 
--- `DifferenceCochainInput`: the reduction to a generic PL approximation of equivariant homotopies, and that approximation.
+-- `DifferenceCochainStatement`: the reduction to a generic PL approximation of equivariant homotopies, and that approximation.
 #check TopComb.DiffCochain.differenceCochainInput_of_eqHomApprox
 #check TopComb.DiffCochain.eqHomApprox
 

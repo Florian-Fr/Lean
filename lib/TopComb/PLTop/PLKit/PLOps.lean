@@ -1,6 +1,8 @@
 module
 
 public import TopComb.PLTop.PolyBasic
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
 @[expose] public section
 

@@ -1,9 +1,12 @@
 module
 
+public import NormedGH.Corollary
+public import NormedGH.Cylindrical
 public import NormedGH.Inclusions
 public import NormedGH.Intersection
 public import NormedGH.Jung
 public import NormedGH.NerveLemma
+public import NormedGH.Planar
 public import NormedGH.Strong
 public import NormedGH.SupNorm
 public import NormedGH.Weak

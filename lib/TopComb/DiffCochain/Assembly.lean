@@ -15,7 +15,7 @@ on `[0,1] × Π` and has regular zeros: at time `0` and `1` on the top cells, an
 `(0,1) × relint τ` over the `(md - 1)`-cells.
 
 `differenceCochainInput_of_eqHomApprox`: `EqHomApprox (r - 1) d` implies
-`DifferenceCochainInput r d`.
+`DifferenceCochainStatement r d`.
 The collar argument counts regular zeros, and `H : f ≃ g` is only continuous, so `Kt H` is first
 replaced by a generic PL approximation. Take `H'` close to `Kt H = tgt ∘ H^{×r}`, with `ε` below
 the margins of `exists_margin`.
@@ -110,7 +110,7 @@ theorem interNum_eq_zc_of_close (hf : IsGP K dd f)
 
 /-- **Difference cochains from a generic approximation.** -/
 theorem differenceCochainInput_of_eqHomApprox (r d : ℕ) (happ : EqHomApprox (r - 1) d) :
-    DifferenceCochainInput r d := by
+    DifferenceCochainStatement r d := by
   classical
   intro dd hr hd _ _ N K
   obtain ⟨m, rfl⟩ : ∃ m, r = m + 1 := ⟨r - 1, by omega⟩

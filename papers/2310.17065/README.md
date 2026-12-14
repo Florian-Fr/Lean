@@ -223,8 +223,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb.Spaces.Chessboard` and `TopComb.Combinatorics.Chessboard.SigmaBridge` for the
   chessboard complexes `sigmaCx` and their shellability `isShellable_sigmaCx`, with
   `TopComb.isNConnected_of_isShellable` (Lemma 5.5);
-* `TopComb.Volovikov.Assembly` for Volovikov's theorem `TopComb.Volovikov.volovikovInput`
-  (Lemma 5.5 for `ℤ/p` and `(ℤ/p)^k`);
+* `TopComb.Volovikov.Assembly` for Volovikov's theorem
+  `TopComb.Volovikov.not_equivariant_of_isNConnected` (Lemma 5.5 for `ℤ/p` and `(ℤ/p)^k`);
 * `TopComb.Necklace.ColoredCyclic` for the cyclic Blagojević–Matschke–Ziegler theorem in join
   form, `TopComb.Necklace.exists_zero_of_cyclicMap_bmzJoin` (Lemma 5.3);
 * `TopComb.Spaces.CycleJoin` for the joins of cycles with a permutation per pair of coordinates,

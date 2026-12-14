@@ -8,7 +8,7 @@ public import TopComb.Basic.Continuity
 /-!
 # "Only if", Case B: `r` is not a prime power (Blueprint §7, Prop. 7.1)
 
-The input (AKS) (`AKSInput r`, Blueprint §7.0) is applied to the staircase complex
+The input (AKS) (`AKSStatement r`, Blueprint §7.0) is applied to the staircase complex
 `𝒦 = stairFaces r N k₁` on the vertex set `U = Fin r → Fin (N + 1)` with the action
 `tupMulAction` (`π • w = tupAct π w`). Lemma 6.2(a, f) are exactly its hypotheses. This gives an
 `𝔖_r`-map `a : |𝒦| → (ℝ²)^r ∖ D_r(ℝ²)`, where `𝔖_r` acts on `ℝ^U` by
@@ -106,7 +106,7 @@ theorem Hocolim.exists_Theta_div_eq (hr : 1 ≤ r) {dd : Fin r → ℕ}
 /-- **Proposition 7.1 (Case B).** If `r` is not a prime power, `d ≥ 3`, and (AKS_r) holds, then
 there is an `𝔖_r`-map `𝓗 → W_r^{⊕d} ∖ {0}`. Here `N` is arbitrary. -/
 theorem exists_srMap_caseB {r d N : ℕ} (hr : 2 ≤ r) (hd : 3 ≤ d) (dd : Fin r → ℕ)
-    (hnpp : ¬ IsPrimePow r) (aks : AKSInput r) :
+    (hnpp : ¬ IsPrimePow r) (aks : AKSStatement r) :
     ∃ f : (Fin r → Fin (N + 1) → ℝ) × ((Fin r → Fin (r + 1)) → ℝ) → Fin r → Fin d → ℝ,
       IsSrMap hAct tupAct (Hocolim r N dd) (Wne r d) f := by
   classical

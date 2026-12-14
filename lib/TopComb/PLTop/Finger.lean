@@ -11,10 +11,10 @@ public import TopComb.PLTop.FingerMove
 /-!
 # The finger construction
 
-The proof of `FingerConstructionInput` (`PLTop/FingerMove.lean`) from `PLApproxInput` (proved:
-`plApproxInput`). This finger-crossing proof replaces [paper, Lemma 5.1, Steps 1–2] (spheres and
-pipes) and the count at an extension cell in Step 3 by a homotopy with a single crossing on
-`I × μ`; see `docs/routes.tex`. Its steps, as numbered in the files below:
+The proof of `FingerConstructionInput` (`PLTop/FingerMove.lean`) from `PLApproxStatement` (proved:
+`exists_isGP_isStrongGP_approx`). This finger-crossing proof replaces [paper, Lemma 5.1, Steps 1–2]
+(spheres and pipes) and the count at an extension cell in Step 3 by a homotopy with a single
+crossing on `I × μ`; see `docs/routes.tex`. Its steps, as numbered in the files below:
 1. *margin* (`PLTop/Margin.lean`): `f` keeps the coincidence tuples of the cells of dimension
    `< (r-1)d` apart by some `m > 0`;
 2. *design* (`PLTop/Design.lean`): linear maps `Bₖ` and functionals `γₖ` with `∑ₖ γₖ = 0`,
@@ -45,8 +45,8 @@ This file: the endpoints and continuity of the homotopy, its affine form at the 
 crossing columns (`FingerData.crossVec_eq_exVec`, `FingerData.isTransverseCrossing`), the
 parameter conditions `FingerData.Good` with the coincidence counts that follow from them, and the
 choice of parameters in `fingerConstruction`. `fingerMove_of_dc_pl` is [paper, Lemma 5.1] from
-`DifferenceCochainInput` and `PLApproxInput`, both proved (`differenceCochainInput`,
-`plApproxInput`); the final form is `fingerMove_unconditional`.
+`DifferenceCochainStatement` and `PLApproxStatement`, both proved (`exists_difference_cochain`,
+`exists_isGP_isStrongGP_approx`); the final form is `fingerMove_unconditional`.
 -/
 
 noncomputable section
@@ -453,9 +453,9 @@ theorem exists_design_sign {μ : Fin r → Finset (Fin (N + 1))} (D1 : Design r 
   · exact ⟨D1, rfl, by rw [sign_neg hlt]; rfl⟩
   · exact ⟨D1.flip k₁ v₁, rfl, by rw [hflip, sign_neg (neg_neg_of_pos hlt)]; rfl⟩
 
-/-- **The finger construction**, from PL general-position approximation (`PLApproxInput`,
-proved: `plApproxInput`). -/
-theorem fingerConstruction (pl : PLApproxInput r d) : FingerConstructionInput r d := by
+/-- **The finger construction**, from PL general-position approximation (`PLApproxStatement`,
+proved: `exists_isGP_isStrongGP_approx`). -/
+theorem fingerConstruction (pl : PLApproxStatement r d) : FingerConstructionInput r d := by
   intro dd hr hup hsum N K hK f hf μ hμc s hs
   have hr0 : 0 < r := by omega
   have hd2 : 2 ≤ d := by have := hup ⟨0, hr0⟩; omega
@@ -611,9 +611,9 @@ theorem fingerConstruction (pl : PLApproxInput r d) : FingerConstructionInput r 
 
 
 /-- **Lemma 5.1** [paper] (`FingerMove`, without `⌊d/2⌋ ≤ d₁`) from tom Dieck's difference
-cochains (`DifferenceCochainInput`) and PL general-position approximation (`PLApproxInput`). The
-final form is `fingerMove_unconditional`. -/
-theorem fingerMove_of_dc_pl (hDC : DifferenceCochainInput r d) (pl : PLApproxInput r d) :
+cochains (`DifferenceCochainStatement`) and PL general-position approximation (`PLApproxStatement`).
+The final form is `fingerMove_unconditional`. -/
+theorem fingerMove_of_dc_pl (hDC : DifferenceCochainStatement r d) (pl : PLApproxStatement r d) :
     FingerMove r d :=
   fingerMove_of_inputs hDC (fingerConstruction pl)
 

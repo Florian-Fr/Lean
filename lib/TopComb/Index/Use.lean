@@ -1,5 +1,6 @@
 module
 
+public import TopComb.BorsukUlam
 public import TopComb.Index.Relations
 public import TopComb.Index.GroupRelations
 public import TopComb.Index.BoxComplex
@@ -75,17 +76,14 @@ theorem indexLE_of_forall_ne_zero {k : ℕ} {f : X → Fin (k + 1) → ℝ} (hf 
     (fun i x => congrFun (hodd x) i) fun x => Function.ne_iff.mp (hz x)
 
 /-- **Borsuk–Ulam for a space of coindex at least `d`**: every continuous odd map `X → ℝ^d` has a
-zero. -/
+zero; apply `BorsukUlam.exists_zero_of_odd` to its composite with an equivariant map from the
+antipodal `d`-sphere. -/
 theorem CoindexGE.exists_zero {d : ℕ} (h : CoindexGE X d) {f : X → Fin d → ℝ} (hf : Continuous f)
     (hodd : ∀ x, f ((-1 : ℤˣ) • x) = -f x) : ∃ x, f x = 0 := by
-  cases d with
-  | zero =>
-    obtain ⟨x⟩ := h.nonempty
-    exact ⟨x, Subsingleton.elim _ _⟩
-  | succ k =>
-    by_contra! hz
-    have := h.le_of_indexLE (indexLE_of_forall_ne_zero hf hodd hz)
-    omega
+  obtain ⟨u, hu⟩ := h
+  obtain ⟨x, hx⟩ := BorsukUlam.exists_zero_of_odd le_rfl (hf.comp u.continuous) fun x => by
+    simp only [Function.comp_apply, hu, hodd]
+  exact ⟨u x, hx⟩
 
 /-- Every continuous map `X → ℝ^d` on a space of coindex at least `d` agrees at some point and its
 image under `-1`: the involution form `TopComb.CoindexGE.exists_eq`. -/

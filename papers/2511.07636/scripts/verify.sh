@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the package with warnings as errors, audit the transitive axioms of the paper's results
 # and of the library modules written for it, and replay through Lean's kernel every module of
-# the package and the seven library modules written for it. Writes no tracked file.
+# the package and the nine library modules written for it. Writes no tracked file.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -14,6 +14,7 @@ echo "Paper declarations and transitive axioms"
 lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
 echo "Shared declarations and transitive axioms"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Discontinuity.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/AKSDeletedProduct.lean
 echo "Replaying the paper and shared modules through Lean's kernel"
 # One process per module. The root `QuantifyingDiscontinuity` contains imports only and is
 # skipped; every declaration-bearing module of the package is found below.
@@ -25,7 +26,9 @@ echo "Replaying the paper and shared modules through Lean's kernel"
     TopComb.Discontinuity.SphereMap \
     TopComb.Discontinuity.Normalization \
     TopComb.Tverberg.DeletedProduct \
-    TopComb.MetricThickening.Barycenter
+    TopComb.MetricThickening.Barycenter \
+    TopComb.Spaces.Staircase \
+    TopComb.AKS.DeletedProduct
   find QuantifyingDiscontinuity -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort
 } |

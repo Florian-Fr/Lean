@@ -302,17 +302,20 @@ theorem subsingleton_zero_lineMap (g : E →ᴬ[ℝ] ℝ) (a c : E) (hc : g c �
 
 end TwoSeg
 
-/-- **The generic path.** Near the midpoint of a segment `a b` inside an open set `U` (inside the
-open cube and inside `K`) there is an apex `c` such that the path `a → c → b` stays in `U`, `G`
-has a two-piece structure at each of its points (on a ball in `K`, with the wall through the
-centre), and points where `G` is one affine map are dense along it. -/
-theorem exists_good_path {q d : ℕ} {G : (Fin q → ℝ) → Fin d → ℝ}
+/-- **The generic path, avoiding extra hyperplanes.** Near the midpoint of a segment `a b` inside
+an open set `U` (inside the open cube and inside `K`) there is an apex `c`, off the zero sets of the
+non-constant functionals `g' j`, such that the path `a → c → b` stays in `U`, `G` has a two-piece
+structure at each of its points (on a ball in `K`, with the wall through the centre), and points
+where `G` is one affine map are dense along it. -/
+theorem exists_good_path_avoid {q d : ℕ} {ι' : Type*} [Finite ι'] (g' : ι' → (Fin q → ℝ) →ᴬ[ℝ] ℝ)
+    {G : (Fin q → ℝ) → Fin d → ℝ}
     (hGpl : TauCeti.IsPiecewiseAffineOn G (unitCube q)) {K U : Set (Fin q → ℝ)}
     (hUo : IsOpen U) (hUI : U ⊆ interior (unitCube q)) (hUK : U ⊆ K) {a b : Fin q → ℝ}
     {ε : ℝ} (hε : 0 < ε) (hUε : ∀ t ∈ Icc (0 : ℝ) 1, ball (AffineMap.lineMap a b t) ε ⊆ U)
     {Aa Ab : (Fin q → ℝ) →ᴬ[ℝ] (Fin d → ℝ)} {ρa ρb : ℝ} (hρa : 0 < ρa) (hρb : 0 < ρb)
     (hAa : ∀ x ∈ ball a ρa, G x = Aa x) (hAb : ∀ x ∈ ball b ρb, G x = Ab x) :
-    ∃ c ∈ ball (midpoint ℝ a b) ε, (∀ s ∈ Icc (0 : ℝ) 1, apexPath a c b s ∈ U) ∧
+    ∃ c ∈ ball (midpoint ℝ a b) ε, (∀ j, (g' j : (Fin q → ℝ) →ᵃ[ℝ] ℝ).linear ≠ 0 → g' j c ≠ 0) ∧
+      (∀ s ∈ Icc (0 : ℝ) 1, apexPath a c b s ∈ U) ∧
       (∀ s ∈ Icc (0 : ℝ) 1, ∃ (c' : Fin q → ℝ) (r : ℝ) (φ : (Fin q → ℝ) →ᴬ[ℝ] ℝ)
         (A₁ A₂ : (Fin q → ℝ) →ᴬ[ℝ] (Fin d → ℝ)), 0 < r ∧ apexPath a c b s ∈ ball c' r ∧
           ball c' r ⊆ K ∧ φ c' = 0 ∧
@@ -329,7 +332,16 @@ theorem exists_good_path {q d : ℕ} {G : (Fin q → ℝ) → Fin d → ℝ}
   have hG' : ∀ i, EqOn G (A i) (unitCube q ∩ {x | ∀ l, g i l x ≤ 0}) := fun i x hx =>
     heq i ⟨hx.1, by rw [hg i]; exact hx.2⟩
   let gg : (Σ i, Fin (m i)) → (Fin q → ℝ) →ᴬ[ℝ] ℝ := fun k => g k.1 k.2
-  obtain ⟨c, hc, h1, h2, h3⟩ := exists_generic_apex gg a b (midpoint ℝ a b) hε
+  obtain ⟨c, hc, h1', h2', h3'⟩ := exists_generic_apex (Sum.elim gg g') a b (midpoint ℝ a b) hε
+  have hsk : skel gg ⊆ skel (Sum.elim gg g') := by
+    rintro x ⟨k, k', h, h', hind⟩
+    exact ⟨Sum.inl k, Sum.inl k', h, h', hind⟩
+  have h1 : ∀ t ∈ Ioc (0 : ℝ) 1, AffineMap.lineMap a c t ∉ skel gg := fun t ht hs =>
+    h1' t ht (hsk hs)
+  have h2 : ∀ t ∈ Ico (0 : ℝ) 1, AffineMap.lineMap c b t ∉ skel gg := fun t ht hs =>
+    h2' t ht (hsk hs)
+  have h3 : ∀ k, (gg k : (Fin q → ℝ) →ᵃ[ℝ] ℝ).linear ≠ 0 → gg k c ≠ 0 := fun k hk =>
+    h3' (Sum.inl k) hk
   set γ := apexPath a c b
   have hγU : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ U := fun s hs =>
     hUε s hs (mem_ball.2 ((dist_apexPath_le a c b hs).trans_lt (by rwa [← dist_eq_norm])))
@@ -352,7 +364,7 @@ theorem exists_good_path {q d : ℕ} {G : (Fin q → ℝ) → Fin d → ℝ}
       mem_ball_self (lt_min hρ hρU), fun x hx => hUK (hU' (ball_subset_ball (min_le_right _ _) hx)),
       rfl, fun x hx => ⟨fun _ => hA' x (ball_subset_ball (min_le_left _ _) hx),
         fun _ => hA' x (ball_subset_ball (min_le_left _ _) hx)⟩⟩
-  refine ⟨c, hc, hγU, fun s hs => ?_, fun a' b' ha' hab hb' => ?_⟩
+  refine ⟨c, hc, fun j hj => h3' (Sum.inr j) hj, hγU, fun s hs => ?_, fun a' b' ha' hab hb' => ?_⟩
   · rcases eq_or_lt_of_le hs.1 with rfl | hs0
     · rw [apexPath_zero a c b]
       exact hsingle a ρa Aa hρa (by rw [← apexPath_zero a c b]; exact hγU 0 hs) hAa
@@ -396,5 +408,27 @@ theorem exists_good_path {q d : ℕ} {G : (Fin q → ℝ) → Fin d → ℝ}
       · exact Or.inr h0
     obtain ⟨ρ, hρ, A', hA'⟩ := exists_single_piece g A hcov' hG' hv hwall
     exact ⟨s, hsI, ρ, hρ, A', hA'⟩
+
+/-- **The generic path.** Near the midpoint of a segment `a b` inside an open set `U` (inside the
+open cube and inside `K`) there is an apex `c` such that the path `a → c → b` stays in `U`, `G`
+has a two-piece structure at each of its points (on a ball in `K`, with the wall through the
+centre), and points where `G` is one affine map are dense along it (`exists_good_path_avoid` with
+no extra functionals). -/
+theorem exists_good_path {q d : ℕ} {G : (Fin q → ℝ) → Fin d → ℝ}
+    (hGpl : TauCeti.IsPiecewiseAffineOn G (unitCube q)) {K U : Set (Fin q → ℝ)}
+    (hUo : IsOpen U) (hUI : U ⊆ interior (unitCube q)) (hUK : U ⊆ K) {a b : Fin q → ℝ}
+    {ε : ℝ} (hε : 0 < ε) (hUε : ∀ t ∈ Icc (0 : ℝ) 1, ball (AffineMap.lineMap a b t) ε ⊆ U)
+    {Aa Ab : (Fin q → ℝ) →ᴬ[ℝ] (Fin d → ℝ)} {ρa ρb : ℝ} (hρa : 0 < ρa) (hρb : 0 < ρb)
+    (hAa : ∀ x ∈ ball a ρa, G x = Aa x) (hAb : ∀ x ∈ ball b ρb, G x = Ab x) :
+    ∃ c ∈ ball (midpoint ℝ a b) ε, (∀ s ∈ Icc (0 : ℝ) 1, apexPath a c b s ∈ U) ∧
+      (∀ s ∈ Icc (0 : ℝ) 1, ∃ (c' : Fin q → ℝ) (r : ℝ) (φ : (Fin q → ℝ) →ᴬ[ℝ] ℝ)
+        (A₁ A₂ : (Fin q → ℝ) →ᴬ[ℝ] (Fin d → ℝ)), 0 < r ∧ apexPath a c b s ∈ ball c' r ∧
+          ball c' r ⊆ K ∧ φ c' = 0 ∧
+          ∀ x ∈ ball c' r, (φ x ≤ 0 → G x = A₁ x) ∧ (0 ≤ φ x → G x = A₂ x)) ∧
+      (∀ a' b' : ℝ, 0 ≤ a' → a' < b' → b' ≤ 1 → ∃ s ∈ Ioo a' b', ∃ ρ > 0,
+        ∃ A : (Fin q → ℝ) →ᴬ[ℝ] (Fin d → ℝ), ∀ x ∈ ball (apexPath a c b s) ρ, G x = A x) := by
+  obtain ⟨c, hc, -, h⟩ := exists_good_path_avoid (Empty.elim : Empty → (Fin q → ℝ) →ᴬ[ℝ] ℝ)
+    hGpl hUo hUI hUK hε hUε hρa hρb hAa hAb
+  exact ⟨c, hc, h⟩
 
 end TopComb

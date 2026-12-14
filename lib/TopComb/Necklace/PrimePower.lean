@@ -18,7 +18,7 @@ open Set Finset
 namespace TopComb.Necklace
 
 /-- Theorem 2.2 of arXiv:1806.02484 for a prime power of classes, using the
-Özaydin–Volovikov obstruction `TopComb.ozaydinInput`. -/
+Özaydin–Volovikov obstruction `TopComb.not_exists_srMap_of_isPrimePow`. -/
 theorem splits_of_isPrimePow {r : ℕ} (hr : IsPrimePow r) : Splits r := by
   intro m f hf
   cases m with
@@ -33,7 +33,7 @@ theorem splits_of_isPrimePow {r : ℕ} (hr : IsPrimePow r) : Splits r := by
     have hz : ∃ z ∈ J r ((r - 1) * (d + 1)), pr (joinTestMap f z) = 0 := by
       by_contra h
       push Not at h
-      apply (ozaydinInput r d hr)
+      apply (not_exists_srMap_of_isPrimePow r d hr)
       apply exists_srMap_SW_iff.mpr
       refine ⟨fun z ↦ pr (joinTestMap f z), ?_, ?_, ?_⟩
       · exact continuous_pr.comp_continuousOn (continuousOn_joinTestMap hf)

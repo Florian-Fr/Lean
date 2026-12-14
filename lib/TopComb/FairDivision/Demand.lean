@@ -19,6 +19,7 @@ with a secretive roommate*); moved here from its package `papers/1702.07325`.
 -/
 
 -- Mathlib's set-valued standard simplex, as in the rest of `TopComb.FairDivision`.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 noncomputable section

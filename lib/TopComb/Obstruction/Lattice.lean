@@ -1,6 +1,8 @@
 module
 
 public import TopComb.Obstruction.KuhnGen
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 @[expose] public section
 

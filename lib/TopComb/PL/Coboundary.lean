@@ -1,6 +1,7 @@
 module
 
 public import TopComb.PL.Cochain
+public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 

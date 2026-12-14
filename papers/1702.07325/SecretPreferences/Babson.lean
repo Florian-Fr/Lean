@@ -13,6 +13,7 @@ on a face containing that preimage.
 @[expose] public section
 
 noncomputable section
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 open Set Geometry

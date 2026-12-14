@@ -4,11 +4,12 @@
 > theorems*, Int. Math. Res. Not. IMRN 2020 (2020), no. 13, 4037–4061,
 > [arXiv:1710.09434](https://arxiv.org/abs/1710.09434).
 
-This package formalizes the stable Kneser chromatic-number theorem, the stable-family
-colorability-defect bound, their transversal and alternating-set consequences, and the
-box-complex and deleted-join results. It includes the matching case of Hell's theorem, the
-non-prime-power remarks after Theorems 4.6 and 4.7, and Lemma 5.1 for linear representation
-spheres. The remaining statements are listed under “Not formalized”.
+This package formalizes the stable and `3`-stable Kneser chromatic-number theorems, the
+stable-family colorability-defect bounds, their transversal and alternating-set consequences, and
+the box-complex and deleted-join results. It includes Hell's theorem for matchings and paths and
+for cycles with `r ≥ 7`, Engström's criterion, the non-prime-power remarks after Theorems 4.6 and
+4.7, the comparison of the two defects, and Lemma 5.1 for linear representation spheres. The
+remaining statements are listed under “Not formalized”.
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -23,10 +24,13 @@ machine-readable form.
 | Theorem 2.2 (Alon–Frankl–Lovász, cited) | `theorem_2_2` | [`Basic.lean`](StableKneser/Basic.lean) |
 | Theorem 3.1 | `theorem_3_1` | [`Basic.lean`](StableKneser/Basic.lean) |
 | Lemma 3.2 | `lemma_3_2`, `lemma_3_2_stretched` | [`Basic.lean`](StableKneser/Basic.lean) |
-| Theorem 3.3, matching constraints | `theorem_3_3_matching` | [`Basic.lean`](StableKneser/Basic.lean) |
+| Theorem 3.3, matching constraints (Hell, cited) | `theorem_3_3_matching` | [`Basic.lean`](StableKneser/Basic.lean) |
+| Theorem 3.3, paths (Hell, cited) | `theorem_3_3_paths`, `TopComb.tverbergCx_avoidLinearForest` | [`GraphConstraints.lean`](StableKneser/GraphConstraints.lean), [`GraphTverberg.lean`](../../lib/TopComb/Tverberg/GraphTverberg.lean) |
+| Theorem 3.3, cycles for `r ≥ 7` (Hell, cited) | `theorem_3_3_cycles`, `TopComb.tverbergCx_avoidMaxDegTwo` | [`GraphConstraints.lean`](StableKneser/GraphConstraints.lean), [`GraphTverberg.lean`](../../lib/TopComb/Tverberg/GraphTverberg.lean) |
 | Theorem 3.4 (Blagojević–Matschke–Ziegler, cited) | `theorem_3_4` | [`Basic.lean`](StableKneser/Basic.lean) |
 | Lemma 3.5 (Alishahi–Hajiabolhassan, cited) | `lemma_3_5` | [`Reduction.lean`](StableKneser/Reduction.lean) |
 | Theorem 3.6 | `theorem_3_6` | [`Main.lean`](StableKneser/Main.lean) |
+| Theorem 3.8 | `theorem_3_8`, `TopComb.familyChromatic_threeStable_kSets` | [`Main.lean`](StableKneser/Main.lean), [`ThreeStable.lean`](../../lib/TopComb/Kneser/ThreeStable.lean) |
 | Theorem 3.10 | `theorem_3_10` | [`Main.lean`](StableKneser/Main.lean) |
 | Corollary 3.11 | `corollary_3_11`, `familyChromatic_alternating_stable_kSets` | [`Main.lean`](StableKneser/Main.lean), [`Alternating.lean`](StableKneser/Alternating.lean) |
 | Theorem 4.1 (Kříž, cited) | `theorem_4_1`, `theorem_4_1_chromatic` | [`Main.lean`](StableKneser/Main.lean) |
@@ -35,26 +39,29 @@ machine-readable form.
 | Lemma 4.5 | `lemma_4_5` | [`Main.lean`](StableKneser/Main.lean) |
 | Theorem 4.6 | `theorem_4_6`, `theorem_4_6_chromatic` | [`Main.lean`](StableKneser/Main.lean) |
 | Remark after Theorem 4.6 | `remark_after_4_6`, `remark_after_4_6_not_bound` | [`Obstructions.lean`](StableKneser/Obstructions.lean) |
+| Remark after Theorem 4.6, `tcd² − cd²` unbounded | `tcd_two_sub_cd_two`, `exists_tcd_two_sub_cd_two` | [`Defects.lean`](StableKneser/Defects.lean) |
 | Theorem 4.7 | `theorem_4_7`, `theorem_4_7_chromatic` | [`Main.lean`](StableKneser/Main.lean) |
 | Remark after Theorem 4.7 | `remark_after_4_7` | [`Obstructions.lean`](StableKneser/Obstructions.lean) |
+| Theorem 4.8 (Engström, cited) | `theorem_4_8`, `TopComb.tverbergCx_engstrom` | [`GraphConstraints.lean`](StableKneser/GraphConstraints.lean), [`GraphTverberg.lean`](../../lib/TopComb/Tverberg/GraphTverberg.lean) |
+| Theorem 4.9 | `theorem_4_9`, `TopComb.not_familyColorable_stable_of_tcdWitness` | [`Main.lean`](StableKneser/Main.lean), [`StableDefect.lean`](../../lib/TopComb/Kneser/StableDefect.lean) |
+| Corollary 4.10 | `corollary_4_10`, `TopComb.familyChromatic_stable_kSets` | [`Main.lean`](StableKneser/Main.lean), [`StableDefect.lean`](../../lib/TopComb/Kneser/StableDefect.lean) |
 | Lemma 5.1 (Volovikov, cited), linear representation spheres | `lemma_5_1`, `TopComb.exists_eq_zero_of_representation` | [`Box.lean`](StableKneser/Box.lean), [`Volovikov/Representation.lean`](../../lib/TopComb/Volovikov/Representation.lean) |
 | Theorem 5.2 | `theorem_5_2`, `theorem_5_2_not_colorable`, `theorem_5_2_chromatic` | [`Box.lean`](StableKneser/Box.lean) |
 | Example 5.3, chromatic and affine assertions | `example_5_3_chromatic`, `example_5_3_affine` | [`Box.lean`](StableKneser/Box.lean) |
 | Example 5.3, prime-power obstruction | `example_5_3_no_map` | [`Box.lean`](StableKneser/Box.lean) |
 | Theorem 5.4 | `theorem_5_4` | [`DeletedJoin.lean`](StableKneser/DeletedJoin.lean) |
 
-**Not formalized:** the paths-and-cycles cases of Theorem 3.3 and Theorem 3.8, which need the
-connectivity of those constraint complexes; Theorems 4.8 and 4.9 and Corollary 4.10, which need
-Engström's connectivity criterion for general constraint graphs; Lemma 5.1 for cohomology spheres
-and mod-`p` acyclicity, which needs the Serre spectral sequence and the localization theorem for
-the Borel construction; Remarks 3.7 and 4.4, which cite other results; the comparison of the two
-defects for triangulated balls, which needs, for every `d`, a triangulated `d`-ball with an
-embedding in `ℝ^d` and two disjoint facets; and the existence of continuous maps in Example 5.3
-for `r` with two distinct prime divisors, which needs Özaydin's theorem for the full symmetric
-group on the deleted join, available in the library only for the cyclic group
-(`TopComb.OzaydinCyclicInput`). Conjecture 3.9 is a proposition only. Conjecture 4.11 is not stated,
-following the counterexamples of H. R. Daneshpajouh in
-[arXiv:2203.03019](https://arxiv.org/abs/2203.03019).
+**Not formalized:** Theorem 3.3 for cycles and `r = 5`, which needs Hell's connectivity lemma
+for cycles (arXiv:0704.2713), whose base cases on four and five vertices need separate
+calculations (estimated 0.6–1.2k lines); Lemma 5.1 for cohomology spheres and mod-`p` acyclicity,
+which needs the Serre spectral sequence and the localization theorem for the Borel construction;
+Remarks 3.7 and 4.4, which cite other results; a triangulated `d`-ball for every `d` in the
+comparison of the two defects, which needs an explicit triangulation with an embedding in `ℝ^d`;
+and the existence of continuous maps in Example 5.3 for `r` with two distinct prime divisors,
+which needs Özaydin's theorem for the full symmetric group on the deleted join, available in the
+library only for the cyclic group (`TopComb.OzaydinCyclicStatement`). Conjecture 3.9 is a
+proposition only. Conjecture 4.11 is not stated, following the counterexamples of
+H. R. Daneshpajouh in [arXiv:2203.03019](https://arxiv.org/abs/2203.03019).
 
 ## Definitions
 
@@ -70,6 +77,8 @@ following the counterexamples of H. R. Daneshpajouh in
 | `𝔖_r`-map to `W_r^{⊕c} ∖ {0}` | `TopComb.IsSrMap`, `TopComb.W`, `TopComb.Wne` | [`Defs.lean`](../../lib/TopComb/Basic/Defs.lean), [`Rep.lean`](../../lib/TopComb/Basic/Rep.lean) |
 | Deleted join | `TopComb.deletedJoin` | [`DeletedJoinConstraint.lean`](../../lib/TopComb/Kneser/DeletedJoinConstraint.lean) |
 | Conjecture 3.9 | `Conjecture_3_9` | [`Basic.lean`](StableKneser/Basic.lean) |
+| Faces of `Δ_N` with no edge of a graph `G` | `TopComb.Cx.avoidEdges` | [`GraphTverberg.lean`](../../lib/TopComb/Tverberg/GraphTverberg.lean) |
+| The constraint complex `Ind(G □ K_r)` | `TopComb.graphBoxCx`, `TopComb.IndCx.indCx`, `TopComb.IndCx.boxGraph` | [`GraphTverberg.lean`](../../lib/TopComb/Tverberg/GraphTverberg.lean), [`GraphConstraint.lean`](../../lib/TopComb/Tverberg/GraphConstraint.lean) |
 
 **Ground sets and complexes.** A family on `n` ground elements is a set of finite subsets of
 `Fin n`. A `Cx N` is a complex on `N + 1` labelled ambient vertices, represented by its nonempty
@@ -96,6 +105,11 @@ definition. The symmetric group permutes rows. `W r c` is the sum-zero row repre
 and `Wne r c` removes the zero vector. `IsSrMap` records continuity on the domain, membership
 in the target and equivariance under the full symmetric group.
 
+**Graph constraints.** `TverbergCx r d L` says that every continuous map `L → ℝ^d` has `r`
+pairwise disjoint faces of `L` whose images meet. A disjoint union of paths is an acyclic graph
+(`SimpleGraph.IsAcyclic`) of maximum degree at most two. In Theorem 4.8, `N²(v)` is the set of
+vertices `u ≠ v` not adjacent to `v` with a common neighbour.
+
 **Connectivity.** `TopologicalSpace.IsConnBelow m X` expresses `(m - 1)`-connectivity,
 with `m = 0` meaning nonemptiness. This includes the degree `-1` case in Theorem 5.2.
 
@@ -106,6 +120,11 @@ with `m = 0` meaning nonemptiness. This includes the degree `-1` case in Theorem
 as in Corollary 4.7 of arXiv:1607.01003 and the application to Theorem 2.2. Its parameter `N`
 is the ambient simplex dimension, so there are `N + 1` vertices. This reading is confirmed
 by the author.
+
+**Theorem 3.3.** The paper states the case of cycles for prime powers `r ≥ 5`.
+`theorem_3_3_cycles` assumes `r ≥ 7` and holds for every graph of maximum degree at most two,
+as a case of Engström's Theorem 4.8; the remaining prime power `r = 5` is listed under “Not
+formalized”. This reading is confirmed by the author.
 
 **Theorem 3.4.** The printed conclusion does not state that each `σ_i` meets each `C_j` in at
 most one vertex; `theorem_3_4` includes this condition, as in Blagojević–Matschke–Ziegler and
@@ -125,6 +144,14 @@ This reading is confirmed by the author.
 `lemma_4_5` constructs a witness of size equal to the ordinary defect; `theorem_4_6` and
 `theorem_4_7` apply to every `TcdWitness`, without requiring a maximum to exist.
 This convention is confirmed by the author.
+
+**The comparison of the two defects.** The paper takes the missing faces of a triangulated
+`d`-ball embedded in `ℝ^d`; the equality `cd² = n - 2(d + 1)` uses two disjoint facets of the
+ball. `tcd_two_sub_cd_two` proves `tcd² ≥ n - (d + 1)` and `cd² = n - 2(d + 1)` for every complex
+of dimension at most `d` with two disjoint faces of size `d + 1` and a continuous map to `ℝ^d`
+that maps disjoint faces to disjoint sets, which covers every triangulated ball with two disjoint
+facets. `exists_tcd_two_sub_cd_two` gives, for every `d ≥ 1`, two disjoint `d`-simplices placed
+apart in `ℝ^d`, where the difference is `d + 1`. This reading is confirmed by the author.
 
 **Lemma 5.1.** Lemma 5.1 is formalized for linear representation spheres: `lemma_5_1` takes
 `Y = S(V)` for a real representation `V` of dimension `n + 1` without nonzero fixed vectors
@@ -147,6 +174,9 @@ This convention is confirmed by the author.
 | Uniform-family defect for every ground-set size | `TopComb.colorabilityDefect_kSets` | [`UniformDefect.lean`](../../lib/TopComb/Kneser/UniformDefect.lean) |
 | Topological witnesses for almost stable families | `TopComb.tcdWitness_almost_colorabilityDefect` | [`AlmostDefect.lean`](../../lib/TopComb/Kneser/AlmostDefect.lean) |
 | Matching constraints in dimension zero and larger simplices | `TopComb.tverbergCx_avoidMatching` | [`HellMatching.lean`](../../lib/TopComb/Tverberg/HellMatching.lean) |
+| Graph constraints for every simplex of dimension at least `(r - 1)(d + 1)` | `TopComb.tverbergCx_avoidGraph`, `TopComb.tverbergCx_avoidPaths` | [`GraphTverberg.lean`](../../lib/TopComb/Tverberg/GraphTverberg.lean) |
+| No `𝔖_r`-map from a deleted join with graph constraints to `W_r^{⊕k} ∖ {0}` | `TopComb.not_exists_srMap_deletedJoin_avoidEdges` | [`GraphTverberg.lean`](../../lib/TopComb/Tverberg/GraphTverberg.lean) |
+| Connectivity of `Ind(G □ K_q)` for paths and for Engström's graphs | `TopComb.IndCx.isConnBelow_indCx_boxGraph_of_paths`, `TopComb.IndCx.isConnBelow_indCx_boxGraph_of_engstrom` | [`HellPaths.lean`](../../lib/TopComb/Tverberg/HellPaths.lean), [`Engstrom.lean`](../../lib/TopComb/Tverberg/Engstrom.lean) |
 | Ambient linear map from a hypergraph coloring | `TopComb.exists_linear_boxMap_of_colorable` | [`Box.lean`](../../lib/TopComb/Kneser/Box.lean) |
 | Affine deleted-join obstruction in every uniformity | `TopComb.not_exists_affine_J_map_Wne` | [`CompleteBox.lean`](../../lib/TopComb/Kneser/CompleteBox.lean) |
 | Vector-space extension for finite group representations | `TopComb.exists_deletedJoinMap` | [`DeletedJoinMap.lean`](../../lib/TopComb/Kneser/DeletedJoinMap.lean) |
@@ -170,14 +200,20 @@ This package requires [`lib/`](../../lib/README.md) and
   `not_familyColorable_of_tcdWitness`, `not_familyColorable_transversal_of_tcdWitness`,
   `stableKneserBound_mul`);
 * `TopComb.Connectivity` and `TopComb.Tverberg.HellMatching` for the matching constraint
-  (`tverbergCx_avoidMatching`);
+  (`tverbergCx_avoidMatching`), and `TopComb.Tverberg.GraphConstraint`,
+  `TopComb.Tverberg.Engstrom`, `TopComb.Tverberg.HellPaths` and `TopComb.Tverberg.GraphTverberg`
+  for graph constraints (`tverbergCx_avoidGraph`, `tverbergCx_engstrom`,
+  `tverbergCx_avoidLinearForest`);
+* `TopComb.Kneser.StableDefect` and `TopComb.Kneser.ThreeStable` for Theorems 4.9, 3.8 and
+  Corollary 4.10;
 * `TopComb.Kneser.Box`, `TopComb.Kneser.CompleteBox` and `TopComb.Kneser.SphereTransfer` for
   the box complex and the deleted join (`le_hypergraphChromatic_of_box_connBelow`,
   `not_exists_affine_complete_boxMap`, `boxSpace_complete_eq_J`,
-  `exists_deletedJoin_sphereMap`), with `TopComb.Volovikov.volovikovInput` for the prime-power
-  representation obstruction and `TopComb.exists_eq_zero_of_representation` for Lemma 5.1;
+  `exists_deletedJoin_sphereMap`), with `TopComb.Volovikov.not_equivariant_of_isNConnected` for the
+  prime-power representation obstruction and `TopComb.exists_eq_zero_of_representation` for Lemma
+  5.1;
 * `TopComb.Volovikov.Ozaydin` and `TopComb.Basic.Rep` for the continuous prime-power obstruction
-  of Example 5.3 (`TopComb.ozaydinInput`, `TopComb.exists_srMap_SW_iff`);
+  of Example 5.3 (`TopComb.not_exists_srMap_of_isPrimePow`, `TopComb.exists_srMap_SW_iff`);
 * `IntersectionPatterns.example_4_11`, through the packages for arXiv:1502.00947 and
   arXiv:2612.02152, for the non-prime-power remarks;
 * the vendored Schrijver theorem and colorful Carathéodory theorem in `PaperLib`, with
@@ -194,8 +230,8 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also runs the library audit
-`Audit/Kneser.lean` and replays the shared stable-family, matching, box-complex, and deleted-join
-modules and the vendored Schrijver closure.
+`Audit/Kneser.lean` and replays the shared stable-family, matching, graph-constraint, box-complex,
+and deleted-join modules and the vendored Schrijver closure.
 The replay uses [`KernelReplay.lean`](KernelReplay.lean), which calls the installed
 `leanchecker` implementation's `replayFromImports` directly for each module, avoiding repeated
 search-path scans. Each module runs in a separate process; `REPLAY_JOBS` sets the number of
@@ -206,16 +242,18 @@ module.
 ## Layout
 
 ```text
-StableKneser/Basic.lean         cited results and the colorful sequence
-StableKneser/Reduction.lean     the prime-factor reduction
-StableKneser/Alternating.lean   alternating unions of stable sets
-StableKneser/Main.lean          stable, transversal, and defect bounds
-StableKneser/Obstructions.lean  the non-prime-power remarks
-StableKneser/Box.lean           Volovikov's lemma and the box-complex theorem
-StableKneser/DeletedJoin.lean   the free sphere map on a deleted join
-Audit.lean                     statements and axiom checks
-KernelReplay.lean              kernel replay of one module, run by scripts/verify.sh
-scripts/verify.sh              verification of this package
+StableKneser/Basic.lean             cited results and the colorful sequence
+StableKneser/Reduction.lean         the prime-factor reduction
+StableKneser/Alternating.lean       alternating unions of stable sets
+StableKneser/Main.lean              stable, transversal, and defect bounds
+StableKneser/Obstructions.lean      the non-prime-power remarks
+StableKneser/Box.lean               Volovikov's lemma and the box-complex theorem
+StableKneser/DeletedJoin.lean       the free sphere map on a deleted join
+StableKneser/GraphConstraints.lean  Hell's and Engström's graph constraints
+StableKneser/Defects.lean           the comparison of the two defects
+Audit.lean                          statements and axiom checks
+KernelReplay.lean                   kernel replay of one module, run by scripts/verify.sh
+scripts/verify.sh                   verification of this package
 ```
 
 ## License and authorship

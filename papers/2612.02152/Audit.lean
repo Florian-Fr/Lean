@@ -484,7 +484,7 @@ in the library's `Audit.lean`. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_9_7
 
--- Theorem 9.8 (failure for composite r), with OzaydinCyclicInput.
+-- Theorem 9.8 (failure for composite r), with OzaydinCyclicStatement.
 #check AdmissiblePrescribable.theorem_9_8
 
 /-- info: 'AdmissiblePrescribable.theorem_9_8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -519,14 +519,14 @@ in the library's `Audit.lean`. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_4_2
 
--- Theorem 1.4 (a), with MWInput and AKSInput.
+-- Theorem 1.4 (a), with MWInput and AKSStatement.
 #check AdmissiblePrescribable.theorem_1_4_a
 
 /-- info: 'AdmissiblePrescribable.theorem_1_4_a' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_4_a
 
--- Theorem 1.2 (ii.a), with MWInput and AKSInput.
+-- Theorem 1.2 (ii.a), with MWInput and AKSStatement.
 #check AdmissiblePrescribable.theorem_1_2_ii_a
 
 /-- info: 'AdmissiblePrescribable.theorem_1_2_ii_a' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -540,14 +540,14 @@ in the library's `Audit.lean`. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.not_topAPConjecture_of_MW_3_20
 
--- The AP-conjecture fails for r = 6, d = 18, (15, …, 15), given MWInput and AKSInput.
+-- The AP-conjecture fails for r = 6, d = 18, (15, …, 15), given MWInput and AKSStatement.
 #check AdmissiblePrescribable.not_topAPConjecture_of_MW_AKS_6_18
 
 /-- info: 'AdmissiblePrescribable.not_topAPConjecture_of_MW_AKS_6_18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.not_topAPConjecture_of_MW_AKS_6_18
 
--- Theorem 4.1 (lower bound), with PerlesSigronInput.
+-- Theorem 4.1 (lower bound), with PerlesSigronStatement.
 #check AdmissiblePrescribable.theorem_4_1
 
 /-- info: 'AdmissiblePrescribable.theorem_4_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -561,21 +561,21 @@ in the library's `Audit.lean`. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_4_1'
 
--- Theorem 9.2, with PorInput.
+-- Theorem 9.2, with PorStatement.
 #check AdmissiblePrescribable.theorem_9_2
 
 /-- info: 'AdmissiblePrescribable.theorem_9_2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_9_2
 
--- Theorem 9.2 for admissible tuples, with PorInput.
+-- Theorem 9.2 for admissible tuples, with PorStatement.
 #check AdmissiblePrescribable.theorem_9_2_admissible
 
 /-- info: 'AdmissiblePrescribable.theorem_9_2_admissible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_9_2_admissible
 
--- Theorem 1.8 (the affine AP-conjecture holds), with PorInput.
+-- Theorem 1.8 (the affine AP-conjecture holds), with PorStatement.
 #check AdmissiblePrescribable.theorem_1_8
 
 /-- info: 'AdmissiblePrescribable.theorem_1_8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -640,7 +640,7 @@ in the library's `Audit.lean`. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_3_primePow
 
--- Theorem 1.3 with AKSInput r only.
+-- Theorem 1.3 with AKSStatement r only.
 #check AdmissiblePrescribable.theorem_1_3'
 
 /-- info: 'AdmissiblePrescribable.theorem_1_3'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -687,7 +687,7 @@ in the library's `Audit.lean`. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_3_primePow_bk
 
--- Theorem 1.3 for the Bousfield–Kan model with AKSInput r only.
+-- Theorem 1.3 for the Bousfield–Kan model with AKSStatement r only.
 #check AdmissiblePrescribable.theorem_1_3'_bk
 
 /-- info: 'AdmissiblePrescribable.theorem_1_3'_bk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -722,21 +722,21 @@ in the library's `Audit.lean`. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_9_8'
 
--- Theorem 8.4, connectivity (both models of Sigma), with VolovikovInput.
+-- Theorem 8.4, connectivity (both models of Sigma), with VolovikovStatement.
 #check AdmissiblePrescribable.not_isNConnected_sigma
 
 /-- info: 'AdmissiblePrescribable.not_isNConnected_sigma' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.not_isNConnected_sigma
 
--- Theorem 8.4, non-shellability, with VolovikovInput.
+-- Theorem 8.4, non-shellability, with VolovikovStatement.
 #check AdmissiblePrescribable.not_isShellable_sigmaCx
 
 /-- info: 'AdmissiblePrescribable.not_isShellable_sigmaCx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.not_isShellable_sigmaCx
 
--- Theorem 8.4 (conditional on a counterexample), with VolovikovInput.
+-- Theorem 8.4 (conditional on a counterexample), with VolovikovStatement.
 #check AdmissiblePrescribable.theorem_8_4
 
 /-- info: 'AdmissiblePrescribable.theorem_8_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -750,7 +750,7 @@ in the library's `Audit.lean`. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_8_4_prime
 
--- Theorem 8.4 in the codimension-3 range, with MWInput and VolovikovInput.
+-- Theorem 8.4 in the codimension-3 range, with MWInput and VolovikovStatement.
 #check AdmissiblePrescribable.theorem_8_4_codim3
 
 /-- info: 'AdmissiblePrescribable.theorem_8_4_codim3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -764,7 +764,7 @@ in the library's `Audit.lean`. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_8_4_codim3_prime
 
--- Theorem 8.4 for every unbalanced tuple with sum (r-1)d, with VolovikovInput only.
+-- Theorem 8.4 for every unbalanced tuple with sum (r-1)d, with VolovikovStatement only.
 #check AdmissiblePrescribable.theorem_8_4_unbalanced
 
 /-- info: 'AdmissiblePrescribable.theorem_8_4_unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -778,7 +778,7 @@ in the library's `Audit.lean`. -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_8_4_unbalanced_prime
 
--- Thm. 7.1 (1) => (2), with PLApproxInput only.
+-- Thm. 7.1 (1) => (2), with PLApproxStatement only.
 #check AdmissiblePrescribable.exists_srMap_of_noCoincidenceEq
 
 /-- info: 'AdmissiblePrescribable.exists_srMap_of_noCoincidenceEq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -971,15 +971,15 @@ info: 'AdmissiblePrescribable.not_topAPConjecture_of_codim2_AKS_6_18' depends on
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Codim2Inputs.globalDisjunctionStmt3
 
--- Lemma 5.1 from `PLApproxInput` alone; `Codim2Inputs` without `DifferenceCochainInput`.
+-- Lemma 5.1 from `PLApproxStatement` alone; `Codim2Inputs` without `DifferenceCochainStatement`.
 #check AdmissiblePrescribable.Codim2Inputs.of_noDC
 
 /-- info: 'AdmissiblePrescribable.Codim2Inputs.of_noDC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AdmissiblePrescribable.Codim2Inputs.of_noDC
 
--- `Codim2Inputs` from `PLApproxInput` and the PL inputs of Thm. 6.1 (`ObstructionInput` and
--- `DifferenceCochainInput` are theorems); Theorems 7.1 and 1.6 (b) from these inputs only.
+-- `Codim2Inputs` from `PLApproxStatement` and the PL inputs of Thm. 6.1 (`ObstructionStatement` and
+-- `DifferenceCochainStatement` are theorems); Theorems 7.1 and 1.6 (b) from these inputs only.
 #check AdmissiblePrescribable.Codim2Inputs.of_pl
 #check AdmissiblePrescribable.theorem_7_1_pl
 #check AdmissiblePrescribable.theorem_1_6_b_pl
@@ -996,8 +996,9 @@ info: 'AdmissiblePrescribable.not_topAPConjecture_of_codim2_AKS_6_18' depends on
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_6_b_pl
 
--- `PLApproxInput` from the Core Lemma `TransverseInput` (proved below: `transverseInput`);
--- Lemma 5.1, Theorems 7.1 and 1.6 (b) from it (and the PL inputs of Thm. 6.1).
+-- `PLApproxStatement` from the Core Lemma `TransverseStatement` (proved below:
+-- `dense_transverseAt`); Lemma 5.1, Theorems 7.1 and 1.6 (b) from it (and the PL inputs of Thm.
+-- 6.1).
 #check AdmissiblePrescribable.Codim2Inputs.of_transverse
 #check AdmissiblePrescribable.theorem_7_1_transverse
 #check AdmissiblePrescribable.theorem_1_6_b_transverse
@@ -1014,7 +1015,7 @@ info: 'AdmissiblePrescribable.not_topAPConjecture_of_codim2_AKS_6_18' depends on
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_6_b_transverse
 
--- The Core Lemma; `PLApproxInput` is a theorem; Lemma 5.1 unconditional; `Codim2Inputs`,
+-- The Core Lemma; `PLApproxStatement` is a theorem; Lemma 5.1 unconditional; `Codim2Inputs`,
 -- Theorems 7.1 and 1.6 (b) from the PL inputs of Thm. 6.1 only.
 #check AdmissiblePrescribable.Codim2Inputs.of_C
 #check AdmissiblePrescribable.theorem_7_1_C
@@ -1032,7 +1033,7 @@ info: 'AdmissiblePrescribable.not_topAPConjecture_of_codim2_AKS_6_18' depends on
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_6_b_C
 
--- (AKS) proved: `AKSInput r` for every `r`, and the results with it discharged, among them
+-- (AKS) proved: `AKSStatement r` for every `r`, and the results with it discharged, among them
 -- Theorem 1.3 with no hypotheses.
 #check AdmissiblePrescribable.theorem_1_3_unconditional
 #check AdmissiblePrescribable.theorem_1_3_unconditional_bk
@@ -1142,7 +1143,7 @@ info: 'AdmissiblePrescribable.theorem_7_2_of_not_isPrimePow_cited_noAKS' depends
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_2_ii_a_eq_C
 
--- C5 (`GPApproxRelInput`) proved from the relative Core Lemma (`PLGen/`):
+-- C5 (`GPApproxRelStatement`) proved from the relative Core Lemma (`PLGen/`):
 -- triangulation of the cells along `A` and the pieces of `h`, two centroid subdivisions, generic
 -- vertex values outside `A`.
 #check AdmissiblePrescribable.Codim2Inputs.of_C124
@@ -1161,7 +1162,7 @@ info: 'AdmissiblePrescribable.theorem_7_2_of_not_isPrimePow_cited_noAKS' depends
 #guard_msgs in
 #print axioms AdmissiblePrescribable.theorem_1_6_b_C124
 
--- C4′ (`GPExtendInput`) proved from the relative Core Lemma (`PLGen/C4.lean`):
+-- C4′ (`GPExtendStatement`) proved from the relative Core Lemma (`PLGen/C4.lean`):
 -- interpolation in the cube coordinates of the ball chart, the RCL at minimal points of the
 -- deduplicated carrier family (fixed carriers may repeat and degenerate; (GP-fix) from
 -- `fixed_block_bound_gen`).
@@ -1208,7 +1209,7 @@ info: 'AdmissiblePrescribable.theorem_7_2_of_not_isPrimePow_cited_noAKS' depends
 
 -- Theorem C (not in the paper): Thm. 4.2
 -- without MWInput and the range, and the "d̂ not admissible" disjunct of Thms. 1.4 (a), 1.2 (ii.a)
--- without MWInput, AKSInput and the range (`Results/TheoremC.lean`).
+-- without MWInput, AKSStatement and the range (`Results/TheoremC.lean`).
 #check AdmissiblePrescribable.theorem_C
 #check AdmissiblePrescribable.theorem_4_2_noMW
 #check AdmissiblePrescribable.not_topPrescribable_of_sum_dhat_lt

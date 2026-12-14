@@ -9,7 +9,7 @@ public import Mathlib.Algebra.BigOperators.Intervals
 @[expose] public section
 
 /-!
-# The Freudenthal hat function (PLApproxInput, step 1)
+# The Freudenthal hat function (PLApproxStatement, step 1)
 
 The Freudenthal–Kuhn triangulation of `ℝⁿ` has vertex set `ℤⁿ`. Its hat function at the origin is
 `hat w = max 0 (1 - (max w̃ - min w̃))`, where `w̃ = (0, w₁, …, wₙ)`. This file proves the identity

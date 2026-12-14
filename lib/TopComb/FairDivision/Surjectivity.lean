@@ -16,6 +16,7 @@ operation, and summing the coordinates gives `f x = p`.
 @[expose] public section
 
 -- The paper uses Mathlib's set-valued simplex API.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 open Set

@@ -1,17 +1,6 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [8806/8815] Built HausdorffGH.Manifold (1.0s)
-✔ [8808/8817] Built HausdorffGH.Interleaving (1.9s)
-✔ [8811/8971] Built HausdorffGH.Circle (2.8s)
-✔ [8960/8971] Built HausdorffGH.Ratio (2.5s)
-✔ [8966/9235] Built HausdorffGH.Codistortion (941ms)
-✔ [9972/9981] Built HausdorffGH.NerveLemma (1.3s)
-✔ [9974/10045] Built HausdorffGH.CechHomotopy (1.7s)
-✔ [10102/10110] Built HausdorffGH.Riemannian (4.2s)
-✔ [10104/10110] Built HausdorffGH.FillingRadius (4.6s)
-✔ [10106/10110] Built HausdorffGH.Jung (5.2s)
-✔ [10108/10110] Built HausdorffGH (1.4s)
-Build completed successfully (10110 jobs).
+Build completed successfully (10290 jobs).
 Declarations and transitive axioms
 HausdorffGH.lemma_2_1.{u_1} {Z : Type u_1} [MetricSpace Z] [DecidableEq Z] (X : Set Z) {r ε : ℝ}
   (hr : 2 * Metric.correspondenceEGHDist (↑X) Z < ENNReal.ofReal r) (hε : 0 < ε) :
@@ -282,6 +271,22 @@ HausdorffGH.theorem_4 {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fin
       ((HausdorffGH.jungAlpha (Module.finrank ℝ E) κ * τ - 2 * Metric.hausdorffDist Y Set.univ) /
         (2 * HausdorffGH.jungAlpha (Module.finrank ℝ E) κ + 2)) ≤
     (Metric.correspondenceEGHDist ↑X ↑Y).toReal
+HausdorffGH.jungAlpha_of_nonpos (n : ℕ) {κ : ℝ} (hκ : κ ≤ 0) : HausdorffGH.jungAlpha n κ = √((↑n + 1) / (2 * ↑n))
+HausdorffGH.example_7_5 {n : ℕ} (hn : 1 ≤ n) {X Y : Set (TopComb.FlatTorus n)} (hX : X.Nonempty) (hY : Y.Nonempty) :
+  min (√((↑n + 1) / (2 * ↑n)) * Metric.hausdorffDist X Set.univ - Metric.hausdorffDist Y Set.univ)
+      ((√((↑n + 1) / (2 * ↑n)) * (Real.pi / 2) - 2 * Metric.hausdorffDist Y Set.univ) /
+        (2 * √((↑n + 1) / (2 * ↑n)) + 2)) ≤
+    (Metric.correspondenceEGHDist ↑X ↑Y).toReal
+TopComb.FlatTorus.convexityRadius_eq {n : ℕ} (hn : 1 ≤ n) :
+  TopComb.convexityRadius (TopComb.FlatTorus n) = ENNReal.ofReal (Real.pi / 2)
+TopComb.FlatTorus.sectionalCurvature_eq_zero {n : ℕ} (x : TopComb.FlatTorus n)
+  (u v : TangentSpace (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) x) :
+  (CovariantDerivative.leviCivitaConnection (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n)))
+          (TopComb.FlatTorus n)).sectionalCurvature
+      ⋯ x u v =
+    0
+TopComb.FlatTorus.dist_mk_mk {n : ℕ} (x y : EuclideanSpace ℝ (Fin n)) :
+  dist (TopComb.FlatTorus.mk x) (TopComb.FlatTorus.mk y) = ⨅ l, ‖x - y + ↑l‖
 TopComb.correspondenceEGHDist_le_hausdorffEDist_range.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {F : Type u_3}
   [PseudoMetricSpace X] [PseudoMetricSpace Y] [PseudoMetricSpace F] {φ : X → F} {ψ : Y → F} (hφ : Isometry φ)
   (hψ : Isometry ψ) : Metric.correspondenceEGHDist X Y ≤ Metric.hausdorffEDist (Set.range φ) (Set.range ψ)
@@ -457,7 +462,7 @@ replaying HausdorffGH.Codistortion
 passed HausdorffGH.Codistortion
 replaying HausdorffGH.CechHomotopy
 passed HausdorffGH.CechHomotopy
-Riemannian geometry and Section 7: library audit and kernel replay
+Riemannian geometry, Section 7 and the flat torus: library audits and kernel replay
 TopComb.isMetricSegment_iff_isGeodesicSegment.{u_1} {M : Type u_1} [PseudoMetricSpace M] {γ : ↑unitInterval → M}
   {x y : M} : TopComb.IsMetricSegment γ x y ↔ TauCeti.IsGeodesicSegment (Set.IccExtend ⋯ γ) x y
 TopComb.GeodesicallyConvex.biInter.{u_1, u_2} {M : Type u_1} [PseudoMetricSpace M] {ι : Type u_2} {s : Set ι}
@@ -663,6 +668,37 @@ TopComb.Jung.dekster_jung_pos.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup
   (hR : TopComb.circumradius A ≤ Real.pi / (2 * √κ)) :
   2 * (↑(Module.finrank ℝ E) + 1) * Real.sin (√κ * TopComb.circumradius A) ^ 2 ≤
     ↑(Module.finrank ℝ E) * κ * Metric.diam A ^ 2
+TopComb.FlatTorus.instCompactSpace {n : ℕ} : CompactSpace (TopComb.FlatTorus n)
+TopComb.FlatTorus.instIsRiemannianManifold {n : ℕ} :
+  IsRiemannianManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) (TopComb.FlatTorus n)
+TopComb.FlatTorus.isLocalRiemannianIsometry_mk {n : ℕ} :
+  TauCeti.IsLocalRiemannianIsometry (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n)))
+    (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) TopComb.FlatTorus.mk
+TopComb.FlatTorus.dist_mk_mk {n : ℕ} (x y : EuclideanSpace ℝ (Fin n)) :
+  dist (TopComb.FlatTorus.mk x) (TopComb.FlatTorus.mk y) = ⨅ l, ‖x - y + ↑l‖
+TopComb.FlatTorus.exists_mk_add_eq {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) (q : TopComb.FlatTorus n) :
+  ∃ w, TopComb.FlatTorus.mk (x + w) = q ∧ ‖w‖ = dist (TopComb.FlatTorus.mk x) q
+TopComb.FlatTorus.dist_mk_eq {n : ℕ} {x y : EuclideanSpace ℝ (Fin n)} (h : dist x y ≤ Real.pi) :
+  dist (TopComb.FlatTorus.mk x) (TopComb.FlatTorus.mk y) = dist x y
+TopComb.FlatTorus.isMetricSegment_mk {n : ℕ} {x v : EuclideanSpace ℝ (Fin n)} (hv : ‖v‖ ≤ Real.pi) :
+  TopComb.IsMetricSegment (fun t => TopComb.FlatTorus.mk (x + ↑t • v)) (TopComb.FlatTorus.mk x)
+    (TopComb.FlatTorus.mk (x + v))
+TopComb.FlatTorus.eq_of_isMetricSegment {n : ℕ} {x v : EuclideanSpace ℝ (Fin n)} (hv : ‖v‖ < Real.pi)
+  {γ : ↑unitInterval → TopComb.FlatTorus n}
+  (hγ : TopComb.IsMetricSegment γ (TopComb.FlatTorus.mk x) (TopComb.FlatTorus.mk (x + v))) :
+  γ = fun t => TopComb.FlatTorus.mk (x + ↑t • v)
+TopComb.FlatTorus.geodesicallyConvex_ball {n : ℕ} (p : TopComb.FlatTorus n) {s : ℝ} (hs : s ≤ Real.pi / 2) :
+  TopComb.GeodesicallyConvex (Metric.ball p s)
+TopComb.FlatTorus.convexityRadius_eq {n : ℕ} (hn : 1 ≤ n) :
+  TopComb.convexityRadius (TopComb.FlatTorus n) = ENNReal.ofReal (Real.pi / 2)
+TopComb.FlatTorus.sectionalCurvature_eq_zero {n : ℕ} (x : TopComb.FlatTorus n)
+  (u v : TangentSpace (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) x) :
+  (CovariantDerivative.leviCivitaConnection (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n)))
+          (TopComb.FlatTorus n)).sectionalCurvature
+      ⋯ x u v =
+    0
+TopComb.FlatTorus.sectionalCurvatureLE_zero {n : ℕ} :
+  TopComb.SectionalCurvatureLE (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) (TopComb.FlatTorus n) 0
 replaying TopComb.Riemannian.Convexity
 passed TopComb.Riemannian.Convexity
 replaying TopComb.Riemannian.ConvexContractible
@@ -691,4 +727,8 @@ replaying TopComb.Riemannian.Jung.DeksterPos
 passed TopComb.Riemannian.Jung.DeksterPos
 replaying HausdorffGH.Jung
 passed HausdorffGH.Jung
+replaying TopComb.Riemannian.FlatTorus
+passed TopComb.Riemannian.FlatTorus
+replaying HausdorffGH.FlatTorus
+passed HausdorffGH.FlatTorus
 arXiv:2309.16648 verification passed.

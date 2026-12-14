@@ -4,6 +4,7 @@ public import TopComb.Basic.Action
 public import TopComb.Index.FlagComplex
 public import TopComb.FairDivision.Basic
 public import Mathlib.Topology.Algebra.Monoid.FunOnFinite
+public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 
 /-!
 # Chessboard complexes (Definition 5.1, Example 5.2 of arXiv:2310.17065)

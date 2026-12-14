@@ -23,8 +23,8 @@ The statement is slightly more general than the paper's: `dd` need not be sorted
 smallest entry), and `d ≥ 2` is not needed.
 
 Companion (`exists_srMap_PiSet_SW_of_not_isPrimePow`): if `r` is not a prime power and `d ≥ 3`,
-the same holds for every `dd`, via the Case B map (`exists_srMap_caseB`, which uses `AKSInput`;
-proved: `AKS.aksInput`).
+the same holds for every `dd`, via the Case B map (`exists_srMap_caseB`, which uses `AKSStatement`;
+proved: `AKS.exists_srMap_offDiag_of_not_isPrimePow`).
 In the paper this role is played by Özaydin's or AKS's existence theorems, case by case
 (remarks after Theorems 4.3 and 7.2).
 
@@ -63,10 +63,10 @@ theorem theorem_1_5 (hr : 2 ≤ r) {dd : Fin r → ℕ} (hlt : ∑ i, dhat dd i 
     ∃ f, IsSrMap tupAct tupAct (PiSet r N dd) (SW r d) f :=
   theorem_3_1 hr hlt
 
-/-- If `r` is not a prime power and `d ≥ 3`, then (given `AKSInput r`) there is an `𝔖_r`-map
+/-- If `r` is not a prime power and `d ≥ 3`, then (given `AKSStatement r`) there is an `𝔖_r`-map
 `Π_{N,r}^{d₁,…,d_r} → S(W_r^{⊕d})` for every tuple and every `N`. -/
 theorem exists_srMap_PiSet_SW_of_not_isPrimePow (hr : 2 ≤ r) (hd : 3 ≤ d) (dd : Fin r → ℕ)
-    (hnpp : ¬ IsPrimePow r) (aks : AKSInput r) :
+    (hnpp : ¬ IsPrimePow r) (aks : AKSStatement r) :
     ∃ f, IsSrMap tupAct tupAct (PiSet r N dd) (SW r d) f := by
   obtain ⟨F, hF⟩ := exists_srMap_caseB (N := N) hr hd dd hnpp aks
   exact exists_srMap_SW_iff.2 ⟨F ∘ psiH N dd, hF.comp (isSrMap_psiH_PiSet (by omega) dd)⟩
@@ -75,7 +75,7 @@ theorem exists_srMap_PiSet_SW_of_not_isPrimePow (hr : 2 ≤ r) (hd : 3 ≤ d) (d
 `∑ d̂ᵢ < (r - 1)d` or `r` is not a prime power. This is the existence input of the
 counterexamples (Theorems 1.4, 4.2 and 7.2). -/
 theorem exists_srMap_PiSet_SW (hr : 2 ≤ r) (hd : 3 ≤ d) {dd : Fin r → ℕ}
-    (h : ∑ i, dhat dd i < (r - 1) * d ∨ ¬ IsPrimePow r) (aks : AKSInput r) :
+    (h : ∑ i, dhat dd i < (r - 1) * d ∨ ¬ IsPrimePow r) (aks : AKSStatement r) :
     ∃ f, IsSrMap tupAct tupAct (PiSet r N dd) (SW r d) f := by
   rcases h with hlt | hnpp
   · exact theorem_3_1 hr hlt
@@ -89,7 +89,7 @@ theorem theorem_3_1_cx (hr : 2 ≤ r) {dd : Fin r → ℕ} (hlt : ∑ i, dhat dd
 
 /-- The combined existence result for a complex `K` on the vertices of `Δ_N`. -/
 theorem exists_srMap_PiK_SW (hr : 2 ≤ r) (hd : 3 ≤ d) {dd : Fin r → ℕ}
-    (h : ∑ i, dhat dd i < (r - 1) * d ∨ ¬ IsPrimePow r) (aks : AKSInput r) (K : Cx N) :
+    (h : ∑ i, dhat dd i < (r - 1) * d ∨ ¬ IsPrimePow r) (aks : AKSStatement r) (K : Cx N) :
     ∃ f, IsSrMap tupAct tupAct (PiK K dd) (SW r d) f := by
   obtain ⟨f, hf⟩ := exists_srMap_PiSet_SW (N := N) hr hd h aks
   exact ⟨f, hf.mono (PiK_subset K dd) subset_rfl⟩

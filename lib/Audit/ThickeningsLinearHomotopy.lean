@@ -11,7 +11,7 @@ Run with `lake env lean -DwarningAsError=true Audit/ThickeningsLinearHomotopy.le
 The file imports only the modules of the results it checks, not the root `TopComb`.
 
 From the formalization of arXiv:1907.06276: continuity of the linear
-homotopy `(1 − s)μ + sν` in Vietoris–Rips metric thickenings (Lemma 3.8 of arXiv:1706.04876), and
+homotopy `(1 − s)μ + sν` in Vietoris–Rips metric thickenings (Lemma 3.9 of arXiv:1706.04876), and
 compactness of closed sets of laws with a bounded number of atoms. -/
 
 #check TopComb.FiniteProbability.dist_mix_mix_le

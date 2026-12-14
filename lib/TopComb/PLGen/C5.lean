@@ -8,9 +8,9 @@ public import TauCeti.Analysis.Convex.SimplicialComplex.Interpolation
 @[expose] public section
 
 /-!
-# C5 (`GPApproxRelInput`): relative general-position approximation
+# C5 (`GPApproxRelStatement`): relative general-position approximation
 
-`gpApproxRelInput d : GPApproxRelInput d`. Given cells `C i`, a PL map `h` on `⋃ C i`, in
+`exists_gpOn_approx_rel d : GPApproxRelStatement d`. Given cells `C i`, a PL map `h` on `⋃ C i`, in
 general position on a polyhedron `A` and non-degenerate on `A`:
 
 1. triangulate `⋃ C i` with every cell, every convex piece of `A`, every piece of `h` and every
@@ -60,7 +60,7 @@ theorem IsCentroidSub.hull₂ {K L₁ L₂ : SimplicialComplex ℝ 𝔼} (h₁ :
   exact ⟨s₀, hs₀, h1.trans h0, h1'.trans h0'⟩
 
 /-- **C5 is a theorem.** -/
-theorem gpApproxRelInput (d : ℕ) : GPApproxRelInput d := by
+theorem exists_gpOn_approx_rel (d : ℕ) : GPApproxRelStatement d := by
   intro M ι _ C n hC h hh A hA hgpA hinjA ε hε
   classical
   obtain ⟨nh, Ph, Ah, hPh, hcovh, heqh⟩ := TauCeti.isPiecewiseAffineOn_iff.1 hh
@@ -207,13 +207,16 @@ theorem gpApproxRelInput (d : ℕ) : GPApproxRelInput d := by
     have := hz.2.2 j l
     simpa only [hzj, hzl, ↓reduceIte] using this
 
+@[deprecated (since := "2026-12-13")] alias gpApproxRelInput := exists_gpOn_approx_rel
 
 end TopComb.PLGen
 
 namespace TopComb
 
 /-- **C5** (relative general-position approximation), proved. -/
-theorem gpApproxRelInput (d : ℕ) : GPApproxRelInput d :=
-  PLGen.gpApproxRelInput d
+theorem exists_gpOn_approx_rel (d : ℕ) : GPApproxRelStatement d :=
+  PLGen.exists_gpOn_approx_rel d
+
+@[deprecated (since := "2026-12-13")] alias gpApproxRelInput := exists_gpOn_approx_rel
 
 end TopComb

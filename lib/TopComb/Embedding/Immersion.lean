@@ -3,6 +3,7 @@ module
 public import TopComb.Embedding.Spaces
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 @[expose] public section
 

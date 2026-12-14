@@ -3,9 +3,10 @@ import TopComb.ColoredTverberg.Bertrand
 /-!
 # Optimal colored Tverberg: statement and transitive axiom audit
 
-The public theorems have no unproved mathematical inputs. `BMZInput` is retained as an
-interface definition and is discharged by `bmzInput`. The internal `_of_core` reductions are
-implications, and the public results instantiate them with the proved `bmz_core`.
+The public theorems have no unproved mathematical inputs. `BMZStatement` is retained as an
+interface definition and is discharged by `exists_colored_tverberg_partition`. The internal
+`_of_core` reductions are implications, and the public results instantiate them with the proved
+`bmz_core`.
 -/
 
 #check TopComb.bmz_core
@@ -26,12 +27,18 @@ implications, and the public results instantiate them with the proved `bmz_core`
 #guard_msgs in
 #print axioms TopComb.optimal_colored_tverberg_simplex
 
-#check TopComb.BMZInput
-#check TopComb.bmzInput
+#check TopComb.exists_row_missing_color
 
-/-- info: 'TopComb.bmzInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.exists_row_missing_color' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.bmzInput
+#print axioms TopComb.exists_row_missing_color
+
+#check TopComb.BMZStatement
+#check TopComb.exists_colored_tverberg_partition
+
+/-- info: 'TopComb.exists_colored_tverberg_partition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_colored_tverberg_partition
 
 #check TopComb.not_isEqCoboundary_bmz
 

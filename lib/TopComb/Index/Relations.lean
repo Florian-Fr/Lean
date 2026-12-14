@@ -71,7 +71,7 @@ theorem coindexGE_sphere_iff {d k : ℕ} :
   rw [CoindexGE, sphere_neg_one_smul_eq]
 
 theorem indexLE_sphere (d : ℕ) : IndexLE (Sphere d) d :=
-  indexLE_sphere_iff.mpr (sphere_via_quotient d)
+  indexLE_sphere_iff.mpr (indexLE_antipode d)
 
 theorem coindexGE_sphere (d : ℕ) : CoindexGE (Sphere d) d :=
   ⟨ContinuousMap.id _, fun x => (TauCeti.Sphere.neg_one_smul x).symm⟩

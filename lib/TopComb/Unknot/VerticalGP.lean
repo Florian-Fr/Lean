@@ -1,6 +1,8 @@
 module
 
 public import TopComb.PLTop.Codim
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 @[expose] public section
 

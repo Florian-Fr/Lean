@@ -6,6 +6,7 @@ public import TopComb.Convex.LimitCombination
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 @[expose] public section
 

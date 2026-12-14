@@ -10,10 +10,10 @@ public import TopComb.PLTop.PolyBasic
 # Regular neighbourhoods of the disk (Thm 6.1)
 
 The regular neighbourhood of a step is `U = {h ≤ 0}` for a PL function `h` from C3(b)
-(`RegNbhdConeInput`, proved: `regNbhdConeInput`). It pulls back along each map `F` on a cube that
-meets the disk in a point or an arc to a sub-ball `{u ∈ I | h (F u) ≤ 0}` (`IsSubBall`), and `F`
-is proper from it into `U`. `exists_regNbhd` chooses `U` inside a given thin neighbourhood of the
-disk, for two maps `F`, `G` and a finite family of further maps (the probes).
+(`RegNbhdConeStatement`, proved: `exists_regNbhd_of_isConeDisk`). It pulls back along each map `F`
+on a cube that meets the disk in a point or an arc to a sub-ball `{u ∈ I | h (F u) ≤ 0}`
+(`IsSubBall`), and `F` is proper from it into `U`. `exists_regNbhd` chooses `U` inside a given thin
+neighbourhood of the disk, for two maps `F`, `G` and a finite family of further maps (the probes).
 -/
 
 noncomputable section
@@ -114,7 +114,8 @@ theorem exists_regNbhd {disk : Set (Fin d → ℝ)}
   obtain ⟨O', hO', hPO'⟩ := eventually_smallSets.1 hP
   obtain ⟨O, hO, hdO, hOO'⟩ := mem_nhdsSet_iff_exists.1 hO'
   -- the family `F`, `G`, `pr j`, indexed by `none`, `some none` and `some (some j)`
-  obtain ⟨h, hPL, hball, hsub, hdisk', hint, hsb⟩ := regNbhdConeInput d disk O hdisk hO hdO
+  obtain ⟨h, hPL, hball, hsub, hdisk', hint, hsb⟩ :=
+    exists_regNbhd_of_isConeDisk d disk O hdisk hO hdO
     (Option (Option ι))
     (fun i => match i with | none => p | some none => q | some (some j) => m j)
     (fun i => match i with | none => F | some none => G | some (some j) => pr j)

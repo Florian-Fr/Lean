@@ -14,6 +14,21 @@ The file imports only the module of the results it checks, not the root `TopComb
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.MassPartition.isMass_of_absolutelyContinuous
 
+#check TopComb.MassPartition.sphereNormal_eq_hypNormal
+/-- info: 'TopComb.MassPartition.sphereNormal_eq_hypNormal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MassPartition.sphereNormal_eq_hypNormal
+
+#check TopComb.MassPartition.upperHalf_sphere_eq
+/-- info: 'TopComb.MassPartition.upperHalf_sphere_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MassPartition.upperHalf_sphere_eq
+
+#check TopComb.MassPartition.isMass_iff_nullHyperplanes
+/-- info: 'TopComb.MassPartition.isMass_iff_nullHyperplanes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MassPartition.isMass_iff_nullHyperplanes
+
 #check TopComb.MassPartition.exists_orthant_eq_of_equipartPropK
 /-- info: 'TopComb.MassPartition.exists_orthant_eq_of_equipartPropK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

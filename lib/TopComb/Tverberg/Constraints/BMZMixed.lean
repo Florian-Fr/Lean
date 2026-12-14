@@ -15,8 +15,8 @@ distance constraint enforces the original large colors. A finite vertex
 selection reduces arbitrarily large classes to `2r-1` vertices.
 
 Every theorem using the optimal colored Tverberg theorem retains an
-explicit `BMZInput` hypothesis. For prime multiplicities this hypothesis is
-proved by `TopComb.bmzInput` in `TopComb.ColoredTverberg.Main`.
+explicit `BMZStatement` hypothesis. For prime multiplicities this hypothesis is
+proved by `TopComb.exists_colored_tverberg_partition` in `TopComb.ColoredTverberg.Main`.
 -/
 
 noncomputable section
@@ -57,7 +57,7 @@ theorem eq_of_splitLargeColors_eq_right (col : Fin (N + 1) → Fin (ℓ + k))
 
 /-- Mixed classes bounded by `r-1` and `2r-1`, respectively, at the
 constraint-method threshold. -/
-theorem BMZInput.mixed_of_bounded (hBMZ : BMZInput r (d + k)) (hr : 2 ≤ r)
+theorem BMZStatement.mixed_of_bounded (hBMZ : BMZStatement r (d + k)) (hr : 2 ≤ r)
     (hN : (r - 1) * (d + 1 + k) ≤ N)
     (col : Fin (N + 1) → Fin (ℓ + k))
     (hsmall : ∀ t : Fin ℓ, (univ.filter fun v => col v = Fin.castAdd k t).card ≤ r - 1)
@@ -109,6 +109,9 @@ theorem BMZInput.mixed_of_bounded (hBMZ : BMZInput r (d + k)) (hr : 2 ≤ r)
     exact card_le_one.mp hcard v (mem_inter.mpr ⟨hv, mem_filter.mpr ⟨mem_univ _, hc⟩⟩)
       w (mem_inter.mpr ⟨hw, mem_filter.mpr ⟨mem_univ _, heq.symm.trans hc⟩⟩)
 
+@[deprecated (since := "2026-12-13")] alias BMZInput.mixed_of_bounded :=
+  BMZStatement.mixed_of_bounded
+
 /-- Select any prescribed number of vertices from each color class. -/
 theorem exists_subset_color_counts {V C : Type*} [Fintype V] [Fintype C]
     [DecidableEq V] [DecidableEq C] (col : V → C) (b : C → ℕ)
@@ -143,7 +146,7 @@ theorem exists_subset_color_counts {V C : Type*} [Fintype V] [Fintype C]
 The paper's integer inequality
 `smallMass > (r-1)(d-k+1)-k` is written in the equivalent form below,
 which does not use truncated subtraction on natural numbers. -/
-theorem BMZInput.mixed (hBMZ : BMZInput r (d + k)) (hr : 2 ≤ r)
+theorem BMZStatement.mixed (hBMZ : BMZStatement r (d + k)) (hr : 2 ≤ r)
     (col : Fin (N + 1) → Fin (ℓ + k))
     (hsmall : ∀ t : Fin ℓ, (univ.filter fun v => col v = Fin.castAdd k t).card ≤ r - 1)
     (hlarge : ∀ t : Fin k, 2 * r - 1 ≤ (univ.filter fun v => col v = Fin.natAdd ℓ t).card)
@@ -201,6 +204,8 @@ theorem BMZInput.mixed (hBMZ : BMZInput r (d + k)) (hr : 2 ≤ r)
   obtain ⟨v', hv', rfl⟩ := mem_map.mp hv
   obtain ⟨w', hw', rfl⟩ := mem_map.mp hw
   exact congrArg e (hrain i hv' hw' heq)
+
+@[deprecated (since := "2026-12-13")] alias BMZInput.mixed := BMZStatement.mixed
 
 /-- The mixed-color hypothesis in its printed integer form is equivalent
 to the vertex count used after truncating the large classes. -/

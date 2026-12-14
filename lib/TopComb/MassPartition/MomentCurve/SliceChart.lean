@@ -90,9 +90,8 @@ section Slice
 
 variable {n : ℕ}
 
-theorem continuous_sqv {k : ℕ} : Continuous (sqv (k := k)) := by
-  unfold sqv
-  fun_prop
+theorem continuous_sqv {k : ℕ} : Continuous (sqv (k := k)) :=
+  Dihedral.contDiff_sqv.continuous
 
 theorem sliceVec_ne_zero (v : Sl n) (i : Fin 2) : sliceVec v i ≠ 0 := by
   have h0 : sliceVec v 0 ≠ 0 := by
@@ -118,15 +117,8 @@ theorem sliceVec_ne_zero (v : Sl n) (i : Fin 2) : sliceVec v i ≠ 0 := by
   fin_cases i
   exacts [h0, h1]
 
-theorem continuous_sliceVec : Continuous (sliceVec (n := n)) := by
-  refine continuous_pi fun i => ?_
-  have hs : ∀ k (f : Sl n → Fin k → ℝ), Continuous f →
-      Continuous fun v => √(1 - sqv (f v)) := fun k f hf =>
-    (continuous_const.sub (continuous_sqv.comp hf)).sqrt
-  fin_cases i
-  · exact continuous_col.comp (Continuous.prodMk continuous_const
-      ((hs n Prod.fst continuous_fst).finCons continuous_fst))
-  · exact continuous_col.comp ((hs (n + 1) Prod.snd continuous_snd).prodMk continuous_snd)
+theorem continuous_sliceVec : Continuous (sliceVec (n := n)) :=
+  Dihedral.continuous_sliceVec
 
 theorem continuous_slice₁ : Continuous (slice₁ (n := n)) :=
   continuous_iff_continuousAt.2 fun v =>
@@ -134,8 +126,7 @@ theorem continuous_slice₁ : Continuous (slice₁ (n := n)) :=
       continuous_sliceVec.continuousAt
 
 theorem isOpen_sliceDom₁ : IsOpen (sliceDom₁ n) :=
-  (isOpen_lt (continuous_sqv.comp continuous_fst) continuous_const).inter
-    (isOpen_lt (continuous_sqv.comp continuous_snd) continuous_const)
+  Dihedral.isOpen_sliceDom₁
 
 theorem slice₁_zero_succ_succ {v : Sl n} (h₁ : sqv v.1 ≤ 1) (h₂ : sqv v.2 ≤ 1) (j : Fin n) :
     (slice₁ v 0 : EuclideanSpace ℝ (Fin (n + 2))) j.succ.succ = v.1 j := by

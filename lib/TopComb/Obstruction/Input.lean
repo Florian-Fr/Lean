@@ -6,7 +6,7 @@ public import TopComb.PL.Inputs
 @[expose] public section
 
 /-!
-# `ObstructionInput` (tom Dieck II.3.10)
+# `ObstructionStatement` (tom Dieck II.3.10)
 
 If `Π_r^{d₁,…,d_r}(K)` has an `𝔖_r`-map to `S(W_r^{⊕d})`, the obstruction cocycle `φ_f` of a map
 `f` in general position is an equivariant coboundary: `isEqCoboundary_phi_of_srMap` for
@@ -25,12 +25,14 @@ cochain (`Equivariant.lean`).
 
 namespace TopComb
 
-/-- **`ObstructionInput`** [paper, (5.2) and tom Dieck, *Transformation Groups*, II.3]. -/
-theorem obstructionInput (r d : ℕ) : ObstructionInput r d := by
+/-- **`ObstructionStatement`** [paper, (5.2) and tom Dieck, *Transformation Groups*, II.3]. -/
+theorem isEqCoboundary_phi_of_exists_srMap (r d : ℕ) : ObstructionStatement r d := by
   intro dd hr hd _ _ N K ⟨g, hg⟩ f hf
   obtain ⟨m, rfl⟩ : ∃ m, r = m + 1 := ⟨r - 1, by omega⟩
   rw [Nat.add_sub_cancel]
   exact Obstruction.isEqCoboundary_phi_of_srMap
     (Nat.one_le_iff_ne_zero.2 (mul_ne_zero (by omega) (by omega))) hf hg
+
+@[deprecated (since := "2026-12-13")] alias obstructionInput := isEqCoboundary_phi_of_exists_srMap
 
 end TopComb

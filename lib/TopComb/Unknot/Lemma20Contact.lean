@@ -393,90 +393,6 @@ theorem facetModel_vertical {n k : ℕ} (B : AffineBasis (Fin (n + 1)) ℝ F) {l
 end Column
 
 
-/-! ### Annotated cell collapses -/
-
-section Cells
-
-/-- A **collapse cell for a step relation `R`**: like `IsCollapseCell`, with the elementary
-collapse replaced by an `R`-step. -/
-structure IsCellR (R : Set E → Set E → Prop) (C K : Set E) : Prop where
-  isClosed : IsClosed C
-  subset : K ⊆ C
-  step : ∀ Y : Set E, IsClosed Y → C ∩ Y = K → R (Y ∪ C) Y
-
-omit [NormedSpace ℝ E] in
-/-- **Removing cells in order of decreasing dimension**, for any step relation
-(`collapses_iUnion_cells`, annotated). -/
-theorem chain_iUnion_cells (R : Set E → Set E → Prop) {ι : Type*} [Finite ι] (C K : ι → Set E)
-    (dim : ι → ℕ) (hC : ∀ i, IsCellR R (C i) (K i)) {Y : Set E} (hY : IsClosed Y)
-    (h1 : ∀ i, K i ⊆ Y ∪ ⋃ (j) (_ : dim j < dim i), C j)
-    (h2 : ∀ i j, j ≠ i → dim j ≤ dim i → (C i \ K i) ∩ C j = ∅)
-    (h3 : ∀ i, (C i \ K i) ∩ Y = ∅) :
-    Relation.ReflTransGen R (Y ∪ ⋃ i, C i) Y := by
-  classical
-  have := Fintype.ofFinite ι
-  suffices H : ∀ n (T : Finset ι), T.card = n → (∀ i ∈ T, ∀ j, dim j < dim i → j ∈ T) →
-      Relation.ReflTransGen R (Y ∪ ⋃ i ∈ T, C i) Y by
-    have := H _ Finset.univ rfl fun _ _ j _ => Finset.mem_univ j
-    simpa using this
-  intro n
-  induction n with
-  | zero =>
-    intro T hT _
-    rw [Finset.card_eq_zero.1 hT]
-    simpa using (Relation.ReflTransGen.refl : Relation.ReflTransGen R Y Y)
-  | succ n ih =>
-    intro T hT hdown
-    have hne : T.Nonempty := Finset.card_pos.1 (by omega)
-    obtain ⟨i, hiT, hmax⟩ := T.exists_max_image dim hne
-    set T' := T.erase i with hT'
-    have hT'card : T'.card = n := by rw [Finset.card_erase_of_mem hiT]; omega
-    have hdown' : ∀ i' ∈ T', ∀ j, dim j < dim i' → j ∈ T' := by
-      intro i' hi' j hj
-      refine Finset.mem_erase.2 ⟨fun hji => ?_, hdown i' (Finset.mem_of_mem_erase hi') j hj⟩
-      subst hji
-      exact absurd (hmax i' (Finset.mem_of_mem_erase hi')) (not_le.2 hj)
-    set Y' := Y ∪ ⋃ j ∈ T', C j with hY'
-    have hY'c : IsClosed Y' :=
-      hY.union (isClosed_biUnion_finset fun j _ => (hC j).isClosed)
-    have hsplit : Y ∪ ⋃ j ∈ T, C j = Y' ∪ C i := by
-      ext x
-      constructor
-      · rintro (hx | hx)
-        · exact Or.inl (Or.inl hx)
-        · obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 hx
-          by_cases hji : j = i
-          · subst hji
-            exact Or.inr hxj
-          · exact Or.inl (Or.inr (mem_iUnion₂.2 ⟨j, Finset.mem_erase.2 ⟨hji, hj⟩, hxj⟩))
-      · rintro ((hx | hx) | hx)
-        · exact Or.inl hx
-        · obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 hx
-          exact Or.inr (mem_iUnion₂.2 ⟨j, Finset.mem_of_mem_erase hj, hxj⟩)
-        · exact Or.inr (mem_iUnion₂.2 ⟨i, hiT, hx⟩)
-    have hCY' : C i ∩ Y' = K i := by
-      apply Set.Subset.antisymm
-      · intro x ⟨hxC, hxY'⟩
-        by_contra hxK
-        rcases hxY' with hxY | hx
-        · exact (h3 i).subset ⟨⟨hxC, hxK⟩, hxY⟩
-        · obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 hx
-          have hji : j ≠ i := Finset.ne_of_mem_erase hj
-          exact (h2 i j hji (hmax j (Finset.mem_of_mem_erase hj))).subset
-            ⟨⟨hxC, hxK⟩, hxj⟩
-      · intro x hxK
-        refine ⟨(hC i).subset hxK, ?_⟩
-        rcases h1 i hxK with hxY | hx
-        · exact Or.inl hxY
-        · obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 hx
-          refine Or.inr (mem_iUnion₂.2 ⟨j, Finset.mem_erase.2 ⟨?_, hdown i hiT j hj⟩, hxj⟩)
-          rintro rfl
-          exact lt_irrefl _ hj
-    rw [hsplit]
-    exact Relation.ReflTransGen.head ((hC i).step Y' hY'c hCY') (ih T' hT'card hdown')
-
-end Cells
-
 /-! ### Vertical prism cells reaching the top of the column -/
 
 section VerticalCells
@@ -524,64 +440,7 @@ theorem isCellR_cell {n : ℕ} (B : AffineBasis (Fin (n + 1)) ℝ F) {lo top : �
     (hβlo : ∀ y ∈ convexHull ℝ (s : Set F), lo ≤ β y)
     (hγ : ∀ y ∈ convexHull ℝ (s : Set F), γ y = top) :
     IsCellR (StepC (colP (⇑B) lo top)) (cell β γ s) (cellKept β γ s) := by
-  classical
-  obtain ⟨k, hk⟩ : ∃ k, s.card = k + 1 := ⟨s.card - 1, by have := hne.card_pos; omega⟩
-  set p := enum hk
-  have hp : AffineIndependent ℝ p := affineIndependent_enum hk hs
-  have hrange : convexHull ℝ (range p) = convexHull ℝ (s : Set F) := by rw [range_enum hk]
-  have hcell : geomPrism p β γ = cell β γ s := by
-    ext q
-    rw [mem_geomPrism, hrange]
-    rfl
-  -- open face ↔ positive barycentric coordinates
-  have hopen : ∀ x ∈ modelSimplex k, (∀ i, 0 < x i) → simplexBaryMap p x ∈ openHull s := by
-    intro x hx hpos
-    refine ⟨hrange ▸ (simplexBaryMap_image_modelSimplex p ▸ mem_image_of_mem _ hx), ?_⟩
-    simp only [mem_iUnion, exists_prop, not_exists, not_and]
-    intro t hts hyt
-    -- `t ⊆ s.erase v` for some `v ∈ s \ t`
-    obtain ⟨v, hvs, hvt⟩ := Finset.exists_of_ssubset hts
-    obtain ⟨i, rfl⟩ := exists_enum_eq hk hvs
-    have hsub : (t : Set F) ⊆ ↑(s.erase (p i)) := by
-      intro y hy
-      exact Finset.mem_erase.2 ⟨fun h => hvt (by have h' : enum hk i = y := h.symm; rw [h']; exact hy), hts.1 hy⟩
-    have := convexHull_mono hsub hyt
-    rw [← image_enum_erase hk i] at this
-    refine not_mem_convexHull_image_of_pos hp hx hpos ?_ this
-    intro h
-    have hi := Finset.mem_univ i
-    rw [← h] at hi
-    exact Finset.notMem_erase i _ hi
-  have hkept : geomKept p β γ = cellKept β γ s := by
-    ext q
-    rw [mem_geomKept hp]
-    constructor
-    · rintro ⟨hq, h | ⟨i, hi⟩⟩
-      · exact ⟨hcell ▸ hq, Or.inl h⟩
-      · refine ⟨hcell ▸ hq, Or.inr ?_⟩
-        rw [not_mem_openFace_iff (hcell ▸ hq).1]
-        refine ⟨s.erase (p i), Finset.erase_ssubset (enum_mem hk i), ?_⟩
-        rw [← image_enum_erase hk i, convexHull_image_eq]
-        obtain ⟨x, ⟨hx, hxi⟩, hxq⟩ := hi
-        refine ⟨x, ⟨hx, fun j hj => ?_⟩, hxq⟩
-        have hji : j = i := by
-          by_contra hji
-          exact hj (Finset.mem_erase.2 ⟨hji, Finset.mem_univ j⟩)
-        rw [hji]
-        exact hxi
-    · rintro ⟨hq, h | h⟩
-      · exact ⟨hcell.symm ▸ hq, Or.inl h⟩
-      · refine ⟨hcell.symm ▸ hq, Or.inr ?_⟩
-        rw [not_mem_openFace_iff hq.1] at h
-        obtain ⟨t, hts, hyt⟩ := h
-        obtain ⟨v, hvs, hvt⟩ := Finset.exists_of_ssubset hts
-        obtain ⟨i, rfl⟩ := exists_enum_eq hk hvs
-        have hsub : (t : Set F) ⊆ ↑(s.erase (p i)) := fun y hy =>
-          Finset.mem_erase.2 ⟨fun h => hvt (by have h' : enum hk i = y := h.symm; rw [h']; exact hy), hts.1 hy⟩
-        have := convexHull_mono hsub hyt
-        rw [← image_enum_erase hk i, convexHull_image_eq] at this
-        obtain ⟨x, ⟨hx, hxS⟩, hxq⟩ := this
-        exact ⟨i, x, ⟨hx, hxS i (Finset.notMem_erase i _)⟩, hxq⟩
+  obtain ⟨k, p, hp, hrange, hcell, hkept, hopen⟩ := exists_enum_cell hs hne β γ
   rw [← hcell, ← hkept]
   refine isCellR_geomPrism B hp (fun y hy => hle y (hrange ▸ hy)) ?_
     (fun y hy => hβlo y (hrange ▸ hy)) (fun y hy => hγ y (hrange ▸ hy))
@@ -647,8 +506,8 @@ theorem chainC_prismComplex {n : ℕ} (B : AffineBasis (Fin (n + 1)) ℝ F) {lo 
     exact hfree s s.2 q hqC hopen hlt' hqY
 
 /-- **The sweep from the top of the column, annotated** (`collapses_under` with top pieces
-at the height `top`). Let `(D, g)` and `(E, f)` be finite
-families of graph pieces over a cell `Q`, the bottom ones `≥ lo` and covering `Q`. Let
+at the height `top`, from the same preparation `exists_sweep_under`). Let `(D, g)` and `(E, f)`
+be finite families of graph pieces over a cell `Q`, the bottom ones `≥ lo` and covering `Q`. Let
 `Y` be closed with `under Q lo D g ⊆ Y` and `(under Q lo E f \ under Q lo D g) ∩ Y = ∅`. Then
 `Y ∪ under Q lo E f ↘ Y`. -/
 theorem chainC_under {n : ℕ} (B : AffineBasis (Fin (n + 1)) ℝ F) {top : ℝ} {Q : Set F}
@@ -660,198 +519,14 @@ theorem chainC_under {n : ℕ} (B : AffineBasis (Fin (n + 1)) ℝ F) {top : ℝ}
     (hunder : under Q lo D g ⊆ Y) (hdisj : (under Q lo E f \ under Q lo D g) ∩ Y = ∅)
     (hftop : ∀ l, ∀ y ∈ E l, f l y = top) :
     Relation.ReflTransGen (StepC (colP (⇑B) lo top)) (Y ∪ under Q lo E f) Y := by
-  classical
-  have := Fintype.ofFinite J
-  have := Fintype.ofFinite M
-  -- degenerate cases: no top pieces, or no bottom pieces (then `Q` is empty)
-  have hempty : (¬ Nonempty M ∨ ¬ Nonempty J) → under Q lo E f = ∅ := by
-    rintro h
-    refine Set.eq_empty_iff_forall_notMem.2 fun q ⟨hq, _, l, _⟩ => ?_
-    rcases h with h | h
-    · exact h ⟨l⟩
-    · obtain ⟨j, -⟩ := hcov q.1 hq
-      exact h ⟨j⟩
-  by_cases hMJ : Nonempty M ∧ Nonempty J
-  swap
-  · rw [hempty (by tauto), union_empty]
-  obtain ⟨_, _⟩ := hMJ
-  -- all pieces as one family
-  let u : J ⊕ M → F →ᴬ[ℝ] ℝ := Sum.elim g f
-  let dom : J ⊕ M → Set F := Sum.elim D E
-  let H : ((J ⊕ M) × (J ⊕ M)) ⊕ (J ⊕ M) → Set F :=
-    Sum.elim (fun p => {y | u p.1 y ≤ u p.2 y}) dom
-  have hH : ∀ i, IsConvexPolyhedron (H i) := by
-    rintro (⟨a, b⟩ | (j | l))
-    · have : {y | u a y ≤ u b y} = {y | (u a - u b) y ≤ 0} := by
-        ext y
-        simp
-      simp only [H, Sum.elim_inl]
-      rw [this]
-      exact isConvexPolyhedron_setOf_le _
-    · exact (hD j).1
-    · exact (hE l).1
-  obtain ⟨L, hLf, hLQ, hadapt⟩ := exists_triangulation_adapted hQ hH
-  have hsQ : ∀ s ∈ L.faces, convexHull ℝ (s : Set F) ⊆ Q := fun s hs =>
-    hLQ ▸ L.convexHull_subset_space hs
-  have hcmp : ∀ s ∈ L.faces, ∀ a b : J ⊕ M,
-      (openHull s ∩ {y | u a y ≤ u b y}).Nonempty →
-        ∀ y ∈ convexHull ℝ (s : Set F), u a y ≤ u b y :=
-    fun s hs a b h y hy => hadapt s hs (Sum.inl (a, b)) h hy
-  have hdomD : ∀ s ∈ L.faces, ∀ j, ∀ y ∈ openHull s, y ∈ D j →
-      convexHull ℝ (s : Set F) ⊆ D j :=
-    fun s hs j y hy hyD => hadapt s hs (Sum.inr (Sum.inl j)) ⟨y, hy, hyD⟩
-  have hdomE : ∀ s ∈ L.faces, ∀ l, ∀ y ∈ openHull s, y ∈ E l →
-      convexHull ℝ (s : Set F) ⊆ E l :=
-    fun s hs l y hy hyE => hadapt s hs (Sum.inr (Sum.inr l)) ⟨y, hy, hyE⟩
-  -- dominating bottom piece on each simplex
-  have hbotex : ∀ s ∈ L.faces, ∃ jb, convexHull ℝ (s : Set F) ⊆ D jb ∧
-      ∀ j, convexHull ℝ (s : Set F) ⊆ D j → ∀ y ∈ convexHull ℝ (s : Set F), g j y ≤ g jb y := by
-    intro s hs
-    have hne := L.nonempty_of_mem_faces hs
-    obtain ⟨y₀, hy₀⟩ := nonempty_openFace (L.indep hs) hne
-    obtain ⟨j₀, hj₀⟩ := hcov y₀ (hsQ s hs (openFace_subset s hy₀))
-    let T := Finset.univ.filter fun j => convexHull ℝ (s : Set F) ⊆ D j
-    have hT : T.Nonempty := ⟨j₀, by simpa [T] using hdomD s hs j₀ y₀ hy₀ hj₀⟩
-    obtain ⟨jb, hjbT, hjb⟩ := exists_dominating (L.indep hs) hne T hT g
-      (fun i _ j _ h y hy => hcmp s hs (Sum.inl i) (Sum.inl j) h y hy)
-    exact ⟨jb, by simpa [T] using hjbT, fun j hj => hjb j (by simpa [T] using hj)⟩
-  have htopex : ∀ s ∈ L.faces, (∃ l, convexHull ℝ (s : Set F) ⊆ E l) → ∃ lt,
-      convexHull ℝ (s : Set F) ⊆ E lt ∧
-      ∀ l, convexHull ℝ (s : Set F) ⊆ E l → ∀ y ∈ convexHull ℝ (s : Set F), f l y ≤ f lt y := by
-    intro s hs ⟨l₀, hl₀⟩
-    have hne := L.nonempty_of_mem_faces hs
-    let T := Finset.univ.filter fun l => convexHull ℝ (s : Set F) ⊆ E l
-    have hT : T.Nonempty := ⟨l₀, by simpa [T] using hl₀⟩
-    obtain ⟨lt, hltT, hlt⟩ := exists_dominating (L.indep hs) hne T hT f
-      (fun i _ j _ h y hy => hcmp s hs (Sum.inr i) (Sum.inr j) h y hy)
-    exact ⟨lt, by simpa [T] using hltT, fun l hl => hlt l (by simpa [T] using hl)⟩
-  choose! jb hjbD hjb using hbotex
-  choose! lt hltE hlt using htopex
-  let HasTop : Finset F → Prop := fun s => ∃ l, convexHull ℝ (s : Set F) ⊆ E l
-  let β : Finset F → F →ᵃ[ℝ] ℝ := fun s => (g (jb s)).toAffineMap
-  let γ : Finset F → F →ᵃ[ℝ] ℝ := fun s => (f (lt s)).toAffineMap
-  let A : Set (Finset F) := {s | s ∈ L.faces ∧ HasTop s ∧ ∃ v ∈ s, β s v < γ s v}
-  -- bottoms and tops are `≥ lo`
-  have hβlo : ∀ s ∈ L.faces, ∀ y ∈ convexHull ℝ (s : Set F), lo ≤ β s y := fun s hs y hy =>
-    hglo _ y (hjbD s hs hy)
-  -- the envelopes over open faces
-  have hunderD : ∀ s ∈ L.faces, ∀ y ∈ openHull s, ∀ t,
-      (y, t) ∈ under Q lo D g ↔ lo ≤ t ∧ t ≤ β s y := by
-    intro s hs y hy t
-    have hyc := openFace_subset s hy
-    constructor
-    · rintro ⟨-, hlo, j, hyD, hjt⟩
-      exact ⟨hlo, hjt.trans (hjb s hs j (hdomD s hs j y hy hyD) y hyc)⟩
-    · rintro ⟨hlo, ht⟩
-      exact ⟨hsQ s hs hyc, hlo, jb s, hjbD s hs hyc, ht⟩
-  have hunderE : ∀ s ∈ L.faces, ∀ y ∈ openHull s, ∀ t,
-      (y, t) ∈ under Q lo E f ↔ lo ≤ t ∧ HasTop s ∧ t ≤ γ s y := by
-    intro s hs y hy t
-    have hyc := openFace_subset s hy
-    constructor
-    · rintro ⟨-, hlo, l, hyE, hlt'⟩
-      have hl := hdomE s hs l y hy hyE
-      exact ⟨hlo, ⟨l, hl⟩, hlt'.trans (hlt s hs ⟨l, hl⟩ l hl y hyc)⟩
-    · rintro ⟨hlo, htop, ht⟩
-      exact ⟨hsQ s hs hyc, hlo, lt s, hltE s hs htop hyc, ht⟩
-  -- monotonicity under passing to a face
-  have hβmono : ∀ s ∈ L.faces, ∀ s' ⊆ s, s' ∈ L.faces → ∀ y ∈ convexHull ℝ (s' : Set F),
-      β s y ≤ β s' y := fun s hs s' hs's hs' y hy =>
-    hjb s' hs' (jb s) ((convexHull_mono (Finset.coe_subset.2 hs's)).trans (hjbD s hs)) y hy
-  have hγmono : ∀ s ∈ L.faces, HasTop s → ∀ s' ⊆ s, s' ∈ L.faces →
-      ∀ y ∈ convexHull ℝ (s' : Set F), HasTop s' ∧ γ s y ≤ γ s' y := by
-    intro s hs htop s' hs's hs' y hy
-    have hsub := (convexHull_mono (Finset.coe_subset.2 hs's)).trans (hltE s hs htop)
-    exact ⟨⟨lt s, hsub⟩, hlt s' hs' ⟨lt s, hsub⟩ (lt s) hsub y hy⟩
-  -- on active simplices, bottom ≤ top, strictly on the open face
-  have hle : ∀ s ∈ A, ∀ y ∈ convexHull ℝ (s : Set F), β s y ≤ γ s y := by
-    rintro s ⟨hs, htop, v, hv, hvlt⟩
-    by_cases h : (openHull s ∩ {y | u (Sum.inl (jb s)) y ≤ u (Sum.inr (lt s)) y}).Nonempty
-    · exact hcmp s hs _ _ h
-    · exfalso
-      obtain ⟨y₀, hy₀⟩ := nonempty_openFace (L.indep hs) (L.nonempty_of_mem_faces hs)
-      have h' : (openHull s ∩ {y | u (Sum.inr (lt s)) y ≤ u (Sum.inl (jb s)) y}).Nonempty := by
-        refine ⟨y₀, hy₀, ?_⟩
-        by_contra hc
-        exact h ⟨y₀, hy₀, show u (Sum.inl (jb s)) y₀ ≤ u (Sum.inr (lt s)) y₀ from (not_le.1 hc).le⟩
-      have := hcmp s hs _ _ h' v (subset_convexHull ℝ _ hv)
-      exact absurd this (not_le.2 hvlt)
-  have hlt' : ∀ s ∈ A, ∀ y ∈ openHull s, β s y < γ s y := by
-    intro s hsA y hy
-    obtain ⟨hs, -, v, hv, hvlt⟩ := id hsA
-    have := lt_on_openFace_of_exists_vertex_lt (L.indep hs) (f := β s - γ s) (c := 0)
-      (fun w hw => by simpa using hle s hsA w (subset_convexHull ℝ _ hw))
-      ⟨v, hv, by simpa using hvlt⟩ hy
-    simpa using this
-  -- the cells cover `under E` outside `Y`
-  have hcover : Y ∪ under Q lo E f = Y ∪ ⋃ s ∈ A, cell (β s) (γ s) s := by
-    apply Set.Subset.antisymm
-    · rintro q (hq | hq)
-      · exact Or.inl hq
-      · by_cases hqY : q ∈ Y
-        · exact Or.inl hqY
-        right
-        obtain ⟨s, hs, hy⟩ := exists_mem_openFace_of_space (hLQ ▸ hq.1 : q.1 ∈ L.space)
-        obtain ⟨hlo, htop, htq⟩ := (hunderE s hs q.1 hy q.2).1 hq
-        have hbq : β s q.1 < q.2 := by
-          by_contra hc
-          exact hqY (hunder ((hunderD s hs q.1 hy q.2).2 ⟨hlo, not_lt.1 hc⟩))
-        have hsA : s ∈ A := by
-          refine ⟨hs, htop, ?_⟩
-          by_contra hc
-          push Not at hc
-          have := ge_on_convexHull (f := β s - γ s) (c := 0) (fun v hv => by
-            simpa using hc v hv) q.1 (openFace_subset s hy)
-          simp only [FunLike.coe_sub, Pi.sub_apply, sub_nonneg] at this
-          linarith
-        exact mem_iUnion₂.2 ⟨s, hsA, openFace_subset s hy, hbq.le, htq⟩
-    · rintro q (hq | hq)
-      · exact Or.inl hq
-      · obtain ⟨s, hsA, hqc⟩ := mem_iUnion₂.1 hq
-        obtain ⟨hs, htop, -⟩ := hsA
-        exact Or.inr ⟨hsQ s hs hqc.1, (hβlo s hs q.1 hqc.1).trans hqc.2.1, lt s,
-          hltE s hs htop hqc.1, hqc.2.2⟩
+  obtain ⟨L, A, β, γ, hAfin, hA, hcover, hle, hlt, hbot, hwall, hfree, hβlo, hγ⟩ :=
+    exists_sweep_under hQ lo D g E f hD hE hglo hcov hunder hdisj
   rw [hcover]
-  refine chainC_prismComplex B L A (hLf.subset fun s hs => hs.1) (fun s hs => hs.1) β γ hY
-    hle hlt' ?_ ?_ ?_ (fun s hsA y hy => hβlo s hsA.1 y hy)
-    (fun s hsA y hy => hftop _ y (hltE s hsA.1 hsA.2.1 hy))
-  · -- bottoms lie in `under D ⊆ Y`
-    intro s hsA y hy
-    exact hunder ⟨hsQ s hsA.1 hy, hβlo s hsA.1 y hy, jb s, hjbD s hsA.1 hy, le_rfl⟩
-  · -- walls
-    intro s hsA q hq hqo
-    obtain ⟨hs, htop, -⟩ := hsA
-    obtain ⟨s', hs's, hne', hy'⟩ := exists_mem_openFace hq.1
-    have hs' : s' ∈ L.faces := L.down_closed hs hs's hne'
-    have hss' : s' ≠ s := by
-      rintro rfl
-      exact hqo hy'
-    have hyc' := openFace_subset s' hy'
-    obtain ⟨htop', hγ'⟩ := hγmono s hs htop s' hs's hs' q.1 hyc'
-    by_cases hqb : q.2 ≤ β s' q.1
-    · left
-      exact hunder ((hunderD s' hs' q.1 hy' q.2).2
-        ⟨(hβlo s hs q.1 hq.1).trans hq.2.1, hqb⟩)
-    · right
-      push Not at hqb
-      have hsA' : s' ∈ A := by
-        refine ⟨hs', htop', ?_⟩
-        by_contra hc
-        push Not at hc
-        have := ge_on_convexHull (f := β s' - γ s') (c := 0) (fun v hv => by
-          simpa using hc v hv) q.1 hyc'
-        simp only [FunLike.coe_sub, Pi.sub_apply, sub_nonneg] at this
-        linarith [hq.2.2]
-      refine mem_iUnion₂.2 ⟨s', hsA', mem_iUnion.2 ⟨?_, hyc', hqb.le, hq.2.2.trans hγ'⟩⟩
-      exact Finset.card_lt_card (Finset.ssubset_iff_subset_ne.2 ⟨hs's, hss'⟩)
-  · -- free parts miss `Y`
-    intro s hsA q hq hy hbq hqY
-    obtain ⟨hs, htop, -⟩ := hsA
-    have hqE : q ∈ under Q lo E f :=
-      (hunderE s hs q.1 hy q.2).2 ⟨(hβlo s hs q.1 hq.1).trans hq.2.1, htop, hq.2.2⟩
-    have hqD : q ∉ under Q lo D g := fun h =>
-      absurd ((hunderD s hs q.1 hy q.2).1 h).2 (not_le.2 hbq)
-    exact (hdisj.subset ⟨⟨hqE, hqD⟩, hqY⟩ : q ∈ (∅ : Set (F × ℝ)))
+  refine chainC_prismComplex B L A hAfin hA β γ hY hle hlt hbot hwall hfree hβlo ?_
+  intro s hsA y hy
+  obtain ⟨l, hl, hγl⟩ := hγ s hsA
+  rw [hγl]
+  exact hftop l y (hl hy)
 
 end Sweep
 

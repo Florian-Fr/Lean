@@ -17,9 +17,10 @@ definitions are in `AdmissiblePrescribable/Statement.lean`.
 hypotheses. `theorem_1_3_prime` discharges (OZ) by `ozaydinInput_of_prime` (Blueprint App. C, via
 the simplicial Dold theorem of the vendored PaperLib); (AKS) is vacuous for primes.
 
-Both inputs are proved for every `r`: (OZ) is `ozaydinInput` (`TopComb/Volovikov/Ozaydin.lean`, from
-Volovikov's theorem) and (AKS) is `AKS.aksInput` (`TopComb/AKS/General.lean`). `Final.theorem_1_3`
-and `Final.theorem_1_3_bk` (`Results/Final.lean`) state Theorem 1.3 without them.
+Both inputs are proved for every `r`: (OZ) is `not_exists_srMap_of_isPrimePow`
+(`TopComb/Volovikov/Ozaydin.lean`, from Volovikov's theorem) and (AKS) is
+`AKS.exists_srMap_offDiag_of_not_isPrimePow` (`TopComb/AKS/General.lean`). `Final.theorem_1_3` and
+`Final.theorem_1_3_bk` (`Results/Final.lean`) state Theorem 1.3 without them.
 -/
 
 namespace AdmissiblePrescribable
@@ -31,7 +32,7 @@ there is no `𝔖_r`-map `hocolim(G) → S(W_r^{⊕d})` if and only if `dim hoco
 `r` is a prime power. -/
 theorem theorem_1_3 {r d N : ℕ} (hr : 2 ≤ r) (hd : 3 ≤ d) (dd : Fin r → ℕ)
     (hmono : Monotone dd) (hle : ∀ i, dd i ≤ d) (hN : r * (d + 2) ≤ N)
-    (oz : OzaydinInput r (d + 1)) (aks : AKSInput r) :
+    (oz : OzaydinStatement r (d + 1)) (aks : AKSStatement r) :
     (¬ ∃ f, IsSrMap hAct tupAct (Hocolim r N dd) (SW r d) f) ↔
       (((r - 1) * d : ℕ) ≤ cellDim r N dd ∧ IsPrimePow r) := by
   rw [exists_srMap_SW_iff, cellDim_eq_sum_dhat_of_le hle hN, Nat.cast_le]

@@ -1,5 +1,6 @@
 module
 
+public import TopComb.MassPartition.HalfSpace
 public import FanCovering.Product
 public import FanCovering.Examples
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
@@ -34,45 +35,8 @@ theorem continuous_measureReal_setOf_forall_nonneg {P α ι : Type*} [Topologica
     [FirstCountableTopology P] [TopologicalSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
     [Fintype ι] (μ : Measure α) [IsFiniteMeasure μ] (g : ι → P → α → ℝ)
     (hg : ∀ k, Continuous (Function.uncurry (g k))) (hnull : ∀ p k, μ {x | g k p x = 0} = 0) :
-    Continuous fun p => μ.real {x | ∀ k, 0 ≤ g k p x} := by
-  have hcont : ∀ k p, Continuous (g k p) := fun k p => (hg k).comp (Continuous.prodMk_right p)
-  have hmeas : ∀ p, MeasurableSet {x | ∀ k, 0 ≤ g k p x} := fun p => by
-    rw [ofPred_forall]
-    exact (isClosed_iInter fun k => isClosed_le continuous_const (hcont k p)).measurableSet
-  have heq : (fun p => μ.real {x | ∀ k, 0 ≤ g k p x}) =
-      fun p => ∫ x, {x | ∀ k, 0 ≤ g k p x}.indicator (fun _ => (1 : ℝ)) x ∂μ :=
-    funext fun p => (integral_indicator_one (hmeas p)).symm
-  rw [heq, continuous_iff_continuousAt]
-  intro p₀
-  refine continuousAt_of_dominated (bound := fun _ => 1)
-    (Eventually.of_forall fun p => (aestronglyMeasurable_const.indicator (hmeas p)))
-    (Eventually.of_forall fun p => ae_of_all _ fun x => ?_) (integrable_const 1) ?_
-  · by_cases hx : x ∈ {x | ∀ k, 0 ≤ g k p x} <;> simp [hx]
-  · have hae : ∀ᵐ x ∂μ, ∀ k, g k p₀ x ≠ 0 := by
-      rw [ae_all_iff]
-      intro k
-      rw [ae_iff]
-      simpa using hnull p₀ k
-    filter_upwards [hae] with x hx
-    have hev : ∀ᶠ p in 𝓝 p₀, ∀ k, (0 ≤ g k p x ↔ 0 ≤ g k p₀ x) := by
-      rw [eventually_all]
-      intro k
-      have hc : ContinuousAt (fun p => g k p x) p₀ :=
-        ((hg k).comp (Continuous.prodMk_left x)).continuousAt
-      rcases (hx k).lt_or_gt with h | h
-      · filter_upwards [hc.eventually (gt_mem_nhds h)] with p hp
-        exact ⟨fun h' => absurd h' (not_le.2 hp), fun h' => absurd h' (not_le.2 h)⟩
-      · filter_upwards [hc.eventually (lt_mem_nhds h)] with p hp
-        exact ⟨fun _ => h.le, fun _ => hp.le⟩
-    refine (tendsto_const_nhds (x := {x | ∀ k, 0 ≤ g k p₀ x}.indicator (fun _ => (1 : ℝ)) x)).congr'
-      ?_
-    filter_upwards [hev] with p hp
-    have hiff : x ∈ {x | ∀ k, 0 ≤ g k p₀ x} ↔ x ∈ {x | ∀ k, 0 ≤ g k p x} := by
-      simp only [mem_ofPred_eq]
-      exact forall_congr' fun k => (hp k).symm
-    by_cases h : x ∈ {x | ∀ k, 0 ≤ g k p₀ x}
-    · rw [indicator_of_mem h, indicator_of_mem (hiff.1 h)]
-    · rw [indicator_of_notMem h, indicator_of_notMem (mt hiff.2 h)]
+    Continuous fun p => μ.real {x | ∀ k, 0 ≤ g k p x} :=
+  TopComb.MassPartition.continuous_measureReal_setOf_forall_nonneg μ g hg hnull
 
 /-! ### Masses and half-spaces -/
 
@@ -84,52 +48,42 @@ structure IsMass {d : ℕ} (μ : Measure (EuclideanSpace ℝ (Fin d))) : Prop wh
   null : ∀ z : EuclideanSpace ℝ (Fin d), z ≠ 0 → ∀ b : ℝ, μ {x | inner ℝ x z = b} = 0
 
 /-- The half-space `H⁺ = {x | ⟨x, z⟩ ≥ b}`. -/
-def upperHalf {d : ℕ} (z : EuclideanSpace ℝ (Fin d)) (b : ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
-  {x | b ≤ inner ℝ x z}
+abbrev upperHalf {d : ℕ} (z : EuclideanSpace ℝ (Fin d)) (b : ℝ) :
+    Set (EuclideanSpace ℝ (Fin d)) := TopComb.MassPartition.upperHalf z b
 
 /-- The half-space `H⁻ = {x | ⟨x, z⟩ ≤ b}`. -/
-def lowerHalf {d : ℕ} (z : EuclideanSpace ℝ (Fin d)) (b : ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
-  {x | inner ℝ x z ≤ b}
+abbrev lowerHalf {d : ℕ} (z : EuclideanSpace ℝ (Fin d)) (b : ℝ) :
+    Set (EuclideanSpace ℝ (Fin d)) := TopComb.MassPartition.lowerHalf z b
 
 theorem upperHalf_neg {d : ℕ} (z : EuclideanSpace ℝ (Fin d)) (b : ℝ) :
-    upperHalf (-z) (-b) = lowerHalf z b := by
-  ext x; simp [upperHalf, lowerHalf, inner_neg_right]
+    upperHalf (-z) (-b) = lowerHalf z b :=
+  TopComb.MassPartition.upperHalf_neg z b
 
 theorem lowerHalf_neg {d : ℕ} (z : EuclideanSpace ℝ (Fin d)) (b : ℝ) :
-    lowerHalf (-z) (-b) = upperHalf z b := by
-  ext x; simp [upperHalf, lowerHalf, inner_neg_right]
+    lowerHalf (-z) (-b) = upperHalf z b :=
+  TopComb.MassPartition.lowerHalf_neg z b
 
 /-- The normal `z ∈ ℝᵈ` of the parameter `(z, b) ∈ Sᵈ ⊆ ℝᵈ × ℝ`. -/
-def zvec {d : ℕ} (zb : Sphere d) : EuclideanSpace ℝ (Fin d) :=
-  (EuclideanSpace.equiv (Fin d) ℝ).symm fun j => coord (Fin.castSucc j) zb
+abbrev zvec {d : ℕ} (zb : Sphere d) : EuclideanSpace ℝ (Fin d) :=
+  TopComb.MassPartition.sphereNormal zb
 
 /-- The offset `b` of the parameter `(z, b) ∈ Sᵈ`. -/
-def bval {d : ℕ} (zb : Sphere d) : ℝ := coord (Fin.last d) zb
+abbrev bval {d : ℕ} (zb : Sphere d) : ℝ := TopComb.MassPartition.sphereOffset zb
 
 theorem continuous_zvec {d : ℕ} : Continuous (zvec (d := d)) :=
-  (EuclideanSpace.equiv (Fin d) ℝ).symm.continuous.comp
-    (continuous_pi fun j => (coord (Fin.castSucc j)).continuous)
+  TopComb.MassPartition.continuous_sphereNormal
 
-theorem continuous_bval {d : ℕ} : Continuous (bval (d := d)) := (coord (Fin.last d)).continuous
+theorem continuous_bval {d : ℕ} : Continuous (bval (d := d)) :=
+  TopComb.MassPartition.continuous_sphereOffset
 
-theorem zvec_neg {d : ℕ} (zb : Sphere d) : zvec (-zb) = -zvec zb := by
-  simp only [zvec, coord_neg, ← map_neg]
-  rfl
+theorem zvec_neg {d : ℕ} (zb : Sphere d) : zvec (-zb) = -zvec zb :=
+  TopComb.MassPartition.sphereNormal_neg zb
 
-theorem bval_neg {d : ℕ} (zb : Sphere d) : bval (-zb) = -bval zb := coord_neg _ _
+theorem bval_neg {d : ℕ} (zb : Sphere d) : bval (-zb) = -bval zb :=
+  TopComb.MassPartition.sphereOffset_neg zb
 
-theorem bval_ne_zero_of_zvec_eq_zero {d : ℕ} {zb : Sphere d} (h : zvec zb = 0) : bval zb ≠ 0 := by
-  have hs := sum_coord_sq zb
-  rw [Fin.sum_univ_castSucc] at hs
-  have h0 : ∀ j, coord (Fin.castSucc j) zb = 0 := fun j => by
-    have := congrArg (fun v => (EuclideanSpace.equiv (Fin d) ℝ) v j) h
-    simpa [zvec] using this
-  simp only [h0, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, Finset.sum_const_zero,
-    zero_add] at hs
-  intro hb
-  rw [bval] at hb
-  rw [hb] at hs
-  norm_num at hs
+theorem bval_ne_zero_of_zvec_eq_zero {d : ℕ} {zb : Sphere d} (h : zvec zb = 0) : bval zb ≠ 0 :=
+  TopComb.MassPartition.sphereOffset_ne_zero_of_sphereNormal_eq_zero h
 
 /-- The inclusion `S^{d−1} → ℝᵈ` (for `d ≥ 1`). -/
 def wvec {d : ℕ} (w : Sphere (d - 1)) : EuclideanSpace ℝ (Fin d) :=
@@ -158,45 +112,33 @@ theorem wvec_ne_zero {d : ℕ} (hd : 1 ≤ d) (w : Sphere (d - 1)) : wvec w ≠ 
 
 theorem null_inner_sub {d : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin d))} (hμ : IsMass μ)
     (z : EuclideanSpace ℝ (Fin d)) (b : ℝ) (hzb : z ≠ 0 ∨ b ≠ 0) :
-    μ {x | inner ℝ x z - b = 0} = 0 := by
-  by_cases hz : z = 0
-  · have hb := hzb.resolve_left (not_not.2 hz)
-    have : {x : EuclideanSpace ℝ (Fin d) | inner ℝ x z - b = 0} = ∅ := by
-      ext x; simp [hz, hb]
-    rw [this, measure_empty]
-  · simpa [sub_eq_zero] using hμ.null z hz b
+    μ {x | inner ℝ x z - b = 0} = 0 :=
+  TopComb.MassPartition.NullHyperplanes.null_inner_sub hμ.null z b hzb
 
 /-- `(z, b) ↦ μ(H⁺(z, b))` is continuous on `Sᵈ`. -/
 theorem continuous_measure_upperHalf {d : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin d))}
-    (hμ : IsMass μ) : Continuous fun zb : Sphere d => μ.real (upperHalf (zvec zb) (bval zb)) := by
+    (hμ : IsMass μ) : Continuous fun zb : Sphere d => μ.real (upperHalf (zvec zb) (bval zb)) :=
   have := hμ.prob
-  have := continuous_measureReal_setOf_forall_nonneg μ
-    (fun (_ : Unit) (zb : Sphere d) x => inner ℝ x (zvec zb) - bval zb)
-    (fun _ => (continuous_snd.inner (continuous_zvec.comp continuous_fst)).sub
-      (continuous_bval.comp continuous_fst))
-    (fun zb _ => null_inner_sub hμ _ _ (by
-      by_cases h : zvec zb = 0
-      · exact Or.inr (bval_ne_zero_of_zvec_eq_zero h)
-      · exact Or.inl h))
-  simpa [upperHalf, sub_nonneg] using this
+  TopComb.MassPartition.continuous_measure_upperHalf hμ.null
 
 /-! ### Corollary 5.1 -/
 
 /-- The difference `μ(H⁺) − μ(H⁻)`. -/
-def halfDiff {d : ℕ} (μ : Measure (EuclideanSpace ℝ (Fin d))) (z : EuclideanSpace ℝ (Fin d))
+abbrev halfDiff {d : ℕ} (μ : Measure (EuclideanSpace ℝ (Fin d))) (z : EuclideanSpace ℝ (Fin d))
     (b : ℝ) : ℝ :=
-  μ.real (upperHalf z b) - μ.real (lowerHalf z b)
+  TopComb.MassPartition.halfDiff μ z b
+
+theorem halfDiff_def {d : ℕ} (μ : Measure (EuclideanSpace ℝ (Fin d))) (z b) :
+    halfDiff μ z b = μ.real (upperHalf z b) - μ.real (lowerHalf z b) := rfl
 
 theorem halfDiff_neg {d : ℕ} (μ : Measure (EuclideanSpace ℝ (Fin d))) (z b) :
-    halfDiff μ (-z) (-b) = -halfDiff μ z b := by
-  simp [halfDiff, upperHalf_neg, lowerHalf_neg]
+    halfDiff μ (-z) (-b) = -halfDiff μ z b :=
+  TopComb.MassPartition.halfDiff_neg μ z b
 
 theorem continuous_halfDiff {d : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin d))} (hμ : IsMass μ) :
-    Continuous fun zb : Sphere d => halfDiff μ (zvec zb) (bval zb) := by
-  refine (continuous_measure_upperHalf hμ).sub ?_
-  have h := (continuous_measure_upperHalf hμ).comp (continuous_neg (G := Sphere d))
-  refine h.congr fun zb => ?_
-  simp [zvec_neg, bval_neg, upperHalf_neg]
+    Continuous fun zb : Sphere d => halfDiff μ (zvec zb) (bval zb) :=
+  have := hμ.prob
+  TopComb.MassPartition.continuous_halfDiff hμ.null
 
 theorem abs_halfDiff_le_one {d : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin d))} (hμ : IsMass μ)
     (z b) : |halfDiff μ z b| ≤ 1 := by
@@ -205,25 +147,20 @@ theorem abs_halfDiff_le_one {d : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin d))
   have h₂ : μ.real (lowerHalf z b) ≤ 1 := measureReal_le_one
   have h₃ : 0 ≤ μ.real (upperHalf z b) := measureReal_nonneg
   have h₄ : 0 ≤ μ.real (lowerHalf z b) := measureReal_nonneg
-  rw [halfDiff, abs_le]
+  rw [halfDiff_def, abs_le]
   constructor <;> linarith
 
 /-- For the degenerate half-spaces `z = 0`, `b > 0` (`H⁺ = ∅`, `H⁻ = ℝᵈ`). -/
 theorem halfDiff_zero_of_pos {d : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin d))} (hμ : IsMass μ)
     {b : ℝ} (hb : 0 < b) : halfDiff μ 0 b = -1 := by
   have := hμ.prob
-  have h₁ : upperHalf (0 : EuclideanSpace ℝ (Fin d)) b = ∅ := by
-    ext x; simp [upperHalf, not_le.2 hb]
-  have h₂ : lowerHalf (0 : EuclideanSpace ℝ (Fin d)) b = univ := by
-    ext x; simp [lowerHalf, hb.le]
-  simp [halfDiff, h₁, h₂]
+  simpa using TopComb.MassPartition.halfDiff_zero_of_pos μ hb
 
 /-- For the degenerate half-spaces `z = 0`, `b < 0` (`H⁺ = ℝᵈ`, `H⁻ = ∅`). -/
 theorem halfDiff_zero_of_neg {d : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin d))} (hμ : IsMass μ)
     {b : ℝ} (hb : b < 0) : halfDiff μ 0 b = 1 := by
-  have := halfDiff_zero_of_pos hμ (neg_pos.2 hb)
-  rw [← neg_zero, halfDiff_neg] at this
-  linarith
+  have := hμ.prob
+  simpa using TopComb.MassPartition.halfDiff_zero_of_neg μ hb
 
 /-! ### Degenerate partitions and hyperplanes far from the supports -/
 
@@ -232,7 +169,7 @@ half-spaces agree. -/
 theorem halfDiff_congr {d : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin d))} {z z' b b'}
     (hU : upperHalf z b =ᵐ[μ] upperHalf z' b') (hL : lowerHalf z b =ᵐ[μ] lowerHalf z' b') :
     halfDiff μ z b = halfDiff μ z' b' := by
-  rw [halfDiff, halfDiff, measureReal_congr hU, measureReal_congr hL]
+  rw [halfDiff_def, halfDiff_def, measureReal_congr hU, measureReal_congr hL]
 
 /-- Masses have compact support, so the degenerate partition `(ℝᵈ, ∅)` or `(∅, ℝᵈ)` of `(0, b)`,
 `b ≠ 0`, agrees up to null sets of every `μᵢ` with the partition of a hyperplane far away. -/
@@ -240,38 +177,10 @@ theorem exists_far_hyperplane {d : ℕ} (hd : 0 < d) {ι : Type*} [Finite ι]
     {μ : ι → Measure (EuclideanSpace ℝ (Fin d))} (hμ : ∀ i, IsMass (μ i)) {b : ℝ} (hb : b ≠ 0) :
     ∃ z : EuclideanSpace ℝ (Fin d), z ≠ 0 ∧ ∃ b' : ℝ, ∀ i,
       upperHalf z b' =ᵐ[μ i] upperHalf 0 b ∧ lowerHalf z b' =ᵐ[μ i] lowerHalf 0 b := by
-  choose K hK hKμ using fun i => (hμ i).compact
-  obtain ⟨r, hr⟩ := (isCompact_iUnion hK).isBounded.subset_closedBall 0
-  set u : EuclideanSpace ℝ (Fin d) := EuclideanSpace.single ⟨0, hd⟩ 1
-  have hu : u ≠ 0 := by simp [u]
-  have hin : ∀ i, ∀ x ∈ K i, inner ℝ x u < r + 1 := fun i x hx => by
-    have h₁ := real_inner_le_norm x u
-    have h₂ : ‖x‖ ≤ r := by simpa using hr (Set.mem_iUnion.2 ⟨i, hx⟩)
-    have h₃ : ‖u‖ = 1 := by simp [u]
-    rw [h₃, mul_one] at h₁
-    linarith
-  -- the half-spaces of `(u, r + 1)` are `∅` and `ℝᵈ` up to null sets
-  have hU : ∀ i, upperHalf u (r + 1) =ᵐ[μ i] (∅ : Set _) := fun i =>
-    ae_eq_empty.2 (measure_mono_null (show upperHalf u (r + 1) ⊆ (K i)ᶜ from
-      fun x hx hxK => (not_le.2 (hin i x hxK)) hx) (hKμ i))
-  have hL : ∀ i, lowerHalf u (r + 1) =ᵐ[μ i] Set.univ := fun i =>
-    ae_eq_univ.2 (measure_mono_null (show (lowerHalf u (r + 1))ᶜ ⊆ (K i)ᶜ from
-      fun x hx hxK => hx (hin i x hxK).le) (hKμ i))
-  rcases hb.lt_or_gt with hb | hb
-  · have h₁ : upperHalf (0 : EuclideanSpace ℝ (Fin d)) b = Set.univ := by
-      ext x; simp [upperHalf, hb.le]
-    have h₂ : lowerHalf (0 : EuclideanSpace ℝ (Fin d)) b = ∅ := by
-      ext x; simp [lowerHalf, hb]
-    refine ⟨-u, neg_ne_zero.2 hu, -(r + 1), fun i => ?_⟩
-    rw [upperHalf_neg, lowerHalf_neg, h₁, h₂]
-    exact ⟨hL i, hU i⟩
-  · have h₁ : upperHalf (0 : EuclideanSpace ℝ (Fin d)) b = ∅ := by
-      ext x; simp [upperHalf, hb]
-    have h₂ : lowerHalf (0 : EuclideanSpace ℝ (Fin d)) b = Set.univ := by
-      ext x; simp [lowerHalf, hb.le]
-    refine ⟨u, hu, r + 1, fun i => ?_⟩
-    rw [h₁, h₂]
-    exact ⟨hU i, hL i⟩
+  apply TopComb.MassPartition.exists_far_hyperplane hd (μ := μ) _ hb
+  intro i
+  obtain ⟨K, hK, hKμ⟩ := (hμ i).compact
+  exact hK.isBounded.subset ((μ i).support_subset_of_isClosed hK.isClosed hKμ)
 
 /-- Every parameter `(z, b) ∈ Sᵈ` has the same half-spaces, up to null sets of the masses `μᵢ`,
 as a genuine hyperplane `H(z', b')`, `z' ≠ 0`. -/
@@ -302,7 +211,7 @@ theorem halfDiff_eq_one {d : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin d))} (h
   have h₂ := measureReal_union_le (μ := μ) (upperHalf z b)ᶜ {x | inner ℝ x z = b}
   rw [measureReal_compl hmeas, probReal_univ, h, hnull] at h₂
   have h₃ : 0 ≤ μ.real (lowerHalf z b) := measureReal_nonneg
-  rw [halfDiff, h]
+  rw [halfDiff_def, h]
   linarith
 
 /-- **Corollary 5.1.** Let `x₀, …, x_M ∈ ℝᵉ` and let `μ₀, …, μ_M` be masses on `ℝ^{e+1}` such that
@@ -346,7 +255,7 @@ theorem corollary_5_1 {e M : ℕ} (x : Fin (M + 1) → Fin e → ℝ)
           rcases le_abs'.1 hℓ with h | h
           · right
             simp only [mem_ofPred_eq, zvec_neg, bval_neg, halfDiff_neg]
-            simp only [halfDiff]
+            simp only [halfDiff_def]
             linarith
           · left; exact h }
   obtain ⟨S, T, hS, hT, hST, hmeet, zb, hzS, hzT⟩ := theorem_1_2_nonempty C x
@@ -370,7 +279,7 @@ theorem corollary_5_1 {e M : ℕ} (x : Fin (M + 1) → Fin e → ℝ)
       linarith
   refine ⟨zvec zb, hz, bval zb, S, T, hST, hmeet, fun i hi => hS' i hi, fun i hi => ?_⟩
   have := hT' i hi
-  simp only [halfDiff] at this
+  simp only [halfDiff_def] at this
   linarith
 
 /-! ### Example 5.2: the ham sandwich theorem -/
@@ -378,18 +287,20 @@ theorem corollary_5_1 {e M : ℕ} (x : Fin (M + 1) → Fin e → ℝ)
 theorem upperHalf_smul {d : ℕ} (z : EuclideanSpace ℝ (Fin d)) (b : ℝ) {r : ℝ} (hr : 0 < r) :
     upperHalf (r • z) (r * b) = upperHalf z b := by
   ext x
-  simp only [upperHalf, mem_ofPred_eq, inner_smul_right]
+  change r * b ≤ inner ℝ x (r • z) ↔ b ≤ inner ℝ x z
+  rw [inner_smul_right]
   exact mul_le_mul_iff_of_pos_left hr
 
 theorem lowerHalf_smul {d : ℕ} (z : EuclideanSpace ℝ (Fin d)) (b : ℝ) {r : ℝ} (hr : 0 < r) :
     lowerHalf (r • z) (r * b) = lowerHalf z b := by
   ext x
-  simp only [lowerHalf, mem_ofPred_eq, inner_smul_right]
+  change inner ℝ x (r • z) ≤ r * b ↔ inner ℝ x z ≤ b
+  rw [inner_smul_right]
   exact mul_le_mul_iff_of_pos_left hr
 
 theorem halfDiff_smul {d : ℕ} (μ : Measure (EuclideanSpace ℝ (Fin d))) (z b) {r : ℝ}
     (hr : 0 < r) : halfDiff μ (r • z) (r * b) = halfDiff μ z b := by
-  simp [halfDiff, upperHalf_smul z b hr, lowerHalf_smul z b hr]
+  simp [halfDiff_def, upperHalf_smul z b hr, lowerHalf_smul z b hr]
 
 /-- Every `(z, b) ≠ 0` is a positive multiple of a point of `Sᵈ`. -/
 theorem exists_sphere_param {d : ℕ} (z : EuclideanSpace ℝ (Fin d)) (b : ℝ) (h : z ≠ 0 ∨ b ≠ 0) :
@@ -407,8 +318,8 @@ theorem exists_sphere_param {d : ℕ} (z : EuclideanSpace ℝ (Fin d)) (b : ℝ)
   have hn : 0 < ‖v‖ := norm_pos_iff.2 hv
   refine ⟨⟨‖v‖⁻¹ • v, by simp [norm_smul, hn.ne']⟩, ‖v‖⁻¹, inv_pos.2 hn, ?_, ?_⟩
   · ext j
-    simp [zvec, v]
-  · simp [bval, v]
+    simp [zvec, TopComb.MassPartition.sphereNormal, v]
+  · simp [bval, TopComb.MassPartition.sphereOffset, v]
 
 /-- `d` affinely independent points `0, e₁, …, e_{d−1}` of `ℝ^{d−1}`. -/
 def simplexPoints (e : ℕ) (i : Fin (e + 1)) : Fin e → ℝ :=
@@ -542,12 +453,12 @@ theorem example_5_2_separated {e : ℕ}
     have := (hμ i).prob; exact measureReal_le_one
   refine ⟨z, hz, b, fun i hi => ?_, fun i hi => ?_⟩
   · have h := hyI i hi
-    simp only [C, mem_ofPred_eq, halfDiff] at h
+    simp only [C, mem_ofPred_eq, halfDiff_def] at h
     have := hle i (upperHalf (zvec y) (bval y))
     have : 0 ≤ (μ i).real (lowerHalf (zvec y) (bval y)) := measureReal_nonneg
     rw [hU]; linarith
   · have h := hyI' i hi
-    simp only [C, mem_ofPred_eq, zvec_neg, bval_neg, halfDiff, upperHalf_neg, lowerHalf_neg] at h
+    simp only [C, mem_ofPred_eq, zvec_neg, bval_neg, halfDiff_def, upperHalf_neg, lowerHalf_neg] at h
     have := hle i (lowerHalf (zvec y) (bval y))
     have : 0 ≤ (μ i).real (upperHalf (zvec y) (bval y)) := measureReal_nonneg
     rw [hL]; linarith
@@ -611,13 +522,14 @@ theorem continuous_chess {d : ℕ} (hd : 1 ≤ d) {μ : Measure (EuclideanSpace 
     (hμ : IsMass μ) :
     Continuous fun p : Sphere d × Sphere (d - 1) => chess μ (zvec p.1) (bval p.1) (wvec p.2) := by
   have hU : ∀ (z : EuclideanSpace ℝ (Fin d)) b, upperHalf z b = {x | 0 ≤ 1 * (inner ℝ x z - b)} :=
-    fun z b => by ext x; simp [upperHalf]
+    fun z b => by ext x; simp [upperHalf, TopComb.MassPartition.upperHalf]
   have hL : ∀ (z : EuclideanSpace ℝ (Fin d)) b,
-      lowerHalf z b = {x | 0 ≤ -1 * (inner ℝ x z - b)} := fun z b => by ext x; simp [lowerHalf]
+      lowerHalf z b = {x | 0 ≤ -1 * (inner ℝ x z - b)} :=
+    fun z b => by ext x; simp [lowerHalf, TopComb.MassPartition.lowerHalf]
   have hU₂ : ∀ w : EuclideanSpace ℝ (Fin d), upperHalf w 0 = {x | 0 ≤ 1 * inner ℝ x w} :=
-    fun w => by ext x; simp [upperHalf]
+    fun w => by ext x; simp [upperHalf, TopComb.MassPartition.upperHalf]
   have hL₂ : ∀ w : EuclideanSpace ℝ (Fin d), lowerHalf w 0 = {x | 0 ≤ -1 * inner ℝ x w} :=
-    fun w => by ext x; simp [lowerHalf]
+    fun w => by ext x; simp [lowerHalf, TopComb.MassPartition.lowerHalf]
   simp only [chess, hU₂, hL₂]
   simp only [hU, hL]
   have c := continuous_measure_quadrant hd hμ

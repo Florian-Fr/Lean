@@ -15,6 +15,8 @@ each. -/
 
 #check NormedGH.IntersectionProperty
 
+#check NormedGH.IsCylindrical
+
 #check NormedGH.outerSet
 
 #check NormedGH.ballCover
@@ -226,6 +228,69 @@ info: 'NormedGH.lemma_4_2' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms NormedGH.lemma_4_2
 
+#check NormedGH.lemma_4_3
+
+/--
+info: 'NormedGH.lemma_4_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.lemma_4_3
+
+#check NormedGH.contractibleSpace_ball_diff_closedBall
+
+/--
+info: 'NormedGH.contractibleSpace_ball_diff_closedBall' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.contractibleSpace_ball_diff_closedBall
+
+#check NormedGH.convex_cone_ball_diff_closedBall
+
+/--
+info: 'NormedGH.convex_cone_ball_diff_closedBall' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.convex_cone_ball_diff_closedBall
+
+#check NormedGH.contractibleSpace_iInter_ball_diff_closedBall_of_finrank_eq_two
+
+/--
+info: 'NormedGH.contractibleSpace_iInter_ball_diff_closedBall_of_finrank_eq_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.contractibleSpace_iInter_ball_diff_closedBall_of_finrank_eq_two
+
+#check NormedGH.lemma_4_4
+
+/--
+info: 'NormedGH.lemma_4_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.lemma_4_4
+
+#check NormedGH.contractibleSpace_iInter_ball_diff_closedBall_prod
+
+/--
+info: 'NormedGH.contractibleSpace_iInter_ball_diff_closedBall_prod' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.contractibleSpace_iInter_ball_diff_closedBall_prod
+
+#check NormedGH.exists_starConvex_iInter_ball_diff_closedBall_pi
+
+/--
+info: 'NormedGH.exists_starConvex_iInter_ball_diff_closedBall_pi' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.exists_starConvex_iInter_ball_diff_closedBall_pi
+
 #check NormedGH.contractibleSpace_iInter_ball_diff_closedBall_of_inner
 
 /--
@@ -288,6 +353,33 @@ info: 'NormedGH.theorem_6_1_general' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms NormedGH.theorem_6_1_general
+
+#check NormedGH.corollary_6_2
+
+/--
+info: 'NormedGH.corollary_6_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.corollary_6_2
+
+#check NormedGH.corollary_6_2_general
+
+/--
+info: 'NormedGH.corollary_6_2_general' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.corollary_6_2_general
+
+#check NormedGH.IntersectionProperty.of_linearIsometryEquiv
+
+/--
+info: 'NormedGH.IntersectionProperty.of_linearIsometryEquiv' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.IntersectionProperty.of_linearIsometryEquiv
 
 #check NormedGH.theorem_1_1
 

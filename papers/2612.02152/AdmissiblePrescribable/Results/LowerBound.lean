@@ -12,7 +12,7 @@ public import TopComb.LinAlg.PerlesSigron
 If `dd` is topologically prescribable for `r` and `d`, then `dᵢ ≥ (r-1)(d-1)/r` for all `i`.
 
 Proof (as in the paper): let `d₁ = min dᵢ` and let `g : Δ_N → ℝ^{d-1}` be affine with vertex images
-in strong general position (`PerlesSigronInput`; proved: `perlesSigronInput`). The map
+in strong general position (`PerlesSigronStatement`; proved: `exists_strongGenPos`). The map
 `f(x) = (g(x), dist(x, sk_{d₁} Δ_N))` is continuous. Disjoint faces `σᵢ` with a common image point
 `y = f(xᵢ)` have `xᵢ ∈ sk_{d₁}` because the face of smallest dimension lies there and the last
 coordinate is constant. So the supports of the `xᵢ` are `r` pairwise disjoint sets of at most
@@ -73,7 +73,7 @@ theorem sub_le_acodim_affineSpan {m n k : ℕ} (p : Fin m → Fin n → ℝ) {S 
 `r dᵢ ≥ (r-1)(d-1)` for all `i`, given Perles–Sigron strong general position in `ℝ^{d-1}`.
 
 Superseded by `Final.theorem_4_1` (`Results/Final.lean`), the final form. -/
-theorem theorem_4_1 (ps : PerlesSigronInput (d - 1)) {dd : Fin r → ℕ}
+theorem theorem_4_1 (ps : PerlesSigronStatement (d - 1)) {dd : Fin r → ℕ}
     (h : TopPrescribable r d dd) (i : Fin r) : (r - 1) * (d - 1) ≤ r * dd i := by
   classical
   rcases Nat.eq_zero_or_pos d with rfl | hd
@@ -151,7 +151,7 @@ theorem theorem_4_1 (ps : PerlesSigronInput (d - 1)) {dd : Fin r → ℕ}
 Superseded by `Final.theorem_4_1` (`Results/Final.lean`), the final form. -/
 theorem theorem_4_1' {r d : ℕ} {dd : Fin r → ℕ} (h : TopPrescribable r d dd) (i : Fin r) :
     (r - 1) * (d - 1) ≤ r * dd i :=
-  theorem_4_1 (perlesSigronInput _) h i
+  theorem_4_1 (exists_strongGenPos _) h i
 
 end AdmissiblePrescribable
 

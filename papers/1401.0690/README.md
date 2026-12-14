@@ -49,7 +49,7 @@ machine-readable form.
 | Theorem 8.1, topological equal barycentric coordinates | `theorem_8_1` | [`Barycentric.lean`](TverbergConstraints/Barycentric.lean) |
 | Corollary 8.2, crosspolytope Borsuk–Ulam | `corollary_8_2` | [`Barycentric.lean`](TverbergConstraints/Barycentric.lean) |
 | Theorem 8.3, affine equal barycentric coordinates | `theorem_8_3` | [`Barycentric.lean`](TverbergConstraints/Barycentric.lean) |
-| Theorem 9.1, optimal colored Tverberg (Blagojević–Matschke–Ziegler, cited) | `theorem_9_1`, `TopComb.optimal_colored_tverberg`, `TopComb.optimal_colored_tverberg_simplex`, `TopComb.bmzInput` | [`Section9.lean`](TverbergConstraints/Section9.lean), [`ColoredTverberg/Main.lean`](../../lib/TopComb/ColoredTverberg/Main.lean) |
+| Theorem 9.1, optimal colored Tverberg (Blagojević–Matschke–Ziegler, cited) | `theorem_9_1`, `TopComb.optimal_colored_tverberg`, `TopComb.optimal_colored_tverberg_simplex`, `TopComb.exists_colored_tverberg_partition` | [`Section9.lean`](TverbergConstraints/Section9.lean), [`ColoredTverberg/Main.lean`](../../lib/TopComb/ColoredTverberg/Main.lean) |
 | Theorem 9.2, mixed small and large classes | `theorem_9_2` | [`Section9Mixed.lean`](TverbergConstraints/Section9Mixed.lean) |
 | Theorem 9.3, colored dimension bound | `theorem_9_3` | [`Section9.lean`](TverbergConstraints/Section9.lean) |
 
@@ -71,7 +71,7 @@ balanced case: `AdmissiblePrescribable.Final.theorem_8_1` in
 | intersecting face images | `TopComb.ImagesMeet` | [`Prescribable/Defs.lean`](../../lib/TopComb/Prescribable/Defs.lean) |
 | sum of barycentric coordinates in a color class | `TopComb.colorMass` | [`Tverberg/Constraints/ColorMass.lean`](../../lib/TopComb/Tverberg/Constraints/ColorMass.lean) |
 | boundary of the crosspolytope | `TopComb.CrosspolytopeBoundary` | [`Tverberg/Constraints/Crosspolytope.lean`](../../lib/TopComb/Tverberg/Constraints/Crosspolytope.lean) |
-| conclusion of Theorem 9.1 | `TopComb.BMZInput` | [`Tverberg/Constraints/BMZ.lean`](../../lib/TopComb/Tverberg/Constraints/BMZ.lean) |
+| conclusion of Theorem 9.1 | `TopComb.BMZStatement` | [`Tverberg/Constraints/BMZ.lean`](../../lib/TopComb/Tverberg/Constraints/BMZ.lean) |
 | Question 1 | `Question_1`, `Question1At` | [`Sharpness.lean`](TverbergConstraints/Sharpness.lean) |
 | Sarkaria's locations, barycentric coordinates | `TopComb.Sarkaria.loc`, `TopComb.Sarkaria.bary` | [`Tverberg/Constraints/Sarkaria.lean`](../../lib/TopComb/Tverberg/Constraints/Sarkaria.lean) |
 
@@ -83,7 +83,7 @@ the constraint method is applied.
 set. Nonemptiness is explicit, and `dim sigma <= k` is `sigma.card <= k+1`. `ImagesMeet` supplies
 one common point in all face images.
 
-**Optimal colored Tverberg.** `TopComb.BMZInput` is Theorem 9.1 in this paper's form (`Fin c`
+**Optimal colored Tverberg.** `TopComb.BMZStatement` is Theorem 9.1 in this paper's form (`Fin c`
 colors, continuity on the whole simplex). The library's other forms and the reduction to them are
 described in [`lib/TopComb/ColoredTverberg/README.md`](../../lib/TopComb/ColoredTverberg/README.md).
 
@@ -105,12 +105,12 @@ barycenter for `s = d + 1`.
 
 **Crosspolytope.** The crosspolytope boundary is exactly `{x | sum_i |x_i| = 1}`.
 
-**Theorem 9.1.** `BMZInput r D` says that for every `N >= (r-1)(D+1)`, every finite coloring of
+**Theorem 9.1.** `BMZStatement r D` says that for every `N >= (r-1)(D+1)`, every finite coloring of
 `Fin (N+1)` with each color class of size at most `r-1`, and every continuous map of the simplex
 to `R^D`, there are `r` nonempty, pairwise disjoint rainbow faces with intersecting images. This
 is precisely the conclusion of the cited Theorem 9.1 at fixed `r,D`. The library theorem
-`TopComb.bmzInput hr D` proves it when `hr : r.Prime`. The generic deduction lemmas keep this
-named interface; the numbered paper statements supply its proof.
+`TopComb.exists_colored_tverberg_partition hr D` proves it when `hr : r.Prime`. The generic
+deduction lemmas keep this named interface; the numbered paper statements supply its proof.
 
 ## Differences from the paper
 

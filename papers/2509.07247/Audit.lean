@@ -1,3 +1,5 @@
+module
+
 import FanCovering
 
 /-! Check the public statements and reject any axiom beyond Lean's three standard axioms. -/
@@ -247,3 +249,99 @@ info: 'FanCovering.continuous_measureReal_setOf_forall_nonneg' depends on axioms
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms FanCovering.continuous_measureReal_setOf_forall_nonneg
+
+#check FanCovering.theorem_1_1
+/--
+info: 'FanCovering.theorem_1_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.theorem_1_1
+
+#check FanCovering.localChromaticNumber
+/--
+info: 'FanCovering.localChromaticNumber' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.localChromaticNumber
+
+#check FanCovering.theorem_4_3_coloring
+/--
+info: 'FanCovering.theorem_4_3_coloring' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.theorem_4_3_coloring
+
+#check FanCovering.theorem_4_3
+/--
+info: 'FanCovering.theorem_4_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.theorem_4_3
+
+#check FanCovering.corollary_4_6_iii
+/--
+info: 'FanCovering.corollary_4_6_iii' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.corollary_4_6_iii
+
+#check FanCovering.lemma_4_9
+/--
+info: 'FanCovering.lemma_4_9' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.lemma_4_9
+
+#check FanCovering.theorem_4_4
+/--
+info: 'FanCovering.theorem_4_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.theorem_4_4
+
+#check FanCovering.width
+/--
+info: 'FanCovering.width' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.width
+
+#check FanCovering.lemma_4_11
+/--
+info: 'FanCovering.lemma_4_11' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.lemma_4_11
+
+#check FanCovering.lemma_4_11_matching
+/--
+info: 'FanCovering.lemma_4_11_matching' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.lemma_4_11_matching
+
+#check FanCovering.theorem_4_10
+/--
+info: 'FanCovering.theorem_4_10' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.theorem_4_10
+
+#check FanCovering.theorem_3_8
+/--
+info: 'FanCovering.theorem_3_8' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.theorem_3_8

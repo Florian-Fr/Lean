@@ -1,5 +1,6 @@
 module
 
+public import TopComb.BorsukUlam
 public import TopComb.Index.Sphere
 public import TopComb.Index.FlagComplex
 
@@ -25,19 +26,12 @@ theorem thm32 {n : ℕ} (g : C(Sphere n, EuclideanSpace ℝ (Fin n))) (odd : ∀
     omega
 
 /-- Theorem 3.1. Every continuous map from the n-sphere to ℝⁿ takes the same value on an antipodal pair. -/
-theorem thm31 {n : ℕ} (f : C(Sphere n, EuclideanSpace ℝ (Fin n))) : ∃ x, f x = f (-x) := by
-  let g : C(Sphere n, EuclideanSpace ℝ (Fin n)) := ⟨fun x => f x - f (-x),
-    f.continuous.sub (f.continuous.comp continuous_neg)⟩
-  obtain ⟨x,hx⟩ := thm32 g (fun x => by simp [g])
-  exact ⟨x, sub_eq_zero.mp hx⟩
+theorem thm31 {n : ℕ} (f : C(Sphere n, EuclideanSpace ℝ (Fin n))) : ∃ x, f x = f (-x) :=
+  BorsukUlam.exists_antipodal_eq_euclidean le_rfl f.continuous
 
 /-- Theorem 3.3. There is no odd continuous map from the (n+1)-sphere to the n-sphere. -/
-theorem thm33 (n : ℕ) : ¬ ∃ h : C(Sphere (n+1), Sphere n), ∀ x, h (-x) = -h x := by
-  rintro ⟨h,odd⟩
-  have lower : IndexLE (antipode (n+1)) n :=
-    ⟨⟨fun x => (h x).val, continuous_subtype_val.comp h.continuous⟩,
-      fun x => mem_sphere_zero_iff_norm.mp (h x).property, fun x => congrArg Subtype.val (odd x)⟩
-  exact (Nat.not_succ_le_self n) (sphere_obstruction lower)
+theorem thm33 (n : ℕ) : ¬ ∃ h : C(Sphere (n+1), Sphere n), ∀ x, h (-x) = -h x :=
+  fun ⟨h, odd⟩ => BorsukUlam.no_odd_map (Nat.lt_succ_self n) h.continuous odd
 
 private def radonVector {n : ℕ} (x : Sphere n) : Fin ((n+1)+1) → ℝ :=
   Fin.snoc (fun i => x.val i) (-∑ i, x.val i)

@@ -13,24 +13,26 @@ public import PaperLib.AlgebraicTopology.Duality.HurewiczWhitehead
 
 Results that the paper cites and does not prove are stated as `Prop`s and enter theorems as
 explicit hypotheses, never as `axiom`s. This file collects those used by the Section 4, 8 and 9
-results; `OzaydinInput` and `AKSInput` (used by Theorem 1.3) live in `Statement.lean`, and the
-codimension-2 inputs `PLApproxInput` and `ObstructionInput` in `PL/Inputs.lean`.
+results; `OzaydinStatement` and `AKSStatement` (used by Theorem 1.3) live in `Statement.lean`, and
+the codimension-2 inputs `PLApproxStatement` and `ObstructionStatement` in `PL/Inputs.lean`.
 
 | Name | Source | Used in |
 |---|---|---|
 | `MWPosInput r d` | Skopenkov 2017 Thm 4.1 (`E₀ = ∅`, `E₁ = Π`), case `∑ dᵢ > (r-1)d` (= paper Thm 4.3, ⇐, in that case) | `MWInput` (`mwInput_of_parts`), hence 4.2, 4.3, 1.2(ii.a), 1.4(a), 1.6(a), 8.4 (codim 3) |
-| `PerlesSigronInput n` | Perles–Sigron 2014 (strong general position exists); proved (`perlesSigronInput`) | 4.1 |
-| `PorInput r d` | Pór 2018 Thm 1.6 (= paper Thm 9.1, first sentence); proved (`porInput`) | 9.2 = 1.8 |
-| `OzaydinCyclicInput r d` | Özaydin 1987 Thm 4.2, cyclic form, as quoted in [paper, §9.1]; Euler class (see docstring); proved (`ozaydinCyclicInput`) | 9.8 |
-| `VolovikovInput r D` | Volovikov 1996 (fixed-point-free `(ℤ/p)^α`-spheres); proved (`Volovikov.volovikovInput`) | 8.4 |
+| `PerlesSigronStatement n` | Perles–Sigron 2014 (strong general position exists); proved (`exists_strongGenPos`) | 4.1 |
+| `PorStatement r d` | Pór 2018 Thm 1.6 (= paper Thm 9.1, first sentence); proved (`exists_dense_occurs_of_colorful`) | 9.2 = 1.8 |
+| `OzaydinCyclicStatement r d` | Özaydin 1987 Thm 4.2, cyclic form, as quoted in [paper, §9.1]; Euler class (see docstring); proved (`exists_cyclic_equivariant_map_of_not_prime`) | 9.8 |
+| `VolovikovStatement r D` | Volovikov 1996 (fixed-point-free `(ℤ/p)^α`-spheres); proved (`Volovikov.not_equivariant_of_isNConnected`) | 8.4 |
 
 For each input the docstring records how the Lean shape relates to the cited statement.
 
 All of these inputs are proved, and so are those of `Statement.lean` and `PL/Inputs.lean`
-(`ozaydinInput`, `AKS.aksInput`, `plApproxInput`, `obstructionInput`). `MWPosInput` is proved by
+(`not_exists_srMap_of_isPrimePow`, `AKS.exists_srMap_offDiag_of_not_isPrimePow`,
+`exists_isGP_isStrongGP_approx`, `isEqCoboundary_phi_of_exists_srMap`). `MWPosInput` is proved by
 `TopComb.mwPosInput` (`MW/Main/LMLFinal.lean`, the MWPos program), so the final results
-(`Results/Final.lean`, `MWPos/LMLFinal.lean`) are unconditional; the forms of Theorems 4.3, 1.6 (a), 1.4 (a), 1.2 (ii.a)
-and of `Final.mwInput` that take `MWPosInput` as a hypothesis are kept as `*_of_mwPosInput`.
+(`Results/Final.lean`, `MWPos/LMLFinal.lean`) are unconditional; the forms of Theorems 4.3, 1.6 (a),
+1.4 (a), 1.2 (ii.a) and of `Final.mwInput` that take `MWPosInput` as a hypothesis are kept as
+`*_of_mwPosInput`.
 
 `MWInput r d`, the whole "if" direction of [paper, Thm. 4.3], is defined here too, but it is a
 theorem from `MWPosInput`: `mwInput_of_parts` proves it from `MWPosInput`, the codimension-2
@@ -67,8 +69,8 @@ direction of Theorem 4.3 is proved, not assumed (`exists_srMap_of_noCoincidence`
 
 The paper takes this from Mabillard–Wagner and Skopenkov. Here it is **not an input**:
 `mwInput_of_parts` (`Results/MWSplit.lean`) proves it from `MWPosInput` (the case
-`∑ dᵢ > (r - 1)d`), the codimension-2 inputs `PLApproxInput`, `ObstructionInput` and
-`DifferenceCochainInput`, and `GlobalDisjunctionStmt3`, the paper's own Theorem 6.1 for
+`∑ dᵢ > (r - 1)d`), the codimension-2 inputs `PLApproxStatement`, `ObstructionStatement` and
+`DifferenceCochainStatement`, and `GlobalDisjunctionStmt3`, the paper's own Theorem 6.1 for
 `dᵢ ≤ d - 3`. All of these are proved (`MWPosInput` by `TopComb.mwPosInput`), so `Final.mwInput`
 (`MWPos/LMLFinal.lean`) proves `MWInput` unconditionally. Results stated with
 `(mw : MWInput r d)` take it as a hypothesis, which `Final.mwInput` discharges. -/
@@ -129,9 +131,11 @@ def StrongGenPos {n m : ℕ} (p : Fin m → Fin n → ℝ) : Prop :=
 /-- **(PS_n)** Perles–Sigron [arXiv:1409.2899]: for every `m` there are `m` points in `ℝ^n` in
 strong general position (generic point sets are). Used in [paper, Thm. 4.1] with `n = d - 1`.
 
-This input is **proved**: `perlesSigronInput` in `Results/StrongGP.lean`. -/
-def PerlesSigronInput (n : ℕ) : Prop :=
+This input is **proved**: `exists_strongGenPos` in `Results/StrongGP.lean`. -/
+def PerlesSigronStatement (n : ℕ) : Prop :=
   ∀ m : ℕ, ∃ p : Fin m → Fin n → ℝ, StrongGenPos p
+
+@[deprecated (since := "2026-12-13")] alias PerlesSigronInput := PerlesSigronStatement
 
 /-! ## Pór: colorful Tverberg partitions occur -/
 
@@ -166,10 +170,12 @@ polynomials, hence dense. So Pór's theorem implies the form used here: for each
 there is a length `M` such that the sequences in which `c` occurs are dense. The paper's
 "standard limiting argument" from dense to all sequences is formalized (`isClosed_occurs`).
 
-This input is **proved**: `porInput` in `TopComb/Por/Main.lean`. -/
-def PorInput (r d : ℕ) : Prop :=
+This input is **proved**: `exists_dense_occurs_of_colorful` in `TopComb/Por/Main.lean`. -/
+def PorStatement (r d : ℕ) : Prop :=
   ∀ c : Fin ((r - 1) * (d + 1) + 1) → Fin r, Colorful r d c →
     ∃ M : ℕ, Dense {x : Fin M → Fin d → ℝ | Occurs c x}
+
+@[deprecated (since := "2026-12-13")] alias PorInput := PorStatement
 
 /-! ## Özaydin: cyclic equivariant maps for composite `r` -/
 
@@ -193,15 +199,17 @@ composite `r` by an Euler class argument (cf. Sarkaria's Euler class criterion):
   `e(W_4^{⊕3}) = 2u³ · e(W_4) = 0`.
 * By multiplicativity, `e(W_r^{⊕d}) = 0` for every composite `r` and every `d ≥ 3`.
 
-This input is **proved** by an explicit map (`ozaydinCyclicInput` in
+This input is **proved** by an explicit map (`exists_cyclic_equivariant_map_of_not_prime` in
 `TopComb/Cyclic/Map.lean`): a join of linear maps on the
 character summands of `W_r^{⊕d}`, except on a summand `T` with vanishing Euler class, where a
 polynomial map is used (`u² - v²`, `u v̄` for `r` even; `u^p - v^p`, `ū v` for `r` odd). -/
-def OzaydinCyclicInput (r d : ℕ) : Prop :=
+def OzaydinCyclicStatement (r d : ℕ) : Prop :=
   4 ≤ r → ¬ r.Prime → 3 ≤ d → ∀ n ≤ (r - 1) * d,
     ∃ g : (Fin r → Fin (n + 1) → ℝ) → Fin r → Fin d → ℝ,
       ContinuousOn g (J r n) ∧ Set.MapsTo g (J r n) (SW r d) ∧
       ∀ z ∈ J r n, g (tupAct (finRotate r) z) = tupAct (finRotate r) (g z)
+
+@[deprecated (since := "2026-12-13")] alias OzaydinCyclicInput := OzaydinCyclicStatement
 
 /-! ## Volovikov: `(ℤ/p)^α`-maps into fixed-point-free spheres -/
 
@@ -228,10 +236,11 @@ holds anyway by a reduction to a finite complex:
 
 The applications (`theorem_8_4` and its variants) use finite complexes: the chessboard complex
 and its geometric realization. For `r` prime the input is proved from Dold's theorem
-(`volovikovInput_prime`). For every `r` it is proved in `Volovikov/` (`Volovikov.volovikovInput`)
-by the Fadell–Husseini Euler-class argument in singular cohomology of the Borel construction;
-that proof works for arbitrary `X`, so the reduction above is not needed. -/
-def VolovikovInput (r D : ℕ) : Prop :=
+(`volovikovInput_prime`). For every `r` it is proved in `Volovikov/`
+(`Volovikov.not_equivariant_of_isNConnected`) by the Fadell–Husseini Euler-class argument in
+singular cohomology of the Borel construction; that proof works for arbitrary `X`, so the reduction
+above is not needed. -/
+def VolovikovStatement (r D : ℕ) : Prop :=
   ∀ p : ℕ, p.Prime → ∀ H : Subgroup (Equiv.Perm (Fin r)),
     (∀ g ∈ H, ∀ h ∈ H, g * h = h * g) → (∀ h ∈ H, h ^ p = 1) →
     (∀ y ∈ SW r D, ∃ h ∈ H, tupAct h y ≠ y) →
@@ -239,6 +248,8 @@ def VolovikovInput (r D : ℕ) : Prop :=
       TopologicalSpace.IsNConnected ((r - 1) * D - 1) X →
       ∀ g : X → Fin r → Fin D → ℝ, Continuous g → (∀ x, g x ∈ SW r D) →
         ¬ ∀ (h : H) (x : X), g (h • x) = tupAct (h : Equiv.Perm (Fin r)) (g x)
+
+@[deprecated (since := "2026-12-13")] alias VolovikovInput := VolovikovStatement
 
 end TopComb
 

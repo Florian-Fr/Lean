@@ -8,6 +8,7 @@ public import TauCeti.Topology.PL.Map
 public import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
 public import Mathlib.Analysis.Normed.Affine.Convex
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

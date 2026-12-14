@@ -86,6 +86,13 @@ theorem mem_liftFamily {M : ℕ} (h : n ≤ M) {F : Set (Finset (Fin n))}
     {τ : Finset (Fin M)} : τ ∈ liftFamily h F ↔ ∃ υ ∈ F, υ.map (Fin.castLEEmb h) = τ :=
   Iff.rfl
 
+/-- Lifting a family to the same number of vertices does not change it. -/
+theorem liftFamily_refl (F : Set (Finset (Fin n))) : liftFamily (le_refl n) F = F := by
+  have he : Fin.castLEEmb (le_refl n) = Function.Embedding.refl _ := by
+    ext i
+    rfl
+  simp [liftFamily, he]
+
 /-- **Theorem 4.6 of arXiv:1710.09434** in colorability form: for a prime power `r` and a witness
 `w ≤ tcd^r(F)`, `KG^r(F)` has no proper coloring with `c` colors when `(r - 1) c < w`. -/
 theorem not_familyColorable_of_tcdWitness (hpp : IsPrimePow r) {F : Set (Finset (Fin n))}

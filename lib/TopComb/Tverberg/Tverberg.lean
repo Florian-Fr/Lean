@@ -25,7 +25,7 @@ public import TopComb.Tverberg.AlmostEmbedding
 * Tverberg: a map without Tverberg points gives, through the test map `testPi` and the deleted-join
   lift (2612.02152, `isSrMap_testPi_PiK`, `exists_srMap_SigmaK_of_PiK`), an `𝔖_r`-map from the
   deleted join `(Δ_{(r−1)(d+1)})^{*r}_Δ` to `S(W_r^{⊕(d+1)})`. Özaydin's theorem for prime powers,
-  proved in 2612.02152 from Volovikov's theorem (`ozaydinInput`), rules it out.
+  proved in 2612.02152 from Volovikov's theorem (`not_exists_srMap_of_isPrimePow`), rules it out.
 * van Kampen–Flores: the constraint lemma (`TopComb.constraint_lemma'`) turns a counterexample into an
   almost `r`-embedding `Δ_{(kr+2)(r−1)} → ℝ^{kr+1}`, which Tverberg rules out.
 
@@ -81,7 +81,8 @@ theorem topological_tverberg (hpp : IsPrimePow r) (d : ℕ)
     ⟨hz, 1, fun i => by
       simp only [suppCard_apply]
       exact (card_le_univ _).trans (by simp)⟩
-  exact TopComb.ozaydinInput r d hpp (exists_srMap_SW_iff.2 ⟨L, hL.mono hJ subset_rfl⟩)
+  exact TopComb.not_exists_srMap_of_isPrimePow r d hpp
+    (exists_srMap_SW_iff.2 ⟨L, hL.mono hJ subset_rfl⟩)
 
 /-- The topological Tverberg conjecture holds for every prime power `r`. -/
 theorem topTverbergConjecture_of_isPrimePow (r : ℕ) (hpp : IsPrimePow r) (d : ℕ)

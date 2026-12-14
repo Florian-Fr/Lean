@@ -73,7 +73,7 @@ import TopComb.Unknot.ZeemanStep
 
 Axiom audit of Zeeman's unknotting of ball pairs in codimension `≥ 3`, collars and Lemma 23
 (`TopComb/Unknot/`), from the MWPos program. It imports only the modules it checks.
-For each main result (129 here), a `#guard_msgs` check that its axioms are only `propext`,
+For each main result (130 here), a `#guard_msgs` check that its axioms are only `propext`,
 `Classical.choice` and `Quot.sound`. Run by `scripts/verify.sh` as `lake env lean
 -DwarningAsError=true Audit/Unknot.lean`. -/
 
@@ -130,6 +130,24 @@ For each main result (129 here), a `#guard_msgs` check that its axioms are only 
 /-- info: 'TopComb.collapses_prismComplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.collapses_prismComplex
+
+#check TopComb.exists_enum_cell
+
+/-- info: 'TopComb.exists_enum_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_enum_cell
+
+#check TopComb.exists_prism_image_cell
+
+/-- info: 'TopComb.exists_prism_image_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_prism_image_cell
+
+#check TopComb.exists_sweep_under
+
+/-- info: 'TopComb.exists_sweep_under' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_sweep_under
 
 #check TopComb.collapses_under
 

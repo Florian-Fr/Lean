@@ -133,7 +133,7 @@ theorem kriz_le_corollary_4_7 (hpp : IsPrimePow r) (hdiv : r - 1 ∣ N) (K : Cx 
   have hr1 : 0 < r - 1 := by omega
   have hlt : N - ω < (r - 1) * (d₀ + 1) := hd₀ ▸ Nat.lt_mul_div_succ (N - ω) hr1
   have hle : (r - 1) * d₀ ≤ N - ω := hd₀ ▸ Nat.mul_div_le (N - ω) (r - 1)
-  obtain ⟨p, hp⟩ := perlesSigronInput d₀ (N + 1)
+  obtain ⟨p, hp⟩ := exists_strongGenPos d₀ (N + 1)
   have hno : ∀ σ : Fin r → Finset (Fin (N + 1)), (∀ i, σ i ∈ K.faces) →
       (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) → ¬ ImagesMeet (affMap p) σ := by
     intro σ hσ hd

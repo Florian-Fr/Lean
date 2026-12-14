@@ -81,7 +81,7 @@ facial structure of `B_{2k}` given by Corollary 12; Conjecture 22 for `k ≥ 2` 
 | proper face of a convex set (Section 2) | `IsProperFace` | [`Orbitope.lean`](ThickeningsOrbitopes/Orbitope.lean) |
 | the boundary `∂B_{2k}` | `frontier (orbitope k)` | Mathlib `Topology/Defs/Basic.lean` |
 | a finitely supported probability measure `Σ λ_i δ_{t_i}` on `S¹` | `TopComb.FiniteProbability (GeoSphere 1)` | [`MetricThickening/FiniteProbability.lean`](../../lib/TopComb/MetricThickening/FiniteProbability.lean) |
-| metric thickening `VR^m(X; r)` (Definition 9), the sphere `S^{2k−1}` of Conjecture 6 | `TopComb.MetricThickening X r`, `TopComb.Examples.Sphere` | [`MetricThickening/Basic.lean`](../../lib/TopComb/MetricThickening/Basic.lean), [`Index/Antipodal.lean`](../../lib/TopComb/Index/Antipodal.lean) |
+| metric thickening `VR^m(X; r)` (Definition 9), the sphere `S^{2k−1}` of Conjecture 6 | `TopComb.MetricThickening X r`, `TopComb.Examples.Sphere` | [`MetricThickening/Basic.lean`](../../lib/TopComb/MetricThickening/Basic.lean), [`BorsukUlam.lean`](../../lib/TopComb/BorsukUlam.lean) |
 | the vertices of a regular `(2k+1)`-gon | `polygonAngle` | [`TrigPolynomials.lean`](ThickeningsOrbitopes/TrigPolynomials.lean) |
 | matrix `M_{2k}` with columns `sm_{2k}(t_j)`; the matrix `A` of Lemma 16 | `momentMatrix` | [`Determinant.lean`](ThickeningsOrbitopes/Determinant.lean) |
 | minor `M_{2k,i}` (column `i` removed) | `(momentMatrix k t).submatrix id i.succAbove` | [`Determinant.lean`](ThickeningsOrbitopes/Determinant.lean) |
@@ -288,7 +288,7 @@ Theorem 2 gives (cited in Remark 4.2 of arXiv:2106.14677); `cnk_sphere_odd_le'` 
 for `S^{2n+1}`, for every `n`. The proof in the paper computes the constant of Lemma 16 as
 `sign(σ) 2^{2k(k−1)}` for a permutation `σ`; `lemma_16_constant` does not determine the sign.
 
-`TopComb.MetricThickening.continuous_mix` is Lemma 3.8 of Adamaszek–Adams–Frick
+`TopComb.MetricThickening.continuous_mix` is Lemma 3.9 of Adamaszek–Adams–Frick
 (arXiv:1706.04876), cited in the proof of Theorem 23. In
 `TopComb.MetricThickening.isCompact_of_isClosed_of_card_support_le` the space `X` is a compact
 metric space, and `nontrivial_of_sphere_retract` assumes `n ≥ 1` and uses coefficients in `ℤ`.
@@ -317,7 +317,7 @@ thickenings (`TopComb/MetricThickening/`). Library modules for this package:
 * [`Audit/ThickeningsBorsukUlam.lean`](../../lib/Audit/ThickeningsBorsukUlam.lean): the audit of
   these modules, run by `scripts/verify.sh`;
 * [`MetricThickening/LinearHomotopy.lean`](../../lib/TopComb/MetricThickening/LinearHomotopy.lean):
-  linear homotopies in metric thickenings (Lemma 3.8 of arXiv:1706.04876), for Theorem 23;
+  linear homotopies in metric thickenings (Lemma 3.9 of arXiv:1706.04876), for Theorem 23;
 * [`MetricThickening/FewAtoms.lean`](../../lib/TopComb/MetricThickening/FewAtoms.lean): compact
   sets of laws with a bounded number of atoms, for Lemma 20;
 * [`Audit/ThickeningsLinearHomotopy.lean`](../../lib/Audit/ThickeningsLinearHomotopy.lean): the

@@ -28,6 +28,13 @@ with their guards from that paper's `Audit.lean`. -/
 #guard_msgs in
 #print axioms TopComb.index_sphere
 
+-- The upper bound: the inclusion `S^d ⊆ ℝᵈ⁺¹` (Index/Sphere.lean).
+#check TopComb.indexLE_antipode
+
+/-- info: 'TopComb.indexLE_antipode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.indexLE_antipode
+
 -- Borsuk–Ulam for a coindex bound: every map X → ℝ^d has f x = f (τ x) (Index/Sphere.lean).
 #check TopComb.CoindexGE.exists_eq
 

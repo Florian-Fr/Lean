@@ -60,75 +60,21 @@ namespace TopComb
 section ImageCell
 
 variable {F E : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Images of prism cells are collapse cells.** The image of a prism cell `cell β γ s`
-(`s` affinely independent, `β ≤ γ` on `conv s`, `β < γ` on the open face) under an affine map
-injective on it is a collapse cell, with kept part the image of `cellKept β γ s`. (The cell is
-`geomPrism` over an enumeration of `s`; the argument follows `isCollapseCell_cell`.) -/
-theorem isCollapseCell_image_cell {s : Finset F} (hs : AffineIndependent ℝ ((↑) : s → F))
+/-- **Images of prism cells are images of model prisms.** The image of a prism cell
+`cell β γ s` (`s` affinely independent, `β ≤ γ` on `conv s`, `β < γ` on the open face) under an
+affine map `A` injective on it is the image of a model prism `prism a b` under an affine map
+injective on it, with kept part the image of `cellKept β γ s`. (The cell is `geomPrism` over an
+enumeration of `s`; the argument follows `isCollapseCell_cell`.) -/
+theorem exists_prism_image_cell {s : Finset F} (hs : AffineIndependent ℝ ((↑) : s → F))
     (hne : s.Nonempty) {β γ : F →ᵃ[ℝ] ℝ}
     (hle : ∀ y ∈ convexHull ℝ (s : Set F), β y ≤ γ y) (hlt : ∀ y ∈ openHull s, β y < γ y)
     (A : F × ℝ →ᵃ[ℝ] E) (hA : InjOn A (cell β γ s)) :
-    IsCollapseCell (A '' cell β γ s) (A '' cellKept β γ s) := by
-  classical
-  obtain ⟨k, hk⟩ : ∃ k, s.card = k + 1 := ⟨s.card - 1, by have := hne.card_pos; omega⟩
-  set p := enum hk
-  have hp : AffineIndependent ℝ p := affineIndependent_enum hk hs
-  have hrange : convexHull ℝ (range p) = convexHull ℝ (s : Set F) := by rw [range_enum hk]
-  have hcell : geomPrism p β γ = cell β γ s := by
-    ext q
-    rw [mem_geomPrism, hrange]
-    rfl
-  have hopen : ∀ x ∈ modelSimplex k, (∀ i, 0 < x i) → simplexBaryMap p x ∈ openHull s := by
-    intro x hx hpos
-    refine ⟨hrange ▸ (simplexBaryMap_image_modelSimplex p ▸ mem_image_of_mem _ hx), ?_⟩
-    simp only [mem_iUnion, exists_prop, not_exists, not_and]
-    intro t hts hyt
-    obtain ⟨v, hvs, hvt⟩ := Finset.exists_of_ssubset hts
-    obtain ⟨i, rfl⟩ := exists_enum_eq hk hvs
-    have hsub : (t : Set F) ⊆ ↑(s.erase (p i)) := by
-      intro y hy
-      exact Finset.mem_erase.2
-        ⟨fun h => hvt (by have h' : enum hk i = y := h.symm; rw [h']; exact hy), hts.1 hy⟩
-    have := convexHull_mono hsub hyt
-    rw [← image_enum_erase hk i] at this
-    refine not_mem_convexHull_image_of_pos hp hx hpos ?_ this
-    intro h
-    have hi := Finset.mem_univ i
-    rw [← h] at hi
-    exact Finset.notMem_erase i _ hi
-  have hkept : geomKept p β γ = cellKept β γ s := by
-    ext q
-    rw [mem_geomKept hp]
-    constructor
-    · rintro ⟨hq, h | ⟨i, hi⟩⟩
-      · exact ⟨hcell ▸ hq, Or.inl h⟩
-      · refine ⟨hcell ▸ hq, Or.inr ?_⟩
-        rw [not_mem_openFace_iff (hcell ▸ hq).1]
-        refine ⟨s.erase (p i), Finset.erase_ssubset (enum_mem hk i), ?_⟩
-        rw [← image_enum_erase hk i, convexHull_image_eq]
-        obtain ⟨x, ⟨hx, hxi⟩, hxq⟩ := hi
-        refine ⟨x, ⟨hx, fun j hj => ?_⟩, hxq⟩
-        have hji : j = i := by
-          by_contra hji
-          exact hj (Finset.mem_erase.2 ⟨hji, Finset.mem_univ j⟩)
-        rw [hji]
-        exact hxi
-    · rintro ⟨hq, h | h⟩
-      · exact ⟨hcell.symm ▸ hq, Or.inl h⟩
-      · refine ⟨hcell.symm ▸ hq, Or.inr ?_⟩
-        rw [not_mem_openFace_iff hq.1] at h
-        obtain ⟨t, hts, hyt⟩ := h
-        obtain ⟨v, hvs, hvt⟩ := Finset.exists_of_ssubset hts
-        obtain ⟨i, rfl⟩ := exists_enum_eq hk hvs
-        have hsub : (t : Set F) ⊆ ↑(s.erase (p i)) := fun y hy =>
-          Finset.mem_erase.2
-            ⟨fun h => hvt (by have h' : enum hk i = y := h.symm; rw [h']; exact hy), hts.1 hy⟩
-        have := convexHull_mono hsub hyt
-        rw [← image_enum_erase hk i, convexHull_image_eq] at this
-        obtain ⟨x, ⟨hx, hxS⟩, hxq⟩ := this
-        exact ⟨i, x, ⟨hx, hxS i (Finset.notMem_erase i _)⟩, hxq⟩
+    ∃ (k : ℕ) (φ : ((Fin (k + 1) → ℝ) × ℝ) →ᵃ[ℝ] E) (a b : (Fin (k + 1) → ℝ) →ᵃ[ℝ] ℝ),
+      PrismAdmissible a b ∧ InjOn φ (prism a b) ∧ A '' cell β γ s = φ '' prism a b ∧
+        A '' cellKept β γ s = φ '' prismKept a b := by
+  obtain ⟨k, p, hp, hrange, hcell, hkept, hopen⟩ := exists_enum_cell hs hne β γ
   rw [← hcell, ← hkept, geomPrism, geomKept, image_image, image_image]
   have hinj : InjOn (A.comp (prismMap p)) (prism (β.comp (simplexBaryMap p))
       (γ.comp (simplexBaryMap p))) := by
@@ -138,9 +84,24 @@ theorem isCollapseCell_image_cell {s : Finset F} (hs : AffineIndependent ℝ ((�
     have h3 := hA h1 h2 h
     rw [prismMap_apply, prismMap_apply, Prod.mk.injEq] at h3
     exact Prod.ext (injOn_simplexBaryMap hp hq.1 hq'.1 h3.1) h3.2
-  exact isCollapseCell_image_prism (A.comp (prismMap p))
+  exact ⟨k, A.comp (prismMap p), _, _,
     ⟨fun x hx => hle _ (hrange ▸ simplexBaryMap_image_modelSimplex p ▸ mem_image_of_mem _ hx),
-      fun x hx hpos => hlt _ (hopen x hx hpos)⟩ hinj
+      fun x hx hpos => hlt _ (hopen x hx hpos)⟩, hinj, rfl, rfl⟩
+
+variable [FiniteDimensional ℝ E]
+
+/-- **Images of prism cells are collapse cells.** The image of a prism cell `cell β γ s`
+(`s` affinely independent, `β ≤ γ` on `conv s`, `β < γ` on the open face) under an affine map
+injective on it is a collapse cell, with kept part the image of `cellKept β γ s`
+(`exists_prism_image_cell`). -/
+theorem isCollapseCell_image_cell {s : Finset F} (hs : AffineIndependent ℝ ((↑) : s → F))
+    (hne : s.Nonempty) {β γ : F →ᵃ[ℝ] ℝ}
+    (hle : ∀ y ∈ convexHull ℝ (s : Set F), β y ≤ γ y) (hlt : ∀ y ∈ openHull s, β y < γ y)
+    (A : F × ℝ →ᵃ[ℝ] E) (hA : InjOn A (cell β γ s)) :
+    IsCollapseCell (A '' cell β γ s) (A '' cellKept β γ s) := by
+  obtain ⟨k, φ, a, b, had, hinj, hC, hK⟩ := exists_prism_image_cell hs hne hle hlt A hA
+  rw [hC, hK]
+  exact isCollapseCell_image_prism φ had hinj
 
 end ImageCell
 

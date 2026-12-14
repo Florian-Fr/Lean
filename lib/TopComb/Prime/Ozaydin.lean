@@ -130,7 +130,7 @@ theorem lemma_9_6_cyclic {p d n : ℕ} (hp : p.Prime) (hn : (p - 1) * d ≤ n) :
 /-- **(OZ_{p,D}) for primes** (Blueprint App. C): for a prime `p` there is no `𝔖_p`-map
 `J_{(p-1)(D+1)} → S(W_p^{⊕(D+1)})`. This is `lemma_9_6_cyclic` with `d = D + 1`,
 `n = (p-1)(D+1)`: an `𝔖_p`-map into the sphere is in particular a `ℤ/p`-map into `W ∖ 0`. -/
-theorem ozaydinInput_of_prime {p : ℕ} (hp : p.Prime) (D : ℕ) : OzaydinInput p D := by
+theorem ozaydinInput_of_prime {p : ℕ} (hp : p.Prime) (D : ℕ) : OzaydinStatement p D := by
   rintro - ⟨f, hfc, hfm, hfe⟩
   exact lemma_9_6_cyclic hp le_rfl
     ⟨f, hfc, fun z hz => SW_subset_Wne (hfm hz), fun z hz => hfe _ z hz⟩

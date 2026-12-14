@@ -157,10 +157,12 @@ end Geodesics
 
 /-! ### Embedded simplices -/
 
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false in
 /-- The standard simplex `Δ_i = {t ∈ ℝ^{i+1} | t ≥ 0, ∑ t = 1}`, Mathlib's `stdSimplex`. -/
 abbrev Δ (i : ℕ) : Set (Fin (i + 1) → ℝ) := stdSimplex ℝ (Fin (i + 1))
 
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false in
 lemma mem_Δ {i : ℕ} {t : Fin (i + 1) → ℝ} : t ∈ Δ i ↔ (∀ j, 0 ≤ t j) ∧ ∑ j, t j = 1 := Iff.rfl
 

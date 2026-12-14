@@ -9,8 +9,8 @@ public import TopComb.PLTop.Transfer
 /-!
 # General position under gluing and pull-back (Thm 6.1)
 
-The proof of Thm 6.1 feeds the PL inputs C1♭, C4′, C5 (`SurgeryCone`, `GPExtendInput`,
-`GPApproxRelInput`) with relative general position and non-degeneracy, and reads `IsStrongGP`
+The proof of Thm 6.1 feeds the PL inputs C1♭, C4′, C5 (`SurgeryCone`, `GPExtendStatement`,
+`GPApproxRelStatement`) with relative general position and non-degeneracy, and reads `IsStrongGP`
 and `IsGP` back from their outputs.
 
 * `DimLE.image_of_isPiecewiseAffineOn`, `DimLE.inter_preimage`: PL images do not raise

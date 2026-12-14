@@ -29,7 +29,8 @@ Uses:
 
 **Proof.** Triangulate `Q` adapted to all pieces and to all pairwise comparison half-spaces
 (`exists_isSubdivision_adapted`). On each simplex `s` one bottom piece and one top piece
-dominate the others (`exists_dominating`). This gives affine envelopes `bot s ≤ top s`. Then
+dominate the others (`exists_dominating`). This gives affine envelopes `bot s ≤ top s`
+(`exists_sweep_under`, shared with the annotated sweep `TopComb.L20Contact.chainC_under`). Then
 `collapses_prismComplex` applies to the prisms between them over the simplices where they
 differ.
 -/
@@ -116,17 +117,30 @@ theorem exists_mem_openFace_of_space {L : SimplicialComplex ℝ F} {y : F} (hy :
   obtain ⟨s, hst, hne, hs⟩ := exists_mem_openFace hyt
   exact ⟨s, L.down_closed ht hst hne, hs⟩
 
-/-- **Vertical collapse (Zeeman's prismwise collapse).** Let `(D, g)` and `(E, f)` be finite
-families of graph pieces over a cell `Q`, the bottom ones `≥ lo` and covering `Q`. Let
-`Y` be closed with `under Q lo D g ⊆ Y` and `(under Q lo E f \ under Q lo D g) ∩ Y = ∅`. Then
-`Y ∪ under Q lo E f ↘ Y`. -/
-theorem collapses_under [FiniteDimensional ℝ F] {Q : Set F} (hQ : IsConvexCell Q) (lo : ℝ)
+/-- **The sweep below the top pieces** (the common preparation of `collapses_under` and
+`TopComb.L20Contact.chainC_under`). Let `(D, g)` and `(E, f)` be finite families of graph pieces
+over a cell `Q`, the bottom ones `≥ lo` and covering `Q`, and let `Y` contain `under Q lo D g`
+and miss `under Q lo E f \ under Q lo D g`. Then `Y ∪ under Q lo E f` is `Y` together with the
+prisms `cell (β s) (γ s) s` over a finite set `A` of simplices of a triangulation `L` of `Q`,
+satisfying the hypotheses of `collapses_prismComplex`; the bottoms `β s` are `≥ lo` and each top
+`γ s` is one of the top pieces `f l`, over a simplex inside `E l`. -/
+theorem exists_sweep_under [FiniteDimensional ℝ F] {Q : Set F} (hQ : IsConvexCell Q) (lo : ℝ)
     {J M : Type*} [Finite J] [Finite M] (D : J → Set F) (g : J → F →ᴬ[ℝ] ℝ)
-    (E : M → Set F) (f : M → F →ᴬ[ℝ] ℝ) (hD : ∀ j, IsConvexCell (D j)) (hE : ∀ l, IsConvexCell (E l))
+    (E : M → Set F) (f : M → F →ᴬ[ℝ] ℝ) (hD : ∀ j, IsConvexCell (D j))
+    (hE : ∀ l, IsConvexCell (E l))
     (hglo : ∀ j, ∀ y ∈ D j, lo ≤ g j y)
-    (hcov : ∀ y ∈ Q, ∃ j, y ∈ D j) {Y : Set (F × ℝ)} (hY : IsClosed Y)
+    (hcov : ∀ y ∈ Q, ∃ j, y ∈ D j) {Y : Set (F × ℝ)}
     (hunder : under Q lo D g ⊆ Y) (hdisj : (under Q lo E f \ under Q lo D g) ∩ Y = ∅) :
-    Collapses (Y ∪ under Q lo E f) Y := by
+    ∃ (L : SimplicialComplex ℝ F) (A : Set (Finset F)) (β γ : Finset F → F →ᵃ[ℝ] ℝ),
+      A.Finite ∧ A ⊆ L.faces ∧ Y ∪ under Q lo E f = Y ∪ ⋃ s ∈ A, cell (β s) (γ s) s ∧
+      (∀ s ∈ A, ∀ y ∈ convexHull ℝ (s : Set F), β s y ≤ γ s y) ∧
+      (∀ s ∈ A, ∀ y ∈ openHull s, β s y < γ s y) ∧
+      (∀ s ∈ A, ∀ y ∈ convexHull ℝ (s : Set F), (y, β s y) ∈ Y) ∧
+      (∀ s ∈ A, ∀ q ∈ cell (β s) (γ s) s, q.1 ∉ openHull s →
+        q ∈ Y ∪ ⋃ (s' ∈ A) (_ : s'.card < s.card), cell (β s') (γ s') s') ∧
+      (∀ s ∈ A, ∀ q ∈ cell (β s) (γ s) s, q.1 ∈ openHull s → β s q.1 < q.2 → q ∉ Y) ∧
+      (∀ s ∈ A, ∀ y ∈ convexHull ℝ (s : Set F), lo ≤ β s y) ∧
+      (∀ s ∈ A, ∃ l, convexHull ℝ (s : Set F) ⊆ E l ∧ γ s = (f l).toAffineMap) := by
   classical
   have := Fintype.ofFinite J
   have := Fintype.ofFinite M
@@ -140,7 +154,8 @@ theorem collapses_under [FiniteDimensional ℝ F] {Q : Set F} (hQ : IsConvexCell
       exact h ⟨j⟩
   by_cases hMJ : Nonempty M ∧ Nonempty J
   swap
-  · rw [hempty (by tauto), union_empty]
+  · refine ⟨⊥, ∅, fun _ => 0, fun _ => 0, ?_⟩
+    simp [hempty (by tauto)]
   obtain ⟨_, _⟩ := hMJ
   -- all pieces as one family
   let u : J ⊕ M → F →ᴬ[ℝ] ℝ := Sum.elim g f
@@ -278,9 +293,8 @@ theorem collapses_under [FiniteDimensional ℝ F] {Q : Set F} (hQ : IsConvexCell
         obtain ⟨hs, htop, -⟩ := hsA
         exact Or.inr ⟨hsQ s hs hqc.1, (hβlo s hs q.1 hqc.1).trans hqc.2.1, lt s,
           hltE s hs htop hqc.1, hqc.2.2⟩
-  rw [hcover]
-  refine collapses_prismComplex L A (hLf.subset fun s hs => hs.1) (fun s hs => hs.1) β γ hY
-    hle hlt' ?_ ?_ ?_
+  refine ⟨L, A, β, γ, hLf.subset fun s hs => hs.1, fun s hs => hs.1, hcover, hle, hlt', ?_, ?_,
+    ?_, fun s hsA y hy => hβlo s hsA.1 y hy, fun s hsA => ⟨lt s, hltE s hsA.1 hsA.2.1, rfl⟩⟩
   · -- bottoms lie in `under D ⊆ Y`
     intro s hsA y hy
     exact hunder ⟨hsQ s hsA.1 hy, hβlo s hsA.1 y hy, jb s, hjbD s hsA.1 hy, le_rfl⟩
@@ -318,5 +332,21 @@ theorem collapses_under [FiniteDimensional ℝ F] {Q : Set F} (hQ : IsConvexCell
     have hqD : q ∉ under Q lo D g := fun h =>
       absurd ((hunderD s hs q.1 hy q.2).1 h).2 (not_le.2 hbq)
     exact (hdisj.subset ⟨⟨hqE, hqD⟩, hqY⟩ : q ∈ (∅ : Set (F × ℝ)))
+
+/-- **Vertical collapse (Zeeman's prismwise collapse).** Let `(D, g)` and `(E, f)` be finite
+families of graph pieces over a cell `Q`, the bottom ones `≥ lo` and covering `Q`. Let
+`Y` be closed with `under Q lo D g ⊆ Y` and `(under Q lo E f \ under Q lo D g) ∩ Y = ∅`. Then
+`Y ∪ under Q lo E f ↘ Y`. -/
+theorem collapses_under [FiniteDimensional ℝ F] {Q : Set F} (hQ : IsConvexCell Q) (lo : ℝ)
+    {J M : Type*} [Finite J] [Finite M] (D : J → Set F) (g : J → F →ᴬ[ℝ] ℝ)
+    (E : M → Set F) (f : M → F →ᴬ[ℝ] ℝ) (hD : ∀ j, IsConvexCell (D j)) (hE : ∀ l, IsConvexCell (E l))
+    (hglo : ∀ j, ∀ y ∈ D j, lo ≤ g j y)
+    (hcov : ∀ y ∈ Q, ∃ j, y ∈ D j) {Y : Set (F × ℝ)} (hY : IsClosed Y)
+    (hunder : under Q lo D g ⊆ Y) (hdisj : (under Q lo E f \ under Q lo D g) ∩ Y = ∅) :
+    Collapses (Y ∪ under Q lo E f) Y := by
+  obtain ⟨L, A, β, γ, hAfin, hA, hcover, hle, hlt, hbot, hwall, hfree, -, -⟩ :=
+    exists_sweep_under hQ lo D g E f hD hE hglo hcov hunder hdisj
+  rw [hcover]
+  exact collapses_prismComplex L A hAfin hA β γ hY hle hlt hbot hwall hfree
 
 end TopComb

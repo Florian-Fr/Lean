@@ -245,6 +245,11 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.OddMaps.Hexacosichoron.pi_div_five_le_projCode
 
+#check ProjectiveCodes.theorem_7
+/-- info: 'ProjectiveCodes.theorem_7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.theorem_7
+
 #check ProjectiveCodes.theorem_8
 /-- info: 'ProjectiveCodes.theorem_8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -487,6 +492,18 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ProjectiveCodes.remark_4_2_circle
+
+#check ProjectiveCodes.remark_4_2_odd_sphere
+/-- info: 'ProjectiveCodes.remark_4_2_odd_sphere' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.remark_4_2_odd_sphere
+
+#check ProjectiveCodes.remark_4_2_hexacosichoron_circles
+/-- info: 'ProjectiveCodes.remark_4_2_hexacosichoron_circles' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.remark_4_2_hexacosichoron_circles
 
 #check ProjectiveCodes.lemma_2_2_optimal
 /-- info: 'ProjectiveCodes.lemma_2_2_optimal' depends on axioms:

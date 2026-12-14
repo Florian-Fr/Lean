@@ -2,6 +2,7 @@ import SpacesOfEmbeddings.Chirality
 import SpacesOfEmbeddings.Basic
 import SpacesOfEmbeddings.DivisionAlgebra
 import TopComb.Embedding.HemiIcosahedron
+import TopComb.Embedding.ProjectivePlaneSeven
 
 /-!
 # Corollary 1.1
@@ -18,7 +19,8 @@ bound restricts embeddings of `ℝP²` to the continuous injection `|Σ_{ℝP²}
 `TopComb.Embedding.HemiIcosahedron`, and the lower bound composes the embedding `ℝP² → ℝ⁴` with
 the bilinear map of Lemma 3.1(c). For the manifold `ℂP²` (`ComplexProjectiveSpace 2`) the lower
 bound `8⌊d/8⌋ - 1` follows in the same way from the embedding `ℂP² → ℝ⁸`, `[z] ↦ z z*`, and
-Lemma 3.1(d).
+Lemma 3.1(d). At `d = 8k + 7` the lower bound `8k` composes the embedding `ℂP² → ℝ⁷`
+(`cp2Embedding7`, a stereographic projection of `[z] ↦ z z*`) with Lemma 3.1(e).
 -/
 
 noncomputable section
@@ -130,5 +132,21 @@ theorem corollary_1_1_cp2_manifold_lower (d q : ℕ) (hq : q + 1 ≤ 8 * (d / 8)
   obtain ⟨B, hB⟩ := hB
   exact (coindexGE_emb_mono (by omega)
     (coindexGE_emb_of_bilinear cp2Embedding cp2Embedding_isEmbedding B hB)).of_le (by omega)
+
+/-- Corollary 1.1 of arXiv:2010.11996 for the manifold `ℂP²`, lower bound:
+`coind Emb_d(ℂP², ℝ^d) ≥ 8k` for `d = 8k+7` and `≥ 8⌊d/8⌋ - 1` otherwise. -/
+theorem corollary_1_1_cp2_manifold_lower_full (d q : ℕ)
+    (hq : q + 1 ≤ if d % 8 = 7 then 8 * (d / 8) + 1 else 8 * (d / 8)) :
+    CoindexGE (embFlip (TauCeti.ComplexProjectiveSpace 2) d d) q := by
+  split_ifs at hq with hd
+  · obtain ⟨k, rfl⟩ : ∃ k, d = 8*k+7 := ⟨d / 8, by omega⟩
+    rw [show (8*k+7) / 8 = k by omega] at hq
+    have hB : ∃ B : E 7 →ₗ[ℝ] E (8*k+1) →ₗ[ℝ] E (8*k+7), Nonsingular B := by
+      rw [show 8*k+7 = 6+8*k+1 by ring]
+      exact lemma_3_1_e 6 (8*k)
+    obtain ⟨B, hB⟩ := hB
+    exact (coindexGE_emb_of_bilinear cp2Embedding7 cp2Embedding7_isEmbedding B hB).of_le
+      (by omega)
+  · exact corollary_1_1_cp2_manifold_lower d q hq
 
 end SpacesOfEmbeddings

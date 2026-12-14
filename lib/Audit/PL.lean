@@ -143,14 +143,14 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.fingerMove_of_inputs
 
--- Lemma 5.1, Steps 1-2: the finger construction (one transverse crossing of prescribed sign), from PLApproxInput.
+-- Lemma 5.1, Steps 1-2: the finger construction (one transverse crossing of prescribed sign), from PLApproxStatement.
 #check TopComb.fingerConstruction
 
 /-- info: 'TopComb.fingerConstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.fingerConstruction
 
--- Lemma 5.1 (FingerMove) from DifferenceCochainInput and PLApproxInput.
+-- Lemma 5.1 (FingerMove) from DifferenceCochainStatement and PLApproxStatement.
 #check TopComb.fingerMove_of_dc_pl
 
 /-- info: 'TopComb.fingerMove_of_dc_pl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -165,8 +165,9 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #print axioms TopComb.globalDisjunction_of_stmt
 
 -- Thm. 6.1 (point form) from the PL inputs C1♭ (surgery of intersection), C4′ (extension) and
--- C5 (relative approximation in general position), all proved: `surgeryCone`, `gpExtendInput`,
--- `gpApproxRelInput`. The Whitney trick C2♭ and regular neighbourhoods C3(b) enter as theorems.
+-- C5 (relative approximation in general position), all proved: `surgeryCone`,
+-- `exists_pl_extension_into_ball`, `exists_gpOn_approx_rel`. The Whitney trick C2♭ and regular
+-- neighbourhoods C3(b) enter as theorems.
 #check TopComb.globalDisjunctionStmt_of_inputs
 
 /-- info: 'TopComb.globalDisjunctionStmt_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -277,21 +278,22 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.IsStrongGP.exists_path_selfInt
 
--- PLApproxInput without IsStrongGP: approximation by PL maps in general position (IsGP).
+-- PLApproxStatement without IsStrongGP: approximation by PL maps in general position (IsGP).
 #check TopComb.plApprox_isGP
 
 /-- info: 'TopComb.plApprox_isGP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.plApprox_isGP
 
--- PLApproxInput with IsStrongGP weakened to its m = 2 clause (pairwise strong general position).
+-- PLApproxStatement with IsStrongGP weakened to its m = 2 clause (pairwise strong general
+-- position).
 #check TopComb.plApprox_isGP_strongGP2
 
 /-- info: 'TopComb.plApprox_isGP_strongGP2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.plApprox_isGP_strongGP2
 
--- Core Lemma: transversality of open simplices on generic points, i.e. `TransverseInput d`
+-- Core Lemma: transversality of open simplices on generic points, i.e. `TransverseStatement d`
 -- with `TransverseAt` unfolded. Proved (Dilworth truncation, witness matrix, semicontinuity).
 #check TopComb.CoreLemma.coreLemma_dense
 
@@ -307,15 +309,16 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.GlobalDisjunctionStmt.codim3
 
--- Lemma 5.1 from `PLApproxInput` alone; `Codim2Inputs` without `DifferenceCochainInput`.
+-- Lemma 5.1 from `PLApproxStatement` alone; `Codim2Inputs` without `DifferenceCochainStatement`.
 #check TopComb.fingerMove_of_pl
 
 /-- info: 'TopComb.fingerMove_of_pl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.fingerMove_of_pl
 
--- `PLApproxInput` from the Core Lemma `TransverseInput` (proved below: `transverseInput`);
--- Lemma 5.1, Theorems 7.1 and 1.6 (b) from it (and the PL inputs of Thm. 6.1).
+-- `PLApproxStatement` from the Core Lemma `TransverseStatement` (proved below:
+-- `dense_transverseAt`); Lemma 5.1, Theorems 7.1 and 1.6 (b) from it (and the PL inputs of Thm.
+-- 6.1).
 #check TopComb.plApprox_of_transverse
 #check TopComb.PLApprox.isStrongGP_interp
 #check TopComb.fingerMove_of_transverse
@@ -332,30 +335,30 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.fingerMove_of_transverse
 
--- The Core Lemma; `PLApproxInput` is a theorem; Lemma 5.1 unconditional; `Codim2Inputs`,
+-- The Core Lemma; `PLApproxStatement` is a theorem; Lemma 5.1 unconditional; `Codim2Inputs`,
 -- Theorems 7.1 and 1.6 (b) from the PL inputs of Thm. 6.1 only.
-#check TopComb.transverseInput
-#check TopComb.plApproxInput
+#check TopComb.dense_transverseAt
+#check TopComb.exists_isGP_isStrongGP_approx
 #check TopComb.fingerMove_unconditional
 
-/-- info: 'TopComb.transverseInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.dense_transverseAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.transverseInput
+#print axioms TopComb.dense_transverseAt
 
-/-- info: 'TopComb.plApproxInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.exists_isGP_isStrongGP_approx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.plApproxInput
+#print axioms TopComb.exists_isGP_isStrongGP_approx
 
 /-- info: 'TopComb.fingerMove_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.fingerMove_unconditional
 
 -- C3(b) (regular neighbourhoods) for the cone disks of Thm. 6.1, proved.
-#check TopComb.regNbhdConeInput
+#check TopComb.exists_regNbhd_of_isConeDisk
 
-/-- info: 'TopComb.regNbhdConeInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.exists_regNbhd_of_isConeDisk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.regNbhdConeInput
+#print axioms TopComb.exists_regNbhd_of_isConeDisk
 
 /-- info: 'TopComb.RegNbhd.sublevelBalls_of_isPLBallIn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -379,20 +382,20 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.RelCore.relCore
 
--- C5 (`GPApproxRelInput`) proved from the relative Core Lemma (`PLGen/`):
+-- C5 (`GPApproxRelStatement`) proved from the relative Core Lemma (`PLGen/`):
 -- triangulation of the cells along `A` and the pieces of `h`, two centroid subdivisions, generic
 -- vertex values outside `A`.
-#check TopComb.gpApproxRelInput
+#check TopComb.exists_gpOn_approx_rel
 
-/-- info: 'TopComb.gpApproxRelInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.exists_gpOn_approx_rel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.gpApproxRelInput
+#print axioms TopComb.exists_gpOn_approx_rel
 
--- C4′ (`GPExtendInput`) proved from the relative Core Lemma (`PLGen/C4.lean`):
+-- C4′ (`GPExtendStatement`) proved from the relative Core Lemma (`PLGen/C4.lean`):
 -- interpolation in the cube coordinates of the ball chart, the RCL at minimal points of the
 -- deduplicated carrier family (fixed carriers may repeat and degenerate; (GP-fix) from
 -- `fixed_block_bound_gen`).
-#check TopComb.gpExtendInput
+#check TopComb.exists_pl_extension_into_ball
 
 /-- info: 'TopComb.RelCore.relCore_at_gen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -402,9 +405,18 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.PLGen.fixed_block_bound_gen
 
-/-- info: 'TopComb.gpExtendInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.exists_pl_extension_into_ball' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.gpExtendInput
+#print axioms TopComb.exists_pl_extension_into_ball
+
+-- The same two results in namespace `TopComb.PLGen`, where they are proved.
+/-- info: 'TopComb.PLGen.exists_pl_extension_into_ball' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.PLGen.exists_pl_extension_into_ball
+
+/-- info: 'TopComb.PLGen.exists_gpOn_approx_rel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.PLGen.exists_gpOn_approx_rel
 
 -- C2♭ (the Whitney trick in the form the last step of Thm. 6.1 uses), proved.
 #check TopComb.whitneyCone
@@ -431,3 +443,10 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 /-- info: 'TopComb.surgeryCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.surgeryCone
+
+-- The cells of a good chain from `0` to `1` as sequences (`PLTop/Whitney/CellList.lean`).
+#check TopComb.exists_cells_of_chainOK
+
+/-- info: 'TopComb.exists_cells_of_chainOK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_cells_of_chainOK

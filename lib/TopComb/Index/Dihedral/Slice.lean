@@ -19,7 +19,8 @@ open unit balls in `Sl n = ℝ^n × ℝ^{n+1}`. The frontier of `sliceDom₁ n` 
 For `2(n + 1) = 3m + 2e + 1` the Walsh coordinates `Crd m e` and `Sl n` have the same dimension
 `2n + 1`, and `crdSl` is the linear identification that lists the coordinates in order.
 
-* `Sl`, `sliceDom₁`, `slice₁`, `crdSl`;
+* `Sl`, `sliceDom₁`, `slice₁`, `crdSl`; `isOpen_sliceDom₁`, `isBounded_sliceDom₁`,
+  `continuous_sliceVec`;
 * `IsReference₁`: a shielded `D₄`-map with no zeros on the diagonal and on the walls of `region₁`,
   regular zeros in the graph chart, and Brouwer degree `≡ 2 mod 4` in the graph chart.
 -/
@@ -89,6 +90,38 @@ theorem slice₁_coords {v : Sl n} (h₁ : sqv v.1 ≤ 1) (h₂ : sqv v.2 ≤ 1)
   · have := col_succ (0 : ℝ) (Fin.cons (√(1 - sqv v.1)) v.1 : Fin (n + 1) → ℝ) 0
     simpa [sliceVec] using this
   · simp [sliceVec, col_zero]
+
+/-! ### The slice domain -/
+
+theorem contDiff_sqv {k : ℕ} : ContDiff ℝ 1 (sqv (k := k)) := by unfold sqv; fun_prop
+
+theorem sq_le_sqv {k : ℕ} (v : Fin k → ℝ) (j : Fin k) : v j ^ 2 ≤ sqv v :=
+  Finset.single_le_sum (f := fun j' => v j' ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ j)
+
+theorem isOpen_sliceDom₁ : IsOpen (sliceDom₁ n) :=
+  (isOpen_lt (contDiff_sqv.continuous.comp continuous_fst) continuous_const).inter
+    (isOpen_lt (contDiff_sqv.continuous.comp continuous_snd) continuous_const)
+
+theorem norm_le_one_of_sqv {k : ℕ} {v : Fin k → ℝ} (h : sqv v < 1) : ‖v‖ ≤ 1 := by
+  rw [pi_norm_le_iff_of_nonneg zero_le_one]
+  intro j
+  have := sq_le_sqv v j
+  rw [Real.norm_eq_abs]
+  nlinarith [abs_nonneg (v j), sq_abs (v j)]
+
+theorem isBounded_sliceDom₁ : Bornology.IsBounded (sliceDom₁ n) := by
+  refine (Metric.isBounded_closedBall (x := (0 : Sl n)) (r := 1)).subset fun v hv => ?_
+  rw [mem_closedBall_zero_iff, Prod.norm_def]
+  exact max_le (norm_le_one_of_sqv hv.1) (norm_le_one_of_sqv hv.2)
+
+theorem continuous_sliceVec : Continuous (sliceVec (n := n)) := by
+  have hq : ∀ {k : ℕ}, Continuous fun v : Fin k → ℝ => √(1 - sqv v) := fun {_} =>
+    (continuous_const.sub contDiff_sqv.continuous).sqrt
+  refine continuous_pi fun i => ?_
+  fin_cases i
+  · exact continuous_col.comp (continuous_const.prodMk
+      ((hq.comp continuous_fst).finCons continuous_fst))
+  · exact continuous_col.comp ((hq.comp continuous_snd).prodMk continuous_snd)
 
 /-- The coordinate list `Crd m e ≃ Fin (3m + 2e) → ℝ`: the Walsh coordinates `(l, k)` in
 lexicographic order, then the coordinates `(i, k)` of `(ℝ^e)²`. -/

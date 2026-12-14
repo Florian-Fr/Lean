@@ -12,17 +12,19 @@ public import AdmissiblePrescribable.Results.MWSplit
 
 The theorems of `Results/Codim2.lean` take the paper's own Lemma 5.1 (`FingerMove`) and
 Theorem 6.1 (`GlobalDisjunction`) as hypotheses. Both follow from the inputs bundled here:
-* Lemma 5.1: `fingerMove_of_dc_pl`, from `DifferenceCochainInput` and `PLApproxInput`;
+* Lemma 5.1: `fingerMove_of_dc_pl`, from `DifferenceCochainStatement` and `PLApproxStatement`;
 * Theorem 6.1: `globalDisjunction_of_inputs`, from C1♭, C4′, C5 (`SurgeryCone`,
-  `GPExtendInput`, `GPApproxRelInput`). C2♭ and C3(b) enter in the forms that occur, which are
-  proved: `whitneyCone` and `regNbhdConeInput`.
+  `GPExtendStatement`, `GPApproxRelStatement`). C2♭ and C3(b) enter in the forms that occur, which
+  are proved: `whitneyCone` and `exists_regNbhd_of_isConeDisk`.
 
-`Codim2Inputs r d` bundles these inputs with `ObstructionInput`. Every field is proved
-(`plApproxInput`, `obstructionInput`, `differenceCochainInput`, `surgeryCone`, `gpExtendInput`,
-`gpApproxRelInput`), and `Codim2Inputs.of_C12 (surgeryCone d)` proves the bundle. The theorems
-below are those of `Results/Codim2.lean` with Lemma 5.1 and Theorem 6.1 discharged: their
-hypotheses are `Codim2Inputs r d`, and `AKSInput r` (proved: `AKS.aksInput`) where `r` is not a
-prime power. Their final forms, without these hypotheses, are in `Results/Final.lean`.
+`Codim2Inputs r d` bundles these inputs with `ObstructionStatement`. Every field is proved
+(`exists_isGP_isStrongGP_approx`, `isEqCoboundary_phi_of_exists_srMap`, `exists_difference_cochain`,
+`surgeryCone`, `exists_pl_extension_into_ball`, `exists_gpOn_approx_rel`), and
+`Codim2Inputs.of_C12 (surgeryCone d)` proves the bundle. The theorems below are those of
+`Results/Codim2.lean` with Lemma 5.1 and Theorem 6.1 discharged: their hypotheses are
+`Codim2Inputs r d`, and `AKSStatement r` (proved: `AKS.exists_srMap_offDiag_of_not_isPrimePow`)
+where `r` is not a prime power. Their final forms, without these hypotheses, are in
+`Results/Final.lean`.
 
 The same inputs give Theorem 6.1 in codimension `≥ 3` (`Codim2Inputs.globalDisjunctionStmt3`),
 hence `MWInput` from `MWPosInput` (`mwInput_of_codim2Inputs`) and the paper's two codimension-3
@@ -38,17 +40,17 @@ open TopComb
 
 variable {r N d : ℕ}
 
-/-- The inputs of the codimension-2 results: PL general position (`PLApproxInput`), tom Dieck's
-obstruction theory (`ObstructionInput`, `DifferenceCochainInput`) and the PL inputs C1♭
-(`SurgeryCone`), C4′ (`GPExtendInput`), C5 (`GPApproxRelInput`) of Theorem 6.1. All of them are
-proved; see the module docstring. -/
+/-- The inputs of the codimension-2 results: PL general position (`PLApproxStatement`), tom Dieck's
+obstruction theory (`ObstructionStatement`, `DifferenceCochainStatement`) and the PL inputs C1♭
+(`SurgeryCone`), C4′ (`GPExtendStatement`), C5 (`GPApproxRelStatement`) of Theorem 6.1. All of them
+are proved; see the module docstring. -/
 structure Codim2Inputs (r d : ℕ) : Prop where
-  pl : PLApproxInput r d
-  ob : ObstructionInput r d
-  dc : DifferenceCochainInput r d
+  pl : PLApproxStatement r d
+  ob : ObstructionStatement r d
+  dc : DifferenceCochainStatement r d
   surgery : SurgeryCone d
-  gpExtend : GPExtendInput d
-  gpApproxRel : GPApproxRelInput d
+  gpExtend : GPExtendStatement d
+  gpApproxRel : GPApproxRelStatement d
 
 namespace Codim2Inputs
 
@@ -92,7 +94,7 @@ theorem not_topAPConjecture_3_20_cited (h : Codim2Inputs 3 20) : ¬ TopAPConject
 (`not_topAPConjecture_of_codim2_AKS_6_18`).
 
 Superseded by `Final.not_topAPConjecture_6_18` (`Results/Final.lean`), the final form. -/
-theorem not_topAPConjecture_AKS_6_18_cited (h : Codim2Inputs 6 18) (aks : AKSInput 6) :
+theorem not_topAPConjecture_AKS_6_18_cited (h : Codim2Inputs 6 18) (aks : AKSStatement 6) :
     ¬ TopAPConjecture :=
   not_topAPConjecture_of_codim2_AKS_6_18 h.pl h.ob h.dc h.globalDisjunctionStmt3 aks
 
@@ -127,11 +129,11 @@ theorem theorem_7_2_cited (h : Codim2Inputs r d) (hr : 2 ≤ r) {dd : Fin r → 
     ∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidence K dd f :=
   theorem_7_2 h.pl h.ob h.fingerMove h.globalDisjunction hr hmono hdd h3 hsum hunb K
 
-/-- [paper, remark after Thm. 7.2] from `Codim2Inputs` and `AKSInput`
+/-- [paper, remark after Thm. 7.2] from `Codim2Inputs` and `AKSStatement`
 (`theorem_7_2_of_not_isPrimePow`).
 
 Superseded by `Final.theorem_7_2_of_not_isPrimePow` (`Results/Final.lean`), the final form. -/
-theorem theorem_7_2_of_not_isPrimePow_cited (h : Codim2Inputs r d) (aks : AKSInput r)
+theorem theorem_7_2_of_not_isPrimePow_cited (h : Codim2Inputs r d) (aks : AKSStatement r)
     (hr : 2 ≤ r) (hnpp : ¬ IsPrimePow r) {dd : Fin r → ℕ} (hmono : Monotone dd)
     (hdd : ∀ i, dd i + 2 ≤ d) (h3 : ∃ i, 3 ≤ dd i) (hsum : ∑ i, dd i = (r - 1) * d) (K : Cx N) :
     ∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧ NoCoincidence K dd f :=
@@ -141,7 +143,7 @@ theorem theorem_7_2_of_not_isPrimePow_cited (h : Codim2Inputs r d) (aks : AKSInp
 /-- **Theorem 1.4 (b)** from `Codim2Inputs` (`theorem_1_4_b`).
 
 Superseded by `Final.theorem_1_4_b` (`Results/Final.lean`), the final form. -/
-theorem theorem_1_4_b_cited (h : Codim2Inputs r d) (aks : AKSInput r) (hr : 2 ≤ r) (hd : 5 ≤ d)
+theorem theorem_1_4_b_cited (h : Codim2Inputs r d) (aks : AKSStatement r) (hr : 2 ≤ r) (hd : 5 ≤ d)
     {dd : Fin r → ℕ} (hadm : Admissible r d dd) (hrange : ∀ i, dd i + 2 ≤ d)
     (hsum : ∑ i, dd i = (r - 1) * d) (hnot : ¬ IsPrimePow r ∨ ¬ Admissible r d (dhat dd)) :
     ¬ TopPrescribable r d dd :=
@@ -150,7 +152,7 @@ theorem theorem_1_4_b_cited (h : Codim2Inputs r d) (aks : AKSInput r) (hr : 2 �
 /-- **Theorem 1.2 (ii.b)** from `Codim2Inputs` (`theorem_1_2_ii_b`).
 
 Superseded by `Final.theorem_1_2_ii_b` (`Results/Final.lean`), the final form. -/
-theorem theorem_1_2_ii_b_cited (h : Codim2Inputs r d) (aks : AKSInput r) (hr : 2 ≤ r)
+theorem theorem_1_2_ii_b_cited (h : Codim2Inputs r d) (aks : AKSStatement r) (hr : 2 ≤ r)
     {dd : Fin r → ℕ} (hadm : Admissible r d dd) (hrange : ∀ i, 2 ≤ dd i ∧ dd i + 2 ≤ d)
     (hsum : ∑ i, dd i = (r - 1) * d) (hnot : ¬ Admissible r d (dhat dd) ∨ ¬ IsPrimePow r) :
     ¬ TopPrescribable r d dd :=

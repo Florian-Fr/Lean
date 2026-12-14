@@ -57,14 +57,14 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.exists_tupAct_ne_of_transitive
 
--- Reduction to VolovikovInput: no S_r-map from an m-connected space to W_r^{D} \ 0.
+-- Reduction to VolovikovStatement: no S_r-map from an m-connected space to W_r^{D} \ 0.
 #check TopComb.not_isNConnected_of_map_Wne
 
 /-- info: 'TopComb.not_isNConnected_of_map_Wne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.not_isNConnected_of_map_Wne
 
--- Fidelity check: VolovikovInput holds for r prime (Dold's theorem).
+-- Fidelity check: VolovikovStatement holds for r prime (Dold's theorem).
 #check TopComb.volovikovInput_prime
 
 /-- info: 'TopComb.volovikovInput_prime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -119,12 +119,12 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.exists_mem_J_not_mem_CycleJoin
 
--- Volovikov's theorem (= VolovikovInput), proved for all r, D.
-#check TopComb.Volovikov.volovikovInput
+-- Volovikov's theorem (= VolovikovStatement), proved for all r, D.
+#check TopComb.Volovikov.not_equivariant_of_isNConnected
 
-/-- info: 'TopComb.Volovikov.volovikovInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.Volovikov.not_equivariant_of_isNConnected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.Volovikov.volovikovInput
+#print axioms TopComb.Volovikov.not_equivariant_of_isNConnected
 
 -- Volovikov's theorem for any family of nontrivial characters of an elementary abelian p-group.
 #check TopComb.Volovikov.exists_common_zero
@@ -147,11 +147,11 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #print axioms TopComb.exists_eq_zero_of_freeRepresentation
 
 -- (OZ_{r,D}) from Volovikov's theorem, for every r and D.
-#check TopComb.ozaydinInput
+#check TopComb.not_exists_srMap_of_isPrimePow
 
-/-- info: 'TopComb.ozaydinInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.not_exists_srMap_of_isPrimePow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.ozaydinInput
+#print axioms TopComb.not_exists_srMap_of_isPrimePow
 
 -- Özaydin cyclic: independence of the character slots of W_r^{⊕d}.
 #check TopComb.Cyclic.slotSum_eq_zero
@@ -196,11 +196,11 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #print axioms TopComb.Cyclic.exists_map_odd
 
 -- (OZ^cyc_{r,d}) for every r and d.
-#check TopComb.ozaydinCyclicInput
+#check TopComb.exists_cyclic_equivariant_map_of_not_prime
 
-/-- info: 'TopComb.ozaydinCyclicInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.exists_cyclic_equivariant_map_of_not_prime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.ozaydinCyclicInput
+#print axioms TopComb.exists_cyclic_equivariant_map_of_not_prime
 
 -- Volovikov A: character cover of S(W_r^{D}).
 #check TopComb.Volovikov.exists_character_cover
@@ -248,16 +248,16 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.isNConnected_of_isShellable
 
--- (AKS) proved: `AKSInput r` for every `r`, and the results with it discharged, among them
+-- (AKS) proved: `AKSStatement r` for every `r`, and the results with it discharged, among them
 -- Theorem 1.3 with no hypotheses.
-#check TopComb.AKS.aksInput
+#check TopComb.AKS.exists_srMap_offDiag_of_not_isPrimePow
 #check TopComb.AKS.exists_equivariant_of_nullhomotopic
 #check TopComb.AKS.aks_of_steps
 #check TopComb.AKS.exists_binom_comb
 
-/-- info: 'TopComb.AKS.aksInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.AKS.exists_srMap_offDiag_of_not_isPrimePow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.AKS.aksInput
+#print axioms TopComb.AKS.exists_srMap_offDiag_of_not_isPrimePow
 
 /-- info: 'TopComb.AKS.exists_equivariant_of_nullhomotopic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

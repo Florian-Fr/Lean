@@ -24,11 +24,173 @@ near the center of `B` and supported in `B`. On `B` the symmetrization is `β ·
 the translates of `B` by the nontrivial elements are disjoint from `B` (`D4Act.sym_eq_self`). The
 vector `v` is small, so no zeros return where they were removed before, and `−v` lies off the
 image of `[0, 1] × S`, so the moved map has no zeros over the center of `B` (`avoid_step`).
+
+The avoidance argument uses only these properties of the symmetrization, collected in
+`TopComb.SymAvoid` (`SymAvoid.avoid_step`, `SymAvoid.avoid_finset`, `SymAvoid.exists_avoid`); the
+`D₄` case is `D4Act.toSymAvoid`.
 -/
 
 noncomputable section
 
 open Set Metric Function
+
+namespace TopComb
+
+/-- **Symmetrization data for equivariant avoidance.** An equivariance predicate on homotopies
+`ℝ × X → Y`, a symmetrization `sym` into equivariant maps with norm bound `K`, and the free balls,
+on which the symmetrization of a map supported in the ball is the map itself; for instance a
+linear action of `D₄` (`Dihedral.D4Act.toSymAvoid`). The avoidance argument (`SymAvoid.avoid_step`,
+`SymAvoid.avoid_finset`, `SymAvoid.exists_avoid`) only uses these properties. -/
+structure SymAvoid (X Y : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] where
+  /-- Equivariance of a homotopy `ℝ × X → Y` in the second variable. -/
+  Equivariant : (ℝ × X → Y) → Prop
+  /-- The symmetrization. -/
+  sym : (ℝ × X → Y) → ℝ × X → Y
+  /-- A bound for the norm of the symmetrization. -/
+  K : ℝ
+  /-- The ball `B(z₀, r)` is disjoint from its translates by the nontrivial elements. -/
+  FreeBall : X → ℝ → Prop
+  one_le_K : 1 ≤ K
+  sym_equivariant : ∀ f, Equivariant (sym f)
+  equivariant_add : ∀ {h g : ℝ × X → Y}, Equivariant h → Equivariant g →
+    Equivariant fun p => h p + g p
+  norm_sym_le : ∀ {f : ℝ × X → Y} {δ : ℝ}, (∀ q, ‖f q‖ ≤ δ) → ∀ p, ‖sym f p‖ ≤ K * δ
+  differentiable_sym : ∀ {f : ℝ × X → Y}, Differentiable ℝ f → Differentiable ℝ (sym f)
+  sym_eq_self : ∀ {f : ℝ × X → Y} {z₀ : X} {r : ℝ}, FreeBall z₀ r →
+    (∀ p : ℝ × X, p.2 ∉ ball z₀ r → f p = 0) → ∀ {p : ℝ × X}, p.2 ∈ ball z₀ r → sym f p = f p
+
+namespace SymAvoid
+
+variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] (D : SymAvoid X Y)
+
+/-- **One avoidance step**, on a free ball `B(z₀, r)`: an equivariant differentiable `h` with no
+zeros on a compact set `C` is moved by less than `η` to one with no zeros on `C` and none on the
+points of `R` over `closedBall z₀ (r / 2)`, provided `h '' R` has dense complement. -/
+theorem avoid_step [FiniteDimensional ℝ X] {h : ℝ × X → Y} (hd : Differentiable ℝ h)
+    (he : D.Equivariant h) {C : Set (ℝ × X)} (hC : IsCompact C) (hCh : ∀ p ∈ C, h p ≠ 0)
+    {R : Set (ℝ × X)} (hR : Dense (h '' R)ᶜ) {z₀ : X} {r : ℝ} (hr : 0 < r)
+    (hB : D.FreeBall z₀ r) {η : ℝ} (hη : 0 < η) :
+    ∃ h' : ℝ × X → Y, Differentiable ℝ h' ∧ D.Equivariant h' ∧ (∀ p, ‖h' p - h p‖ < η) ∧
+      (∀ p ∈ C, h' p ≠ 0) ∧ ∀ p ∈ R, p.2 ∈ closedBall z₀ (r / 2) → h' p ≠ 0 := by
+  -- a margin `μ` of `h` on `C`
+  obtain ⟨μ, hμ, hμC⟩ : ∃ μ > 0, ∀ p ∈ C, μ ≤ ‖h p‖ := by
+    rcases C.eq_empty_or_nonempty with hC0 | hCne
+    · exact ⟨1, one_pos, by simp [hC0]⟩
+    · obtain ⟨q, hq, hqmin⟩ := hC.exists_isMinOn hCne
+        (continuous_norm.comp hd.continuous).continuousOn
+      exact ⟨‖h q‖, norm_pos_iff.2 (hCh q hq), fun p hp => hqmin hp⟩
+  have hK := D.one_le_K
+  set ρ := min μ η / (2 * D.K)
+  have hρ : 0 < ρ := by positivity
+  obtain ⟨w, hwball, hwR⟩ := hR.inter_open_nonempty (ball 0 ρ) isOpen_ball (nonempty_ball.2 hρ)
+  rw [mem_ball_zero_iff] at hwball
+  let β : ContDiffBump z₀ := ⟨r / 2, r, half_pos hr, half_lt_self hr⟩
+  let f : ℝ × X → Y := fun p => β p.2 • (-w)
+  have hf : ∀ q, ‖f q‖ ≤ ‖w‖ := fun q => by
+    simp only [f, norm_smul, norm_neg, Real.norm_of_nonneg (β.nonneg' _)]
+    exact mul_le_of_le_one_left (norm_nonneg _) β.le_one
+  have hfd : Differentiable ℝ f :=
+    ((β.contDiff (n := 1)).differentiable one_ne_zero |>.comp differentiable_snd).smul_const _
+  have hsym : ∀ p, ‖D.sym f p‖ < min μ η := fun p => by
+    have := D.norm_sym_le hf p
+    have h2 : D.K * ‖w‖ < D.K * ρ := mul_lt_mul_of_pos_left hwball (by linarith)
+    have h3 : D.K * ρ = min μ η / 2 := by
+      simp only [ρ]; field_simp
+    have h4 : 0 < min μ η := lt_min hμ hη
+    linarith
+  refine ⟨fun p => h p + D.sym f p, hd.add (D.differentiable_sym hfd),
+    D.equivariant_add he (D.sym_equivariant f), fun p => ?_, fun p hp => ?_, fun p hp hpB => ?_⟩
+  · simpa using (hsym p).trans_le (min_le_right _ _)
+  · have h1 := hμC p hp
+    have h2 := (hsym p).trans_le (min_le_left _ _)
+    intro h0
+    have : ‖h p‖ ≤ ‖D.sym f p‖ := by
+      rw [show h p = -D.sym f p from eq_neg_of_add_eq_zero_left h0, norm_neg]
+    linarith
+  · have hpB' : p.2 ∈ ball z₀ r := closedBall_subset_ball (half_lt_self hr) hpB
+    have hsupp : ∀ q : ℝ × X, q.2 ∉ ball z₀ r → f q = 0 := fun q hq => by
+      simp only [f]
+      rw [β.zero_of_le_dist (not_lt.1 fun h' => hq (mem_ball.2 h')), zero_smul]
+    show h p + D.sym f p ≠ 0
+    rw [D.sym_eq_self hB hsupp hpB']
+    simp only [f]
+    rw [β.one_of_mem_closedBall hpB, one_smul, ← sub_eq_add_neg, sub_ne_zero]
+    exact fun hw => hwR ⟨p, hp, hw⟩
+
+/-- **Iterated avoidance** over finitely many free balls. -/
+theorem avoid_finset [FiniteDimensional ℝ X] {ι : Type*} (s : Finset ι) (z : ι → X) (r : ι → ℝ)
+    (hr : ∀ i ∈ s, 0 < r i) (hB : ∀ i ∈ s, D.FreeBall (z i) (r i)) {R : Set (ℝ × X)}
+    (hR : ∀ g : ℝ × X → Y, Differentiable ℝ g → Dense (g '' R)ᶜ)
+    (hRc : ∀ i ∈ s, IsCompact {p ∈ R | p.2 ∈ closedBall (z i) (r i / 2)}) :
+    ∀ {h : ℝ × X → Y}, Differentiable ℝ h → D.Equivariant h → ∀ {C : Set (ℝ × X)},
+      IsCompact C → (∀ p ∈ C, h p ≠ 0) → ∀ {η : ℝ}, 0 < η →
+      ∃ h' : ℝ × X → Y, Differentiable ℝ h' ∧ D.Equivariant h' ∧ (∀ p, ‖h' p - h p‖ < η) ∧
+        (∀ p ∈ C, h' p ≠ 0) ∧ ∀ i ∈ s, ∀ p ∈ R, p.2 ∈ closedBall (z i) (r i / 2) → h' p ≠ 0 := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    intro h hd he C _ hCh η hη
+    exact ⟨h, hd, he, fun p => by simpa using hη, hCh, by simp⟩
+  | insert i s hi ih =>
+    intro h hd he C hC hCh η hη
+    obtain ⟨h₁, hd₁, he₁, hη₁, hC₁, hs₁⟩ := ih (fun j hj => hr j (Finset.mem_insert_of_mem hj))
+      (fun j hj => hB j (Finset.mem_insert_of_mem hj))
+      (fun j hj => hRc j (Finset.mem_insert_of_mem hj)) hd he hC hCh (half_pos hη)
+    let C' := C ∪ ⋃ j ∈ s, {p ∈ R | p.2 ∈ closedBall (z j) (r j / 2)}
+    have hC' : IsCompact C' := hC.union (s.isCompact_biUnion fun j hj =>
+      hRc j (Finset.mem_insert_of_mem hj))
+    have hC'h : ∀ p ∈ C', h₁ p ≠ 0 := by
+      rintro p (hp | hp)
+      · exact hC₁ p hp
+      · simp only [mem_iUnion] at hp
+        obtain ⟨j, hj, hpR, hpB⟩ := hp
+        exact hs₁ j hj p hpR hpB
+    obtain ⟨h₂, hd₂, he₂, hη₂, hC₂, hB₂⟩ := D.avoid_step hd₁ he₁ hC' hC'h (hR h₁ hd₁)
+      (hr i (Finset.mem_insert_self i s)) (hB i (Finset.mem_insert_self i s)) (half_pos hη)
+    refine ⟨h₂, hd₂, he₂, fun p => ?_, fun p hp => hC₂ p (Or.inl hp), fun j hj p hpR hpB => ?_⟩
+    · calc ‖h₂ p - h p‖ = ‖(h₂ p - h₁ p) + (h₁ p - h p)‖ := by congr 1; abel
+        _ ≤ ‖h₂ p - h₁ p‖ + ‖h₁ p - h p‖ := norm_add_le _ _
+        _ < η / 2 + η / 2 := add_lt_add (hη₂ p) (hη₁ p)
+        _ = η := add_halves η
+    · rcases Finset.mem_insert.1 hj with rfl | hj
+      · exact hB₂ p hpR hpB
+      · exact hC₂ p (Or.inr (mem_biUnion hj ⟨hpR, hpB⟩))
+
+/-- **Equivariant avoidance.** Let `H` be a homotopy that is uniformly approximated by
+differentiable equivariant ones, `S ⊆ X` compact and covered by free balls, and suppose every
+differentiable `g : ℝ × X → Y` maps `[0, 1] × S` to a set with dense complement. Then for every
+`η > 0` there is a continuous equivariant `H'` with `‖H' − H‖ < η` and no zeros on
+`[0, 1] × S`. -/
+theorem exists_avoid [FiniteDimensional ℝ X] {H : ℝ × X → Y}
+    (hnear : ∀ η > 0, ∃ h : ℝ × X → Y, Differentiable ℝ h ∧ D.Equivariant h ∧
+      ∀ p, ‖h p - H p‖ < η)
+    {S : Set X} (hS : IsCompact S) (hball : ∀ z ∈ S, ∃ r > 0, D.FreeBall z r)
+    (hR : ∀ g : ℝ × X → Y, Differentiable ℝ g → Dense (g '' (Icc (0 : ℝ) 1 ×ˢ S))ᶜ)
+    {η : ℝ} (hη : 0 < η) :
+    ∃ H' : ℝ × X → Y, Continuous H' ∧ D.Equivariant H' ∧ (∀ p, ‖H' p - H p‖ < η) ∧
+      ∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ S, H' (t, z) ≠ 0 := by
+  choose! r hr hB using hball
+  obtain ⟨s, hsS, hcov⟩ := hS.elim_nhds_subcover (fun z => ball z (r z / 2))
+    fun z hz => ball_mem_nhds z (half_pos (hr z hz))
+  obtain ⟨h₀, hd₀, he₀, hη₀⟩ := hnear _ (half_pos hη)
+  have hRc : ∀ i ∈ s, IsCompact {p ∈ Icc (0 : ℝ) 1 ×ˢ S | p.2 ∈ closedBall i (r i / 2)} :=
+    fun i _ => (isCompact_Icc.prod hS).inter_right
+      (isClosed_closedBall.preimage continuous_snd)
+  obtain ⟨h', hd', he', hη', -, hs'⟩ := D.avoid_finset s id r (fun i hi => hr i (hsS i hi))
+    (fun i hi => hB i (hsS i hi)) hR hRc hd₀ he₀ isCompact_empty (by simp) (half_pos hη)
+  refine ⟨h', hd'.continuous, he', fun p => ?_, fun t ht z hz => ?_⟩
+  · calc ‖h' p - H p‖ = ‖(h' p - h₀ p) + (h₀ p - H p)‖ := by congr 1; abel
+      _ ≤ ‖h' p - h₀ p‖ + ‖h₀ p - H p‖ := norm_add_le _ _
+      _ < η / 2 + η / 2 := add_lt_add (hη' p) (hη₀ p)
+      _ = η := add_halves η
+  · obtain ⟨i, hi, hzi⟩ := mem_iUnion₂.1 (hcov hz)
+    exact hs' i hi (t, z) ⟨ht, hz⟩ (ball_subset_closedBall hzi)
+
+end SymAvoid
+
+end TopComb
 
 namespace TopComb.Dihedral
 
@@ -262,6 +424,25 @@ theorem exists_differentiable_equivariant_near [FiniteDimensional ℝ X] {H : �
     rw [Real.norm_of_nonneg (by norm_num)]
     linarith
 
+theorem equivariant_add {h g : ℝ × X → Y} (hh : D.Equivariant h) (hg : D.Equivariant g) :
+    D.Equivariant fun p => h p + g p where
+  map_A₀ t z := by simp only [hh.map_A₀, hg.map_A₀, map_add]
+  map_A₁ t z := by simp only [hh.map_A₁, hg.map_A₁, map_add]
+  map_Aτ t z := by simp only [hh.map_Aτ, hg.map_Aτ, map_add]
+
+/-- The symmetrization data of the action, for the avoidance argument of `SymAvoid`. -/
+def toSymAvoid : SymAvoid X Y where
+  Equivariant := D.Equivariant
+  sym := D.sym
+  K := D.K
+  FreeBall := D.FreeBall
+  one_le_K := D.one_le_K
+  sym_equivariant := D.sym_equivariant
+  equivariant_add := D.equivariant_add
+  norm_sym_le := D.norm_sym_le
+  differentiable_sym := D.differentiable_sym
+  sym_eq_self := D.sym_eq_self
+
 /-- **One avoidance step**, on a free ball `B(z₀, r)`: an equivariant differentiable `h` with no
 zeros on a compact set `C` is moved by less than `η` to one with no zeros on `C` and none on the
 points of `R` over `closedBall z₀ (r / 2)`, provided `h '' R` has dense complement. -/
@@ -270,55 +451,8 @@ theorem avoid_step [FiniteDimensional ℝ X] {h : ℝ × X → Y} (hd : Differen
     {R : Set (ℝ × X)} (hR : Dense (h '' R)ᶜ) {z₀ : X} {r : ℝ} (hr : 0 < r)
     (hB : D.FreeBall z₀ r) {η : ℝ} (hη : 0 < η) :
     ∃ h' : ℝ × X → Y, Differentiable ℝ h' ∧ D.Equivariant h' ∧ (∀ p, ‖h' p - h p‖ < η) ∧
-      (∀ p ∈ C, h' p ≠ 0) ∧ ∀ p ∈ R, p.2 ∈ closedBall z₀ (r / 2) → h' p ≠ 0 := by
-  -- a margin `μ` of `h` on `C`
-  obtain ⟨μ, hμ, hμC⟩ : ∃ μ > 0, ∀ p ∈ C, μ ≤ ‖h p‖ := by
-    rcases C.eq_empty_or_nonempty with hC0 | hCne
-    · exact ⟨1, one_pos, by simp [hC0]⟩
-    · obtain ⟨q, hq, hqmin⟩ := hC.exists_isMinOn hCne
-        (continuous_norm.comp hd.continuous).continuousOn
-      exact ⟨‖h q‖, norm_pos_iff.2 (hCh q hq), fun p hp => hqmin hp⟩
-  have hK := D.one_le_K
-  set ρ := min μ η / (2 * D.K)
-  have hρ : 0 < ρ := by positivity
-  obtain ⟨w, hwball, hwR⟩ := hR.inter_open_nonempty (ball 0 ρ) isOpen_ball (nonempty_ball.2 hρ)
-  rw [mem_ball_zero_iff] at hwball
-  let β : ContDiffBump z₀ := ⟨r / 2, r, half_pos hr, half_lt_self hr⟩
-  let f : ℝ × X → Y := fun p => β p.2 • (-w)
-  have hf : ∀ q, ‖f q‖ ≤ ‖w‖ := fun q => by
-    simp only [f, norm_smul, norm_neg, Real.norm_of_nonneg (β.nonneg' _)]
-    exact mul_le_of_le_one_left (norm_nonneg _) β.le_one
-  have hfd : Differentiable ℝ f :=
-    ((β.contDiff (n := 1)).differentiable one_ne_zero |>.comp differentiable_snd).smul_const _
-  have hsym : ∀ p, ‖D.sym f p‖ < min μ η := fun p => by
-    have := D.norm_sym_le hf p
-    have h2 : D.K * ‖w‖ < D.K * ρ := mul_lt_mul_of_pos_left hwball (by linarith)
-    have h3 : D.K * ρ = min μ η / 2 := by
-      simp only [ρ]; field_simp
-    have h4 : 0 < min μ η := lt_min hμ hη
-    linarith
-  refine ⟨fun p => h p + D.sym f p, hd.add (D.differentiable_sym hfd),
-    ⟨fun t z => ?_, fun t z => ?_, fun t z => ?_⟩, fun p => ?_, fun p hp => ?_,
-    fun p hp hpB => ?_⟩
-  · rw [he.map_A₀, (D.sym_equivariant f).map_A₀, map_add]
-  · rw [he.map_A₁, (D.sym_equivariant f).map_A₁, map_add]
-  · rw [he.map_Aτ, (D.sym_equivariant f).map_Aτ, map_add]
-  · simpa using (hsym p).trans_le (min_le_right _ _)
-  · have h1 := hμC p hp
-    have h2 := (hsym p).trans_le (min_le_left _ _)
-    intro h0
-    have : ‖h p‖ ≤ ‖D.sym f p‖ := by
-      rw [show h p = -D.sym f p from eq_neg_of_add_eq_zero_left h0, norm_neg]
-    linarith
-  · have hpB' : p.2 ∈ ball z₀ r := closedBall_subset_ball (half_lt_self hr) hpB
-    have hsupp : ∀ q : ℝ × X, q.2 ∉ ball z₀ r → f q = 0 := fun q hq => by
-      simp only [f]
-      rw [β.zero_of_le_dist (not_lt.1 fun h' => hq (mem_ball.2 h')), zero_smul]
-    show h p + D.sym f p ≠ 0
-    rw [D.sym_eq_self hB hsupp hpB']
-    simp only [f]
-    rw [β.one_of_mem_closedBall hpB, one_smul, ← sub_eq_add_neg, sub_ne_zero]
-    exact fun hw => hwR ⟨p, hp, hw⟩
+      (∀ p ∈ C, h' p ≠ 0) ∧ ∀ p ∈ R, p.2 ∈ closedBall z₀ (r / 2) → h' p ≠ 0 :=
+  D.toSymAvoid.avoid_step hd he hC hCh hR hr hB hη
 
 /-- **Iterated avoidance** over finitely many free balls. -/
 theorem avoid_finset [FiniteDimensional ℝ X] {ι : Type*} (s : Finset ι) (z : ι → X) (r : ι → ℝ)
@@ -328,36 +462,8 @@ theorem avoid_finset [FiniteDimensional ℝ X] {ι : Type*} (s : Finset ι) (z :
     ∀ {h : ℝ × X → Y}, Differentiable ℝ h → D.Equivariant h → ∀ {C : Set (ℝ × X)},
       IsCompact C → (∀ p ∈ C, h p ≠ 0) → ∀ {η : ℝ}, 0 < η →
       ∃ h' : ℝ × X → Y, Differentiable ℝ h' ∧ D.Equivariant h' ∧ (∀ p, ‖h' p - h p‖ < η) ∧
-        (∀ p ∈ C, h' p ≠ 0) ∧ ∀ i ∈ s, ∀ p ∈ R, p.2 ∈ closedBall (z i) (r i / 2) → h' p ≠ 0 := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    intro h hd he C _ hCh η hη
-    exact ⟨h, hd, he, fun p => by simpa using hη, hCh, by simp⟩
-  | insert i s hi ih =>
-    intro h hd he C hC hCh η hη
-    obtain ⟨h₁, hd₁, he₁, hη₁, hC₁, hs₁⟩ := ih (fun j hj => hr j (Finset.mem_insert_of_mem hj))
-      (fun j hj => hB j (Finset.mem_insert_of_mem hj))
-      (fun j hj => hRc j (Finset.mem_insert_of_mem hj)) hd he hC hCh (half_pos hη)
-    let C' := C ∪ ⋃ j ∈ s, {p ∈ R | p.2 ∈ closedBall (z j) (r j / 2)}
-    have hC' : IsCompact C' := hC.union (s.isCompact_biUnion fun j hj =>
-      hRc j (Finset.mem_insert_of_mem hj))
-    have hC'h : ∀ p ∈ C', h₁ p ≠ 0 := by
-      rintro p (hp | hp)
-      · exact hC₁ p hp
-      · simp only [mem_iUnion] at hp
-        obtain ⟨j, hj, hpR, hpB⟩ := hp
-        exact hs₁ j hj p hpR hpB
-    obtain ⟨h₂, hd₂, he₂, hη₂, hC₂, hB₂⟩ := D.avoid_step hd₁ he₁ hC' hC'h (hR h₁ hd₁)
-      (hr i (Finset.mem_insert_self i s)) (hB i (Finset.mem_insert_self i s)) (half_pos hη)
-    refine ⟨h₂, hd₂, he₂, fun p => ?_, fun p hp => hC₂ p (Or.inl hp), fun j hj p hpR hpB => ?_⟩
-    · calc ‖h₂ p - h p‖ = ‖(h₂ p - h₁ p) + (h₁ p - h p)‖ := by congr 1; abel
-        _ ≤ ‖h₂ p - h₁ p‖ + ‖h₁ p - h p‖ := norm_add_le _ _
-        _ < η / 2 + η / 2 := add_lt_add (hη₂ p) (hη₁ p)
-        _ = η := add_halves η
-    · rcases Finset.mem_insert.1 hj with rfl | hj
-      · exact hB₂ p hpR hpB
-      · exact hC₂ p (Or.inr (mem_biUnion hj ⟨hpR, hpB⟩))
+        (∀ p ∈ C, h' p ≠ 0) ∧ ∀ i ∈ s, ∀ p ∈ R, p.2 ∈ closedBall (z i) (r i / 2) → h' p ≠ 0 :=
+  D.toSymAvoid.avoid_finset s z r hr hB hR hRc
 
 /-- **Equivariant avoidance.** Let `H` be a continuous equivariant homotopy, `S ⊆ X` compact with
 free action, and suppose every differentiable `g : ℝ × X → Y` maps `[0, 1] × S` to a set with
@@ -368,24 +474,9 @@ theorem exists_avoid [FiniteDimensional ℝ X] {H : ℝ × X → Y} (hH : Contin
     (hR : ∀ g : ℝ × X → Y, Differentiable ℝ g → Dense (g '' (Icc (0 : ℝ) 1 ×ˢ S))ᶜ)
     {η : ℝ} (hη : 0 < η) :
     ∃ H' : ℝ × X → Y, Continuous H' ∧ D.Equivariant H' ∧ (∀ p, ‖H' p - H p‖ < η) ∧
-      ∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ S, H' (t, z) ≠ 0 := by
-  have hex : ∀ z ∈ S, ∃ r > 0, D.FreeBall z r := fun z hz => (hfree z hz).exists_freeBall
-  choose! r hr hB using hex
-  obtain ⟨s, hsS, hcov⟩ := hS.elim_nhds_subcover (fun z => ball z (r z / 2))
-    fun z hz => ball_mem_nhds z (half_pos (hr z hz))
-  obtain ⟨h₀, hd₀, he₀, hη₀⟩ := D.exists_differentiable_equivariant_near hH he (half_pos hη)
-  have hRc : ∀ i ∈ s, IsCompact {p ∈ Icc (0 : ℝ) 1 ×ˢ S | p.2 ∈ closedBall i (r i / 2)} :=
-    fun i _ => (isCompact_Icc.prod hS).inter_right
-      (isClosed_closedBall.preimage continuous_snd)
-  obtain ⟨h', hd', he', hη', -, hs'⟩ := D.avoid_finset s id r (fun i hi => hr i (hsS i hi))
-    (fun i hi => hB i (hsS i hi)) hR hRc hd₀ he₀ isCompact_empty (by simp) (half_pos hη)
-  refine ⟨h', hd'.continuous, he', fun p => ?_, fun t ht z hz => ?_⟩
-  · calc ‖h' p - H p‖ = ‖(h' p - h₀ p) + (h₀ p - H p)‖ := by congr 1; abel
-      _ ≤ ‖h' p - h₀ p‖ + ‖h₀ p - H p‖ := norm_add_le _ _
-      _ < η / 2 + η / 2 := add_lt_add (hη' p) (hη₀ p)
-      _ = η := add_halves η
-  · obtain ⟨i, hi, hzi⟩ := mem_iUnion₂.1 (hcov hz)
-    exact hs' i hi (t, z) ⟨ht, hz⟩ (ball_subset_closedBall hzi)
+      ∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ S, H' (t, z) ≠ 0 :=
+  D.toSymAvoid.exists_avoid (fun _ hη' => D.exists_differentiable_equivariant_near hH he hη') hS
+    (fun z hz => (hfree z hz).exists_freeBall) hR hη
 
 end D4Act
 

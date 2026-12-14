@@ -68,8 +68,8 @@ open Fin.NatCast
 
 variable {n k : ℕ} [NeZero n]
 
-theorem val_natCast_of_lt {j : ℕ} (h : j < n) : ((j : Fin n)).val = j := by
-  rw [Fin.val_natCast, Nat.mod_eq_of_lt h]
+theorem val_natCast_of_lt {j : ℕ} (h : j < n) : ((j : Fin n)).val = j :=
+  Fin.val_cast_of_lt h
 
 /-- **The circle regime**: for `1 ≤ k < n/2`, `N(n, k)` is stably the boundary of the square. -/
 theorem stablyEquiv_nerveComplex_crossBoundary_two (h₁ : 1 ≤ k) (h₂ : 2 * k < n) :

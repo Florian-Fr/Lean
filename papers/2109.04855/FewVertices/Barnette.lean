@@ -3,6 +3,7 @@ module
 public import FewVertices.Remark11
 public import FewVertices.Remark11Ball
 public import FewVertices.SphereMissingEdge
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 @[expose] public section
 

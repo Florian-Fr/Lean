@@ -1,6 +1,7 @@
 module
 
 public import TopComb.Prescribable.Defs
+public import Mathlib.GroupTheory.Perm.Sign
 
 @[expose] public section
 

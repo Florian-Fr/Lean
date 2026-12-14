@@ -1,6 +1,8 @@
 module
 
 public import TopComb.Prime.Volovikov
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.GroupTheory.Nilpotent
 
 @[expose] public section
 

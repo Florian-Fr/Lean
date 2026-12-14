@@ -3,6 +3,7 @@ module
 public import TopComb.PLTop.Whitney.Frame
 public import TopComb.PLTop.PLKit.BlockDet
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 @[expose] public section
 

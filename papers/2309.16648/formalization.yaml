@@ -7,8 +7,8 @@ project:
     (Theorem 5, Remark 8.1), and the interleaving, nerve and Čech–Rips lemmas they use, together
     with the lower bounds for subsets of closed Riemannian manifolds in terms of the convexity
     radius and the filling radius (Theorems 1 and 3, Remark 5.2, Corollaries 2.4 and 5.3) and in
-    terms of an upper curvature bound (Theorem 4, with Dekster's extension of Jung's theorem), from
-    arXiv:2309.16648v5.
+    terms of an upper curvature bound (Theorem 4, with Dekster's extension of Jung's theorem, and
+    its application to the flat torus in Example 7.5), from arXiv:2309.16648v5.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -25,7 +25,8 @@ sources:
   type: article
   location: v5, Theorems 1–5, Definition 2.2, Lemmas 2.1, 2.3, 2.5, 4.1, 4.3, 4.4, equation (2),
     Corollaries 2.4 and 5.3, Remarks 4.2, 5.2 and 8.1, the Kalton–Ostrovskii formula of Section 9,
-    Theorem 7.1 (in the weaker forms described below), Definition 7.2 and Lemmas 7.3 and 7.4
+    Theorem 7.1 (in the weaker forms described below), Definition 7.2, Lemmas 7.3 and 7.4 and
+    Example 7.5
   relationship: formalizes
   author_endorsement: participated
 related_formalizations:
@@ -34,8 +35,9 @@ related_formalizations:
   note: TopComb supplies d_GH <= d_H, the Hausdorff distance of convex hulls, the Čech interleaving,
     vanishing homology of proper open subsets of manifolds, arcs and H_1 of the circle, geodesic
     convexity and the convexity radius of Riemannian manifolds, contractibility of convex sets,
-    H_n(M; Z/2) ≅ Z/2 for closed manifolds, the Kuratowski embedding and filling radius, and
-    Dekster's extension of Jung's theorem with Jung's theorem in inner product spaces.
+    H_n(M; Z/2) ≅ Z/2 for closed manifolds, the Kuratowski embedding and filling radius,
+    Dekster's extension of Jung's theorem with Jung's theorem in inner product spaces, and the flat
+    torus as a closed Riemannian manifold with curvature 0 and convexity radius π/2.
 - id: https://github.com/google-deepmind/formal-papers
   relationship: builds-on
   note: The correspondence Gromov–Hausdorff distance, ambient Čech and Vietoris–Rips complexes with
@@ -57,7 +59,9 @@ status:
     Theorem 4, Definition 7.2 with its remarks and Lemmas 7.3 and 7.4 are proved, with Dekster's
     Theorem 7.1 proved from TauCeti's Rauch comparison theorem in weaker forms, for κ = 0 (and in
     that form for κ < 0) and in a chord form for κ > 0, the forms that Lemma 7.3 uses; the printed
-    sinh and arcsin forms of Theorem 7.1 and Example 7.5 (the flat torus) are not formalized.
+    sinh and arcsin forms of Theorem 7.1 are not formalized. Example 7.5 is proved through
+    Theorem 4 on the flat torus, built as a Riemannian quotient of R^n with curvature 0 and
+    convexity radius π/2.
     Theorem 5.1 is a cited result that the proofs here do not use.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -192,6 +196,12 @@ status:
   - declaration: HausdorffGH.theorem_4
     file: HausdorffGH/Jung.lean
     sorry_count: 0
+  - declaration: HausdorffGH.example_7_5
+    file: HausdorffGH/FlatTorus.lean
+    sorry_count: 0
+  - declaration: TopComb.FlatTorus.convexityRadius_eq
+    file: ../../lib/TopComb/Riemannian/FlatTorus.lean
+    sorry_count: 0
 automation:
   methods:
   - method: agent
@@ -230,7 +240,10 @@ fidelity:
     independent tangent vectors. Definition 7.2 is extended to n = 0 by Lean's division by 0; its
     remarks, Lemma 7.4 and Theorem 4 assume n ≥ 1, as the paper implicitly does. Theorem 4 is
     stated for nonempty X and Y with real distances and any real τ' ≤ τ. These conventions are
-    confirmed by the author.
+    confirmed by the author. Example 7.5 is stated with the conventions of Theorem 4 (nonempty X
+    and Y, n ≥ 1, real distances), confirmed by the author. The flat torus Tⁿ is the quotient
+    R^n / 2π Z^n with the metric descended from the Euclidean one and its Riemannian distance,
+    which is the quotient distance min over l in 2π Z^n of ‖x - y + l‖.
 review:
   status: agent-reviewed
   notes: Compared against arXiv v5. scripts/verify.sh runs a strict build, checks the transitive
@@ -391,6 +404,30 @@ alignment:
     status: proved
     note: Nonempty X and Y, n ≥ 1, real distances, any real τ' ≤ τ; proved without Hausmann's
       theorem.
+  - source: Example 7.5, the flat torus Tⁿ
+    lean: TopComb.FlatTorus, TopComb.FlatTorus.dist_mk_mk
+    module: ../../lib/TopComb/Riemannian/FlatTorus.lean
+    status: defined
+    note: R^n / 2π Z^n with the metric descended from the Euclidean metric (TauCeti's quotient
+      manifold and descended metric) and its Riemannian distance, the quotient distance.
+  - source: Example 7.5, sectional curvature 0
+    lean: TopComb.FlatTorus.sectionalCurvature_eq_zero, TopComb.FlatTorus.sectionalCurvatureLE_zero
+    module: ../../lib/TopComb/Riemannian/FlatTorus.lean
+    status: proved
+  - source: Example 7.5, α(n, 0) = √((n+1)/(2n))
+    lean: jungAlpha_of_nonpos
+    module: HausdorffGH/FlatTorus.lean
+    status: proved
+  - source: Example 7.5, ρ(Tⁿ) = π/2
+    lean: TopComb.FlatTorus.convexityRadius_eq
+    module: ../../lib/TopComb/Riemannian/FlatTorus.lean
+    status: proved
+    note: For n ≥ 1.
+  - source: Example 7.5, the inequality
+    lean: example_7_5
+    module: HausdorffGH/FlatTorus.lean
+    status: proved
+    note: Through theorem_4; nonempty X and Y, n ≥ 1, real distances.
   omissions:
   - source: Section 2, positivity of the convexity radius of a closed manifold
     reason: Cited; no proof uses it.
@@ -412,9 +449,5 @@ alignment:
   - source: Theorem 7.1, the sinh bound for κ < 0 and the arcsin bound for κ > 0
     reason: The hinge comparison proved is against the Euclidean model and against chords of the
       model sphere, not against hyperbolic and spherical distances; no result uses these forms.
-  - source: Example 7.5
-    reason: Needs the flat torus as a Riemannian manifold whose metric is its Riemannian distance
-      (TauCeti has the round circle metric and product metrics, but no IsRiemannianManifold
-      torus), with curvature 0 and convexity radius π/2.
   - source: Questions 1–9
     reason: Open questions.

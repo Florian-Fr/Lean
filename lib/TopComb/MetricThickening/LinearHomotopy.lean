@@ -20,7 +20,7 @@ For `s ∈ [0, 1]` the convex combination `(1 − s)μ + sν` of two finite prob
 (`FiniteProbability.dist_mix_le`), from the convexity of transport costs and the transport plan
 that moves the mass `|s − s'|` from `μ` to `ν`. In a metric thickening `VR^m(X; δ)` the
 combination stays in the thickening when the union of the two supports has diameter at most `δ`
-(`MetricThickening.mix`), and it is continuous there (`MetricThickening.continuous_mix`, Lemma 3.8
+(`MetricThickening.mix`), and it is continuous there (`MetricThickening.continuous_mix`, Lemma 3.9
 of M. Adamaszek, H. Adams, F. Frick, *Metric reconstruction via optimal transport*,
 arXiv:1706.04876). The linear homotopy between two continuous maps into the
 thickening whose values have supports of small common diameter is
@@ -241,7 +241,7 @@ theorem dist_mix_le (s s' : I) (μ ν μ' ν' : MetricThickening X δ) (h : Comp
     dist (mix s μ ν h) (mix s' μ' ν' h') ≤ |(s : ℝ) - s'| * dist μ ν + dist μ μ' + dist ν ν' :=
   FiniteProbability.dist_mix_le s s' _ _ _ _
 
-/-- **Lemma 3.8 of Adamaszek–Adams–Frick** (arXiv:1706.04876): the linear homotopy
+/-- **Lemma 3.9 of Adamaszek–Adams–Frick** (arXiv:1706.04876): the linear homotopy
 `((μ, ν), s) ↦ (1 − s)μ + sν` is continuous on the pairs of laws of `VR^m(X; δ)` whose supports
 together have diameter at most `δ`. -/
 theorem continuous_mix :

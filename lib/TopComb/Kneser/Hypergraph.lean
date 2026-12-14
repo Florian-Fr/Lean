@@ -16,8 +16,8 @@ Soc. 298, 1986), sometimes weaker by one.
 
 The proof is Corollary 4.7 of arXiv:1607.01003 (`le_familyChromatic_of_noCoincidence`) applied to
 the `(n - 2)`-skeleton of the simplex: its minimal nonfaces are the `n`-subsets, and a map in
-general position (`plApproxInput`) has no `r`-fold coincidence of pairwise disjoint faces of
-dimension at most `n - 2` in `ℝ^d` when `r (n - 2) < (r - 1) d`.
+general position (`exists_isGP_isStrongGP_approx`) has no `r`-fold coincidence of pairwise disjoint
+faces of dimension at most `n - 2` in `ℝ^d` when `r (n - 2) < (r - 1) d`.
 
 From the formalization of arXiv:1607.01003 (`papers/1607.01003`):
 `IntersectionPatterns/Kneser.lean`.
@@ -43,7 +43,7 @@ theorem exists_noCoincidence_skeleton {m : ℕ} (hr : 2 ≤ r) (hlt : r * m < (r
         (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) → ¬ ImagesMeet f σ := by
   have hmd : m ≤ d := Nat.le_of_lt (Nat.lt_of_mul_lt_mul_left
     (hlt.trans_le (Nat.mul_le_mul_right d (Nat.sub_le r 1))))
-  obtain ⟨f, hf, -, -⟩ := plApproxInput r d (fun _ => m) hr (fun _ => hmd)
+  obtain ⟨f, hf, -, -⟩ := exists_isGP_isStrongGP_approx r d (fun _ => m) hr (fun _ => hmd)
     N ((Cx.full N).skel m) (fun _ => 0) continuousOn_const 1 one_pos
   refine ⟨f, hf.continuousOn, fun σ hσ hdj hm => ?_⟩
   have hc : IsPiCell ((Cx.full N).skel m) (fun _ : Fin r => m) σ :=

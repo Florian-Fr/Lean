@@ -20,7 +20,10 @@ are collapse cells (`isCollapseCell_image_prism`).
 * (h2) the free part `Cᵢ \ Kᵢ` misses every other cell of dimension `≤ dim i`;
 * (h3) the free part misses `Y`.
 
-Then `Y ∪ ⋃ᵢ Cᵢ ↘ Y`. The proof removes a cell of maximal dimension and inducts.
+Then `Y ∪ ⋃ᵢ Cᵢ ↘ Y`. The proof removes a cell of maximal dimension and inducts; it is done once,
+for any step relation `R` (`L20Contact.IsCellR`, `L20Contact.chain_iUnion_cells`), and used for
+elementary collapses here, for located collapses (`collapsesIn_iUnion_cells`) and for the
+annotated steps of Lemma 20 (`Lemma20Contact.lean`).
 -/
 
 noncomputable section
@@ -47,18 +50,32 @@ theorem isCollapseCell_image_prism [FiniteDimensional ℝ E] {k : ℕ}
   subset := image_mono (prismKept_subset_prism a b)
   elemCollapse _ hY hCY := ⟨k, φ, a, b, had, hinj, hY, rfl, hCY⟩
 
-/-- **Removing cells in order of decreasing dimension.** -/
-theorem collapses_iUnion_cells {ι : Type*} [Finite ι] (C K : ι → Set E) (dim : ι → ℕ)
-    (hC : ∀ i, IsCollapseCell (C i) (K i)) {Y : Set E} (hY : IsClosed Y)
+/-! ### Cells for any step relation -/
+
+namespace L20Contact
+
+section Cells
+
+/-- A **collapse cell for a step relation `R`**: like `IsCollapseCell`, with the elementary
+collapse replaced by an `R`-step. -/
+structure IsCellR (R : Set E → Set E → Prop) (C K : Set E) : Prop where
+  isClosed : IsClosed C
+  subset : K ⊆ C
+  step : ∀ Y : Set E, IsClosed Y → C ∩ Y = K → R (Y ∪ C) Y
+
+omit [NormedSpace ℝ E] in
+/-- **Removing cells in order of decreasing dimension**, for any step relation
+(`collapses_iUnion_cells`, annotated). -/
+theorem chain_iUnion_cells (R : Set E → Set E → Prop) {ι : Type*} [Finite ι] (C K : ι → Set E)
+    (dim : ι → ℕ) (hC : ∀ i, IsCellR R (C i) (K i)) {Y : Set E} (hY : IsClosed Y)
     (h1 : ∀ i, K i ⊆ Y ∪ ⋃ (j) (_ : dim j < dim i), C j)
     (h2 : ∀ i j, j ≠ i → dim j ≤ dim i → (C i \ K i) ∩ C j = ∅)
     (h3 : ∀ i, (C i \ K i) ∩ Y = ∅) :
-    Collapses (Y ∪ ⋃ i, C i) Y := by
+    Relation.ReflTransGen R (Y ∪ ⋃ i, C i) Y := by
   classical
   have := Fintype.ofFinite ι
-  -- induction over down-closed finsets of indices
   suffices H : ∀ n (T : Finset ι), T.card = n → (∀ i ∈ T, ∀ j, dim j < dim i → j ∈ T) →
-      Collapses (Y ∪ ⋃ i ∈ T, C i) Y by
+      Relation.ReflTransGen R (Y ∪ ⋃ i ∈ T, C i) Y by
     have := H _ Finset.univ rfl fun _ _ j _ => Finset.mem_univ j
     simpa using this
   intro n
@@ -66,7 +83,7 @@ theorem collapses_iUnion_cells {ι : Type*} [Finite ι] (C K : ι → Set E) (di
   | zero =>
     intro T hT _
     rw [Finset.card_eq_zero.1 hT]
-    simpa using Collapses.refl Y
+    simpa using (Relation.ReflTransGen.refl : Relation.ReflTransGen R Y Y)
   | succ n ih =>
     intro T hT hdown
     have hne : T.Nonempty := Finset.card_pos.1 (by omega)
@@ -97,7 +114,7 @@ theorem collapses_iUnion_cells {ι : Type*} [Finite ι] (C K : ι → Set E) (di
           exact Or.inr (mem_iUnion₂.2 ⟨j, Finset.mem_of_mem_erase hj, hxj⟩)
         · exact Or.inr (mem_iUnion₂.2 ⟨i, hiT, hx⟩)
     have hCY' : C i ∩ Y' = K i := by
-      apply Subset.antisymm
+      apply Set.Subset.antisymm
       · intro x ⟨hxC, hxY'⟩
         by_contra hxK
         rcases hxY' with hxY | hx
@@ -115,6 +132,21 @@ theorem collapses_iUnion_cells {ι : Type*} [Finite ι] (C K : ι → Set E) (di
           rintro rfl
           exact lt_irrefl _ hj
     rw [hsplit]
-    exact ((hC i).elemCollapse Y' hY'c hCY').collapses.trans (ih T' hT'card hdown')
+    exact Relation.ReflTransGen.head ((hC i).step Y' hY'c hCY') (ih T' hT'card hdown')
+
+end Cells
+
+end L20Contact
+
+/-- **Removing cells in order of decreasing dimension** (`L20Contact.chain_iUnion_cells` for
+elementary collapses). -/
+theorem collapses_iUnion_cells {ι : Type*} [Finite ι] (C K : ι → Set E) (dim : ι → ℕ)
+    (hC : ∀ i, IsCollapseCell (C i) (K i)) {Y : Set E} (hY : IsClosed Y)
+    (h1 : ∀ i, K i ⊆ Y ∪ ⋃ (j) (_ : dim j < dim i), C j)
+    (h2 : ∀ i j, j ≠ i → dim j ≤ dim i → (C i \ K i) ∩ C j = ∅)
+    (h3 : ∀ i, (C i \ K i) ∩ Y = ∅) :
+    Collapses (Y ∪ ⋃ i, C i) Y :=
+  L20Contact.chain_iUnion_cells ElemCollapse C K dim
+    (fun i => ⟨(hC i).isClosed, (hC i).subset, (hC i).elemCollapse⟩) hY h1 h2 h3
 
 end TopComb

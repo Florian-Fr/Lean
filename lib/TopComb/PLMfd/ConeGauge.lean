@@ -4,6 +4,7 @@ public import TopComb.PLMfd.Cone
 public import TopComb.PLMfd.Polyhedron
 public import TopComb.RegNbhd.SimplexCoord
 public import TauCeti.Analysis.Convex.Polyhedron.Simplex
+public import Mathlib.Analysis.Convex.Join
 
 @[expose] public section
 

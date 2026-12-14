@@ -1,7 +1,9 @@
 module
 
 public import PaperLib.Combinatorics.Hypergraph.FractionalRyser
-public import Mathlib
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ The package formalizes Theorem 1.9, the bilinear, biskew and configuration-space
 Section 2, and the combinatorial obstructions of Section 4. It includes Corollary 2.11, Example
 3.4, Proposition 3.9 in local coordinates, and the exact dimensions of Corollary 4.9 for finite
 complexes and for `ℝP²` paired with a sphere. For the manifold `ℂP²`, it formalizes the upper bound
-of Corollary 4.9(2) when `8 ∤ k`. Results outside this scope are listed under "Not formalized".
+of Corollary 4.9(2). Results outside this scope are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -46,7 +46,7 @@ machine-readable form.
 | Corollary 4.9(1), six-vertex complex | `corollary_4_9_1`, `corollary_4_9_1_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
 | Corollary 4.9(1), manifold `ℝP²` | `corollary_4_9_1_manifold` | [`ProjectiveManifolds.lean`](CoupledEmbeddability/ProjectiveManifolds.lean) |
 | Corollary 4.9(2), nine-vertex complex | `corollary_4_9_2_multiple`, `corollary_4_9_2`, `corollary_4_9_2_lower_multiple`, `corollary_4_9_2_lower_nonmultiple` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
-| Corollary 4.9(2), manifold `ℂP²`, upper bound | `corollary_4_9_2_manifold_upper` | [`ProjectiveManifolds.lean`](CoupledEmbeddability/ProjectiveManifolds.lean) |
+| Corollary 4.9(2), manifold `ℂP²`, upper bound | `corollary_4_9_2_manifold_upper`, `corollary_4_9_2_manifold_upper_multiple` | [`ProjectiveManifolds.lean`](CoupledEmbeddability/ProjectiveManifolds.lean) |
 | Corollary 4.9(3) | `corollary_4_9_3`, `corollary_4_9_3_embedding`, `corollary_4_9_3_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
 | Corollary 4.9(4) | `corollary_4_9_4`, `corollary_4_9_4_embedding`, `corollary_4_9_4_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
 | Corollary 4.9(5), six-vertex complex | `corollary_4_9_5`, `corollary_4_9_5_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
@@ -57,8 +57,7 @@ transversality and the strong Whitney embedding theorem; Remark 2.8, which cites
 biskew map of Gitler–Lam; in Section 3, Theorem 3.1, a multijet transversality theorem for smooth
 maps, and Remark 3.2, which applies it; Problem 3.3, a question; Theorem 3.5, a cited theorem of
 Haefliger on smooth embeddings; Conjecture 3.6; for the manifold `ℂP²`, the lower bounds in
-Corollary 4.9(2), which need a continuous injection from `cp2Nine.space` to `ℂP²`, and the upper
-bound when `8 ∣ k`, which needs an embedding `ℂP² → ℝ⁷`.
+Corollary 4.9(2), which need a continuous injection from `cp2Nine.space` to `ℂP²`.
 
 ## Definitions
 
@@ -105,7 +104,8 @@ involution `τ` exists. Proposition 2.13 is stated for any such two sphere-map w
 **Manifolds and projective planes.** Corollary 2.11 uses charted spaces modelled on Euclidean
 spaces. `TauCeti.RealProjectiveSpace 2` is the antipodal quotient of `S²`, and
 `TauCeti.ComplexProjectiveSpace 2` is the quotient of the unit sphere in `ℂ³` by unit scalars.
-The maps `rp2Embedding` and `cp2Embedding` embed these spaces into `ℝ⁴` and `ℝ⁸`, respectively.
+The maps `rp2Embedding` and `cp2Embedding` embed these spaces into `ℝ⁴` and `ℝ⁸`, respectively,
+and `cp2Embedding7` embeds `ℂP²` into `ℝ⁷`.
 The map `hemiIcosahedronMap` is a continuous injection from `rp2Six.space` to the real projective
 plane.
 
@@ -167,8 +167,9 @@ maps on a product of manifolds. This reading is confirmed by the author.
 **Corollary 4.9(1) and (2).** The paper states these dimensions for `ℝP²` and `ℂP²`. The statements
 `corollary_4_9_1`, `corollary_4_9_2_multiple` and `corollary_4_9_2` concern the six- and
 nine-vertex triangulations `rp2Six` and `cp2Nine`. The statement `corollary_4_9_1_manifold` gives
-part (1) for the manifold `ℝP²`. For the manifold `ℂP²`, `corollary_4_9_2_manifold_upper` gives
-only the upper bound `8*(k/8+1)`, which is the paper's `8⌈k/8⌉` when `8 ∤ k`.
+part (1) for the manifold `ℝP²`. For the manifold `ℂP²`, only the upper bounds are stated:
+`corollary_4_9_2_manifold_upper` gives `8*(k/8+1)`, which is the paper's `8⌈k/8⌉` when `8 ∤ k`,
+and `corollary_4_9_2_manifold_upper_multiple` gives `8q+7` for `k = 8q`.
 
 ## Beyond the paper
 

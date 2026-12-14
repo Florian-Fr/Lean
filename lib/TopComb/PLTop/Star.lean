@@ -34,13 +34,8 @@ def upCone (τ : Finset (Fin (N + 1))) : Set (Fin (N + 1) → ℝ) :=
   {x | x ∈ Simplex N ∧ τ ⊆ supp x}
 
 theorem supp_nonempty_of_mem_simplex {x : Fin (N + 1) → ℝ} (hx : x ∈ Simplex N) :
-    (supp x).Nonempty := by
-  obtain ⟨v, hv⟩ : ∃ v, x v ≠ 0 := by
-    by_contra h
-    push Not at h
-    have := hx.2
-    simp [h] at this
-  exact ⟨v, by simp [supp, hv]⟩
+    (supp x).Nonempty :=
+  supp_nonempty_of_mem_Simplex hx
 
 theorem mem_upCone_of_mem_openFace {σ τ : Finset (Fin (N + 1))} {x : Fin (N + 1) → ℝ}
     (hx : x ∈ openFace σ) : x ∈ upCone τ ↔ τ ⊆ σ := by

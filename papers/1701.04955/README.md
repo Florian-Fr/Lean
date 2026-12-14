@@ -4,15 +4,14 @@
 > and generalizations of Sperner- and KKM-type results*,
 > [arXiv:1701.04955](https://arxiv.org/abs/1701.04955).
 
-This package formalizes all numbered results of the paper except Theorem 2.2 for `k = 3`,
-`j ∈ {2, 4}`, with Conjecture 2.11 stated as a definition, and the unnumbered results of Sections 2
-and 4 listed below. The results of Section 3 proved in the formalization of arXiv:1702.07325
-([`papers/1702.07325`](../1702.07325/README.md), namespace `SecretPreferences`) and in the shared
-library ([`lib/`](../../lib/README.md), namespace `TopComb.FairDivision`), among them Theorem 3.5
-(Bapat) with the count of at least `(d+1)!` colorful pairs, are stated in the paper's numbering;
-most results of Section 4 are proved by the library's pseudomanifold and polytope modules
-(namespaces `TopComb.Pseudomanifold` and `TopComb.Polytope`). The rest is listed under "Not
-formalized".
+This package formalizes all numbered results of the paper, with Conjecture 2.11 stated as a
+definition, and the unnumbered results of Sections 2 and 4 listed below. The results of Section 3
+proved in the formalization of arXiv:1702.07325 ([`papers/1702.07325`](../1702.07325/README.md),
+namespace `SecretPreferences`) and in the shared library ([`lib/`](../../lib/README.md), namespace
+`TopComb.FairDivision`), among them Theorem 3.5 (Bapat) with the count of at least `(d+1)!` colorful
+pairs, are stated in the paper's numbering; most results of Section 4 are proved by the library's
+pseudomanifold and polytope modules (namespaces `TopComb.Pseudomanifold` and `TopComb.Polytope`).
+The rest is listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -27,6 +26,7 @@ machine-readable form.
 | §2, ham sandwich theorem | `ham_sandwich`, `massDelta_one_le` | [`Equipartition.lean`](FairDivisionKKM/Equipartition.lean) |
 | §2, lower bound of Avis and Ramos | `avis_ramos` | [`Equipartition.lean`](FairDivisionKKM/Equipartition.lean) |
 | Theorem 2.2, cases `k = 1` and `k = 2` | `theorem_2_2_one`, `theorem_2_2_two` | [`Equipartition.lean`](FairDivisionKKM/Equipartition.lean) |
+| Theorem 2.2, case `k = 3`, `j ∈ {2, 4}` | `theorem_2_2_three` | [`Equipartition.lean`](FairDivisionKKM/Equipartition.lean) |
 | Lemma 2.3, moving cuts off the beads | `lemma_2_3` | [`Necklace/Rounding.lean`](FairDivisionKKM/Necklace/Rounding.lean) |
 | Theorem 2.4, cyclic splittings for four thieves | `theorem_2_4` | [`Necklace/Cyclic.lean`](FairDivisionKKM/Necklace/Cyclic.lean) |
 | Example 2.5 | `example_2_5`, `example_2_5_four` | [`Necklace/Examples.lean`](FairDivisionKKM/Necklace/Examples.lean) |
@@ -62,14 +62,11 @@ machine-readable form.
 **Not formalized:** Conjecture 2.11, which is open and is stated as the definition
 `Conjecture_2_11`; the remarks of Section 2 that relate binary splittings to Ramos' conjecture
 (before Definition 2.6, in the summary after Example 2.10 and after Conjecture 2.11), which are
-informal and not stated as results; Theorem 2.2 for `k = 3`, `j ∈ {2, 4}` (the lower bounds are
-`avis_ramos`; the upper bounds `Δ(2, 3) ≤ 5` and `Δ(4, 3) ≤ 10` of Blagojević, Frick, Haase and
-Ziegler need their obstruction computation for three hyperplanes, which the library does not
-contain); the remark that Theorem 3.3 is equivalent to the existence of envy-free cake divisions
-(an informal remark). Of Section 4: the comparisons with Barnette's lower bound theorem and its
-extensions (cited, used only to compare bounds), and with the bounds of Meunier and Musin (cited,
-stated for comparison); the remark that `∂K` is the topological boundary of `|K|` (no result uses
-it).
+informal and not stated as results; the remark that Theorem 3.3 is equivalent to the existence of
+envy-free cake divisions (an informal remark). Of Section 4: the comparisons with Barnette's lower
+bound theorem and its extensions (cited, used only to compare bounds), and with the bounds of
+Meunier and Musin (cited, stated for comparison); the remark that `∂K` is the topological boundary
+of `|K|` (no result uses it).
 
 ## Definitions
 
@@ -337,9 +334,9 @@ This package requires [`lib/`](../../lib/README.md) and
 [`papers/1702.07325`](../1702.07325/README.md) by path, with Lean `v4.36.0`, Mathlib and
 [TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
 
-* from `papers/1702.07325`, `SecretPreferences/FairDivision.lean`, `Rental.lean` and
-  `Bapat.lean`: `cake_cutting`, `secretive_cake_cutting`, `secretive_roommate`, `bapat`,
-  `bapat_count`; `SecretPreferences/Parity.lean`: `sperner_parity`;
+* from `papers/1702.07325`, `SecretPreferences/FairDivision.lean` and `Rental.lean`:
+  `cake_cutting`, `secretive_cake_cutting`, `secretive_roommate`;
+  `SecretPreferences/Parity.lean`: `sperner_parity`;
 * from the library, `TopComb/MassPartition/Masses.lean`: masses, equipartitions by `k`
   hyperplanes, `massDelta`, the lower bound of Avis and Ramos for masses
   (`ramosBound_le_massDelta`), the bound of Mani-Levitska, Vrećica and Živaljević for masses
@@ -350,6 +347,13 @@ This package requires [`lib/`](../../lib/README.md) and
   Ziegler for two hyperplanes), `TopComb/Index/Dihedral/` (the `D₄`-equivariant theorems behind
   them), `TopComb/MassPartition/MomentCurve/` (the reference maps and `avis_ramos_measure`) and
   `TopComb/MassPartition/TestMap.lean` (the test map and `exists_orthant_equipartition_mlvz`);
+* from the library, `TopComb/MassPartition/OddEquiparting.lean`: the values `Δ(2, 3) = 5` and
+  `Δ(4, 3) = 10` of Blagojević, Frick, Haase and Ziegler (`massDelta_two_three`,
+  `massDelta_four_three`, `ramosBound_two_three`, `ramosBound_four_three`; Theorem 1.6 of
+  arXiv:1509.02959); these rest on the counts of equiparting matrices
+  (`TopComb/Combinatorics/GrayCode{,Count,Enum,Table,Values}.lean`), the reference maps for `k`
+  hyperplanes (`TopComb/MassPartition/MomentCurve/ReferenceK*.lean`) and the degree argument for
+  maps equivariant under the hyperoctahedral group (`TopComb/Index/Hyperoctahedral/`);
 * from the library, `TopComb/FairDivision/Sperner.lean` and `Pseudomanifold.lean`: Sperner
   labelings, `sperner` and `odd_ncard_fullyLabeled`;
 * from the library, `TopComb/Necklace/Splitting.lean` and `TopComb/Necklace/Alon.lean`: cut
@@ -362,7 +366,8 @@ This package requires [`lib/`](../../lib/README.md) and
   `TopComb.MassPartition.tendsto_cond_ball_orthant`, `TopComb.MassPartition.hypPoly`);
 * from the library, `TopComb/FairDivision/KKM.lean`: the KKM and dual KKM covers, the strong
   colorful KKM theorems and Gale's colorful KKM theorem; `TopComb/FairDivision/Bapat.lean`:
-  Bapat's theorem and count, proved through the oriented count (see the README of
+  Bapat's theorem and count (`exists_colorful_facet`, `factorial_le_ncard_colorful`), which
+  Theorem 3.5 and its count apply directly, proved through the oriented count (see the README of
   [`papers/1702.07325`](../1702.07325/README.md), "Beyond the paper");
 * from the library, `TopComb/Polytope/Sperner.lean`: the polytopal Sperner lemma
   `polytopal_sperner`, with the surjectivity of face-respecting maps of a convex body
@@ -408,10 +413,14 @@ package through Lean's kernel with `leanchecker`. The packages it requires have 
 library modules imported by Section 2 (`TopComb/Necklace/{Splitting,Alon}.lean`); the library
 modules behind Theorem 2.2: `TopComb/MassPartition/{Masses,TestMap,TwoHyperplanes}.lean`,
 `TopComb/MassPartition/MomentCurve/`, `TopComb/Index/Dihedral/` and
-`TopComb/Obstruction/DegreeCalculus.lean`; the library modules behind Theorem 4.1:
-`TopComb/Polytope/{Pebbles,Sperner}.lean` and `TopComb/FairDivision/Interpolation.lean`; the
-library modules `TopComb/Combinatorics/Pseudomanifold/*.lean` that the other results of Section 4
-use; and the modules behind Theorems 4.2 and 4.4:
+`TopComb/Obstruction/DegreeCalculus.lean`, and for `k = 3` the further library modules of
+arXiv:1509.02959 (`TopComb/Combinatorics/GrayCode{,Count,Enum,Table,Values}.lean`,
+`TopComb/Index/Hyperoctahedral/` but `TargetSigns.lean`, and
+`TopComb/MassPartition/OddEquiparting.lean`; its reference maps are in `MomentCurve/`); the library
+modules behind Theorem 4.1: `TopComb/Polytope/{Pebbles,Sperner}.lean` and
+`TopComb/FairDivision/Interpolation.lean`; the library modules
+`TopComb/Combinatorics/Pseudomanifold/*.lean` that the other results of Section 4 use; and the
+modules behind Theorems 4.2 and 4.4:
 `TopComb/Polytope/{Triangulation,BoundaryComplex,BoundarySphere,RainbowFacets}.lean` and the
 vendored PaperLib modules on combinatorial spheres they import.
 [`verification.log`](verification.log) is the output of a run.

@@ -1,6 +1,9 @@
 module
 
 public import TopComb.PLTop.PLVocab
+public import Mathlib.GroupTheory.CosetCover
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Topology.EMetricSpace.Paracompact
 
 @[expose] public section
 

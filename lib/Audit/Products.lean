@@ -12,6 +12,7 @@ import TopComb.Cohomology.ModTwo.CrossDetection
 import TopComb.Index.Products.Ideal
 import TopComb.Index.Products.Regular
 import TopComb.Index.Products.Spheres
+import TopComb.Index.Products.Stiefel
 
 /-! # Axiom audit of the library: Borsuk–Ulam for products of spheres
 
@@ -331,3 +332,57 @@ info: 'TopComb.hopf_heightGE' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.hopf_heightGE
+
+-- Lemma 3.2 of arXiv:1902.00935 in ideal form: ∏_{i<j} (uᵢ + uⱼ) ∉ ⟨u_i^{i+1}⟩
+-- (Index/Products/Stiefel.lean).
+#check TopComb.Products.pairProd_not_mem_span
+
+/--
+info: 'TopComb.Products.pairProd_not_mem_span' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Products.pairProd_not_mem_span
+
+-- Theorem 3.3 of arXiv:1902.00935 with the hypothesis in ideal form: zeros of (ℤ/2)^k-maps on
+-- Stiefel manifolds (Index/Products/Stiefel.lean).
+#check TopComb.Products.exists_zero_stiefel_of_not_mem_span
+
+/--
+info: 'TopComb.Products.exists_zero_stiefel_of_not_mem_span' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Products.exists_zero_stiefel_of_not_mem_span
+
+-- Zeros on Stiefel manifolds with fewer coordinates (Index/Products/Stiefel.lean).
+#check TopComb.Products.exists_zero_stiefel_le
+
+/--
+info: 'TopComb.Products.exists_zero_stiefel_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Products.exists_zero_stiefel_le
+
+-- Theorem 1.1 of arXiv:1902.00935: maps V_k(ℝ^n) → ℝ^{n-1} ⊕ ⋯ ⊕ ℝ^{n-k} have a zero
+-- (Index/Products/Stiefel.lean).
+#check TopComb.Products.exists_zero_stiefel
+
+/--
+info: 'TopComb.Products.exists_zero_stiefel' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Products.exists_zero_stiefel
+
+-- Fadell–Husseini (Theorem 3.1 of arXiv:1902.00935): maps V_k(ℝ^n) → (⊕ⱼ V_{εⱼ})^{⊕(n-k)} have a
+-- zero (Index/Products/Stiefel.lean).
+#check TopComb.Products.exists_zero_stiefel_fadellHusseini
+
+/--
+info: 'TopComb.Products.exists_zero_stiefel_fadellHusseini' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Products.exists_zero_stiefel_fadellHusseini

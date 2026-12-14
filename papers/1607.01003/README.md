@@ -82,7 +82,7 @@ this package (cited).
 | Generalized Kneser hypergraph coloring | `TopComb.KGColorable` | [`Sarkaria.lean`](../../lib/TopComb/Kneser/Sarkaria.lean) |
 | Complex defined by forbidden faces | `TopComb.Cx.avoid`, `TopComb.Cx.ofMissing` | [`Complex.lean`](../../lib/TopComb/Kneser/Complex.lean) |
 | Ambient intersection property | `TopComb.TverbergCx`, `TopComb.CxUnavoidable` | [`Ambient.lean`](../../lib/TopComb/Tverberg/Constraints/Ambient.lean) |
-| Join `C_1 * ⋯ * C_m` | `TopComb.Cx.rainbow` | [`Rainbow.lean`](../../lib/TopComb/ColoredTverberg/Rainbow.lean) |
+| Join `C_1 * ⋯ * C_m` | `TopComb.Cx.rainbow` | [`RainbowComplex.lean`](../../lib/TopComb/Tverberg/Constraints/RainbowComplex.lean) |
 | Tverberg number `N(r,d)` | `TopComb.tverbergNumber` | [`Number.lean`](../../lib/TopComb/Tverberg/Number.lean) |
 | Kříž's `r`-width `ω(G,r)` | `TopComb.krizWidth` | [`KrizWidth.lean`](../../lib/TopComb/Kneser/KrizWidth.lean) |
 | Strong general position | `TopComb.StrongGenPos` | [`Inputs.lean`](../../lib/TopComb/Prescribable/Inputs.lean) |
@@ -292,7 +292,7 @@ This package requires [`lib/`](../../lib/README.md) and
 
 * `TopComb.Kneser` and `TopComb.Tverberg.Constraints.Ambient` for the color constraints;
 * `TopComb.Tverberg.Number` for `tverbergNumber_le_iff`;
-* `TopComb.PLApprox.Unconditional` for `plApproxInput` and general position;
+* `TopComb.PLApprox.Unconditional` for `exists_isGP_isStrongGP_approx` and general position;
 * `TopComb.Kneser.Hypergraph` for the prime-power Kneser-hypergraph bounds;
 * `TopComb.ColoredTverberg.Main` for `optimal_colored_tverberg`;
 * `TopComb.Kneser.KrizWidth`, `TopComb.Kneser.SchrijverCritical` and

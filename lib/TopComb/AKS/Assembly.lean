@@ -7,15 +7,15 @@ public import TopComb.AKS.Model
 @[expose] public section
 
 /-!
-# Assembly: `AKSInput` from a signed binomial identity
+# Assembly: `AKSStatement` from a signed binomial identity
 
 Suppose a finite set `S` of steps carries sizes `kk s ∈ [1, r - 1]`, distinct angles
 `θ s ∈ (0, π)`, and flags `tw s` with `1 + ∑ₛ ±C(r, kk s) = 0` (`+` iff `tw s`). Then the
 push map on `V = W_r ⊕ W_r` with the points `y_{s,A}` gives an equivariant self-map of `S(V)` of
 degree `0`, which is null-homotopic (Hopf), and [AKS, Lemma 3.1] (`Extension.lean`) gives the
-`𝔖_r`-map required by `AKSInput r`.
+`𝔖_r`-map required by `AKSStatement r`.
 
-* `aks_of_steps`: the conclusion of `AKSInput r` from such step data.
+* `aks_of_steps`: the conclusion of `AKSStatement r` from such step data.
 -/
 
 noncomputable section
@@ -87,7 +87,7 @@ theorem sum_const_choose (r k : ℕ) (c : ℤ) :
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_finset_len, Fintype.card_fin, nsmul_eq_mul,
     mul_comm]
 
-/-- **`AKSInput` from step data.** -/
+/-- **`AKSStatement` from step data.** -/
 theorem aks_of_steps (hr : 2 ≤ r) {S : Type} [Fintype S] (kk : S → ℕ) (θ : S → ℝ) (tw : S → Bool)
     (hk : ∀ s, 1 ≤ kk s ∧ kk s < r) (hθ : ∀ s, 0 < θ s ∧ θ s < Real.pi) (hinj : Function.Injective θ)
     (hsum : 1 + ∑ s, (if tw s then 1 else -1) * (r.choose (kk s) : ℤ) = 0)

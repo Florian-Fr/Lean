@@ -1,6 +1,7 @@
 module
 
 public import TopComb.PL.Intersection
+public import Mathlib.LinearAlgebra.Dimension.Finrank
 
 @[expose] public section
 
@@ -24,8 +25,8 @@ Encoding:
   `DimLE (coinSet f ρ) (∑ⱼ dim ρⱼ - (m - 1) d)`.
 
 A simplexwise-affine map with generic vertex images (on some subdivision) is strongly in general
-position; this is part of `PLApproxInput` (proved: `plApproxInput`). An injective map is strongly
-in general position (`isStrongGP_of_injOn`).
+position; this is part of `PLApproxStatement` (proved: `exists_isGP_isStrongGP_approx`). An
+injective map is strongly in general position (`isStrongGP_of_injOn`).
 
 The consequence used for [paper, Thm. 6.1] (`IsStrongGP.eq_of_mem_interPts`): if all faces of
 `K` have dimension `≤ d - 2`, an `r`-fold coincidence on a top cell (`∑ dim σᵢ = (r-1)d`) has no

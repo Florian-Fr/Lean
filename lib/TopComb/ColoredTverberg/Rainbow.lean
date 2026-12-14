@@ -1,11 +1,14 @@
 module
 
 public import TopComb.PL.Cochain
+public import TopComb.Tverberg.Constraints.RainbowComplex
 
 @[expose] public section
 
 /-!
 # Rainbow complexes and the standard BMZ coloring
+
+The rainbow complex `Cx.rainbow col` is in `Tverberg/Constraints/RainbowComplex.lean`.
 
 The ordinary color classes have `r - 1` consecutive vertices. The final vertex has its own
 color. The definition of a special cell includes the deleted-product cell conditions; its
@@ -18,18 +21,6 @@ noncomputable section
 open Finset
 
 namespace TopComb
-
-/-- The complex of nonempty sets on which the coloring is injective. -/
-def Cx.rainbow {N : ℕ} {ι : Type*} (col : Fin (N + 1) → ι) : Cx N where
-  faces := {σ | σ.Nonempty ∧ Set.InjOn col (σ : Set (Fin (N + 1)))}
-  nonempty_of_mem _ h := h.1
-  down_closed _ h _ hsub hne := ⟨hne, h.2.mono hsub⟩
-
-@[simp]
-theorem Cx.mem_rainbow_faces {N : ℕ} {ι : Type*} {col : Fin (N + 1) → ι}
-    {σ : Finset (Fin (N + 1))} :
-    σ ∈ (Cx.rainbow col).faces ↔ σ.Nonempty ∧ Set.InjOn col (σ : Set (Fin (N + 1))) :=
-  Iff.rfl
 
 /-- The standard BMZ coloring: consecutive blocks of `r - 1` vertices, then one singleton. -/
 def bmzCol (r d : ℕ) (v : Fin ((r - 1) * (d + 1) + 1)) : Fin (d + 2) :=
@@ -155,6 +146,26 @@ theorem card_bmzCol_fiber {r d : ℕ} (hr : 2 ≤ r) (c : Fin (d + 1)) :
     simpa using bmzCol_eq_castSucc_iff hr c v
   rw [hset, card_image_of_injective _ (bmzVertex_injective r d c)]
   simp
+
+/-- **A row missing a color.** If a color has fewer than `r` vertices, such as an ordinary
+color of `bmzCol r d` (`card_bmzCol_fiber`), one of `r` pairwise disjoint rows misses it: distinct
+rows would need distinct vertices of that color. -/
+theorem exists_row_missing_color {α κ : Type*} [Fintype α] [DecidableEq κ] {r : ℕ}
+    (col : α → κ) {c : κ} (hc : (univ.filter fun v => col v = c).card < r)
+    (μ : Fin r → Finset α) (hdisj : ∀ i j, i ≠ j → Disjoint (μ i) (μ j)) :
+    ∃ i, ∀ v ∈ μ i, col v ≠ c := by
+  by_contra h
+  push Not at h
+  choose v hv hcol using h
+  have hinj : Function.Injective v := by
+    intro i j hij
+    by_contra hne
+    exact disjoint_left.mp (hdisj i j hne) (hv i) (hij ▸ hv j)
+  have hcard := card_le_card_of_injOn v
+    (s := univ) (t := univ.filter fun v => col v = c)
+    (fun i _ => mem_filter.mpr ⟨mem_univ _, hcol i⟩) hinj.injOn
+  rw [card_univ, Fintype.card_fin] at hcard
+  omega
 
 /-- The special coincidence cells of the BMZ reference map. -/
 def IsBMZSpecial (r d : ℕ)

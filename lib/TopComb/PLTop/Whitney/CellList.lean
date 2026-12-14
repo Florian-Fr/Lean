@@ -83,15 +83,20 @@ theorem ChainOK.get {l : List (Cell d p q)} {a b : ℝ} {Ma Mb : Matrix (Fin d) 
     · obtain ⟨a1, a2, a3, a4, a5⟩ := ihk k (by simpa using hk)
       exact ⟨a1, a2, a3, fun hk' => a4 (by simpa using hk'), fun hk' => a5 (by simpa using hk')⟩
 
-/-- **A good chain of cells from `0` to `1` gives a step frame whose pushed collar misses
-`G(K)`.** -/
-theorem exists_steps_of_chainOK {K : Set (Fin q → ℝ)} (hK : IsCompact K)
-    (hGc : ContinuousOn G K) (hinj : InjOn G K) (hγ : ContinuousOn γ (Icc 0 1))
-    (hγK : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ K) {l : List (Cell d p q)}
-    {P₀ P₁ : Matrix (Fin d) (Fin p) ℝ} (hl : ChainOK h G γ l 0 1 P₀ P₁) :
-    ∃ S : Steps d p, S.N₀ = P₀ ∧ S.Nend = P₁ ∧ (∀ k, 0 < S.a k ∧ S.a k < S.b k ∧ S.b k < 1) ∧
-      ∃ r₀ > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ z : Fin p → ℝ, z ≠ 0 → ‖z‖ ≤ r₀ → (∀ i, |z i| ≤ 1) →
-        ∀ v ∈ K, G v ≠ G (γ s) + S.disp s z := by
+/-- **The cells of a good chain from `0` to `1`, as sequences.** The parameters `σ k`, frames
+`M k`, columns `col k` and cell data `C k` of the `R` cells of the chain, with `σ` increasing
+from `0` to `1`, consecutive frames differing in one column, and every cell good; the step frame
+`stepsOfCells R σ M col` starts at `P₀` and ends at `P₁`; the `k`-th cell is a cell of the list.
+(The common preparation of `exists_steps_of_chainOK`, `exists_steps_margin_of_chainOK` and
+`Push.exists_steps_track`.) -/
+theorem exists_cells_of_chainOK {l : List (Cell d p q)} {P₀ P₁ : Matrix (Fin d) (Fin p) ℝ}
+    (hl : ChainOK h G γ l 0 1 P₀ P₁) :
+    ∃ (R : ℕ) (σ : ℕ → ℝ) (M : ℕ → Matrix (Fin d) (Fin p) ℝ) (col : ℕ → Fin p)
+      (C : ℕ → CellData d q), σ 0 = 0 ∧ σ R = 1 ∧ (∀ k < R, σ k < σ (k + 1)) ∧
+      (∀ k < R, EqOffCol (M k) (M (k + 1)) (col k)) ∧
+      (∀ k < R, CellGood h G γ (σ k) (σ (k + 1)) (M k) (M (k + 1)) (C k)) ∧
+      (stepsOfCells R σ M col).N₀ = P₀ ∧ (stepsOfCells R σ M col).Nend = P₁ ∧ 0 < R ∧
+      ∀ k < R, ∃ c ∈ l, σ k = c.s₀ ∧ M k = c.M₀ ∧ σ (k + 1) = c.s₁ ∧ M (k + 1) = c.M₁ := by
   obtain ⟨hk, h0, hnil⟩ := hl.get
   have hlen : 0 < l.length := by
     rcases Nat.eq_zero_or_pos l.length with h' | h'
@@ -132,12 +137,25 @@ theorem exists_steps_of_chainOK {K : Set (Fin q → ℝ)} (hK : IsCompact K)
     intro k hk'
     rw [(hσk k hk').1, (hσ1 k hk').1, (hσk k hk').2.1, (hσ1 k hk').2, (hσk k hk').2.2.2]
     exact (hk k hk').2.2.1
-  obtain ⟨hab, r₀, hr₀, hcol'⟩ := collar_of_cells h hK hGc hinj hγ hγK hσ0 hσR hσ hcol hcell
-  refine ⟨stepsOfCells R σ M col, hM0, ?_, hab, r₀, hr₀, hcol'⟩
+  refine ⟨R, σ, M, col, C, hσ0, hσR, hσ, hcol, hcell, hM0, ?_, hlen, fun k hk =>
+    ⟨l[k]'hk, List.getElem_mem _, (hσk k hk).1, (hσk k hk).2.1, (hσ1 k hk).1, (hσ1 k hk).2⟩⟩
   have := mix_stepsOfCells (σ := σ) hcol (show R - 1 < R by omega) (fun _ => 1)
     (fun _ _ => rfl) (fun k' hk' => absurd hk' (by omega))
   rw [sub_self, zero_smul, zero_add, one_smul, Nat.sub_add_cancel hlen, hMR] at this
   exact this
+
+/-- **A good chain of cells from `0` to `1` gives a step frame whose pushed collar misses
+`G(K)`.** -/
+theorem exists_steps_of_chainOK {K : Set (Fin q → ℝ)} (hK : IsCompact K)
+    (hGc : ContinuousOn G K) (hinj : InjOn G K) (hγ : ContinuousOn γ (Icc 0 1))
+    (hγK : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ K) {l : List (Cell d p q)}
+    {P₀ P₁ : Matrix (Fin d) (Fin p) ℝ} (hl : ChainOK h G γ l 0 1 P₀ P₁) :
+    ∃ S : Steps d p, S.N₀ = P₀ ∧ S.Nend = P₁ ∧ (∀ k, 0 < S.a k ∧ S.a k < S.b k ∧ S.b k < 1) ∧
+      ∃ r₀ > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ z : Fin p → ℝ, z ≠ 0 → ‖z‖ ≤ r₀ → (∀ i, |z i| ≤ 1) →
+        ∀ v ∈ K, G v ≠ G (γ s) + S.disp s z := by
+  obtain ⟨R, σ, M, col, C, hσ0, hσR, hσ, hcol, hcell, hN₀, hNend, -⟩ := exists_cells_of_chainOK hl
+  obtain ⟨hab, r₀, hr₀, hcol'⟩ := collar_of_cells h hK hGc hinj hγ hγK hσ0 hσR hσ hcol hcell
+  exact ⟨stepsOfCells R σ M col, hN₀, hNend, hab, r₀, hr₀, hcol'⟩
 
 /-- The cell data of a ball on which `G` is a single affine map. -/
 def CellData.single (c : Fin q → ℝ) (ρ : ℝ) (A : (Fin q → ℝ) →ᴬ[ℝ] (Fin d → ℝ)) :

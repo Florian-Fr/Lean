@@ -735,7 +735,7 @@ their axiom guards are in `../../lib/Audit/` (`Index.lean`, `Cohomology.lean`,
 
 #check TopComb.Rips.kabatiansky_levenshtein  -- in lib; axiom guard in ../../lib/Audit/
 
-#check TopComb.Rips.codeInput  -- in lib; axiom guard in ../../lib/Audit/
+#check TopComb.Rips.eventually_card_le_of_code  -- in lib; axiom guard in ../../lib/Audit/
 
 /-! ### Section 5.6: (51) and the 1.321^d example -/
 

@@ -221,7 +221,7 @@ theorem not_hypergraphColorable_of_box_connected (H : Set (Finset V))
     ¬ HypergraphColorable H c := by
   intro hc
   obtain ⟨g, hg⟩ := exists_linear_boxMap_of_colorable H hH hc
-  exact not_isNConnected_of_map_Wne hpp (Volovikov.volovikovInput r c)
+  exact not_isNConnected_of_map_Wne hpp (Volovikov.not_equivariant_of_isNConnected r c)
     (g := fun x : boxSpace r H => g x.val)
     (g.continuous_of_finiteDimensional.comp continuous_subtype_val)
     (fun x => hg.mapsTo x.property)

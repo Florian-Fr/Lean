@@ -22,7 +22,7 @@ guards from that paper's `Audit.lean`. -/
 -- SphericalCodes/FixedAngle.lean).
 #check TopComb.Zonal.sphere_lp
 #check TopComb.Rips.kabatiansky_levenshtein
-#check TopComb.Rips.codeInput
+#check TopComb.Rips.eventually_card_le_of_code
 
 /-- info: 'TopComb.Zonal.sphere_lp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -32,6 +32,6 @@ guards from that paper's `Audit.lean`. -/
 #guard_msgs in
 #print axioms TopComb.Rips.kabatiansky_levenshtein
 
-/-- info: 'TopComb.Rips.codeInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopComb.Rips.eventually_card_le_of_code' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms TopComb.Rips.codeInput
+#print axioms TopComb.Rips.eventually_card_le_of_code

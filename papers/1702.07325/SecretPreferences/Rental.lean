@@ -9,6 +9,7 @@ public import Mathlib.Topology.Order.DenselyOrdered
 @[expose] public section
 
 -- The paper uses the set-valued coordinate model of the standard simplex.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 /-!

@@ -8,8 +8,9 @@ public import TopComb.ColoredTverberg.Main
 /-!
 # Section 9: optimal colored Tverberg and the colored dimension theorem
 
-The optimal colored Tverberg theorem is proved in the shared library (`bmzInput`).
-It discharges the BMZ input in the dimension-constrained conclusion.
+The optimal colored Tverberg theorem is proved in the shared library
+(`exists_colored_tverberg_partition`). It discharges the BMZ input in the dimension-constrained
+conclusion.
 -/
 
 noncomputable section
@@ -26,7 +27,7 @@ theorem theorem_9_1 {r d N c : ℕ} (hr : Nat.Prime r)
     (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f (Simplex N)) :
     ∃ σ : Fin r → Finset (Fin (N + 1)), IsTvPartition f σ ∧
       ∀ i, Set.InjOn col (σ i : Set (Fin (N + 1))) :=
-  bmzInput hr d N c hN col hcol f hf
+  exists_colored_tverberg_partition hr d N c hN col hcol f hf
 
 /-- **Theorem 9.3**, from the optimal colored Tverberg theorem
 in target dimension `d+1`. -/
@@ -37,6 +38,7 @@ theorem theorem_9_3 {r d k N c : ℕ} (hr : Nat.Prime r)
     (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f (Simplex N)) :
     ∃ σ : Fin r → Finset (Fin (N + 1)), IsTvPartition f σ ∧
       (∀ i, Set.InjOn col (σ i : Set _)) ∧ ∀ i, (σ i).card ≤ k + 1 :=
-  exists_bmz_dimension_bound hr.two_le (bmzInput hr (d + 1)) hk hN col hcol f hf
+  exists_bmz_dimension_bound hr.two_le (exists_colored_tverberg_partition hr (d + 1)) hk hN col hcol
+    f hf
 
 end TverbergConstraints

@@ -1,6 +1,7 @@
 module
 
 public import FewVertices.Defs
+public import TopComb.Kneser.Family
 public import TopComb.Tverberg.Tverberg
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
@@ -225,41 +226,15 @@ theorem thm6 {d k : ℕ} (F : Set (Finset (Fin (d+k+2))))
 
 /-- The Kneser graph has one vertex per forbidden set and edges joining
 distinct disjoint sets. -/
-def kneserGraph {n : ℕ} (F : Set (Finset (Fin n))) : SimpleGraph F where
-  Adj a b := a ≠ b ∧ Disjoint a.val b.val
-  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩
-  loopless := ⟨fun _ h => h.1 rfl⟩
+def kneserGraph {n : ℕ} (F : Set (Finset (Fin n))) : SimpleGraph F :=
+  TopComb.kneserGraph F
 
 /-- For a family of nonempty sets, proper colorings of its Kneser graph
 are equivalent to covers by intersecting color classes. -/
 theorem colorable_iff_intersecting_cover {n k : ℕ} {F : Set (Finset (Fin n))} (hne : ∅ ∉ F) :
     (kneserGraph F).Colorable k ↔
-      ∃ C : Fin k → Set (Finset (Fin n)), (∀ i, (C i).Intersecting) ∧ F = ⋃ i, C i := by
-  classical
-  constructor
-  · rintro ⟨c⟩
-    let C (i : Fin k) := {s | ∃ hs : s ∈ F, c ⟨s, hs⟩ = i}
-    refine ⟨C, ?_, ?_⟩
-    · rintro i s ⟨hs, cs⟩ t ⟨ht, ct⟩ disj
-      have ne : s ≠ t := by
-        rintro rfl
-        have empty : s = ∅ := disjoint_self.mp disj
-        exact hne (empty ▸ hs)
-      exact c.valid (show (kneserGraph F).Adj ⟨s, hs⟩ ⟨t, ht⟩ from
-        ⟨fun h => ne (congrArg Subtype.val h), disj⟩) (cs.trans ct.symm)
-    · ext s
-      constructor
-      · intro hs
-        exact Set.mem_iUnion.mpr ⟨c ⟨s, hs⟩, hs, rfl⟩
-      · intro hs
-        obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hs
-        exact hi.choose
-  · rintro ⟨C, intersecting, cover⟩
-    have has (s : F) : ∃ i, s.val ∈ C i := Set.mem_iUnion.mp (cover ▸ s.property)
-    choose color mem using has
-    refine ⟨SimpleGraph.Coloring.mk color ?_⟩
-    intro a b adj same
-    exact intersecting (color b) (same ▸ mem a) (mem b) adj.2
+      ∃ C : Fin k → Set (Finset (Fin n)), (∀ i, (C i).Intersecting) ∧ F = ⋃ i, C i :=
+  TopComb.colorable_iff_intersecting_cover hne
 
 /-- The coloring form of Sarkaria's theorem for a loopless Kneser graph. -/
 theorem thm6_colorable {d k : ℕ} (F : Set (Finset (Fin (d+k+2)))) (hne : ∅ ∉ F)

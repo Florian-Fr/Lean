@@ -48,7 +48,7 @@ information in machine-readable form.
 | Theorem 8.1, Lemma 8.2, Corollary 8.3 | `theorem_8_1`, `lemma_8_2`, `corollary_8_3` | [`Results/Final.lean`](AdmissiblePrescribable/Results/Final.lean) |
 | Theorem 8.4 | `theorem_8_4`, `theorem_8_4_unbalanced` | [`Results/Final.lean`](AdmissiblePrescribable/Results/Final.lean) |
 | Theorem 9.1 (Pór, cited) | `theorem_9_1`, `TopComb.por_occurs`, `TopComb.por_not_occurs`, `TopComb.por_iff` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean), [`Por/Theorem.lean`](../../lib/TopComb/Por/Theorem.lean) |
-| Theorem 9.1, density form used by Theorem 9.2 | `TopComb.porInput` | [`Por/Main.lean`](../../lib/TopComb/Por/Main.lean) |
+| Theorem 9.1, density form used by Theorem 9.2 | `TopComb.exists_dense_occurs_of_colorful` | [`Por/Main.lean`](../../lib/TopComb/Por/Main.lean) |
 | Problem 9.3, balanced tuples and `r = 2` | `problem_9_3_of_balanced`, `problem_9_3_iff_of_balanced`, `problem_9_3_two` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean) |
 | Remark before Problem 9.3, optimality | `problem_9_3_optimal`, `problem_9_3_balanced_optimal`, `TopComb.exists_sarkaria_config_two` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean), [`Tverberg/Constraints/Sarkaria.lean`](../../lib/TopComb/Tverberg/Constraints/Sarkaria.lean) |
 | Theorems 9.4, 9.5 | `theorem_9_4`, `theorem_9_5` | [`Results/Final.lean`](AdmissiblePrescribable/Results/Final.lean) |
@@ -57,7 +57,7 @@ information in machine-readable form.
 | §9.1, orbits of `(ℤ/p)^α` | `theorem_9_7_elementaryAbelian` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean), [`Results/ElementaryAbelian.lean`](AdmissiblePrescribable/Results/ElementaryAbelian.lean) |
 | §9.1, orbits in `C_{2r}^{*k}` | `theorem_9_7_cycleJoin`, `TopComb.isConnBelow_poly_cycPre`, `TopComb.exists_mem_J_not_mem_CycleJoin` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean), [`Spaces/CycleJoin.lean`](../../lib/TopComb/Spaces/CycleJoin.lean) |
 | §9.1, Basu–Ghosh (cited), `d ≥ 4` | `theorem_9_8_basuGhosh` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean) |
-| §9.1, Avvakumov–Karasev–Skopenkov (cited) | `TopComb.AKS.aksInput` | [`AKS/General.lean`](../../lib/TopComb/AKS/General.lean) |
+| §9.1, Avvakumov–Karasev–Skopenkov (cited) | `TopComb.AKS.exists_srMap_offDiag_of_not_isPrimePow` | [`AKS/General.lean`](../../lib/TopComb/AKS/General.lean) |
 | Skopenkov's Theorem 4.1 (cited) | `TopComb.mwPosInput`, `AdmissiblePrescribable.MWPos.mwInput_all` | [`MW/Main/LMLFinal.lean`](../../lib/TopComb/MW/Main/LMLFinal.lean), [`MWPos/LMLFinal.lean`](AdmissiblePrescribable/MWPos/LMLFinal.lean) |
 
 **Not formalized:** Problem 9.3 in general, an open problem (it is a definition, see
@@ -76,7 +76,7 @@ for `r` with two distinct prime divisors, an open problem stated informally.
 | `W_r^{⊕d}`, its unit sphere, supports | `TopComb.W`, `TopComb.SW`, `TopComb.supp` | [`Basic/Defs.lean`](../../lib/TopComb/Basic/Defs.lean) |
 | simplex `Δ_N`, deleted product, deleted join | `TopComb.Simplex`, `TopComb.X`, `TopComb.J` | [`Basic/Defs.lean`](../../lib/TopComb/Basic/Defs.lean) |
 | cones, joins, realizations, `k₁` | `TopComb.Cone`, `TopComb.Join`, `TopComb.Realization`, `TopComb.k1` | [`Basic/Defs.lean`](../../lib/TopComb/Basic/Defs.lean) |
-| inputs of Özaydin and Avvakumov–Karasev–Skopenkov | `TopComb.OzaydinInput`, `TopComb.AKSInput` | [`Basic/Defs.lean`](../../lib/TopComb/Basic/Defs.lean) |
+| inputs of Özaydin and Avvakumov–Karasev–Skopenkov | `TopComb.OzaydinStatement`, `TopComb.AKSStatement` | [`Basic/Defs.lean`](../../lib/TopComb/Basic/Defs.lean) |
 | objects of Theorem 1.3, model of `hocolim(G)` | `AdmissiblePrescribable.Q`, `AdmissiblePrescribable.Y`, `AdmissiblePrescribable.Hocolim`, `AdmissiblePrescribable.hAct`, `AdmissiblePrescribable.cellDim` | [`Statement.lean`](AdmissiblePrescribable/Statement.lean) |
 | Bousfield–Kan model of `hocolim(G)` | `AdmissiblePrescribable.HocolimG` | [`Spaces/BKModel.lean`](AdmissiblePrescribable/Spaces/BKModel.lean) |
 | simplicial complexes, `Π`, `Σ` | `TopComb.Cx`, `TopComb.PiK`, `TopComb.SigmaK` | [`Prescribable/Defs.lean`](../../lib/TopComb/Prescribable/Defs.lean) |
@@ -152,10 +152,10 @@ vectors `(1, xᵢ) ∈ ℝ^{d+1}`, cut to their first `p` coordinates, are linea
 (`TopComb.GP`, `TopComb.lift`). This is a finite family of polynomial conditions, and the generic
 sequences of every length are dense (`TopComb.dense_generic`). The second half is proved for
 generic sequences of every length, in particular for arbitrarily long ones. This reading is
-confirmed by the author. Theorem 9.2 uses the consequence `TopComb.PorInput` of the first half: for
-every colorful partition there is a length `M` such that the sequences of `M` points in which it
-occurs are dense (`TopComb.porInput`); this form of the theorem, as Theorem 9.2 uses it, is
-confirmed by the author.
+confirmed by the author. Theorem 9.2 uses the consequence `TopComb.PorStatement` of the first half:
+for every colorful partition there is a length `M` such that the sequences of `M` points in which it
+occurs are dense (`TopComb.exists_dense_occurs_of_colorful`); this form of the theorem, as Theorem
+9.2 uses it, is confirmed by the author.
 
 **Remark before Problem 9.3.** The paper remarks that `(r−1)(d+2)+1` points are optimal for
 balanced tuples. `problem_9_3_optimal` proves that fewer points do not suffice for every tuple with
@@ -238,24 +238,28 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   the PL topology of Lemma 5.1, Theorem 6.1 and Lemma 6.2; `MW/` for Skopenkov's theorem
   (`MWPosInput`); `Obstruction/`, `DiffCochain/` for tom Dieck's obstruction theory. This package
   holds the paper's own results and the model of `hocolim(G)` of Theorem 1.3;
-* from the library, Özaydin's theorem for prime powers, via Volovikov's theorem: `ozaydinInput`,
-  `Volovikov.volovikovInput` (namespace `TopComb`, as in the following items);
-* Avvakumov–Karasev–Skopenkov, Theorem 2.2 (`r` not a prime power): `AKS.aksInput`;
-* Özaydin's `ℤ/r`-map for composite `r`: `ozaydinCyclicInput`;
-* Pór's theorem: `por_occurs`, `por_not_occurs` and the density form `porInput`, with the
-  stretched moment curve (`colorful_of_occurs_stretchedPts`);
+* from the library, Özaydin's theorem for prime powers, via Volovikov's theorem:
+  `not_exists_srMap_of_isPrimePow`, `Volovikov.not_equivariant_of_isNConnected` (namespace
+  `TopComb`, as in the following items);
+* Avvakumov–Karasev–Skopenkov, Theorem 2.2 (`r` not a prime power):
+  `AKS.exists_srMap_offDiag_of_not_isPrimePow`;
+* Özaydin's `ℤ/r`-map for composite `r`: `exists_cyclic_equivariant_map_of_not_prime`;
+* Pór's theorem: `por_occurs`, `por_not_occurs` and the density form
+  `exists_dense_occurs_of_colorful`, with the stretched moment curve
+  (`colorful_of_occurs_stretchedPts`);
 * Sarkaria's configuration: `exists_sarkaria_config_two`;
 * Dold's theorem for free representations: `exists_eq_zero_of_freeRepresentation`;
 * the joins `C_{2r}^{*k}` of cycles: `CycleJoin`, `isConnBelow_poly_cycPre`;
-* Perles–Sigron strong general position: `perlesSigronInput`;
-* tom Dieck, obstruction theory (II.3.10) and difference cochains (II.3.14): `obstructionInput`,
-  `differenceCochainInput`;
-* PL approximation in strong general position: `plApproxInput`, from a Core Lemma,
-  `transverseInput`, via Brakensiek–Gopi–Makam;
+* Perles–Sigron strong general position: `exists_strongGenPos`;
+* tom Dieck, obstruction theory (II.3.10) and difference cochains (II.3.14):
+  `isEqCoboundary_phi_of_exists_srMap`, `exists_difference_cochain`;
+* PL approximation in strong general position: `exists_isGP_isStrongGP_approx`, from a Core Lemma,
+  `dense_transverseAt`, via Brakensiek–Gopi–Makam;
 * Avvakumov–Mabillard–Skopenkov–Wagner, Lemma 2.1 (a), (b) (= Lemma 6.2): `surgeryCone`,
   `whitneyCone`, in the forms Theorem 6.1 uses;
-* Rourke–Sanderson, regular neighbourhoods and relative general position: `regNbhdConeInput`,
-  `gpExtendInput`, `gpApproxRelInput`, for the polyhedra that occur;
+* Rourke–Sanderson, regular neighbourhoods and relative general position:
+  `exists_regNbhd_of_isConeDisk`, `exists_pl_extension_into_ball`, `exists_gpOn_approx_rel`, for the
+  polyhedra that occur;
 * Skopenkov, Theorem 4.1, case `∑ dᵢ > (r-1)d`: `mwPosInput`;
 * TauCeti for PL maps, triangulations, singular and local homology; the revisions pinned in the
   library's `lakefile.toml` are those used by `google-deepmind/formal-papers`;

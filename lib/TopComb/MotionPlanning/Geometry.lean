@@ -82,10 +82,8 @@ theorem IsPositive.last_nonneg {n : ℕ} {x : Vec (n + 1)} (h : IsPositive x) :
   · exact hi.le
   · rw [hz _ hlt]
 
-theorem sphere_ne_zero {n : ℕ} (x : Sphere n) : (x : Vec (n + 1)) ≠ 0 := by
-  have h : ‖(x : Vec (n + 1))‖ = 1 := mem_sphere_zero_iff_norm.mp x.property
-  intro hzero
-  simp [hzero] at h
+theorem sphere_ne_zero {n : ℕ} (x : Sphere n) : (x : Vec (n + 1)) ≠ 0 :=
+  ne_zero_of_mem_unit_sphere x
 
 theorem sphere_positive_or_neg {n : ℕ} (x : Sphere n) :
     IsPositive (x : Vec (n + 1)) ∨ IsPositive (-x : Sphere n).val := by

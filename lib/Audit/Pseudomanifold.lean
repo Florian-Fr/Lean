@@ -12,11 +12,12 @@ import TopComb.Combinatorics.Pseudomanifold.PathFollowing
 
 Prints the principal statements of `TopComb/Combinatorics/Pseudomanifold/` (`Basic.lean`,
 `Carried.lean`, `Stacking.lean`, `Rainbow.lean`, `Barycentric.lean`, `KKM.lean`,
-`PathFollowing.lean`: pseudomanifolds with connected links, carried subdivisions and Sperner
-colorings, stacking, and the bounds on rainbow facets of arXiv:1701.04955, Section 4) and checks
-that each depends on no axioms beyond `propext`, `Classical.choice` and `Quot.sound` (in particular
-on no `sorryAx`). Run with `lake env lean -DwarningAsError=true Audit/Pseudomanifold.lean`. The
-file imports only the modules of the results it checks, not the root `TopComb`. -/
+`PathFollowing.lean`, `Bridge.lean`: pseudomanifolds with connected links, carried subdivisions
+and Sperner colorings, stacking, and the bounds on rainbow facets of arXiv:1701.04955, Section 4)
+and checks that each depends on no axioms beyond `propext`, `Classical.choice` and `Quot.sound`
+(in particular on no `sorryAx`). Run with
+`lake env lean -DwarningAsError=true Audit/Pseudomanifold.lean`. The file imports only the
+modules of the results it checks, not the root `TopComb`. -/
 
 #check TopComb.Pseudomanifold.IsCarriedSubdivision.odd_ncard_rainbow
 /-- info: 'TopComb.Pseudomanifold.IsCarriedSubdivision.odd_ncard_rainbow' depends on axioms: [propext, Classical.choice, Quot.sound] -/

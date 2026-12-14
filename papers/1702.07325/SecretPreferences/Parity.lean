@@ -16,6 +16,7 @@ a pseudomanifold whose boundary is triangulated by the coordinate facets
 -/
 
 -- The paper uses Mathlib's set of barycentric coordinates.
+-- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
 set_option linter.deprecated false
 
 namespace SecretPreferences

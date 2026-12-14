@@ -2,13 +2,14 @@ module
 
 public import TopComb.Prescribable.Inputs
 public import Mathlib.GroupTheory.CosetCover
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 @[expose] public section
 
 /-!
 # Strong general position exists (Perles–Sigron)
 
-We prove `PerlesSigronInput n` for every `n`: for every `m` there are `m` points
+We prove `PerlesSigronStatement n` for every `n`: for every `m` there are `m` points
 `p : Fin m → ℝ^n` in strong general position (`StrongGenPos`), i.e. for pairwise disjoint index
 sets `S₁, …, S_k` the affine hulls `aff p(Sᵢ)` meet in codimension
 `min (∑ᵢ codim aff p(Sᵢ)) (n + 1)` (the empty set having codimension `n + 1`). As a consequence,
@@ -409,8 +410,10 @@ end StrongGP
 open StrongGP
 
 /-- **Perles–Sigron**: for every `m` there are `m` points in `ℝ^n` in strong general position. -/
-theorem perlesSigronInput (n : ℕ) : PerlesSigronInput n := fun m => by
+theorem exists_strongGenPos (n : ℕ) : PerlesSigronStatement n := fun m => by
   obtain ⟨P, hP, hL⟩ := exists_linSGP n m
   exact ⟨_, strongGenPos_of_linSGP hP hL⟩
+
+@[deprecated (since := "2026-12-13")] alias perlesSigronInput := exists_strongGenPos
 
 end TopComb

@@ -24,7 +24,7 @@ machine-readable form.
 | §2, prescribable tuples have `dᵢ ≥ ⌊d/2⌋` | `half_le_of_affPrescribableEq`, `half_le_of_topPrescribableEq` | [`Remarks.lean`](AffineTverbergType/Remarks.lean) |
 | §2, the AP conjecture for `r = 2` | `apConj_two` | [`Remarks.lean`](AffineTverbergType/Remarks.lean) |
 | Conjecture 2.3 (Bukh–Loh–Nivasch), proved by Pór | `conjecture_2_3`, `TopComb.por_occurs`, `TopComb.por_not_occurs` | [`Remarks.lean`](AffineTverbergType/Remarks.lean), [`Por/Theorem.lean`](../../lib/TopComb/Por/Theorem.lean) |
-| Conjecture 2.3, density form of the first half | `TopComb.porInput` | [`Por/Main.lean`](../../lib/TopComb/Por/Main.lean) |
+| Conjecture 2.3, density form of the first half | `TopComb.exists_dense_occurs_of_colorful` | [`Por/Main.lean`](../../lib/TopComb/Por/Main.lean) |
 | Conjecture 2.3, continuous relaxation is false | `corollary_2_9_not_topBLN` | [`Section2.lean`](AffineTverbergType/Section2.lean) |
 | Theorem 2.5 | `theorem_2_5` | [`Section2.lean`](AffineTverbergType/Section2.lean) |
 | Theorem 2.7 | `theorem_2_7`, `affAPConjEq`, `affPrescribableEq_of_bounds` | [`Section2.lean`](AffineTverbergType/Section2.lean) |
@@ -42,7 +42,7 @@ machine-readable form.
 | Remark after Corollary 2.13 (BFZ, cited) | `corollary_2_13_not_isPrimePow` | [`Remarks.lean`](AffineTverbergType/Remarks.lean) |
 | Theorem 3.1 (Jojić–Vrećica–Živaljević, cited) | `theorem_3_1`, `TopComb.isShellable_multiChessCx` | [`Chessboard.lean`](AffineTverbergType/Chessboard.lean), [`Chessboard/Shelling.lean`](../../lib/TopComb/Combinatorics/Chessboard/Shelling.lean) |
 | Theorem 3.2 (Jojić–Vrećica–Živaljević, cited) | `theorem_3_2`, `theorem_3_2_sigmaCx`, `TopComb.isShellable_symmetricMultiChessCx`, `TopComb.isShellable_sigmaCx` | [`SymmetricChessboard.lean`](AffineTverbergType/SymmetricChessboard.lean), [`Chessboard/SymmetricShelling.lean`](../../lib/TopComb/Combinatorics/Chessboard/SymmetricShelling.lean), [`Chessboard/SigmaBridge.lean`](../../lib/TopComb/Combinatorics/Chessboard/SigmaBridge.lean) |
-| Lemma 3.3 (Volovikov, cited) | `lemma_3_3`, `TopComb.exists_eq_zero_of_representation`, `TopComb.Volovikov.volovikovInput` | [`Remarks.lean`](AffineTverbergType/Remarks.lean), [`Volovikov/Representation.lean`](../../lib/TopComb/Volovikov/Representation.lean), [`Volovikov/Assembly.lean`](../../lib/TopComb/Volovikov/Assembly.lean) |
+| Lemma 3.3 (Volovikov, cited) | `lemma_3_3`, `TopComb.exists_eq_zero_of_representation`, `TopComb.Volovikov.not_equivariant_of_isNConnected` | [`Remarks.lean`](AffineTverbergType/Remarks.lean), [`Volovikov/Representation.lean`](../../lib/TopComb/Volovikov/Representation.lean), [`Volovikov/Assembly.lean`](../../lib/TopComb/Volovikov/Assembly.lean) |
 | Theorem 3.4 | `theorem_3_4` | [`Section3.lean`](AffineTverbergType/Section3.lean) |
 | Theorem 4.1 (Soberón, cited) | `theorem_4_1` | [`Section4.lean`](AffineTverbergType/Section4.lean) |
 | Theorem 4.2 | `theorem_4_2` | [`Section4.lean`](AffineTverbergType/Section4.lean) |
@@ -74,7 +74,7 @@ introduction and of Section 4 on history and methods.
 | generic sequences: general position of the lift `(1, xᵢ)` | `TopComb.GP`, `TopComb.lift` | [`Por/Defs.lean`](../../lib/TopComb/Por/Defs.lean) |
 | colorful partitions, occurring as Tverberg partitions | `TopComb.Colorful`, `TopComb.Occurs` | [`Prescribable/Inputs.lean`](../../lib/TopComb/Prescribable/Inputs.lean) |
 | Conjecture 2.3, continuous relaxation | `TopBLN`, `TopOccurs` | [`Defs.lean`](AffineTverbergType/Defs.lean) |
-| Conjecture 2.3, density form of the first half | `TopComb.PorInput` | [`Prescribable/Inputs.lean`](../../lib/TopComb/Prescribable/Inputs.lean) |
+| Conjecture 2.3, density form of the first half | `TopComb.PorStatement` | [`Prescribable/Inputs.lean`](../../lib/TopComb/Prescribable/Inputs.lean) |
 | Problem 2.6, for one tuple | `Problem_2_6` | [`Defs.lean`](AffineTverbergType/Defs.lean) |
 | coordinates `λ_S` of the barycentric subdivision | `TopComb.lam` | [`Decomp/Superlevel.lean`](../../lib/TopComb/Decomp/Superlevel.lean) |
 | `C_{2r}^{*k} ⊆ [r]^{*2k}` | `TopComb.CycleJoin`, `TopComb.cycPre` | [`Spaces/CycleJoin.lean`](../../lib/TopComb/Spaces/CycleJoin.lean) |
@@ -89,7 +89,7 @@ introduction and of Section 4 on history and methods.
 dimensions exactly `dᵢ` (§2). The library's `TopPrescribable` and `AffPrescribable` prescribe
 dimensions `≤ dᵢ`; the exact notions are proved equivalent to them (`topPrescribableEq_iff`,
 `affPrescribableEq_iff`), by monotonicity in `N` and padding of faces. The first half of
-Conjecture 2.3 is `TopComb.PorInput` (library).
+Conjecture 2.3 is `TopComb.PorStatement` (library).
 
 **Faces.** `Δ_N` is `Simplex N ⊆ ℝ^{N+1}`; a face is a vertex set `σ : Finset (Fin (N + 1))`, and
 `dim σ = dᵢ` is `#σ = dᵢ + 1`. `ImagesMeet f σ` says `f(σ₁) ∩ ⋯ ∩ f(σ_r) ≠ ∅`.
@@ -161,12 +161,13 @@ for `d ≤ r`.
 power and for `r = 2`. This reading is confirmed by the author.
 
 **Theorem 2.7.** The first half of Conjecture 2.3 says that every colorful partition occurs as a
-Tverberg partition in every sufficiently long sequence of generic points. `TopComb.PorInput`
+Tverberg partition in every sufficiently long sequence of generic points. `TopComb.PorStatement`
 states the consequence that the proofs use: for every colorful partition there is a length `M`
 such that the sequences of `M` points in which it occurs are dense. The first half of the
-conjecture implies it, because generic sequences are dense. `TopComb.porInput` proves this form for
-all `r` and `d`. The paper proves that Conjecture 2.3 implies Conjecture 2.2; `theorem_2_7` assumes
-only this form. This version is confirmed by the author.
+conjecture implies it, because generic sequences are dense.
+`TopComb.exists_dense_occurs_of_colorful` proves this form for all `r` and `d`. The paper proves
+that Conjecture 2.3 implies Conjecture 2.2; `theorem_2_7` assumes only this form. This version is
+confirmed by the author.
 
 **Remark after Corollary 2.9.** The maps of Theorem 2.8 are affine on the simplices of the first
 barycentric subdivision. `theorem_2_8_tame` writes such a map as `z ↦ ∑_S λ_S(z) w_S`, where
@@ -193,10 +194,10 @@ mod-`p` cohomology hypothesis; `X` need not be fixed-point free. A `G`-map to `S
 a `G`-map to `V` without zeros. `lemma_4_3` is Lemma 4.3 for an `n`-connected topological space
 with a continuous action in place of an `n`-connected CW complex, and `V` of dimension at most
 `n + 1`. This reading is confirmed by the author. The proof of Theorem 3.4 uses the case
-`TopComb.Volovikov.volovikovInput`: an elementary abelian `p`-subgroup of `𝔖_r` acting on
-`Y = S(W_r^{⊕D})`. The proof of Theorem 4.4 uses the case `TopComb.lemma_9_6_cyclic`: `G = ℤ/p`
-acting on `K = [p]^{*(n+1)}` with `(p−1)d ≤ n`, and `V = W_p^{⊕d}`. These two cases are confirmed
-by the author.
+`TopComb.Volovikov.not_equivariant_of_isNConnected`: an elementary abelian `p`-subgroup of `𝔖_r`
+acting on `Y = S(W_r^{⊕D})`. The proof of Theorem 4.4 uses the case `TopComb.lemma_9_6_cyclic`:
+`G = ℤ/p` acting on `K = [p]^{*(n+1)}` with `(p−1)d ≤ n`, and `V = W_p^{⊕d}`. These two cases are
+confirmed by the author.
 
 **Theorem 3.4.** The paper's complex on `n` vertices is the complex on the vertices of `Δ_N` in
 `theorem_3_4`, with `n = N + 1`. So the statement assumes `n ≥ 1`, as the paper implicitly does,
@@ -238,11 +239,12 @@ This package requires [`lib/`](../../lib/README.md) and
   `AdmissiblePrescribable.theorem_9_2` for Theorem 2.7; `Final.theorem_9_1` (Pór),
   `Final.problem_9_3_two`, `Final.problem_9_3_optimal`, `Final.theorem_9_7_cycleJoin`,
   `Final.theorem_9_8_basuGhosh` and `Final.theorem_1_4_b`;
-* from the library: `porInput`, `por_occurs`, `por_not_occurs`, `isClosed_occurs`,
-  `exists_colorful`, `ozaydinInput`, `isTverbergTuple_stretchedPts_iff` (the stretched moment
-  curve), `exists_sarkaria_config_two` (Sarkaria's configuration), `lam` (the barycentric
-  subdivision), `perlesSigronInput`, `exists_eq_zero_of_representation` (Volovikov),
-  `exists_eq_zero_of_freeRepresentation` (Dold), `exists_sharp_radon_faces`;
+* from the library: `exists_dense_occurs_of_colorful`, `por_occurs`, `por_not_occurs`,
+  `isClosed_occurs`, `exists_colorful`, `not_exists_srMap_of_isPrimePow`,
+  `isTverbergTuple_stretchedPts_iff` (the stretched moment curve), `exists_sarkaria_config_two`
+  (Sarkaria's configuration), `lam` (the barycentric subdivision), `exists_strongGenPos`,
+  `exists_eq_zero_of_representation` (Volovikov), `exists_eq_zero_of_freeRepresentation` (Dold),
+  `exists_sharp_radon_faces`;
 * from the library: `Combinatorics/Chessboard/` for the rook model, extension of faces to
   facets, `isShellable_multiChessCx` and `isShellable_symmetricMultiChessCx`; the formal proof
   uses a recursive order based on the first column, the least unused row, and the occupied

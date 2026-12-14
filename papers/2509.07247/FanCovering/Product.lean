@@ -1,6 +1,7 @@
 module
 
 public import FanCovering.Main
+public import TopComb.Index.Products.Hopf
 
 @[expose] public section
 

@@ -68,6 +68,11 @@ Checks that every result of arXiv:1701.04955 formalized here depends on no axiom
 #guard_msgs (whitespace := lax) in
 #print axioms FairDivisionKKM.theorem_2_2_two
 
+#check FairDivisionKKM.theorem_2_2_three
+/-- info: 'FairDivisionKKM.theorem_2_2_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FairDivisionKKM.theorem_2_2_three
+
 #check FairDivisionKKM.isSpernerColoring_iff
 /-- info: 'FairDivisionKKM.isSpernerColoring_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

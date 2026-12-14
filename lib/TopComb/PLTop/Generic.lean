@@ -3,6 +3,7 @@ module
 public import TopComb.PLTop.Star
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 @[expose] public section
 

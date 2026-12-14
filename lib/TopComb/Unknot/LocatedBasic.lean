@@ -73,68 +73,9 @@ theorem collapsesIn_iUnion_cells {D : Set E → Set E → Prop} {ι : Type*} [Fi
     (h1 : ∀ i, K i ⊆ Y ∪ ⋃ (j) (_ : dim j < dim i), C j)
     (h2 : ∀ i j, j ≠ i → dim j ≤ dim i → (C i \ K i) ∩ C j = ∅)
     (h3 : ∀ i, (C i \ K i) ∩ Y = ∅) :
-    CollapsesIn D (Y ∪ ⋃ i, C i) Y := by
-  classical
-  have := Fintype.ofFinite ι
-  suffices H : ∀ n (T : Finset ι), T.card = n → (∀ i ∈ T, ∀ j, dim j < dim i → j ∈ T) →
-      CollapsesIn D (Y ∪ ⋃ i ∈ T, C i) Y by
-    have := H _ Finset.univ rfl fun _ _ j _ => Finset.mem_univ j
-    simpa using this
-  intro n
-  induction n with
-  | zero =>
-    intro T hT _
-    rw [Finset.card_eq_zero.1 hT]
-    simpa using CollapsesIn.refl D Y
-  | succ n ih =>
-    intro T hT hdown
-    have hne : T.Nonempty := Finset.card_pos.1 (by omega)
-    obtain ⟨i, hiT, hmax⟩ := T.exists_max_image dim hne
-    set T' := T.erase i with hT'
-    have hT'card : T'.card = n := by rw [Finset.card_erase_of_mem hiT]; omega
-    have hdown' : ∀ i' ∈ T', ∀ j, dim j < dim i' → j ∈ T' := by
-      intro i' hi' j hj
-      refine Finset.mem_erase.2 ⟨fun hji => ?_, hdown i' (Finset.mem_of_mem_erase hi') j hj⟩
-      subst hji
-      exact absurd (hmax i' (Finset.mem_of_mem_erase hi')) (not_le.2 hj)
-    set Y' := Y ∪ ⋃ j ∈ T', C j with hY'
-    have hY'c : IsClosed Y' :=
-      hY.union (isClosed_biUnion_finset fun j _ => (hC j).isClosed)
-    have hsplit : Y ∪ ⋃ j ∈ T, C j = Y' ∪ C i := by
-      ext x
-      constructor
-      · rintro (hx | hx)
-        · exact Or.inl (Or.inl hx)
-        · obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 hx
-          by_cases hji : j = i
-          · subst hji
-            exact Or.inr hxj
-          · exact Or.inl (Or.inr (mem_iUnion₂.2 ⟨j, Finset.mem_erase.2 ⟨hji, hj⟩, hxj⟩))
-      · rintro ((hx | hx) | hx)
-        · exact Or.inl hx
-        · obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 hx
-          exact Or.inr (mem_iUnion₂.2 ⟨j, Finset.mem_of_mem_erase hj, hxj⟩)
-        · exact Or.inr (mem_iUnion₂.2 ⟨i, hiT, hx⟩)
-    have hCY' : C i ∩ Y' = K i := by
-      apply Subset.antisymm
-      · intro x ⟨hxC, hxY'⟩
-        by_contra hxK
-        rcases hxY' with hxY | hx
-        · exact (h3 i).subset ⟨⟨hxC, hxK⟩, hxY⟩
-        · obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 hx
-          have hji : j ≠ i := Finset.ne_of_mem_erase hj
-          exact (h2 i j hji (hmax j (Finset.mem_of_mem_erase hj))).subset
-            ⟨⟨hxC, hxK⟩, hxj⟩
-      · intro x hxK
-        refine ⟨(hC i).subset hxK, ?_⟩
-        rcases h1 i hxK with hxY | hx
-        · exact Or.inl hxY
-        · obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 hx
-          refine Or.inr (mem_iUnion₂.2 ⟨j, Finset.mem_erase.2 ⟨?_, hdown i hiT j hj⟩, hxj⟩)
-          rintro rfl
-          exact lt_irrefl _ hj
-    rw [hsplit]
-    exact (ElemCollapseIn.collapsesIn ⟨C i, K i, hC i, hY'c, hCY', rfl, hD i⟩).trans
-      (ih T' hT'card hdown')
+    CollapsesIn D (Y ∪ ⋃ i, C i) Y :=
+  L20Contact.chain_iUnion_cells (ElemCollapseIn D) C K dim
+    (fun i => ⟨(hC i).isClosed, (hC i).subset,
+      fun _ hY hCY => ⟨C i, K i, hC i, hY, hCY, rfl, hD i⟩⟩) hY h1 h2 h3
 
 end TopComb

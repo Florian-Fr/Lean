@@ -224,3 +224,25 @@ import HausdorffGH
 /-- info: 'HausdorffGH.theorem_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms HausdorffGH.theorem_4
+
+-- Example 7.5, the flat torus
+#check HausdorffGH.jungAlpha_of_nonpos
+/-- info: 'HausdorffGH.jungAlpha_of_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HausdorffGH.jungAlpha_of_nonpos
+#check HausdorffGH.example_7_5
+/-- info: 'HausdorffGH.example_7_5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HausdorffGH.example_7_5
+#check TopComb.FlatTorus.convexityRadius_eq
+/-- info: 'TopComb.FlatTorus.convexityRadius_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FlatTorus.convexityRadius_eq
+#check TopComb.FlatTorus.sectionalCurvature_eq_zero
+/-- info: 'TopComb.FlatTorus.sectionalCurvature_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FlatTorus.sectionalCurvature_eq_zero
+#check TopComb.FlatTorus.dist_mk_mk
+/-- info: 'TopComb.FlatTorus.dist_mk_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FlatTorus.dist_mk_mk

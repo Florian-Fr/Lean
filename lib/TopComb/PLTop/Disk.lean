@@ -7,7 +7,7 @@ public import TopComb.PLTop.GenericCone
 /-!
 # The cone over a closed curve is a disk (Thm 6.1)
 
-C3(b) (`RegNbhdConeInput`) needs the disk `D` of step `i` as a cone disk (`IsConeDisk`); the
+C3(b) (`RegNbhdConeStatement`) needs the disk `D` of step `i` as a cone disk (`IsConeDisk`); the
 proof also uses that it is an embedded PL 2-ball. `D` is the cone
 from a generic apex `a` over a closed polygonal curve `ℓ`.
 

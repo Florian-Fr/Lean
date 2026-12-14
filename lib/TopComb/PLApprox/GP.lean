@@ -5,7 +5,7 @@ public import TopComb.PLApprox.Generic
 @[expose] public section
 
 /-!
-# Generic interpolations are in general position (PLApproxInput, step 5)
+# Generic interpolations are in general position (PLApproxStatement, step 5)
 
 For `Y ∈ Gen N d r m` (`InjD` for all admissible tuples), `interp m Y` is a general-position PL
 map for `Π_r^{d₁,…,d_r}(K)` (`isGP_interp`).

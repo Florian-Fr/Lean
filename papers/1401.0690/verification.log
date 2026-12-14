@@ -1,7 +1,15 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [20230/20234] Built TverbergConstraints.Sharpness (3.8s)
-✔ [20232/20234] Built TverbergConstraints (3.0s)
+✔ [20199/20234] Built TverbergConstraints.Barycentric (5.5s)
+✔ [20200/20234] Built TverbergConstraints.Results (7.4s)
+✔ [20209/20234] Built TverbergConstraints.Unavoidable (5.5s)
+✔ [20211/20234] Built TverbergConstraints.Dimensions (5.3s)
+✔ [20216/20234] Built TverbergConstraints.Colored (5.6s)
+✔ [20218/20234] Built TverbergConstraints.JWise (5.3s)
+✔ [20226/20234] Built TverbergConstraints.Sharpness (6.0s)
+✔ [20227/20234] Built TverbergConstraints.Section9 (4.7s)
+✔ [20230/20234] Built TverbergConstraints.Section9Mixed (3.2s)
+✔ [20232/20234] Built TverbergConstraints (3.5s)
 Build completed successfully (20234 jobs).
 Declarations and transitive axioms
 TverbergConstraints.theorem_3_1 {r : ℕ} (hpp : IsPrimePow r) {d N : ℕ} (hN : (r - 1) * (d + 1) ≤ N)
@@ -156,7 +164,7 @@ TverbergConstraints.question_1_of_c_zero {r d N : ℕ} (hr : 1 ≤ r) (hN : (r -
 TverbergConstraints.Question1At (r d c N : ℕ) : Prop
 TverbergConstraints.Question_1 : Prop
 TverbergConstraints.example_2_no_auxiliary_integer (N m : ℕ) : ¬(2 * N + 2 ≤ 2 * m + 11 ∧ 2 * m + 10 < 2 * N + 2)
-TopComb.BMZInput (r d : ℕ) : Prop
+TopComb.BMZStatement (r d : ℕ) : Prop
 TopComb.TvUnavoidable {N d : ℕ} (r : ℕ) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (K : TopComb.Cx N) : Prop
 TopComb.Admissible (r d : ℕ) (dd : Fin r → ℕ) : Prop
 TopComb.TopPrescribableEq (r d : ℕ) (dd : Fin r → ℕ) : Prop
@@ -264,9 +272,9 @@ TopComb.exists_affine_equal_barycentric {r d c N : ℕ} (hr : 1 ≤ r) (hN : (r 
 TopComb.sum_abs_pos.{u_1} {ι : Type u_1} [Fintype ι] {x : ι → ℝ} (hx : x ≠ 0) : 0 < ∑ i, |x i|
 TopComb.borsuk_ulam_crosspolytope {d : ℕ} (f : (Fin (d + 1) → ℝ) → Fin d → ℝ)
   (hf : ContinuousOn f (TopComb.CrosspolytopeBoundary d)) : ∃ x, ∑ i, |x i| = 1 ∧ f x = f (-x)
-TopComb.BMZInput.equal_constraints {r d c N m : ℕ} (h : TopComb.BMZInput r (d + c)) (hN : (r - 1) * (d + 1 + c) ≤ N)
-  (col : Fin (N + 1) → Fin m) (hcol : ∀ (t : Fin m), {v | col v = t}.card ≤ r - 1) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ)
-  (g : (Fin (N + 1) → ℝ) → Fin c → ℝ) (hf : ContinuousOn f (TopComb.Simplex N))
+TopComb.BMZStatement.equal_constraints {r d c N m : ℕ} (h : TopComb.BMZStatement r (d + c))
+  (hN : (r - 1) * (d + 1 + c) ≤ N) (col : Fin (N + 1) → Fin m) (hcol : ∀ (t : Fin m), {v | col v = t}.card ≤ r - 1)
+  (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (g : (Fin (N + 1) → ℝ) → Fin c → ℝ) (hf : ContinuousOn f (TopComb.Simplex N))
   (hg : ContinuousOn g (TopComb.Simplex N)) :
   ∃ σ x,
     (∀ (i : Fin r), (σ i).Nonempty) ∧
@@ -274,13 +282,18 @@ TopComb.BMZInput.equal_constraints {r d c N m : ℕ} (h : TopComb.BMZInput r (d 
         (∀ (i : Fin r), x i ∈ TopComb.face (σ i)) ∧
           (∀ (i j : Fin r), f (x i) = f (x j)) ∧
             (∀ (i j : Fin r), g (x i) = g (x j)) ∧ ∀ (i : Fin r), Set.InjOn col ↑(σ i)
-TopComb.BMZInput.mixed {r d N ℓ k : ℕ} (hBMZ : TopComb.BMZInput r (d + k)) (hr : 2 ≤ r)
+TopComb.BMZStatement.mixed_of_bounded {r d N ℓ k : ℕ} (hBMZ : TopComb.BMZStatement r (d + k)) (hr : 2 ≤ r)
+  (hN : (r - 1) * (d + 1 + k) ≤ N) (col : Fin (N + 1) → Fin (ℓ + k))
+  (hsmall : ∀ (t : Fin ℓ), {v | col v = Fin.castAdd k t}.card ≤ r - 1)
+  (hlarge : ∀ (t : Fin k), {v | col v = Fin.natAdd ℓ t}.card ≤ 2 * r - 1) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ)
+  (hf : ContinuousOn f (TopComb.Simplex N)) : ∃ σ, TopComb.IsTvPartition f σ ∧ ∀ (i : Fin r), Set.InjOn col ↑(σ i)
+TopComb.BMZStatement.mixed {r d N ℓ k : ℕ} (hBMZ : TopComb.BMZStatement r (d + k)) (hr : 2 ≤ r)
   (col : Fin (N + 1) → Fin (ℓ + k)) (hsmall : ∀ (t : Fin ℓ), {v | col v = Fin.castAdd k t}.card ≤ r - 1)
   (hlarge : ∀ (t : Fin k), 2 * r - 1 ≤ {v | col v = Fin.natAdd ℓ t}.card)
   (hmass : (r - 1) * (d + k + 1) < ∑ t, {v | col v = Fin.castAdd k t}.card + k * (2 * r - 1))
   (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f (TopComb.Simplex N)) :
   ∃ σ, TopComb.IsTvPartition f σ ∧ ∀ (i : Fin r), Set.InjOn col ↑(σ i)
-TopComb.exists_bmz_dimension_bound {r d k N c : ℕ} (hr : 2 ≤ r) (hBMZ : TopComb.BMZInput r (d + 1))
+TopComb.exists_bmz_dimension_bound {r d k N c : ℕ} (hr : 2 ≤ r) (hBMZ : TopComb.BMZStatement r (d + 1))
   (hk : (r - 1) * d ≤ r * k) (hN : (r - 1) * (d + 2) ≤ N) (col : Fin (N + 1) → Fin c)
   (hcol : ∀ (t : Fin c), {v | col v = t}.card ≤ r - 1) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ)
   (hf : ContinuousOn f (TopComb.Simplex N)) :

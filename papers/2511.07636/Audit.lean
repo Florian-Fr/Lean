@@ -90,6 +90,22 @@ info: 'QuantifyingDiscontinuity.lemma_4_8_two' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms QuantifyingDiscontinuity.lemma_4_8_two
 
+#check QuantifyingDiscontinuity.lemma_4_8_not_isPrimePow
+/--
+info: 'QuantifyingDiscontinuity.lemma_4_8_not_isPrimePow' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.lemma_4_8_not_isPrimePow
+
+#check QuantifyingDiscontinuity.lemma_4_8_not_isPrimePow_sInf
+/--
+info: 'QuantifyingDiscontinuity.lemma_4_8_not_isPrimePow_sInf' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.lemma_4_8_not_isPrimePow_sInf
+
 #check QuantifyingDiscontinuity.alpha_eq_zero_of_continuous
 /--
 info: 'QuantifyingDiscontinuity.alpha_eq_zero_of_continuous' depends on axioms:
@@ -225,6 +241,22 @@ info: 'QuantifyingDiscontinuity.proposition_4_7' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms QuantifyingDiscontinuity.proposition_4_7
+
+#check QuantifyingDiscontinuity.proposition_4_7_exists
+/--
+info: 'QuantifyingDiscontinuity.proposition_4_7_exists' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.proposition_4_7_exists
+
+#check QuantifyingDiscontinuity.proposition_4_7_iff
+/--
+info: 'QuantifyingDiscontinuity.proposition_4_7_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.proposition_4_7_iff
 
 #check QuantifyingDiscontinuity.theorem_4_3
 /--

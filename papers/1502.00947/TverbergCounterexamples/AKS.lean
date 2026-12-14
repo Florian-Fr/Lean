@@ -27,7 +27,7 @@ faces of dimension `≤ k` to a common point.
 * For `k ≥ 2` it is the deleted-product criterion in the `r`-metastable range (Mabillard–Wagner,
   Skopenkov; 2612.02152's `theorem_4_3` from `MWInput`), applied to the `𝔖_r`-map
   `Π → S(W_r^{⊕D})` that exists for every `r` that is not a prime power
-  ([AKS, Thm 2.2] = `AKSInput`, proved in 2612.02152; `exists_srMap_PiK_SW`).
+  ([AKS, Thm 2.2] = `AKSStatement`, proved in 2612.02152; `exists_srMap_PiK_SW`).
 * For `k ≤ 1` it is general position (`exists_noCoincidence_of_sum_lt`).
 
 Thm 1.4 is the case `D = k + ⌈(k+3)/r⌉`. Thm 1.1 is the case `D = d − 1`,
@@ -67,7 +67,7 @@ theorem exists_noCoincidence_of_range_of_inputs {D k N : ℕ}
   have h6 := six_le_of_not_isPrimePow hr hnpp
   rcases Nat.lt_or_ge k 2 with hk | hk
   · -- general position
-    refine Results.exists_noCoincidence_of_sum_lt (TopComb.plApproxInput r D) hr
+    refine Results.exists_noCoincidence_of_sum_lt (TopComb.exists_isGP_isStrongGP_approx r D) hr
       (fun _ => ?_) ?_ K
     · nlinarith
     · simp only [sum_const, card_univ, Fintype.card_fin, smul_eq_mul]
@@ -83,7 +83,8 @@ theorem exists_noCoincidence_of_range_of_inputs {D k N : ℕ}
     have hD : 3 ≤ D := by nlinarith
     exact (Results.theorem_4_3 (Results.mwInput_of_codim2Inputs h (TopComb.mwPosInput r D)) hr (by omega)
       (dd := fun _ => k) (fun _ => ⟨hk, hrange⟩) K).1
-      (Results.exists_srMap_PiK_SW hr hD (Or.inr hnpp) (AKS.aksInput r) K)
+      (Results.exists_srMap_PiK_SW hr hD (Or.inr hnpp)
+        (AKS.exists_srMap_offDiag_of_not_isPrimePow r) K)
 
 /-- **Almost embeddings in the metastable range**: as
 `TverbergCounterexamples.exists_noCoincidence_of_range_of_inputs`, with C1 at `D` from the class

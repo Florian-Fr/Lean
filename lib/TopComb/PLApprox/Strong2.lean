@@ -2,6 +2,7 @@ module
 
 public import TopComb.PLApprox.Approx
 public import TopComb.PLTop.Codim
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 @[expose] public section
 
@@ -267,7 +268,7 @@ theorem isStrongGP2_interp (hm : 0 < m) (hr : 2 ≤ r) (K : Cx N) {Y : (Fin N �
 
 end PLApprox
 
-/-- **General-position approximation, pairwise strong form** (`PLApproxInput` with `IsStrongGP`
+/-- **General-position approximation, pairwise strong form** (`PLApproxStatement` with `IsStrongGP`
 weakened to its `m = 2` clause `IsStrongGP2`). -/
 theorem plApprox_isGP_strongGP2 (r d : ℕ) :
     ∀ dd : Fin r → ℕ, 2 ≤ r → (∀ i, dd i ≤ d) →

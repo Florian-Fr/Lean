@@ -49,11 +49,8 @@ theorem single_mem_simplex (j : Fin (N + 1)) : (Pi.single j 1 : Fin (N + 1) → 
 
 /-- The support of a point of `Δ_N` is nonempty. -/
 theorem supp_nonempty_of_mem_simplex {x : Fin (N + 1) → ℝ} (hx : x ∈ Simplex N) :
-    (supp x).Nonempty := by
-  by_contra h
-  have h0 : ∀ j, x j = 0 := fun j => by
-    simpa [supp] using fun hj : x j ≠ 0 => h ⟨j, by simpa [supp] using hj⟩
-  simpa [h0] using hx.2
+    (supp x).Nonempty :=
+  supp_nonempty_of_mem_Simplex hx
 
 /-- A point of `Δ_N` supported in `S` is a convex combination of the vertices `Pi.single j 1`,
 `j ∈ S`. -/

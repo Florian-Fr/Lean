@@ -1,6 +1,7 @@
 module
 
 public import TopComb.PLMfd.LinkInvariance
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
 
 @[expose] public section
 

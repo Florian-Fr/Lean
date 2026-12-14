@@ -574,6 +574,26 @@ info: 'TopComb.Dihedral.D4Act.exists_differentiable_equivariant_near' depends on
 #guard_msgs in
 #print axioms TopComb.Dihedral.D4Act.exists_differentiable_equivariant_near
 
+#check @TopComb.SymAvoid.avoid_step
+/-- info: 'TopComb.SymAvoid.avoid_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.SymAvoid.avoid_step
+
+#check @TopComb.SymAvoid.avoid_finset
+/-- info: 'TopComb.SymAvoid.avoid_finset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.SymAvoid.avoid_finset
+
+#check @TopComb.SymAvoid.exists_avoid
+/-- info: 'TopComb.SymAvoid.exists_avoid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.SymAvoid.exists_avoid
+
+#check @TopComb.Dihedral.D4Act.equivariant_add
+/-- info: 'TopComb.Dihedral.D4Act.equivariant_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.D4Act.equivariant_add
+
 #check @TopComb.Dihedral.D4Act.avoid_step
 /-- info: 'TopComb.Dihedral.D4Act.avoid_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

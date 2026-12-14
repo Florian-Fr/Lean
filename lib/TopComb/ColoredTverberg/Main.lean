@@ -14,8 +14,9 @@ For a prime `r`, a coloring with at most `r-1` vertices in each class has a rain
 continuous only on the rainbow complex. The reduction covers every target dimension,
 including `d=0`, and any color type with decidable equality.
 
-The compatibility theorem `bmzInput` proves the existing finite-color, whole-simplex interface
-used by *Tverberg plus constraints*. The stronger statement is `optimal_colored_tverberg`.
+The compatibility theorem `exists_colored_tverberg_partition` proves the existing finite-color,
+whole-simplex interface used by *Tverberg plus constraints*. The stronger statement is
+`optimal_colored_tverberg`.
 -/
 
 noncomputable section
@@ -48,9 +49,11 @@ theorem optimal_colored_tverberg_simplex {r d N : ℕ} (hr : r.Prime)
     (hf.mono (fun _ hx => ⟨hx.1, hx.2.1⟩))
 
 /-- The previously conditional BMZ interface is proved for every prime multiplicity. -/
-theorem bmzInput {r : ℕ} (hr : r.Prime) (d : ℕ) : BMZInput r d := by
+theorem exists_colored_tverberg_partition {r : ℕ} (hr : r.Prime) (d : ℕ) : BMZStatement r d := by
   intro N c hN col hcol f hf
   obtain ⟨σ, hσ, hdisj, hmeet⟩ := optimal_colored_tverberg_simplex hr hN col hcol f hf
   exact ⟨σ, ⟨fun i => (hσ i).1, hdisj, hmeet⟩, fun i => (hσ i).2⟩
+
+@[deprecated (since := "2026-12-13")] alias bmzInput := exists_colored_tverberg_partition
 
 end TopComb

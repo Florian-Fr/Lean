@@ -2,6 +2,7 @@ module
 
 public import TopComb.CoreLemma.Semicont
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import TopComb.Prescribable.Defs
 public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Algebra.Module.BigOperators
 
 @[expose] public section
 

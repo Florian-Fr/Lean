@@ -62,8 +62,9 @@ nerve_modules=(
 for module in "${nerve_modules[@]}"; do
   HGH_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
 done
-echo "Riemannian geometry and Section 7: library audit and kernel replay"
+echo "Riemannian geometry, Section 7 and the flat torus: library audits and kernel replay"
 lake env lean -DwarningAsError=true ../../lib/Audit/Riemannian.lean
+lake env lean -DwarningAsError=true ../../lib/Audit/FlatTorus.lean
 riemann_modules=(
   TopComb.Riemannian.Convexity
   TopComb.Riemannian.ConvexContractible
@@ -79,6 +80,8 @@ riemann_modules=(
   TopComb.Riemannian.Jung.Dekster
   TopComb.Riemannian.Jung.DeksterPos
   HausdorffGH.Jung
+  TopComb.Riemannian.FlatTorus
+  HausdorffGH.FlatTorus
 )
 for module in "${riemann_modules[@]}"; do
   HGH_REPLAY_MODULE="$module" lake env lean KernelReplay.lean

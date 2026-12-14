@@ -1,6 +1,7 @@
 module
 
 public import TopComb.MassPartition.Masses
+public import TopComb.MassPartition.OddEquiparting
 
 @[expose] public section
 
@@ -17,8 +18,10 @@ on `ℝ^d` have a common equipartition by `k` affine hyperplanes. The masses, eq
 * `ham_sandwich`: the ham sandwich theorem, as recalled in Section 2;
 * `massDelta_one_le`: `Δ(j, 1) ≤ j`;
 * `avis_ramos`: the lower bound `Δ(j, k) ≥ ⌈j (2^k − 1)/k⌉` of Avis and Ramos;
-* **Theorem 2.2** (`theorem_2_2_one`, `theorem_2_2_two`): Ramos's conjecture
-  `Δ(j, k) = ⌈j (2^k − 1)/k⌉` holds for `k = 1` and for `k = 2`, `j ∈ {2^t − 1, 2^t, 2^t + 1}`.
+* **Theorem 2.2** (`theorem_2_2_one`, `theorem_2_2_two`, `theorem_2_2_three`): Ramos's
+  conjecture `Δ(j, k) = ⌈j (2^k − 1)/k⌉` holds for `k = 1`, for `k = 2`,
+  `j ∈ {2^t − 1, 2^t, 2^t + 1}`, and for `k = 3`, `j ∈ {2, 4}`; the last case is the library's
+  `massDelta_two_three` and `massDelta_four_three` (arXiv:1509.02959, Theorem 1.6).
 -/
 
 noncomputable section
@@ -76,5 +79,13 @@ theorem theorem_2_2_two {t j : ℕ} (htj : j = 2 ^ t - 1 ∨ j = 2 ^ t ∨ j = 2
     · exact massDelta_two_pow_sub_one ht
   · exact massDelta_two_pow t
   · exact massDelta_two_pow_add_one t
+
+/-- **Theorem 2.2 of arXiv:1701.04955**, the case `k = 3`: Ramos's conjecture
+`Δ(j, 3) = ⌈j (2^3 − 1)/3⌉` holds for `j ∈ {2, 4}` (Blagojević, Frick, Haase and Ziegler:
+`Δ(2, 3) = 5` and `Δ(4, 3) = 10`). -/
+theorem theorem_2_2_three {j : ℕ} (hj : j = 2 ∨ j = 4) : massDelta j 3 = ramosBound j 3 := by
+  rcases hj with rfl | rfl
+  · rw [massDelta_two_three, ramosBound_two_three]
+  · rw [massDelta_four_three, ramosBound_four_three]
 
 end FairDivisionKKM

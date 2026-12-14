@@ -39,7 +39,8 @@ lemma applied to the `(n−1)`-skeleton of the polytope `{x ∈ Pⁿ | ∑ xᵢ 
 `TopComb.exists_sum_eq_zero_of_constraint`. Lemma 4 is
 `TopComb.exists_eq_zero_of_freeRepresentation` (Dold's theorem for free linear representations),
 `TopComb.exists_eq_zero_of_cyclic_map` (for `ℤ/p` acting on `W_p^{⊕D}`) and
-`TopComb.not_isNConnected_of_map_Wne` with Volovikov's theorem `TopComb.Volovikov.volovikovInput`.
+`TopComb.not_isNConnected_of_map_Wne` with Volovikov's theorem
+`TopComb.Volovikov.not_equivariant_of_isNConnected`.
 -/
 
 noncomputable section
@@ -110,7 +111,7 @@ theorem lemma_4_isPrimePow {n D : ℕ} (hn : IsPrimePow n) {T : Type} [Topologic
     ∃ t, Φ t = 0 := by
   by_contra h0
   push Not at h0
-  exact not_isNConnected_of_map_Wne hn (Volovikov.volovikovInput n D) hΦ
+  exact not_isNConnected_of_map_Wne hn (Volovikov.not_equivariant_of_isNConnected n D) hΦ
     (fun t => ⟨hΦW t, h0 t⟩) hΦe hT
 
 /-- **Theorem 5** of arXiv:1411.4417 (the constraint lemma): let `n` be a prime, `d ≥ 1`,

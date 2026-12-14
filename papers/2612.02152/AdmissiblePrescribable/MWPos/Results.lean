@@ -28,23 +28,24 @@ open TopComb AdmissiblePrescribable
 /-! ### Definitions -/
 
 /-- `Codim2Inputs r d` (`Results/Codim2Cited.lean`): the cited inputs of the codimension-2 chain
-of 2612.02152; `PLApproxInput`, `ObstructionInput`, `DifferenceCochainInput` are proved there, and
-the remaining cited input is C1 (`Codim2Inputs.of_C12`: C2, C4′, C5 are proved there). -/
+of 2612.02152; `PLApproxStatement`, `ObstructionStatement`, `DifferenceCochainStatement` are proved
+there, and the remaining cited input is C1 (`Codim2Inputs.of_C12`: C2, C4′, C5 are proved there). -/
 abbrev Codim2Inputs (r d : ℕ) : Prop := AdmissiblePrescribable.Codim2Inputs r d
 
 /-- `Results/Codim3.lean`: **Theorem 1.6 (a)** of 2612.02152, from `MWInput`. -/
 alias theorem_1_6_a := AdmissiblePrescribable.theorem_1_6_a
 /-- `Results/Codim3.lean`: **Theorem 4.2** of 2612.02152, from `MWInput`. -/
 alias theorem_4_2 := AdmissiblePrescribable.theorem_4_2
-/-- `Results/Codim3.lean`: **Theorem 1.4 (a)** of 2612.02152, from `MWInput` and `AKSInput`. -/
+/-- `Results/Codim3.lean`: **Theorem 1.4 (a)** of 2612.02152, from `MWInput` and `AKSStatement`. -/
 alias theorem_1_4_a := AdmissiblePrescribable.theorem_1_4_a
-/-- `Results/Codim3.lean`: **Theorem 1.2 (ii.a)** of 2612.02152, from `MWInput` and `AKSInput`. -/
+/-- `Results/Codim3.lean`: **Theorem 1.2 (ii.a)** of 2612.02152, from `MWInput` and
+`AKSStatement`. -/
 alias theorem_1_2_ii_a := AdmissiblePrescribable.theorem_1_2_ii_a
 /-- `Results/Codim3.lean`: **Theorem 4.3** of 2612.02152 (the deleted-product criterion of
 Mabillard–Wagner/Skopenkov), from `MWInput`. -/
 alias theorem_4_3 := AdmissiblePrescribable.theorem_4_3
 /-- `Results/R5C4.lean`: `Codim2Inputs` from C1 (`SurgeryCone`) alone; C2 (`whitneyCone`), C4′
-(`gpExtendInput`) and C5 (`gpApproxRelInput`) are proved in 2612.02152. -/
+(`exists_pl_extension_into_ball`) and C5 (`exists_gpOn_approx_rel`) are proved in 2612.02152. -/
 alias codim2Inputs_of_surgery := AdmissiblePrescribable.Codim2Inputs.of_C12
 /-- `Results/Codim2Cited.lean`: Theorem 6.1 of 2612.02152 (global disjunction), from
 `Codim2Inputs`. -/
@@ -59,7 +60,7 @@ alias theorem_4_3_eq := AdmissiblePrescribable.theorem_4_3_eq
 /-- `Results/Codim2Cited.lean`: `MWInput` from `Codim2Inputs` and `MWPosInput`. -/
 alias mwInput_of_codim2Inputs := AdmissiblePrescribable.mwInput_of_codim2Inputs
 /-- `Results/Existence.lean`: `𝔖_r`-maps `Π_r^{dd}(K) → S(W_r^{⊕d})` for `d ≥ 3`, in particular
-for every `dd` when `r` is not a prime power (from `AKSInput`). -/
+for every `dd` when `r` is not a prime power (from `AKSStatement`). -/
 alias exists_srMap_PiK_SW := AdmissiblePrescribable.exists_srMap_PiK_SW
 /-- `Results/MWSplit.lean`: below the critical dimension, general position gives maps without
 coincidences. -/

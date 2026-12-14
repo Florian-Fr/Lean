@@ -10,7 +10,7 @@ public import TopComb.PLTop.Surgery.Par.LegNear
 In the middle `t ∈ [μ, 1 − μ]` the box map is `Q = core + collar + yv`. By `core_mem`, every core
 point is a point of `coneSet` plus three `M`-offsets. The collar is `(GWs − GW)` plus two chart
 displacements of size `≤ C μ`, and `yv` is an `F`-variation plus a chart displacement of size
-`≤ C ε₁`. So (`mid_near_cone`)
+`≤ C ε₁`. So (`mid_near_cone'`, for `|z₀| ≤ μ`; `mid_near_cone`, for `λ τ ≤ μ`)
 
 `∃ y ∈ coneSet, ‖Q t m z − y‖ ≤ 3 Lo + Ls + 2 C μ + Ly + C ε₁`.
 
@@ -46,12 +46,12 @@ theorem norm_cons_left_le (a : ℝ) : ‖(Fin.cons a 0 : Fin (nN + 1) → ℝ)�
 theorem norm_cons_right_le (w : Fin nN → ℝ) : ‖(Fin.cons 0 w : Fin (nN + 1) → ℝ)‖ ≤ ‖w‖ :=
   Box.norm_cons_le (by simp) le_rfl
 
-/-- **The middle is near the cone.** -/
-theorem mid_near_cone (hD : Good D tlo thi) (hlam : 0 ≤ D.lam) {C Lo Ls Ly : ℝ} (hC0 : 0 ≤ C)
+/-- **`mid_near_cone`, with `|z₀| ≤ μ` in place of `λ τ ≤ μ`.** -/
+theorem mid_near_cone' (hD : Good D tlo thi) {C Lo Ls Ly : ℝ} (hC0 : 0 ≤ C)
     (hC : ∀ s v, ‖D.S.disp s v‖ ≤ C * ‖v‖) {t : ℝ} (ht : t ∈ Icc D.μ (1 - D.μ))
     (hoA : ∀ m : Fin k → ℝ, ‖m‖ ≤ 1 → ‖D.oA t m‖ ≤ Lo)
     (hoB : ∀ m : Fin k → ℝ, ‖m‖ ≤ 1 → ‖D.oB t m‖ ≤ Lo)
-    {m : Fin k → ℝ} (hm : ‖m‖ ≤ 1) (hτ : D.lam * D.τ m ≤ D.μ) {z : Fin nN → ℝ} (hz : ‖z‖ ≤ 1)
+    {m : Fin k → ℝ} (hm : ‖m‖ ≤ 1) {z : Fin nN → ℝ} (hz : ‖z‖ ≤ 1) (hz0 : |D.z0 t m ‖z‖| ≤ D.μ)
     (hshift : ‖D.GWs t m ‖z‖ - D.GW t m‖ ≤ Ls)
     (hFψ : ∀ w : Fin nN → ℝ, ‖w‖ ≤ 1 → ‖D.Fψ t m w - D.α t m‖ ≤ Ly) :
     ∃ y ∈ D.coneSet, ‖D.Q t m z - y‖ ≤ 3 * Lo + Ls + 2 * C * D.μ + Ly + C * D.ε₁ := by
@@ -61,7 +61,6 @@ theorem mid_near_cone (hD : Good D tlo thi) (hlam : 0 ≤ D.lam) {C Lo Ls Ly : �
   -- `dep = μ` and `|z₀| ≤ μ` in the middle
   have hdep : D.dep t = D.μ := by
     rw [dep, min_eq_left (show D.μ ≤ 1 - t by linarith [ht.2]), min_eq_right ht.1]
-  have hz0 : |D.z0 t m ‖z‖| ≤ D.μ := abs_z0_le_of_mid hD hlam ht hτ _
   -- the collar
   have hcol : ‖D.collar t m ‖z‖‖ ≤ Ls + 2 * C * D.μ := by
     have he : D.collar t m ‖z‖ = (D.GWs t m ‖z‖ - D.GW t m) +
@@ -113,6 +112,17 @@ theorem mid_near_cone (hD : Good D tlo thi) (hlam : 0 ≤ D.lam) {C Lo Ls Ly : �
   refine (norm_add_le _ _).trans ?_
   refine (add_le_add ((norm_add_le _ _).trans (add_le_add hoff hcol)) hyv).trans ?_
   linarith
+
+/-- **The middle is near the cone.** -/
+theorem mid_near_cone (hD : Good D tlo thi) (hlam : 0 ≤ D.lam) {C Lo Ls Ly : ℝ} (hC0 : 0 ≤ C)
+    (hC : ∀ s v, ‖D.S.disp s v‖ ≤ C * ‖v‖) {t : ℝ} (ht : t ∈ Icc D.μ (1 - D.μ))
+    (hoA : ∀ m : Fin k → ℝ, ‖m‖ ≤ 1 → ‖D.oA t m‖ ≤ Lo)
+    (hoB : ∀ m : Fin k → ℝ, ‖m‖ ≤ 1 → ‖D.oB t m‖ ≤ Lo)
+    {m : Fin k → ℝ} (hm : ‖m‖ ≤ 1) (hτ : D.lam * D.τ m ≤ D.μ) {z : Fin nN → ℝ} (hz : ‖z‖ ≤ 1)
+    (hshift : ‖D.GWs t m ‖z‖ - D.GW t m‖ ≤ Ls)
+    (hFψ : ∀ w : Fin nN → ℝ, ‖w‖ ≤ 1 → ‖D.Fψ t m w - D.α t m‖ ≤ Ly) :
+    ∃ y ∈ D.coneSet, ‖D.Q t m z - y‖ ≤ 3 * Lo + Ls + 2 * C * D.μ + Ly + C * D.ε₁ :=
+  mid_near_cone' hD hC0 hC ht hoA hoB hm hz (abs_z0_le_of_mid hD hlam ht hτ _) hshift hFψ
 
 end Data
 

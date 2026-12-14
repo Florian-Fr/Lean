@@ -1,0 +1,10 @@
+module
+
+public import VietorisThickening.Basic
+public import VietorisThickening.Coupling
+public import VietorisThickening.GoodCover
+public import VietorisThickening.Pumping
+public import VietorisThickening.OpenCover
+public import VietorisThickening.Separable
+public import VietorisThickening.LocallyContractible
+public import VietorisThickening.WeakEquivalence

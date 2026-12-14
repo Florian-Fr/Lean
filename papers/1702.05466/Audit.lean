@@ -12,7 +12,7 @@ namespace `TopComb`), `TopComb/Prescribable/Exact.lean` (`TopPrescribableEq`, `A
 `DisjFacesEq`), `TopComb/Prescribable/Defs.lean` (`face`, `ImagesMeet`, `affMap`, `Balanced`, the
 `≤`-forms), `TopComb/Basic/Defs.lean` (`Simplex`, `J`, `W`, `SW`, `tupAct`, `IsSrMap`),
 `TopComb/Spaces/Deleted.lean` (`SigmaSet`), `TopComb/Spaces/Chessboard.lean` (`sigmaCx`) and
-`TopComb/Prescribable/Inputs.lean` (`Colorful`, `Occurs`, `PorInput`), `TopComb/Por/Defs.lean`
+`TopComb/Prescribable/Inputs.lean` (`Colorful`, `Occurs`, `PorStatement`), `TopComb/Por/Defs.lean`
 (`GP`, `lift`), `TopComb/Decomp/Superlevel.lean` (`lam`) and `TopComb/Spaces/CycleJoin.lean`
 (`CycleJoin`); in the package of arXiv:2612.02152 (`../2612.02152`), `Results/OrbitCollapse.lean`
 (`joinAff`, `CollapsesOrbit`).
