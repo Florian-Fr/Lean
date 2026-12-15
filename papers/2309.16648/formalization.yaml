@@ -25,8 +25,7 @@ sources:
   type: article
   location: v5, Theorems 1–5, Definition 2.2, Lemmas 2.1, 2.3, 2.5, 4.1, 4.3, 4.4, equation (2),
     Corollaries 2.4 and 5.3, Remarks 4.2, 5.2 and 8.1, the Kalton–Ostrovskii formula of Section 9,
-    Theorem 7.1 (in the weaker forms described below), Definition 7.2, Lemmas 7.3 and 7.4 and
-    Example 7.5
+    Theorem 7.1, Definition 7.2, Lemmas 7.3 and 7.4 and Example 7.5
   relationship: formalizes
   author_endorsement: participated
 related_formalizations:
@@ -57,11 +56,10 @@ status:
     Theorem 1 (a) and (b), Remark 5.2 (without the example of Figure 6), Corollary 5.3 and Theorem 3
     with Gromov's filling radius are proved, and so is the Kalton–Ostrovskii formula of Section 9.
     Theorem 4, Definition 7.2 with its remarks and Lemmas 7.3 and 7.4 are proved, with Dekster's
-    Theorem 7.1 proved from TauCeti's Rauch comparison theorem in weaker forms, for κ = 0 (and in
-    that form for κ < 0) and in a chord form for κ > 0, the forms that Lemma 7.3 uses; the printed
-    sinh and arcsin forms of Theorem 7.1 are not formalized. Example 7.5 is proved through
-    Theorem 4 on the flat torus, built as a Riemannian quotient of R^n with curvature 0 and
-    convexity radius π/2.
+    Theorem 7.1 for κ < 0, κ = 0 and κ > 0, proved from TauCeti's Rauch comparison theorem through
+    the hinge comparison against the hyperbolic, Euclidean and spherical model spaces. Example 7.5
+    is proved through Theorem 4 on the flat torus, built as a Riemannian quotient of R^n with
+    curvature 0 and convexity radius π/2.
     Theorem 5.1 is a cited result that the proofs here do not use.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -178,6 +176,18 @@ status:
   - declaration: HausdorffGH.theorem_3_b_toReal
     file: HausdorffGH/FillingRadius.lean
     sorry_count: 0
+  - declaration: HausdorffGH.theorem_7_1_neg
+    file: HausdorffGH/Jung.lean
+    sorry_count: 0
+  - declaration: HausdorffGH.theorem_7_1_zero
+    file: HausdorffGH/Jung.lean
+    sorry_count: 0
+  - declaration: HausdorffGH.theorem_7_1_pos
+    file: HausdorffGH/Jung.lean
+    sorry_count: 0
+  - declaration: TopComb.Jung.dekster_jung_neg
+    file: ../../lib/TopComb/Riemannian/Jung/DeksterModel.lean
+    sorry_count: 0
   - declaration: TopComb.Jung.dekster_jung_nonpos
     file: ../../lib/TopComb/Riemannian/Jung/Dekster.lean
     sorry_count: 0
@@ -186,6 +196,9 @@ status:
     sorry_count: 0
   - declaration: TopComb.Jung.dekster_jung_pos
     file: ../../lib/TopComb/Riemannian/Jung/DeksterPos.lean
+    sorry_count: 0
+  - declaration: TopComb.Jung.dekster_jung_pos_arcsin
+    file: ../../lib/TopComb/Riemannian/Jung/DeksterModel.lean
     sorry_count: 0
   - declaration: HausdorffGH.lemma_7_3
     file: HausdorffGH/Jung.lean
@@ -231,16 +244,13 @@ fidelity:
     filling radius uses Z/2 coefficients and the Kuratowski embedding into the bounded functions on
     M; this convention is confirmed by the author. The proofs of Theorems 1 (b), 3 (b) and 4 do not
     use Hausmann's theorem, and that of Theorem 3 (b) does not use the cited theorem of Lim, Mémoli
-    and Okutan. Theorem 7.1 is proved in weaker forms, for compact M: 2 (n + 1) R(A)^2 ≤ n diam(A)^2
-    for curvature at most 0 (the printed bound for κ = 0, weaker than the printed sinh bound for
-    κ < 0), and the chord form 2 (n + 1) sin^2(√κ R(A)) ≤ n κ diam(A)^2 for κ > 0, which keeps
-    the printed hypothesis R(A) ≤ π/(2√κ) and drops diam(A) < 2π/(3√κ); these are the forms the
-    proof of Lemma 7.3 uses, and these versions are confirmed by the author. An upper bound κ on
+    and Okutan. An upper bound κ on
     sectional curvature means TauCeti's sectional curvature is at most κ on all pairs of linearly
-    independent tangent vectors. Definition 7.2 is extended to n = 0 by Lean's division by 0; its
-    remarks, Lemma 7.4 and Theorem 4 assume n ≥ 1, as the paper implicitly does. Theorem 4 is
-    stated for nonempty X and Y with real distances and any real τ' ≤ τ. These conventions are
-    confirmed by the author. Example 7.5 is stated with the conventions of Theorem 4 (nonempty X
+    independent tangent vectors. Definition 7.2 and the constant √((n+1)/(2n)) of Theorem 7.1 are
+    extended to n = 0 by Lean's division by 0 (Theorem 7.1 then reads diam(A) ≥ 0); the remarks
+    after Definition 7.2, Lemma 7.4 and Theorem 4 assume n ≥ 1, as the paper implicitly does.
+    Theorem 4 is stated for nonempty X and Y with real distances and any real τ' ≤ τ. These
+    conventions are confirmed by the author. Example 7.5 is stated with the conventions of Theorem 4 (nonempty X
     and Y, n ≥ 1, real distances), confirmed by the author. The flat torus Tⁿ is the quotient
     R^n / 2π Z^n with the metric descended from the Euclidean one and its Riemannian distance,
     which is the quotient distance min over l in 2π Z^n of ‖x - y + l‖.
@@ -362,23 +372,21 @@ alignment:
     module: ../../lib/TopComb/GromovHausdorff/FillingRadius.lean
     status: defined
     note: Z/2 coefficients.
-  - source: Theorem 7.1, existence of the circumcenter
-    lean: TopComb.exists_isCircumcenter
-    module: ../../lib/TopComb/Riemannian/Jung/Circumradius.lean
+  - source: Theorem 7.1, κ < 0
+    lean: theorem_7_1_neg
+    module: HausdorffGH/Jung.lean
     status: proved
-    note: Every bounded subset of a compact metric space.
-  - source: Theorem 7.1, κ ≤ 0
-    lean: TopComb.Jung.dekster_jung_nonpos, TopComb.Jung.dekster_jung_nonpos_sqrt
-    module: ../../lib/TopComb/Riemannian/Jung/Dekster.lean
+    note: The library form TopComb.Jung.dekster_jung_neg holds for every compact M.
+  - source: Theorem 7.1, κ = 0
+    lean: theorem_7_1_zero
+    module: HausdorffGH/Jung.lean
     status: proved
-    note: The κ = 0 bound under curvature at most 0, a weaker form for κ < 0; the sinh bound is
-      not formalized.
   - source: Theorem 7.1, κ > 0
-    lean: TopComb.Jung.dekster_jung_pos
-    module: ../../lib/TopComb/Riemannian/Jung/DeksterPos.lean
+    lean: theorem_7_1_pos
+    module: HausdorffGH/Jung.lean
     status: proved
-    note: Weaker chord form 2 (n + 1) sin^2(√κ R(A)) ≤ n κ diam(A)^2 under diam(A) < ρ(M) and
-      R(A) ≤ π/(2√κ), without diam(A) < 2π/(3√κ); the arcsin form is not formalized.
+    note: The library form TopComb.Jung.dekster_jung_pos_arcsin holds for every compact M and
+      without diam(A) < 2π/(3√κ).
   - source: Definition 7.2
     lean: jungAlpha, jungScale
     module: HausdorffGH/Jung.lean
@@ -446,8 +454,5 @@ alignment:
     reason: Not needed; Theorem 4 takes any upper bound κ.
   - source: Section 7, Dekster's corollary on circumcenters in convex domains
     reason: Cited; on a compact manifold every bounded set has a circumcenter.
-  - source: Theorem 7.1, the sinh bound for κ < 0 and the arcsin bound for κ > 0
-    reason: The hinge comparison proved is against the Euclidean model and against chords of the
-      model sphere, not against hyperbolic and spherical distances; no result uses these forms.
   - source: Questions 1–9
     reason: Open questions.

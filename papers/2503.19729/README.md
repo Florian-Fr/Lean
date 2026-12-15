@@ -43,7 +43,8 @@ machine-readable form.
 | Remark 4.3, the example for `p = 3` | `remark_4_3_example` | [`Remark43.lean`](ZeroMeanRoots/Remark43.lean) |
 | Lemma 5.1 | `lemma_5_1` | [`TorusGrid.lean`](ZeroMeanRoots/TorusGrid.lean) |
 | Theorem 5.2 | `theorem_5_2` | [`Theorem52.lean`](ZeroMeanRoots/Theorem52.lean) |
-| Remark 5.3, first part | `remark_5_3` | [`Remark53.lean`](ZeroMeanRoots/Remark53.lean) |
+| Remark 5.3, first part, Čech complex | `remark_5_3` | [`Remark53.lean`](ZeroMeanRoots/Remark53.lean) |
+| Remark 5.3, first part, metric thickening | `remark_5_3_equivariantMap`, `remark_5_3_not_isNConnected`, `remark_5_3_thickening` | [`Remark53Thickening.lean`](ZeroMeanRoots/Remark53Thickening.lean) |
 
 **Not formalized:** Theorem 2.8 (Carathéodory's theorem for convex curves), Lemma 4.1 and
 Theorem 4.2 (Babenko's theorem for Chebyshev spaces), since the topological proof needs the cyclic
@@ -57,9 +58,7 @@ Theorem 1.3 on the regular `(2d+1)`-gon, which no result here uses, and the opti
 after it, cited from arXiv:1907.06276, Theorem 4; Theorem 1.4 for compact metric spaces that are
 not realizations of finite simplicial complexes, since the proof needs
 `conn (X ∗ Y) ≥ conn X + conn Y + 2` for joins of topological spaces, which the libraries provide
-only for finite simplicial complexes; the second part of Remark 5.3, an open conjecture; and the
-form of the first part of Remark 5.3 for the metric thickening `P((S¹)^n, 𝓕_r)`, whose form for
-the nerve is the contrapositive of `remark_5_3`.
+only for finite simplicial complexes; and the second part of Remark 5.3, an open conjecture.
 
 ## Definitions
 
@@ -80,6 +79,9 @@ the nerve is the contrapositive of `remark_5_3`.
 | `γ = (g_α)_{α ∈ S}`, `g_α(t) = (cos 2π⟨α, t⟩, sin 2π⟨α, t⟩)`, in the proof of Theorem 1.2 | `trigMap S` (into `ℂ^S`), `pairing α` | [`Multivariate.lean`](ZeroMeanRoots/Multivariate.lean) |
 | the action of `(ℤ/p)^n` (and of all translations) on `ℝ^{2|S|}` by rotations of the planes | `trigRep S p`, `trigRot S v` | [`Multivariate.lean`](ZeroMeanRoots/Multivariate.lean) |
 | the nerve (Čech complex) of the closed balls of radius `r` in `(S¹)^n` | `cechTorus n hr` | [`Remark53.lean`](ZeroMeanRoots/Remark53.lean) |
+| the set `𝓕_r` of closed balls of radius `r` in `(S¹)^n` | `ballSets n r` | [`Remark53Thickening.lean`](ZeroMeanRoots/Remark53Thickening.lean) |
+| the actions of `(ℤ/p)^n` on `(S¹)^n` and on `P((S¹)^n, 𝓕_r)` | `gridAction`, `thickeningGridAction` | [`Remark53Thickening.lean`](ZeroMeanRoots/Remark53Thickening.lean) |
+| the test map `μ ↦ ∫ γ dμ` into `ℂ^S` in Remark 5.3 | `trigMean S` | [`Remark53Thickening.lean`](ZeroMeanRoots/Remark53Thickening.lean) |
 | the coordinates of a family of functions | `coordMap` | [`SignChange.lean`](ZeroMeanRoots/SignChange.lean) |
 | the metric thickening `P(X, 𝓕)` | `thickening 𝓕` | [`Scheme.lean`](ZeroMeanRoots/Scheme.lean) |
 | the test map `Γ μ = ∫ γ dμ` | `meanMap γ` | [`Scheme.lean`](ZeroMeanRoots/Scheme.lean) |
@@ -156,9 +158,11 @@ uniform measure on `(±1, 0), (0, ±1)`, every zero-mean `f ∈ V` changes sign 
 exactly. This correction is confirmed by the author.
 
 **Lemma 2.15.** The paper states Lemma 2.15 for simplicial complexes; `lemma_2_15` and
-`lemma_2_15_isConnBelow` are for finite simplicial complexes, the case Theorem 1.4 uses.
+`lemma_2_15_isConnBelow` are for finite simplicial complexes, the case Theorem 1.4 uses. This
+version is confirmed by the author.
 
-**Lemma 3.1.** The space `V` need not consist of zero-mean functions; the proof does not use it.
+**Lemma 3.1.** The paper takes `V` to be a space of functions of mean zero. `lemma_3_1` does not
+assume this, since the proof does not use it.
 
 **Remark 3.2.** The paper states the remark for a `G`-equivariant `γ` into `ℝ^n` with `0` the only
 fixed point, in terms of measures in `P(X, 𝓕)` supported in geodesic balls. `remark_3_2` states
@@ -166,7 +170,7 @@ its conclusion about zeros for linear equivariance: if `γ(σ x) = L(γ x)` for 
 linear map `L`, and every `⟨a, γ⟩` has a zero on `A`, then every `⟨a, γ⟩` has a zero on `σ(A)`.
 `remark_3_2_closedBall` is the form for a group acting transitively by isometries and closed
 balls, and `exists_zero_arc_of_rotation` the form for the rotations of `S¹` and closed intervals.
-No condition on fixed points is needed.
+No condition on fixed points is needed. This version is confirmed by the author.
 
 **Lemmas 3.3 and 3.4.** As in Lemma 3.1, the space `V` need not consist of zero-mean functions.
 The action on `ℝ^n` is linear, as the proof uses for
@@ -204,7 +208,15 @@ is a face when the closed balls of radius `r` around them have a common point. I
 carries the weak topology, and `remark_5_3` assumes it `c`-connected and `0 ≤ r`. "Spectrum of size
 at most `(c + 1)/2`" is the hypothesis `|S| ≤ (c + 1)/2` for `S ⊆ ℕ^n ∖ {0}`. The remark states no
 divisibility condition, and `remark_5_3` assumes none: the formal proof takes a prime `p` larger
-than every coordinate of every `α ∈ S`.
+than every coordinate of every `α ∈ S`. The paper states the contrapositive for the metric
+thickening `P((S¹)^n, 𝓕_r)` (`thickening (ballSets n r)`): if some trigonometric polynomial with
+spectrum `S` is positive on some closed ball of radius `r`, then `P((S¹)^n, 𝓕_r)` admits a
+`(ℤ/p)^n`-equivariant map to `ℝ^{2|S|} ∖ {0}` and is not `(2|S| − 1)`-connected. The remark does
+not specify `p`. `remark_5_3_equivariantMap` gives the test map `μ ↦ ∫ γ dμ` (`trigMean S`) into
+`ℂ^S ∖ {0}`, `ℂ^S ≅ ℝ^{2|S|}`, equivariant for the block rotations `trigRep S p`, for every
+`p ≥ 1`; `remark_5_3_not_isNConnected` applies Volovikov's theorem with the prime `p` above, for
+which `trigRep S p` has no nonzero fixed vector. `remark_5_3_thickening` is the form with
+`P((S¹)^n, 𝓕_r)` `c`-connected in place of `Σ`. This reading is confirmed by the author.
 
 ## Beyond the paper
 
@@ -276,22 +288,23 @@ of a run.
 ## Layout
 
 ```
-ZeroMeanRoots.lean                root module; imports the files below
-ZeroMeanRoots/Defs.lean           the circle, the torus, sign changes, trigonometric polynomials
-ZeroMeanRoots/Theorem11.lean      Theorem 1.1
-ZeroMeanRoots/Multivariate.lean   Theorem 1.2
-ZeroMeanRoots/Theorem13.lean      Theorem 1.3 and its application to trigonometric polynomials
-ZeroMeanRoots/Babenko.lean        Remark 3.2, Theorem 2.1
-ZeroMeanRoots/Remark43.lean       Remark 4.3
-ZeroMeanRoots/TorusGrid.lean      Lemma 5.1, the grid and translations, balls of the torus
-ZeroMeanRoots/Theorem52.lean      Theorem 5.2
-ZeroMeanRoots/Remark53.lean       Remark 5.3, first part
-ZeroMeanRoots/SignChange.lean     Lemma 2.9 and Proposition 2.12
-ZeroMeanRoots/Scheme.lean         metric thickenings and the test map; Lemmas 3.1, 3.3, 3.4
-ZeroMeanRoots/Cited.lean          Theorems 2.4, 2.5, 2.6 and Lemma 2.15 from the libraries
-ZeroMeanRoots/Cubature.lean       Theorem 1.4 for finite simplicial complexes
-Audit.lean                        statements and axiom checks
-scripts/verify.sh                 verification of this package
+ZeroMeanRoots.lean                     root module; imports the files below
+ZeroMeanRoots/Defs.lean                circle, torus, sign changes, trigonometric polynomials
+ZeroMeanRoots/Theorem11.lean           Theorem 1.1
+ZeroMeanRoots/Multivariate.lean        Theorem 1.2
+ZeroMeanRoots/Theorem13.lean           Theorem 1.3 and its application to trigonometric polynomials
+ZeroMeanRoots/Babenko.lean             Remark 3.2, Theorem 2.1
+ZeroMeanRoots/Remark43.lean            Remark 4.3
+ZeroMeanRoots/TorusGrid.lean           Lemma 5.1, the grid and translations, balls of the torus
+ZeroMeanRoots/Theorem52.lean           Theorem 5.2
+ZeroMeanRoots/Remark53.lean            Remark 5.3, first part, for the Čech complex
+ZeroMeanRoots/Remark53Thickening.lean  Remark 5.3, first part, for the metric thickening
+ZeroMeanRoots/SignChange.lean          Lemma 2.9 and Proposition 2.12
+ZeroMeanRoots/Scheme.lean              metric thickenings and the test map; Lemmas 3.1, 3.3, 3.4
+ZeroMeanRoots/Cited.lean               Theorems 2.4, 2.5, 2.6 and Lemma 2.15 from the libraries
+ZeroMeanRoots/Cubature.lean            Theorem 1.4 for finite simplicial complexes
+Audit.lean                             statements and axiom checks
+scripts/verify.sh                      verification of this package
 ```
 
 ## License and authorship

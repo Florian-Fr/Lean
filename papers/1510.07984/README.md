@@ -86,7 +86,7 @@ for a complex of dimension `(r−1)k`; `theorem_3_3` states it for every complex
 construction yields is a map `Δ₁₀₀ → ℝ¹⁹` for six faces. `counterexample_six_nineteen` gives this
 map. "Smallest" is stated as `counterexample_six_nineteen_least`: every `r` and `d` to which the
 construction applies (`r ≥ 2` not a prime power, `d ≥ 3r+1`) have `r ≥ 6`, `d ≥ 19` and
-`(r−1)(d+1) ≥ 100`.
+`(r−1)(d+1) ≥ 100`. This reading is confirmed by the author.
 
 **Remark 4.3.** The paper considers maps `[2r−1]^{*s} → ℝ^{rk}` with `s = (r−1)k+1`, that is, color
 classes of size `2r−1`. `remark_4_3` allows `s` color classes of any sizes: for every coloring of
@@ -140,8 +140,8 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 of this package through Lean's kernel with `leanchecker`. It also runs
 `../../lib/Audit/TverbergNumbers.lean`, the audit of the six Tverberg-number modules listed under
 "Dependencies", and replays the twelve library modules listed there together with the five modules
-of this package. The replay uses [`KernelReplay.lean`](KernelReplay.lean), which calls the `replayFromImports` routine
-of the installed `leanchecker` directly, one module per process, avoiding the command line tool's
+of this package. The replay uses [`KernelReplay.lean`](KernelReplay.lean), which calls the
+`replayFromImports` routine of the installed `leanchecker` directly, one module per process, avoiding the command line tool's
 recursive module-discovery scan; the kernel check is the same. This driver is not imported by any
 mathematical module. [`VERIFICATION.md`](VERIFICATION.md) and
 [`verification.json`](verification.json) record a run. All packages share `../../.lake/packages`;

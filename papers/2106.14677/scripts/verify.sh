@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Build the paper package (and the packages it requires), check the axioms of the paper's results
-# and of the library results on metric thickenings, the cohomological index, projective codes and
-# circular colorings (five library audits), and replay through Lean's kernel the paper's modules
-# together with the library's metric-thickening modules and their index, projective-code,
-# orthogonal-circle and circular-coloring support modules. The rest of the library (../../lib) is
-# checked by its own script, ../../lib/scripts/verify.sh (../../scripts/verify-all.sh runs both).
+# and of the library results on metric thickenings, the cohomological index, projective codes,
+# Bukh–Cox codes and circular colorings (eight library audits), and replay through Lean's kernel
+# the paper's modules together with the library's metric-thickening and Bukh–Cox modules and their
+# index, projective-code, orthogonal-circle and circular-coloring support modules. The rest of
+# the library (../../lib) is checked by its own script, ../../lib/scripts/verify.sh
+# (../../scripts/verify-all.sh runs both).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -17,7 +18,7 @@ mapfile -t paper_modules < <(
 )
 mapfile -t library_modules < <(
   {
-    find ../../lib/TopComb/MetricThickening -name "*.lean" |
+    find ../../lib/TopComb/MetricThickening ../../lib/TopComb/OddMaps/BukhCox -name "*.lean" |
       sed -e "s|^../../lib/||" -e "s/\.lean$//" -e "s|/|.|g"
     printf "%s\n" TopComb.Index.Cohomological TopComb.Index.OddSphereMap \
       TopComb.OddMaps.ProjCodeDimension TopComb.OddMaps.NormalizedFamily \
@@ -32,7 +33,8 @@ lake --wfail build ProjectiveCodes TopComb.MetricThickening.Measure \
 echo "Declarations and transitive axioms"
 lake env lean -DwarningAsError=true Audit.lean
 echo "Metric-thickening and index library audits"
-for area in Thickening ThickeningMeasure Cohomological OddMaps CircularColoring; do
+for area in Thickening ThickeningMeasure Cohomological OddMaps CircularColoring \
+    SphereSmall CircleThickening BukhCox; do
   lake env lean -DwarningAsError=true "../../lib/Audit/$area.lean"
 done
 echo "Replaying the paper's modules through Lean's kernel"
@@ -42,7 +44,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 printf '%s\n' "${paper_modules[@]}" |
   lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" \
     sh -c 'PROJECTIVE_CODES_REPLAY_MODULE="$1" lean KernelReplay.lean' _
-echo "Replaying the metric-thickening and supporting library modules"
+echo "Replaying the metric-thickening, Bukh–Cox and supporting library modules"
 printf '%s\n' "${library_modules[@]}" |
   lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" \
     sh -c 'PROJECTIVE_CODES_REPLAY_MODULE="$1" lean KernelReplay.lean' _

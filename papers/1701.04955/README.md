@@ -233,8 +233,8 @@ union contains `|K|`, and such that the simplex of every face `τ` of `∂K` is 
 
 ## Differences from the paper
 
-The statements of Section 2 assume `k ≥ 1`, as the paper implicitly does. This convention is
-confirmed by the author.
+**Section 2.** The statements of Section 2 assume `k ≥ 1`, as the paper implicitly does. This
+convention is confirmed by the author.
 
 **Ham sandwich theorem (Section 2).** `ham_sandwich` assumes `d ≥ 1`, as the paper implicitly does.
 This convention is confirmed by the author.
@@ -243,8 +243,7 @@ This convention is confirmed by the author.
 holds for `k ≥ 1`, every `q` and every number of cuts, keeps the distribution order, and in
 addition every piece that is empty in the splitting of `[0, 1]` is empty in the splitting of the
 necklace. The cyclic and binary conditions of Theorems 2.4 and 2.7 carry over because of this
-addition. The formal proof uses a different argument (it assigns the beads to the thieves by
-Hall's marriage theorem).
+addition.
 
 **Example 2.5.** The paper gives the necklace `G³R³G³` for three thieves, states that the
 reasoning generalizes to every odd number of thieves, and gives `G³R⁴G⁵` for four thieves.
@@ -257,12 +256,15 @@ two distinct robbers: one robber may receive two adjacent pieces. Adjacent piece
 nonempty pieces, as for cyclic splittings. The strings have length `t = ⌈log₂ k⌉`, the `t` with
 `2^(t-1) < k ≤ 2^t`; for `k = 1` it is `0`. This reading is confirmed by the author.
 
-**Lemmas 2.8 and 2.9.** The lemmas are stated for every function `F` continuous on `[0, k]` in place
-of the black beads.
+**Lemmas 2.8 and 2.9.** The paper states the lemmas for a necklace of black and white beads on
+`[0, k]`, a subnecklace `[t, t + b]` being balanced if it contains the fraction `b/k` of each
+color. `lemma_2_8` and `lemma_2_9` are stated for every function `F` continuous on `[0, k]` in
+place of the cumulative amount of black beads: `[x, x + b]` is balanced if
+`F(x + b) − F(x) = (b/k)(F(k) − F(0))` (`IsBalancedWindow`).
 
 **Summary after Example 2.10.** The summary states that binary splittings exist for `k = 4` and
 every `q`, and for every `k` and `q ≤ 2`. `binary_splitting_four` and `binary_splitting_of_le_two`
-state these with size `(k - 1) q`.
+state these with size `(k - 1) q`. This reading is confirmed by the author.
 
 **Theorem 4.1.** The paper describes a triangulation of `P` as a complex that is topologically a
 `d`-ball whose boundary subdivides the boundary of `P`. The formalization takes a geometric
@@ -278,10 +280,7 @@ confirmed by the author.
 
 **Theorem 4.4.** The statements assume `d ≥ 2`, as the paper implicitly does (the bound divides by
 `d - 1`), and give the bound in `ℚ`; the triangulation is read as for Theorem 4.1. This convention
-is confirmed by the author. The formal proof uses a different argument (Theorem 4.7 applied to the
-boundary of the triangulation, a carried subdivision of the boundary complex of `P`,
-`TopComb.Polytope.isCarriedSubdivision_boundaryComplex`) in place of the multiple counting through
-Theorem 4.2.
+is confirmed by the author.
 
 **Lemma 4.5.** The statement takes `d = n + 1 ≥ 1` and a `d`-pseudomanifold with boundary
 (`IsPseudomanifoldWithBoundary`); the library's version holds for every finite weak
@@ -317,8 +316,6 @@ the proof applies with `B = ∂K`. The paper writes `m = (f_{d-1}(∂K) - 2) / (
 gives `m ≥ (f_{d-1}(∂K) - 2) / (d - 1)`, in `ℚ`, which is what the proof shows. `|K|` and its KKM
 covers are encoded as described under "Definitions". These conventions and this reading are
 confirmed by the author.
-
-The statements of Section 3 not named above have the paper's hypotheses and conclusions.
 
 ## Beyond the paper
 
@@ -359,6 +356,11 @@ This package requires [`lib/`](../../lib/README.md) and
 * from the library, `TopComb/Necklace/Splitting.lean` and `TopComb/Necklace/Alon.lean`: cut
   sequences of `[0, 1]`, class increments and Alon's theorem for continuous measures
   (`TopComb.Necklace.IsCutSeq`, `TopComb.Necklace.classIncr`, `TopComb.Necklace.splits`);
+* from the library, `TopComb/Necklace/Beads.lean` and `TopComb/Necklace/BeadRounding.lean`:
+  necklaces, discrete splittings and the bead measures with their basic facts, exported under
+  their names in `FairDivisionKKM` by `Necklace/Defs.lean` and `Necklace/Rounding.lean`, and the
+  proofs of Lemma 2.3 and Theorem 2.1 (`TopComb.Necklace.exists_isSplitting_of_classIncr`,
+  `TopComb.Necklace.exists_isSplitting`), which `lemma_2_3` and `theorem_2_1` apply;
 * from the library, `TopComb/MassPartition/TwoHyperplanes.lean` and
   `TopComb/MassPartition/MomentCurve/AvisRamos.lean`: equipartitions by two hyperplanes
   (`TopComb.MassPartition.equipartProp_two_pow`), the thickened arcs of the moment curve and the
@@ -410,8 +412,9 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 statement of every result and a `#print axioms` guard for each), and replays the modules of this
 package through Lean's kernel with `leanchecker`. The packages it requires have their own checks
 (`../1702.07325/scripts/verify.sh`, `../../lib/scripts/verify.sh`). The script also replays the
-library modules imported by Section 2 (`TopComb/Necklace/{Splitting,Alon}.lean`); the library
-modules behind Theorem 2.2: `TopComb/MassPartition/{Masses,TestMap,TwoHyperplanes}.lean`,
+library modules imported by Section 2
+(`TopComb/Necklace/{Splitting,Alon,Beads,BeadRounding}.lean`); the library modules behind
+Theorem 2.2: `TopComb/MassPartition/{Masses,TestMap,TwoHyperplanes}.lean`,
 `TopComb/MassPartition/MomentCurve/`, `TopComb/Index/Dihedral/` and
 `TopComb/Obstruction/DegreeCalculus.lean`, and for `k = 3` the further library modules of
 arXiv:1509.02959 (`TopComb/Combinatorics/GrayCode{,Count,Enum,Table,Values}.lean`,
@@ -428,8 +431,9 @@ vendored PaperLib modules on combinatorial spheres they import.
 ## Layout
 
 ```
-FairDivisionKKM/Necklace/Defs.lean          necklaces, splittings, cyclic and binary splittings
-FairDivisionKKM/Necklace/Rounding.lean      Lemma 2.3
+FairDivisionKKM/Necklace/Defs.lean          cyclic and binary splittings; necklaces and
+                                            splittings from the library
+FairDivisionKKM/Necklace/Rounding.lean      Lemma 2.3 (proof in the library)
 FairDivisionKKM/Necklace/Alon.lean          Theorem 2.1
 FairDivisionKKM/Necklace/Balanced.lean      Lemmas 2.8 and 2.9
 FairDivisionKKM/Necklace/Pieces.lean        splittings of intervals as lists of pieces

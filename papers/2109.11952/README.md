@@ -190,9 +190,9 @@ Theorem 3.18. `theorem_3_19` has `13|V|/λ`: it uses the linear form of the boun
 Wigderson, vendored from PaperLib, by which a `δ`-SG configuration of nonzero, pairwise
 non-collinear vectors spans at most `13/δ` dimensions
 (`PaperLib.Configuration.dvir_saraf_wigderson_linear_sg_finrank_le`). This version is confirmed
-by the author. `theorem_3_19` assumes `V ≠ ∅`, as the paper implicitly does. The sparsity
-hypothesis is required for the subsets `V'` spanning a plane; a subset of smaller dimension
-contains no triple.
+by the author. `theorem_3_19` assumes `V ≠ ∅`, as the paper implicitly does. This convention is
+confirmed by the author. The sparsity hypothesis is required for the subsets `V'` spanning a
+plane; a subset of smaller dimension contains no triple.
 
 **Theorem 3.20.** The bound `|S| = Ω(n^{3/2})` is stated through explicit inequalities:
 `n (C(n, 2) − C(⌊n/2⌋, 2)) ≤ 26|S|²` (`ThreePres.theorem_3_20`), hence `3n³ ≤ 208|S|² + 4n²`

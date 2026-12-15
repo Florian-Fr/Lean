@@ -15,7 +15,8 @@ isolated (`twoParam`); isolated vertices do not change the spectral gap
 (`TopComb.Spectral.hasGap_of_induce`).
 
 `lemma_18` is Lemma 18 in the polynomial regime `n p₀ p₁ ≥ n^c`: the spectral gap is at least
-`1 - ε` with probability `1 - n^{-ω(1)}`.
+`1 - ε` with probability `1 - n^{-ω(1)}`. `lemma_18_connected` is its connectivity statement in the
+same regime: the graph on the random vertex set is connected with probability `1 - n^{-ω(1)}`.
 -/
 
 noncomputable section
@@ -191,6 +192,91 @@ theorem lemma_18 {c : ℝ} (hc : 0 < c) {p₀ p₁ : ℕ → unitInterval}
           gcongr; linarith [show (n : ℝ) ^ c ≤ X from hpn]
         have hexp : 0 ≤ Real.exp (-(1 / 64 * (n : ℝ) ^ c)) := (Real.exp_pos _).le
         simp only [B, pow_one]
+        nlinarith [Real.exp_pos (-X / 64)]
+
+/-- **Lemma 18 of arXiv:2210.11316, connectivity, in the polynomial regime.** If
+`n p₀ p₁ ≥ n^c` eventually for some `c > 0`, then the two-parameter random graph `G(n; p₀, p₁)`,
+as a graph on its random vertex set `S` (the kept vertices), is connected with probability
+`1 - n^{-ω(1)}`: the probability that `G(S, p₁)` is not connected, averaged over `S`, is
+superpolynomially small. -/
+theorem lemma_18_connected {c : ℝ} (hc : 0 < c) {p₀ p₁ : ℕ → unitInterval}
+    (hp : ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ c ≤ n * p₀ n * p₁ n) :
+    SuperPolySmall fun n => ∑ τ : Fin n → Bool, (∏ w, keepWeight (p₀ n) (τ w)) *
+      (G(Fin n, p₁ n)).real {G | ¬ (G.induce (kept τ : Set (Fin n))).Connected} := by
+  refine (SuperPolySmall.pow_mul_exp_neg_rpow (c := 1 / 64) (ε := c) (by norm_num) hc 2
+    (by norm_num) 2).mono ?_
+  filter_upwards [hp, eventually_ge_atTop 1] with n hpn hn1
+  set q₀ : ℝ := (p₀ n : ℝ)
+  set q₁ : ℝ := (p₁ n : ℝ)
+  have hq₀ : 0 ≤ q₀ := (p₀ n).2.1
+  have hq₁ : 0 ≤ q₁ := (p₁ n).2.1
+  have hq₁1 : q₁ ≤ 1 := (p₁ n).2.2
+  have hn1' : (1 : ℝ) ≤ n := by exact_mod_cast hn1
+  set X := (n : ℝ) * q₀ * q₁ with hX
+  set a : ℝ := n * q₀ / 4
+  set B : ℝ := (n : ℝ) ^ 2 * Real.exp (-X / 64)
+  have hB : 0 ≤ B := by positivity
+  -- the bound for one selection
+  have hterm : ∀ τ : Fin n → Bool,
+      (G(Fin n, p₁ n)).real {G | ¬ (G.induce (kept τ : Set (Fin n))).Connected} ≤
+        (if (((univ.filter fun w => τ w ∈ ({true} : Finset Bool)).card : ℕ) : ℝ) ≤ a then 1
+          else 0) + B := by
+    intro τ
+    have hk : kept τ = univ.filter fun w => τ w ∈ ({true} : Finset Bool) := by
+      ext w; simp [kept]
+    split_ifs with hcard
+    · exact (measureReal_le_one).trans (le_add_of_nonneg_right hB)
+    · rw [zero_add]
+      rw [not_le] at hcard
+      set m := (kept τ).card with hm
+      rw [← hk, ← hm] at hcard
+      have hmn : (m : ℝ) ≤ n := by
+        have := Finset.card_le_univ (kept τ)
+        rw [Fintype.card_fin] at this
+        exact_mod_cast this
+      have hmX : X / 4 ≤ m * q₁ := by
+        have : a * q₁ ≤ m * q₁ := mul_le_mul_of_nonneg_right hcard.le hq₁
+        simp only [a] at this; rw [hX]; linarith
+      have hm0 : 0 < m := by
+        have : (0 : ℝ) < m := lt_of_le_of_lt (by positivity) hcard
+        exact_mod_cast this
+      obtain ⟨v, hv⟩ := Finset.card_pos.1 hm0
+      have : Nonempty (kept τ : Set (Fin n)) := ⟨⟨v, hv⟩⟩
+      have h := real_not_connected_induce_le (fun _ => p₁ n) (kept τ : Set (Fin n)) (p₁ n)
+        (fun _ _ _ _ _ => rfl)
+      rw [inhomogeneousRandomMeasure_const_eq_binomialRandom] at h
+      refine h.trans ?_
+      have hcardS : (Fintype.card (kept τ : Set (Fin n)) : ℝ) = m := by
+        simp [m]
+      rw [hcardS]
+      have hX0 : 0 ≤ X := by positivity
+      have hexp : -(q₁ * m / 2) ≤ -X / 64 := by nlinarith
+      have hm2 : (m : ℝ) ^ 2 ≤ (n : ℝ) ^ 2 := pow_le_pow_left₀ (by positivity) hmn 2
+      exact mul_le_mul hm2 (Real.exp_le_exp.2 hexp) (Real.exp_pos _).le (by positivity)
+  calc ∑ τ : Fin n → Bool, (∏ w, keepWeight (p₀ n) (τ w)) *
+        (G(Fin n, p₁ n)).real {G | ¬ (G.induce (kept τ : Set (Fin n))).Connected}
+      ≤ ∑ τ : Fin n → Bool, ((∏ w, keepWeight (p₀ n) (τ w)) *
+          (if (((univ.filter fun w => τ w ∈ ({true} : Finset Bool)).card : ℕ) : ℝ) ≤ a then 1
+            else 0) + (∏ w, keepWeight (p₀ n) (τ w)) * B) := by
+        refine Finset.sum_le_sum fun τ _ => ?_
+        rw [← mul_add]
+        exact mul_le_mul_of_nonneg_left (hterm τ)
+          (Finset.prod_nonneg fun w _ => keepWeight_nonneg _ _)
+    _ ≤ Real.exp (a - n * q₀ / 2) + B := by
+        rw [Finset.sum_add_distrib, ← Finset.sum_mul, sum_prod_keepWeight, one_mul]
+        gcongr
+        have := sum_prod_mul_ite_card_le_le (W := Fin n) (keepWeight (p₀ n))
+          (keepWeight_nonneg _) (sum_keepWeight _) {true} a
+        simpa [keepWeight, Fintype.card_fin] using this
+    _ ≤ 2 * (n : ℝ) ^ 2 * Real.exp (-(1 / 64 * (n : ℝ) ^ c)) := by
+        have e1 : Real.exp (a - n * q₀ / 2) ≤ Real.exp (-X / 64) := by
+          have hXq : X ≤ n * q₀ := by rw [hX]; exact mul_le_of_le_one_right (by positivity) hq₁1
+          gcongr; simp only [a]; nlinarith
+        have e2 : Real.exp (-X / 64) ≤ Real.exp (-(1 / 64 * (n : ℝ) ^ c)) := by
+          gcongr; linarith [show (n : ℝ) ^ c ≤ X from hpn]
+        have hexp : 0 ≤ Real.exp (-(1 / 64 * (n : ℝ) ^ c)) := (Real.exp_pos _).le
+        have hn2 : (1 : ℝ) ≤ (n : ℝ) ^ 2 := one_le_pow₀ hn1'
+        simp only [B]
         nlinarith [Real.exp_pos (-X / 64)]
 
 end RandomInvolution

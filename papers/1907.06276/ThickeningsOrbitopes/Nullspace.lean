@@ -38,6 +38,7 @@ theorem momentMatrix_mulVec_nullVector (k : ℕ) (t : Fin (2 * k + 1) → ℝ) :
   have hdet := hdet t
   ext r
   set M := momentMatrix k t
+  change ∀ i : Fin (2 * k + 1), (M.submatrix id i.succAbove).det = _ at hdet
   set B : Matrix (Fin (2 * k + 1)) (Fin (2 * k + 1)) ℝ :=
     Matrix.of (Fin.cons (M r) fun r' => M r')
   have hB : B.det = 0 :=

@@ -10,11 +10,14 @@ import TopComb.Nerve.Circular.Clique
 import TopComb.Rips.CircleSample
 import TopComb.Nerve.FiberLemma
 import TopComb.Nerve.NerveLemma
+import TopComb.Nerve.OrderComplex
+import TopComb.Nerve.NeighborhoodComplex
 /-! # Axiom audit of the library: the nerve toolkit
 
 Prints the main results of `TopComb/Nerve/` (the gluing lemma, stable equivalence, the
 suspension lemma for two contractible subcomplexes, the fiber lemma, the sphere and wedge models,
-and the nerve complexes of circular arcs) and checks that each depends on no axioms beyond
+the nerve complexes of circular arcs, order complexes of ordinal sums, and the neighbourhood
+complex with Lovász's bound) and checks that each depends on no axioms beyond
 `propext`, `Classical.choice` and `Quot.sound` (in particular on no `sorryAx`). Run with
 `lake env lean -DwarningAsError=true Audit/Nerve.lean`. The file imports only the modules of the
 results it checks, not the root `TopComb`. -/
@@ -25,6 +28,13 @@ results it checks, not the root `TopComb`. -/
 /-- info: 'TopComb.Nerve.exists_homotopyEquiv_inclusion_sup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Nerve.exists_homotopyEquiv_inclusion_sup
+
+#check TopComb.Nerve.polyInclusion
+
+#check TopComb.Nerve.isInclusion_polyInclusion
+/-- info: 'TopComb.Nerve.isInclusion_polyInclusion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.isInclusion_polyInclusion
 
 -- Removing a vertex with contractible link (Nerve/Gluing.lean).
 #check TopComb.Nerve.exists_homotopyEquiv_deletion_of_contractible_link
@@ -326,3 +336,67 @@ and `TopComb/Nerve/NerveLemma.lean`. -/
 /-- info: 'TopComb.Nerve.nonempty_homotopyEquiv_realization_nerve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Nerve.nonempty_homotopyEquiv_realization_nerve
+
+-- The order complex of an ordinal sum is the join (Nerve/OrderComplex.lean).
+#check TopComb.Nerve.orderComplex_sumLex
+
+/-- info: 'TopComb.Nerve.orderComplex_sumLex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.orderComplex_sumLex
+
+-- A poset with a greatest element has a contractible order complex (Nerve/OrderComplex.lean).
+#check TopComb.Nerve.contractibleSpace_realization_orderComplex_of_forall_le
+
+/-- info: 'TopComb.Nerve.contractibleSpace_realization_orderComplex_of_forall_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.contractibleSpace_realization_orderComplex_of_forall_le
+
+-- A zigzag id ≤ f₁ ≥ f₂ ≤ const makes the order complex contractible (Nerve/OrderComplex.lean).
+#check TopComb.Nerve.contractibleSpace_realization_orderComplex_of_zigzag'
+
+/-- info: 'TopComb.Nerve.contractibleSpace_realization_orderComplex_of_zigzag'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.contractibleSpace_realization_orderComplex_of_zigzag'
+
+-- Inverse antitone maps induce inverse maps of realizations (Nerve/OrderComplex.lean).
+#check TopComb.Nerve.realizationMap_orderComplexMapOfAntitone_comp
+
+/-- info: 'TopComb.Nerve.realizationMap_orderComplexMapOfAntitone_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.realizationMap_orderComplexMapOfAntitone_comp
+
+-- The coordinate model of a reflexive flag complex is its realization
+-- (Nerve/NeighborhoodComplex.lean).
+#check TopComb.FlagComplex.pointsHomeomorph
+
+/-- info: 'TopComb.FlagComplex.pointsHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FlagComplex.pointsHomeomorph
+
+-- If N(G) is (m - 1)-connected, then B₀(G) is m-connected (Nerve/NeighborhoodComplex.lean).
+#check TopComb.NeighborhoodComplex.connGE_points
+
+/-- info: 'TopComb.NeighborhoodComplex.connGE_points' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.NeighborhoodComplex.connGE_points
+
+-- Lovász's bound χ(G) ≥ conn N(G) + 3 (Nerve/NeighborhoodComplex.lean).
+#check TopComb.NeighborhoodComplex.natCast_le_chromaticNumber
+
+/-- info: 'TopComb.NeighborhoodComplex.natCast_le_chromaticNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.NeighborhoodComplex.natCast_le_chromaticNumber
+
+-- N(KG(n, k)) is (n - 2k - 1)-connected (Nerve/NeighborhoodComplex.lean).
+#check TopComb.NeighborhoodComplex.connGE_kneser
+
+/-- info: 'TopComb.NeighborhoodComplex.connGE_kneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.NeighborhoodComplex.connGE_kneser
+
+-- Kneser's conjecture χ(KG(n, k)) ≥ n - 2k + 2 (Nerve/NeighborhoodComplex.lean).
+#check TopComb.NeighborhoodComplex.chromaticNumber_kneser_ge
+
+/-- info: 'TopComb.NeighborhoodComplex.chromaticNumber_kneser_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.NeighborhoodComplex.chromaticNumber_kneser_ge

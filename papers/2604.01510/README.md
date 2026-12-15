@@ -167,13 +167,16 @@ reading is confirmed by the author.
 
 **Proposition 6.** `proposition_6` assumes `VC(A) ≥ 1`; for `VC(A) = 0` the printed inequality says
 `coind(S(A)) ≥ −1`. The chain (3) (`chain_3`) is stated for every `A` with a row or a column; its
-first inequality is the form `d + 1 ≤ VC(A) → d ≤ coind(S(A))`.
+first inequality is the form `d + 1 ≤ VC(A) → d ≤ coind(S(A))`. This convention is confirmed by the
+author.
 
-**Fact 16.** The statement assumes `2k < n`, the range in which `GHD_k^n` is defined.
+**Fact 16.** The statement assumes `2k < n`, the range in which `GHD_k^n` is defined. This
+convention is confirmed by the author.
 
 **Lemma 18.** `lemma_18` is stated for the `r`-skeleton of the cube `[0, 1]ⁿ`, and `lemma_18_cube`
 for `[-1, 1]ⁿ`. For `r ≤ n − 1` this is the `r`-skeleton `H_n^{(r)}` of the boundary of the cube,
-which is the range used in the paper (`r = k` and `r = t`, both less than `n`).
+which is the range used in the paper (`r = k` and `r = t`, both less than `n`). This version is
+confirmed by the author.
 
 **Theorem 21.** The paper prints that `VR(Q_n, k)` is `(α_{n,k} − 2)`-connected; this is
 `theorem_21_of_le`, for every integer `m ≤ α_{n,k} − 2`. `theorem_21` states that `VR(Q_n, k)` is
@@ -195,10 +198,11 @@ which is the range used in the paper (`r = k` and `r = t`, both less than `n`).
 `PG(2, q)`, with probability `1 − o(1)`, `ind(S(A)) ≤ 1` and `rank^±(A) ≥ Ω(√N)`. The index half
 `proposition_34_index` holds for every signing of the incidences of every finite projective plane
 (Mathlib's `Configuration.ProjectivePlane` with finitely many points), so with probability `1`;
-the sign rank half is listed under "Not formalized".
+the sign rank half is listed under "Not formalized". This version is confirmed by the author.
 
 **Theorem 38.** The polytope is assumed to have the origin in its interior, so to be
-`d`-dimensional, as the paper implicitly does; the constant is `c = 8`.
+`d`-dimensional, as the paper implicitly does; the constant is `c = 8`. This convention is confirmed
+by the author.
 
 ## Dependencies
 

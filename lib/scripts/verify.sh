@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build the library, check the axioms of its main results, and replay all library modules
-# (including the vendored PaperLib closure) through Lean's kernel.
+# (including the vendored libraries) through Lean's kernel.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -9,7 +9,7 @@ export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 echo "Toolchain"
 lake env lean --version
 targets=(TopComb)
-for vendor in PaperLib Cslib CslibFrontier; do
+for vendor in PaperLib Cslib CslibFrontier TopCombDG; do
   if [[ -d "Vendor/$vendor" ]]; then
     targets+=("$vendor")
   fi
@@ -25,17 +25,29 @@ echo "Replaying the library modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module `TopComb` only
 # re-exports imports and has no declarations of its own (leanchecker segfaults on such modules),
 # so it is skipped.
-lake env bash -eu -c '
+modules=$(
   { find TopComb -name "*.lean";
     if [ -d Vendor ]; then
       (cd Vendor
-       for vendor in PaperLib Cslib CslibFrontier; do
+       for vendor in PaperLib Cslib CslibFrontier TopCombDG; do
          if [ -d "$vendor" ]; then
            find "$vendor" -name "*.lean"
          fi
        done)
     fi; } |
-    sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
-'
+    sed -e "s/\.lean$//" -e "s|/|.|g" | sort)
+# `leanchecker A` replays every module whose name has `A` as a prefix, so a module `A` next to a
+# directory `A/` of modules `A.B` makes the replay of `A` replay `A.B` too (leanchecker crashed on
+# `TopComb.BorsukUlam` this way). Such a directory's modules need names of their own.
+collisions=$(awk '{ m[$0] = 1; p[NR] = $0 }
+  END { for (i = 1; i <= NR; i++) { s = p[i]
+    while ((j = match(s, /\.[^.]*$/)) > 0) {
+      s = substr(s, 1, j - 1); if (s in m) print "  " s " and " p[i] } } }' <<<"$modules")
+if [[ -n "$collisions" ]]; then
+  echo "Module name collision: a module is a name prefix of another module, so leanchecker" >&2
+  echo "would replay both; rename the longer modules (e.g. A.B to AB):" >&2
+  echo "$collisions" >&2
+  exit 1
+fi
+lake env bash -eu -c 'xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v' <<<"$modules"
 echo "Library verification passed."

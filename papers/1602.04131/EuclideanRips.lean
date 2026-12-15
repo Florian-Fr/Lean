@@ -6,12 +6,21 @@ public import EuclideanRips.Apex
 public import EuclideanRips.Tetrahedra
 public import EuclideanRips.Local
 public import EuclideanRips.Polygon
+public import EuclideanRips.Defs
+public import EuclideanRips.Crosspolytope
+public import EuclideanRips.TheoremIV
+public import EuclideanRips.Angles
+public import EuclideanRips.Triad
+public import EuclideanRips.TheoremI
+public import EuclideanRips.Links
 
 /-!
 # On homotopy types of Euclidean Rips complexes
 
-The finite Euclidean models of Theorem II and Theorem 5.4 of arXiv:1602.04131,
-the star-shaped sampling lemma, the finite scale conventions, shadows, the
-geometry of triangles, segments and tetrahedra in Sections 2 and 3, the local
-connectivity of shadows in Section 4, and the crosspolytopal polygons of Example 6.4.
+The finite Euclidean models of Theorem II and Theorem 5.4 of arXiv:1602.04131, the star-shaped
+sampling lemma, the finite scale conventions, shadows, the geometry of triangles, segments and
+tetrahedra in Sections 2 and 3, the local connectivity of shadows in Section 4, Theorem I with
+the triad proposition for `1`-connected maps, the planar Rips complexes that are normal
+pseudomanifolds (Proposition 6.2, Theorem 6.3, Theorem IV), the crosspolytopal polygons of
+Example 6.4, and Conjectures 7.1 and 7.2 as propositions.
 -/

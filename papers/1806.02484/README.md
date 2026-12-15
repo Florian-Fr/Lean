@@ -112,7 +112,7 @@ arc-length balance (1), and notes that continuity of `γ` suffices.
 `parallelogram_prescribed_vertex` assumes a continuous simple loop (`IsSimpleLoop`), takes the
 prescribed vertex to be `γ 0`, and obtains four distinct vertices by balancing the parameter
 `t ↦ t` in place of (1). Arc length is defined only for rectifiable loops, and the
-non-degeneracy argument uses injectivity.
+non-degeneracy argument uses injectivity. This version is confirmed by the author.
 
 **Theorem 2.4.** The paper counts four pairwise distinct collinear points as a parallelogram if
 they are a limit of parallelograms. `IsParallelogram A B C D` requires `A + C = B + D` and four

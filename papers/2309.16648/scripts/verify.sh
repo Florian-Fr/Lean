@@ -64,6 +64,7 @@ for module in "${nerve_modules[@]}"; do
 done
 echo "Riemannian geometry, Section 7 and the flat torus: library audits and kernel replay"
 lake env lean -DwarningAsError=true ../../lib/Audit/Riemannian.lean
+lake env lean -DwarningAsError=true ../../lib/Audit/JungModel.lean
 lake env lean -DwarningAsError=true ../../lib/Audit/FlatTorus.lean
 riemann_modules=(
   TopComb.Riemannian.Convexity
@@ -79,6 +80,9 @@ riemann_modules=(
   TopComb.Riemannian.Jung.SphereModel
   TopComb.Riemannian.Jung.Dekster
   TopComb.Riemannian.Jung.DeksterPos
+  TopComb.Riemannian.Jung.ModelSpace
+  TopComb.Riemannian.Jung.ModelHinge
+  TopComb.Riemannian.Jung.DeksterModel
   HausdorffGH.Jung
   TopComb.Riemannian.FlatTorus
   HausdorffGH.FlatTorus

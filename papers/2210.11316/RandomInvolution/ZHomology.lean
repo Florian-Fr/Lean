@@ -10,6 +10,8 @@ public import RandomInvolution.Quotient
 
 * `split_unique`: a set has at most one partition into two cliques without edges between them,
   up to exchanging the two parts;
+* `insert_notMem_zFaces`: a face `P ⊔ M` of `Z(G)` that can be enlarged on neither side is
+  maximal in `Z(G)`;
 * `faceCount_eq_two_mul`: `f_i(Z̃(G)) = 2 f_i(Z(G))` (faces with `k ≥ 1` vertices);
 * `theorem_28_lower_Z`, `theorem_28_upper_Z`: Theorem 28 for the face numbers `zFaceCount` of
   `Z(G)`;
@@ -128,6 +130,74 @@ theorem zFaces_down (G : SimpleGraph V) : ∀ s ∈ zFaces G, ∀ t ⊆ s, t ∈
   refine (mem_Zfaces_iff G t).2 ⟨htne, τ₁ ∩ t, τ₂ ∩ t,
     hf.mono inter_subset_left inter_subset_left, ?_⟩
   rw [← union_inter_distrib_right, hu, inter_eq_right.2 hts]
+
+section Faces
+
+omit [Fintype V]
+
+/-- The two parts of a face of `Z̃(G)` can be exchanged. -/
+theorem IsSplitFace.symm {G : SimpleGraph V} {P M : Finset V} (h : IsSplitFace G P M) :
+    IsSplitFace G M P :=
+  ⟨h.2.1, h.1, h.2.2.1.symm, fun a ha b hb hab => h.2.2.2 b hb a ha (G.adj_symm hab)⟩
+
+/-- Faces are carried to faces by an embedding onto an induced subgraph. -/
+theorem IsSplitFace.map {W : Type} {H : SimpleGraph W} {G : SimpleGraph V} {e : W ↪ V}
+    (he : ∀ i j, G.Adj (e i) (e j) ↔ H.Adj i j) {P M : Finset W} (h : IsSplitFace H P M) :
+    IsSplitFace G (P.map e) (M.map e) := by
+  obtain ⟨hP, hM, hd, hn⟩ := h
+  refine ⟨?_, ?_, (disjoint_map e).2 hd, ?_⟩
+  · intro x hx y hy hxy
+    obtain ⟨i, hi, rfl⟩ := mem_map.1 (mem_coe.1 hx)
+    obtain ⟨j, hj, rfl⟩ := mem_map.1 (mem_coe.1 hy)
+    exact (he i j).2 (hP hi hj fun h => hxy (h ▸ rfl))
+  · intro x hx y hy hxy
+    obtain ⟨i, hi, rfl⟩ := mem_map.1 (mem_coe.1 hx)
+    obtain ⟨j, hj, rfl⟩ := mem_map.1 (mem_coe.1 hy)
+    exact (he i j).2 (hM hi hj fun h => hxy (h ▸ rfl))
+  · intro x hx y hy hxy
+    obtain ⟨i, hi, rfl⟩ := mem_map.1 hx
+    obtain ⟨j, hj, rfl⟩ := mem_map.1 hy
+    exact hn i hi j hj ((he i j).1 hxy)
+
+theorem mem_zFaces_of_isSplitFace {G : SimpleGraph V} {τ₁ τ₂ : Finset V}
+    (h : IsSplitFace G τ₁ τ₂) : τ₁ ∪ τ₂ ∈ zFaces G := by
+  rcases (τ₁ ∪ τ₂).eq_empty_or_nonempty with he | hne
+  · exact Or.inl he
+  · exact Or.inr ((mem_Zfaces_iff G _).2 ⟨hne, τ₁, τ₂, h, rfl⟩)
+
+/-- A face `P ⊔ M` of `Z(G)` that can be enlarged neither on the side of `P` nor on the side of
+`M` is maximal in `Z(G)`: the split of a face containing it restricts to the split of `P ∪ M`,
+which is unique. -/
+theorem insert_notMem_zFaces {G : SimpleGraph V} {P M : Finset V} (hPM : IsSplitFace G P M)
+    {v : V} (hA : ¬ IsSplitFace G (insert v P) M)
+    (hB : ¬ IsSplitFace G P (insert v M)) : insert v (P ∪ M) ∉ zFaces G := by
+  intro hZ
+  rcases hZ with hZ | hZ
+  · exact absurd hZ (insert_ne_empty _ _)
+  obtain ⟨-, τ₁, τ₂, hτ, hu⟩ := (mem_Zfaces_iff G _).1 hZ
+  have hres : IsSplitFace G (τ₁ ∩ (P ∪ M)) (τ₂ ∩ (P ∪ M)) :=
+    hτ.mono inter_subset_left inter_subset_left
+  have hres_u : τ₁ ∩ (P ∪ M) ∪ τ₂ ∩ (P ∪ M) = P ∪ M := by
+    rw [← union_inter_distrib_right, hu]
+    exact inter_eq_right.2 (subset_insert _ _)
+  have hv12 : v ∈ τ₁ ∪ τ₂ := by rw [hu]; exact mem_insert_self _ _
+  rcases split_unique hPM hres hres_u with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · rcases mem_union.1 hv12 with hv1 | hv2
+    · refine hA (hτ.mono (insert_subset hv1 ?_) ?_)
+      · rw [← h1]; exact inter_subset_left
+      · rw [← h2]; exact inter_subset_left
+    · refine hB (hτ.mono ?_ (insert_subset hv2 ?_))
+      · rw [← h1]; exact inter_subset_left
+      · rw [← h2]; exact inter_subset_left
+  · rcases mem_union.1 hv12 with hv1 | hv2
+    · refine hB (hτ.mono (insert_subset hv1 ?_) ?_).symm
+      · rw [← h1]; exact inter_subset_left
+      · rw [← h2]; exact inter_subset_left
+    · refine hA (hτ.mono ?_ (insert_subset hv2 ?_)).symm
+      · rw [← h1]; exact inter_subset_left
+      · rw [← h2]; exact inter_subset_left
+
+end Faces
 
 /-- **`f_i(Z̃) = 2 f_i(Z)`**: the faces of `Z̃(G)` with `k ≥ 1` vertices are twice as many as the
 faces of `Z(G)` with `k` vertices. -/

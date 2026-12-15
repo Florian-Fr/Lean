@@ -210,25 +210,13 @@ one with the unit sphere `TopComb.Examples.Sphere 3` of `ℝ⁴`.
 
 ## Differences from the paper
 
-**Theorems 1 and 2.** The formal proofs use a different argument: Vietoris–Rips complexes of
-finite antipodal samples of `S¹` (for Theorem 2, of `n` such samples in pairwise orthogonal planes
-of `ℝ^{2n}`) and a compactness argument, instead of the homotopy types of `VR(S¹; r)` (Theorem 8).
-
 **Theorem 2.** `theorem_2` and `theorem_2_even` assume `1 ≤ n`, as the paper implicitly does; for
 `n = 0` the sphere `S^{2n−1}` is empty. This convention is confirmed by the author.
-
-**Theorem 3.** The formal proof uses a different argument: the critical scale `c_{n,n+2} = r_n` of
-the library (the moving regular simplex) instead of the homotopy type of `VR^m(Sⁿ; r_n)`
-(Theorem 5.4 of Adams–Adamaszek–Frick, cited), and the pair `{x, −x}` for `n = 0`.
 
 **Theorem 4 and Corollary 15.** The statements are the printed ones, with "of degree `2k − 1`"
 read as degree exactly `2k − 1`: `theorem_4_pos`, `theorem_4_zero` and `corollary_15` concern
 coefficient vectors `z` with `RakedDegreeEq k z`. `theorem_4_zero_of_le` is the stronger variant of
 the second part of Theorem 4 for degree at most `2k − 1`. This reading is confirmed by the author.
-
-**Theorem 5.** The formal proof uses a different argument: `theorem_5` is the library's
-`TopComb.Circle.zero_notMem_convexHull_symTrigMoment`, proved with products of linear forms instead
-of Lemmas 18 and 19.
 
 **Corollary 12.** The paper states Corollary 12 for every `k`, citing Sinn and Vinzant;
 `corollary_12_one`, `corollary_12_two` and `corollary_12_le_two` prove it for `k ≤ 2`, from
@@ -236,32 +224,25 @@ Theorem 11. This restriction is confirmed by the author. "Every face" is read as
 proper face, as the paper implicitly does; `B_{2k}` itself is not a simplex for `k ≥ 1`.
 This reading is confirmed by the author.
 
-**Lemma 20.** For `k = 2` the formal proof uses a different argument for the compactness of
-`ι(∂B_4)`: the bound of five atoms on its laws
-(`TopComb.MetricThickening.isCompact_of_isClosed_of_card_support_le`) instead of the compactness of
-the space of all probability measures on `S¹`.
-
-**Corollary 21 and Theorem 23.** They are proved for `k ≤ 2` (`corollary_21_one`,
-`corollary_21_two`, `theorem_23_one`, `theorem_23_two`), from general forms that assume that `ι` is
-continuous on `∂B_{2k}` and that `sm_{2k}(ι(x)) = x` there (`nontrivial_groups_of_iota`,
-`conjecture6_of_conjecture22`). Homology and cohomology have coefficients in `ℤ`, and `π_{2k−1}` is
-nontrivial at every base point.
+**Corollary 21 and Theorem 23.** The paper states them for every `k ≥ 1`: for
+`2π(k−1)/(2k−1) ≤ r < 2πk/(2k+1)` the `(2k−1)`-dimensional homology, cohomology and homotopy groups
+of `VR^m(S¹; r)` are nontrivial (Corollary 21), and Conjecture 22 implies Conjecture 6 (Theorem 23);
+both use the map `ι` of Lemma 20, which rests on Corollary 12. They are proved for `k ≤ 2`, the
+range of Corollary 12 above (`corollary_21_one`, `corollary_21_two`, `theorem_23_one`,
+`theorem_23_two`), from general forms that assume that `ι` is continuous on `∂B_{2k}` and that
+`sm_{2k}(ι(x)) = x` there (`nontrivial_groups_of_iota`, `conjecture6_of_conjecture22`). Homology and
+cohomology have coefficients in `ℤ`, and `π_{2k−1}` is nontrivial at every base point. This
+restriction is confirmed by the author.
 
 **Theorem 26 and Remark 27.** The paper labels the points so that `u_1 = v_1`; `theorem_26` and
 `remark_27` have no hypothesis on the first label and hold for every counterclockwise labeling.
-The formal proof uses a different argument: it multiplies out `∏_l sin(v_l − t)` instead of using
-the determinant of Lemma 16.
 
 **Proposition 28.** The paper assumes the points `t_i` distinct and in counterclockwise order and
-the points `s_j` distinct; `proposition_28` assumes neither, which includes the printed case. The
-formal proof uses a different argument: one raked polynomial `(c − cos 2(t − w)) sin(v − t)`
-separates the cones in every case, instead of the polynomial of Theorem 26 and Corollary 29.
+the points `s_j` distinct; `proposition_28` assumes neither, which includes the printed case.
 
 **Corollary 29.** The paper assumes the points distinct and in counterclockwise order;
 `corollary_29` assumes only that their representatives lie within `2π/3` of one another, which
-includes the printed case. The formal proof uses a different argument: it derives the corollary
-from Theorem 5 (such points have pairwise distance at most `2π/3 < 4π/5`) instead of from case (i)
-of Proposition 28.
+includes the printed case.
 
 ## Beyond the paper
 
@@ -321,7 +302,14 @@ thickenings (`TopComb/MetricThickening/`). Library modules for this package:
 * [`MetricThickening/FewAtoms.lean`](../../lib/TopComb/MetricThickening/FewAtoms.lean): compact
   sets of laws with a bounded number of atoms, for Lemma 20;
 * [`Audit/ThickeningsLinearHomotopy.lean`](../../lib/Audit/ThickeningsLinearHomotopy.lean): the
-  audit of these two modules, run by `scripts/verify.sh`.
+  audit of these two modules, run by `scripts/verify.sh`;
+* [`MetricThickening/Circle/`](../../lib/TopComb/MetricThickening/Circle): odd maps, orbitope
+  faces and circle thickenings, in the namespace `TopComb.CircleThickening`; the paper modules
+  expose these results under the names in the tables above;
+* [`MetricThickening/CircleThickening.lean`](../../lib/TopComb/MetricThickening/CircleThickening.lean):
+  the homotopy equivalences with `S¹` for `0 ≤ r < 2π/3` and with `S³` at `r = 2π/3`;
+* [`Audit/CircleThickening.lean`](../../lib/Audit/CircleThickening.lean): the audit of the
+  circle-thickening results, run by `scripts/verify.sh`.
 
 Corollary 21 uses TauCeti's singular homology and cohomology of spheres and its homotopy groups
 of spheres.

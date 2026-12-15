@@ -99,7 +99,7 @@ and `n ≥ k` are not needed for the comparison of colorings.
 the proof does not use.
 
 **Lemma 3.4.** The statement assumes `t ≥ 1`, as the paper implicitly does: for `t = 0` the bound
-`⌈(n − r(k − 1))/(r − 1)⌉` is not defined.
+`⌈(n − r(k − 1))/(r − 1)⌉` is not defined. This convention is confirmed by the author.
 
 **Theorem 3.7.** The "in particular" is `theorem_3_7_uniform`, which assumes `2 ≤ s ≤ b(r)`, as
 the paper implicitly does: this is the range in which `s_i = s − 1` satisfies the hypothesis
@@ -107,10 +107,13 @@ the paper implicitly does: this is the range in which `s_i = s − 1` satisfies 
 
 **Conjecture 4.1 and Theorem 4.2.** `Conjecture_4_1` assumes `r ≥ 2` and `k ≥ 1`, as the paper
 implicitly does for `KG^r_A(n, k)`, besides the printed `n ≥ 2rk`; `theorem_4_2` has the same
-hypotheses and `|A| ≤ b(r)(k − 1)`.
+hypotheses and `|A| ≤ b(r)(k − 1)`. This convention is confirmed by the author.
 
-**Theorem 5.1.** The printed proof chooses `d` with `r(k − 1) − 1 ≥ (r − 1)d > r(k − 2)` and the
-vertex set `[n + m]`, `m = (r − 1)d − r(k − 2) − 1`. Two forms of the theorem are proved.
+**Theorem 5.1.** The paper states, for a prime `r`, `k ≥ 1`, `n ≥ rk`, a partition `𝒫` of `[n]`
+into parts of size at most `r − 1` and `t ≤ r(k − 3) + 2`, that the hypergraph of the transversal
+`t`-wide `k`-subsets of `[n]` has chromatic number `⌈(n − r(k − 1))/(r − 1)⌉`. The printed proof
+chooses `d` with `r(k − 1) − 1 ≥ (r − 1)d > r(k − 2)` and the vertex set `[n + m]`,
+`m = (r − 1)d − r(k − 2) − 1`. Two forms of the theorem are proved.
 `theorem_5_1_of_dvd` is the printed statement for `(r − 1) ∣ (k − 1)` (every `k` for `r = 2`), the
 case `m = 0`, in which the complex of the printed proof has no vertices outside `[n]`; it reads
 `t ≤ r(k − 3) + 2` in the integers (so that `k ≤ 2` leaves no `t ≥ 1`). This convention for `t` is

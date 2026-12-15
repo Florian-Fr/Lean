@@ -21,7 +21,8 @@ Consequences:
   precomplex is contractible.
 
 Homotopy equivalences that are inclusions are stated with `IsInclusion`: the map does not move
-points of the realization of the full simplex.
+points of the realization of the full simplex; `TopComb.Nerve.polyInclusion h` is the inclusion
+`|P| ↪ |Q|` for `h : P ≤ Q`.
 -/
 
 @[expose] public section
@@ -54,6 +55,14 @@ variable {ι : Type*}
 the realization of the full simplex. -/
 def IsInclusion {P Q : PreAbstractSimplicialComplex ι} (f : Poly P → Poly Q) : Prop :=
   ∀ x, ((f x : Poly Q) : Realization (⊤ : AbstractSimplicialComplex ι)) = x
+
+/-- The inclusion `|P| ↪ |Q|` of polyhedra for `P ≤ Q`. -/
+def polyInclusion {P Q : PreAbstractSimplicialComplex ι} (h : P ≤ Q) : C(Poly P, Poly Q) :=
+  ⟨fun x => ⟨x.1, h x.2⟩, continuous_subtype_val.subtype_mk _⟩
+
+theorem isInclusion_polyInclusion {P Q : PreAbstractSimplicialComplex ι} (h : P ≤ Q) :
+    IsInclusion (polyInclusion h) :=
+  fun _ => rfl
 
 /-- **Gluing lemma.** If `|N|` and `|M ⊓ N|` are contractible, the inclusion `|M| ↪ |M ⊔ N|` is a
 homotopy equivalence. No finiteness is assumed. -/

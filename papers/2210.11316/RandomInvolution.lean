@@ -29,6 +29,10 @@ public import RandomInvolution.LinkGap
 public import RandomInvolution.Theorem17
 public import RandomInvolution.Theorem17Singular
 public import RandomInvolution.Theorem9Rational
+public import RandomInvolution.LinkedCones
+public import RandomInvolution.LinkedConesRandom
+public import RandomInvolution.Theorem26Weak
+public import RandomInvolution.Triangulations
 
 /-!
 # Random complexes with free involution
@@ -41,5 +45,10 @@ deterministic part of Theorem 9 (1) with its consequences, and Theorem 9 (1), Th
 Theorem 3 and Corollary 5 with high probability; Theorem 6, Lemma 18 and Theorem 28, with
 Theorems 9 (4) and 1 (4); the examples of §1, Claim 30 and Question 29; the deterministic steps of
 Theorem 9 (2) and Theorem 1 (3), and Theorems 22 and 23; Definition 20, Lemmas 21, 24 and 25 and
-Theorem 17, and with them Theorem 9 (2)–(3) and Theorem 1 (3) with high probability.
+Theorem 17, and with them Theorem 9 (2)–(3) and Theorem 1 (3) with high probability; the graph
+`P_d` of two cones over cross-polytope boundaries with adjacent apexes, the nonvanishing of the
+homology of `Z̃(G)` and `Z(G)` in degree `2d + 2` for a graph containing it, and with high
+probability for `1/(d + 1) < α < (4d + 6)/(4d² + 8d + 5)`; Theorem 2 (5) for `α > 1/(d + 1)` and
+the vanishing of the homology of `Z̃(G)` and `Z(G)` in degrees `k ≥ 3d + 3`, and in degrees
+`k ≥ 2d + 2` for `α > max(1/d, 2/(d + 2))`.
 -/

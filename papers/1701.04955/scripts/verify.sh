@@ -23,7 +23,9 @@ lake env bash -euo pipefail -c '
       sed -e "s/\.lean$//" -e "s|/|.|g"
     printf "%s\n" \
       TopComb.Necklace.Splitting \
-      TopComb.Necklace.Alon
+      TopComb.Necklace.Alon \
+      TopComb.Necklace.Beads \
+      TopComb.Necklace.BeadRounding
   } |
     LC_ALL=C sort |
     xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v

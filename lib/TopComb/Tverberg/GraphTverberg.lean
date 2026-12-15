@@ -17,8 +17,10 @@ a common image point, none containing an edge of `G` (`TopComb.tverbergCx_avoidG
 
 With the connectivity lemmas of `TopComb.Tverberg.Engstrom` and `TopComb.Tverberg.HellPaths` this
 gives Engström's Theorem 4.8 of arXiv:1710.09434 (`TopComb.tverbergCx_engstrom`), graphs of
-maximum degree two for `r ≥ 7` (Theorem 3.3 for cycles), and Hell's Theorem 3.3 for disjoint
-unions of paths and `r ≥ 4` (`TopComb.tverbergCx_avoidPaths`).
+maximum degree two for `r ≥ 7` as a case of Engström's theorem
+(`TopComb.tverbergCx_avoidMaxDegTwo`; `TopComb.Tverberg.HellCycles` proves this for `r ≥ 5`,
+Theorem 3.3 of arXiv:1710.09434), and Hell's Theorem 3.3 for disjoint unions of paths and `r ≥ 4`
+(`TopComb.tverbergCx_avoidPaths`).
 -/
 
 @[expose] public section
@@ -185,10 +187,11 @@ theorem card_nbr2_le_of_maxDeg_two {V : Type} [Fintype V] [DecidableEq V] {G : S
     _ ≤ ∑ _w ∈ nbr G univ v, 1 := sum_le_sum hone
     _ ≤ 2 := by simpa using hdeg v
 
-/-- Theorem 3.3 of arXiv:1710.09434 for cycles and `r ≥ 7`, as a case of Engström's theorem:
-for a prime power `r ≥ 7` and a graph `G` of maximum degree two on the vertices of `Δ_N` (for
-instance a disjoint union of cycles), forbidding the edges of `G` preserves the Tverberg property
-of every simplex of dimension at least `(r - 1) * (d + 1)`. -/
+/-- Graphs of maximum degree two for `r ≥ 7`, as a case of Engström's theorem: for a prime power
+`r ≥ 7` and a graph `G` of maximum degree two on the vertices of `Δ_N`, forbidding the edges of
+`G` preserves the Tverberg property of every simplex of dimension at least `(r - 1) * (d + 1)`.
+`TopComb.Tverberg.HellCycles` proves this for `r ≥ 5` (Theorem 3.3 of arXiv:1710.09434,
+`TopComb.tverbergCx_avoidMaxDegTwo_of_five_le`). -/
 theorem tverbergCx_avoidMaxDegTwo (hpp : IsPrimePow r) (hr : 7 ≤ r)
     (hN : (r - 1) * (d + 1) ≤ N) (G : SimpleGraph (Fin (N + 1))) [DecidableRel G.Adj]
     (hdeg : ∀ v, (nbr G univ v).card ≤ 2) : TverbergCx r d (Cx.avoidEdges G) := by

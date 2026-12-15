@@ -6,6 +6,11 @@ import NerveArcs.ClosedModel
 import NerveArcs.Automorphisms
 import NerveArcs.TrigPolynomials
 import NerveArcs.CyclicPolytopes
+import NerveArcs.CyclicBoundary
+import NerveArcs.PolytopeEquivalence
+import NerveArcs.EvenGenerators
+import NerveArcs.HomologyAction
+import NerveArcs.EvenBoundary
 
 /-! Public statements and exact transitive axiom guards. -/
 
@@ -865,6 +870,35 @@ info: 'NerveArcs.theorem_5_2' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms NerveArcs.theorem_5_2
 
+#check NerveArcs.theorem_5_2_even
+
+/--
+info: 'NerveArcs.theorem_5_2_even' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.theorem_5_2_even
+
+#check TopComb.Polytope.trigCyclicPts
+
+#check NerveArcs.proposition_5_4
+
+/--
+info: 'NerveArcs.proposition_5_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.proposition_5_4
+
+#check NerveArcs.trigCyclic_facet_iff
+
+/--
+info: 'NerveArcs.trigCyclic_facet_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.trigCyclic_facet_iff
+
 /-! ## Homogeneous trigonometric polynomials -/
 
 #check TopComb.Circle.trigMomentCurve
@@ -897,6 +931,50 @@ info: 'NerveArcs.theorem_5_12' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms NerveArcs.theorem_5_12
 
+/-! ## The cyclic polytope inside the circular nerve -/
+
+#check NerveArcs.cyclicBoundary
+
+#check NerveArcs.lemma_5_8
+
+/--
+info: 'NerveArcs.lemma_5_8' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.lemma_5_8
+
+#check NerveArcs.polytopeMap
+
+#check NerveArcs.polytopeMap_ne_zero
+
+/--
+info: 'NerveArcs.polytopeMap_ne_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.polytopeMap_ne_zero
+
+#check NerveArcs.mem_cyclicBoundary_iff_mem_boundaryCx
+
+/--
+info: 'NerveArcs.mem_cyclicBoundary_iff_mem_boundaryCx' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.mem_cyclicBoundary_iff_mem_boundaryCx
+
+#check NerveArcs.theorem_5_9
+
+/--
+info: 'NerveArcs.theorem_5_9' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.theorem_5_9
+
+#check NerveArcs.Conjecture_5_11
+
 /-! ## Automorphisms of the circular nerves -/
 
 #check NerveArcs.dihedralAut
@@ -918,3 +996,150 @@ info: 'NerveArcs.lemma_7_1_eq' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms NerveArcs.lemma_7_1_eq
+
+
+#check NerveArcs.deltaList
+#check NerveArcs.delta
+#check NerveArcs.alphaCycle
+#check NerveArcs.alphaClass
+#check NerveArcs.IsBetaFace
+#check NerveArcs.betaCochain
+#check NerveArcs.dihedralRedHom
+#check NerveArcs.dihedralRealization
+#check NerveArcs.blockRot
+#check NerveArcs.blockRefl
+
+#check NerveArcs.erase_deltaSet_mem
+
+/--
+info: 'NerveArcs.erase_deltaSet_mem' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.erase_deltaSet_mem
+
+#check NerveArcs.isCocycle_betaCochain
+
+/--
+info: 'NerveArcs.isCocycle_betaCochain' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.isCocycle_betaCochain
+
+#check NerveArcs.betaPair_eq
+
+/--
+info: 'NerveArcs.betaPair_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.betaPair_eq
+
+#check NerveArcs.alphaCycle_add
+
+/--
+info: 'NerveArcs.alphaCycle_add' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.alphaCycle_add
+
+#check NerveArcs.proposition_6_1
+
+/--
+info: 'NerveArcs.proposition_6_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.proposition_6_1
+
+#check NerveArcs.chainMap_neg_delta
+
+/--
+info: 'NerveArcs.chainMap_neg_delta' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.chainMap_neg_delta
+
+#check NerveArcs.proposition_7_2
+
+/--
+info: 'NerveArcs.proposition_7_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.proposition_7_2
+
+#check NerveArcs.exists_homotopyEquiv_polytopeMapNZ_comp
+
+/--
+info: 'NerveArcs.exists_homotopyEquiv_polytopeMapNZ_comp' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.exists_homotopyEquiv_polytopeMapNZ_comp
+
+#check NerveArcs.proposition_7_3
+
+/--
+info: 'NerveArcs.proposition_7_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.proposition_7_3
+
+#check NerveArcs.betaPair_zero
+
+/--
+info: 'NerveArcs.betaPair_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.betaPair_zero
+
+#check NerveArcs.betaPair_neg_one
+
+/--
+info: 'NerveArcs.betaPair_neg_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.betaPair_neg_one
+
+#check NerveArcs.deltaSet_notMem
+
+/--
+info: 'NerveArcs.deltaSet_notMem' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.deltaSet_notMem
+
+#check NerveArcs.alphaCycle_mem_of_regime
+
+/--
+info: 'NerveArcs.alphaCycle_mem_of_regime' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.alphaCycle_mem_of_regime
+
+#check NerveArcs.isEvenBlockSet_rot_delta
+
+/--
+info: 'NerveArcs.isEvenBlockSet_rot_delta' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.isEvenBlockSet_rot_delta
+
+#check NerveArcs.remark_6_2
+
+/--
+info: 'NerveArcs.remark_6_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.remark_6_2

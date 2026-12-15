@@ -5,6 +5,7 @@ import TopComb.Discontinuity.SphereMap
 import TopComb.Discontinuity.Normalization
 import TopComb.Tverberg.DeletedProduct
 import TopComb.MetricThickening.Barycenter
+import TopComb.Rips.Critical.ModulusSharp
 
 /-! Public statements and their transitive axioms. -/
 
@@ -288,3 +289,78 @@ info: 'TopComb.MetricThickening.normalizedBarycenter_map' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.MetricThickening.normalizedBarycenter_map
+
+-- Sharpness of the odd-function and Dubins–Schwarz bounds [2301.00246, Thms. 7.1, 7.6;
+-- 2511.07636, §2] (Rips/Critical/OddSelector.lean, Rips/Critical/ModulusSharp.lean).
+
+#check TopComb.Rips.max_vertex_in_support_near
+/--
+info: 'TopComb.Rips.max_vertex_in_support_near' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.max_vertex_in_support_near
+
+#check TopComb.Rips.exists_odd_vertex_selector
+/--
+info: 'TopComb.Rips.exists_odd_vertex_selector' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.exists_odd_vertex_selector
+
+#check TopComb.Rips.exists_odd_modDisc_le_of_flagMap
+/--
+info: 'TopComb.Rips.exists_odd_modDisc_le_of_flagMap' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.exists_odd_modDisc_le_of_flagMap
+
+#check TopComb.Rips.exists_odd_modDisc_le_of_coindex
+/--
+info: 'TopComb.Rips.exists_odd_modDisc_le_of_coindex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.exists_odd_modDisc_le_of_coindex
+
+#check TopComb.Rips.exists_odd_modDisc_le
+/--
+info: 'TopComb.Rips.exists_odd_modDisc_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.exists_odd_modDisc_le
+
+#check TopComb.Rips.odd_modDisc_iInf_eq_cnk
+/--
+info: 'TopComb.Rips.odd_modDisc_iInf_eq_cnk' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.odd_modDisc_iInf_eq_cnk
+
+#check TopComb.Rips.simplexAngle_le_modDisc
+/--
+info: 'TopComb.Rips.simplexAngle_le_modDisc' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.simplexAngle_le_modDisc
+
+#check TopComb.Rips.dubinsSchwarz_attained
+/--
+info: 'TopComb.Rips.dubinsSchwarz_attained' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.dubinsSchwarz_attained
+
+#check TopComb.Rips.dubinsSchwarz_attained_all
+/--
+info: 'TopComb.Rips.dubinsSchwarz_attained_all' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.dubinsSchwarz_attained_all

@@ -344,8 +344,8 @@ theorem corollary_15 (k : ℕ) {X : Set ℝ}
     have h3 : -ε ≤ ε * symTrigMoment k t i₀ := by
       have := neg_abs_le (symTrigMoment k t i₀)
       nlinarith [abs_nonneg (symTrigMoment k t i₀)]
-    simp only [rakedPoly, inner_add_left, inner_smul_left, EuclideanSpace.inner_single_left,
-      map_one, one_mul, RCLike.conj_to_real]
+    simp only [rakedPoly, TopComb.CircleThickening.rakedPoly, inner_add_left, inner_smul_left,
+      EuclideanSpace.inner_single_left, map_one, one_mul, RCLike.conj_to_real]
     linarith
 
 /-- **Theorem 4** of arXiv:1907.06276, first part. Let `X ⊆ S¹` with `diam(X) < 2πk/(2k+1)`.

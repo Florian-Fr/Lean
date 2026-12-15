@@ -47,7 +47,7 @@ theorem mem_cechTorus {r : ℝ} (hr : 0 ≤ r) {σ : Finset (Torus n)} :
   rfl
 
 /-- A prime larger than every coordinate of every element of `S`. -/
-private theorem exists_prime_not_dvd (S : Finset (Fin n → ℕ)) (hS0 : 0 ∉ S) :
+theorem exists_prime_not_dvd (S : Finset (Fin n → ℕ)) (hS0 : 0 ∉ S) :
     ∃ p, p.Prime ∧ ∀ α ∈ S, ∃ i, ¬ p ∣ α i := by
   obtain ⟨p, hp, hpp⟩ := Nat.exists_infinite_primes (∑ α ∈ S, ∑ i, α i + 1)
   refine ⟨p, hpp, fun α hα => ?_⟩

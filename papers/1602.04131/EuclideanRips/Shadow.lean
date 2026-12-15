@@ -153,30 +153,30 @@ theorem range_proj (X : Finset E) (r : ℝ) : range (proj X r) = shadow X r := b
 
 /-! ### Notation 2.1 and Lemma 2.2 -/
 
-variable [DecidableEq E]
+section Points
+
+variable {M : Type*} [PseudoMetricSpace M] [DecidableEq M]
 
 /-- Notation 2.1 of arXiv:1602.04131: `X^v = X ∩ B(v, 1)`, the vertex set of the star of `v`. -/
-def starPts (X : Finset E) (v : E) : Finset E :=
+def starPts (X : Finset M) (v : M) : Finset M :=
   X.filter fun x => dist x v < 1
 
 /-- Notation 2.1 of arXiv:1602.04131: `X_v = (X − v) ∩ B(v, 1)`, the vertex set of the link
 of `v`. -/
-def linkPts (X : Finset E) (v : E) : Finset E :=
+def linkPts (X : Finset M) (v : M) : Finset M :=
   (X.erase v).filter fun x => dist x v < 1
 
-omit [NormedSpace ℝ E] [DecidableEq E] in
-@[simp] theorem mem_starPts {X : Finset E} {v x : E} :
+omit [DecidableEq M] in
+@[simp] theorem mem_starPts {X : Finset M} {v x : M} :
     x ∈ starPts X v ↔ x ∈ X ∧ dist x v < 1 :=
   Finset.mem_filter
 
-omit [NormedSpace ℝ E] in
-@[simp] theorem mem_linkPts {X : Finset E} {v x : E} :
+@[simp] theorem mem_linkPts {X : Finset M} {v x : M} :
     x ∈ linkPts X v ↔ x ≠ v ∧ x ∈ X ∧ dist x v < 1 := by
   simp [linkPts, and_assoc]
 
-omit [NormedSpace ℝ E] in
 /-- Notation 2.1: `X^v = X_v ∪ {v}`. -/
-theorem starPts_eq_insert {X : Finset E} {v : E} (hv : v ∈ X) :
+theorem starPts_eq_insert {X : Finset M} {v : M} (hv : v ∈ X) :
     starPts X v = insert v (linkPts X v) := by
   ext x
   by_cases hx : x = v
@@ -184,17 +184,15 @@ theorem starPts_eq_insert {X : Finset E} {v : E} (hv : v ∈ X) :
     simp [hv]
   · simp [hx]
 
-omit [NormedSpace ℝ E] in
 /-- Section 2: `X^v ∩ (X − v) = X_v`. -/
-theorem starPts_inter_erase (X : Finset E) (v : E) :
+theorem starPts_inter_erase (X : Finset M) (v : M) :
     starPts X v ∩ X.erase v = linkPts X v := by
   ext x
   simp only [Finset.mem_inter, mem_starPts, Finset.mem_erase, mem_linkPts]
   tauto
 
-omit [NormedSpace ℝ E] in
 /-- Section 2: `X = X^v ∪ (X − v)`. -/
-theorem starPts_union_erase {X : Finset E} {v : E} (hv : v ∈ X) :
+theorem starPts_union_erase {X : Finset M} {v : M} (hv : v ∈ X) :
     starPts X v ∪ X.erase v = X := by
   ext x
   by_cases hx : x = v
@@ -203,6 +201,10 @@ theorem starPts_union_erase {X : Finset E} {v : E} (hv : v ∈ X) :
   · simp only [Finset.mem_union, mem_starPts, Finset.mem_erase, ne_eq, hx, not_false_eq_true,
       true_and]
     tauto
+
+end Points
+
+variable [DecidableEq E]
 
 /-- The shadow of `X^v` is star-shaped about `v`. -/
 theorem starConvex_shadow_starPts {X : Finset E} {v : E} (hv : v ∈ X) :

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the package with warnings as errors, audit the transitive axioms of the paper's results
 # and of the library modules written for it, and replay through Lean's kernel the modules of this
-# paper (twelve in the package, seven in the library). Writes no tracked file.
+# paper (twenty-one in the package, twenty-four in the library). Writes no tracked file.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -15,17 +15,39 @@ lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Crosspolytope.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/MomentRadon.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/LabelingComplex.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/KneserBoxComplex.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/TopologicalHall.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/HalfSpace.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/JoinSphere.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Staircase.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/AntipodalCoincidence.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/BorsukDegree.lean
 echo "Replaying the paper's modules through Lean's kernel"
 modules=(
   TopComb.Tverberg.Constraints.Crosspolytope
   TopComb.Index.Crosspolytope
   TopComb.Convex.MomentRadon
   TopComb.Index.LabelingComplex
+  TopComb.Index.KneserBoxComplex
   TopComb.Index.CarrierExtension
   TopComb.Index.TopologicalHall
   TopComb.MassPartition.HalfSpace
+  TopComb.Simplicial.CSTriangulation
+  TopComb.Simplicial.SphereFaces
+  PaperLib.Analysis.BrouwerDegree.Borsuk
+  TopComb.Index.BorsukDegree
+  TopComb.Simplicial.FineSubdivision
+  TopComb.Simplicial.Staircase
+  TopComb.AntipodalCoincidence.OddDegree
+  TopComb.AntipodalCoincidence.SupportSubcomplex
+  TopComb.AntipodalCoincidence.Staircase
+  TopComb.AntipodalCoincidence.Homotopies
+  TopComb.AntipodalCoincidence.Core
+  TopComb.AntipodalCoincidence.Theorem
+  TopComb.AntipodalCoincidence.FineMap
+  TopComb.AntipodalCoincidence.Labeling
+  TopComb.AntipodalCoincidence.Reduction
+  TopComb.AntipodalCoincidence.Rainbow
   FanCovering.Defs
   FanCovering.Radon
   FanCovering.Main
@@ -36,8 +58,17 @@ modules=(
   FanCovering.Labeling
   FanCovering.LabelingComplex
   FanCovering.Cyclic
+  FanCovering.Zigzag
   FanCovering.TopologicalHall
   FanCovering.Komiya
+  FanCovering.Triangulation
+  FanCovering.Fan
+  FanCovering.Colorful
+  FanCovering.ColorfulCorollaries
+  FanCovering.ColorfulMasses
+  FanCovering.ColorfulProduct
+  FanCovering.ColorfulProductMasses
+  FanCovering.OddLabeling
 )
 for module in "${modules[@]}"; do
   FAN_REPLAY_MODULE="$module" lake env lean KernelReplay.lean

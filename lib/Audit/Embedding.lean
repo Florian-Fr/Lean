@@ -19,6 +19,7 @@ import TopComb.Embedding.Immersion
 import TopComb.Embedding.HemiIcosahedron
 import TopComb.Embedding.BilinearSum
 import TopComb.Embedding.Schlegel
+import TopComb.Embedding.KuehnelBanchoff.Map
 import TopComb.Index.Joined
 
 /-!
@@ -641,6 +642,24 @@ info: 'TopComb.Embedding.coindexGE_aemb_of_injective' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Embedding.coindexGE_aemb_of_injective
 
+#check TopComb.Embedding.coindexGE_aemb_of_disjoint
+
+/--
+info: 'TopComb.Embedding.coindexGE_aemb_of_disjoint' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.coindexGE_aemb_of_disjoint
+
+#check TopComb.Embedding.ne_of_disjoint_of_injective
+
+/--
+info: 'TopComb.Embedding.ne_of_disjoint_of_injective' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.ne_of_disjoint_of_injective
+
 #check TopComb.Embedding.embFlip_fixedPoint_iff
 
 /--
@@ -746,7 +765,7 @@ info: 'TopComb.Embedding.coindexGE_imm_of_skewLinear' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Embedding.coindexGE_imm_of_skewLinear
 
-/-! ## Continuous injection of the six-vertex complex into ℝP² -/
+/-! ## The six-vertex complex and ℝP²: continuous injection and homeomorphism -/
 
 #check TopComb.Embedding.hemiIcosahedronMap_injective
 
@@ -756,6 +775,22 @@ info: 'TopComb.Embedding.hemiIcosahedronMap_injective' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Embedding.hemiIcosahedronMap_injective
+
+#check TopComb.Embedding.hemiIcosahedronMap_surjective
+/--
+info: 'TopComb.Embedding.hemiIcosahedronMap_surjective' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.hemiIcosahedronMap_surjective
+
+#check TopComb.Embedding.hemiIcosahedronHomeomorph
+/--
+info: 'TopComb.Embedding.hemiIcosahedronHomeomorph' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.hemiIcosahedronHomeomorph
 
 /-! ## Embedding of ℂP² into ℝ⁸ -/
 
@@ -843,3 +878,77 @@ info: 'TopComb.Embedding.exists_isEmbedding_of_card_le' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Embedding.exists_isEmbedding_of_card_le
+
+/-! ## A continuous map `|Σ_{ℂP²}| → ℂP²` after Kühnel and Banchoff -/
+
+#check TopComb.Embedding.KuehnelBanchoff.torus_certificate
+
+/--
+info: 'TopComb.Embedding.KuehnelBanchoff.torus_certificate' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.KuehnelBanchoff.torus_certificate
+
+#check TopComb.Embedding.KuehnelBanchoff.u_ne_of_disjoint
+
+/--
+info: 'TopComb.Embedding.KuehnelBanchoff.u_ne_of_disjoint' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.KuehnelBanchoff.u_ne_of_disjoint
+
+#check TopComb.Embedding.KuehnelBanchoff.u_ne_or_ne_of_disjoint_C
+
+/--
+info: 'TopComb.Embedding.KuehnelBanchoff.u_ne_or_ne_of_disjoint_C' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.KuehnelBanchoff.u_ne_or_ne_of_disjoint_C
+
+#check TopComb.Embedding.KuehnelBanchoff.u_cocycle
+
+/--
+info: 'TopComb.Embedding.KuehnelBanchoff.u_cocycle' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.KuehnelBanchoff.u_cocycle
+
+#check TopComb.Embedding.KuehnelBanchoff.continuousOn_g
+
+/--
+info: 'TopComb.Embedding.KuehnelBanchoff.continuousOn_g' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.KuehnelBanchoff.continuousOn_g
+
+#check TopComb.Embedding.KuehnelBanchoff.g_ne
+
+/--
+info: 'TopComb.Embedding.KuehnelBanchoff.g_ne' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.KuehnelBanchoff.g_ne
+
+#check TopComb.Embedding.KuehnelBanchoff.kuehnelBanchoffMap
+
+/--
+info: 'TopComb.Embedding.KuehnelBanchoff.kuehnelBanchoffMap' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.KuehnelBanchoff.kuehnelBanchoffMap
+
+#check TopComb.Embedding.KuehnelBanchoff.kuehnelBanchoffMap_ne
+
+/--
+info: 'TopComb.Embedding.KuehnelBanchoff.kuehnelBanchoffMap_ne' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Embedding.KuehnelBanchoff.kuehnelBanchoffMap_ne

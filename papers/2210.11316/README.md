@@ -4,7 +4,7 @@
 > [arXiv:2210.11316](https://arxiv.org/abs/2210.11316).
 
 This package formalizes, for the complexes `Z(G)` and `Z̃(G)` of a finite graph and for
-`G ∼ G(n, n^{-α})`, Theorems 1 (1)–(4), 3, 6, 9 (1)–(4), 11, 17, 22, 23 and 28, Corollary 5,
+`G ∼ G(n, n^{-α})`, Theorems 1 (1)–(4), 2 (5), 3, 6, 9 (1)–(4), 11, 17, 22, 23 and 28, Corollary 5,
 Lemmas 10, 12, 16, 18, 21, 24, 25 and 27, Claims 14 and 30, the case of Theorem 13 that the paper
 uses and the examples of §1; Theorems 7 and 8 are taken from TauCeti, and Conjecture 4 and the
 questions of §8 are stated. The remaining statements are listed under "Not formalized". Lemmas 12
@@ -26,6 +26,7 @@ machine-readable form.
 | Theorem 1 (3), deterministic step | `theorem_1_3_of_isNConnected` | [`RationalHomotopy.lean`](RandomInvolution/RationalHomotopy.lean) |
 | Theorem 1 (4) | `theorem_1_4` | [`ZHomology.lean`](RandomInvolution/ZHomology.lean) |
 | Proof of Theorem 1 (4), `f_i(Z̃) = 2 f_i(Z)` | `faceCount_eq_two_mul` | [`ZHomology.lean`](RandomInvolution/ZHomology.lean) |
+| Theorem 2 (5) (Kahle), for `d ≥ 0` and `α > 1/(d + 1)` | `theorem_2_5`, `TopComb.RandomGraph.whp_hZero_induced` | [`Theorem26Weak.lean`](RandomInvolution/Theorem26Weak.lean), [`SmallSubgraphs.lean`](../../lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean) |
 | Theorem 3 | `theorem_3` | [`Theorem9.lean`](RandomInvolution/Theorem9.lean) |
 | Theorem 3, deterministic half | `theorem_3_of_isNConnected` | [`BorsukUlam.lean`](RandomInvolution/BorsukUlam.lean) |
 | Theorem 3, from `CommonNbhdConn G d` | `theorem_3_of_commonNbhdConn` | [`Consequences.lean`](RandomInvolution/Consequences.lean) |
@@ -33,6 +34,7 @@ machine-readable form.
 | Corollary 5, deterministic half | `corollary_5_of_isNConnected` | [`BorsukUlam.lean`](RandomInvolution/BorsukUlam.lean) |
 | Corollary 5, from `CommonNbhdConn G d` | `corollary_5_of_commonNbhdConn` | [`Consequences.lean`](RandomInvolution/Consequences.lean) |
 | §1, `Z(C₅)` and `Z(K₆ ∖ C₅)` | `zfaces_cycleGraph_five`, `zfaces_k6MinusC5` | [`Examples.lean`](RandomInvolution/Examples.lean) |
+| §1, `Z(K₆ ∖ C₅)` triangulates `ℝP²` | `zpoints_k6MinusC5_homeomorph`, `TopComb.Embedding.hemiIcosahedronHomeomorph` | [`Triangulations.lean`](RandomInvolution/Triangulations.lean), [`HemiIcosahedron.lean`](../../lib/TopComb/Embedding/HemiIcosahedron.lean) |
 | Theorem 6 (Garland, Ballmann–Świątkowski) | `TopComb.SetChain.garland_gap`, `TopComb.SetChain.garland` | [`Garland.lean`](../../lib/TopComb/Simplicial/Garland.lean) |
 | Theorem 7 (Hurewicz) | `HomotopyGroup.hurewiczAddEquiv`, `TauCeti.HurewiczOne.hurewiczAddEquiv` | [`Absolute.lean`](https://github.com/TauCetiProject/TauCeti/blob/d91980bd/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/Absolute.lean), [`One/Basic.lean`](https://github.com/TauCetiProject/TauCeti/blob/d91980bd/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/One/Basic.lean) |
 | Theorem 8 | `IsCoveringMap.homotopyGroupPiMulEquiv` | [`Covering.lean`](https://github.com/TauCetiProject/TauCeti/blob/d91980bd/TauCeti/Topology/Homotopy/HomotopyGroup/Covering.lean) |
@@ -57,7 +59,7 @@ machine-readable form.
 | Proof of Theorem 17, the link hypotheses | `wop_good`, `wop_ne`, `wop_side`, `wop_cross` | [`Theorem17.lean`](RandomInvolution/Theorem17.lean) |
 | Proof of Theorem 17, links in the model `H` | `sideLk_eq`, `crossLk_eq`, `real_not_nonempty_bSet_le`, `real_not_hasGap_sideLk_le`, `real_not_hasGap_crossLk_le` | [`LinkGap.lean`](RandomInvolution/LinkGap.lean) |
 | Proof of Theorem 17, singular and simplicial homology | `subsingleton_homology_iff_hZero`, `zt_eq_ztFaces` | [`Theorem17Singular.lean`](RandomInvolution/Theorem17Singular.lean) |
-| Lemma 18 (Dochtermann–Newman, Hoffman–Kahle–Paquette) | `lemma_18` | [`TwoParameter.lean`](RandomInvolution/TwoParameter.lean) |
+| Lemma 18 (Dochtermann–Newman, Hoffman–Kahle–Paquette) | `lemma_18`, `lemma_18_connected` | [`TwoParameter.lean`](RandomInvolution/TwoParameter.lean) |
 | Lemma 18 for `G(n, p)` | `TopComb.RandomGraph.wop_hasGap` | [`Spectral.lean`](../../lib/TopComb/Probability/RandomGraph/Spectral.lean) |
 | Proof of Lemma 21, Garland's method on `Π_{k,ℓ}` | `hZero_piCx`, `acyc_piCx` | [`PiComplex.lean`](RandomInvolution/PiComplex.lean) |
 | Lemma 21 | `lemma_21` | [`Theorem17.lean`](RandomInvolution/Theorem17.lean) |
@@ -72,15 +74,14 @@ machine-readable form.
 | §8, positive answer to Question 29 | `question_29` | [`Bipartite.lean`](RandomInvolution/Bipartite.lean) |
 | Claim 30 | `claim_30`, `real_cross_eq_zero` | [`Bipartite.lean`](RandomInvolution/Bipartite.lean) |
 
-**Not formalized:** Theorem 1 (5) and Theorem 9 (5), which rest on Theorem 26; Theorem 2
-(Kahle), cited for comparison and not used; Theorem 13 in its general form, of which only the
-case used is formalized; Corollary 19, whose argument the proof of Lemma 21 applies directly to the
-links that occur; Theorem 26, whose proof lifts the cited collapsibility of `X(n, n^{-α})` (Malen)
-through Lemma 27, which holds only with the additional hypothesis described under "Differences
-from the paper"; the connectivity statement of Lemma 18, which is not used; that the complexes of
-§1 triangulate the Möbius strip and `ℝP²`, since only their face families are compared; and
-Conjecture 4 and the first question of §8, which are open and stated as `Conjecture4` and
-`QuestionIntegerVanishing`.
+**Not formalized:** Theorem 1 (5) and Theorem 9 (5), which rest on Theorem 26; Theorem 2 (1)–(4)
+(Kahle), cited for comparison and not used; Theorem 13 in its general form, of which only the case
+used is formalized; Corollary 19, whose argument the proof of Lemma 21 applies directly to the links
+that occur; Theorem 26, whose proof lifts the cited collapsibility of `X(n, n^{-α})` (Malen) through
+Lemma 27, which holds only with the additional hypothesis described under "Differences from the
+paper"; that the first complex of §1 triangulates the Möbius strip, since only its face family is
+compared; and Conjecture 4 and the first question of §8, which are open and stated as `Conjecture4`
+and `QuestionIntegerVanishing`.
 
 ## Definitions
 
@@ -98,6 +99,7 @@ Conjecture 4 and the first question of §8, which are open and stated as `Conjec
 | separated deleted join of a complex | `sepJoinCx` | [`Collapse.lean`](RandomInvolution/Collapse.lean) |
 | `Σ_f` | `sigmaF` | [`Collapse.lean`](RandomInvolution/Collapse.lean) |
 | graph of `Z̃(G)` as a `SimpleGraph`, antipodal vertices, sets without an antipodal pair | `ztGraph`, `antipodal`, `TopComb.NerveConn.Adm` | [`Connectivity.lean`](RandomInvolution/Connectivity.lean), [`NerveConn.lean`](../../lib/TopComb/Connectivity/NerveConn.lean) |
+| induced subcomplex `X[W]` of the clique complex `X = Ḡ`, with `∅` | `TopComb.SetChain.cliqueFaces` | [`FlagVanishing.lean`](../../lib/TopComb/Simplicial/Homology/FlagVanishing.lean) |
 | clique complex on a vertex set, common neighbours of a set of vertices | `TopComb.CliqueConn.cliqueCx`, `TopComb.CliqueConn.commonNbhd` | [`CliqueConn.lean`](../../lib/TopComb/Connectivity/CliqueConn.lean) |
 | `|Z̃(G)|` as the polyhedron of the clique complex of `ztGraph G` | `ztildeHomeomorph`, `cliqueCx_ztGraph` | [`Connectivity.lean`](RandomInvolution/Connectivity.lean) |
 | deleted join of a simplex (boundary of the cross-polytope) | `crossGraph`, `mem_cliqueCx_crossGraph` | [`Connectivity.lean`](RandomInvolution/Connectivity.lean) |
@@ -281,9 +283,7 @@ the printed hypothesis on sets of exactly `2d + 1` vertices and assumes in addit
 `|V| ≥ 2d + 1`. The statement needs this hypothesis: for `d = 3` and the edgeless graph on `5`
 vertices the printed hypotheses hold vacuously, but `Z̃(G)` is the graph `K_{5,5}` minus a perfect
 matching, which is not simply connected. This correction is confirmed by the author. `lemma_12`
-assumes common neighbours for such sets of at most `2d + 1` vertices and allows `d = 0`. The
-formal proof uses a different argument for the nerve of the cover by closed vertex stars: it
-applies Theorem 13 in the form below, which uses only intersections of at most `d + 2` stars.
+assumes common neighbours for such sets of at most `2d + 1` vertices and allows `d = 0`.
 
 **Theorem 13.** The paper cites Björner's nerve theorem for covers of a regular CW complex: if
 every nonempty intersection of `t` members is `(k − t + 1)`-connected, the complex and the nerve
@@ -292,11 +292,7 @@ used in the paper, for finite unions `⋃_{i ∈ S} X_i` of subcomplexes whose n
 index set of size at most `c + 1` without an antipodal pair, for a pairing of the indices with
 `X_i ∩ X_j = ∅` for antipodal `i`, `j`: if each such intersection over `t` indices is
 `(c − t)`-connected and either some index of `S` is unpaired or `|S| ≥ 2c + 2`, then the union is
-`(c − 1)`-connected.
-
-**Claim 14.** `claim_14` is the printed statement, for the subcomplex induced on any set `W` of at
-least `2d + 4` signed vertices. The formal proof uses a different argument (an induction on `|W|`,
-`TopComb.isConnBelow_cliqueCx_of_adj_iff`).
+`(c − 1)`-connected. This version is confirmed by the author.
 
 **Lemma 16.** `lemma_16` assumes `d ≥ 1` and `0 < α < 1/d`; the printed statement assumes
 `α < 1/d`. It assumes `α > 0`, as the paper implicitly does (it works with `0 < α < 1`). This
@@ -322,6 +318,12 @@ the author. A spectral gap is read as `TopComb.Spectral.HasGap`, which ignores i
 and holds for every bound for an edgeless graph; so `lemma_18`, `lemma_24` and `lemma_25` do not
 assert that the graph is connected or nonempty. This reading is confirmed by the author.
 
+**Lemma 18, connectivity.** The printed statement concludes that `G(n; p₀, p₁)` is connected with
+high probability. `lemma_18_connected` has the hypothesis `n p₀ p₁ ≥ n^c` of `lemma_18` and states
+that the graph `G(S, p₁)` on the random vertex set `S` is connected with probability
+`1 − n^{-ω(1)}`, averaged over `S` as in the definition of `twoParam` (the vertices outside `S` are
+isolated vertices of the graph on `[n]`). This reading is confirmed by the author.
+
 **Lemma 21.** `lemma_21` is stated for rational simplicial chains of `zt G`: every `2d`-cycle `z`
 (chains with `2d + 1` vertices) has a `w` with `z − ∂w` supported in `Π_{d+1,d+1}`, and every
 `(2d − 1)`-cycle one with `z − ∂w` supported in `Π_{d+1,d} ∪ Π_{d,d+1}`, both for `0 < α < 1/d`
@@ -337,7 +339,7 @@ This version is confirmed by the author.
 (`TopComb.BiluLinial.abs_eigenvalues_le`). The diagonal bound `β` is a separate parameter
 instead of `O(ε (log(K/ε) + 1))`. The quadratic-form bound
 `|xᵀ A x| ≤ (β + 32 ε (t + 1) + 2 K / 2ᵗ) ‖x‖²` holds for every `t ∈ ℕ` and needs no relation
-between `ε` and `K` (`TopComb.BiluLinial.abs_quadForm_le`).
+between `ε` and `K` (`TopComb.BiluLinial.abs_quadForm_le`). This version is confirmed by the author.
 
 **Theorem 23.** The constant `C` is made explicit. `G` is a finite graph with a bipartition `X`,
 `Y = Xᶜ` (`IsBipartition`), both sides nonempty; instead of the maximum and minimum degrees `Δ(G)`,
@@ -420,6 +422,56 @@ is confirmed by the author. The second question is answered positively by
 | Explicit bounds for the links in the model `H` | `aux_real_noB_le`, `aux_real_not_hasGap_side_le`, `aux_real_not_hasGap_cross_le`, `eventually_side_le`, `eventually_cross_le` | [`LinkGap.lean`](RandomInvolution/LinkGap.lean) |
 | The face numbers satisfy `f_{2d} + f_{2d+2} < f_{2d+1}` | `faceCount_middle_dominates` | [`Theorem28.lean`](RandomInvolution/Theorem28.lean) |
 | Question 29, positive answer for every `0 ≤ ε < 1` | `question_29` | [`Bipartite.lean`](RandomInvolution/Bipartite.lean) |
+| `H̃_{2d+2}(Z̃(G))`, `H̃_{2d+2}(Z(G))` nonzero with high probability for `G ∼ G(n, n^{-α})`, `d ≥ 0`, `1/(d + 1) < α < (4d + 6)/(4d² + 8d + 5)` | `theorem_26_not_hZero` | [`LinkedConesRandom.lean`](RandomInvolution/LinkedConesRandom.lean) |
+| A good copy of `P_d` in `G(n, n^{-α})` in that range | `whp_goodCopy` | [`LinkedConesRandom.lean`](RandomInvolution/LinkedConesRandom.lean) |
+| A good copy of `P_d` gives nonzero `H̃_{2d+2}(Z̃(G); R)`, `H̃_{2d+2}(Z(G); R)` | `not_hZero_of_goodCopy` | [`LinkedCones.lean`](RandomInvolution/LinkedCones.lean) |
+| The clique complex `P̄_d` of `P_d` collapses to a point, `H̃_{2d+2}(Z̃(P_d))`, `H̃_{2d+2}(Z(P_d))` nonzero | `theorem_26_example` | [`LinkedCones.lean`](RandomInvolution/LinkedCones.lean) |
+| `H̃_q(X[W]; ℤ) = 0` for every induced subcomplex `X[W]` of the clique complex of `G(n, n^{-α})` and all `q ≥ d + 1`, with high probability, `α > 1/(d + 1)` | `TopComb.RandomGraph.whp_hZero_induced` | [`SmallSubgraphs.lean`](../../lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean) |
+| `H̃_k(Z̃(G); ℤ) = H̃_k(Z(G); ℤ) = 0` for all `k ≥ 3d + 3` with high probability, `d ≥ 0`, `α > 1/(d + 1)` | `theorem_26_weak` | [`Theorem26Weak.lean`](RandomInvolution/Theorem26Weak.lean) |
+| `H̃_k(Z̃(G); ℤ) = H̃_k(Z(G); ℤ) = 0` for all `k ≥ 2d + 2` with high probability, `d ≥ 1`, `α > max(1/d, 2/(d + 2))` | `theorem_26_large` | [`Theorem26Weak.lean`](RandomInvolution/Theorem26Weak.lean) |
+| `H̃_k(Z̃(G)) = H̃_k(Z(G)) = 0` for `k ≥ ω + d + 1` if all induced subcomplexes of the clique complex have `H̃_q = 0` for `q ≥ d + 1` and the cliques have at most `ω` vertices | `hZero_of_hereditary` | [`Theorem26Weak.lean`](RandomInvolution/Theorem26Weak.lean) |
+| Homology of flag complexes: on at most `2j + 1` vertices, on `(2d + 1)`-degenerate vertex sets, through strong classes of cliques; separated joins of induced subcomplexes | `TopComb.SetChain.hZero_cliqueFaces_of_card_le`, `TopComb.SetChain.hZero_cliqueFaces_of_degenerate`, `TopComb.SetChain.hZero_cliqueFaces_of_strongClass`, `TopComb.SetChain.hZero_sepFaces` | [`FlagVanishing.lean`](../../lib/TopComb/Simplicial/Homology/FlagVanishing.lean) |
+| Two questions on the degrees of vanishing for `α > 1/(d + 1)` | `QuestionTheorem26Upper`, `QuestionTheorem26Shift` | [`OpenProblems.lean`](RandomInvolution/OpenProblems.lean) |
+| Balance of `P_d`; induced copies of a balanced graph with no outside vertex adjacent to all of one of two given vertex sets | `linkedCones_balanced`, `TopComb.RandomGraph.whp_exists_induced_free` | [`LinkedConesRandom.lean`](RandomInvolution/LinkedConesRandom.lean), [`InducedCopies.lean`](../../lib/TopComb/Probability/RandomGraph/InducedCopies.lean) |
+
+**Two linked cones.** For `d ≥ 0`, `P_d = linkedCones d` is the graph on `Fin (4d + 6)` made of two
+cones: the apex `c = 0` joined to the vertices `1, …, 2d + 2`, which are pairwise adjacent except
+for the `d + 1` pairs `{aᵢ, bᵢ} = {2i + 1, 2i + 2}` (so that their clique complex is the boundary of
+the `(d + 1)`-dimensional cross-polytope), and likewise the apex `c' = 2d + 3` with the vertices
+`2d + 4, …, 4d + 5`; the two apexes are adjacent, and there are no other edges. It has `4d + 6`
+vertices and `4d² + 8d + 5` edges; its clique complex `P̄_d` collapses to a point
+(`linkedCones_collapsesTo`). `GoodCopy G d e` says that the order embedding `e` maps `P_d`
+onto an induced subgraph of `G` and that no vertex outside its image is adjacent to all of
+`c, a₁, …, a_{d+1}` (`lcPlus d`) or to all of `a'₁, …, a'_{d+1}` (`lcMinus d`). The cycle of
+`not_hZero_of_goodCopy` is `o ⋆ w' + (-1)^d w ⋆ o'`, with `o = (b₁ − a₁) ⋆ ⋯ ⋆ (b_{d+1} − a_{d+1})`
+the cross-polytope cycle and `w = c ⋆ o` (likewise `o'`, `w'`), the first cone on the plus side and
+the second on the minus side; its face `{c, a₁, …, a_{d+1}}⁺ ∪ {a'₁, …, a'_{d+1}}⁻` has
+coefficient `±1` and lies in no larger face. `theorem_26_not_hZero` holds for every `d ≥ 0` and
+every nonzero commutative ring `R`, with homology as in Theorems 1 (4) and 9 (4).
+`TopComb.RandomGraph.whp_exists_induced_free` (in `lib`) gives the good copies of `P_d`
+(`whp_goodCopy`) from the balance of `P_d` (`linkedCones_balanced`).
+
+**Vanishing in high degrees.** `TopComb.RandomGraph.whp_hZero_induced` is a homological form of
+the collapsibility theorem of G. Malen (arXiv:1903.05055, Theorem 1.1): for `d ≥ 0` and
+`α > 1/(d + 1)`, with high probability every induced subcomplex `X[W]` of the clique complex `X` of
+`G(n, n^{-α})` has `H̃_q(X[W]; ℤ) = 0` for all `q ≥ d + 1`. Its proof uses two first-moment
+estimates in place of the collapses: with high probability every class of cliques with at least
+`d + 2` vertices, related when they share `d + 1` vertices, has fewer than `M` vertices, and every
+set of at most `M` vertices has a vertex with at most `2d + 1` neighbours in it; a cycle then splits
+along the classes, and each part bounds in a `(2d + 1)`-degenerate induced subcomplex
+(`TopComb.SetChain.hZero_cliqueFaces_of_strongClass`). For `W` the whole vertex set this is
+Theorem 2 (5), which the paper states for `d ≥ 3` and `1/(d + 1) < α < 1/d` (`theorem_2_5`).
+`hZero_of_hereditary` gives `H̃_k(Z̃(G)) = H̃_k(Z(G)) = 0` for `k ≥ ω + d + 1` when all induced
+subcomplexes have `H̃_q = 0` for `q ≥ d + 1` and the cliques of `G` have at most `ω` vertices: for
+`Z̃(G)` the plus parts of a cycle are reduced to `∅`, the link of a plus part `P` being the induced
+subcomplex on the vertices neither in `P` nor adjacent to it; for `Z(G)` by induction on the
+vertices, the link of a vertex `v` being the separated join of `X[N(v)]` and `X[V ∖ N[v]]`. With
+`ω(G) ≤ 2d + 2` with high probability (`TopComb.RandomGraph.whp_isClique_card_le`) this gives
+`theorem_26_weak`; with `whp_hZero_induced` for `d − 1` and `ω(G) ≤ d + 2`, which holds with high
+probability for `α > 2/(d + 2)`, it gives `theorem_26_large`. `QuestionTheorem26Upper` asks whether
+the vanishing for `k ≥ 2d + 2` holds for `(4d + 6)/(4d² + 8d + 5) ≤ α < 1/d`, and
+`QuestionTheorem26Shift` whether `H̃_k(Z̃(G); ℤ) = 0` for `k ≥ 2d + 3` and all `α > 1/(d + 1)`;
+both are stated without a claim.
 
 ## Dependencies
 
@@ -450,6 +502,20 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   `HomotopyGroup.cubicalHurewiczSingularHomologyAddEquiv`) and builds on its mod-two vanishing
   theorem;
 * `TopComb.LinAlg.BiluLinial` for Theorem 22;
+* `TopComb.Simplicial.Homology.BlockJoin` (joins of chains on two blocks of a linear order, the
+  cross-polytope cycle, cycles with a maximal face) for the cycle of `not_hZero_of_goodCopy`;
+* `TopComb.Probability.RandomGraph.InducedCopies` (pairs inside a set, induced copies of a
+  balanced graph in `G(n, n^{-α})` by the second moment) for Theorem 28 and `whp_goodCopy`, and
+  `TopComb.CliqueConn.cliqueCx_collapsesTo_diff` (removing a dominated vertex by collapses, on top
+  of TauCeti's `collapsesTo_deletion_vertex_of_dominated`) for `theorem_26_example`;
+* `TopComb.Embedding.HemiIcosahedron` (the six-vertex real projective plane `rp2Six` is
+  homeomorphic to `ℝP²`, by the radial projection of a perturbed icosahedron) for
+  `zpoints_k6MinusC5_homeomorph`;
+* `TopComb.Simplicial.Homology.FlagVanishing` (cones, the star of a vertex, homology of flag
+  complexes on few vertices, on degenerate vertex sets and through strong classes of cliques,
+  separated joins of induced subcomplexes) and `TopComb.Probability.RandomGraph.SmallSubgraphs`
+  (dense small sets of vertices, the clique number and the homology of induced subcomplexes of
+  `X(n, n^{-α})`) for Theorem 2 (5), `theorem_26_weak` and `theorem_26_large`;
 * `TopComb.Simplicial.Homology.Join`, `TopComb.Simplicial.GapCriterion` and
   `TopComb.Probability.RandomGraph.Bipartite` (the boundary of a join, tails of slot sizes, gaps of
   induced and bipartite random graphs) for Lemmas 21, 24 and 25 and Theorem 17;
@@ -474,8 +540,11 @@ library modules for this paper, with the audits
 [`RandomGraphSpectral.lean`](../../lib/Audit/RandomGraphSpectral.lean),
 [`RandomGraph.lean`](../../lib/Audit/RandomGraph.lean) (with the vendored modules it uses),
 [`RationalHurewicz.lean`](../../lib/Audit/RationalHurewicz.lean),
-[`BiluLinial.lean`](../../lib/Audit/BiluLinial.lean) and
-[`JoinChains.lean`](../../lib/Audit/JoinChains.lean). The library results from `TopComb.Index` are
+[`BiluLinial.lean`](../../lib/Audit/BiluLinial.lean),
+[`JoinChains.lean`](../../lib/Audit/JoinChains.lean),
+[`FlagVanishing.lean`](../../lib/Audit/FlagVanishing.lean) and
+[`Embedding.lean`](../../lib/Audit/Embedding.lean) (for
+`hemiIcosahedronHomeomorph`). The library results from `TopComb.Index` are
 checked in [`Index.lean`](../../lib/Audit/Index.lean) and
 [`Invariants.lean`](../../lib/Audit/Invariants.lean). [`verification.log`](verification.log) is
 the output of a run.
@@ -513,6 +582,10 @@ RandomInvolution/LinkGap.lean            links of Z̃(G) in the model H: tails a
 RandomInvolution/Theorem17.lean          Lemmas 21, 24, 25 and Theorem 17 (simplicial)
 RandomInvolution/Theorem17Singular.lean  Theorem 17 and Theorem 9 (4) for singular homology
 RandomInvolution/Theorem9Rational.lean   Theorems 9 (2)–(3) and 1 (3) with high probability
+RandomInvolution/LinkedCones.lean        the graph P_d, its cycle in Z̃(G) and Z(G); P̄_d collapses
+RandomInvolution/LinkedConesRandom.lean  balance of P_d, good copies of P_d in G(n, n^{-α})
+RandomInvolution/Theorem26Weak.lean      Theorem 2 (5); vanishing of H_k(Z̃), H_k(Z) in high degrees
+RandomInvolution/Triangulations.lean     |Z(K₆ ∖ C₅)| is homeomorphic to ℝP²
 Audit.lean                               statements and axiom checks
 scripts/verify.sh                        verification of this package
 ```

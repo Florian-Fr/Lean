@@ -1,7 +1,7 @@
-# Continuous verification of this repository: builds the library and every paper package with
-# warnings as errors and runs every audit (the axiom guards); the kernel replay of every module is
-# optional (run the workflow by hand with "replay" checked). The packages' own scripts/verify.sh do
-# the same locally, see README.md.
+# Continuous verification of this repository: builds the library and every paper and book
+# package with warnings as errors and runs every audit (the axiom guards); the kernel replay of
+# every module is optional (run the workflow by hand with "replay" checked). The packages' own
+# scripts/verify.sh do the same locally, see README.md.
 name: verify
 
 on:
@@ -62,6 +62,7 @@ jobs:
           path: |
             lib/.lake/build
             papers/*/.lake/build
+            books/*/.lake/build
           key: build-${{ hashFiles('lib/lean-toolchain', 'lib/lake-manifest.json') }}-${{ github.sha }}
           restore-keys: |
             build-${{ hashFiles('lib/lean-toolchain', 'lib/lake-manifest.json') }}-
@@ -74,9 +75,10 @@ jobs:
       - name: Build the library
         run: cd lib && lake build TopComb PaperLib
 
-      - name: Build the papers
+      - name: Build the papers and books
         run: |
-          for p in papers/*/; do
+          shopt -s nullglob
+          for p in papers/*/ books/*/; do
             echo "::group::$p"
             (cd "$p" && lake build)
             echo "::endgroup::"
@@ -91,12 +93,14 @@ jobs:
           path: |
             lib/.lake/build
             papers/*/.lake/build
+            books/*/.lake/build
           key: build-${{ hashFiles('lib/lean-toolchain', 'lib/lake-manifest.json') }}-${{ github.sha }}
 
       - name: Audits (axioms of the main results)
         run: |
           (cd lib && for a in Audit/*.lean; do echo "lib/$a"; lake env lean -DwarningAsError=true "$a"; done)
-          for p in papers/*/; do
+          shopt -s nullglob
+          for p in papers/*/ books/*/; do
             for a in "$p"Audit*.lean; do
               echo "$a"
               (cd "$p" && lake env lean -DwarningAsError=true "$(basename "$a")")

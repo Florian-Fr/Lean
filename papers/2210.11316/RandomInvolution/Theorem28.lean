@@ -176,11 +176,7 @@ theorem two_mul_choose_two_le {j K : ℕ} (hj : j ≤ K) : 2 * j.choose 2 ≤ j 
 theorem sum_real_splitEvent {V : Type} [Fintype V] (p : I) (k ℓ : ℕ) :
     ∑ x ∈ splitIdx V k ℓ, (G(V, p)).real (splitEvent x) = ∫ G, splitCount k ℓ G ∂(G(V, p)) :=
   (PaperLib.ProbabilityTheory.integral_sum_indicator_one _ _ _
-    (fun _ _ => measurableSet_graph _)).symm
-
-theorem tendsto_natCast_rpow_neg {γ : ℝ} (hγ : 0 < γ) :
-    Tendsto (fun n : ℕ => (n : ℝ) ^ (-γ)) atTop (nhds 0) :=
-  (tendsto_rpow_neg_atTop hγ).comp tendsto_natCast_atTop_atTop
+    (fun _ _ => measurableSet_simpleGraph _)).symm
 
 /-- **Lower tail of the count of faces of a split.** Let `k, ℓ ≤ K` with `k + ℓ ≥ 1` and
 `α (K − 1) < 2`. With high probability, `G(n, n^{-α})` has at least

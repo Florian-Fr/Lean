@@ -191,7 +191,19 @@ import HausdorffGH
 #guard_msgs (whitespace := lax) in
 #print axioms HausdorffGH.map_vietorisRipsInclusion_ne_zero_of_fillingRadius
 
--- Section 7: Definition 7.2 remarks, Lemmas 7.3 and 7.4, Theorem 4
+-- Section 7: Theorem 7.1, Definition 7.2 remarks, Lemmas 7.3 and 7.4, Theorem 4
+#check HausdorffGH.theorem_7_1_neg
+/-- info: 'HausdorffGH.theorem_7_1_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HausdorffGH.theorem_7_1_neg
+#check HausdorffGH.theorem_7_1_zero
+/-- info: 'HausdorffGH.theorem_7_1_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HausdorffGH.theorem_7_1_zero
+#check HausdorffGH.theorem_7_1_pos
+/-- info: 'HausdorffGH.theorem_7_1_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HausdorffGH.theorem_7_1_pos
 #check HausdorffGH.jungAlpha_le_one
 /-- info: 'HausdorffGH.jungAlpha_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

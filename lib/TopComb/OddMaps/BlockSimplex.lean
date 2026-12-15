@@ -14,7 +14,9 @@ with pairwise inner product `−1/s`, and vectors of different blocks are orthog
 `D + k` unit vectors whose pairwise inner products have absolute value at most `1/b`
 (`TopComb.OddMaps.exists_blockSimplex_code`), hence `p_{d+1+k}(ℝP^d) ≥ arccos (1/b)` whenever
 `k b ≤ d + 1` (`TopComb.OddMaps.arccos_inv_le_projCode`). For fixed `k` the bound tends to `π/2`
-as `d` grows, which is the input of Corollary 3.2 of arXiv:2106.14677.
+as `d` grows, which is the input of Corollary 3.2 of arXiv:2106.14677. The step from one block to
+the next, two codes in orthogonal coordinate blocks combined into one code with the same coherence
+bound, is the public `TopComb.OddMaps.exists_code_orthogonal_append`.
 -/
 
 noncomputable section
@@ -50,11 +52,14 @@ private theorem inner_inr_inl {p q : ℕ} (w : Euc q) (v : Euc p) :
     ⟪inr p q w, inl p q v⟫ = 0 := by
   rw [real_inner_comm, inner_inl_inr]
 
-/-- Two codes in orthogonal coordinate blocks combine into one code with the same bound. -/
-private theorem code_append {p q m m' : ℕ} {c : ℝ} (hc : 0 ≤ c)
-    {x : Fin m → Euc p} (hx1 : ∀ i, ⟪x i, x i⟫ = 1) (hx : ∀ i j, i ≠ j → |⟪x i, x j⟫| ≤ c)
-    {y : Fin m' → Euc q} (hy1 : ∀ i, ⟪y i, y i⟫ = 1) (hy : ∀ i j, i ≠ j → |⟪y i, y j⟫| ≤ c) :
-    ∃ z : Fin (m + m') → Euc (p + q),
+/-- Two codes in orthogonal coordinate blocks combine into one code with the same coherence
+bound. -/
+theorem exists_code_orthogonal_append {p q m m' : ℕ} {c : ℝ} (hc : 0 ≤ c)
+    {x : Fin m → EuclideanSpace ℝ (Fin p)} (hx1 : ∀ i, ⟪x i, x i⟫ = 1)
+    (hx : ∀ i j, i ≠ j → |⟪x i, x j⟫| ≤ c)
+    {y : Fin m' → EuclideanSpace ℝ (Fin q)} (hy1 : ∀ i, ⟪y i, y i⟫ = 1)
+    (hy : ∀ i j, i ≠ j → |⟪y i, y j⟫| ≤ c) :
+    ∃ z : Fin (m + m') → EuclideanSpace ℝ (Fin (p + q)),
       (∀ i, ⟪z i, z i⟫ = 1) ∧ ∀ i j, i ≠ j → |⟪z i, z j⟫| ≤ c := by
   refine ⟨Fin.append (fun i => inl p q (x i)) (fun i => inr p q (y i)), ?_, ?_⟩
   · intro i
@@ -109,7 +114,7 @@ theorem exists_blockSimplex_code {k b D : ℕ} (hk : 1 ≤ k) (hb : 1 ≤ b) (hD
     obtain ⟨D', rfl⟩ := Nat.exists_eq_add_of_le (show b ≤ D by nlinarith)
     obtain ⟨x, hx1, hx⟩ := simplex_code (D := b) hb le_rfl
     obtain ⟨y, hy1, hy⟩ := ih (D := D') (by nlinarith)
-    obtain ⟨z, hz1, hz⟩ := code_append (by positivity) hx1 hx hy1 hy
+    obtain ⟨z, hz1, hz⟩ := exists_code_orthogonal_append (by positivity) hx1 hx hy1 hy
     have he : b + D' + (k + 1) = b + 1 + (D' + k) := by omega
     refine ⟨fun i => z (Fin.cast he i), fun i => hz1 _, fun i j hij => hz _ _ ?_⟩
     exact fun h => hij (Fin.cast_injective he h)

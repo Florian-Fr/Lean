@@ -2,6 +2,7 @@ import SpacesOfEmbeddings.Basic
 import SpacesOfEmbeddings.Main
 import TopComb.Embedding.Complexes
 import TopComb.Embedding.HemiIcosahedron
+import TopComb.Embedding.KuehnelBanchoff.Map
 import TopComb.Embedding.ProjectiveComplexes
 import TopComb.Embedding.MomentCurve
 import TopComb.Index.Joined
@@ -14,9 +15,10 @@ The exact coindices of Corollaries 1.2 and 1.3 of arXiv:2010.11996, with their p
 formulations. The almost-embeddings of the six- and nine-vertex complexes send the vertices to
 the stretched moment curve.
 
-The Section 1.1 chirality claim for embeddings of `ℝP²` in `ℝ⁴` follows by restricting
-embeddings along the continuous injection from the six-vertex complex into `ℝP²`; its isotopy
-form follows by currying.
+The Section 1.1 chirality claims for embeddings of `ℝP²` in `ℝ⁴` and of `ℂP²` in `ℝ⁷` follow by
+restricting embeddings along the continuous injection from the six-vertex complex into `ℝP²` and
+along the continuous map `kuehnelBanchoffMap` from the nine-vertex complex into `ℂP²`, which
+separates points with disjoint supports; their isotopy forms follow by currying.
 
 The chirality claim for complete graphs in Section 2 is Theorem 1.5 with `ℓ = 1`, `m = 1`, and
 an `(n - 4)`-coloring of the Kneser graph of the nonfaces of `K_n`.
@@ -99,6 +101,29 @@ theorem rp2_embeddings_not_isotopic_mirror (f : Emb (TauCeti.RealProjectiveSpace
   let g : C(unitInterval, Emb (TauCeti.RealProjectiveSpace 2) 4) :=
     ⟨fun t => ⟨F.curry t, he t⟩, F.curry.continuous.subtype_mk _⟩
   exact rp2_embeddings_chiral f
+    ⟨⟨g, Subtype.ext (ContinuousMap.ext h0), Subtype.ext (ContinuousMap.ext h1)⟩⟩
+
+/-- Section 1.1 of arXiv:2010.11996: an embedding of `ℂP²` into `ℝ⁷` is not joined to
+its mirror image in the compact-open embedding space. -/
+theorem cp2_embeddings_chiral (f : Emb (TauCeti.ComplexProjectiveSpace 2) 7) :
+    ¬ Joined f (embFlip _ 7 1 f) := by
+  intro h
+  apply corollary_1_2_cp2_not_one
+  exact coindexGE_aemb_of_disjoint cp2Nine KuehnelBanchoff.kuehnelBanchoffMap
+    KuehnelBanchoff.kuehnelBanchoffMap_ne
+    ((lemma_2_1 (TauCeti.ComplexProjectiveSpace 2) 7 1).mpr ⟨f, h⟩)
+
+/-- Section 1.1 of arXiv:2010.11996 in isotopy form: no jointly continuous map
+`I × ℂP² → ℝ⁷` whose slices are embeddings joins an embedding of `ℂP²` into `ℝ⁷` to its
+mirror image. -/
+theorem cp2_embeddings_not_isotopic_mirror (f : Emb (TauCeti.ComplexProjectiveSpace 2) 7) :
+    ¬ ∃ F : C(unitInterval × TauCeti.ComplexProjectiveSpace 2, EuclideanSpace ℝ (Fin 7)),
+      (∀ t, Topology.IsEmbedding (fun x => F (t, x))) ∧ (∀ x, F (0, x) = f.val x) ∧
+      ∀ x, F (1, x) = flipFirst 7 1 (f.val x) := by
+  rintro ⟨F, he, h0, h1⟩
+  let g : C(unitInterval, Emb (TauCeti.ComplexProjectiveSpace 2) 7) :=
+    ⟨fun t => ⟨F.curry t, he t⟩, F.curry.continuous.subtype_mk _⟩
+  exact cp2_embeddings_chiral f
     ⟨⟨g, Subtype.ext (ContinuousMap.ext h0), Subtype.ext (ContinuousMap.ext h1)⟩⟩
 
 /-- The path formulation of the complex-projective-complex assertion in Corollary 1.2

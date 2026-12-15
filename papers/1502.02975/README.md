@@ -166,7 +166,7 @@ normalization. Accordingly the test map subtracts `μ_l(ℝ^d)/2^k` where the pa
 `ℝ^d` needs `k ≤ d`) is stated for one arrangement and assumes `μ(ℝ^d) ≠ 0`.
 
 **Section 1.2.** The remark `k ≤ Δ(j, k)` is stated for `j ≥ 1` (`le_delta`), as the paper
-implicitly does.
+implicitly does. This convention is confirmed by the author.
 
 **Proposition 2.1, Proposition 3.3, Theorem 3.4.** "There is no `W_k`-equivariant map
 `Y → S(V)`" is stated as "every continuous `W_k`-equivariant map `Y → V` has a zero"; the two are
@@ -177,7 +177,7 @@ to `Y_{d,k}` and `U_k^{⊕j} ⊕ ⨁_{α ∈ B} V_α`, where the copy of `Y_{d,k
 product of the equators (`equator`), as above.
 
 **Reduction (3.1).** `reduction_3_1` states `Δ(j, k) ≤ Δ(2j, k − 1)` for `k ≥ 2`, as the paper
-implicitly does.
+implicitly does. This convention is confirmed by the author.
 
 **Theorems 4.4 and 5.1.** Both are proved from the library's exact values
 `TopComb.MassPartition.massDelta_two_pow` and `TopComb.MassPartition.massDelta_two_pow_add_one`,
@@ -203,7 +203,8 @@ confirmed by the author.
 γ([2j, 2j + 1])`, and its proof uses midpoints; `stdMass d j` takes the uniform distribution in the
 curve parameter on these intervals. The paper counts pairs of unoriented, non-parallel hyperplanes;
 the formal set does not require non-parallel hyperplanes, since parallel hyperplanes leave an
-orthant empty and cannot equipart a mass of positive measure.
+orthant empty and cannot equipart a mass of positive measure. This reading is confirmed by the
+author.
 
 **Lemma 5.6.** The Lean statement writes the paper's `d` as `n + 1`. The masses are those of Lemma
 5.5 (`stdMass d j`). The test map is the orthant test map of the library on pairs of points of `S^d`

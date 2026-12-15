@@ -10,9 +10,10 @@ Lemma 5.2, Proposition 5.3 for scales `0 < r ≤ π/2` (geodesic metric) and `0 
 metric), and for the circle `S¹` in all three clauses, Section 6 apart from the corollaries that
 rest on cited theorems (Propositions 6.1–6.3, 6.6, Corollaries 6.4, 6.10, Remarks 6.5, 6.7), Main
 Theorem (1)–(3), Lemma A.1, Remark A.2, the inequality `≤` of Lemma A.3, Lemma B.1, Examples C.1,
-C.2 and Theorems D.1, D.2. Proposition 6.3 and Corollary 6.4 are stated for complexes containing all
-short edges, which covers the Vietoris–Rips and Čech complexes (see "Differences from the paper").
-The remaining results are listed under "Not formalized".
+C.2 and Theorems D.1, D.2; for Lemma A.3 an example shows that the two sides can differ (see
+"Differences from the paper"). Proposition 6.3 and Corollary 6.4 are stated for complexes containing
+all short edges, which covers the Vietoris–Rips and Čech complexes (see "Differences from the
+paper"). The remaining results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -67,10 +68,8 @@ machine-readable form.
 **Not formalized:** Proposition 5.3 for `n ≥ 2`, `π/2 < r < r_n` and in the two clauses at `r_n`
 (and the corresponding Euclidean scales), where the straight-line homotopy from `μ` to `δ_{πf(μ)}`
 can leave `VR^m(S^n; r)` (three points on `S²` at mutual angle 109° with masses 0.49, 0.49, 0.02),
-so that the cited step from [AM] needs additional details there; the inequality `≥` of Lemma A.3,
-whose printed proof uses that `d_Z(δ_x, Σ λᵢ δ_{yᵢ}) ≥ d_H^Z(X, Y)` in a common metric space `Z` of
-the two thickenings, which needs additional details; Lemma 4.1, Theorems 4.2 and 4.4 and Main
-Theorem (4), which need Karcher means on Riemannian manifolds with sectional curvature bounds;
+so that the cited step from [AM] needs additional details there; Lemma 4.1, Theorems 4.2 and 4.4 and
+Main Theorem (4), which need Karcher means on Riemannian manifolds with sectional curvature bounds;
 Theorem 5.4, Remarks 5.5, 5.6 and Example C.3, which need the homotopy type of the orbit space
 `SO(n+1)/A_{n+2}`; Corollaries 6.8 and 6.13, which rest on the cited theorems of Latschev and of
 Chazal, de Silva and Oudot; Remarks 3.2–3.4 and 6.11 and the paragraph on configuration spaces in
@@ -89,6 +88,7 @@ r)` in Examples C.1 and C.2; Conjectures 5.7, 6.9, 6.12 and 6.14, which are open
 | Čech complexes `Č_<(X; r)`, `Č_≤(X; r)` | `TopComb.cechLt`, `TopComb.cechLe` | [`Complex.lean`](../../lib/TopComb/MetricThickening/Complex.lean) |
 | `r`-thickening | `TopComb.IsRThickening` | [`RThickening.lean`](../../lib/TopComb/GromovHausdorff/RThickening.lean) |
 | `X`, `Y` of Remark A.2 | `remarkA2X`, `remarkA2Y` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
+| `X = {0, 1}`, `Y = {0, 1/3, 2/3, 1}` of the example for Lemma A.3 | `lemmaA3X`, `lemmaA3Y` | [`LemmaA3Example.lean`](MetricReconstruction/LemmaA3Example.lean) |
 | Gromov–Hausdorff distance `d_GH` | `Metric.correspondenceEGHDist` | [`Correspondence.lean`](../../lib/Vendor/PaperLib/Topology/MetricSpace/Correspondence.lean) |
 | the map `K^m → L^m` induced by `f : X → Y` | `TopComb.ComplexThickening.map` | [`Complex.lean`](../../lib/TopComb/MetricThickening/Complex.lean) |
 | the map `K^m → ℝⁿ` induced by `f : X → ℝⁿ` | `linearExtEuclidean` | [`Euclidean.lean`](MetricReconstruction/Euclidean.lean) |
@@ -219,7 +219,12 @@ does, so that `VR^m(X; r)` is `X` and `Y` has two points. This convention is con
 author.
 
 **Lemma A.3.** The paper states the equality `d_GH(VR^m(X; ∞), VR^m(Y; ∞)) = d_GH(X, Y)`.
-`lemma_A_3_le` gives the inequality `≤`; the inequality `≥` is listed under "Not formalized".
+`lemma_A_3_le` gives the inequality `≤` for all metric spaces. The inequality `≥` does not
+hold for all pairs: for `X = {0, 1}` and `Y = {0, 1/3, 2/3, 1}` in `ℝ`, `d_GH(X, Y) = 1/3`,
+while pairing each law on `X` with the laws on `Y` of the same mean gives
+`d_GH(VR^m(X; ∞), VR^m(Y; ∞)) ≤ 1/4` (`lemma_A_3_example`, `lemma_A_3_example_lt`,
+`not_forall_correspondenceEGHDist_le_finiteProbability`). This correction is confirmed by the
+author.
 
 **Examples C.1 and C.2.** The statements are for scales `0 ≤ r < 1` (`S^0`) and `r ≥ 1`
 (contractible). This reading is confirmed by the author. For Example C.2 with the `ℓ¹` metric the
@@ -238,6 +243,9 @@ formal proof supplies the details of the choice of the support points `y_j`.
 | --- | --- | --- |
 | Lemma A.1 for any complexes whose laws are within `r` of a Dirac mass | `correspondenceEGHDist_complexThickening_le` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
 | `d_GH` of two points and a shorter interval | `correspondenceEGHDist_twoPoint_interval` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
+| Lemma A.3: `d_GH(X, Y) = 1/3` and `d_GH(VR^m(X; ∞), VR^m(Y; ∞)) ≤ 1/4` for `X = {0, 1}`, `Y = {0, 1/3, 2/3, 1}` | `lemma_A_3_example`, `lemma_A_3_example_lt`, `not_forall_correspondenceEGHDist_le_finiteProbability` | [`LemmaA3Example.lean`](MetricReconstruction/LemmaA3Example.lean) |
+| for maps `φ : X → W`, `ψ : Y → W` to a metric space `W` (for instance isometric embeddings), the Hausdorff distance in `VR^m(W; ∞)` of the push-forwards of `VR^m(X; ∞)` and `VR^m(Y; ∞)` equals the Hausdorff distance `d_H^W(φ(X), ψ(Y))` | `hausdorffEDist_range_map_finiteProbability` | [`CommonSpace.lean`](MetricReconstruction/CommonSpace.lean) |
+| laws on `{0, 1/3, 2/3, 1}`: `W₁` is at most the area between the distribution functions and exceeds the distance of the means by at most `1/2` | `dist_cumLaw_le`, `dist_le_abs_positionMean_sub_add` | [`LemmaA3Example.lean`](MetricReconstruction/LemmaA3Example.lean) |
 | Lemma B.1 for any complexes preserved by the crushing | `crushingHomotopyEquiv` | [`Crushing.lean`](MetricReconstruction/Crushing.lean) |
 | Examples C.1, C.2 for any crushing of bounded speed onto two points at distance `1` | `crushing_twoPoint` | [`CrushingExamples.lean`](MetricReconstruction/CrushingExamples.lean) |
 | Proposition 5.3 for complexes containing the needed simplices | `sphereHomotopyEquiv`, `sphereHomotopyEquivOfNeZero` | [`Spheres.lean`](MetricReconstruction/Spheres.lean), [`Circle.lean`](MetricReconstruction/Circle.lean) |
@@ -259,10 +267,16 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   push-forwards along two maps (`TopComb.FiniteProbability.dist_map_map_le`), the Dirac
   embedding (`isRThickening_diracMap`), induced maps (`lipschitzWith_map`) and continuity of
   convex combinations (`continuous_mix_of_continuous`);
+* `TopComb/MetricThickening/WeightMoves.lean`: moving mass `c` from `a` to `b` changes a law by at
+  most `c · d(a, b)` (`TopComb.FiniteProbability.dist_le_of_weights_eq`);
 * `TopComb/MetricThickening/Mass.lean`: a law keeps at least as many support points under small
   perturbations (`TopComb.FiniteProbability.isOpen_lt_card_support`);
 * `TopComb/MetricThickening/RealizationComplex.lean`: the barycentric map from the weak
   realization (`continuous_ofRealization`, `isHomeomorph_ofRealization`);
+* `TopComb/MetricThickening/SphereMean.lean`: the norm bound of the spherical barycenter
+  (`TopComb.MetricThickening.barycenter`, equal to `sphereMean` on the thickening) and the
+  support-distance estimate for its normalization in Proposition 5.3
+  (`TopComb.MetricThickening.dist_normalize_barycenter_le`);
 * `TopComb/MetricThickening/Barycenter.lean` and `TopComb/Discontinuity/`: the angular sphere and
   the normalized barycenter below the regular-simplex angle
   (`TopComb.MetricThickening.normalizedBarycenter`, `barycenter_ne_zero`);
@@ -296,8 +310,10 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean) (the
 statement of every result and a `#print axioms` guard for each), and replays the modules of this
 package through Lean's kernel with `leanchecker`. It also builds, audits
-(`lib/Audit/ThickeningComplex.lean`, `lib/Audit/GromovHausdorffGluing.lean`) and replays the library
-modules written for this paper and `MetricThickening/Mass.lean`.
+(`lib/Audit/ThickeningComplex.lean`, `lib/Audit/GromovHausdorffGluing.lean`,
+`lib/Audit/ThickeningWeightMoves.lean`, `lib/Audit/SphereSmall.lean`) and replays the library
+modules written for this paper, `MetricThickening/Mass.lean`, `MetricThickening/SphereMean.lean`
+and `MetricThickening/SphereSmall.lean`.
 [`verification.log`](verification.log) is the output of a run.
 
 ## Layout
@@ -315,6 +331,8 @@ MetricReconstruction/LocallyFinite.lean     Proposition 6.3, Corollary 6.4, Main
 MetricReconstruction/Nerve.lean             Remarks 6.5, 6.7, Proposition 6.6, Main Theorem (3)
 MetricReconstruction/Persistence.lean       Corollary 6.10
 MetricReconstruction/GromovHausdorff.lean   Lemma A.1, Remark A.2, Lemma A.3 (≤)
+MetricReconstruction/LemmaA3Example.lean    the example for Lemma A.3
+MetricReconstruction/CommonSpace.lean       thickenings inside the thickening of a common space
 MetricReconstruction/Crushing.lean          Lemma B.1
 MetricReconstruction/CrushingExamples.lean  Examples C.1, C.2
 MetricReconstruction/Completeness.lean      Theorems D.1, D.2

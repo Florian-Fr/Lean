@@ -1,11 +1,13 @@
 import TopComb.Probability.RandomGraph.Basic
 import TopComb.Probability.RandomGraph.Restrict
 import TopComb.Probability.RandomGraph.Tail
+import TopComb.Probability.RandomGraph.InducedCopies
 /-! # Axiom audit of the library: random graphs
 
 Prints the main results of `TopComb/Probability/RandomGraph/` (superpolynomially small sequences,
 "with high / overwhelming probability", union bounds, restriction and independence for
-independent-edge random graphs, disconnection bounds, a lower tail for independent types) and
+independent-edge random graphs, disconnection bounds, a lower tail for independent types, induced
+copies of a balanced graph without vertices adjacent to all of one of two given sets) and
 checks that each depends on no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. Run
 with `lake env lean -DwarningAsError=true Audit/RandomGraph.lean`. The file imports only the
 modules of the results it checks (and, through them, the vendored PaperLib random-graph modules),
@@ -154,3 +156,69 @@ not the root `TopComb`. -/
 /-- info: 'TopComb.RandomGraph.real_forall_not_common_adj_inhomogeneousRandomMeasure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.RandomGraph.real_forall_not_common_adj_inhomogeneousRandomMeasure
+
+#check TopComb.RandomGraph.tendsto_natCast_rpow_neg
+
+/-- info: 'TopComb.RandomGraph.tendsto_natCast_rpow_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.tendsto_natCast_rpow_neg
+
+#check TopComb.RandomGraph.card_pairsIn
+
+/-- info: 'TopComb.RandomGraph.card_pairsIn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.card_pairsIn
+
+#check TopComb.RandomGraph.real_forall_mem_edgeSet
+
+/-- info: 'TopComb.RandomGraph.real_forall_mem_edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.real_forall_mem_edgeSet
+
+#check TopComb.RandomGraph.real_induced
+
+/-- info: 'TopComb.RandomGraph.real_induced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.real_induced
+
+#check TopComb.RandomGraph.real_induced_adj
+
+/-- info: 'TopComb.RandomGraph.real_induced_adj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.real_induced_adj
+
+#check TopComb.RandomGraph.real_induced_inter_of_card_le_one
+
+/-- info: 'TopComb.RandomGraph.real_induced_inter_of_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.real_induced_inter_of_card_le_one
+
+#check TopComb.RandomGraph.integral_copyCount
+
+/-- info: 'TopComb.RandomGraph.integral_copyCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.integral_copyCount
+
+#check TopComb.RandomGraph.integral_badCount_le
+
+/-- info: 'TopComb.RandomGraph.integral_badCount_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.integral_badCount_le
+
+#check TopComb.RandomGraph.variance_copyCount_le
+
+/-- info: 'TopComb.RandomGraph.variance_copyCount_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.variance_copyCount_le
+
+#check TopComb.RandomGraph.sum_overlap_copy_le
+
+/-- info: 'TopComb.RandomGraph.sum_overlap_copy_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.sum_overlap_copy_le
+
+#check TopComb.RandomGraph.whp_exists_induced_free
+
+/-- info: 'TopComb.RandomGraph.whp_exists_induced_free' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.whp_exists_induced_free

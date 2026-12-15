@@ -1,21 +1,12 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [5127/5133] Built MetricReconstruction.Basic (2.3s)
-✔ [5129/5205] Built MetricReconstruction.Examples (2.6s)
-✔ [5185/5331] Built MetricReconstruction.Euclidean (1.9s)
-✔ [5187/5331] Built MetricReconstruction.Realization (1.5s)
-✔ [8870/8891] Built MetricReconstruction.LocallyFinite (2.1s)
-✔ [8875/8891] Built MetricReconstruction.Persistence (2.1s)
-✔ [8877/8893] Built MetricReconstruction.Spheres (5.4s)
-✔ [8884/8948] Built MetricReconstruction.Nerve (3.3s)
-✔ [8931/8948] Built MetricReconstruction.Crushing (3.8s)
-✔ [8932/8948] Built MetricReconstruction.Frechet (3.9s)
-✔ [8937/8948] Built MetricReconstruction.Circle (9.8s)
-✔ [8940/8948] Built MetricReconstruction.GromovHausdorff (4.4s)
-✔ [8942/8948] Built MetricReconstruction.CrushingExamples (6.1s)
-✔ [8944/8948] Built MetricReconstruction.Completeness (3.2s)
-✔ [8946/8948] Built MetricReconstruction (1.0s)
-Build completed successfully (8948 jobs).
+✔ [8935/8956] Built MetricReconstruction.GromovHausdorff (2.4s)
+✔ [8941/8956] Built MetricReconstruction.Spheres (2.7s)
+✔ [8945/8956] Built MetricReconstruction.CommonSpace (968ms)
+✔ [8950/8956] Built MetricReconstruction.LemmaA3Example (4.2s)
+✔ [8952/8956] Built MetricReconstruction.Circle (5.0s)
+✔ [8954/8956] Built MetricReconstruction (1.2s)
+Build completed successfully (8956 jobs).
 Declarations and transitive axioms
 TopComb.ComplexThickening.{u_1, u_2} {X : Type u_1} {S : Type u_2} [SetLike S (Finset X)] (K : S) : Type u_1
 TopComb.vietorisRipsLt.{u_1} (X : Type u_1) [MetricSpace X] (r : ℝ) : PreAbstractSimplicialComplex X
@@ -36,6 +27,10 @@ MetricReconstruction.IsRegularTriangle.{u_1} {E : Type u_1} [NormedAddCommGroup 
 MetricReconstruction.karcherFun.{u_1} {X : Type u_1} [MetricSpace X] (μ : TopComb.FiniteProbability X) (y : X) : ℝ
 MetricReconstruction.remarkA2X (r ε : ℝ) : Set ℝ
 MetricReconstruction.remarkA2Y (r ε : ℝ) : Set ℝ
+MetricReconstruction.lemmaA3X : Set ℝ
+MetricReconstruction.lemmaA3Y : Set ℝ
+MetricReconstruction.cumLaw (a b c : ℝ) (h : 0 ≤ a ∧ a ≤ b ∧ b ≤ c ∧ c ≤ 1) :
+  TopComb.FiniteProbability ↑MetricReconstruction.lemmaA3Y
 MetricReconstruction.exampleFun (p : MetricReconstruction.ExampleSpace) : ℝ
 MetricReconstruction.exampleSeq (k : ℕ) : TopComb.ComplexThickening MetricReconstruction.exampleComplex
 TopComb.ComplexThickening.ofRealization.{u_1} {X : Type u_1} (K : AbstractSimplicialComplex X) (p : K.Realization) :
@@ -148,6 +143,30 @@ MetricReconstruction.remark_A_2_lt {r ε : ℝ} (hε : 0 < ε) (hεr : ε < r) :
 MetricReconstruction.lemma_A_3_le.{u, v} {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y] :
   Metric.correspondenceEGHDist (TopComb.FiniteProbability X) (TopComb.FiniteProbability Y) ≤
     Metric.correspondenceEGHDist X Y
+MetricReconstruction.lemma_A_3_example :
+  Metric.correspondenceEGHDist ↑MetricReconstruction.lemmaA3X ↑MetricReconstruction.lemmaA3Y = ENNReal.ofReal (1 / 3) ∧
+    Metric.correspondenceEGHDist (TopComb.FiniteProbability ↑MetricReconstruction.lemmaA3X)
+        (TopComb.FiniteProbability ↑MetricReconstruction.lemmaA3Y) ≤
+      ENNReal.ofReal (1 / 4)
+MetricReconstruction.lemma_A_3_example_lt :
+  Metric.correspondenceEGHDist (TopComb.FiniteProbability ↑MetricReconstruction.lemmaA3X)
+      (TopComb.FiniteProbability ↑MetricReconstruction.lemmaA3Y) <
+    Metric.correspondenceEGHDist ↑MetricReconstruction.lemmaA3X ↑MetricReconstruction.lemmaA3Y
+MetricReconstruction.not_forall_correspondenceEGHDist_le_finiteProbability :
+  ¬∀ (X Y : Type) [inst : MetricSpace X] [inst_1 : MetricSpace Y],
+      Metric.correspondenceEGHDist X Y ≤
+        Metric.correspondenceEGHDist (TopComb.FiniteProbability X) (TopComb.FiniteProbability Y)
+MetricReconstruction.hausdorffEDist_range_map_finiteProbability.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2}
+  {W : Type u_3} [MetricSpace W] (φ : X → W) (ψ : Y → W) :
+  Metric.hausdorffEDist (Set.range (TopComb.FiniteProbability.map φ)) (Set.range (TopComb.FiniteProbability.map ψ)) =
+    Metric.hausdorffEDist (Set.range φ) (Set.range ψ)
+MetricReconstruction.dist_cumLaw_le {a b c a' b' c' : ℝ} (h : 0 ≤ a ∧ a ≤ b ∧ b ≤ c ∧ c ≤ 1)
+  (h' : 0 ≤ a' ∧ a' ≤ b' ∧ b' ≤ c' ∧ c' ≤ 1) :
+  dist (MetricReconstruction.cumLaw a b c h) (MetricReconstruction.cumLaw a' b' c' h') ≤
+    (|a - a'| + |b - b'| + |c - c'|) / 3
+MetricReconstruction.dist_le_abs_positionMean_sub_add
+  (ν ν' : TopComb.FiniteProbability ↑MetricReconstruction.lemmaA3Y) :
+  dist ν ν' ≤ |MetricReconstruction.positionMean ν - MetricReconstruction.positionMean ν'| + 1 / 2
 MetricReconstruction.retractionHomotopyEquiv.{u_1} {X : Type u_1} [MetricSpace X] (K : PreAbstractSimplicialComplex X)
   (hsing : ∀ (x : X), {x} ∈ K) (g : C(TopComb.ComplexThickening K, X))
   (hgi : ∀ (x : X), g (TopComb.ComplexThickening.diracMap hsing x) = x)
@@ -535,6 +554,7 @@ MetricReconstruction.continuous_symm_of_isLocallyFinite.{u_1} {X : Type u_1} [Me
 Replaying the paper's modules through Lean's kernel
 replaying MetricReconstruction.Basic
 replaying MetricReconstruction.Circle
+replaying MetricReconstruction.CommonSpace
 replaying MetricReconstruction.Completeness
 replaying MetricReconstruction.Crushing
 replaying MetricReconstruction.CrushingExamples
@@ -542,12 +562,13 @@ replaying MetricReconstruction.Euclidean
 replaying MetricReconstruction.Examples
 replaying MetricReconstruction.Frechet
 replaying MetricReconstruction.GromovHausdorff
+replaying MetricReconstruction.LemmaA3Example
 replaying MetricReconstruction.LocallyFinite
 replaying MetricReconstruction.Nerve
 replaying MetricReconstruction.Persistence
 replaying MetricReconstruction.Realization
 replaying MetricReconstruction.Spheres
-Build completed successfully (4470 jobs).
+Build completed successfully (5880 jobs).
 Shared declarations and transitive axioms (ThickeningComplex audit)
 TopComb.IsRThickening.{u_1, u_2} {X : Type u_1} {Z : Type u_2} [PseudoMetricSpace X] [PseudoMetricSpace Z] (r : ℝ)
   (f : X → Z) : Prop
@@ -629,10 +650,36 @@ TopComb.dist_inl_inr_correspondenceGlue.{u, v} {X : Type u} {Y : Type v} [Metric
 TopComb.exists_isometry_of_correspondenceEGHDist_lt.{u, v} {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
   {ε : ℝ} (hε : 0 < ε) (h : Metric.correspondenceEGHDist X Y < ENNReal.ofReal ε) :
   ∃ Z x φ ψ R, Isometry φ ∧ Isometry ψ ∧ Metric.IsCorrespondence R ∧ ∀ p ∈ R, dist (φ p.1) (ψ p.2) ≤ ε
+Shared declarations and transitive axioms (ThickeningWeightMoves audit)
+TopComb.FiniteProbability.dist_le_of_weights_eq.{u_1} {X : Type u_1} [MetricSpace X]
+  {ν ν' : TopComb.FiniteProbability X} {a b : X} {c : ℝ} (hc : 0 ≤ c) (hca : c ≤ ν.weights a)
+  (h : ν'.weights = ν.weights - Finsupp.single a c + Finsupp.single b c) : dist ν ν' ≤ c * dist a b
+Shared declarations and transitive axioms (SphereSmall audit)
+TopComb.MetricThickening.norm_barycenter_le.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {δ : ℝ}
+  (μ : TopComb.MetricThickening (TopComb.Discontinuity.AngSphere E) δ) : ‖μ.barycenter‖ ≤ 1
+TopComb.MetricThickening.dist_normalize_barycenter_le.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {δ : ℝ} (μ : TopComb.MetricThickening (TopComb.Discontinuity.AngSphere E) δ)
+  (hδ : δ ≤ Real.pi / 2) (hm : μ.barycenter ≠ 0) {x : TopComb.Discontinuity.AngSphere E} (hx : x ∈ μ.weights.support) :
+  dist x (TopComb.Discontinuity.AngSphere.normalize μ.barycenter hm) ≤ δ
+TopComb.MetricThickening.mapIsometryEquiv.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [MetricSpace X] [MetricSpace Y]
+  {δ : ℝ} (e : X ≃ᵢ Y) : TopComb.MetricThickening X δ ≃ᵢ TopComb.MetricThickening Y δ
+TopComb.MetricThickening.compatible_dirac_normalizedBarycenter.{u_1} {r : ℝ} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (hdim : 0 < Module.finrank ℝ E) (hr0 : 0 ≤ r) (hr : r ≤ Real.pi / 2)
+  (μ : TopComb.MetricThickening (TopComb.Discontinuity.AngSphere E) r) :
+  μ.Compatible (TopComb.MetricThickening.dirac hr0 ((TopComb.MetricThickening.normalizedBarycenter hdim ⋯) μ))
+TopComb.MetricThickening.sphereHomotopyEquiv.{u_1} {r : ℝ} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (hdim : 0 < Module.finrank ℝ E) (hr0 : 0 ≤ r) (hr : r ≤ Real.pi / 2) :
+  ContinuousMap.HomotopyEquiv (TopComb.MetricThickening (TopComb.Discontinuity.AngSphere E) r)
+    (TopComb.Discontinuity.AngSphere E)
+TopComb.MetricThickening.geoSphereHomotopyEquiv {r : ℝ} (d : ℕ) (hr0 : 0 ≤ r) (hr : r ≤ Real.pi / 2) :
+  ContinuousMap.HomotopyEquiv (TopComb.MetricThickening (TopComb.Rips.GeoSphere d) r) (TopComb.Examples.Sphere d)
 Replaying the shared modules through Lean's kernel
 replaying TopComb.GromovHausdorff.Gluing
 replaying TopComb.GromovHausdorff.RThickening
 replaying TopComb.MetricThickening.Complex
 replaying TopComb.MetricThickening.Mass
 replaying TopComb.MetricThickening.RealizationComplex
+replaying TopComb.MetricThickening.WeightMoves
+replaying TopComb.MetricThickening.SphereMean
+replaying TopComb.MetricThickening.SphereSmall
 Paper verification passed.

@@ -94,13 +94,18 @@ target-dimension condition is `N + k.choose 2 = k * m`, the paper's equality wit
 
 ## Differences from the paper
 
-**Lemma 2.1.** The paper treats compact oriented manifolds with boundary. `lemma_2_1` treats
-balls of positive radius in finite-dimensional real normed spaces, and `lemma_2_1_B` treats
-the product of upper hemispheres in its ball coordinates. The restriction to balls and the
+**Lemma 2.1.** The paper states, for a compact oriented `(n+1)`-manifold `W` with boundary `X`
+and a continuous `f : W → ℝ^{n+1}` with finitely many zeros, none on `X`, that the degree of
+`x ↦ f(x)/|f(x)|` on `X` is the sum of the local degrees of `f` at its zeros. `lemma_2_1` states
+this for `W` a ball of positive radius in a finite-dimensional real normed space (the Brouwer
+degree on the ball equals the degree of the normalized boundary map), and `lemma_2_1_B` for the
+product `B` of upper hemispheres in its ball coordinates. The restriction to balls and the
 hemisphere product is confirmed by the author.
 
-**Lemma 2.3.** The paper assumes isolated interior zeros. `lemma_2_3` applies to all
-admissible maps, without that condition. This stronger form is confirmed by the author.
+**Lemma 2.3.** The paper states that the degree modulo `2` of `f̂ : ∂B → S(V)` is the same for
+all `(ℤ/2)^k`-equivariant maps `f` that have no zero on `∂B` and only isolated zeros. `lemma_2_3`
+applies to all admissible maps (equivariant, without zeros on `∂B`), without the condition on
+isolated zeros. This stronger form is confirmed by the author.
 
 **Lemma 2.4, Remark 2.6, Theorem 3.3 and Example 3.4.** The paper states nonexistence of
 equivariant maps to a representation sphere. `lemma_2_4`, `theorem_3_3` and `example_3_4`
@@ -108,10 +113,12 @@ state the equivalent zero property for maps to the representation, and `remark_2
 states the corresponding existence equivalence for maps without zeros. Radial normalization
 relates these formulations. This reading is confirmed by the author.
 
-**Theorem 2.5 and Remarks 2.7–2.8.** A recursion term with a zero sphere dimension is zero.
-`theorem_2_5` omits such terms; `remark_2_7_eq` treats positive dimension,
-`remark_2_7_zero` treats dimension zero, and `remark_2_8_rec` uses explicit zero branches.
-Their degree forms use the same convention. This convention is confirmed by the author.
+**Theorem 2.5 and Remarks 2.7–2.8.** The recursion of Theorem 2.5 expresses
+`r(n_1, …, n_k; ⊕_{i≤n} V_{α_i})` as the sum over `j` of
+`⟨α_n, ε_j⟩ r(n_1, …, n_j − 1, …, n_k; ⊕_{i<n} V_{α_i})`; for `n_j = 0` the term has a sphere of
+dimension `−1`. Such a term is read as zero: `theorem_2_5` omits these terms; `remark_2_7_eq` treats
+positive dimension, `remark_2_7_zero` treats dimension zero, and `remark_2_8_rec` uses explicit zero
+branches. Their degree forms use the same convention. This convention is confirmed by the author.
 
 **Remark 2.6.** If `t` of the factors are `S⁰`, the boundary `∂B` has `2^t` components, and the
 paper defines the degree on `∂B` as `f̂_*(1, …, 1)` over these components. In Lean the closed

@@ -177,7 +177,7 @@ finite abelian group of order at least `2` and exponent `p`, that is, for the gr
 pairwise distinct. With the shift `(μ + j)(A) = μ(A − j)` of the paper, the Dirac measure at `a`
 shifted by `i` is the Dirac measure at `a + i`, so `bijective_add_of_dirac` states that the values
 `a_{π(i)} + i` are pairwise distinct; the conclusion, the Erdős–Ginzburg–Ziv theorem for primes
-(`egz_of_theorem_1_5`), is as printed.
+(`egz_of_theorem_1_5`), is as printed. This reading is confirmed by the author.
 
 **Lemma 4.1.** The printed lemma allows any free `ℤ/p`-action on `S^{m−2}`. `lemma_4_1` assumes
 that `S^{m−2}` is the unit sphere of a real representation `U` of `ℤ/p` of dimension `m − 1` that

@@ -18,4 +18,6 @@ public import ProjectiveCodes.ThickeningPositive
 public import ProjectiveCodes.ThickeningIndex
 public import ProjectiveCodes.ThickeningCircle
 public import ProjectiveCodes.HighCoindex
+public import ProjectiveCodes.BukhCox
 public import ProjectiveCodes.Thresholds
+public import ProjectiveCodes.Homotopy

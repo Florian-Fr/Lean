@@ -8,10 +8,10 @@ The formalization follows version 5 of the paper
 and on the ratio of the two distances: Theorem 2 with its equality case, Theorem 5 and Remark 8.1,
 together with Lemmas 2.1, 2.5, 4.1, 4.3, 4.4 and Remark 4.2. On closed Riemannian manifolds it
 covers Theorems 1 and 3, Definition 2.2, Lemma 2.3 (the nerve lemma, with its functorial form),
-Corollary 2.4, Remark 5.2 and Corollary 5.3, and Section 7: Theorem 4, Definition 7.2 with its
-remarks, Lemmas 7.3 and 7.4, Theorem 7.1 for `κ = 0` (and in that form for `κ < 0`) and in a chord
-form for `κ > 0`, and Example 7.5 on the flat torus; it also covers the Kalton–Ostrovskii formula
-of Section 9. The remaining results are listed under "Not formalized".
+Corollary 2.4, Remark 5.2 and Corollary 5.3, and Section 7: Theorem 7.1 (Dekster's extension of
+Jung's theorem), Definition 7.2 with its remarks, Lemmas 7.3 and 7.4, Theorem 4 and Example 7.5
+on the flat torus; it also covers the Kalton–Ostrovskii formula of Section 9. The remaining
+results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -45,8 +45,9 @@ machine-readable form.
 | Remark 5.2 | `remark_5_2` | [`Riemannian.lean`](HausdorffGH/Riemannian.lean) |
 | Remark 5.2, one-point sets | `remark_5_2_singleton` | [`Riemannian.lean`](HausdorffGH/Riemannian.lean) |
 | Corollary 5.3 | `corollary_5_3` | [`Riemannian.lean`](HausdorffGH/Riemannian.lean) |
-| Theorem 7.1, `κ ≤ 0`, weaker form | `TopComb.Jung.dekster_jung_nonpos`, `TopComb.Jung.dekster_jung_nonpos_sqrt` | [`Riemannian/Jung/Dekster.lean`](../../lib/TopComb/Riemannian/Jung/Dekster.lean) |
-| Theorem 7.1, `κ > 0`, chord form | `TopComb.Jung.dekster_jung_pos` | [`Riemannian/Jung/DeksterPos.lean`](../../lib/TopComb/Riemannian/Jung/DeksterPos.lean) |
+| Theorem 7.1, `κ < 0` | `theorem_7_1_neg` | [`Jung.lean`](HausdorffGH/Jung.lean) |
+| Theorem 7.1, `κ = 0` | `theorem_7_1_zero` | [`Jung.lean`](HausdorffGH/Jung.lean) |
+| Theorem 7.1, `κ > 0` | `theorem_7_1_pos` | [`Jung.lean`](HausdorffGH/Jung.lean) |
 | Definition 7.2, `α(n, κ)` and `τ` | `jungAlpha`, `jungScale` | [`Jung.lean`](HausdorffGH/Jung.lean) |
 | Remarks after Definition 7.2: continuity at `κ = 0`, monotonicity in `κ`, `√2/π ≤ α ≤ 1` | `tendsto_jungAlpha_zero`, `antitone_jungAlpha`, `sqrt_two_div_pi_le_jungAlpha`, `jungAlpha_le_one` | [`Jung.lean`](HausdorffGH/Jung.lean) |
 | Lemma 7.3 | `lemma_7_3` | [`Jung.lean`](HausdorffGH/Jung.lean) |
@@ -68,10 +69,7 @@ Theorem 3 uses only that `Hₙ(VR(M; ε)) → Hₙ(VR(M; R))` is nonzero, proved
 quoted in Section 7, which is not needed since Theorem 4 takes any upper bound `κ`; the corollary
 of Dekster quoted before Theorem 7.1 (a circumcenter exists in the interior of a compact
 geodesically convex domain containing `A`), which is not needed since every bounded set in a
-compact manifold has a circumcenter (`TopComb.exists_isCircumcenter`); the printed forms of
-Theorem 7.1 for `κ < 0` (with `sinh⁻¹` and `sinh`) and for `κ > 0` (with `sin⁻¹`), since the hinge
-comparison proved is against the Euclidean model and against chords of the model sphere, not
-against hyperbolic and spherical distances, and no result uses these forms; Questions 1–9, which
+compact manifold has a circumcenter (`TopComb.exists_isCircumcenter`); Questions 1–9, which
 are open.
 
 ## Definitions
@@ -158,29 +156,25 @@ with its flat metric.
 subtraction truncated at `0`, as for Theorem 2; so do `theorem_3_a`, `theorem_3_b` and
 `corollary_5_3` (where `ε` ranges over `[0, ∞]`). This convention is confirmed by the author.
 `theorem_1_a_toReal` and `theorem_1_b_toReal` are the printed real inequalities for nonempty sets,
-with any real `ρ ≤ ρ(M)` in place of `ρ(M)`, so that they also apply when `ρ(M) = ∞`. The proof of
-(b) does not use Hausmann's theorem (Theorem 5.1).
+with any real `ρ ≤ ρ(M)` in place of `ρ(M)`, so that they also apply when `ρ(M) = ∞`.
 
 **Theorem 2.** The paper states (a) and (b) for all subsets of `S¹`, with real distances.
 `theorem_2_a` and `theorem_2_b` state them for all subsets, including the empty set, with values
 in `[0, ∞]` and subtraction truncated at `0`; a negative right-hand side of the printed inequality
 becomes `0`, and then the statement says nothing. This convention is confirmed by the author.
 `theorem_2_a_toReal` and `theorem_2_b_toReal` are the printed real inequalities for nonempty
-sets. The equality `d_GH(X, S¹) = d_H(X, S¹)` stated after Theorem 2 under
-`d_GH(X, S¹) < π/6` is `theorem_2_a_eq`, and `theorem_2_a_eq_toReal` for nonempty `X`.
+sets.
 
 **Theorem 3.** The paper defines `FillRad(M)` as Gromov's infimum, with the Kuratowski embedding
 into `L^∞(M)`, the space of bounded functions on `M` with the sup norm (`lp (fun _ : M ↦ ℝ) ∞`),
 and homology coefficients left implicit; the formalization uses `ℤ/2`, which the rest of the paper
 uses. This convention is confirmed by the author. `theorem_3_a` and `theorem_3_b` hold for all
 subsets with values in `[0, ∞]` and truncated subtraction, and the `…_toReal` forms take any
-reals `ρ ≤ ρ(M)`, `φ ≤ FillRad(M)`. The proof of (b) does not use the cited theorem of Lim,
-Mémoli and Okutan or Hausmann's theorem (Theorem 5.1).
+reals `ρ ≤ ρ(M)`, `φ ≤ FillRad(M)`.
 
 **Theorem 4.** `theorem_4` is stated for nonempty `X, Y` and `n ≥ 1`, as the paper implicitly
 does, with real distances, and with any real `τ'` such that `τ' ≤ τ` in `[0, ∞]` in place of `τ`
-(for instance `τ' = τ` when `ρ(M)` is finite). This convention is confirmed by the author. The
-proof does not use Hausmann's theorem (Theorem 5.1).
+(for instance `τ' = τ` when `ρ(M)` is finite). This convention is confirmed by the author.
 
 **Theorem 5.** The paper states the existence of a compact metric space `Z` and a subset `X ⊆ Z`.
 `theorem_5` gives, as the paper's proof constructs them, finite sets `X ⊆ Z` in a Euclidean space
@@ -217,25 +211,9 @@ empty for `r ≤ 0`; `ρ(M)` takes values in `[0, ∞]`, and `r < ρ(M)` is writ
 **Lemma 2.5.** The paper states it for homology with `ℤ/2` coefficients, which it uses
 throughout. `lemma_2_5` holds for every coefficient module `N` over a ring, `ℤ/2` included.
 
-**Theorem 7.1.** The paper states it for a compact connected manifold with sectional curvatures
-at most `κ` and compact `A` with `diam A < ρ(M)`, and `diam A < 2π/(3√κ)` if `κ > 0`, with three
-bounds; for `κ > 0` the bound is stated for `R(A) ∈ [0, π/(2√κ)]`. The existence of the
-circumcenter is `TopComb.exists_isCircumcenter`. Theorem 7.1 is proved in the following weaker
-forms, for `M` compact (the hypothesis `CompactSpace M`) and `n = finrank ℝ E`; they are the
-forms Lemma 7.3 uses:
-
-* for sectional curvature at most `0`, `2 (n + 1) R(A)² ≤ n diam(A)²` (`dekster_jung_nonpos`),
-  under `diam A < ρ(M)`, which is the printed `κ = 0` bound `diam A ≥ 2 R(A) √((n+1)/(2n))`
-  (`dekster_jung_nonpos_sqrt`, for `n ≥ 1`); for `κ < 0` it is weaker than the printed `sinh⁻¹`
-  bound;
-* for sectional curvature at most `κ` with `κ > 0`, the chord form
-  `2 (n + 1) sin²(√κ R(A)) ≤ n κ diam(A)²` (`dekster_jung_pos`), under the hypotheses
-  `ENNReal.ofReal (diam A) < convexityRadius M` (`diam A < ρ(M)`) and
-  `circumradius A ≤ π / (2 * √κ)` (`R(A) ≤ π/(2√κ)`): it keeps the printed hypothesis
-  `R(A) ∈ [0, π/(2√κ)]` and drops `diam A < 2π/(3√κ)`. The printed bound
-  `diam A ≥ (2/√κ) sin⁻¹(√((n+1)/(2n)) sin(√κ R(A)))` implies it by `sin x ≤ x`.
-
-These versions are confirmed by the author.
+**Theorem 7.1.** `theorem_7_1_neg`, `theorem_7_1_zero` and `theorem_7_1_pos` hold for every `n`.
+For `n = 0` the constant `√((n+1)/(2n))` is `0` in Lean, as `α(0, κ)` in Definition 7.2; `M` is
+then a point and the bounds read `diam A ≥ 0`. This convention is confirmed by the author.
 
 **Definition 7.2.** The paper defines `α(n, κ)` for `n ≥ 1`; `jungAlpha n κ` is defined for every
 `n : ℕ` by the printed formulas, and for `n = 0` the division by `0` gives `α(0, κ) = 0` in Lean.
@@ -271,6 +249,9 @@ point and `ρ(T⁰) = ∞`). These are the conventions of Theorem 4, confirmed b
 | a ball with unique minimizers and no conjugate points is a normal ball | `TopComb.Jung.isNormalDomain_ball_of_unique` | [`Riemannian/Jung/NormalBall.lean`](../../lib/TopComb/Riemannian/Jung/NormalBall.lean) |
 | the first variation inequality and the circumcenter condition on a Riemannian manifold | `TopComb.Jung.eventually_dist_riemannianExp_smul_lt`, `TopComb.Jung.zero_mem_convexHull_of_isCircumcenter` | [`Riemannian/Jung/FirstVariation.lean`](../../lib/TopComb/Riemannian/Jung/FirstVariation.lean) |
 | hinge comparison through a normal domain | `TopComb.Jung.norm_sub_le_of_hinge` | [`Riemannian/Jung/Hinge.lean`](../../lib/TopComb/Riemannian/Jung/Hinge.lean) |
+| hinge comparison against the spherical and hyperbolic model spaces | `TopComb.Jung.arccos_modelCos_le_of_hinge`, `TopComb.Jung.arcosh_modelCos_le_of_hinge` | [`Riemannian/Jung/ModelHinge.lean`](../../lib/TopComb/Riemannian/Jung/ModelHinge.lean) |
+| the bounds of Theorem 7.1 without connectedness, and without `diam A < 2π/(3√κ)` | `TopComb.Jung.dekster_jung_neg`, `TopComb.Jung.dekster_jung_pos_arcsin` | [`Riemannian/Jung/DeksterModel.lean`](../../lib/TopComb/Riemannian/Jung/DeksterModel.lean) |
+| the bounds of Theorem 7.1 in the squared and chord forms that Lemma 7.3 uses | `TopComb.Jung.dekster_jung_nonpos`, `TopComb.Jung.dekster_jung_pos` | [`Riemannian/Jung/Dekster.lean`](../../lib/TopComb/Riemannian/Jung/Dekster.lean), [`Riemannian/Jung/DeksterPos.lean`](../../lib/TopComb/Riemannian/Jung/DeksterPos.lean) |
 | on the flat torus, metric segments of length `< π` are unique, and balls of radius `≤ π/2` are geodesically convex | `TopComb.FlatTorus.eq_of_isMetricSegment`, `TopComb.FlatTorus.geodesicallyConvex_ball` | [`Riemannian/FlatTorus.lean`](../../lib/TopComb/Riemannian/FlatTorus.lean) |
 
 ## Dependencies
@@ -300,9 +281,10 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   homology of manifolds;
 * `TopComb/Riemannian/Jung/` (`Circumradius.lean`, `Euclidean.lean`, `Rauch.lean`,
   `NormalBall.lean`, `FirstVariation.lean`, `Hinge.lean`, `SphereModel.lean`, `Dekster.lean`,
-  `DeksterPos.lean`): circumcenters, the Euclidean Jung theorem, the Rauch bounds for the
-  exponential map, the hinge comparison and Dekster's theorem, from TauCeti's Rauch comparison
-  theorem;
+  `DeksterPos.lean`, `ModelSpace.lean`, `ModelHinge.lean`, `DeksterModel.lean`): circumcenters,
+  the Euclidean Jung theorem, the Rauch bounds for the exponential map, the spherical and
+  hyperbolic laws of cosines, the hinge comparison against the model spaces and Dekster's
+  theorem, from TauCeti's Rauch comparison theorem;
 * `TopComb/Riemannian/FlatTorus.lean`: the flat torus as a closed Riemannian manifold, its
   distance, convexity radius and curvature, from TauCeti's quotient manifolds by discrete
   submodules, descended metrics, local Riemannian isometries (curvature and the exponential map)
@@ -327,7 +309,8 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 of this package through Lean's kernel with `leanchecker`. It also runs the library's audits
 [`Audit/GromovHausdorff.lean`](../../lib/Audit/GromovHausdorff.lean),
 [`Audit/NerveFunctorial.lean`](../../lib/Audit/NerveFunctorial.lean),
-[`Audit/Riemannian.lean`](../../lib/Audit/Riemannian.lean) and
+[`Audit/Riemannian.lean`](../../lib/Audit/Riemannian.lean),
+[`Audit/JungModel.lean`](../../lib/Audit/JungModel.lean) and
 [`Audit/FlatTorus.lean`](../../lib/Audit/FlatTorus.lean), which check the library results used,
 and replays the library modules listed under "Dependencies" and the vendored PaperLib modules
 they import, one module per process ([`KernelReplay.lean`](KernelReplay.lean)).
@@ -346,7 +329,7 @@ HausdorffGH/CechHomotopy.lean     Corollary 2.4 (homotopy form)
 HausdorffGH/Codistortion.lean     the Kalton–Ostrovskii formula of Section 9
 HausdorffGH/Riemannian.lean       Corollary 2.4, Theorem 1, Remark 5.2, Corollary 5.3
 HausdorffGH/FillingRadius.lean    Theorem 3
-HausdorffGH/Jung.lean             Definition 7.2, Lemmas 7.3, 7.4, Theorem 4
+HausdorffGH/Jung.lean             Theorems 7.1, 4, Definition 7.2, Lemmas 7.3, 7.4
 HausdorffGH/FlatTorus.lean        Example 7.5
 Audit.lean                        statements and axiom checks
 KernelReplay.lean                 kernel replay of one module, used by scripts/verify.sh

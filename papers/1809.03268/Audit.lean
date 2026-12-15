@@ -315,3 +315,171 @@ info: 'FairSplittings.amUnbalancedConjecture_two_pow' depends on axioms:
 -/
 #guard_msgs in
 #print axioms FairSplittings.amUnbalancedConjecture_two_pow
+
+#check FairSplittings.theorem_4_4_ordered_prod_colorful
+/--
+info: 'FairSplittings.theorem_4_4_ordered_prod_colorful' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_4_4_ordered_prod_colorful
+
+#check FairSplittings.not_exists_srMap_of_le
+/--
+info: 'FairSplittings.not_exists_srMap_of_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.not_exists_srMap_of_le
+
+#check FairSplittings.not_exists_srMap_of_isConnBelow
+/--
+info: 'FairSplittings.not_exists_srMap_of_isConnBelow' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.not_exists_srMap_of_isConnBelow
+
+#check FairSplittings.theorem_5_1
+/--
+info: 'FairSplittings.theorem_5_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_5_1
+
+#check FairSplittings.theorem_5_3_a_general
+/--
+info: 'FairSplittings.theorem_5_3_a_general' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_5_3_a_general
+
+#check FairSplittings.theorem_5_3_a
+/--
+info: 'FairSplittings.theorem_5_3_a' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_5_3_a
+
+#check FairSplittings.theorem_5_5
+/--
+info: 'FairSplittings.theorem_5_5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_5_5
+
+#check FairSplittings.not_exists_srMap_pathStableGraph
+/--
+info: 'FairSplittings.not_exists_srMap_pathStableGraph' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.not_exists_srMap_pathStableGraph
+
+#check FairSplittings.theorem_6_3_general
+/--
+info: 'FairSplittings.theorem_6_3_general' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_6_3_general
+
+#check FairSplittings.theorem_6_3
+/--
+info: 'FairSplittings.theorem_6_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_6_3
+
+#check FairSplittings.theorem_6_3_weak
+/--
+info: 'FairSplittings.theorem_6_3_weak' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_6_3_weak
+
+#check FairSplittings.theorem_6_4
+/--
+info: 'FairSplittings.theorem_6_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_6_4
+
+#check FairSplittings.not_exists_srMap_stepTwoGraph
+/--
+info: 'FairSplittings.not_exists_srMap_stepTwoGraph' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.not_exists_srMap_stepTwoGraph
+
+#check FairSplittings.theorem_6_5_general
+/--
+info: 'FairSplittings.theorem_6_5_general' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_6_5_general
+
+#check FairSplittings.theorem_6_5
+/--
+info: 'FairSplittings.theorem_6_5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_6_5
+
+#check FairSplittings.theorem_6_5_weak
+/--
+info: 'FairSplittings.theorem_6_5_weak' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_6_5_weak
+
+#check FairSplittings.not_exists_srMap_of_rank
+/--
+info: 'FairSplittings.not_exists_srMap_of_rank' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.not_exists_srMap_of_rank
+
+#check FairSplittings.exists_stable_six
+/--
+info: 'FairSplittings.exists_stable_six' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.exists_stable_six
+
+#check FairSplittings.exists_stable_three
+/--
+info: 'FairSplittings.exists_stable_three' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.exists_stable_three
+
+#check FairSplittings.theorem_6_3_restrict
+/--
+info: 'FairSplittings.theorem_6_3_restrict' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_6_3_restrict
+
+#check FairSplittings.theorem_6_5_restrict
+/--
+info: 'FairSplittings.theorem_6_5_restrict' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_6_5_restrict

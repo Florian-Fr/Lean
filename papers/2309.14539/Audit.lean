@@ -15,6 +15,15 @@ info: 'ColorfulBU.theorem_2_1_a' depends on axioms:
 #guard_msgs in
 #print axioms ColorfulBU.theorem_2_1_a
 
+#check ColorfulBU.theorem_2_1_b
+
+/--
+info: 'ColorfulBU.theorem_2_1_b' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ColorfulBU.theorem_2_1_b
+
 #check ColorfulBU.theorem_2_1_c
 
 /--
@@ -259,3 +268,110 @@ info: 'ColorfulBU.corollary_5_4' depends on axioms:
 -/
 #guard_msgs in
 #print axioms ColorfulBU.corollary_5_4
+
+-- CyclicLabels
+
+#check ColorfulBU.theorem_6_1
+
+/--
+info: 'ColorfulBU.theorem_6_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ColorfulBU.theorem_6_1
+
+#check ColorfulBU.remark_6_3_labels
+
+/--
+info: 'ColorfulBU.remark_6_3_labels' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ColorfulBU.remark_6_3_labels
+
+-- CyclicCovers
+
+#check ColorfulBU.theorem_6_2
+
+/--
+info: 'ColorfulBU.theorem_6_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ColorfulBU.theorem_6_2
+
+#check ColorfulBU.remark_6_3_covers
+
+/--
+info: 'ColorfulBU.remark_6_3_covers' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ColorfulBU.remark_6_3_covers
+
+#check ColorfulBU.remark_6_3_covers_of_le
+
+/--
+info: 'ColorfulBU.remark_6_3_covers_of_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ColorfulBU.remark_6_3_covers_of_le
+
+-- CyclicOrbits
+
+#check ColorfulBU.corollary_6_4
+
+/--
+info: 'ColorfulBU.corollary_6_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ColorfulBU.corollary_6_4
+
+#check ColorfulBU.remark_6_5
+
+/--
+info: 'ColorfulBU.remark_6_5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ColorfulBU.remark_6_5
+
+#check ColorfulBU.remark_6_5_orbit
+
+/--
+info: 'ColorfulBU.remark_6_5_orbit' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ColorfulBU.remark_6_5_orbit
+
+-- CyclicColorful
+
+#check ColorfulBU.theorem_6_6
+
+/--
+info: 'ColorfulBU.theorem_6_6' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ColorfulBU.theorem_6_6
+
+#check ColorfulBU.remark_6_7
+
+/--
+info: 'ColorfulBU.remark_6_7' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ColorfulBU.remark_6_7
+
+#check ColorfulBU.remark_6_7_complex
+
+/--
+info: 'ColorfulBU.remark_6_7_complex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ColorfulBU.remark_6_7_complex

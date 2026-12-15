@@ -198,7 +198,8 @@ open convex sets (convex sets equal to their intrinsic interior).
 are named by their sign vectors.
 
 **Section 3.2.** The paper states that two cones `C^S_I(σ)` with the same `σ` are equal or
-disjoint; `section_3_2_cone_eq_of_mem` states it for any two symbols.
+disjoint. `section_3_2_cone_eq_of_mem` states that any two cones `C^S_I(σ)` and `C^{S′}_{I′}(σ′)`
+that meet are equal, also for `σ ≠ σ′`, which includes the printed case.
 
 **Theorem 3.11.** The CW part is listed under "Not formalized". The dimension of the stratum
 `D^S_I(σ)` is the dimension of the cone `C^S_I(σ)` minus one (`cellDim`). "The strata of
@@ -238,8 +239,6 @@ curve. This convention is confirmed by the author.
 **Remark 4.3.** The action of `ε_i` and `τ_{i,t}` on `π_{N₂}(S(W_k ⊕ U_k^{⊕j})) ≅ ℤ` is stated as
 the sign of the determinant of their linear action on `W_k ⊕ U_k^{⊕j}`, the degree of the
 restriction to the unit sphere. This reading is confirmed by the author.
-
-**Lemma 4.4.** The lemma is stated for every first column `c`, not only `c = 0`.
 
 **Lemma 4.5.** The paper assumes `d = ⌈3j/2⌉` and `ℓ = 2d − 3j ≤ 1`. `lemma_4_5_i` assumes
 `2d = 3j` and `j ≥ 1` (the case `ℓ = 0`), and `lemma_4_5_ii` assumes `2d = 3j + 1` (the case

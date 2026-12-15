@@ -1,0 +1,185 @@
+module
+
+public import Mathlib.Topology.Algebra.Group.SubmonoidClosure
+public import Mathlib.Topology.Algebra.Group.Quotient
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Topology.Algebra.ContinuousMonoidHom
+import Mathlib.Tactic.Group
+
+/-!
+# Elementary properties of topological groups
+
+Facts on topological groups from G. E. Bredon, *Introduction to Compact Transformation Groups*
+(Academic Press, 1972), Chapter 0, Section 1, that Mathlib states in a different form or not at
+all:
+
+* `exists_nhds_one_mul_mul_subset`, `exists_nhds_one_pow_subset`: small neighbourhoods `V` of `1`
+  with `V g V ⊆ U` and `Vⁿ ⊆ U` (Lemmas 0.1.1, 0.1.2 of the book);
+* `continuous_quotientKerEquivOfSurjective`, `quotientKerContinuousMulEquiv`: a surjective
+  continuous homomorphism induces a continuous bijection `G / ker φ → H`, an isomorphism of
+  topological groups when `G` is compact (Proposition 0.1.7);
+* `closure_range_pow_eq_topologicalClosure_zpowers`: in a compact group the closure of the
+  nonnegative powers of `g` is a subgroup (Proposition 0.1.8);
+* `mem_normalizer_iff_forall_conj_mem`: in a compact group, `g H g⁻¹ ⊆ H` implies
+  `g H g⁻¹ = H` for a closed subgroup `H` (Proposition 0.1.9);
+* `exists_nhds_one_conj_invariant_subset`: compact groups have small conjugation-invariant
+  neighbourhoods of `1` (Proposition 0.1.10);
+* `le_center_of_isTotallyDisconnected`: a totally disconnected normal subgroup of a connected
+  group is central (Proposition 0.1.11).
+-/
+
+@[expose] public section
+
+open Set Filter Topology Pointwise
+
+namespace TopComb
+
+variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+
+/-- For every neighbourhood `U` of `g` there is a neighbourhood `V` of `1` with `V g V ⊆ U`
+(Lemma 0.1.1 of Bredon, *Introduction to Compact Transformation Groups*). -/
+theorem exists_nhds_one_mul_mul_subset {g : G} {U : Set G} (hU : U ∈ 𝓝 g) :
+    ∃ V ∈ 𝓝 (1 : G), ∀ a ∈ V, ∀ b ∈ V, a * g * b ∈ U := by
+  have hc : Continuous fun p : G × G => p.1 * g * p.2 := by fun_prop
+  have h : (fun p : G × G => p.1 * g * p.2) ⁻¹' U ∈ 𝓝 ((1 : G), (1 : G)) :=
+    hc.continuousAt.preimage_mem_nhds (by simpa using hU)
+  rw [nhds_prod_eq] at h
+  obtain ⟨V₁, hV₁, V₂, hV₂, hV⟩ := Filter.mem_prod_iff.1 h
+  exact ⟨V₁ ∩ V₂, inter_mem hV₁ hV₂, fun a ha b hb => hV (mk_mem_prod ha.1 hb.2)⟩
+
+/-- For every neighbourhood `U` of `1` and every `n` there is a neighbourhood `V` of `1` with
+`Vⁿ ⊆ U` (Lemma 0.1.2 of Bredon, *Introduction to Compact Transformation Groups*). -/
+theorem exists_nhds_one_pow_subset {U : Set G} (hU : U ∈ 𝓝 (1 : G)) (n : ℕ) :
+    ∃ V ∈ 𝓝 (1 : G), V ^ n ⊆ U := by
+  induction n generalizing U with
+  | zero => exact ⟨univ, univ_mem, by simpa using mem_of_mem_nhds hU⟩
+  | succ n ih =>
+    obtain ⟨W, hWo, hW1, hWW⟩ := exists_open_nhds_one_mul_subset hU
+    obtain ⟨V, hV, hVn⟩ := ih (hWo.mem_nhds hW1)
+    refine ⟨V ∩ W, inter_mem hV (hWo.mem_nhds hW1), ?_⟩
+    rw [pow_succ]
+    exact (Set.mul_subset_mul ((pow_subset_pow_left inter_subset_left).trans hVn)
+      inter_subset_right).trans hWW
+
+section Quotient
+
+variable {H : Type*} [Group H] [TopologicalSpace H]
+
+omit [IsTopologicalGroup G] in
+/-- The bijection `G / ker φ → H` induced by a surjective continuous homomorphism is continuous
+(Proposition 0.1.7 of Bredon, *Introduction to Compact Transformation Groups*). -/
+theorem continuous_quotientKerEquivOfSurjective (φ : G →* H) (hφ : Continuous φ)
+    (hsurj : Function.Surjective φ) :
+    Continuous (QuotientGroup.quotientKerEquivOfSurjective φ hsurj) :=
+  (QuotientGroup.isQuotientMap_mk φ.ker).continuous_iff.2 hφ
+
+/-- For compact `G`, a surjective continuous homomorphism onto a Hausdorff group induces an
+isomorphism of topological groups `G / ker φ ≃ₜ* H` (Proposition 0.1.7 of Bredon,
+*Introduction to Compact Transformation Groups*). -/
+noncomputable def quotientKerContinuousMulEquiv [CompactSpace G] [T2Space H] (φ : G →* H)
+    (hφ : Continuous φ) (hsurj : Function.Surjective φ) : G ⧸ φ.ker ≃ₜ* H :=
+  let e := (continuous_quotientKerEquivOfSurjective φ hφ hsurj).homeoOfEquivCompactToT2
+    (f := (QuotientGroup.quotientKerEquivOfSurjective φ hsurj).toEquiv)
+  { QuotientGroup.quotientKerEquivOfSurjective φ hsurj with
+    continuous_toFun := e.continuous
+    continuous_invFun := e.symm.continuous }
+
+omit [IsTopologicalGroup G] in
+@[simp]
+theorem quotientKerContinuousMulEquiv_apply [CompactSpace G] [T2Space H] (φ : G →* H)
+    (hφ : Continuous φ) (hsurj : Function.Surjective φ) (q : G ⧸ φ.ker) :
+    quotientKerContinuousMulEquiv φ hφ hsurj q =
+      QuotientGroup.quotientKerEquivOfSurjective φ hsurj q :=
+  rfl
+
+end Quotient
+
+section Compact
+
+variable [CompactSpace G]
+
+/-- In a compact group, the closure of the nonnegative powers of `g` is the closure of the cyclic
+subgroup generated by `g`, hence a subgroup (Proposition 0.1.8 of Bredon, *Introduction to
+Compact Transformation Groups*). -/
+theorem closure_range_pow_eq_topologicalClosure_zpowers (g : G) :
+    closure (range fun n : ℕ => g ^ n) = ((Subgroup.zpowers g).topologicalClosure : Set G) := by
+  rw [Subgroup.topologicalClosure_coe, ← closure_range_zpow_eq_pow]
+  congr 1
+
+/-- In a compact group, `g⁻¹` lies in the closure of the nonnegative powers of `g`. -/
+theorem inv_mem_closure_range_pow (g : G) : g⁻¹ ∈ closure (range fun n : ℕ => g ^ n) := by
+  rw [closure_range_pow_eq_topologicalClosure_zpowers]
+  exact Subgroup.le_topologicalClosure _ (Subgroup.inv_mem _ (Subgroup.mem_zpowers g))
+
+/-- In a compact group, if `g H g⁻¹ ⊆ H` for a closed subgroup `H`, then `g` normalizes `H`
+(Proposition 0.1.9 of Bredon, *Introduction to Compact Transformation Groups*). The set of `a`
+with `a H a⁻¹ ⊆ H` is closed and contains the nonnegative powers of `g`, hence `g⁻¹`. -/
+theorem mem_normalizer_iff_forall_conj_mem {H : Subgroup G} (hH : IsClosed (H : Set G)) {g : G} :
+    g ∈ Subgroup.normalizer (H : Set G) ↔ ∀ h ∈ H, g * h * g⁻¹ ∈ H := by
+  refine ⟨fun hg h hh => (Subgroup.mem_normalizer_iff.1 hg h).1 hh, fun hg => ?_⟩
+  -- The set of elements conjugating `H` into itself.
+  let S : Set G := ⋂ h ∈ H, (fun a => a * h * a⁻¹) ⁻¹' (H : Set G)
+  have hS : IsClosed S :=
+    isClosed_biInter fun h _ => hH.preimage (by fun_prop)
+  have hpow : range (fun n : ℕ => g ^ n) ⊆ S := by
+    rintro _ ⟨n, rfl⟩
+    simp only [S, mem_iInter, mem_preimage, SetLike.mem_coe]
+    intro h hh
+    induction n generalizing h with
+    | zero => simpa using hh
+    | succ n ih =>
+      have := ih (g * h * g⁻¹) (hg h hh)
+      simpa [pow_succ, mul_assoc] using this
+  have hinv : g⁻¹ ∈ S := hS.closure_subset_iff.2 hpow (inv_mem_closure_range_pow g)
+  simp only [S, mem_iInter, mem_preimage, SetLike.mem_coe, inv_inv] at hinv
+  refine Subgroup.mem_normalizer_iff.2 fun h => ⟨fun hh => hg h hh, fun hh => ?_⟩
+  simpa [mul_assoc] using hinv _ hh
+
+/-- A compact Hausdorff group has arbitrarily small neighbourhoods of `1` invariant under
+conjugation (Proposition 0.1.10 of Bredon, *Introduction to Compact Transformation Groups*). The
+complement of the compact set of conjugates of the complement of the interior of `U` is such a
+neighbourhood. -/
+theorem exists_nhds_one_conj_invariant_subset [T2Space G] {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
+    ∃ V ∈ 𝓝 (1 : G), V ⊆ U ∧ ∀ g : G, ∀ v ∈ V, g * v * g⁻¹ ∈ V := by
+  let c : G × G → G := fun p => p.1 * p.2 * p.1⁻¹
+  have hc : Continuous c := by fun_prop
+  let K : Set G := c '' (univ ×ˢ (interior U)ᶜ)
+  have hK : IsClosed K :=
+    ((isClosed_univ.prod isOpen_interior.isClosed_compl).isCompact.image hc).isClosed
+  have h1 : (1 : G) ∉ K := by
+    rintro ⟨⟨a, k⟩, ⟨-, hk⟩, hak⟩
+    have : k = 1 := by simpa [c, mul_inv_eq_one, mul_eq_left] using hak
+    exact hk (this ▸ mem_interior_iff_mem_nhds.2 hU)
+  refine ⟨Kᶜ, hK.isOpen_compl.mem_nhds h1, fun v hv => ?_, fun g v hv hgv => hv ?_⟩
+  · by_contra hvU
+    exact hv ⟨(1, v), ⟨mem_univ _, fun hint => hvU (interior_subset hint)⟩, by simp [c]⟩
+  · obtain ⟨⟨a, k⟩, hk, hak⟩ := hgv
+    refine ⟨(g⁻¹ * a, k), ⟨mem_univ _, hk.2⟩, ?_⟩
+    simp only [c] at hak ⊢
+    have : v = g⁻¹ * (a * k * a⁻¹) * g := by rw [hak]; group
+    rw [this]
+    group
+
+end Compact
+
+/-- A totally disconnected normal subgroup of a connected group is central (Proposition 0.1.11 of
+Bredon, *Introduction to Compact Transformation Groups*): for `k ∈ N`, the conjugates `g k g⁻¹`
+form a connected subset of `N` containing `k`. -/
+theorem le_center_of_isTotallyDisconnected [ConnectedSpace G] (N : Subgroup G) [N.Normal]
+    (hN : IsTotallyDisconnected (N : Set G)) : N ≤ Subgroup.center G := by
+  intro k hk
+  rw [Subgroup.mem_center_iff]
+  intro g
+  have hsub : range (fun a : G => a * k * a⁻¹) ⊆ (N : Set G) := by
+    rintro _ ⟨a, rfl⟩
+    exact ‹N.Normal›.conj_mem k hk a
+  have hpre : IsPreconnected (range fun a : G => a * k * a⁻¹) :=
+    isPreconnected_range (by fun_prop)
+  have h := hN _ hsub hpre ⟨g, rfl⟩ ⟨1, rfl⟩
+  simp only [one_mul, inv_one, mul_one] at h
+  calc g * k = g * k * g⁻¹ * g := by group
+    _ = k * g := by rw [h]
+
+end TopComb

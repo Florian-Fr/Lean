@@ -1,6 +1,6 @@
 module
 
-public import TopComb.Index.Dihedral.Homotopy
+public import TopComb.Index.Dihedral.HomotopyData
 public import TopComb.Index.Dihedral.Count0
 public import TopComb.Index.Dihedral.Strata
 
@@ -12,16 +12,19 @@ public import TopComb.Index.Dihedral.Strata
 The hypotheses on a reference map on the cell `θ₀` (`IsReference₀`) and the conclusion that every
 shielded `D₄`-map has a zero (`exists_zero_of_isReference₀`), for the dimensions
 `2n = 3m + 2e` of the two-hyperplane problem (arXiv:1509.02959, arXiv:1502.02975).
+The form `exists_zero_of_isReference₀_of_homotopy` uses any `IsJoinHomotopy` from the joined
+reference map to the joined test map, without a sign condition on the test map.
 
-Suppose a shielded `D₄`-map `(F, G)` has no zero. The joined maps of the reference `(φ, ψ)` and of
-`(F, G)` are connected by the equivariant homotopy `homotopy`, which has no zeros on the non-free
-part of the join, at time `1`, and at time `0` on the two walls of `θ₀`; let `μ` be a margin for
-this on the compact set `Q` of these points. The homotopy is moved by less than a fraction of `μ`
-to an equivariant homotopy with no zeros on the corner `{x₀ = y₀ = 0}` and on the two separators
-`{x₀ = 0, x₁ = 0}`, `{x₀ = y₀, x₁ = y₁}` for `t ∈ [0, 1]` (`D4Act.exists_avoid`; the strata are
-cut out by two linear equations, `dimH_image_Icc_prod_le`). The parity theorem on the cell
-(`even_degree_cell₀`) makes its degree at time `0` even; by Rouché's comparison it equals the
-degree of the joined reference map, which is odd by the count (`odd_degree_joinMap_cell₀`).
+Suppose a `D₄`-map `(F, G)` has no zero. The joined maps of the reference `(φ, ψ)` and of `(F, G)`
+are connected by a join homotopy `H` (`IsJoinHomotopy`; for shielded maps the homotopy `homotopy`),
+which has no zeros on the non-free part of the join, at time `1`, and at time `0` on the two walls
+of `θ₀`; let `μ` be a margin for this on the compact set `Q` of these points. The homotopy is moved
+by less than a fraction of `μ` to an equivariant homotopy with no zeros on the corner
+`{x₀ = y₀ = 0}` and on the two separators `{x₀ = 0, x₁ = 0}`, `{x₀ = y₀, x₁ = y₁}` for `t ∈ [0, 1]`
+(`D4Act.exists_avoid`; the strata are cut out by two linear equations, `dimH_image_Icc_prod_le`).
+The parity theorem on the cell (`even_degree_cell₀`) makes its degree at time `0` even; by Rouché's
+comparison it equals the degree of the joined reference map, which is odd by the count
+(`odd_degree_joinMap_cell₀`).
 -/
 
 noncomputable section
@@ -125,12 +128,14 @@ theorem finrank_dom : finrank ℝ (Dom n) = 2 * n + 1 := by
   simp [Dom, Module.finrank_prod, Module.finrank_pi_fintype]; ring
 
 /-- **The contradiction on `θ₀`.** If `2n = 3m + 2e`, `m > 0`, and a reference `(φ, ψ)` satisfies
-the hypotheses on the cell `θ₀`, then every shielded `D₄`-map `(F, G)` on `(S^n)²` has a zero. -/
-theorem exists_zero_of_isReference₀ (hdim : 2 * n = 3 * m + 2 * e) (hm : 0 < m)
+the hypotheses on the cell `θ₀`, then every `D₄`-map `(F, G)` on `(S^n)²` with a nonvanishing
+join homotopy has a zero. This is the relative obstruction argument of arXiv:1509.02959,
+Section 4. -/
+theorem exists_zero_of_isReference₀_of_homotopy (hdim : 2 * n = 3 * m + 2 * e) (hm : 0 < m)
     {φ : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ} {ψ : Pt n → Fin 2 → Fin e → ℝ}
     (href : IsReference₀ φ ψ) {F : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ}
-    {G : Pt n → Fin 2 → Fin e → ℝ} (hFG : IsD4Map F G) (hF : IsShielded F) :
-    ∃ x, x ∈ zeroSet F G := by
+    {G : Pt n → Fin 2 → Fin e → ℝ} (hFG : IsD4Map F G) {H : ℝ × Amb n → Tgt m e}
+    (hH : IsJoinHomotopy φ F ψ G H) : ∃ x, x ∈ zeroSet F G := by
   by_contra hno
   push Not at hno
   have hn : 0 < n := by omega
@@ -143,9 +148,8 @@ theorem exists_zero_of_isReference₀ (hdim : 2 * n = 3 * m + 2 * e) (hm : 0 < m
     simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.symm_apply_apply] at this
     nlinarith [norm_nonneg (ι x)]
   set D := dihedralAct n m e
-  set H := homotopy φ F ψ G
-  have hHc : Continuous H := continuous_homotopy href.isD4Map hFG
-  have hHe : D.Equivariant H := homotopy_equivariant href.isD4Map hFG
+  have hHc : Continuous H := hH.continuous
+  have hHe : D.Equivariant H := hH.equivariant
   set J : Set (Amb n) := {z | jn z = 1}
   have hJ : IsCompact J := isCompact_join
   set NF : Set (Amb n) := {z | z 0 = 0 ∨ z 1 = 0 ∨ z 1 = z 0 ∨ z 1 = -z 0}
@@ -175,11 +179,11 @@ theorem exists_zero_of_isReference₀ (hdim : 2 * n = 3 * m + 2 * e) (hm : 0 < m
   have hQH : ∀ p ∈ Q, H p ≠ 0 := by
     rintro ⟨t, z⟩ ((⟨ht, hz⟩ | ⟨ht, hz, hzW⟩) | ⟨ht, hz, hzNF⟩)
     · rw [mem_singleton_iff] at ht; subst ht
-      rw [show H (1, z) = joinMap F G z from homotopy_one φ F ψ G z]
+      rw [show H (1, z) = joinMap F G z from hH.at_one z]
       intro h0
       exact hno _ ((joinMap_eq_zero_iff hFG.sum_eq_zero hz).1 h0).2
     · rw [mem_singleton_iff] at ht; subst ht
-      rw [show H (0, z) = joinMap φ ψ z from homotopy_zero φ F ψ G z]
+      rw [show H (0, z) = joinMap φ ψ z from hH.at_zero z]
       intro h0
       obtain ⟨hnorm, hzero⟩ := (joinMap_eq_zero_iff href.isD4Map.sum_eq_zero hz).1 h0
       have h0z := hpos hz hnorm 0
@@ -198,8 +202,7 @@ theorem exists_zero_of_isReference₀ (hdim : 2 * n = 3 * m + 2 * e) (hm : 0 < m
         · rw [e0]; exact mul_nonneg hinv.le b
         · rw [e0, e1, a]
         · rw [e0, e1, a]
-    · exact homotopy_ne_zero_of_not_free hm href.isD4Map hFG href.isShielded hF
-        href.notMem_diag hno ht hz hzNF
+    · exact hH.nonfree ht hz hzNF
   obtain ⟨μ, hμ, hμQ⟩ := exists_margin hQ hHc.continuousOn hQH
   set C := (1 + ‖(ι : Tgt m e →L[ℝ] Dom n)‖) * (1 + ‖(ι.symm : Dom n →L[ℝ] Tgt m e)‖)
   have hC : 1 ≤ C := by
@@ -369,8 +372,22 @@ theorem exists_zero_of_isReference₀ (hdim : 2 * n = 3 * m + 2 * e) (hm : 0 < m
     href.isLocalHomeomorphOn
   have hH0 : (fun u => ι (joinMap φ ψ (chart₀ u))) = fun u => ι (H (0, chart₀ u)) :=
     funext fun u => by rw [show H (0, chart₀ u) = joinMap φ ψ (chart₀ u) from
-      homotopy_zero φ F ψ G _]
+      hH.at_zero _]
   rw [hH0, hrou] at hodd
   exact (Int.not_even_iff_odd.2 hodd) heven
+
+/-- **The contradiction on `θ₀`.** If `2n = 3m + 2e`, `m > 0`, and a reference `(φ, ψ)` satisfies
+the hypotheses on the cell `θ₀`, then every shielded `D₄`-map `(F, G)` on `(S^n)²` has a zero. -/
+theorem exists_zero_of_isReference₀ (hdim : 2 * n = 3 * m + 2 * e) (hm : 0 < m)
+    {φ : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ} {ψ : Pt n → Fin 2 → Fin e → ℝ}
+    (href : IsReference₀ φ ψ) {F : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ}
+    {G : Pt n → Fin 2 → Fin e → ℝ} (hFG : IsD4Map F G) (hF : IsShielded F) :
+    ∃ x, x ∈ zeroSet F G := by
+  classical
+  by_contra hno
+  push Not at hno
+  obtain ⟨x, hx⟩ := exists_zero_of_isReference₀_of_homotopy hdim hm href hFG
+    (isJoinHomotopy_shielded hm href.isD4Map hFG href.isShielded hF href.notMem_diag hno)
+  exact hno x hx
 
 end TopComb.Dihedral

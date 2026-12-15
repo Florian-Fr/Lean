@@ -23,19 +23,27 @@ lake env bash -eu -c '
     xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 '
 # Library modules for metric thickenings of simplicial complexes, `r`-thickenings, the gluing
-# along a correspondence and the barycentric map from weak realizations.
+# along a correspondence, the barycentric map from weak realizations, moving mass between two
+# points, and the spherical mean with the small-scale homotopy type of spheres.
 shared_modules=(
   TopComb.GromovHausdorff.Gluing
   TopComb.GromovHausdorff.RThickening
   TopComb.MetricThickening.Complex
   TopComb.MetricThickening.Mass
   TopComb.MetricThickening.RealizationComplex
+  TopComb.MetricThickening.WeightMoves
+  TopComb.MetricThickening.SphereMean
+  TopComb.MetricThickening.SphereSmall
 )
 lake --wfail build "${shared_modules[@]/#/+}"
 echo "Shared declarations and transitive axioms (ThickeningComplex audit)"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/ThickeningComplex.lean
 echo "Shared declarations and transitive axioms (GromovHausdorffGluing audit)"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/GromovHausdorffGluing.lean
+echo "Shared declarations and transitive axioms (ThickeningWeightMoves audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/ThickeningWeightMoves.lean
+echo "Shared declarations and transitive axioms (SphereSmall audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SphereSmall.lean
 echo "Replaying the shared modules through Lean's kernel"
 printf '%s\n' "${shared_modules[@]}" |
   lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v

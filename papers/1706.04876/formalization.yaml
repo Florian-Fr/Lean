@@ -6,8 +6,8 @@ project:
     3.6, 3.7, 3.9 and Remark 3.8), Remark 4.3, Remark 5.1, Lemma 5.2, Proposition 5.3 for 0 < r <=
     pi/2 (geodesic metric) and 0 < r <= sqrt 2 (Euclidean metric) and for the circle, Section 6
     (Propositions 6.1-6.3, 6.6, Corollaries 6.4, 6.10, Remarks 6.5, 6.7), Main Theorem (1)-(3),
-    Lemma A.1, Remark A.2, Lemma A.3 (the inequality <=), Lemma B.1, Examples C.1, C.2 and Theorems
-    D.1, D.2 of arXiv:1706.04876.
+    Lemma A.1, Remark A.2, Lemma A.3 (the inequality <=, and an example where the two sides
+    differ), Lemma B.1, Examples C.1, C.2 and Theorems D.1, D.2 of arXiv:1706.04876.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -31,7 +31,8 @@ related_formalizations:
   relationship: builds-on
   note: TopComb supplies finitely supported probability laws with the primal 1-Wasserstein metric,
     metric thickenings of simplicial complexes, the Vietoris–Rips and Čech complexes, r-thickenings
-    with the bound d_GH <= r, and the barycentric map from weak realizations.
+    with the bound d_GH <= r, the barycentric map from weak realizations, and the
+    support-distance estimate of the normalized spherical barycenter for Proposition 5.3.
 - id: https://github.com/google-deepmind/formal-papers
   relationship: builds-on
   note: The correspondence Gromov–Hausdorff distance and Hatcher's nerve theorem for open covers of
@@ -51,8 +52,8 @@ status:
     after it, Proposition 5.3 for 0 < r <= pi/2 (geodesic metric) and 0 < r <= sqrt 2 (Euclidean
     metric) and for the circle in all three clauses, Propositions 6.1-6.3 and 6.6, Corollaries 6.4
     and 6.10, Remarks 6.5 and 6.7, Main Theorem (1)-(3), Lemma A.1, Remark A.2, Lemma A.3 (the
-    inequality <=), Lemma B.1, Examples C.1 and C.2 and Theorems D.1 and D.2 are proved. The other
-    results are not formalized.
+    inequality <=), Lemma B.1, Examples C.1 and C.2 and Theorems D.1 and D.2 are proved. For Lemma
+    A.3 an example shows that the two sides can differ. The other results are not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -219,6 +220,15 @@ status:
   - declaration: MetricReconstruction.lemma_A_3_le
     file: MetricReconstruction/GromovHausdorff.lean
     sorry_count: 0
+  - declaration: MetricReconstruction.lemma_A_3_example
+    file: MetricReconstruction/LemmaA3Example.lean
+    sorry_count: 0
+  - declaration: MetricReconstruction.lemma_A_3_example_lt
+    file: MetricReconstruction/LemmaA3Example.lean
+    sorry_count: 0
+  - declaration: MetricReconstruction.not_forall_correspondenceEGHDist_le_finiteProbability
+    file: MetricReconstruction/LemmaA3Example.lean
+    sorry_count: 0
   - declaration: MetricReconstruction.lemma_B_1_vietorisRipsLt
     file: MetricReconstruction/Crushing.lean
     sorry_count: 0
@@ -275,11 +285,14 @@ fidelity:
     confirmed by the author. Theorem D.2 is stated for convex subsets of any real normed space.
     Remark A.2 assumes 0 < epsilon < r, as the paper implicitly does; this convention is confirmed
     by the author. Of Lemma A.3 the inequality d_GH(VR^m(X; infinity), VR^m(Y; infinity)) <= d_GH(X,
-    Y) is formalized.
+    Y) is formalized for all metric spaces; the inequality >= does not hold for all pairs: for X =
+    {0, 1} and Y = {0, 1/3, 2/3, 1} in R, d_GH(X, Y) = 1/3 and d_GH(VR^m(X; infinity), VR^m(Y;
+    infinity)) <= 1/4; this correction is confirmed by the author.
 review:
   status: agent-reviewed
   notes: The statements were compared against the arXiv version. Audit.lean checks the transitive
-    axioms of the indexed results.
+    axioms of the indexed results. The SphereSmall library audit checks the shared
+    normalized-barycenter homotopy equivalence.
 alignment:
   namespace: MetricReconstruction
   statements:
@@ -437,6 +450,20 @@ alignment:
     module: MetricReconstruction/GromovHausdorff.lean
     status: proved
     note: VR^m(X; infinity) is the space of all finitely supported probability laws on X.
+  - source: Lemma A.3, the inequality >=
+    lean: lemma_A_3_example, lemma_A_3_example_lt, not_forall_correspondenceEGHDist_le_finiteProbability
+    module: MetricReconstruction/LemmaA3Example.lean
+    status: not-asserted
+    note: Does not hold for all pairs of metric spaces. For X = {0, 1} and Y = {0, 1/3, 2/3, 1} in
+      R, d_GH(X, Y) = 1/3 and d_GH(VR^m(X; infinity), VR^m(Y; infinity)) <= 1/4
+      (lemma_A_3_example); this correction is confirmed by the author.
+  - source: Lemma A.3, thickenings inside the thickening of a common space W (beyond the paper)
+    lean: hausdorffEDist_range_map_finiteProbability
+    module: MetricReconstruction/CommonSpace.lean
+    status: proved
+    note: For maps phi from X and psi from Y to a metric space W (for instance isometric
+      embeddings), the Hausdorff distance in VR^m(W; infinity) of the push-forwards of VR^m(X;
+      infinity) and VR^m(Y; infinity) equals the Hausdorff distance of phi(X) and psi(Y) in W.
   - source: Lemma B.1
     lean: lemma_B_1_vietorisRipsLt, lemma_B_1_vietorisRipsLe, lemma_B_1_cechLt, lemma_B_1_cechLe
     module: MetricReconstruction/Crushing.lean
@@ -470,10 +497,6 @@ alignment:
     reason: The straight-line homotopy from mu to the Dirac mass at pi f(mu) can leave
       VR^m(S^n; r) (three points on S^2 at mutual angle 109 degrees with masses 0.49, 0.49, 0.02),
       and the cited step from [AM] needs additional details there.
-  - source: Lemma A.3, the inequality >=
-    reason: The printed proof uses that the distance from a Dirac mass to a law of the other
-      thickening is at least the Hausdorff distance of X and Y in a common metric space of the two
-      thickenings, which needs additional details.
   - source: Lemma 4.1, Theorems 4.2 and 4.4, Main Theorem (4)
     reason: Need Karcher means on Riemannian manifolds with sectional curvature bounds.
   - source: Theorem 5.4, Remarks 5.5 and 5.6, Example C.3

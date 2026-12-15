@@ -11,6 +11,8 @@ public import MetricReconstruction.Spheres
 public import MetricReconstruction.Circle
 public import MetricReconstruction.Frechet
 public import MetricReconstruction.GromovHausdorff
+public import MetricReconstruction.LemmaA3Example
+public import MetricReconstruction.CommonSpace
 public import MetricReconstruction.Crushing
 public import MetricReconstruction.CrushingExamples
 public import MetricReconstruction.Completeness

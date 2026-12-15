@@ -18,6 +18,30 @@ info: 'QuantifyingDiscontinuity.dubins_schwarz_bound' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms QuantifyingDiscontinuity.dubins_schwarz_bound
 
+#check QuantifyingDiscontinuity.odd_modulus_bound_sharp
+/--
+info: 'QuantifyingDiscontinuity.odd_modulus_bound_sharp' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.odd_modulus_bound_sharp
+
+#check QuantifyingDiscontinuity.odd_modulus_iInf
+/--
+info: 'QuantifyingDiscontinuity.odd_modulus_iInf' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.odd_modulus_iInf
+
+#check QuantifyingDiscontinuity.dubins_schwarz_attained
+/--
+info: 'QuantifyingDiscontinuity.dubins_schwarz_attained' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.dubins_schwarz_attained
+
 #check QuantifyingDiscontinuity.critical_scale_self
 /--
 info: 'QuantifyingDiscontinuity.critical_scale_self' depends on axioms:

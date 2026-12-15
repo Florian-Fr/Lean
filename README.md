@@ -1,7 +1,8 @@
-# Lean formalizations of papers by Florian Frick and coauthors
+# Lean formalizations of papers by Florian Frick and coauthors, and of results from books
 
-Lean 4 / Mathlib formalizations of these papers, one package per paper, and `TopComb`, a shared
-library of the methods, results and definitions they have in common.
+Lean 4 / Mathlib formalizations of these papers, one package per paper, of results from the books
+listed below, one package per book, and `TopComb`, a shared library of the methods, results and
+definitions they have in common.
 
 Every result is proved without `sorry` and depends only on the axioms `propext`,
 `Classical.choice` and `Quot.sound`: each package has an audit that prints its main statements
@@ -33,6 +34,7 @@ Lean declarations and explains where the formal statements differ from the print
 | [`papers/1710.07722`](papers/1710.07722/) | Frick, Zerbib, *Colorful coverings of polytopes and piercing numbers of colorful d-intervals*, [arXiv:1710.07722](https://arxiv.org/abs/1710.07722) | `colorfulKomiya` | `lib/` |
 | [`papers/1710.09434`](papers/1710.09434/) | Frick, *Chromatic numbers of stable Kneser hypergraphs via topological Tverberg-type theorems*, [arXiv:1710.09434](https://arxiv.org/abs/1710.09434) | `stableKneser` | `lib/`, `papers/1607.01003/` |
 | [`papers/1712.03456`](papers/1712.03456/) | Aslam et al., *On the generalized Erdos-Kneser conjecture: proofs and reductions*, [arXiv:1712.03456](https://arxiv.org/abs/1712.03456) | `erdosKneser` | `lib/` |
+| [`papers/1803.11516`](papers/1803.11516/) | Chen, Frick, Shiu, *Neural codes, decidability, and a new local obstruction to convexity*, [arXiv:1803.11516](https://arxiv.org/abs/1803.11516) | `neuralCodes` | `lib/` |
 | [`papers/1806.02484`](papers/1806.02484/) | Aslam et al., *Splitting loops and necklaces: Variants of the square peg problem*, [arXiv:1806.02484](https://arxiv.org/abs/1806.02484) | `splittingLoops` | `lib/` |
 | [`papers/1809.01613`](papers/1809.01613/) | Dobbins, Frick, *Barycenters of points in polytope skeleta*, [arXiv:1809.01613](https://arxiv.org/abs/1809.01613) | `skeletonBarycenters` | `lib/` |
 | [`papers/1809.03268`](papers/1809.03268/) | Black et al., *Fair splittings by independent sets in sparse graphs*, [arXiv:1809.03268](https://arxiv.org/abs/1809.03268) | `fairSplittings` | `lib/` |
@@ -68,18 +70,39 @@ Lean declarations and explains where the formal statements differ from the print
 | [`papers/2609.26723`](papers/2609.26723/) | Frick, *Counterexamples to the Ramos conjecture for two hyperplanes*, [arXiv:2609.26723](https://arxiv.org/abs/2609.26723) | `ramosCounterexamples` | `lib/` |
 | [`papers/2612.02152`](papers/2612.02152/) | Blagojević, Frick, Sadovek, *The admissible-prescribable conjecture*, [arXiv:2612.02152](https://arxiv.org/abs/2612.02152) | `admissiblePrescribable` | `lib/` |
 
+## Books
+
+Formalizations of results from books by other authors, one Lake package per book in
+`books/<name>/`. The statements follow the book's numbering; the `README.md` of each package maps
+the numbered results to Lean declarations, chapter by chapter, lists what is not formalized and
+explains where the formal statements differ from the printed ones.
+
+| Folder | Book | Lake package | Requires |
+| --- | --- | --- | --- |
+| [`books/using-borsuk-ulam`](books/using-borsuk-ulam/) | J. Matoušek, *Using the Borsuk–Ulam Theorem. Lectures on Topological Methods in Combinatorics and Geometry*, written in cooperation with A. Björner and G. M. Ziegler, Universitext, Springer, 2003; corrected 2nd printing 2008, ISBN 978-3-540-00362-5 | `usingBorsukUlam` | `lib/` |
+| [`books/compact-transformation-groups`](books/compact-transformation-groups/) | G. E. Bredon, *Introduction to Compact Transformation Groups*, Pure and Applied Mathematics 46, Academic Press, New York and London, 1972; Library of Congress Catalog Card Number 75-180794 | `compactTransformationGroups` | `lib/` |
+
 ## The library
 
 [`lib/`](lib/README.md) is the Lake package `topcomb` (library `TopComb`, namespace `TopComb`):
-everything that is not specific to one paper, such as equivariant topology and Tverberg-type
-theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes,
-the Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
-intersections. This release contains the part of the library that the papers above use, and all of `TopComb.ColoredTverberg`, and all of `TopComb.MetricThickening.Measure`, and all of `TopComb.MetricThickening.Isometry`:
-1,621 modules, about 363,000 lines, plus 170 modules vendored
-from the PaperLib library of
+everything that is not specific to one package, such as equivariant topology and Tverberg-type
+theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
+Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
+intersections. This release contains the part of the library that the papers and books above use,
+and a few further modules: 1,798 modules, about 415,000 lines, plus 164 modules vendored from the
+PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
-(`lib/Vendor/PaperLib`).
-Its `Audit/` files check the axioms of its main results.
+(`lib/Vendor/PaperLib`), 7 modules vendored from
+[leanprover/cslib](https://github.com/leanprover/cslib) and
+[cslib-community/cslib-frontier](https://github.com/cslib-community/cslib-frontier)
+(`lib/Vendor/Cslib`, `lib/Vendor/CslibFrontier`), and one module adapted from
+[qinz1yang/differential-geometry](https://github.com/qinz1yang/differential-geometry)
+(`lib/Vendor/TopCombDG`). The further modules, each with its imports, are `TopComb.ColoredTverberg`
+(with the modules under it), `TopComb.MetricThickening.Measure`,
+`TopComb.MetricThickening.Isometry`, `TopComb.Index.Dihedral.Unshielded`,
+`TopComb.KTheory.BottTensor`, `TopComb.KTheory.BundleSum`, `TopComb.KTheory.BundleRange`,
+`TopComb.PLMfd.CrossSphereMesh` and `TopComb.Index.FadellHusseini.VolovikovIndex`. The library's
+`Audit/` files check the axioms of its main results.
 
 ## Layout
 
@@ -89,6 +112,7 @@ scripts/         fetch-cache.sh: prebuilt Mathlib and TauCeti oleans; lake-cache
                  TauCeti cache service; verify-all.sh: verifies every package
 lib/             the library TopComb (Lake package `topcomb`); lib/scripts/verify.sh
 papers/<id>/     one Lake package per paper; papers/<id>/scripts/verify.sh
+books/<name>/    one Lake package per book; books/<name>/scripts/verify.sh
 .github/         the continuous-integration workflow (build, audits)
 ```
 
@@ -125,6 +149,14 @@ Apache License 2.0 ([`LICENSE`](LICENSE)), except:
 * `lib/Vendor/PaperLib`: copied unmodified from
   [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers), Apache License
   2.0 (see its `LICENSE` and `NOTICE`);
+* `lib/Vendor/Cslib` and `lib/Vendor/CslibFrontier`: copied unmodified from
+  [leanprover/cslib](https://github.com/leanprover/cslib) and
+  [cslib-community/cslib-frontier](https://github.com/cslib-community/cslib-frontier), Apache
+  License 2.0 (see their `LICENSE` and `NOTICE`);
+* `lib/Vendor/TopCombDG`: extracted and adapted from
+  [qinz1yang/differential-geometry](https://github.com/qinz1yang/differential-geometry) at
+  `260d78bd`, Apache License 2.0 (see its `LICENSE`, `NOTICE` and `PROVENANCE.json`);
+  `lib/TopComb/PLMfd/EquivariantTriangulation.lean` adapts code from it;
 * `lib/TopComb/Homotopy/Backport`: files backported from
   [TauCeti](https://github.com/TauCetiProject/TauCeti), Apache License 2.0 (see its `NOTICE`).
 
@@ -134,5 +166,6 @@ TauCeti.
 ## How it was made
 
 The Lean code was written by AI coding agents under the direction of Florian Frick, an author of
-every paper here. Formal statements that differ from the printed ones were adopted only with the
-author's approval. Each paper's `README.md` and `formalization.yaml` give the details.
+every paper here; he is not an author of the books. Formal statements that differ from the
+printed ones were adopted only with his approval: as an author of the paper, or as the maintainer
+of a book's formalization. Each package's `README.md` and `formalization.yaml` give the details.

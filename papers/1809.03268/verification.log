@@ -1,18 +1,22 @@
-✔ [20242/20270] Built FairSplittings.Defs (4.5s)
-✔ [20244/20270] Built FairSplittings.Product (10s)
-✔ [20246/20270] Built FairSplittings.Kneser (11s)
-✔ [20247/20270] Built FairSplittings.Stretched (7.5s)
-✔ [20250/20270] Built FairSplittings.Main (9.4s)
-✔ [20251/20270] Built FairSplittings.KneserChromatic (5.6s)
-✔ [20253/20270] Built FairSplittings.ProductWeak (5.3s)
-✔ [20256/20270] Built FairSplittings.Cycle (6.6s)
-✔ [20258/20270] Built FairSplittings.Equivariant (7.6s)
-✔ [20260/20270] Built FairSplittings.Path (6.2s)
-✔ [20261/20270] Built FairSplittings.Remark43 (5.7s)
-✔ [20264/20270] Built FairSplittings.KneserBalanced (15s)
-✔ [20266/20270] Built FairSplittings.Cliques (3.3s)
-✔ [20268/20270] Built FairSplittings (3.2s)
-Build completed successfully (20270 jobs).
+✔ [11432/11468] Built FairSplittings.Defs (1.8s)
+✔ [11434/11468] Built FairSplittings.Product (3.6s)
+✔ [11436/11468] Built FairSplittings.Kneser (3.9s)
+✔ [11437/11468] Built FairSplittings.Stretched (2.4s)
+✔ [11440/11468] Built FairSplittings.Main (2.0s)
+✔ [11441/11468] Built FairSplittings.KneserChromatic (1.0s)
+✔ [11443/11468] Built FairSplittings.ProductWeak (1.9s)
+✔ [11446/11468] Built FairSplittings.Cycle (2.4s)
+✔ [11448/11468] Built FairSplittings.Equivariant (2.9s)
+✔ [11450/11468] Built FairSplittings.Path (2.8s)
+✔ [11451/11468] Built FairSplittings.Remark43 (2.7s)
+✔ [11454/11468] Built FairSplittings.KneserBalanced (7.0s)
+✔ [11455/11468] Built FairSplittings.Obstructions (3.6s)
+✔ [11458/11468] Built FairSplittings.Cliques (3.1s)
+✔ [11460/11468] Built FairSplittings.Padding (2.1s)
+✔ [11462/11468] Built FairSplittings.Sparse (1.9s)
+✔ [11464/11468] Built FairSplittings.StablePath (2.2s)
+✔ [11466/11468] Built FairSplittings (1.8s)
+Build completed successfully (11468 jobs).
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Declarations and transitive axioms
@@ -222,6 +226,125 @@ FairSplittings.amConjecture_two : FairSplittings.AMConjecture 2
 FairSplittings.splitProp_one (m : ℕ) : FairSplittings.SplitProp 1 1 m
 FairSplittings.splitProp_two (m : ℕ) : FairSplittings.SplitProp 2 2 m
 FairSplittings.amUnbalancedConjecture_two_pow (t : ℕ) : FairSplittings.AMUnbalancedConjecture (2 ^ t)
+FairSplittings.theorem_4_4_ordered_prod_colorful {q m N n : ℕ} (hq : 2 ≤ q) (hn : m + 1 ≤ n)
+  (G : SimpleGraph (Fin (N + 1))) (c : Fin (N + 1) → Fin m) (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card)
+  (hN : N + 1 ≤ (q - 1) * n + 1)
+  (hno :
+    ¬∃ F,
+        TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.PiK (FairSplittings.indCx G) fun x => N)
+          (TopComb.SW q (n - 1)) F)
+  (e : Equiv.Perm (Fin (N + 1))) (H : SimpleGraph (Fin (N + 1)))
+  (hH : ∀ (v w : Fin (N + 1)), H.Adj v w → G.Adj v w ∨ (↑(e v)).dist ↑(e w) = 1) :
+  ∃ S,
+    (∀ (i : Fin q), FairSplittings.IsIndep H (S i)) ∧
+      FairSplittings.IsAlmostFairSplitting c S ∧
+        TopComb.IsColorfulTuple q (n - m - 1) fun i => Finset.map (Equiv.toEmbedding e) (S i)
+FairSplittings.not_exists_srMap_of_le {q n N : ℕ} {G H : SimpleGraph (Fin (N + 1))} (h : G ≤ H)
+  (hH :
+    ¬∃ F,
+        TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.deletedJoin q (FairSplittings.indCx H)) (TopComb.SW q n)
+          F) :
+  ¬∃ F,
+      TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.deletedJoin q (FairSplittings.indCx G)) (TopComb.SW q n) F
+FairSplittings.not_exists_srMap_of_isConnBelow {q n N : ℕ} (hpp : IsPrimePow q) (G : SimpleGraph (Fin (N + 1)))
+  (hN : (q - 1) * n ≤ N) (hconn : TopologicalSpace.IsConnBelow N (TopComb.graphBoxCx G q).Realization) :
+  ¬∃ F,
+      TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.deletedJoin q (FairSplittings.indCx G)) (TopComb.SW q n) F
+FairSplittings.theorem_5_1 {q n N : ℕ} (hpp : IsPrimePow q) (G : SimpleGraph (Fin (N + 1))) [DecidableRel G.Adj]
+  (hN : (q - 1) * n + 1 ≤ N + 1) (h : ∀ (v : Fin (N + 1)), 2 * G.degree v + (FairSplittings.distTwo G v).card < q) :
+  ¬∃ F,
+      TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.deletedJoin q (FairSplittings.indCx G)) (TopComb.SW q n) F
+FairSplittings.theorem_5_3_a_general {q m N : ℕ} (hpp : IsPrimePow q) (G P : SimpleGraph (Fin (N + 1)))
+  [DecidableRel G.Adj] [DecidableRel P.Adj] (c : Fin (N + 1) → Fin m)
+  (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card) (hP : FairSplittings.IsSimplePath P)
+  (h : ∀ (v : Fin (N + 1)), 2 * (G \ P).degree v + (FairSplittings.distTwo (G \ P) v).card < q) :
+  ∃ S, (∀ (i : Fin q), FairSplittings.IsIndep G (S i)) ∧ FairSplittings.IsAlmostFairSplitting c S
+FairSplittings.theorem_5_3_a {q m N : ℕ} (hpp : IsPrimePow q) (G P : SimpleGraph (Fin (N + 1))) [DecidableRel G.Adj]
+  [DecidableRel P.Adj] (c : Fin (N + 1) → Fin m) (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card)
+  (_hN : (q - 1) * (m + 2) + 1 ≤ N + 1) (hP : FairSplittings.IsSimplePath P)
+  (h : ∀ (v : Fin (N + 1)), 2 * (G \ P).degree v + (FairSplittings.distTwo (G \ P) v).card < q) :
+  ∃ S, (∀ (i : Fin q), FairSplittings.IsIndep G (S i)) ∧ FairSplittings.IsAlmostFairSplitting c S
+FairSplittings.theorem_5_5 {q m N : ℕ} (hpp : IsPrimePow q) (G : SimpleGraph (Fin (N + 1))) [DecidableRel G.Adj]
+  (c : Fin (N + 1) → Fin m) (h : ∀ (v : Fin (N + 1)), 2 * G.degree v + (FairSplittings.distTwo G v).card < q)
+  (hV : ∀ (j : Fin m), 2 * q - 1 ≤ (FairSplittings.part c j).card) :
+  ∃ S,
+    (∀ (i i' : Fin q), i ≠ i' → Disjoint (S i) (S i')) ∧
+      (∀ (i : Fin q), FairSplittings.IsIndep G (S i)) ∧
+        ∀ (i : Fin q) (j : Fin m), (S i ∩ FairSplittings.part c j).Nonempty
+FairSplittings.not_exists_srMap_pathStableGraph {q : ℕ} (hpp : IsPrimePow q) (n : ℕ) :
+  ¬∃ F,
+      TopComb.IsSrMap TopComb.tupAct TopComb.tupAct
+        (TopComb.deletedJoin q (FairSplittings.indCx (FairSplittings.pathStableGraph ((q - 1) * n + 1) (q / 6 + 1))))
+        (TopComb.SW q n) F
+FairSplittings.theorem_6_3_general {q m N : ℕ} (hpp : IsPrimePow q) (c : Fin (N + 1) → Fin m)
+  (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card) :
+  ∃ S,
+    (∀ (i : Fin q), FairSplittings.IsPathStable (q / 6 + 1) (S i) ∧ FairSplittings.IsPathStable 2 (S i)) ∧
+      FairSplittings.IsAlmostFairSplitting c S
+FairSplittings.theorem_6_3 {q m N : ℕ} (hpp : IsPrimePow q) (c : Fin (N + 1) → Fin m)
+  (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card) (_hlen : (q - 1) * (m + 2) + 1 ≤ N + 1) :
+  ∃ S,
+    (∀ (i : Fin q), FairSplittings.IsPathStable (q / 6 + 1) (S i) ∧ FairSplittings.IsPathStable 2 (S i)) ∧
+      FairSplittings.IsAlmostFairSplitting c S
+FairSplittings.theorem_6_3_weak {q m n : ℕ} (hpp : IsPrimePow q) (c : Fin ((q - 1) * n + 1) → Fin m)
+  (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card) (hlen : (q - 1) * (m + 2) + 1 ≤ (q - 1) * n + 1) :
+  ∃ S,
+    (∀ (i : Fin q), FairSplittings.IsPathStable (q / 6 + 1) (S i) ∧ FairSplittings.IsPathStable 2 (S i)) ∧
+      FairSplittings.IsAlmostFairSplitting c S ∧ FairSplittings.IsWeaklyStable S
+FairSplittings.theorem_6_4 {q n N : ℕ} (hpp : IsPrimePow q) (hq : 4 ≤ q) (P : SimpleGraph (Fin (N + 1)))
+  (hP : FairSplittings.IsSimplePath P) (hN : (q - 1) * n + 1 ≤ N + 1) :
+  ¬∃ F,
+      TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.deletedJoin q (FairSplittings.indCx P)) (TopComb.SW q n) F
+FairSplittings.not_exists_srMap_stepTwoGraph {q : ℕ} (hpp : IsPrimePow q) (hq : 4 ≤ q) (n : ℕ) :
+  ¬∃ F,
+      TopComb.IsSrMap TopComb.tupAct TopComb.tupAct
+        (TopComb.deletedJoin q (FairSplittings.indCx (FairSplittings.stepTwoGraph ((q - 1) * n + 1)))) (TopComb.SW q n)
+        F
+FairSplittings.theorem_6_5_general {q m N : ℕ} (hpp : IsPrimePow q) (hq : 4 ≤ q) (c : Fin (N + 1) → Fin m)
+  (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card) :
+  ∃ S, (∀ (i : Fin q), FairSplittings.IsPathStable 3 (S i)) ∧ FairSplittings.IsAlmostFairSplitting c S
+FairSplittings.theorem_6_5 {q m N : ℕ} (hpp : IsPrimePow q) (hq : 4 ≤ q) (c : Fin (N + 1) → Fin m)
+  (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card) (_hlen : (q - 1) * (m + 2) + 1 ≤ N + 1) :
+  ∃ S, (∀ (i : Fin q), FairSplittings.IsPathStable 3 (S i)) ∧ FairSplittings.IsAlmostFairSplitting c S
+FairSplittings.theorem_6_5_weak {q m n : ℕ} (hpp : IsPrimePow q) (hq : 4 ≤ q) (c : Fin ((q - 1) * n + 1) → Fin m)
+  (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card) (hlen : (q - 1) * (m + 2) + 1 ≤ (q - 1) * n + 1) :
+  ∃ S,
+    (∀ (i : Fin q), FairSplittings.IsPathStable 3 (S i)) ∧
+      FairSplittings.IsAlmostFairSplitting c S ∧ FairSplittings.IsWeaklyStable S
+FairSplittings.not_exists_srMap_of_rank {q n N : ℕ} (hpp : IsPrimePow q) (hq : 4 ≤ q) (G : SimpleGraph (Fin (N + 1)))
+  (hN : (q - 1) * n ≤ N) (φ : Fin (N + 1) → ℕ) (hφ : Function.Injective φ)
+  (hup : ∀ (x y z : Fin (N + 1)), G.Adj x y → G.Adj x z → φ x < φ y → φ x < φ z → y = z)
+  (hdown : ∀ (x y z : Fin (N + 1)), G.Adj x y → G.Adj x z → φ y < φ x → φ z < φ x → y = z) :
+  ¬∃ F,
+      TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.deletedJoin q (FairSplittings.indCx G)) (TopComb.SW q n) F
+FairSplittings.exists_stable_six {q m n : ℕ} (hpp : IsPrimePow q) (hn : m + 1 ≤ n) (c : Fin ((q - 1) * n + 1) → Fin m)
+  (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card) :
+  ∃ S,
+    (∀ (i : Fin q), FairSplittings.IsPathStable (max (q / 6 + 1) 2) (S i)) ∧
+      FairSplittings.IsAlmostFairSplitting c S ∧ FairSplittings.IsWeaklyStable S
+FairSplittings.exists_stable_three {q m n : ℕ} (hpp : IsPrimePow q) (hq : 4 ≤ q) (hn : m + 1 ≤ n)
+  (c : Fin ((q - 1) * n + 1) → Fin m) (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card) :
+  ∃ S,
+    (∀ (i : Fin q), FairSplittings.IsPathStable 3 (S i)) ∧
+      FairSplittings.IsAlmostFairSplitting c S ∧ FairSplittings.IsWeaklyStable S
+FairSplittings.theorem_6_3_restrict {q m N : ℕ} (hpp : IsPrimePow q) (c : Fin (N + 1) → Fin m)
+  (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card) :
+  ∃ n,
+    ∃ (h : N ≤ (q - 1) * n),
+      ∃ S,
+        (∀ (i : Fin q), FairSplittings.IsPathStable (q / 6 + 1) (S i) ∧ FairSplittings.IsPathStable 2 (S i)) ∧
+          FairSplittings.IsAlmostFairSplitting (FairSplittings.padColor ((q - 1) * n) c) S ∧
+            FairSplittings.IsWeaklyStable S ∧
+              FairSplittings.IsAlmostFairSplitting c fun i => FairSplittings.restrictPad h (S i)
+FairSplittings.theorem_6_5_restrict {q m N : ℕ} (hpp : IsPrimePow q) (hq : 4 ≤ q) (c : Fin (N + 1) → Fin m)
+  (hV : ∀ (j : Fin m), q - 1 ≤ (FairSplittings.part c j).card) :
+  ∃ n,
+    ∃ (h : N ≤ (q - 1) * n),
+      ∃ S,
+        (∀ (i : Fin q), FairSplittings.IsPathStable 3 (S i)) ∧
+          FairSplittings.IsAlmostFairSplitting (FairSplittings.padColor ((q - 1) * n) c) S ∧
+            FairSplittings.IsWeaklyStable S ∧
+              FairSplittings.IsAlmostFairSplitting c fun i => FairSplittings.restrictPad h (S i)
 Constraint-map library audit
 TopComb.ConstraintGeneral.isSrMap_phi {r N : ℕ} (a b : ℕ) :
   TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.J r N) (TopComb.W r 1) (TopComb.ConstraintGeneral.phi a b)
@@ -265,6 +388,10 @@ replaying FairSplittings.KneserChromatic
 passed FairSplittings.KneserChromatic
 replaying FairSplittings.Main
 passed FairSplittings.Main
+replaying FairSplittings.Obstructions
+passed FairSplittings.Obstructions
+replaying FairSplittings.Padding
+passed FairSplittings.Padding
 replaying FairSplittings.Path
 passed FairSplittings.Path
 replaying FairSplittings.Product
@@ -273,6 +400,10 @@ replaying FairSplittings.ProductWeak
 passed FairSplittings.ProductWeak
 replaying FairSplittings.Remark43
 passed FairSplittings.Remark43
+replaying FairSplittings.Sparse
+passed FairSplittings.Sparse
+replaying FairSplittings.StablePath
+passed FairSplittings.StablePath
 replaying FairSplittings.Stretched
 passed FairSplittings.Stretched
 replaying TopComb.Spaces.ConstraintGeneral

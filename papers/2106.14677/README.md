@@ -3,13 +3,14 @@
 > H. Adams, J. Bush, F. Frick, *The topology of projective codes and the distribution of zeros of
 > odd maps*, [arXiv:2106.14677](https://arxiv.org/abs/2106.14677).
 
-The package formalizes Theorems 1–5 (Theorems 2–4 for metric thickenings, with their coindex and
-cohomological-index clauses), Lemmas 2.1 and 2.2 with the latter's optimality, Remark 3.1, the
-first sentence of Corollary 3.2, Corollaries 4.1 and 4.4, Remark 4.2 for explicit codes, odd
-spheres and the circle, Example 4.5, Section 5, Theorems 9–15, and Remark 6.2 except its
-specialization of Remark 6.1. Theorem 4 uses an isometric action, and Lemma 5.3 is
-formalized in a corrected form, described under "Differences from the paper". The remaining results
-are listed under "Not formalized".
+The package formalizes Theorems 1–6 (Theorems 2–4 for metric thickenings, with their coindex and
+cohomological-index clauses), Lemmas 2.1 and 2.2 with the latter's optimality, Remark 3.1,
+Corollaries 3.2, 4.1 and 4.4, Remark 4.2 for explicit codes, odd spheres and the circle,
+Example 4.5, Section 5, Theorems 9–15, and Remark 6.2 except its specialization of Remark 6.1,
+together with the homotopy types `S^d_δ ≃ S^d` for `δ ≤ π/2` (Section 3), `S¹_δ ≃ S¹` for `δ < 2π/3`
+(the `k = 0` member of the circle family of Section 2.1) and `S¹_{2π/3} ≃ S³` (Section 8). Theorem 4
+uses an isometric action, and Lemma 5.3 is formalized in a corrected form, described under
+"Differences from the paper". The remaining results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -29,14 +30,18 @@ machine-readable form.
 | Theorem 4 | `theorem_4` | [`ThickeningPositive.lean`](ProjectiveCodes/ThickeningPositive.lean) |
 | Theorem 4, cohomological index | `theorem_4_cohomIndex`, `theorem_4_cohomIndex_zero` | [`ThickeningIndex.lean`](ProjectiveCodes/ThickeningIndex.lean) |
 | Theorem 5 (Borsuk, cited) | `theorem_5`, `theorem_5_sphere` | [`Classical.lean`](ProjectiveCodes/Classical.lean) |
+| Theorem 6 (Bukh–Cox, cited) | `theorem_6`, `TopComb.OddMaps.BukhCox.exists_projective_bound` | [`BukhCox.lean`](ProjectiveCodes/BukhCox.lean), [`OddMaps/BukhCox/Bound.lean`](../../lib/TopComb/OddMaps/BukhCox/Bound.lean) |
 | Lemma 2.1 (Adams–Bush–Frick, cited) | `lemma_2_1`, `TopComb.Circle.zero_notMem_convexHull_symTrigMoment` | [`Moments.lean`](ProjectiveCodes/Moments.lean), [`Circle/TrigMoment.lean`](../../lib/TopComb/Circle/TrigMoment.lean) |
 | Section 2.3, properties of `X_δ` | `TopComb.MetricThickening.isometry_dirac`, `TopComb.MetricThickening.continuous_linearExt`, `TopComb.MetricThickening.map_ne_self` | [`Metric.lean`](../../lib/TopComb/MetricThickening/Metric.lean), [`Continuity.lean`](../../lib/TopComb/MetricThickening/Continuity.lean) |
-| Lemma 2.2 | `lemma_2_2` | [`ThickeningCircle.lean`](ProjectiveCodes/ThickeningCircle.lean) |
+| Lemma 2.2 | `lemma_2_2`, `TopComb.MetricThickening.oddSphereMap_circle` | [`ThickeningCircle.lean`](ProjectiveCodes/ThickeningCircle.lean), [`SphereCircle.lean`](../../lib/TopComb/MetricThickening/SphereCircle.lean) |
 | Section 2.1, optimality of Lemma 2.2 | `lemma_2_2_optimal` | [`ThickeningCircle.lean`](ProjectiveCodes/ThickeningCircle.lean) |
+| Section 2.1, `S¹_δ ≃ S¹` for `δ < 2π/3` (`k = 0`) | `circleThickening_homotopyEquiv_of_lt_two_pi_div_three` | [`Homotopy.lean`](ProjectiveCodes/Homotopy.lean) |
 | Remark 3.1, scales with `ind(S^d_δ) ≥ n` | `remark_3_1` | [`Thresholds.lean`](ProjectiveCodes/Thresholds.lean) |
 | Remark 3.1, least scale `0` for `n = d` | `remark_3_1_isLeast`, `le_cohomIndex_sphereThickening`, `coindexGE_sphereThickening` | [`Thresholds.lean`](ProjectiveCodes/Thresholds.lean) |
 | Remark 3.1, Borsuk–Ulam at `δ = 0` | `remark_3_1_zero`, `remark_3_1_borsuk_ulam` | [`Thresholds.lean`](ProjectiveCodes/Thresholds.lean) |
 | Corollary 3.2, first sentence | `corollary_3_2` | [`HighCoindex.lean`](ProjectiveCodes/HighCoindex.lean) |
+| Corollary 3.2, second sentence | `corollary_3_2_second` | [`BukhCox.lean`](ProjectiveCodes/BukhCox.lean) |
+| Section 3, `S^d_δ ≃ S^d` for `δ ≤ π/2` | `sphereThickening_homotopyEquiv_of_le_half_pi` | [`Homotopy.lean`](ProjectiveCodes/Homotopy.lean) |
 | Corollary 4.1 | `corollary_4_1` | [`CaratheodoryResults.lean`](ProjectiveCodes/CaratheodoryResults.lean) |
 | Corollary 4.4, projective-code bound | `corollary_4_4`, `corollary_4_4_hulls` | [`Main.lean`](ProjectiveCodes/Main.lean) |
 | Corollary 4.4, Carathéodory number | `corollary_4_4_cara`, `corollary_4_4_cara_hulls` | [`CaratheodoryResults.lean`](ProjectiveCodes/CaratheodoryResults.lean) |
@@ -48,7 +53,7 @@ machine-readable form.
 | Remark 4.2, 600-cell | `remark_4_2_hexacosichoron`, `remark_4_2_hexacosichoron_cara` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
 | Remark 4.2, cited bound on `S³` | `remark_4_2_hexacosichoron_circles` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
 | Remark 4.2, `c_{2k+1}(S¹) = 2πk/(2k+1)` | `remark_4_2_circle` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
-| Section 5, circle coindex | `circle_coindexGE_odd` | [`ThickeningCircle.lean`](ProjectiveCodes/ThickeningCircle.lean) |
+| Section 5, circle coindex | `circle_coindexGE_odd`, `TopComb.MetricThickening.coindexGE_circle` | [`ThickeningCircle.lean`](ProjectiveCodes/ThickeningCircle.lean), [`SphereCircle.lean`](../../lib/TopComb/MetricThickening/SphereCircle.lean) |
 | Theorem 7 (Simonyi–Tardos, cited) | `theorem_7`, `TopComb.le_circularChromaticNumber_of_coindexGE` | [`Circular.lean`](ProjectiveCodes/Circular.lean), [`Index/SimonyiTardos.lean`](../../lib/TopComb/Index/SimonyiTardos.lean) |
 | Theorem 8 | `theorem_8` | [`Circular.lean`](ProjectiveCodes/Circular.lean) |
 | Lemma 5.3 | `lemma_5_3_of_eq`, `lemma_5_3_cycleGraph_five` | [`Circular.lean`](ProjectiveCodes/Circular.lean) |
@@ -64,16 +69,15 @@ machine-readable form.
 | Theorem 13 (Lyusternik–Shnirel'man–Borsuk, cited) | `theorem_13` | [`Classical.lean`](ProjectiveCodes/Classical.lean) |
 | Theorem 14 (cited) | `theorem_14` | [`Classical.lean`](ProjectiveCodes/Classical.lean) |
 | Theorem 15 | `theorem_15`, `theorem_15_code` | [`Covering.lean`](ProjectiveCodes/Covering.lean) |
+| Section 8, `S¹_{2π/3} ≃ S³` | `circleThickening_homotopyEquiv_two_pi_div_three` | [`Homotopy.lean`](ProjectiveCodes/Homotopy.lean) |
 
-**Not formalized:** Theorem 6 (Bukh–Cox, cited), whose proof needs real mutually unbiased bases
-(Cameron–Seidel); the second sentence of Corollary 3.2, which bounds the required dimension
-through the asymptotics of Theorem 6; the homotopy types of metric thickenings cited in Sections 2
-and 3 (from Adamaszek–Adams–Frick, Moy and Adamaszek–Adams), whose proofs construct homotopy
-equivalences of Vietoris–Rips metric thickenings of spheres and of the circle, which the library
-does not have; the qualitative and `Ω(1/n^{d−2})` comparisons in Remark 4.2, which concern the
-relative strength of the estimates; Remark 4.3, which raises an open problem; Remark 6.1, which is
-stated without proof, and with it the specialization in Remark 6.2 of Remark 6.1's form of
-Theorem 10 to Theorem 9; and the questions of Section 8.
+**Not formalized:** the homotopy types `S¹_δ ≃ S^{2k+1}` for
+`2πk/(2k+1) ≤ δ < 2π(k+1)/(2k+3)` cited in Section 2.1 (Moy; Adamaszek–Adams), except at
+`δ = 2π/3`, and their `Z/2`-equivariance, whose proofs need the homotopy types of Vietoris–Rips
+thickenings of the circle at all scales; the qualitative and `Ω(1/n^{d−2})` comparisons in
+Remark 4.2, which concern the relative strength of the estimates; Remark 4.3, which raises an open
+problem; Remark 6.1, which is stated without proof, and with it the specialization in Remark 6.2
+of Remark 6.1's form of Theorem 10 to Theorem 9; and the questions of Section 8.
 
 ## Definitions
 
@@ -85,7 +89,7 @@ Theorem 10 to Theorem 9; and the questions of Section 8.
 | geodesic metric on `S^d` | `TopComb.Rips.GeoSphere` | [`GeoSphere.lean`](../../lib/TopComb/Rips/Critical/GeoSphere.lean) |
 | metric thickening `X_δ` | `TopComb.MetricThickening`, `SphereThickening` | [`Basic.lean`](../../lib/TopComb/MetricThickening/Basic.lean), [`Thickening.lean`](ProjectiveCodes/Thickening.lean) |
 | first Wasserstein distance | `TopComb.FiniteProbability.wasserstein1` | [`Cost.lean`](../../lib/TopComb/MetricThickening/Cost.lean) |
-| antipodal action on `S^d_δ` | `sphereInv` | [`Thickening.lean`](ProjectiveCodes/Thickening.lean) |
+| antipodal action on `S^d_δ` | `sphereInv`, `TopComb.MetricThickening.sphereInv` | [`Thickening.lean`](ProjectiveCodes/Thickening.lean), [`SphereCircle.lean`](../../lib/TopComb/MetricThickening/SphereCircle.lean) |
 | linear extension | `TopComb.MetricThickening.linearExt` | [`Basic.lean`](../../lib/TopComb/MetricThickening/Basic.lean) |
 | odd map to `S^(n−1)` | `TopComb.OddSphereMap` | [`OddSphereMap.lean`](../../lib/TopComb/Index/OddSphereMap.lean) |
 | coindex and cohomological index `ind` | `TopComb.coindex`, `TopComb.cohomIndex` | [`Cohomological.lean`](../../lib/TopComb/Index/Cohomological.lean) |
@@ -135,8 +139,14 @@ linear combinations.
 `θ (circlePoint s) (circlePoint t)` between the points `(cos s, sin s)` and `(cos t, sin t)`.
 `symTrigMoment k t` has the coordinates `cos t, sin t, cos 3t, sin 3t, …` in this order. For
 Lemma 2.2, `S¹_δ` is `SphereThickening 1 δ`, the thickening of the geodesic circle with its
-antipodal action, `smOnGeoCircle k` is `SM_{2k}` on the geodesic circle, and `S^{2k−1}` is the
-unit sphere of `ℝ^{2k}`.
+antipodal action, `TopComb.MetricThickening.smOnGeoCircle k` is `SM_{2k}` on the geodesic
+circle, and `S^{2k−1}` is the unit sphere of `ℝ^{2k}`. The proofs of Lemma 2.2 and of
+`circle_coindexGE_odd` are in the library (`TopComb.MetricThickening.oddSphereMap_circle`,
+`coindexGE_circle`).
+
+**Homotopy types.** A homotopy equivalence `X ≃ Y` is
+`Nonempty (ContinuousMap.HomotopyEquiv X Y)`, and `Examples.Sphere n` is the unit sphere of
+`ℝ^{n+1}`.
 
 **Projective codes.** `projCode d m` is the supremum of the `ε > 0` for which `m` points of
 `ℝP^d` have pairwise distance at least `ε`. For `m ≥ 2` it is `p_m(ℝP^d)`. For `m ≤ 1` the set
@@ -195,10 +205,29 @@ together with Lemma 2.2 this gives index at most `2k − 1` below the critical s
 `2k + 1` strictly above it. The coindex bound `2k + 1` is not asserted at equality, and the cited
 equivariant homotopy types are not formalized. This reading is confirmed by the author.
 
+**Section 2.1, homotopy types of `S¹_δ`.** The paper states `S¹_δ ≃ S^{2k+1}` for
+`2πk/(2k+1) ≤ δ < 2π(k+1)/(2k+3)` for `k ≥ 1`, the range of Lemma 2.2.
+`circleThickening_homotopyEquiv_of_lt_two_pi_div_three` is the `k = 0` member of this family,
+`S¹_δ ≃ S¹` for `0 ≤ δ < 2π/3`, proved in Section 5 of arXiv:1907.06276. This reading is
+confirmed by the author. Of the members with `k ≥ 1`, only the left end `δ = 2π/3` of the `k = 1`
+interval, stated in Section 8, is formalized (`circleThickening_homotopyEquiv_two_pi_div_three`).
+Both are ordinary homotopy equivalences, without the `Z/2`-equivariance of Section 2.1.
+
 **Remark 3.1.** The remark phrases Theorem 1 for the smallest `δ` with `ind(S^d_δ) ≥ n`.
 `remark_3_1` holds for every `δ` with `ind(S^d_δ) ≥ n`, which includes the smallest one when it
 exists; for `n = d` the least such `δ` is `0` (`remark_3_1_isLeast`). This reading is confirmed by
 the author.
+
+**Theorem 6.** The paper writes the bound as `arccos((1 + o(1)) 2√(k+1)/d)` for `k ≥ 1`.
+`theorem_6` gives a function `ε` with `ε(d) → 0` such that the bound with `1 + ε(d)` in place of
+`1 + o(1)` holds for every `d ≥ 1`; Mathlib's `arccos` is `0` at arguments at least `1`. This
+convention is confirmed by the author.
+
+**Corollary 3.2, second sentence.** The paper asks for `d` large enough that
+`δ > π − arccos((1 + o(1)) 2√(k+2)/(d+1))`. `corollary_3_2_second` takes `ε` from Theorem 6 at
+`k + 1` and gives a continuous odd map `S^{d+k} → S^d_δ` for every `d ≥ 1` with
+`δ ≥ π − arccos((1 + ε(d+1)) 2√(k+2)/(d+1))`. It holds for every `k ≥ 0`, not only `k ≥ 1`.
+This convention is confirmed by the author.
 
 **Corollary 4.1.** The statement assumes `n ≥ 1`, as for Theorem 1. This convention is confirmed
 by the author.
@@ -289,6 +318,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   `projCode_pos`), the block-simplex code (`BlockSimplex.lean`), the affine extension of
   `RipsUpper.lean`, and the comparison with Rips critical scales and its circle upper bound
   (`CaratheodoryRips.lean`: `caraNum_le_cnk`, `caraNum_circle_odd_le`);
+* `TopComb/OddMaps/BukhCox/`: the Gram-matrix codes of Bukh–Cox, real mutually unbiased bases
+  from a Kerdock set, and the bound `exists_projective_bound` (Theorem 6);
 * `TopComb/Circle/`: the symmetric trigonometric moment curve and Lemma 2.1
   (`zero_notMem_convexHull_symTrigMoment`), with the separation of small subsets of the circle by
   products of linear forms (`circle_clique_separation`);
@@ -308,7 +339,9 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   moment curve whose convex hulls meet (`MomentCurve.exists_alternating`);
 * `TopComb/MetricThickening/`: finite couplings, the first Wasserstein metric, continuous linear
   extensions, the weak-realization comparison, and the positive-test, convex-hull and covering
-  constructions;
+  constructions, the normalized-barycenter sphere homotopy equivalence (`SphereSmall.lean`),
+  and the circle homotopy equivalences and their orbitope proofs (`CircleThickening.lean`,
+  `Circle/`);
 * Mathlib's convexity (Carathéodory's theorem), measure theory and finite-dimensional linear
   algebra, and TauCeti's measure-theoretic Wasserstein distance `wassersteinEDist`, used by
   `dist_eq_wassersteinEDist`.
@@ -321,16 +354,16 @@ lake build                      # this package and the packages it requires
 scripts/verify.sh               # build, axiom audit, kernel replay of this package's modules
 ```
 
-`scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
-(the statement of every result and a `#print axioms` guard for each), and replays the modules
-of this package through Lean's kernel with `leanchecker`. [`verification.log`](verification.log)
-is the output of a run. It also checks the library audits `Thickening`, `ThickeningMeasure`,
-`Cohomological`, `OddMaps` and `CircularColoring`, and replays the metric-thickening modules and
-their projective-code and index support modules, including `TopComb.OddMaps.CaratheodoryRips`,
-`TopComb.Rips.OrthogonalCircles`, `TopComb.Index.BoxComplexRadon` and
-`TopComb.Index.SimonyiTardos`. [`KernelReplay.lean`](KernelReplay.lean) calls `leanchecker`'s
-`replayFromImports` directly to avoid the CLI's recursive search-path scan. `REPLAY_JOBS` sets the
-number of parallel kernel processes.
+`scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean) (the
+statement of every result and a `#print axioms` guard for each), and replays the modules of this
+package through Lean's kernel with `leanchecker`. [`verification.log`](verification.log) is the
+output of a run. It also checks the library audits `Thickening`, `ThickeningMeasure`,
+`Cohomological`, `OddMaps`, `CircularColoring`, `SphereSmall`, `CircleThickening` and `BukhCox`, and
+replays the metric-thickening and Bukh–Cox modules and their projective-code and index support
+modules, including `TopComb.OddMaps.CaratheodoryRips`, `TopComb.Rips.OrthogonalCircles`,
+`TopComb.Index.BoxComplexRadon` and `TopComb.Index.SimonyiTardos`.
+[`KernelReplay.lean`](KernelReplay.lean) calls `leanchecker`'s `replayFromImports` directly to avoid
+the CLI's recursive search-path scan. `REPLAY_JOBS` sets the number of parallel kernel processes.
 
 ## Layout
 
@@ -349,7 +382,9 @@ ProjectiveCodes/ThickeningCover.lean        Theorem 3 for metric thickenings
 ProjectiveCodes/ThickeningPositive.lean     Theorem 4 and the thickening proof of Theorem 1
 ProjectiveCodes/ThickeningIndex.lean        cohomological index bounds
 ProjectiveCodes/ThickeningCircle.lean       Lemma 2.2, optimality and circle coindex
-ProjectiveCodes/HighCoindex.lean            Corollary 3.2
+ProjectiveCodes/Homotopy.lean               sphere and circle homotopy types
+ProjectiveCodes/HighCoindex.lean            Corollary 3.2, first sentence
+ProjectiveCodes/BukhCox.lean                Theorem 6, Corollary 3.2, second sentence
 ProjectiveCodes/Thresholds.lean             Remarks 3.1 and 6.2
 ProjectiveCodes/Classical.lean              Theorems 5, 9, 11, 13 and 14
 ProjectiveCodes/Moments.lean                Lemma 2.1

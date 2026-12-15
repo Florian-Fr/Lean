@@ -224,3 +224,18 @@ each. -/
 /-- info: 'ZeroMeanRoots.remark_5_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ZeroMeanRoots.remark_5_3
+
+#check ZeroMeanRoots.remark_5_3_thickening
+/-- info: 'ZeroMeanRoots.remark_5_3_thickening' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.remark_5_3_thickening
+
+#check ZeroMeanRoots.remark_5_3_equivariantMap
+/-- info: 'ZeroMeanRoots.remark_5_3_equivariantMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.remark_5_3_equivariantMap
+
+#check ZeroMeanRoots.remark_5_3_not_isNConnected
+/-- info: 'ZeroMeanRoots.remark_5_3_not_isNConnected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.remark_5_3_not_isNConnected

@@ -464,7 +464,7 @@ theorem extend_natCut_ge {Q : ℕ} (hQ : q ≤ Q) (b : Fin N → Fin q) {c' : Fi
   induction u with
   | zero =>
     intro _
-    have := h.1.natCut_last
+    have := IsBeadCutSeq.natCut_last h.1
     simp only [Nat.mul_zero, Nat.sub_zero]
     omega
   | succ u ih =>
@@ -479,9 +479,10 @@ theorem extend_natCut_ge {Q : ℕ} (hQ : q ≤ Q) (b : Fin N → Fin q) {c' : Fi
       rw [beadCount_eq_beadsBelow, hB]
       omega
     obtain ⟨n0, hn0⟩ : ∃ n0, n0 = 3 * Q + 1 - 3 * (u + 1) := ⟨_, rfl⟩
-    have h1 := h.piece_le (by norm_num) hcount n0 (n0 + 1) rfl (by omega)
-    have h2 := h.piece_le (by norm_num) hcount (n0 + 1) (n0 + 2) rfl (by omega)
-    have h3 := h.piece_le (by norm_num) hcount (n0 + 2) (3 * Q + 1 - 3 * u) (by omega) (by omega)
+    have h1 := IsSplitting.piece_le h (by norm_num) hcount n0 (n0 + 1) rfl (by omega)
+    have h2 := IsSplitting.piece_le h (by norm_num) hcount (n0 + 1) (n0 + 2) rfl (by omega)
+    have h3 := IsSplitting.piece_le h (by norm_num) hcount (n0 + 2) (3 * Q + 1 - 3 * u) (by omega)
+      (by omega)
     have m1 := natCut_mono h.1.1 (show n0 ≤ n0 + 1 by omega)
     have m2 := natCut_mono h.1.1 (show n0 + 1 ≤ n0 + 2 by omega)
     have m3 := natCut_mono h.1.1 (show n0 + 2 ≤ 3 * Q + 1 - 3 * u by omega)

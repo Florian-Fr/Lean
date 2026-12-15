@@ -383,7 +383,7 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ProjectiveCodes.theorem_4_cohomIndex_zero
 
-#check ProjectiveCodes.smOnGeoCircle
+#check TopComb.MetricThickening.smOnGeoCircle
 
 #check ProjectiveCodes.lemma_2_2
 /-- info: 'ProjectiveCodes.lemma_2_2'
@@ -402,6 +402,18 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ProjectiveCodes.corollary_3_2_explicit
+
+#check ProjectiveCodes.theorem_6
+/-- info: 'ProjectiveCodes.theorem_6'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.theorem_6
+
+#check ProjectiveCodes.corollary_3_2_second
+/-- info: 'ProjectiveCodes.corollary_3_2_second'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.corollary_3_2_second
 
 #check ProjectiveCodes.coindexGE_sphereThickening
 /-- info: 'ProjectiveCodes.coindexGE_sphereThickening'
@@ -516,3 +528,21 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ProjectiveCodes.circle_coindexGE_odd
+
+#check ProjectiveCodes.sphereThickening_homotopyEquiv_of_le_half_pi
+/-- info: 'ProjectiveCodes.sphereThickening_homotopyEquiv_of_le_half_pi' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.sphereThickening_homotopyEquiv_of_le_half_pi
+
+#check ProjectiveCodes.circleThickening_homotopyEquiv_of_lt_two_pi_div_three
+/-- info: 'ProjectiveCodes.circleThickening_homotopyEquiv_of_lt_two_pi_div_three' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.circleThickening_homotopyEquiv_of_lt_two_pi_div_three
+
+#check ProjectiveCodes.circleThickening_homotopyEquiv_two_pi_div_three
+/-- info: 'ProjectiveCodes.circleThickening_homotopyEquiv_two_pi_div_three' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.circleThickening_homotopyEquiv_two_pi_div_three

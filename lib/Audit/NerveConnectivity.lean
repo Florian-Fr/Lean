@@ -4,7 +4,8 @@ import TopComb.Connectivity.CliqueConn
 
 Prints the case of Björner's nerve theorem for connectivity used in arXiv:2210.11316 (Theorem 13),
 Meshulam's theorem, Kahle's Lemma 4.2 in the symmetric form of Lemma 12 of arXiv:2210.11316, the
-connectivity of induced subcomplexes of the boundary of a cross-polytope (Claim 14), and checks
+connectivity of induced subcomplexes of the boundary of a cross-polytope (Claim 14), the removal
+of a dominated vertex of a clique complex by collapses, and checks
 that each depends on no axioms beyond `propext`, `Classical.choice` and `Quot.sound` (in particular
 on no `sorryAx`). Run with `lake env lean -DwarningAsError=true Audit/NerveConnectivity.lean`.
 The file imports only the modules of the results it checks, not the root `TopComb`. -/
@@ -50,3 +51,10 @@ The file imports only the modules of the results it checks, not the root `TopCom
 /-- info: 'TopComb.isConnBelow_one_cliqueCx_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.isConnBelow_one_cliqueCx_of_connected
+
+-- A dominated vertex is removed by collapses (Connectivity/CliqueConn.lean).
+#check TopComb.CliqueConn.cliqueCx_collapsesTo_diff
+
+/-- info: 'TopComb.CliqueConn.cliqueCx_collapsesTo_diff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CliqueConn.cliqueCx_collapsesTo_diff

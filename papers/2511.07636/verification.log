@@ -1,24 +1,13 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [18518/18667] Built QuantifyingDiscontinuity.Background (3.4s)
-✔ [20384/20524] Built QuantifyingDiscontinuity.Normalization (1.5s)
-✔ [20492/20524] Built QuantifyingDiscontinuity.Configuration (4.4s)
-✔ [20494/20524] Built QuantifyingDiscontinuity.Defs (3.2s)
-✔ [20496/20524] Built QuantifyingDiscontinuity.Representation (5.0s)
-✔ [20497/20524] Built QuantifyingDiscontinuity.Embedding (3.4s)
-✔ [20498/20524] Built QuantifyingDiscontinuity.Detection (4.5s)
-✔ [20500/20524] Built QuantifyingDiscontinuity.DeletedPair (4.3s)
-✔ [20504/20524] Built QuantifyingDiscontinuity.Coindex (3.5s)
-✔ [20506/20524] Built QuantifyingDiscontinuity.TverbergDefs (4.3s)
-✔ [20508/20524] Built QuantifyingDiscontinuity.ThickeningAction (4.9s)
-✔ [20510/20524] Built QuantifyingDiscontinuity.ThicknessLemmas (3.4s)
-✔ [20511/20524] Built QuantifyingDiscontinuity.Tverberg (4.2s)
-✔ [20514/20524] Built QuantifyingDiscontinuity.RepresentationTwo (6.9s)
-✔ [20516/20524] Built QuantifyingDiscontinuity.Thickness (5.1s)
-✔ [20518/20524] Built QuantifyingDiscontinuity.CriticalScale (2.9s)
-✔ [20520/20524] Built QuantifyingDiscontinuity.TverbergExistence (3.3s)
-✔ [20522/20524] Built QuantifyingDiscontinuity (2.7s)
-Build completed successfully (20524 jobs).
+✔ [11552/11566] Built QuantifyingDiscontinuity.ThickeningAction (4.4s)
+✔ [11554/11566] Built QuantifyingDiscontinuity.Tverberg (4.5s)
+✔ [11556/11566] Built QuantifyingDiscontinuity.RepresentationTwo (7.1s)
+✔ [11558/11566] Built QuantifyingDiscontinuity.Thickness (4.7s)
+✔ [11560/11566] Built QuantifyingDiscontinuity.CriticalScale (2.5s)
+✔ [11562/11566] Built QuantifyingDiscontinuity.TverbergExistence (3.8s)
+✔ [11564/11566] Built QuantifyingDiscontinuity (2.4s)
+Build completed successfully (11566 jobs).
 Paper declarations and transitive axioms
 QuantifyingDiscontinuity.odd_modulus_bound {n k : ℕ} (f : TopComb.Rips.GeoSphere k → TopComb.Rips.GeoSphere n)
   (hf : ∀ (x : TopComb.Rips.GeoSphere k), f (-x) = -f x) :
@@ -26,6 +15,17 @@ QuantifyingDiscontinuity.odd_modulus_bound {n k : ℕ} (f : TopComb.Rips.GeoSphe
 QuantifyingDiscontinuity.dubins_schwarz_bound {n : ℕ} (f : TopComb.Rips.GeoSphere (n + 1) → TopComb.Rips.GeoSphere n)
   (hf : ∀ (x : TopComb.Rips.GeoSphere (n + 1)), f (-x) = -f x) :
   ENNReal.ofReal (TopComb.Rips.simplexAngle n) ≤ TopComb.Rips.modDisc f
+QuantifyingDiscontinuity.odd_modulus_bound_sharp (n k : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  ∃ f,
+    (∀ (x : TopComb.Rips.GeoSphere k), f (-x) = -f x) ∧
+      TopComb.Rips.modDisc f ≤ ENNReal.ofReal (TopComb.Rips.cnk n k + ε)
+QuantifyingDiscontinuity.odd_modulus_iInf (n k : ℕ) :
+  ⨅ f, ⨅ (_ : ∀ (x : TopComb.Rips.GeoSphere k), f (-x) = -f x), TopComb.Rips.modDisc f =
+    ENNReal.ofReal (TopComb.Rips.cnk n k)
+QuantifyingDiscontinuity.dubins_schwarz_attained (n : ℕ) :
+  ∃ f,
+    (∀ (x : TopComb.Rips.GeoSphere (n + 1)), f (-x) = -f x) ∧
+      TopComb.Rips.modDisc f = ENNReal.ofReal (TopComb.Rips.simplexAngle n)
 QuantifyingDiscontinuity.critical_scale_self (n : ℕ) : TopComb.Rips.cnk n n = 0
 QuantifyingDiscontinuity.critical_scales_simplex (n : ℕ) :
   TopComb.Rips.cnk n (n + 1) = TopComb.Rips.simplexAngle n ∧ TopComb.Rips.cnk n (n + 2) = TopComb.Rips.simplexAngle n
@@ -286,6 +286,40 @@ TopComb.MetricThickening.normalizedBarycenter_map.{u_3, u_4} {E : Type u_3} {F :
   (TopComb.MetricThickening.normalizedBarycenter hdimF hδF)
       (TopComb.MetricThickening.map (TopComb.Discontinuity.AngSphere.map e) ⋯ μ) =
     TopComb.Discontinuity.AngSphere.map e ((TopComb.MetricThickening.normalizedBarycenter hdimE hδE) μ)
+TopComb.Rips.max_vertex_in_support_near.{u_1} {V : Type u_1} {K : AbstractSimplicialComplex V} (p : K.Realization) :
+  ∃ U ∈ nhds p, ∀ q ∈ U, ∀ (i : V), (∀ (j : V), ↑q j ≤ ↑q i) → i ∈ (↑p).support
+TopComb.Rips.exists_odd_vertex_selector.{u_1} {V : Type u_1} (G : TopComb.FlagComplex.Data V)
+  (h : TopComb.FlagComplex.Refl G) :
+  ∃ σ,
+    (∀ (p : (TopComb.FlagComplex.complex G h).Realization), σ ((TopComb.FlagComplex.action h) p) = G.s (σ p)) ∧
+      ∀ (p : (TopComb.FlagComplex.complex G h).Realization), ∃ U ∈ nhds p, ∀ q ∈ U, σ q ∈ (↑p).support
+TopComb.Rips.exists_odd_modDisc_le_of_flagMap.{u_1, u_2, u_3} {V : Type u_1} (G : TopComb.FlagComplex.Data V)
+  (h : TopComb.FlagComplex.Refl G) {X : Type u_2} {Y : Type u_3} [TopologicalSpace X] [PseudoEMetricSpace Y] {τ : X → X}
+  {ι : Y → Y} (v : V → Y) (equiv : ∀ (i : V), v (G.s i) = ι (v i)) {r : ENNReal}
+  (bound : ∀ (i j : V), G.R i j → edist (v i) (v j) ≤ r) (u : C(X, (TopComb.FlagComplex.complex G h).Realization))
+  (hu : ∀ (x : X), u (τ x) = (TopComb.FlagComplex.action h) (u x)) :
+  ∃ f, (∀ (x : X), f (τ x) = ι (f x)) ∧ TopComb.Rips.modDisc f ≤ r
+TopComb.Rips.exists_odd_modDisc_le_of_coindex {n k : ℕ} {r : ℝ} (h0 : 0 ≤ r) (hr : r < Real.pi)
+  (hc : TopComb.CoindexGE (⇑(TopComb.Rips.action (TopComb.Rips.whole n) hr h0)) k) :
+  ∃ f, (∀ (x : TopComb.Rips.GeoSphere k), f (-x) = -f x) ∧ TopComb.Rips.modDisc f ≤ ENNReal.ofReal r
+TopComb.Rips.exists_odd_modDisc_le (n k : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  ∃ f,
+    (∀ (x : TopComb.Rips.GeoSphere k), f (-x) = -f x) ∧
+      TopComb.Rips.modDisc f ≤ ENNReal.ofReal (TopComb.Rips.cnk n k + ε)
+TopComb.Rips.odd_modDisc_iInf_eq_cnk (n k : ℕ) :
+  ⨅ f, ⨅ (_ : ∀ (x : TopComb.Rips.GeoSphere k), f (-x) = -f x), TopComb.Rips.modDisc f =
+    ENNReal.ofReal (TopComb.Rips.cnk n k)
+TopComb.Rips.simplexAngle_le_modDisc {n k : ℕ} (hk : n + 1 ≤ k)
+  (f : TopComb.Rips.GeoSphere k → TopComb.Rips.GeoSphere n) (hf : ∀ (x : TopComb.Rips.GeoSphere k), f (-x) = -f x) :
+  ENNReal.ofReal (TopComb.Rips.simplexAngle n) ≤ TopComb.Rips.modDisc f
+TopComb.Rips.dubinsSchwarz_attained {n : ℕ} (hn : 1 ≤ n) :
+  ∃ f,
+    (∀ (x : TopComb.Rips.GeoSphere (n + 1)), f (-x) = -f x) ∧
+      TopComb.Rips.modDisc f = ENNReal.ofReal (TopComb.Rips.simplexAngle n)
+TopComb.Rips.dubinsSchwarz_attained_all (n : ℕ) :
+  ∃ f,
+    (∀ (x : TopComb.Rips.GeoSphere (n + 1)), f (-x) = -f x) ∧
+      TopComb.Rips.modDisc f = ENNReal.ofReal (TopComb.Rips.simplexAngle n)
 TopComb.Staircase.continuous_Theta {r N : ℕ} (w : Fin r → Fin (N + 1)) : Continuous fun A => TopComb.Staircase.Theta A w
 TopComb.Staircase.Theta_tupAct_apply {r N : ℕ} (π : Equiv.Perm (Fin r)) (A : Fin r → Fin (N + 1) → ℝ)
   (w : Fin r → Fin (N + 1)) :
@@ -330,6 +364,10 @@ replaying TopComb.Spaces.Staircase
 passed TopComb.Spaces.Staircase
 replaying TopComb.AKS.DeletedProduct
 passed TopComb.AKS.DeletedProduct
+replaying TopComb.Rips.Critical.OddSelector
+passed TopComb.Rips.Critical.OddSelector
+replaying TopComb.Rips.Critical.ModulusSharp
+passed TopComb.Rips.Critical.ModulusSharp
 replaying QuantifyingDiscontinuity.Background
 passed QuantifyingDiscontinuity.Background
 replaying QuantifyingDiscontinuity.Coindex

@@ -71,12 +71,27 @@ echo "Library: Bilu–Linial"
 echo "Library: joins of set-indexed chains and random bipartite gaps"
 (
   cd ../../lib
-  lake --wfail build TopComb.Simplicial.Homology.Join TopComb.Simplicial.GapCriterion \
-    TopComb.Probability.RandomGraph.Bipartite
+  lake --wfail build TopComb.Simplicial.Homology.Join TopComb.Simplicial.Homology.BlockJoin \
+    TopComb.Simplicial.GapCriterion TopComb.Probability.RandomGraph.Bipartite
   lake env lean -DwarningAsError=true Audit/JoinChains.lean
-  for module in TopComb.Simplicial.Homology.Join TopComb.Simplicial.GapCriterion \
-      TopComb.Probability.RandomGraph.Bipartite; do
+  for module in TopComb.Simplicial.Homology.Join TopComb.Simplicial.Homology.BlockJoin \
+      TopComb.Simplicial.GapCriterion TopComb.Probability.RandomGraph.Bipartite; do
     lake env leanchecker -v "$module"
   done
+)
+echo "Library: vanishing of the homology of flag complexes and of random induced subcomplexes"
+(
+  cd ../../lib
+  lake --wfail build TopComb.Simplicial.Homology.FlagVanishing \
+    TopComb.Probability.RandomGraph.SmallSubgraphs
+  lake env lean -DwarningAsError=true Audit/FlagVanishing.lean
+  lake env leanchecker -v TopComb.Simplicial.Homology.FlagVanishing
+)
+echo "Library: the six-vertex real projective plane is homeomorphic to RP^2"
+(
+  cd ../../lib
+  lake --wfail build TopComb.Embedding.HemiIcosahedron
+  lake env lean -DwarningAsError=true Audit/Embedding.lean
+  lake env leanchecker -v TopComb.Embedding.HemiIcosahedron
 )
 echo "Paper verification passed."

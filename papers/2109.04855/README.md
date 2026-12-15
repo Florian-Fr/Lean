@@ -103,7 +103,8 @@ does not embed (`thm3_zero_counterexample`). This convention is confirmed by the
 **Theorem 6.** The paper reads `χ(KG(F)) ≤ k` as: `F` is the union of `k` intersecting families.
 `thm6` takes exactly this hypothesis. The forms with Mathlib's chromatic number and colorability,
 `thm6_chromatic` and `thm6_colorable`, also assume `∅ ∉ F`. The reason is that Mathlib's graphs
-have no loops, while `∅` is disjoint from itself and so lies in no intersecting family.
+have no loops, while `∅` is disjoint from itself and so lies in no intersecting family. This
+convention is confirmed by the author.
 
 **Lemma 8.** The paper says that `Σ(F)`, for a family `F` of subsets of `n` labels with matching
 number `ν`, is a subcomplex of the boundary of a convex `(n−ν)`-polytope whose `n` vertices lie on

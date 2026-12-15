@@ -117,7 +117,7 @@ theorem IsBeadCutSeq.natCut_last {c : Fin (s + 2) → ℕ} (hc : IsBeadCutSeq N 
 
 theorem IsBeadCutSeq.natCut_le {c : Fin (s + 2) → ℕ} (hc : IsBeadCutSeq N c) (n : ℕ) :
     natCut c n ≤ N := by
-  rw [← hc.natCut_last]
+  rw [← IsBeadCutSeq.natCut_last hc]
   exact hc.1 (by rw [Fin.le_def]; simp only; omega)
 
 theorem pieceNonempty_iff (c : Fin (s + 2) → ℕ) (p : Fin (s + 1)) :
@@ -264,14 +264,14 @@ theorem example_2_5 (hk : 3 ≤ k) :
   have hcG : beadCount b 0 = k * 2 := by rw [beadCount_eq_beadsBelow, hG]; omega
   have hcut := h.1
   have hmono := natCut_mono hcut.1
-  have h0 := hcut.natCut_zero
+  have h0 := IsBeadCutSeq.natCut_zero hcut
   have hlast : natCut c (2 * k - 1) = 3 * k := by
-    rw [← hcut.natCut_last]; congr 1; omega
+    rw [← IsBeadCutSeq.natCut_last hcut]; congr 1; omega
   -- thief `k` gets the single piece `[c (k - 1), c k)`
-  have hAG := h.inOrder_last hk0 hcG hs
-  have hAR := h.inOrder_last hk0 hcR hs
+  have hAG := IsSplitting.inOrder_last hk0 h hcG hs
+  have hAR := IsSplitting.inOrder_last hk0 h hcR hs
   have hle1 := hmono (show k - 1 ≤ k by omega)
-  have hle2 := hcut.natCut_le k
+  have hle2 := IsBeadCutSeq.natCut_le hcut k
   rw [hG, hG] at hAG
   rw [hR, hR] at hAR
   have hcase : (natCut c (k - 1) = k - 2 ∧ natCut c k = k + 1) ∨
@@ -282,8 +282,8 @@ theorem example_2_5 (hk : 3 ≤ k) :
     omega
   rcases hcase with ⟨hx, hy⟩ | ⟨hx, hy⟩
   · -- thief `k - 1` gets no red bead
-    have hBG := h.inOrder_pair hk0 hcG hs (k - 2) (by omega)
-    have hBR := h.inOrder_pair hk0 hcR hs (k - 2) (by omega)
+    have hBG := IsSplitting.inOrder_pair hk0 h hcG hs (k - 2) (by omega)
+    have hBR := IsSplitting.inOrder_pair hk0 h hcR hs (k - 2) (by omega)
     rw [show k - 2 + 1 = k - 1 by omega, show k - 2 + k + 1 = 2 * k - 1 by omega,
       show k - 2 + k = 2 * k - 2 by omega, hlast] at hBG hBR
     have hm1 := hmono (show k - 2 ≤ k - 1 by omega)
@@ -307,12 +307,12 @@ theorem example_2_5 (hk : 3 ≤ k) :
     clear * - hBG f6 f7 hk
     omega
   · -- the first piece holds `k` green beads
-    have hBG := h.inOrder_pair hk0 hcG hs 0 (by omega)
-    have hBR := h.inOrder_pair hk0 hcR hs 0 (by omega)
+    have hBG := IsSplitting.inOrder_pair hk0 h hcG hs 0 (by omega)
+    have hBR := IsSplitting.inOrder_pair hk0 h hcR hs 0 (by omega)
     rw [zero_add, zero_add, h0] at hBG hBR
     have hm1 := hmono (show 1 ≤ k - 1 by omega)
     have hm2 := hmono (show k ≤ k + 1 by omega)
-    have hm3 := hcut.natCut_le (k + 1)
+    have hm3 := IsBeadCutSeq.natCut_le hcut (k + 1)
     have e1 := hR (natCut c 1)
     have e2 := hR (natCut c k)
     have e3 := hR (natCut c (k + 1))
@@ -363,34 +363,34 @@ theorem example_2_5_four :
   have hcG : beadCount b 0 = 4 * 2 := by rw [beadCount_eq_beadsBelow, hG]; rfl
   have hcut := h.1
   have hmono := natCut_mono hcut.1
-  have h0 := hcut.natCut_zero
-  have hlast : natCut c 7 = 12 := hcut.natCut_last
-  have hAG := h.inOrder_last (by omega) hcG hs
-  have hAR := h.inOrder_last (by omega) hcR hs
+  have h0 := IsBeadCutSeq.natCut_zero hcut
+  have hlast : natCut c 7 = 12 := IsBeadCutSeq.natCut_last hcut
+  have hAG := IsSplitting.inOrder_last (by omega) h hcG hs
+  have hAR := IsSplitting.inOrder_last (by omega) h hcR hs
   have hle1 := hmono (show 3 ≤ 4 by omega)
-  have hle2 := hcut.natCut_le 4
+  have hle2 := IsBeadCutSeq.natCut_le hcut 4
   simp only [Nat.reduceSub] at hAG hAR
   rw [hG, hG] at hAG
   rw [hR, hR] at hAR
   have hcase : (natCut c 3 = 1 ∧ natCut c 4 = 4) ∨ (natCut c 3 = 6 ∧ natCut c 4 = 9) := by omega
   rcases hcase with ⟨hx, hy⟩ | ⟨hx, hy⟩
-  · have hBG := h.inOrder_pair (by omega) hcG hs 2 (by omega)
-    have hBR := h.inOrder_pair (by omega) hcR hs 2 (by omega)
+  · have hBG := IsSplitting.inOrder_pair (by omega) h hcG hs 2 (by omega)
+    have hBR := IsSplitting.inOrder_pair (by omega) h hcR hs 2 (by omega)
     simp only [Nat.reduceAdd] at hBG hBR
     rw [hlast] at hBG hBR
     have hm1 := hmono (show 2 ≤ 3 by omega)
     have hm2 := hmono (show 4 ≤ 6 by omega)
-    have hm3 := hcut.natCut_le 6
+    have hm3 := IsBeadCutSeq.natCut_le hcut 6
     rw [hG, hG, hG, hG] at hBG
     rw [hR, hR, hR, hR] at hBR
     omega
-  · have hBG := h.inOrder_pair (by omega) hcG hs 0 (by omega)
-    have hBR := h.inOrder_pair (by omega) hcR hs 0 (by omega)
+  · have hBG := IsSplitting.inOrder_pair (by omega) h hcG hs 0 (by omega)
+    have hBR := IsSplitting.inOrder_pair (by omega) h hcR hs 0 (by omega)
     simp only [Nat.reduceAdd] at hBG hBR
     rw [h0] at hBG hBR
     have hm1 := hmono (show 1 ≤ 3 by omega)
     have hm2 := hmono (show 4 ≤ 5 by omega)
-    have hm3 := hcut.natCut_le 5
+    have hm3 := IsBeadCutSeq.natCut_le hcut 5
     rw [hG, hG, hG, hG] at hBG
     rw [hR, hR, hR, hR] at hBR
     omega
@@ -497,9 +497,9 @@ theorem example_2_10 (hq : 3 ≤ q) :
     omega
   have hcut := h.1
   have hmono := natCut_mono hcut.1
-  have h0 := hcut.natCut_zero
+  have h0 := IsBeadCutSeq.natCut_zero hcut
   have hlast : natCut c (2 * q + 1) = 3 * q + 3 := by
-    rw [← hcut.natCut_last]
+    rw [← IsBeadCutSeq.natCut_last hcut]
   -- the cuts in the blocks of the types `3, …, q - 1` are forced
   have htail : ∀ u, u ≤ q - 3 → ∀ n, n = 2 * q - 2 * u →
       3 * (q - u) + 2 ≤ natCut c n ∧ 3 * (q - u) + 3 ≤ natCut c (n + 1) := by
@@ -508,11 +508,12 @@ theorem example_2_10 (hq : 3 ≤ q) :
     | zero =>
       intro _ n hn
       have ht : 2 ≤ q - 1 := by omega
-      have hp := h.piece_le h3 (hct (q - 1) ht (by omega)) n (2 * q + 1) (by omega) (by omega)
+      have hp := IsSplitting.piece_le h h3 (hct (q - 1) ht (by omega)) n (2 * q + 1) (by omega)
+        (by omega)
       rw [hlast] at hp
       have e1 := hBt (q - 1) ht (by omega) (natCut c n)
       have e2 := hBt (q - 1) ht (by omega) (3 * q + 3)
-      have := hcut.natCut_le n
+      have := IsBeadCutSeq.natCut_le hcut n
       rw [show n + 1 = 2 * q + 1 by omega, hlast]
       clear * - hp e1 e2 this hn hq
       omega
@@ -521,9 +522,10 @@ theorem example_2_10 (hq : 3 ≤ q) :
       obtain ⟨ih1, -⟩ := ih (by omega) (n + 1 + 1) (by omega)
       have ht1 : 2 ≤ q - u - 1 := by omega
       have ht2 : 2 ≤ q - u - 2 := by omega
-      have hp1 := h.piece_le h3 (hct (q - u - 1) ht1 (by omega)) (n + 1) (n + 1 + 1)
+      have hp1 := IsSplitting.piece_le h h3 (hct (q - u - 1) ht1 (by omega)) (n + 1) (n + 1 + 1)
         rfl (by omega)
-      have hp2 := h.piece_le h3 (hct (q - u - 2) ht2 (by omega)) n (n + 1) rfl (by omega)
+      have hp2 :=
+        IsSplitting.piece_le h h3 (hct (q - u - 2) ht2 (by omega)) n (n + 1) rfl (by omega)
       have e1 := hBt (q - u - 1) ht1 (by omega) (natCut c (n + 1 + 1))
       have e2 := hBt (q - u - 1) ht1 (by omega) (natCut c (n + 1))
       have e3 := hBt (q - u - 2) ht2 (by omega) (natCut c (n + 1))
@@ -541,10 +543,12 @@ theorem example_2_10 (hq : 3 ≤ q) :
   -- the cuts up to the green block are forced
   have hx : (1 ≤ natCut c 1 ∧ natCut c 1 ≤ 2) ∧ natCut c 2 = 4 ∧ natCut c 3 = 5 ∧
       (7 ≤ natCut c 4 ∧ natCut c 4 ≤ 8) ∧ natCut c 5 = 10 ∧ natCut c 6 = 11 := by
-    have pc0 := fun n m (hm : n + 1 = m) (hn : n ≤ (3 - 1) * q) ↦ h.piece_le h3 hc0 n m hm hn
-    have pc1 := fun n m (hm : n + 1 = m) (hn : n ≤ (3 - 1) * q) ↦ h.piece_le h3 hc1 n m hm hn
+    have pc0 := fun n m (hm : n + 1 = m) (hn : n ≤ (3 - 1) * q) ↦
+      IsSplitting.piece_le h h3 hc0 n m hm hn
+    have pc1 := fun n m (hm : n + 1 = m) (hn : n ≤ (3 - 1) * q) ↦
+      IsSplitting.piece_le h h3 hc1 n m hm hn
     have pc2 := fun n m (hm : n + 1 = m) (hn : n ≤ (3 - 1) * q) ↦
-      h.piece_le h3 (hct 2 le_rfl (by omega)) n m hm hn
+      IsSplitting.piece_le h h3 (hct 2 le_rfl (by omega)) n m hm hn
     have g1 := pc0 0 1 rfl (by omega)
     have g2 := pc0 1 2 rfl (by omega)
     have g4 := pc0 3 4 rfl (by omega)
@@ -582,18 +586,19 @@ theorem example_2_10 (hq : 3 ≤ q) :
   set t := natOwner T
   have hred : ∀ n n', 1 ≤ n → n ≤ 3 → 1 ≤ n' → n' ≤ 3 → n ≠ n' → t n ≠ t n' := by
     intro n n' h1 h2 h1' h2' hnn hT
-    have := h.two_pieces_le h3 hc1 n (n + 1) n' (n' + 1) rfl rfl (by omega) (by omega) hnn hT
+    have := IsSplitting.two_pieces_le h h3 hc1 n (n + 1) n' (n' + 1) rfl rfl (by omega) (by omega)
+      hnn hT
     simp only [hB1] at this
     interval_cases n <;> interval_cases n' <;> simp only [Nat.reduceAdd] at this <;> omega
   have hgreen : ∀ n n', 4 ≤ n → n ≤ 6 → 4 ≤ n' → n' ≤ 6 → n ≠ n' → t n ≠ t n' := by
     intro n n' h1 h2 h1' h2' hnn hT
-    have := h.two_pieces_le h3 (hct 2 le_rfl (by omega)) n (n + 1) n' (n' + 1) rfl rfl
+    have := IsSplitting.two_pieces_le h h3 (hct 2 le_rfl (by omega)) n (n + 1) n' (n' + 1) rfl rfl
       (by omega) (by omega) hnn hT
     simp only [hBt 2 le_rfl (by omega)] at this
     interval_cases n <;> interval_cases n' <;> simp only [Nat.reduceAdd] at this <;> omega
   have hgray : t 3 ≠ t 4 := by
     intro hT
-    have := h.two_pieces_le h3 hc0 3 4 4 5 rfl rfl (by omega) (by omega) (by omega) hT
+    have := IsSplitting.two_pieces_le h h3 hc0 3 4 4 5 rfl rfl (by omega) (by omega) (by omega) hT
     simp only [hB0] at this
     omega
   -- the binary condition

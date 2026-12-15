@@ -1,7 +1,7 @@
 module
 
 public import RandomInvolution.Defs
-public import TopComb.Probability.RandomGraph.Restrict
+public import TopComb.Probability.RandomGraph.InducedCopies
 public import PaperLib.Probability.Combinatorics.SetBernoulli.SecondMoment
 
 /-!
@@ -32,49 +32,9 @@ open MeasureTheory ProbabilityTheory SimpleGraph unitInterval Finset TopComb Top
 
 variable {V : Type}
 
-/-! ### Pairs inside a set and between two sets -/
+/-! ### Pairs between two sets
 
-/-- The pairs of distinct vertices of `s`. -/
-def pairsIn (s : Finset V) : Finset (Sym2 V) := s.offDiag.image (Function.uncurry Sym2.mk)
-
-theorem mk_mem_pairsIn {s : Finset V} {a b : V} : s(a, b) ∈ pairsIn s ↔ a ∈ s ∧ b ∈ s ∧ a ≠ b := by
-  simp only [pairsIn, mem_image, mem_offDiag, Prod.exists]
-  constructor
-  · rintro ⟨x, y, ⟨hx, hy, hxy⟩, h⟩
-    rcases Sym2.eq_iff.1 h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · exact ⟨hx, hy, hxy⟩
-    · exact ⟨hy, hx, Ne.symm hxy⟩
-  · rintro ⟨ha, hb, hab⟩
-    exact ⟨a, b, ⟨ha, hb, hab⟩, rfl⟩
-
-theorem mem_pairsIn {s : Finset V} {e : Sym2 V} :
-    e ∈ pairsIn s ↔ ¬ e.IsDiag ∧ ∀ v ∈ e, v ∈ s := by
-  induction e using Sym2.ind with
-  | _ a b =>
-    rw [mk_mem_pairsIn, Sym2.mk_isDiag_iff]
-    simp only [Sym2.mem_iff, forall_eq_or_imp, forall_eq]
-    tauto
-
-theorem card_pairsIn (s : Finset V) : #(pairsIn s) = (#s).choose 2 :=
-  Sym2.card_image_offDiag s
-
-theorem not_isDiag_of_mem_pairsIn {s : Finset V} {e : Sym2 V} (h : e ∈ pairsIn s) : ¬ e.IsDiag :=
-  (mem_pairsIn.1 h).1
-
-theorem pairsIn_mono {s t : Finset V} (h : s ⊆ t) : pairsIn s ⊆ pairsIn t := fun _ he =>
-  mem_pairsIn.2 ⟨(mem_pairsIn.1 he).1, fun v hv => h ((mem_pairsIn.1 he).2 v hv)⟩
-
-theorem pairsIn_inter (s t : Finset V) : pairsIn s ∩ pairsIn t = pairsIn (s ∩ t) := by
-  ext e
-  simp only [mem_inter, mem_pairsIn]
-  constructor
-  · rintro ⟨⟨h, hs⟩, -, ht⟩
-    exact ⟨h, fun v hv => ⟨hs v hv, ht v hv⟩⟩
-  · rintro ⟨h, hst⟩
-    exact ⟨⟨h, fun v hv => (hst v hv).1⟩, h, fun v hv => (hst v hv).2⟩
-
-theorem pairsIn_eq_empty_of_card_le_one {s : Finset V} (h : #s ≤ 1) : pairsIn s = ∅ := by
-  rw [← card_eq_zero, card_pairsIn, Nat.choose_eq_zero_of_lt (by omega)]
+The pairs inside a set, `pairsIn`, are in `TopComb/Probability/RandomGraph/InducedCopies.lean`. -/
 
 /-- The pairs with one vertex in `P` and one in `U`. -/
 def crossPairs (P U : Finset V) : Finset (Sym2 V) := (P ×ˢ U).image (Function.uncurry Sym2.mk)
@@ -183,20 +143,6 @@ theorem isSplitFace_congr {G G' : SimpleGraph V} {P U : Finset V} (hPU : Disjoin
 /-! ### Probabilities -/
 
 variable [Fintype V]
-
-theorem measurableSet_graph (E : Set (SimpleGraph V)) : MeasurableSet E :=
-  (Set.toFinite E).measurableSet
-
-/-- The probability that all pairs of `A` are edges. -/
-theorem real_forall_mem_edgeSet (p : I) {A : Finset (Sym2 V)} (hA : ∀ e ∈ A, ¬ e.IsDiag) :
-    (G(V, p)).real {G | ∀ e ∈ A, e ∈ G.edgeSet} = (p : ℝ) ^ #A := by
-  rw [← inhomogeneousRandomMeasure_const_eq_binomialRandom]
-  have hset : {G : SimpleGraph V | ∀ e ∈ A, e ∈ G.edgeSet} =
-      {G | (∀ e ∈ A, e ∈ G.edgeSet) ∧ (∀ e ∈ (∅ : Finset (Sym2 V)), e ∉ G.edgeSet)} := by
-    ext G; simp
-  rw [hset, measureReal_def, inhomogeneousRandomMeasure_cylinder _ hA (by simp)
-    (Finset.disjoint_empty_right _), prod_empty, mul_one, prod_const,
-    ENNReal.toReal_ofReal (pow_nonneg p.2.1 _)]
 
 /-- **The probability of a face.** For disjoint `P`, `U` of sizes `k`, `ℓ`, the probability that
 `P ⊔ U` is a face of `Z̃(G)`, `G ∼ G(V, p)`, is `p^{C(k,2) + C(ℓ,2)} (1 − p)^{kℓ}`. -/
@@ -330,7 +276,7 @@ theorem integral_splitCount (p : I) (k ℓ : ℕ) :
   rw [show (fun G => splitCount k ℓ G) =
       fun G => ∑ x ∈ splitIdx V k ℓ, (splitEvent x).indicator (1 : SimpleGraph V → ℝ) G from rfl,
     PaperLib.ProbabilityTheory.integral_sum_indicator_one _ _ _
-      (fun _ _ => measurableSet_graph _), ← nsmul_eq_mul]
+      (fun _ _ => measurableSet_simpleGraph _), ← nsmul_eq_mul]
   rw [← sum_const]
   refine sum_congr rfl fun x hx => ?_
   obtain ⟨h1, h2, hd⟩ := mem_splitIdx.1 hx
@@ -338,7 +284,7 @@ theorem integral_splitCount (p : I) (k ℓ : ℕ) :
 
 theorem memLp_splitCount (p : I) (k ℓ : ℕ) : MemLp (splitCount k ℓ) 2 (G(V, p)) :=
   memLp_finsetSum _ fun _ _ =>
-    (memLp_const (1 : ℝ)).indicator (measurableSet_graph _).nullMeasurableSet
+    (memLp_const (1 : ℝ)).indicator (measurableSet_simpleGraph _).nullMeasurableSet
 
 omit [Fintype V] in
 /-- The pairs of a face of the split `y` that lie inside a set `S`. -/
@@ -374,7 +320,7 @@ theorem variance_splitCount_le (p : I) (k ℓ : ℕ) :
         if 2 ≤ #((x.1 ∪ x.2) ∩ (y.1 ∪ y.2)) then
           (p : ℝ) ^ #(samePairs x.1 x.2 ∪ samePairs y.1 y.2) else 0 := by
   have hv := variance_sum_indicator_one_le (P := G(V, p)) (splitIdx V k ℓ)
-    (A := splitEvent) (fun _ _ => measurableSet_graph _)
+    (A := splitEvent) (fun _ _ => measurableSet_simpleGraph _)
   refine hv.trans (add_le_add_right (sum_le_sum fun x hx => ?_) _)
   obtain ⟨-, -, hx'⟩ := mem_splitIdx.1 hx
   have hle : ∀ y ∈ splitIdx V k ℓ,

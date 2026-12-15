@@ -1,7 +1,7 @@
 module
 
 public import MetricReconstruction.Basic
-public import TopComb.MetricThickening.Barycenter
+public import TopComb.MetricThickening.SphereMean
 
 @[expose] public section
 
@@ -32,7 +32,8 @@ namespace MetricReconstruction
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- The vector `Σ λᵢ xᵢ ∈ E` of a law `Σ λᵢ δ_{xᵢ}` on the unit sphere of `E` (the map `f` of
-Section 5 of arXiv:1706.04876). -/
+Section 5 of arXiv:1706.04876). On a law of a metric thickening it is the library's spherical
+barycenter `TopComb.MetricThickening.barycenter`. -/
 def sphereMean (μ : FiniteProbability (AngSphere E)) : E :=
   μ.weights.sum fun x t => t • (x : E)
 
@@ -49,36 +50,13 @@ theorem norm_sphereMean_le (μ : FiniteProbability (AngSphere E)) : ‖sphereMea
   rw [norm_smul, AngSphere.coe_norm, mul_one, Real.norm_eq_abs, abs_of_nonneg (μ.nonneg x)]
 
 /-- If the support of a law on the sphere has angular diameter at most `ρ ≤ π/2` and its mean is
-nonzero, the radial projection of the mean is within angle `ρ` of every support point. -/
+nonzero, the radial projection of the mean is within angle `ρ` of every support point
+(`TopComb.MetricThickening.dist_normalize_barycenter_le`). -/
 theorem dist_normalize_sphereMean_le (μ : FiniteProbability (AngSphere E)) {ρ : ℝ}
     (hρ : ρ ≤ π / 2) (hμ : ∀ x ∈ μ.weights.support, ∀ y ∈ μ.weights.support, dist x y ≤ ρ)
     (hm : sphereMean μ ≠ 0) {x : AngSphere E} (hx : x ∈ μ.weights.support) :
-    dist x (AngSphere.normalize (sphereMean μ) hm) ≤ ρ := by
-  set m := sphereMean μ
-  have hρ0 : 0 ≤ ρ := (dist_nonneg).trans (hμ x hx x hx)
-  have hcos0 : 0 ≤ cos ρ := cos_nonneg_of_mem_Icc ⟨by linarith [pi_pos], hρ⟩
-  have hmpos : 0 < ‖m‖ := norm_pos_iff.mpr hm
-  -- `⟨x, m⟩ ≥ cos ρ`
-  have hinner : cos ρ ≤ inner ℝ (x : E) m := by
-    rw [inner_sphereMean]
-    calc cos ρ = μ.linearExt fun _ => cos ρ := (FiniteProbability.linearExt_const _ _).symm
-      _ ≤ μ.linearExt fun y : AngSphere E => inner ℝ (x : E) (y : E) := by
-        refine FiniteProbability.linearExt_mono _ fun y hy => ?_
-        have hxy := hμ x hx y hy
-        rw [AngSphere.dist_eq_angle] at hxy
-        have h := cos_le_cos_of_nonneg_of_le_pi (InnerProductGeometry.angle_nonneg _ _)
-          (by linarith [pi_pos]) hxy
-        rwa [InnerProductGeometry.cos_angle, AngSphere.coe_norm, AngSphere.coe_norm, mul_one,
-          div_one] at h
-  have hcos : cos ρ ≤ cos (InnerProductGeometry.angle (x : E) m) := by
-    rw [InnerProductGeometry.cos_angle, AngSphere.coe_norm, one_mul, le_div_iff₀ hmpos]
-    calc cos ρ * ‖m‖ ≤ cos ρ * 1 := mul_le_mul_of_nonneg_left (norm_sphereMean_le μ) hcos0
-      _ ≤ inner ℝ (x : E) m := by rw [mul_one]; exact hinner
-  rw [AngSphere.dist_eq_angle, AngSphere.coe_normalize,
-    InnerProductGeometry.angle_smul_right_of_pos _ _ (inv_pos.mpr hmpos)]
-  have h := arccos_le_arccos hcos
-  rwa [arccos_cos (InnerProductGeometry.angle_nonneg _ _) (InnerProductGeometry.angle_le_pi _ _),
-    arccos_cos hρ0 (by linarith [pi_pos])] at h
+    dist x (AngSphere.normalize (sphereMean μ) hm) ≤ ρ :=
+  MetricThickening.dist_normalize_barycenter_le ⟨μ, hμ⟩ hρ hm hx
 
 variable [FiniteDimensional ℝ E]
 open scoped ContinuousMap
@@ -86,13 +64,8 @@ open scoped ContinuousMap
 omit [FiniteDimensional ℝ E] in
 /-- `π/2` lies below the regular-simplex angle `arccos(−1/dim E)`. -/
 theorem half_pi_lt_arccos (hdim : 0 < Module.finrank ℝ E) :
-    π / 2 < arccos (-1 / (Module.finrank ℝ E : ℝ)) := by
-  have hd : (1 : ℝ) ≤ Module.finrank ℝ E := by exact_mod_cast hdim
-  rw [← arccos_zero]
-  refine strictAntiOn_arccos ⟨?_, ?_⟩ ⟨by norm_num, by norm_num⟩ ?_
-  · rw [le_div_iff₀ (by linarith)]; linarith
-  · exact (div_neg_of_neg_of_pos (by norm_num) (by linarith)).le.trans (by norm_num)
-  · exact div_neg_of_neg_of_pos (by norm_num) (by linarith)
+    π / 2 < arccos (-1 / (Module.finrank ℝ E : ℝ)) :=
+  MetricThickening.half_pi_lt_arccos_neg_inv_finrank hdim
 
 section Generic
 

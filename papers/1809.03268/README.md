@@ -4,8 +4,8 @@
 > *Fair splittings by independent sets in sparse graphs*, Israel J. Math. 236 (2020), 603–627,
 > [arXiv:1809.03268](https://arxiv.org/abs/1809.03268).
 
-Theorems 1.1, 1.2, 3.1, 3.2, 4.4, 5.3(b), 6.2, 6.6 and 7.2 (with its balanced case for two
-sets), Theorem 5.2 in a deleted-product form, Lemma 4.2, Remarks 4.1, 4.3, 4.5 and 8.1 and the
+Theorems 1.1, 1.2, 3.1, 3.2, 4.4, 5.1, 5.3, 5.5, 6.2–6.6 and 7.2 (with its balanced case for
+two sets), Theorem 5.2 in a deleted-product form, Lemma 4.2, Remarks 4.1, 4.3, 4.5 and 8.1 and the
 example after Remark 3.3 are formalized; the rest is listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
@@ -27,18 +27,25 @@ machine-readable form.
 | Remark 4.3 | `remark_4_3` | [`Remark43.lean`](FairSplittings/Remark43.lean) |
 | Theorem 4.4 | `theorem_4_4` | [`Path.lean`](FairSplittings/Path.lean) |
 | Remark 4.5 | `remark_4_5_tverberg`, `remark_4_5_equal` | [`Equivariant.lean`](FairSplittings/Equivariant.lean) |
+| Theorem 5.1 (Engström, cited) | `theorem_5_1` | [`Obstructions.lean`](FairSplittings/Obstructions.lean) |
 | Theorem 5.2 (Blagojević–Matschke–Ziegler, cited) | `theorem_5_2_prod` | [`Cliques.lean`](FairSplittings/Cliques.lean) |
+| Theorem 5.3(a) | `theorem_5_3_a` | [`Sparse.lean`](FairSplittings/Sparse.lean) |
 | Theorem 5.3(b) | `theorem_5_3_b` | [`Cliques.lean`](FairSplittings/Cliques.lean) |
+| Theorem 5.5 | `theorem_5_5` | [`Sparse.lean`](FairSplittings/Sparse.lean) |
 | Theorem 6.2 (Bukh–Loh–Nivasch, cited) | `theorem_6_2`, `theorem_6_2_affine` | [`Stretched.lean`](FairSplittings/Stretched.lean) |
+| Theorem 6.3 | `theorem_6_3`, `theorem_6_3_weak` | [`StablePath.lean`](FairSplittings/StablePath.lean) |
+| Theorem 6.4 (Hell, cited) | `theorem_6_4` | [`Obstructions.lean`](FairSplittings/Obstructions.lean) |
+| Theorem 6.5 | `theorem_6_5`, `theorem_6_5_weak` | [`StablePath.lean`](FairSplittings/StablePath.lean) |
 | Theorem 6.6 | `theorem_6_6`, `theorem_6_6_weak` | [`Product.lean`](FairSplittings/Product.lean), [`ProductWeak.lean`](FairSplittings/ProductWeak.lean) |
 | Theorem 7.2 | `theorem_7_2`, `theorem_7_2_two` | [`Kneser.lean`](FairSplittings/Kneser.lean), [`KneserBalanced.lean`](FairSplittings/KneserBalanced.lean) |
 | Conjecture 6.1, two sets | `amConjecture_two` | [`KneserBalanced.lean`](FairSplittings/KneserBalanced.lean) |
 | Remark 8.1 | `remark_8_1` | [`Equivariant.lean`](FairSplittings/Equivariant.lean) |
 
-**Not formalized:** Theorem 5.1 (Engström, cited) and Theorems 5.3(a), 5.5 and 6.3, which use it,
-and Theorem 6.4 (Hell, cited) and Theorem 6.5, which uses it: they need the connectivity of
-deleted joins of independence complexes; Theorem 5.2 in its printed deleted-join form (the
-library proves the obstruction on the deleted product); Theorem 5.4 (Haxell, cited; no other
+**Not formalized:** Theorem 5.2 in its printed deleted-join form (the library proves the
+obstruction on the deleted product); the weak-stability assertion of Theorems 6.3 and 6.5 for
+paths whose number of vertices is not of the form `(q - 1)n + 1` (after adding a part of new
+vertices and restricting, the sets involve `|V| - (q - 1)m` vertices, not of the form
+`(q - 1)n' + 1` for which weak stability is defined); Theorem 5.4 (Haxell, cited; no other
 result uses it); Remark 3.3 (a cited result of Alishahi and Meunier for cycles); Remark 7.3 (its
 argument is indicated by analogy with the proof of Theorem 7.2); the powers-of-two sentence of
 Theorem 7.2, that is, the balanced conclusion for `q = 2^t`, `t ≥ 2`, which uses the cited
@@ -53,6 +60,7 @@ definitions; Conjecture 6.1 is proved for two sets and Conjecture 7.1 for every 
 | almost fair splitting | `IsAlmostFairSplitting` | [`Defs.lean`](FairSplittings/Defs.lean) |
 | balanced splitting | `IsBalanced` | [`Defs.lean`](FairSplittings/Defs.lean) |
 | independence complex | `IsIndep`, `indCx` | [`Defs.lean`](FairSplittings/Defs.lean) |
+| vertices at distance two, `N²(v)` | `distTwo` | [`Obstructions.lean`](FairSplittings/Obstructions.lean) |
 | join of simplex skeleta | `quotaCx` | [`Defs.lean`](FairSplittings/Defs.lean) |
 | symmetric constraint complex | `lemmaSigma` | [`Equivariant.lean`](FairSplittings/Equivariant.lean) |
 | deleted product and deleted join | `TopComb.PiK`, `TopComb.deletedJoin` | [`Prescribable/Defs.lean`](../../lib/TopComb/Prescribable/Defs.lean), [`Kneser/DeletedJoinConstraint.lean`](../../lib/TopComb/Kneser/DeletedJoinConstraint.lean) |
@@ -83,6 +91,14 @@ vertices outside the listing are isolated. A weakly stable tuple with a positive
 windows is `IsColorfulTuple`; each prescribed overlapping window contains every color once.
 The zero-window case consists of one selected vertex.
 
+**Engström's condition and stable sets.** In Theorems 5.1, 5.3(a) and 5.5, `|N(v)|` is
+`G.degree v` and `N²(v)` is `distTwo G v`, the vertices `u ≠ v` not adjacent to `v` with a
+common neighbour. In Theorem 5.3(a) the graph with the edges of the path `P` deleted is `G \ P`.
+In Theorems 6.3 and 6.5 the path is `0, 1, …, N` in this order; a set independent in the path is
+`IsPathStable 2`, so the `(⌊q/6⌋ + 1)`-stable independent sets of Theorem 6.3 are
+`IsPathStable (q / 6 + 1)` and `IsPathStable 2`, and `3`-stable sets are independent. The length
+of a path is its number of vertices, as in the proof of Theorem 6.5.
+
 **Chromatic hypothesis.** `PathStableChromaticFormula q` is the chromatic-number hypothesis
 printed in Theorem 7.2; there `familyChromatic q` of the path-stable `k`-sets is
 `χ(KG^q(n,k)_{q-stab~})`.
@@ -105,6 +121,21 @@ stability. `theorem_6_2` states counting general position and the colorful-tuple
 for the stretched moment curve, with target `ℝ^d` and `(q - 1)(d + 1) + 1` selected vertices.
 This version is confirmed by the author.
 
+**Theorems 6.3 and 6.5.** The paper states, for paths with at least `(q - 1)(m + 2) + 1`
+vertices, that the sets can moreover be chosen weakly `q`-stable. `theorem_6_3_weak` and
+`theorem_6_5_weak` state this for paths with `(q - 1)n + 1` vertices. For other lengths the
+formal proof adds vertices at the end of the path as a new part and restricts the splitting; the
+restricted sets involve `|V| - (q - 1)m` vertices, while weak stability is defined for
+`(q - 1)n' + 1` vertices. For every length, `theorem_6_3_restrict` and `theorem_6_5_restrict`
+state that the sets are the restriction of a weakly `q`-stable almost fair splitting of a longer
+path extending the given one. Other lengths are listed under "Not formalized". This version is
+confirmed by the author.
+
+**Theorem 6.4.** The paper states the obstruction for a path of length `(q - 1)n + 1` and
+`n ≥ 1`. `theorem_6_4` holds for every simple path, possibly with further isolated vertices, on at
+least `(q - 1)n + 1` vertices, and for every `n`. With at least `(q - 1)n + 1` vertices,
+`theorem_6_4` covers this whether the length counts vertices or edges.
+
 **Theorem 6.6.** In the second assertion, the printed `w₁` is the weak-stability parameter of
 the first family of `q₁` sets. `theorem_6_6_weak` uses `w₁ = q₁`, matching the definition of weak
 stability, and assumes `q₁ ≥ 2` (the printed `w₁ ≥ 2`). It concludes stability
@@ -121,6 +152,13 @@ stability, and assumes `q₁ ≥ 2` (the printed `w₁ ≥ 2`). It concludes sta
 | Splitting with intersecting images for a given map | `exists_almostFair_of_no_map` | [`Equivariant.lean`](FairSplittings/Equivariant.lean) |
 | Deleted-product graph-augmentation criterion | `remark_4_3_prod` | [`Remark43.lean`](FairSplittings/Remark43.lean) |
 | Deleted-product criterion after adding a path | `theorem_4_4_prod` | [`Path.lean`](FairSplittings/Path.lean) |
+| Weakly stable splitting along a vertex order in Theorem 4.4 | `theorem_4_4_ordered_prod_colorful` | [`Path.lean`](FairSplittings/Path.lean) |
+| Monotonicity of the obstruction in the graph | `not_exists_srMap_of_le` | [`Obstructions.lean`](FairSplittings/Obstructions.lean) |
+| Theorem 5.3(a) without the bound on the number of vertices | `theorem_5_3_a_general` | [`Sparse.lean`](FairSplittings/Sparse.lean) |
+| First assertions of Theorems 6.3 and 6.5 for paths of any length | `theorem_6_3_general`, `theorem_6_5_general` | [`StablePath.lean`](FairSplittings/StablePath.lean) |
+| Theorems 6.3 and 6.5 for any length, as restrictions of weakly stable splittings of a longer path | `theorem_6_3_restrict`, `theorem_6_5_restrict` | [`StablePath.lean`](FairSplittings/StablePath.lean) |
+| Weakly stable stable splittings for `(q - 1)n + 1` vertices and `n ≥ m + 1` | `exists_stable_six`, `exists_stable_three` | [`StablePath.lean`](FairSplittings/StablePath.lean) |
+| Hell's obstruction for disjoint unions of paths given by a rank | `not_exists_srMap_of_rank` | [`Obstructions.lean`](FairSplittings/Obstructions.lean) |
 | Clique obstruction with unused vertices | `not_exists_srMap_cliqueSubunion` | [`Cliques.lean`](FairSplittings/Cliques.lean) |
 | Uniqueness at the counting-general-position threshold | `intersection_subsingleton_of_minimal` | [`Remark43.lean`](FairSplittings/Remark43.lean) |
 | Chromatic formula for path-stable pairs | `chromatic_pathStable_two` | [`KneserChromatic.lean`](FairSplittings/KneserChromatic.lean) |
@@ -137,6 +175,9 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `Spaces/ConstraintGeneral.lean` and `Spaces/BlockConstraint.lean` for the equivariant
   zero-set constraints, together with `Spaces/JoinLift.lean` and the deleted-product test map;
 * `ColoredTverberg/Core.lean` for the Blagojević–Matschke–Ziegler obstruction;
+* `Tverberg/Engstrom.lean`, `Tverberg/HellPaths.lean` and `Tverberg/GraphTverberg.lean` for the
+  connectivity of `Ind(G □ K_q)` (Engström, Hell) and the equivariant obstruction on deleted
+  joins, and `Kneser/StableDefect.lean` for the neighbourhood counts of the stable graph;
 * `Kneser/AFL.lean` and `Kneser/Schrijver.lean` for the Kneser chromatic bounds, including the
   vendored Schrijver proof described in
   [`Vendor/PaperLib/NOTICE`](../../lib/Vendor/PaperLib/NOTICE).
@@ -167,8 +208,12 @@ FairSplittings/Equivariant.lean       Theorem 1.2, Lemma 4.2 and Remarks 4.5, 8.
 FairSplittings/Remark43.lean          singleton intersections and Remark 4.3
 FairSplittings/Path.lean              Theorem 4.4 for simple paths
 FairSplittings/Cliques.lean           Theorem 5.2 in product form and Theorem 5.3(b)
+FairSplittings/Obstructions.lean      Theorems 5.1 and 6.4 (Engström, Hell)
+FairSplittings/Padding.lean           adding a part of new vertices
+FairSplittings/Sparse.lean            Theorems 5.3(a) and 5.5
 FairSplittings/Product.lean           the first product rule in Theorem 6.6
 FairSplittings/ProductWeak.lean       weak stability and the second product rule
+FairSplittings/StablePath.lean        Theorems 6.3 and 6.5
 FairSplittings/Kneser.lean            conjecture definitions and Theorem 7.2
 FairSplittings/KneserChromatic.lean   chromatic numbers for path-stable pairs
 FairSplittings/KneserBalanced.lean    the balanced two-set conclusion, Conjecture 7.1 for 2^t

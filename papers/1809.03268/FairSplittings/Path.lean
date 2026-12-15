@@ -53,8 +53,10 @@ theorem imagesMeet_relabel_iff (e : Equiv.Perm (Fin (N + 1)))
   simp only [himage]
   exact ⟨fun h => ⟨fun i j hij => (disjoint_map _).mpr (hS i j hij), h⟩, fun h => h.2⟩
 
-/-- Theorem 4.4 of arXiv:1809.03268 in deleted-product form, for a specified vertex order. -/
-theorem theorem_4_4_ordered_prod (hq : 2 ≤ q) (hn : m + 1 ≤ n)
+/-- Theorem 4.4 of arXiv:1809.03268 in deleted-product form, for a specified vertex order; the
+splitting is moreover a colorful tuple in that order (weak stability, as in the proof of
+Theorem 6.3). -/
+theorem theorem_4_4_ordered_prod_colorful (hq : 2 ≤ q) (hn : m + 1 ≤ n)
     (G : SimpleGraph (Fin (N + 1))) (c : Fin (N + 1) → Fin m)
     (hV : ∀ j, q - 1 ≤ (part c j).card) (hN : N + 1 ≤ (q - 1) * n + 1)
     (hno : ¬ ∃ F, IsSrMap tupAct tupAct (PiK (indCx G) (fun _ : Fin q => N))
@@ -62,7 +64,8 @@ theorem theorem_4_4_ordered_prod (hq : 2 ≤ q) (hn : m + 1 ≤ n)
     (e : Equiv.Perm (Fin (N + 1))) (H : SimpleGraph (Fin (N + 1)))
     (hH : ∀ v w, H.Adj v w → G.Adj v w ∨ Nat.dist (e v).val (e w).val = 1) :
     ∃ S : Fin q → Finset (Fin (N + 1)), (∀ i, IsIndep H (S i)) ∧
-      IsAlmostFairSplitting c S := by
+      IsAlmostFairSplitting c S ∧
+      IsColorfulTuple q (n - m - 1) (fun i => (S i).map e.toEmbedding) := by
   let d := n - m - 1
   let p := stretchedPts d (N + 1)
   let f := affMap (p ∘ e)
@@ -79,7 +82,7 @@ theorem theorem_4_4_ordered_prod (hq : 2 ≤ q) (hn : m + 1 ≤ n)
   have hcolor : IsColorfulTuple q d (fun i => (S i).map e.toEmbedding) :=
     isColorfulTuple_of_card_eq (by omega)
       ((imagesMeet_relabel_iff e p S hfair.disjoint).mp hmeet) (by simpa using hcard)
-  refine ⟨S, ?_, hfair⟩
+  refine ⟨S, ?_, hfair, hcolor⟩
   intro i v hv w hw hadj
   rcases hH v w hadj with hG | hpath
   · exact (mem_indCx.mp (hS i)).2 v hv w hw hG
@@ -89,6 +92,19 @@ theorem theorem_4_4_ordered_prod (hq : 2 ≤ q) (hn : m + 1 ≤ n)
     have hne₂ := isColorfulTuple_no_consecutive hq hcolor i hew hev
     unfold Nat.dist at hpath
     omega
+
+/-- Theorem 4.4 of arXiv:1809.03268 in deleted-product form, for a specified vertex order. -/
+theorem theorem_4_4_ordered_prod (hq : 2 ≤ q) (hn : m + 1 ≤ n)
+    (G : SimpleGraph (Fin (N + 1))) (c : Fin (N + 1) → Fin m)
+    (hV : ∀ j, q - 1 ≤ (part c j).card) (hN : N + 1 ≤ (q - 1) * n + 1)
+    (hno : ¬ ∃ F, IsSrMap tupAct tupAct (PiK (indCx G) (fun _ : Fin q => N))
+      (SW q (n - 1)) F)
+    (e : Equiv.Perm (Fin (N + 1))) (H : SimpleGraph (Fin (N + 1)))
+    (hH : ∀ v w, H.Adj v w → G.Adj v w ∨ Nat.dist (e v).val (e w).val = 1) :
+    ∃ S : Fin q → Finset (Fin (N + 1)), (∀ i, IsIndep H (S i)) ∧
+      IsAlmostFairSplitting c S := by
+  obtain ⟨S, hS, hfair, -⟩ := theorem_4_4_ordered_prod_colorful hq hn G c hV hN hno e H hH
+  exact ⟨S, hS, hfair⟩
 
 /-- Theorem 4.4 of arXiv:1809.03268 in deleted-product form, for an arbitrary simple path. -/
 theorem theorem_4_4_prod (hq : 2 ≤ q) (hn : m + 1 ≤ n)

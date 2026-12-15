@@ -6,11 +6,12 @@ public import TopComb.Embedding.ProjectivePlanes
 @[expose] public section
 
 /-!
-# The six-vertex complex maps injectively into `ℝP²`
+# The six-vertex complex is homeomorphic to `ℝP²`
 
-The realization of the six-vertex complex `rp2Six` (the hemi-icosahedron) admits a continuous
-injection into the real projective plane, used for Corollary 1.1 of arXiv:2010.11996 for the
-manifold `ℝP²`. The six vertices are sent to the lines through
+The realization of the six-vertex complex `rp2Six` (the hemi-icosahedron) is homeomorphic to the
+real projective plane (`hemiIcosahedronHomeomorph`); the continuous injection is used for
+Corollary 1.1 of arXiv:2010.11996 for the manifold `ℝP²`, and the homeomorphism for the example
+`Z(K₆ ∖ C₅)` of arXiv:2210.11316. The six vertices are sent to the lines through
 `(0, 2, 3), (0, -2, 3), (3, 0, 2), (2, 3, 0), (-2, 3, 0), (3, 0, -2)`, half of the vertices of a
 slightly perturbed icosahedron, and a point `x` of the facet `F` goes to the line through
 `∑ᵢ xᵢ sᵢ wᵢ`, for a choice of signs `sᵢ = ±1` on `F`. The signs are those for which the twenty
@@ -20,8 +21,11 @@ projection of its boundary followed by the antipodal quotient.
 Continuity is read off the composite with the embedding `ℝP² → ℝ⁴`, which is a rational
 function of `x` independent of the facet. Injectivity uses, for every facet `F`, an integer
 normal vector `n_F` with `⟨n_F, sᵢ wᵢ⟩ = c_F` on `F` and `|⟨n_F, wⱼ⟩| < c_F` off `F`, and the
-linear independence of the three signed vertices of `F`. All integer identities are checked by
-`decide`.
+linear independence of the three signed vertices of `F`. Surjectivity: for a nonzero `u ∈ ℝ³`,
+choose the facet `F` and the sign `±` for which `±⟨n_F, u⟩ / c_F` is largest; comparing with the
+facet across each edge of `F` (`adj_spec`) shows that `±u` is a nonnegative combination of the
+signed vertices of `F`. All integer identities are checked by `decide`. The realization is
+compact, so the continuous bijection is a homeomorphism.
 -/
 
 namespace TopComb.Embedding.Hemi
@@ -344,6 +348,198 @@ theorem continuous_form (q : Fin 3 → Fin 3 → ℤ) : Continuous (form q) := b
   unfold form
   fun_prop
 
+/-! ### Surjectivity -/
+
+/-- For a facet `f` and a vertex `i ∈ f`, the facet `adj f i` contains the two other vertices of
+`f`, with the signs `adjSgn f i * sgn f j`. -/
+def adj : Fin 10 → Fin 6 → Fin 10 :=
+  ![![5, 1, 2, 0, 0, 0], ![8, 0, 4, 0, 0, 0], ![7, 3, 0, 0, 0, 0], ![9, 0, 0, 0, 2, 4],
+    ![6, 0, 0, 3, 1, 0], ![0, 9, 6, 0, 0, 0], ![0, 4, 0, 5, 7, 0], ![0, 8, 0, 2, 0, 6],
+    ![0, 0, 7, 9, 0, 1], ![0, 0, 3, 0, 8, 5]]
+
+/-- The relative sign of the facet `adj f i`. -/
+def adjSgn : Fin 10 → Fin 6 → ℤ :=
+  ![![1, 1, 1, 0, 0, 0], ![1, 0, 1, 1, 0, 0], ![1, 1, 0, 0, 0, 1], ![-1, 0, 0, 0, 1, 1],
+    ![-1, 0, 0, 1, 1, 0], ![0, 1, 1, 0, 1, 0], ![0, -1, 0, 1, 1, 0], ![0, -1, 0, 1, 0, 1],
+    ![0, 0, -1, 1, 0, 1], ![0, 0, -1, 0, 1, 1]]
+
+/-- `c_f ε ⟨n_g, sᵢ wᵢ⟩ - c_g c_f` for `g = adj f i` and `ε = adjSgn f i`. -/
+def lam (f : Fin 10) (i : Fin 6) : ℤ :=
+  cst f * adjSgn f i * dotZ (nrm (adj f i)) (fun k => sgn f i * vtx i k) - cst (adj f i) * cst f
+
+/-- `c_f ε n_g - c_g n_f` vanishes on the two signed vertices of `f` other than `i`, so it is a
+multiple of the dual vector of `i`, with a negative factor. -/
+theorem adj_spec : ∀ f i, i ∈ facet f → adjSgn f i * adjSgn f i = 1 ∧ lam f i < 0 ∧
+    ∀ k, det f * (cst f * adjSgn f i * nrm (adj f i) k - cst (adj f i) * nrm f k) =
+      lam f i * dual f i k := by decide
+
+/-- The dual vectors invert the matrix of the signed vertices of a facet. -/
+theorem sum_sgn_vtx_dual : ∀ f k l, ∑ i, sgn f i * vtx i k * dual f i l =
+    if k = l then det f else 0 := by decide
+
+theorem dual_eq_zero : ∀ f i, i ∉ facet f → dual f i = 0 := by decide
+
+theorem facet_mem : ∀ f, facet f ∈ rp2SixFacets := by decide
+
+/-- Every line through the origin of `ℝ³` meets the cone over the signed vertices of some facet:
+choose the facet and the sign for which `±⟨n_F, u⟩ / c_F` is largest. -/
+theorem exists_onFacet_vec (u : Fin 3 → ℝ) (hu : u ≠ 0) :
+    ∃ f x, OnFacet f x ∧ ∃ c : ℝ, c ≠ 0 ∧ vec f x = fun k => c * u k := by
+  classical
+  obtain ⟨⟨f, b⟩, -, hmax⟩ := Finset.exists_max_image (Finset.univ : Finset (Fin 10 × Bool))
+    (fun p => (if p.2 then (1 : ℝ) else -1) * dotR (nrm p.1) u / cst p.1) Finset.univ_nonempty
+  set s : ℝ := if b then 1 else -1 with hsdef
+  have hs : s * s = 1 := by by_cases hb : b <;> simp [hsdef, hb]
+  set u' : Fin 3 → ℝ := fun k => s * u k with hu'
+  have hpos : ∀ g, (0 : ℝ) < cst g := fun g => by exact_mod_cast cst_pos g
+  -- maximality for `u'`
+  have hmax' : ∀ g (ε : ℝ), ε * ε = 1 → ε * dotR (nrm g) u' / cst g ≤ dotR (nrm f) u' / cst f := by
+    intro g ε hε
+    have hε' : ε = 1 ∨ ε = -1 := by
+      have : (ε - 1) * (ε + 1) = 0 := by linear_combination hε
+      rcases mul_eq_zero.1 this with h | h
+      · left; linarith
+      · right; linarith
+    have hb' : ∃ b' : Bool, (if b' then (1 : ℝ) else -1) = ε * s := by
+      rcases hε' with rfl | rfl <;> by_cases hb : b <;> simp [hsdef, hb]
+    obtain ⟨b', hb'⟩ := hb'
+    have := hmax ⟨g, b'⟩ (Finset.mem_univ _)
+    simp only [hb'] at this
+    rw [hu', dotR_smul, dotR_smul]
+    calc ε * (s * dotR (nrm g) u) / cst g = ε * s * dotR (nrm g) u / cst g := by ring
+      _ ≤ s * dotR (nrm f) u / cst f := this
+  set a : Fin 6 → ℝ := fun i => dotR (dual f i) u' / det f with hadef
+  have hdet : (det f : ℝ) ≠ 0 := by exact_mod_cast det_ne f
+  have ha0 : ∀ i, i ∉ facet f → a i = 0 := fun i hi => by
+    simp [hadef, dual_eq_zero f i hi, dotR]
+  have ha : ∀ i, 0 ≤ a i := by
+    intro i
+    by_cases hi : i ∈ facet f
+    · obtain ⟨hε, hl, hk⟩ := adj_spec f i hi
+      set g := adj f i
+      set ε : ℤ := adjSgn f i
+      have hε' : (ε : ℝ) * ε = 1 := by exact_mod_cast hε
+      have key : (det f : ℝ) * (cst f * ε * dotR (nrm g) u' - cst g * dotR (nrm f) u') =
+          lam f i * dotR (dual f i) u' := by
+        simp only [dotR, Finset.mul_sum, ← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun k _ => ?_
+        have := congrArg (Int.cast : ℤ → ℝ) (hk k)
+        push_cast at this
+        linear_combination (u' k) * this
+      have hle : (cst f : ℝ) * ε * dotR (nrm g) u' - cst g * dotR (nrm f) u' ≤ 0 := by
+        have h := hmax' g ε hε'
+        rw [div_le_div_iff₀ (hpos g) (hpos f)] at h
+        nlinarith
+      have hl' : (lam f i : ℝ) < 0 := by exact_mod_cast hl
+      have : (lam f i : ℝ) * a i ≤ 0 := by
+        rw [hadef, mul_div_assoc', ← key, mul_div_cancel_left₀ _ hdet]
+        exact hle
+      by_contra hneg
+      push Not at hneg
+      nlinarith
+    · rw [ha0 i hi]
+  -- `u'` is the combination of the signed vertices with coefficients `a`
+  have hrec : ∀ k, ∑ i, a i * sgn f i * vtx i k = u' k := by
+    intro k
+    have hr : ∀ l, ∑ i, (sgn f i : ℝ) * vtx i k * dual f i l = if k = l then det f else 0 := by
+      intro l
+      have := congrArg (Int.cast : ℤ → ℝ) (sum_sgn_vtx_dual f k l)
+      push_cast at this
+      rw [this]; split_ifs <;> simp
+    calc ∑ i, a i * sgn f i * vtx i k
+        = ∑ l, u' l / det f * ∑ i, (sgn f i : ℝ) * vtx i k * dual f i l := by
+          simp only [hadef, dotR, Finset.sum_div, Finset.sum_mul, Finset.mul_sum]
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun i _ => ?_
+          ring
+      _ = u' k := by
+          simp only [hr]
+          push_cast
+          simp [mul_ite, hdet]
+  set S := ∑ i, a i with hS
+  have hSpos : 0 < S := by
+    rcases (Finset.sum_nonneg fun i _ => ha i).lt_or_eq with h | h
+    · exact h
+    · exfalso
+      have hz := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => ha i).1 h.symm
+      apply hu
+      funext k
+      have h1 := hrec k
+      simp only [hz _ (Finset.mem_univ _), zero_mul, Finset.sum_const_zero, hu'] at h1
+      have : s * (s * u k) = 0 := by rw [← h1]; ring
+      rw [← mul_assoc, hs, one_mul] at this
+      exact this
+  refine ⟨f, fun i => a i / S, ⟨fun i => div_nonneg (ha i) hSpos.le, ?_, fun i hi => ?_⟩,
+    s / S, div_ne_zero (by by_cases hb : b <;> simp [hsdef, hb]) hSpos.ne', ?_⟩
+  · rw [← Finset.sum_div, ← hS, div_self hSpos.ne']
+  · by_contra hf
+    exact hi (by rw [ha0 i hf, zero_div])
+  · funext k
+    simp only [vec]
+    have := hrec k
+    rw [hu'] at this
+    calc ∑ i, a i / S * sgn f i * vtx i k = (∑ i, a i * sgn f i * vtx i k) / S := by
+          rw [Finset.sum_div]; exact Finset.sum_congr rfl fun i _ => by ring
+      _ = s / S * u k := by rw [this]; ring
+
+/-- Two facets containing the support of `x` give the same line: `vec g x = ± vec f x`. -/
+theorem vec_eq_smul_of_onFacet {f g : Fin 10} {x : Fin 6 → ℝ} (hf : OnFacet f x)
+    (hg : OnFacet g x) : ∃ σ : ℝ, σ ≠ 0 ∧ vec g x = fun k => σ * vec f x k := by
+  obtain ⟨i₀, hi₀⟩ : ∃ i, x i ≠ 0 := by
+    by_contra h
+    push Not at h
+    have := hf.sum_eq
+    simp [h] at this
+  have hf₀ := hf.supp i₀ hi₀
+  have hg₀ := hg.supp i₀ hi₀
+  refine ⟨sgn g i₀ * sgn f i₀, ?_, ?_⟩
+  · have h1 := sgn_sq f i₀ hf₀
+    have h2 := sgn_sq g i₀ hg₀
+    intro h
+    have : ((sgn g i₀ * sgn f i₀ : ℤ) : ℝ) = 0 := by exact_mod_cast h
+    have h3 : (sgn g i₀ * sgn f i₀) * (sgn g i₀ * sgn f i₀) = 1 := by
+      linear_combination (sgn g i₀ * sgn g i₀) * h1 + h2
+    have : sgn g i₀ * sgn f i₀ = 0 := by exact_mod_cast this
+    rw [this] at h3; simp at h3
+  · funext k
+    simp only [vec, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    by_cases hi : x i = 0
+    · simp [hi]
+    · have e1 := sgn_eps f i₀ i hf₀ (hf.supp i hi)
+      have e2 := sgn_eps g i₀ i hg₀ (hg.supp i hi)
+      have h2 := sgn_sq g i₀ hg₀
+      have : sgn g i = sgn g i₀ * sgn f i₀ * sgn f i := by
+        linear_combination (-(sgn g i₀)) * e1 + (sgn g i₀) * e2 - (sgn g i) * h2
+      rw [this]; push_cast; ring
+
+
+theorem unit_congr {v w : Fin 3 → ℝ} (h : v = w) (hv : v ≠ 0) (hw : w ≠ 0) :
+    unit v hv = unit w hw := by
+  subst h; rfl
+
+/-- A nonzero multiple of a unit vector `y` spans the line of `y`. -/
+theorem mk_unit_smul (y : Examples.Sphere 2) {c : ℝ} (hc : c ≠ 0)
+    (h : (fun k => c * (y : E 3) k) ≠ 0) :
+    TauCeti.RealProjectiveSpace.mk 2 (unit (fun k => c * (y : E 3) k) h) =
+      TauCeti.RealProjectiveSpace.mk 2 y := by
+  have hy : ‖(y : E 3)‖ = 1 := by simp
+  have hsm : (WithLp.toLp 2 (fun k => c * (y : E 3) k) : E 3) = c • (y : E 3) := by
+    ext k; simp
+  have hval : ((unit (fun k => c * (y : E 3) k) h : Examples.Sphere 2) : E 3) =
+      (c / |c|) • (y : E 3) := by
+    simp only [unit]
+    rw [hsm, norm_smul, hy, Real.norm_eq_abs, mul_one, smul_smul, inv_mul_eq_div]
+  rw [TauCeti.RealProjectiveSpace.mk_eq_mk_iff]
+  rcases lt_or_gt_of_ne hc with hneg | hpos
+  · right
+    apply Subtype.ext
+    rw [hval, abs_of_neg hneg, div_neg, div_self hc]
+    simp
+  · left
+    apply Subtype.ext
+    rw [hval, abs_of_pos hpos, div_self hc, one_smul]
+
 end TopComb.Embedding.Hemi
 
 namespace TopComb.Embedding
@@ -383,6 +579,75 @@ theorem hemiIcosahedronMap_injective : Function.Injective hemiIcosahedronMap := 
   obtain ⟨μ, hμ⟩ := exists_smul_of_unit h'
   exact Subtype.ext (eq_of_vec_eq_smul (exists_onFacet x).choose_spec
     (exists_onFacet y).choose_spec hμ)
+
+theorem Hemi.mem_space_of_onFacet {f : Fin 10} {x : Fin 6 → ℝ} (hx : OnFacet f x) :
+    x ∈ rp2Six.space := by
+  refine ⟨hx.nonneg, hx.sum_eq, ?_, facet f, facet_mem f, fun i hi => hx.supp i (mem_supp.1 hi)⟩
+  obtain ⟨i, hi⟩ : ∃ i, x i ≠ 0 := by
+    by_contra h
+    push Not at h
+    have := hx.sum_eq
+    simp [h] at this
+  exact ⟨i, mem_supp.2 hi⟩
+
+/-- `hemiIcosahedronMap` is onto: every line through the origin meets the boundary of the
+polytope `conv {±wᵢ}` in a signed triangle. -/
+theorem hemiIcosahedronMap_surjective : Function.Surjective hemiIcosahedronMap := by
+  intro P
+  obtain ⟨y, rfl⟩ := TauCeti.RealProjectiveSpace.mk_surjective 2 P
+  have hu : (fun k => (y : E 3) k) ≠ 0 := by
+    intro h
+    have hy : ‖(y : E 3)‖ = 1 := by simp
+    have : (y : E 3) = 0 := by ext k; exact congrFun h k
+    rw [this, norm_zero] at hy
+    exact zero_ne_one hy
+  obtain ⟨f, x, hx, c, hc, hvec⟩ := exists_onFacet_vec _ hu
+  refine ⟨⟨x, mem_space_of_onFacet hx⟩, ?_⟩
+  have hg := (exists_onFacet ⟨x, mem_space_of_onFacet hx⟩).choose_spec
+  obtain ⟨σ, hσ, hσv⟩ := vec_eq_smul_of_onFacet hx hg
+  have hv : vec (exists_onFacet ⟨x, mem_space_of_onFacet hx⟩).choose x =
+      fun k => (σ * c) * (y : E 3) k := by
+    rw [hσv, hvec]; funext k; ring
+  show TauCeti.RealProjectiveSpace.mk 2 (unit _ _) = _
+  rw [unit_congr hv _ (by rw [← hv]; exact vec_ne_zero hg)]
+  exact mk_unit_smul y (mul_ne_zero hσ hc) _
+
+theorem Hemi.isCompact_onFacet (f : Fin 10) : IsCompact {x : Fin 6 → ℝ | OnFacet f x} := by
+  have hset : {x : Fin 6 → ℝ | OnFacet f x} = (⋂ i, {x : Fin 6 → ℝ | 0 ≤ x i}) ∩
+      {x | ∑ i, x i = 1} ∩ ⋂ i ∈ (facet f)ᶜ, {x : Fin 6 → ℝ | x i = 0} := by
+    ext x
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter, Finset.mem_compl]
+    exact ⟨fun h => ⟨⟨h.nonneg, h.sum_eq⟩, fun i hi => by_contra fun h' => hi (h.supp i h')⟩,
+      fun h => ⟨h.1.1, h.1.2, fun i hi => by_contra fun h' => hi (h.2 i h')⟩⟩
+  refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
+  · rw [hset]
+    refine ((isClosed_iInter fun i => isClosed_le continuous_const (continuous_apply i)).inter
+      (isClosed_eq (by fun_prop) continuous_const)).inter
+      (isClosed_biInter fun i _ => isClosed_eq (continuous_apply i) continuous_const)
+  · refine (Metric.isBounded_closedBall (x := (0 : Fin 6 → ℝ)) (r := 1)).subset fun x hx => ?_
+    rw [Metric.mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg zero_le_one]
+    intro i
+    rw [Real.norm_eq_abs, abs_of_nonneg (hx.nonneg i), ← hx.sum_eq]
+    exact Finset.single_le_sum (fun j _ => hx.nonneg j) (Finset.mem_univ i)
+
+instance : CompactSpace rp2Six.space := by
+  refine isCompact_iff_compactSpace.1 ?_
+  have : rp2Six.space = ⋃ f, {x : Fin 6 → ℝ | OnFacet f x} := by
+    ext x
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
+    exact ⟨fun hx => exists_onFacet ⟨x, hx⟩, fun ⟨f, hf⟩ => mem_space_of_onFacet hf⟩
+  rw [this]
+  exact isCompact_iUnion isCompact_onFacet
+
+/-- The realization of the six-vertex complex `rp2Six` is homeomorphic to `ℝP²`, by
+`hemiIcosahedronMap`. -/
+def hemiIcosahedronHomeomorph : rp2Six.space ≃ₜ TauCeti.RealProjectiveSpace 2 :=
+  Continuous.homeoOfEquivCompactToT2
+    (f := Equiv.ofBijective _ ⟨hemiIcosahedronMap_injective, hemiIcosahedronMap_surjective⟩)
+    hemiIcosahedronMap.continuous
+
+theorem hemiIcosahedronHomeomorph_apply (x : rp2Six.space) :
+    hemiIcosahedronHomeomorph x = hemiIcosahedronMap x := rfl
 
 end
 

@@ -376,10 +376,10 @@ theorem theorem_4_4_cycleJoin (hr : r.Prime) {m : ℕ} (hn : (r - 1) * d ≤ 2 *
     ∃ z ∈ CycleJoin r (2 * m + 1), CollapsesOrbit f z :=
   Final.theorem_9_7_cycleJoin hr hn hf
 
-/-- **Basu–Ghosh** (arXiv:1702.05466, remark after Theorem 4.5), for `d ≥ 4`: if `r ≥ 2` is not a
+/-- **Basu–Ghosh** (arXiv:1702.05466, remark after Theorem 4.5), for `d ≥ 3`: if `r ≥ 2` is not a
 prime power, then for every `n` there is an `𝔖_r`-map `[r]^{*(n+1)} → S(W_r^{⊕d})`, and a
 continuous map `[r]^{*(n+1)} → ℝ^d` that collapses no `ℤ/r`-orbit. -/
-theorem theorem_4_5_basuGhosh (hr : 2 ≤ r) (hnpp : ¬ IsPrimePow r) (hd : 4 ≤ d) (n : ℕ) :
+theorem theorem_4_5_basuGhosh (hr : 2 ≤ r) (hnpp : ¬ IsPrimePow r) (hd : 3 ≤ d) (n : ℕ) :
     (∃ g, IsSrMap tupAct tupAct (J r n) (SW r d) g) ∧
       ∃ f : (Fin r → Fin (n + 1) → ℝ) → Fin d → ℝ, ContinuousOn f (J r n) ∧
         ∀ z ∈ J r n, ¬ CollapsesOrbit f z :=

@@ -6,8 +6,9 @@ import EuclideanRips
 # Statements and transitive axioms
 
 The results of arXiv:1602.04131 formalized by this package, the structural steps
-in the finite Euclidean realization theorem, and the geometric lemmas behind
-Proposition 3.6.
+in the finite Euclidean realization theorem, the geometric lemmas behind
+Proposition 3.6, the triad proposition and the planar lemmas behind Theorems I and IV,
+and the statements of Conjectures 7.1 and 7.2.
 -/
 
 #check EuclideanRips.remark_1_4_strict
@@ -195,3 +196,81 @@ Proposition 3.6.
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms EuclideanRips.proposition_4_1_zerothHomotopy
+
+#check EuclideanRips.proposition_2_3
+/-- info: 'EuclideanRips.proposition_2_3' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.proposition_2_3
+
+#check TopComb.isOneConnected_of_triad_convexCover
+/-- info: 'TopComb.isOneConnected_of_triad_convexCover' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.isOneConnected_of_triad_convexCover
+
+#check EuclideanRips.isOneConnected_projShadow
+/-- info: 'EuclideanRips.isOneConnected_projShadow' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.isOneConnected_projShadow
+
+#check EuclideanRips.theorem_I
+/-- info: 'EuclideanRips.theorem_I' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.theorem_I
+
+#check EuclideanRips.links_two
+/-- info: 'EuclideanRips.links_two' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.links_two
+
+#check EuclideanRips.cycle_le_four
+/-- info: 'EuclideanRips.cycle_le_four' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.cycle_le_four
+
+#check EuclideanRips.exists_crossBoundary_of_links
+/-- info: 'EuclideanRips.exists_crossBoundary_of_links' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.exists_crossBoundary_of_links
+
+#check TopComb.Pseudomanifold.IsNormalPseudomanifold.link_singleton
+/-- info: 'TopComb.Pseudomanifold.IsNormalPseudomanifold.link_singleton' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Pseudomanifold.IsNormalPseudomanifold.link_singleton
+
+#check EuclideanRips.isNormalPseudomanifold_linkPts
+/-- info: 'EuclideanRips.isNormalPseudomanifold_linkPts' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.isNormalPseudomanifold_linkPts
+
+#check EuclideanRips.proposition_6_2
+/-- info: 'EuclideanRips.proposition_6_2' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.proposition_6_2
+
+#check EuclideanRips.theorem_6_3
+/-- info: 'EuclideanRips.theorem_6_3' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.theorem_6_3
+
+#check EuclideanRips.theorem_IV
+/-- info: 'EuclideanRips.theorem_IV' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.theorem_IV
+
+#check EuclideanRips.Conjecture_7_1
+#print EuclideanRips.Conjecture_7_1
+
+#check EuclideanRips.Conjecture_7_2
+#print EuclideanRips.Conjecture_7_2

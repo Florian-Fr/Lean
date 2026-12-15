@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build the paper package (and the packages it requires), check the axioms of the paper's results,
-# and replay the paper's own modules through Lean's kernel. The library it builds on (../../lib) is
-# checked by its own script, ../../lib/scripts/verify.sh (../../scripts/verify-all.sh runs both).
+# and replay the paper's own modules and the library modules written for it through Lean's kernel.
+# The rest of the library (../../lib) is checked by its own script, ../../lib/scripts/verify.sh
+# (../../scripts/verify-all.sh runs both).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -9,7 +10,7 @@ export LAKE_CONFIG="$PWD/../../scripts/lake-cache.toml"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 echo "Toolchain"
 lake env lean --version
-lake build ThickeningsOrbitopes
+lake --wfail build ThickeningsOrbitopes
 echo "Declarations and transitive axioms"
 lake env lean -DwarningAsError=true Audit.lean
 echo "Replaying the paper's modules through Lean's kernel"
@@ -45,5 +46,35 @@ echo "Library declarations and transitive axioms (Section 5)"
 lake env lean -DwarningAsError=true ../../lib/Audit/ThickeningsLinearHomotopy.lean
 echo "Replaying the library modules of Section 5 through Lean's kernel"
 printf '%s\n' "${thickening_maps_modules[@]}" |
+  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+# Shared circle-thickening and orbitope results, including the homotopy equivalences.
+circle_modules=(
+  TopComb.MetricThickening.Circle.Arc
+  TopComb.MetricThickening.Circle.BoundaryRep
+  TopComb.MetricThickening.Circle.CaseTwo
+  TopComb.MetricThickening.Circle.CircleCase
+  TopComb.MetricThickening.Circle.CircleDiameter
+  TopComb.MetricThickening.Circle.Cones
+  TopComb.MetricThickening.Circle.CriticalScale
+  TopComb.MetricThickening.Circle.CubicMax
+  TopComb.MetricThickening.Circle.Defs
+  TopComb.MetricThickening.Circle.Determinant
+  TopComb.MetricThickening.Circle.DiameterCondition
+  TopComb.MetricThickening.Circle.FaceCone
+  TopComb.MetricThickening.Circle.FaceDiameter
+  TopComb.MetricThickening.Circle.Faces
+  TopComb.MetricThickening.Circle.HomotopyType
+  TopComb.MetricThickening.Circle.Inclusion
+  TopComb.MetricThickening.Circle.OddMaps
+  TopComb.MetricThickening.Circle.Orbitope
+  TopComb.MetricThickening.Circle.SignPattern
+  TopComb.MetricThickening.Circle.SphereRetract
+  TopComb.MetricThickening.CircleThickening
+)
+lake --wfail build "${circle_modules[@]/#/+}"
+echo "Library declarations and transitive axioms (circle thickenings and orbitopes)"
+lake env lean -DwarningAsError=true ../../lib/Audit/CircleThickening.lean
+echo "Replaying the circle-thickening and orbitope library modules through Lean's kernel"
+printf '%s\n' "${circle_modules[@]}" |
   lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 echo "Paper verification passed."

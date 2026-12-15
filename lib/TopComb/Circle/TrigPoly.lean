@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 * `TopComb.Circle.trigMomentCurve d t`: the trigonometric moment curve
   `γ̃_{2d}(t) = (cos 2πt, sin 2πt, cos 4πt, sin 4πt, …, cos 2πdt, sin 2πdt)` in `ℝ^{2d}`
-  (Definition 5.3 of arXiv:1410.4336).
+  (Definition 5.3 of arXiv:1410.4336); it has period one (`trigMomentCurve_add_nat`).
 * `TopComb.Circle.homTrigPoly z t = ⟪z, γ̃_{2d}(t)⟫`: the homogeneous trigonometric polynomial of
   degree `d` with coefficient vector `z` (Definition 5.5 of arXiv:1410.4336).
 * `TopComb.Circle.homTrigSpace d`: the space of these functions, the span of the coordinates of
@@ -49,6 +49,19 @@ def trigMomentCurve (d : ℕ) (t : ℝ) : EuclideanSpace ℝ (Fin (2 * d)) :=
   WithLp.toLp 2 fun i =>
     if i.val % 2 = 0 then cos (2 * π * (i.val / 2 + 1 : ℕ) * t)
     else sin (2 * π * (i.val / 2 + 1 : ℕ) * t)
+
+/-- The trigonometric moment curve has period one. -/
+theorem trigMomentCurve_add_nat (d m : ℕ) (t : ℝ) :
+    trigMomentCurve d (t + m) = trigMomentCurve d t := by
+  ext i
+  simp only [trigMomentCurve, PiLp.toLp_apply]
+  have h : 2 * π * ((i.val / 2 + 1 : ℕ) : ℝ) * (t + m) =
+      2 * π * ((i.val / 2 + 1 : ℕ) : ℝ) * t + (((i.val / 2 + 1) * m : ℕ) : ℝ) * (2 * π) := by
+    push_cast
+    ring
+  split_ifs <;> rw [h]
+  · exact cos_add_nat_mul_two_pi _ _
+  · exact sin_add_nat_mul_two_pi _ _
 
 /-- The homogeneous trigonometric polynomial `p_z(t) = ⟪z, γ̃_{2d}(t)⟫` of degree `d`
 (Definition 5.5 of arXiv:1410.4336). -/

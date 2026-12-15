@@ -5,6 +5,7 @@ import TopComb.Rips.Coindex
 import TopComb.Rips.CoverIndex
 import TopComb.Rips.Critical.CircleUpper
 import TopComb.Rips.Critical.SimplexThreshold
+import TopComb.Index.GIndex
 
 /-! # Axiom audit of the library: the Z/2-index, box and Vietoris–Rips complexes
 
@@ -103,3 +104,24 @@ with their guards from that paper's `Audit.lean`. -/
 /-- info: 'TopComb.Rips.cnk_simplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Rips.cnk_simplex
+
+-- The G-index of E_nG is n (Index/GIndex.lean).
+#check TopComb.GIndex.gIndex_E
+
+/-- info: 'TopComb.GIndex.gIndex_E' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.GIndex.gIndex_E
+
+-- Dold: a nonempty k-connected G-space has G-index > k (Index/GIndex.lean).
+#check TopComb.GIndex.natCast_lt_gIndex_of_isConnBelow
+
+/-- info: 'TopComb.GIndex.natCast_lt_gIndex_of_isConnBelow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.GIndex.natCast_lt_gIndex_of_isConnBelow
+
+-- Dold in the form ind_G X >= k + 1 (Index/GIndex.lean).
+#check TopComb.GIndex.natCast_succ_le_gIndex_of_isConnBelow
+
+/-- info: 'TopComb.GIndex.natCast_succ_le_gIndex_of_isConnBelow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.GIndex.natCast_succ_le_gIndex_of_isConnBelow

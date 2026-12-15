@@ -79,7 +79,7 @@ includes the printed case. This convention is confirmed by the author.
 **Closing remarks.** The paper says that the smallest counterexample the construction yields is
 a map `Δ₁₀₀ → ℝ¹⁹` for six faces. `remark_3` gives this map. "Smallest" is stated as
 `remark_3_least`: every `r` and `d` to which the construction applies (`r ≥ 2` not a prime power,
-`d ≥ 3r+1`) have `r ≥ 6`, `d ≥ 19` and `(r−1)(d+1) ≥ 100`.
+`d ≥ 3r+1`) have `r ≥ 6`, `d ≥ 19` and `(r−1)(d+1) ≥ 100`. This reading is confirmed by the author.
 
 **Volovikov and Sarkaria.** The paper recalls after Corollary 3 that a map as in Corollary 3 does
 not exist if `r` is a prime power and `N ≥ (r−1)(d+2)`. In the setting of Corollary 3 the target

@@ -6,8 +6,8 @@
 The package formalizes Theorem 1.9, the bilinear, biskew and configuration-space results of
 Section 2, and the combinatorial obstructions of Section 4. It includes Corollary 2.11, Example
 3.4, Proposition 3.9 in local coordinates, and the exact dimensions of Corollary 4.9 for finite
-complexes and for `ℝP²` paired with a sphere. For the manifold `ℂP²`, it formalizes the upper bound
-of Corollary 4.9(2). Results outside this scope are listed under "Not formalized".
+complexes and for the manifolds `ℝP²` and `ℂP²` paired with a sphere. Results outside this scope
+are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -46,7 +46,7 @@ machine-readable form.
 | Corollary 4.9(1), six-vertex complex | `corollary_4_9_1`, `corollary_4_9_1_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
 | Corollary 4.9(1), manifold `ℝP²` | `corollary_4_9_1_manifold` | [`ProjectiveManifolds.lean`](CoupledEmbeddability/ProjectiveManifolds.lean) |
 | Corollary 4.9(2), nine-vertex complex | `corollary_4_9_2_multiple`, `corollary_4_9_2`, `corollary_4_9_2_lower_multiple`, `corollary_4_9_2_lower_nonmultiple` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
-| Corollary 4.9(2), manifold `ℂP²`, upper bound | `corollary_4_9_2_manifold_upper`, `corollary_4_9_2_manifold_upper_multiple` | [`ProjectiveManifolds.lean`](CoupledEmbeddability/ProjectiveManifolds.lean) |
+| Corollary 4.9(2), manifold `ℂP²` | `corollary_4_9_2_manifold_multiple`, `corollary_4_9_2_manifold`, `corollary_4_9_2_manifold_upper`, `corollary_4_9_2_manifold_upper_multiple` | [`ProjectiveManifolds.lean`](CoupledEmbeddability/ProjectiveManifolds.lean) |
 | Corollary 4.9(3) | `corollary_4_9_3`, `corollary_4_9_3_embedding`, `corollary_4_9_3_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
 | Corollary 4.9(4) | `corollary_4_9_4`, `corollary_4_9_4_embedding`, `corollary_4_9_4_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
 | Corollary 4.9(5), six-vertex complex | `corollary_4_9_5`, `corollary_4_9_5_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
@@ -56,8 +56,7 @@ an embedding `ℝP² × ℝP³ → ℝ⁷` of Akhmetiev–Repovš–Skopenkov; T
 transversality and the strong Whitney embedding theorem; Remark 2.8, which cites a nonsingular
 biskew map of Gitler–Lam; in Section 3, Theorem 3.1, a multijet transversality theorem for smooth
 maps, and Remark 3.2, which applies it; Problem 3.3, a question; Theorem 3.5, a cited theorem of
-Haefliger on smooth embeddings; Conjecture 3.6; for the manifold `ℂP²`, the lower bounds in
-Corollary 4.9(2), which need a continuous injection from `cp2Nine.space` to `ℂP²`.
+Haefliger on smooth embeddings; Conjecture 3.6.
 
 ## Definitions
 
@@ -93,7 +92,8 @@ functions. Their existence predicates require continuous maps. `corollary_2_4` t
 bilinear map and embeddings of the two factors as witnesses for the dimension bound. Exact
 dimensions are expressed by `CoupledAlmostEmbeddable K L d ↔ D ≤ d`, or the corresponding
 embedding or sphere predicate. Thus the statement includes both existence in dimension `D` and
-nonexistence in every smaller dimension. For a complex paired with a sphere, the condition uses
+nonexistence in every smaller dimension. In Corollary 4.9(2), `8⌈k/8⌉` is written `8*(k/8+1)` for
+`8 ∤ k`. For a complex paired with a sphere, the condition uses
 disjoint supports in the complex and distinct sphere points.
 
 **Equivariance and coindex.** Biskew maps change sign under either antipode. Mixed-character
@@ -107,7 +107,10 @@ spaces. `TauCeti.RealProjectiveSpace 2` is the antipodal quotient of `S²`, and
 The maps `rp2Embedding` and `cp2Embedding` embed these spaces into `ℝ⁴` and `ℝ⁸`, respectively,
 and `cp2Embedding7` embeds `ℂP²` into `ℝ⁷`.
 The map `hemiIcosahedronMap` is a continuous injection from `rp2Six.space` to the real projective
-plane.
+plane. The map `KuehnelBanchoff.kuehnelBanchoffMap` from `cp2Nine.space` to the complex projective
+plane is continuous and sends points with disjoint supports to different points
+(`kuehnelBanchoffMap_ne`); this is what a coupled almost-embedding of `cp2Nine` with a sphere
+requires. The paper instead uses that `cp2Nine` triangulates `ℂP²`.
 
 **Local coupled embeddings.** Definitions 3.7 and 3.8 and Proposition 3.9 are stated in local
 coordinates, for maps `f : ℝ^m × ℝ^n → ℝ^d`. `IsLocalCoupledEmbeddingAt f x y` asks for
@@ -149,14 +152,6 @@ are injective; for a compact source, such as a finite complex, a continuous inje
 dimensions, as the paper implicitly does, written as charted spaces modelled on `ℝ^{p+1}` and
 `ℝ^{q+1}`; the spheres are `S^p` and `S^q`. This convention is confirmed by the author.
 
-**Corollary 4.4.** `corollary_4_4` assumes positive simplex dimensions, written as `m+1` and
-`n+1`. The binary condition is on `m,n`, and the target is `ℝ^(m+n)`. This convention is
-confirmed by the author.
-
-**Proposition 4.5.** `proposition_4_5` assumes that `X` is compact Hausdorff, so that the
-continuous injective antipodal-difference slices are topological embeddings. The almost-embedding
-version is stated for finite complexes. This convention is confirmed by the author.
-
 **Proposition 3.9.** The printed definition of a coupled nonsingular map gives two formulations:
 `∂²f/∂x_i∂y_j ≠ 0` for all `i, j` in some local coordinates, and the second derivative nonzero on
 all pairs `(u,0)`, `(0,v)`. The statements `proposition_3_9` and `proposition_3_9_at` use the
@@ -164,12 +159,13 @@ second, which the proof uses. They are stated in local coordinates, for maps tha
 continuously differentiable on an open subset of `ℝ^m × ℝ^n`, where the paper considers smooth
 maps on a product of manifolds. This reading is confirmed by the author.
 
-**Corollary 4.9(1) and (2).** The paper states these dimensions for `ℝP²` and `ℂP²`. The statements
-`corollary_4_9_1`, `corollary_4_9_2_multiple` and `corollary_4_9_2` concern the six- and
-nine-vertex triangulations `rp2Six` and `cp2Nine`. The statement `corollary_4_9_1_manifold` gives
-part (1) for the manifold `ℝP²`. For the manifold `ℂP²`, only the upper bounds are stated:
-`corollary_4_9_2_manifold_upper` gives `8*(k/8+1)`, which is the paper's `8⌈k/8⌉` when `8 ∤ k`,
-and `corollary_4_9_2_manifold_upper_multiple` gives `8q+7` for `k = 8q`.
+**Corollary 4.4.** `corollary_4_4` assumes positive simplex dimensions, written as `m+1` and
+`n+1`. The binary condition is on `m,n`, and the target is `ℝ^(m+n)`. This convention is
+confirmed by the author.
+
+**Proposition 4.5.** `proposition_4_5` assumes that `X` is compact Hausdorff, so that the
+continuous injective antipodal-difference slices are topological embeddings. The almost-embedding
+version is stated for finite complexes. This convention is confirmed by the author.
 
 ## Beyond the paper
 
@@ -189,7 +185,9 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   configuration maps, embedding-space coindex and the two-complex test map;
 * `TopComb.Embedding`: embedding spaces, nonsingular bilinear maps (polynomial and Hurwitz–Radon
   multiplications), nonface constraint maps, the explicit complexes, the stretched moment curve,
-  sphere configurations in manifold charts and the projective-plane embeddings;
+  sphere configurations in manifold charts, the projective-plane embeddings and the continuous
+  maps `hemiIcosahedronMap` and `KuehnelBanchoff.kuehnelBanchoffMap` from the six- and nine-vertex
+  complexes to `ℝP²` and `ℂP²`;
 * `TopComb.Kneser`: `kneserGraph`, `Cx.nonfaces` and the colorability lemmas
   `familyColorable_two_iff` and `familyColorable_zero_iff`;
 * `TopComb.Index.Products.Hopf`: `hopf` and `ramos_mixed`, with the binary-digit criterion

@@ -13,15 +13,17 @@ For `2(n + 1) = 3m + 2e + 1` (so `m` is odd) and `c = n + 1 − e` even, a refer
 hypotheses `IsReference₁` forces a zero of every shielded `D₄`-map on `(S^{n+1})²`
 (`exists_zero_of_isReference₁`; arXiv:1509.02959, Section 4, `ℓ = 1`; arXiv:1502.02975,
 Theorem 5.1).
+The form `exists_zero_of_isReference₁_of_homotopy` uses any `IsJoinHomotopy` from the joined
+reference map to the joined test map, without a sign condition on the test map.
 
-Suppose a shielded `D₄`-map `(F, G)` has no zero. As on `θ₀`, the equivariant homotopy
-`homotopy` from the joined reference map to the joined map of `(F, G)` has a positive margin on
-the non-free part, at time `1`, and at time `0` on the walls of `θ₁`; it is moved by less than a
-fraction of the margin to an equivariant homotopy with no zeros on the corner
-`{x₀ = x₁ = y₀ = 0}` and the three separators `{x₀ = y₀ = 0, y₁ ∈ {0, ±x₁}}` for `t ∈ [0, 1]`
-(each cut out by three linear equations, of dimension `2n + 1` below the dimension `2n + 2` of the
-target). Its degree at time `0` on `θ₁` is divisible by four (`four_dvd_degree_cell₁`, the signs
-of the target from `det_tgtNeg` and `det_tgtSwap`), and by Rouché's comparison and the orientation
+Suppose a `D₄`-map `(F, G)` has no zero. As on `θ₀`, a join homotopy `H` (`IsJoinHomotopy`; for
+shielded maps the homotopy `homotopy`) from the joined reference map to the joined map of `(F, G)`
+has a positive margin on the non-free part, at time `1`, and at time `0` on the walls of `θ₁`; it is
+moved by less than a fraction of the margin to an equivariant homotopy with no zeros on the corner
+`{x₀ = x₁ = y₀ = 0}` and the three separators `{x₀ = y₀ = 0, y₁ ∈ {0, ±x₁}}` for `t ∈ [0, 1]` (each
+cut out by three linear equations, of dimension `2n + 1` below the dimension `2n + 2` of the
+target). Its degree at time `0` on `θ₁` is divisible by four (`four_dvd_degree_cell₁`, the signs of
+the target from `det_tgtNeg` and `det_tgtSwap`), and by Rouché's comparison and the orientation
 transfer (`brouwerDegree_cell₁_eq`) it is `±` the degree in the graph chart, which is `2 mod 4`.
 -/
 
@@ -83,13 +85,15 @@ theorem neg_one_pow_eq_of_mod {a b : ℕ} (h : a % 2 = b % 2) : (-1 : ℤ) ^ a =
   simp
 
 /-- **The contradiction on `θ₁`.** If `2(n + 1) = 3m + 2e + 1`, `n + e` is odd (`c` even), and a
-reference `(φ, ψ)` satisfies `IsReference₁`, then every shielded `D₄`-map `(F, G)` on
-`(S^{n+1})²` has a zero. -/
-theorem exists_zero_of_isReference₁ (hdim : 2 * (n + 1) = 3 * m + 2 * e + 1)
+reference `(φ, ψ)` satisfies `IsReference₁`, then every `D₄`-map `(F, G)` on `(S^{n+1})²`
+with a nonvanishing join homotopy has a zero. This is the relative obstruction argument of
+arXiv:1509.02959, Section 4. -/
+theorem exists_zero_of_isReference₁_of_homotopy (hdim : 2 * (n + 1) = 3 * m + 2 * e + 1)
     (hc : Odd (n + e)) {φ : Pt (n + 1) → Fin m → (Fin 2 → ZMod 2) → ℝ}
     {ψ : Pt (n + 1) → Fin 2 → Fin e → ℝ} (href : IsReference₁ hdim φ ψ)
     {F : Pt (n + 1) → Fin m → (Fin 2 → ZMod 2) → ℝ} {G : Pt (n + 1) → Fin 2 → Fin e → ℝ}
-    (hFG : IsD4Map F G) (hF : IsShielded F) : ∃ x, x ∈ zeroSet F G := by
+    (hFG : IsD4Map F G) {H : ℝ × Amb (n + 1) → Tgt m e}
+    (hH : IsJoinHomotopy φ F ψ G H) : ∃ x, x ∈ zeroSet F G := by
   by_contra hno
   push Not at hno
   have hmodd : Odd m := by
@@ -106,9 +110,8 @@ theorem exists_zero_of_isReference₁ (hdim : 2 * (n + 1) = 3 * m + 2 * e + 1)
     simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.symm_apply_apply] at this
     nlinarith [norm_nonneg (ι x)]
   set D := dihedralAct (n + 1) m e
-  set H := homotopy φ F ψ G
-  have hHc : Continuous H := continuous_homotopy href.isD4Map hFG
-  have hHe : D.Equivariant H := homotopy_equivariant href.isD4Map hFG
+  have hHc : Continuous H := hH.continuous
+  have hHe : D.Equivariant H := hH.equivariant
   set J : Set (Amb (n + 1)) := {z | jn z = 1}
   have hJ : IsCompact J := isCompact_join
   set NF : Set (Amb (n + 1)) := {z | z 0 = 0 ∨ z 1 = 0 ∨ z 1 = z 0 ∨ z 1 = -z 0}
@@ -136,15 +139,14 @@ theorem exists_zero_of_isReference₁ (hdim : 2 * (n + 1) = 3 * m + 2 * e + 1)
   have hQH : ∀ p ∈ Q, H p ≠ 0 := by
     rintro ⟨t, z⟩ ((⟨ht, hz⟩ | ⟨ht, hz, hzW⟩) | ⟨ht, hz, hzNF⟩)
     · rw [mem_singleton_iff] at ht; subst ht
-      rw [show H (1, z) = joinMap F G z from homotopy_one φ F ψ G z]
+      rw [show H (1, z) = joinMap F G z from hH.at_one z]
       intro h0
       exact hno _ ((joinMap_eq_zero_iff hFG.sum_eq_zero hz).1 h0).2
     · rw [mem_singleton_iff] at ht; subst ht
-      rw [show H (0, z) = joinMap φ ψ z from homotopy_zero φ F ψ G z]
+      rw [show H (0, z) = joinMap φ ψ z from hH.at_zero z]
       obtain ⟨a, b, c, d⟩ := hzW
       exact joinMap_ne_zero_of_wall href.isD4Map.sum_eq_zero href.notMem_wall hz a b c d
-    · exact homotopy_ne_zero_of_not_free hm href.isD4Map hFG href.isShielded hF
-        href.notMem_diag hno ht hz hzNF
+    · exact hH.nonfree ht hz hzNF
   obtain ⟨μ, hμ, hμQ⟩ := exists_margin hQ hHc.continuousOn hQH
   set C := (1 + ‖(ι : Tgt m e →L[ℝ] (ℝ × Dom n))‖) *
     (1 + ‖(ι.symm : (ℝ × Dom n) →L[ℝ] Tgt m e)‖)
@@ -370,7 +372,7 @@ theorem exists_zero_of_isReference₁ (hdim : 2 * (n + 1) = 3 * m + 2 * e + 1)
     nlinarith
   have hH0 : (fun u => ι (joinMap φ ψ (chart₁ u))) = fun u => ι (H (0, chart₁ u)) :=
     funext fun u => by rw [show H (0, chart₁ u) = joinMap φ ψ (chart₁ u) from
-      homotopy_zero φ F ψ G _]
+      hH.at_zero _]
   obtain ⟨ε, hε, htr⟩ := brouwerDegree_cell₁_eq hdim ι
   have heq := htr φ ψ href.isD4Map.continuous_F href.isD4Map.continuous_G
     href.isD4Map.sum_eq_zero href.notMem_wall href.regular
@@ -384,5 +386,21 @@ theorem exists_zero_of_isReference₁ (hdim : 2 * (n + 1) = 3 * m + 2 * e + 1)
     · simpa using hfour
   have := (Int.ModEq.dvd hres.symm)
   omega
+
+/-- **The contradiction on `θ₁`.** If `2(n + 1) = 3m + 2e + 1`, `n + e` is odd (`c` even), and a
+reference `(φ, ψ)` satisfies `IsReference₁`, then every shielded `D₄`-map `(F, G)` on
+`(S^{n+1})²` has a zero. -/
+theorem exists_zero_of_isReference₁ (hdim : 2 * (n + 1) = 3 * m + 2 * e + 1)
+    (hc : Odd (n + e)) {φ : Pt (n + 1) → Fin m → (Fin 2 → ZMod 2) → ℝ}
+    {ψ : Pt (n + 1) → Fin 2 → Fin e → ℝ} (href : IsReference₁ hdim φ ψ)
+    {F : Pt (n + 1) → Fin m → (Fin 2 → ZMod 2) → ℝ} {G : Pt (n + 1) → Fin 2 → Fin e → ℝ}
+    (hFG : IsD4Map F G) (hF : IsShielded F) : ∃ x, x ∈ zeroSet F G := by
+  classical
+  by_contra hno
+  push Not at hno
+  have hm : 0 < m := by omega
+  obtain ⟨x, hx⟩ := exists_zero_of_isReference₁_of_homotopy hdim hc href hFG
+    (isJoinHomotopy_shielded hm href.isD4Map hFG href.isShielded hF href.notMem_diag hno)
+  exact hno x hx
 
 end TopComb.Dihedral

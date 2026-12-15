@@ -6,10 +6,11 @@ project:
   description: >-
     A Lean 4 / Mathlib formalization of F. Frick and R. A. Jeffs, "Colorful Words and
     d-Tverberg Complexes" (arXiv:2205.04776): for every d a graph that is not weakly
-    d'-Tverberg for any 1 <= d' <= d (Theorems 1 and 14), weakly d-Tverberg complexes are
-    d-colorfully representable (Theorem 4, one direction, with Lemma 13), Example 5,
-    Proposition 9, Lemma 15, Propositions 16 and 18, the first sentence of Proposition 20, and
-    Remark 6 (general d-word-representable graphs).
+    d'-Tverberg for any 1 <= d' <= d (Theorems 1 and 14), a complex is weakly d-Tverberg if and
+    only if it is d-colorfully representable (Theorem 4, with Lemma 13 and Pór's universality
+    theorem for sequences in general position, Theorem 12), Example 5, Proposition 9, Lemma 15,
+    Propositions 16, 18 and 20, Corollaries 17 and 19, and Remark 6 (general
+    d-word-representable graphs).
     No sorry, no axioms beyond the standard ones and no literature hypotheses.
   authors:
     - "AI coding agents under the direction of Florian Frick"
@@ -25,9 +26,8 @@ sources:
     id: "arXiv:2205.04776"
     type: "article"
     location: >-
-      Version 3 (arXiv:2205.04776v3). Theorems 1 and 14, Theorem 4 (direction "weakly
-      d-Tverberg implies d-colorfully representable"), Example 5, Proposition 9, Lemmas 13 and
-      15, Propositions 16 and 18, the first sentence of Proposition 20, and Remark 6.
+      Version 3 (arXiv:2205.04776v3). Theorems 1, 4, 12 and 14, Example 5, Proposition 9,
+      Lemmas 13 and 15, Propositions 16, 18 and 20, Corollaries 17 and 19, and Remark 6.
     relationship: "formalizes"
     author_endorsement: "participated"
     note: "One of the authors of the paper maintains this repository."
@@ -40,7 +40,9 @@ related_formalizations:
       and the multipartite Kirchberger theorem) and Por/StretchedSeq, StretchedLeading,
       StretchedColorful, LevelGreedy, LevelPair, StretchedBridge, StretchedConverse and
       StretchedTuples (the stretched moment curve, whose minimal Tverberg tuples are exactly
-      the colorful ones).
+      the colorful ones); Por/StablePattern, StablePair, Dominance, DominantTerm,
+      DominantConverse, GenericLinear and TverbergUniversal, with Por/Ramsey, Generic, PLines,
+      Stretch and Universal (Pór's Theorem 1.7 for sequences in general position).
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
@@ -60,11 +62,11 @@ automation:
 
 status:
   scope: >-
-    Theorems 1 and 14, the direction "weakly d-Tverberg implies d-colorfully representable" of
-    Theorem 4 with Lemma 13, Example 5, Proposition 9, Lemma 15, Propositions 16 and 18, the
-    first sentence of Proposition 20, and Remark 6. Not formalized: the converse direction of
-    Theorem 4, Corollaries 17 and 19 and the second sentence of Proposition 20, which use Pór's
-    Theorem 12; Theorem 12 (cited), Definition 10 and Theorem 11; the questions of Section 5.
+    Theorems 1, 4, 12 and 14, Lemma 13, Example 5, Proposition 9, Lemma 15, Propositions 16, 18
+    and 20, Corollaries 17 and 19, and Remark 6. Not formalized: Definition 10 and Theorem 11,
+    which the paper uses to obtain Theorem 12 from Pór's theorem for strong general position
+    (the formal proof of Theorem 12 does not use them); the questions of Section 5, which are
+    open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -72,8 +74,14 @@ status:
     - declaration: ColorfulWords.theorem_1
       file: ColorfulWords/Graph.lean
       sorry_count: 0
+    - declaration: ColorfulWords.theorem_4
+      file: ColorfulWords/Universal.lean
+      sorry_count: 0
     - declaration: ColorfulWords.theorem_4_forward
       file: ColorfulWords/Tverberg.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.theorem_4_backward
+      file: ColorfulWords/Universal.lean
       sorry_count: 0
     - declaration: ColorfulWords.example_5
       file: ColorfulWords/Example.lean
@@ -87,6 +95,9 @@ status:
     - declaration: ColorfulWords.proposition_9
       file: ColorfulWords/Tverberg.lean
       sorry_count: 0
+    - declaration: ColorfulWords.theorem_12
+      file: ColorfulWords/Universal.lean
+      sorry_count: 0
     - declaration: ColorfulWords.lemma_13
       file: ColorfulWords/Tverberg.lean
       sorry_count: 0
@@ -99,11 +110,20 @@ status:
     - declaration: ColorfulWords.proposition_16
       file: ColorfulWords/Propositions.lean
       sorry_count: 0
+    - declaration: ColorfulWords.corollary_17
+      file: ColorfulWords/Universal.lean
+      sorry_count: 0
     - declaration: ColorfulWords.proposition_18
       file: ColorfulWords/Tverberg.lean
       sorry_count: 0
+    - declaration: ColorfulWords.corollary_19
+      file: ColorfulWords/Universal.lean
+      sorry_count: 0
     - declaration: ColorfulWords.proposition_20
       file: ColorfulWords/Propositions.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.proposition_20_tverberg
+      file: ColorfulWords/Universal.lean
       sorry_count: 0
 
 fidelity:
@@ -116,17 +136,23 @@ fidelity:
     Theorem 14 holds for every d and every n >= 2 with 2^n > binom(K(n), (d+2)^2); it assumes
     n >= 2, a convention confirmed by the author; for d' < d the formal proof uses Proposition
     20. Lemma 15 is stated for nonempty tau, a convention confirmed by the author; its formal
-    proof is the geometric argument sketched in Section 5. Proposition 16 takes the complex
-    generated by a finite family of m sets. Beyond the paper: Proposition 16 for m <= d + 1
-    facets, monotonicity of colorful representability in d, and colorful subwords as
+    proof is the geometric argument sketched in Section 5. Proposition 16 and Corollaries 17
+    and 19 take the complex generated by a finite family of m sets. Theorem 4 assumes d >= 1, and
+    the second sentence of Proposition 20 assumes d >= 1, as the paper implicitly does (R^0 is a
+    single point, so every complex is weakly 0-Tverberg), a convention confirmed by the author.
+    Theorem 12 gives one N for all numbers r >= 1 of parts at once, for injective sequences whose
+    set of points is in general position; its formal proof follows Pór's argument with his
+    dominance in place of strong general position, without Definition 10 and Theorem 11; this
+    version is confirmed by the author. Beyond
+    the paper: Proposition 16 for m <= d + 1 facets, monotonicity of colorful representability in d, and colorful subwords as
     intersecting convex hulls.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    The statements were compared against arXiv v3. Audit.lean (23 guards) checks the transitive
-    axioms; scripts/verify.sh builds the package and replays the twenty-seven modules of this
-    paper (eight in the package, nineteen in the library) through Lean's kernel.
+    The statements were compared against arXiv v3. Audit.lean (30 guards) checks the transitive
+    axioms; scripts/verify.sh builds the package and replays the forty modules of this paper
+    (nine in the package, thirty-one in the library) through Lean's kernel.
 
 alignment:
   namespace: "ColorfulWords"
@@ -142,8 +168,15 @@ alignment:
       status: "proved"
       note: "Lemma 13 on the stretched moment curve of the library."
     - source: "Theorem 4, d-colorfully representable implies weakly d-Tverberg"
-      status: "not-formalized"
-      note: "Needs Pór's Theorem 12."
+      lean: "theorem_4_backward"
+      module: "ColorfulWords/Universal.lean"
+      status: "proved"
+      note: "For d >= 1; Theorem 12 and Lemma 13."
+    - source: "Theorem 4"
+      lean: "theorem_4"
+      module: "ColorfulWords/Universal.lean"
+      status: "proved"
+      note: "For d >= 1."
     - source: "Example 5"
       lean: "example_5"
       module: "ColorfulWords/Example.lean"
@@ -165,9 +198,18 @@ alignment:
       module: "ColorfulWords/Tverberg.lean"
       status: "proved"
       note: "From TopComb.exists_isTverbergTuple_card_le."
-    - source: "Theorems 11 and 12"
+    - source: "Definition 10 and Theorem 11"
       status: "not-formalized"
-      note: "Theorem 12 is Pór's universality theorem (cited); Theorem 11 serves only to state it."
+      note: >-
+        The paper uses them to obtain Theorem 12 from Pór's theorem for strong general position;
+        the formal proof of Theorem 12 does not use them.
+    - source: "Theorem 12"
+      lean: "theorem_12"
+      module: "ColorfulWords/Universal.lean"
+      status: "proved"
+      note: >-
+        One N for all numbers r >= 1 of parts, for injective sequences whose set of points is in
+        general position; from TopComb.exists_subseq_isColorfulTuple_iff.
     - source: "Lemma 13"
       lean: "lemma_13"
       module: "ColorfulWords/Tverberg.lean"
@@ -188,20 +230,27 @@ alignment:
       lean: "proposition_16"
       module: "ColorfulWords/Propositions.lean"
       status: "proved"
-    - source: "Corollaries 17 and 19"
-      status: "not-formalized"
-      note: "Need the converse direction of Theorem 4."
+    - source: "Corollary 17"
+      lean: "corollary_17"
+      module: "ColorfulWords/Universal.lean"
+      status: "proved"
     - source: "Proposition 18"
       lean: "proposition_18"
       module: "ColorfulWords/Tverberg.lean"
+      status: "proved"
+    - source: "Corollary 19"
+      lean: "corollary_19"
+      module: "ColorfulWords/Universal.lean"
       status: "proved"
     - source: "Proposition 20, first sentence"
       lean: "proposition_20"
       module: "ColorfulWords/Propositions.lean"
       status: "proved"
     - source: "Proposition 20, second sentence"
-      status: "not-formalized"
-      note: "Needs the converse direction of Theorem 4."
+      lean: "proposition_20_tverberg"
+      module: "ColorfulWords/Universal.lean"
+      status: "proved"
+      note: "For d >= 1."
 
 acknowledgements: >-
   The formalization builds on Mathlib, TauCeti and the shared library TopComb of this

@@ -1,6 +1,7 @@
 module
 
 public import RandomInvolution.ZtildeHomology
+public import RandomInvolution.ZHomology
 public import RandomInvolution.Theorem17Singular
 
 @[expose] public section
@@ -15,7 +16,10 @@ The problems that arXiv:2210.11316 leaves open, stated as propositions.
   Theorem 9 holds with integer coefficients;
 * `QuestionMissingGroup`: the second question of §8, whether `H_{2d−1}(Z̃; ℚ) = 0`, and its
   positive answer `questionMissingGroup_true`, from Theorem 17 for `α < 1/d`
-  (`theorem_17_hZero`, Garland's method).
+  (`theorem_17_hZero`, Garland's method);
+* `QuestionTheorem26Upper`, `QuestionTheorem26Shift`: two questions on the degrees in which the
+  homology of `Z̃(G)` and `Z(G)` vanishes for `α > 1/(d + 1)` (compare Theorem 26,
+  `theorem_26_not_hZero`, `theorem_26_weak` and `theorem_26_large`).
 
 Question 29 is `Question29` in `RandomInvolution/Bipartite.lean`. Homology is the reduced simplicial
 homology of the face family `ztFaces G` of `Z̃(G)` (`TopComb.SetChain.HZero`), as in `theorem_9_4`.
@@ -59,5 +63,23 @@ theorem questionMissingGroup_true : QuestionMissingGroup := by
   exact ((theorem_17_hZero hd hα0 (one_le_dα_lt hd hα)).mono fun _ G h => by
     rw [← zt_eq_ztFaces]
     exact h.2).whp
+
+/-- **Vanishing in degree `2d + 2` for `(4d + 6)/(4d² + 8d + 5) ≤ α < 1/d`.** For `d ≥ 1` and
+`(4d + 6)/(4d² + 8d + 5) ≤ α < 1/d`, do `H̃_k(Z̃(G); ℤ) = 0` and `H̃_k(Z(G); ℤ) = 0` hold for all
+`k ≥ 2d + 2` with high probability? For `1/(d + 1) < α < (4d + 6)/(4d² + 8d + 5)` both groups are
+nonzero in degree `2d + 2` with high probability (`theorem_26_not_hZero`); for `α > 1/(d + 1)`
+both vanish for `k ≥ 3d + 3` (`theorem_26_weak`), and for `α > max(1/d, 2/(d + 2))` for
+`k ≥ 2d + 2` (`theorem_26_large`). Stated as a question, without a claim. -/
+def QuestionTheorem26Upper : Prop :=
+  ∀ d : ℕ, 1 ≤ d → ∀ α : ℝ, (4 * (d : ℝ) + 6) / (4 * (d : ℝ) ^ 2 + 8 * d + 5) ≤ α →
+    α < 1 / (d : ℝ) → WHP (pw α) fun _ G => ∀ k, 2 * d + 2 ≤ k →
+      SetChain.HZero ℤ (ztFaces G) k ∧ SetChain.HZero ℤ (zFaces G) k
+
+/-- **Vanishing from degree `2d + 3`.** For `d ≥ 1` and `α > 1/(d + 1)`, does
+`H̃_k(Z̃(G); ℤ) = 0` hold for all `k ≥ 2d + 3` with high probability? Stated as a question, without
+a claim. -/
+def QuestionTheorem26Shift : Prop :=
+  ∀ d : ℕ, 1 ≤ d → ∀ α : ℝ, 1 / ((d : ℝ) + 1) < α →
+    WHP (pw α) fun _ G => ∀ k, 2 * d + 3 ≤ k → SetChain.HZero ℤ (ztFaces G) k
 
 end RandomInvolution

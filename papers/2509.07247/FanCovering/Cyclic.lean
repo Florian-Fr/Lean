@@ -25,34 +25,40 @@ open Set TopComb TopComb.Examples
 namespace FanCovering
 
 /-- The parameters of a set of indices on the moment curve. -/
-private def params {M : ℕ} (S : Finset (Fin (M + 1))) : Finset ℝ :=
+def momentParams {M : ℕ} (S : Finset (Fin (M + 1))) : Finset ℝ :=
   S.image fun i : Fin (M + 1) => ((i : ℕ) : ℝ)
 
-private theorem image_point_params {e M : ℕ} (S : Finset (Fin (M + 1))) :
+theorem image_point_momentParams {e M : ℕ} (S : Finset (Fin (M + 1))) :
     (fun i : Fin (M + 1) => MomentCurve.point e ((i : ℕ) : ℝ)) '' ↑S =
-      MomentCurve.point e '' ↑(params S) := by
-  rw [params, Finset.coe_image, Set.image_image]
+      MomentCurve.point e '' ↑(momentParams S) := by
+  rw [momentParams, Finset.coe_image, Set.image_image]
 
-private theorem disjoint_params {M : ℕ} {S T : Finset (Fin (M + 1))} (h : Disjoint S T) :
-    Disjoint (params S) (params T) := by
-  rw [params, params, Finset.disjoint_image (fun i j hij => Fin.ext (by exact_mod_cast hij))]
+theorem disjoint_momentParams {M : ℕ} {S T : Finset (Fin (M + 1))} (h : Disjoint S T) :
+    Disjoint (momentParams S) (momentParams T) := by
+  rw [momentParams, momentParams,
+    Finset.disjoint_image (fun i j hij => Fin.ext (by exact_mod_cast hij))]
   exact h
 
-/-- Theorem 1.1 for `d = e + 1`, from Theorem 1.2 with the points on the moment curve. -/
-private theorem theorem_1_1_succ {e M : ℕ} (C : AntipodalCover (e + 1) M) :
+/-- A Radon pair `(S, T)` of the points `γ(0), …, γ(M)` on the moment curve in `ℝᵉ` contains
+alternating indices: `i 0 < ⋯ < i (e + 1)` with `i k` in `S` for even `k` and in `T` for odd `k`,
+or the other way round (`MomentCurve.exists_strictMono_alternating` for the parameters). -/
+theorem exists_strictMono_alternating_index {e M : ℕ} {S T : Finset (Fin (M + 1))}
+    (hST : Disjoint S T)
+    (hmeet : (convexHull ℝ ((fun i : Fin (M + 1) => MomentCurve.point e ((i : ℕ) : ℝ)) '' ↑S) ∩
+      convexHull ℝ ((fun i : Fin (M + 1) => MomentCurve.point e ((i : ℕ) : ℝ)) '' ↑T)).Nonempty) :
     ∃ i : Fin (e + 2) → Fin (M + 1), StrictMono i ∧
-      ∃ y, ∀ j : Fin (e + 2), (if Even (j : ℕ) then -y else y) ∈ C.A (i j) := by
-  classical
-  obtain ⟨S, T, hST, hmeet, y, hyS, hyT⟩ :=
-    theorem_1_2 C fun i => MomentCurve.point e ((i : ℕ) : ℝ)
-  rw [image_point_params, image_point_params] at hmeet
+      (((∀ k : Fin (e + 2), Even (k : ℕ) → i k ∈ S) ∧
+          ∀ k : Fin (e + 2), ¬ Even (k : ℕ) → i k ∈ T) ∨
+        ((∀ k : Fin (e + 2), Even (k : ℕ) → i k ∈ T) ∧
+          ∀ k : Fin (e + 2), ¬ Even (k : ℕ) → i k ∈ S)) := by
+  rw [image_point_momentParams, image_point_momentParams] at hmeet
   obtain ⟨t, ht, halt, -⟩ :=
-    MomentCurve.exists_strictMono_alternating (disjoint_params hST) hmeet
+    MomentCurve.exists_strictMono_alternating (disjoint_momentParams hST) hmeet
   -- each parameter `t k` is an index in `S` or in `T`
   have hidx : ∀ k, ∃ i : Fin (M + 1), ((i : ℕ) : ℝ) = t k ∧
-      (t k ∈ params S → i ∈ S) ∧ (t k ∈ params T → i ∈ T) := by
+      (t k ∈ momentParams S → i ∈ S) ∧ (t k ∈ momentParams T → i ∈ T) := by
     intro k
-    have hk : t k ∈ params S ∨ t k ∈ params T := by
+    have hk : t k ∈ momentParams S ∨ t k ∈ momentParams T := by
       rcases halt with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> by_cases hk : Even (k : ℕ)
       exacts [Or.inl (h1 k hk), Or.inr (h2 k hk), Or.inr (h1 k hk), Or.inl (h2 k hk)]
     have hinj : ∀ i j : Fin (M + 1), ((i : ℕ) : ℝ) = ((j : ℕ) : ℝ) → i = j :=
@@ -73,14 +79,27 @@ private theorem theorem_1_1_succ {e M : ℕ} (C : AntipodalCover (e + 1) M) :
     exact Fin.lt_def.2 (by exact_mod_cast h)
   refine ⟨i, hmono, ?_⟩
   rcases halt with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · exact Or.inl ⟨fun k hk => hiS k (h1 k hk), fun k hk => hiT k (h2 k hk)⟩
+  · exact Or.inr ⟨fun k hk => hiT k (h1 k hk), fun k hk => hiS k (h2 k hk)⟩
+
+/-- Theorem 1.1 for `d = e + 1`, from Theorem 1.2 with the points on the moment curve. -/
+private theorem theorem_1_1_succ {e M : ℕ} (C : AntipodalCover (e + 1) M) :
+    ∃ i : Fin (e + 2) → Fin (M + 1), StrictMono i ∧
+      ∃ y, ∀ j : Fin (e + 2), (if Even (j : ℕ) then -y else y) ∈ C.A (i j) := by
+  classical
+  obtain ⟨S, T, hST, hmeet, y, hyS, hyT⟩ :=
+    theorem_1_2 C fun i => MomentCurve.point e ((i : ℕ) : ℝ)
+  obtain ⟨i, hmono, halt⟩ := exists_strictMono_alternating_index hST hmeet
+  refine ⟨i, hmono, ?_⟩
+  rcases halt with ⟨h1, h2⟩ | ⟨h1, h2⟩
   · refine ⟨-y, fun j => ?_⟩
     by_cases hj : Even (j : ℕ)
-    · simp only [hj, ↓reduceIte, neg_neg]; exact hyS _ (hiS j (h1 j hj))
-    · simp only [hj, ↓reduceIte]; exact hyT _ (hiT j (h2 j hj))
+    · simp only [hj, ↓reduceIte, neg_neg]; exact hyS _ (h1 j hj)
+    · simp only [hj, ↓reduceIte]; exact hyT _ (h2 j hj)
   · refine ⟨y, fun j => ?_⟩
     by_cases hj : Even (j : ℕ)
-    · simp only [hj, ↓reduceIte]; exact hyT _ (hiT j (h1 j hj))
-    · simp only [hj, ↓reduceIte]; exact hyS _ (hiS j (h2 j hj))
+    · simp only [hj, ↓reduceIte]; exact hyT _ (h1 j hj)
+    · simp only [hj, ↓reduceIte]; exact hyS _ (h2 j hj)
 
 /-- **Theorem 1.1 (Fan).** Let `A₁, …, A_m ⊆ Sᵈ` be closed with `Aᵢ ∩ (−Aᵢ) = ∅` whose copies
 `±Aᵢ` cover `Sᵈ` (here `m = M + 1`). Then there are indices `i₁ < i₂ < ⋯ < i_{d+1}` with

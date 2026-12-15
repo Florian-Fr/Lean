@@ -120,7 +120,7 @@ particular for every proper face when `0` is an interior point of `P`, and keeps
 
 **Theorem 1.2.** The separated half (`theorem_1_2_sep`) assumes `d ≥ 2`, as the paper implicitly
 does (Theorem 4.1, used in its proof, is stated for `d ≥ 2`); for `d = 1` the printed bound
-`(d² − d) ν(H)` is `0`.
+`(d² − d) ν(H)` is `0`. This convention is confirmed by the author.
 
 **Theorem 1.3(2).** The printed statement sets `F = ⋃_{i=1}^{k+1} F_i` and assumes `τ(F_i) > kd`
 for `i ∈ [k+1]`; the formalization uses the intended `F = ⋃_{i=1}^{kd+1} F_i` with `τ(F_i) > kd`
@@ -129,7 +129,7 @@ does. This reading is confirmed by the author.
 
 **Theorem 4.1.** `theorem_4_1` assumes that `H` has no empty edge (`HasNonemptyEdges`), as the
 paper implicitly does; Mathlib's `Hypergraph` admits the empty edge, on which a fractional
-matching is unconstrained.
+matching is unconstrained. This convention is confirmed by the author.
 
 ## Beyond the paper
 

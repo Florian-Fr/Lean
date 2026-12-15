@@ -411,6 +411,24 @@ info: 'CoupledEmbeddability.corollary_4_9_2_manifold_upper_multiple' depends on 
 #guard_msgs (whitespace := lax) in
 #print axioms CoupledEmbeddability.corollary_4_9_2_manifold_upper_multiple
 
+#check CoupledEmbeddability.corollary_4_9_2_manifold_multiple
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_2_manifold_multiple' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_2_manifold_multiple
+
+#check CoupledEmbeddability.corollary_4_9_2_manifold
+
+/--
+info: 'CoupledEmbeddability.corollary_4_9_2_manifold' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corollary_4_9_2_manifold
+
 #check CoupledEmbeddability.corollary_4_9_3
 
 /--

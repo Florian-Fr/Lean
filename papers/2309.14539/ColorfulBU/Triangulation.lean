@@ -1,8 +1,7 @@
 module
 
 public import ColorfulBU.Basic
-public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Compact
-public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
+public import TopComb.Simplicial.CSTriangulation
 public import Mathlib.Order.Preorder.Finite
 
 @[expose] public section
@@ -10,9 +9,10 @@ public import Mathlib.Order.Preorder.Finite
 /-!
 # Antipodal labels on centrally symmetric triangulations
 
-A centrally symmetric triangulation is an abstract complex with a simplicial map inducing the
-antipodal involution under a homeomorphism with a sphere. Barycentric interpolation of its signed
-vertex labels gives the alternative of Theorem 3.1 of arXiv:2309.14539.
+A centrally symmetric triangulation (`TopComb.CSTriangulation`) is an abstract complex with a
+simplicial map inducing the antipodal involution under a homeomorphism with a sphere.
+Barycentric interpolation of its signed vertex labels gives the alternative of Theorem 3.1 of
+arXiv:2309.14539.
 -/
 
 noncomputable section
@@ -22,21 +22,6 @@ open Set Finset TopComb TopComb.Examples AbstractSimplicialComplex
 attribute [local instance] Classical.decEq
 
 namespace ColorfulBU
-
-/-- A triangulation whose simplicial symmetry corresponds to the antipodal map of `Sᵈ`,
-as in Section 2 of arXiv:2309.14539. -/
-structure CSTriangulation (d : ℕ) (V : Type*) where
-  K : AbstractSimplicialComplex V
-  ι : PreAbstractSimplicialComplex.SimplicialMap K.toPreAbstractSimplicialComplex
-    K.toPreAbstractSimplicialComplex
-  h : K.Realization ≃ₜ Sphere d
-  equivariant : ∀ x, h (ι.realizationMap x) = -h x
-
-/-- A triangulation of a sphere has finitely many vertices. -/
-theorem CSTriangulation.finite_vertices {d : ℕ} {V : Type*} (T : CSTriangulation d V) :
-    Finite V := by
-  let : CompactSpace T.K.Realization := T.h.symm.compactSpace
-  exact (compactSpace_realization_iff_finite T.K).mp inferInstance
 
 /-- The labels `±1, …, ±(d+1)`: index `i` represents absolute label `i.val + 1`,
 and `true` denotes the positive sign. -/

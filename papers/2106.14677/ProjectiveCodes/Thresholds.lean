@@ -38,7 +38,7 @@ theorem coindexGE_sphereThickening (d : ℕ) {δ : ℝ} (hδ : 0 ≤ δ) :
     (MetricThickening.isometry_dirac hδ).continuous.comp
       (GeoSphere.homeomorph d).symm.continuous⟩, fun x => ?_⟩
   apply MetricThickening.ext
-  simp [sphereInv, Finsupp.mapDomain_single]
+  simp [sphereInv, MetricThickening.sphereInv, Finsupp.mapDomain_single]
 
 /-- `ind(S^d_δ) ≥ d` for `0 ≤ δ < π` (Remarks 3.1 and 6.2 of arXiv:2106.14677). -/
 theorem le_cohomIndex_sphereThickening (d : ℕ) {δ : ℝ} (h0 : 0 ≤ δ) (hpi : δ < π) :

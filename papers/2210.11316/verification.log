@@ -1,18 +1,6 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [9439/9787] Built RandomInvolution.Connectivity (1.7s)
-✔ [10473/10513] Built RandomInvolution.BorsukUlam (2.2s)
-✔ [10478/10513] Built RandomInvolution.ZtildeHomology (1.6s)
-✔ [10480/10513] Built RandomInvolution.LinkLaw (3.1s)
-✔ [10481/10519] Built RandomInvolution.Consequences (1.0s)
-✔ [10493/10519] Built RandomInvolution.ZHomology (2.2s)
-✔ [10500/10519] Built RandomInvolution.CommonLink (2.2s)
-✔ [10501/10519] Built RandomInvolution.TwoParameter (5.2s)
-✔ [10507/10519] Built RandomInvolution.Theorem9 (1.8s)
-✔ [10509/10741] Built RandomInvolution.Bipartite (15s)
-✔ [11314/11326] Built RandomInvolution.LinkGap (16s)
-✔ [11322/11326] Built RandomInvolution.OpenProblems (1.5s)
-Build completed successfully (11326 jobs).
+Build completed successfully (11408 jobs).
 Declarations and transitive axioms
 RandomInvolution.faces_sepData {V : Type} (G : SimpleGraph V) :
   (TopComb.FlagComplex.complex (RandomInvolution.sepData G) ⋯).faces =
@@ -154,6 +142,13 @@ RandomInvolution.lemma_18 {c : ℝ} (hc : 0 < c) {p₀ p₁ : ℕ → ↑unitInt
   (hp : ∀ᶠ (n : ℕ) in Filter.atTop, ↑n ^ c ≤ ↑n * ↑(p₀ n) * ↑(p₁ n)) {ε : ℝ} (hε : 0 < ε) :
   TopComb.RandomGraph.SuperPolySmall fun n =>
     (RandomInvolution.twoParam n (p₀ n) (p₁ n)).real {G | ¬TopComb.Spectral.HasGap G (1 - ε)}
+RandomInvolution.lemma_18_connected {c : ℝ} (hc : 0 < c) {p₀ p₁ : ℕ → ↑unitInterval}
+  (hp : ∀ᶠ (n : ℕ) in Filter.atTop, ↑n ^ c ≤ ↑n * ↑(p₀ n) * ↑(p₁ n)) :
+  TopComb.RandomGraph.SuperPolySmall fun n =>
+    ∑ τ,
+      (∏ w, RandomInvolution.keepWeight (p₀ n) (τ w)) *
+        (SimpleGraph.binomialRandom (Fin n) (p₁ n)).real
+          {G | ¬(SimpleGraph.induce (↑(RandomInvolution.kept τ)) G).Connected}
 RandomInvolution.twoParam_real (n : ℕ) (p₀ p₁ : ↑unitInterval) (E : Set (SimpleGraph (Fin n))) :
   (RandomInvolution.twoParam n p₀ p₁).real E =
     ∑ τ,
@@ -363,6 +358,8 @@ RandomInvolution.zfaces_cycleGraph_five :
   RandomInvolution.Zfaces (SimpleGraph.cycleGraph 5) = RandomInvolution.generated RandomInvolution.mobiusFacets
 RandomInvolution.zfaces_k6MinusC5 :
   RandomInvolution.Zfaces RandomInvolution.k6MinusC5 = RandomInvolution.generated RandomInvolution.rp2Facets
+RandomInvolution.zpoints_k6MinusC5_homeomorph :
+  Nonempty (↑(RandomInvolution.Zpoints RandomInvolution.k6MinusC5) ≃ₜ TauCeti.RealProjectiveSpace 2)
 RandomInvolution.real_cross_eq_zero {n m : ℕ} (p : ↑unitInterval) (U : Finset (Fin n)) (W : Finset (Fin m)) :
   (SimpleGraph.binomialRandom (Fin (n + m)) p).real {G | RandomInvolution.cross G U W = 0} =
     (1 - ↑p) ^ (U.card * W.card)
@@ -414,6 +411,24 @@ def RandomInvolution.QuestionIntegerVanishing : Prop :=
           TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
             (∀ k ≤ 2 * d - 2, TopComb.SetChain.HZero ℤ (RandomInvolution.ztFaces G) k) ∧
               TopComb.SetChain.HZero ℤ (RandomInvolution.ztFaces G) (2 * d)
+def RandomInvolution.QuestionTheorem26Upper : Prop :=
+∀ (d : ℕ),
+  1 ≤ d →
+    ∀ (α : ℝ),
+      (4 * ↑d + 6) / (4 * ↑d ^ 2 + 8 * ↑d + 5) ≤ α →
+        α < 1 / ↑d →
+          TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+            ∀ (k : ℕ),
+              2 * d + 2 ≤ k →
+                TopComb.SetChain.HZero ℤ (RandomInvolution.ztFaces G) k ∧
+                  TopComb.SetChain.HZero ℤ (RandomInvolution.zFaces G) k
+def RandomInvolution.QuestionTheorem26Shift : Prop :=
+∀ (d : ℕ),
+  1 ≤ d →
+    ∀ (α : ℝ),
+      1 / (↑d + 1) < α →
+        TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+          ∀ (k : ℕ), 2 * d + 3 ≤ k → TopComb.SetChain.HZero ℤ (RandomInvolution.ztFaces G) k
 def RandomInvolution.QuestionMissingGroup : Prop :=
 ∀ (d : ℕ),
   1 ≤ d →
@@ -762,6 +777,46 @@ RandomInvolution.theorem_1_3 {α : ℝ} {d : ℕ} (hd : 1 ≤ d) (hα0 : 0 < α)
         k + 1 ≤ 2 * d - 2 →
           ∀ (y : ↑(RandomInvolution.Zpoints G)),
             IsAddTorsion (Additive (HomotopyGroup.Pi (k + 1) (↑(RandomInvolution.Zpoints G)) y))
+RandomInvolution.linkedCones_balanced (d : ℕ) (U : Finset (Fin (4 * d + 6))) :
+  (4 * d + 6) * TopComb.RandomGraph.eIn (RandomInvolution.linkedCones d) U ≤ (4 * d ^ 2 + 8 * d + 5) * U.card
+RandomInvolution.not_hZero_of_goodCopy.{u_2} {V : Type} [LinearOrder V] [Fintype V] {G : SimpleGraph V} {d : ℕ}
+  {e : Fin (4 * d + 6) ↪o V} (h : RandomInvolution.GoodCopy G d e) (R : Type u_2) [CommRing R] [Nontrivial R] :
+  ¬TopComb.SetChain.HZero R (RandomInvolution.ztFaces G) (2 * d + 2) ∧
+    ¬TopComb.SetChain.HZero R (RandomInvolution.zFaces G) (2 * d + 2)
+RandomInvolution.linkedCones_collapsesTo (d : ℕ) :
+  (TopComb.CliqueConn.cliqueCx (RandomInvolution.linkedCones d) Set.univ).CollapsesTo
+    (PreAbstractSimplicialComplex.point (RandomInvolution.apexA d))
+RandomInvolution.theorem_26_example (d : ℕ) :
+  (TopComb.CliqueConn.cliqueCx (RandomInvolution.linkedCones d) Set.univ).CollapsesTo
+      (PreAbstractSimplicialComplex.point (RandomInvolution.apexA d)) ∧
+    ¬TopComb.SetChain.HZero ℤ (RandomInvolution.ztFaces (RandomInvolution.linkedCones d)) (2 * d + 2) ∧
+      ¬TopComb.SetChain.HZero ℤ (RandomInvolution.zFaces (RandomInvolution.linkedCones d)) (2 * d + 2)
+RandomInvolution.whp_goodCopy {d : ℕ} {α : ℝ} (hα1 : 1 < α * (↑d + 1))
+  (hα : α * (4 * ↑d ^ 2 + 8 * ↑d + 5) < 4 * ↑d + 6) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G => ∃ e, RandomInvolution.GoodCopy G d e
+RandomInvolution.theorem_26_not_hZero {d : ℕ} {α : ℝ} (hα1 : 1 < α * (↑d + 1))
+  (hα : α * (4 * ↑d ^ 2 + 8 * ↑d + 5) < 4 * ↑d + 6) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+    ∀ (R : Type) [inst : CommRing R] [Nontrivial R],
+      ¬TopComb.SetChain.HZero R (RandomInvolution.ztFaces G) (2 * d + 2) ∧
+        ¬TopComb.SetChain.HZero R (RandomInvolution.zFaces G) (2 * d + 2)
+RandomInvolution.theorem_2_5 {d : ℕ} {α : ℝ} (hα1 : 1 < α * (↑d + 1)) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    ∀ (q : ℕ), d + 1 ≤ q → TopComb.SetChain.HZero ℤ (TopComb.SetChain.cliqueFaces G Finset.univ) q
+RandomInvolution.hZero_of_hereditary {V : Type} [Fintype V] [LinearOrder V] {R : Type} [CommRing R] {G : SimpleGraph V}
+  {ω d : ℕ} (hX : ∀ (W : Finset V) (q : ℕ), d + 1 ≤ q → TopComb.SetChain.HZero R (TopComb.SetChain.cliqueFaces G W) q)
+  (hω : ∀ (σ : Finset V), G.IsClique ↑σ → σ.card ≤ ω) {k : ℕ} (hk : ω + d + 1 ≤ k) :
+  TopComb.SetChain.HZero R (RandomInvolution.ztFaces G) k ∧ TopComb.SetChain.HZero R (RandomInvolution.zFaces G) k
+RandomInvolution.theorem_26_weak {d : ℕ} {α : ℝ} (hα1 : 1 < α * (↑d + 1)) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+    ∀ (k : ℕ),
+      3 * d + 3 ≤ k →
+        TopComb.SetChain.HZero ℤ (RandomInvolution.ztFaces G) k ∧ TopComb.SetChain.HZero ℤ (RandomInvolution.zFaces G) k
+RandomInvolution.theorem_26_large {d : ℕ} (hd : 1 ≤ d) {α : ℝ} (hα1 : 1 < α * ↑d) (hα2 : 2 < α * (↑d + 2)) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
+    ∀ (k : ℕ),
+      2 * d + 2 ≤ k →
+        TopComb.SetChain.HZero ℤ (RandomInvolution.ztFaces G) k ∧ TopComb.SetChain.HZero ℤ (RandomInvolution.zFaces G) k
 Replaying the paper's modules through Lean's kernel
 replaying RandomInvolution.AuxModel
 replaying RandomInvolution.Bipartite
@@ -780,20 +835,24 @@ replaying RandomInvolution.Lemma16
 replaying RandomInvolution.Lemma16Asymptotic
 replaying RandomInvolution.LinkGap
 replaying RandomInvolution.LinkLaw
+replaying RandomInvolution.LinkedCones
+replaying RandomInvolution.LinkedConesRandom
 replaying RandomInvolution.OpenProblems
 replaying RandomInvolution.PiComplex
 replaying RandomInvolution.Quotient
 replaying RandomInvolution.RationalHomotopy
 replaying RandomInvolution.Theorem17
 replaying RandomInvolution.Theorem17Singular
+replaying RandomInvolution.Theorem26Weak
 replaying RandomInvolution.Theorem28
 replaying RandomInvolution.Theorem9
 replaying RandomInvolution.Theorem9Rational
+replaying RandomInvolution.Triangulations
 replaying RandomInvolution.TwoParameter
 replaying RandomInvolution.ZHomology
 replaying RandomInvolution.ZtildeHomology
 Library: the nerve theorem for connectivity and clique complexes
-Build completed successfully (9358 jobs).
+Build completed successfully (9360 jobs).
 TopComb.isConnBelow_poly_biSup_of_antiRel.{u_1} {α : Type} {ι : Type u_1} [DecidableEq ι] {anti : ι → ι → Prop}
   [DecidableRel anti] (ha : TopComb.NerveConn.AntiRel anti) (X : ι → PreAbstractSimplicialComplex α)
   (hX : ∀ (i j : ι), anti i j → X i ⊓ X j = ⊥) (c : ℕ) (S : Finset ι)
@@ -832,6 +891,9 @@ TopComb.isConnBelow_cliqueCx_of_adj_iff {β : Type} {Γ : SimpleGraph β} [Decid
 TopComb.isConnBelow_one_cliqueCx_of_connected {β : Type} {Γ : SimpleGraph β} [Finite β] {A : Set β}
   (h : (SimpleGraph.induce A Γ).Connected) :
   TopologicalSpace.IsConnBelow 1 (TopComb.Nerve.Poly (TopComb.CliqueConn.cliqueCx Γ A))
+TopComb.CliqueConn.cliqueCx_collapsesTo_diff {β : Type} {Γ : SimpleGraph β} [DecidableEq β] [Finite β] {A : Set β}
+  {v w : β} (hw : w ∈ A) (hvw : Γ.Adj v w) (hdom : ∀ x ∈ A, x ≠ w → Γ.Adj x v → Γ.Adj x w) :
+  (TopComb.CliqueConn.cliqueCx Γ A).CollapsesTo (TopComb.CliqueConn.cliqueCx Γ (A \ {v}))
 replaying TopComb.Connectivity.NerveConn
 replaying TopComb.Connectivity.CliqueConn
 Library: set-indexed chains and Garland's method
@@ -977,7 +1039,7 @@ Build completed successfully (7128 jobs).
 replaying TopComb.Simplicial.GapCriterion
 replaying TopComb.Probability.RandomGraph.Spectral
 Library: the random-graph layer (TopComb.Probability.RandomGraph) and its vendored closure
-Build completed successfully (7132 jobs).
+Build completed successfully (7140 jobs).
 TopComb.RandomGraph.SuperPolySmall.const_mul_pow {f : ℕ → ℝ} (hf : TopComb.RandomGraph.SuperPolySmall f) {C : ℝ}
   (hC : 0 ≤ C) (K : ℕ) : TopComb.RandomGraph.SuperPolySmall fun n => C * ↑n ^ K * f n
 TopComb.RandomGraph.SuperPolySmall.add {f g : ℕ → ℝ} (hf : TopComb.RandomGraph.SuperPolySmall f)
@@ -1052,6 +1114,58 @@ TopComb.RandomGraph.real_forall_not_common_adj_inhomogeneousRandomMeasure.{u_1} 
   (p : Sym2 V → ↑unitInterval) {y y' : V} (hyy' : y ≠ y') (S : Finset V) (hy : y ∉ S) (hy' : y' ∉ S) :
   (SimpleGraph.inhomogeneousRandomMeasure V p).real {G | ∀ x ∈ S, ¬(G.Adj y x ∧ G.Adj y' x)} =
     ∏ x ∈ S, (1 - ↑(p s(y, x)) * ↑(p s(y', x)))
+TopComb.RandomGraph.tendsto_natCast_rpow_neg {γ : ℝ} (hγ : 0 < γ) :
+  Filter.Tendsto (fun n => ↑n ^ (-γ)) Filter.atTop (nhds 0)
+TopComb.RandomGraph.card_pairsIn {V : Type} (s : Finset V) : (TopComb.RandomGraph.pairsIn s).card = s.card.choose 2
+TopComb.RandomGraph.real_forall_mem_edgeSet {V : Type} [Fintype V] (p : ↑unitInterval) {A : Finset (Sym2 V)}
+  (hA : ∀ e ∈ A, ¬e.IsDiag) : (SimpleGraph.binomialRandom V p).real {G | ∀ e ∈ A, e ∈ G.edgeSet} = ↑p ^ A.card
+TopComb.RandomGraph.real_induced {m : ℕ} (H : SimpleGraph (Fin m)) {V : Type} [Fintype V] (p : ↑unitInterval)
+  (e : Fin m ↪ V) :
+  (SimpleGraph.binomialRandom V p).real {G | TopComb.RandomGraph.Induced H G e} =
+    ↑p ^ H.edgeFinset.card * (1 - ↑p) ^ (TopComb.RandomGraph.pairsIn Finset.univ \ H.edgeFinset).card
+TopComb.RandomGraph.real_induced_adj {m : ℕ} {H : SimpleGraph (Fin m)} {V : Type} [Fintype V] (p : ↑unitInterval)
+  (e : Fin m ↪ V) {u : V} (hu : u ∉ Set.range ⇑e) (X : Finset (Fin m)) :
+  (SimpleGraph.binomialRandom V p).real {G | TopComb.RandomGraph.Induced H G e ∧ ∀ i ∈ X, G.Adj u (e i)} =
+    ↑p ^ X.card * (SimpleGraph.binomialRandom V p).real {G | TopComb.RandomGraph.Induced H G e}
+TopComb.RandomGraph.real_induced_inter_of_card_le_one {m : ℕ} {H : SimpleGraph (Fin m)} {V : Type} [Fintype V]
+  (p : ↑unitInterval) {e e' : Fin m ↪ V} (h : (Finset.map e Finset.univ ∩ Finset.map e' Finset.univ).card ≤ 1) :
+  (SimpleGraph.binomialRandom V p).real
+      ({G | TopComb.RandomGraph.Induced H G e} ∩ {G | TopComb.RandomGraph.Induced H G e'}) =
+    (SimpleGraph.binomialRandom V p).real {G | TopComb.RandomGraph.Induced H G e} *
+      (SimpleGraph.binomialRandom V p).real {G | TopComb.RandomGraph.Induced H G e'}
+TopComb.RandomGraph.integral_copyCount {m : ℕ} (H : SimpleGraph (Fin m)) {V : Type} [Fintype V] [LinearOrder V]
+  (p : ↑unitInterval) :
+  ∫ (G : SimpleGraph V), TopComb.RandomGraph.copyCount H G ∂SimpleGraph.binomialRandom V p =
+    ↑(Finset.powersetCard m Finset.univ).card *
+      (↑p ^ H.edgeFinset.card * (1 - ↑p) ^ (TopComb.RandomGraph.pairsIn Finset.univ \ H.edgeFinset).card)
+TopComb.RandomGraph.integral_badCount_le {m : ℕ} (H : SimpleGraph (Fin m)) {V : Type} [Fintype V] [LinearOrder V]
+  [DecidableEq V] (p : ↑unitInterval) (X₁ X₂ : Finset (Fin m)) :
+  ∫ (G : SimpleGraph V), TopComb.RandomGraph.badCount H X₁ X₂ G ∂SimpleGraph.binomialRandom V p ≤
+    ↑(Fintype.card V) * (↑p ^ X₁.card + ↑p ^ X₂.card) *
+      ∫ (G : SimpleGraph V), TopComb.RandomGraph.copyCount H G ∂SimpleGraph.binomialRandom V p
+TopComb.RandomGraph.variance_copyCount_le {m : ℕ} (H : SimpleGraph (Fin m)) {a b : ℕ} {α : ℝ} {n : ℕ} (ha : 0 < a)
+  (hbal : ∀ (U : Finset (Fin m)), a * TopComb.RandomGraph.eIn H U ≤ b * U.card) (hα : 0 ≤ α) (hn : 1 ≤ n) :
+  ProbabilityTheory.variance (TopComb.RandomGraph.copyCount H)
+      (SimpleGraph.binomialRandom (Fin n) (TopComb.RandomGraph.pw α n)) ≤
+    ∫ (G : SimpleGraph (Fin n)),
+        TopComb.RandomGraph.copyCount H G ∂SimpleGraph.binomialRandom (Fin n) (TopComb.RandomGraph.pw α n) +
+      ∑ S ∈ Finset.powersetCard m Finset.univ,
+        ∑ S' ∈ Finset.powersetCard m Finset.univ,
+          if 2 ≤ (S ∩ S').card then ↑n ^ (-(α * (2 * ↑H.edgeFinset.card)) + α * ↑b / ↑a * ↑(S ∩ S').card) else 0
+TopComb.RandomGraph.sum_overlap_copy_le {m : ℕ} (H : SimpleGraph (Fin m)) {a b : ℕ} {α : ℝ} {n : ℕ}
+  (hβ : α * ↑b / ↑a ≤ 1) (hn : 1 ≤ n) :
+  (∑ S ∈ Finset.powersetCard m Finset.univ,
+      ∑ S' ∈ Finset.powersetCard m Finset.univ,
+        if 2 ≤ (S ∩ S').card then ↑n ^ (-(α * (2 * ↑H.edgeFinset.card)) + α * ↑b / ↑a * ↑(S ∩ S').card) else 0) ≤
+    ↑(Finset.powersetCard m Finset.univ).card *
+      ((↑m + 1) * 2 ^ m * ↑n ^ (↑m - α * (2 * ↑H.edgeFinset.card) - 2 * (1 - α * ↑b / ↑a)))
+TopComb.RandomGraph.whp_exists_induced_free {m : ℕ} (H : SimpleGraph (Fin m)) {a b : ℕ} (ha : 0 < a)
+  (hbal : ∀ (U : Finset (Fin m)), a * TopComb.RandomGraph.eIn H U ≤ b * U.card) {α : ℝ} (hα0 : 0 < α)
+  (hαb : α * ↑b < ↑a) (hm : 1 ≤ m) (X₁ X₂ : Finset (Fin m)) (h₁ : 1 < α * ↑X₁.card) (h₂ : 1 < α * ↑X₂.card) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    ∃ e,
+      TopComb.RandomGraph.Induced H G e.toEmbedding ∧
+        ∀ u ∉ Set.range ⇑e, (¬∀ i ∈ X₁, G.Adj u (e i)) ∧ ¬∀ i ∈ X₂, G.Adj u (e i)
 replaying PaperLib.Combinatorics.SimpleGraph.LabeledConnected
 replaying PaperLib.Probability.Combinatorics.BinomialRandomGraph.Basic
 replaying PaperLib.Probability.Combinatorics.BinomialRandomGraph.Connectivity
@@ -1078,7 +1192,9 @@ replaying PaperLib.Probability.RandomMatrix.EvenWalkCounting
 replaying PaperLib.Probability.RandomMatrix.EvenWalkNorm
 replaying TopComb.Probability.RandomGraph.Basic
 replaying TopComb.Probability.RandomGraph.Bipartite
+replaying TopComb.Probability.RandomGraph.InducedCopies
 replaying TopComb.Probability.RandomGraph.Restrict
+replaying TopComb.Probability.RandomGraph.SmallSubgraphs
 replaying TopComb.Probability.RandomGraph.Spectral
 replaying TopComb.Probability.RandomGraph.Tail
 Library: the rational Hurewicz theorem in a range
@@ -1141,7 +1257,7 @@ TopComb.BiluLinial.abs_eigenvalues_le.{u_1} {ι : Type u_1} [Fintype ι] [Decida
   |hM.eigenvalues j| ≤ β + ε * (66 + 32 * Real.logb 2 (K / ε))
 replaying TopComb.LinAlg.BiluLinial
 Library: joins of set-indexed chains and random bipartite gaps
-Build completed successfully (7134 jobs).
+Build completed successfully (7136 jobs).
 @TopComb.SetChain.bd_apply : ∀ {β : Type u_1} [inst : LinearOrder β] [inst_1 : Fintype β] (R : Type u_2)
   [inst_2 : CommRing R] (c : Finset β →₀ R) (t : Finset β),
   ((TopComb.SetChain.bd R) c) t = ∑ v ∈ Finset.univ \ t, TopComb.SetChain.sgn R (insert v t) v * c (insert v t)
@@ -1261,7 +1377,408 @@ TopComb.SetChain.acyc_one_of_reach : ∀ (R : Type u_1) [inst : CommRing R] {β 
                           (SimpleGraph.inhomogeneousRandomMeasure V p).real
                               {H | ¬TopComb.Spectral.HasGap (H ⊓ TopComb.RandomGraph.biGraph S A) (1 - ε)} ≤
                             ↑S.card * Real.exp (-δ / 4) + 2 * Real.exp (-t ^ 2 / 128)
+@TopComb.SetChain.bd_bjoin : ∀ {β : Type u_1} [inst : LinearOrder β] (R : Type u_2) [inst_1 : CommRing R] {m : ℕ}
+  {x y : Finset β →₀ R},
+  (∀ (s : Finset β), x s ≠ 0 → s.card = m) →
+    (∀ (s t : Finset β), x s ≠ 0 → y t ≠ 0 → ∀ a ∈ s, ∀ b ∈ t, a < b) →
+      (TopComb.SetChain.bd R) (((TopComb.SetChain.bjoin R) x) y) =
+        ((TopComb.SetChain.bjoin R) ((TopComb.SetChain.bd R) x)) y +
+          (-1) ^ m • ((TopComb.SetChain.bjoin R) x) ((TopComb.SetChain.bd R) y)
+@TopComb.SetChain.bjoin_apply_union : ∀ {β : Type u_1} [inst : LinearOrder β] (R : Type u_2) [inst_1 : CommRing R]
+  {A B : Set β},
+  Disjoint A B →
+    ∀ {x y : Finset β →₀ R},
+      (∀ (s : Finset β), x s ≠ 0 → ↑s ⊆ A) →
+        (∀ (t : Finset β), y t ≠ 0 → ↑t ⊆ B) →
+          ∀ {s t : Finset β}, ↑s ⊆ A → ↑t ⊆ B → (((TopComb.SetChain.bjoin R) x) y) (s ∪ t) = x s * y t
+@TopComb.SetChain.bjoin_empty_left : ∀ {β : Type u_1} [inst : LinearOrder β] (R : Type u_2) [inst_1 : CommRing R]
+  (y : Finset β →₀ R), ((TopComb.SetChain.bjoin R) (Finsupp.single ∅ 1)) y = y
+@TopComb.SetChain.bd_crossChain : ∀ {β : Type u_1} [inst : LinearOrder β] {R : Type u_2} [inst_1 : CommRing R]
+  {l : List (β × β)}, TopComb.SetChain.PairsSorted l → (TopComb.SetChain.bd R) (TopComb.SetChain.crossChain R l) = 0
+@TopComb.SetChain.crossChain_ne_zero : ∀ {β : Type u_1} [inst : LinearOrder β] {R : Type u_2} [inst_1 : CommRing R]
+  {l : List (β × β)},
+  TopComb.SetChain.PairsSorted l →
+    ∀ {s : Finset β},
+      (TopComb.SetChain.crossChain R l) s ≠ 0 →
+        s ⊆ TopComb.SetChain.pairVerts l ∧ s.card = l.length ∧ ∀ p ∈ l, p.1 ∈ s → p.2 ∉ s
+@TopComb.SetChain.crossChain_apply_fst : ∀ {β : Type u_1} [inst : LinearOrder β] {R : Type u_2} [inst_1 : CommRing R]
+  {l : List (β × β)},
+  TopComb.SetChain.PairsSorted l → (TopComb.SetChain.crossChain R l) (List.map Prod.fst l).toFinset = (-1) ^ l.length
+@TopComb.SetChain.bd_cmap : ∀ {β : Type u_1} [inst : LinearOrder β] {R : Type u_2} [inst_1 : CommRing R] {α : Type u_3}
+  [inst_2 : LinearOrder α] (f : α ↪o β) (x : Finset α →₀ R),
+  (TopComb.SetChain.bd R) ((TopComb.SetChain.cmap R f) x) = (TopComb.SetChain.cmap R f) ((TopComb.SetChain.bd R) x)
+@TopComb.SetChain.cmap_apply_map : ∀ {β : Type u_1} [inst : LinearOrder β] {R : Type u_2} [inst_1 : CommRing R]
+  {α : Type u_3} [inst_2 : LinearOrder α] (f : α ↪o β) (x : Finset α →₀ R) (s : Finset α),
+  ((TopComb.SetChain.cmap R f) x) (Finset.map f.toEmbedding s) = x s
+@TopComb.SetChain.not_hZero_of_maximal : ∀ {β : Type u_1} [inst : LinearOrder β] {R : Type u_2} [inst_1 : CommRing R]
+  [Fintype β] {S : Set (Finset β)} {k : ℕ} {z : Finset β →₀ R},
+  TopComb.SetChain.supp R S (k + 1) z →
+    (TopComb.SetChain.bd R) z = 0 →
+      ∀ {F : Finset β}, z F ≠ 0 → (∀ v ∉ F, insert v F ∉ S) → ¬TopComb.SetChain.HZero R S k
 replaying TopComb.Simplicial.Homology.Join
+replaying TopComb.Simplicial.Homology.BlockJoin
 replaying TopComb.Simplicial.GapCriterion
 replaying TopComb.Probability.RandomGraph.Bipartite
+Library: vanishing of the homology of flag complexes and of random induced subcomplexes
+Build completed successfully (7026 jobs).
+@TopComb.SetChain.acyc_of_cone : ∀ {β : Type u_1} [inst : LinearOrder β] [Fintype β] (R : Type u_2)
+  [inst_2 : CommRing R] {S : Set (Finset β)} {v : β}, (∀ s ∈ S, insert v s ∈ S) → ∀ (n : ℕ), TopComb.SetChain.Acyc R S n
+@TopComb.SetChain.acyc_of_link : ∀ {β : Type u_1} [inst : LinearOrder β] [Fintype β] (R : Type u_2)
+  [inst_2 : CommRing R] {S : Set (Finset β)},
+  (∀ s ∈ S, ∀ t ⊆ s, t ∈ S) →
+    ∀ (v : β) {j : ℕ},
+      TopComb.SetChain.Acyc R {s | s ∈ S ∧ v ∉ s} (j + 1) →
+        TopComb.SetChain.Acyc R {s | v ∉ s ∧ insert v s ∈ S} j → TopComb.SetChain.Acyc R S (j + 1)
+@TopComb.SetChain.hZero_cliqueFaces_step : ∀ {β : Type u_1} [inst : LinearOrder β] [Fintype β] (R : Type u_2)
+  [inst_2 : CommRing R] (G : SimpleGraph β) {W : Finset β} {v : β},
+  v ∈ W →
+    ∀ {j : ℕ},
+      TopComb.SetChain.HZero R (TopComb.SetChain.cliqueFaces G (W.erase v)) j →
+        (∀ N ⊆ W,
+            (∀ w ∈ N, G.Adj v w) →
+              (∀ w ∈ W, G.Adj v w → w ∈ N) → TopComb.SetChain.Acyc R (TopComb.SetChain.cliqueFaces G N) j) →
+          TopComb.SetChain.HZero R (TopComb.SetChain.cliqueFaces G W) j
+@TopComb.SetChain.hZero_cliqueFaces_of_card_le : ∀ {β : Type u_1} [inst : LinearOrder β] [Fintype β] (R : Type u_2)
+  [inst_2 : CommRing R] (G : SimpleGraph β) (j : ℕ) (W : Finset β),
+  W.card ≤ 2 * j + 1 → TopComb.SetChain.HZero R (TopComb.SetChain.cliqueFaces G W) j
+@TopComb.SetChain.hZero_cliqueFaces_of_degenerate : ∀ {β : Type u_1} [inst : LinearOrder β] [Fintype β] (R : Type u_2)
+  [inst_2 : CommRing R] (G : SimpleGraph β) {d : ℕ} (U : Finset β),
+  TopComb.SetChain.Degenerate G U (2 * d + 1) →
+    ∀ (q : ℕ), d + 1 ≤ q → TopComb.SetChain.HZero R (TopComb.SetChain.cliqueFaces G U) q
+@TopComb.SetChain.hZero_cliqueFaces_of_strongClass : ∀ {β : Type u_1} [inst : LinearOrder β] [Fintype β] (R : Type u_2)
+  [inst_2 : CommRing R] {G : SimpleGraph β} {d : ℕ},
+  (∀ (σ₀ : Finset β),
+      G.IsClique ↑σ₀ →
+        d + 2 ≤ σ₀.card →
+          ∃ U,
+            (∀ (σ : Finset β), Relation.ReflTransGen (TopComb.SetChain.StrongAdj G d) σ₀ σ → σ ⊆ U) ∧
+              TopComb.SetChain.Degenerate G U (2 * d + 1)) →
+    ∀ (W : Finset β) {q : ℕ}, d + 1 ≤ q → TopComb.SetChain.HZero R (TopComb.SetChain.cliqueFaces G W) q
+@TopComb.SetChain.hZero_sepFaces : ∀ {β : Type u_1} [inst : LinearOrder β] [Fintype β] (R : Type u_2)
+  [inst_2 : CommRing R] (G : SimpleGraph β) {d : ℕ},
+  (∀ (W : Finset β) (q : ℕ), d + 1 ≤ q → TopComb.SetChain.HZero R (TopComb.SetChain.cliqueFaces G W) q) →
+    ∀ (c : ℕ) (U₁ U₂ : Finset β),
+      Disjoint U₁ U₂ →
+        (∀ σ ⊆ U₁, G.IsClique ↑σ → σ.card ≤ c) →
+          ∀ (j : ℕ), c + d + 1 ≤ j → TopComb.SetChain.HZero R (TopComb.SetChain.sepFaces G U₁ U₂) j
+@TopComb.RandomGraph.real_hasDense_le : ∀ {V : Type} [inst : Fintype V] (p : ↑unitInterval) (m e : ℕ),
+  (SimpleGraph.binomialRandom V p).real {G | TopComb.RandomGraph.HasDense G m e} ≤
+    ↑(Fintype.card V) ^ m * ↑((m.choose 2).choose e) * ↑p ^ e
+@TopComb.RandomGraph.whp_not_hasDense : ∀ {m e : ℕ} {α : ℝ},
+  ↑m < α * ↑e → TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G => ¬TopComb.RandomGraph.HasDense G m e
+@TopComb.RandomGraph.WHP.forall_lt : ∀ {p : ℕ → ↑unitInterval} {P : ℕ → (n : ℕ) → SimpleGraph (Fin n) → Prop} (M : ℕ),
+  (∀ m < M, TopComb.RandomGraph.WHP p (P m)) → TopComb.RandomGraph.WHP p fun n G => ∀ m < M, P m n G
+@TopComb.RandomGraph.hasDense_of_le_degree : ∀ {V : Type} [DecidableEq V] {G : SimpleGraph V}
+  [inst : DecidableRel G.Adj] {T : Finset V} {k : ℕ},
+  (∀ v ∈ T, 2 * k ≤ (Finset.filter (G.Adj v) T).card) → TopComb.RandomGraph.HasDense G T.card (k * T.card)
+@TopComb.RandomGraph.hasDense_of_strongClass : ∀ {V : Type} [inst : LinearOrder V] {G : SimpleGraph V} {d M : ℕ}
+  {σ₀ : Finset V},
+  G.IsClique ↑σ₀ →
+    d + 2 ≤ σ₀.card →
+      ∀ {U : Finset V},
+        (∀ (σ : Finset V), Relation.ReflTransGen (TopComb.SetChain.StrongAdj G d) σ₀ σ → σ ⊆ U) →
+          (∀ x ∈ U, ∃ σ, Relation.ReflTransGen (TopComb.SetChain.StrongAdj G d) σ₀ σ ∧ x ∈ σ) →
+            d + 2 ≤ M → M ≤ U.card → TopComb.RandomGraph.HasDense G M ((d + 1) * (M - (d + 2)))
+@TopComb.RandomGraph.whp_isClique_card_le : ∀ {c : ℕ} {α : ℝ},
+  2 < α * ↑c →
+    TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G => ∀ (σ : Finset (Fin n)), G.IsClique ↑σ → σ.card ≤ c
+@TopComb.RandomGraph.whp_hZero_induced : ∀ {d : ℕ} {α : ℝ},
+  1 < α * (↑d + 1) →
+    TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+      ∀ (W : Finset (Fin n)) (q : ℕ), d + 1 ≤ q → TopComb.SetChain.HZero ℤ (TopComb.SetChain.cliqueFaces G W) q
+replaying TopComb.Simplicial.Homology.FlagVanishing
+Library: the six-vertex real projective plane is homeomorphic to RP^2
+Build completed successfully (8946 jobs).
+TopComb.Embedding.mem_emb_iff_injective.{u_1} {X : Type u_1} [TopologicalSpace X] [CompactSpace X] {d : ℕ}
+  (f : C(X, EuclideanSpace ℝ (Fin d))) : f ∈ TopComb.Embedding.Emb X d ↔ Function.Injective ⇑f
+TopComb.Embedding.continuous_embFlip.{u_1} (X : Type u_1) [TopologicalSpace X] (d ℓ : ℕ) :
+  Continuous (TopComb.Embedding.embFlip X d ℓ)
+TopComb.Embedding.continuous_aembFlip {N : ℕ} (K : TopComb.Cx N) (d ℓ : ℕ) :
+  Continuous (TopComb.Embedding.aembFlip K d ℓ)
+TopComb.Embedding.embFlip_involutive.{u_1} (X : Type u_1) [TopologicalSpace X] (d ℓ : ℕ) :
+  Function.Involutive (TopComb.Embedding.embFlip X d ℓ)
+TopComb.Embedding.aembFlip_involutive {N : ℕ} (K : TopComb.Cx N) (d ℓ : ℕ) :
+  Function.Involutive (TopComb.Embedding.aembFlip K d ℓ)
+TopComb.Embedding.coindexGE_emb_iff.{u_1} {X : Type u_1} [TopologicalSpace X] [LocallyCompactSpace X] {d ℓ m : ℕ} :
+  TopComb.CoindexGE (TopComb.Embedding.embFlip X d ℓ) m ↔
+    ∃ F,
+      (∀ (y : TopComb.Examples.Sphere m) (x : X), F (-y, x) = (TopComb.Embedding.flipFirst d ℓ) (F (y, x))) ∧
+        ∀ (y : TopComb.Examples.Sphere m), Topology.IsEmbedding fun x => F (y, x)
+TopComb.Embedding.coindexGE_aemb_iff {N d ℓ m : ℕ} (K : TopComb.Cx N) :
+  TopComb.CoindexGE (TopComb.Embedding.aembFlip K d ℓ) m ↔
+    ∃ F,
+      (∀ (y : TopComb.Examples.Sphere m) (x : ↑K.space), F (-y, x) = (TopComb.Embedding.flipFirst d ℓ) (F (y, x))) ∧
+        ∀ (y : TopComb.Examples.Sphere m) (x z : ↑K.space),
+          Disjoint (TopComb.supp ↑x) (TopComb.supp ↑z) → F (y, x) ≠ F (y, z)
+TopComb.Embedding.coindexGE_aemb_of_emb {N d ℓ m : ℕ} (K : TopComb.Cx N)
+  (h : TopComb.CoindexGE (TopComb.Embedding.embFlip (↑K.space) d ℓ) m) :
+  TopComb.CoindexGE (TopComb.Embedding.aembFlip K d ℓ) m
+TopComb.Embedding.mem_aemb_iff_disjoint_faces {N d : ℕ} (K : TopComb.Cx N) (f : C(↑K.space, EuclideanSpace ℝ (Fin d))) :
+  f ∈ TopComb.Embedding.AEmb K d ↔
+    ∀ σ ∈ K.faces,
+      ∀ τ ∈ K.faces, Disjoint σ τ → ∀ (x y : ↑K.space), ↑x ∈ TopComb.face σ → ↑y ∈ TopComb.face τ → f x ≠ f y
+TopComb.Embedding.polynomialBilinear_nonsingular (p q : ℕ) :
+  TopComb.Embedding.Nonsingular (TopComb.Embedding.polynomialBilinear p q)
+TopComb.Embedding.exists_nonsingular_polynomial (p q : ℕ) : ∃ B, TopComb.Embedding.Nonsingular B
+TopComb.Embedding.complexPolynomialBilinear_nonsingular (p q : ℕ) :
+  TopComb.Embedding.Nonsingular (TopComb.Embedding.complexPolynomialBilinear p q)
+TopComb.Embedding.exists_nonsingular_complex {p q : ℕ} (hp : Odd p) (hq : Odd q) : ∃ B, TopComb.Embedding.Nonsingular B
+TopComb.Embedding.scalarBilinear_nonsingular (n : ℕ) :
+  TopComb.Embedding.Nonsingular (TopComb.Embedding.scalarBilinear n)
+TopComb.Embedding.exists_nonsingular_scalar (n : ℕ) : ∃ B, TopComb.Embedding.Nonsingular B
+TopComb.Embedding.Nonsingular.injective_left {a b c : ℕ}
+  {B : EuclideanSpace ℝ (Fin a) →ₗ[ℝ] EuclideanSpace ℝ (Fin b) →ₗ[ℝ] EuclideanSpace ℝ (Fin c)}
+  (hB : TopComb.Embedding.Nonsingular B) {y : EuclideanSpace ℝ (Fin b)} (hy : y ≠ 0) :
+  Function.Injective fun x => (B x) y
+TopComb.Embedding.Nonsingular.injective_right {a b c : ℕ}
+  {B : EuclideanSpace ℝ (Fin a) →ₗ[ℝ] EuclideanSpace ℝ (Fin b) →ₗ[ℝ] EuclideanSpace ℝ (Fin c)}
+  (hB : TopComb.Embedding.Nonsingular B) {x : EuclideanSpace ℝ (Fin a)} (hx : x ≠ 0) : Function.Injective ⇑(B x)
+TopComb.Embedding.continuous_bilinear {a b c : ℕ}
+  (B : EuclideanSpace ℝ (Fin a) →ₗ[ℝ] EuclideanSpace ℝ (Fin b) →ₗ[ℝ] EuclideanSpace ℝ (Fin c)) :
+  Continuous fun z => (B z.1) z.2
+TopComb.Embedding.coindexGE_emb_of_skewLinear.{u_1} {X : Type u_1} [TopologicalSpace X] {a q d : ℕ}
+  (ι : C(X, EuclideanSpace ℝ (Fin a))) (hι : Topology.IsEmbedding ⇑ι)
+  (S : TopComb.Examples.Sphere q → EuclideanSpace ℝ (Fin a) →ₗ[ℝ] EuclideanSpace ℝ (Fin d))
+  (hS : Continuous fun z => (S z.1) z.2)
+  (hodd : ∀ (y : TopComb.Examples.Sphere q) (v : EuclideanSpace ℝ (Fin a)), (S (-y)) v = -(S y) v)
+  (hns : ∀ (y : TopComb.Examples.Sphere q), Function.Injective ⇑(S y)) :
+  TopComb.CoindexGE (TopComb.Embedding.embFlip X d d) q
+TopComb.Embedding.coindexGE_emb_of_bilinear.{u_1} {X : Type u_1} [TopologicalSpace X] {a q d : ℕ}
+  (ι : C(X, EuclideanSpace ℝ (Fin a))) (hι : Topology.IsEmbedding ⇑ι)
+  (B : EuclideanSpace ℝ (Fin a) →ₗ[ℝ] EuclideanSpace ℝ (Fin (q + 1)) →ₗ[ℝ] EuclideanSpace ℝ (Fin d))
+  (hB : TopComb.Embedding.Nonsingular B) : TopComb.CoindexGE (TopComb.Embedding.embFlip X d d) q
+TopComb.Embedding.coindexGE_emb_of_dimension.{u_1} {X : Type u_1} [TopologicalSpace X] {p q d : ℕ}
+  (ι : C(X, EuclideanSpace ℝ (Fin (p + 1)))) (hι : Topology.IsEmbedding ⇑ι) (hd : p + q + 1 ≤ d) :
+  TopComb.CoindexGE (TopComb.Embedding.embFlip X d d) q
+TopComb.Embedding.coindexGE_aemb_mono {N d e m : ℕ} (K : TopComb.Cx N) (hde : d ≤ e)
+  (h : TopComb.CoindexGE (TopComb.Embedding.aembFlip K d d) m) : TopComb.CoindexGE (TopComb.Embedding.aembFlip K e e) m
+TopComb.Embedding.coindexGE_aemb_of_bilinear {N a q d : ℕ} (K : TopComb.Cx N)
+  {ι : C(↑K.space, EuclideanSpace ℝ (Fin a))} (hι : ι ∈ TopComb.Embedding.AEmb K a)
+  (B : EuclideanSpace ℝ (Fin a) →ₗ[ℝ] EuclideanSpace ℝ (Fin (q + 1)) →ₗ[ℝ] EuclideanSpace ℝ (Fin d))
+  (hB : TopComb.Embedding.Nonsingular B) : TopComb.CoindexGE (TopComb.Embedding.aembFlip K d d) q
+TopComb.Embedding.simplexSpaceEmbedding_isEmbedding {n : ℕ} (K : TopComb.Cx (n + 1)) :
+  Topology.IsEmbedding ⇑(TopComb.Embedding.simplexSpaceEmbedding K)
+TopComb.Embedding.not_coindexGE_emb_of_configuration.{u_1} {X : Type u_1} [TopologicalSpace X] [LocallyCompactSpace X]
+  {p q : ℕ} (hbits : TopComb.DisjointBits p q) (e : C(TopComb.Examples.Sphere p, X))
+  (hne : ∀ (x : TopComb.Examples.Sphere p), e x ≠ e (-x)) :
+  ¬TopComb.CoindexGE (TopComb.Embedding.embFlip X (p + q) (p + q)) q
+TopComb.Embedding.not_coindexGE_aemb_of_configuration {N p q : ℕ} (K : TopComb.Cx N) (hbits : TopComb.DisjointBits p q)
+  (e : C(TopComb.Examples.Sphere p, ↑K.space))
+  (hdisj : ∀ (x : TopComb.Examples.Sphere p), Disjoint (TopComb.supp ↑(e x)) (TopComb.supp ↑(e (-x)))) :
+  ¬TopComb.CoindexGE (TopComb.Embedding.aembFlip K (p + q) (p + q)) q
+TopComb.Embedding.nonfacePolynomial_eq_zero_iff {n : ℕ} (F : Set (Finset (Fin n))) (x : Fin n → ℝ)
+  (hx : ∀ (v : Fin n), 0 ≤ x v) : TopComb.Embedding.nonfacePolynomial F x = 0 ↔ ∀ s ∈ F, ¬s ⊆ TopComb.supp x
+TopComb.Embedding.nonfacePolynomial_eq_zero_of_intersecting {n : ℕ} {F : Set (Finset (Fin n))} (hF : F.Intersecting)
+  {x y : Fin n → ℝ} (hx : ∀ (v : Fin n), 0 ≤ x v) (hy : ∀ (v : Fin n), 0 ≤ y v)
+  (hdisj : Disjoint (TopComb.supp x) (TopComb.supp y))
+  (heq : TopComb.Embedding.nonfacePolynomial F x = TopComb.Embedding.nonfacePolynomial F y) :
+  TopComb.Embedding.nonfacePolynomial F x = 0 ∧ TopComb.Embedding.nonfacePolynomial F y = 0
+TopComb.Embedding.exists_constraint_map {N c : ℕ} (K : TopComb.Cx N)
+  (hc : (TopComb.kneserGraph K.nonfaces).Colorable c) :
+  ∃ Ψ,
+    (∀ (z : ↑(TopComb.J 2 N)), Ψ (TopComb.Embedding.deletedJoinSwap z) = -Ψ z) ∧
+      ∀ (z : ↑(TopComb.J 2 N)),
+        Ψ z = 0 → TopComb.tw (↑z) 0 = 1 / 2 ∧ TopComb.tw (↑z) 1 = 1 / 2 ∧ 2 • ↑z 0 ∈ K.space ∧ 2 • ↑z 1 ∈ K.space
+TopComb.Embedding.exists_equivariant_extension {N d ℓ m : ℕ} (K : TopComb.Cx N)
+  (F : C(TopComb.Examples.Sphere m × ↑K.space, EuclideanSpace ℝ (Fin d)))
+  (ho : ∀ (y : TopComb.Examples.Sphere m) (x : ↑K.space), F (-y, x) = (TopComb.Embedding.flipFirst d ℓ) (F (y, x))) :
+  ∃ G,
+    (∀ (y : TopComb.Examples.Sphere m) (x : Fin (N + 1) → ℝ),
+        G (-y, x) = (TopComb.Embedding.flipFirst d ℓ) (G (y, x))) ∧
+      ∀ (y : TopComb.Examples.Sphere m) (x : ↑K.space), G (y, ↑x) = F (y, x)
+TopComb.Embedding.exists_zero_constraint_difference {N d ℓ c m : ℕ} (hℓ : ℓ ≤ d) (hm : m + (N + 1) = d + c + 2)
+  (hmℓ : m ≤ ℓ) (hbits : TopComb.DisjointBits m (ℓ - m))
+  (ψ : C(TopComb.Examples.Sphere N, EuclideanSpace ℝ (Fin (c + 1))))
+  (hψ : ∀ (x : TopComb.Examples.Sphere N), ψ (-x) = -ψ x)
+  (D : C(TopComb.Examples.Sphere N × TopComb.Examples.Sphere m, EuclideanSpace ℝ (Fin d)))
+  (hDx : ∀ (x : TopComb.Examples.Sphere N) (y : TopComb.Examples.Sphere m), D (-x, y) = -D (x, y))
+  (hDy :
+    ∀ (x : TopComb.Examples.Sphere N) (y : TopComb.Examples.Sphere m),
+      D (x, -y) = (TopComb.Embedding.flipFirst d ℓ) (D (x, y))) :
+  ∃ x y, ψ x = 0 ∧ D (x, y) = 0
+TopComb.Embedding.aemb_coindex_obstruction {N d ℓ c m : ℕ} (K : TopComb.Cx N) (hℓ : ℓ ≤ d)
+  (hm : m + (N + 1) = d + c + 2) (hmℓ : m ≤ ℓ) (hbits : TopComb.DisjointBits m (ℓ - m))
+  (Ψ : C(↑(TopComb.J 2 N), EuclideanSpace ℝ (Fin (c + 1))))
+  (hodd : ∀ (z : ↑(TopComb.J 2 N)), Ψ (TopComb.Embedding.deletedJoinSwap z) = -Ψ z)
+  (hzero :
+    ∀ (z : ↑(TopComb.J 2 N)),
+      Ψ z = 0 → TopComb.tw (↑z) 0 = 1 / 2 ∧ TopComb.tw (↑z) 1 = 1 / 2 ∧ 2 • ↑z 0 ∈ K.space ∧ 2 • ↑z 1 ∈ K.space) :
+  ¬TopComb.CoindexGE (TopComb.Embedding.aembFlip K d ℓ) m
+TopComb.Embedding.aemb_coindex_obstruction_of_coloring {N d ℓ c m : ℕ} (K : TopComb.Cx N)
+  (hc : (TopComb.kneserGraph K.nonfaces).Colorable c) (hℓ : ℓ ≤ d) (hm : m + (N + 1) = d + c + 2) (hmℓ : m ≤ ℓ)
+  (hbits : TopComb.DisjointBits m (ℓ - m)) : ¬TopComb.CoindexGE (TopComb.Embedding.aembFlip K d ℓ) m
+TopComb.Embedding.emb_coindex_obstruction_of_coloring {N d ℓ c m : ℕ} (K : TopComb.Cx N)
+  (hc : (TopComb.kneserGraph K.nonfaces).Colorable c) (hℓ : ℓ ≤ d) (hm : m + (N + 1) = d + c + 2) (hmℓ : m ≤ ℓ)
+  (hbits : TopComb.DisjointBits m (ℓ - m)) : ¬TopComb.CoindexGE (TopComb.Embedding.embFlip (↑K.space) d ℓ) m
+TopComb.Embedding.skeleton_kneser_colorable (k : ℕ) :
+  (TopComb.kneserGraph ((TopComb.Cx.full (2 * k + 2)).skel k).nonfaces).Colorable 1
+TopComb.Embedding.threeJoin_kneser_colorable (k : ℕ) :
+  (TopComb.kneserGraph (TopComb.Embedding.threeJoin k).nonfaces).Colorable (k + 1)
+TopComb.Embedding.threeJoin_eq_rainbowComplex (k : ℕ) :
+  TopComb.Embedding.threeJoin k = TopComb.rainbowComplex fun v => ⟨↑v / 3, ⋯⟩
+TopComb.Embedding.skeletonEmbedding_isEmbedding (k : ℕ) : Topology.IsEmbedding ⇑(TopComb.Embedding.skeletonEmbedding k)
+TopComb.Embedding.threeJoinEmbedding_isEmbedding (k : ℕ) :
+  Topology.IsEmbedding ⇑(TopComb.Embedding.threeJoinEmbedding k)
+TopComb.Embedding.rp2Six_complementarity (s : Finset (Fin 6)) :
+  TopComb.Embedding.facetFace TopComb.Embedding.rp2SixFacets s ↔
+    ¬TopComb.Embedding.facetFace TopComb.Embedding.rp2SixFacets sᶜ
+TopComb.Embedding.cp2Nine_complementarity (s : Finset (Fin 9)) :
+  TopComb.Embedding.facetFace TopComb.Embedding.cp2NineFacets s ↔
+    ¬TopComb.Embedding.facetFace TopComb.Embedding.cp2NineFacets sᶜ
+TopComb.Embedding.rp2Six_face_counts :
+  TopComb.Embedding.facetFaceCount TopComb.Embedding.rp2SixFacets 1 = 6 ∧
+    TopComb.Embedding.facetFaceCount TopComb.Embedding.rp2SixFacets 2 = 15 ∧
+      TopComb.Embedding.facetFaceCount TopComb.Embedding.rp2SixFacets 3 = 10
+TopComb.Embedding.cp2Nine_face_counts :
+  TopComb.Embedding.facetFaceCount TopComb.Embedding.cp2NineFacets 1 = 9 ∧
+    TopComb.Embedding.facetFaceCount TopComb.Embedding.cp2NineFacets 2 = 36 ∧
+      TopComb.Embedding.facetFaceCount TopComb.Embedding.cp2NineFacets 3 = 84 ∧
+        TopComb.Embedding.facetFaceCount TopComb.Embedding.cp2NineFacets 4 = 90 ∧
+          TopComb.Embedding.facetFaceCount TopComb.Embedding.cp2NineFacets 5 = 36
+TopComb.Embedding.cp2Nine_three_neighborly (s : Finset (Fin 9)) (hne : s.Nonempty) (hcard : s.card ≤ 3) :
+  s ∈ TopComb.Embedding.cp2Nine.faces
+TopComb.Embedding.nonfaces_intersecting_of_complementarity {N : ℕ} (F : Finset (Finset (Fin (N + 1))))
+  (hF : ∀ (s : Finset (Fin (N + 1))), TopComb.Embedding.facetFace F s ↔ ¬TopComb.Embedding.facetFace F sᶜ) :
+  (TopComb.Embedding.facetsComplex F).nonfaces.Intersecting
+TopComb.Embedding.rp2Six_nonfaces_colorable_one : (TopComb.kneserGraph TopComb.Embedding.rp2Six.nonfaces).Colorable 1
+TopComb.Embedding.cp2Nine_nonfaces_colorable_one : (TopComb.kneserGraph TopComb.Embedding.cp2Nine.nonfaces).Colorable 1
+TopComb.Embedding.card_add_card_le_of_complementarity {N : ℕ} (F : Finset (Finset (Fin (N + 1))))
+  (hF : ∀ (s : Finset (Fin (N + 1))), TopComb.Embedding.facetFace F s ↔ ¬TopComb.Embedding.facetFace F sᶜ)
+  {σ τ : Finset (Fin (N + 1))} (hσ : σ ∈ (TopComb.Embedding.facetsComplex F).faces)
+  (hτ : τ ∈ (TopComb.Embedding.facetsComplex F).faces) (hστ : Disjoint σ τ) : σ.card + τ.card ≤ N
+TopComb.Embedding.rp2Six_disjoint_card {σ τ : Finset (Fin 6)} (hσ : σ ∈ TopComb.Embedding.rp2Six.faces)
+  (hτ : τ ∈ TopComb.Embedding.rp2Six.faces) (hστ : Disjoint σ τ) : σ.card + τ.card ≤ 5
+TopComb.Embedding.cp2Nine_disjoint_card {σ τ : Finset (Fin 9)} (hσ : σ ∈ TopComb.Embedding.cp2Nine.faces)
+  (hτ : τ ∈ TopComb.Embedding.cp2Nine.faces) (hστ : Disjoint σ τ) : σ.card + τ.card ≤ 8
+TopComb.coindexGE_one_iff.{u_1} {X : Type u_1} [TopologicalSpace X] {τ : X → X} (hτ : Continuous τ)
+  (hinv : Function.Involutive τ) : TopComb.CoindexGE τ 1 ↔ ∃ x, Joined x (τ x)
+TopComb.Embedding.sumOfSquaresBilinear_norm {r s n : ℕ} (F : HurwitzRadon.SumOfSquaresFormula r s n)
+  (x : EuclideanSpace ℝ (Fin r)) (y : EuclideanSpace ℝ (Fin s)) :
+  ‖((TopComb.Embedding.sumOfSquaresBilinear F) x) y‖ = ‖x‖ * ‖y‖
+TopComb.Embedding.sumOfSquaresBilinear_nonsingular {r s n : ℕ} (F : HurwitzRadon.SumOfSquaresFormula r s n) :
+  TopComb.Embedding.Nonsingular (TopComb.Embedding.sumOfSquaresBilinear F)
+TopComb.Embedding.exists_nonsingular_radonHurwitz {r n : ℕ} (hr : 0 < r) (hn : 0 < n) (h : r ≤ TauCeti.radonHurwitz n) :
+  ∃ B, TopComb.Embedding.Nonsingular B
+TopComb.Embedding.exists_nonsingular_of_clifford_dvd {r n : ℕ} (h : 2 ^ TauCeti.adamsCliffordExp r ∣ n) :
+  ∃ B, TopComb.Embedding.Nonsingular B
+TopComb.Embedding.exists_nonsingular_complex_multiple (k : ℕ) : ∃ B, TopComb.Embedding.Nonsingular B
+TopComb.Embedding.exists_nonsingular_quaternion_multiple (k : ℕ) : ∃ B, TopComb.Embedding.Nonsingular B
+TopComb.Embedding.exists_nonsingular_octonion_multiple (k : ℕ) : ∃ B, TopComb.Embedding.Nonsingular B
+TopComb.Embedding.momentCurveMap_mem_aemb {N d : ℕ} (K : TopComb.Cx N)
+  (hK : ∀ σ ∈ K.faces, ∀ τ ∈ K.faces, Disjoint σ τ → σ.card + τ.card ≤ d + 1) :
+  TopComb.Embedding.momentCurveMap K d ∈ TopComb.Embedding.AEmb K d
+TopComb.Embedding.momentCurveMap_eq_of_card_le {N d : ℕ} (K : TopComb.Cx N) {x y : ↑K.space}
+  (hS : (TopComb.supp ↑x ∪ TopComb.supp ↑y).card ≤ d + 1)
+  (heq : (TopComb.Embedding.momentCurveMap K d) x = (TopComb.Embedding.momentCurveMap K d) y) : x = y
+TopComb.Embedding.momentCurveMap_injective {N p : ℕ} (K : TopComb.Cx N) (hK : ∀ s ∈ K.faces, s.card ≤ p + 1) :
+  Function.Injective ⇑(TopComb.Embedding.momentCurveMap K (2 * p + 1))
+TopComb.Embedding.momentCurveMap_isEmbedding {N p : ℕ} (K : TopComb.Cx N) (hK : ∀ s ∈ K.faces, s.card ≤ p + 1) :
+  Topology.IsEmbedding ⇑(TopComb.Embedding.momentCurveMap K (2 * p + 1))
+TopComb.Embedding.coindexGE_emb_mono.{u_1} {X : Type u_1} [TopologicalSpace X] {d e m : ℕ} (hde : d ≤ e)
+  (h : TopComb.CoindexGE (TopComb.Embedding.embFlip X d d) m) : TopComb.CoindexGE (TopComb.Embedding.embFlip X e e) m
+TopComb.Embedding.coindexGE_emb_of_isEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] {d ℓ m : ℕ} (g : C(Y, X)) (hg : Topology.IsEmbedding ⇑g)
+  (h : TopComb.CoindexGE (TopComb.Embedding.embFlip X d ℓ) m) : TopComb.CoindexGE (TopComb.Embedding.embFlip Y d ℓ) m
+TopComb.Embedding.coindexGE_aemb_of_injective.{u_1} {N : ℕ} (K : TopComb.Cx N) {X : Type u_1} [TopologicalSpace X]
+  {d ℓ m : ℕ} (g : C(↑K.space, X)) (hg : Function.Injective ⇑g)
+  (h : TopComb.CoindexGE (TopComb.Embedding.embFlip X d ℓ) m) : TopComb.CoindexGE (TopComb.Embedding.aembFlip K d ℓ) m
+TopComb.Embedding.coindexGE_aemb_of_disjoint.{u_1} {N : ℕ} (K : TopComb.Cx N) {X : Type u_1} [TopologicalSpace X]
+  {d ℓ m : ℕ} (g : C(↑K.space, X)) (hg : ∀ (x y : ↑K.space), Disjoint (TopComb.supp ↑x) (TopComb.supp ↑y) → g x ≠ g y)
+  (h : TopComb.CoindexGE (TopComb.Embedding.embFlip X d ℓ) m) : TopComb.CoindexGE (TopComb.Embedding.aembFlip K d ℓ) m
+TopComb.Embedding.ne_of_disjoint_of_injective.{u_1} {N : ℕ} {K : TopComb.Cx N} {X : Type u_1} {g : ↑K.space → X}
+  (hg : Function.Injective g) (x y : ↑K.space) (hxy : Disjoint (TopComb.supp ↑x) (TopComb.supp ↑y)) : g x ≠ g y
+TopComb.Embedding.embFlip_fixedPoint_iff.{u_1} (X : Type u_1) [TopologicalSpace X] {d ℓ : ℕ} (hℓ : ℓ ≤ d) :
+  (∃ f, TopComb.Embedding.embFlip X d ℓ f = f) ↔ ∃ g, Topology.IsEmbedding ⇑g
+TopComb.Embedding.not_coindexGE_emb_of_heightGE {X : Type} [TopologicalSpace X] [LocallyCompactSpace X] {p q : ℕ}
+  (hht : TopComb.Z2.HeightGE (TopComb.Embedding.Config2 X) p) (hbits : TopComb.DisjointBits p q) :
+  ¬TopComb.CoindexGE (TopComb.Embedding.embFlip X (p + q) (p + q)) q
+TopComb.Embedding.coindexGE_config2_of_sphere.{u_1} {X : Type u_1} [TopologicalSpace X] {p : ℕ}
+  (e : C(TopComb.Examples.Sphere p, X)) (hne : ∀ (v : TopComb.Examples.Sphere p), e v ≠ e (-v)) :
+  TopComb.Z2.CoindexGE (TopComb.Embedding.Config2 X) p
+TopComb.Embedding.exists_sphere_map_of_chartedSpace.{u_1} {X : Type u_1} [TopologicalSpace X] {p : ℕ}
+  [ChartedSpace (EuclideanSpace ℝ (Fin (p + 1))) X] (x₀ : X) : ∃ e, ∀ (v : TopComb.Examples.Sphere p), e v ≠ e (-v)
+TopComb.Embedding.heightGE_config2_of_chartedSpace {X : Type} [TopologicalSpace X] [T2Space X] {p : ℕ}
+  [ChartedSpace (EuclideanSpace ℝ (Fin (p + 1))) X] [Nonempty X] : TopComb.Z2.HeightGE (TopComb.Embedding.Config2 X) p
+TopComb.Embedding.rp2Embedding_injective : Function.Injective ⇑TopComb.Embedding.rp2Embedding
+TopComb.Embedding.rp2Embedding_isEmbedding : Topology.IsEmbedding ⇑TopComb.Embedding.rp2Embedding
+TopComb.Embedding.continuous_immFlip.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M]
+  [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) 1 M]
+  (d ℓ : ℕ) : Continuous (TopComb.Embedding.immFlip n M d ℓ)
+TopComb.Embedding.immFlip_involutive.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M]
+  [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] (d ℓ : ℕ) : Function.Involutive (TopComb.Embedding.immFlip n M d ℓ)
+TopComb.Embedding.exists_skewLinear_of_coindexGE_imm.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M]
+  [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) 1 M]
+  [Nonempty M] {d q : ℕ} (h : TopComb.CoindexGE (TopComb.Embedding.immFlip n M d d) q) :
+  ∃ S,
+    (Continuous fun z => (S z.1) z.2) ∧
+      (∀ (y : TopComb.Examples.Sphere q) (v : EuclideanSpace ℝ (Fin n)), (S (-y)) v = -(S y) v) ∧
+        ∀ (y : TopComb.Examples.Sphere q), Function.Injective ⇑(S y)
+TopComb.Embedding.coindexGE_imm_of_skewLinear {n d q : ℕ}
+  (S : TopComb.Examples.Sphere q → EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin d))
+  (hS : Continuous fun z => (S z.1) z.2)
+  (hodd : ∀ (y : TopComb.Examples.Sphere q) (v : EuclideanSpace ℝ (Fin n)), (S (-y)) v = -(S y) v)
+  (hns : ∀ (y : TopComb.Examples.Sphere q), Function.Injective ⇑(S y)) :
+  TopComb.CoindexGE (TopComb.Embedding.immFlip n (EuclideanSpace ℝ (Fin n)) d d) q
+TopComb.Embedding.hemiIcosahedronMap_injective : Function.Injective ⇑TopComb.Embedding.hemiIcosahedronMap
+TopComb.Embedding.hemiIcosahedronMap_surjective : Function.Surjective ⇑TopComb.Embedding.hemiIcosahedronMap
+TopComb.Embedding.hemiIcosahedronHomeomorph : ↑TopComb.Embedding.rp2Six.space ≃ₜ TauCeti.RealProjectiveSpace 2
+TopComb.Embedding.cp2Embedding_isEmbedding : Topology.IsEmbedding ⇑TopComb.Embedding.cp2Embedding
+TopComb.Embedding.cp2Embedding7_injective : Function.Injective ⇑TopComb.Embedding.cp2Embedding7
+TopComb.Embedding.cp2Embedding7_isEmbedding : Topology.IsEmbedding ⇑TopComb.Embedding.cp2Embedding7
+TopComb.Embedding.exists_nonsingular_mono {a a' b b' c c' : ℕ} (ha : a ≤ a') (hb : b ≤ b') (hc : c' ≤ c)
+  (h : ∃ B, TopComb.Embedding.Nonsingular B) : ∃ B, TopComb.Embedding.Nonsingular B
+TopComb.Embedding.exists_nonsingular_flip {a b c : ℕ} (h : ∃ B, TopComb.Embedding.Nonsingular B) :
+  ∃ B, TopComb.Embedding.Nonsingular B
+TopComb.Embedding.exists_nonsingular_sum {a b₁ b₂ c₁ c₂ : ℕ} (h₁ : ∃ B, TopComb.Embedding.Nonsingular B)
+  (h₂ : ∃ B, TopComb.Embedding.Nonsingular B) : ∃ B, TopComb.Embedding.Nonsingular B
+TopComb.Embedding.exists_nonsingular_mul {a b c : ℕ} (h : ∃ B, TopComb.Embedding.Nonsingular B) (k : ℕ) :
+  ∃ B, TopComb.Embedding.Nonsingular B
+TopComb.Embedding.differenceMap_isEmbedding {n : ℕ} (K : TopComb.Cx (n + 1)) (hK : ∀ σ ∈ K.faces, ∃ i, i.succ ∉ σ) :
+  Topology.IsEmbedding ⇑(TopComb.Embedding.differenceMap K)
+TopComb.Embedding.exists_isEmbedding_of_card_le {n : ℕ} (K : TopComb.Cx (n + 1)) (hK : ∀ σ ∈ K.faces, σ.card ≤ n) :
+  ∃ ι, Topology.IsEmbedding ⇑ι
+TopComb.Embedding.KuehnelBanchoff.torus_certificate (i j : Fin 14) (J : Finset (Fin 9))
+  (hJ : J ⊆ TopComb.Embedding.KuehnelBanchoff.tri i ∩ TopComb.Embedding.KuehnelBanchoff.tri j)
+  (hsp :
+    (J ∩ TopComb.Embedding.KuehnelBanchoff.specials).Nonempty →
+      TopComb.Embedding.KuehnelBanchoff.tri i ∩ TopComb.Embedding.KuehnelBanchoff.tri j ∩
+          TopComb.Embedding.KuehnelBanchoff.specials ⊆
+        J) :
+  ∃ p₁ p₂ l,
+    ∀ v ∈ TopComb.Embedding.KuehnelBanchoff.tri i \ (TopComb.Embedding.KuehnelBanchoff.tri j \ J),
+      ∀ w ∈ TopComb.Embedding.KuehnelBanchoff.tri j \ J,
+        |(TopComb.Embedding.KuehnelBanchoff.diffs i j p₁ p₂ v w).1| ≤ 6 ∧
+          |(TopComb.Embedding.KuehnelBanchoff.diffs i j p₁ p₂ v w).2| ≤ 6 ∧
+            l.1 * (TopComb.Embedding.KuehnelBanchoff.diffs i j p₁ p₂ v w).1 +
+                l.2 * (TopComb.Embedding.KuehnelBanchoff.diffs i j p₁ p₂ v w).2 <
+              0
+TopComb.Embedding.KuehnelBanchoff.u_ne_of_disjoint {x y : TopComb.Embedding.KuehnelBanchoff.Pt}
+  (hx : x ∈ TopComb.Embedding.KuehnelBanchoff.Y0) (hxC : x ∉ TopComb.Embedding.KuehnelBanchoff.C)
+  (hy : y ∈ TopComb.Embedding.KuehnelBanchoff.Y0) (hyC : y ∉ TopComb.Embedding.KuehnelBanchoff.C)
+  (hd : Disjoint (TopComb.supp x) (TopComb.supp y)) :
+  TopComb.Embedding.KuehnelBanchoff.u x ≠ TopComb.Embedding.KuehnelBanchoff.u y
+TopComb.Embedding.KuehnelBanchoff.u_ne_or_ne_of_disjoint_C {x y : TopComb.Embedding.KuehnelBanchoff.Pt}
+  (hx : x ∈ TopComb.Embedding.KuehnelBanchoff.C) (hy : y ∈ TopComb.Embedding.KuehnelBanchoff.C)
+  (hd : Disjoint (TopComb.supp x) (TopComb.supp y)) :
+  TopComb.Embedding.KuehnelBanchoff.u x ≠ TopComb.Embedding.KuehnelBanchoff.u y ∨
+    TopComb.Embedding.KuehnelBanchoff.u (TopComb.Embedding.KuehnelBanchoff.sh x) ≠
+      TopComb.Embedding.KuehnelBanchoff.u (TopComb.Embedding.KuehnelBanchoff.sh y)
+TopComb.Embedding.KuehnelBanchoff.u_cocycle {x : TopComb.Embedding.KuehnelBanchoff.Pt}
+  (hx : x ∈ TopComb.Embedding.KuehnelBanchoff.C) :
+  TopComb.Embedding.KuehnelBanchoff.u x * TopComb.Embedding.KuehnelBanchoff.u (TopComb.Embedding.KuehnelBanchoff.sh x) *
+      TopComb.Embedding.KuehnelBanchoff.u
+        (TopComb.Embedding.KuehnelBanchoff.sh (TopComb.Embedding.KuehnelBanchoff.sh x)) =
+    1
+TopComb.Embedding.KuehnelBanchoff.continuousOn_g :
+  ContinuousOn TopComb.Embedding.KuehnelBanchoff.g TopComb.Embedding.KuehnelBanchoff.KS
+TopComb.Embedding.KuehnelBanchoff.g_ne {x y : TopComb.Embedding.KuehnelBanchoff.Pt}
+  (hx : x ∈ TopComb.Embedding.KuehnelBanchoff.KS) (hy : y ∈ TopComb.Embedding.KuehnelBanchoff.KS)
+  (hd : Disjoint (TopComb.supp x) (TopComb.supp y)) :
+  TopComb.Embedding.KuehnelBanchoff.g x ≠ TopComb.Embedding.KuehnelBanchoff.g y
+TopComb.Embedding.KuehnelBanchoff.kuehnelBanchoffMap :
+  C(↑TopComb.Embedding.cp2Nine.space, TauCeti.ComplexProjectiveSpace 2)
+TopComb.Embedding.KuehnelBanchoff.kuehnelBanchoffMap_ne (x y : ↑TopComb.Embedding.cp2Nine.space)
+  (hd : Disjoint (TopComb.supp ↑x) (TopComb.supp ↑y)) :
+  TopComb.Embedding.KuehnelBanchoff.kuehnelBanchoffMap x ≠ TopComb.Embedding.KuehnelBanchoff.kuehnelBanchoffMap y
+replaying TopComb.Embedding.HemiIcosahedron
 Paper verification passed.

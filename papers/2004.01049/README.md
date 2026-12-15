@@ -123,7 +123,8 @@ covers. `SN` and `SNLe` assign such a point the value `0`;
 by the author.
 
 **Lemma 3.3.** `lemma_3_3` and `lemma_3_3_le` use finite nonempty collections `S` and `T`, as
-the paper implicitly does (the maxima must exist), and express their maxima with `Finset.sup`.
+the paper implicitly does (the maxima must exist), and express their maxima with `Finset.sup`. This
+convention is confirmed by the author.
 
 **Lemma 4.1 and Theorem 4.2.** The curves are `C²` instead of smooth, which is the regularity
 that the proofs use; this is confirmed by the author. In `lemma_4_1` the curve is `C²` on all of

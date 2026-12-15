@@ -37,6 +37,8 @@ machine-readable form.
 | Remark 4.2, arbitrary metric targets with an isometry | `remark42` | [`ModulusRips.lean`](GHSpheres/ModulusRips.lean) |
 | Theorem 4.3, hemisphere lower bounds | `thm43_endpoint`, `thm43_bounded`, `thm43_ghDist`, `thm43_of_antipodal_model` | [`HemisphereLower.lean`](GHSpheres/HemisphereLower.lean) |
 | §5, `c_{n,k} ≤ c_{n',k'}` for `n ≥ n'`, `k ≤ k'`; the same `c_{n,k}` with the convention `diam σ < r` | `cnk_mono`, `cnkStrict_eq_cnk` | [`ScaleConventions.lean`](GHSpheres/ScaleConventions.lean) |
+| §5, `VR(Sⁿ; π)` is contractible | `contractibleSpace_ripsComplex_pi` | [`RipsPi.lean`](GHSpheres/RipsPi.lean) |
+| §5, `c_{n,k} ≤ π` | `TopComb.Rips.cnk_le_pi` | [`Rips/Critical/CriticalScale.lean`](../../lib/TopComb/Rips/Critical/CriticalScale.lean) |
 | Theorem 5.1, both circle critical scales | `thm51`, `cnk_circle_odd`, `exists_odd_circle_modDisc_le` | [`CriticalScales.lean`](GHSpheres/CriticalScales.lean) |
 | Theorem 5.1, even-degree formula and odd-degree lower bound | `cnk_circle_even`, `circleRadius_le_cnk_odd` | [`CriticalScales.lean`](GHSpheres/CriticalScales.lean) |
 | Theorem 5.2, both regular simplex thresholds | `thm52`, `cnk_succ_succ_eq_simplexAngle`, `cnk_eq_zero_iff`, `cnk_zero_target` | [`CriticalScales.lean`](GHSpheres/CriticalScales.lean) |
@@ -75,7 +77,6 @@ machine-readable form.
   filling-radius bounds of Lim, Mémoli and Okutan, Rips's theorem on hyperbolic groups, and the
   invariance of `c_{n,k}` under passing to Vietoris–Rips metric thickenings (Adams–Mémoli–Moy–Wang,
   Moy).
-* The contractibility of `VR(Sⁿ; π)`; the bound `c_{n,k} ≤ π` it gives in §5 is `cnk_le_pi`.
 * The informal comparisons: that the two arguments of Lim, Mémoli and Smith are unified by
   `c_{n,k}` (Remark 5.5), and that Remark 5.8 holds for more `k` than Proposition 1.11 of Lim,
   Mémoli and Smith.
@@ -86,6 +87,8 @@ machine-readable form.
 | --- | --- | --- |
 | Definition 1.1, critical coindex scale | `TopComb.Rips.cnk`, `TopComb.Rips.criticalScale`, `cnk_eq_sInf` | [`Rips/Critical/CriticalScale.lean`](../../lib/TopComb/Rips/Critical/CriticalScale.lean), [`AllScales.lean`](GHSpheres/AllScales.lean) |
 | Vietoris–Rips complexes | `TopComb.Rips.Model`, `TopComb.Rips.vr` | [`Rips/Basic.lean`](../../lib/TopComb/Rips/Basic.lean) |
+| Vietoris–Rips complex `VR(X; r)` of a metric space, any `r ≥ 0` | `ripsComplex` | [`Rips.lean`](GHSpheres/Rips.lean) |
+| the sphere `Sⁿ` with the geodesic metric | `TopComb.Rips.GeoSphere` | [`Rips/Critical/GeoSphere.lean`](../../lib/TopComb/Rips/Critical/GeoSphere.lean) |
 | modulus of discontinuity | `TopComb.Rips.modDisc`, `TopComb.Rips.modDiscAt` | [`Rips/Critical/Modulus.lean`](../../lib/TopComb/Rips/Critical/Modulus.lean) |
 | distortion | `Metric.mapEDistortion` | [`PaperLib/Topology/MetricSpace/Correspondence.lean`](../../lib/Vendor/PaperLib/Topology/MetricSpace/Correspondence.lean) |
 | codistortion | `Metric.pairECodistortion` | [`PaperLib/Topology/MetricSpace/Correspondence.lean`](../../lib/Vendor/PaperLib/Topology/MetricSpace/Correspondence.lean) |
@@ -200,10 +203,15 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   samples (from `TopComb/Nerve/`, the nerve complexes of arXiv:1410.4336);
 * `TopComb/Rips/Critical/`: the critical scale `TopComb.Rips.cnk` (Definition 1.1), the geodesic
   sphere, the modulus of discontinuity, and the proofs of Theorems 1.3, 5.1, 5.2 and 7.9,
-  Remark 5.6 and Lemmas 4.1 and 7.10, written for this package and moved into the library for the
-  Catalogue of Topological Bounds; [`CriticalScales.lean`](GHSpheres/CriticalScales.lean) restates
-  them under the names of this package (`thm51` is `TopComb.Rips.cnk_circle`, `thm52` is
-  `TopComb.Rips.cnk_simplex`);
+  Remark 5.6 and Lemmas 4.1 and 7.10, shared with other packages;
+  [`CriticalScales.lean`](GHSpheres/CriticalScales.lean) restates them under the names of this
+  package (`thm51` is `TopComb.Rips.cnk_circle`, `thm52` is `TopComb.Rips.cnk_simplex`);
+* `TopComb/Rips/Critical/OddSelector.lean` and `ModulusSharp.lean`: the equivariant vertex
+  selection behind Lemma 7.7 (`TopComb.Rips.exists_odd_modDisc_le_of_flagMap`) and the proofs of
+  Theorems 7.1 and 7.6, shared with [`papers/2511.07636`](../2511.07636/README.md);
+  [`RipsSelector.lean`](GHSpheres/RipsSelector.lean),
+  [`ModulusSharp.lean`](GHSpheres/ModulusSharp.lean) and
+  [`DubinsSchwarz.lean`](GHSpheres/DubinsSchwarz.lean) give them the names of this package;
 * `TopComb/Index/` (`FlagComplex.lean`, `Sphere.lean`, `Connectivity.lean`): index, coindex and
   the equivariant sphere obstruction;
 * `TopComb/OddMaps/` (`Icosahedron.lean`, `IcosahedronCover.lean`, `Hexacosichoron.lean`): the
@@ -246,6 +254,7 @@ GHSpheres/Hemisphere*.lean, Adjacent.lean
                                          Theorems 1.2 and 4.3
 GHSpheres/CircleModulus.lean             Example 7.8
 GHSpheres/ScaleConventions.lean          §5: monotonicity, the strict convention
+GHSpheres/RipsPi.lean                    §5: VR(Sⁿ; π) is contractible
 GHSpheres/ProjectiveCover.lean           Theorem 5.3
 GHSpheres/Remark55.lean, Remark58.lean, Remark59.lean
                                          Remarks 5.5, 5.8, 5.9

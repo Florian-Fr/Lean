@@ -1,27 +1,6 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [9021/9055] Built NerveArcs.Models (3.0s)
-✔ [9029/9055] Built NerveArcs.Arcs (3.1s)
-✔ [9031/9059] Built NerveArcs.MetricModels (3.5s)
-✔ [9036/9059] Built NerveArcs.DiscreteArcs (4.2s)
-✔ [9038/9059] Built NerveArcs.MetricArcs (2.5s)
-✔ [9043/9059] Built NerveArcs.HomotopyTypes (2.3s)
-✔ [9044/9061] Built NerveArcs.FiniteModel (1.0s)
-✔ [9050/9063] Built NerveArcs.Minimal (1.8s)
-✔ [9053/9069] Built NerveArcs.Reduction (3.3s)
-✔ [9058/9257] Built NerveArcs.CircularGraph (5.5s)
-✔ [9798/9815] Built NerveArcs.Realization (3.6s)
-✔ [9802/9823] Built NerveArcs.ClosedArcs (9.1s)
-✔ [9804/9823] Built NerveArcs.Main (8.3s)
-✔ [9808/9823] Built NerveArcs.ClosedRealization (5.9s)
-✔ [9813/9823] Built NerveArcs.Connectivity (9.8s)
-✔ [9815/9823] Built NerveArcs.ClosedModel (3.7s)
-✔ [9819/9915] Built NerveArcs.Automorphisms (5.3s)
-✔ [10578/10749] Built NerveArcs.Examples (45s)
-✔ [14937/15267] Built NerveArcs.TrigPolynomials (3.3s)
-✔ [19852/19856] Built NerveArcs.CyclicPolytopes (2.4s)
-✔ [19854/19856] Built NerveArcs (2.5s)
-Build completed successfully (19856 jobs).
+Build completed successfully (10696 jobs).
 Declarations and transitive axioms
 NerveArcs.IsArc (U : Set UnitAddCircle) : Prop
 NerveArcs.closedArc (a b : UnitAddCircle) : Set UnitAddCircle
@@ -340,6 +319,17 @@ NerveArcs.theorem_5_2 {N d : ℕ} (hd : 2 ≤ d) (hdN : d < N + 1) :
       σ.card = d →
         (σ ∈ (TopComb.Polytope.boundaryCx (NerveArcs.cyclicPolytope N d)).faces ↔
           ∀ (x y : Fin (N + 1)), x ∉ σ → y ∉ σ → x < y → Even {k ∈ σ | x ≤ k ∧ k ≤ y}.card)
+NerveArcs.theorem_5_2_even {N d : ℕ} (hd : 1 ≤ d) (hn : 2 * d + 1 ≤ N + 1) {σ : Finset (Fin (N + 1))}
+  (hσ : σ.card = 2 * d) :
+  σ ∈ (TopComb.Polytope.boundaryCx (NerveArcs.cyclicPolytope N (2 * d))).faces ↔ TopComb.Polytope.IsEvenBlockSet d σ
+TopComb.Polytope.trigCyclicPts (N d : ℕ) : Fin (N + 1) → EuclideanSpace ℝ (Fin (2 * d))
+NerveArcs.proposition_5_4 {N d : ℕ} (hn : 2 * d + 1 ≤ N + 1) :
+  TopComb.Polytope.IsSimplicialConfig (TopComb.Polytope.trigCyclicPts N d) ∧
+    (TopComb.Polytope.boundaryCx (TopComb.Polytope.trigCyclicPts N d)).faces =
+      (TopComb.Polytope.boundaryCx (NerveArcs.cyclicPolytope N (2 * d))).faces
+NerveArcs.trigCyclic_facet_iff {N d : ℕ} (hd : 1 ≤ d) (hn : 2 * d + 1 ≤ N + 1) {σ : Finset (Fin (N + 1))}
+  (hσ : σ.card = 2 * d) :
+  σ ∈ (TopComb.Polytope.boundaryCx (TopComb.Polytope.trigCyclicPts N d)).faces ↔ TopComb.Polytope.IsEvenBlockSet d σ
 TopComb.Circle.trigMomentCurve (d : ℕ) (t : ℝ) : EuclideanSpace ℝ (Fin (2 * d))
 TopComb.Circle.homTrigPoly {d : ℕ} (z : EuclideanSpace ℝ (Fin (2 * d))) (t : ℝ) : ℝ
 NerveArcs.theorem_5_6 {d : ℕ} (hd : 1 ≤ d) :
@@ -350,12 +340,88 @@ NerveArcs.corollary_5_7 {d : ℕ} (hd : 1 ≤ d) {x y : ℝ} (hxy : y - x < ↑d
 NerveArcs.theorem_5_12 {d : ℕ} {z : EuclideanSpace ℝ (Fin (2 * d))} (_hz : z ≠ 0) {x y : ℝ} (_hxy : x < y)
   (_hx : TopComb.Circle.homTrigPoly z x = 0) (_hy : TopComb.Circle.homTrigPoly z y = 0)
   (hgap : ∀ t ∈ Set.Ioo x y, TopComb.Circle.homTrigPoly z t ≠ 0) : y - x ≤ ↑d / (↑d + 1)
+NerveArcs.cyclicBoundary (n d : ℕ) [NeZero n] : PreAbstractSimplicialComplex (Fin n)
+NerveArcs.lemma_5_8 {n k l : ℕ} [NeZero n] (hl : l * n < k * (l + 1)) :
+  NerveArcs.cyclicBoundary n (l + 1) ≤ TopComb.Nerve.Circular.nervePre n k
+NerveArcs.polytopeMap (n d : ℕ) (x : ⊤.Realization) : EuclideanSpace ℝ (Fin (2 * d))
+NerveArcs.polytopeMap_ne_zero {n k d : ℕ} [NeZero n] (hd : 1 ≤ d) (hk : k * (d + 1) < d * n)
+  (x : TopComb.Nerve.Poly (TopComb.Nerve.Circular.nervePre n k)) : NerveArcs.polytopeMap n d ↑x ≠ 0
+NerveArcs.mem_cyclicBoundary_iff_mem_boundaryCx {N d : ℕ} (hd : 1 ≤ d) (hn : 2 * d + 1 ≤ N + 1)
+  (σ : Finset (Fin (N + 1))) :
+  σ ∈ NerveArcs.cyclicBoundary (N + 1) d ↔ σ ∈ (TopComb.Polytope.boundaryCx (TopComb.Polytope.trigCyclicPts N d)).faces
+NerveArcs.theorem_5_9 {n k l : ℕ} [NeZero n] (h₁ : l * n < k * (l + 1)) (h₂ : k * (l + 2) < (l + 1) * n) :
+  TopComb.Nerve.InclusionHomotopyEquiv (NerveArcs.cyclicBoundary n (l + 1)) (TopComb.Nerve.Circular.nervePre n k)
+NerveArcs.Conjecture_5_11 : Prop
 NerveArcs.dihedralAut (n k : ℕ) [NeZero n] : DihedralGroup n →* (TopComb.Nerve.Circular.nervePre n k).SimplicialAut
 NerveArcs.lemma_7_1 {n k : ℕ} [NeZero n] (h₁ : 1 ≤ k) (h₂ : k + 3 ≤ n) :
   Nonempty ((NerveArcs.nerveModel n k).SimplicialAut ≃* DihedralGroup n)
 NerveArcs.lemma_7_1_eq {n k : ℕ} [NeZero n] (h₁ : 1 ≤ k) (h₂ : k + 3 ≤ n)
   (h : (TopComb.Nerve.Circular.nervePre n k).SimplicialAut) :
   (∃ c, ∀ (x : Fin n), h x = c + x) ∨ ∃ c, ∀ (x : Fin n), h x = c - x
+NerveArcs.deltaList (n k l : ℕ) [NeZero n] : List (Fin n)
+NerveArcs.delta (n k l : ℕ) [NeZero n] : Finset (Fin n) →₀ ℤ
+NerveArcs.alphaCycle (n k l : ℕ) [NeZero n] (i : ℤ) : Finset (Fin n) →₀ ℤ
+NerveArcs.alphaClass {n k l : ℕ} [NeZero n] (h : k * (l + 1) = l * n) (i : ℤ) :
+  TopComb.SetChain.RedHom ℤ (NerveArcs.nerveFaces n k) (2 * l)
+NerveArcs.IsBetaFace (n k l : ℕ) [NeZero n] (t : Finset (Fin n)) : Prop
+NerveArcs.betaCochain (n k l : ℕ) [NeZero n] (t : Finset (Fin n)) : ℤ
+NerveArcs.dihedralRedHom (n k : ℕ) [NeZero n] (h : DihedralGroup n) (d : ℕ) :
+  TopComb.SetChain.RedHom ℤ (NerveArcs.nerveFaces n k) d →ₗ[ℤ] TopComb.SetChain.RedHom ℤ (NerveArcs.nerveFaces n k) d
+NerveArcs.dihedralRealization (n k : ℕ) [NeZero n] (h : DihedralGroup n) :
+  C((TopComb.Nerve.Circular.nerveComplex n k).Realization, (TopComb.Nerve.Circular.nerveComplex n k).Realization)
+NerveArcs.blockRot (d : ℕ) (s : ℝ) : EuclideanSpace ℝ (Fin (2 * d)) →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * d))
+NerveArcs.blockRefl (d : ℕ) : EuclideanSpace ℝ (Fin (2 * d)) →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * d))
+NerveArcs.erase_deltaSet_mem {n k l : ℕ} [NeZero n] {q : ℕ} (hn : n = k + q) (hk : k = l * q) (hq : 2 ≤ q) {v : Fin n}
+  (hv : v ∈ NerveArcs.deltaList n k l) :
+  (NerveArcs.deltaList n k l).toFinset.erase v ∈ TopComb.Nerve.Circular.nerveComplex n k
+NerveArcs.isCocycle_betaCochain {n k l : ℕ} [NeZero n] {q : ℕ} (hn : n = k + q) (hk : k = l * q) (hq : 2 ≤ q) :
+  TopComb.SetChain.IsCocycle (NerveArcs.nerveFaces n k) (NerveArcs.betaCochain n k l) (2 * l)
+NerveArcs.betaPair_eq {n k l : ℕ} [NeZero n] {q : ℕ} (hn : n = k + q) (hk : k = l * q) (hq : 2 ≤ q) {t : ℤ}
+  (ht : -↑q < t) (ht' : t < ↑q) :
+  NerveArcs.betaPair n k l t = if t = 0 then -1 else if t = -1 ∨ t = ↑q - 1 then 1 else 0
+NerveArcs.alphaCycle_add {n k l : ℕ} [NeZero n] {q : ℕ} (hn : n = k + q) (hk : k = l * q) (i : ℤ) :
+  NerveArcs.alphaCycle n k l (i + ↑q) = NerveArcs.alphaCycle n k l i
+NerveArcs.proposition_6_1 {n k l : ℕ} [NeZero n] (h : k * (l + 1) = l * n) (hk : k + 2 ≤ n) :
+  (LinearIndependent ℤ fun i => NerveArcs.alphaClass h ↑↑i) ∧
+    Submodule.span ℤ (Set.range fun i => NerveArcs.alphaClass h ↑↑i) = ⊤ ∧
+      Nonempty (TopComb.SetChain.RedHom ℤ (NerveArcs.nerveFaces n k) (2 * l) ≃ₗ[ℤ] Fin (n - k - 1) → ℤ) ∧
+        ∑ i ∈ Finset.range (n - k), NerveArcs.alphaClass h ↑i = 0
+NerveArcs.chainMap_neg_delta {n k l : ℕ} [NeZero n] {q : ℕ} (hn : n = k + q) (hk : k = l * q) :
+  (TopComb.SetChain.chainMap ℤ ⇑((NerveArcs.dihedralPerm n) (DihedralGroup.sr 0))) (NerveArcs.delta n k l) =
+    (-1) ^ (l + 1) • (TopComb.SetChain.chainMap ℤ (NerveArcs.rot n (-1))) (NerveArcs.delta n k l)
+NerveArcs.proposition_7_2 {n k l : ℕ} [NeZero n] (h : k * (l + 1) = l * n) (i : ℤ) :
+  (NerveArcs.dihedralRedHom n k (DihedralGroup.r 1) (2 * l)) (NerveArcs.alphaClass h i) =
+      NerveArcs.alphaClass h (i + 1) ∧
+    (NerveArcs.dihedralRedHom n k (DihedralGroup.sr 0) (2 * l)) (NerveArcs.alphaClass h i) =
+      (-1) ^ (l + 1) • NerveArcs.alphaClass h (-i - 1)
+NerveArcs.exists_homotopyEquiv_polytopeMapNZ_comp {N k d : ℕ} (hd : 1 ≤ d) (hn : 2 * d + 1 ≤ N + 1)
+  (hk : k * (d + 1) < d * (N + 1))
+  (hle : NerveArcs.cyclicBoundary (N + 1) d ≤ TopComb.Nerve.Circular.nervePre (N + 1) k) :
+  ∃ e, ⇑e.toFun = ⇑(NerveArcs.polytopeMapNZ hd hk) ∘ ⇑(TopComb.Nerve.polyInclusion hle)
+NerveArcs.proposition_7_3 {n k l : ℕ} [NeZero n] (h₁ : l * n < k * (l + 1)) (h₂ : k * (l + 2) < (l + 1) * n) :
+  Nonempty (↑((NerveArcs.singularH (2 * l + 1)).obj ↧(TopComb.Nerve.Circular.nerveComplex n k).Realization) ≃ₗ[ℤ] ℤ) ∧
+    (NerveArcs.singularH (2 * l + 1)).map (TopCat.ofHom (NerveArcs.dihedralRealization n k (DihedralGroup.r 1))) =
+        CategoryTheory.CategoryStruct.id
+          ((NerveArcs.singularH (2 * l + 1)).obj ↧(TopComb.Nerve.Circular.nerveComplex n k).Realization) ∧
+      (NerveArcs.singularH (2 * l + 1)).map (TopCat.ofHom (NerveArcs.dihedralRealization n k (DihedralGroup.sr 0))) =
+        (-1) ^ (l + 1) •
+          CategoryTheory.CategoryStruct.id
+            ((NerveArcs.singularH (2 * l + 1)).obj ↧(TopComb.Nerve.Circular.nerveComplex n k).Realization)
+NerveArcs.betaPair_zero {n k l : ℕ} [NeZero n] {q : ℕ} (hn : n = k + q) (hk : k = l * q) (hq : 2 ≤ q) :
+  NerveArcs.betaPair n k l 0 = -1
+NerveArcs.betaPair_neg_one {n k l : ℕ} [NeZero n] {q : ℕ} (hn : n = k + q) (hk : k = l * q) (hq : 2 ≤ q) :
+  NerveArcs.betaPair n k l (-1) = 1
+NerveArcs.deltaSet_notMem {n k l : ℕ} [NeZero n] {q : ℕ} (hn : n = k + q) (hk : k = l * q) (hq : 2 ≤ q) :
+  (NerveArcs.deltaList n k l).toFinset ∉ TopComb.Nerve.Circular.nerveComplex n k
+NerveArcs.alphaCycle_mem_of_regime {n k l : ℕ} [NeZero n] (h : k * (l + 1) = l * n) (i : ℤ) :
+  NerveArcs.alphaCycle n k l i ∈ TopComb.SetChain.cycles ℤ (NerveArcs.nerveFaces n k) (2 * l)
+NerveArcs.isEvenBlockSet_rot_delta {n k l : ℕ} [NeZero n] {q : ℕ} (hn : n = k + q) (hk : k = l * q) (hq : 2 ≤ q)
+  (i : ℤ) :
+  TopComb.Polytope.IsEvenBlockSet (l + 1) (Finset.image (NerveArcs.rot n i) (NerveArcs.deltaList n k l).toFinset)
+NerveArcs.remark_6_2 {n k l : ℕ} [NeZero n] (h : k * (l + 1) = l * n) (hk : k + 2 ≤ n) {σ : Finset (Fin n)}
+  (hσ : TopComb.Polytope.IsEvenBlockSet (l + 1) σ) :
+  σ ∈ TopComb.Nerve.Circular.nerveComplex n k ↔
+    ∀ (i : ℤ), σ ≠ Finset.image (NerveArcs.rot n i) (NerveArcs.deltaList n k l).toFinset
 Replaying the paper's modules through Lean's kernel
 replaying NerveArcs.Arcs
 replaying NerveArcs.Automorphisms
@@ -364,16 +430,21 @@ replaying NerveArcs.ClosedArcs
 replaying NerveArcs.ClosedModel
 replaying NerveArcs.ClosedRealization
 replaying NerveArcs.Connectivity
+replaying NerveArcs.CyclicBoundary
 replaying NerveArcs.CyclicPolytopes
 replaying NerveArcs.DiscreteArcs
+replaying NerveArcs.EvenBoundary
+replaying NerveArcs.EvenGenerators
 replaying NerveArcs.Examples
 replaying NerveArcs.FiniteModel
+replaying NerveArcs.HomologyAction
 replaying NerveArcs.HomotopyTypes
 replaying NerveArcs.Main
 replaying NerveArcs.MetricArcs
 replaying NerveArcs.MetricModels
 replaying NerveArcs.Minimal
 replaying NerveArcs.Models
+replaying NerveArcs.PolytopeEquivalence
 replaying NerveArcs.Realization
 replaying NerveArcs.Reduction
 replaying NerveArcs.TrigPolynomials

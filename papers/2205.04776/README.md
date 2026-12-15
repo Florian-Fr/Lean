@@ -4,11 +4,12 @@
 > [arXiv:2205.04776](https://arxiv.org/abs/2205.04776).
 
 Version 3 of the paper ([arXiv:2205.04776v3](https://arxiv.org/abs/2205.04776v3)) is formalized: the
-graph that is not weakly `d'`-Tverberg for any `d' ≤ d` (Theorems 1 and 14), the direction "weakly
-`d`-Tverberg ⇒ `d`-colorfully representable" of Theorem 4 with Lemma 13, Example 5, Proposition 9,
-Lemma 15, Propositions 16 and 18, the first sentence of Proposition 20, and Remark 6 (general
-`d`-word-representable graphs). The results that need Pór's universality theorem (Theorem 12) are
-listed under "Not formalized".
+graph that is not weakly `d'`-Tverberg for any `d' ≤ d` (Theorems 1 and 14), the characterization of
+weakly `d`-Tverberg complexes by `d`-colorful words (Theorem 4) with Lemma 13 and Pór's universality
+theorem for sequences in general position (Theorem 12), Example 5, Proposition 9, Lemma 15,
+Propositions 16, 18 and 20, Corollaries 17 and 19, and Remark 6 (general `d`-word-representable
+graphs). Definition 10, Theorem 11 and the questions of Section 5 are listed under "Not
+formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -20,23 +21,27 @@ machine-readable form.
 | Paper | Lean | File |
 | --- | --- | --- |
 | Theorem 1, a graph that is not weakly `d'`-Tverberg | `theorem_1` | [`Graph.lean`](ColorfulWords/Graph.lean) |
+| Theorem 4 | `theorem_4` | [`Universal.lean`](ColorfulWords/Universal.lean) |
 | Theorem 4, direction "⇒" | `theorem_4_forward` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
+| Theorem 4, direction "⇐" | `theorem_4_backward` | [`Universal.lean`](ColorfulWords/Universal.lean) |
 | Example 5, the word `121412432432` | `example_5` | [`Example.lean`](ColorfulWords/Example.lean) |
 | Remark 6, two-letter colorful words | `isColorfulWord_pair_iff`, `hasColorful_pair_iff_alt` | [`Alternation.lean`](ColorfulWords/Alternation.lean) |
 | Remark 6, general `d`-word-representable graphs are the 1-skeleta of `d`-colorfully representable complexes; the notions coincide for triangle-free graphs | `remark_6`, `remark_6_cliqueFree` | [`Graph.lean`](ColorfulWords/Graph.lean) |
 | Proposition 9 (Pór, cited) | `proposition_9` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
+| Theorem 12 (Pór, cited) | `theorem_12` | [`Universal.lean`](ColorfulWords/Universal.lean) |
 | Lemma 13 | `lemma_13` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
 | Theorem 14, `G_d` is not `d'`-colorfully representable | `theorem_14`, `exists_two_le_choose_lt` | [`Graph.lean`](ColorfulWords/Graph.lean) |
 | Lemma 15 | `lemma_15` | [`Stretched.lean`](ColorfulWords/Stretched.lean) |
 | Proposition 16 | `proposition_16` | [`Propositions.lean`](ColorfulWords/Propositions.lean) |
+| Corollary 17 | `corollary_17` | [`Universal.lean`](ColorfulWords/Universal.lean) |
 | Proposition 18 | `proposition_18` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
+| Corollary 19 | `corollary_19` | [`Universal.lean`](ColorfulWords/Universal.lean) |
 | Proposition 20, first sentence | `proposition_20` | [`Propositions.lean`](ColorfulWords/Propositions.lean) |
+| Proposition 20, second sentence | `proposition_20_tverberg` | [`Universal.lean`](ColorfulWords/Universal.lean) |
 
-**Not formalized:** the direction "⇐" of Theorem 4, Corollaries 17 and 19, and the second
-sentence of Proposition 20, which use Pór's Theorem 12 (every long sequence in general position
-has a long subsequence whose minimal Tverberg partitions are exactly the colorful ones);
-Theorem 12 (Pór, cited) and Definition 10 and Theorem 11, which serve only to state Theorem 12 for
-sets in general position; the questions of Section 5.
+**Not formalized:** Definition 10 and Theorem 11, which the paper uses to obtain Theorem 12 from
+Pór's theorem for sets in strong general position; the formal proof of Theorem 12 does not use
+them (see "Differences from the paper"); the questions of Section 5, which are open.
 
 ## Definitions
 
@@ -99,6 +104,12 @@ empty. These conventions are confirmed by the author. The definitions apply to a
 are stated; `ℝ^0` is a single point, so every complex is `0`-Tverberg. This convention is
 confirmed by the author.
 
+**Theorem 4 and Proposition 20.** `theorem_4` and `theorem_4_backward` assume `d ≥ 1`, as
+`theorem_4_forward` does (see "Theorem 1"). The second sentence of Proposition 20
+(`proposition_20_tverberg`) assumes `d ≥ 1`, as the paper implicitly does: `ℝ^0` is a single
+point, so every complex is weakly `0`-Tverberg, while `theorem_1` gives a graph that is not weakly
+`1`-Tverberg. This convention is confirmed by the author.
+
 **Remark 6.** The `d`-colorful words on two letters are the alternating words of length `d + 2`
 (`isColorfulWord_pair_iff`, `hasColorful_pair_iff_alt`). A graph `G` on `β` is general
 `d`-word-representable (`IsWordRepresentable`) if some word `W` contains every vertex and, for
@@ -110,6 +121,16 @@ This reading is confirmed by the author. `remark_6` states the first claim as: `
 `G` as a vertex and the edges of `G` as its two-element faces. `remark_6_cliqueFree` states the
 second: for `G` without triangles (`G.CliqueFree 3`), `G` is general `d`-word-representable if and
 only if `graphComplex G` is `d`-colorfully representable.
+
+**Theorem 12.** The paper states Theorem 12 for a fixed number `r ≥ 2` of parts, with
+`N = N(d, m, r)`, for sequences in general position. `theorem_12` gives one `N` for all numbers of
+parts at once, including `r = 1` (`MinimalColorful` quantifies over every `r ≥ 1`), for injective
+sequences `p` whose set of points is in general position (`GeneralPosition d (image p)`). The paper
+obtains Theorem 12 from Pór's Theorem 1.7, which is stated for strong general position, by
+Theorem 11. The formal proof does not go through Definition 10 and Theorem 11: it follows Pór's
+argument (`TopComb.exists_subseq_isColorfulTuple_iff`), with his dominance of the ratios of
+consecutive coordinates in place of strong general position. This version is confirmed by the
+author.
 
 **Theorem 14.** The paper fixes `d ≥ 1` and an `n` large enough that
 `2^n > binom(K(n), (d + 2)²)`. `theorem_14` holds for every `d` and every `n ≥ 2` with this
@@ -124,8 +145,9 @@ that contain `b`, and bounds `∑_{j<(d+2)²} binom(K, j)` in Claim 3.
 by the author. The formal proof uses the geometric argument sketched at the beginning of
 Section 5, by way of Lemma 13 and the stretched moment curve.
 
-**Proposition 16.** The complex is given by a finite family `facets` of sets: the nonempty faces
-of `Δ` are the nonempty subsets of members of `facets`, and `m` is the number of members.
+**Proposition 16 and Corollaries 17 and 19.** The complex is given by a finite family `facets` of
+sets: the nonempty faces of `Δ` are the nonempty subsets of members of `facets`, and `m` is the
+number of members.
 
 ## Beyond the paper
 
@@ -148,7 +170,12 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   `Por/StretchedBridge.lean` and `Por/StretchedConverse.lean`: the stretched moment curve
   (`TopComb.stretchedPts`), its general position (`TopComb.affineIndependent_stretchedPts`), and
   that its minimal Tverberg tuples are exactly the colorful ones
-  (`TopComb.isColorfulTuple_iff_minimal`), for Lemma 13, Theorem 4 and Lemma 15.
+  (`TopComb.isColorfulTuple_iff_minimal`), for Lemma 13, Theorem 4 and Lemma 15;
+* `TopComb/Por/TverbergUniversal.lean`, with `Por/StablePattern.lean`, `Por/StablePair.lean`,
+  `Por/Dominance.lean`, `Por/DominantTerm.lean`, `Por/DominantConverse.lean`,
+  `Por/GenericLinear.lean`, `Por/Universal.lean` and the modules they import: Pór's Theorem 1.7
+  for sequences in general position (`TopComb.exists_subseq_isColorfulTuple_iff`), for
+  Theorem 12.
 
 ## Building and checking
 
@@ -160,9 +187,9 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
-of this package through Lean's kernel with `leanchecker`. The audit also guards the two library
-theorems that the results rely on, and the replay includes the nineteen library modules imported
-by the package. The replay uses [`KernelReplay.lean`](KernelReplay.lean), which calls the
+of this package through Lean's kernel with `leanchecker`. The audit also guards the three library
+theorems that the results rely on, and the replay includes the thirty-one library modules
+imported by the package. The replay uses [`KernelReplay.lean`](KernelReplay.lean), which calls the
 `replayFromImports` routine of the installed `leanchecker` directly, one module per process; the
 kernel check is the same. [`verification.log`](verification.log) is the output of a run. All
 packages share `../../.lake/packages`; do not run `lake update`.
@@ -179,6 +206,8 @@ ColorfulWords/Alternation.lean    alternating words, the fact behind Remark 6
 ColorfulWords/Example.lean        Example 5
 ColorfulWords/Chunks.lean         chunks and insertion patterns, Claim 1 of Section 4
 ColorfulWords/Graph.lean          the graph G_d, Theorems 14 and 1, Remark 6
+ColorfulWords/Universal.lean      Theorem 12, Theorem 4, Corollaries 17 and 19, Proposition 20
+                                  (second sentence)
 Audit.lean                        statements and axiom checks
 KernelReplay.lean                 kernel replay driver used by scripts/verify.sh
 scripts/verify.sh                 verification of this package

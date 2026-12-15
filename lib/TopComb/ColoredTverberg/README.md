@@ -134,14 +134,14 @@ deduction lemmas in `TopComb.Tverberg.Constraints` take `BMZStatement` as a hypo
 ## Fidelity
 
 - `BMZStatement` keeps the form used by *Tverberg plus constraints* (`Fin c` colors,
-  continuity on the whole simplex), confirmed by the author. The stronger form
+  continuity on the whole simplex), confirmed by the maintainer. The stronger form
   (any color type, continuity only on the rainbow complex) is
   `optimal_colored_tverberg`.
 - Corollary 2.3 is stated in partition-existence form,
   `colored_tverberg_of_succ_prime`, without the functions `t`, `tt` and without
-  a lower bound, confirmed by the author.
+  a lower bound, confirmed by the maintainer.
 - The reduction from arbitrary colorings to the standard coloring pads to target
-  dimension `d+k`, where `k` is the number of used colors, confirmed by the author.
+  dimension `d+k`, where `k` is the number of used colors, confirmed by the maintainer.
 
 ## Scope
 

@@ -4,6 +4,7 @@ public import CoupledEmbeddability.Bounds
 public import TopComb.Embedding.HemiIcosahedron
 public import TopComb.Embedding.HurwitzRadon
 public import TopComb.Embedding.ProjectivePlaneSeven
+public import TopComb.Embedding.KuehnelBanchoff.Map
 
 @[expose] public section
 
@@ -13,6 +14,9 @@ Example 3.4 and the manifold cases of Corollary 4.9 of arXiv:2107.09816. Quatern
 bilinear maps give the exact coupled embedding dimension of `ℝP² × S^k`. Octonionic bilinear
 maps give the stated upper bound for `ℂP² × S^k` when `k` is not divisible by eight, and
 polynomial multiplication with the embedding `ℂP² → ℝ⁷` gives it when `k` is divisible by eight.
+The lower bounds for `ℂP² × S^k` restrict coupled embeddings along
+`KuehnelBanchoff.kuehnelBanchoffMap`, a continuous map `|Σ_{ℂP²}| → ℂP²` that separates points
+with disjoint supports, to coupled almost-embeddings of `Σ_{ℂP²} × S^k`.
 -/
 
 noncomputable section
@@ -77,5 +81,34 @@ theorem corollary_4_9_2_manifold_upper_multiple {q d : ℕ} (hd : 8 * q + 7 ≤ 
   let g : C(Sphere (8 * q), E (8 * q + 1)) := ⟨Subtype.val, continuous_subtype_val⟩
   exact (coupledEmbeddable_of_nonsingular B hB cp2Embedding7 cp2Embedding7_injective g
     Subtype.val_injective).mono (by omega)
+
+/-- A coupled embedding of `ℂP² × S^k` restricts along `kuehnelBanchoffMap` to a coupled
+almost-embedding of `Σ_{ℂP²} × S^k`. -/
+private theorem cp2Nine_of_manifold {k d : ℕ}
+    (h : CoupledEmbeddable (TauCeti.ComplexProjectiveSpace 2) (Sphere k) d) :
+    CoupledAlmostEmbeddableSphere cp2Nine k d := by
+  obtain ⟨f, hf⟩ := h
+  let g : C(cp2Nine.space × Sphere k, E d) :=
+    ⟨fun z => f (KuehnelBanchoff.kuehnelBanchoffMap z.1, z.2),
+      f.continuous.comp
+        ((KuehnelBanchoff.kuehnelBanchoffMap.continuous.comp continuous_fst).prodMk
+          continuous_snd)⟩
+  refine ⟨g, fun x₁ x₂ y₁ y₂ hx hy => ?_⟩
+  exact hf (KuehnelBanchoff.kuehnelBanchoffMap x₁) (KuehnelBanchoff.kuehnelBanchoffMap x₂) y₁ y₂
+    (KuehnelBanchoff.kuehnelBanchoffMap_ne x₁ x₂ hx) hy
+
+/-- Corollary 4.9(2) of arXiv:2107.09816 for the manifold `ℂP²` and sphere dimensions divisible
+by eight: `d(ℂP², S^{8q}) = 8q + 7`. -/
+theorem corollary_4_9_2_manifold_multiple (q d : ℕ) :
+    CoupledEmbeddable (TauCeti.ComplexProjectiveSpace 2) (Sphere (8 * q)) d ↔ 8 * q + 7 ≤ d :=
+  ⟨fun h => corollary_4_9_2_lower_multiple (cp2Nine_of_manifold h),
+    corollary_4_9_2_manifold_upper_multiple⟩
+
+/-- Corollary 4.9(2) of arXiv:2107.09816 for the manifold `ℂP²` and the other sphere
+dimensions: `d(ℂP², S^k) = 8⌈k/8⌉`, where `k/8+1 = ⌈k/8⌉`. -/
+theorem corollary_4_9_2_manifold {k : ℕ} (hk : k % 8 ≠ 0) (d : ℕ) :
+    CoupledEmbeddable (TauCeti.ComplexProjectiveSpace 2) (Sphere k) d ↔ 8 * (k / 8 + 1) ≤ d :=
+  ⟨fun h => corollary_4_9_2_lower_nonmultiple hk (cp2Nine_of_manifold h),
+    corollary_4_9_2_manifold_upper⟩
 
 end CoupledEmbeddability

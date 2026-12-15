@@ -8,7 +8,7 @@ the paper quotes from the literature: Lemma 6.2 (Avvakumov–Mabillard–Skopenk
 two forms the paper uses, and Theorem 9.1 (Pór) and Lemma 9.6 (Dold), in their general forms.
 Problem 9.3 is formalized as a definition, with its answer for balanced tuples and prime powers
 and for `r = 2`, together with the remarks of Section 9: the optimality of `(r−1)(d+2)+1` points,
-orbit collapsing for `(ℤ/p)^α` and on `C_{2r}^{*k}`, and the result of Basu–Ghosh for `d ≥ 4`.
+orbit collapsing for `(ℤ/p)^α` and on `C_{2r}^{*k}`, and the result of Basu–Ghosh.
 The literature results the paper cites, such as the theorems of Özaydin, Volovikov,
 Avvakumov–Karasev–Skopenkov and Pór, the surgery and Whitney lemmas of
 Avvakumov–Mabillard–Skopenkov–Wagner, and the case of Skopenkov's theorem used in codimension at
@@ -56,17 +56,16 @@ information in machine-readable form.
 | Theorems 9.7, 9.8 | `theorem_9_7`, `theorem_9_8` | [`Results/Final.lean`](AdmissiblePrescribable/Results/Final.lean) |
 | §9.1, orbits of `(ℤ/p)^α` | `theorem_9_7_elementaryAbelian` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean), [`Results/ElementaryAbelian.lean`](AdmissiblePrescribable/Results/ElementaryAbelian.lean) |
 | §9.1, orbits in `C_{2r}^{*k}` | `theorem_9_7_cycleJoin`, `TopComb.isConnBelow_poly_cycPre`, `TopComb.exists_mem_J_not_mem_CycleJoin` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean), [`Spaces/CycleJoin.lean`](../../lib/TopComb/Spaces/CycleJoin.lean) |
-| §9.1, Basu–Ghosh (cited), `d ≥ 4` | `theorem_9_8_basuGhosh` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean) |
+| §9.1, Basu–Ghosh (cited) | `theorem_9_8_basuGhosh` | [`Results/Section9.lean`](AdmissiblePrescribable/Results/Section9.lean) |
 | §9.1, Avvakumov–Karasev–Skopenkov (cited) | `TopComb.AKS.exists_srMap_offDiag_of_not_isPrimePow` | [`AKS/General.lean`](../../lib/TopComb/AKS/General.lean) |
 | Skopenkov's Theorem 4.1 (cited) | `TopComb.mwPosInput`, `AdmissiblePrescribable.MWPos.mwInput_all` | [`MW/Main/LMLFinal.lean`](../../lib/TopComb/MW/Main/LMLFinal.lean), [`MWPos/LMLFinal.lean`](AdmissiblePrescribable/MWPos/LMLFinal.lean) |
 
 **Not formalized:** Problem 9.3 in general, an open problem (it is a definition, see
 "Definitions"); the general statement of Lemma 6.2, of which the two forms Theorem 6.1 uses are
 proved (see "Differences from the paper"); the remark before Problem 9.3 for balanced tuples with
-some `dᵢ = d`, which occur only for `d ≤ r` and which Sarkaria's configuration does not cover; the
-result of Basu–Ghosh for `d ≤ 3`, which the library's construction of `𝔖_r`-maps on deleted
-products does not reach; and the remark that the affine analog of the `C_{2r}^{*k}` result is open
-for `r` with two distinct prime divisors, an open problem stated informally.
+some `dᵢ = d`, which occur only for `d ≤ r` and which Sarkaria's configuration does not cover;
+and the remark that the affine analog of the `C_{2r}^{*k}` result is open for `r` with two
+distinct prime divisors, an open problem stated informally.
 
 ## Definitions
 
@@ -118,32 +117,50 @@ as the paper implicitly does. Finiteness matters in Theorem 7.2: a disjoint unio
 continuum many `d_r`-simplices has no map to `ℝ^d` without `r`-fold coincidences. This convention is
 confirmed by the author.
 
-**Theorems 1.2 (ii.a) and 1.4 (a).** The case where `d̂` is not admissible
-(`theorem_1_2_ii_a_dhat`, `theorem_1_4_a_dhat`) holds without the range hypothesis
-`2 ≤ dᵢ ≤ (rd−3)/(r+1)`. It follows from Theorem C (see "Beyond the paper").
+**Theorems 1.2 (ii.a) and 1.4 (a).** The paper states that the topological AP-conjecture fails
+for an admissible tuple whose balanced replacement `d̂` is not admissible or for which `r` is not
+a prime power, under the range hypothesis `2 ≤ dᵢ ≤ (rd−3)/(r+1)` (Theorem 1.4 (a) with
+`⌊d/2⌋ ≤ d₁ ≤ ⋯ ≤ d_r ≤ (rd−3)/(r+1)` and `d ≥ 5`). For the case where `d̂` is not admissible,
+`theorem_1_2_ii_a_dhat` and `theorem_1_4_a_dhat` assume only that the tuple is admissible: they
+hold without the range hypothesis and without `d ≥ 5`.
 
-**Theorem 3.1.** `theorem_1_5` holds for tuples in any order, with
-`d̂ᵢ = min(dᵢ, minⱼ dⱼ + 1)`, and without `d ≥ 2`.
+**Theorem 1.5 (= Theorem 3.1).** The paper assumes `r ≥ 2`, `d ≥ 2` and a nondecreasing tuple
+`0 ≤ d₁ ≤ ⋯ ≤ d_r ≤ d` with `∑ d̂ᵢ < (r−1)d`, where `d̂ᵢ = min(dᵢ, d₁ + 1)`, and concludes that
+there is an `𝔖_r`-map `Π_r^{d₁,…,d_r}(Δ_N) → S(W_r^{⊕d})`. `theorem_1_5` holds for tuples in any
+order, with `d̂ᵢ = min(dᵢ, minⱼ dⱼ + 1)`, and without `d ≥ 2` and `dᵢ ≤ d`.
 
-**Theorem 4.2.** `theorem_4_2` assumes only `∑ d̂ᵢ < (r−1)d`, without the range hypothesis and
-without admissibility. It also follows from Theorem C.
+**Theorem 4.2.** The paper assumes `r, d ≥ 2` and an admissible tuple with
+`2 ≤ d₁ ≤ ⋯ ≤ d_r ≤ (rd−3)/(r+1)` and `∑ d̂ᵢ < (r−1)d`, and gives a continuous map `Δ_N → ℝ^d`
+without `r`-fold coincidences on pairwise disjoint faces of dimensions at most `dᵢ`.
+`theorem_4_2` assumes only `∑ d̂ᵢ < (r−1)d`, without the range hypothesis and without
+admissibility.
 
-**Theorem 4.3.** The "only if" part (`theorem_4_3_onlyIf`) has no dimension hypotheses.
+**Theorem 4.3.** The paper assumes `r, d ≥ 2` and `2 ≤ dᵢ ≤ (rd−3)/(r+1)`, and states that a
+complex `K` has a continuous map `K → ℝ^d` without `r`-fold coincidences on pairwise disjoint
+faces of dimensions at most `dᵢ` if and only if there is an `𝔖_r`-map
+`Π_r^{d₁,…,d_r}(K) → S(W_r^{⊕d})`. The "only if" part (`theorem_4_3_onlyIf`) holds without these
+dimension hypotheses.
 
 **Theorem 6.1.** `theorem_6_1_stmt` holds without the hypothesis `⌊d/2⌋ ≤ d₁`. The formalization
 reads "general position PL-map" as `IsGP` together with `IsStrongGP`, which asks that every set
 of multiple points have the expected dimension. `IsGP` alone constrains only the `r`-fold
 coincidences on cells and would not suffice for the statement; the docstring of
-`GlobalDisjunctionStmt` (`PLTop/Disjunction.lean` of the library) gives an example. This
-convention is confirmed by the author.
+`GlobalDisjunctionStmt` (`PLTop/Disjunction.lean` of the library) gives an example. The same
+reading is used in Lemma 5.1 and Corollary 5.2: the finger moves of `lemma_5_1` (`FingerMove`)
+produce maps `g` with `IsGP` and `IsStrongGP`, and `corollary_5_2` assumes both of `f` and gives
+`g` with both. This convention is confirmed by the author.
 
 **Lemma 6.2.** It is proved in the two forms that the proof of Theorem 6.1 uses
 (`TopComb.surgeryCone`, `TopComb.whitneyCone`), with hypotheses that hold there. The general
 statement of Avvakumov–Mabillard–Skopenkov–Wagner is not formalized. This version is confirmed by
 the author.
 
-**Theorem 8.4.** It holds for every unbalanced tuple with `∑ dᵢ = (r−1)d` and `r` a prime power
-(`theorem_8_4_unbalanced`), without the hypotheses `⌊d/2⌋ ≤ dᵢ ≤ d−2` and `d_r ≥ 3`.
+**Theorem 8.4.** The paper assumes a prime power `r`, `d ≥ 2`,
+`⌊d/2⌋ ≤ d₁ ≤ ⋯ ≤ d_r ≤ d − 2`, `∑ dᵢ = (r−1)d`, `d_r ≥ 3` and an unbalanced tuple, and concludes
+that `Σ_{N+1,r}^{d₁+1,…,d_r+1}` is not `m`-connected for `m = (r−1)(d+1) − 1`, and for
+`N ≥ m + 1` pure and not shellable. `theorem_8_4_unbalanced` holds for every unbalanced tuple with
+`∑ dᵢ = (r−1)d` and `r` a prime power, without the hypotheses `⌊d/2⌋ ≤ dᵢ ≤ d − 2` and
+`d_r ≥ 3`.
 
 **Theorem 9.1.** The paper calls a point set generic if it avoids the zero set of a finite family
 of polynomials expressing geometric predicates, and refers to Bukh–Loh–Nivasch for the family.
@@ -189,12 +206,6 @@ the deleted join model `J r n`: the points whose labels `x` in a coordinate `2b`
 coordinate `2b + 1` satisfy `x = y` or `x = y + 1`; its connectivity is proved for the polyhedron
 of the corresponding subcomplex (`TopComb.isConnBelow_poly_cycPre`). This encoding is confirmed by
 the author.
-
-**Basu–Ghosh.** The paper states, after Theorem 9.8, that for `r` with at least two distinct prime
-divisors the map of Theorem 9.8 exists for every `n`. `theorem_9_8_basuGhosh` proves this, and the
-`𝔖_r`-map `[r]^{*(n+1)} → S(W_r^{⊕d})` behind it, for `r` not a prime power and `d ≥ 4`, from the
-library's `𝔖_r`-maps on deleted products, which need the target dimension `d − 1 ≥ 3`. This reading
-is confirmed by the author.
 
 **Skopenkov's Theorem 4.1.** Only the case the paper uses is formalized: `TopComb.MWPosInput r d`
 is the case `∑ dᵢ > (r−1)d` of Skopenkov's Theorem 4.1
@@ -242,7 +253,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   `not_exists_srMap_of_isPrimePow`, `Volovikov.not_equivariant_of_isNConnected` (namespace
   `TopComb`, as in the following items);
 * Avvakumov–Karasev–Skopenkov, Theorem 2.2 (`r` not a prime power):
-  `AKS.exists_srMap_offDiag_of_not_isPrimePow`;
+  `AKS.exists_srMap_offDiag_of_not_isPrimePow`, and its form for deleted products used for
+  Basu–Ghosh, `AKS.exists_srMap_X_Wne_of_not_isPrimePow`;
 * Özaydin's `ℤ/r`-map for composite `r`: `exists_cyclic_equivariant_map_of_not_prime`;
 * Pór's theorem: `por_occurs`, `por_not_occurs` and the density form
   `exists_dense_occurs_of_colorful`, with the stretched moment curve

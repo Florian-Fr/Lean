@@ -150,27 +150,29 @@ it does not need the paper's assumption `ε < C`.
 
 **Corollary 3.5.** "`X` is an `ε`-net in `V`" is read as: every point of `V` is at distance at most
 `ε` from a point of `X`. The statement holds for every `X ⊆ V`, including the empty set, for which
-all three conditions fail.
+all three conditions fail. This reading is confirmed by the author.
 
 **Lemma 5.1.** The paper states the nerve lemma for paracompact spaces, citing Hatcher.
 `lemma_5_1` assumes `Z` paracompact and Hausdorff, as the paper implicitly does (Mathlib's
 `ParacompactSpace` does not include the Hausdorff property; the proof uses partitions of unity,
 which need a normal space). It also assumes that every member of the cover is nonempty (`hU`);
-empty members can be dropped without changing the union or the nerve.
+empty members can be dropped without changing the union or the nerve. This convention is confirmed
+by the author.
 
 **Lemma 5.3.** The paper states it for any metric space `Z` and nonempty `X ⊆ Z`. `lemma_5_3`
 assumes that `Z` has at least two points, as Section 2 does for `J(Z)`, and does not need `X`
-nonempty.
+nonempty. This convention is confirmed by the author.
 
 **Theorem 6.1.** The paper prints `d_GH(X, V) ≥ d_H(X, V)/(2J)` for `X ⊆ V` with
 `d_H(X, V) < ∞`. `theorem_6_1` states `d_H(X, V) ≤ 2 J(V) d_GH(X, V)` in `[0, ∞]`, which is the
 same inequality since `J(V) ≥ 1/2` for `dim V ≥ 1`. The space `V` is a type in the lowest
 universe (`V : Type`), since the homological nerve theorem used in the proof needs the index types
 of the covers, `V ⊕ Unit` and `X ⊕ Unit`, in the universe of the space. Every
-finite-dimensional normed space is linearly isometric to one on `Fin n → ℝ`.
+finite-dimensional normed space is linearly isometric to one on `Fin n → ℝ`. This version is
+confirmed by the author.
 
 **Corollary 6.2.** As for Theorem 6.1, `corollary_6_2` states `d_H(X, V) ≤ 2 J(V) d_GH(X, V)` in
-`[0, ∞]`, for `V : Type`.
+`[0, ∞]`, for `V : Type`. This version is confirmed by the author.
 
 ## Beyond the paper
 

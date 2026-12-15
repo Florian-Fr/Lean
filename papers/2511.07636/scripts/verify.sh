@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the package with warnings as errors, audit the transitive axioms of the paper's results
 # and of the library modules written for it, and replay through Lean's kernel every module of
-# the package and the nine library modules written for it. Writes no tracked file.
+# the package and the eleven library modules written for it. Writes no tracked file.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -28,7 +28,9 @@ echo "Replaying the paper and shared modules through Lean's kernel"
     TopComb.Tverberg.DeletedProduct \
     TopComb.MetricThickening.Barycenter \
     TopComb.Spaces.Staircase \
-    TopComb.AKS.DeletedProduct
+    TopComb.AKS.DeletedProduct \
+    TopComb.Rips.Critical.OddSelector \
+    TopComb.Rips.Critical.ModulusSharp
   find QuantifyingDiscontinuity -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort
 } |

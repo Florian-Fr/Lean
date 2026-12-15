@@ -180,6 +180,11 @@ theorem tendsto_pw {α : ℝ} (hα : 0 < α) : Tendsto (fun n => (pw α n : ℝ)
   filter_upwards [eventually_ge_atTop 1] with n hn
   exact (pw_coe hα.le hn).symm
 
+/-- `n^{-γ} → 0` for `γ > 0`, along the natural numbers. -/
+theorem tendsto_natCast_rpow_neg {γ : ℝ} (hγ : 0 < γ) :
+    Tendsto (fun n : ℕ => (n : ℝ) ^ (-γ)) atTop (𝓝 0) :=
+  (tendsto_rpow_neg_atTop hγ).comp tendsto_natCast_atTop_atTop
+
 theorem eventually_pw_le {α : ℝ} (hα : 0 < α) {c : ℝ} (hc : 0 < c) :
     ∀ᶠ n : ℕ in atTop, (pw α n : ℝ) ≤ c :=
   (tendsto_pw hα).eventually (ge_mem_nhds hc)

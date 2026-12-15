@@ -24,7 +24,7 @@ namespace ProjectiveCodes
 
 /-- Antipodal pushforward is continuous for the Wasserstein metric. -/
 theorem continuous_sphereInv (d : ℕ) (δ : ℝ) : Continuous (sphereInv d δ) :=
-  MetricThickening.continuous_map _ _
+  MetricThickening.continuous_sphereInv d δ
 
 /-- The antipodal action on a sphere thickening is free below scale `π` (§2.3 of
 arXiv:2106.14677). -/

@@ -2,6 +2,7 @@ module
 
 public import ProjectiveCodes.Rips
 public import TopComb.MetricThickening.Realization
+public import TopComb.MetricThickening.SphereCircle
 
 @[expose] public section
 
@@ -23,14 +24,14 @@ namespace ProjectiveCodes
 /-- The sphere thickening `S^d_δ` of §2.3 of arXiv:2106.14677. -/
 abbrev SphereThickening (d : ℕ) (δ : ℝ) := MetricThickening (GeoSphere d) δ
 
-/-- Pushforward of a finite law by the antipodal map, as in §2.3 of arXiv:2106.14677. -/
-def sphereInv (d : ℕ) (δ : ℝ) : SphereThickening d δ → SphereThickening d δ :=
-  MetricThickening.map (fun x : GeoSphere d => -x)
-    (fun x y => (GeoSphere.dist_neg_neg x y).le)
+/-- Pushforward of a finite law by the antipodal map, as in §2.3 of arXiv:2106.14677; the
+library's `TopComb.MetricThickening.sphereInv`. -/
+abbrev sphereInv (d : ℕ) (δ : ℝ) : SphereThickening d δ → SphereThickening d δ :=
+  MetricThickening.sphereInv d δ
 
 /-- Antipodal pushforward is an involution. -/
 theorem sphereInv_involutive (d : ℕ) (δ : ℝ) : Function.Involutive (sphereInv d δ) :=
-  MetricThickening.involutive_map _ _ neg_neg
+  MetricThickening.sphereInv_involutive d δ
 
 private theorem exists_fixed_sphereInv (d : ℕ) {δ : ℝ} (hδ : Real.pi ≤ δ) :
     ∃ μ : SphereThickening d δ, sphereInv d δ μ = μ := by

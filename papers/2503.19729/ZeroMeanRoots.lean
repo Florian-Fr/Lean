@@ -6,6 +6,7 @@ public import ZeroMeanRoots.TorusGrid
 public import ZeroMeanRoots.Theorem52
 public import ZeroMeanRoots.Multivariate
 public import ZeroMeanRoots.Remark53
+public import ZeroMeanRoots.Remark53Thickening
 public import ZeroMeanRoots.Theorem11
 public import ZeroMeanRoots.Babenko
 public import ZeroMeanRoots.Remark43

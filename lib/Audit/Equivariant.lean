@@ -7,6 +7,7 @@ import TopComb.Cyclic.Slots
 import TopComb.Prime.Cyclic
 import TopComb.Prime.Ozaydin
 import TopComb.Prime.Regular
+import TopComb.Prime.TargetComplex
 import TopComb.Prime.Volovikov
 import TopComb.Spaces.CycleJoin
 import TopComb.Volovikov.Assembly
@@ -82,6 +83,13 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 /-- info: 'TopComb.exists_eq_zero_of_cyclic_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.exists_eq_zero_of_cyclic_map
+
+-- Trivial stabilizers on joins of simplex boundaries on any label type (Blueprint C.2 for `[r]`).
+#check TopComb.joinBoundaryCx_trivial_stabilizer
+
+/-- info: 'TopComb.joinBoundaryCx_trivial_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.joinBoundaryCx_trivial_stabilizer
 
 -- The join C_{2r}^{*(m+1)} of cycles in [r]^{*(2m+2)} is 2m-connected, and a proper subset for
 -- r ≥ 3 (arXiv:1702.05466, after Theorem 4.4).

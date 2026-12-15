@@ -33,6 +33,12 @@ each. -/
 
 #check MetricReconstruction.remarkA2Y
 
+#check MetricReconstruction.lemmaA3X
+
+#check MetricReconstruction.lemmaA3Y
+
+#check MetricReconstruction.cumLaw
+
 #check MetricReconstruction.exampleFun
 
 #check MetricReconstruction.exampleSeq
@@ -263,6 +269,60 @@ info: 'MetricReconstruction.lemma_A_3_le' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms MetricReconstruction.lemma_A_3_le
+
+#check MetricReconstruction.lemma_A_3_example
+
+/--
+info: 'MetricReconstruction.lemma_A_3_example' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.lemma_A_3_example
+
+#check MetricReconstruction.lemma_A_3_example_lt
+
+/--
+info: 'MetricReconstruction.lemma_A_3_example_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.lemma_A_3_example_lt
+
+#check MetricReconstruction.not_forall_correspondenceEGHDist_le_finiteProbability
+
+/--
+info: 'MetricReconstruction.not_forall_correspondenceEGHDist_le_finiteProbability' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.not_forall_correspondenceEGHDist_le_finiteProbability
+
+#check MetricReconstruction.hausdorffEDist_range_map_finiteProbability
+
+/--
+info: 'MetricReconstruction.hausdorffEDist_range_map_finiteProbability' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.hausdorffEDist_range_map_finiteProbability
+
+#check MetricReconstruction.dist_cumLaw_le
+
+/--
+info: 'MetricReconstruction.dist_cumLaw_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.dist_cumLaw_le
+
+#check MetricReconstruction.dist_le_abs_positionMean_sub_add
+
+/--
+info: 'MetricReconstruction.dist_le_abs_positionMean_sub_add' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.dist_le_abs_positionMean_sub_add
 
 #check MetricReconstruction.retractionHomotopyEquiv
 

@@ -4,12 +4,14 @@ import TopComb.MetricThickening.Positive
 import TopComb.MetricThickening.Realization
 import TopComb.MetricThickening.SphereCover
 import TopComb.MetricThickening.Isometry
+import TopComb.MetricThickening.SphereCircle
 
 /-!
 # Axiom audit of finite transport and metric thickenings
 
 Checks the Wasserstein metric, continuity, equivariant realization comparison, and
-positive-test and covering theorems used in Theorems 2–4 of arXiv:2106.14677.
+positive-test and covering theorems used in Theorems 2–4 of arXiv:2106.14677, the antipodal
+involution of the sphere thickenings, and Lemma 2.2 there.
 -/
 
 #check TopComb.FiniteProbability.wasserstein1_triangle
@@ -161,3 +163,27 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Rips.thickening_oddSphereMap_of_cover
+
+#check TopComb.MetricThickening.sphereInv_involutive
+/-- info: 'TopComb.MetricThickening.sphereInv_involutive'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MetricThickening.sphereInv_involutive
+
+#check TopComb.MetricThickening.continuous_sphereInv
+/-- info: 'TopComb.MetricThickening.continuous_sphereInv'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MetricThickening.continuous_sphereInv
+
+#check TopComb.MetricThickening.oddSphereMap_circle
+/-- info: 'TopComb.MetricThickening.oddSphereMap_circle'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MetricThickening.oddSphereMap_circle
+
+#check TopComb.MetricThickening.coindexGE_circle
+/-- info: 'TopComb.MetricThickening.coindexGE_circle'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MetricThickening.coindexGE_circle

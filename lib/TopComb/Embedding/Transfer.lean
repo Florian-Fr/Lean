@@ -8,11 +8,11 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 /-!
 # Transfers between embedding spaces
 
-Continuous equivariant maps between the spaces of arXiv:2010.11996 carry coindex lower bounds
-along. Postcomposition with a linear isometry `ℝ^d → ℝ^e` shows that the coindex of
-`Emb_d(X, ℝ^d)` is monotone in `d`; precomposition with an embedding (or, for almost-embeddings,
-with a continuous injection) compares the spaces of two domains. The section also records the
-remark of Section 1 that the reflection of the first `ℓ` coordinates acts freely on
+Continuous equivariant maps between the spaces of arXiv:2010.11996 carry coindex lower bounds along.
+Postcomposition with a linear isometry `ℝ^d → ℝ^e` shows that the coindex of `Emb_d(X, ℝ^d)` is
+monotone in `d`; precomposition with an embedding (or, for almost-embeddings, with a continuous map
+that separates points with disjoint supports) compares the spaces of two domains. The section also
+records the remark of Section 1 that the reflection of the first `ℓ` coordinates acts freely on
 `Emb_ℓ(X, ℝ^d)` exactly when `X` does not embed into `ℝ^{d-ℓ}`.
 -/
 
@@ -65,24 +65,40 @@ theorem coindexGE_emb_of_isEmbedding {X Y : Type*} [TopologicalSpace X] [Topolog
     CoindexGE (embFlip Y d ℓ) m :=
   coindexGE_of_semiconj (embPrecomp d g hg) (fun _ => rfl) h
 
-/-- Precomposition with a continuous injection `|K| → X`, as a map from embeddings of `X` to
-almost-embeddings of `K`. -/
-def embToAembComp {N : ℕ} (K : Cx N) {X : Type*} [TopologicalSpace X] (d : ℕ)
-    (g : C(K.space, X)) (hg : Function.Injective g) : C(Emb X d, AEmb K d) :=
-  ⟨fun f => ⟨f.val.comp g, fun x y hxy he => by
-      have h : x = y := hg (f.property.injective he)
-      subst y
-      obtain ⟨v, hv⟩ := supp_nonempty_of_mem_Simplex
-        (show x.val ∈ Simplex N from ⟨x.property.1, x.property.2.1⟩)
-      exact Finset.disjoint_left.mp hxy hv hv⟩,
+/-- Precomposition with a continuous map `|K| → X` that separates points with disjoint supports,
+as a map from embeddings of `X` to almost-embeddings of `K`. -/
+def embToAembCompOfDisjoint {N : ℕ} (K : Cx N) {X : Type*} [TopologicalSpace X] (d : ℕ)
+    (g : C(K.space, X)) (hg : ∀ x y : K.space, Disjoint (supp x.val) (supp y.val) → g x ≠ g y) :
+    C(Emb X d, AEmb K d) :=
+  ⟨fun f => ⟨f.val.comp g, fun x y hxy he => hg x y hxy (f.property.injective he)⟩,
     ((ContinuousMap.continuous_precomp g).comp continuous_subtype_val).subtype_mk _⟩
+
+/-- A continuous map `|K| → X` that separates points with disjoint supports carries coindex lower
+bounds from `Emb_ℓ(X, ℝ^d)` to `AEmb_ℓ(K, ℝ^d)`. Used for the manifold `ℂP²` in Corollary 1.1
+of arXiv:2010.11996, with `KuehnelBanchoff.kuehnelBanchoffMap`. -/
+theorem coindexGE_aemb_of_disjoint {N : ℕ} (K : Cx N) {X : Type*} [TopologicalSpace X]
+    {d ℓ m : ℕ} (g : C(K.space, X))
+    (hg : ∀ x y : K.space, Disjoint (supp x.val) (supp y.val) → g x ≠ g y)
+    (h : CoindexGE (embFlip X d ℓ) m) : CoindexGE (aembFlip K d ℓ) m :=
+  coindexGE_of_semiconj (embToAembCompOfDisjoint K d g hg) (fun _ => rfl) h
+
+/-- An injective map on `|K|` separates points with disjoint supports, since the support of a
+point of `|K|` is nonempty. -/
+theorem ne_of_disjoint_of_injective {N : ℕ} {K : Cx N} {X : Type*} {g : K.space → X}
+    (hg : Function.Injective g) (x y : K.space) (hxy : Disjoint (supp x.val) (supp y.val)) :
+    g x ≠ g y := fun he => by
+  have h : x = y := hg he
+  subst y
+  obtain ⟨v, hv⟩ := supp_nonempty_of_mem_Simplex
+    (show x.val ∈ Simplex N from ⟨x.property.1, x.property.2.1⟩)
+  exact Finset.disjoint_left.mp hxy hv hv
 
 /-- A continuous injection `|K| → X` carries coindex lower bounds from `Emb_ℓ(X, ℝ^d)` to
 `AEmb_ℓ(K, ℝ^d)`. Used for the manifold `ℝP²` in Corollary 1.1 of arXiv:2010.11996. -/
 theorem coindexGE_aemb_of_injective {N : ℕ} (K : Cx N) {X : Type*} [TopologicalSpace X]
     {d ℓ m : ℕ} (g : C(K.space, X)) (hg : Function.Injective g)
     (h : CoindexGE (embFlip X d ℓ) m) : CoindexGE (aembFlip K d ℓ) m :=
-  coindexGE_of_semiconj (embToAembComp K d g hg) (fun _ => rfl) h
+  coindexGE_aemb_of_disjoint K g (ne_of_disjoint_of_injective hg) h
 
 /-- The inclusion `ℝ^{d-ℓ} → ℝ^d` onto the last `d - ℓ` coordinates. -/
 def lastCoords (d ℓ : ℕ) : E (d - ℓ) →ₗ[ℝ] E d where

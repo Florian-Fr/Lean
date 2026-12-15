@@ -4,6 +4,7 @@ public import TopComb.Connectivity.NerveConn
 public import TopComb.Connectivity.Join
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.DominatedVertex
 
 /-!
 # Common neighbours and the connectivity of clique complexes
@@ -28,6 +29,9 @@ clique complex of their common neighbourhood.
   the clique complex is `k`-connected. With no pairs this is Kahle's lemma.
 * `TopComb.isConnBelow_one_cliqueCx_of_connected`: a connected induced graph has path-connected
   clique complex.
+* `TopComb.CliqueConn.cliqueCx_collapsesTo_diff`: a vertex dominated by a neighbour (every other
+  neighbour of it is a neighbour of that neighbour) is removed by collapses (TauCeti's
+  `collapsesTo_deletion_vertex_of_dominated`).
 
 Both proofs cover the clique complex by closed vertex stars and apply the gluing form of Björner's
 nerve theorem, `TopComb.isConnBelow_poly_biSup_of_antiRel`: an intersection of stars is a cone
@@ -191,6 +195,33 @@ theorem two_le_card_of_not_cone {W J : Finset β} (hJW : J ⊆ W) (hJ : J.Nonemp
   rw [Finset.mem_singleton] at hw
   subst hw
   exact ⟨hJW (Finset.mem_singleton_self _), Or.inl rfl⟩
+
+open PreAbstractSimplicialComplex in
+/-- **Removing a dominated vertex by collapses.** In the clique complex of `Γ` on `A`, a vertex
+`v ∈ A` dominated by a neighbour `w ∈ A` (every neighbour of `v` in `A` other than `w` is a
+neighbour of `w`) can be removed by collapses. -/
+theorem cliqueCx_collapsesTo_diff [Finite β] {A : Set β} {v w : β} (hw : w ∈ A)
+    (hvw : Γ.Adj v w) (hdom : ∀ x ∈ A, x ≠ w → Γ.Adj x v → Γ.Adj x w) :
+    (cliqueCx Γ A).CollapsesTo (cliqueCx Γ (A \ {v})) := by
+  have hdel : deletion (cliqueCx Γ A) {v} = cliqueCx Γ (A \ {v}) := by
+    refine SetLike.ext fun σ => ?_
+    simp only [mem_deletion, mem_cliqueCx, Finset.singleton_subset_iff]
+    constructor
+    · rintro ⟨⟨hne, hA, hc⟩, hv⟩
+      exact ⟨hne, fun x hx => ⟨hA hx, fun h => hv (h ▸ hx)⟩, hc⟩
+    · rintro ⟨hne, hA, hc⟩
+      exact ⟨⟨hne, fun x hx => (hA hx).1, hc⟩, fun h => (hA h).2 rfl⟩
+  rw [← hdel]
+  refine collapsesTo_deletion_vertex_of_dominated (w := w) (fun h => Γ.loopless.irrefl v (h ▸ hvw))
+    (Set.toFinite _) ?_
+  rintro σ ⟨hne, hA, hc⟩ hv
+  refine ⟨Finset.insert_nonempty _ _, ?_, ?_⟩
+  · rw [Finset.coe_insert]; exact Set.insert_subset hw hA
+  · rw [Finset.coe_insert]
+    refine hc.insert fun x hx hwx => ?_
+    by_cases hxv : x = v
+    · exact hxv ▸ hvw.symm
+    · exact (hdom x (hA hx) (Ne.symm hwx) (hc hx hv hxv)).symm
 
 end CliqueConn
 

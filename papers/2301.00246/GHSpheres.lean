@@ -14,6 +14,7 @@ public import GHSpheres.ModulusSharp
 public import GHSpheres.Remark55
 public import GHSpheres.Remark58
 public import GHSpheres.Remark59
+public import GHSpheres.RipsPi
 public import GHSpheres.ScaleConventions
 public import TopComb.Rips.Critical.SimplexThreshold
 public import GHSpheres.Table

@@ -19,6 +19,8 @@ linear functional (`InSupportingFace`). The point with barycentric coordinates `
   `boundaryCx p` onto the frontier of `P`;
 * `injOn_bary_space`: if `p` is simplicial (`IsSimplicialConfig`: the points of every face of
   `boundaryCx p` are affinely independent), `bary p` is injective there;
+* `baryHomeomorph`: for simplicial `p` with interior points, `bary p` is a homeomorphism from
+  the realization of `boundaryCx p` onto the frontier of `P`;
 * `nonempty_homeomorph_sphere`: the realization of the boundary complex of a simplicial
   full-dimensional polytope is homeomorphic to the unit sphere of `E` (the frontier of `P` is
   homeomorphic to the sphere by Mathlib's gauge rescaling);
@@ -291,17 +293,28 @@ theorem isCompact_space (K : Cx N) : IsCompact K.space :=
   (isCompact_Simplex N).of_isClosed_subset K.isClosed_space fun _ hx => ⟨hx.1, hx.2.1⟩
 
 /-- The realization of the boundary complex of a simplicial polytope with interior points is
-homeomorphic to its frontier. -/
-theorem nonempty_homeomorph_frontier {p : Fin (N + 1) → E} (hsimp : IsSimplicialConfig p)
-    (hint : (interior (hull p)).Nonempty) :
-    Nonempty ((boundaryCx p).space ≃ₜ frontier (hull p)) := by
+homeomorphic to its frontier, by the barycentric map. -/
+def baryHomeomorph {p : Fin (N + 1) → E} (hsimp : IsSimplicialConfig p)
+    (hint : (interior (hull p)).Nonempty) : (boundaryCx p).space ≃ₜ frontier (hull p) :=
   have hbij : Set.BijOn (bary p) (boundaryCx p).space (frontier (hull p)) := by
     rw [← image_bary_space hint]
     exact (injOn_bary_space hsimp).bijOn_image
   have : CompactSpace (boundaryCx p).space :=
     isCompact_iff_compactSpace.mp (isCompact_space _)
-  refine ⟨Continuous.homeoOfEquivCompactToT2 (f := hbij.equiv (bary p)) ?_⟩
-  exact ((continuous_bary p).comp continuous_subtype_val).subtype_mk _
+  Continuous.homeoOfEquivCompactToT2 (f := hbij.equiv (bary p))
+    (((continuous_bary p).comp continuous_subtype_val).subtype_mk _)
+
+@[simp] theorem coe_baryHomeomorph_apply {p : Fin (N + 1) → E} (hsimp : IsSimplicialConfig p)
+    (hint : (interior (hull p)).Nonempty) (x : (boundaryCx p).space) :
+    (baryHomeomorph hsimp hint x : E) = bary p x :=
+  rfl
+
+/-- The realization of the boundary complex of a simplicial polytope with interior points is
+homeomorphic to its frontier. -/
+theorem nonempty_homeomorph_frontier {p : Fin (N + 1) → E} (hsimp : IsSimplicialConfig p)
+    (hint : (interior (hull p)).Nonempty) :
+    Nonempty ((boundaryCx p).space ≃ₜ frontier (hull p)) :=
+  ⟨baryHomeomorph hsimp hint⟩
 
 /-- **The boundary of a simplicial polytope is a sphere.** If the polytope spanned by `p` has
 interior points and is simplicial, the realization of its boundary complex is homeomorphic to the

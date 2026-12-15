@@ -37,6 +37,7 @@ shared_modules=(
   TopComb.Tverberg.Engstrom
   TopComb.Tverberg.HellPaths
   TopComb.Tverberg.GraphTverberg
+  TopComb.Tverberg.HellCycles
   TopComb.Kneser.StableDefect
   TopComb.Kneser.ThreeStable
 )
@@ -65,6 +66,7 @@ echo "Paper declarations and transitive axioms"
 lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
 echo "Shared declarations and transitive axioms"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Kneser.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/HellCycles.lean
 echo "Replaying the paper, shared modules, and Schrijver closure through Lean's kernel"
 # The root module contains imports only; every declaration-bearing module is replayed separately.
 # These targets are leaf modules, so direct replay checks the same modules as the CLI.

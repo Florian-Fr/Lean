@@ -1,6 +1,9 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-Build completed successfully (10290 jobs).
+✔ [10296/10302] Built HausdorffGH.Jung (6.9s)
+✔ [10298/10302] Built HausdorffGH.FlatTorus (1.8s)
+✔ [10300/10302] Built HausdorffGH (1.5s)
+Build completed successfully (10302 jobs).
 Declarations and transitive axioms
 HausdorffGH.lemma_2_1.{u_1} {Z : Type u_1} [MetricSpace Z] [DecidableEq Z] (X : Set Z) {r ε : ℝ}
   (hr : 2 * Metric.correspondenceEGHDist (↑X) Z < ENNReal.ofReal r) (hε : 0 < ε) :
@@ -226,6 +229,37 @@ HausdorffGH.map_vietorisRipsInclusion_ne_zero_of_fillingRadius {E : Type} [Norme
   (hερ : ENNReal.ofReal (ε / 2) < TopComb.convexityRadius M)
   (hRfr : ENNReal.ofReal (R / 2) < TopComb.fillingRadius M (Module.finrank ℝ E)) :
   HausdorffGH.hmap (Module.finrank ℝ E) (AbstractSimplicialComplex.vietorisRipsInclusion M hε hR h) ≠ 0
+HausdorffGH.theorem_7_1_neg {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] {κ : ℝ} (hκ : κ < 0) (hK : TopComb.SectionalCurvatureLE I M κ) {A : Set M} (hA : IsCompact A)
+  (hdiam : ENNReal.ofReal (Metric.diam A) < TopComb.convexityRadius M) :
+  (∃ c, TopComb.IsCircumcenter A c) ∧
+    2 / √(-κ) *
+        Real.arsinh
+          (√((↑(Module.finrank ℝ E) + 1) / (2 * ↑(Module.finrank ℝ E))) * Real.sinh (√(-κ) * TopComb.circumradius A)) ≤
+      Metric.diam A
+HausdorffGH.theorem_7_1_zero {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] (hK : TopComb.SectionalCurvatureLE I M 0) {A : Set M} (hA : IsCompact A)
+  (hdiam : ENNReal.ofReal (Metric.diam A) < TopComb.convexityRadius M) :
+  (∃ c, TopComb.IsCircumcenter A c) ∧
+    2 * TopComb.circumradius A * √((↑(Module.finrank ℝ E) + 1) / (2 * ↑(Module.finrank ℝ E))) ≤ Metric.diam A
+HausdorffGH.theorem_7_1_pos {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type}
+  [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless] {M : Type} [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] {κ : ℝ} (hκ : 0 < κ) (hK : TopComb.SectionalCurvatureLE I M κ) {A : Set M} (hA : IsCompact A)
+  (hdiam : ENNReal.ofReal (Metric.diam A) < min (TopComb.convexityRadius M) (ENNReal.ofReal (2 * Real.pi / (3 * √κ))))
+  (hR : TopComb.circumradius A ≤ Real.pi / (2 * √κ)) :
+  (∃ c, TopComb.IsCircumcenter A c) ∧
+    2 / √κ *
+        Real.arcsin
+          (√((↑(Module.finrank ℝ E) + 1) / (2 * ↑(Module.finrank ℝ E))) * Real.sin (√κ * TopComb.circumradius A)) ≤
+      Metric.diam A
 HausdorffGH.jungAlpha_le_one {n : ℕ} (hn : 1 ≤ n) (κ : ℝ) : HausdorffGH.jungAlpha n κ ≤ 1
 HausdorffGH.sqrt_two_div_pi_le_jungAlpha {n : ℕ} (hn : 1 ≤ n) (κ : ℝ) : √2 / Real.pi ≤ HausdorffGH.jungAlpha n κ
 HausdorffGH.antitone_jungAlpha (n : ℕ) : Antitone (HausdorffGH.jungAlpha n)
@@ -434,6 +468,44 @@ TopComb.Nerve.nonempty_homotopyEquiv_cechComplex.{u} {M : Type u} [PseudoMetricS
 TopComb.Nerve.exists_homotopyEquiv_realizationMap_cechComplex.{u} {M : Type u} [PseudoMetricSpace M] {r r' : ℝ}
   (hr : 0 < r) (hr' : 0 < r') (hrr' : r ≤ r') (h : TopComb.Nerve.IsGoodBallCover M r)
   (h' : TopComb.Nerve.IsGoodBallCover M r') : ∃ e, ⇑e.toFun = AbstractSimplicialComplex.realizationMap ⋯
+TopComb.Nerve.exists_homotopyEquiv_stage.{u} {X : Type u} [TopologicalSpace X] {ι : Type u} (U : ι → Set X)
+  (hU : ∀ (i : ι), (U i).Nonempty) (m : ℕ)
+  (hgood : ∀ (σ : Finset ι), σ.Nonempty → σ.card ≤ m → (⋂ i ∈ σ, U i).Nonempty → ContractibleSpace ↑(⋂ i ∈ σ, U i))
+  {n : ℕ} (hn : n ≤ m) : ∃ e, ∀ (z : ↑{z | (↑z.coord).support.card ≤ n}), ↑(e.toFun z) = (↑z).coord
+TopComb.Nerve.bijective_homotopyGroupMap_stageProj.{u, u_1} {Y : Type u} [TopologicalSpace Y] {ι : Type u}
+  {W : ι → Set Y} {hW : ∀ (i : ι), (W i).Nonempty} (hWo : ∀ (i : ι), IsOpen (W i)) (hcov : ∀ (y : Y), ∃ i, y ∈ W i)
+  (N : Type u_1) [Fintype N] [DecidableEq N] {m : ℕ} (hm : 2 ^ Fintype.card N + 1 ≤ m)
+  (hgood : ∀ (τ : Finset ι), τ.Nonempty → τ.card ≤ m → (⋂ i ∈ τ, W i).Nonempty → ContractibleSpace ↑(⋂ i ∈ τ, W i))
+  {y : Y} {i₀ : ι} (hy : y ∈ W i₀) : Function.Bijective (HomotopyGroup.map (TopComb.Nerve.stageProj W hW m) ⋯)
+TopComb.Nerve.bijective_homotopyGroupMap_stageCoord.{u, u_1} {Y : Type u} [TopologicalSpace Y] {ι : Type u}
+  {W : ι → Set Y} {hW : ∀ (i : ι), (W i).Nonempty} (N : Type u_1) [Fintype N] {m : ℕ} (hm : Fintype.card N + 2 ≤ m)
+  (hgood : ∀ (τ : Finset ι), τ.Nonempty → τ.card ≤ m → (⋂ i ∈ τ, W i).Nonempty → ContractibleSpace ↑(⋂ i ∈ τ, W i))
+  (z : ↑(TopComb.Nerve.Stage W hW m)) : Function.Bijective (HomotopyGroup.map (TopComb.Nerve.stageCoord W hW m) ⋯)
+TopComb.Nerve.nonempty_equiv_homotopyGroup_nerve.{u, u_1} {Y : Type u} [TopologicalSpace Y] {ι : Type u} {W : ι → Set Y}
+  {hW : ∀ (i : ι), (W i).Nonempty} (hWo : ∀ (i : ι), IsOpen (W i)) (hcov : ∀ (y : Y), ∃ i, y ∈ W i) (N : Type u_1)
+  [Fintype N] [DecidableEq N] {m : ℕ} (hm : 2 ^ Fintype.card N + 1 ≤ m)
+  (hgood : ∀ (τ : Finset ι), τ.Nonempty → τ.card ≤ m → (⋂ i ∈ τ, W i).Nonempty → ContractibleSpace ↑(⋂ i ∈ τ, W i))
+  {y : Y} {i₀ : ι} (hy : y ∈ W i₀) :
+  Nonempty
+    (HomotopyGroup N Y y ≃
+      HomotopyGroup N (AbstractSimplicialComplex.nerve W hW).Realization (TopComb.Nerve.nerveVertex W hW ⋯))
+TopComb.Nerve.nonempty_mulEquiv_homotopyGroup_nerve.{u, u_1} {Y : Type u} [TopologicalSpace Y] {ι : Type u}
+  {W : ι → Set Y} {hW : ∀ (i : ι), (W i).Nonempty} (hWo : ∀ (i : ι), IsOpen (W i)) (hcov : ∀ (y : Y), ∃ i, y ∈ W i)
+  (N : Type u_1) [Fintype N] [DecidableEq N] [Nonempty N] {m : ℕ} (hm : 2 ^ Fintype.card N + 1 ≤ m)
+  (hgood : ∀ (τ : Finset ι), τ.Nonempty → τ.card ≤ m → (⋂ i ∈ τ, W i).Nonempty → ContractibleSpace ↑(⋂ i ∈ τ, W i))
+  {y : Y} {i₀ : ι} (hy : y ∈ W i₀) :
+  Nonempty
+    (HomotopyGroup N Y y ≃*
+      HomotopyGroup N (AbstractSimplicialComplex.nerve W hW).Realization (TopComb.Nerve.nerveVertex W hW ⋯))
+TopComb.Nerve.bijective_homotopyGroupMap_of_levelN.{u, u_1} {Y Y' : Type u} [TopologicalSpace Y] [TopologicalSpace Y']
+  {ι : Type u} {W : ι → Set Y} {hW : ∀ (i : ι), (W i).Nonempty} {f : C(Y', Y)} (hWo : ∀ (i : ι), IsOpen (W i))
+  (hcov : ∀ (y : Y), ∃ i, y ∈ W i) (hf : Function.Surjective ⇑f) (N : Type u_1) [Fintype N] [DecidableEq N] {m : ℕ}
+  (hm : 2 ^ Fintype.card N + 1 ≤ m)
+  (hgood : ∀ (τ : Finset ι), τ.Nonempty → τ.card ≤ m → (⋂ i ∈ τ, W i).Nonempty → ContractibleSpace ↑(⋂ i ∈ τ, W i))
+  (hgood' :
+    ∀ (τ : Finset ι),
+      τ.Nonempty → τ.card ≤ m → (⋂ i ∈ τ, ⇑f ⁻¹' W i).Nonempty → ContractibleSpace ↑(⋂ i ∈ τ, ⇑f ⁻¹' W i))
+  (y' : Y') : Function.Bijective (HomotopyGroup.map f ⋯)
 replaying PaperLib.AlgebraicTopology.SingularHomology.MappingCone
 passed PaperLib.AlgebraicTopology.SingularHomology.MappingCone
 replaying PaperLib.AlgebraicTopology.FundamentalGroup.Cone
@@ -668,6 +740,127 @@ TopComb.Jung.dekster_jung_pos.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup
   (hR : TopComb.circumradius A ≤ Real.pi / (2 * √κ)) :
   2 * (↑(Module.finrank ℝ E) + 1) * Real.sin (√κ * TopComb.circumradius A) ^ 2 ≤
     ↑(Module.finrank ℝ E) * κ * Metric.diam A ^ 2
+TopComb.Jung.curvatureCosine_sq_add_mul_norm_modelVec_sq.{u_1} {V : Type u_1} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] (K : ℝ) (v : V) : TauCeti.curvatureCosine K ‖v‖ ^ 2 + K * ‖TopComb.Jung.modelVec K v‖ ^ 2 = 1
+TopComb.Jung.modelCos_of_norm_eq.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (K : ℝ) {R : ℝ}
+  {u v : V} (hu : ‖u‖ = R) (hv : ‖v‖ = R) :
+  TopComb.Jung.modelCos K u v = TauCeti.curvatureCosine K R ^ 2 + K * (TauCeti.curvatureSine K R / R) ^ 2 * inner ℝ u v
+TopComb.Jung.sq_modelForm_le.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {K c₀ c c' : ℝ}
+  {X₀ X X' : V} (h₀ : c₀ ^ 2 + K * ‖X₀‖ ^ 2 = 1) (h : c ^ 2 + K * ‖X‖ ^ 2 = 1) (h' : c * c' + K * inner ℝ X X' = 0) :
+  (c₀ * c' + K * inner ℝ X₀ X') ^ 2 ≤ (1 - (c₀ * c + K * inner ℝ X₀ X) ^ 2) * (c' ^ 2 + K * ‖X'‖ ^ 2)
+TopComb.Jung.exists_hasDerivAt_modelCos.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (K : ℝ)
+  (v₀ : V) {w : ℝ → V} {w' : V} {t : ℝ} (hw : HasDerivAt w w' t) (h0 : w t ≠ 0) :
+  ∃ H',
+    HasDerivAt (fun s => TopComb.Jung.modelCos K v₀ (w s)) H' t ∧
+      H' ^ 2 ≤ (1 - TopComb.Jung.modelCos K v₀ (w t) ^ 2) * (K * TopComb.Jung.modelNormSq K (w t) w')
+TopComb.Jung.arccos_modelCos_le.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {K ℓ : ℝ}
+  (hK : 0 < K) (hℓ : 0 ≤ ℓ) {w : ℝ → V} {w' : ℝ → ℝ →L[ℝ] V} (hw : ∀ t ∈ Set.Icc 0 1, HasFDerivAt w (w' t) t)
+  (h0 : ∀ t ∈ Set.Icc 0 1, w t ≠ 0) (hlen : ∀ t ∈ Set.Icc 0 1, TopComb.Jung.modelNormSq K (w t) ((w' t) 1) ≤ ℓ ^ 2) :
+  Real.arccos (TopComb.Jung.modelCos K (w 0) (w 1)) ≤ √K * ℓ
+TopComb.Jung.arcosh_modelCos_le.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {K ℓ : ℝ}
+  (hK : K < 0) (hℓ : 0 ≤ ℓ) {w : ℝ → V} {w' : ℝ → ℝ →L[ℝ] V} (hw : ∀ t ∈ Set.Icc 0 1, HasFDerivAt w (w' t) t)
+  (h0 : ∀ t ∈ Set.Icc 0 1, w t ≠ 0) (hlen : ∀ t ∈ Set.Icc 0 1, TopComb.Jung.modelNormSq K (w t) ((w' t) 1) ≤ ℓ ^ 2) :
+  Real.arcosh (TopComb.Jung.modelCos K (w 0) (w 1)) ≤ √(-K) * ℓ
+TopComb.Jung.two_mul_arcsin_le_arccos_modelCos.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {K R n : ℝ} (hK : 0 < K) (hR : 0 < R) (hRπ : √K * R ≤ Real.pi) (hn : 1 ≤ n) {u v : V} (hu : ‖u‖ = R) (hv : ‖v‖ = R)
+  (huv : n * inner ℝ u v ≤ -R ^ 2) :
+  2 * Real.arcsin (√((n + 1) / (2 * n)) * Real.sin (√K * R)) ≤ Real.arccos (TopComb.Jung.modelCos K u v)
+TopComb.Jung.two_mul_arsinh_le_arcosh_modelCos.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {K R n : ℝ} (hK : K < 0) (hR : 0 < R) (hn : 1 ≤ n) {u v : V} (hu : ‖u‖ = R) (hv : ‖v‖ = R)
+  (huv : n * inner ℝ u v ≤ -R ^ 2) :
+  2 * Real.arsinh (√((n + 1) / (2 * n)) * Real.sinh (√(-K) * R)) ≤ Real.arcosh (TopComb.Jung.modelCos K u v)
+TopComb.Jung.exists_hasDerivAt_riemannianLog_comp.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless] {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] {c : M}
+  {U : Set (TangentSpace I c)} (hU : TauCeti.Manifold.IsNormalDomain I M c U) {a : M}
+  (ha : TauCeti.Manifold.expDomain I M a = Set.univ) (u : TangentSpace I a) {t : ℝ} {v : TangentSpace I c} (hv : v ∈ U)
+  (hvt : TauCeti.Manifold.riemannianExp I M c v = TauCeti.Manifold.riemannianExp I M a (t • u)) :
+  ∃ W,
+    HasFDerivAt (fun s => TauCeti.Manifold.riemannianLog I M c U (TauCeti.Manifold.riemannianExp I M a (s • u))) W t ∧
+      TauCeti.Manifold.riemannianLog I M c U (TauCeti.Manifold.riemannianExp I M a (t • u)) = v ∧
+        ‖(mfderiv% (TauCeti.Manifold.riemannianExp I M c) v) (W 1)‖ ≤ ‖u‖
+TopComb.Jung.exists_modelCurve_of_hinge.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] {κ : ℝ}
+  (hK : TopComb.SectionalCurvatureLE I M κ) {c : M} {U : Set (TangentSpace I c)}
+  (hU : TauCeti.Manifold.IsNormalDomain I M c U) (hexp : TauCeti.Manifold.expDomain I M c = Set.univ)
+  (hbound : ∀ v ∈ U, 0 < κ * ‖v‖ ^ 2 → 1 < Real.pi / √(κ * ‖v‖ ^ 2)) {a : M}
+  (ha : TauCeti.Manifold.expDomain I M a = Set.univ) (u : TangentSpace I a)
+  (hσ :
+    ∀ t ∈ Set.Icc 0 1,
+      ∃ v ∈ U, v ≠ 0 ∧ TauCeti.Manifold.riemannianExp I M c v = TauCeti.Manifold.riemannianExp I M a (t • u))
+  {va vb : TangentSpace I c} (hva : va ∈ U) (hva' : TauCeti.Manifold.riemannianExp I M c va = a) (hvb : vb ∈ U)
+  (hvb' : TauCeti.Manifold.riemannianExp I M c vb = TauCeti.Manifold.riemannianExp I M a u) :
+  ∃ w w',
+    w 0 = va ∧
+      w 1 = vb ∧
+        ∀ t ∈ Set.Icc 0 1, HasFDerivAt w (w' t) t ∧ w t ≠ 0 ∧ TopComb.Jung.modelNormSq κ (w t) ((w' t) 1) ≤ ‖u‖ ^ 2
+TopComb.Jung.arccos_modelCos_le_of_hinge.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] {κ : ℝ} (hκ : 0 < κ)
+  (hK : TopComb.SectionalCurvatureLE I M κ) {c : M} {U : Set (TangentSpace I c)}
+  (hU : TauCeti.Manifold.IsNormalDomain I M c U) (hexp : TauCeti.Manifold.expDomain I M c = Set.univ)
+  (hUκ : ∀ v ∈ U, ‖v‖ < Real.pi / √κ) {a : M} (ha : TauCeti.Manifold.expDomain I M a = Set.univ) (u : TangentSpace I a)
+  (hσ :
+    ∀ t ∈ Set.Icc 0 1,
+      ∃ v ∈ U, v ≠ 0 ∧ TauCeti.Manifold.riemannianExp I M c v = TauCeti.Manifold.riemannianExp I M a (t • u))
+  {va vb : TangentSpace I c} (hva : va ∈ U) (hva' : TauCeti.Manifold.riemannianExp I M c va = a) (hvb : vb ∈ U)
+  (hvb' : TauCeti.Manifold.riemannianExp I M c vb = TauCeti.Manifold.riemannianExp I M a u) :
+  Real.arccos (TopComb.Jung.modelCos κ va vb) ≤ √κ * ‖u‖
+TopComb.Jung.arcosh_modelCos_le_of_hinge.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] {κ : ℝ} (hκ : κ < 0)
+  (hK : TopComb.SectionalCurvatureLE I M κ) {c : M} {U : Set (TangentSpace I c)}
+  (hU : TauCeti.Manifold.IsNormalDomain I M c U) (hexp : TauCeti.Manifold.expDomain I M c = Set.univ) {a : M}
+  (ha : TauCeti.Manifold.expDomain I M a = Set.univ) (u : TangentSpace I a)
+  (hσ :
+    ∀ t ∈ Set.Icc 0 1,
+      ∃ v ∈ U, v ≠ 0 ∧ TauCeti.Manifold.riemannianExp I M c v = TauCeti.Manifold.riemannianExp I M a (t • u))
+  {va vb : TangentSpace I c} (hva : va ∈ U) (hva' : TauCeti.Manifold.riemannianExp I M c va = a) (hvb : vb ∈ U)
+  (hvb' : TauCeti.Manifold.riemannianExp I M c vb = TauCeti.Manifold.riemannianExp I M a u) :
+  Real.arcosh (TopComb.Jung.modelCos κ va vb) ≤ √(-κ) * ‖u‖
+TopComb.Jung.exists_hinge_of_finite.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M]
+  [CompactSpace M] {κ : ℝ} (hK : TopComb.SectionalCurvatureLE I M κ) {A : Set M} (hA : A.Finite) (hne : A.Nonempty)
+  {c : M} (hc : TopComb.IsCircumcenter A c) {s : ℝ} (hRs : TopComb.radiusAt A c < s) (hsκ : 0 < κ → s ≤ Real.pi / √κ)
+  (hconv : TopComb.GeodesicallyConvex (Metric.ball c s)) :
+  ∃ u v,
+    ‖u‖ = TopComb.radiusAt A c ∧
+      ‖v‖ = TopComb.radiusAt A c ∧
+        ↑(Module.finrank ℝ E) * inner ℝ u v ≤ -TopComb.radiusAt A c ^ 2 ∧
+          (2 * TopComb.radiusAt A c ≤ Metric.diam A ∨
+            ∃ w w',
+              w 0 = u ∧
+                w 1 = v ∧
+                  ∀ t ∈ Set.Icc 0 1,
+                    HasFDerivAt w (w' t) t ∧ w t ≠ 0 ∧ TopComb.Jung.modelNormSq κ (w t) ((w' t) 1) ≤ Metric.diam A ^ 2)
+TopComb.Jung.dekster_jung_neg.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M]
+  [CompactSpace M] {κ : ℝ} (hκ : κ < 0) (hK : TopComb.SectionalCurvatureLE I M κ) {A : Set M} (hA : IsCompact A)
+  (hdiam : ENNReal.ofReal (Metric.diam A) < TopComb.convexityRadius M) :
+  2 / √(-κ) *
+      Real.arsinh
+        (√((↑(Module.finrank ℝ E) + 1) / (2 * ↑(Module.finrank ℝ E))) * Real.sinh (√(-κ) * TopComb.circumradius A)) ≤
+    Metric.diam A
+TopComb.Jung.dekster_jung_pos_arcsin.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u_3} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsManifold I (↑⊤) M] [IsContMDiffRiemannianBundle I (↑⊤) E fun x => TangentSpace I x] [IsRiemannianManifold I M]
+  [CompactSpace M] {κ : ℝ} (hκ : 0 < κ) (hK : TopComb.SectionalCurvatureLE I M κ) {A : Set M} (hA : IsCompact A)
+  (hdiam : ENNReal.ofReal (Metric.diam A) < TopComb.convexityRadius M)
+  (hR : TopComb.circumradius A ≤ Real.pi / (2 * √κ)) :
+  2 / √κ *
+      Real.arcsin
+        (√((↑(Module.finrank ℝ E) + 1) / (2 * ↑(Module.finrank ℝ E))) * Real.sin (√κ * TopComb.circumradius A)) ≤
+    Metric.diam A
 TopComb.FlatTorus.instCompactSpace {n : ℕ} : CompactSpace (TopComb.FlatTorus n)
 TopComb.FlatTorus.instIsRiemannianManifold {n : ℕ} :
   IsRiemannianManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) (TopComb.FlatTorus n)
@@ -725,6 +918,12 @@ replaying TopComb.Riemannian.Jung.Dekster
 passed TopComb.Riemannian.Jung.Dekster
 replaying TopComb.Riemannian.Jung.DeksterPos
 passed TopComb.Riemannian.Jung.DeksterPos
+replaying TopComb.Riemannian.Jung.ModelSpace
+passed TopComb.Riemannian.Jung.ModelSpace
+replaying TopComb.Riemannian.Jung.ModelHinge
+passed TopComb.Riemannian.Jung.ModelHinge
+replaying TopComb.Riemannian.Jung.DeksterModel
+passed TopComb.Riemannian.Jung.DeksterModel
 replaying HausdorffGH.Jung
 passed HausdorffGH.Jung
 replaying TopComb.Riemannian.FlatTorus

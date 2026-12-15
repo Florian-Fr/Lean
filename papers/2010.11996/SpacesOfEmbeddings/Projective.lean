@@ -20,7 +20,10 @@ bound restricts embeddings of `ℝP²` to the continuous injection `|Σ_{ℝP²}
 the bilinear map of Lemma 3.1(c). For the manifold `ℂP²` (`ComplexProjectiveSpace 2`) the lower
 bound `8⌊d/8⌋ - 1` follows in the same way from the embedding `ℂP² → ℝ⁸`, `[z] ↦ z z*`, and
 Lemma 3.1(d). At `d = 8k + 7` the lower bound `8k` composes the embedding `ℂP² → ℝ⁷`
-(`cp2Embedding7`, a stereographic projection of `[z] ↦ z z*`) with Lemma 3.1(e).
+(`cp2Embedding7`, a stereographic projection of `[z] ↦ z z*`) with Lemma 3.1(e). The upper
+bounds restrict embeddings of `ℂP²` along the continuous map `kuehnelBanchoffMap : |Σ_{ℂP²}| → ℂP²`
+of `TopComb.Embedding.KuehnelBanchoff`, which sends points with disjoint supports to different
+points.
 -/
 
 noncomputable section
@@ -148,5 +151,16 @@ theorem corollary_1_1_cp2_manifold_lower_full (d q : ℕ)
     exact (coindexGE_emb_of_bilinear cp2Embedding7 cp2Embedding7_isEmbedding B hB).of_le
       (by omega)
   · exact corollary_1_1_cp2_manifold_lower d q hq
+
+/-- Corollary 1.1 of arXiv:2010.11996 for the manifold `ℂP²`:
+`coind Emb_d(ℂP², ℝ^d)` is `8k` for `d = 8k+7` and `8⌊d/8⌋ - 1` otherwise. -/
+theorem corollary_1_1_cp2_manifold (d q : ℕ) :
+    CoindexGE (embFlip (TauCeti.ComplexProjectiveSpace 2) d d) q ↔
+      q + 1 ≤ if d % 8 = 7 then 8 * (d / 8) + 1 else 8 * (d / 8) := by
+  constructor
+  · intro h
+    exact (corollary_1_1_cp2 d q).mp (coindexGE_aemb_of_disjoint cp2Nine
+      KuehnelBanchoff.kuehnelBanchoffMap KuehnelBanchoff.kuehnelBanchoffMap_ne h)
+  · exact corollary_1_1_cp2_manifold_lower_full d q
 
 end SpacesOfEmbeddings

@@ -8,6 +8,7 @@ public import TopComb.Tverberg.Constraints.Dimensions
 public import TopComb.Tverberg.Constraints.Sarkaria
 public import TopComb.Spaces.JoinLift
 public import TopComb.AKS.General
+public import TopComb.AKS.DeletedProduct
 public import TopComb.Spaces.CycleJoin
 
 @[expose] public section
@@ -31,10 +32,11 @@ not in `Results/Final.lean`:
   prime, with the library's `TopComb.CycleJoin` and its connectivity
   (`TopComb.isConnBelow_poly_cycPre`);
 * `theorem_9_8_basuGhosh`: the remark after Theorem 9.8 (Basu–Ghosh), for `r` not a prime power
-  and `d ≥ 4`: an `𝔖_r`-map `[r]^{*(n+1)} → S(W_r^{⊕d})` for every `n`, from the library's
-  `𝔖_r`-maps on deleted products (Avvakumov–Karasev–Skopenkov,
-  `TopComb.AKS.exists_srMap_offDiag_of_not_isPrimePow`) and the deleted-join lift
-  (`TopComb.exists_srMap_Sigma_of_Pi`), and hence a continuous map that collapses no `ℤ/r`-orbit.
+  and `d ≥ 3`, the range of Theorem 9.8: an `𝔖_r`-map `[r]^{*(n+1)} → S(W_r^{⊕d})` for every `n`,
+  from the library's `𝔖_r`-maps on deleted products (Avvakumov–Karasev–Skopenkov,
+  `TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow`, target dimension `d − 1 ≥ 2`) and the
+  deleted-join lift (`TopComb.exists_srMap_Sigma_of_Pi`), and hence a continuous map that
+  collapses no `ℤ/r`-orbit.
 -/
 
 noncomputable section
@@ -228,18 +230,18 @@ theorem exists_not_collapsesOrbit_of_map {n : ℕ} [NeZero r]
   intro i j
   rw [← neg_neg i, ← neg_neg j, key, key]
 
-/-- **Basu–Ghosh** (arXiv:2612.02152, §9.1, after Theorem 9.8), for `d ≥ 4`: if `r ≥ 2` is not a
+/-- **Basu–Ghosh** (arXiv:2612.02152, §9.1, after Theorem 9.8), for `d ≥ 3`: if `r ≥ 2` is not a
 prime power, then for every `n` there is an `𝔖_r`-map `[r]^{*(n+1)} → S(W_r^{⊕d})`, and hence a
 continuous map `[r]^{*(n+1)} → ℝ^d` that collapses no `ℤ/r`-orbit; so Theorem 9.8 holds for every
 `n` in these cases. -/
-theorem theorem_9_8_basuGhosh (hr : 2 ≤ r) (hnpp : ¬ IsPrimePow r) (hd : 4 ≤ d) (n : ℕ) :
+theorem theorem_9_8_basuGhosh (hr : 2 ≤ r) (hnpp : ¬ IsPrimePow r) (hd : 3 ≤ d) (n : ℕ) :
     (∃ g, IsSrMap tupAct tupAct (J r n) (SW r d) g) ∧
       ∃ f : (Fin r → Fin (n + 1) → ℝ) → Fin d → ℝ, ContinuousOn f (J r n) ∧
         ∀ z ∈ J r n, ¬ CollapsesOrbit f z := by
   obtain ⟨e, rfl⟩ : ∃ e, d = e + 1 := ⟨d - 1, by omega⟩
-  obtain ⟨g₀, hg₀⟩ := exists_srMap_PiSet_SW_of_not_isPrimePow (N := n) (d := e) hr (by omega)
-    (fun _ => n) hnpp (AKS.exists_srMap_offDiag_of_not_isPrimePow r)
-  obtain ⟨L, hL⟩ := exists_srMap_Sigma_of_Pi (by omega) (hg₀.mono subset_rfl SW_subset_Wne)
+  obtain ⟨g₀, hg₀⟩ := AKS.exists_srMap_X_Wne_of_not_isPrimePow (d := e) hr hnpp (by omega) n n
+  rw [X_eq_PiSet] at hg₀
+  obtain ⟨L, hL⟩ := exists_srMap_Sigma_of_Pi (by omega) hg₀
   rw [sigmaSet_const_eq_J] at hL
   have : NeZero r := ⟨by omega⟩
   exact ⟨exists_srMap_SW_iff.2 ⟨L, hL⟩,

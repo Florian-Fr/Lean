@@ -210,6 +210,12 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.OddMaps.projCode_zero_dim
 
+#check TopComb.OddMaps.exists_code_orthogonal_append
+/-- info: 'TopComb.OddMaps.exists_code_orthogonal_append'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.OddMaps.exists_code_orthogonal_append
+
 #check TopComb.OddMaps.exists_blockSimplex_code
 /-- info: 'TopComb.OddMaps.exists_blockSimplex_code'
 depends on axioms: [propext, Classical.choice, Quot.sound] -/

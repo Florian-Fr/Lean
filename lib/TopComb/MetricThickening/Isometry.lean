@@ -9,7 +9,8 @@ public import TopComb.MetricThickening.Metric
 
 An isometric embedding preserves the Wasserstein metric. Every coupling of the
 image laws is supported in the image, so it pulls back to a coupling of the original
-laws with exactly the same cost.
+laws with exactly the same cost. An isometric equivalence therefore induces an isometric
+equivalence of metric thickenings (`MetricThickening.mapIsometryEquiv`).
 -/
 
 noncomputable section
@@ -60,5 +61,23 @@ theorem isometry_map (f : X → Y) (hf : Isometry f) :
     Isometry (map (δ := δ) f (fun x y => (hf.dist_eq x y).le)) :=
   Isometry.of_dist_eq fun μ ν =>
     (FiniteProbability.isometry_map f hf).dist_eq μ.toFiniteProbability ν.toFiniteProbability
+
+/-- An isometric equivalence induces an isometric equivalence of metric thickenings. -/
+def mapIsometryEquiv (e : X ≃ᵢ Y) : MetricThickening X δ ≃ᵢ MetricThickening Y δ where
+  toFun := map e (fun x y => (e.isometry.dist_eq x y).le)
+  invFun := map e.symm (fun x y => (e.symm.isometry.dist_eq x y).le)
+  left_inv μ := by
+    apply toFiniteProbability_injective
+    change FiniteProbability.map e.symm (FiniteProbability.map e μ.toFiniteProbability) =
+      μ.toFiniteProbability
+    rw [FiniteProbability.map_map,
+      show (⇑e.symm) ∘ (⇑e) = id from funext e.symm_apply_apply, FiniteProbability.map_id]
+  right_inv μ := by
+    apply toFiniteProbability_injective
+    change FiniteProbability.map e (FiniteProbability.map e.symm μ.toFiniteProbability) =
+      μ.toFiniteProbability
+    rw [FiniteProbability.map_map,
+      show (⇑e) ∘ (⇑e.symm) = id from funext e.apply_symm_apply, FiniteProbability.map_id]
+  isometry_toFun := isometry_map e e.isometry
 
 end TopComb.MetricThickening

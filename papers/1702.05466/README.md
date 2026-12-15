@@ -50,13 +50,13 @@ machine-readable form.
 | Theorem 4.4 | `theorem_4_4` | [`Section4.lean`](AffineTverbergType/Section4.lean) |
 | Remark after Theorem 4.4, `C_{2r}^{*k}` | `theorem_4_4_cycleJoin`, `TopComb.isConnBelow_poly_cycPre`, `TopComb.exists_mem_J_not_mem_CycleJoin` | [`Remarks.lean`](AffineTverbergType/Remarks.lean), [`Spaces/CycleJoin.lean`](../../lib/TopComb/Spaces/CycleJoin.lean) |
 | Theorem 4.5, composite `r` | `theorem_4_5`, `theorem_4_5_le` | [`Section4.lean`](AffineTverbergType/Section4.lean) |
-| Remark after Theorem 4.5, Basu–Ghosh (cited), `d ≥ 4` | `theorem_4_5_basuGhosh` | [`Remarks.lean`](AffineTverbergType/Remarks.lean) |
+| Remark after Theorem 4.5, Basu–Ghosh (cited), `d ≥ 3` | `theorem_4_5_basuGhosh` | [`Remarks.lean`](AffineTverbergType/Remarks.lean) |
 
 **Not formalized:** Problem 2.6 in general (an open problem; it is a definition, see "Definitions");
 Lemma 3.3 for cohomology spheres and mod-`p` acyclicity, which needs the Serre spectral sequence and
 the localization theorem for the Borel construction; the remark before Problem 2.6 for balanced
 tuples with some `dᵢ = d`, which occur only for `d ≤ r` and which Sarkaria's configuration does not
-cover; the remarks after Theorem 4.5 for `d ≤ 3`, which the library's construction of `𝔖_r`-maps on
+cover; the remarks after Theorem 4.5 for `d ≤ 2`, which the library's construction of `𝔖_r`-maps on
 deleted products does not reach, and, from §5 of arXiv:1510.07984, for composite prime powers `r`,
 which the library's constructions do not cover; the remark that the affine analog of the
 `C_{2r}^{*k}` result is open, an open problem stated informally; and the informal remarks of the
@@ -130,9 +130,7 @@ set into the vertices of `Δ_N`.
 **Section 2, before Conjecture 2.1.** The paper shows with points on the moment curve that sets of
 at most `⌊d/2⌋` points do not take part in Tverberg partitions, and concludes that prescribable
 tuples have `dᵢ ≥ ⌊d/2⌋`. `half_le_of_affPrescribableEq` and `half_le_of_topPrescribableEq` state
-this conclusion, for `r ≥ 2`; the formal proof uses the stretched moment curve, whose Tverberg
-partitions contain colorful ones, in place of the cyclic polytope. This reading is confirmed by the
-author.
+this conclusion, for `r ≥ 2`. This reading is confirmed by the author.
 
 **Conjecture 2.3.** The paper calls a point set generic if it avoids the zero set of a finite
 family of polynomials expressing geometric predicates, following Bukh–Loh–Nivasch.
@@ -153,7 +151,7 @@ balanced Tverberg admissible tuples. `problem_2_6_balanced_optimal` proves it fo
 (the case of Theorem 2.12) and tuples with all `dᵢ < d`, from Sarkaria's configuration
 (`TopComb.exists_sarkaria_config_two`), which gives an affine map of `Δ_N`, `N < (r−1)(d+2)`,
 without the Tverberg partition. Balanced tuples with some `dᵢ = d` are not covered; they occur only
-for `d ≤ r`.
+for `d ≤ r`. This version is confirmed by the author.
 
 **Problem 2.6.** `Problem_2_6 r d dd` is the question for one tuple, for sequences of
 `(r−1)(d+2)+1` points that may repeat; a positive answer for sequences gives one for sets.
@@ -209,22 +207,26 @@ points whose labels `x` in a coordinate `2b` and `y` in the coordinate `2b + 1` 
 `x = y + 1`. Its connectivity is proved for the polyhedron of the corresponding subcomplex of
 `[r]^{*(n+1)}` (`TopComb.isConnBelow_poly_cycPre`). This encoding is confirmed by the author.
 
-**Theorem 4.5.** The statement holds for `d ≥ 3` (`theorem_4_5`), as does Theorem 9.8 of
-arXiv:2612.02152 (`AdmissiblePrescribable.Final.theorem_9_8`). The printed statement assumes
-`d ≥ 1`. For `(r, d) = (4, 1), (4, 2)` and `(9, 1)`, with `n = (r−1)d`, it does not hold. There,
-`[r]^{*(n+1)}` is `(n−1)`-connected and `n`-dimensional with a free `ℤ/r`-action. So a continuous
-map that collapses no orbit is the same as a `ℤ/r`-map `[r]^{*(n+1)} → S(W_r^{⊕d})`. Such a map
-exists if and only if the Euler class `e(W_r^{⊕d})` vanishes in `Hⁿ(Bℤ/r)`. This class is `a·u`
-for `(4, 1)`, `2u³` for `(4, 2)` and `24u⁴ = 6u⁴ ≠ 0` (in `ℤ/9`) for `(9, 1)`; here `u` generates
-`H²(Bℤ/r; ℤ)` and `a` generates `H¹` with twisted coefficients. None vanishes, so in these cases
-every continuous map collapses an orbit. Özaydin's construction, which the proof quotes, gives
-the map for `d ≥ 3`. This analysis is an inference and is not checked in Lean. The cases
-`d ∈ {1, 2}` with other composite `r` are not covered. `theorem_4_5_le` gives the statement for
-every `n ≤ (r−1)d`. This correction is confirmed by the author.
+**Theorem 4.5.** The paper states: for a composite `r ≥ 4`, an integer `d ≥ 1` and `n = (r−1)d`,
+there is a continuous map `[r]^{*(n+1)} → ℝ^d` that collapses no `ℤ/r`-orbit to a point.
+`theorem_4_5` states this for `d ≥ 3`, as does Theorem 9.8 of arXiv:2612.02152
+(`AdmissiblePrescribable.Final.theorem_9_8`). For `(r, d) = (4, 1), (4, 2)` and `(9, 1)`, with
+`n = (r−1)d`, it does not hold. There, `[r]^{*(n+1)}` is `(n−1)`-connected and `n`-dimensional with
+a free `ℤ/r`-action. So a continuous map that collapses no orbit is the same as a `ℤ/r`-map
+`[r]^{*(n+1)} → S(W_r^{⊕d})`. Such a map exists if and only if the Euler class `e(W_r^{⊕d})`
+vanishes in `Hⁿ(Bℤ/r)`. This class is `a·u` for `(4, 1)`, `2u³` for `(4, 2)` and `24u⁴ = 6u⁴ ≠ 0`
+(in `ℤ/9`) for `(9, 1)`; here `u` generates `H²(Bℤ/r; ℤ)` and `a` generates `H¹` with twisted
+coefficients. None vanishes, so in these cases every continuous map collapses an orbit. Özaydin's
+construction, which the proof quotes, gives the map for `d ≥ 3`. This analysis is an inference and
+is not checked in Lean. The cases `d ∈ {1, 2}` with other composite `r` are not covered.
+`theorem_4_5_le` gives the statement for every `n ≤ (r−1)d`. This correction is confirmed by the
+author.
 
 **Remarks after Theorem 4.5.** The paper states that for `r` with two distinct prime divisors the
 map of Theorem 4.5 exists for every `n` (Basu–Ghosh). `theorem_4_5_basuGhosh` proves this, and the
-`𝔖_r`-map `[r]^{*(n+1)} → S(W_r^{⊕d})` behind it, for `r` not a prime power and `d ≥ 4`.
+`𝔖_r`-map `[r]^{*(n+1)} → S(W_r^{⊕d})` behind it, for `r` not a prime power and `d ≥ 3`, the range
+of `theorem_4_5`; the library's `𝔖_r`-maps on deleted products need the target dimension
+`d − 1 ≥ 2`. The cases `d ∈ {1, 2}` are not covered. This version is confirmed by the author.
 
 ## Dependencies
 

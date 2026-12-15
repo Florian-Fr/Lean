@@ -1,6 +1,7 @@
 module
 
-public import TopComb.Circle.TrigMoment
+public import TopComb.MetricThickening.Circle.Defs
+public import Batteries.Tactic.Alias
 
 @[expose] public section
 
@@ -15,27 +16,22 @@ functional `t ↦ ⟪z, sm_{2k}(t)⟫` of the symmetric moment curve
 frequency `2k − 1`, the last two coordinates of `z`, is nonzero (`RakedDegreeEq k z`).
 
 The Barvinok–Novik orbitope `B_{2k}` is the convex hull of the curve `sm_{2k}` (`orbitope k`).
+
+The proofs are in the library module `TopComb.MetricThickening.Circle.Defs` (namespace
+`TopComb.CircleThickening`); the names here are aliases of the library names.
 -/
 
 noncomputable section
 
 namespace ThickeningsOrbitopes
 
-open TopComb.Circle
+@[inherit_doc TopComb.CircleThickening.rakedPoly, reducible]
+alias rakedPoly := TopComb.CircleThickening.rakedPoly
 
-/-- The raked homogeneous trigonometric polynomial `t ↦ ⟪z, sm_{2k}(t)⟫` with coefficient vector
-`z`; coordinates `2j` and `2j + 1` of `z` are the coefficients of `cos((2j+1)t)` and
-`sin((2j+1)t)`. -/
-def rakedPoly (k : ℕ) (z : EuclideanSpace ℝ (Fin (2 * k))) (t : ℝ) : ℝ :=
-  inner ℝ z (symTrigMoment k t)
+@[inherit_doc TopComb.CircleThickening.RakedDegreeEq, reducible]
+alias RakedDegreeEq := TopComb.CircleThickening.RakedDegreeEq
 
-/-- The raked polynomial with coefficient vector `z` has degree exactly `2k − 1`: a coefficient
-of `cos((2k−1)t)` or `sin((2k−1)t)` (coordinates `2k − 2`, `2k − 1` of `z`) is nonzero. -/
-def RakedDegreeEq (k : ℕ) (z : EuclideanSpace ℝ (Fin (2 * k))) : Prop :=
-  ∃ i : Fin (2 * k), 2 * k ≤ i.val + 2 ∧ z i ≠ 0
-
-/-- The Barvinok–Novik orbitope `B_{2k} = conv(sm_{2k}(S¹)) ⊆ ℝ^{2k}`. -/
-def orbitope (k : ℕ) : Set (EuclideanSpace ℝ (Fin (2 * k))) :=
-  convexHull ℝ (Set.range (symTrigMoment k))
+@[inherit_doc TopComb.CircleThickening.orbitope, reducible]
+alias orbitope := TopComb.CircleThickening.orbitope
 
 end ThickeningsOrbitopes

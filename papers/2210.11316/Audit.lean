@@ -144,6 +144,11 @@ Prints the statement of every result of the package and checks that each depends
 #guard_msgs (whitespace := lax) in
 #print axioms RandomInvolution.lemma_18
 
+#check RandomInvolution.lemma_18_connected
+/-- info: 'RandomInvolution.lemma_18_connected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.lemma_18_connected
+
 #check RandomInvolution.twoParam_real
 /-- info: 'RandomInvolution.twoParam_real' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -371,6 +376,11 @@ Prints the statement of every result of the package and checks that each depends
 #guard_msgs (whitespace := lax) in
 #print axioms RandomInvolution.zfaces_k6MinusC5
 
+#check RandomInvolution.zpoints_k6MinusC5_homeomorph
+/-- info: 'RandomInvolution.zpoints_k6MinusC5_homeomorph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.zpoints_k6MinusC5_homeomorph
+
 #check RandomInvolution.real_cross_eq_zero
 /-- info: 'RandomInvolution.real_cross_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -394,6 +404,8 @@ Prints the statement of every result of the package and checks that each depends
 #print RandomInvolution.Question29
 #print RandomInvolution.Conjecture4
 #print RandomInvolution.QuestionIntegerVanishing
+#print RandomInvolution.QuestionTheorem26Upper
+#print RandomInvolution.QuestionTheorem26Shift
 #print RandomInvolution.QuestionMissingGroup
 
 #check RandomInvolution.questionMissingGroup_true
@@ -620,3 +632,53 @@ Prints the statement of every result of the package and checks that each depends
 /-- info: 'RandomInvolution.theorem_1_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms RandomInvolution.theorem_1_3
+
+#check RandomInvolution.linkedCones_balanced
+/-- info: 'RandomInvolution.linkedCones_balanced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.linkedCones_balanced
+
+#check RandomInvolution.not_hZero_of_goodCopy
+/-- info: 'RandomInvolution.not_hZero_of_goodCopy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.not_hZero_of_goodCopy
+
+#check RandomInvolution.linkedCones_collapsesTo
+/-- info: 'RandomInvolution.linkedCones_collapsesTo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.linkedCones_collapsesTo
+
+#check RandomInvolution.theorem_26_example
+/-- info: 'RandomInvolution.theorem_26_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_26_example
+
+#check RandomInvolution.whp_goodCopy
+/-- info: 'RandomInvolution.whp_goodCopy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.whp_goodCopy
+
+#check RandomInvolution.theorem_26_not_hZero
+/-- info: 'RandomInvolution.theorem_26_not_hZero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_26_not_hZero
+
+#check RandomInvolution.theorem_2_5
+/-- info: 'RandomInvolution.theorem_2_5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_2_5
+
+#check RandomInvolution.hZero_of_hereditary
+/-- info: 'RandomInvolution.hZero_of_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.hZero_of_hereditary
+
+#check RandomInvolution.theorem_26_weak
+/-- info: 'RandomInvolution.theorem_26_weak' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_26_weak
+
+#check RandomInvolution.theorem_26_large
+/-- info: 'RandomInvolution.theorem_26_large' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_26_large

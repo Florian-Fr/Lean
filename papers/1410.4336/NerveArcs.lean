@@ -8,6 +8,11 @@ public import NerveArcs.ClosedModel
 public import NerveArcs.Automorphisms
 public import NerveArcs.TrigPolynomials
 public import NerveArcs.CyclicPolytopes
+public import NerveArcs.CyclicBoundary
+public import NerveArcs.PolytopeEquivalence
+public import NerveArcs.EvenGenerators
+public import NerveArcs.HomologyAction
+public import NerveArcs.EvenBoundary
 
 /-!
 # Nerve complexes of circular arcs

@@ -5,9 +5,8 @@ import TopComb.Index.Relations
 import TopComb.Index.GroupRelations
 import TopComb.Index.Use
 import TopComb.Index.Spaces
-import TopComb.Index.JoinMaps
-import TopComb.Index.JoinQuotient
-import TopComb.Index.JoinRealization
+import TopComb.Index.EmbeddingTest
+import TopComb.Index.JoinBounds
 
 /-! # Axiom audit of the library: the uniform ℤ/2-invariants
 
@@ -333,6 +332,34 @@ the results it checks, not the root `TopComb`. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.coindexGE_of_joinMap
 
+-- Finite simplicial joins: `ind (K * L) ≤ a + b + 1` (Index/JoinBounds.lean).
+#check TopComb.Z2.indexLE_join
+
+/-- info: 'TopComb.Z2.indexLE_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.indexLE_join
+
+-- Finite simplicial joins: `coind (K * L) ≥ a + b + 1` (Index/JoinBounds.lean).
+#check TopComb.Z2.coindexGE_join
+
+/-- info: 'TopComb.Z2.coindexGE_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.coindexGE_join
+
+-- Finite simplicial joins, numerical form of the index bound (Index/JoinBounds.lean).
+#check TopComb.Z2.ind_join_succ_le
+
+/-- info: 'TopComb.Z2.ind_join_succ_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.ind_join_succ_le
+
+-- Finite simplicial joins, numerical form of the coindex bound (Index/JoinBounds.lean).
+#check TopComb.Z2.le_coind_join_succ
+
+/-- info: 'TopComb.Z2.le_coind_join_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.le_coind_join_succ
+
 -- Dold's theorem (Index/GroupRelations.lean).
 #check TopComb.le_of_equivariantMap_freeCells
 
@@ -549,3 +576,17 @@ the results it checks, not the root `TopComb`. -/
 /-- info: 'TopComb.Z2.exists_equivariantMaps_symmFrontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Z2.exists_equivariantMaps_symmFrontier
+
+-- U7: an almost-embedding in R^d gives ind of the deleted join at most d (Index/EmbeddingTest.lean).
+#check TopComb.Z2.indexLE_complexDeletedJoin_of_mem_aemb
+
+/-- info: 'TopComb.Z2.indexLE_complexDeletedJoin_of_mem_aemb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.indexLE_complexDeletedJoin_of_mem_aemb
+
+-- U7: index of the deleted join at least d + 1 rules out embeddings in R^d (Index/EmbeddingTest.lean).
+#check TopComb.Z2.not_isEmbedding_of_not_indexLE
+
+/-- info: 'TopComb.Z2.not_isEmbedding_of_not_indexLE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.not_isEmbedding_of_not_indexLE

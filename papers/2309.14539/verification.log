@@ -1,27 +1,20 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [9630/9654] Built ColorfulBU.Basic (2.1s)
-✔ [9632/9654] Built ColorfulBU.Masses (1.3s)
-✔ [9634/9654] Built ColorfulBU.Simplex (2.1s)
-✔ [9636/9654] Built ColorfulBU.Covering (3.0s)
-✔ [9638/9654] Built ColorfulBU.SeparatedMasses (1.9s)
-✔ [9640/9654] Built ColorfulBU.Triangulation (3.1s)
-✔ [9642/9654] Built ColorfulBU.Envy (1.6s)
-✔ [9644/9654] Built ColorfulBU.Core (1.9s)
-✔ [9646/9654] Built ColorfulBU.FaceMaps (1.6s)
-✔ [9648/9654] Built ColorfulBU.ColorfulMasses (1.8s)
-✔ [9650/9654] Built ColorfulBU.OpenKKM (1.6s)
-✔ [9652/9654] Built ColorfulBU (1.2s)
-Build completed successfully (9654 jobs).
+✔ [12416/12422] Built ColorfulBU.OddDegree (2.2s)
+✔ [12418/12422] Built ColorfulBU.CyclicColorful (7.9s)
+✔ [12420/12422] Built ColorfulBU (2.6s)
+Build completed successfully (12422 jobs).
 Declarations and transitive axioms
 ColorfulBU.theorem_2_1_a {d : ℕ} (f : C(TopComb.Examples.Sphere d, Fin d → ℝ))
   (hf : ∀ (x : TopComb.Examples.Sphere d), f (-x) = -f x) : ∃ x, f x = 0
+ColorfulBU.theorem_2_1_b {d : ℕ} (f : C(TopComb.Examples.Sphere d, TopComb.Examples.Sphere d))
+  (hf : ∀ (x : TopComb.Examples.Sphere d), f (-x) = -f x) : Odd f.sphereDegree
 ColorfulBU.theorem_2_1_c {d : ℕ} (f : C(TopComb.Examples.Sphere d, Fin (d + 1) → ℝ))
   (hf : ∀ (x : TopComb.Examples.Sphere d), f (-x) = -f x) : ∃ x, ∀ (i j : Fin (d + 1)), f x i = f x j
 ColorfulBU.corollary_2_2 {d : ℕ} (f : C(TopComb.Examples.Sphere d, TopComb.Examples.Sphere d))
   (hf : ∀ (x : TopComb.Examples.Sphere d), f (-x) = -f x) : Function.Surjective ⇑f
-ColorfulBU.theorem_3_1.{u_1} {d : ℕ} {V : Type u_1} (T : ColorfulBU.CSTriangulation d V)
-  (ℓ : V → ColorfulBU.SignedLabel d) (hℓ : ∀ (v : V), ℓ (T.ι v) = ColorfulBU.flipLabel (ℓ v)) (s : Fin (d + 1) → Bool) :
+ColorfulBU.theorem_3_1.{u_1} {d : ℕ} {V : Type u_1} (T : TopComb.CSTriangulation d V) (ℓ : V → ColorfulBU.SignedLabel d)
+  (hℓ : ∀ (v : V), ℓ (T.ι v) = ColorfulBU.flipLabel (ℓ v)) (s : Fin (d + 1) → Bool) :
   ColorfulBU.HasComplementaryEdge T.K ℓ ∨
     ∃ σ, Maximal (fun τ => τ ∈ T.K) σ ∧ Finset.image ℓ σ = Finset.image (fun i => (i, s i)) Finset.univ
 ColorfulBU.theorem_3_3_pos {d : ℕ} (A : Fin (d + 1) → Fin (d + 1) → Set (TopComb.Examples.Sphere d))
@@ -131,6 +124,82 @@ ColorfulBU.corollary_5_4 {d : ℕ} (hd : 0 < d) (μ : Fin d → MeasureTheory.Me
   (x : EuclideanSpace ℝ (Fin d)) (hsep : ColorfulBU.SeparatedConvexSupports μ x) (α : Fin d → ℝ)
   (hα : (∀ (i : Fin d), 1 / 2 < α i ∧ α i < 1) ∨ (∀ (i : Fin d), 0 < α i ∧ α i < 1 / 2) ∨ ∀ (i : Fin d), α i = 1 / 2) :
   ∃ z, z ≠ 0 ∧ ∃ b, ∀ (i : Fin d), (μ i).real (TopComb.MassPartition.upperHalf z b) = α i * (μ i).real Set.univ
+ColorfulBU.theorem_6_1.{u_1} {p d : ℕ} [Fact (Nat.Prime p)] {V : Type u_1} [NeZero d] (K : AbstractSimplicialComplex V)
+  [MulAction (TopComb.JoinSphere.Cyc p) V] [K.IsSimplicialAction (TopComb.JoinSphere.Cyc p)]
+  (e : K.Realization ≃ₜ TopComb.Examples.Sphere ((p - 1) * d - 1)) (ℓ : V → Fin d × ZMod p)
+  (hℓ : ∀ (c : ZMod p) (v : V), ℓ (Multiplicative.ofAdd c • v) = ((ℓ v).1, c + (ℓ v).2)) (s : Fin d → ZMod p) :
+  ColorfulBU.HasOrbitFace K ℓ ∨ ∃ σ, Maximal (fun τ => τ ∈ K) σ ∧ Finset.image ℓ σ = {a | a.2 ≠ s a.1}
+ColorfulBU.remark_6_3_labels.{u_1} {p d : ℕ} [Fact (Nat.Prime p)] {V : Type u_1} [NeZero d]
+  (K : AbstractSimplicialComplex V) [MulAction (TopComb.JoinSphere.Cyc p) V]
+  [K.IsSimplicialAction (TopComb.JoinSphere.Cyc p)] (e : K.Realization ≃ₜ TopComb.Examples.Sphere ((p - 1) * d))
+  (ℓ : V → Fin d × ZMod p) (hℓ : ∀ (c : ZMod p) (v : V), ℓ (Multiplicative.ofAdd c • v) = ((ℓ v).1, c + (ℓ v).2)) :
+  ColorfulBU.HasOrbitFace K ℓ
+ColorfulBU.theorem_6_2.{u_1} {p d : ℕ} [Fact (Nat.Prime p)] {X : Type u_1} [TopologicalSpace X]
+  [MulAction (TopComb.JoinSphere.Cyc p) X] [ContinuousConstSMul (TopComb.JoinSphere.Cyc p) X] [NeZero d]
+  (e : X ≃ₜ TopComb.Examples.Sphere ((p - 1) * d - 1)) (A : Fin d → Set X) (hA : ∀ (i : Fin d), IsClosed (A i))
+  (hcov : ∀ (x : X), ∃ i c, x ∈ Multiplicative.ofAdd c • A i)
+  (hempty : ∀ (i : Fin d), ⋂ c, Multiplicative.ofAdd c • A i = ∅) (s : Fin d → ZMod p) :
+  ∃ x, ∀ (i : Fin d) (c : ZMod p), c ≠ s i → x ∈ Multiplicative.ofAdd c • A i
+ColorfulBU.remark_6_3_covers.{u_1} {p d : ℕ} [Fact (Nat.Prime p)] {X : Type u_1} [TopologicalSpace X]
+  [MulAction (TopComb.JoinSphere.Cyc p) X] [ContinuousConstSMul (TopComb.JoinSphere.Cyc p) X] [NeZero d]
+  (e : X ≃ₜ TopComb.Examples.Sphere ((p - 1) * d)) (A : Fin d → Set X) (hA : ∀ (i : Fin d), IsClosed (A i))
+  (hcov : ∀ (x : X), ∃ i c, x ∈ Multiplicative.ofAdd c • A i) : ∃ i, (⋂ c, Multiplicative.ofAdd c • A i).Nonempty
+ColorfulBU.remark_6_3_covers_of_le.{u_1} {p d n : ℕ} [Fact (Nat.Prime p)] {X : Type u_1} [TopologicalSpace X]
+  [MulAction (TopComb.JoinSphere.Cyc p) X] [ContinuousConstSMul (TopComb.JoinSphere.Cyc p) X] [NeZero d]
+  (hn : (p - 1) * d ≤ n) (e : X ≃ₜ TopComb.Examples.Sphere n) (A : Fin d → Set X) (hA : ∀ (i : Fin d), IsClosed (A i))
+  (hcov : ∀ (x : X), ∃ i c, x ∈ Multiplicative.ofAdd c • A i) : ∃ i, (⋂ c, Multiplicative.ofAdd c • A i).Nonempty
+ColorfulBU.corollary_6_4.{u_1} {p d : ℕ} [Fact (Nat.Prime p)] {X : Type u_1} [MulAction (TopComb.JoinSphere.Cyc p) X]
+  [TopologicalSpace X] [ContinuousConstSMul (TopComb.JoinSphere.Cyc p) X] [NeZero d]
+  (e : X ≃ₜ TopComb.Examples.Sphere ((p - 1) * d - 1)) (f : X → Fin d → ℝ) (hf : Continuous f) :
+  ∃ x y α,
+    0 ≤ α ∧
+      (∀ (k : ZMod p), k ≠ -1 → f (Multiplicative.ofAdd k • x) = y) ∧
+        f (Multiplicative.ofAdd (-1) • x) = fun i => y i - α
+ColorfulBU.remark_6_5.{u_2} {d : ℕ} {X : Type u_2} [TopologicalSpace X] [MulAction (TopComb.JoinSphere.Cyc 2) X]
+  [ContinuousConstSMul (TopComb.JoinSphere.Cyc 2) X] [NeZero d] (e : X ≃ₜ TopComb.Examples.Sphere (d - 1))
+  (f : X → Fin d → ℝ) (hf : Continuous f) (hodd : ∀ (x : X), f (Multiplicative.ofAdd 1 • x) = -f x) :
+  ∃ x a, f x = fun x => a
+ColorfulBU.remark_6_5_orbit.{u_1} {p d n : ℕ} [Fact (Nat.Prime p)] {X : Type u_1}
+  [MulAction (TopComb.JoinSphere.Cyc p) X] [TopologicalSpace X] [ContinuousConstSMul (TopComb.JoinSphere.Cyc p) X]
+  [NeZero d] (hn : (p - 1) * d ≤ n) (e : X ≃ₜ TopComb.Examples.Sphere n) (f : X → Fin d → ℝ) (hf : Continuous f) :
+  ∃ x, ∀ (k : ZMod p), f (Multiplicative.ofAdd k • x) = f x
+ColorfulBU.theorem_6_6.{u} {p d : ℕ} [Fact (Nat.Prime p)] [NeZero d] {V : Type u} (K : AbstractSimplicialComplex V)
+  [MulAction (TopComb.JoinSphere.Cyc p) V] [K.IsSimplicialAction (TopComb.JoinSphere.Cyc p)]
+  (e : K.Realization ≃ₜ TopComb.Examples.Sphere ((p - 1) * d - 1))
+  (hfree :
+    have x := K.realizationMulAction (TopComb.JoinSphere.Cyc p);
+    IsFreeAction (TopComb.JoinSphere.Cyc p) K.Realization)
+  (A : Fin d → Fin ((p - 1) * d) → Set K.Realization) (hA : ∀ (i : Fin d) (j : Fin ((p - 1) * d)), IsClosed (A i j))
+  (hcov :
+    have x := K.realizationMulAction (TopComb.JoinSphere.Cyc p);
+    ∀ (j : Fin ((p - 1) * d)) (x_1 : K.Realization), ∃ i c, x_1 ∈ Multiplicative.ofAdd c • A i j)
+  (hempty :
+    have x := K.realizationMulAction (TopComb.JoinSphere.Cyc p);
+    ∀ (i : Fin d) (π : ZMod p → Fin ((p - 1) * d)), Function.Injective π → ⋂ t, Multiplicative.ofAdd t • A i (π t) = ∅)
+  (s : Fin d → ZMod p) :
+  have x := K.realizationMulAction (TopComb.JoinSphere.Cyc p);
+  ∃ π, (⋂ a, Multiplicative.ofAdd (↑a).2 • A (↑a).1 (π a)).Nonempty
+ColorfulBU.remark_6_7 {d : ℕ} (A : Fin (d + 1) → Fin (d + 1) → Set (TopComb.Examples.Sphere d))
+  (hA : ∀ (i j : Fin (d + 1)), IsClosed (A i j))
+  (hcov : ∀ (j : Fin (d + 1)) (x : TopComb.Examples.Sphere d), ∃ i, x ∈ A i j ∨ -x ∈ A i j)
+  (hdisj : ∀ (i j k : Fin (d + 1)), j ≠ k → Disjoint (A i j) ((fun x => -x) ⁻¹' A i k)) (t : Fin (d + 1) → ZMod 2) :
+  ∃ π x, ∀ (i : Fin (d + 1)), (if t i = 0 then x else -x) ∈ A i (π i)
+ColorfulBU.remark_6_7_complex.{u} {d : ℕ} [NeZero d] {V : Type u} (K : AbstractSimplicialComplex V)
+  [MulAction (TopComb.JoinSphere.Cyc 2) V] [K.IsSimplicialAction (TopComb.JoinSphere.Cyc 2)]
+  (e : K.Realization ≃ₜ TopComb.Examples.Sphere (d - 1))
+  (hfree :
+    have x := K.realizationMulAction (TopComb.JoinSphere.Cyc 2);
+    IsFreeAction (TopComb.JoinSphere.Cyc 2) K.Realization)
+  (A : Fin d → Fin d → Set K.Realization) (hA : ∀ (i j : Fin d), IsClosed (A i j))
+  (hcov :
+    have x := K.realizationMulAction (TopComb.JoinSphere.Cyc 2);
+    ∀ (j : Fin d) (x_1 : K.Realization), ∃ i, x_1 ∈ A i j ∨ x_1 ∈ Multiplicative.ofAdd 1 • A i j)
+  (hdisj :
+    have x := K.realizationMulAction (TopComb.JoinSphere.Cyc 2);
+    ∀ (i j k : Fin d), j ≠ k → Disjoint (A i j) (Multiplicative.ofAdd 1 • A i k))
+  (t : Fin d → ZMod 2) :
+  have x := K.realizationMulAction (TopComb.JoinSphere.Cyc 2);
+  ∃ π, (⋂ i, Multiplicative.ofAdd (t i) • A i (π i)).Nonempty
 TopComb.BorsukUlam.exists_zero_of_odd {n k : ℕ} (hk : k ≤ n) {f : TopComb.Examples.Sphere n → Fin k → ℝ}
   (hf : Continuous f) (hodd : ∀ (x : TopComb.Examples.Sphere n), f (-x) = -f x) : ∃ x, f x = 0
 TopComb.BorsukUlam.exists_zero_of_odd_euclidean {n k : ℕ} (hk : k ≤ n)
@@ -197,14 +266,103 @@ TopComb.MassPartition.exists_hyperplane_ae_eq.{u_1} {d : ℕ} (hd : 0 < d) {ι :
             TopComb.MassPartition.lowerHalf z b =ᵐ[μ i]
               TopComb.MassPartition.lowerHalf (TopComb.MassPartition.sphereNormal u)
                 (TopComb.MassPartition.sphereOffset u)
+TopComb.JoinSphere.joinSphereCx_isFreeAction {p d : ℕ} [Fact (Nat.Prime p)] {m : ℕ} :
+  have x := (TopComb.JoinSphere.joinSphereCx p d m).realizationMulAction (TopComb.JoinSphere.Cyc p);
+  IsFreeAction (TopComb.JoinSphere.Cyc p) (TopComb.JoinSphere.joinSphereCx p d m).Realization
+TopComb.JoinSphere.exists_support_eq_facet.{u_1} {p d : ℕ} [Fact (Nat.Prime p)] [NeZero d] {m : ℕ} {X : Type u_1}
+  [TopologicalSpace X] [MulAction (TopComb.JoinSphere.Cyc p) X] [ContinuousConstSMul (TopComb.JoinSphere.Cyc p) X]
+  (hX : TopologicalSpace.IsConnBelow (d * (p - 1) - 1) X) (f : X → (TopComb.JoinSphere.joinSphereCx p d m).Realization)
+  (hfc : Continuous f)
+  (hfe :
+    ∀ (c : ZMod p) (x : X) (v : TopComb.JoinSphere.Vert p d),
+      ↑(f (Multiplicative.ofAdd c • x)) v = ↑(f x) ⟨v.fst, -c + v.snd⟩)
+  (t : Fin d → ZMod p) : ∃ x, ∀ (v : TopComb.JoinSphere.Vert p d), ↑(f x) v ≠ 0 ↔ v.snd ≠ t v.fst
+TopComb.JoinSphere.exists_weights_eq_facet.{u_1} {p d : ℕ} [Fact (Nat.Prime p)] [NeZero d] {X : Type u_1}
+  [TopologicalSpace X] [MulAction (TopComb.JoinSphere.Cyc p) X] [ContinuousConstSMul (TopComb.JoinSphere.Cyc p) X]
+  (hX : TopologicalSpace.IsConnBelow (d * (p - 1) - 1) X) (w : X → TopComb.JoinSphere.Vert p d → ℝ)
+  (hwc : ∀ (v : TopComb.JoinSphere.Vert p d), Continuous fun x => w x v)
+  (hnn : ∀ (x : X) (v : TopComb.JoinSphere.Vert p d), 0 ≤ w x v) (hpos : ∀ (x : X), ∃ v, 0 < w x v)
+  (hblk : ∀ (x : X) (j : Fin d), ∃ u, w x ⟨j, u⟩ = 0)
+  (hwe :
+    ∀ (c : ZMod p) (x : X) (v : TopComb.JoinSphere.Vert p d),
+      w (Multiplicative.ofAdd c • x) v = w x ⟨v.fst, -c + v.snd⟩)
+  (t : Fin d → ZMod p) : ∃ x, ∀ (v : TopComb.JoinSphere.Vert p d), w x v ≠ 0 ↔ v.snd ≠ t v.fst
+TopComb.JoinSphere.not_exists_weights.{u_1} {p d : ℕ} [Fact (Nat.Prime p)] [NeZero d] {X : Type u_1}
+  [TopologicalSpace X] [MulAction (TopComb.JoinSphere.Cyc p) X] [ContinuousConstSMul (TopComb.JoinSphere.Cyc p) X]
+  (hX : TopologicalSpace.IsConnBelow (d * (p - 1)) X) (w : X → TopComb.JoinSphere.Vert p d → ℝ)
+  (hwc : ∀ (v : TopComb.JoinSphere.Vert p d), Continuous fun x => w x v)
+  (hnn : ∀ (x : X) (v : TopComb.JoinSphere.Vert p d), 0 ≤ w x v) (hpos : ∀ (x : X), ∃ v, 0 < w x v)
+  (hblk : ∀ (x : X) (j : Fin d), ∃ u, w x ⟨j, u⟩ = 0)
+  (hwe :
+    ∀ (c : ZMod p) (x : X) (v : TopComb.JoinSphere.Vert p d),
+      w (Multiplicative.ofAdd c • x) v = w x ⟨v.fst, -c + v.snd⟩) :
+  False
+TopComb.FineSubdivision.hasFineSubdivision.{u, u_1} {G : Type u_1} [Group G] {V : Type u} [MulAction G V]
+  {K : AbstractSimplicialComplex V} [K.IsSimplicialAction G] {D : ℕ} (hD0 : 0 < D) (hD : ∀ σ ∈ K, σ.card ≤ D) {ε : ℝ}
+  (hε : 0 < ε) : TopComb.FineSubdivision.HasFineSubdivision G K D ε
+TopComb.FineSubdivision.abs_bary_sub_bary_le.{u_2} {W : Type u_2} (f : W → ℝ) {F F' G : Finset W} (hF : F.Nonempty)
+  (hF' : F'.Nonempty) (hFG : F ⊆ G) (hF'G : F' ⊆ G) {r : ℝ} (hr : ∀ a ∈ G, ∀ b ∈ G, |f a - f b| ≤ r) :
+  |TopComb.Pseudomanifold.bary f F - TopComb.Pseudomanifold.bary f F'| ≤ r
+TopComb.FineSubdivision.exists_sep_of_embedding.{u_2, u_3, u_4} {X : Type u_2} {V : Type u_3} {τ : Type u_4}
+  [TopologicalSpace X] [CompactSpace X] [Fintype V] [Fintype τ] [Nonempty τ] (ι : X → V → ℝ) (hιc : Continuous ι)
+  (hιi : Function.Injective ι) (C : τ → Set X) (hC : ∀ (t : τ), IsClosed (C t)) (hempty : ⋂ t, C t = ∅) :
+  ∃ δ > 0, ∀ (y : τ → X), (∀ (t : τ), y t ∈ C t) → ¬∀ (t t' : τ) (v : V), |ι (y t) v - ι (y t') v| < δ
+TopComb.FineSubdivision.exists_sep.{u_2, u_3} {V : Type u_2} {K : AbstractSimplicialComplex V} [Finite V] {τ : Type u_3}
+  [Fintype τ] [Nonempty τ] (C : τ → Set K.Realization) (hC : ∀ (t : τ), IsClosed (C t)) (hempty : ⋂ t, C t = ∅) :
+  ∃ δ > 0, ∀ (y : τ → K.Realization), (∀ (t : τ), y t ∈ C t) → ¬∀ (t t' : τ) (v : V), |↑(y t) v - ↑(y t') v| < δ
+TopComb.FineSubdivision.exists_pos_forall_of_antitone.{u_2} {α : Type u_2} [Finite α] (P : ℝ → α → Prop)
+  (hP : ∀ (a : α) (δ δ' : ℝ), δ' ≤ δ → P δ a → P δ' a) (h : ∀ (a : α), ∃ δ > 0, P δ a) : ∃ δ > 0, ∀ (a : α), P δ a
+TopComb.JoinSphere.realizationHomeomorphSphere (d : ℕ) :
+  (TopComb.JoinSphere.joinSphereCx 2 (d + 1) d).Realization ≃ₜ TopComb.Examples.Sphere d
+TopComb.JoinSphere.realizationHomeomorphSphere_smul {d : ℕ}
+  (x : (TopComb.JoinSphere.joinSphereCx 2 (d + 1) d).Realization) :
+  have x_1 := (TopComb.JoinSphere.joinSphereCx 2 (d + 1) d).realizationMulAction (TopComb.JoinSphere.Cyc 2);
+  (TopComb.JoinSphere.realizationHomeomorphSphere d) (Multiplicative.ofAdd 1 • x) =
+    -(TopComb.JoinSphere.realizationHomeomorphSphere d) x
+BrouwerDegree.brouwerDegree_odd_of_odd_on.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {Ω : Set E} (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω) (h0 : 0 ∈ Ω)
+  (hΩ_symm : ∀ x ∈ Ω, -x ∈ Ω) {f : E → E} (hf_cont : ContinuousOn f (closure Ω)) (hf_fr : 0 ∉ f '' frontier Ω)
+  (hf_odd : ∀ x ∈ frontier Ω, f (-x) = -f x) : Odd (TauCeti.brouwerDegree f Ω 0)
+BrouwerDegree.brouwerDegree_ne_zero_of_odd_on.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {Ω : Set E} (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω) (h0 : 0 ∈ Ω)
+  (hΩ_symm : ∀ x ∈ Ω, -x ∈ Ω) {f : E → E} (hf_cont : ContinuousOn f (closure Ω)) (hf_fr : 0 ∉ f '' frontier Ω)
+  (hf_odd : ∀ x ∈ frontier Ω, f (-x) = -f x) : TauCeti.brouwerDegree f Ω 0 ≠ 0
+TopComb.BorsukDegree.odd_sphereDegree_of_odd.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [Nontrivial E] (g : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (hg : ∀ (x : ↑(Metric.sphere 0 1)), g (-x) = -g x) : Odd g.sphereDegree
+TopComb.BorsukDegree.exists_odd_singularHomologyMap_eq_smul {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {m : ℕ} (hE : Module.finrank ℝ E = m + 2) (g : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (hg : ∀ (x : ↑(Metric.sphere 0 1)), g (-x) = -g x) :
+  ∃ k, Odd k ∧ ContinuousMap.singularHomologyMap ℤ (m + 1) g = k • LinearMap.id
+TopComb.BorsukDegree.odd_ncard_zeros_upper.{u_1} {m : ℕ} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] (hE : Module.finrank ℝ E = m) {F : TopComb.Examples.Sphere m → E} (hF : Continuous F)
+  (hodd : ∀ (x : TopComb.Examples.Sphere m), F (-x) = -F x)
+  (heq : ∀ (x : TopComb.Examples.Sphere m), (↑x).ofLp (Fin.last m) = 0 → F x ≠ 0) (hfin : {x | F x = 0}.Finite)
+  (hloc : ∀ (x : TopComb.Examples.Sphere m), F x = 0 → ∃ U ∈ nhds x, Set.InjOn F U) :
+  Odd {x | 0 < (↑x).ofLp (Fin.last m) ∧ F x = 0}.ncard
+TopComb.BorsukDegree.exists_odd_ncard_zeros_eq_two_mul.{u_1} {m : ℕ} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] (hE : Module.finrank ℝ E = m) {F : TopComb.Examples.Sphere m → E}
+  (hF : Continuous F) (hodd : ∀ (x : TopComb.Examples.Sphere m), F (-x) = -F x) (hfin : {x | F x = 0}.Finite)
+  (hloc : ∀ (x : TopComb.Examples.Sphere m), F x = 0 → ∃ U ∈ nhds x, Set.InjOn F U) :
+  ∃ k, Odd k ∧ {x | F x = 0}.ncard = 2 * k
+AbstractSimplicialComplex.card_le_of_injective_sphere.{u_1} {ι : Type u_1} {K : AbstractSimplicialComplex ι} {d : ℕ}
+  {h : K.Realization → TopComb.Examples.Sphere d} (hc : Continuous h) (hi : Function.Injective h) {σ : Finset ι}
+  (hσ : σ ∈ K) : σ.card ≤ d + 1
+TopComb.CSTriangulation.card_le.{u_1} {d : ℕ} {V : Type u_1} (T : TopComb.CSTriangulation d V) {σ : Finset V}
+  (hσ : σ ∈ T.K) : σ.card ≤ d + 1
 Replaying the paper's modules through Lean's kernel
 replaying ColorfulBU.Basic
 replaying ColorfulBU.ColorfulMasses
 replaying ColorfulBU.Core
 replaying ColorfulBU.Covering
+replaying ColorfulBU.CyclicColorful
+replaying ColorfulBU.CyclicCovers
+replaying ColorfulBU.CyclicLabels
+replaying ColorfulBU.CyclicOrbits
 replaying ColorfulBU.Envy
 replaying ColorfulBU.FaceMaps
 replaying ColorfulBU.Masses
+replaying ColorfulBU.OddDegree
 replaying ColorfulBU.OpenKKM
 replaying ColorfulBU.SeparatedMasses
 replaying ColorfulBU.Simplex
@@ -213,4 +371,11 @@ Replaying the supporting library modules through Lean's kernel
 replaying TopComb.BorsukUlamSurjective
 replaying TopComb.Combinatorics.SignedMatching
 replaying TopComb.MassPartition.HalfSpace
+replaying TopComb.Covering.JoinSphere
+replaying TopComb.Covering.JoinSpine
+replaying TopComb.Simplicial.FineSubdivision
+replaying TopComb.Covering.JoinSphereHomeomorph
+replaying TopComb.Simplicial.SphereFaces
+replaying PaperLib.Analysis.BrouwerDegree.Borsuk
+replaying TopComb.Index.BorsukDegree
 Paper verification passed.

@@ -53,3 +53,8 @@ Theorem 5.12).
 /-- info: 'TopComb.Circle.sub_le_of_ne_zero_on_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Circle.sub_le_of_ne_zero_on_Ioo
+
+#check TopComb.Circle.trigMomentCurve_add_nat
+/-- info: 'TopComb.Circle.trigMomentCurve_add_nat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Circle.trigMomentCurve_add_nat

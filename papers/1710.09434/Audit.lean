@@ -440,6 +440,24 @@ info: 'StableKneser.example_5_3_no_map' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms StableKneser.example_5_3_no_map
 
+#check StableKneser.example_5_3_map
+
+/--
+info: 'StableKneser.example_5_3_map' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.example_5_3_map
+
+#check StableKneser.example_5_3_map_iff
+
+/--
+info: 'StableKneser.example_5_3_map_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.example_5_3_map_iff
+
 #check StableKneser.theorem_5_4
 
 /--

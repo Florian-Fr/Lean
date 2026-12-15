@@ -134,6 +134,20 @@ import GHSpheres
 #guard_msgs (whitespace := lax) in
 #print axioms GHSpheres.cnkStrict_eq_cnk
 
+-- §5: contractibility of `VR(Sⁿ; π)` and `c_{n,k} ≤ π`
+#check GHSpheres.contractibleSpace_ripsComplex_pi
+/-- info: 'GHSpheres.contractibleSpace_ripsComplex_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.contractibleSpace_ripsComplex_pi
+#check GHSpheres.contractibleSpace_ripsComplex_of_forall_dist_le
+/-- info: 'GHSpheres.contractibleSpace_ripsComplex_of_forall_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHSpheres.contractibleSpace_ripsComplex_of_forall_dist_le
+#check TopComb.Rips.cnk_le_pi
+/-- info: 'TopComb.Rips.cnk_le_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.cnk_le_pi
+
 -- Theorem 5.1 (full direct proof)
 #check GHSpheres.thm51
 /-- info: 'GHSpheres.thm51' depends on axioms: [propext, Classical.choice, Quot.sound] -/

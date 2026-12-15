@@ -1,10 +1,12 @@
 import TopComb.Combinatorics.Chessboard.SigmaBridge
+import TopComb.Combinatorics.RankSelected
 
 /-!
 # Axiom audit for multiple chessboard shellability
 
 The declarations below give the facet models, ordered exchange criteria, and shellability
-theorems used in Theorems 3.1 and 3.2 of arXiv:1702.05466.
+theorems used in Theorems 3.1 and 3.2 of arXiv:1702.05466, and the shellability of the
+rank-selected subset lattices (`TopComb/Combinatorics/RankSelected.lean`).
 -/
 
 #check TopComb.isShellable_of_ordered_facets
@@ -168,3 +170,17 @@ info: 'TopComb.isShellable_sigmaCx' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.isShellable_sigmaCx
+
+-- Rank-selected subset lattices are shellable (Combinatorics/RankSelected.lean).
+#check TopComb.RankSelected.isShellable
+
+/-- info: 'TopComb.RankSelected.isShellable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RankSelected.isShellable
+
+-- Their order complexes are (b - a - 1)-connected (Combinatorics/RankSelected.lean).
+#check TopComb.RankSelected.connGE_layer
+
+/-- info: 'TopComb.RankSelected.connGE_layer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RankSelected.connGE_layer

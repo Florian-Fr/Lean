@@ -120,10 +120,12 @@ to be nondecreasing, and writes the sum condition as `(r−1)d ≤ ∑ dᵢ`. No
 prescribability does not depend on the order of the tuple (`TopComb.TopPrescribableAt.of_perm`).
 This convention is confirmed by the author.
 
-**Theorems 4.3, 6.4, 7.1 and 7.2.** The Lean statements omit some printed hypotheses that the
-proofs do not use. No statement assumes `d ≥ 1`. Theorem 4.3 (`theorem_4_3`) allows `c = 0`.
-Theorems 6.4, 7.1 and 7.2 (`theorem_6_4`, `theorem_7_1`, `theorem_7_2`) do not assume `j ≤ r`,
-and Theorem 6.4 does not assume `k ≤ N`. Theorem 7.2 holds for every `r ≥ 1`.
+**Theorems 4.3, 6.4, 7.1 and 7.2.** The printed statements assume `d ≥ 1`; Theorem 4.3 also
+assumes `c ≥ 1`, Theorems 6.4, 7.1 and 7.2 assume `2 ≤ j ≤ r`, Theorem 6.4 assumes `k ≤ N`, and
+Theorem 7.2 (affine maps) assumes `r ≥ 2`. The Lean statements drop the hypotheses that the proofs
+do not use, so each includes the printed statement: none assumes `d ≥ 1`; `theorem_4_3` allows
+`c = 0` (no constraining subcomplexes); `theorem_6_4`, `theorem_7_1` and `theorem_7_2` assume
+only `2 ≤ j`; `theorem_6_4` does not assume `k ≤ N`; and `theorem_7_2` assumes only `r ≥ 1`.
 
 **Discussion before Theorem 6.3.** The paper notes that for `j = 2` the bound `N + 1 > (r−1)(d+2)`
 is optimal. `optimal_j_two` reads this as an equivalence under the hypotheses of Theorem 6.3
@@ -160,7 +162,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   L1-sphere corollary; `FaceInclusion`, `BMZ`, `BMZMixed`, `BMZDimensions` for colored restrictions
   and the Section 9 deductions;
 * Sarkaria's configuration in `lib/TopComb/Tverberg/Constraints/Sarkaria.lean`
-  (`TopComb.exists_sarkaria_config`, `TopComb.exists_sarkaria_config_two`), and the closedness of intersecting convex hulls in
+  (`TopComb.exists_sarkaria_config`, `TopComb.exists_sarkaria_config_two`), and the closedness of
+  intersecting convex hulls in
   `lib/TopComb/Por/Occurs.lean` (`TopComb.isClosed_occursAt`) for Example 1 with distinct points;
 * the proof of the optimal colored Tverberg theorem in
   [`lib/TopComb/ColoredTverberg`](../../lib/TopComb/ColoredTverberg/README.md), used only in

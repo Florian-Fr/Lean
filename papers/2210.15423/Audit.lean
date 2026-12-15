@@ -10,6 +10,7 @@ import TransversalEquipartitions.TopReduction
 import TransversalEquipartitions.Convex
 import TransversalEquipartitions.TwoRadonPairs
 import TransversalEquipartitions.Measures
+import TransversalEquipartitions.NonfreeHomotopy
 
 /-!
 # Statement and axiom audit for arXiv:2210.15423
@@ -375,6 +376,51 @@ info: 'TransversalEquipartitions.theorem_5_1' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TransversalEquipartitions.theorem_5_1
+
+#check TransversalEquipartitions.exists_nonfree_homotopy
+
+/--
+info: 'TransversalEquipartitions.exists_nonfree_homotopy' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.exists_nonfree_homotopy
+
+#check TransversalEquipartitions.proposition_5_3
+
+/--
+info: 'TransversalEquipartitions.proposition_5_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.proposition_5_3
+
+#check TransversalEquipartitions.remark_5_4
+
+/--
+info: 'TransversalEquipartitions.remark_5_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.remark_5_4
+
+#check TransversalEquipartitions.proposition_6_2_b
+
+/--
+info: 'TransversalEquipartitions.proposition_6_2_b' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.proposition_6_2_b
+
+#check TransversalEquipartitions.remark_6_3
+
+/--
+info: 'TransversalEquipartitions.remark_6_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.remark_6_3
 
 #check TransversalEquipartitions.theorem_6_1
 

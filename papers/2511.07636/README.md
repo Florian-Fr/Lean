@@ -27,6 +27,8 @@ in machine-readable form.
 | Theorem 1.5, discontinuity and thickness | `theorem_1_5` | [`Thickness.lean`](QuantifyingDiscontinuity/Thickness.lean) |
 | Section 2, odd-function bound | `odd_modulus_bound` | [`Background.lean`](QuantifyingDiscontinuity/Background.lean) |
 | Section 2, Dubins–Schwarz bound | `dubins_schwarz_bound` | [`Background.lean`](QuantifyingDiscontinuity/Background.lean) |
+| Section 2, sharpness of the odd-function bound | `odd_modulus_bound_sharp`, `odd_modulus_iInf` | [`Background.lean`](QuantifyingDiscontinuity/Background.lean) |
+| Section 2, Dubins–Schwarz bound attained | `dubins_schwarz_attained` | [`Background.lean`](QuantifyingDiscontinuity/Background.lean) |
 | Section 2, zero critical scale | `critical_scale_self` | [`Background.lean`](QuantifyingDiscontinuity/Background.lean) |
 | Section 2, regular-simplex scales | `critical_scales_simplex` | [`Background.lean`](QuantifyingDiscontinuity/Background.lean) |
 | Section 2, circle scales | `critical_scales_circle` | [`Background.lean`](QuantifyingDiscontinuity/Background.lean) |
@@ -63,13 +65,10 @@ theorem; the equality in Lemma 4.8 for `r ≥ 3`, which needs equivariant obstru
 the homotopy type of the thickening at the critical scale; the existence half of Proposition 4.7
 and the non-prime-power assertion of Lemma 4.8 for `d = 1`, which need Özaydin's construction by
 equivariant obstruction theory (the library's route through the Avvakumov–Karasev–Skopenkov
-theorem gives maps to `(ℝ²)ʳ` minus the diagonal and so covers `d ≥ 2`); the tightness of the
-Dubins–Schwarz bound and of the odd-function bound in Section 2, which are proved in
-[`papers/2301.00246`](../2301.00246/README.md) (`dubinsSchwarz_attained_all`,
-`odd_modDisc_iInf_eq_cnk`) and are not in the library; the other cited background in Section 2,
-including Gillespie's weak equivalence, the homotopy types of spherical thickenings, the
-equality between the two critical scale definitions, and the covering bound, which need the
-corresponding comparison and classification results.
+theorem gives maps to `(ℝ²)ʳ` minus the diagonal and so covers `d ≥ 2`); the other cited
+background in Section 2, including Gillespie's weak equivalence, the homotopy types of spherical
+thickenings, the equality between the two critical scale definitions, and the covering bound,
+which need the corresponding comparison and classification results.
 
 ## Definitions
 
@@ -170,7 +169,9 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 [TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
 
 * `TopComb/Rips/Critical`: `modDisc`, `cnk`, the odd-function modulus bound, the simplex and
-  circle critical scales, and the exact-scale map `coindex_simplexAngle`;
+  circle critical scales, the exact-scale map `coindex_simplexAngle`, and the sharpness of the
+  odd-function and Dubins–Schwarz bounds (`exists_odd_modDisc_le`, `odd_modDisc_iInf_eq_cnk`,
+  `dubinsSchwarz_attained_all`, from Theorems 7.1 and 7.6 of arXiv:2301.00246);
 * `TopComb/Discontinuity`: angular spheres, the spherical Jung bound, invariant local convex
   approximation, equivariant sphere maps and the normalization estimate;
 * `TopComb/Index/Sphere.lean`: `CoindexGE`, sphere coindex and the Borsuk–Ulam theorem;
@@ -202,9 +203,9 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 of this package through Lean's kernel with `leanchecker`. It also runs
 [`../../lib/Audit/Discontinuity.lean`](../../lib/Audit/Discontinuity.lean) and
 [`../../lib/Audit/AKSDeletedProduct.lean`](../../lib/Audit/AKSDeletedProduct.lean), and replays
-the nine shared modules in `TopComb/Discontinuity`, `TopComb/Tverberg/DeletedProduct.lean`,
-`TopComb/MetricThickening/Barycenter.lean`, `TopComb/Spaces/Staircase.lean` and
-`TopComb/AKS/DeletedProduct.lean`. The replay uses
+the eleven shared modules in `TopComb/Discontinuity`, `TopComb/Tverberg/DeletedProduct.lean`,
+`TopComb/MetricThickening/Barycenter.lean`, `TopComb/Spaces/Staircase.lean`,
+`TopComb/AKS/DeletedProduct.lean` and `TopComb/Rips/Critical/{OddSelector,ModulusSharp}.lean`. The replay uses
 [`KernelReplay.lean`](KernelReplay.lean), which calls the installed `leanchecker` routine
 `replayFromImports` directly, one module per process; it is not imported by any mathematical
 module. [`verification.log`](verification.log) is the output of a run.

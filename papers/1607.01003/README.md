@@ -202,7 +202,8 @@ vertices is `kneserGraph G`. Both halves are stated in family form (`theorem_5_1
 `theorem_5_1_critical`) and for the stable Kneser graph (`theorem_5_1_graph`,
 `theorem_5_1_critical_graph`), for `n ≥ 1` and every `k ≥ 0`; the paper has `k ≥ 1`. The paper's
 derivation `theorem_5_1_of_theorem_5_3` assumes `n ≥ 2`: for `n = 1` the polytope `C_{2n−2}` has
-dimension `0`.
+dimension `0`. The assumption `n ≥ 1` is a convention, as the paper implicitly does. This
+convention is confirmed by the author.
 
 **Section 5, faces of cyclic polytopes.** "σ is a `d`-face if and only if it contains one pair
 `i, i + 1 ∈ σ` or `n, 1 ∈ σ`" is read as "at least one such pair" (`cyclicPolytope_face_iff`),
@@ -250,7 +251,8 @@ kept in `theorem_6_2` but not used: the library proves the equality for every `r
 **Section 6, stable sets are stable on average.** The remark "any `t`-stable set is `t`-stable on
 average" is proved for the library's `s`-stable sets (`TopComb.IsStable`, natural `s`: distinct
 elements at cyclic distance at least `s`) and nonempty `σ` (`avgStable_of_isStable`); for
-`σ = ∅` and `s = 0` the inequality of `AvgStable` does not hold.
+`σ = ∅` and `s = 0` the inequality of `AvgStable` does not hold. This convention is confirmed by the
+author.
 
 **Lemma 6.3.** The points on the moment curve are given by their parameters: two finite sets
 `A, B ⊆ ℝ` (pairwise distinct points) and the points `(s, s², …, s^d)`. `lemma_6_3` assumes `A`

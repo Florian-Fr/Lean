@@ -2,14 +2,25 @@ module
 
 public import HausdorffGH.Riemannian
 public import TopComb.Riemannian.Jung.DeksterPos
+public import TopComb.Riemannian.Jung.DeksterModel
 public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 
 /-!
-# Jung's theorem on manifolds: Definition 7.2, Lemmas 7.3 and 7.4, Theorem 4
+# Jung's theorem on manifolds: Theorem 7.1, Definition 7.2, Lemmas 7.3 and 7.4, Theorem 4
 
 Section 7 of arXiv:2309.16648 (H. Adams, F. Frick, S. Majhi, N. McBride), for a connected closed
-Riemannian manifold `M` of dimension `n ≥ 1` whose sectional curvatures are at most `κ`
+Riemannian manifold `M` of dimension `n` whose sectional curvatures are at most `κ`
 (`TopComb.SectionalCurvatureLE`).
+
+**Theorem 7.1** (Dekster's extension of Jung's theorem): for compact `A ⊆ M` with
+`diam A < ρ(M)` (and `diam A < 2π/(3√κ)` if `κ > 0`) a circumcenter exists, and
+`diam A ≥ (2/√(-κ)) sinh⁻¹(√((n+1)/(2n)) sinh(√(-κ) R(A)))` for `κ < 0` (`theorem_7_1_neg`),
+`diam A ≥ 2 R(A) √((n+1)/(2n))` for `κ = 0` (`theorem_7_1_zero`), and
+`diam A ≥ (2/√κ) sin⁻¹(√((n+1)/(2n)) sin(√κ R(A)))` for `κ > 0` and `R(A) ∈ [0, π/(2√κ)]`
+(`theorem_7_1_pos`). The bounds are `TopComb.Jung.dekster_jung_neg`,
+`TopComb.Jung.dekster_jung_nonpos_sqrt` and `TopComb.Jung.dekster_jung_pos_arcsin`; the
+circumcenter is `TopComb.exists_isCircumcenter`. The three statements hold for every `n`; for
+`n = 0` the constant `√((n+1)/(2n))` is `0` in Lean and the bounds read `diam A ≥ 0`.
 
 **Definition 7.2.** `α(n, κ) = √((n+1)/(2n))` for `κ ≤ 0`, and
 `α(n, κ) = √((n+1)/(2n)) · sin(π/2 √(κ/(κ+1))) / (π/2 √(κ/(κ+1)))` for `κ > 0` (`jungAlpha`). The
@@ -22,13 +33,13 @@ remarks after Definition 7.2 are `jungAlpha_le_one`, `sqrt_two_div_pi_le_jungAlp
 `κ > 0` through `sin x ≤ x` (already built into the chord form proved in the library) and the
 monotonicity of `sin x / x`.
 
-**Lemma 7.4** (`lemma_7_4`): `VR(X; r) ⊆ Č(X; r/(2α))` for `0 < r < τ`.
+**Lemma 7.4** (`lemma_7_4`): `VR(X; r) ⊆ Č(X; r/(2α))` for `0 < r < τ` and `n ≥ 1`.
 
 **Theorem 4** (`theorem_4`) follows the printed chain
 `VR(M; ε) → VR(Y; δ + ε) → VR(X; a) ⊆ Č(X; a/(2α)) ⊆ VR(X; a/α) → VR(Y; r + a/α) ⊆ VR(M; r + a/α)`
 with `a = r + δ + ε`. As for Theorem 1 (b), Hausmann's theorem is replaced by the Čech bypass
-`HausdorffGH.map_vietorisRipsInclusion_ne_zero`. It is stated in real numbers, for every real
-`τ' ≤ τ` (for instance `τ' = τ` when `ρ(M)` is finite).
+`HausdorffGH.map_vietorisRipsInclusion_ne_zero`. It is stated for `n ≥ 1` in real numbers, for
+every real `τ' ≤ τ` (for instance `τ' = τ` when `ρ(M)` is finite).
 -/
 
 @[expose] public section
@@ -183,7 +194,7 @@ theorem tendsto_jungAlpha_zero (n : ℕ) :
     have hκ' : ¬ κ ≤ 0 := not_le.2 hκ
     simp only [jungAlpha, hκ', ↓reduceIte, c, sinc_of_ne_zero (jungAngle_pos hκ).ne']
 
-/-! ### Lemmas 7.3 and 7.4 -/
+/-! ### Theorem 7.1, Lemmas 7.3 and 7.4 -/
 
 section Riemannian
 
@@ -193,6 +204,43 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M] [CompactSpace M]
+
+/-- **Theorem 7.1 of arXiv:2309.16648, `κ < 0`** (Dekster). If `M` is connected with sectional
+curvatures at most `κ < 0` and `A ⊆ M` is compact with `diam A < ρ(M)`, then `A` has a circumcenter
+and `diam A ≥ (2/√(-κ)) sinh⁻¹(√((n+1)/(2n)) sinh(√(-κ) R(A)))`. -/
+theorem theorem_7_1_neg [ConnectedSpace M] {κ : ℝ} (hκ : κ < 0) (hK : SectionalCurvatureLE I M κ)
+    {A : Set M} (hA : IsCompact A) (hdiam : ENNReal.ofReal (diam A) < convexityRadius M) :
+    (∃ c, IsCircumcenter A c) ∧
+      2 / √(-κ) * arsinh (√((finrank ℝ E + 1) / (2 * finrank ℝ E)) *
+        sinh (√(-κ) * circumradius A)) ≤ diam A :=
+  ⟨exists_isCircumcenter hA.isBounded, Jung.dekster_jung_neg hκ hK hA hdiam⟩
+
+/-- **Theorem 7.1 of arXiv:2309.16648, `κ = 0`** (Dekster). If `M` is connected with sectional
+curvatures at most `0` and `A ⊆ M` is compact with `diam A < ρ(M)`, then `A` has a circumcenter
+and `diam A ≥ 2 R(A) √((n+1)/(2n))`. -/
+theorem theorem_7_1_zero [ConnectedSpace M] (hK : SectionalCurvatureLE I M 0) {A : Set M}
+    (hA : IsCompact A) (hdiam : ENNReal.ofReal (diam A) < convexityRadius M) :
+    (∃ c, IsCircumcenter A c) ∧
+      2 * circumradius A * √((finrank ℝ E + 1) / (2 * finrank ℝ E)) ≤ diam A := by
+  refine ⟨exists_isCircumcenter hA.isBounded, ?_⟩
+  rcases Nat.eq_zero_or_pos (finrank ℝ E) with hn | hn
+  · simp [hn, diam_nonneg]
+  exact Jung.dekster_jung_nonpos_sqrt hK hA hdiam hn
+
+/-- **Theorem 7.1 of arXiv:2309.16648, `κ > 0`** (Dekster). If `M` is connected with sectional
+curvatures at most `κ > 0` and `A ⊆ M` is compact with `diam A < min (ρ(M), 2π/(3√κ))` and
+`R(A) ∈ [0, π/(2√κ)]`, then `A` has a circumcenter and
+`diam A ≥ (2/√κ) sin⁻¹(√((n+1)/(2n)) sin(√κ R(A)))`. -/
+theorem theorem_7_1_pos [ConnectedSpace M] {κ : ℝ} (hκ : 0 < κ)
+    (hK : SectionalCurvatureLE I M κ) {A : Set M} (hA : IsCompact A)
+    (hdiam : ENNReal.ofReal (diam A) <
+      min (convexityRadius M) (ENNReal.ofReal (2 * π / (3 * √κ))))
+    (hR : circumradius A ≤ π / (2 * √κ)) :
+    (∃ c, IsCircumcenter A c) ∧
+      2 / √κ * arcsin (√((finrank ℝ E + 1) / (2 * finrank ℝ E)) *
+        sin (√κ * circumradius A)) ≤ diam A :=
+  ⟨exists_isCircumcenter hA.isBounded,
+    Jung.dekster_jung_pos_arcsin hκ hK hA (hdiam.trans_le (min_le_left _ _)) hR⟩
 
 /-- **Lemma 7.3 of arXiv:2309.16648.** If the sectional curvatures of `M` are at most `κ` and
 `A ⊆ M` is compact with `diam A < τ`, then `A` has a circumcenter and

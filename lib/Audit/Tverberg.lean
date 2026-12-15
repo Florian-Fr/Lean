@@ -1,5 +1,6 @@
 import TopComb.Tverberg.AlmostEmbedding
 import TopComb.Tverberg.JoinPower
+import TopComb.Tverberg.LinearRadon
 import TopComb.Tverberg.MultiRadon
 import TopComb.Tverberg.MultiRadonDihedral
 import TopComb.Tverberg.Tverberg
@@ -11,7 +12,7 @@ theorem, the constraint lemma, and join powers of almost embeddings
 (`TopComb/Tverberg/`), from the MWPos program, and of several Radon pairs avoiding a
 family (`TopComb/Tverberg/MultiRadon.lean`, `TopComb/Tverberg/MultiRadonDihedral.lean`,
 arXiv:2210.15423).
-It imports only the modules it checks. For each main result (15 here), a `#guard_msgs` check that
+It imports only the modules it checks. For each main result (16 here), a `#guard_msgs` check that
 its axioms are only `propext`, `Classical.choice` and `Quot.sound`. Run by `scripts/verify.sh` as
 `lake env lean -DwarningAsError=true Audit/Tverberg.lean`. -/
 
@@ -65,6 +66,13 @@ its axioms are only `propext`, `Classical.choice` and `Quot.sound`. Run by `scri
 /-- info: 'TopComb.exists_isAlmostEmb_joinPower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.exists_isAlmostEmb_joinPower
+
+-- The linear Radon pair of d + 2 points in general position in ℝ^d is unique (Sk16 §4, TR_d⁺, linear case).
+#check TopComb.linear_radon_unique
+
+/-- info: 'TopComb.linear_radon_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.linear_radon_unique
 
 -- Several Radon pairs avoiding a family (arXiv:2210.15423, Theorem 4.1).
 #check TopComb.exists_radonPairs_of_admissibleOdd

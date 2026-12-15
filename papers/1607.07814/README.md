@@ -44,25 +44,28 @@ empty face are different complexes.
 **Minkowski complexes.** `mcx P μ`, for a finite family `P` of sets containing zero, has as faces
 the subfamilies whose Minkowski sum avoids `μ`. The empty subfamily sums to the singleton origin.
 
-**Convex threshold dimension.** The summands of a realization are compact convex sets containing
-the origin (`Admissible`). `ctd Δ` is the least dimension of a realization by such summands.
+**Convex threshold dimension.** The paper realizes complexes by convex bodies containing the
+origin, and replaces them by polytopes where convenient. The summands of a realization are compact
+convex sets containing the origin (`Admissible`), possibly with empty interior, and `ctd Δ` is the
+least dimension of a realization by such summands. The convex threshold dimension is the same
+under either reading: `RealizableIn.with_interior` thickens every realization, in the same
+dimension, so that the origin is interior to every summand.
 
 ## Differences from the paper
 
-**Convex threshold dimension.** The paper realizes complexes by convex bodies containing the
-origin, and replaces them by polytopes where convenient. In `RealizableIn` and `ctd` the summands
-are compact convex sets containing the origin (`Admissible`), possibly with empty interior. The
-convex threshold dimension is the same under either reading: `RealizableIn.with_interior` thickens
-every realization, in the same dimension, so that the origin is interior to every summand.
-
-**Theorem 3.** `ctd_join_of_induced` is Theorem 3. `ctd_join` assumes only what each of the three
-induced graphs provides: edges `{a,b}` and `{c,e}` of `Γ` on four distinct vertices, with `{a,c}`
-and `{b,e}` not in `Γ`. Both assume `∅ ∈ Δ`, as the paper implicitly does. For the void complex,
+**Theorem 3.** The paper states that if `Γ` contains one of the graphs of Figure 1 (two disjoint
+edges, the path with four vertices, the four-cycle) as an induced subgraph, then
+`ctd(Δ ∗ Γ) ≥ ctd(Δ) + 1` for every simplicial complex `Δ`. `ctd_join_of_induced` states this
+with the three graphs as induced subgraphs of the 1-skeleton of `Γ`. `ctd_join` assumes only what
+each of the three induced graphs provides: edges `{a,b}` and `{c,e}` of `Γ` on four distinct
+vertices, with `{a,c}` and `{b,e}` not in `Γ`. Both assume `∅ ∈ Δ`, as the paper implicitly
+does. For the void complex,
 which has convex threshold dimension zero and whose join with any complex is again void, the
 dimension does not grow (`void_join_counterexample`). This convention is confirmed by the author.
 
-**Proposition 7.** The paper realizes every complex by discrete sets in `ℝ`.
-`exists_finite_realization` gives finite sets, which are discrete.
+**Proposition 7.** The paper states that every simplicial complex `Δ` is a Minkowski complex
+`Δ(X; μ)` of discrete sets `X₁, …, X_n` in `ℝ` containing the origin. `exists_finite_realization`
+gives finite sets, which are discrete, so it includes the printed statement.
 
 **Threshold complexes.** The paper says that `ctd Δ = 1` exactly when `Δ` is a threshold complex,
 with weights `0 ≤ λᵢ ≤ μ`. `ctd_eq_one_iff_nonnegative_threshold` and `ctd_eq_one_iff_threshold`
