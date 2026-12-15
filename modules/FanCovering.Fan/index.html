@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FanCovering.Fan · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/FanCovering/">FanCovering</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Fan</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2509.07247 &nbsp; / &nbsp; Module</span>
+<h1>Fan families: Theorems 7.2 and 7.3</h1>
+
+<p>Section 7 of arXiv:2509.07247. A pair <code>(σ, τ)</code> of disjoint index sets stands for the face <code>σ ∪ −τ</code> of the boundary <code>∂◇</code> of the crosspolytope. A family <code>K</code> of such pairs is *Fan* for <code>Sᵈ</code> (<code>FanCovering.IsFan</code>) if every antipodal covering of <code>Sᵈ</code> has <code>(σ, τ) ∈ K</code> with <code>⋂_{i ∈ σ} Aᵢ ∩ ⋂_{i ∈ τ} (−Aᵢ) ≠ ∅</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import FanCovering.Fan</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-76e7a7d29b63d060">
+<h3><a href="#d-76e7a7d29b63d060">FanCovering.IsFan</a></h3>
+<p><code>K</code> is *Fan* for <code>Sᵈ</code>: for every antipodal covering <code>A₀, …, A_M</code> of <code>Sᵈ</code> there are disjoint <code>σ</code>, <code>τ</code> with <code>σ ∪ −τ ∈ K</code> and <code>⋂_{i ∈ σ} Aᵢ ∩ ⋂_{i ∈ τ} (−Aᵢ) ≠ ∅</code>.</p><pre class="source" tabindex="0"><code>def IsFan (d : ℕ) (K : Set (Finset (Fin (M + 1)) × Finset (Fin (M + 1)))) : Prop :=
+  ∀ C : AntipodalCover d M, ∃ σ τ, Disjoint σ τ ∧ (σ, τ) ∈ K ∧
+    ∃ y, (∀ i ∈ σ, y ∈ C.A i) ∧ ∀ i ∈ τ, -y ∈ C.A i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-379798a121d3657b">
+<h3><a href="#d-379798a121d3657b">FanCovering.UpClosed</a></h3>
+<p><code>K</code> contains every face of <code>∂◇</code> that contains a face of <code>K</code>.</p><pre class="source" tabindex="0"><code>def UpClosed (K : Set (Finset (Fin (M + 1)) × Finset (Fin (M + 1)))) : Prop :=
+  ∀ σ τ σ&#39; τ&#39;, (σ, τ) ∈ K → σ ⊆ σ&#39; → τ ⊆ τ&#39; → Disjoint σ&#39; τ&#39; → (σ&#39;, τ&#39;) ∈ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ed71b2b0a91e2e88">
+<h3><a href="#d-ed71b2b0a91e2e88">FanCovering.SwapInvariant</a></h3>
+<p><code>K</code> is invariant under the antipodal map <code>σ ∪ −τ ↦ τ ∪ −σ</code>.</p><pre class="source" tabindex="0"><code>def SwapInvariant (K : Set (Finset (Fin (M + 1)) × Finset (Fin (M + 1)))) : Prop :=
+  ∀ σ τ, (σ, τ) ∈ K → (τ, σ) ∈ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cd513fa03b08333">
+<h3><a href="#d-5cd513fa03b08333">FanCovering.complSpace</a></h3>
+<p>The realization of <code>K^c</code>: the points of <code>∂◇</code> whose sign pattern is not in <code>K</code>.</p><pre class="source" tabindex="0"><code>def complSpace (K : Set (Finset (Fin (M + 1)) × Finset (Fin (M + 1)))) :
+    Set (Fin (M + 1) → ℝ) :=
+  {z | z ∈ CrosspolytopeBoundary M ∧ (posSupp z, negSupp z) ∉ K}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1fad26d366485c63">
+<h3><a href="#d-1fad26d366485c63">FanCovering.isOpen_setOf_pattern_mem</a></h3>
+<p>The points whose sign pattern is in an upward closed <code>K</code> form an open set.</p><pre class="source" tabindex="0"><code>theorem isOpen_setOf_pattern_mem (hK : UpClosed K) :
+    IsOpen {z : Fin (M + 1) → ℝ | (posSupp z, negSupp z) ∈ K}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01a5704013795e92">
+<h3><a href="#d-01a5704013795e92">FanCovering.isClosed_complSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem isClosed_complSpace (hK : UpClosed K) : IsClosed (complSpace K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-597752b3dfb1e8e9">
+<h3><a href="#d-597752b3dfb1e8e9">FanCovering.neg_mem_complSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem neg_mem_complSpace (hS : SwapInvariant K) {z : Fin (M + 1) → ℝ}
+    (hz : z ∈ complSpace K) : -z ∈ complSpace K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9cf9c784238d2feb">
+<h3><a href="#d-9cf9c784238d2feb">FanCovering.exists_odd_of_complSpace</a></h3>
+<p>The construction of Theorem 7.2, first part: a continuous odd map <code>K^c → ℝᵈ ∖ {0}</code> extends to a continuous odd map <code>ℝ^{M+1} → ℝᵈ</code> whose zeros on <code>∂◇</code> have their sign patterns in <code>K</code>.</p><pre class="source" tabindex="0"><code>theorem exists_odd_of_complSpace (hK : UpClosed K) (hS : SwapInvariant K)
+    (h : (Fin (M + 1) → ℝ) → Fin d → ℝ) (hh : ContinuousOn h (complSpace K))
+    (hodd : ∀ z ∈ complSpace K, h (-z) = -h z) (hne : ∀ z ∈ complSpace K, h z ≠ 0) :
+    ∃ f : (Fin (M + 1) → ℝ) → Fin d → ℝ, Continuous f ∧ (∀ z, f (-z) = -f z) ∧
+      ∀ z ∈ CrosspolytopeBoundary M, f z = 0 → (posSupp z, negSupp z) ∈ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0685983e51531b63">
+<h3><a href="#d-0685983e51531b63">FanCovering.theorem_7_2_fan</a></h3>
+<p>Theorem 7.2, first part. Let <code>K</code> be closed under enlarging faces and under the antipodal map. If there is a continuous odd map from <code>K^c</code> to <code>ℝᵈ ∖ {0}</code> (that is, a <code>ℤ/2</code>-map <code>K^c → S^{d−1}</code>), then <code>K</code> is Fan for <code>Sᵈ</code>. Theorem 7.2 of arXiv:2509.07247.</p><pre class="source" tabindex="0"><code>theorem theorem_7_2_fan (hK : UpClosed K) (hS : SwapInvariant K)
+    (h : (Fin (M + 1) → ℝ) → Fin d → ℝ) (hh : ContinuousOn h (complSpace K))
+    (hodd : ∀ z ∈ complSpace K, h (-z) = -h z) (hne : ∀ z ∈ complSpace K, h z ≠ 0) :
+    IsFan d K</code></pre>
+<div class="actions">
+<a href="../../results/2509.07247/d-0685983e51531b63/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/Audit.lean#L539">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bafb19c75585a5ae">
+<h3><a href="#d-bafb19c75585a5ae">FanCovering.theorem_7_2_not_fan</a></h3>
+<p>Theorem 7.2, second part. Let <code>K</code> be closed under enlarging faces. If there is a continuous odd map <code>Sᵈ → K^c</code>, then <code>K</code> is not Fan for <code>Sᵈ</code>. Theorem 7.2 of arXiv:2509.07247.</p><pre class="source" tabindex="0"><code>theorem theorem_7_2_not_fan (hK : UpClosed K) (g : Sphere d → Fin (M + 1) → ℝ)
+    (hg : Continuous g) (hodd : ∀ y, g (-y) = -g y) (hmem : ∀ y, g y ∈ complSpace K) :
+    ¬ IsFan d K</code></pre>
+<div class="actions">
+<a href="../../results/2509.07247/d-bafb19c75585a5ae/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L120">Source · L120 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/Audit.lean#L547">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6cf1b461a4bdb5ee">
+<h3><a href="#d-6cf1b461a4bdb5ee">FanCovering.HasSphereMap</a></h3>
+<p>A <code>ℤ/2</code>-map <code>Sⁿ → X</code> into a subset of <code>ℝ^{M+1}</code> (with the action <code>z ↦ −z</code>).</p><pre class="source" tabindex="0"><code>def HasSphereMap (n : ℕ) (X : Set (Fin (M + 1) → ℝ)) : Prop :=
+  ∃ g : Sphere n → Fin (M + 1) → ℝ, Continuous g ∧ (∀ y, g (-y) = -g y) ∧ ∀ y, g y ∈ X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69ee13bd6bc762c5">
+<h3><a href="#d-69ee13bd6bc762c5">FanCovering.IsTidy</a></h3>
+<p><code>X</code> is *tidy*: for the largest <code>n</code> with a <code>ℤ/2</code>-map <code>Sⁿ → X</code> there is a <code>ℤ/2</code>-map <code>X → Sⁿ</code>, that is, a continuous odd map <code>X → ℝ^{n+1} ∖ {0}</code>.</p><pre class="source" tabindex="0"><code>def IsTidy (X : Set (Fin (M + 1) → ℝ)) : Prop :=
+  ∀ n, HasSphereMap n X → (∀ m, n &lt; m → ¬ HasSphereMap m X) →
+    ∃ h : (Fin (M + 1) → ℝ) → Fin (n + 1) → ℝ, ContinuousOn h X ∧ (∀ z ∈ X, h (-z) = -h z) ∧
+      ∀ z ∈ X, h z ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-667018ccfec536a0">
+<h3><a href="#d-667018ccfec536a0">FanCovering.padSphere</a></h3>
+<p>The coordinates of <code>y ∈ Sᵈ</code> followed by zeros, in <code>ℝ^{m+1}</code>.</p><pre class="source" tabindex="0"><code>def padSphere {m : ℕ} (y : Sphere d) : EuclideanSpace ℝ (Fin (m + 1)) :=
+  WithLp.toLp 2 fun j =&gt; if hj : (j : ℕ) &lt; d + 1 then coord ⟨j, hj⟩ y else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5455f364032e1273">
+<h3><a href="#d-5455f364032e1273">FanCovering.padSphere_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem padSphere_ne_zero {m : ℕ} (hdm : d ≤ m) (y : Sphere d) :
+    padSphere (m := m) y ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad482c08fd1b1b52">
+<h3><a href="#d-ad482c08fd1b1b52">FanCovering.continuous_padSphere</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_padSphere {m : ℕ} : Continuous (padSphere (d := d) (m := m))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8124fac35eafaaf9">
+<h3><a href="#d-8124fac35eafaaf9">FanCovering.padSphere_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem padSphere_neg {m : ℕ} (y : Sphere d) : padSphere (m := m) (-y) = -padSphere y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1dc3068aef29355d">
+<h3><a href="#d-1dc3068aef29355d">FanCovering.sphereIncl</a></h3>
+<p>The odd inclusion <code>Sᵈ → Sᵐ</code> for <code>d ≤ m</code>.</p><pre class="source" tabindex="0"><code>def sphereIncl {m : ℕ} (hdm : d ≤ m) (y : Sphere d) : Sphere m :=
+  ⟨‖padSphere (m := m) y‖⁻¹ • padSphere y, by
+    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
+      inv_mul_cancel₀ (norm_ne_zero_iff.2 (padSphere_ne_zero hdm y))]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b831beb2f2ecad27">
+<h3><a href="#d-b831beb2f2ecad27">FanCovering.continuous_sphereIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_sphereIncl {m : ℕ} (hdm : d ≤ m) : Continuous (sphereIncl hdm)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L185">Source · L185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b0934c378a68ff6">
+<h3><a href="#d-3b0934c378a68ff6">FanCovering.sphereIncl_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereIncl_neg {m : ℕ} (hdm : d ≤ m) (y : Sphere d) :
+    sphereIncl hdm (-y) = -sphereIncl hdm y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L189">Source · L189 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea260ed43605c537">
+<h3><a href="#d-ea260ed43605c537">FanCovering.HasSphereMap.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasSphereMap.mono {m : ℕ} {X : Set (Fin (M + 1) → ℝ)} (h : HasSphereMap m X)
+    (hdm : d ≤ m) : HasSphereMap d X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L193">Source · L193 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2e4e91a4a47e021">
+<h3><a href="#d-f2e4e91a4a47e021">FanCovering.isFan_iff_of_isTidy</a></h3>
+<p>Tidy spaces (Section 7). Let <code>K</code> be closed under enlarging faces and under the antipodal map, with <code>K^c</code> tidy. Then <code>K</code> is Fan for <code>Sᵈ</code> if and only if <code>K</code> contains the sign patterns of the zeros on <code>∂◇</code> of a continuous odd map <code>∂◇ → ℝᵈ</code>: Theorem 7.1 characterizes these Fan families. Section 7 of arXiv:2509.07247.</p><pre class="source" tabindex="0"><code>theorem isFan_iff_of_isTidy (hK : UpClosed K) (hS : SwapInvariant K)
+    (hT : IsTidy (complSpace K)) :
+    IsFan d K ↔ ∃ f : (Fin (M + 1) → ℝ) → Fin d → ℝ,
+      ContinuousOn f (CrosspolytopeBoundary M) ∧
+      (∀ z ∈ CrosspolytopeBoundary M, f (-z) = -f z) ∧
+      ∀ z ∈ CrosspolytopeBoundary M, f z = 0 → (posSupp z, negSupp z) ∈ K</code></pre>
+<div class="actions">
+<a href="../../results/2509.07247/d-f2e4e91a4a47e021/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L203">Source · L203 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/Audit.lean#L555">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8517160868bca42c">
+<h3><a href="#d-8517160868bca42c">FanCovering.IsRadon</a></h3>
+<p><code>(S, T)</code> is a Radon pair for <code>x₀, …, x_M ∈ ℝᵉ</code>: <code>S</code>, <code>T</code> are disjoint and <code>conv{xᵢ | i ∈ S} ∩ conv{xᵢ | i ∈ T} ≠ ∅</code>.</p><pre class="source" tabindex="0"><code>def IsRadon (x : Fin (M + 1) → Fin e → ℝ) (S T : Finset (Fin (M + 1))) : Prop :=
+  Disjoint S T ∧ (convexHull ℝ (x &#39;&#39; S) ∩ convexHull ℝ (x &#39;&#39; T)).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L259">Source · L259 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-909e882dce7c7ad9">
+<h3><a href="#d-909e882dce7c7ad9">FanCovering.IsGeneric</a></h3>
+<p>The points <code>x₀, …, x_M ∈ ℝᵉ</code> are *generic*: every Radon pair involves at least <code>e + 2</code> of them (<code>d + 1</code> for <code>ℝ^{d−1}</code>), as a family (<code>IsGenericFamily</code>).</p><pre class="source" tabindex="0"><code>def IsGeneric (x : Fin (M + 1) → Fin e → ℝ) : Prop :=
+  IsGenericFamily x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f28eafd066343e14">
+<h3><a href="#d-f28eafd066343e14">FanCovering.IsMinimalRadon</a></h3>
+<p><code>(A, B)</code> is a *minimal* Radon pair: a Radon pair none of whose proper subpairs <code>(P, Q)</code>, <code>P ⊆ A</code>, <code>Q ⊆ B</code>, is a Radon pair.</p><pre class="source" tabindex="0"><code>def IsMinimalRadon (x : Fin (M + 1) → Fin e → ℝ) (A B : Finset (Fin (M + 1))) : Prop :=
+  IsRadon x A B ∧ ∀ P Q, P ⊆ A → Q ⊆ B → IsRadon x P Q → P = A ∧ Q = B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L269">Source · L269 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c65403f0ade28cdf">
+<h3><a href="#d-c65403f0ade28cdf">FanCovering.radonFamily</a></h3>
+<p>The family of Theorem 7.3: the Radon pairs other than <code>(A, B)</code> and <code>(B, A)</code>.</p><pre class="source" tabindex="0"><code>def radonFamily (x : Fin (M + 1) → Fin e → ℝ) (A B : Finset (Fin (M + 1))) :
+    Set (Finset (Fin (M + 1)) × Finset (Fin (M + 1))) :=
+  {p | IsRadon x p.1 p.2 ∧ p ≠ (A, B) ∧ p ≠ (B, A)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L273">Source · L273 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b65f3a325a054d70">
+<h3><a href="#d-b65f3a325a054d70">FanCovering.IsRadon.symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsRadon.symm {S T : Finset (Fin (M + 1))} (h : IsRadon x S T) : IsRadon x T S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L279">Source · L279 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-625d01cd9406de42">
+<h3><a href="#d-625d01cd9406de42">FanCovering.IsRadon.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsRadon.mono {S T S&#39; T&#39; : Finset (Fin (M + 1))} (h : IsRadon x S T) (hS : S ⊆ S&#39;)
+    (hT : T ⊆ T&#39;) (hd : Disjoint S&#39; T&#39;) : IsRadon x S&#39; T&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L282">Source · L282 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-581a2f2ca1a456ee">
+<h3><a href="#d-581a2f2ca1a456ee">FanCovering.sum_smul_eq_pos_add_neg</a></h3>
+<p>A sum <code>∑ lᵢ Fᵢ</code> splits over the positive and the negative support of <code>l</code>.</p><pre class="source" tabindex="0"><code>theorem sum_smul_eq_pos_add_neg {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (l : Fin (M + 1) → ℝ) (F : Fin (M + 1) → E) :
+    ∑ i, l i • F i = ∑ i ∈ posSupp l, l i • F i + ∑ i ∈ negSupp l, l i • F i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L289">Source · L289 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e21ec65e5955631">
+<h3><a href="#d-1e21ec65e5955631">FanCovering.exists_pos_of_isAffRel</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_pos_of_isAffRel {l : Fin (M + 1) → ℝ} (hl : IsAffRel x l) (h0 : l ≠ 0) :
+    ∃ j, 0 &lt; l j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1b13cb1a927d7fa">
+<h3><a href="#d-b1b13cb1a927d7fa">FanCovering.isRadon_of_isAffRel</a></h3>
+<p>A nonzero affine dependence <code>l</code> gives the Radon pair <code>({l &gt; 0}, {l &lt; 0})</code> (Lemma 2.1).</p><pre class="source" tabindex="0"><code>theorem isRadon_of_isAffRel {l : Fin (M + 1) → ℝ} (hl : IsAffRel x l) (h0 : l ≠ 0) :
+    IsRadon x (posSupp l) (negSupp l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1ad4d1b1c608f43">
+<h3><a href="#d-f1ad4d1b1c608f43">FanCovering.exists_isAffRel_of_isRadon</a></h3>
+<p>A Radon pair <code>(S, T)</code> carries a nonzero affine dependence <code>l</code> with <code>{l &gt; 0} ⊆ S</code> and <code>{l &lt; 0} ⊆ T</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isAffRel_of_isRadon {S T : Finset (Fin (M + 1))} (h : IsRadon x S T) :
+    ∃ l, IsAffRel x l ∧ l ≠ 0 ∧ posSupp l ⊆ S ∧ negSupp l ⊆ T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L339">Source · L339 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5de641c91d5adbc0">
+<h3><a href="#d-5de641c91d5adbc0">FanCovering.exists_isAffRel_supported</a></h3>
+<p>At least <code>e + 2</code> of the points carry a nonzero affine dependence.</p><pre class="source" tabindex="0"><code>theorem exists_isAffRel_supported (x : Fin (M + 1) → Fin e → ℝ) (s : Finset (Fin (M + 1)))
+    (hs : e + 2 ≤ #s) : ∃ μ, IsAffRel x μ ∧ μ ≠ 0 ∧ ∀ i ∉ s, μ i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L369">Source · L369 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7633a56628c334ed">
+<h3><a href="#d-7633a56628c334ed">FanCovering.exists_sub_smul_eq_zero</a></h3>
+<p>Given <code>ν</code> and a nonzero <code>μ</code>, some <code>ν − tμ</code> vanishes at a coordinate where <code>μ</code> does not, and keeps the sign of <code>ν</code> at every coordinate where it does not vanish.</p><pre class="source" tabindex="0"><code>theorem exists_sub_smul_eq_zero (ν μ : Fin (M + 1) → ℝ) (hμ : μ ≠ 0) :
+    ∃ t : ℝ, ∃ i₀, μ i₀ ≠ 0 ∧ ν i₀ - t * μ i₀ = 0 ∧
+      ∀ i, (0 &lt; ν i → 0 ≤ ν i - t * μ i) ∧ (ν i &lt; 0 → ν i - t * μ i ≤ 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L393">Source · L393 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b466f973530411d0">
+<h3><a href="#d-b466f973530411d0">FanCovering.card_add_card_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_add_card_le {P Q V : Finset (Fin (M + 1))} (hPQ : Disjoint P Q) (h : P ∪ Q ⊆ V) :
+    #P + #Q ≤ #V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L416">Source · L416 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2d0d609fe280e14">
+<h3><a href="#d-e2d0d609fe280e14">FanCovering.IsMinimalRadon.exists_isAffRel</a></h3>
+<p>The dependence of a minimal Radon pair <code>(A, B)</code> is positive on <code>A</code> and negative on <code>B</code>.</p><pre class="source" tabindex="0"><code>theorem IsMinimalRadon.exists_isAffRel (hAB : IsMinimalRadon x A B) :
+    ∃ ν, IsAffRel x ν ∧ ν ≠ 0 ∧ posSupp ν = A ∧ negSupp ν = B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L426">Source · L426 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18316ffe8156d677">
+<h3><a href="#d-18316ffe8156d677">FanCovering.eq_zero_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_zero_of_notMem {ν : Fin (M + 1) → ℝ} {i : Fin (M + 1)}
+    (hi : i ∉ posSupp ν ∪ negSupp ν) : ν i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L432">Source · L432 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48e6b5740ea7cb9f">
+<h3><a href="#d-48e6b5740ea7cb9f">FanCovering.IsMinimalRadon.card_eq</a></h3>
+<p>For generic points, a minimal Radon pair involves exactly <code>e + 2</code> points.</p><pre class="source" tabindex="0"><code>theorem IsMinimalRadon.card_eq (hgen : IsGeneric x) (hAB : IsMinimalRadon x A B) :
+    #(A ∪ B) = e + 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L438">Source · L438 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea79171df4f10b33">
+<h3><a href="#d-ea79171df4f10b33">FanCovering.IsMinimalRadon.eq_of_isRadon</a></h3>
+<p>For generic points and a minimal Radon pair <code>(A, B)</code>, no partition of <code>A ∪ B</code> other than <code>(A, B)</code>, <code>(B, A)</code> is a Radon pair.</p><pre class="source" tabindex="0"><code>theorem IsMinimalRadon.eq_of_isRadon (hgen : IsGeneric x) (hAB : IsMinimalRadon x A B)
+    {P Q : Finset (Fin (M + 1))} (hPQ : IsRadon x P Q) (hP : P ⊆ A ∪ B) (hQ : Q ⊆ A ∪ B) :
+    (P, Q) = (A, B) ∨ (P, Q) = (B, A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L492">Source · L492 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d15ff60a8b5fc47">
+<h3><a href="#d-8d15ff60a8b5fc47">FanCovering.upClosed_radonFamily</a></h3>
+<pre class="source" tabindex="0"><code>theorem upClosed_radonFamily (hAB : IsMinimalRadon x A B) : UpClosed (radonFamily x A B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L556">Source · L556 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c976e14e1407b08d">
+<h3><a href="#d-c976e14e1407b08d">FanCovering.theorem_7_3</a></h3>
+<p>Theorem 7.3. Let <code>x₀, …, x_M ∈ ℝᵉ</code> be generic and <code>(A, B)</code> a minimal Radon pair. The family of all Radon pairs other than <code>(A, B)</code> and <code>(B, A)</code> is not Fan for <code>S^{e+1}</code>. So in Theorem 1.2 one cannot exclude a single minimal Radon pair. Theorem 7.3 of arXiv:2509.07247.</p><pre class="source" tabindex="0"><code>theorem theorem_7_3 (x : Fin (M + 1) → Fin e → ℝ) (hgen : IsGeneric x)
+    {A B : Finset (Fin (M + 1))} (hAB : IsMinimalRadon x A B) :
+    ¬ IsFan (e + 1) (radonFamily x A B)</code></pre>
+<div class="actions">
+<a href="../../results/2509.07247/d-c976e14e1407b08d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/Fan.lean#L574">Source · L574 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/Audit.lean#L563">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2509.07247/">Covering and labeling generalizations of the Borsuk-Ulam theorem</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/2509.07247/">Covering and labeling generalizations of the Borsuk-Ulam theorem</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/FanCovering.Examples/">FanCovering.Examples</a><a class="ref" href="../../modules/FanCovering.Colorful/">FanCovering.Colorful</a><a class="ref" href="../../modules/TopComb.Tverberg.LinearRadon/">TopComb.Tverberg.LinearRadon</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/FanCovering.OddLabeling/">FanCovering.OddLabeling</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

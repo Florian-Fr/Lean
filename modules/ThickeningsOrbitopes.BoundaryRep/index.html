@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ThickeningsOrbitopes.BoundaryRep · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
 <link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../static/site.css">
 <script defer src="../../static/site.js"></script>
@@ -21,128 +22,99 @@
 </nav>
 </div></header>
 <main id="main"><div class="page wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/ThickeningsOrbitopes/">ThickeningsOrbitopes</a><span>/</span>BoundaryRep</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/ThickeningsOrbitopes/">ThickeningsOrbitopes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BoundaryRep</span></nav>
 <div class="columns"><article>
 <span class="eyebrow">Paper · 1907.06276 &nbsp; / &nbsp; Module</span>
-<h1>Boundary points of B_2 and B_4 as laws on the circle</h1>
-<p>Section 5 of arXiv:1907.06276 defines the map ι : ∂B_{2k} → VR^m(S¹; r) by ι(Σ λ_i sm_{2k}(t_i)) = Σ λ_i δ_{t_i} for a convex combination with all λ_i &gt; 0 over the vertices of a face; it is well defined by Corollary 12. For k ∈ {1, 2} this file proves the facts behind that definition, for finitely supported probability laws μ on the geodesic circle (TopComb.FiniteProbability (GeoSphere 1)) and the point Σ_y μ(y) sm_{2k}(y) of B_{2k}:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<h1>Boundary points of <code>B_2</code> and <code>B_4</code> as laws on the circle</h1>
+
+<p>Section 5 of arXiv:1907.06276 defines the map <code>ι : ∂B_{2k} → VR^m(S¹; r)</code> by <code>ι(Σ λ_i sm_{2k}(t_i)) = Σ λ_i δ_{t_i}</code> for a convex combination with all <code>λ_i &gt; 0</code> over the vertices of a face; it is well defined by Corollary 12. For <code>k ∈ {1, 2}</code> this file proves the facts behind that definition, for finitely supported probability laws <code>μ</code> on the geodesic circle (<code>TopComb.FiniteProbability (GeoSphere 1)</code>) and the point <code>Σ_y μ(y) sm_{2k}(y)</code> of <code>B_{2k}</code>:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
 <pre tabindex="0"><code>import ThickeningsOrbitopes.BoundaryRep</code></pre></div>
-<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean">View module source ↗</a></p>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean">View module source ↗</a></p>
 <h2>Declarations</h2>
 <p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
 <label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c85d05e2be55ced9">
 <h3><a href="#d-c85d05e2be55ced9">ThickeningsOrbitopes.circlePoint_congr_angle</a></h3>
-<p>The point circlePoint t of the geodesic circle depends only on the angle t modulo 2π.</p><pre class="source" tabindex="0"><code>theorem circlePoint_congr_angle {s t : ℝ} (h : (s : Real.Angle) = t) :
-    circlePoint s = circlePoint t</code></pre>
+<pre class="source" tabindex="0"><code>alias circlePoint_congr_angle := TopComb.CircleThickening.circlePoint_congr_angle</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L39">Source · L39 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L41">Source · L41 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-32c99a13452dfba3">
 <h3><a href="#d-32c99a13452dfba3">ThickeningsOrbitopes.inner_eq_of_mem_support</a></h3>
-<p>If a linear functional is at most M on sm_{2k}(S¹) and equals M at x = Σ_y μ(y) sm_{2k}(y), it equals M at every point of the support of μ.</p><pre class="source" tabindex="0"><code>theorem inner_eq_of_mem_support {k : ℕ} {z : EuclideanSpace ℝ (Fin (2 * k))} {M : ℝ}
-    (hle : ∀ y, inner ℝ z (symMomentGeo k y) ≤ M) (μ : FiniteProbability (GeoSphere 1))
-    (hμ : inner ℝ z (μ.weights.sum fun y a =&gt; a • symMomentGeo k y) = M) :
-    ∀ y ∈ μ.weights.support, inner ℝ z (symMomentGeo k y) = M</code></pre>
+<pre class="source" tabindex="0"><code>alias inner_eq_of_mem_support := TopComb.CircleThickening.inner_eq_of_mem_support</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L49">Source · L49 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L44">Source · L44 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-4fa9c808550aaf20">
 <h3><a href="#d-4fa9c808550aaf20">ThickeningsOrbitopes.AffineIndepOn.eq_zero_of_finset_sum</a></h3>
-<p>Affine independence on a finite set, in terms of sums over that set.</p><pre class="source" tabindex="0"><code>theorem AffineIndepOn.eq_zero_of_finset_sum {ι P : Type*} [AddCommGroup P] [Module ℝ P]
-    {p : ι → P} {V : Finset ι} (h : AffineIndepOn ℝ p (V : Set ι)) {w : ι → ℝ}
-    (hw : ∑ i ∈ V, w i = 0) (hwp : ∑ i ∈ V, w i • p i = 0) : ∀ i ∈ V, w i = 0</code></pre>
+<pre class="source" tabindex="0"><code>alias AffineIndepOn.eq_zero_of_finset_sum :=</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L47">Source · L47 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-40837345f18c26ce">
 <h3><a href="#d-40837345f18c26ce">ThickeningsOrbitopes.exists_face_vertices_of_mem_frontier</a></h3>
-<p>A boundary point x of B_{2k}, k ∈ {1, 2}, lies in the convex hull of the moment points of a finite set V of points of the circle, affinely independent and of diameter at most 2π(k − 1)/(2k − 1), which contains the support of every law representing x.</p><pre class="source" tabindex="0"><code>theorem exists_face_vertices_of_mem_frontier {k : ℕ} (hk : k = 1 ∨ k = 2)
-    {x : EuclideanSpace ℝ (Fin (2 * k))} (hx : x ∈ frontier (orbitope k)) :
-    ∃ V : Finset (GeoSphere 1), AffineIndepOn ℝ (symMomentGeo k) (V : Set (GeoSphere 1)) ∧
-      (∀ y ∈ V, ∀ y&#39; ∈ V, dist y y&#39; ≤ 2 * π * ((k : ℝ) - 1) / (2 * k - 1)) ∧
-      x ∈ convexHull ℝ (symMomentGeo k &#39;&#39; V) ∧
-      ∀ μ : FiniteProbability (GeoSphere 1),
-        (μ.weights.sum fun y a =&gt; a • symMomentGeo k y) = x → μ.weights.support ⊆ V</code></pre>
+<pre class="source" tabindex="0"><code>alias exists_face_vertices_of_mem_frontier :=</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L79">Source · L79 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/Audit.lean#L191">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/Audit.lean#L191">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-8d18da1c9e8c9262">
 <h3><a href="#d-8d18da1c9e8c9262">ThickeningsOrbitopes.exists_unique_rep_of_mem_frontier</a></h3>
-<p>Every boundary point x of B_{2k}, k ∈ {1, 2}, is Σ_y μ(y) sm_{2k}(y) for exactly one finitely supported probability law μ on the circle.</p><pre class="source" tabindex="0"><code>theorem exists_unique_rep_of_mem_frontier {k : ℕ} (hk : k = 1 ∨ k = 2)
-    {x : EuclideanSpace ℝ (Fin (2 * k))} (hx : x ∈ frontier (orbitope k)) :
-    ∃! μ : FiniteProbability (GeoSphere 1),
-      (μ.weights.sum fun y a =&gt; a • symMomentGeo k y) = x</code></pre>
+<pre class="source" tabindex="0"><code>alias exists_unique_rep_of_mem_frontier :=</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L144">Source · L144 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/Audit.lean#L196">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/Audit.lean#L196">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-ca3473da2364466f">
 <h3><a href="#d-ca3473da2364466f">ThickeningsOrbitopes.dist_le_of_mem_support_rep</a></h3>
-<p>The support of a law representing a boundary point of B_{2k}, k ∈ {1, 2}, has diameter at most 2π(k − 1)/(2k − 1) on the circle.</p><pre class="source" tabindex="0"><code>theorem dist_le_of_mem_support_rep {k : ℕ} (hk : k = 1 ∨ k = 2)
-    {x : EuclideanSpace ℝ (Fin (2 * k))} (hx : x ∈ frontier (orbitope k))
-    {μ : FiniteProbability (GeoSphere 1)} (hμ : (μ.weights.sum fun y a =&gt; a • symMomentGeo k y) = x)
-    {y y&#39; : GeoSphere 1} (hy : y ∈ μ.weights.support) (hy&#39; : y&#39; ∈ μ.weights.support) :
-    dist y y&#39; ≤ 2 * π * ((k : ℝ) - 1) / (2 * k - 1)</code></pre>
+<pre class="source" tabindex="0"><code>alias dist_le_of_mem_support_rep := TopComb.CircleThickening.dist_le_of_mem_support_rep</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L197">Source · L197 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/Audit.lean#L201">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/Audit.lean#L201">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-85ba3bcd63270032">
 <h3><a href="#d-85ba3bcd63270032">ThickeningsOrbitopes.exists_unique_rep_of_mem_frontier_two</a></h3>
-<p>Every boundary point of B_4 is Σ_y μ(y) sm_4(y) for exactly one finitely supported probability law μ on the circle (Corollary 12 and Theorem 11).</p><pre class="source" tabindex="0"><code>theorem exists_unique_rep_of_mem_frontier_two {x : EuclideanSpace ℝ (Fin (2 * 2))}
-    (hx : x ∈ frontier (orbitope 2)) :
-    ∃! μ : FiniteProbability (GeoSphere 1),
-      (μ.weights.sum fun y a =&gt; a • symMomentGeo 2 y) = x</code></pre>
+<pre class="source" tabindex="0"><code>alias exists_unique_rep_of_mem_frontier_two :=</code></pre>
 <div class="actions">
-<a href="../../results/1907.06276/d-85ba3bcd63270032/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L207">Source · L207 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/Audit.lean#L206">Audit ↗</a></div>
+<a href="../../results/1907.06276/d-85ba3bcd63270032/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/Audit.lean#L206">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-cd395a44394c03b1">
 <h3><a href="#d-cd395a44394c03b1">ThickeningsOrbitopes.dist_le_of_mem_support_rep_two</a></h3>
-<p>The support of the law representing a boundary point of B_4 has diameter at most 2π/3.</p><pre class="source" tabindex="0"><code>theorem dist_le_of_mem_support_rep_two {x : EuclideanSpace ℝ (Fin (2 * 2))}
-    (hx : x ∈ frontier (orbitope 2)) {μ : FiniteProbability (GeoSphere 1)}
-    (hμ : (μ.weights.sum fun y a =&gt; a • symMomentGeo 2 y) = x) {y y&#39; : GeoSphere 1}
-    (hy : y ∈ μ.weights.support) (hy&#39; : y&#39; ∈ μ.weights.support) : dist y y&#39; ≤ 2 * π / 3</code></pre>
+<pre class="source" tabindex="0"><code>alias dist_le_of_mem_support_rep_two := TopComb.CircleThickening.dist_le_of_mem_support_rep_two</code></pre>
 <div class="actions">
-<a href="../../results/1907.06276/d-cd395a44394c03b1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L214">Source · L214 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/Audit.lean#L211">Audit ↗</a></div>
+<a href="../../results/1907.06276/d-001ebeec17c950ce/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/Audit.lean#L211">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-7b2d9eb545e673f6">
 <h3><a href="#d-7b2d9eb545e673f6">ThickeningsOrbitopes.exists_unique_rep_of_mem_frontier_one</a></h3>
-<p>Every boundary point of the disk B_2 is Σ_y μ(y) sm_2(y) for exactly one finitely supported probability law μ on the circle.</p><pre class="source" tabindex="0"><code>theorem exists_unique_rep_of_mem_frontier_one {x : EuclideanSpace ℝ (Fin (2 * 1))}
-    (hx : x ∈ frontier (orbitope 1)) :
-    ∃! μ : FiniteProbability (GeoSphere 1),
-      (μ.weights.sum fun y a =&gt; a • symMomentGeo 1 y) = x</code></pre>
+<pre class="source" tabindex="0"><code>alias exists_unique_rep_of_mem_frontier_one :=</code></pre>
 <div class="actions">
-<a href="../../results/1907.06276/d-7b2d9eb545e673f6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L224">Source · L224 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/Audit.lean#L216">Audit ↗</a></div>
+<a href="../../results/1907.06276/d-7b2d9eb545e673f6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/Audit.lean#L216">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-868706e5ba31ed89">
 <h3><a href="#d-868706e5ba31ed89">ThickeningsOrbitopes.rep_eq_dirac_of_mem_frontier_one</a></h3>
-<p>The law representing a boundary point of B_2 is a Dirac mass.</p><pre class="source" tabindex="0"><code>theorem rep_eq_dirac_of_mem_frontier_one {x : EuclideanSpace ℝ (Fin (2 * 1))}
-    (hx : x ∈ frontier (orbitope 1)) {μ : FiniteProbability (GeoSphere 1)}
-    (hμ : (μ.weights.sum fun y a =&gt; a • symMomentGeo 1 y) = x) :
-    ∃ y, μ = FiniteProbability.dirac y</code></pre>
+<pre class="source" tabindex="0"><code>alias rep_eq_dirac_of_mem_frontier_one := TopComb.CircleThickening.rep_eq_dirac_of_mem_frontier_one</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L231">Source · L231 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/1907.06276/Audit.lean#L221">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/ThickeningsOrbitopes/BoundaryRep.lean#L73">Source · L73 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1907.06276/Audit.lean#L221">Audit ↗</a></div>
 </section>
 <p class="empty" hidden>No declarations matched.</p>
 </article><aside>
 <h2>Package</h2><a href="../../papers/1907.06276/">Metric thickenings, Borsuk–Ulam theorems, and orbitopes</a><h2>Listed in result tables</h2>
 <p class="caption">Papers whose result tables name a declaration of this module.</p>
 <a href="../../papers/1907.06276/">Metric thickenings, Borsuk–Ulam theorems, and orbitopes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
-<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/ThickeningsOrbitopes.Corollary12/">ThickeningsOrbitopes.Corollary12</a><a class="ref" href="../../modules/ThickeningsOrbitopes.BorsukUlam/">ThickeningsOrbitopes.BorsukUlam</a><a class="ref" href="../../modules/TopComb.MetricThickening.FiniteProbability/">TopComb.MetricThickening.FiniteProbability</a></details>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MetricThickening.Circle.BoundaryRep/">TopComb.MetricThickening.Circle.BoundaryRep</a><a class="ref" href="../../modules/ThickeningsOrbitopes.Corollary12/">ThickeningsOrbitopes.Corollary12</a><a class="ref" href="../../modules/ThickeningsOrbitopes.BorsukUlam/">ThickeningsOrbitopes.BorsukUlam</a><span class="ref muted">Batteries.Tactic.Alias</span></details>
 <details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/ThickeningsOrbitopes.CircleCase/">ThickeningsOrbitopes.CircleCase</a></details>
 </aside></div></div>
 </main>
 <footer><div class="wrap">
 <div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
-<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
 <nav aria-label="Footer">
 <a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
 <a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>

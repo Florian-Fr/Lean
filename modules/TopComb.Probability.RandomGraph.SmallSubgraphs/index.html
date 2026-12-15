@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Probability.RandomGraph.SmallSubgraphs · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SmallSubgraphs</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Dense small subgraphs of <code>G(n, n^{-α})</code> and the vanishing of homology of induced subcomplexes</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p>* <code>HasDense G m e</code>: some set of <code>m</code> vertices spans at least <code>e</code> edges of <code>G</code>; <code>real_hasDense_le</code>: in <code>G(V, p)</code> its probability is at most <code>|V|^m C(C(m,2), e) p^e</code>, and <code>whp_not_hasDense</code>: for <code>m &lt; α e</code> it fails with high probability in <code>G(n, n^{-α})</code>; * <code>hasDense_of_le_degree</code>: a set in which every vertex has at least <code>2k</code> neighbours spans at least <code>k</code> edges per vertex; <code>hasDense_of_strongClass</code>: if the vertices of the cliques in a class of <code>SetChain.StrongAdj G d</code> (cliques with at least <code>d + 2</code>…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Probability.RandomGraph.SmallSubgraphs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-0cb59d2d480fafb7">
+<h3><a href="#d-0cb59d2d480fafb7">TopComb.RandomGraph.HasDense</a></h3>
+<p>Some set of <code>m</code> vertices spans at least <code>e</code> edges of <code>G</code>.</p><pre class="source" tabindex="0"><code>def HasDense (G : SimpleGraph V) (m e : ℕ) : Prop :=
+  ∃ T : Finset V, #T = m ∧ ∃ F ⊆ pairsIn T, #F = e ∧ ∀ x ∈ F, x ∈ G.edgeSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3ea9bd4486cef48">
+<h3><a href="#d-c3ea9bd4486cef48">TopComb.RandomGraph.real_hasDense_le</a></h3>
+<p>First moment. The probability that some <code>m</code> vertices of <code>G(V, p)</code> span at least <code>e</code> edges is at most <code>|V|^m C(C(m, 2), e) p^e</code>.</p><pre class="source" tabindex="0"><code>theorem real_hasDense_le [Fintype V] (p : unitInterval) (m e : ℕ) :
+    (G(V, p)).real {G | HasDense G m e} ≤
+      (Fintype.card V : ℝ) ^ m * ((m.choose 2).choose e : ℕ) * (p : ℝ) ^ e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean#L50">Source · L50 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FlagVanishing.lean#L52">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e00a3414e120af95">
+<h3><a href="#d-e00a3414e120af95">TopComb.RandomGraph.whp_not_hasDense</a></h3>
+<p>For <code>m &lt; α e</code>, with high probability no <code>m</code> vertices of <code>G(n, n^{-α})</code> span <code>e</code> edges.</p><pre class="source" tabindex="0"><code>theorem whp_not_hasDense {m e : ℕ} {α : ℝ} (h : (m : ℝ) &lt; α * e) :
+    WHP (pw α) fun _ G =&gt; ¬ HasDense G m e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FlagVanishing.lean#L57">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c2e825086bd0f058">
+<h3><a href="#d-c2e825086bd0f058">TopComb.RandomGraph.WHP.forall_lt</a></h3>
+<p>Finitely many properties that each hold with high probability hold together with high probability.</p><pre class="source" tabindex="0"><code>theorem WHP.forall_lt {p : ℕ → unitInterval} {P : ℕ → ∀ n, SimpleGraph (Fin n) → Prop} :
+    ∀ M : ℕ, (∀ m &lt; M, WHP p (P m)) → WHP p fun n G =&gt; ∀ m &lt; M, P m n G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FlagVanishing.lean#L62">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d02f061516176fd7">
+<h3><a href="#d-d02f061516176fd7">TopComb.RandomGraph.hasDense_of_le_degree</a></h3>
+<p>A set in which every vertex has at least <code>2k</code> neighbours spans at least <code>k |T|</code> edges.</p><pre class="source" tabindex="0"><code>theorem hasDense_of_le_degree [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+    {T : Finset V} {k : ℕ} (h : ∀ v ∈ T, 2 * k ≤ #(T.filter (G.Adj v))) :
+    HasDense G #T (k * #T)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean#L130">Source · L130 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FlagVanishing.lean#L67">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-14d3e28d0d22b828">
+<h3><a href="#d-14d3e28d0d22b828">TopComb.RandomGraph.hasDense_of_strongClass</a></h3>
+<p>Growth of a strong class. Let <code>σ₀</code> be a clique with at least <code>d + 2</code> vertices and <code>U</code> the set of vertices of the cliques reachable from <code>σ₀</code> by <code>StrongAdj G d</code>. If <code>|U| ≥ M ≥ d + 2</code>, then some <code>M</code> vertices span at least <code>(d + 1)(M − d − 2)</code> edges: starting from <code>d + 2</code> vertices of <code>σ₀</code>, add one vertex of <code>U</code> at a time with at least <code>d + 1</code> neighbours among those already chosen (the first clique of a chain from <code>σ₀</code> that is not yet covered shares <code>d + 1</code> covered vertices with the clique before it).</p><pre class="source" tabindex="0"><code>theorem hasDense_of_strongClass [LinearOrder V] {G : SimpleGraph V} {d M : ℕ}
+    {σ₀ : Finset V} (hσ₀ : G.IsClique (σ₀ : Set V)) (hc : d + 2 ≤ #σ₀) {U : Finset V}
+    (hU : ∀ σ, Relation.ReflTransGen (StrongAdj G d) σ₀ σ → σ ⊆ U)
+    (hU&#39; : ∀ x ∈ U, ∃ σ, Relation.ReflTransGen (StrongAdj G d) σ₀ σ ∧ x ∈ σ)
+    (hM : d + 2 ≤ M) (hMU : M ≤ #U) : HasDense G M ((d + 1) * (M - (d + 2)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FlagVanishing.lean#L72">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-76715ba2e4a0bcb5">
+<h3><a href="#d-76715ba2e4a0bcb5">TopComb.RandomGraph.whp_isClique_card_le</a></h3>
+<p>Clique number. For <code>α c &gt; 2</code>, with high probability every clique of <code>G(n, n^{-α})</code> has at most <code>c</code> vertices.</p><pre class="source" tabindex="0"><code>theorem whp_isClique_card_le {c : ℕ} {α : ℝ} (h : 2 &lt; α * c) :
+    WHP (pw α) fun n G =&gt; ∀ σ : Finset (Fin n), G.IsClique (σ : Set (Fin n)) → #σ ≤ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean#L247">Source · L247 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FlagVanishing.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0588eed04c830903">
+<h3><a href="#d-0588eed04c830903">TopComb.RandomGraph.whp_hZero_induced</a></h3>
+<p>Homology of induced subcomplexes (a homological form of Malen's theorem). For <code>d ≥ 0</code> and <code>α (d + 1) &gt; 1</code>, with high probability every induced subcomplex <code>X[W]</code> of the clique complex of <code>G(n, n^{-α})</code> has <code>H̃_q(X[W]; ℤ) = 0</code> for all <code>q ≥ d + 1</code>. With high probability no <code>M</code> vertices span <code>(d + 1)(M − d − 2)</code> edges (so every class of <code>StrongAdj G d</code> has fewer than <code>M</code> vertices, <code>hasDense_of_strongClass</code>), and no <code>m ≤ M</code> vertices span <code>(d + 1) m</code> edges (so every set of at most <code>M</code> vertices has a vertex with at most <code>2d + 1</code> neighbours in it, <code>hasDense_of_le_degree</code>); then <code>SetChain.hZero_cliqueFaces_of_strongClass</code> applies. Compare G. Malen, arXiv:1903.05055, Theorem 1.1, Theorem 3.1 and Lemma 3.6.</p><pre class="source" tabindex="0"><code>theorem whp_hZero_induced {d : ℕ} {α : ℝ} (hα1 : 1 &lt; α * (d + 1)) :
+    WHP (pw α) fun n G =&gt; ∀ W : Finset (Fin n), ∀ q, d + 1 ≤ q →
+      HZero ℤ (cliqueFaces G W) q</code></pre>
+<div class="actions">
+<a href="../../results/2210.11316/d-0588eed04c830903/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean#L271">Source · L271 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FlagVanishing.lean#L82">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/2210.11316/">Random complexes with free involution</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.InducedCopies/">TopComb.Probability.RandomGraph.InducedCopies</a><a class="ref" href="../../modules/TopComb.Simplicial.Homology.FlagVanishing/">TopComb.Simplicial.Homology.FlagVanishing</a><span class="ref muted">Mathlib.Data.Nat.Choose.Cast</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomInvolution.Theorem26Weak/">RandomInvolution.Theorem26Weak</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

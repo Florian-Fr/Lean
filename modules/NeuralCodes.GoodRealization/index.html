@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.GoodRealization · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GoodRealization</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Theorem 3.13: locally good codes are good-cover codes</h1>
+
+<p>For a nonempty set <code>σ</code> of neurons, let <code>R_σ ⊆ ℝ^n</code> be the open convex region where <code>σ</code> is a superlevel set of the positive part of <code>x</code>: <code>x_k &gt; 0</code> and <code>x_k &gt; x_j</code> for <code>k ∈ σ</code>, <code>j ∉ σ</code>. Two such regions meet only if their sets are nested, and a chain of sets has a common point. Put <code>U_i = ⋃ {R_σ | σ ∈ C, i ∈ σ}</code> and <code>X = ⋃ {R_σ | σ ∈ C}</code> (with <code>R_∅ = ℝ^n</code>). The codeword of a point is the largest codeword whose region contains it, so these sets realize <code>C</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.GoodRealization</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-92cf7e90b448beff">
+<h3><a href="#d-92cf7e90b448beff">NeuralCodes.region</a></h3>
+<p>The region where <code>σ</code> is a superlevel set of the positive part of <code>x</code>: <code>0 &lt; x_k</code> and <code>x_j &lt; x_k</code> for <code>k ∈ σ</code>, <code>j ∉ σ</code>.</p><pre class="source" tabindex="0"><code>def region (σ : Finset (Fin n)) : Set (E n) :=
+  ⋂ k ∈ σ, ({x | 0 &lt; x k} ∩ ⋂ j ∈ Finset.univ \ σ, {x | x j &lt; x k})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c50f3e4b115c8b32">
+<h3><a href="#d-c50f3e4b115c8b32">NeuralCodes.mem_region</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_region {σ : Finset (Fin n)} {x : E n} :
+    x ∈ region σ ↔ ∀ k ∈ σ, 0 &lt; x k ∧ ∀ j, j ∉ σ → x j &lt; x k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33adf499ab951447">
+<h3><a href="#d-33adf499ab951447">NeuralCodes.isOpen_region</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_region (σ : Finset (Fin n)) : IsOpen (region σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-964a04467fe3c62b">
+<h3><a href="#d-964a04467fe3c62b">NeuralCodes.convex_region</a></h3>
+<pre class="source" tabindex="0"><code>theorem convex_region (σ : Finset (Fin n)) : Convex ℝ (region σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96db8bae99b9d06c">
+<h3><a href="#d-96db8bae99b9d06c">NeuralCodes.subset_or_subset_of_mem_region</a></h3>
+<p>Two regions meet only if their sets are nested.</p><pre class="source" tabindex="0"><code>theorem subset_or_subset_of_mem_region {σ ρ : Finset (Fin n)} {x : E n} (hσ : x ∈ region σ)
+    (hρ : x ∈ region ρ) : σ ⊆ ρ ∨ ρ ⊆ σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-415d4578826c1b7b">
+<h3><a href="#d-415d4578826c1b7b">NeuralCodes.indicator</a></h3>
+<p>The indicator point of <code>σ</code>.</p><pre class="source" tabindex="0"><code>def indicator (σ : Finset (Fin n)) : E n :=
+  WithLp.toLp 2 fun k =&gt; if k ∈ σ then (1 : ℝ) else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67d55e71cebc8682">
+<h3><a href="#d-67d55e71cebc8682">NeuralCodes.indicator_mem_region</a></h3>
+<pre class="source" tabindex="0"><code>theorem indicator_mem_region (σ : Finset (Fin n)) : indicator σ ∈ region σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf847b9ec11bf0bc">
+<h3><a href="#d-cf847b9ec11bf0bc">NeuralCodes.eq_of_indicator_mem_region</a></h3>
+<p>The indicator point of <code>σ</code> lies in no other region of a nonempty set.</p><pre class="source" tabindex="0"><code>theorem eq_of_indicator_mem_region {σ ρ : Finset (Fin n)} (hρ : ρ.Nonempty)
+    (h : indicator σ ∈ region ρ) : ρ = σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3566e0084dbccd7">
+<h3><a href="#d-e3566e0084dbccd7">NeuralCodes.chainPoint</a></h3>
+<p>The point of a chain of sets: its <code>k</code>-th coordinate counts the sets containing <code>k</code>.</p><pre class="source" tabindex="0"><code>def chainPoint (ρs : Finset (Finset (Fin n))) : E n :=
+  WithLp.toLp 2 fun k =&gt; ((ρs.filter (k ∈ ·)).card : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27dae97672160201">
+<h3><a href="#d-27dae97672160201">NeuralCodes.chainPoint_mem_region</a></h3>
+<p>A chain of sets has a common point in its regions.</p><pre class="source" tabindex="0"><code>theorem chainPoint_mem_region {ρs : Finset (Finset (Fin n))}
+    (hch : ∀ p ∈ ρs, ∀ q ∈ ρs, p ⊆ q ∨ q ⊆ p) {σ : Finset (Fin n)} (hσ : σ ∈ ρs) :
+    chainPoint ρs ∈ region σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4db5e5ece73decf9">
+<h3><a href="#d-4db5e5ece73decf9">NeuralCodes.goodU</a></h3>
+<p><code>U_i</code>: the union of the regions of the codewords containing <code>i</code>.</p><pre class="source" tabindex="0"><code>def goodU (i : Fin n) : Set (E n) :=
+  ⋃ σ ∈ C, ⋃ (_ : i ∈ σ), region σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab5ca5d0e48dbf75">
+<h3><a href="#d-ab5ca5d0e48dbf75">NeuralCodes.mem_goodU</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_goodU {i : Fin n} {x : E n} : x ∈ goodU C i ↔ ∃ σ ∈ C, i ∈ σ ∧ x ∈ region σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-831db683e4e29835">
+<h3><a href="#d-831db683e4e29835">NeuralCodes.isOpen_goodU</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_goodU (i : Fin n) : IsOpen (goodU C i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-928e80ec25d54da9">
+<h3><a href="#d-928e80ec25d54da9">NeuralCodes.exists_top_codeword</a></h3>
+<p>The codewords whose region contains <code>x</code> have a largest element, if any.</p><pre class="source" tabindex="0"><code>theorem exists_top_codeword {x : E n} {σ : Finset (Fin n)} (hσ : σ ∈ C) (hx : x ∈ region σ) :
+    ∃ M ∈ C, x ∈ region M ∧ ∀ ρ ∈ C, x ∈ region ρ → ρ ⊆ M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49a4203bbec276c2">
+<h3><a href="#d-49a4203bbec276c2">NeuralCodes.setOf_mem_goodU_eq</a></h3>
+<p>The codeword of a point is the largest codeword whose region contains it.</p><pre class="source" tabindex="0"><code>theorem setOf_mem_goodU_eq {x : E n} {M : Finset (Fin n)} (hM : M ∈ C) (hMx : x ∈ region M)
+    (htop : ∀ ρ ∈ C, x ∈ region ρ → ρ ⊆ M) : {i | x ∈ goodU C i} = (M : Set (Fin n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-103275c945c3dc33">
+<h3><a href="#d-103275c945c3dc33">NeuralCodes.goodRealization</a></h3>
+<p>The realization of <code>C</code> by superlevel regions in <code>ℝ^n</code>.</p><pre class="source" tabindex="0"><code>def goodRealization : Realization C n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-66d6902b8abc69f3">
+<h3><a href="#d-66d6902b8abc69f3">NeuralCodes.iInter_goodU_eq</a></h3>
+<p>For nonempty <code>τ</code>, <code>U_τ</code> is the union of the regions of the codewords containing <code>τ</code>.</p><pre class="source" tabindex="0"><code>theorem iInter_goodU_eq {τ : Finset (Fin n)} (hτ : τ.Nonempty) :
+    ⋂ i ∈ τ, goodU C i = ⋃ σ ∈ superCodewords C τ, region σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a2b3e3ad3368de7">
+<h3><a href="#d-2a2b3e3ad3368de7">NeuralCodes.regionUnion</a></h3>
+<p>The union of the regions of the codewords containing <code>τ</code>.</p><pre class="source" tabindex="0"><code>abbrev regionUnion : Set (E n) := ⋃ σ ∈ superCodewords C τ, region σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L223">Source · L223 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-66e994ef56fe818e">
+<h3><a href="#d-66e994ef56fe818e">NeuralCodes.regionCover</a></h3>
+<p>The cover of <code>regionUnion C τ</code> by the regions of the codewords containing <code>τ</code>.</p><pre class="source" tabindex="0"><code>def regionCover : superCodewords C τ → Set (regionUnion C τ) :=
+  fun σ =&gt; {y | (y : E n) ∈ region σ.1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L226">Source · L226 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e95c86cea10ec02">
+<h3><a href="#d-8e95c86cea10ec02">NeuralCodes.regionCover_nonempty</a></h3>
+<pre class="source" tabindex="0"><code>theorem regionCover_nonempty (hτ : τ.Nonempty) (σ : superCodewords C τ) :
+    (regionCover C τ σ).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L229">Source · L229 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01ae9f9f836c5d68">
+<h3><a href="#d-01ae9f9f836c5d68">NeuralCodes.mem_iInter_regionCover</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_iInter_regionCover (ρ : Finset (superCodewords C τ)) (y : regionUnion C τ) :
+    y ∈ ⋂ σ ∈ ρ, regionCover C τ σ ↔ (y : E n) ∈ ⋂ σ ∈ ρ, region σ.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7af2c320a2c3d0c6">
+<h3><a href="#d-7af2c320a2c3d0c6">NeuralCodes.map_nerve_regionCover</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_nerve_regionCover (hτ : τ.Nonempty) :
+    (AbstractSimplicialComplex.nerve (regionCover C τ)
+        (regionCover_nonempty C τ hτ)).toPreAbstractSimplicialComplex.map
+        (Function.Embedding.subtype (· ∈ superCodewords C τ)) =
+      oc (superCodewords C τ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L239">Source · L239 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbc93663f2e8bfc6">
+<h3><a href="#d-dbc93663f2e8bfc6">NeuralCodes.contractibleSpace_regionUnion</a></h3>
+<p>The union of the regions above <code>τ</code> is contractible if <code>C</code> contains its mandatory faces.</p><pre class="source" tabindex="0"><code>theorem contractibleSpace_regionUnion (hC : C.ContainsMandatory) (hτ : τ.Nonempty)
+    (hne : (regionUnion C τ).Nonempty) : ContractibleSpace (regionUnion C τ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L274">Source · L274 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad7539be181bcade">
+<h3><a href="#d-ad7539be181bcade">NeuralCodes.Code.ContainsMandatory.isGoodCover</a></h3>
+<p>A code containing its mandatory faces is a good-cover code, realized by superlevel regions in <code>ℝ^n</code>.</p><pre class="source" tabindex="0"><code>theorem Code.ContainsMandatory.isGoodCover (hC : C.ContainsMandatory) : C.IsGoodCover</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L321">Source · L321 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/Audit.lean#L463">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-37ded4f7662430b2">
+<h3><a href="#d-37ded4f7662430b2">NeuralCodes.theorem_3_13</a></h3>
+<p>Theorem 3.13. A code is locally good if and only if it is a good-cover code.</p><pre class="source" tabindex="0"><code>theorem theorem_3_13 : C.LocallyGood ↔ C.IsGoodCover</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-37ded4f7662430b2/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/GoodRealization.lean#L329">Source · L329 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/Audit.lean#L470">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.GoodCover/">NeuralCodes.GoodCover</a><a class="ref" href="../../modules/NeuralCodes.Mandatory/">NeuralCodes.Mandatory</a><a class="ref" href="../../modules/NeuralCodes.OrderComplex/">NeuralCodes.OrderComplex</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.CodeComplex/">NeuralCodes.CodeComplex</a><a class="ref" href="../../modules/NeuralCodes.Connected/">NeuralCodes.Connected</a><a class="ref" href="../../modules/NeuralCodes.Embedding/">NeuralCodes.Embedding</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

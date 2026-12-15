@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TopComb.PLApprox.Transverse · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
 <link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../static/site.css">
 <script defer src="../../static/site.js"></script>
@@ -21,18 +22,19 @@
 </nav>
 </div></header>
 <main id="main"><div class="page wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Transverse</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Transverse</span></nav>
 <div class="columns"><article>
 <span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
 <h1>The Core Lemma: transversality of open simplices on generic points</h1>
-<p>TransverseStatement d is the Core Lemma. It is proved as dense_transverseAt (Results/CoreLemma.lean, from CoreLemma.coreLemma_dense), via the Dilworth-truncation half of Brakensiek–Gopi–Makam (STOC 2023, Thm 1.16). With plApprox_of_transverse : TransverseStatement d → PLApproxStatement r d (PLApprox/StrongM.lean) it proves the m-fold clause of IsStrongGP, hence exists_isGP_isStrongGP_approx.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<div class="chips"><a href="../../topics/pl-topology/" class="method">Combinatorial and PL topology</a></div>
+<p><code>TransverseStatement d</code> is the Core Lemma. It is proved as <code>dense_transverseAt</code> (<code>Results/CoreLemma.lean</code>, from <code>CoreLemma.coreLemma_dense</code>), via the Dilworth-truncation half of Brakensiek–Gopi–Makam (STOC 2023, Thm 1.16). With <code>plApprox_of_transverse : TransverseStatement d → PLApproxStatement r d</code> (<code>PLApprox/StrongM.lean</code>) it proves the <code>m</code>-fold clause of <code>IsStrongGP</code>, hence <code>exists_isGP_isStrongGP_approx</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
 <pre tabindex="0"><code>import TopComb.PLApprox.Transverse</code></pre></div>
-<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/PLApprox/Transverse.lean">View module source ↗</a></p>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/PLApprox/Transverse.lean">View module source ↗</a></p>
 <h2>Declarations</h2>
 <p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
 <section class="declaration" data-item id="d-1a253f1072422e19">
 <h3><a href="#d-1a253f1072422e19">TopComb.PLApprox.TransverseAt</a></h3>
-<p>The families of U at p meet transversally whenever their open simplices share a point.</p><pre class="source" tabindex="0"><code>def TransverseAt {ι : Type} (U : Finset ι) (p : ι → Fin d → ℝ) : Prop :=
+<p>The families of <code>U</code> at <code>p</code> meet transversally whenever their open simplices share a point.</p><pre class="source" tabindex="0"><code>def TransverseAt {ι : Type} (U : Finset ι) (p : ι → Fin d → ℝ) : Prop :=
   ∀ (κ : Type) [Fintype κ] (L : κ → Finset ι), (∀ j, L j ⊆ U) → Function.Injective L →
     (∀ j, #(L j) ≤ d) →
     (∃ v : Fin (d + 1) → ℝ, ∀ j, ∃ a : ι → ℝ, (∀ u ∈ L j, 0 &lt; a u) ∧
@@ -40,34 +42,26 @@
     (finrank ℝ ↥(⨅ j, Submodule.span ℝ ((fun u =&gt; liftw (p u) 1) &#39;&#39; (L j : Set ι))) : ℤ) +
         ((Fintype.card κ : ℤ) - 1) * (d + 1) ≤ ∑ j, (#(L j) : ℤ)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/PLApprox/Transverse.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/PLApprox/Transverse.lean#L45">Source · L45 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-1785e78a31a5af0f">
 <h3><a href="#d-1785e78a31a5af0f">TopComb.TransverseStatement</a></h3>
-<p>The Core Lemma. For every finite set U of indices, the points p : ι → ℝ^d at which all families of distinct simplices on U with at most d vertices meet transversally whenever their open simplices share a point are dense. Proved: dense_transverseAt (Results/CoreLemma.lean).</p><pre class="source" tabindex="0"><code>def TransverseStatement (d : ℕ) : Prop :=
+<p>The Core Lemma. For every finite set <code>U</code> of indices, the points <code>p : ι → ℝ^d</code> at which all families of distinct simplices on <code>U</code> with at most <code>d</code> vertices meet transversally whenever their open simplices share a point are dense. Proved: <code>dense_transverseAt</code> (<code>Results/CoreLemma.lean</code>).</p><pre class="source" tabindex="0"><code>def TransverseStatement (d : ℕ) : Prop :=
   ∀ (ι : Type) (U : Finset ι), Dense {p : ι → Fin d → ℝ | PLApprox.TransverseAt U p}</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/PLApprox/Transverse.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/PLApprox/Transverse.lean#L59">Source · L59 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-2c730566347ba0b4">
 <h3><a href="#d-2c730566347ba0b4">TopComb.TransverseInput</a></h3>
 <pre class="source" tabindex="0"><code>@[deprecated (since := &#34;2026-12-13&#34;)] alias TransverseInput := TransverseStatement</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/PLApprox/Transverse.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/PLApprox/Transverse.lean#L62">Source · L62 ↗</a>
 </div>
 </section>
 <p class="empty" hidden>No declarations matched.</p>
 </article><aside>
-<h2 id="used-in-proofs">Used in proofs</h2>
-<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
-<a href="../../papers/1502.00947/">Counterexamples to the topological Tverberg conjecture</a>
-<a href="../../papers/1510.07984/">Barycenters of Polytope Skeleta and Counterexamples to the Topological Tverberg Conjecture, via Constraints</a>
-<a href="../../papers/1607.01003/">Intersection patterns of finite sets and of convex sets</a>
-<a href="../../papers/1702.05466/">On affine Tverberg-type results without continuous generalization</a>
-<a href="../../papers/1710.09434/">Chromatic numbers of stable Kneser hypergraphs via topological Tverberg-type theorems</a>
-<a href="../../papers/2612.02152/">The admissible-prescribable conjecture</a>
 <h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
 <details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.PLApprox.GP/">TopComb.PLApprox.GP</a></details>
 <details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.PLApprox.StrongM/">TopComb.PLApprox.StrongM</a></details>
@@ -75,7 +69,8 @@
 </main>
 <footer><div class="wrap">
 <div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
-<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
 <nav aria-label="Footer">
 <a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
 <a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>

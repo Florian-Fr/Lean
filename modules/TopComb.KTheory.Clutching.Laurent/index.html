@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.KTheory.Clutching.Laurent · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Laurent</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Laurent approximation of clutching functions</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Cohomological index and obstruction theory</a></div>
+<p>Atiyah, *K-Theory*, §2.2 (Laurent series); Atiyah–Bott 1964, §2. On <code>X × S¹</code>, <code>X</code> compact Hausdorff, the finite sums <code>∑ⱼ aⱼ(x) zʲ</code> (<code>aⱼ ∈ C(X, ℂ)</code>, <code>j ∈ ℤ</code>) form a dense star subalgebra of <code>C(X × S¹, ℂ)</code> (Stone–Weierstrass). Hence an invertible clutching function <code>G : X × S¹ → GL_α(ℂ)</code> is uniformly approximated by Laurent polynomials, and a sufficiently close approximation stays invertible along the straight segment (invertibility is open and <code>X × S¹</code> is compact). After multiplication by <code>zⁿ</code>,…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.KTheory.Clutching.Laurent</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2073ad5c2ba825d5">
+<h3><a href="#d-2073ad5c2ba825d5">TopComb.KTheory.laurentMono</a></h3>
+<p>The Laurent monomial <code>g(x) zʲ</code> on <code>X × S¹</code>.</p><pre class="source" tabindex="0"><code>def laurentMono (j : ℤ) (g : C(X, ℂ)) : C(X × Circle, ℂ) :=
+  ⟨fun p =&gt; ((p.2 ^ j : Circle) : ℂ) * g p.1, by fun_prop⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5022946d09467155">
+<h3><a href="#d-5022946d09467155">TopComb.KTheory.IsLaurentFun</a></h3>
+<p>Functions on <code>X × S¹</code> that are finite sums of Laurent monomials.</p><pre class="source" tabindex="0"><code>def IsLaurentFun (F : C(X × Circle, ℂ)) : Prop :=
+  ∃ (ι : Type) (_ : Fintype ι) (k : ι → ℤ) (g : ι → C(X, ℂ)),
+    F = ∑ i, laurentMono (k i) (g i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd152d60c0450905">
+<h3><a href="#d-cd152d60c0450905">TopComb.KTheory.isLaurentFun_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem isLaurentFun_mono (j : ℤ) (g : C(X, ℂ)) : IsLaurentFun (laurentMono j g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebbb807688278b52">
+<h3><a href="#d-ebbb807688278b52">TopComb.KTheory.IsLaurentFun.add</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsLaurentFun.add {F F&#39; : C(X × Circle, ℂ)} (h : IsLaurentFun F)
+    (h&#39; : IsLaurentFun F&#39;) : IsLaurentFun (F + F&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf614e2a71e1eba2">
+<h3><a href="#d-cf614e2a71e1eba2">TopComb.KTheory.laurentMono_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem laurentMono_mul (j j&#39; : ℤ) (g g&#39; : C(X, ℂ)) :
+    laurentMono j g * laurentMono j&#39; g&#39; = laurentMono (j + j&#39;) (g * g&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7219a329c7646a43">
+<h3><a href="#d-7219a329c7646a43">TopComb.KTheory.IsLaurentFun.mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsLaurentFun.mul {F F&#39; : C(X × Circle, ℂ)} (h : IsLaurentFun F)
+    (h&#39; : IsLaurentFun F&#39;) : IsLaurentFun (F * F&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7aadd31a4c008a94">
+<h3><a href="#d-7aadd31a4c008a94">TopComb.KTheory.star_laurentMono</a></h3>
+<pre class="source" tabindex="0"><code>theorem star_laurentMono (j : ℤ) (g : C(X, ℂ)) :
+    star (laurentMono j g) = laurentMono (-j) (star g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f7321cc21b4fa12">
+<h3><a href="#d-2f7321cc21b4fa12">TopComb.KTheory.IsLaurentFun.star</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsLaurentFun.star {F : C(X × Circle, ℂ)} (h : IsLaurentFun F) :
+    IsLaurentFun (star F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7feefb58638c97fe">
+<h3><a href="#d-7feefb58638c97fe">TopComb.KTheory.isLaurentFun_algebraMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem isLaurentFun_algebraMap (c : ℂ) :
+    IsLaurentFun (algebraMap ℂ C(X × Circle, ℂ) c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-808c7beefcdda027">
+<h3><a href="#d-808c7beefcdda027">TopComb.KTheory.laurentSubalgebra</a></h3>
+<p>The star subalgebra of Laurent polynomials <code>∑ⱼ aⱼ(x) zʲ</code> in <code>C(X × S¹, ℂ)</code>.</p><pre class="source" tabindex="0"><code>def laurentSubalgebra (X : Type*) [TopologicalSpace X] : StarSubalgebra ℂ C(X × Circle, ℂ) where
+  carrier := {F | IsLaurentFun F}
+  mul_mem&#39; := IsLaurentFun.mul
+  one_mem&#39; := by simpa using isLaurentFun_algebraMap (X := X) 1
+  add_mem&#39; := IsLaurentFun.add
+  zero_mem&#39; := by simpa using isLaurentFun_algebraMap (X := X) 0
+  algebraMap_mem&#39; := isLaurentFun_algebraMap
+  star_mem&#39; := IsLaurentFun.star</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a755db044805bd09">
+<h3><a href="#d-a755db044805bd09">TopComb.KTheory.laurentSubalgebra_separatesPoints</a></h3>
+<pre class="source" tabindex="0"><code>theorem laurentSubalgebra_separatesPoints [CompactSpace X] [T2Space X] :
+    (laurentSubalgebra X).SeparatesPoints</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb3d24b1cf85d56e">
+<h3><a href="#d-fb3d24b1cf85d56e">TopComb.KTheory.laurentSubalgebra_topologicalClosure</a></h3>
+<pre class="source" tabindex="0"><code>theorem laurentSubalgebra_topologicalClosure [CompactSpace X] [T2Space X] :
+    (laurentSubalgebra X).topologicalClosure = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad4274011c3ed1ed">
+<h3><a href="#d-ad4274011c3ed1ed">TopComb.KTheory.exists_laurentFun_near</a></h3>
+<p>Every continuous function on <code>X × S¹</code> is a uniform limit of Laurent polynomials.</p><pre class="source" tabindex="0"><code>theorem exists_laurentFun_near [CompactSpace X] [T2Space X] (F : C(X × Circle, ℂ)) {ε : ℝ}
+    (hε : 0 &lt; ε) : ∃ L, IsLaurentFun L ∧ ∀ p, ‖F p - L p‖ &lt; ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11be04b83f5559ed">
+<h3><a href="#d-11be04b83f5559ed">TopComb.KTheory.exists_det_ne_zero_of_near</a></h3>
+<p>Near a continuous family of invertible matrices on a compact space, uniformly close matrices are invertible.</p><pre class="source" tabindex="0"><code>theorem exists_det_ne_zero_of_near {Z : Type*} [TopologicalSpace Z] [CompactSpace Z]
+    (G : C(Z, Matrix α α ℂ)) (hG : ∀ p, (G p).det ≠ 0) :
+    ∃ δ &gt; 0, ∀ p (M : Matrix α α ℂ), (∀ i j, ‖M i j - G p i j‖ &lt; δ) → M.det ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-824c27a9f2ef8e36">
+<h3><a href="#d-824c27a9f2ef8e36">TopComb.KTheory.polyFun</a></h3>
+<p>The polynomial clutching function <code>∑_{k &lt; m} zᵏ A_k(x)</code>.</p><pre class="source" tabindex="0"><code>def polyFun (A : ℕ → C(X, Matrix α α ℂ)) (m : ℕ) : C(X × Circle, Matrix α α ℂ) :=
+  ⟨fun p =&gt; ∑ k ∈ Finset.range m, ((p.2 : ℂ) ^ k) • A k p.1,
+    continuous_finsetSum _ fun k _ =&gt; (by fun_prop : Continuous fun p : X × Circle =&gt;
+      ((p.2 : ℂ) ^ k)).smul ((A k).continuous.comp continuous_fst)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4dcc5b429ef8a171">
+<h3><a href="#d-4dcc5b429ef8a171">TopComb.KTheory.polyFun_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem polyFun_apply (A : ℕ → C(X, Matrix α α ℂ)) (m : ℕ) (p : X × Circle) :
+    polyFun A m p = ∑ k ∈ Finset.range m, ((p.2 : ℂ) ^ k) • A k p.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7713550f7d5a0bf">
+<h3><a href="#d-f7713550f7d5a0bf">TopComb.KTheory.exists_polyFun_near</a></h3>
+<p>Laurent approximation: for every <code>G</code> and <code>ε &gt; 0</code> there are <code>n</code> and a polynomial <code>P = ∑_{k &lt; m} zᵏ A_k</code> with <code>|zⁿ G - P| &lt; ε</code> entrywise.</p><pre class="source" tabindex="0"><code>theorem exists_polyFun_near [CompactSpace X] [T2Space X] (G : C(X × Circle, Matrix α α ℂ))
+    {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ (n m : ℕ) (A : ℕ → C(X, Matrix α α ℂ)), ∀ p i j,
+      ‖((p.2 : ℂ) ^ n • G p) i j - polyFun A m p i j‖ &lt; ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a11b9a095846d6fd">
+<h3><a href="#d-a11b9a095846d6fd">TopComb.KTheory.exists_poly_homotopy</a></h3>
+<p>Polynomial approximation of clutching functions: <code>zⁿ G</code> is joined to a polynomial clutching function by a path of invertible families.</p><pre class="source" tabindex="0"><code>theorem exists_poly_homotopy [CompactSpace X] [T2Space X] (G : C(X × Circle, Matrix α α ℂ))
+    (hG : ∀ p, (G p).det ≠ 0) :
+    ∃ (n m : ℕ) (A : ℕ → C(X, Matrix α α ℂ)) (H : C(unitInterval × X × Circle, Matrix α α ℂ)),
+      (∀ q, (H q).det ≠ 0) ∧ (∀ p, H (0, p) = (p.2 : ℂ) ^ n • G p) ∧
+      ∀ p, H (1, p) = polyFun A m p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Laurent.lean#L257">Source · L257 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Clutching.lean#L70">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.KTheory.Clutching.Construction/">TopComb.KTheory.Clutching.Construction</a><span class="ref muted">Mathlib.Topology.ContinuousMap.StoneWeierstrass</span><span class="ref muted">Mathlib.Topology.UrysohnsLemma</span><span class="ref muted">Mathlib.Analysis.Matrix.Normed</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.KTheory.Clutching.Polynomial/">TopComb.KTheory.Clutching.Polynomial</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

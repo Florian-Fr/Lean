@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytope.BoundaryPoly · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BoundaryPoly</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Realizations of boundary complexes</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p>* <code>polyHomeomorphSpace</code>: for a precomplex <code>P</code> on <code>Fin (N + 1)</code> and a complex <code>K : Cx N</code> with the same faces, barycentric coordinates identify the polyhedron <code>TopComb.Nerve.Poly P</code> (inside the weak realization of the full simplex) with the realization <code>K.space ⊆ ℝ^{N+1}</code>. * <code>frontierHomotopyEquiv</code>: for a bounded convex set <code>C</code> that is a neighbourhood of <code>0</code> in a real normed space <code>E</code>, the inclusion of the frontier of <code>C</code> into <code>E ∖ {0}</code> is a homotopy equivalence, with homotopy inverse the radial…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytope.BoundaryPoly</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Polytope/BoundaryPoly.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-80850ce54d74e8fb">
+<h3><a href="#d-80850ce54d74e8fb">TopComb.Polytope.supp_coe_finsupp</a></h3>
+<pre class="source" tabindex="0"><code>theorem supp_coe_finsupp (y : Fin (N + 1) →₀ ℝ) : supp (y : Fin (N + 1) → ℝ) = y.support</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Polytope/BoundaryPoly.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e19904d840d4c66f">
+<h3><a href="#d-e19904d840d4c66f">TopComb.Polytope.coe_mem_space_of_mem_poly</a></h3>
+<p>The coordinate function of a point of the polyhedron of <code>P</code> lies in the realization of a complex with the same faces.</p><pre class="source" tabindex="0"><code>theorem coe_mem_space_of_mem_poly (P : PreAbstractSimplicialComplex (Fin (N + 1))) (K : Cx N)
+    (h : ∀ σ, σ ∈ P ↔ σ ∈ K.faces) (x : TopComb.Nerve.Poly P) :
+    ((x : AbstractSimplicialComplex.Realization (⊤ : AbstractSimplicialComplex (Fin (N + 1)))).1 :
+      Fin (N + 1) → ℝ) ∈ K.space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Polytope/BoundaryPoly.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cffd3f0135f7e2ba">
+<h3><a href="#d-cffd3f0135f7e2ba">TopComb.Polytope.polyOfSpace</a></h3>
+<p>A point of the realization of <code>K</code>, as a point of the polyhedron of a precomplex with the same faces.</p><pre class="source" tabindex="0"><code>def polyOfSpace (P : PreAbstractSimplicialComplex (Fin (N + 1))) (K : Cx N)
+    (h : ∀ σ, σ ∈ P ↔ σ ∈ K.faces) (x : K.space) : TopComb.Nerve.Poly P :=
+  let y : Fin (N + 1) →₀ ℝ := Finsupp.equivFunOnFinite.symm x.1
+  have hsupp : y.support ∈ K.faces := by
+    rw [← supp_coe_finsupp]
+    exact x.2.2.2
+  ⟨⟨y, AbstractSimplicialComplex.mem_realization_iff.2 ⟨y.support, K.nonempty_of_mem _ hsupp, by
+    simpa only [Finset.coe_image] using AbstractSimplicialComplex.mem_standardSimplex_iff.2
+      ⟨fun v =&gt; x.2.1 v, by rw [Finsupp.sum_fintype _ _ fun _ =&gt; rfl]; exact x.2.2.1,
+        subset_rfl⟩⟩⟩, (h _).2 hsupp⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Polytope/BoundaryPoly.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41ac18a10cc6bf8a">
+<h3><a href="#d-41ac18a10cc6bf8a">TopComb.Polytope.coe_polyOfSpace</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem coe_polyOfSpace (P : PreAbstractSimplicialComplex (Fin (N + 1))) (K : Cx N)
+    (h : ∀ σ, σ ∈ P ↔ σ ∈ K.faces) (x : K.space) :
+    (((polyOfSpace P K h x : TopComb.Nerve.Poly P) :
+      AbstractSimplicialComplex.Realization (⊤ : AbstractSimplicialComplex (Fin (N + 1)))).1 :
+        Fin (N + 1) → ℝ) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Polytope/BoundaryPoly.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04665fbfe3f61d1c">
+<h3><a href="#d-04665fbfe3f61d1c">TopComb.Polytope.polyHomeomorphSpace</a></h3>
+<p>Coordinates identify the polyhedron of a precomplex on <code>Fin (N + 1)</code> with the realization of the complex with the same faces.</p><pre class="source" tabindex="0"><code>def polyHomeomorphSpace (P : PreAbstractSimplicialComplex (Fin (N + 1))) (K : Cx N)
+    (h : ∀ σ, σ ∈ P ↔ σ ∈ K.faces) : TopComb.Nerve.Poly P ≃ₜ K.space :=
+  have : CompactSpace (TopComb.Nerve.Poly P) :=
+    isCompact_iff_compactSpace.mp (TopComb.Nerve.isClosed_poly_top P).isCompact
+  Continuous.homeoOfEquivCompactToT2
+    (f := { toFun := fun x =&gt; ⟨_, coe_mem_space_of_mem_poly P K h x⟩
+            invFun := polyOfSpace P K h
+            left_inv := fun x =&gt; Subtype.ext (Subtype.ext (Finsupp.ext fun _ =&gt; rfl))
+            right_inv := fun _ =&gt; rfl })
+    (by
+      refine Continuous.subtype_mk ?_ _
+      exact (AbstractSimplicialComplex.continuous_realization_coe _).comp continuous_subtype_val)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Polytope/BoundaryPoly.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9dab2fd56596a22e">
+<h3><a href="#d-9dab2fd56596a22e">TopComb.Polytope.coe_polyHomeomorphSpace_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_polyHomeomorphSpace_apply (P : PreAbstractSimplicialComplex (Fin (N + 1)))
+    (K : Cx N) (h : ∀ σ, σ ∈ P ↔ σ ∈ K.faces) (x : TopComb.Nerve.Poly P) :
+    (polyHomeomorphSpace P K h x : Fin (N + 1) → ℝ) =
+      ((x : AbstractSimplicialComplex.Realization (⊤ : AbstractSimplicialComplex (Fin (N + 1)))).1 :
+        Fin (N + 1) → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Polytope/BoundaryPoly.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/TrigCyclic.lean#L81">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-587a19fc698c3896">
+<h3><a href="#d-587a19fc698c3896">TopComb.Polytope.radialFrontier</a></h3>
+<p>The radial projection <code>y ↦ y / gauge C y</code> of <code>E ∖ {0}</code> onto the frontier of a bounded convex neighbourhood <code>C</code> of <code>0</code>.</p><pre class="source" tabindex="0"><code>def radialFrontier (hc : Convex ℝ C) (h0 : C ∈ 𝓝 0) (hb : Bornology.IsBounded C) :
+    C({y : E // y ≠ 0}, frontier C) where
+  toFun y := ⟨(gauge C y)⁻¹ • (y : E), by
+    have hpos := (gauge_pos (absorbent_nhds_zero h0) ((NormedSpace.isVonNBounded_iff ℝ).2 hb)).2 y.2
+    rw [← gauge_eq_one_iff_mem_frontier hc h0, gauge_smul_of_nonneg (inv_nonneg.2 hpos.le),
+      smul_eq_mul, inv_mul_cancel₀ hpos.ne&#39;]⟩
+  continuous_toFun := by
+    refine Continuous.subtype_mk (Continuous.smul ?_ continuous_subtype_val) _
+    exact ((continuous_gauge hc h0).comp continuous_subtype_val).inv₀ fun y =&gt;
+      ((gauge_pos (absorbent_nhds_zero h0) ((NormedSpace.isVonNBounded_iff ℝ).2 hb)).2 y.2).ne&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Polytope/BoundaryPoly.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb9ec5a398d82a85">
+<h3><a href="#d-bb9ec5a398d82a85">TopComb.Polytope.ne_zero_of_mem_frontier</a></h3>
+<pre class="source" tabindex="0"><code>theorem ne_zero_of_mem_frontier (hc : Convex ℝ C) (h0 : C ∈ 𝓝 0) {y : E}
+    (hy : y ∈ frontier C) : y ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Polytope/BoundaryPoly.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ea1913438c71936">
+<h3><a href="#d-6ea1913438c71936">TopComb.Polytope.inclFrontier</a></h3>
+<p>The inclusion of the frontier of a convex neighbourhood of <code>0</code> into <code>E ∖ {0}</code>.</p><pre class="source" tabindex="0"><code>def inclFrontier (hc : Convex ℝ C) (h0 : C ∈ 𝓝 0) : C(frontier C, {y : E // y ≠ 0}) :=
+  ⟨fun y =&gt; ⟨y, ne_zero_of_mem_frontier hc h0 y.2⟩, continuous_subtype_val.subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Polytope/BoundaryPoly.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57a4edde247efac8">
+<h3><a href="#d-57a4edde247efac8">TopComb.Polytope.frontierHomotopyEquiv</a></h3>
+<p>The inclusion of the frontier of a bounded convex neighbourhood <code>C</code> of <code>0</code> into <code>E ∖ {0}</code> is a homotopy equivalence; the straight-line homotopy from the radial projection to the identity avoids <code>0</code>.</p><pre class="source" tabindex="0"><code>def frontierHomotopyEquiv (hc : Convex ℝ C) (h0 : C ∈ 𝓝 0) (hb : Bornology.IsBounded C) :
+    frontier C ≃ₕ {y : E // y ≠ 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Polytope/BoundaryPoly.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0f28dc3cf3e0cc9">
+<h3><a href="#d-b0f28dc3cf3e0cc9">TopComb.Polytope.exists_homotopyEquiv_bary</a></h3>
+<p>For a simplicial polytope with <code>0</code> in its interior, the barycentric map is a homotopy equivalence from the realization of the boundary complex to <code>E ∖ {0}</code>.</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_bary {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {p : Fin (N + 1) → E} (hsimp : IsSimplicialConfig p) (h0 : (0 : E) ∈ interior (hull p)) :
+    ∃ e : (boundaryCx p).space ≃ₕ {y : E // y ≠ 0}, ∀ x, (e x : E) = bary p x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Polytope/BoundaryPoly.lean#L164">Source · L164 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/TrigCyclic.lean#L88">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Polytope.BoundaryCx/">TopComb.Polytope.BoundaryCx</a><a class="ref" href="../../modules/TopComb.Nerve.Polyhedron/">TopComb.Nerve.Polyhedron</a><span class="ref muted">Mathlib.Topology.Homotopy.Equiv</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NerveArcs.PolytopeEquivalence/">NerveArcs.PolytopeEquivalence</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

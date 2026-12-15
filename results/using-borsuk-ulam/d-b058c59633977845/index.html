@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem 5.8.2, Sarkaria&#39;s coloring/embedding theorem · Using the Borsuk–Ulam Theorem · TopComb</title>
+<meta name="description" content="Theorem 5.8.2, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 125, Sarkaria&#39;s coloring/embedding theorem: for a simplicial complex K on n = N + 1 vertices with the system F of minimal …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../books/using-borsuk-ulam/">Using the Borsuk–Ulam Theorem</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Theorem 5.8.2, Sarkaria&#39;s coloring/embedding theorem</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>Theorem 5.8.2, Sarkaria's coloring/embedding theorem</h1>
+<p class="subtitle"><a href="../../../books/using-borsuk-ulam/#row-48">Using the Borsuk–Ulam Theorem. Lectures on Topological Methods in Combinatorics and Geometry · ISBN 978-3-540-00362-5</a></p><p class="lean-name"><code>UsingBorsukUlam.theorem_5_8_2</code></p>
+<div class="chips"><a href="../../../topics/colorings/" class="area">Colorings and Kneser-type problems</a></div>
+<p class="intro">Theorem 5.8.2, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 125, Sarkaria's coloring/embedding theorem: for a simplicial complex <code>K</code> on <code>n = N + 1</code> vertices with the system <code>F</code> of minimal nonfaces, <code>ind K^{*2}_Δ ≥ n - χ(KG(F)) - 1</code>, stated as <code>n ≤ ind K^{*2}_Δ + 1 + χ(KG(F))</code>. Consequently, if <code>d ≤ n - χ(KG(F)) - 2</code> (stated as <code>d + 2 + χ(KG(F)) ≤ n</code>), then for every map <code>f : K → ℝ^d</code> the images of some two disjoint faces of <code>K</code> intersect.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import UsingBorsukUlam.Sarkaria
+
+#check UsingBorsukUlam.theorem_5_8_2</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the book package. Run the example from <code>books/using-borsuk-ulam/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem theorem_5_8_2 {N : ℕ} (K : Cx N) :
+    ((N + 1 : ℕ) : ℕ∞) ≤ WithBot.succ (Z2.ind (Z2.complexDeletedJoin K)) +
+        (kneserGraph (K.minNonfaces (Cx.full N))).chromaticNumber ∧
+      ∀ d : ℕ, ((d + 2 : ℕ) : ℕ∞) + (kneserGraph (K.minNonfaces (Cx.full N))).chromaticNumber ≤
+          ((N + 1 : ℕ) : ℕ∞) →
+        ∀ f : C(K.space, EuclideanSpace ℝ (Fin d)), ∃ σ ∈ K.faces, ∃ τ ∈ K.faces,
+          Disjoint σ τ ∧ ∃ x y : K.space, supp x.1 ⊆ σ ∧ supp y.1 ⊆ τ ∧ f x = f y</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><section class="diffbox calm" id="difference-using-borsuk-ulam-10">
+<div class="dhead"><h3>Differs from the book · Proposition 5.3.2(iii); Theorems 5.7.2 and 5.8.2; Proposition 6.2.4(vi)</h3><span class="kind kind-convention" title="A convention the book leaves implicit, or chooses differently, is fixed in Lean.">Convention</span><span class="confirmed">Confirmed by the maintainer</span></div>
+<p>The inequalities are stated additively, so that infinite and empty indices are allowed: <code>ind (X * Y) + 1 ≤ (ind X + 1) + (ind Y + 1)</code>, <code>ind L₀ + 1 ≤ (ind L + 1) + (ind Δ(L₀ ∖ L) + 1)</code>, <code>ind_G L₀ + 1 ≤ (ind_G L + 1) + (ind_G Δ(L₀ ∖ L) + 1)</code> and <code>n ≤ ind K^{*2}_Δ + 1 + χ(KG(F))</code>, with <code>+ 1</code> the map <code>WithBot.succ</code>; in Theorem 5.8.2 the hypothesis <code>d ≤ n − χ(KG(F)) − 2</code> becomes <code>d + 2 + χ(KG(F)) ≤ n</code>. This convention is confirmed by the maintainer.</p>
+<p class="caption">From the package notes of the book Using the Borsuk–Ulam Theorem, for the row Theorem 5.8.2, Sarkaria's coloring/embedding theorem. <a href="../../../books/using-borsuk-ulam/#difference-10">All differences of this book →</a></p>
+</section>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Sarkaria.lean#L109">Lean source ↗</a>
+<a href="../../../modules/UsingBorsukUlam.Sarkaria/#d-b058c59633977845">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditSarkaria.lean#L47">Axiom audit ↗</a></div>
+<h2>In the literature</h2>
+<a class="row" href="../../../books/using-borsuk-ulam/#row-48"><small>Theorem 5.8.2, Sarkaria's coloring/embedding theorem · ISBN 978-3-540-00362-5</small><h3>Using the Borsuk–Ulam Theorem. Lectures on Topological Methods in Combinatorics and Geometry →</h3><p>Jiří Matoušek</p></a>
+</article>
+<aside>
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Sarkaria.lean#L109">UsingBorsukUlam.theorem_5_8_2 ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The book package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+UsingBorsukUlam.theorem_5_8_2+using-borsuk-ulam&amp;body=Revision+3279c4b89dc83b387cc28d6c0ab758a25127fd0c%0AReference%3A+UsingBorsukUlam.theorem_5_8_2+using-borsuk-ulam%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

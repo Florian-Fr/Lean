@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TopComb.Necklace.Splitting · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
 <link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../static/site.css">
 <script defer src="../../static/site.js"></script>
@@ -21,41 +22,42 @@
 </nav>
 </div></header>
 <main id="main"><div class="page wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Splitting</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Splitting</span></nav>
 <div class="columns"><article>
 <span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
 <h1>Continuous necklace partitions</h1>
+<div class="chips"><a href="../../topics/fixed-points-kkm/" class="method">Fixed points, Sperner and KKM</a></div>
 <p>Cut sequences, class increments, and their telescoping identities for Theorem 2.2 of arXiv:1806.02484. Repeated cuts represent empty intervals.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
 <pre tabindex="0"><code>import TopComb.Necklace.Splitting</code></pre></div>
-<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Necklace/Splitting.lean">View module source ↗</a></p>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Necklace/Splitting.lean">View module source ↗</a></p>
 <h2>Declarations</h2>
 <p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
 <section class="declaration" data-item id="d-a6cc34a6031d2caa">
 <h3><a href="#d-a6cc34a6031d2caa">TopComb.Necklace.IsCutSeq</a></h3>
-<p>A cut sequence of the unit interval with n interior cuts. Repetitions are allowed.</p><pre class="source" tabindex="0"><code>def IsCutSeq {n : ℕ} (t : Fin (n + 2) → ℝ) : Prop :=
+<p>A cut sequence of the unit interval with <code>n</code> interior cuts. Repetitions are allowed.</p><pre class="source" tabindex="0"><code>def IsCutSeq {n : ℕ} (t : Fin (n + 2) → ℝ) : Prop :=
   Monotone t ∧ t 0 = 0 ∧ t (Fin.last (n + 1)) = 1</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Necklace/Splitting.lean#L22">Source · L22 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Necklace/Splitting.lean#L22">Source · L22 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-dbcfd0ef28b87486">
 <h3><a href="#d-dbcfd0ef28b87486">TopComb.Necklace.classIncr</a></h3>
-<p>Total increment on the intervals assigned to class i.</p><pre class="source" tabindex="0"><code>def classIncr {n r : ℕ} (g : ℝ → ℝ) (t : Fin (n + 2) → ℝ)
+<p>Total increment on the intervals assigned to class <code>i</code>.</p><pre class="source" tabindex="0"><code>def classIncr {n r : ℕ} (g : ℝ → ℝ) (t : Fin (n + 2) → ℝ)
     (T : Fin (n + 1) → Fin r) (i : Fin r) : ℝ :=
   ∑ j ∈ univ.filter (fun j ↦ T j = i), (g (t j.succ) - g (t j.castSucc))</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Necklace/Splitting.lean#L26">Source · L26 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Necklace/Splitting.lean#L26">Source · L26 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-4c4587f4fe058da3">
 <h3><a href="#d-4c4587f4fe058da3">TopComb.Necklace.Splits</a></h3>
-<p>Continuous necklace splitting into r classes with (r − 1)m cuts.</p><pre class="source" tabindex="0"><code>def Splits (r : ℕ) : Prop :=
+<p>Continuous necklace splitting into <code>r</code> classes with <code>(r − 1)m</code> cuts.</p><pre class="source" tabindex="0"><code>def Splits (r : ℕ) : Prop :=
   ∀ (m : ℕ) (f : Fin m → ℝ → ℝ), (∀ k, ContinuousOn (f k) (Icc 0 1)) →
     ∃ t : Fin ((r - 1) * m + 2) → ℝ, IsCutSeq t ∧
       ∃ T : Fin ((r - 1) * m + 1) → Fin r,
         ∀ k i i&#39;, classIncr (f k) t T i = classIncr (f k) t T i&#39;</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Necklace/Splitting.lean#L31">Source · L31 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Necklace/Splitting.lean#L31">Source · L31 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-1c4ee5707518b29c">
@@ -63,8 +65,8 @@
 <p>The cuts in the partitions of Theorem 2.2 of arXiv:1806.02484 lie in the unit interval.</p><pre class="source" tabindex="0"><code>theorem IsCutSeq.mem_Icc {n : ℕ} {t : Fin (n + 2) → ℝ} (ht : IsCutSeq t)
     (i : Fin (n + 2)) : t i ∈ Icc (0 : ℝ) 1</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Necklace/Splitting.lean#L38">Source · L38 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Necklace.lean#L24">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Necklace/Splitting.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Necklace.lean#L24">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-09cd4e71508ab9a7">
 <h3><a href="#d-09cd4e71508ab9a7">TopComb.Necklace.sum_classIncr</a></h3>
@@ -72,8 +74,8 @@
     (ht : IsCutSeq t) (T : Fin (n + 1) → Fin r) :
     ∑ i, classIncr g t T i = g 1 - g 0</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Necklace/Splitting.lean#L44">Source · L44 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Necklace.lean#L33">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Necklace/Splitting.lean#L44">Source · L44 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Necklace.lean#L33">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-4b25ff0f567f855b">
 <h3><a href="#d-4b25ff0f567f855b">TopComb.Necklace.classIncr_eq_div</a></h3>
@@ -82,23 +84,20 @@
     (heq : ∀ i i&#39;, classIncr g t T i = classIncr g t T i&#39;) (i : Fin r) :
     classIncr g t T i = (g 1 - g 0) / r</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Necklace/Splitting.lean#L61">Source · L61 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/Necklace.lean#L42">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Necklace/Splitting.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Necklace.lean#L42">Audit ↗</a></div>
 </section>
 <p class="empty" hidden>No declarations matched.</p>
 </article><aside>
-<h2 id="used-in-proofs">Used in proofs</h2>
-<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
-<a href="../../papers/1701.04955/">Fair division and generalizations of Sperner- and KKM-type results</a>
-<a href="../../papers/1806.02484/">Splitting loops and necklaces: Variants of the square peg problem</a>
 <h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
 <details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Algebra.BigOperators.Fin</span><span class="ref muted">Mathlib.Topology.ContinuousOn</span><span class="ref muted">Mathlib.Topology.MetricSpace.Pseudo.Defs</span><span class="ref muted">Mathlib.Tactic.Linarith</span></details>
-<details><summary>Directly imported by (6)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Necklace.Clamp/">TopComb.Necklace.Clamp</a><a class="ref" href="../../modules/TopComb.Necklace.ColoredSplitting/">TopComb.Necklace.ColoredSplitting</a><a class="ref" href="../../modules/TopComb.Necklace.Increments/">TopComb.Necklace.Increments</a><a class="ref" href="../../modules/TopComb.Necklace.JoinModel/">TopComb.Necklace.JoinModel</a><a class="ref" href="../../modules/TopComb.Necklace.Refinement/">TopComb.Necklace.Refinement</a><a class="ref" href="../../modules/FairDivisionKKM.Necklace.Defs/">FairDivisionKKM.Necklace.Defs</a></details>
+<details><summary>Directly imported by (6)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Necklace.Beads/">TopComb.Necklace.Beads</a><a class="ref" href="../../modules/TopComb.Necklace.Clamp/">TopComb.Necklace.Clamp</a><a class="ref" href="../../modules/TopComb.Necklace.ColoredSplitting/">TopComb.Necklace.ColoredSplitting</a><a class="ref" href="../../modules/TopComb.Necklace.Increments/">TopComb.Necklace.Increments</a><a class="ref" href="../../modules/TopComb.Necklace.JoinModel/">TopComb.Necklace.JoinModel</a><a class="ref" href="../../modules/TopComb.Necklace.Refinement/">TopComb.Necklace.Refinement</a></details>
 </aside></div></div>
 </main>
 <footer><div class="wrap">
 <div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
-<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
 <nav aria-label="Footer">
 <a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
 <a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>

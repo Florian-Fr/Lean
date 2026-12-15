@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EuclideanRips.Angles · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/EuclideanRips/">EuclideanRips</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Angles</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1602.04131 &nbsp; / &nbsp; Module</span>
+<h1>A planar angular lemma</h1>
+
+<p>A closed polygon <code>P 0, …, P (m - 1)</code> in the plane around the origin, with no edge through the origin, such that the ray from the origin through a vertex never meets an edge far from that vertex and a generic ray from the origin meets an even number of edges, has at most four vertices (<code>cycle_le_four</code>). This is the planar input to the analysis of the links of a <code>2</code>-dimensional normal pseudomanifold among planar Rips complexes in Section 6 of arXiv:1602.04131.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import EuclideanRips.Angles</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Angles.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-e6935c9b31fa497c">
+<h3><a href="#d-e6935c9b31fa497c">EuclideanRips.map_mem_segment_iff</a></h3>
+<p>A linear isometric equivalence preserves membership in segments.</p><pre class="source" tabindex="0"><code>theorem map_mem_segment_iff {E F : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (e : E ≃ₗᵢ[ℝ] F) {a b v : E} :
+    e v ∈ segment ℝ (e a) (e b) ↔ v ∈ segment ℝ a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Angles.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bcf577034779ff5c">
+<h3><a href="#d-bcf577034779ff5c">EuclideanRips.angleLift</a></h3>
+<p>The lifted angles of a sequence of complex numbers: <code>arg (Q 0)</code> and then the steps <code>arg (Q (i + 1) / Q i) ∈ (-π, π]</code>.</p><pre class="source" tabindex="0"><code>def angleLift (Q : ℕ → ℂ) : ℕ → ℝ
+  | 0 =&gt; arg (Q 0)
+  | i + 1 =&gt; angleLift Q i + arg (Q (i + 1) / Q i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Angles.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-748e343661e1713d">
+<h3><a href="#d-748e343661e1713d">EuclideanRips.norm_mul_exp_angleLift</a></h3>
+<p>The lifted angles are angles of the points: <code>Q i = ‖Q i‖ e^{i x_i}</code>.</p><pre class="source" tabindex="0"><code>theorem norm_mul_exp_angleLift {Q : ℕ → ℂ} (hQ : ∀ i, Q i ≠ 0) (i : ℕ) :
+    (‖Q i‖ : ℂ) * exp (angleLift Q i * I) = Q i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Angles.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71090a23ce44b58f">
+<h3><a href="#d-71090a23ce44b58f">EuclideanRips.arg_div_ne_pi</a></h3>
+<p>No edge through <code>0</code>: consecutive points are not on opposite rays.</p><pre class="source" tabindex="0"><code>theorem arg_div_ne_pi {a b : ℂ} (h : (0 : ℂ) ∉ segment ℝ a b) : arg (b / a) ≠ π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Angles.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbbf1cc2e4b48e6e">
+<h3><a href="#d-cbbf1cc2e4b48e6e">EuclideanRips.abs_angleLift_succ_sub_lt</a></h3>
+<p>Consecutive lifted angles differ by less than <code>π</code> when no step is a half-turn.</p><pre class="source" tabindex="0"><code>theorem abs_angleLift_succ_sub_lt {Q : ℕ → ℂ} (hQ : ∀ i, arg (Q (i + 1) / Q i) ≠ π) (i : ℕ) :
+    |angleLift Q (i + 1) - angleLift Q i| &lt; π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Angles.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d28ffb87a22ca342">
+<h3><a href="#d-d28ffb87a22ca342">EuclideanRips.exists_angleLift_add</a></h3>
+<p>The lifted angles of an <code>m</code>-periodic sequence are periodic up to <code>2πw</code> for an integer winding number <code>w</code>.</p><pre class="source" tabindex="0"><code>theorem exists_angleLift_add {Q : ℕ → ℂ} (hQ : ∀ i, Q i ≠ 0) {m : ℕ}
+    (hper : ∀ i, Q (i + m) = Q i) :
+    ∃ w : ℤ, ∀ i, angleLift Q (i + m) = angleLift Q i + 2 * π * w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Angles.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13e460b771cf23ef">
+<h3><a href="#d-13e460b771cf23ef">EuclideanRips.false_of_cycle_complex</a></h3>
+<p><code>cycle_le_four</code> in <code>ℂ</code>, for <code>m ≥ 5</code>.</p><pre class="source" tabindex="0"><code>theorem false_of_cycle_complex {m : ℕ} (hm : 5 ≤ m) (Q : ℕ → ℂ) (hper : ∀ i, Q (i + m) = Q i)
+    (hseg : ∀ i, (0 : ℂ) ∉ segment ℝ (Q i) (Q (i + 1)))
+    (hfar : ∀ i j, j % m ≠ (i + m - 1) % m → j % m ≠ i % m → j % m ≠ (i + 1) % m →
+      j % m ≠ (i + 2) % m → ∀ s : ℝ, 0 &lt; s → s • Q j ∉ segment ℝ (Q i) (Q (i + 1)))
+    (hpar : ∃ Z : Finset ℂ, ∀ u : ℂ, u ≠ 0 → (∀ z ∈ Z, ∀ s : ℝ, 0 &lt; s → z ≠ s • u) →
+      (∀ i, ∀ s : ℝ, 0 &lt; s → Q i ≠ s • u) →
+      Even ((Finset.range m).filter
+        fun i =&gt; ∃ s : ℝ, 0 &lt; s ∧ s • u ∈ segment ℝ (Q i) (Q (i + 1))).card) : False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Angles.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-924dcb7b97f3853f">
+<h3><a href="#d-924dcb7b97f3853f">EuclideanRips.cycle_le_four</a></h3>
+<p>A planar angular lemma for the links in Section 6 of arXiv:1602.04131: a closed polygon <code>P 0, …, P (m - 1)</code> (indices mod <code>m</code>) in the plane such that no edge passes through the origin, the ray from the origin through a vertex <code>P j</code> meets no edge incident neither to <code>P j</code> nor to one of its two neighbors, and a generic ray from the origin meets an even number of edges, has at most four vertices.</p><pre class="source" tabindex="0"><code>theorem cycle_le_four {m : ℕ} (P : ℕ → E2) (hper : ∀ i, P (i + m) = P i)
+    (hseg : ∀ i, (0 : E2) ∉ segment ℝ (P i) (P (i + 1)))
+    (hfar : ∀ i j, j % m ≠ (i + m - 1) % m → j % m ≠ i % m → j % m ≠ (i + 1) % m →
+      j % m ≠ (i + 2) % m → ∀ s : ℝ, 0 &lt; s → s • P j ∉ segment ℝ (P i) (P (i + 1)))
+    (hpar : ∃ Z : Finset E2, ∀ u : E2, u ≠ 0 → (∀ z ∈ Z, ∀ s : ℝ, 0 &lt; s → z ≠ s • u) →
+      (∀ i, ∀ s : ℝ, 0 &lt; s → P i ≠ s • u) →
+      Even ((Finset.range m).filter
+        fun i =&gt; ∃ s : ℝ, 0 &lt; s ∧ s • u ∈ segment ℝ (P i) (P (i + 1))).card) :
+    m ≤ 4</code></pre>
+<div class="actions">
+<a href="../../results/1602.04131/d-924dcb7b97f3853f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Angles.lean#L202">Source · L202 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/Audit.lean#L234">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1602.04131/">On homotopy types of Euclidean Rips complexes</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1602.04131/">On homotopy types of Euclidean Rips complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/EuclideanRips.AnglesSector/">EuclideanRips.AnglesSector</a><a class="ref" href="../../modules/EuclideanRips.AnglesCount/">EuclideanRips.AnglesCount</a><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span><span class="ref muted">Mathlib.Data.Nat.Periodic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/EuclideanRips.Links/">EuclideanRips.Links</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

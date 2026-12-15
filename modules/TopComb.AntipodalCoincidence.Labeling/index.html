@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.AntipodalCoincidence.Labeling · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Labeling</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Labelings of symmetric triangulations with disjoint antipodal labels</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p>The combinatorial form of the antipodal coincidence theorem used for coverings of spheres (the labeling map of the proof of Corollary 3.3 of arXiv:2509.07247).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.AntipodalCoincidence.Labeling</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/Labeling.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-d64ba0c15ca25fff">
+<h3><a href="#d-d64ba0c15ca25fff">TopComb.AntipodalCoincidence.simplexSkeleton</a></h3>
+<p>The complex of nonempty subsets of <code>I</code> with at most <code>k + 1</code> elements: the <code>k</code>-skeleton of the simplex on <code>I</code> (TauCeti's <code>skeleton</code> of the full simplex, with <code>singleton_mem</code> for every vertex).</p><pre class="source" tabindex="0"><code>def simplexSkeleton (I : Type) (k : ℕ) : AbstractSimplicialComplex I where
+  faces := {σ | σ.Nonempty ∧ σ.card ≤ k + 1}
+  isRelLowerSet_faces := by
+    rintro σ ⟨hne, hcard⟩
+    exact ⟨hne, fun τ hτσ hτ =&gt; ⟨hτ, (Finset.card_le_card hτσ).trans hcard⟩⟩
+  singleton_mem v := ⟨singleton_nonempty v, by simp⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/Labeling.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0252a7f31c350017">
+<h3><a href="#d-0252a7f31c350017">TopComb.AntipodalCoincidence.mem_simplexSkeleton</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_simplexSkeleton {I : Type} {k : ℕ} {σ : Finset I} :
+    σ ∈ simplexSkeleton I k ↔ σ.Nonempty ∧ σ.card ≤ k + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/Labeling.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c35cc073ae7ab94a">
+<h3><a href="#d-c35cc073ae7ab94a">TopComb.AntipodalCoincidence.card_le_of_mem_simplexSkeleton</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_le_of_mem_simplexSkeleton {I : Type} {k : ℕ} {σ : Finset I}
+    (h : σ ∈ simplexSkeleton I k) : σ.card ≤ k + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/Labeling.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bfde28920380da5e">
+<h3><a href="#d-bfde28920380da5e">TopComb.AntipodalCoincidence.exists_card_image_label_ge_of_disjoint</a></h3>
+<p>Labelings with disjoint antipodal labels. Let <code>T</code> be a simplicial complex and <code>c : Sᵈ → |T|</code>, <code>d ≥ 1</code>, a continuous map. If a labeling <code>lab</code> of the vertices with finitely many labels gives disjoint label sets to the supports of <code>c x</code> and <code>c (-x)</code> for every <code>x</code>, then some face of <code>T</code> carries at least <code>⌊d/2⌋ + 2</code> distinct labels.</p><pre class="source" tabindex="0"><code>theorem exists_card_image_label_ge_of_disjoint {d : ℕ} (hd : 1 ≤ d)
+    (T : AbstractSimplicialComplex V) (c : C(Sphere d, T.Realization)) (lab : V → I)
+    (hlab : ∀ x, Disjoint ((c x).1.support.image lab) ((c (-x)).1.support.image lab)) :
+    ∃ τ ∈ T, d / 2 + 2 ≤ (τ.image lab).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/Labeling.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/AntipodalCoincidence.lean#L115">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b8648945d5461b72">
+<h3><a href="#d-b8648945d5461b72">TopComb.AntipodalCoincidence.exists_card_image_label_ge</a></h3>
+<p>Labelings with disjoint antipodal labels, symmetric form. Let <code>T</code> be a simplicial complex, <code>ν</code> a map of its vertices and <code>c : Sᵈ → |T|</code>, <code>d ≥ 1</code>, a continuous map with <code>supp c(-x) = ν (supp c(x))</code>. If a labeling <code>lab</code> of the vertices gives disjoint label sets to every face <code>τ</code> and to <code>ν τ</code>, then some face carries at least <code>⌊d/2⌋ + 2</code> distinct labels.</p><pre class="source" tabindex="0"><code>theorem exists_card_image_label_ge {d : ℕ} (hd : 1 ≤ d) (T : AbstractSimplicialComplex V)
+    (ν : V → V) (c : C(Sphere d, T.Realization))
+    (hc : ∀ x, (c (-x)).1.support = (c x).1.support.image ν) (lab : V → I)
+    (hlab : ∀ τ ∈ T, Disjoint (τ.image lab) ((τ.image ν).image lab)) :
+    ∃ τ ∈ T, d / 2 + 2 ≤ (τ.image lab).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/Labeling.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/AntipodalCoincidence.lean#L120">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2ae8093d9c91275e">
+<h3><a href="#d-2ae8093d9c91275e">TopComb.AntipodalCoincidence.disjoint_image_label_of_dist</a></h3>
+<p>Disjoint antipodal labels from a metric condition. Let vertices be placed on the sphere by <code>w</code> with <code>w (ν v) = -w v</code>, each in the set <code>U (lab v)</code> of its label, where every <code>U i</code> is <code>ε</code>-far from <code>-U i</code>. Then a face of diameter <code>&lt; ε</code> and its image under <code>ν</code> have disjoint label sets.</p><pre class="source" tabindex="0"><code>theorem disjoint_image_label_of_dist {d : ℕ} (ν : V → V) (w : V → Sphere d)
+    (hw : ∀ v, w (ν v) = -w v) (lab : V → I) (U : I → Set (Sphere d))
+    (hU : ∀ v, w v ∈ U (lab v)) {ε : ℝ} (hsep : ∀ i, ∀ x ∈ U i, ∀ y ∈ U i, ε ≤ dist x (-y))
+    {τ : Finset V} (hτ : ∀ v ∈ τ, ∀ v&#39; ∈ τ, dist (w v) (w v&#39;) &lt; ε) :
+    Disjoint (τ.image lab) ((τ.image ν).image lab)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/Labeling.lean#L103">Source · L103 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/AntipodalCoincidence.lean#L125">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-458d01198b97a87a">
+<h3><a href="#d-458d01198b97a87a">TopComb.AntipodalCoincidence.exists_antipodal_sep</a></h3>
+<p>Uniform separation from the antipodes. Finitely many closed subsets of the sphere, none containing a pair of antipodal points, are uniformly far from their antipodes.</p><pre class="source" tabindex="0"><code>theorem exists_antipodal_sep {d : ℕ} (U : I → Set (Sphere d)) (hU : ∀ i, IsClosed (U i))
+    (hfree : ∀ i, ∀ x ∈ U i, -x ∉ U i) :
+    ∃ ε &gt; 0, ∀ i, ∀ x ∈ U i, ∀ y ∈ U i, ε ≤ dist x (-y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/Labeling.lean#L124">Source · L124 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/AntipodalCoincidence.lean#L130">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.AntipodalCoincidence.Theorem/">TopComb.AntipodalCoincidence.Theorem</a><a class="ref" href="../../modules/TopComb.Simplicial.FineSubdivision/">TopComb.Simplicial.FineSubdivision</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.AntipodalCoincidence.Rainbow/">TopComb.AntipodalCoincidence.Rainbow</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

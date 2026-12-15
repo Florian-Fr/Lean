@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.EuclideanDeletedJoin · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">EuclideanDeletedJoin</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The deleted join of <code>ℝ^d</code></h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p>The join <code>X * X</code> of a space with itself (Definition 4.2.3 of J. Matoušek, *Using the Borsuk–Ulam Theorem*) is the quotient of <code>X × X × [0, 1]</code> in which <code>(x, y, 0) ≈ (x', y, 0)</code> and <code>(x, y, 1) ≈ (x, y', 1)</code>; the class of <code>(x, y, t)</code> is written <code>t x ⊕ (1 − t) y</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.EuclideanDeletedJoin</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-89f8b6bd8a7f1ba8">
+<h3><a href="#d-89f8b6bd8a7f1ba8">TopComb.Z2.selfJoinSetoid</a></h3>
+<p>The relation of Definition 4.2.3 of J. Matoušek, *Using the Borsuk–Ulam Theorem*, on <code>X × X × [0, 1]</code>: the parameters agree, the first point matters unless <code>t = 0</code>, and the second point matters unless <code>t = 1</code>.</p><pre class="source" tabindex="0"><code>def selfJoinSetoid : Setoid (X × X × I) where
+  r p q := (p.2.2 : ℝ) = q.2.2 ∧ ((p.2.2 : ℝ) ≠ 0 → p.1 = q.1) ∧ ((p.2.2 : ℝ) ≠ 1 → p.2.1 = q.2.1)
+  iseqv :=
+    { refl := fun _ =&gt; ⟨rfl, fun _ =&gt; rfl, fun _ =&gt; rfl⟩
+      symm := fun h =&gt; ⟨h.1.symm, fun h0 =&gt; (h.2.1 (h.1 ▸ h0)).symm,
+        fun h1 =&gt; (h.2.2 (h.1 ▸ h1)).symm⟩
+      trans := fun h h&#39; =&gt; ⟨h.1.trans h&#39;.1, fun h0 =&gt; (h.2.1 h0).trans (h&#39;.2.1 (h.1 ▸ h0)),
+        fun h1 =&gt; (h.2.2 h1).trans (h&#39;.2.2 (h.1 ▸ h1))⟩ }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89ad0744d2c21b62">
+<h3><a href="#d-89ad0744d2c21b62">TopComb.Z2.SelfJoin</a></h3>
+<p>The join <code>X * X</code> (Definition 4.2.3 of J. Matoušek, *Using the Borsuk–Ulam Theorem*), with the quotient topology.</p><pre class="source" tabindex="0"><code>def SelfJoin [TopologicalSpace X] : Type _ := Quotient (selfJoinSetoid X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6776b78bab99803">
+<h3><a href="#d-e6776b78bab99803">TopComb.Z2.SelfJoin.mk</a></h3>
+<p>The point <code>t x ⊕ (1 − t) y</code> of <code>X * X</code>.</p><pre class="source" tabindex="0"><code>def SelfJoin.mk (x y : X) (t : I) : SelfJoin X := Quotient.mk (selfJoinSetoid X) (x, y, t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a3dae0a808e18239">
+<h3><a href="#d-a3dae0a808e18239">TopComb.Z2.SelfJoin.continuous_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem SelfJoin.continuous_mk :
+    Continuous fun p : X × X × I =&gt; SelfJoin.mk p.1 p.2.1 p.2.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bfe6d9f9339cb2a4">
+<h3><a href="#d-bfe6d9f9339cb2a4">TopComb.Z2.SelfJoin.mk_surjective</a></h3>
+<pre class="source" tabindex="0"><code>theorem SelfJoin.mk_surjective (p : SelfJoin X) : ∃ x y t, SelfJoin.mk x y t = p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89b4b0c4fa0ffac1">
+<h3><a href="#d-89b4b0c4fa0ffac1">TopComb.Z2.swapParams</a></h3>
+<p>The exchange <code>(x, y, t) ↦ (y, x, 1 − t)</code> on <code>X × X × [0, 1]</code>.</p><pre class="source" tabindex="0"><code>def swapParams (p : X × X × I) : X × X × I := (p.2.1, p.1, σ p.2.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c494b913e42c168">
+<h3><a href="#d-5c494b913e42c168">TopComb.Z2.swapParams_rel</a></h3>
+<pre class="source" tabindex="0"><code>theorem swapParams_rel {p q : X × X × I} (h : selfJoinSetoid X p q) :
+    selfJoinSetoid X (swapParams p) (swapParams q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0663ceb9e621c8f">
+<h3><a href="#d-c0663ceb9e621c8f">TopComb.Z2.SelfJoin.swap</a></h3>
+<p>The exchange <code>t x ⊕ (1 − t) y ↦ (1 − t) y ⊕ t x</code> of <code>X * X</code> (Example 5.2.6 of J. Matoušek, *Using the Borsuk–Ulam Theorem*).</p><pre class="source" tabindex="0"><code>def SelfJoin.swap : SelfJoin X → SelfJoin X :=
+  Quotient.map&#39; swapParams fun _ _ =&gt; swapParams_rel</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-29fb4064a82b5a4d">
+<h3><a href="#d-29fb4064a82b5a4d">TopComb.Z2.SelfJoin.swap_mk</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem SelfJoin.swap_mk (x y : X) (t : I) :
+    SelfJoin.swap (SelfJoin.mk x y t) = SelfJoin.mk y x (σ t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40704ad5cce54800">
+<h3><a href="#d-40704ad5cce54800">TopComb.Z2.SelfJoin.swap_involutive</a></h3>
+<pre class="source" tabindex="0"><code>theorem SelfJoin.swap_involutive : Function.Involutive (SelfJoin.swap (X := X))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e154e6803ba4f02">
+<h3><a href="#d-6e154e6803ba4f02">TopComb.Z2.SelfJoin.continuous_swap</a></h3>
+<pre class="source" tabindex="0"><code>theorem SelfJoin.continuous_swap : Continuous (SelfJoin.swap (X := X))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a7e0482089791e0">
+<h3><a href="#d-4a7e0482089791e0">TopComb.Z2.SelfJoin.diag</a></h3>
+<p>The diagonal <code>{½ y ⊕ ½ y}</code> of <code>X * X</code>.</p><pre class="source" tabindex="0"><code>def SelfJoin.diag : Set (SelfJoin X) := {p | ∃ y : X, p = SelfJoin.mk y y ⟨1 / 2, by norm_num⟩}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4507a6e7cbdd1a26">
+<h3><a href="#d-4507a6e7cbdd1a26">TopComb.Z2.SelfJoin.swap_mem_diag</a></h3>
+<pre class="source" tabindex="0"><code>theorem SelfJoin.swap_mem_diag {p : SelfJoin X} (h : p ∈ SelfJoin.diag) :
+    SelfJoin.swap p ∈ SelfJoin.diag</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7989087e1674c26">
+<h3><a href="#d-d7989087e1674c26">TopComb.Z2.EuclideanDeletedJoin</a></h3>
+<p>The deleted join <code>(ℝ^d)^{*2}_Δ = ℝ^d * ℝ^d ∖ {½ y ⊕ ½ y}</code> of Section 5.5 of J. Matoušek, *Using the Borsuk–Ulam Theorem*.</p><pre class="source" tabindex="0"><code>def EuclideanDeletedJoin (d : ℕ) : Type := {p : SelfJoin (E d) // p ∉ SelfJoin.diag}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-670d7f874e56051c">
+<h3><a href="#d-670d7f874e56051c">TopComb.Z2.EuclideanDeletedJoin.pt</a></h3>
+<p>The point of <code>ℝ^d * ℝ^d</code> underlying a point of the deleted join.</p><pre class="source" tabindex="0"><code>def EuclideanDeletedJoin.pt {d : ℕ} (p : EuclideanDeletedJoin d) : SelfJoin (E d) :=
+  Subtype.val (p := fun q : SelfJoin (E d) =&gt; q ∉ SelfJoin.diag) p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af6fe6e5efdc2ee9">
+<h3><a href="#d-af6fe6e5efdc2ee9">TopComb.Z2.EuclideanDeletedJoin.pt_not_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem EuclideanDeletedJoin.pt_not_mem {d : ℕ} (p : EuclideanDeletedJoin d) :
+    p.pt ∉ SelfJoin.diag</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-671651a562c918d4">
+<h3><a href="#d-671651a562c918d4">TopComb.Z2.EuclideanDeletedJoin.continuous_pt</a></h3>
+<pre class="source" tabindex="0"><code>theorem EuclideanDeletedJoin.continuous_pt (d : ℕ) :
+    Continuous (EuclideanDeletedJoin.pt (d := d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f17bdb38d740edf6">
+<h3><a href="#d-f17bdb38d740edf6">TopComb.Z2.EuclideanDeletedJoin.swap</a></h3>
+<p>The exchange of the two factors on the deleted join.</p><pre class="source" tabindex="0"><code>def EuclideanDeletedJoin.swap {d : ℕ} (p : EuclideanDeletedJoin d) : EuclideanDeletedJoin d :=
+  (⟨SelfJoin.swap p.pt, fun h =&gt; p.pt_not_mem (by
+    simpa [SelfJoin.swap_involutive p.pt] using SelfJoin.swap_mem_diag h)⟩ :
+    {q : SelfJoin (E d) // q ∉ SelfJoin.diag})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1d080232ce00977">
+<h3><a href="#d-e1d080232ce00977">TopComb.Z2.EuclideanDeletedJoin.swap_involutive</a></h3>
+<pre class="source" tabindex="0"><code>theorem EuclideanDeletedJoin.swap_involutive (d : ℕ) :
+    Function.Involutive (EuclideanDeletedJoin.swap (d := d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd5659b0cab39d04">
+<h3><a href="#d-cd5659b0cab39d04">TopComb.Z2.EuclideanDeletedJoin.continuous_swap</a></h3>
+<pre class="source" tabindex="0"><code>theorem EuclideanDeletedJoin.continuous_swap (d : ℕ) :
+    Continuous (EuclideanDeletedJoin.swap (d := d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1322b8be840a46ab">
+<h3><a href="#d-1322b8be840a46ab">TopComb.Z2.EuclideanDeletedJoin.pt_neg_one_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem EuclideanDeletedJoin.pt_neg_one_smul {d : ℕ} (p : EuclideanDeletedJoin d) :
+    ((-1 : ℤˣ) • p).pt = SelfJoin.swap p.pt</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-696a2afeb5fe33eb">
+<h3><a href="#d-696a2afeb5fe33eb">TopComb.Z2.joinTestParams</a></h3>
+<p>The test map <code>(x, y, t) ↦ (2t − 1, t x − (1 − t) y)</code> on <code>ℝ^d × ℝ^d × [0, 1]</code>.</p><pre class="source" tabindex="0"><code>def joinTestParams {d : ℕ} (p : E d × E d × I) : Fin (d + 1) → ℝ :=
+  Fin.cons (2 * (p.2.2 : ℝ) - 1) fun i =&gt; (p.2.2 : ℝ) * p.1 i - (1 - (p.2.2 : ℝ)) * p.2.1 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0514ed6e7384077c">
+<h3><a href="#d-0514ed6e7384077c">TopComb.Z2.continuous_joinTestParams</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_joinTestParams (d : ℕ) : Continuous (joinTestParams (d := d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f445fbf634cc7c9b">
+<h3><a href="#d-f445fbf634cc7c9b">TopComb.Z2.joinTestParams_rel</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinTestParams_rel {d : ℕ} {p q : E d × E d × I} (h : selfJoinSetoid (E d) p q) :
+    joinTestParams p = joinTestParams q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6d799bdb2442f4d">
+<h3><a href="#d-c6d799bdb2442f4d">TopComb.Z2.joinTest</a></h3>
+<p>The test map <code>t x ⊕ (1 − t) y ↦ (2t − 1, t x − (1 − t) y)</code> on <code>ℝ^d * ℝ^d</code>.</p><pre class="source" tabindex="0"><code>def joinTest {d : ℕ} : SelfJoin (E d) → Fin (d + 1) → ℝ :=
+  Quotient.lift joinTestParams fun _ _ =&gt; joinTestParams_rel</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76249c8ed8b620c7">
+<h3><a href="#d-76249c8ed8b620c7">TopComb.Z2.continuous_joinTest</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_joinTest (d : ℕ) : Continuous (joinTest (d := d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c4c4e39082e314b">
+<h3><a href="#d-5c4c4e39082e314b">TopComb.Z2.joinTest_mk</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem joinTest_mk {d : ℕ} (x y : E d) (t : I) :
+    joinTest (SelfJoin.mk x y t) = joinTestParams (x, y, t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c226dd64e0c27a3">
+<h3><a href="#d-1c226dd64e0c27a3">TopComb.Z2.joinTest_swap</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinTest_swap {d : ℕ} (p : SelfJoin (E d)) : joinTest (SelfJoin.swap p) = -joinTest p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc7b53640b0f6b52">
+<h3><a href="#d-dc7b53640b0f6b52">TopComb.Z2.joinTest_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinTest_ne_zero {d : ℕ} {p : SelfJoin (E d)} (hp : p ∉ SelfJoin.diag) :
+    joinTest p ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b009b5653bff75a3">
+<h3><a href="#d-b009b5653bff75a3">TopComb.Z2.indexLE_euclideanDeletedJoin</a></h3>
+<p>The deleted join of <code>ℝ^d</code> has index at most <code>d</code> (Lemma 5.5.4 of J. Matoušek, *Using the Borsuk–Ulam Theorem*): <code>t x ⊕ (1 − t) y ↦ (2t − 1, t x − (1 − t) y)</code> is an odd map to <code>ℝ^{d+1} ∖ 0</code>.</p><pre class="source" tabindex="0"><code>theorem indexLE_euclideanDeletedJoin (d : ℕ) : IndexLE (EuclideanDeletedJoin d) d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L238">Source · L238 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/DeletedProductJoin.lean#L47">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-721247b02dfcee14">
+<h3><a href="#d-721247b02dfcee14">TopComb.Z2.ind_euclideanDeletedJoin_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem ind_euclideanDeletedJoin_le (d : ℕ) : ind (EuclideanDeletedJoin d) ≤ d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L244">Source · L244 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/DeletedProductJoin.lean#L52">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f6fc54d0a7814f7a">
+<h3><a href="#d-f6fc54d0a7814f7a">TopComb.Z2.euclideanDeletedJoinToSphere</a></h3>
+<p>The <code>ℤ₂</code>-map <code>(ℝ^d)^{*2}_Δ → S^d</code> of Lemma 5.5.4 of J. Matoušek, *Using the Borsuk–Ulam Theorem*: the normalized test map.</p><pre class="source" tabindex="0"><code>def euclideanDeletedJoinToSphere (d : ℕ) : EquivariantMap ℤˣ (EuclideanDeletedJoin d) (Sphere d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EuclideanDeletedJoin.lean#L249">Source · L249 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/DeletedProductJoin.lean#L57">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.Use/">TopComb.Index.Use</a><span class="ref muted">Mathlib.Topology.UnitInterval</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/UsingBorsukUlam.Chapter5/">UsingBorsukUlam.Chapter5</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

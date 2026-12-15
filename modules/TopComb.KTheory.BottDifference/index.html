@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.KTheory.BottDifference · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BottDifference</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Difference classes of maps agreeing on a subspace</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Cohomological index and obstruction theory</a></div>
+<p>Two maps <code>f, g : Y → X</code> which agree on <code>A ⊆ Y</code> induce a homomorphism <code>K(X) → K(Y, A)</code>: a projection <code>P</code> gives the difference element <code>(f*P, g*P, id)</code>. This is the difference-element construction of Atiyah, *K-Theory*, §2.6. It supplies the injectivity half of the product Bott isomorphism (<code>KTheory/Bott.lean</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.KTheory.BottDifference</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BottDifference.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f57d8d88f76aba53">
+<h3><a href="#d-f57d8d88f76aba53">TopComb.KTheory.Triple.difference</a></h3>
+<p>The difference element of a projection family and two maps agreeing on the subspace.</p><pre class="source" tabindex="0"><code>def difference {ι : Type*} [Fintype ι] (P : C(X, Matrix ι ι ℂ))
+    (hP : ∀ x, P x * P x = P x) (hPsa : ∀ x, (P x)ᴴ = P x) : Triple Y A ι ι where
+  p y := P (f y)
+  q y := P (g y)
+  v a := P (f a)
+  continuous_p := P.continuous.comp f.continuous
+  continuous_q := P.continuous.comp g.continuous
+  continuous_v := (P.continuous.comp f.continuous).comp continuous_subtype_val
+  p_mul_self y := hP (f y)
+  p_conjTranspose y := hPsa (f y)
+  q_mul_self y := hP (g y)
+  q_conjTranspose y := hPsa (g y)
+  v_left a := by rw [hPsa, hP]
+  v_right a := by rw [hPsa, hP, hfg a.2]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BottDifference.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-888f62f98455cdcd">
+<h3><a href="#d-888f62f98455cdcd">TopComb.KTheory.Proj.difference</a></h3>
+<p>The relative difference of two pullbacks which agree on the specified subspace.</p><pre class="source" tabindex="0"><code>def difference {n : ℕ} (P : Proj X n) : Triple Y A (Fin n) (Fin n) :=
+  Triple.difference f g hfg P.toFun P.mul_self P.conjTranspose_eq</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BottDifference.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3646b987354a5d8">
+<h3><a href="#d-e3646b987354a5d8">TopComb.KTheory.Proj.difference_iso</a></h3>
+<pre class="source" tabindex="0"><code>theorem difference_iso {n m : ℕ} {P : Proj X n} {Q : Proj X m}
+    (h : MvNEquiv P Q) : (P.difference f g hfg).Iso (Q.difference f g hfg)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BottDifference.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ee5cdba37171f7a">
+<h3><a href="#d-4ee5cdba37171f7a">TopComb.KTheory.Proj.difference_blockSum</a></h3>
+<pre class="source" tabindex="0"><code>theorem difference_blockSum {n m : ℕ} (P : Proj X n) (Q : Proj X m) :
+    (P.blockSum Q).difference f g hfg =
+      ((P.difference f g hfg).sum (Q.difference f g hfg)).reindex
+        finSumFinEquiv finSumFinEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BottDifference.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4352d4dede2eb3a">
+<h3><a href="#d-a4352d4dede2eb3a">TopComb.KTheory.Proj.difference_isTrivial</a></h3>
+<pre class="source" tabindex="0"><code>theorem difference_isTrivial {n : ℕ} (P : Proj X n) (h : ∀ y, P (f y) = P (g y)) :
+    (P.difference f g hfg).IsTrivial</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BottDifference.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad198a4dd88ae2de">
+<h3><a href="#d-ad198a4dd88ae2de">TopComb.KTheory.Vect.difference</a></h3>
+<p>The difference of pullbacks on the monoid of projection classes.</p><pre class="source" tabindex="0"><code>def Vect.difference : Vect X →+ KRel Y A where
+  toFun := Quotient.lift (fun P =&gt; (P.2.difference f g hfg).cls)
+    (fun _ _ h =&gt; Triple.cls_eq_of_iso (Proj.difference_iso f g hfg h))
+  map_zero&#39; := Triple.cls_eq_zero_of_isTrivial
+    ((Proj.zero X 0).difference_isTrivial f g hfg fun _ =&gt; rfl)
+  map_add&#39; a b := by
+    induction a using Vect.ind with
+    | h n P =&gt;
+      induction b using Vect.ind with
+      | h m Q =&gt;
+        change ((P.blockSum Q).difference f g hfg).cls =
+          (P.difference f g hfg).cls + (Q.difference f g hfg).cls
+        rw [Proj.difference_blockSum, ← Triple.cls_sum]
+        exact Triple.cls_eq_of_iso (Triple.iso_reindex _ _ _).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BottDifference.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b521e82afd2a3f23">
+<h3><a href="#d-b521e82afd2a3f23">TopComb.KTheory.differenceHom</a></h3>
+<p>The relative difference homomorphism for maps agreeing on a subspace (Atiyah, *K-Theory*, §2.6).</p><pre class="source" tabindex="0"><code>def differenceHom : K X →+ KRel Y A := GrothendieckAddGroup.lift (Vect.difference f g hfg)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BottDifference.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a67e7ad925b9e339">
+<h3><a href="#d-a67e7ad925b9e339">TopComb.KTheory.differenceHom_toK</a></h3>
+<pre class="source" tabindex="0"><code>theorem differenceHom_toK {n : ℕ} (P : Proj X n) :
+    differenceHom f g hfg P.toK = (P.difference f g hfg).cls</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BottDifference.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6e4f09272292fcf">
+<h3><a href="#d-b6e4f09272292fcf">TopComb.KTheory.differenceHom_ofReindex</a></h3>
+<pre class="source" tabindex="0"><code>theorem differenceHom_ofReindex {ι : Type*} [Fintype ι] (e : ι ≃ Fin (Fintype.card ι))
+    (P : C(X, Matrix ι ι ℂ)) (hP : ∀ x, P x * P x = P x)
+    (hPsa : ∀ x, (P x)ᴴ = P x) :
+    differenceHom f g hfg (Proj.ofReindex e P P.continuous hP hPsa).toK =
+      (Triple.difference f g hfg P hP hPsa).cls</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BottDifference.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d188c33dad70440">
+<h3><a href="#d-8d188c33dad70440">TopComb.KTheory.differenceHom_eq_zero_of_pull</a></h3>
+<pre class="source" tabindex="0"><code>theorem differenceHom_eq_zero_of_pull (p : C(X, Z)) (h : p.comp f = p.comp g) (a : K Z) :
+    differenceHom f g hfg (pull p a) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BottDifference.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f291a4e66c5524b9">
+<h3><a href="#d-f291a4e66c5524b9">TopComb.KTheory.differenceHom_mul_pull</a></h3>
+<pre class="source" tabindex="0"><code>theorem differenceHom_mul_pull (p : C(X, Z)) (h : p.comp f = p.comp g)
+    (a : K Z) (b : K X) :
+    differenceHom f g hfg (pull p a * b) = pull (p.comp f) a • differenceHom f g hfg b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BottDifference.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/KTheoryBott.lean#L20">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.KTheory.Relative/">TopComb.KTheory.Relative</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.KTheory.Bott/">TopComb.KTheory.Bott</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

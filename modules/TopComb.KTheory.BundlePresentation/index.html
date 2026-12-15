@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.KTheory.BundlePresentation · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BundlePresentation</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Projection presentations of finite-rank complex bundles</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Cohomological index and obstruction theory</a></div>
+<p>A finite-rank bundle core has a fixed rank, even over a disconnected base. A projection presentation consists of bundle maps into and out of a trivial bundle whose composites are the identity and the given projection. Thus its fibres identify with the ranges of that projection. Every complex finite-rank core over a compact Hausdorff space has such a presentation, by the complement theorem and Kaplansky's orthogonal projection formula (Atiyah, *K-Theory*, §1.4; Hatcher, *Vector Bundles and…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.KTheory.BundlePresentation</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e5c9528d6ef2c435">
+<h3><a href="#d-e5c9528d6ef2c435">TopComb.KTheory.BundleBridge.homMatrix</a></h3>
+<p>The matrix family of a bundle map between trivial complex bundle cores.</p><pre class="source" tabindex="0"><code>def homMatrix {N M : ℕ} (f : trivial ℂ X N ⟶ trivial ℂ X M) :
+    C(X, Matrix (Fin M) (Fin N) ℂ) where
+  toFun x := LinearMap.toMatrix&#39; (f.fiberMap x).toLinearMap
+  continuous_toFun := by
+    refine continuous_pi fun i =&gt; continuous_pi fun j =&gt; ?_
+    have hs : Continuous fun x : X =&gt;
+        (⟨x, Pi.single j 1⟩ : (trivial ℂ X N).core.TotalSpace) :=
+      continuous_trivial_iff.2 ⟨continuous_id, continuous_const⟩
+    exact (continuous_apply i).comp ((continuous_fiberMap_trivial f).comp hs)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6efa852f768b42dd">
+<h3><a href="#d-6efa852f768b42dd">TopComb.KTheory.BundleBridge.homMatrix_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem homMatrix_apply {N M : ℕ} (f : trivial ℂ X N ⟶ trivial ℂ X M) (x : X) :
+    homMatrix f x = LinearMap.toMatrix&#39; (f.fiberMap x).toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b778cbb1bbd3157b">
+<h3><a href="#d-b778cbb1bbd3157b">TopComb.KTheory.BundleBridge.homMatrix_id</a></h3>
+<pre class="source" tabindex="0"><code>theorem homMatrix_id (N : ℕ) (x : X) : homMatrix (𝟙 (trivial ℂ X N)) x = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a2e2a13cb75ec1c0">
+<h3><a href="#d-a2e2a13cb75ec1c0">TopComb.KTheory.BundleBridge.homMatrix_comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem homMatrix_comp {N M L : ℕ} (f : trivial ℂ X N ⟶ trivial ℂ X M)
+    (g : trivial ℂ X M ⟶ trivial ℂ X L) (x : X) :
+    homMatrix (f ≫ g) x = homMatrix g x * homMatrix f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-117a6905fa2ea6a8">
+<h3><a href="#d-117a6905fa2ea6a8">TopComb.KTheory.BundleBridge.matrixHom</a></h3>
+<p>A continuous matrix family defines a morphism between trivial bundle cores.</p><pre class="source" tabindex="0"><code>def matrixHom {N M : ℕ} (a : C(X, Matrix (Fin M) (Fin N) ℂ)) :
+    trivial ℂ X N ⟶ trivial ℂ X M :=
+  toTrivial (fun x =&gt; (Matrix.toLin&#39; (a x)).toContinuousLinearMap) (by
+    refine continuous_pi fun i =&gt; ?_
+    change Continuous fun p : (trivial ℂ X N).core.TotalSpace =&gt;
+      ∑ j, a p.proj i j * p.2 j
+    exact continuous_finsetSum _ fun j _ =&gt;
+      (((continuous_apply j).comp ((continuous_apply i).comp
+        (a.continuous.comp (FiberBundle.continuous_proj _ _)))).mul
+        ((continuous_apply j).comp continuous_trivial_snd)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d8251c7497506ecd">
+<h3><a href="#d-d8251c7497506ecd">TopComb.KTheory.BundleBridge.fiberMap_matrixHom</a></h3>
+<pre class="source" tabindex="0"><code>theorem fiberMap_matrixHom {N M : ℕ} (a : C(X, Matrix (Fin M) (Fin N) ℂ)) (x : X) :
+    (matrixHom a).fiberMap x = (Matrix.toLin&#39; (a x)).toContinuousLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5e7a20106a8e6bed">
+<h3><a href="#d-5e7a20106a8e6bed">TopComb.KTheory.BundleBridge.homMatrix_matrixHom</a></h3>
+<pre class="source" tabindex="0"><code>theorem homMatrix_matrixHom {N M : ℕ} (a : C(X, Matrix (Fin M) (Fin N) ℂ)) :
+    homMatrix (matrixHom a) = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ebf329519ebf8d7">
+<h3><a href="#d-9ebf329519ebf8d7">TopComb.KTheory.BundleBridge.homMatrix_injective</a></h3>
+<p>Matrix families determine morphisms between trivial bundle cores.</p><pre class="source" tabindex="0"><code>theorem homMatrix_injective {N M : ℕ} :
+    Function.Injective (homMatrix (X := X) (N := N) (M := M))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a929597efb4d4ed6">
+<h3><a href="#d-a929597efb4d4ed6">TopComb.KTheory.BundleBridge.SplitPresentation</a></h3>
+<p>A bundle presented as a direct summand of a finite trivial bundle.</p><pre class="source" tabindex="0"><code>structure SplitPresentation (A : FiniteRankBundleCore ℂ X) (N : ℕ) where
+   
+  inclusion : A ⟶ trivial ℂ X N
+   
+  retraction : trivial ℂ X N ⟶ A
+   
+  inclusion_retraction : inclusion ≫ retraction = 𝟙 A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fcfa6fad26736934">
+<h3><a href="#d-fcfa6fad26736934">TopComb.KTheory.BundleBridge.SplitPresentation.idempotent</a></h3>
+<p>The continuous idempotent matrix family of a split presentation.</p><pre class="source" tabindex="0"><code>def idempotent (s : SplitPresentation A N) : IdemFamily X (Fin N) :=
+  ⟨homMatrix (s.retraction ≫ s.inclusion), fun x =&gt; by
+    rw [← homMatrix_comp, Category.assoc, ← Category.assoc s.inclusion,
+      s.inclusion_retraction, Category.id_comp]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5edfc39718531fe9">
+<h3><a href="#d-5edfc39718531fe9">TopComb.KTheory.BundleBridge.SplitPresentation.idempotent_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem idempotent_apply (s : SplitPresentation A N) (x : X) :
+    s.idempotent x = homMatrix (s.retraction ≫ s.inclusion) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f902cf29c241c857">
+<h3><a href="#d-f902cf29c241c857">TopComb.KTheory.BundleBridge.SplitPresentation.ofIso</a></h3>
+<p>Transport a split presentation across an isomorphism of bundle cores.</p><pre class="source" tabindex="0"><code>def ofIso (s : SplitPresentation A N) (e : D ≅ A) : SplitPresentation D N where
+  inclusion := e.hom ≫ s.inclusion
+  retraction := s.retraction ≫ e.inv
+  inclusion_retraction := by
+    rw [Category.assoc, ← Category.assoc s.inclusion, s.inclusion_retraction,
+      Category.id_comp, e.hom_inv_id]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-395a0d69a9915a1c">
+<h3><a href="#d-395a0d69a9915a1c">TopComb.KTheory.BundleBridge.SplitPresentation.equivalent</a></h3>
+<p>Two presentations of the same bundle give algebraically equivalent idempotent families.</p><pre class="source" tabindex="0"><code>theorem equivalent (s : SplitPresentation A N) (t : SplitPresentation A M) :
+    s.idempotent.Equivalent t.idempotent</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1f456fbba8d965f">
+<h3><a href="#d-c1f456fbba8d965f">TopComb.KTheory.BundleBridge.SplitPresentation.projection</a></h3>
+<p>The orthogonal projection with the range of the split idempotent.</p><pre class="source" tabindex="0"><code>def projection (s : SplitPresentation A N) : Proj X N :=
+  ⟨s.idempotent.kaplansky.toFun, s.idempotent.kaplansky.mul_self,
+    s.idempotent.kaplansky_conjTranspose⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5a55534bde57c3f">
+<h3><a href="#d-a5a55534bde57c3f">TopComb.KTheory.BundleBridge.SplitPresentation.projection_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem projection_apply (s : SplitPresentation A N) (x : X) :
+    s.projection x = IdemFamily.kapProj (s.idempotent x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12417189f3b78727">
+<h3><a href="#d-12417189f3b78727">TopComb.KTheory.BundleBridge.ProjectionPresentation</a></h3>
+<p>A projection presentation is a splitting by continuous bundle maps. Its two identities identify the given bundle with the range bundle of the projection.</p><pre class="source" tabindex="0"><code>structure ProjectionPresentation (A : FiniteRankBundleCore ℂ X) {N : ℕ} (P : Proj X N)
+    extends SplitPresentation A N where
+   
+  retraction_inclusion : retraction ≫ inclusion = matrixHom P.toFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5aeaf61b2019517">
+<h3><a href="#d-b5aeaf61b2019517">TopComb.KTheory.BundleBridge.SplitPresentation.orthogonalPresentation</a></h3>
+<p>Replacing a split idempotent by its orthogonal range projection preserves the presented bundle (Atiyah, *K-Theory*, §1.4).</p><pre class="source" tabindex="0"><code>def orthogonalPresentation (s : SplitPresentation A N) :
+    ProjectionPresentation A s.projection</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-026d377d9075e334">
+<h3><a href="#d-026d377d9075e334">TopComb.KTheory.BundleBridge.exists_projectionPresentation</a></h3>
+<p>Every fixed-rank complex bundle core on a compact Hausdorff space admits a projection presentation (Atiyah, *K-Theory*, §1.4; Hatcher, *Vector Bundles and K-Theory*, Chapter 1).</p><pre class="source" tabindex="0"><code>theorem exists_projectionPresentation [CompactSpace X] [T2Space X]
+    (A : FiniteRankBundleCore ℂ X) :
+    ∃ (N : ℕ) (P : Proj X N), Nonempty (ProjectionPresentation A P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/BundlePresentation.lean#L203">Source · L203 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/KTheoryBundle.lean#L19">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.KTheory.Clutching.Class/">TopComb.KTheory.Clutching.Class</a><span class="ref muted">TauCeti.Topology.VectorBundle.FiniteRank.Complement</span><span class="ref muted">Mathlib.LinearAlgebra.Matrix.ToLin</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.KTheory.BundleClass/">TopComb.KTheory.BundleClass</a><a class="ref" href="../../modules/TopComb.KTheory.BundleRange/">TopComb.KTheory.BundleRange</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

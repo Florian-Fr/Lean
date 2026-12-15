@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PaperLib.AlgebraicTopology.SimplicialComplex.Sperner · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
 <link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../static/site.css">
 <script defer src="../../static/site.js"></script>
+<link rel="stylesheet" href="../../static/temml.css">
 </head>
 <body data-base="../../">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,201 +23,202 @@
 </nav>
 </div></header>
 <main id="main"><div class="page wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span>/</span>Sperner</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Sperner</span></nav>
 <div class="columns"><article>
-<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
-<h1>Pseudomanifold Sperner Parity, Sperner&#39;s Lemma, and Closed-Cover Intersection</h1>
-<p>Panchromatic simplices, Sperner doors, and Sperner grid colorings; general door-counting Sperner parity reduction on finite weak $d$-pseudomanifolds; the strong odd-parity form of Sperner&#39;s lemma on the Freudenthal–Kuhn complex $\mathcal{K}_{d, N}$; the closed Sperner cover intersection theorem on the standard geometric $d$-simplex $\Delta^d$; and concrete $V_{1, 2}$ separation witnesses.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<span class="eyebrow">PaperLib (vendored) &nbsp; / &nbsp; Module</span>
+<h1>Pseudomanifold Sperner Parity, Sperner's Lemma, and Closed-Cover Intersection</h1>
+
+<p class="provenance">Vendored unmodified from PaperLib, Google DeepMind’s formal-papers (Apache License 2.0). <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/NOTICE">NOTICE ↗</a></p><p>Panchromatic simplices, Sperner doors, and Sperner grid colorings; general door-counting Sperner parity reduction on finite weak <math alttext="d"><mi>d</mi></math>-pseudomanifolds; the strong odd-parity form of Sperner's lemma on the Freudenthal–Kuhn complex <math alttext="\mathcal{K}_{d, N}"><msub><mi class="mathcal">𝒦</mi><mrow><mi>d</mi><mo separator="true">,</mo><mi>N</mi></mrow></msub></math>; the closed Sperner cover intersection theorem on the standard geometric <math alttext="d"><mi>d</mi></math>-simplex <math alttext="\Delta^d"><msup><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>d</mi></msup></math>; and concrete <math alttext="V_{1, 2}"><msub><mi>V</mi><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn></mrow></msub></math> separation witnesses.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
 <pre tabindex="0"><code>import PaperLib.AlgebraicTopology.SimplicialComplex.Sperner</code></pre></div>
-<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean">View module source ↗</a></p>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean">View module source ↗</a></p>
 <h2>Declarations</h2>
 <p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
 <label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e2bf44ec0be4dcd5">
 <h3><a href="#d-e2bf44ec0be4dcd5">IsPanchromatic</a></h3>
-<p>A finite subset $\sigma \subseteq \iota$ is $c$-panchromatic for a coloring $c : \iota \to \mathrm{Fin}(d + 1)$ if $\lvert\sigma\rvert = d + 1$ and $c(\sigma) = \mathrm{Fin}(d + 1)$.</p><pre class="source" tabindex="0"><code>def IsPanchromatic {ι : Type*} (d : ℕ) (c : ι → Fin (d + 1)) (σ : Finset ι) : Prop :=
+<p>A finite subset <math alttext="\sigma \subseteq \iota"><mrow><mi>σ</mi><mo>⊆</mo><mi>ι</mi></mrow></math> is <math alttext="c"><mi>c</mi></math>-panchromatic for a coloring <math alttext="c : \iota \to \mathrm{Fin}(d + 1)"><mrow><mi>c</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>ι</mi><mo>→</mo><mpadded lspace="0"><mi>Fin</mi></mpadded><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> if <math alttext="\lvert\sigma\rvert = d + 1"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">|</mo><mi>σ</mi><mo fence="true" form="postfix" stretchy="false">|</mo></mrow><mo>=</mo><mi>d</mi><mo>+</mo><mn>1</mn></mrow></math> and <math alttext="c(\sigma) = \mathrm{Fin}(d + 1)"><mrow><mi>c</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>σ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mpadded lspace="0"><mi>Fin</mi></mpadded><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</p><pre class="source" tabindex="0"><code>def IsPanchromatic {ι : Type*} (d : ℕ) (c : ι → Fin (d + 1)) (σ : Finset ι) : Prop :=
   σ.card = d + 1 ∧ c &#39;&#39; (σ : Set ι) = Set.univ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L47">Source · L47 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-affaf1dd1952d3af">
 <h3><a href="#d-affaf1dd1952d3af">isPanchromatic_def</a></h3>
-<p>Definitional characterization of IsPanchromatic d c σ.</p><pre class="source" tabindex="0"><code>theorem isPanchromatic_def {ι : Type*} (d : ℕ) (c : ι → Fin (d + 1)) (σ : Finset ι) :
+<p>Definitional characterization of <code>IsPanchromatic d c σ</code>.</p><pre class="source" tabindex="0"><code>theorem isPanchromatic_def {ι : Type*} (d : ℕ) (c : ι → Fin (d + 1)) (σ : Finset ι) :
     IsPanchromatic d c σ ↔ σ.card = d + 1 ∧ c &#39;&#39; (σ : Set ι) = Set.univ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L51">Source · L51 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-db3ad451f2ba73b8">
 <h3><a href="#d-db3ad451f2ba73b8">isPanchromatic_iff</a></h3>
-<p>Characterization of IsPanchromatic d c σ: σ has cardinality d + 1 and its image under c is all of Fin (d + 1).</p><pre class="source" tabindex="0"><code>theorem isPanchromatic_iff {ι : Type*} {d : ℕ} {c : ι → Fin (d + 1)} {σ : Finset ι} :
+<p>Characterization of <code>IsPanchromatic d c σ</code>: <code>σ</code> has cardinality <code>d + 1</code> and its image under <code>c</code> is all of <code>Fin (d + 1)</code>.</p><pre class="source" tabindex="0"><code>theorem isPanchromatic_iff {ι : Type*} {d : ℕ} {c : ι → Fin (d + 1)} {σ : Finset ι} :
     IsPanchromatic d c σ ↔ σ.card = d + 1 ∧ c &#39;&#39; (σ : Set ι) = Set.univ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L57">Source · L57 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-b66411e519096314">
 <h3><a href="#d-b66411e519096314">IsPanchromatic.card_eq</a></h3>
-<p>Every $c$-panchromatic subset has cardinality $d + 1$.</p><pre class="source" tabindex="0"><code>theorem IsPanchromatic.card_eq {ι : Type*} {d : ℕ} {c : ι → Fin (d + 1)} {σ : Finset ι}
+<p>Every <math alttext="c"><mi>c</mi></math>-panchromatic subset has cardinality <math alttext="d + 1"><mrow><mi>d</mi><mo>+</mo><mn>1</mn></mrow></math>.</p><pre class="source" tabindex="0"><code>theorem IsPanchromatic.card_eq {ι : Type*} {d : ℕ} {c : ι → Fin (d + 1)} {σ : Finset ι}
     (h : IsPanchromatic d c σ) : σ.card = d + 1</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L61">Source · L61 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-3e661e807bf21782">
 <h3><a href="#d-3e661e807bf21782">IsPanchromatic.exists_mem_color_eq</a></h3>
-<p>For a $c$-panchromatic subset $\sigma$ and any color $i \in \mathrm{Fin}(d + 1)$, there exists $x \in \sigma$ with $c(x) = i$.</p><pre class="source" tabindex="0"><code>theorem IsPanchromatic.exists_mem_color_eq {ι : Type*} {d : ℕ} {c : ι → Fin (d + 1)}
+<p>For a <math alttext="c"><mi>c</mi></math>-panchromatic subset <math alttext="\sigma"><mi>σ</mi></math> and any color <math alttext="i \in \mathrm{Fin}(d + 1)"><mrow><mi>i</mi><mo>∈</mo><mpadded lspace="0"><mi>Fin</mi></mpadded><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, there exists <math alttext="x \in \sigma"><mrow><mi>x</mi><mo>∈</mo><mi>σ</mi></mrow></math> with <math alttext="c(x) = i"><mrow><mi>c</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>i</mi></mrow></math>.</p><pre class="source" tabindex="0"><code>theorem IsPanchromatic.exists_mem_color_eq {ι : Type*} {d : ℕ} {c : ι → Fin (d + 1)}
     {σ : Finset ι} (h : IsPanchromatic d c σ) (i : Fin (d + 1)) :
     ∃ x ∈ σ, c x = i</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L66">Source · L66 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-0e67e90aa1304c6a">
 <h3><a href="#d-0e67e90aa1304c6a">IsSpernerDoor</a></h3>
-<p>A finite subset $\rho \subseteq \iota$ is a $c$-Sperner door for a coloring $c : \iota \to \mathrm{Fin}(d + 1)$ if $\lvert\rho\rvert = d$ and $c(\rho) = \mathrm{Fin}(d + 1) \setminus \{d\}$ (where Fin.last d is the top color).</p><pre class="source" tabindex="0"><code>def IsSpernerDoor {ι : Type*} (d : ℕ) (c : ι → Fin (d + 1)) (ρ : Finset ι) : Prop :=
+<p>A finite subset <math alttext="\rho \subseteq \iota"><mrow><mi>ρ</mi><mo>⊆</mo><mi>ι</mi></mrow></math> is a <math alttext="c"><mi>c</mi></math>-Sperner door for a coloring <math alttext="c : \iota \to \mathrm{Fin}(d + 1)"><mrow><mi>c</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>ι</mi><mo>→</mo><mpadded lspace="0"><mi>Fin</mi></mpadded><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> if <math alttext="\lvert\rho\rvert = d"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">|</mo><mi>ρ</mi><mo fence="true" form="postfix" stretchy="false">|</mo></mrow><mo>=</mo><mi>d</mi></mrow></math> and <math alttext="c(\rho) = \mathrm{Fin}(d + 1) \setminus \{d\}"><mrow><mi>c</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ρ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mpadded lspace="0"><mi>Fin</mi></mpadded><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>∖</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math> (where <code>Fin.last d</code> is the top color).</p><pre class="source" tabindex="0"><code>def IsSpernerDoor {ι : Type*} (d : ℕ) (c : ι → Fin (d + 1)) (ρ : Finset ι) : Prop :=
   ρ.card = d ∧ c &#39;&#39; (ρ : Set ι) = Set.univ \ {Fin.last d}</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L75">Source · L75 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-bbf38f2105fd34b0">
 <h3><a href="#d-bbf38f2105fd34b0">isSpernerDoor_def</a></h3>
-<p>Definitional characterization of IsSpernerDoor d c ρ.</p><pre class="source" tabindex="0"><code>theorem isSpernerDoor_def {ι : Type*} (d : ℕ) (c : ι → Fin (d + 1)) (ρ : Finset ι) :
+<p>Definitional characterization of <code>IsSpernerDoor d c ρ</code>.</p><pre class="source" tabindex="0"><code>theorem isSpernerDoor_def {ι : Type*} (d : ℕ) (c : ι → Fin (d + 1)) (ρ : Finset ι) :
     IsSpernerDoor d c ρ ↔ ρ.card = d ∧ c &#39;&#39; (ρ : Set ι) = Set.univ \ {Fin.last d}</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L79">Source · L79 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-c1d7684f36ece28e">
 <h3><a href="#d-c1d7684f36ece28e">isSpernerDoor_iff</a></h3>
-<p>Characterization of IsSpernerDoor d c ρ: ρ has cardinality d and its image under c is Set.univ \ {Fin.last d}.</p><pre class="source" tabindex="0"><code>theorem isSpernerDoor_iff {ι : Type*} {d : ℕ} {c : ι → Fin (d + 1)} {ρ : Finset ι} :
+<p>Characterization of <code>IsSpernerDoor d c ρ</code>: <code>ρ</code> has cardinality <code>d</code> and its image under <code>c</code> is <code>Set.univ \ {Fin.last d}</code>.</p><pre class="source" tabindex="0"><code>theorem isSpernerDoor_iff {ι : Type*} {d : ℕ} {c : ι → Fin (d + 1)} {ρ : Finset ι} :
     IsSpernerDoor d c ρ ↔ ρ.card = d ∧ c &#39;&#39; (ρ : Set ι) = Set.univ \ {Fin.last d}</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L85">Source · L85 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-96b3afde52330ded">
 <h3><a href="#d-96b3afde52330ded">IsSpernerColoring</a></h3>
-<p>A coloring $c : V_{d, N} \to \mathrm{Fin}(d + 1)$ is a Sperner coloring if $w_N(z)(c(z)) &gt; 0$ for every cumulative grid point $z \in V_{d, N}$.</p><pre class="source" tabindex="0"><code>def IsSpernerColoring (d N : ℕ) (c : CumulativeGridPoint d N → Fin (d + 1)) : Prop :=
+<p>A coloring <math alttext="c : V_{d, N} \to \mathrm{Fin}(d + 1)"><mrow><mi>c</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><msub><mi>V</mi><mrow><mi>d</mi><mo separator="true">,</mo><mi>N</mi></mrow></msub><mo>→</mo><mpadded lspace="0"><mi>Fin</mi></mpadded><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is a Sperner coloring if <math alttext="w_N(z)(c(z)) &gt; 0"><mrow><msub><mi>w</mi><mi>N</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow></math> for every cumulative grid point <math alttext="z \in V_{d, N}"><mrow><mi>z</mi><mo>∈</mo><msub><mi>V</mi><mrow><mi>d</mi><mo separator="true">,</mo><mi>N</mi></mrow></msub></mrow></math>.</p><pre class="source" tabindex="0"><code>def IsSpernerColoring (d N : ℕ) (c : CumulativeGridPoint d N → Fin (d + 1)) : Prop :=
   ∀ z : CumulativeGridPoint d N, 0 &lt; kuhnBarycentricWeight d N z.1 (c z)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L90">Source · L90 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-ec575cfdbf39b594">
 <h3><a href="#d-ec575cfdbf39b594">isSpernerColoring_def</a></h3>
-<p>Definitional characterization of IsSpernerColoring d N c.</p><pre class="source" tabindex="0"><code>theorem isSpernerColoring_def (d N : ℕ) (c : CumulativeGridPoint d N → Fin (d + 1)) :
+<p>Definitional characterization of <code>IsSpernerColoring d N c</code>.</p><pre class="source" tabindex="0"><code>theorem isSpernerColoring_def (d N : ℕ) (c : CumulativeGridPoint d N → Fin (d + 1)) :
     IsSpernerColoring d N c ↔
       ∀ z : CumulativeGridPoint d N, 0 &lt; kuhnBarycentricWeight d N z.1 (c z)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L94">Source · L94 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L94">Source · L94 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-23af758b95c37a00">
 <h3><a href="#d-23af758b95c37a00">isSpernerColoring_iff</a></h3>
-<p>Characterization of IsSpernerColoring d N c: every cumulative grid point z has positive barycentric weight in color c z.</p><pre class="source" tabindex="0"><code>theorem isSpernerColoring_iff {d N : ℕ} {c : CumulativeGridPoint d N → Fin (d + 1)} :
+<p>Characterization of <code>IsSpernerColoring d N c</code>: every cumulative grid point <code>z</code> has positive barycentric weight in color <code>c z</code>.</p><pre class="source" tabindex="0"><code>theorem isSpernerColoring_iff {d N : ℕ} {c : CumulativeGridPoint d N → Fin (d + 1)} :
     IsSpernerColoring d N c ↔
       ∀ z : CumulativeGridPoint d N, 0 &lt; kuhnBarycentricWeight d N z.1 (c z)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L101">Source · L101 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-54b1a627558eb2b0">
 <h3><a href="#d-54b1a627558eb2b0">isSpernerColoring_iff_ne_of_weight_eq_zero</a></h3>
-<p>Zero-weight characterization of Sperner colorings: $c$ is a Sperner coloring if and only if whenever $w_N(z)(i) = 0$, one has $c(z) \neq i$.</p><pre class="source" tabindex="0"><code>theorem isSpernerColoring_iff_ne_of_weight_eq_zero {d N : ℕ}
+<p>Zero-weight characterization of Sperner colorings: <math alttext="c"><mi>c</mi></math> is a Sperner coloring if and only if whenever <math alttext="w_N(z)(i) = 0"><mrow><msub><mi>w</mi><mi>N</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>, one has <math alttext="c(z) \neq i"><mrow><mi>c</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≠</mo><mi>i</mi></mrow></math>.</p><pre class="source" tabindex="0"><code>theorem isSpernerColoring_iff_ne_of_weight_eq_zero {d N : ℕ}
     {c : CumulativeGridPoint d N → Fin (d + 1)} :
     IsSpernerColoring d N c ↔
       ∀ (z : CumulativeGridPoint d N) (i : Fin (d + 1)),
         kuhnBarycentricWeight d N z.1 i = 0 → c z ≠ i</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L112">Source · L112 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-f7e2375f2b485ff7">
 <h3><a href="#d-f7e2375f2b485ff7">ncard_facetDoors_isSpernerDoor_of_isPanchromatic</a></h3>
-<p>Local Sperner door count on a panchromatic $d$-simplex ($1 \le d$): every $c$-panchromatic $(d + 1)$-element subset $\sigma$ contains a unique $c$-Sperner door.</p><pre class="source" tabindex="0"><code>theorem ncard_facetDoors_isSpernerDoor_of_isPanchromatic {ι : Type*} {d : ℕ} (hd : 1 ≤ d)
+<p>Local Sperner door count on a panchromatic <math alttext="d"><mi>d</mi></math>-simplex (<math alttext="1 \le d"><mrow><mn>1</mn><mo>≤</mo><mi>d</mi></mrow></math>): every <math alttext="c"><mi>c</mi></math>-panchromatic <math alttext="(d + 1)"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>-element subset <math alttext="\sigma"><mi>σ</mi></math> contains a unique <math alttext="c"><mi>c</mi></math>-Sperner door.</p><pre class="source" tabindex="0"><code>theorem ncard_facetDoors_isSpernerDoor_of_isPanchromatic {ι : Type*} {d : ℕ} (hd : 1 ≤ d)
     {c : ι → Fin (d + 1)} {σ : Finset ι} (hp : IsPanchromatic d c σ) :
     Set.ncard (PreAbstractSimplicialComplex.facetDoors (IsSpernerDoor d c) d σ) = 1</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L130">Source · L130 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L130">Source · L130 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-ab3d650b2a7f07ea">
 <h3><a href="#d-ab3d650b2a7f07ea">ncard_facetDoors_isSpernerDoor_of_not_isPanchromatic</a></h3>
-<p>Local Sperner door count on a non-panchromatic $d$-simplex ($1 \le d$): if $\lvert\sigma\rvert = d + 1$ and $\sigma$ is not $c$-panchromatic, then $\sigma$ contains either $0$ or $2$ $c$-Sperner doors.</p><pre class="source" tabindex="0"><code>theorem ncard_facetDoors_isSpernerDoor_of_not_isPanchromatic {ι : Type*} {d : ℕ} (hd : 1 ≤ d)
+<p>Local Sperner door count on a non-panchromatic <math alttext="d"><mi>d</mi></math>-simplex (<math alttext="1 \le d"><mrow><mn>1</mn><mo>≤</mo><mi>d</mi></mrow></math>): if <math alttext="\lvert\sigma\rvert = d + 1"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">|</mo><mi>σ</mi><mo fence="true" form="postfix" stretchy="false">|</mo></mrow><mo>=</mo><mi>d</mi><mo>+</mo><mn>1</mn></mrow></math> and <math alttext="\sigma"><mi>σ</mi></math> is not <math alttext="c"><mi>c</mi></math>-panchromatic, then <math alttext="\sigma"><mi>σ</mi></math> contains either <math alttext="0"><mn>0</mn></math> or <math alttext="2"><mn>2</mn></math> <math alttext="c"><mi>c</mi></math>-Sperner doors.</p><pre class="source" tabindex="0"><code>theorem ncard_facetDoors_isSpernerDoor_of_not_isPanchromatic {ι : Type*} {d : ℕ} (hd : 1 ≤ d)
     {c : ι → Fin (d + 1)} {σ : Finset ι} (hcard : σ.card = d + 1)
     (hnp : ¬ IsPanchromatic d c σ) :
     Set.ncard (PreAbstractSimplicialComplex.facetDoors (IsSpernerDoor d c) d σ) = 0 ∨
       Set.ncard (PreAbstractSimplicialComplex.facetDoors (IsSpernerDoor d c) d σ) = 2</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L181">Source · L181 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L181">Source · L181 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-fd26fac2f11713e7">
 <h3><a href="#d-fd26fac2f11713e7">even_ncard_facetDoors_isSpernerDoor_of_not_isPanchromatic</a></h3>
-<p>Every non-panchromatic $(d + 1)$-element subset ($1 \le d$) contains an even number of $c$-Sperner doors.</p><pre class="source" tabindex="0"><code>theorem even_ncard_facetDoors_isSpernerDoor_of_not_isPanchromatic {ι : Type*} {d : ℕ} (hd : 1 ≤ d)
+<p>Every non-panchromatic <math alttext="(d + 1)"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>-element subset (<math alttext="1 \le d"><mrow><mn>1</mn><mo>≤</mo><mi>d</mi></mrow></math>) contains an even number of <math alttext="c"><mi>c</mi></math>-Sperner doors.</p><pre class="source" tabindex="0"><code>theorem even_ncard_facetDoors_isSpernerDoor_of_not_isPanchromatic {ι : Type*} {d : ℕ} (hd : 1 ≤ d)
     {c : ι → Fin (d + 1)} {σ : Finset ι} (hcard : σ.card = d + 1)
     (hnp : ¬ IsPanchromatic d c σ) :
     Even (Set.ncard (PreAbstractSimplicialComplex.facetDoors (IsSpernerDoor d c) d σ))</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L291">Source · L291 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L291">Source · L291 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-f74a10af57457d2f">
 <h3><a href="#d-f74a10af57457d2f">odd_ncard_facetDoors_isSpernerDoor_iff</a></h3>
-<p>For $1 \le d$ and $\lvert\sigma\rvert = d + 1$, the number of $c$-Sperner doors in $\sigma$ is odd if and only if $\sigma$ is $c$-panchromatic.</p><pre class="source" tabindex="0"><code>theorem odd_ncard_facetDoors_isSpernerDoor_iff {ι : Type*} {d : ℕ} (hd : 1 ≤ d)
+<p>For <math alttext="1 \le d"><mrow><mn>1</mn><mo>≤</mo><mi>d</mi></mrow></math> and <math alttext="\lvert\sigma\rvert = d + 1"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">|</mo><mi>σ</mi><mo fence="true" form="postfix" stretchy="false">|</mo></mrow><mo>=</mo><mi>d</mi><mo>+</mo><mn>1</mn></mrow></math>, the number of <math alttext="c"><mi>c</mi></math>-Sperner doors in <math alttext="\sigma"><mi>σ</mi></math> is odd if and only if <math alttext="\sigma"><mi>σ</mi></math> is <math alttext="c"><mi>c</mi></math>-panchromatic.</p><pre class="source" tabindex="0"><code>theorem odd_ncard_facetDoors_isSpernerDoor_iff {ι : Type*} {d : ℕ} (hd : 1 ≤ d)
     {c : ι → Fin (d + 1)} {σ : Finset ι} (hcard : σ.card = d + 1) :
     Odd (Set.ncard (PreAbstractSimplicialComplex.facetDoors (IsSpernerDoor d c) d σ)) ↔
       IsPanchromatic d c σ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L299">Source · L299 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L299">Source · L299 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-1a900ee32ef095d1">
 <h3><a href="#d-1a900ee32ef095d1">PreAbstractSimplicialComplex.ncard_isPanchromatic_mod_two_eq</a></h3>
-<p>Global pseudomanifold Sperner parity reduction: on any finite weak $d$-pseudomanifold $K$ ($1 \le d$) and for any coloring $c : \iota \to \mathrm{Fin}(d + 1)$, the number of $c$-panchromatic $d$-simplices in $K$ is congruent modulo $2$ to the number of boundary $d$-ridges of $K$ that are $c$-Sperner doors.</p><pre class="source" tabindex="0"><code>theorem ncard_isPanchromatic_mod_two_eq {ι : Type*} {K : PreAbstractSimplicialComplex ι} {d : ℕ}
+<p>Global pseudomanifold Sperner parity reduction: on any finite weak <math alttext="d"><mi>d</mi></math>-pseudomanifold <math alttext="K"><mi>K</mi></math> (<math alttext="1 \le d"><mrow><mn>1</mn><mo>≤</mo><mi>d</mi></mrow></math>) and for any coloring <math alttext="c : \iota \to \mathrm{Fin}(d + 1)"><mrow><mi>c</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>ι</mi><mo>→</mo><mpadded lspace="0"><mi>Fin</mi></mpadded><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, the number of <math alttext="c"><mi>c</mi></math>-panchromatic <math alttext="d"><mi>d</mi></math>-simplices in <math alttext="K"><mi>K</mi></math> is congruent modulo <math alttext="2"><mn>2</mn></math> to the number of boundary <math alttext="d"><mi>d</mi></math>-ridges of <math alttext="K"><mi>K</mi></math> that are <math alttext="c"><mi>c</mi></math>-Sperner doors.</p><pre class="source" tabindex="0"><code>theorem ncard_isPanchromatic_mod_two_eq {ι : Type*} {K : PreAbstractSimplicialComplex ι} {d : ℕ}
     (hd : 1 ≤ d) (hK : K.IsWeakPseudomanifold d) (hfin : K.faces.Finite)
     (c : ι → Fin (d + 1)) :
     Set.ncard {σ : Finset ι | σ ∈ K ∧ IsPanchromatic d c σ} % 2 =
       Set.ncard {ρ : Finset ι | K.IsBoundaryRidge d ρ ∧ IsSpernerDoor d c ρ} % 2</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L318">Source · L318 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L318">Source · L318 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-ba4f2fad37824b97">
 <h3><a href="#d-ba4f2fad37824b97">PreAbstractSimplicialComplex.odd_ncard_isPanchromatic_iff</a></h3>
-<p>Parity equivalence form of global pseudomanifold Sperner reduction: on a finite weak $d$-pseudomanifold $K$ ($1 \le d$), $K$ contains an odd number of $c$-panchromatic $d$-simplices if and only if $K$ has an odd number of boundary $c$-Sperner doors.</p><pre class="source" tabindex="0"><code>theorem odd_ncard_isPanchromatic_iff {ι : Type*} {K : PreAbstractSimplicialComplex ι} {d : ℕ}
+<p>Parity equivalence form of global pseudomanifold Sperner reduction: on a finite weak <math alttext="d"><mi>d</mi></math>-pseudomanifold <math alttext="K"><mi>K</mi></math> (<math alttext="1 \le d"><mrow><mn>1</mn><mo>≤</mo><mi>d</mi></mrow></math>), <math alttext="K"><mi>K</mi></math> contains an odd number of <math alttext="c"><mi>c</mi></math>-panchromatic <math alttext="d"><mi>d</mi></math>-simplices if and only if <math alttext="K"><mi>K</mi></math> has an odd number of boundary <math alttext="c"><mi>c</mi></math>-Sperner doors.</p><pre class="source" tabindex="0"><code>theorem odd_ncard_isPanchromatic_iff {ι : Type*} {K : PreAbstractSimplicialComplex ι} {d : ℕ}
     (hd : 1 ≤ d) (hK : K.IsWeakPseudomanifold d) (hfin : K.faces.Finite)
     (c : ι → Fin (d + 1)) :
     Odd (Set.ncard {σ : Finset ι | σ ∈ K ∧ IsPanchromatic d c σ}) ↔
       Odd (Set.ncard {ρ : Finset ι | K.IsBoundaryRidge d ρ ∧ IsSpernerDoor d c ρ})</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L335">Source · L335 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L335">Source · L335 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-46771c3aeafd7883">
 <h3><a href="#d-46771c3aeafd7883">PreAbstractSimplicialComplex.odd_ncard_isPanchromatic_kuhnComplex</a></h3>
-<p>Sperner&#39;s odd-parity lemma: for every dimension $d \in \mathbb{N}$, every resolution $1 \le N$, and every Sperner coloring $c : V_{d, N} \to \mathrm{Fin}(d + 1)$, the number of $c$-panchromatic $d$-simplices in the Freudenthal–Kuhn complex $\mathcal{K}_{d, N}$ is odd.</p><pre class="source" tabindex="0"><code>theorem odd_ncard_isPanchromatic_kuhnComplex {d N : ℕ} (hN : 1 ≤ N)
+<p>Sperner's odd-parity lemma: for every dimension <math alttext="d \in \mathbb{N}"><mrow><mi>d</mi><mo>∈</mo><mi>ℕ</mi></mrow></math>, every resolution <math alttext="1 \le N"><mrow><mn>1</mn><mo>≤</mo><mi>N</mi></mrow></math>, and every Sperner coloring <math alttext="c : V_{d, N} \to \mathrm{Fin}(d + 1)"><mrow><mi>c</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><msub><mi>V</mi><mrow><mi>d</mi><mo separator="true">,</mo><mi>N</mi></mrow></msub><mo>→</mo><mpadded lspace="0"><mi>Fin</mi></mpadded><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, the number of <math alttext="c"><mi>c</mi></math>-panchromatic <math alttext="d"><mi>d</mi></math>-simplices in the Freudenthal–Kuhn complex <math alttext="\mathcal{K}_{d, N}"><msub><mi class="mathcal">𝒦</mi><mrow><mi>d</mi><mo separator="true">,</mo><mi>N</mi></mrow></msub></math> is odd.</p><pre class="source" tabindex="0"><code>theorem odd_ncard_isPanchromatic_kuhnComplex {d N : ℕ} (hN : 1 ≤ N)
     {c : CumulativeGridPoint d N → Fin (d + 1)} (hc : IsSpernerColoring d N c) :
     Odd (Set.ncard {σ : Finset (CumulativeGridPoint d N) |
       σ ∈ kuhnComplex d N ∧ IsPanchromatic d c σ})</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L402">Source · L402 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L402">Source · L402 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-25aaa3f5e8dc3c34">
 <h3><a href="#d-25aaa3f5e8dc3c34">PreAbstractSimplicialComplex.exists_isPanchromatic_kuhnComplex</a></h3>
-<p>Existence form of Sperner&#39;s lemma: for every $d \in \mathbb{N}$, every $1 \le N$, and every Sperner coloring $c : V_{d, N} \to \mathrm{Fin}(d + 1)$, the Freudenthal–Kuhn complex $\mathcal{K}_{d, N}$ contains at least one $c$-panchromatic $d$-simplex.</p><pre class="source" tabindex="0"><code>theorem exists_isPanchromatic_kuhnComplex {d N : ℕ} (hN : 1 ≤ N)
+<p>Existence form of Sperner's lemma: for every <math alttext="d \in \mathbb{N}"><mrow><mi>d</mi><mo>∈</mo><mi>ℕ</mi></mrow></math>, every <math alttext="1 \le N"><mrow><mn>1</mn><mo>≤</mo><mi>N</mi></mrow></math>, and every Sperner coloring <math alttext="c : V_{d, N} \to \mathrm{Fin}(d + 1)"><mrow><mi>c</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><msub><mi>V</mi><mrow><mi>d</mi><mo separator="true">,</mo><mi>N</mi></mrow></msub><mo>→</mo><mpadded lspace="0"><mi>Fin</mi></mpadded><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, the Freudenthal–Kuhn complex <math alttext="\mathcal{K}_{d, N}"><msub><mi class="mathcal">𝒦</mi><mrow><mi>d</mi><mo separator="true">,</mo><mi>N</mi></mrow></msub></math> contains at least one <math alttext="c"><mi>c</mi></math>-panchromatic <math alttext="d"><mi>d</mi></math>-simplex.</p><pre class="source" tabindex="0"><code>theorem exists_isPanchromatic_kuhnComplex {d N : ℕ} (hN : 1 ≤ N)
     {c : CumulativeGridPoint d N → Fin (d + 1)} (hc : IsSpernerColoring d N c) :
     ∃ σ ∈ kuhnComplex d N, IsPanchromatic d c σ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L477">Source · L477 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L477">Source · L477 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-017bc214aa4bf46f">
 <h3><a href="#d-017bc214aa4bf46f">nonempty_iInter_of_isClosed_sperner_cover</a></h3>
-<p>Closed Sperner cover intersection theorem on $\Delta^d$ (ambient coordinate form): if $A_0, \dots, A_d \subseteq \Delta^d$ are closed subsets of the standard geometric $d$-simplex $\Delta^d = \{x : \mathrm{Fin}(d + 1) \to \mathbb{R} \mid (\forall i, 0 \le x_i) \wedge \sum_i x_i = 1\}$ such that every $x \in \Delta^d$ belongs to $A_i$ for some index $i$ with $x_i &gt; 0$, then $\bigcap_{i = 0}^{d} A_i$ is nonempty (and contained in $\Delta^d$).</p><pre class="source" tabindex="0"><code>theorem nonempty_iInter_of_isClosed_sperner_cover {d : ℕ}
+<p>Closed Sperner cover intersection theorem on <math alttext="\Delta^d"><msup><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>d</mi></msup></math> (ambient coordinate form): if <math alttext="A_0, \dots, A_d \subseteq \Delta^d"><mrow><msub><mi>A</mi><mn>0</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>A</mi><mi>d</mi></msub><mo>⊆</mo><msup><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>d</mi></msup></mrow></math> are closed subsets of the standard geometric <math alttext="d"><mi>d</mi></math>-simplex <math alttext="\Delta^d = \{x : \mathrm{Fin}(d + 1) \to \mathbb{R} \mid (\forall i, 0 \le x_i) \wedge \sum_i x_i = 1\}"><mrow><msup><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>d</mi></msup><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mi>x</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mpadded lspace="0"><mi>Fin</mi></mpadded><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>→</mo><mi>ℝ</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>∀</mi><mi>i</mi><mo separator="true">,</mo><mn>0</mn><mo>≤</mo><msub><mi>x</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>∧</mo><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math> such that every <math alttext="x \in \Delta^d"><mrow><mi>x</mi><mo>∈</mo><msup><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>d</mi></msup></mrow></math> belongs to <math alttext="A_i"><msub><mi>A</mi><mi>i</mi></msub></math> for some index <math alttext="i"><mi>i</mi></math> with <math alttext="x_i &gt; 0"><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></math>, then <math alttext="\bigcap_{i = 0}^{d} A_i"><mrow><msubsup><mo movablelimits="false">⋂</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></msubsup><msub><mi>A</mi><mi>i</mi></msub></mrow></math> is nonempty (and contained in <math alttext="\Delta^d"><msup><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>d</mi></msup></math>).</p><pre class="source" tabindex="0"><code>theorem nonempty_iInter_of_isClosed_sperner_cover {d : ℕ}
     (A : Fin (d + 1) → Set (Fin (d + 1) → ℝ))
     (hsub : ∀ i, A i ⊆ Set.range fun t : Convexity.StdSimplex ℝ (Fin (d + 1)) ↦ ⇑t.weights)
     (hclosed : ∀ i, IsClosed (A i))
@@ -223,24 +226,24 @@
       ∃ i : Fin (d + 1), 0 &lt; x i ∧ x ∈ A i) :
     (⋂ i : Fin (d + 1), A i).Nonempty</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L491">Source · L491 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L491">Source · L491 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-99c9010c8f755e84">
 <h3><a href="#d-99c9010c8f755e84">Convexity.StdSimplex.nonempty_iInter_of_isClosed_sperner_cover</a></h3>
-<p>Closed Sperner cover intersection theorem on Convexity.StdSimplex ℝ (Fin (d + 1)): if $A_0, \dots, A_d$ are closed subsets of Convexity.StdSimplex ℝ (Fin (d + 1)) such that every point $t \in \Delta^d$ belongs to $A_i$ for some index $i$ with $t.\mathrm{weights}(i) &gt; 0$, then $\bigcap_{i = 0}^{d} A_i$ is nonempty.</p><pre class="source" tabindex="0"><code>theorem nonempty_iInter_of_isClosed_sperner_cover {d : ℕ}
+<p>Closed Sperner cover intersection theorem on <code>Convexity.StdSimplex ℝ (Fin (d + 1))</code>: if <math alttext="A_0, \dots, A_d"><mrow><msub><mi>A</mi><mn>0</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>A</mi><mi>d</mi></msub></mrow></math> are closed subsets of <code>Convexity.StdSimplex ℝ (Fin (d + 1))</code> such that every point <math alttext="t \in \Delta^d"><mrow><mi>t</mi><mo>∈</mo><msup><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>d</mi></msup></mrow></math> belongs to <math alttext="A_i"><msub><mi>A</mi><mi>i</mi></msub></math> for some index <math alttext="i"><mi>i</mi></math> with <math alttext="t.\mathrm{weights}(i) &gt; 0"><mrow><mi>t</mi><mi>.</mi><mpadded lspace="0"><mi>weights</mi></mpadded><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow></math>, then <math alttext="\bigcap_{i = 0}^{d} A_i"><mrow><msubsup><mo movablelimits="false">⋂</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></msubsup><msub><mi>A</mi><mi>i</mi></msub></mrow></math> is nonempty.</p><pre class="source" tabindex="0"><code>theorem nonempty_iInter_of_isClosed_sperner_cover {d : ℕ}
     (A : Fin (d + 1) → Set (Convexity.StdSimplex ℝ (Fin (d + 1))))
     (hclosed : ∀ i, IsClosed (A i))
     (hcover : ∀ t : Convexity.StdSimplex ℝ (Fin (d + 1)),
       ∃ i : Fin (d + 1), 0 &lt; t.weights i ∧ t ∈ A i) :
     (⋂ i : Fin (d + 1), A i).Nonempty</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L550">Source · L550 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L550">Source · L550 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-cf652257d66e4255">
 <h3><a href="#d-cf652257d66e4255">minPosColoring</a></h3>
-<p>Canonical minimal-positive-weight Sperner coloring $c(z) = \min\{i \mid w_N(z)(i) &gt; 0\}$ on $V_{d, N}$ for $1 \le N$.</p><pre class="source" tabindex="0"><code>def minPosColoring {d N : ℕ} (hN : 1 ≤ N) (z : CumulativeGridPoint d N) : Fin (d + 1) :=
+<p>Canonical minimal-positive-weight Sperner coloring <math alttext="c(z) = \min\{i \mid w_N(z)(i) &gt; 0\}"><mrow><mi>c</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mi>i</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><msub><mi>w</mi><mi>N</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math> on <math alttext="V_{d, N}"><msub><mi>V</mi><mrow><mi>d</mi><mo separator="true">,</mo><mi>N</mi></mrow></msub></math> for <math alttext="1 \le N"><mrow><mn>1</mn><mo>≤</mo><mi>N</mi></mrow></math>.</p><pre class="source" tabindex="0"><code>def minPosColoring {d N : ℕ} (hN : 1 ≤ N) (z : CumulativeGridPoint d N) : Fin (d + 1) :=
   Fin.find (fun i : Fin (d + 1) ↦ 0 &lt; kuhnBarycentricWeight d N z.1 i)
     (by
       by_contra hall; push Not at hall
@@ -249,102 +252,102 @@
       have hsum := sum_kuhnBarycentricWeight d N z.1
       simp only [hzero, Finset.sum_const_zero] at hsum; omega)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L580">Source · L580 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L580">Source · L580 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-b619c3ab5f74dc80">
 <h3><a href="#d-b619c3ab5f74dc80">isSpernerColoring_minPosColoring</a></h3>
-<p>For every $d \in \mathbb{N}$ and $1 \le N$, minPosColoring hN is a Sperner coloring.</p><pre class="source" tabindex="0"><code>theorem isSpernerColoring_minPosColoring {d N : ℕ} (hN : 1 ≤ N) :
+<p>For every <math alttext="d \in \mathbb{N}"><mrow><mi>d</mi><mo>∈</mo><mi>ℕ</mi></mrow></math> and <math alttext="1 \le N"><mrow><mn>1</mn><mo>≤</mo><mi>N</mi></mrow></math>, <code>minPosColoring hN</code> is a Sperner coloring.</p><pre class="source" tabindex="0"><code>theorem isSpernerColoring_minPosColoring {d N : ℕ} (hN : 1 ≤ N) :
     IsSpernerColoring d N (minPosColoring hN)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L590">Source · L590 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L590">Source · L590 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-9a43f83bc4f06626">
 <h3><a href="#d-9a43f83bc4f06626">minPosColoring_le_of_pos</a></h3>
-<p>Minimality of minPosColoring: if $0 &lt; w_N(z)(j)$, then minPosColoring hN z ≤ j.</p><pre class="source" tabindex="0"><code>theorem minPosColoring_le_of_pos {d N : ℕ} (hN : 1 ≤ N) {z : CumulativeGridPoint d N}
+<p>Minimality of <code>minPosColoring</code>: if <math alttext="0 &lt; w_N(z)(j)"><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>w</mi><mi>N</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>j</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, then <code>minPosColoring hN z ≤ j</code>.</p><pre class="source" tabindex="0"><code>theorem minPosColoring_le_of_pos {d N : ℕ} (hN : 1 ≤ N) {z : CumulativeGridPoint d N}
     {j : Fin (d + 1)} (hj : 0 &lt; kuhnBarycentricWeight d N z.1 j) :
     minPosColoring hN z ≤ j</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L595">Source · L595 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L595">Source · L595 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-e1d8f9110efa3fc6">
 <h3><a href="#d-e1d8f9110efa3fc6">ncard_isPanchromatic_minPosColoring_one_two</a></h3>
-<p>Concrete witness on $V_{1, 2}$: minPosColoring has a unique panchromatic $1$-simplex in $\mathcal{K}_{1, 2}$ (count equal to $1$).</p><pre class="source" tabindex="0"><code>theorem ncard_isPanchromatic_minPosColoring_one_two :
+<p>Concrete witness on <math alttext="V_{1, 2}"><msub><mi>V</mi><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn></mrow></msub></math>: <code>minPosColoring</code> has a unique panchromatic <math alttext="1"><mn>1</mn></math>-simplex in <math alttext="\mathcal{K}_{1, 2}"><msub><mi class="mathcal">𝒦</mi><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn></mrow></msub></math> (count equal to <math alttext="1"><mn>1</mn></math>).</p><pre class="source" tabindex="0"><code>theorem ncard_isPanchromatic_minPosColoring_one_two :
     Set.ncard {σ : Finset (CumulativeGridPoint 1 2) |
       σ ∈ PreAbstractSimplicialComplex.kuhnComplex 1 2 ∧
         IsPanchromatic 1 (minPosColoring (Nat.le_succ 1)) σ} = 1</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L602">Source · L602 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L602">Source · L602 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-55c835123a1a7c4c">
 <h3><a href="#d-55c835123a1a7c4c">not_isSpernerColoring_const_zero_one_two</a></h3>
-<p>On $V_{1, 2}$, the constant coloring fun _ ↦ 0 is not a Sperner coloring (violating the Sperner condition at $z = (0)$ where $w_2(z) = (0, 2)$).</p><pre class="source" tabindex="0"><code>theorem not_isSpernerColoring_const_zero_one_two :
+<p>On <math alttext="V_{1, 2}"><msub><mi>V</mi><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn></mrow></msub></math>, the constant coloring <code>fun _ ↦ 0</code> is not a Sperner coloring (violating the Sperner condition at <math alttext="z = (0)"><mrow><mi>z</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> where <math alttext="w_2(z) = (0, 2)"><mrow><msub><mi>w</mi><mn>2</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>).</p><pre class="source" tabindex="0"><code>theorem not_isSpernerColoring_const_zero_one_two :
     ¬ IsSpernerColoring 1 2 (fun _ ↦ 0)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L664">Source · L664 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L664">Source · L664 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-75349c2864f7d5c7">
 <h3><a href="#d-75349c2864f7d5c7">ncard_isPanchromatic_const_zero_one_two</a></h3>
-<p>Under the non-Sperner constant coloring fun _ ↦ 0 on $V_{1, 2}$, $\mathcal{K}_{1, 2}$ has zero panchromatic $1$-simplices.</p><pre class="source" tabindex="0"><code>theorem ncard_isPanchromatic_const_zero_one_two :
+<p>Under the non-Sperner constant coloring <code>fun _ ↦ 0</code> on <math alttext="V_{1, 2}"><msub><mi>V</mi><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn></mrow></msub></math>, <math alttext="\mathcal{K}_{1, 2}"><msub><mi class="mathcal">𝒦</mi><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn></mrow></msub></math> has zero panchromatic <math alttext="1"><mn>1</mn></math>-simplices.</p><pre class="source" tabindex="0"><code>theorem ncard_isPanchromatic_const_zero_one_two :
     Set.ncard {σ : Finset (CumulativeGridPoint 1 2) |
       σ ∈ PreAbstractSimplicialComplex.kuhnComplex 1 2 ∧
         IsPanchromatic 1 (fun _ ↦ 0) σ} = 0</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L673">Source · L673 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L673">Source · L673 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-c24ed62fc635707a">
 <h3><a href="#d-c24ed62fc635707a">exists_isSpernerColoring</a></h3>
-<p>Positive non-vacuity witness for IsSpernerColoring on nontrivial grids.</p><pre class="source" tabindex="0"><code>theorem exists_isSpernerColoring (d N : ℕ) :
+<p>Positive non-vacuity witness for <code>IsSpernerColoring</code> on nontrivial grids.</p><pre class="source" tabindex="0"><code>theorem exists_isSpernerColoring (d N : ℕ) :
     ∃ c : CumulativeGridPoint (d + 1) (N + 1) → Fin (d + 2),
       IsSpernerColoring (d + 1) (N + 1) c</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L686">Source · L686 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L686">Source · L686 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-f4db3d17141452f1">
 <h3><a href="#d-f4db3d17141452f1">exists_not_isSpernerColoring</a></h3>
-<p>Negative non-tautology witness for IsSpernerColoring on nontrivial grids.</p><pre class="source" tabindex="0"><code>theorem exists_not_isSpernerColoring (d N : ℕ) :
+<p>Negative non-tautology witness for <code>IsSpernerColoring</code> on nontrivial grids.</p><pre class="source" tabindex="0"><code>theorem exists_not_isSpernerColoring (d N : ℕ) :
     ∃ c : CumulativeGridPoint (d + 1) (N + 1) → Fin (d + 2),
       ¬ IsSpernerColoring (d + 1) (N + 1) c</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L692">Source · L692 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L692">Source · L692 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-681070e0cc9b7396">
 <h3><a href="#d-681070e0cc9b7396">exists_isPanchromatic</a></h3>
-<p>Positive non-vacuity witness for IsPanchromatic on Fin (d + 2) ($d \ge 0$, nontrivial).</p><pre class="source" tabindex="0"><code>theorem exists_isPanchromatic (d : ℕ) :
+<p>Positive non-vacuity witness for <code>IsPanchromatic</code> on <code>Fin (d + 2)</code> (<math alttext="d \ge 0"><mrow><mi>d</mi><mo>≥</mo><mn>0</mn></mrow></math>, nontrivial).</p><pre class="source" tabindex="0"><code>theorem exists_isPanchromatic (d : ℕ) :
     ∃ σ : Finset (Fin (d + 2)), IsPanchromatic (d + 1) id σ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L701">Source · L701 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L701">Source · L701 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-91857d26f69fe043">
 <h3><a href="#d-91857d26f69fe043">exists_not_isPanchromatic</a></h3>
-<p>Negative non-tautology witness for IsPanchromatic on Fin (d + 2) ($d \ge 0$, nontrivial).</p><pre class="source" tabindex="0"><code>theorem exists_not_isPanchromatic (d : ℕ) :
+<p>Negative non-tautology witness for <code>IsPanchromatic</code> on <code>Fin (d + 2)</code> (<math alttext="d \ge 0"><mrow><mi>d</mi><mo>≥</mo><mn>0</mn></mrow></math>, nontrivial).</p><pre class="source" tabindex="0"><code>theorem exists_not_isPanchromatic (d : ℕ) :
     ∃ σ : Finset (Fin (d + 2)), ¬ IsPanchromatic (d + 1) id σ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L706">Source · L706 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L706">Source · L706 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-fec8c0cf7176710a">
 <h3><a href="#d-fec8c0cf7176710a">exists_isSpernerDoor</a></h3>
-<p>Positive non-vacuity witness for IsSpernerDoor on Fin (d + 2) ($d \ge 0$, nontrivial).</p><pre class="source" tabindex="0"><code>theorem exists_isSpernerDoor (d : ℕ) :
+<p>Positive non-vacuity witness for <code>IsSpernerDoor</code> on <code>Fin (d + 2)</code> (<math alttext="d \ge 0"><mrow><mi>d</mi><mo>≥</mo><mn>0</mn></mrow></math>, nontrivial).</p><pre class="source" tabindex="0"><code>theorem exists_isSpernerDoor (d : ℕ) :
     ∃ ρ : Finset (Fin (d + 2)), IsSpernerDoor (d + 1) id ρ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L711">Source · L711 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L711">Source · L711 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-6ebe9654d8ca9287">
 <h3><a href="#d-6ebe9654d8ca9287">exists_not_isSpernerDoor</a></h3>
-<p>Negative non-tautology witness for IsSpernerDoor on Fin (d + 2) ($d \ge 0$, nontrivial).</p><pre class="source" tabindex="0"><code>theorem exists_not_isSpernerDoor (d : ℕ) :
+<p>Negative non-tautology witness for <code>IsSpernerDoor</code> on <code>Fin (d + 2)</code> (<math alttext="d \ge 0"><mrow><mi>d</mi><mo>≥</mo><mn>0</mn></mrow></math>, nontrivial).</p><pre class="source" tabindex="0"><code>theorem exists_not_isSpernerDoor (d : ℕ) :
     ∃ ρ : Finset (Fin (d + 2)), ¬ IsSpernerDoor (d + 1) id ρ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L716">Source · L716 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/Sperner.lean#L716">Source · L716 ↗</a>
 </div>
 </section>
 <p class="empty" hidden>No declarations matched.</p>
@@ -356,7 +359,8 @@
 </main>
 <footer><div class="wrap">
 <div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
-<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
 <nav aria-label="Footer">
 <a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
 <a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>

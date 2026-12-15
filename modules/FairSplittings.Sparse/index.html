@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairSplittings.Sparse · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/FairSplittings/">FairSplittings</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Sparse</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1809.03268 &nbsp; / &nbsp; Module</span>
+<h1>Sparse graphs with a path</h1>
+
+<p>Theorems 5.3(a) and 5.5 of arXiv:1809.03268. After adding a part of new isolated vertices, the vertex count is <code>(q - 1) * n + 1</code> with <code>n</code> at least the number of parts plus one. Engström's obstruction (Theorem 5.1) and Theorem 4.4 give an almost fair splitting of the enlarged vertex set, which restricts to the original one. Enough new vertices can always be added, so the proof does not use the bound <code>|V| ≥ (q - 1)(m + 2) + 1</code> of Theorem 5.3(a) (<code>theorem_5_3_a_general</code>). Theorem 5.5 follows from…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import FairSplittings.Sparse</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1809.03268/FairSplittings/Sparse.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-4f41f5625d5ac718">
+<h3><a href="#d-4f41f5625d5ac718">FairSplittings.exists_almostFair_of_engstrom_path</a></h3>
+<p>Theorem 5.3(a) of arXiv:1809.03268 with the library's neighbourhood counts, for a graph <code>G</code> covered by a simple path <code>P</code> and a graph <code>G₀</code> satisfying Engström's condition.</p><pre class="source" tabindex="0"><code>theorem exists_almostFair_of_engstrom_path (hpp : IsPrimePow q)
+    (G P G₀ : SimpleGraph (Fin (N + 1))) [DecidableRel G₀.Adj] (c : Fin (N + 1) → Fin m)
+    (hV : ∀ j, q - 1 ≤ (part c j).card) (hP : IsSimplePath P) (hG : G ≤ G₀ ⊔ P)
+    (h : ∀ v, 2 * (IndCx.nbr G₀ univ v).card + (IndCx.nbr2 G₀ univ v).card &lt; q) :
+    ∃ S : Fin q → Finset (Fin (N + 1)), (∀ i, IsIndep G (S i)) ∧
+      IsAlmostFairSplitting c S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1809.03268/FairSplittings/Sparse.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbf54e9e0028f111">
+<h3><a href="#d-dbf54e9e0028f111">FairSplittings.theorem_5_3_a_general</a></h3>
+<p>Theorem 5.3(a) of arXiv:1809.03268 without the bound on the number of vertices.</p><pre class="source" tabindex="0"><code>theorem theorem_5_3_a_general (hpp : IsPrimePow q) (G P : SimpleGraph (Fin (N + 1)))
+    [DecidableRel G.Adj] [DecidableRel P.Adj] (c : Fin (N + 1) → Fin m)
+    (hV : ∀ j, q - 1 ≤ (part c j).card) (hP : IsSimplePath P)
+    (h : ∀ v, 2 * (G \ P).degree v + (distTwo (G \ P) v).card &lt; q) :
+    ∃ S : Fin q → Finset (Fin (N + 1)), (∀ i, IsIndep G (S i)) ∧
+      IsAlmostFairSplitting c S</code></pre>
+<div class="actions">
+<a href="../../results/1809.03268/d-dbf54e9e0028f111/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1809.03268/FairSplittings/Sparse.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1809.03268/Audit.lean#L357">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d0af1b4bf8306085">
+<h3><a href="#d-d0af1b4bf8306085">FairSplittings.theorem_5_3_a</a></h3>
+<p>Theorem 5.3(a) of arXiv:1809.03268: let <code>q</code> be a prime power, let the parts of the vertex set have at least <code>q - 1</code> vertices each and let there be at least <code>(q - 1)(m + 2) + 1</code> vertices. If, after deleting the edges of a simple path <code>P</code> from <code>G</code>, every vertex satisfies <code>2 |N(v)| + |N²(v)| &lt; q</code>, then <code>G</code> has an almost fair splitting by <code>q</code> independent sets.</p><pre class="source" tabindex="0"><code>theorem theorem_5_3_a (hpp : IsPrimePow q) (G P : SimpleGraph (Fin (N + 1)))
+    [DecidableRel G.Adj] [DecidableRel P.Adj] (c : Fin (N + 1) → Fin m)
+    (hV : ∀ j, q - 1 ≤ (part c j).card) (_hN : (q - 1) * (m + 2) + 1 ≤ N + 1)
+    (hP : IsSimplePath P)
+    (h : ∀ v, 2 * (G \ P).degree v + (distTwo (G \ P) v).card &lt; q) :
+    ∃ S : Fin q → Finset (Fin (N + 1)), (∀ i, IsIndep G (S i)) ∧
+      IsAlmostFairSplitting c S</code></pre>
+<div class="actions">
+<a href="../../results/1809.03268/d-d0af1b4bf8306085/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1809.03268/FairSplittings/Sparse.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1809.03268/Audit.lean#L365">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7da03924a74ee05b">
+<h3><a href="#d-7da03924a74ee05b">FairSplittings.isSimplePath_bot</a></h3>
+<p>The graph without edges is a simple path (of no vertices).</p><pre class="source" tabindex="0"><code>theorem isSimplePath_bot : IsSimplePath (⊥ : SimpleGraph (Fin (N + 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1809.03268/FairSplittings/Sparse.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fcd5b2d336c1a1f3">
+<h3><a href="#d-fcd5b2d336c1a1f3">FairSplittings.theorem_5_5</a></h3>
+<p>Theorem 5.5 of arXiv:1809.03268: for a prime power <code>q</code> with <code>2 |N(v)| + |N²(v)| &lt; q</code> for every vertex <code>v</code> of <code>G</code>, and parts with at least <code>2q - 1</code> vertices each, there are <code>q</code> pairwise disjoint independent sets, each meeting every part.</p><pre class="source" tabindex="0"><code>theorem theorem_5_5 (hpp : IsPrimePow q) (G : SimpleGraph (Fin (N + 1))) [DecidableRel G.Adj]
+    (c : Fin (N + 1) → Fin m) (h : ∀ v, 2 * G.degree v + (distTwo G v).card &lt; q)
+    (hV : ∀ j, 2 * q - 1 ≤ (part c j).card) :
+    ∃ S : Fin q → Finset (Fin (N + 1)), (∀ i i&#39;, i ≠ i&#39; → Disjoint (S i) (S i&#39;)) ∧
+      (∀ i, IsIndep G (S i)) ∧ ∀ i j, (S i ∩ part c j).Nonempty</code></pre>
+<div class="actions">
+<a href="../../results/1809.03268/d-fcd5b2d336c1a1f3/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1809.03268/FairSplittings/Sparse.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1809.03268/Audit.lean#L373">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1809.03268/">Fair splittings by independent sets in sparse graphs</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1809.03268/">Fair splittings by independent sets in sparse graphs</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/FairSplittings.Padding/">FairSplittings.Padding</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

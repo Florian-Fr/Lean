@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.Decide · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Decide</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Deciding collapsibility and local greatness</h1>
+
+<p>The decidability half of Theorem 5.18: an explicit search for collapse sequences, with a proof that it decides collapsibility, and the resulting decision procedure for local greatness (Definition 5.11) of codes. The search tries every free pair at every step, so it decides collapsibility exactly (a greedy choice of free pairs would not). The NP-hardness in Theorem 5.18 rests on Tancer's Lemma 5.17 and a complexity framework and is not formalized; its reduction is in <code>NeuralCodes.Reductions</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.Decide</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8588fd4d8d8c5e49">
+<h3><a href="#d-8588fd4d8d8c5e49">NeuralCodes.IsPointFaces</a></h3>
+<p>A finite set of faces is a single vertex.</p><pre class="source" tabindex="0"><code>def IsPointFaces (F : Finset (Finset ι)) : Prop :=
+  ∃ σ ∈ F, F = {σ} ∧ σ.card = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb67cda63cc58f85">
+<h3><a href="#d-eb67cda63cc58f85">NeuralCodes.IsFreeIn</a></h3>
+<p><code>(σ, τ)</code> is a free pair of the finite set of faces <code>F</code>.</p><pre class="source" tabindex="0"><code>def IsFreeIn (F : Finset (Finset ι)) (σ τ : Finset ι) : Prop :=
+  σ ⊂ τ ∧ ∀ ω ∈ F, σ ⊆ ω → ω = σ ∨ ω = τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2bbeb204e4d6a92">
+<h3><a href="#d-d2bbeb204e4d6a92">NeuralCodes.collapsibleSearch</a></h3>
+<p>The search for a collapse to a point, with <code>k</code> the number of elementary collapses still allowed: either the complex is a point, or some free pair <code>(σ, τ)</code> leads to a complex for which the search succeeds.</p><pre class="source" tabindex="0"><code>def collapsibleSearch : ℕ → Finset (Finset ι) → Bool
+  | 0, F =&gt; decide (IsPointFaces F)
+  | k + 1, F =&gt; decide (IsPointFaces F) ||
+      decide (∃ σ ∈ F, ∃ τ ∈ F, IsFreeIn F σ τ ∧
+        collapsibleSearch k (F.filter fun ω =&gt; ¬ σ ⊆ ω) = true)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b2579c92d530099">
+<h3><a href="#d-5b2579c92d530099">NeuralCodes.isPointFaces_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPointFaces_iff {K : _root_.PreAbstractSimplicialComplex ι} {F : Finset (Finset ι)}
+    (hKF : ∀ ω, ω ∈ K ↔ ω ∈ F) : IsPointFaces F ↔ ∃ v, K = point v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7185a45e34a9402c">
+<h3><a href="#d-7185a45e34a9402c">NeuralCodes.isFreePair_iff_isFreeIn</a></h3>
+<pre class="source" tabindex="0"><code>theorem isFreePair_iff_isFreeIn {K : _root_.PreAbstractSimplicialComplex ι}
+    {F : Finset (Finset ι)} (hKF : ∀ ω, ω ∈ K ↔ ω ∈ F) {σ τ : Finset ι} :
+    IsFreePair K σ τ ↔ σ ∈ F ∧ τ ∈ F ∧ IsFreeIn F σ τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ca9b61b8cb636271">
+<h3><a href="#d-ca9b61b8cb636271">NeuralCodes.mem_deletion_iff_mem_filter</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_deletion_iff_mem_filter {K : _root_.PreAbstractSimplicialComplex ι}
+    {F : Finset (Finset ι)} (hKF : ∀ ω, ω ∈ K ↔ ω ∈ F) (σ ω : Finset ι) :
+    ω ∈ deletion K σ ↔ ω ∈ F.filter fun ω =&gt; ¬ σ ⊆ ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a6c8564075b7a6a">
+<h3><a href="#d-1a6c8564075b7a6a">NeuralCodes.collapsibleSearch_eq_true_iff</a></h3>
+<p>The search decides collapsibility: for a complex <code>K</code> with face set <code>F</code> and at least <code>|F|</code> steps allowed, the search succeeds exactly when <code>K</code> is collapsible.</p><pre class="source" tabindex="0"><code>theorem collapsibleSearch_eq_true_iff (k : ℕ) :
+    ∀ (K : _root_.PreAbstractSimplicialComplex ι) (F : Finset (Finset ι)),
+      (∀ ω, ω ∈ K ↔ ω ∈ F) → F.card ≤ k + 1 →
+      (collapsibleSearch k F = true ↔ Collapsible K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/Audit.lean#L267">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cbf1707fd73b3ea9">
+<h3><a href="#d-cbf1707fd73b3ea9">NeuralCodes.faceSet</a></h3>
+<p>The finite set of faces of a complex with decidable faces on a finite vertex type.</p><pre class="source" tabindex="0"><code>def faceSet (K : _root_.PreAbstractSimplicialComplex ι) [DecidablePred (· ∈ K)] :
+    Finset (Finset ι) :=
+  univ.filter (· ∈ K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9538e6d37ea98693">
+<h3><a href="#d-9538e6d37ea98693">NeuralCodes.mem_faceSet</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_faceSet {K : _root_.PreAbstractSimplicialComplex ι} [DecidablePred (· ∈ K)]
+    {ω : Finset ι} : ω ∈ faceSet K ↔ ω ∈ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd886f3b4552eb7a">
+<h3><a href="#d-dd886f3b4552eb7a">NeuralCodes.collapsibleDecide</a></h3>
+<p>Collapsibility of a complex with decidable faces on a finite vertex type, by the search.</p><pre class="source" tabindex="0"><code>def collapsibleDecide (K : _root_.PreAbstractSimplicialComplex ι) [DecidablePred (· ∈ K)] :
+    Bool :=
+  collapsibleSearch (faceSet K).card (faceSet K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4806ed283aec8419">
+<h3><a href="#d-4806ed283aec8419">NeuralCodes.collapsibleDecide_eq_true_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem collapsibleDecide_eq_true_iff (K : _root_.PreAbstractSimplicialComplex ι)
+    [DecidablePred (· ∈ K)] : collapsibleDecide K = true ↔ Collapsible K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L157">Source · L157 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/Audit.lean#L274">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a17a84b45d39d2a0">
+<h3><a href="#d-a17a84b45d39d2a0">NeuralCodes.locallyGreatDecide</a></h3>
+<p>Theorem 5.18, decidability: an explicit decision procedure for local greatness.</p><pre class="source" tabindex="0"><code>def locallyGreatDecide {n : ℕ} (C : Code n) : Bool :=
+  decide (∀ σ ∈ faceSet C.complex, σ ∉ C → collapsibleDecide (link C.complex σ) = true)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc46cf21927f7f5d">
+<h3><a href="#d-dc46cf21927f7f5d">NeuralCodes.locallyGreatDecide_eq_true_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem locallyGreatDecide_eq_true_iff {n : ℕ} (C : Code n) :
+    locallyGreatDecide C = true ↔ C.LocallyGreat</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-dc46cf21927f7f5d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Decide.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/Audit.lean#L281">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.Collapse/">NeuralCodes.Collapse</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.Chambers/">NeuralCodes.Chambers</a><a class="ref" href="../../modules/NeuralCodes.Graphs/">NeuralCodes.Graphs</a><a class="ref" href="../../modules/NeuralCodes.Reductions/">NeuralCodes.Reductions</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

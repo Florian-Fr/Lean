@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TopComb.Prime.TargetComplex · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
 <link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../static/site.css">
 <script defer src="../../static/site.js"></script>
@@ -21,33 +22,61 @@
 </nav>
 </div></header>
 <main id="main"><div class="page wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>TargetComplex</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TargetComplex</span></nav>
 <div class="columns"><article>
 <span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
 <h1>The target complex of the Dold argument (Blueprint App. C.2)</h1>
-<p>targetCx r d hr is the abstract simplicial complex K on the vertices ⟨j, i⟩ (block j ∈ [d] = Fin d, label i ∈ [r] = Fin r) whose faces are the nonempty σ such that every block slice σ_j = {i | ⟨j, i⟩ ∈ σ} is a proper subset of [r]. It is the join of d copies of ∂Δ^{r-1}.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<div class="chips"><a href="../../topics/dold-volovikov-ozaydin/" class="method">Dold, Volovikov and Özaydin</a></div>
+<p><code>joinBoundaryCx α d</code> is the abstract simplicial complex on the vertices <code>⟨j, a⟩</code> (block <code>j ∈ [d] = Fin d</code>, label <code>a ∈ α</code>) whose faces are the nonempty <code>σ</code> such that every block slice <code>σ_j = {a | ⟨j, a⟩ ∈ σ}</code> is a proper subset of <code>α</code>: the join of <code>d</code> copies of the boundary of the simplex on <code>α</code>. <code>targetCx r d hr</code> is the case <code>α = [r] = Fin r</code>, the join of <code>d</code> copies of <code>∂Δ^{r-1}</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
 <pre tabindex="0"><code>import TopComb.Prime.TargetComplex</code></pre></div>
-<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Prime/TargetComplex.lean">View module source ↗</a></p>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Prime/TargetComplex.lean">View module source ↗</a></p>
 <h2>Declarations</h2>
 <p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
-<section class="declaration" data-item id="d-da4ff594771732fe">
-<h3><a href="#d-da4ff594771732fe">TopComb.targetCx</a></h3>
-<p>The target complex K (Blueprint C.2): faces are the nonempty sets of vertices ⟨j, i⟩ all of whose block slices σ_j are proper subsets of [r].</p><pre class="source" tabindex="0"><code>def targetCx (r d : ℕ) (hr : 2 ≤ r) : AbstractSimplicialComplex (Σ _ : Fin d, Fin r) where
-  faces := {σ | σ.Nonempty ∧ ∀ j, ∃ i, (⟨j, i⟩ : Σ _ : Fin d, Fin r) ∉ σ}
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-893649b464f0a6d0">
+<h3><a href="#d-893649b464f0a6d0">TopComb.joinBoundaryCx</a></h3>
+<p>The join of <code>d</code> copies of the boundary of the simplex on <code>α</code>: faces are the nonempty sets of vertices <code>⟨j, a⟩</code> all of whose block slices <code>σ_j</code> are proper subsets of <code>α</code>.</p><pre class="source" tabindex="0"><code>def joinBoundaryCx (α : Type*) [Nontrivial α] (d : ℕ) :
+    AbstractSimplicialComplex (Σ _ : Fin d, α) where
+  faces := {σ | σ.Nonempty ∧ ∀ j, ∃ a, (⟨j, a⟩ : Σ _ : Fin d, α) ∉ σ}
   isRelLowerSet_faces := by
     rintro σ ⟨hne, hσ⟩
     refine ⟨hne, fun τ hτσ hτne =&gt; ⟨hτne, fun j =&gt; ?_⟩⟩
-    obtain ⟨i, hi⟩ := hσ j
-    exact ⟨i, fun h =&gt; hi (hτσ h)⟩
+    obtain ⟨a, ha⟩ := hσ j
+    exact ⟨a, fun h =&gt; ha (hτσ h)⟩
   singleton_mem w := by
-    have : Nontrivial (Fin r) := Fin.nontrivial_iff_two_le.mpr hr
     refine ⟨singleton_nonempty w, fun j =&gt; ?_⟩
-    obtain ⟨i, hi⟩ := exists_ne w.2
-    refine ⟨i, fun h =&gt; hi ?_⟩
+    obtain ⟨a, ha⟩ := exists_ne w.2
+    refine ⟨a, fun h =&gt; ha ?_⟩
     rw [mem_singleton] at h
     rw [← h]</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Prime/TargetComplex.lean#L32">Source · L32 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Prime/TargetComplex.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e636bbf0ab6bb67">
+<h3><a href="#d-6e636bbf0ab6bb67">TopComb.mem_joinBoundaryCx</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_joinBoundaryCx {σ : Finset (Σ _ : Fin d, α)} :
+    σ ∈ joinBoundaryCx α d ↔ σ.Nonempty ∧ ∀ j, ∃ a, (⟨j, a⟩ : Σ _ : Fin d, α) ∉ σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Prime/TargetComplex.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5c653754bf78920">
+<h3><a href="#d-a5c653754bf78920">TopComb.joinBoundaryCx_trivial_stabilizer</a></h3>
+<p>Trivial stabilizers. If some power of every <code>g ≠ 1</code> maps any label to any other, no <code>g ≠ 1</code> maps a face of <code>joinBoundaryCx α d</code> onto itself: an invariant face would contain a whole block.</p><pre class="source" tabindex="0"><code>theorem joinBoundaryCx_trivial_stabilizer {G : Type*} [Group G] [MulAction G α]
+    (htr : ∀ g : G, g ≠ 1 → ∀ a b : α, ∃ k : ℕ, (g ^ k) • a = b) (g : G)
+    {σ : Finset (Σ _ : Fin d, α)} (hσ : σ ∈ joinBoundaryCx α d)
+    (hmap : σ.map ⟨(g • ·), MulAction.injective g⟩ = σ) : g = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Prime/TargetComplex.lean#L73">Source · L73 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Equivariant.lean#L92">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-da4ff594771732fe">
+<h3><a href="#d-da4ff594771732fe">TopComb.targetCx</a></h3>
+<p>The target complex <code>K</code> (Blueprint C.2): faces are the nonempty sets of vertices <code>⟨j, i⟩</code> all of whose block slices <code>σ_j</code> are proper subsets of <code>[r]</code>.</p><pre class="source" tabindex="0"><code>def targetCx (r d : ℕ) (hr : 2 ≤ r) : AbstractSimplicialComplex (Σ _ : Fin d, Fin r) :=
+  have : Nontrivial (Fin r) := Fin.nontrivial_iff_two_le.mpr hr
+  joinBoundaryCx (Fin r) d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Prime/TargetComplex.lean#L100">Source · L100 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-8f3f6c879fc553d7">
@@ -55,60 +84,53 @@
 <pre class="source" tabindex="0"><code>theorem mem_targetCx {hr : 2 ≤ r} {σ : Finset (Σ _ : Fin d, Fin r)} :
     σ ∈ targetCx r d hr ↔ σ.Nonempty ∧ ∀ j, ∃ i, (⟨j, i⟩ : Σ _ : Fin d, Fin r) ∉ σ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Prime/TargetComplex.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Prime/TargetComplex.lean#L104">Source · L104 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-185e1243392f77a8">
 <h3><a href="#d-185e1243392f77a8">TopComb.card_le_of_mem_targetCx</a></h3>
-<p>A face has at most r - 1 labels in each of the d blocks.</p><pre class="source" tabindex="0"><code>theorem card_le_of_mem_targetCx {hr : 2 ≤ r} {σ : Finset (Σ _ : Fin d, Fin r)}
+<p>A face has at most <code>r - 1</code> labels in each of the <code>d</code> blocks.</p><pre class="source" tabindex="0"><code>theorem card_le_of_mem_targetCx {hr : 2 ≤ r} {σ : Finset (Σ _ : Fin d, Fin r)}
     (hσ : σ ∈ targetCx r d hr) : σ.card ≤ d * (r - 1)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Prime/TargetComplex.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Prime/TargetComplex.lean#L115">Source · L115 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-3fd2cb59a49692d3">
 <h3><a href="#d-3fd2cb59a49692d3">TopComb.dimension_targetCx_le</a></h3>
-<p>dim K ≤ d (r - 1) - 1 (Blueprint C.2).</p><pre class="source" tabindex="0"><code>theorem dimension_targetCx_le (hr : 2 ≤ r) :
+<p><code>dim K ≤ d (r - 1) - 1</code> (Blueprint C.2).</p><pre class="source" tabindex="0"><code>theorem dimension_targetCx_le (hr : 2 ≤ r) :
     (targetCx r d hr).dimension ≤ ((d * (r - 1) - 1 : ℕ) : WithBot ℕ∞)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Prime/TargetComplex.lean#L80">Source · L80 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Prime/TargetComplex.lean#L134">Source · L134 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-9b25c760fecb0dfa">
 <h3><a href="#d-9b25c760fecb0dfa">TopComb.natCard_zpowers_finRotate</a></h3>
-<p>The cyclic group C_p = ⟨(0 1 ⋯ p-1)⟩ ≤ 𝔖_p has order p.</p><pre class="source" tabindex="0"><code>theorem natCard_zpowers_finRotate (hr : 2 ≤ r) :
+<p>The cyclic group <code>C_p = ⟨(0 1 ⋯ p-1)⟩ ≤ 𝔖_p</code> has order <code>p</code>.</p><pre class="source" tabindex="0"><code>theorem natCard_zpowers_finRotate (hr : 2 ≤ r) :
     Nat.card (Subgroup.zpowers (finRotate r)) = r</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Prime/TargetComplex.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Prime/TargetComplex.lean#L142">Source · L142 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-ba38b93b41d2a7a4">
 <h3><a href="#d-ba38b93b41d2a7a4">TopComb.targetCx_trivial_stabilizer</a></h3>
-<p>Trivial stabilizers (Blueprint C.2): for prime p, no g ≠ 1 in C_p = ⟨finRotate p⟩ maps a face of K onto itself. If g σ = σ, then σ is invariant under ⟨g⟩ = C_p, which is transitive on [p], so a nonempty slice would be all of [p].</p><pre class="source" tabindex="0"><code>theorem targetCx_trivial_stabilizer {p : ℕ} (hp : p.Prime) (g : Subgroup.zpowers (finRotate p))
+<p>Trivial stabilizers (Blueprint C.2): for prime <code>p</code>, no <code>g ≠ 1</code> in <code>C_p = ⟨finRotate p⟩</code> maps a face of <code>K</code> onto itself. If <code>g σ = σ</code>, then <code>σ</code> is invariant under <code>⟨g⟩ = C_p</code>, which is transitive on <code>[p]</code>, so a nonempty slice would be all of <code>[p]</code>.</p><pre class="source" tabindex="0"><code>theorem targetCx_trivial_stabilizer {p : ℕ} (hp : p.Prime) (g : Subgroup.zpowers (finRotate p))
     {σ : Finset (Σ _ : Fin d, Fin p)} (hσ : σ ∈ targetCx p d hp.two_le)
     (hmap : σ.map ⟨(g • ·), MulAction.injective g⟩ = σ) : g = 1</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/Prime/TargetComplex.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Prime/TargetComplex.lean#L150">Source · L150 ↗</a>
 </div>
 </section>
 <p class="empty" hidden>No declarations matched.</p>
 </article><aside>
-<h2 id="used-in-proofs">Used in proofs</h2>
-<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
-<a href="../../papers/1411.4417/">Barycenters of points that are constrained to a polytope skeleton</a>
-<a href="../../papers/1702.05466/">On affine Tverberg-type results without continuous generalization</a>
-<a href="../../papers/1806.02484/">Splitting loops and necklaces: Variants of the square peg problem</a>
-<a href="../../papers/2005.05251/">The topological Tverberg problem beyond prime powers</a>
-<a href="../../papers/2310.17065/">Topological methods in zero-sum Ramsey theory</a>
-<a href="../../papers/2612.02152/">The admissible-prescribable conjecture</a>
 <h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
 <details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Prime.DomainJoin/">TopComb.Prime.DomainJoin</a></details>
-<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ColoredTverberg.CyclicCycle/">TopComb.ColoredTverberg.CyclicCycle</a><a class="ref" href="../../modules/TopComb.Prime.Radial/">TopComb.Prime.Radial</a><a class="ref" href="../../modules/TopComb.Prime.Volovikov/">TopComb.Prime.Volovikov</a></details>
+<details><summary>Directly imported by (5)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ColoredTverberg.CyclicCycle/">TopComb.ColoredTverberg.CyclicCycle</a><a class="ref" href="../../modules/TopComb.Covering.JoinSphere/">TopComb.Covering.JoinSphere</a><a class="ref" href="../../modules/TopComb.Prime.DeletedProductIndex/">TopComb.Prime.DeletedProductIndex</a><a class="ref" href="../../modules/TopComb.Prime.Radial/">TopComb.Prime.Radial</a><a class="ref" href="../../modules/TopComb.Prime.Volovikov/">TopComb.Prime.Volovikov</a></details>
 </aside></div></div>
 </main>
 <footer><div class="wrap">
 <div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
-<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
 <nav aria-label="Footer">
 <a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
 <a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>

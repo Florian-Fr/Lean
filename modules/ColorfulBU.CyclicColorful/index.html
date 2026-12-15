@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ColorfulBU.CyclicColorful · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/ColorfulBU/">ColorfulBU</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CyclicColorful</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2309.14539 &nbsp; / &nbsp; Module</span>
+<h1>The colorful <code>ℤ/p</code> covering theorem</h1>
+
+<p>Theorem 6.6 of arXiv:2309.14539, and its case <code>p = 2</code> (Remark 6.7). The sphere is the realization of a complex <code>K</code> with a simplicial <code>ℤ/p</code>-action that is free on <code>|K|</code>; its faces have at most <code>(p − 1)d</code> vertices by invariance of domain (<code>AbstractSimplicialComplex.card_le_of_injective_sphere</code>). A fine equivariant subdivision <code>T</code> of <code>K</code> (lib <code>hasFineSubdivision</code>) is subdivided once more; a vertex of the barycentric subdivision <code>T'</code> is a face <code>F</code> of <code>T</code>, labelled <code>(i, g)</code> with the barycenter of <code>F</code>…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ColorfulBU.CyclicColorful</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicColorful.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-b5e0467ff9d71c10">
+<h3><a href="#d-b5e0467ff9d71c10">ColorfulBU.card_facetLabels</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_facetLabels (s : Fin d → ZMod p) :
+    Fintype.card {a : Fin d × ZMod p // a.2 ≠ s a.1} = (p - 1) * d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicColorful.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8718ebbf5f9f07f6">
+<h3><a href="#d-8718ebbf5f9f07f6">ColorfulBU.theorem_6_6</a></h3>
+<p>Theorem 6.6 of arXiv:2309.14539 (colorful <code>ℤ/p</code> covering theorem). Let <code>K</code> be a complex with <code>|K| ≅ Sⁿ</code>, <code>n = (p − 1)d − 1</code>, and a simplicial <code>ℤ/p</code>-action free on <code>|K|</code>. Let <code>A_i^{(j)} ⊆ |K|</code> (<code>i ∈ [d]</code>, <code>j ∈ [n + 1]</code>) be closed with <code>⋃_{i,c} c • A_i^{(j)} = |K|</code> for every <code>j</code> and <code>⋂_t t • A_i^{(j_t)} = ∅</code> for every <code>i</code> and distinct <code>j_0, …, j_{p−1}</code>. Then for every <code>s : [d] → ℤ/p</code> there is a bijection <code>π</code> from <code>{(i, u) | u ≠ s i}</code> to <code>[n + 1]</code> with <code>⋂_{(i,u)} u • A_i^{(π(i,u))} ≠ ∅</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_6_6 [NeZero d] {V : Type u} (K : AbstractSimplicialComplex V)
+    [MulAction (Cyc p) V] [K.IsSimplicialAction (Cyc p)]
+    (e : K.Realization ≃ₜ Sphere ((p - 1) * d - 1))
+    (hfree : let _ := K.realizationMulAction (Cyc p); IsFreeAction (Cyc p) K.Realization)
+    (A : Fin d → Fin ((p - 1) * d) → Set K.Realization) (hA : ∀ i j, IsClosed (A i j))
+    (hcov : let _ := K.realizationMulAction (Cyc p);
+      ∀ j x, ∃ (i : Fin d) (c : ZMod p), x ∈ Multiplicative.ofAdd c • A i j)
+    (hempty : let _ := K.realizationMulAction (Cyc p);
+      ∀ i (π : ZMod p → Fin ((p - 1) * d)), Function.Injective π →
+        ⋂ t, Multiplicative.ofAdd t • A i (π t) = ∅)
+    (s : Fin d → ZMod p) :
+    let _</code></pre>
+<div class="actions">
+<a href="../../results/2309.14539/d-8718ebbf5f9f07f6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicColorful.lean#L252">Source · L252 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/Audit.lean#L359">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a37cd39b1d347be7">
+<h3><a href="#d-a37cd39b1d347be7">ColorfulBU.remark_6_7_complex</a></h3>
+<p>Remark 6.7 of arXiv:2309.14539 for a triangulated sphere: Theorem 6.6 for <code>p = 2</code>, in the setting of Theorem 3.3. Let <code>K</code> be a complex with <code>|K| ≅ S^{d−1}</code> and a simplicial involution <code>τ</code> free on <code>|K|</code>. Let <code>A_i^{(j)} ⊆ |K|</code> (<code>i, j ∈ [d]</code>) be closed with <code>⋃_i (A_i^{(j)} ∪ τ A_i^{(j)}) = |K|</code> for every <code>j</code> and <code>A_i^{(j)} ∩ τ A_i^{(k)} = ∅</code> for <code>j ≠ k</code>. Then for all signs <code>t : [d] → ℤ/2</code> there is a permutation <code>π</code> of <code>[d]</code> with <code>⋂_i t_i • A_i^{(π i)} ≠ ∅</code>.</p><pre class="source" tabindex="0"><code>theorem remark_6_7_complex {d : ℕ} [NeZero d] {V : Type u} (K : AbstractSimplicialComplex V)
+    [MulAction (Cyc 2) V] [K.IsSimplicialAction (Cyc 2)]
+    (e : K.Realization ≃ₜ Sphere (d - 1))
+    (hfree : let _ := K.realizationMulAction (Cyc 2); IsFreeAction (Cyc 2) K.Realization)
+    (A : Fin d → Fin d → Set K.Realization) (hA : ∀ i j, IsClosed (A i j))
+    (hcov : let _ := K.realizationMulAction (Cyc 2);
+      ∀ j x, ∃ i, x ∈ A i j ∨ x ∈ Multiplicative.ofAdd (1 : ZMod 2) • A i j)
+    (hdisj : let _ := K.realizationMulAction (Cyc 2);
+      ∀ i j k, j ≠ k → Disjoint (A i j) (Multiplicative.ofAdd (1 : ZMod 2) • A i k))
+    (t : Fin d → ZMod 2) :
+    let _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicColorful.lean#L279">Source · L279 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/Audit.lean#L377">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-41afa3ac417ea5fa">
+<h3><a href="#d-41afa3ac417ea5fa">ColorfulBU.remark_6_7</a></h3>
+<p>Remark 6.7 of arXiv:2309.14539: Theorem 6.6 for <code>p = 2</code> gives Theorem 3.3 on the round sphere <code>Sᵈ</code>. Let <code>A_i^{(j)} ⊆ Sᵈ</code> (<code>i, j ∈ [d + 1]</code>) be closed with <code>⋃_i (A_i^{(j)} ∪ −A_i^{(j)}) = Sᵈ</code> for every <code>j</code> and <code>A_i^{(j)} ∩ −A_i^{(k)} = ∅</code> for <code>j ≠ k</code>. Then for all signs <code>t : [d + 1] → ℤ/2</code> there are a permutation <code>π</code> of <code>[d + 1]</code> and a point <code>x ∈ Sᵈ</code> with <code>x ∈ A_i^{(π i)}</code> when <code>t i = 0</code> and <code>−x ∈ A_i^{(π i)}</code> when <code>t i = 1</code>. The proof is <code>remark_6_7_complex</code> on the boundary of the cross-polytope.</p><pre class="source" tabindex="0"><code>theorem remark_6_7 {d : ℕ} (A : Fin (d + 1) → Fin (d + 1) → Set (Sphere d))
+    (hA : ∀ i j, IsClosed (A i j))
+    (hcov : ∀ j x, ∃ i, x ∈ A i j ∨ -x ∈ A i j)
+    (hdisj : ∀ i j k, j ≠ k → Disjoint (A i j) ((fun x =&gt; -x) ⁻¹&#39; A i k))
+    (t : Fin (d + 1) → ZMod 2) :
+    ∃ π : Equiv.Perm (Fin (d + 1)), ∃ x : Sphere d,
+      ∀ i, (if t i = 0 then x else -x) ∈ A i (π i)</code></pre>
+<div class="actions">
+<a href="../../results/2309.14539/d-41afa3ac417ea5fa/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicColorful.lean#L327">Source · L327 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/Audit.lean#L368">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2309.14539/">Colorful Borsuk–Ulam theorems and applications</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/2309.14539/">Colorful Borsuk–Ulam theorems and applications</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/ColorfulBU.CyclicCovers/">ColorfulBU.CyclicCovers</a><a class="ref" href="../../modules/TopComb.Simplicial.FineSubdivision/">TopComb.Simplicial.FineSubdivision</a><a class="ref" href="../../modules/TopComb.Simplicial.SphereFaces/">TopComb.Simplicial.SphereFaces</a><a class="ref" href="../../modules/TopComb.Covering.JoinSphereHomeomorph/">TopComb.Covering.JoinSphereHomeomorph</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

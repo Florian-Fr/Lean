@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.PFoldSpaceJoin · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PFoldSpaceJoin</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The <code>p</code>-fold join of a space and the deleted join of <code>ℝ^d</code></h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p>For a type <code>ι</code> of copies (finite in the applications), the <code>ι</code>-fold join <code>X^{*ι}</code> of a space <code>X</code> (<code>PFoldJoin.Join ι X</code>) is the quotient of <code>X^ι × Δ^ι</code> (<code>Δ^ι</code> the weights <code>t ≥ 0</code> with <code>∑ tᵢ = 1</code>) identifying <code>(x, t)</code> and <code>(x', t)</code> when <code>xᵢ = x'ᵢ</code> wherever <code>tᵢ ≠ 0</code>: its points are the formal convex combinations <code>t₁ x₁ ⊕ ⋯ ⊕ t_p x_p</code> of J. Matoušek, *Using the Borsuk–Ulam Theorem*, Section 4.2. A group acting on <code>ι</code> acts on the join by permuting the copies, <code>g • (x, t) = (x ∘ g⁻¹, t ∘ g⁻¹)</code>. The…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.PFoldSpaceJoin</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-da5acb9b9693eee6">
+<h3><a href="#d-da5acb9b9693eee6">TopComb.PFoldJoin.Weights</a></h3>
+<p>The weights <code>t : ι → ℝ</code>, <code>t ≥ 0</code>, <code>∑ tᵢ = 1</code>, with the subspace topology.</p><pre class="source" tabindex="0"><code>abbrev Weights : Type _ := {t : ι → ℝ // (∀ i, 0 ≤ t i) ∧ ∑ᶠ i, t i = 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc8d1016fd67a5df">
+<h3><a href="#d-cc8d1016fd67a5df">TopComb.PFoldJoin.setoid</a></h3>
+<p><code>(x, t) ≈ (x', t')</code> when <code>t = t'</code> and <code>xᵢ = x'ᵢ</code> wherever <code>tᵢ ≠ 0</code>.</p><pre class="source" tabindex="0"><code>def setoid : Setoid ((ι → X) × Weights ι) where
+  r a b := a.2 = b.2 ∧ ∀ i, a.2.1 i ≠ 0 → a.1 i = b.1 i
+  iseqv := by
+    refine ⟨fun a =&gt; ⟨rfl, fun _ _ =&gt; rfl⟩, fun {a b} h =&gt; ⟨h.1.symm, fun i hi =&gt; ?_⟩,
+      fun {a b c} hab hbc =&gt; ⟨hab.1.trans hbc.1, fun i hi =&gt; (hab.2 i hi).trans (hbc.2 i ?_)⟩⟩
+    · rw [← h.1] at hi
+      exact (h.2 i hi).symm
+    · rwa [← hab.1]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a815955069f0192">
+<h3><a href="#d-1a815955069f0192">TopComb.PFoldJoin.Join</a></h3>
+<p>The <code>ι</code>-fold join <code>X^{*ι}</code>: the points <code>t₁ x₁ ⊕ ⋯ ⊕ t_p x_p</code>.</p><pre class="source" tabindex="0"><code>def Join : Type _ := Quotient (setoid ι X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9b5f4ea1dbad6d0">
+<h3><a href="#d-b9b5f4ea1dbad6d0">TopComb.PFoldJoin.mk</a></h3>
+<p>The point <code>t₁ x₁ ⊕ ⋯ ⊕ t_p x_p</code> of the join.</p><pre class="source" tabindex="0"><code>def mk (x : ι → X) (t : Weights ι) : Join ι X := Quotient.mk _ (x, t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-caedd62f52185f0c">
+<h3><a href="#d-caedd62f52185f0c">TopComb.PFoldJoin.exists_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_mk (z : Join ι X) : ∃ x t, mk x t = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f00dc3e97ddbd82f">
+<h3><a href="#d-f00dc3e97ddbd82f">TopComb.PFoldJoin.permWeights</a></h3>
+<p>The weights <code>t ∘ g⁻¹</code>.</p><pre class="source" tabindex="0"><code>def permWeights (g : G) (t : Weights ι) : Weights ι :=
+  ⟨fun i =&gt; t.1 (g⁻¹ • i), fun _ =&gt; t.2.1 _,
+    (finsum_comp_equiv (MulAction.toPerm g⁻¹)).trans t.2.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9115467effee10af">
+<h3><a href="#d-9115467effee10af">TopComb.PFoldJoin.smul_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem smul_mk (g : G) (x : ι → X) (t : Weights ι) :
+    g • mk x t = mk (fun i =&gt; x (g⁻¹ • i)) (permWeights g t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-02a6d7d42c665b3a">
+<h3><a href="#d-02a6d7d42c665b3a">TopComb.PFoldJoin.diagonal</a></h3>
+<p>The points <code>(1/p) y ⊕ ⋯ ⊕ (1/p) y</code>, with <code>p</code> the number of copies.</p><pre class="source" tabindex="0"><code>def diagonal : Set (Join ι X) :=
+  {z | ∃ y : X, ∃ t : Weights ι, (∀ i, t.1 i = (Nat.card ι : ℝ)⁻¹) ∧ z = mk (fun _ =&gt; y) t}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc40520015566094">
+<h3><a href="#d-dc40520015566094">TopComb.PFoldJoin.smul_mem_diagonal</a></h3>
+<pre class="source" tabindex="0"><code>theorem smul_mem_diagonal (g : G) {z : Join ι X} (hz : z ∈ diagonal ι X) :
+    g • z ∈ diagonal ι X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-238c511a62d7e23b">
+<h3><a href="#d-238c511a62d7e23b">TopComb.PFoldJoin.DeletedJoin</a></h3>
+<p>The deleted join <code>X^{*ι}_Δ = X^{*ι} ∖ {(1/p) y ⊕ ⋯ ⊕ (1/p) y}</code> (Definition 6.3.1 of J. Matoušek, *Using the Borsuk–Ulam Theorem*, for <code>k = n</code>), with the subspace topology.</p><pre class="source" tabindex="0"><code>abbrev DeletedJoin : Type _ := {z : Join ι X // z ∉ diagonal ι X}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05339c90d9718e6a">
+<h3><a href="#d-05339c90d9718e6a">TopComb.PFoldJoin.coe_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_smul (g : G) (z : DeletedJoin ι X) : ((g • z : DeletedJoin ι X) : Join ι X) = g • z.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a04619d3d2620607">
+<h3><a href="#d-a04619d3d2620607">TopComb.PFoldJoin.entry</a></h3>
+<p>The entries <code>(tᵢ, tᵢ xᵢ)</code> of the map <code>h</code> of the proof of Proposition 6.3.2.</p><pre class="source" tabindex="0"><code>def entry (t : ℝ) (x : E d) : E (d + 1) := WithLp.toLp 2 (Fin.cons t (t • x.ofLp))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4852ad4317c06853">
+<h3><a href="#d-4852ad4317c06853">TopComb.PFoldJoin.continuous_entry</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_entry : Continuous fun q : ℝ × E d =&gt; entry q.1 q.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3cf02c1cbb238a3">
+<h3><a href="#d-e3cf02c1cbb238a3">TopComb.PFoldJoin.entry_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem entry_injective {t t&#39; : ℝ} {x x&#39; : E d} (h : entry t x = entry t&#39; x&#39;) :
+    t = t&#39; ∧ (t ≠ 0 → x = x&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-73f58f49b9671ac3">
+<h3><a href="#d-73f58f49b9671ac3">TopComb.PFoldJoin.pairMap</a></h3>
+<p><code>(x, t) ↦ (tᵢ, tᵢ xᵢ)ᵢ</code> on representatives.</p><pre class="source" tabindex="0"><code>def pairMap (a : (Multiplicative (ZMod p) → E d) × Weights (Multiplicative (ZMod p))) :
+    ZMod p → E (d + 1) :=
+  fun i =&gt; entry (a.2.1 (Multiplicative.ofAdd i)) (a.1 (Multiplicative.ofAdd i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74bc34c756810b19">
+<h3><a href="#d-74bc34c756810b19">TopComb.PFoldJoin.pairMap_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairMap_eq {a b : (Multiplicative (ZMod p) → E d) × Weights (Multiplicative (ZMod p))}
+    (h : (setoid _ _).r a b) : pairMap a = pairMap b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddee6f07913ad727">
+<h3><a href="#d-ddee6f07913ad727">TopComb.PFoldJoin.continuous_pairMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_pairMap :
+    Continuous (pairMap : (Multiplicative (ZMod p) → E d) × Weights (Multiplicative (ZMod p)) →
+      ZMod p → E (d + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a34fef29d901ee5">
+<h3><a href="#d-9a34fef29d901ee5">TopComb.PFoldJoin.joinMap</a></h3>
+<p>The map <code>t₁ x₁ ⊕ ⋯ ⊕ t_p x_p ↦ (tᵢ, tᵢ xᵢ)ᵢ</code> on the join.</p><pre class="source" tabindex="0"><code>def joinMap : Join (Multiplicative (ZMod p)) (E d) → ZMod p → E (d + 1) :=
+  Quotient.lift pairMap fun _ _ h =&gt; pairMap_eq h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L188">Source · L188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-217690e5e006386b">
+<h3><a href="#d-217690e5e006386b">TopComb.PFoldJoin.continuous_joinMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_joinMap : Continuous (joinMap (p := p) (d := d))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d06c74cd1cf8837">
+<h3><a href="#d-3d06c74cd1cf8837">TopComb.PFoldJoin.joinMap_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinMap_mk (x : Multiplicative (ZMod p) → E d) (t : Weights (Multiplicative (ZMod p))) :
+    joinMap (mk x t) = pairMap (x, t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-643efb27a041b21e">
+<h3><a href="#d-643efb27a041b21e">TopComb.PFoldJoin.exists_joinMap_ne</a></h3>
+<p>Off the diagonal of the join, the entries are not all equal.</p><pre class="source" tabindex="0"><code>theorem exists_joinMap_ne (z : DeletedJoin (Multiplicative (ZMod p)) (E d)) :
+    ∃ i j, joinMap z.1 i ≠ joinMap z.1 j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f963bffed029050">
+<h3><a href="#d-4f963bffed029050">TopComb.PFoldJoin.pairMap_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairMap_smul (k : Multiplicative (ZMod p)) (x : Multiplicative (ZMod p) → E d)
+    (t : Weights (Multiplicative (ZMod p))) (i : ZMod p) :
+    joinMap (k • mk x t) i = joinMap (mk x t) (i - Multiplicative.toAdd k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-336584e947d38ea0">
+<h3><a href="#d-336584e947d38ea0">TopComb.PFoldJoin.toDeletedProduct</a></h3>
+<p>The map <code>h</code> of the proof of Proposition 6.3.2: the <code>ℤ/p</code>-map <code>(ℝ^d)^{*p}_Δ → (ℝ^{d+1})^p_Δ</code>, <code>t₁ x₁ ⊕ ⋯ ⊕ t_p x_p ↦ (tᵢ, tᵢ xᵢ)ᵢ</code>.</p><pre class="source" tabindex="0"><code>def toDeletedProduct :
+    EquivariantMap (Multiplicative (ZMod p)) (DeletedJoin (Multiplicative (ZMod p)) (E d))
+      (DeletedProduct p (d + 1)) where
+  toFun z := ⟨joinMap z.1, exists_joinMap_ne z⟩
+  continuous_toFun := Continuous.subtype_mk (continuous_joinMap.comp continuous_subtype_val) _
+  map_smul&#39; k z := by
+    apply Subtype.ext
+    funext i
+    obtain ⟨x, t, hz⟩ := exists_mk z.1
+    change joinMap (k • z.1) i = joinMap z.1 (i - Multiplicative.toAdd k)
+    rw [← hz]
+    exact pairMap_smul k x t i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L235">Source · L235 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/PFoldIndex.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e2d7d38eb6b10ffd">
+<h3><a href="#d-e2d7d38eb6b10ffd">TopComb.PFoldJoin.gIndex_deletedJoin_le</a></h3>
+<p>The <code>ℤ/p</code>-index of the deleted join of <code>ℝ^d</code>. The second inequality of Proposition 6.3.2 of J. Matoušek, *Using the Borsuk–Ulam Theorem*: for a prime <code>p</code>, <code>ind_{ℤ/p} (ℝ^d)^{*p}_Δ ≤ (d + 1)(p - 1) - 1</code>.</p><pre class="source" tabindex="0"><code>theorem gIndex_deletedJoin_le :
+    GIndex.gIndex (Multiplicative (ZMod p)) (DeletedJoin (Multiplicative (ZMod p)) (E d)) ≤
+      (((d + 1) * (p - 1) - 1 : ℕ) : WithBot ℕ∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/PFoldSpaceJoin.lean#L251">Source · L251 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/PFoldIndex.lean#L34">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Prime.DeletedProductIndex/">TopComb.Prime.DeletedProductIndex</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/UsingBorsukUlam.Chapter6/">UsingBorsukUlam.Chapter6</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

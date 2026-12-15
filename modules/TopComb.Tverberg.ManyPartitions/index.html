@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Tverberg.ManyPartitions · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ManyPartitions</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Many Tverberg partitions</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p>Theorem 6.5.1 of J. Matoušek, *Using the Borsuk–Ulam Theorem* (after Vučić and Živaljević): for a prime <code>p</code> and a map <code>f : σ^N → ℝ^d</code>, <code>N = (d + 1)(p - 1)</code>, there are at least <code>(1/(p-1)!) (p/2)^{N/2}</code> unordered <code>p</code>-tuples of disjoint faces whose images meet.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Tverberg.ManyPartitions</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-26e0e895debf9248">
+<h3><a href="#d-26e0e895debf9248">TopComb.ManyTverberg.Cp</a></h3>
+<p>The copies <code>ℤ/p</code>.</p><pre class="source" tabindex="0"><code>abbrev Cp (p : ℕ) : Type := Multiplicative (ZMod p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fea30df50f042299">
+<h3><a href="#d-fea30df50f042299">TopComb.ManyTverberg.RowPair</a></h3>
+<p>The vertices <code>⟨b, g⟩</code> of a pair of rows: row <code>b ∈ {0, 1}</code> of the pair, copy <code>g</code>.</p><pre class="source" tabindex="0"><code>abbrev RowPair (p : ℕ) : Type := Σ _ : Fin 2, Cp p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-03d58d471c0860cc">
+<h3><a href="#d-03d58d471c0860cc">TopComb.ManyTverberg.edge</a></h3>
+<p>The edge <code>{(0, g), (1, g a)}</code>.</p><pre class="source" tabindex="0"><code>def edge (g a : Cp p) : Finset (RowPair p) := {⟨0, g⟩, ⟨1, g * a⟩}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6d7b704c64eecc6">
+<h3><a href="#d-a6d7b704c64eecc6">TopComb.ManyTverberg.edge_map_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem edge_map_smul (k g a : Cp p) :
+    (edge g a).map ⟨(k • ·), MulAction.injective k⟩ = edge (k * g) a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d53094a78ac7c19">
+<h3><a href="#d-5d53094a78ac7c19">TopComb.ManyTverberg.cycleCx</a></h3>
+<p>The cycle with offsets <code>c</code>: the faces contained in an edge <code>{(0, g), (1, g a)}</code>, <code>a ∈ c</code>.</p><pre class="source" tabindex="0"><code>def cycleCx (c : Finset (Cp p)) (hc : c.Nonempty) : AbstractSimplicialComplex (RowPair p) where
+  faces := {σ | σ.Nonempty ∧ ∃ g, ∃ a ∈ c, σ ⊆ edge g a}
+  isRelLowerSet_faces := by
+    rintro σ ⟨hne, g, a, ha, hσ⟩
+    exact ⟨hne, fun τ hτσ hτ =&gt; ⟨hτ, g, a, ha, hτσ.trans hσ⟩⟩
+  singleton_mem v := by
+    obtain ⟨a, ha⟩ := hc
+    obtain ⟨b, g⟩ := v
+    refine ⟨singleton_nonempty _, ?_⟩
+    fin_cases b
+    · exact ⟨g, a, ha, by simp [edge]⟩
+    · exact ⟨g * a⁻¹, a, ha, by simp [edge]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67cfde98aa672a53">
+<h3><a href="#d-67cfde98aa672a53">TopComb.ManyTverberg.mem_cycleCx</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cycleCx {c : Finset (Cp p)} {hc : c.Nonempty} {σ : Finset (RowPair p)} :
+    σ ∈ cycleCx c hc ↔ σ.Nonempty ∧ ∃ g, ∃ a ∈ c, σ ⊆ edge g a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-faa0b9d9e07929c1">
+<h3><a href="#d-faa0b9d9e07929c1">TopComb.ManyTverberg.eq_of_mem_edge</a></h3>
+<p>Two vertices of an edge in the same row are equal.</p><pre class="source" tabindex="0"><code>theorem eq_of_mem_edge {g a : Cp p} {b b&#39; : Fin 2} {h h&#39; : Cp p}
+    (hx : (⟨b, h⟩ : RowPair p) ∈ edge g a) (hy : (⟨b&#39;, h&#39;⟩ : RowPair p) ∈ edge g a)
+    (hb : b = b&#39;) : h = h&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d1c86a230a94876">
+<h3><a href="#d-8d1c86a230a94876">TopComb.ManyTverberg.isConnBelow_cycleCx</a></h3>
+<p>For a prime <code>p</code>, the cycle with two distinct offsets is connected.</p><pre class="source" tabindex="0"><code>theorem isConnBelow_cycleCx {c : Finset (Cp p)} (hc : c.card = 2) :
+    IsConnBelow 1 (cycleCx c (card_pos.mp (by omega))).Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L103">Source · L103 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/PFoldIndex.lean#L155">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-29e3bc416f734aae">
+<h3><a href="#d-29e3bc416f734aae">TopComb.ManyTverberg.mem_map_smul_iff</a></h3>
+<p><code>x ∈ g • s</code> iff <code>g⁻¹ • x ∈ s</code>.</p><pre class="source" tabindex="0"><code>theorem mem_map_smul_iff {G α : Type*} [Group G] [MulAction G α] (g : G) (s : Finset α) (x : α) :
+    x ∈ s.map ⟨(g • ·), MulAction.injective g⟩ ↔ g⁻¹ • x ∈ s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b40e22d3be0f0946">
+<h3><a href="#d-b40e22d3be0f0946">TopComb.ManyTverberg.factor</a></h3>
+<p>The factors of <code>L_c</code>: the cycles <code>Cₘ</code> for <code>m &lt; M</code>, and the discrete complex for the last row.</p><pre class="source" tabindex="0"><code>def factor (c : Fin M → Finset (Cp p)) (hc : ∀ m, (c m).card = 2) :
+    Fin (M + 1) → AbstractSimplicialComplex (RowPair p) :=
+  Fin.lastCases ⊥ fun m =&gt; cycleCx (c m) (card_pos.mp (by rw [hc m]; omega))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b1a9f53119f8e63">
+<h3><a href="#d-2b1a9f53119f8e63">TopComb.ManyTverberg.factor_castSucc</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem factor_castSucc (m : Fin M) :
+    factor c hc m.castSucc = cycleCx (c m) (card_pos.mp (by rw [hc m]; omega))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53496eb79cb2389f">
+<h3><a href="#d-53496eb79cb2389f">TopComb.ManyTverberg.factor_last</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem factor_last : factor c hc (Fin.last M) = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8eac6e6f5f975948">
+<h3><a href="#d-8eac6e6f5f975948">TopComb.ManyTverberg.factor_smul_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem factor_smul_mem (i : Fin (M + 1)) (k : Cp p) {σ : Finset (RowPair p)}
+    (hσ : σ ∈ factor c hc i) : σ.map ⟨(k • ·), MulAction.injective k⟩ ∈ factor c hc i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8696d8a2fbb2e237">
+<h3><a href="#d-8696d8a2fbb2e237">TopComb.ManyTverberg.joinCx</a></h3>
+<p><code>L_c = C₀ * ⋯ * C_{M-1} * D</code>.</p><pre class="source" tabindex="0"><code>def joinCx : AbstractSimplicialComplex (Σ _ : Fin (M + 1), RowPair p) := iJoin (factor c hc)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L185">Source · L185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54e3951044d816d0">
+<h3><a href="#d-54e3951044d816d0">TopComb.ManyTverberg.fiber_map_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem fiber_map_smul (k : Cp p) (σ : Finset (Σ _ : Fin (M + 1), RowPair p)) (i : Fin (M + 1)) :
+    fiber (σ.map ⟨(k • ·), MulAction.injective k⟩) i =
+      (fiber σ i).map ⟨(k • ·), MulAction.injective k⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5f50dbe589d77e1">
+<h3><a href="#d-f5f50dbe589d77e1">TopComb.ManyTverberg.fiber_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem fiber_mem {σ : Finset (Σ _ : Fin (M + 1), RowPair p)} (hσ : σ ∈ joinCx c hc)
+    {x : Σ _ : Fin (M + 1), RowPair p} (hx : x ∈ σ) : fiber σ x.1 ∈ factor c hc x.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-10b84092910cdc79">
+<h3><a href="#d-10b84092910cdc79">TopComb.ManyTverberg.isConnBelow_joinCx</a></h3>
+<p><code>L_c</code> is <code>(2M - 1)</code>-connected.</p><pre class="source" tabindex="0"><code>theorem isConnBelow_joinCx : IsConnBelow (2 * M) (joinCx c hc).Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L212">Source · L212 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/PFoldIndex.lean#L165">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8923bc3250adbfc7">
+<h3><a href="#d-8923bc3250adbfc7">TopComb.ManyTverberg.row</a></h3>
+<p>The row of the vertex <code>b</code> of the pair <code>i</code> (<code>i = M</code>: the last row).</p><pre class="source" tabindex="0"><code>def row (i : Fin (M + 1)) (b : Fin 2) : Fin (2 * M + 1) :=
+  ⟨if (i : ℕ) &lt; M then 2 * i + b else 2 * M, by
+    have := b.isLt
+    split_ifs &lt;;&gt; omega⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L227">Source · L227 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-388e1a00696e3cb4">
+<h3><a href="#d-388e1a00696e3cb4">TopComb.ManyTverberg.row_castSucc</a></h3>
+<pre class="source" tabindex="0"><code>theorem row_castSucc (m : Fin M) (b : Fin 2) : (row m.castSucc b : ℕ) = 2 * m + b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L232">Source · L232 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ef5f63e57fd3a45">
+<h3><a href="#d-5ef5f63e57fd3a45">TopComb.ManyTverberg.row_last</a></h3>
+<pre class="source" tabindex="0"><code>theorem row_last (b : Fin 2) : (row (Fin.last M) b : ℕ) = 2 * M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb75c7cdd7d1cea6">
+<h3><a href="#d-bb75c7cdd7d1cea6">TopComb.ManyTverberg.vtx</a></h3>
+<p>The vertex map <code>L_c → (σ^{2M})^{*p}_{Δ(2)}</code>.</p><pre class="source" tabindex="0"><code>def vtx (x : Σ _ : Fin (M + 1), RowPair p) : Σ _ : Fin (2 * M + 1), Cp p :=
+  ⟨row x.1 x.2.1, x.2.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L239">Source · L239 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57240d9f44427d24">
+<h3><a href="#d-57240d9f44427d24">TopComb.ManyTverberg.eq_of_row_eq</a></h3>
+<p>Two vertices of a face of <code>L_c</code> in the same row are equal.</p><pre class="source" tabindex="0"><code>theorem eq_of_row_eq {σ : Finset (Σ _ : Fin (M + 1), RowPair p)} (hσ : σ ∈ joinCx c hc)
+    {x y : Σ _ : Fin (M + 1), RowPair p} (hx : x ∈ σ) (hy : y ∈ σ)
+    (h : row x.1 x.2.1 = row y.1 y.2.1) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L244">Source · L244 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf384665e6b33545">
+<h3><a href="#d-cf384665e6b33545">TopComb.ManyTverberg.rowMap</a></h3>
+<p><code>L_c → (σ^{2M})^{*p}_{Δ(2)}</code> as a simplicial map: the vertex <code>(b, g)</code> of the pair <code>m</code> goes to row <code>2m + b</code>, copy <code>g</code>; the last factor goes to row <code>2M</code>.</p><pre class="source" tabindex="0"><code>def rowMap : PreAbstractSimplicialComplex.SimplicialMap (joinCx c hc).toPreAbstractSimplicialComplex
+    (PFoldDeletedJoin.deletedJoinTwo (Cp p)
+      (⊤ : AbstractSimplicialComplex (Fin (2 * M + 1)))).toPreAbstractSimplicialComplex where
+  toFun := vtx
+  map_face&#39; := fun σ hσ =&gt; by
+    classical
+    rw [mem_toPreAbstractSimplicialComplex] at hσ ⊢
+    refine ⟨hσ.1.image _, ?_, fun i hi =&gt; TauCeti.AbstractSimplicialComplex.mem_top_iff.mpr hi⟩
+    intro u hu w hw huw
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hu)
+    obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hw)
+    rw [eq_of_row_eq c hc hσ hx hy huw]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L284">Source · L284 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df2fb729824bedb4">
+<h3><a href="#d-df2fb729824bedb4">TopComb.ManyTverberg.IsGood</a></h3>
+<p>A maximal face <code>s</code> of <code>(σ^N)^{*p}_{Δ(2)}</code> (row <code>v</code> in copy <code>s v</code>) is good when the images of the faces <code>Fᵢ = s⁻¹(i)</code> meet.</p><pre class="source" tabindex="0"><code>def IsGood {N : ℕ} (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (s : Fin (N + 1) → Cp p) : Prop :=
+  (⋂ i : Cp p, f &#39;&#39; face (univ.filter fun v =&gt; s v = i)).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5fffb8ad0c68fdf1">
+<h3><a href="#d-5fffb8ad0c68fdf1">TopComb.ManyTverberg.InL</a></h3>
+<p><code>s</code> is a maximal face of <code>L_c</code>: <code>s(2m + 1) ∈ s(2m) c m</code> for every pair <code>m</code>.</p><pre class="source" tabindex="0"><code>def InL (c : Fin M → Finset (Cp p)) (s : Fin (2 * M + 1) → Cp p) : Prop :=
+  ∀ m : Fin M, (s ⟨2 * m, by omega⟩)⁻¹ * s ⟨2 * m + 1, by omega⟩ ∈ c m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L311">Source · L311 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4eb97464cc9ba2b">
+<h3><a href="#d-c4eb97464cc9ba2b">TopComb.ManyTverberg.half</a></h3>
+<p>The pair <code>⌊v/2⌋</code> of a row <code>v &lt; 2M</code>.</p><pre class="source" tabindex="0"><code>def half (v : Fin (2 * M + 1)) (h : (v : ℕ) &lt; 2 * M) : Fin M := ⟨v / 2, by omega⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d9beaf1da24a5e79">
+<h3><a href="#d-d9beaf1da24a5e79">TopComb.ManyTverberg.half_row</a></h3>
+<pre class="source" tabindex="0"><code>theorem half_row (m : Fin M) (b : Fin 2) (h : (row m.castSucc b : ℕ) &lt; 2 * M) :
+    half (row m.castSucc b) h = m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L317">Source · L317 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a69493857e11ffcb">
+<h3><a href="#d-a69493857e11ffcb">TopComb.ManyTverberg.exists_good_inL</a></h3>
+<p>A good maximal face in <code>L_c</code> (proof of Theorem 6.5.1): as <code>L_c</code> is <code>(N - 1)</code>-connected, <code>ind_{ℤ/p} L_c ≥ N = (d + 1)(p - 1)</code>, and the test map of Theorem 6.7.1 on <code>L_c</code> gives a point of <code>(σ^N)^{*p}_{Δ(2)}</code> whose <code>p</code> normalized slices have the same image; a maximal face of <code>L_c</code> containing its support is good.</p><pre class="source" tabindex="0"><code>theorem exists_good_inL (hN : (d + 1) * (p - 1) = 2 * M) (c : Fin M → Finset (Cp p))
+    (hc : ∀ m, (c m).card = 2) (f : (Fin (2 * M + 1) → ℝ) → Fin d → ℝ)
+    (hf : ContinuousOn f (Simplex (2 * M))) : ∃ s, IsGood f s ∧ InL c s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L327">Source · L327 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/PFoldIndex.lean#L175">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6d082e1565fe2712">
+<h3><a href="#d-6d082e1565fe2712">TopComb.ManyTverberg.IsGood.mul</a></h3>
+<p>The translates of a good maximal face are good.</p><pre class="source" tabindex="0"><code>theorem IsGood.mul {N : ℕ} {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} {s : Fin (N + 1) → Cp p}
+    (hs : IsGood f s) (k : Cp p) : IsGood f fun v =&gt; k * s v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L442">Source · L442 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51d2492c13f242b4">
+<h3><a href="#d-51d2492c13f242b4">TopComb.ManyTverberg.InL.mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem InL.mul {c : Fin M → Finset (Cp p)} {s : Fin (2 * M + 1) → Cp p} (hs : InL c s)
+    (k : Cp p) : InL c fun v =&gt; k * s v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L455">Source · L455 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-814c87e7ccf033dc">
+<h3><a href="#d-814c87e7ccf033dc">TopComb.ManyTverberg.le_card_good_inL</a></h3>
+<p>Every <code>L_c</code> contains at least <code>p</code> good maximal faces: a good one and its translates.</p><pre class="source" tabindex="0"><code>theorem le_card_good_inL (hN : (d + 1) * (p - 1) = 2 * M) (c : Fin M → Finset (Cp p))
+    (hc : ∀ m, (c m).card = 2) (f : (Fin (2 * M + 1) → ℝ) → Fin d → ℝ)
+    (hf : ContinuousOn f (Simplex (2 * M))) :
+    p ≤ (univ.filter fun s : Fin (2 * M + 1) → Cp p =&gt; IsGood f s ∧ InL c s).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L462">Source · L462 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/PFoldIndex.lean#L185">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e86fbf35e5b55b15">
+<h3><a href="#d-e86fbf35e5b55b15">TopComb.ManyTverberg.card_pairs_mem</a></h3>
+<p>The two-element subsets of <code>ℤ/p</code> containing <code>δ</code>: there are <code>p - 1</code> of them.</p><pre class="source" tabindex="0"><code>theorem card_pairs_mem [NeZero p] (δ : Cp p) :
+    ((powersetCard 2 (univ : Finset (Cp p))).filter (δ ∈ ·)).card = p - 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L486">Source · L486 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/PFoldIndex.lean#L195">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9b5b4cf9fccffa2e">
+<h3><a href="#d-9b5b4cf9fccffa2e">TopComb.ManyTverberg.offset</a></h3>
+<p>The offset <code>s(2m)⁻¹ s(2m + 1)</code> of the pair <code>m</code>.</p><pre class="source" tabindex="0"><code>def offset (s : Fin (2 * M + 1) → Cp p) (m : Fin M) : Cp p :=
+  (s ⟨2 * m, by omega⟩)⁻¹ * s ⟨2 * m + 1, by omega⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L515">Source · L515 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-adbacc8c84b1385e">
+<h3><a href="#d-adbacc8c84b1385e">TopComb.ManyTverberg.le_card_good</a></h3>
+<p>Double counting (proof of Theorem 6.5.1): every choice <code>c</code> of <code>C(p, 2)^M</code> gives at least <code>p</code> good maximal faces in <code>L_c</code>, and every maximal face lies in <code>L_c</code> for exactly <code>(p - 1)^M</code> choices; so there are at least <code>p C(p, 2)^M / (p - 1)^M</code> good maximal faces.</p><pre class="source" tabindex="0"><code>theorem le_card_good (hN : (d + 1) * (p - 1) = 2 * M) (f : (Fin (2 * M + 1) → ℝ) → Fin d → ℝ)
+    (hf : ContinuousOn f (Simplex (2 * M))) :
+    p * p.choose 2 ^ M ≤
+      (univ.filter fun s : Fin (2 * M + 1) → Cp p =&gt; IsGood f s).card * (p - 1) ^ M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L522">Source · L522 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/PFoldIndex.lean#L125">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3bafc3e242e0dde2">
+<h3><a href="#d-3bafc3e242e0dde2">TopComb.ManyTverberg.tverbergSets</a></h3>
+<p>The unordered <code>p</code>-tuples <code>{F₁, …, F_p}</code> of pairwise disjoint (nonempty) faces of <code>σ^N</code> whose images under <code>f</code> meet.</p><pre class="source" tabindex="0"><code>def tverbergSets (p N : ℕ) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) :
+    Set (Finset (Finset (Fin (N + 1)))) :=
+  {T | T.card = p ∧ (∀ F ∈ T, F.Nonempty) ∧
+    (T : Set (Finset (Fin (N + 1)))).Pairwise Disjoint ∧ (⋂ F ∈ T, f &#39;&#39; face F).Nonempty}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L557">Source · L557 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2937f3ae462445ab">
+<h3><a href="#d-2937f3ae462445ab">TopComb.ManyTverberg.parts</a></h3>
+<p>The parts <code>{s⁻¹(i)}</code> of a maximal face.</p><pre class="source" tabindex="0"><code>def parts {N : ℕ} (s : Fin (N + 1) → Cp p) : Finset (Finset (Fin (N + 1))) :=
+  univ.image fun i =&gt; univ.filter fun v =&gt; s v = i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L564">Source · L564 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0382952f724dfd8d">
+<h3><a href="#d-0382952f724dfd8d">TopComb.ManyTverberg.part_nonempty_of_isGood</a></h3>
+<pre class="source" tabindex="0"><code>theorem part_nonempty_of_isGood {N : ℕ} {f : (Fin (N + 1) → ℝ) → Fin d → ℝ}
+    {s : Fin (N + 1) → Cp p} (hs : IsGood f s) (i : Cp p) :
+    (univ.filter fun v =&gt; s v = i).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L568">Source · L568 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48eb43fd19b4ea03">
+<h3><a href="#d-48eb43fd19b4ea03">TopComb.ManyTverberg.part_injective_of_isGood</a></h3>
+<pre class="source" tabindex="0"><code>theorem part_injective_of_isGood {N : ℕ} {f : (Fin (N + 1) → ℝ) → Fin d → ℝ}
+    {s : Fin (N + 1) → Cp p} (hs : IsGood f s) :
+    Function.Injective fun i =&gt; univ.filter fun v =&gt; s v = i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L577">Source · L577 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-955c625bc465af7d">
+<h3><a href="#d-955c625bc465af7d">TopComb.ManyTverberg.parts_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem parts_mem {N : ℕ} {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} {s : Fin (N + 1) → Cp p}
+    (hs : IsGood f s) : parts s ∈ tverbergSets p N f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L587">Source · L587 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b41d67f104a6aea0">
+<h3><a href="#d-b41d67f104a6aea0">TopComb.ManyTverberg.card_good_le</a></h3>
+<p>Each unordered <code>p</code>-tuple comes from at most <code>p!</code> good maximal faces.</p><pre class="source" tabindex="0"><code>theorem card_good_le {N : ℕ} (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) :
+    (univ.filter fun s : Fin (N + 1) → Cp p =&gt; IsGood f s).card ≤
+      p.factorial * (tverbergSets p N f).ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L608">Source · L608 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/PFoldIndex.lean#L205">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3cd6bdc0fdaf3b98">
+<h3><a href="#d-3cd6bdc0fdaf3b98">TopComb.ManyTverberg.le_ncard_tverbergSets_of_eq</a></h3>
+<p>Theorem 6.5.1 for odd <code>p</code>, with <code>N = (d + 1)(p - 1) = 2M</code>.</p><pre class="source" tabindex="0"><code>theorem le_ncard_tverbergSets_of_eq [Fact p.Prime] (hN : (d + 1) * (p - 1) = 2 * M)
+    (f : (Fin (2 * M + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f (Simplex (2 * M))) :
+    1 / ((p - 1).factorial : ℝ) * ((p : ℝ) / 2) ^ M ≤ (tverbergSets p (2 * M) f).ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L658">Source · L658 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-258a58022341a207">
+<h3><a href="#d-258a58022341a207">TopComb.ManyTverberg.many_tverberg_partitions</a></h3>
+<p>Many Tverberg partitions. Theorem 6.5.1 of J. Matoušek, *Using the Borsuk–Ulam Theorem* (after Vučić and Živaljević): for a prime <code>p</code> and a map <code>f : σ^N → ℝ^d</code>, <code>N = (d + 1)(p - 1)</code>, the number of unordered <code>p</code>-tuples <code>{F₁, …, F_p}</code> of disjoint faces of <code>σ^N</code> with <code>f(F₁) ∩ ⋯ ∩ f(F_p) ≠ ∅</code> is at least <code>(1/(p - 1)!) (p/2)^{(d+1)(p-1)/2}</code>.</p><pre class="source" tabindex="0"><code>theorem many_tverberg_partitions (hp : p.Prime)
+    (f : (Fin ((d + 1) * (p - 1) + 1) → ℝ) → Fin d → ℝ)
+    (hf : ContinuousOn f (Simplex ((d + 1) * (p - 1)))) :
+    1 / ((p - 1).factorial : ℝ) * ((p : ℝ) / 2) ^ ((((d + 1) * (p - 1) : ℕ) : ℝ) / 2) ≤
+      (tverbergSets p ((d + 1) * (p - 1)) f).ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/ManyPartitions.lean#L699">Source · L699 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/PFoldIndex.lean#L115">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.PFoldPoints/">TopComb.Index.PFoldPoints</a><a class="ref" href="../../modules/TopComb.Connectivity.IJoin/">TopComb.Connectivity.IJoin</a><a class="ref" href="../../modules/TopComb.Simplicial.VertexComponents/">TopComb.Simplicial.VertexComponents</a><a class="ref" href="../../modules/TopComb.Tverberg.Tverberg/">TopComb.Tverberg.Tverberg</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/UsingBorsukUlam.Chapter6/">UsingBorsukUlam.Chapter6</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

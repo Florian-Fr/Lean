@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UsingBorsukUlam.Chapter6 · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/UsingBorsukUlam/">UsingBorsukUlam</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Chapter6</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Using the Borsuk–Ulam Theorem &nbsp; / &nbsp; Module</span>
+<h1>Chapter 6: Multiple points of coincidence</h1>
+
+<p>Statements of Chapter 6 of J. Matoušek, *Using the Borsuk–Ulam Theorem* (Universitext, 2003; corrected 2nd printing 2008), pp. 143–176: free <code>ℤ_p</code>-actions, the <code>G</code>-index <code>ind_G</code> of a finite group <code>G</code> (<code>TopComb.GIndex.gIndex</code>: the least <code>n</code> with a <code>G</code>-map to <code>E_n G = G^{*(n+1)}</code>, <code>⊥</code> for the empty space and <code>⊤</code> if there is none), Tverberg-type theorems, the necklace theorem for <code>q</code> thieves, Sarkaria's theorem on <code>p</code>-fold points and the colored Tverberg theorems.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import UsingBorsukUlam.Chapter6</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-bbd4b1e55a9b6c6c">
+<h3><a href="#d-bbd4b1e55a9b6c6c">UsingBorsukUlam.observation_6_1_3</a></h3>
+<p>Observation 6.1.3, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 146. For a prime <code>p</code>, a <code>ℤ_p</code>-space is free if and only if the generator <code>ν = ofAdd 1</code> has no fixed point. (Only the action enters.)</p><pre class="source" tabindex="0"><code>theorem observation_6_1_3 {p : ℕ} [Fact p.Prime] {X : Type*}
+    [MulAction (Multiplicative (ZMod p)) X] :
+    IsFreeAction (Multiplicative (ZMod p)) X ↔
+      ∀ x : X, Multiplicative.ofAdd (1 : ZMod p) • x ≠ x</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-bbd4b1e55a9b6c6c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L14">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4523b38702ad6e3a">
+<h3><a href="#d-4523b38702ad6e3a">UsingBorsukUlam.lemma_6_2_2</a></h3>
+<p>Lemma 6.2.2 (simplicial complexes), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 150. If <code>X</code> is an <code>(n−1)</code>-connected <code>G</code>-space and <code>K</code> is a free finite simplicial <code>G</code>-complex of dimension at most <code>n</code>, then there is a <code>G</code>-map <code>K → X</code>.</p><pre class="source" tabindex="0"><code>theorem lemma_6_2_2 [Finite G] {X : Type*} [TopologicalSpace X] [MulAction G X]
+    [ContinuousConstSMul G X] {n : ℕ} (hX : TopologicalSpace.IsConnBelow n X) {V : Type*}
+    [Finite V] (K : AbstractSimplicialComplex V) [MulAction G V] [K.IsSimplicialAction G]
+    (hfree : let _ := K.realizationMulAction G; IsFreeAction G K.Realization)
+    (hdim : K.dimension ≤ (n : WithBot ℕ∞)) :
+    let _</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-4523b38702ad6e3a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b0d88d8778cfcf8c">
+<h3><a href="#d-b0d88d8778cfcf8c">UsingBorsukUlam.lemma_6_2_2_enG</a></h3>
+<p>Lemma 6.2.2, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 150, second sentence (simplicial <code>E_n G</code> spaces, Definition 6.2.1): there is a <code>G</code>-map between any two <code>E_n G</code> spaces.</p><pre class="source" tabindex="0"><code>theorem lemma_6_2_2_enG [Finite G] [Nontrivial G] {n : ℕ} {V W : Type*}
+    {K : AbstractSimplicialComplex V} [MulAction G V] [K.IsSimplicialAction G]
+    {L : AbstractSimplicialComplex W} [MulAction G W] [L.IsSimplicialAction G]
+    (hK : IsSimplicialEnG G K n) (hL : IsSimplicialEnG G L n) :
+    let _</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-b0d88d8778cfcf8c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L94">Source · L94 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L30">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a296b45e04fd8a0e">
+<h3><a href="#d-a296b45e04fd8a0e">UsingBorsukUlam.proposition_6_2_4_i</a></h3>
+<p>Proposition 6.2.4(i), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 151. <code>ind_G X &gt; ind_G Y</code> implies that there is no <code>G</code>-map <code>X → Y</code>.</p><pre class="source" tabindex="0"><code>theorem proposition_6_2_4_i [Finite G] [Nontrivial G] {X Y : Type*} [TopologicalSpace X]
+    [MulAction G X] [TopologicalSpace Y] [MulAction G Y] (h : gIndex G Y &lt; gIndex G X) :
+    IsEmpty (EquivariantMap G X Y)</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-a296b45e04fd8a0e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L105">Source · L105 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L38">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cbdb13d9397bb977">
+<h3><a href="#d-cbdb13d9397bb977">UsingBorsukUlam.proposition_6_2_4_ii</a></h3>
+<p>Proposition 6.2.4(ii) (simplicial <code>E_n G</code> spaces), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 151. <code>ind_G (E_n G) = n</code> for every <code>E_n G</code> space.</p><pre class="source" tabindex="0"><code>theorem proposition_6_2_4_ii [Finite G] [Nontrivial G] {n : ℕ} {V : Type*}
+    {K : AbstractSimplicialComplex V} [MulAction G V] [K.IsSimplicialAction G]
+    (hK : IsSimplicialEnG G K n) :
+    let _</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-cbdb13d9397bb977/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L46">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-643fb397a47d34bc">
+<h3><a href="#d-643fb397a47d34bc">UsingBorsukUlam.proposition_6_2_4_iii</a></h3>
+<p>Proposition 6.2.4(iii), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 151. <code>ind_G (X * Y) ≤ ind_G X + ind_G Y + 1</code>, for the join <code>X * Y</code> with the diagonal action.</p><pre class="source" tabindex="0"><code>theorem proposition_6_2_4_iii [Finite G] [Nontrivial G] {X Y : Type*} [TopologicalSpace X]
+    [MulAction G X] [TopologicalSpace Y] [MulAction G Y] :
+    gIndex G (QuotientJoin X Y) ≤ gIndex G X + gIndex G Y + 1</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-643fb397a47d34bc/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L54">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3591f41354945164">
+<h3><a href="#d-3591f41354945164">UsingBorsukUlam.proposition_6_2_4_iv</a></h3>
+<p>Proposition 6.2.4(iv), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 151. If <code>X</code> is <code>(n−1)</code>-connected, then <code>ind_G X ≥ n</code>.</p><pre class="source" tabindex="0"><code>theorem proposition_6_2_4_iv [Finite G] [Nontrivial G] {X : Type*} [TopologicalSpace X]
+    [MulAction G X] [ContinuousConstSMul G X] {n : ℕ} (hX : TopologicalSpace.IsConnBelow n X) :
+    (n : WithBot ℕ∞) ≤ gIndex G X</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-3591f41354945164/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L62">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0b4bd2bba1d15aea">
+<h3><a href="#d-0b4bd2bba1d15aea">UsingBorsukUlam.proposition_6_2_4_v</a></h3>
+<p>Proposition 6.2.4(v) (simplicial complexes), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 151. A free finite simplicial <code>G</code>-complex of dimension at most <code>n</code> has <code>ind_G ≤ n</code>.</p><pre class="source" tabindex="0"><code>theorem proposition_6_2_4_v [Finite G] [Nontrivial G] {n : ℕ} {V : Type*} [Finite V]
+    (K : AbstractSimplicialComplex V) [MulAction G V] [K.IsSimplicialAction G]
+    (hfree : let _ := K.realizationMulAction G; IsFreeAction G K.Realization)
+    (hdim : K.dimension ≤ (n : WithBot ℕ∞)) :
+    let _</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-0b4bd2bba1d15aea/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L70">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3ea6aa9b137a6029">
+<h3><a href="#d-3ea6aa9b137a6029">UsingBorsukUlam.theorem_6_2_5</a></h3>
+<p>Theorem 6.2.5 (simplicial <code>E_n G</code> spaces), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 151. There is no <code>G</code>-map from an <code>E_{n+1} G</code> space into an <code>E_n G</code> space.</p><pre class="source" tabindex="0"><code>theorem theorem_6_2_5 [Finite G] [Nontrivial G] {n : ℕ} {V W : Type*}
+    {K : AbstractSimplicialComplex V} [MulAction G V] [K.IsSimplicialAction G]
+    {L : AbstractSimplicialComplex W} [MulAction G W] [L.IsSimplicialAction G]
+    (hK : IsSimplicialEnG G K (n + 1)) (hL : IsSimplicialEnG G L n) :
+    let _</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-3ea6aa9b137a6029/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L145">Source · L145 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L86">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-849e69e7791c9b5f">
+<h3><a href="#d-849e69e7791c9b5f">UsingBorsukUlam.theorem_6_2_6</a></h3>
+<p>Theorem 6.2.6 (Dold's theorem; simplicial complexes), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 153. Let <code>G</code> be a finite group with <code>|G| &gt; 1</code>, <code>X</code> an <code>n</code>-connected <code>G</code>-space and <code>K</code> a free simplicial <code>G</code>-complex of dimension at most <code>n</code>. Then there is no <code>G</code>-map <code>X → K</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_6_2_6 [Finite G] [Nontrivial G] {X : Type*} [TopologicalSpace X] [MulAction G X]
+    [ContinuousConstSMul G X] {n : ℕ} (hX : TopologicalSpace.IsConnBelow (n + 1) X) {V : Type*}
+    (K : AbstractSimplicialComplex V) [MulAction G V] [K.IsSimplicialAction G]
+    (hfree : let _ := K.realizationMulAction G; IsFreeAction G K.Realization)
+    (hdim : K.dimension ≤ (n : WithBot ℕ∞)) :
+    let _</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-849e69e7791c9b5f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L157">Source · L157 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L94">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0996388f89706aaa">
+<h3><a href="#d-0996388f89706aaa">UsingBorsukUlam.proposition_6_2_4_vi</a></h3>
+<p>Proposition 6.2.4(vi) (Sarkaria's inequality for the <code>G</code>-index), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 151. <code>ind_G L ≥ ind_G L₀ - ind_G Δ(L₀ ∖ L) - 1</code>, in the additive form <code>ind_G L₀ + 1 ≤ (ind_G ‖L‖ + 1) + (ind_G Δ(L₀ ∖ L) + 1)</code> (<code>WithBot.succ</code>, as in Theorem 5.7.2): for a finite simplicial <code>G</code>-complex <code>L₀</code> and an invariant subcomplex <code>L</code>.</p><pre class="source" tabindex="0"><code>theorem proposition_6_2_4_vi [Finite G] {V : Type*} [DecidableEq V] [Finite V]
+    (L₀ : AbstractSimplicialComplex V) [MulAction G V] [L₀.IsSimplicialAction G]
+    (L : PreAbstractSimplicialComplex V) (_hL : L ≤ L₀.toPreAbstractSimplicialComplex)
+    [IsInvariant G (L : Set (Finset V))] :
+    WithBot.succ (gIndex G L₀.Realization) ≤
+      WithBot.succ (gIndex G (polyhedron G L₀ L)) +
+        WithBot.succ (gIndex G (orderComplex (FacesIn L₀ (L : Set (Finset V))ᶜ)).Realization)</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-0996388f89706aaa/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L176">Source · L176 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L78">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-26fa4c11bafc6088">
+<h3><a href="#d-26fa4c11bafc6088">UsingBorsukUlam.proposition_6_3_2_deletedProduct</a></h3>
+<p>Proposition 6.3.2, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 159, first inequality. For a prime <code>p</code> and <code>d ≥ 1</code>, <code>ind_{ℤ_p} (ℝ^d)^p_Δ ≤ d(p−1) − 1</code>.</p><pre class="source" tabindex="0"><code>theorem proposition_6_3_2_deletedProduct {p d : ℕ} (hp : p.Prime) (hd : 1 ≤ d) :
+    gIndex (Multiplicative (ZMod p)) (CyclicIndex.DeletedProduct p d) ≤
+      ((d * (p - 1) - 1 : ℕ) : WithBot ℕ∞)</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-26fa4c11bafc6088/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L206">Source · L206 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L102">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0c4416c80206e4bf">
+<h3><a href="#d-0c4416c80206e4bf">UsingBorsukUlam.proposition_6_3_2_deletedJoin</a></h3>
+<p>Proposition 6.3.2, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 159, second inequality. For a prime <code>p</code> and <code>d ≥ 1</code>, <code>ind_{ℤ_p} (ℝ^d)^{*p}_Δ ≤ (d+1)(p−1) − 1</code>.</p><pre class="source" tabindex="0"><code>theorem proposition_6_3_2_deletedJoin {p d : ℕ} (hp : p.Prime) (_hd : 1 ≤ d) :
+    gIndex (Multiplicative (ZMod p)) (PFoldJoin.DeletedJoin (Multiplicative (ZMod p)) (E d)) ≤
+      (((d + 1) * (p - 1) - 1 : ℕ) : WithBot ℕ∞)</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-0c4416c80206e4bf/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L216">Source · L216 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L110">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-886b0025029e738f">
+<h3><a href="#d-886b0025029e738f">UsingBorsukUlam.theorem_6_3_3</a></h3>
+<p>Theorem 6.3.3 (on <code>p</code>-fold coincidence points), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 160. Let <code>p</code> be a prime and <code>X</code> a <code>ℤ_p</code>-space with <code>ind_{ℤ_p} X ≥ d(p−1)</code>. Then for every map <code>f : X → ℝ^d</code> there is <code>x ∈ X</code> whose whole orbit <code>x, ν(x), …, ν^{p−1}(x)</code> has the same image under <code>f</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_6_3_3 {p d : ℕ} (hp : p.Prime) {X : Type*} [TopologicalSpace X]
+    [MulAction (Multiplicative (ZMod p)) X] [ContinuousConstSMul (Multiplicative (ZMod p)) X]
+    (h : ((d * (p - 1) : ℕ) : WithBot ℕ∞) ≤ gIndex (Multiplicative (ZMod p)) X)
+    (f : C(X, EuclideanSpace ℝ (Fin d))) :
+    ∃ x, ∀ k : Multiplicative (ZMod p), f (k • x) = f x</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-886b0025029e738f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L226">Source · L226 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L118">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5314d169780833a6">
+<h3><a href="#d-5314d169780833a6">UsingBorsukUlam.theorem_6_4_1</a></h3>
+<p>Theorem 6.4.1 (Tverberg's theorem), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 162. For <code>d ≥ 1</code> and <code>r ≥ 2</code>, every set of <code>(d+1)(r−1)+1</code> points in <code>ℝ^d</code> can be partitioned into <code>r</code> disjoint subsets <code>A₁, …, A_r</code> with <code>conv(A₁) ∩ ⋯ ∩ conv(A_r) ≠ ∅</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_6_4_1 {d r : ℕ} (_hd : 1 ≤ d) (hr : 2 ≤ r) (X : Finset (E d))
+    (hX : X.card = (d + 1) * (r - 1) + 1) :
+    ∃ A : Fin r → Set (E d), (⋃ i, A i) = ↑X ∧ (∀ i j, i ≠ j → Disjoint (A i) (A j)) ∧
+      (⋂ i, convexHull ℝ (A i)).Nonempty</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-5314d169780833a6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L241">Source · L241 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L126">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c788beed698ceb93">
+<h3><a href="#d-c788beed698ceb93">UsingBorsukUlam.theorem_6_4_2</a></h3>
+<p>Theorem 6.4.2 (topological Tverberg theorem), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 162. Let <code>p</code> be a prime, <code>d ≥ 1</code> and <code>N = (d+1)(p−1)</code>. For every continuous map <code>f : ‖σ^N‖ → ℝ^d</code> there are <code>p</code> disjoint faces <code>F₁, …, F_p</code> of <code>σ^N</code> with <code>f(F₁) ∩ ⋯ ∩ f(F_p) ≠ ∅</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_6_4_2 {p d : ℕ} (hp : p.Prime) (_hd : 1 ≤ d)
+    (f : (Fin ((d + 1) * (p - 1) + 1) → ℝ) → Fin d → ℝ)
+    (hf : ContinuousOn f (Simplex ((d + 1) * (p - 1)))) :
+    ∃ F : Fin p → Finset (Fin ((d + 1) * (p - 1) + 1)), (∀ i, (F i).Nonempty) ∧
+      (∀ i j, i ≠ j → Disjoint (F i) (F j)) ∧ (⋂ i, f &#39;&#39; face (F i)).Nonempty</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-c788beed698ceb93/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L250">Source · L250 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L134">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-78933f49ee8fefb1">
+<h3><a href="#d-78933f49ee8fefb1">UsingBorsukUlam.lemma_6_4_3</a></h3>
+<p>Lemma 6.4.3, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 163. For simplicial complexes <code>K</code> and <code>L</code> and <code>p</code> copies (labelled by <code>ι</code>), <code>(K * L)^{*p}_{Δ(2)} ≅ K^{*p}_{Δ(2)} * L^{*p}_{Δ(2)}</code>, by a vertex bijection that is equivariant for every action of a group <code>G</code> on the copies.</p><pre class="source" tabindex="0"><code>theorem lemma_6_4_3 {V W ι : Type*} (K : AbstractSimplicialComplex V)
+    (L : AbstractSimplicialComplex W) (G : Type*) [Group G] [MulAction G ι] :
+    ∃ e : (Σ _ : V ⊕ W, ι) ≃ (Σ _ : V, ι) ⊕ (Σ _ : W, ι),
+      (∀ σ, σ ∈ deletedJoinTwo ι (K.join L) ↔
+        σ.map e.toEmbedding ∈ (deletedJoinTwo ι K).join (deletedJoinTwo ι L)) ∧
+      ∀ (g : G) x, e (g • x) = g • e x</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-78933f49ee8fefb1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L266">Source · L266 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L142">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b785c16ddc239cd5">
+<h3><a href="#d-b785c16ddc239cd5">UsingBorsukUlam.corollary_6_4_4</a></h3>
+<p>Corollary 6.4.4, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 163. For a prime <code>p</code>, <code>ind_{ℤ_p} (σ^n)^{*p}_{Δ(2)} = n</code>.</p><pre class="source" tabindex="0"><code>theorem corollary_6_4_4 {p : ℕ} (hp : p.Prime) (n : ℕ) :
+    let K</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-b785c16ddc239cd5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L276">Source · L276 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L150">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7bcd80222a965e72">
+<h3><a href="#d-7bcd80222a965e72">UsingBorsukUlam.theorem_6_5_1</a></h3>
+<p>Theorem 6.5.1 (many Tverberg partitions), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 165. Let <code>p</code> be a prime, <code>N = (d+1)(p−1)</code> and <code>f : ‖σ^N‖ → ℝ^d</code> a continuous map. Then the number of unordered <code>p</code>-tuples <code>{F₁, …, F_p}</code> of disjoint faces of <code>σ^N</code> with <code>f(F₁) ∩ ⋯ ∩ f(F_p) ≠ ∅</code> is at least <code>(1/(p−1)!) · (p/2)^{(d+1)(p−1)/2}</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_6_5_1 {p d : ℕ} (hp : p.Prime)
+    (f : (Fin ((d + 1) * (p - 1) + 1) → ℝ) → Fin d → ℝ)
+    (hf : ContinuousOn f (Simplex ((d + 1) * (p - 1)))) :
+    1 / ((p - 1).factorial : ℝ) * ((p : ℝ) / 2) ^ ((((d + 1) * (p - 1) : ℕ) : ℝ) / 2) ≤
+      ({T : Finset (Finset (Fin ((d + 1) * (p - 1) + 1))) | T.card = p ∧
+        (∀ F ∈ T, F.Nonempty) ∧ (T : Set (Finset (Fin ((d + 1) * (p - 1) + 1)))).Pairwise Disjoint ∧
+        (⋂ F ∈ T, f &#39;&#39; face F).Nonempty}.ncard : ℝ)</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-7bcd80222a965e72/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L291">Source · L291 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L158">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d1eb80560113df8e">
+<h3><a href="#d-d1eb80560113df8e">UsingBorsukUlam.theorem_6_6_1</a></h3>
+<p>Theorem 6.6.1 (necklace theorem for <code>q</code> thieves, continuous version), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 168. Let <code>μ₁, …, μ_d</code> be continuous probability measures on <code>[0, 1]</code> (every point has measure <code>0</code>) and <code>q ≥ 1</code>. Then <code>[0, 1]</code> can be cut at <code>(q − 1)d</code> points <code>0 = t₀ ≤ t₁ ≤ ⋯ ≤ t_{(q−1)d+1} = 1</code> into the intervals <code>I_j = [t_j, t_{j+1}]</code>, and the intervals can be distributed among the <code>q</code> thieves (<code>T j</code> is the thief receiving <code>I_j</code>) so that every thief receives <code>1/q</code> of every measure.</p><pre class="source" tabindex="0"><code>theorem theorem_6_6_1 {q d : ℕ} (hq : 1 ≤ q) (μ : Fin d → Measure unitInterval)
+    [∀ i, IsProbabilityMeasure (μ i)] [∀ i, NullSingletonClass (μ i)] :
+    ∃ t : Fin ((q - 1) * d + 2) → unitInterval, Monotone t ∧ t 0 = 0 ∧ t (Fin.last _) = 1 ∧
+      ∃ T : Fin ((q - 1) * d + 1) → Fin q, ∀ i k,
+        ∑ j ∈ univ.filter (fun j =&gt; T j = k), (μ i).real (Set.Icc (t j.castSucc) (t j.succ)) =
+          1 / q</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-d1eb80560113df8e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L309">Source · L309 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L166">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6cae69c0ff5cb43f">
+<h3><a href="#d-6cae69c0ff5cb43f">UsingBorsukUlam.theorem_6_7_1</a></h3>
+<p>Theorem 6.7.1 (index and <code>p</code>-fold points), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 170. Let <code>p</code> be a prime and <code>K</code> a (finite) simplicial complex with <code>ind_{ℤ_p} K^{*p}_{Δ(2)} ≥ (d+1)(p−1)</code>. Then for every continuous map <code>f : ‖K‖ → ℝ^d</code> there are points <code>x₁, …, x_p ∈ ‖K‖</code> with pairwise disjoint supports and <code>f(x₁) = ⋯ = f(x_p)</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_6_7_1 {p d : ℕ} (hp : p.Prime) {V : Type*} [Finite V]
+    (K : AbstractSimplicialComplex V)
+    (h : (((d + 1) * (p - 1) : ℕ) : WithBot ℕ∞) ≤ gIndex (Multiplicative (ZMod p))
+      (PFoldDeletedJoin.deletedJoinTwo (Multiplicative (ZMod p)) K).Realization)
+    (f : C(K.Realization, E d)) :
+    ∃ x : Fin p → K.Realization, (∀ i j, i ≠ j → Disjoint (x i).1.support (x j).1.support) ∧
+      ∀ i j, f (x i) = f (x j)</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-6cae69c0ff5cb43f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L333">Source · L333 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L174">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-038f375d878aa77c">
+<h3><a href="#d-038f375d878aa77c">UsingBorsukUlam.lemma_6_7_2</a></h3>
+<p>Lemma 6.7.2, J. Matoušek, *Using the Borsuk–Ulam Theorem*, Section 6.7, first part. Let <code>p</code> be a prime and <code>K</code> a simplicial complex with vertex set <code>[n]</code>, <code>n = N + 1</code>, and <code>F</code> the system of inclusion-minimal sets of <code>2^{[n]} ∖ K</code>. Then <code>ind_{ℤ_p} Δ((σ^{n−1})^{*p}_{Δ(2)} ∖ K^{*p}_{Δ(2)}) ≤ (p − 1) χ(KG^p(F)) − 1</code>, stated as <code>ind + 1 ≤ (p − 1) χ(KG^p(F))</code> in <code>ℕ∞</code> (<code>WithBot.succ</code>, as in Lemma 5.8.1).</p><pre class="source" tabindex="0"><code>theorem lemma_6_7_2 {p N : ℕ} [Fact p.Prime] (K : Cx N) :
+    WithBot.succ (gIndex (Multiplicative (ZMod p))
+        (orderComplex (KneserHypergraph.Complement (Multiplicative (ZMod p)) K)).Realization) ≤
+      (((p - 1) * familyChromatic p (K.minNonfaces (Cx.full N)) : ℕ) : ℕ∞)</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-038f375d878aa77c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L351">Source · L351 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L182">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1140cb36dd15d40f">
+<h3><a href="#d-1140cb36dd15d40f">UsingBorsukUlam.lemma_6_7_2_q</a></h3>
+<p>Lemma 6.7.2, J. Matoušek, *Using the Borsuk–Ulam Theorem*, Section 6.7, second part. Let <code>q ≥ 2</code>, <code>r ≥ 2</code> at most the smallest prime factor of <code>q</code>, and <code>K</code>, <code>F</code> as in the first part. Then <code>ind_{ℤ_q} Δ((σ^{n−1})^{*q}_{Δ(2)} ∖ K^{*q}_{Δ(2)}) ≤ (r − 1) χ(KG^r(F)) − 1</code>, stated as <code>ind + 1 ≤ (r − 1) χ(KG^r(F))</code> in <code>ℕ∞</code>.</p><pre class="source" tabindex="0"><code>theorem lemma_6_7_2_q {q N r : ℕ} [NeZero q] (hr : 2 ≤ r) (hrq : r ≤ q.minFac) (K : Cx N) :
+    WithBot.succ (gIndex (Multiplicative (ZMod q))
+        (orderComplex (KneserHypergraph.Complement (Multiplicative (ZMod q)) K)).Realization) ≤
+      (((r - 1) * familyChromatic r (K.minNonfaces (Cx.full N)) : ℕ) : ℕ∞)</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-1140cb36dd15d40f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L364">Source · L364 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L190">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a6734094bf1935df">
+<h3><a href="#d-a6734094bf1935df">UsingBorsukUlam.theorem_6_7_3</a></h3>
+<p>Theorem 6.7.3 (Sarkaria's theorem on coloring and <code>p</code>-fold points), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 171, first part. Let <code>p</code> be a prime and <code>K</code> a simplicial complex with vertex set <code>[n]</code>, <code>n = N + 1</code>, with <code>d ≤ (n − p)/(p − 1) − χ(KG^p(F))</code>, where <code>F</code> is the system of inclusion-minimal sets of <code>2^{[n]} ∖ K</code>. Then for every continuous map <code>f : ‖K‖ → ℝ^d</code> there are <code>p</code> points <code>x₁, …, x_p ∈ ‖K‖</code> with pairwise disjoint supports and <code>f(x₁) = ⋯ = f(x_p)</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_6_7_3 {p N d : ℕ} (hp : p.Prime) (K : Cx N)
+    (hd : (d : ℝ) ≤ ((N : ℝ) + 1 - p) / (p - 1) - familyChromatic p (K.minNonfaces (Cx.full N)))
+    (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f K.space) :
+    ∃ x : Fin p → Fin (N + 1) → ℝ, (∀ i, x i ∈ K.space) ∧
+      (∀ i j, i ≠ j → Disjoint (supp (x i)) (supp (x j))) ∧ ∀ i j, f (x i) = f (x j)</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-a6734094bf1935df/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L377">Source · L377 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L198">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2c046a1d9c8f7106">
+<h3><a href="#d-2c046a1d9c8f7106">UsingBorsukUlam.theorem_6_7_3_r</a></h3>
+<p>Theorem 6.7.3 (Sarkaria's theorem on coloring and <code>p</code>-fold points), J. Matoušek, *Using the Borsuk–Ulam Theorem*, pp. 171–172, second part. Let <code>p</code> be a prime, <code>r ∈ {2, …, p}</code>, and <code>K</code> a simplicial complex with vertex set <code>[n]</code>, <code>n = N + 1</code>, with <code>d ≤ (n − p)/(p − 1) − (r − 1)/(p − 1) · χ(KG^r(F))</code>, where <code>F</code> is the system of inclusion-minimal sets of <code>2^{[n]} ∖ K</code>. Then for every continuous map <code>f : ‖K‖ → ℝ^d</code> there are <code>p</code> points <code>x₁, …, x_p ∈ ‖K‖</code> with pairwise disjoint supports and <code>f(x₁) = ⋯ = f(x_p)</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_6_7_3_r {p N d r : ℕ} (hp : p.Prime) (K : Cx N) (hr : 2 ≤ r) (hrp : r ≤ p)
+    (hd : (d : ℝ) ≤ ((N : ℝ) + 1 - p) / (p - 1) -
+      (r - 1) / (p - 1) * familyChromatic r (K.minNonfaces (Cx.full N)))
+    (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f K.space) :
+    ∃ x : Fin p → Fin (N + 1) → ℝ, (∀ i, x i ∈ K.space) ∧
+      (∀ i j, i ≠ j → Disjoint (supp (x i)) (supp (x j))) ∧ ∀ i j, f (x i) = f (x j)</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-2c046a1d9c8f7106/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L406">Source · L406 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L206">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-da8b67d0d0a305e7">
+<h3><a href="#d-da8b67d0d0a305e7">UsingBorsukUlam.theorem_6_8_1</a></h3>
+<p>Theorem 6.8.1 (the colored Tverberg theorem), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 175. For <code>r ≥ 2</code> and <code>d ≥ 1</code> there is <code>t</code> such that for any <code>d + 1</code> disjoint <code>t</code>-point sets <code>C₁, …, C_{d+1}</code> in <code>ℝ^d</code> there are disjoint sets <code>A₁, …, A_r</code> of these points with <code>|Aᵢ ∩ Cⱼ| = 1</code> for all <code>i</code>, <code>j</code> and <code>conv(A₁) ∩ ⋯ ∩ conv(A_r) ≠ ∅</code>. (Here <code>t = 2r − 2</code>.)</p><pre class="source" tabindex="0"><code>theorem theorem_6_8_1 {r d : ℕ} (hr : 2 ≤ r) (_hd : 1 ≤ d) :
+    ∃ t : ℕ, ∀ C : Fin (d + 1) → Finset (E d), (∀ j j&#39;, j ≠ j&#39; → Disjoint (C j) (C j&#39;)) →
+      (∀ j, (C j).card = t) →
+      ∃ A : Fin r → Finset (E d), (∀ i, A i ⊆ univ.biUnion C) ∧
+        (∀ i i&#39;, i ≠ i&#39; → Disjoint (A i) (A i&#39;)) ∧ (∀ i j, (A i ∩ C j).card = 1) ∧
+        (⋂ i, convexHull ℝ (A i : Set (E d))).Nonempty</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-da8b67d0d0a305e7/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L442">Source · L442 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L214">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4f409b745252d9bc">
+<h3><a href="#d-4f409b745252d9bc">UsingBorsukUlam.theorem_6_8_2</a></h3>
+<p>Theorem 6.8.2 (topological colored Tverberg theorem), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 175. Let <code>d ≥ 1</code>, <code>p</code> a prime, and <code>C₁, …, C_{d+1}</code> disjoint sets of <code>2p − 1</code> vertices each (the classes of <code>col</code>); let <code>K</code> be the complex of the sets using at most one vertex of each <code>Cⱼ</code>. Then for every continuous map <code>f : ‖K‖ → ℝ^d</code> there are <code>p</code> disjoint faces <code>F₁, …, F_p</code> of <code>K</code> with <code>f(F₁) ∩ ⋯ ∩ f(F_p) ≠ ∅</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_6_8_2 {p d N : ℕ} (hp : p.Prime) (_hd : 1 ≤ d) (col : Fin (N + 1) → Fin (d + 1))
+    (hcol : ∀ j, (univ.filter fun v =&gt; col v = j).card = 2 * p - 1)
+    (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hf : ContinuousOn f (Cx.rainbow col).space) :
+    ∃ F : Fin p → Finset (Fin (N + 1)), (∀ i, F i ∈ (Cx.rainbow col).faces) ∧
+      (∀ i j, i ≠ j → Disjoint (F i) (F j)) ∧ (⋂ i, f &#39;&#39; face (F i)).Nonempty</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-4f409b745252d9bc/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean#L455">Source · L455 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter6.lean#L222">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../books/using-borsuk-ulam/">Using the Borsuk–Ulam Theorem. Lectures on Topological Methods in Combinatorics and Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../books/using-borsuk-ulam/">Using the Borsuk–Ulam Theorem. Lectures on Topological Methods in Combinatorics and Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (12)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Tverberg.AffineColored/">TopComb.Tverberg.AffineColored</a><a class="ref" href="../../modules/TopComb.GroupTheory.PrimeCyclicFree/">TopComb.GroupTheory.PrimeCyclicFree</a><a class="ref" href="../../modules/TopComb.Index.GIndexBounds/">TopComb.Index.GIndexBounds</a><a class="ref" href="../../modules/TopComb.Index.GIndexJoin/">TopComb.Index.GIndexJoin</a><a class="ref" href="../../modules/TopComb.Index.KneserHypergraphIndex/">TopComb.Index.KneserHypergraphIndex</a><a class="ref" href="../../modules/TopComb.Index.PFoldSpaceJoin/">TopComb.Index.PFoldSpaceJoin</a><a class="ref" href="../../modules/TopComb.Index.PFoldDeletedJoin/">TopComb.Index.PFoldDeletedJoin</a><a class="ref" href="../../modules/TopComb.Kneser.Sarkaria/">TopComb.Kneser.Sarkaria</a><a class="ref" href="../../modules/TopComb.Necklace.Measures/">TopComb.Necklace.Measures</a><a class="ref" href="../../modules/TopComb.Prime.DeletedProductIndex/">TopComb.Prime.DeletedProductIndex</a><a class="ref" href="../../modules/TopComb.Tverberg.ManyPartitions/">TopComb.Tverberg.ManyPartitions</a><a class="ref" href="../../modules/TopComb.Tverberg.Tverberg/">TopComb.Tverberg.Tverberg</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

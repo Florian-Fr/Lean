@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.KTheory.Clutching.Polynomial · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Polynomial</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>From polynomial to linear clutching functions</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Cohomological index and obstruction theory</a></div>
+<p>Atiyah–Bott, *On the periodicity theorem for complex vector bundles* (1964), §2; Atiyah, *K-Theory*, §2.2. A polynomial clutching function <code>p(z) = A₀ + z q(z)</code> of degree <code>m</code> on <code>ℂ^β</code> is related to the clutching function <code> [[A₀, q(z)], [-z, 1]] = [[1, q(z)], [0, 1]] · diag(p(z), 1) · [[1, 0], [-z, 1]] </code> of degree <code>m - 1</code> on <code>ℂ^β ⊕ ℂ^β</code>; the two unipotent factors are joined to <code>1</code> through invertible matrices. Iterating, every polynomial clutching function is stably equivalent to a linear one.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.KTheory.Clutching.Polynomial</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Polynomial.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-80c8ea7737ab387e">
+<h3><a href="#d-80c8ea7737ab387e">TopComb.KTheory.reduceCoeff</a></h3>
+<p>The coefficients of the reduced clutching function <code>[[A₀, q(z)], [-z, 1]]</code>.</p><pre class="source" tabindex="0"><code>def reduceCoeff (A : ℕ → C(X, Matrix β β ℂ)) (k : ℕ) : C(X, Matrix (β ⊕ β) (β ⊕ β) ℂ) :=
+  ⟨fun x =&gt; fromBlocks ((if k = 0 then 1 else 0 : ℂ) • A 0 x) (A (k + 1) x)
+    ((if k = 1 then -1 else 0 : ℂ) • 1) ((if k = 0 then 1 else 0 : ℂ) • 1),
+    Continuous.matrix_fromBlocks (by fun_prop) (A (k + 1)).continuous
+      continuous_const continuous_const⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Polynomial.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d32a3fe6b936fffa">
+<h3><a href="#d-d32a3fe6b936fffa">TopComb.KTheory.polyFun_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem polyFun_succ (A : ℕ → C(X, Matrix β β ℂ)) (m : ℕ) (p : X × Circle) :
+    polyFun A (m + 1) p = A 0 p.1 + (p.2 : ℂ) • polyFun (fun k =&gt; A (k + 1)) m p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Polynomial.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5038fff1b261380">
+<h3><a href="#d-e5038fff1b261380">TopComb.KTheory.polyFun_reduceCoeff</a></h3>
+<pre class="source" tabindex="0"><code>theorem polyFun_reduceCoeff (A : ℕ → C(X, Matrix β β ℂ)) {m : ℕ} (hm : 2 ≤ m)
+    (p : X × Circle) :
+    polyFun (reduceCoeff A) m p =
+      fromBlocks (A 0 p.1) (polyFun (fun k =&gt; A (k + 1)) m p) (-((p.2 : ℂ) • 1)) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Polynomial.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eac1b4e464f130fb">
+<h3><a href="#d-eac1b4e464f130fb">TopComb.KTheory.exists_polyFun_reduce</a></h3>
+<p>Degree reduction (Atiyah–Bott's linearization, one step at a time): for a polynomial clutching function <code>p</code> of degree <code>m</code> there is a polynomial clutching function <code>p'</code> of degree <code>m - 1</code> on <code>ℂ^β ⊕ ℂ^β</code> with <code>[clutch p] + |β| = [clutch p']</code>.</p><pre class="source" tabindex="0"><code>theorem exists_polyFun_reduce (A : ℕ → C(X, Matrix β β ℂ)) {m : ℕ} (hm : 2 ≤ m)
+    (hA : ∀ p, (polyFun A (m + 1) p).det ≠ 0) :
+    ∃ hB : ∀ p, (polyFun (reduceCoeff A) m p).det ≠ 0,
+      (clutch (polyFun A (m + 1)) hA).idem.toK + Fintype.card β =
+        (clutch (polyFun (reduceCoeff A) m) hB).idem.toK</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/KTheory/Clutching/Polynomial.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Clutching.lean#L90">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.KTheory.Clutching.Product/">TopComb.KTheory.Clutching.Product</a><a class="ref" href="../../modules/TopComb.KTheory.Clutching.Laurent/">TopComb.KTheory.Clutching.Laurent</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.KTheory.Clutching.Generation/">TopComb.KTheory.Clutching.Generation</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

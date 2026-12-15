@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corollary 3.1.3, ham sandwich in general position · Using the Borsuk–Ulam Theorem · TopComb</title>
+<meta name="description" content="Corollary 3.1.3 (ham sandwich theorem, general position version), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 49. Let A₁, …, A_d ⊆ ℝ^d (d ≥ 1) be disjoint finite sets whose union is in …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../books/using-borsuk-ulam/">Using the Borsuk–Ulam Theorem</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Corollary 3.1.3, ham sandwich in general position</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>Corollary 3.1.3, ham sandwich in general position</h1>
+<p class="subtitle"><a href="../../../books/using-borsuk-ulam/#row-14">Using the Borsuk–Ulam Theorem. Lectures on Topological Methods in Combinatorics and Geometry · ISBN 978-3-540-00362-5</a></p><p class="lean-name"><code>UsingBorsukUlam.corollary_3_1_3</code></p>
+<div class="chips"><a href="../../../topics/colorings/" class="area">Colorings and Kneser-type problems</a></div>
+<p class="intro">Corollary 3.1.3 (ham sandwich theorem, general position version), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 49. Let <code>A₁, …, A_d ⊆ ℝ^d</code> (<code>d ≥ 1</code>) be disjoint finite sets whose union is in general position: any <code>d + 1</code> or fewer of its points are affinely independent. Then some hyperplane <code>⟪u, y⟫ = c</code> (<code>u ≠ 0</code>) bisects each <code>Aᵢ</code> exactly: each open half-space contains exactly <code>⌊|Aᵢ| / 2⌋</code> points of <code>Aᵢ</code>, and the hyperplane contains at most one point of <code>Aᵢ</code>.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import UsingBorsukUlam.Chapter3
+
+#check UsingBorsukUlam.corollary_3_1_3</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the book package. Run the example from <code>books/using-borsuk-ulam/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem corollary_3_1_3 {d : ℕ} (hd : 1 ≤ d) (A : Fin d → Finset (EuclideanSpace ℝ (Fin d)))
+    (hdisj : Pairwise fun i j =&gt; Disjoint (A i) (A j))
+    (hgp : ∀ S ⊆ Finset.univ.biUnion A, S.card ≤ d + 1 →
+      AffineIndependent ℝ ((↑) : S → EuclideanSpace ℝ (Fin d))) :
+    ∃ (u : EuclideanSpace ℝ (Fin d)) (c : ℝ), u ≠ 0 ∧ ∀ i,
+      ((A i).filter fun x =&gt; c &lt; ⟪u, x⟫).card = (A i).card / 2 ∧
+      ((A i).filter fun x =&gt; ⟪u, x⟫ &lt; c).card = (A i).card / 2 ∧
+      ((A i).filter fun x =&gt; ⟪u, x⟫ = c).card ≤ 1</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><section class="diffbox" id="difference-using-borsuk-ulam-2">
+<div class="dhead"><h3>Differs from the book · Corollary 3.1.3</h3><span class="kind kind-correction" title="The printed statement does not hold as stated; the formalization proves a corrected one.">Correction</span><span class="confirmed">Confirmed by the maintainer</span></div>
+<p>The book asks that no hyperplane contain more than <code>d</code> points of the union <code>A₁ ∪ ⋯ ∪ A_d</code>. When some classes are empty this does not suffice: in <code>ℝ⁴</code>, four points on a line in classes of sizes 1, 1, 2 and 0 satisfy it, but a hyperplane through the two singleton classes contains the line and so does not separate the class of size 2. <a class="lean" href="../../../results/using-borsuk-ulam/d-78d792f7e6022d0e/"><code>corollary_3_1_3</code></a> assumes that any <code>d + 1</code> or fewer points of the union are affinely independent; when the classes are nonempty and the union has at least <code>d + 1</code> points, the printed hypothesis implies this one (<a class="lean" href="../../../modules/TopComb.Convex.GeneralPositionBisection/#d-12ec9e3da711483a"><code>TopComb.Transversal.inGeneralPosition_of_card_hyperplane_le</code></a>). This correction is confirmed by the maintainer.</p>
+<p class="caption">From the package notes of the book Using the Borsuk–Ulam Theorem, for the row Corollary 3.1.3, ham sandwich in general position. <a href="../../../books/using-borsuk-ulam/#difference-2">All differences of this book →</a></p>
+</section>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter3.lean#L83">Lean source ↗</a>
+<a href="../../../modules/UsingBorsukUlam.Chapter3/#d-78d792f7e6022d0e">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditChapter3.lean#L31">Axiom audit ↗</a></div>
+<h2>In the literature</h2>
+<a class="row" href="../../../books/using-borsuk-ulam/#row-14"><small>Corollary 3.1.3, ham sandwich in general position · ISBN 978-3-540-00362-5</small><h3>Using the Borsuk–Ulam Theorem. Lectures on Topological Methods in Combinatorics and Geometry →</h3><p>Jiří Matoušek</p></a>
+</article>
+<aside>
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Chapter3.lean#L83">UsingBorsukUlam.corollary_3_1_3 ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The book package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+UsingBorsukUlam.corollary_3_1_3+using-borsuk-ulam&amp;body=Revision+3279c4b89dc83b387cc28d6c0ab758a25127fd0c%0AReference%3A+UsingBorsukUlam.corollary_3_1_3+using-borsuk-ulam%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

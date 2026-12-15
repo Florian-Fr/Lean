@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.FadellHusseini.VolovikovIndex · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">VolovikovIndex</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Volovikov's index</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p>Let <code>G</code> act on <code>X</code>, let <code>X_G</code> be the Borel construction and <code>π : X_G → BG</code> its projection. For a prime <code>p</code>, Volovikov's index <code>i_G(X) ∈ ℕ∞</code> is the least degree <code>n</code> in which <code>π^* : Hⁿ(BG; 𝔽_p) → Hⁿ(X_G; 𝔽_p)</code> is not injective, and <code>∞</code> if <code>π^*</code> is injective in every degree (A. Yu. Volovikov, *On the index of G-spaces*, Sb. Math. 191 (2000), 1259–1277, for <code>G = (ℤ/p)^k</code>). The definition makes sense for every group. Volovikov's earlier normalization (Math. Notes 59 (1996), §3) is the last degree…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.FadellHusseini.VolovikovIndex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f7af8f04e0739a4c">
+<h3><a href="#d-f7af8f04e0739a4c">TopComb.Volovikov.borelPull</a></h3>
+<p>The map <code>π^* : Hⁿ(BG; 𝔽_p) → Hⁿ(X_G; 𝔽_p)</code> of the Borel projection.</p><pre class="source" tabindex="0"><code>abbrev borelPull (p : ℕ) (G X : Type) [Group G] [TopologicalSpace X] [MulAction G X] (n : ℕ) :=
+  TopCat.singularCohomologyMap (R := 𝟙_ (ModuleCat.{0} (ZMod p))) (k := ZMod p)
+    (M := 𝟙_ (ModuleCat.{0} (ZMod p))) (TopCat.ofHom (borelBaseProj G X)) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5313e2cf88fa6b0d">
+<h3><a href="#d-5313e2cf88fa6b0d">TopComb.Volovikov.volovikovIndex</a></h3>
+<p>Volovikov's index <code>i_G(X)</code>: the least degree <code>n</code> in which <code>π^* : Hⁿ(BG; 𝔽_p) → Hⁿ(X_G; 𝔽_p)</code> is not injective (<code>⊤</code> if there is none).</p><pre class="source" tabindex="0"><code>def volovikovIndex (p : ℕ) (G X : Type) [Group G] [TopologicalSpace X] [MulAction G X] : ℕ∞ :=
+  ⨅ (n : ℕ) (_ : ¬ Function.Injective (borelPull p G X n)), (n : ℕ∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-139149f2486b58bb">
+<h3><a href="#d-139149f2486b58bb">TopComb.Volovikov.volovikovIndex_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem volovikovIndex_le {n : ℕ} (h : ¬ Function.Injective (borelPull p G X n)) :
+    volovikovIndex p G X ≤ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-44e3014f0c3ee667">
+<h3><a href="#d-44e3014f0c3ee667">TopComb.Volovikov.le_volovikovIndex_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_volovikovIndex_iff {m : ℕ} :
+    (m : ℕ∞) ≤ volovikovIndex p G X ↔ ∀ n &lt; m, Function.Injective (borelPull p G X n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a23c795e7c012cb2">
+<h3><a href="#d-a23c795e7c012cb2">TopComb.Volovikov.volovikovIndex_anti</a></h3>
+<p>Monotonicity. An equivariant map <code>X → Y</code> gives <code>i_G(X) ≤ i_G(Y)</code>.</p><pre class="source" tabindex="0"><code>theorem volovikovIndex_anti {Y : Type} [TopologicalSpace Y] [MulAction G Y]
+    (f : EquivariantMap G X Y) : volovikovIndex p G X ≤ volovikovIndex p G Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FadellHusseini.lean#L83">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a47a39a94c96c5f6">
+<h3><a href="#d-a47a39a94c96c5f6">TopComb.Volovikov.borelBaseProj_isNConnected_of_isConnBelow</a></h3>
+<p>The Borel projection of a <code>G</code>-space whose homotopy groups vanish below <code>n</code> is <code>n</code>-connected.</p><pre class="source" tabindex="0"><code>theorem borelBaseProj_isNConnected_of_isConnBelow {n : ℕ}
+    (hconn : TopologicalSpace.IsConnBelow n X) : (borelBaseProj G X).IsNConnected n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61aae8a0f41f8f7c">
+<h3><a href="#d-61aae8a0f41f8f7c">TopComb.Volovikov.injective_borelBaseProj_of_isConnBelow</a></h3>
+<p>If the homotopy groups of <code>X</code> vanish below <code>n</code>, then <code>π^* : Hᵐ(BG; F) → Hᵐ(X_G; F)</code> is injective for <code>m ≤ n</code> and a field <code>F</code>.</p><pre class="source" tabindex="0"><code>theorem injective_borelBaseProj_of_isConnBelow {n m : ℕ}
+    (hconn : TopologicalSpace.IsConnBelow n X) (hm : m ≤ n) (F : Type) [Field F] :
+    Function.Injective (TopCat.singularCohomologyMap (R := 𝟙_ (ModuleCat.{0} F)) (k := F)
+      (M := 𝟙_ (ModuleCat.{0} F)) (TopCat.ofHom (borelBaseProj G X)) m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-afb9053dd17f007a">
+<h3><a href="#d-afb9053dd17f007a">TopComb.Volovikov.le_volovikovIndex_of_isConnBelow</a></h3>
+<p>If the homotopy groups of <code>X</code> vanish below <code>n</code>, then <code>n + 1 ≤ i_G(X)</code>.</p><pre class="source" tabindex="0"><code>theorem le_volovikovIndex_of_isConnBelow {n : ℕ} (hconn : TopologicalSpace.IsConnBelow n X) :
+    ((n + 1 : ℕ) : ℕ∞) ≤ volovikovIndex p G X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5e443c5a58770ab5">
+<h3><a href="#d-5e443c5a58770ab5">TopComb.Volovikov.one_le_volovikovIndex</a></h3>
+<p><code>1 ≤ i_G(X)</code> for nonempty <code>X</code>: <code>π^*</code> is injective in degree <code>0</code>.</p><pre class="source" tabindex="0"><code>theorem one_le_volovikovIndex [Nonempty X] : 1 ≤ volovikovIndex p G X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L130">Source · L130 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FadellHusseini.lean#L90">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c534d477aaf219fd">
+<h3><a href="#d-c534d477aaf219fd">TopComb.Volovikov.le_volovikovIndex_of_isNConnected</a></h3>
+<p><code>d + 2 ≤ i_G(X)</code> for a <code>d</code>-connected <code>X</code>.</p><pre class="source" tabindex="0"><code>theorem le_volovikovIndex_of_isNConnected {d : ℕ} (hconn : TopologicalSpace.IsNConnected d X) :
+    ((d + 2 : ℕ) : ℕ∞) ≤ volovikovIndex p G X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FadellHusseini.lean#L97">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7f8358dc5d797968">
+<h3><a href="#d-7f8358dc5d797968">TopComb.Volovikov.volovikovIndex_le_of_characters</a></h3>
+<p>Upper bound. Let <code>G</code> be an elementary abelian <code>p</code>-group and <code>φ_j : X → ℂ</code> (<code>j ∈ ι</code>) continuous functions without a common zero, <code>φ_j</code> transforming by a nontrivial character <code>χ_j</code> (real-valued if <code>p = 2</code>). Then <code>i_G(X) ≤ |ι| n</code>, with <code>n = 1</code> for <code>p = 2</code> and <code>n = 2</code> otherwise.</p><pre class="source" tabindex="0"><code>theorem volovikovIndex_le_of_characters
+    (hcomm : ∀ g h : G, g * h = h * g) (hexp : ∀ g : G, g ^ p = 1)
+    {ι : Type} [Fintype ι] (χ : ι → (G →* Multiplicative (ZMod p))) (hχ : ∀ j, χ j ≠ 1)
+    (φ : ι → X → ℂ) (hφ : ∀ j, Continuous (φ j))
+    (heq : ∀ j (g : G) x, φ j (g • x) = ζ p ^ (Multiplicative.toAdd (χ j g)).val * φ j x)
+    (hreal : p = 2 → ∀ j x, (φ j x).im = 0) (hno : ∀ x, ∃ j, φ j x ≠ 0) :
+    volovikovIndex p G X ≤ ((Fintype.card ι * periodicityDegree p : ℕ) : ℕ∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L153">Source · L153 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FadellHusseini.lean#L104">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-10c3973c44d08097">
+<h3><a href="#d-10c3973c44d08097">TopComb.Volovikov.volovikovIndex_eq_of_characters</a></h3>
+<p>The exact value. A <code>d</code>-connected <code>X</code> with functions as in <code>volovikovIndex_le_of_characters</code> and <code>d + 2 = |ι| n</code> has <code>i_G(X) = d + 2</code>.</p><pre class="source" tabindex="0"><code>theorem volovikovIndex_eq_of_characters {d : ℕ} (hconn : TopologicalSpace.IsNConnected d X)
+    (hcomm : ∀ g h : G, g * h = h * g) (hexp : ∀ g : G, g ^ p = 1)
+    {ι : Type} [Fintype ι] (χ : ι → (G →* Multiplicative (ZMod p))) (hχ : ∀ j, χ j ≠ 1)
+    (φ : ι → X → ℂ) (hφ : ∀ j, Continuous (φ j))
+    (heq : ∀ j (g : G) x, φ j (g • x) = ζ p ^ (Multiplicative.toAdd (χ j g)).val * φ j x)
+    (hreal : p = 2 → ∀ j x, (φ j x).im = 0) (hno : ∀ x, ∃ j, φ j x ≠ 0)
+    (hd : d + 2 = Fintype.card ι * periodicityDegree p) :
+    volovikovIndex p G X = ((d + 2 : ℕ) : ℕ∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L189">Source · L189 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FadellHusseini.lean#L111">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-01b23298881ff7aa">
+<h3><a href="#d-01b23298881ff7aa">TopComb.Volovikov.volovikovIndex_sphere</a></h3>
+<p><code>i_{ℤ/2}(Sⁿ) = n + 1</code> for the antipodal action.</p><pre class="source" tabindex="0"><code>theorem volovikovIndex_sphere (n : ℕ) :
+    volovikovIndex 2 (Multiplicative (ZMod 2)) (Sphere n) = ((n + 1 : ℕ) : ℕ∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/FadellHusseini/VolovikovIndex.lean#L209">Source · L209 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/FadellHusseini.lean#L118">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.FadellHusseini.Spheres/">TopComb.Index.FadellHusseini.Spheres</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

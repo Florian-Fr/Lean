@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BeyondPrimePowers.Section4 · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
 <link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../static/site.css">
 <script defer src="../../static/site.js"></script>
@@ -21,32 +22,33 @@
 </nav>
 </div></header>
 <main id="main"><div class="page wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/BeyondPrimePowers/">BeyondPrimePowers</a><span>/</span>Section4</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/BeyondPrimePowers/">BeyondPrimePowers</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section4</span></nav>
 <div class="columns"><article>
 <span class="eyebrow">Paper · 2005.05251 &nbsp; / &nbsp; Module</span>
 <h1>Section 4: sparse, symmetric, highly connected complexes</h1>
-<p>* theorem_4_3: Theorem 4.3, a constrained Tverberg theorem from properties (i) and (iii): p faces of Δ_n with meeting images such that the labels j of the faces containing a vertex form a face of Σ; * corollary_4_4: Corollary 4.4, q pairwise disjoint faces of Δ_{n−1} with meeting images from properties (i)–(iii), for q &lt; p; * theorem_4_5_le: Theorem 4.5, the bound shown by its proof: for all large primes p, a shift-invariant (p/q − o(p))-connected complex on [p] has no independent set of size q …</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+
+<p>* <code>theorem_4_3</code>: Theorem 4.3, a constrained Tverberg theorem from properties (i) and (iii): <code>p</code> faces of <code>Δ_n</code> with meeting images such that the labels <code>j</code> of the faces containing a vertex form a face of <code>Σ</code>; * <code>corollary_4_4</code>: Corollary 4.4, <code>q</code> pairwise disjoint faces of <code>Δ_{n−1}</code> with meeting images from properties (i)–(iii), for <code>q &lt; p</code>; * <code>theorem_4_5_le</code>: Theorem 4.5, the bound shown by its proof: for all large primes <code>p</code>, a shift-invariant <code>(p/q − o(p))</code>-connected complex on <code>[p]</code> has no…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
 <pre tabindex="0"><code>import BeyondPrimePowers.Section4</code></pre></div>
-<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section4.lean">View module source ↗</a></p>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2005.05251/BeyondPrimePowers/Section4.lean">View module source ↗</a></p>
 <h2>Declarations</h2>
 <p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
 <section class="declaration" data-item id="d-e3b94b74c10c85a4">
 <h3><a href="#d-e3b94b74c10c85a4">BeyondPrimePowers.theorem_4_3</a></h3>
-<p>Theorem 4.3 of arXiv:2005.05251: let p be a prime, d, n ≥ 1, and let Σ on [p] have properties (i) and (iii). For every map f : Δ_n → ℝ^d there are p nonempty faces σ₁, …, σ_p of Δ_n with f(σ₁) ∩ ⋯ ∩ f(σ_p) ≠ ∅ such that for every vertex v of Δ_n the set {j | v ∈ σⱼ} is a face of Σ (or empty).</p><pre class="source" tabindex="0"><code>theorem theorem_4_3 {n d : ℕ} (_hp : p.Prime) (_hd : 1 ≤ d) (_hn : 1 ≤ n)
+<p>Theorem 4.3 of arXiv:2005.05251: let <code>p</code> be a prime, <code>d, n ≥ 1</code>, and let <code>Σ</code> on <code>[p]</code> have properties (i) and (iii). For every map <code>f : Δ_n → ℝ^d</code> there are <code>p</code> nonempty faces <code>σ₁, …, σ_p</code> of <code>Δ_n</code> with <code>f(σ₁) ∩ ⋯ ∩ f(σ_p) ≠ ∅</code> such that for every vertex <code>v</code> of <code>Δ_n</code> the set <code>{j | v ∈ σⱼ}</code> is a face of <code>Σ</code> (or empty).</p><pre class="source" tabindex="0"><code>theorem theorem_4_3 {n d : ℕ} (_hp : p.Prime) (_hd : 1 ≤ d) (_hn : 1 ≤ n)
     {S : AbstractSimplicialComplex (Fin p)} (_hS : IsShiftInvariant S)
     (hiii : DiagonalProperty S n d) {f : (Fin (n + 1) → ℝ) → Fin d → ℝ}
     (hf : ContinuousOn f (Simplex n)) :
     ∃ σ : Fin p → Finset (Fin (n + 1)), (∀ j, (σ j).Nonempty) ∧ ImagesMeet f σ ∧
       ∀ v, (univ.filter fun j =&gt; v ∈ σ j).Nonempty → (univ.filter fun j =&gt; v ∈ σ j) ∈ S</code></pre>
 <div class="actions">
-<a href="../../results/2005.05251/d-e3b94b74c10c85a4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section4.lean#L36">Source · L36 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/Audit.lean#L115">Audit ↗</a></div>
+<a href="../../results/2005.05251/d-e3b94b74c10c85a4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2005.05251/BeyondPrimePowers/Section4.lean#L36">Source · L36 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2005.05251/Audit.lean#L115">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-db65e5287218fb2b">
 <h3><a href="#d-db65e5287218fb2b">BeyondPrimePowers.finRotate_pow_val_apply</a></h3>
-<p>The k-th power of the shift adds k.</p><pre class="source" tabindex="0"><code>theorem finRotate_pow_val_apply (k i : Fin p) : (finRotate p ^ k.val) i = i + k</code></pre>
+<p>The <code>k</code>-th power of the shift adds <code>k</code>.</p><pre class="source" tabindex="0"><code>theorem finRotate_pow_val_apply (k i : Fin p) : (finRotate p ^ k.val) i = i + k</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section4.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2005.05251/BeyondPrimePowers/Section4.lean#L57">Source · L57 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-bc7a246903d65c42">
@@ -55,39 +57,39 @@
     {I : Finset (Fin p)} (hI : IsIndependent S I) (k : ℕ) :
     IsIndependent S (I.map (finRotate p ^ k).toEmbedding)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section4.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2005.05251/BeyondPrimePowers/Section4.lean#L61">Source · L61 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-479eaa2550624187">
 <h3><a href="#d-479eaa2550624187">BeyondPrimePowers.exists_disjoint_shift</a></h3>
-<p>The counting argument of Corollary 4.4 (arXiv:2005.05251): for p prime, 2 ≤ q &lt; p, an independent set I of size q of a shift-invariant Σ on [p] and a face T of Σ, some rotation λ^k I misses T. Otherwise each rotation meets T in exactly one point, so p = q |T|.</p><pre class="source" tabindex="0"><code>theorem exists_disjoint_shift (hp : p.Prime) {q : ℕ} (hq : 2 ≤ q) (hqp : q &lt; p)
+<p>The counting argument of Corollary 4.4 (arXiv:2005.05251): for <code>p</code> prime, <code>2 ≤ q &lt; p</code>, an independent set <code>I</code> of size <code>q</code> of a shift-invariant <code>Σ</code> on <code>[p]</code> and a face <code>T</code> of <code>Σ</code>, some rotation <code>λ^k I</code> misses <code>T</code>. Otherwise each rotation meets <code>T</code> in exactly one point, so <code>p = q |T|</code>.</p><pre class="source" tabindex="0"><code>theorem exists_disjoint_shift (hp : p.Prime) {q : ℕ} (hq : 2 ≤ q) (hqp : q &lt; p)
     {S : AbstractSimplicialComplex (Fin p)} (hS : IsShiftInvariant S) {I : Finset (Fin p)}
     (hIc : I.card = q) (hI : IsIndependent S I) {T : Finset (Fin p)} (hT : T ∈ S) :
     ∃ k : Fin p, Disjoint (I.map (finRotate p ^ k.val).toEmbedding) T</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section4.lean#L76">Source · L76 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/Audit.lean#L123">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2005.05251/BeyondPrimePowers/Section4.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2005.05251/Audit.lean#L123">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-e07fa0d68c367d29">
 <h3><a href="#d-e07fa0d68c367d29">BeyondPrimePowers.corollary_4_4</a></h3>
-<p>Corollary 4.4 of arXiv:2005.05251: let p be a prime, d, n ≥ 1, 2 ≤ q &lt; p, and let Σ on [p] have properties (i), (ii) (an independent set of size q) and (iii). Then every map Δ_{n−1} → ℝ^d maps some q pairwise disjoint faces to sets with a common point.</p><pre class="source" tabindex="0"><code>theorem corollary_4_4 {q n d : ℕ} (hp : p.Prime) (hd : 1 ≤ d) (hq : 2 ≤ q) (hqp : q &lt; p)
+<p>Corollary 4.4 of arXiv:2005.05251: let <code>p</code> be a prime, <code>d, n ≥ 1</code>, <code>2 ≤ q &lt; p</code>, and let <code>Σ</code> on <code>[p]</code> have properties (i), (ii) (an independent set of size <code>q</code>) and (iii). Then every map <code>Δ_{n−1} → ℝ^d</code> maps some <code>q</code> pairwise disjoint faces to sets with a common point.</p><pre class="source" tabindex="0"><code>theorem corollary_4_4 {q n d : ℕ} (hp : p.Prime) (hd : 1 ≤ d) (hq : 2 ≤ q) (hqp : q &lt; p)
     (hn : 1 ≤ n) {S : AbstractSimplicialComplex (Fin p)} (hS : IsShiftInvariant S)
     (hI : ∃ I : Finset (Fin p), I.card = q ∧ IsIndependent S I)
     (hiii : DiagonalProperty S n d) : TverbergAt q d (n - 1)</code></pre>
 <div class="actions">
-<a href="../../results/2005.05251/d-e07fa0d68c367d29/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section4.lean#L127">Source · L127 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/Audit.lean#L131">Audit ↗</a></div>
+<a href="../../results/2005.05251/d-e07fa0d68c367d29/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2005.05251/BeyondPrimePowers/Section4.lean#L127">Source · L127 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2005.05251/Audit.lean#L131">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-e9c25e763d1fc524">
 <h3><a href="#d-e9c25e763d1fc524">BeyondPrimePowers.theorem_4_5_le</a></h3>
-<p>Theorem 4.5 of arXiv:2005.05251, the bound shown by its proof: let q ≥ 2 and let e be o(p). For every sufficiently large prime p, every shift-invariant complex Σ on [p] that is (p/q − e(p))-connected (that is, IsConnBelow m with p/q − e(p) ≤ m − 1) has no independent set of more than q elements.</p><pre class="source" tabindex="0"><code>theorem theorem_4_5_le {q : ℕ} (hq : 2 ≤ q) {e : ℕ → ℝ}
+<p>Theorem 4.5 of arXiv:2005.05251, the bound shown by its proof: let <code>q ≥ 2</code> and let <code>e</code> be <code>o(p)</code>. For every sufficiently large prime <code>p</code>, every shift-invariant complex <code>Σ</code> on <code>[p]</code> that is <code>(p/q − e(p))</code>-connected (that is, <code>IsConnBelow m</code> with <code>p/q − e(p) ≤ m − 1</code>) has no independent set of more than <code>q</code> elements.</p><pre class="source" tabindex="0"><code>theorem theorem_4_5_le {q : ℕ} (hq : 2 ≤ q) {e : ℕ → ℝ}
     (he : e =o[Filter.atTop] fun p =&gt; (p : ℝ)) :
     ∀ᶠ p : ℕ in Filter.atTop, p.Prime → ∀ S : AbstractSimplicialComplex (Fin p),
       IsShiftInvariant S → ∀ m : ℕ, IsConnBelow m S.Realization →
       (p : ℝ) / q - e p ≤ (m : ℝ) - 1 → ∀ I : Finset (Fin p), IsIndependent S I → I.card ≤ q</code></pre>
 <div class="actions">
-<a href="../../results/2005.05251/d-e9c25e763d1fc524/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/BeyondPrimePowers/Section4.lean#L190">Source · L190 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2005.05251/Audit.lean#L139">Audit ↗</a></div>
+<a href="../../results/2005.05251/d-e9c25e763d1fc524/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2005.05251/BeyondPrimePowers/Section4.lean#L190">Source · L190 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2005.05251/Audit.lean#L139">Audit ↗</a></div>
 </section>
 <p class="empty" hidden>No declarations matched.</p>
 </article><aside>
@@ -100,7 +102,8 @@
 </main>
 <footer><div class="wrap">
 <div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
-<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
 <nav aria-label="Footer">
 <a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
 <a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>

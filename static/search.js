@@ -21,8 +21,8 @@
   input.value = params.get("q") || "";
 
   function add(rows) {
-    for (const [type, title, detail, path, terms, keys = [], cites = [], papers = []] of rows) {
-      index.push({type, title, detail, path, papers, keys: keys.map(normalize), cites,
+    for (const [type, title, detail, path, terms, keys = [], cites = [], papers = [], authors = ""] of rows) {
+      index.push({type, title, detail, path, papers, keys: keys.map(normalize), cites, authors: normalize(authors),
         name: normalize(title), identifier: normalize(detail.split("  ·  ")[0]),
         match: normalize(title + " " + detail + " " + terms)});
     }
@@ -66,6 +66,10 @@
     }
     if (item.name === q) return 106;
     if (!words.every(w => item.match.includes(w))) return 0;
+    // Topics and papers first when the query names them, then lemma names.
+    if (item.type === "Topic" && words.every(w => item.name.includes(w))) return 97;
+    if (item.type === "Paper" && words.every(w => item.name.includes(w))) return 96;
+    if (item.authors && words.every(w => item.authors.includes(w))) return 94;
     if (item.name.startsWith(q)) return 92;
     if (item.name.includes(q)) return 87;
     if (words.every(w => item.name.includes(w))) return 82;

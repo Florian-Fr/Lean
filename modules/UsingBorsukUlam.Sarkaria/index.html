@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UsingBorsukUlam.Sarkaria · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/UsingBorsukUlam/">UsingBorsukUlam</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Sarkaria</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Using the Borsuk–Ulam Theorem &nbsp; / &nbsp; Module</span>
+<h1>Sarkaria's inequality and Kneser colorings (Sections 5.7 and 5.8)</h1>
+
+<p>Statements of Sections 5.7 and 5.8 of J. Matoušek, *Using the Borsuk–Ulam Theorem*.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import UsingBorsukUlam.Sarkaria</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Sarkaria.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-74affffe409fc2cf">
+<h3><a href="#d-74affffe409fc2cf">UsingBorsukUlam.lemma_5_7_1</a></h3>
+<p>Lemma 5.7.1, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 122, the simplicial embedding: for a partition of the faces of <code>L₀</code> into <code>L₁</code> (the faces in <code>S</code>) and <code>L₂</code> (the others), the canonical map <code>φ : sd L₀ → Δ₀(L₁) * Δ₀(L₂)</code>, sending every face of <code>L₀</code> to itself in the factor of its part, is an injective simplicial map.</p><pre class="source" tabindex="0"><code>theorem lemma_5_7_1 (L₀ : AbstractSimplicialComplex V) (S : Set (Finset V)) :
+    ∃ φ : PreAbstractSimplicialComplex.SimplicialMap
+        (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
+          L₀.toPreAbstractSimplicialComplex).toPreAbstractSimplicialComplex
+        ((orderComplex (FacesIn L₀ S)).join
+          (orderComplex (FacesIn L₀ Sᶜ))).toPreAbstractSimplicialComplex,
+      Function.Injective φ ∧
+        (∀ (σ : Face L₀) (h : σ.1 ∈ S), φ σ = Sum.inl ⟨σ, h⟩) ∧
+        ∀ (σ : Face L₀) (h : σ.1 ∉ S), φ σ = Sum.inr ⟨σ, h⟩</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-74affffe409fc2cf/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Sarkaria.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditSarkaria.lean#L15">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3c610654a251eb48">
+<h3><a href="#d-3c610654a251eb48">UsingBorsukUlam.lemma_5_7_1_map</a></h3>
+<p>Lemma 5.7.1, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 122, the <code>ℤ₂</code>-map: if <code>L₀</code> is a simplicial <code>ℤ₂</code>-complex and the parts <code>L₁</code>, <code>L₂</code> are invariant (equivalently <code>S</code> is), the canonical map <code>φ</code> is equivariant, and <code>φ</code> gives a <code>ℤ₂</code>-map <code>|L₀| → |Δ₀(L₁) * Δ₀(L₂)|</code> (through the homeomorphism <code>|sd L₀| ≅ |L₀|</code>).</p><pre class="source" tabindex="0"><code>theorem lemma_5_7_1_map (L₀ : AbstractSimplicialComplex V) (S : Set (Finset V))
+    [MulAction ℤˣ V] [L₀.IsSimplicialAction ℤˣ] [IsInvariant ℤˣ S] :
+    (∀ (g : ℤˣ) (σ : Face L₀), splitMap L₀ S (g • σ) = g • splitMap L₀ S σ) ∧
+      Nonempty (EquivariantMap ℤˣ L₀.Realization
+        ((orderComplex (FacesIn L₀ S)).join (orderComplex (FacesIn L₀ Sᶜ))).Realization)</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-3c610654a251eb48/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Sarkaria.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditSarkaria.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f021670c4a452a63">
+<h3><a href="#d-f021670c4a452a63">UsingBorsukUlam.theorem_5_7_2</a></h3>
+<p>Theorem 5.7.2, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 123, Sarkaria's inequality <code>ind L ≥ ind L₀ - ind Δ(L₀ ∖ L) - 1</code>, in the additive form <code>ind L₀ + 1 ≤ (ind L + 1) + (ind Δ(L₀ ∖ L) + 1)</code>: for a finite simplicial <code>ℤ₂</code>-complex <code>L₀</code> and an invariant subcomplex <code>L</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_5_7_2 [Finite V] (L₀ : AbstractSimplicialComplex V) [MulAction ℤˣ V]
+    [L₀.IsSimplicialAction ℤˣ] (L : PreAbstractSimplicialComplex V)
+    (_hL : L ≤ L₀.toPreAbstractSimplicialComplex) [IsInvariant ℤˣ (L : Set (Finset V))] :
+    WithBot.succ (Z2.ind L₀.Realization) ≤
+      WithBot.succ (Z2.ind (polyhedron ℤˣ L₀ L)) +
+        WithBot.succ (Z2.ind (orderComplex (FacesIn L₀ (L : Set (Finset V))ᶜ)).Realization)</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-f021670c4a452a63/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Sarkaria.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditSarkaria.lean#L31">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5a86f52646f3d32b">
+<h3><a href="#d-5a86f52646f3d32b">UsingBorsukUlam.lemma_5_8_1</a></h3>
+<p>Lemma 5.8.1, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 124: for a simplicial complex <code>K</code> on the vertex set <code>[n] = Fin (N + 1)</code> with the system <code>F</code> of minimal nonfaces, <code>ind Δ((σ^{n-1})^{*2}_Δ ∖ K^{*2}_Δ) ≤ χ(KG(F)) - 1</code>, stated as <code>ind Δ((σ^{n-1})^{*2}_Δ ∖ K^{*2}_Δ) + 1 ≤ χ(KG(F))</code>.</p><pre class="source" tabindex="0"><code>theorem lemma_5_8_1 {N : ℕ} (K : Cx N) :
+    WithBot.succ (Z2.ind (orderComplex (FacesIn (deletedJoinCx (Fin (N + 1)))
+        (deletedJoinSub K : Set (Finset (DJVertex (Fin (N + 1)))))ᶜ)).Realization) ≤
+      (kneserGraph (K.minNonfaces (Cx.full N))).chromaticNumber</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-5a86f52646f3d32b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Sarkaria.lean#L98">Source · L98 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditSarkaria.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b058c59633977845">
+<h3><a href="#d-b058c59633977845">UsingBorsukUlam.theorem_5_8_2</a></h3>
+<p>Theorem 5.8.2, J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 125, Sarkaria's coloring/embedding theorem: for a simplicial complex <code>K</code> on <code>n = N + 1</code> vertices with the system <code>F</code> of minimal nonfaces, <code>ind K^{*2}_Δ ≥ n - χ(KG(F)) - 1</code>, stated as <code>n ≤ ind K^{*2}_Δ + 1 + χ(KG(F))</code>. Consequently, if <code>d ≤ n - χ(KG(F)) - 2</code> (stated as <code>d + 2 + χ(KG(F)) ≤ n</code>), then for every map <code>f : K → ℝ^d</code> the images of some two disjoint faces of <code>K</code> intersect.</p><pre class="source" tabindex="0"><code>theorem theorem_5_8_2 {N : ℕ} (K : Cx N) :
+    ((N + 1 : ℕ) : ℕ∞) ≤ WithBot.succ (Z2.ind (Z2.complexDeletedJoin K)) +
+        (kneserGraph (K.minNonfaces (Cx.full N))).chromaticNumber ∧
+      ∀ d : ℕ, ((d + 2 : ℕ) : ℕ∞) + (kneserGraph (K.minNonfaces (Cx.full N))).chromaticNumber ≤
+          ((N + 1 : ℕ) : ℕ∞) →
+        ∀ f : C(K.space, EuclideanSpace ℝ (Fin d)), ∃ σ ∈ K.faces, ∃ τ ∈ K.faces,
+          Disjoint σ τ ∧ ∃ x y : K.space, supp x.1 ⊆ σ ∧ supp y.1 ⊆ τ ∧ f x = f y</code></pre>
+<div class="actions">
+<a href="../../results/using-borsuk-ulam/d-b058c59633977845/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/UsingBorsukUlam/Sarkaria.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/books/using-borsuk-ulam/AuditSarkaria.lean#L47">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../books/using-borsuk-ulam/">Using the Borsuk–Ulam Theorem. Lectures on Topological Methods in Combinatorics and Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../books/using-borsuk-ulam/">Using the Borsuk–Ulam Theorem. Lectures on Topological Methods in Combinatorics and Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.SarkariaInequality/">TopComb.Index.SarkariaInequality</a><a class="ref" href="../../modules/TopComb.Kneser.SarkariaIndex/">TopComb.Kneser.SarkariaIndex</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

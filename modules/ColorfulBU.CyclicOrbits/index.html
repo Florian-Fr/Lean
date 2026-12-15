@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ColorfulBU.CyclicOrbits · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/ColorfulBU/">ColorfulBU</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CyclicOrbits</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2309.14539 &nbsp; / &nbsp; Module</span>
+<h1>Orbits collapsed by a map from a <code>ℤ/p</code>-sphere</h1>
+
+<p>Corollary 6.4 and Remark 6.5 of arXiv:2309.14539. For <code>f : X → ℝᵈ</code> with <code>X ≅ Sⁿ</code>, <code>n = (p − 1)d − 1</code>, let <code>A_i</code> be the points <code>x</code> where coordinate <code>i</code> has the largest spread on the orbit of <code>x</code> and <code>f_i</code> takes its orbit maximum at <code>x</code>. These closed sets cover <code>X</code> with their translates. Either some <code>A_i</code> has a whole orbit, and <code>f</code> is constant on it, or Theorem 6.2 for <code>s = 1</code> gives an orbit on which <code>p − 1</code> points attain every coordinate maximum. For <code>X ≅ Sⁿ</code> with <code>n ≥ (p − 1)d</code>, Remark 6.3…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ColorfulBU.CyclicOrbits</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-400377eb8aca8aef">
+<h3><a href="#d-400377eb8aca8aef">ColorfulBU.orbitMax</a></h3>
+<p>Orbit maximum of the coordinate <code>i</code>.</p><pre class="source" tabindex="0"><code>def orbitMax (f : X → Fin d → ℝ) (i : Fin d) (x : X) : ℝ :=
+  univ.sup&#39; univ_nonempty fun k : ZMod p =&gt; f (Multiplicative.ofAdd k • x) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aeab664c668e7625">
+<h3><a href="#d-aeab664c668e7625">ColorfulBU.orbitMin</a></h3>
+<p>Orbit minimum of the coordinate <code>i</code>.</p><pre class="source" tabindex="0"><code>def orbitMin (f : X → Fin d → ℝ) (i : Fin d) (x : X) : ℝ :=
+  univ.inf&#39; univ_nonempty fun k : ZMod p =&gt; f (Multiplicative.ofAdd k • x) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-592ff9ae0092d06b">
+<h3><a href="#d-592ff9ae0092d06b">ColorfulBU.spread</a></h3>
+<p>Spread of the coordinate <code>i</code> on the orbit.</p><pre class="source" tabindex="0"><code>def spread (f : X → Fin d → ℝ) (i : Fin d) (x : X) : ℝ := orbitMax p f i x - orbitMin p f i x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d28332d724e3cd0">
+<h3><a href="#d-6d28332d724e3cd0">ColorfulBU.sup&#39;_add_right</a></h3>
+<pre class="source" tabindex="0"><code>theorem sup&#39;_add_right (φ : ZMod p → ℝ) (c : ZMod p) :
+    univ.sup&#39; univ_nonempty (fun k =&gt; φ (k + c)) = univ.sup&#39; univ_nonempty φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a81807a5fd89f8a">
+<h3><a href="#d-9a81807a5fd89f8a">ColorfulBU.inf&#39;_add_right</a></h3>
+<pre class="source" tabindex="0"><code>theorem inf&#39;_add_right (φ : ZMod p → ℝ) (c : ZMod p) :
+    univ.inf&#39; univ_nonempty (fun k =&gt; φ (k + c)) = univ.inf&#39; univ_nonempty φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8bae658254b13b2a">
+<h3><a href="#d-8bae658254b13b2a">ColorfulBU.ofAdd_smul_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem ofAdd_smul_smul (k c : ZMod p) (x : X) :
+    Multiplicative.ofAdd k • Multiplicative.ofAdd c • x = Multiplicative.ofAdd (k + c) • x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0217367fdc3bb083">
+<h3><a href="#d-0217367fdc3bb083">ColorfulBU.orbitMax_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem orbitMax_smul (f : X → Fin d → ℝ) (i : Fin d) (c : ZMod p) (x : X) :
+    orbitMax p f i (Multiplicative.ofAdd c • x) = orbitMax p f i x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4cf7043f9cf4477b">
+<h3><a href="#d-4cf7043f9cf4477b">ColorfulBU.orbitMin_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem orbitMin_smul (f : X → Fin d → ℝ) (i : Fin d) (c : ZMod p) (x : X) :
+    orbitMin p f i (Multiplicative.ofAdd c • x) = orbitMin p f i x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f220547fb3004964">
+<h3><a href="#d-f220547fb3004964">ColorfulBU.spread_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem spread_smul (f : X → Fin d → ℝ) (i : Fin d) (c : ZMod p) (x : X) :
+    spread p f i (Multiplicative.ofAdd c • x) = spread p f i x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d0f108747dda415">
+<h3><a href="#d-2d0f108747dda415">ColorfulBU.le_orbitMax</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_orbitMax (f : X → Fin d → ℝ) (i : Fin d) (k : ZMod p) (x : X) :
+    f (Multiplicative.ofAdd k • x) i ≤ orbitMax p f i x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-212116c5dede872f">
+<h3><a href="#d-212116c5dede872f">ColorfulBU.orbitMin_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem orbitMin_le (f : X → Fin d → ℝ) (i : Fin d) (k : ZMod p) (x : X) :
+    orbitMin p f i x ≤ f (Multiplicative.ofAdd k • x) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b581313ae50c4b94">
+<h3><a href="#d-b581313ae50c4b94">ColorfulBU.maxSet</a></h3>
+<p>Points where coordinate <code>i</code> has the largest spread and its orbit maximum.</p><pre class="source" tabindex="0"><code>def maxSet (f : X → Fin d → ℝ) (i : Fin d) : Set X :=
+  {x | (∀ j, spread p f j x ≤ spread p f i x) ∧
+    ∀ k : ZMod p, f (Multiplicative.ofAdd k • x) i ≤ f x i}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2967ea2735b6b7ab">
+<h3><a href="#d-2967ea2735b6b7ab">ColorfulBU.mem_maxSet_iff_max</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_maxSet_iff_max {f : X → Fin d → ℝ} {i : Fin d} {x : X} :
+    x ∈ maxSet p f i ↔ (∀ j, spread p f j x ≤ spread p f i x) ∧ f x i = orbitMax p f i x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9e71708f7550e32">
+<h3><a href="#d-c9e71708f7550e32">ColorfulBU.orbit_const_of_mem_iInter</a></h3>
+<p>A point of <code>⋂_c c • A_i</code> (the sets of <code>maxSet</code>) has its whole orbit mapped to one point: <code>f_i</code> is constant on the orbit, and no coordinate spreads more than <code>f_i</code>.</p><pre class="source" tabindex="0"><code>theorem orbit_const_of_mem_iInter {f : X → Fin d → ℝ} {i : Fin d} {x : X}
+    (hx : x ∈ ⋂ c : ZMod p, Multiplicative.ofAdd c • maxSet p f i) (k : ZMod p) :
+    f (Multiplicative.ofAdd k • x) = f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5abe8832bfb913e2">
+<h3><a href="#d-5abe8832bfb913e2">ColorfulBU.continuous_orbitMax</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_orbitMax {f : X → Fin d → ℝ} (hf : Continuous f) (i : Fin d) :
+    Continuous (orbitMax p f i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1bd793f5c1c1927c">
+<h3><a href="#d-1bd793f5c1c1927c">ColorfulBU.continuous_orbitMin</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_orbitMin {f : X → Fin d → ℝ} (hf : Continuous f) (i : Fin d) :
+    Continuous (orbitMin p f i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c6a62ffe3d611f4">
+<h3><a href="#d-2c6a62ffe3d611f4">ColorfulBU.continuous_spread</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_spread {f : X → Fin d → ℝ} (hf : Continuous f) (i : Fin d) :
+    Continuous (spread p f i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72c66ad54aad1ddc">
+<h3><a href="#d-72c66ad54aad1ddc">ColorfulBU.isClosed_maxSet</a></h3>
+<pre class="source" tabindex="0"><code>theorem isClosed_maxSet {f : X → Fin d → ℝ} (hf : Continuous f) (i : Fin d) :
+    IsClosed (maxSet p f i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f0721a45efca2d5">
+<h3><a href="#d-2f0721a45efca2d5">ColorfulBU.maxSet_cover</a></h3>
+<pre class="source" tabindex="0"><code>theorem maxSet_cover [NeZero d] (f : X → Fin d → ℝ) (x : X) :
+    ∃ (i : Fin d) (c : ZMod p), x ∈ Multiplicative.ofAdd c • maxSet p f i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24c4f01d6baedb9a">
+<h3><a href="#d-24c4f01d6baedb9a">ColorfulBU.corollary_6_4</a></h3>
+<p>Corollary 6.4 of arXiv:2309.14539. Let <code>X ≅ Sⁿ</code>, <code>n = (p − 1)d − 1</code>, carry a continuous <code>ℤ/p</code>-action and let <code>f : X → ℝᵈ</code> be continuous. Some orbit <code>x, s x, …, s^{p−1} x</code> has <code>p − 1</code> points mapped to one point <code>y</code> and the remaining point <code>s^{−1} x</code> mapped to <code>y − (α, …, α)</code>, with <code>α ≥ 0</code>.</p><pre class="source" tabindex="0"><code>theorem corollary_6_4 [NeZero d] (e : X ≃ₜ Sphere ((p - 1) * d - 1)) (f : X → Fin d → ℝ)
+    (hf : Continuous f) :
+    ∃ (x : X) (y : Fin d → ℝ) (α : ℝ), 0 ≤ α ∧
+      (∀ k : ZMod p, k ≠ -1 → f (Multiplicative.ofAdd k • x) = y) ∧
+      f (Multiplicative.ofAdd (-1 : ZMod p) • x) = fun i =&gt; y i - α</code></pre>
+<div class="actions">
+<a href="../../results/2309.14539/d-24c4f01d6baedb9a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/Audit.lean#L330">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a34df886226dc12e">
+<h3><a href="#d-a34df886226dc12e">ColorfulBU.remark_6_5</a></h3>
+<p>Remark 6.5 of arXiv:2309.14539. For <code>p = 2</code>, an odd continuous map <code>f : X → ℝᵈ</code> from <code>X ≅ S^{d−1}</code> with an involution hits the diagonal.</p><pre class="source" tabindex="0"><code>theorem remark_6_5 {X : Type*} [TopologicalSpace X] [MulAction (Cyc 2) X]
+    [ContinuousConstSMul (Cyc 2) X] [NeZero d] (e : X ≃ₜ Sphere (d - 1)) (f : X → Fin d → ℝ)
+    (hf : Continuous f) (hodd : ∀ x, f (Multiplicative.ofAdd (1 : ZMod 2) • x) = -f x) :
+    ∃ (x : X) (a : ℝ), f x = fun _ =&gt; a</code></pre>
+<div class="actions">
+<a href="../../results/2309.14539/d-a34df886226dc12e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L210">Source · L210 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/Audit.lean#L339">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5c50a45f7120397d">
+<h3><a href="#d-5c50a45f7120397d">ColorfulBU.remark_6_5_orbit</a></h3>
+<p>Remark 6.5, second claim (Bourgin–Yang): let <code>X ≅ Sⁿ</code> with <code>n ≥ (p − 1)d</code> carry a continuous <code>ℤ/p</code>-action. Every continuous <code>f : X → ℝᵈ</code> maps some whole orbit to one point.</p><pre class="source" tabindex="0"><code>theorem remark_6_5_orbit [NeZero d] (hn : (p - 1) * d ≤ n) (e : X ≃ₜ Sphere n)
+    (f : X → Fin d → ℝ) (hf : Continuous f) :
+    ∃ x : X, ∀ k : ZMod p, f (Multiplicative.ofAdd k • x) = f x</code></pre>
+<div class="actions">
+<a href="../../results/2309.14539/d-5c50a45f7120397d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/ColorfulBU/CyclicOrbits.lean#L228">Source · L228 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2309.14539/Audit.lean#L348">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2309.14539/">Colorful Borsuk–Ulam theorems and applications</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/2309.14539/">Colorful Borsuk–Ulam theorems and applications</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/ColorfulBU.CyclicCovers/">ColorfulBU.CyclicCovers</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

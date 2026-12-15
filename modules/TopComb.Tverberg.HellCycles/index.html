@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Tverberg.HellCycles · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">HellCycles</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Hell's connectivity lemma for cycles</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p>S. Hell, *Tverberg's theorem with constraints* (arXiv:0704.2713), Lemma "conn-constr-comp-cycle", used for Theorem 3.3 of arXiv:1710.09434: for a graph <code>G</code> of maximum degree at most two (a disjoint union of paths and cycles) on <code>n</code> vertices and <code>q ≥ 5</code>, the independence complex of <code>G □ K_q</code> is <code>(n - 2)</code>-connected.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Tverberg.HellCycles</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-a2fdca305374bba9">
+<h3><a href="#d-a2fdca305374bba9">TopComb.IndCx.CycleInv</a></h3>
+<p>The invariant for graphs of maximum degree two: every remaining vertex has a copy; a vertex with a remaining neighbour has at least two copies, and one with two remaining neighbours at least four; a vertex with two remaining neighbours and fewer than five copies has a neighbour with at most one remaining neighbour; and if a vertex with a remaining neighbour has at most two copies, every other vertex with a remaining neighbour has at least three.</p><pre class="source" tabindex="0"><code>def CycleInv (U : Finset V) (S : Finset (Σ _ : V, Fin q)) : Prop :=
+  (∀ z ∈ U, 0 &lt; copies S z) ∧
+  (∀ z ∈ U, 1 ≤ (nbr G U z).card → 2 ≤ copies S z) ∧
+  (∀ z ∈ U, 2 ≤ (nbr G U z).card → 4 ≤ copies S z) ∧
+  (∀ z ∈ U, 2 ≤ (nbr G U z).card → copies S z &lt; 5 →
+    ∃ y ∈ nbr G U z, (nbr G U y).card ≤ 1) ∧
+  (∀ z ∈ U, ∀ z&#39; ∈ U, z ≠ z&#39; → 1 ≤ (nbr G U z).card → 1 ≤ (nbr G U z&#39;).card →
+    copies S z ≤ 2 → 3 ≤ copies S z&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad5544361d6c94bc">
+<h3><a href="#d-ad5544361d6c94bc">TopComb.IndCx.copies_blockLink</a></h3>
+<p>The copies that the link of a blocking copy <code>y = ⟨w, i⟩</code> keeps: all but at most one, and all if <code>z</code> is adjacent neither to <code>v</code> nor to <code>w</code>.</p><pre class="source" tabindex="0"><code>theorem copies_blockLink {S T : Finset (Σ _ : V, Fin q)} {v : V} {i : Fin q}
+    (hrem : ∀ y ∈ S, y ∉ T → G.Adj v y.1 ∧ y.2 = i) {y : Σ _ : V, Fin q} (hyi : y.2 = i)
+    {z : V} (hzw : z ≠ y.1) :
+    copies S z ≤ copies (boxLink G q T y) z + 1 ∧
+      (¬ G.Adj v z → ¬ G.Adj y.1 z → copies S z ≤ copies (boxLink G q T y) z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0542ffde4a4061ee">
+<h3><a href="#d-0542ffde4a4061ee">TopComb.IndCx.copies_copyLink</a></h3>
+<p>The copies that the link of a copy <code>⟨v, j⟩</code> keeps once the blocking copies of colour <code>i</code> are removed: all but at most two, and all if <code>z</code> is not adjacent to <code>v</code>.</p><pre class="source" tabindex="0"><code>theorem copies_copyLink {S : Finset (Σ _ : V, Fin q)} {v z : V} {i j : Fin q} (hzv : z ≠ v) :
+    copies S z ≤
+        copies (boxLink G q (S.filter fun y =&gt; ¬ (G.Adj v y.1 ∧ y.2 = i)) ⟨v, j⟩) z + 2 ∧
+      (¬ G.Adj v z → copies S z ≤
+        copies (boxLink G q (S.filter fun y =&gt; ¬ (G.Adj v y.1 ∧ y.2 = i)) ⟨v, j⟩) z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0f12337bc1b57422">
+<h3><a href="#d-0f12337bc1b57422">TopComb.IndCx.card_nbr_erase_of_adj&#39;</a></h3>
+<p>Removing a vertex <code>w</code> lowers the number of remaining neighbours of a neighbour of <code>w</code> by one.</p><pre class="source" tabindex="0"><code>theorem card_nbr_erase_of_adj&#39; {U : Finset V} {w z : V} (hw : w ∈ U) (h : G.Adj w z) :
+    (nbr G (U.erase w) z).card + 1 = (nbr G U z).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9505ed195fede6db">
+<h3><a href="#d-9505ed195fede6db">TopComb.IndCx.card_nbr_erase_of_not_adj&#39;</a></h3>
+<p>Removing a vertex <code>w</code> keeps the number of remaining neighbours of a vertex not adjacent to <code>w</code>.</p><pre class="source" tabindex="0"><code>theorem card_nbr_erase_of_not_adj&#39; {U : Finset V} {w z : V} (h : ¬ G.Adj w z) :
+    (nbr G (U.erase w) z).card = (nbr G U z).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf1b17460b7ee5ed">
+<h3><a href="#d-cf1b17460b7ee5ed">TopComb.IndCx.mem_nbr_erase</a></h3>
+<p>A neighbour other than the removed vertex remains a neighbour.</p><pre class="source" tabindex="0"><code>theorem mem_nbr_erase {U : Finset V} {w y z : V} (hy : y ∈ nbr G U z) (hyw : y ≠ w) :
+    y ∈ nbr G (U.erase w) z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5036b76df421254d">
+<h3><a href="#d-5036b76df421254d">TopComb.IndCx.cycleInv_erase_nbr_of_leaf</a></h3>
+<p>The invariant after removing the neighbour <code>w</code> of a vertex <code>v</code> with at most one remaining neighbour, when every vertex other than <code>v</code> with a remaining neighbour has three copies.</p><pre class="source" tabindex="0"><code>theorem cycleInv_erase_nbr_of_leaf {U : Finset V} (hdeg : ∀ z, (nbr G U z).card ≤ 2)
+    {S S&#39; : Finset (Σ _ : V, Fin q)} {v w : V} (hinv : CycleInv G U S) (hwU : w ∈ U)
+    (hvw : G.Adj v w) (hP : ∀ z ∈ U, z ≠ v → 1 ≤ (nbr G U z).card → 3 ≤ copies S z)
+    (h1 : ∀ z ∈ U.erase w, copies S z ≤ copies S&#39; z + 1)
+    (h0 : ∀ z ∈ U.erase w, ¬ G.Adj w z → copies S z ≤ copies S&#39; z) :
+    CycleInv G (U.erase w) S&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c8474d6b3f5ca12">
+<h3><a href="#d-5c8474d6b3f5ca12">TopComb.IndCx.cycleInv_erase_leaf</a></h3>
+<p>The invariant after removing a vertex <code>v</code> with at most one remaining neighbour, when every other vertex with a remaining neighbour has three copies.</p><pre class="source" tabindex="0"><code>theorem cycleInv_erase_leaf {U : Finset V} (hdeg : ∀ z, (nbr G U z).card ≤ 2)
+    {S S&#39; : Finset (Σ _ : V, Fin q)} {v : V} (hinv : CycleInv G U S) (hvU : v ∈ U)
+    (hdv : (nbr G U v).card ≤ 1)
+    (hP : ∀ z ∈ U, z ≠ v → 1 ≤ (nbr G U z).card → 3 ≤ copies S z)
+    (h2 : ∀ z ∈ U.erase v, copies S z ≤ copies S&#39; z + 2)
+    (h0 : ∀ z ∈ U.erase v, ¬ G.Adj v z → copies S z ≤ copies S&#39; z) :
+    CycleInv G (U.erase v) S&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d401686a2fe690f">
+<h3><a href="#d-0d401686a2fe690f">TopComb.IndCx.cycleInv_erase_nbr_of_five</a></h3>
+<p>The invariant after removing the neighbour <code>w</code> of a vertex <code>v</code>, when every remaining vertex has five copies.</p><pre class="source" tabindex="0"><code>theorem cycleInv_erase_nbr_of_five {U : Finset V} (hdeg : ∀ z, (nbr G U z).card ≤ 2)
+    {S S&#39; : Finset (Σ _ : V, Fin q)} {v w : V} (h5 : ∀ z ∈ U, 5 ≤ copies S z) (hvU : v ∈ U)
+    (hwU : w ∈ U) (hvw : G.Adj v w)
+    (h1 : ∀ z ∈ U.erase w, copies S z ≤ copies S&#39; z + 1)
+    (h0 : ∀ z ∈ U.erase w, ¬ G.Adj v z → ¬ G.Adj w z → copies S z ≤ copies S&#39; z) :
+    CycleInv G (U.erase w) S&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L234">Source · L234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58e216df444f6105">
+<h3><a href="#d-58e216df444f6105">TopComb.IndCx.cycleInv_erase_of_five</a></h3>
+<p>The invariant after removing a vertex <code>v</code>, when every remaining vertex has five copies.</p><pre class="source" tabindex="0"><code>theorem cycleInv_erase_of_five {U : Finset V} (hdeg : ∀ z, (nbr G U z).card ≤ 2)
+    {S S&#39; : Finset (Σ _ : V, Fin q)} {v : V} (h5 : ∀ z ∈ U, 5 ≤ copies S z) (hvU : v ∈ U)
+    (h2 : ∀ z ∈ U.erase v, copies S z ≤ copies S&#39; z + 2)
+    (h0 : ∀ z ∈ U.erase v, ¬ G.Adj v z → copies S z ≤ copies S&#39; z) :
+    CycleInv G (U.erase v) S&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5347911595ba6962">
+<h3><a href="#d-5347911595ba6962">TopComb.IndCx.boxConn_of_cycleInv</a></h3>
+<p>Hell's lemma for cycles for induced subcomplexes: for a graph whose induced subgraphs have maximum degree at most two, if the copies in <code>S</code> belong to the <code>n + 1</code> vertices of <code>U</code> and satisfy the invariant <code>CycleInv</code>, the independence complex of <code>G □ K_q</code> on <code>S</code> is <code>(n - 1)</code>-connected.</p><pre class="source" tabindex="0"><code>theorem boxConn_of_cycleInv (hdeg : ∀ (U : Finset V) z, (nbr G U z).card ≤ 2) :
+    ∀ (n : ℕ) (U : Finset V) (S : Finset (Σ _ : V, Fin q)), U.card = n + 1 →
+      (∀ y ∈ S, y.1 ∈ U) → CycleInv G U S → BoxConn G q n S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L302">Source · L302 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/HellCycles.lean#L18">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-08fcf65689dfa3a3">
+<h3><a href="#d-08fcf65689dfa3a3">TopComb.IndCx.isConnBelow_indCx_boxGraph_of_maxDeg_two</a></h3>
+<p>Hell's lemma for cycles (arXiv:0704.2713, Lemma "conn-constr-comp-cycle"; Theorem 3.3 of arXiv:1710.09434): for a graph <code>G</code> of maximum degree at most two (a disjoint union of paths and cycles) on <code>n</code> vertices and <code>q ≥ 5</code>, the independence complex of <code>G □ K_q</code> is <code>(n - 2)</code>-connected.</p><pre class="source" tabindex="0"><code>theorem isConnBelow_indCx_boxGraph_of_maxDeg_two [Fintype V] [Nonempty V] (hq : 5 ≤ q)
+    (hdeg : ∀ z, (nbr G univ z).card ≤ 2) :
+    IsConnBelow (Fintype.card V - 1) (indCx (boxGraph G q)).Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L382">Source · L382 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/HellCycles.lean#L27">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1545b847bbff6a3e">
+<h3><a href="#d-1545b847bbff6a3e">TopComb.tverbergCx_avoidMaxDegTwo_of_five_le</a></h3>
+<p>Hell's theorem for paths and cycles, Theorem 3.3 of arXiv:1710.09434: for a prime power <code>r ≥ 5</code> and a graph <code>G</code> of maximum degree at most two (a disjoint union of paths and cycles) on the vertices of <code>Δ_N</code>, forbidding the edges of <code>G</code> preserves the Tverberg property of every simplex of dimension at least <code>(r - 1) * (d + 1)</code>.</p><pre class="source" tabindex="0"><code>theorem tverbergCx_avoidMaxDegTwo_of_five_le (hpp : IsPrimePow r) (hr : 5 ≤ r)
+    (hN : (r - 1) * (d + 1) ≤ N) (G : SimpleGraph (Fin (N + 1))) [DecidableRel G.Adj]
+    (hdeg : ∀ v, (nbr G univ v).card ≤ 2) : TverbergCx r d (Cx.avoidEdges G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L406">Source · L406 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/HellCycles.lean#L36">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e245d95e631f07c2">
+<h3><a href="#d-e245d95e631f07c2">TopComb.tverbergCx_avoidDegreeTwo</a></h3>
+<p>Hell's theorem for paths and cycles (Theorem 3.3 of arXiv:1710.09434) with the maximum degree of <code>G</code> stated by <code>SimpleGraph.degree</code>.</p><pre class="source" tabindex="0"><code>theorem tverbergCx_avoidDegreeTwo (hpp : IsPrimePow r) (hr : 5 ≤ r)
+    (hN : (r - 1) * (d + 1) ≤ N) (G : SimpleGraph (Fin (N + 1))) [DecidableRel G.Adj]
+    (hdeg : ∀ v, G.degree v ≤ 2) : TverbergCx r d (Cx.avoidEdges G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Tverberg/HellCycles.lean#L414">Source · L414 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/HellCycles.lean#L45">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Tverberg.GraphTverberg/">TopComb.Tverberg.GraphTverberg</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/StableKneser.GraphConstraints/">StableKneser.GraphConstraints</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.GIndexJoin · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GIndexJoin</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The <code>G</code>-index of joins and Sarkaria's inequality for the <code>G</code>-index</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p>For a finite group <code>G</code>, the vertex map <code>⟨i, g⟩ ↦ ⟨i, g⟩</code> on the first <code>m + 1</code> copies and <code>⟨j, g⟩ ↦ ⟨m + 1 + j, g⟩</code> on the last <code>n + 1</code> copies is an equivariant simplicial isomorphism <code>G^{*(m+1)} * G^{*(n+1)} → G^{*(m+n+2)}</code> (<code>GIndex.joinSimplicialMap</code>); with the interpolation of the simplicial join it gives the join map <code>E_m G * E_n G → E_{m+n+1} G</code> (<code>GIndex.joinParam</code>). Any quotient presentation <code>X × Y × [0, 1] → J</code> of a join of <code>G</code>-spaces in which only the unused coordinates at the endpoints…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.GIndexJoin</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0a7e30a5ac9402d9">
+<h3><a href="#d-0a7e30a5ac9402d9">TopComb.GIndex.joinVertex</a></h3>
+<p>The vertex map <code>G^{*(m+1)} ⊔ G^{*(n+1)} → G^{*(m+n+2)}</code>: the left copies come first.</p><pre class="source" tabindex="0"><code>def joinVertex (m n : ℕ) :
+    (Σ _ : Fin (m + 1), G) ⊕ (Σ _ : Fin (n + 1), G) → Σ _ : Fin (m + n + 1 + 1), G
+  | .inl v =&gt; ⟨⟨v.1, by have := v.1.isLt; omega⟩, v.2⟩
+  | .inr v =&gt; ⟨⟨m + 1 + v.1, by have := v.1.isLt; omega⟩, v.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-627fdb763e9f9d35">
+<h3><a href="#d-627fdb763e9f9d35">TopComb.GIndex.joinVertex_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinVertex_smul (m n : ℕ) (g : G) (v : (Σ _ : Fin (m + 1), G) ⊕ (Σ _ : Fin (n + 1), G)) :
+    joinVertex G m n (g • v) = g • joinVertex G m n v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e92aed657ae1a8e">
+<h3><a href="#d-6e92aed657ae1a8e">TopComb.GIndex.joinSimplicialMap</a></h3>
+<p><code>G^{*(m+1)} * G^{*(n+1)} → G^{*(m+n+2)}</code> as a simplicial map.</p><pre class="source" tabindex="0"><code>def joinSimplicialMap (m n : ℕ) : PreAbstractSimplicialComplex.SimplicialMap
+    ((E G m).join (E G n)).toPreAbstractSimplicialComplex
+    (E G (m + n + 1)).toPreAbstractSimplicialComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0cdcfaf95360fc8f">
+<h3><a href="#d-0cdcfaf95360fc8f">TopComb.GIndex.joinParam</a></h3>
+<p>The join map <code>E_m G × E_n G × [0, 1] → E_{m+n+1} G</code>, <code>(a, b, t) ↦ (1 - t) a ⊕ t b</code>.</p><pre class="source" tabindex="0"><code>def joinParam (m n : ℕ) : C(EG G m × EG G n × I, EG G (m + n + 1)) :=
+  (joinSimplicialMap G m n).realizationMap.comp
+    ⟨SimplicialJoin.point (E G m) (E G n), SimplicialJoin.continuous_point _ _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-219e02bb58f98e6f">
+<h3><a href="#d-219e02bb58f98e6f">TopComb.GIndex.joinParam_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinParam_smul (m n : ℕ) (g : G) (p : EG G m × EG G n × I) :
+    joinParam G m n (g • p.1, g • p.2.1, p.2.2) = g • joinParam G m n p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-09b0128a61ac8534">
+<h3><a href="#d-09b0128a61ac8534">TopComb.GIndex.joinParam_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinParam_zero (m n : ℕ) (a : EG G m) (b b&#39; : EG G n) (t : I) (ht : (t : ℝ) = 0) :
+    joinParam G m n (a, b, t) = joinParam G m n (a, b&#39;, t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ed7b6cdb8f595b4">
+<h3><a href="#d-3ed7b6cdb8f595b4">TopComb.GIndex.joinParam_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinParam_one (m n : ℕ) (a a&#39; : EG G m) (b : EG G n) (t : I) (ht : (t : ℝ) = 1) :
+    joinParam G m n (a, b, t) = joinParam G m n (a&#39;, b, t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4ea4cb8b1801dff">
+<h3><a href="#d-f4ea4cb8b1801dff">TopComb.GIndex.nonempty_equivariantMap_of_joinQuotient</a></h3>
+<p>Joining <code>G</code>-maps. For a quotient presentation <code>q : X × Y × [0, 1] → J</code> of a join, in which only the first point is forgotten at <code>t = 1</code> and only the second at <code>t = 0</code>, <code>G</code>-maps <code>X → E_m G</code> and <code>Y → E_n G</code> give a <code>G</code>-map <code>J → E_{m+n+1} G</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_equivariantMap_of_joinQuotient {X Y J : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] [TopologicalSpace J] [MulAction G X] [MulAction G Y] [MulAction G J]
+    (q : C(X × Y × I, J)) (hq : IsQuotientMap q)
+    (hsmul : ∀ (g : G) (p : X × Y × I), q (g • p.1, g • p.2.1, p.2.2) = g • q p)
+    (hfibers : ∀ p p&#39;, q p = q p&#39; →
+      (p.2.2 : ℝ) = p&#39;.2.2 ∧ ((p.2.2 : ℝ) &lt; 1 → p.1 = p&#39;.1) ∧ (0 &lt; (p.2.2 : ℝ) → p.2.1 = p&#39;.2.1))
+    {m n : ℕ} (f : EquivariantMap G X (EG G m)) (f&#39; : EquivariantMap G Y (EG G n)) :
+    Nonempty (EquivariantMap G J (EG G (m + n + 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/GIndexJoin.lean#L18">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-069b805ad28ba4f8">
+<h3><a href="#d-069b805ad28ba4f8">TopComb.GIndex.gIndex_le_of_joinQuotient</a></h3>
+<p>Natural bounds on the indices of the factors bound the index of a join presented as a quotient.</p><pre class="source" tabindex="0"><code>theorem gIndex_le_of_joinQuotient {X Y J : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] [TopologicalSpace J] [MulAction G X] [MulAction G Y] [MulAction G J]
+    (q : C(X × Y × I, J)) (hq : IsQuotientMap q)
+    (hsmul : ∀ (g : G) (p : X × Y × I), q (g • p.1, g • p.2.1, p.2.2) = g • q p)
+    (hfibers : ∀ p p&#39;, q p = q p&#39; →
+      (p.2.2 : ℝ) = p&#39;.2.2 ∧ ((p.2.2 : ℝ) &lt; 1 → p.1 = p&#39;.1) ∧ (0 &lt; (p.2.2 : ℝ) → p.2.1 = p&#39;.2.1))
+    {m n : ℕ} (hX : gIndex G X ≤ m) (hY : gIndex G Y ≤ n) :
+    gIndex G J ≤ ((m + n + 1 : ℕ) : WithBot ℕ∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bc9d0a2569d21e9">
+<h3><a href="#d-7bc9d0a2569d21e9">TopComb.GIndex.gIndex_le_add_of_joinQuotient</a></h3>
+<p>The <code>G</code>-index of a join presented as a quotient: <code>ind_G J ≤ ind_G X + ind_G Y + 1</code>.</p><pre class="source" tabindex="0"><code>theorem gIndex_le_add_of_joinQuotient {X Y J : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] [TopologicalSpace J] [MulAction G X] [MulAction G Y] [MulAction G J]
+    (q : C(X × Y × I, J)) (hq : IsQuotientMap q)
+    (hsmul : ∀ (g : G) (p : X × Y × I), q (g • p.1, g • p.2.1, p.2.2) = g • q p)
+    (hfibers : ∀ p p&#39;, q p = q p&#39; →
+      (p.2.2 : ℝ) = p&#39;.2.2 ∧ ((p.2.2 : ℝ) &lt; 1 → p.1 = p&#39;.1) ∧ (0 &lt; (p.2.2 : ℝ) → p.2.1 = p&#39;.2.1)) :
+    gIndex G J ≤ gIndex G X + gIndex G Y + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8101959d1da420e">
+<h3><a href="#d-e8101959d1da420e">TopComb.GIndex.gIndex_quotientJoin_le</a></h3>
+<p>The <code>G</code>-index of a join. Proposition 6.2.4(iii) of J. Matoušek, *Using the Borsuk–Ulam Theorem*: for a finite group <code>G</code> acting on <code>X</code> and <code>Y</code>, and the diagonal action on the join <code>X ∗ Y</code> (<code>QuotientJoin X Y</code>, Definition 4.2.3 of the book), <code>ind_G (X ∗ Y) ≤ ind_G X + ind_G Y + 1</code> in <code>WithBot ℕ∞</code>.</p><pre class="source" tabindex="0"><code>theorem gIndex_quotientJoin_le {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [MulAction G X] [MulAction G Y] :
+    gIndex G (QuotientJoin X Y) ≤ gIndex G X + gIndex G Y + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L238">Source · L238 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/GIndexJoin.lean#L28">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f4fd7744c20c21d6">
+<h3><a href="#d-f4fd7744c20c21d6">TopComb.GIndex.gIndex_join_le</a></h3>
+<p>Natural bounds on the indices of finite complexes bound the index of their simplicial join; an empty factor is dropped.</p><pre class="source" tabindex="0"><code>theorem gIndex_join_le {m n : ℕ} (hK : gIndex G K.Realization ≤ m)
+    (hL : gIndex G L.Realization ≤ n) :
+    gIndex G (K.join L).Realization ≤ ((m + n + 1 : ℕ) : WithBot ℕ∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be930a7c231c6551">
+<h3><a href="#d-be930a7c231c6551">TopComb.GIndex.succ_gIndex_join_le</a></h3>
+<p>The <code>G</code>-index of a simplicial join, in the shifted form <code>ind_G (K * L) + 1 ≤ (ind_G K + 1) + (ind_G L + 1)</code> (<code>WithBot.succ</code>), which includes empty factors (<code>K * ∅ = K</code>) and infinite indices.</p><pre class="source" tabindex="0"><code>theorem succ_gIndex_join_le :
+    WithBot.succ (gIndex G (K.join L).Realization) ≤
+      WithBot.succ (gIndex G K.Realization) + WithBot.succ (gIndex G L.Realization)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L274">Source · L274 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/GIndexJoin.lean#L38">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dcfad3698903eb12">
+<h3><a href="#d-dcfad3698903eb12">TopComb.Sarkaria.succ_gIndex_le_add</a></h3>
+<p>Sarkaria's inequality for the <code>G</code>-index. Proposition 6.2.4(vi) of J. Matoušek, *Using the Borsuk–Ulam Theorem*, <code>ind_G L ≥ ind_G L₀ - ind_G Δ(L₀ ∖ L) - 1</code>, in the additive form <code>ind_G L₀ + 1 ≤ (ind_G ‖L‖ + 1) + (ind_G Δ(L₀ ∖ L) + 1)</code> (<code>WithBot.succ</code>): for a finite simplicial <code>G</code>-complex <code>L₀</code> and an invariant subcomplex <code>L</code>. The proof is that of Theorem 5.7.2.</p><pre class="source" tabindex="0"><code>theorem succ_gIndex_le_add (L : PreAbstractSimplicialComplex V)
+    [IsInvariant G (L : Set (Finset V))] :
+    WithBot.succ (gIndex G L₀.Realization) ≤
+      WithBot.succ (gIndex G (polyhedron G L₀ L)) +
+        WithBot.succ (gIndex G (orderComplex (FacesIn L₀ (L : Set (Finset V))ᶜ)).Realization)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexJoin.lean#L307">Source · L307 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/GIndexJoin.lean#L48">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.GIndex/">TopComb.Index.GIndex</a><a class="ref" href="../../modules/TopComb.Index.JoinBounds/">TopComb.Index.JoinBounds</a><a class="ref" href="../../modules/TopComb.Index.QuotientJoinIndex/">TopComb.Index.QuotientJoinIndex</a><a class="ref" href="../../modules/TopComb.Index.SarkariaInequality/">TopComb.Index.SarkariaInequality</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Index.KneserHypergraphIndex/">TopComb.Index.KneserHypergraphIndex</a><a class="ref" href="../../modules/UsingBorsukUlam.Chapter6/">UsingBorsukUlam.Chapter6</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.Sweep · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Sweep</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Sweeping polytopes in general position (Lemma 5.7)</h1>
+
+<p>A family of polytopes is given by finitely many closed half-spaces <code>⟪a_h, x⟫ ≤ b_h</code> of <code>ℝ^m</code>, each owned by a neuron <code>i</code> or by the ambient polytope <code>K</code>. The region of a set of neurons <code>ν</code> is the intersection of the half-spaces owned by <code>K</code> or by a neuron of <code>ν</code>; the region of <code>{i}</code> is <code>P_i ∩ K</code> and the region of <code>∅</code> is <code>K</code>. The half-spaces are in general position when no point lies on the boundary of more than <code>m</code> of them.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.Sweep</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-606d7c17ba9e03d7">
+<h3><a href="#d-606d7c17ba9e03d7">NeuralCodes.nerveOf</a></h3>
+<p>The simplicial complex of the nonempty sets of neurons with nonempty region, for regions antitone in the set of neurons.</p><pre class="source" tabindex="0"><code>def nerveOf {n : ℕ} {α : Type*} (R : Finset (Fin n) → Set α) (hR : Antitone R) :
+    PreAbstractSimplicialComplex (Fin n) where
+  faces := {ν | ν.Nonempty ∧ (R ν).Nonempty}
+  isRelLowerSet_faces := by
+    rintro ν ⟨hν, hR&#39;⟩
+    exact ⟨hν, fun ρ hρν hρ =&gt; ⟨hρ, hR&#39;.mono (hR hρν)⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd77591e7a8112fd">
+<h3><a href="#d-fd77591e7a8112fd">NeuralCodes.mem_nerveOf</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_nerveOf {n : ℕ} {α : Type*} {R : Finset (Fin n) → Set α} {hR : Antitone R}
+    {ν : Finset (Fin n)} : ν ∈ nerveOf R hR ↔ ν.Nonempty ∧ (R ν).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef79317df2f4847d">
+<h3><a href="#d-ef79317df2f4847d">NeuralCodes.HalfSpaces</a></h3>
+<p>Finitely many closed half-spaces <code>⟪a h, x⟫ ≤ b h</code> of <code>ℝ^m</code>, each owned by a neuron (<code>o h = some i</code>) or by the ambient polytope (<code>o h = none</code>).</p><pre class="source" tabindex="0"><code>structure HalfSpaces (m n : ℕ) (ι : Type*) where
+   
+  a : ι → E m
+   
+  b : ι → ℝ
+   
+  o : ι → Option (Fin n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-197c0cd2f31ef9c3">
+<h3><a href="#d-197c0cd2f31ef9c3">NeuralCodes.HalfSpaces.Rel</a></h3>
+<p>The half-space <code>h</code> belongs to the region of <code>ν</code>: its owner is the ambient polytope or a neuron of <code>ν</code>.</p><pre class="source" tabindex="0"><code>def Rel (ν : Finset (Fin n)) (h : ι) : Prop :=
+  ∀ i ∈ A.o h, i ∈ ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9cec215c4726366">
+<h3><a href="#d-b9cec215c4726366">NeuralCodes.HalfSpaces.region</a></h3>
+<p>The region of a set of neurons <code>ν</code>: the ambient polytope intersected with the polytopes of the neurons of <code>ν</code>.</p><pre class="source" tabindex="0"><code>def region (ν : Finset (Fin n)) : Set (E m) :=
+  {x | ∀ h, A.Rel ν h → inner ℝ (A.a h) x ≤ A.b h}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-283b0f88dbdb9c82">
+<h3><a href="#d-283b0f88dbdb9c82">NeuralCodes.HalfSpaces.act</a></h3>
+<p>The half-spaces with <code>x</code> on their boundary.</p><pre class="source" tabindex="0"><code>noncomputable def act (x : E m) : Finset (ι) :=
+  Finset.univ.filter fun h =&gt; inner ℝ (A.a h) x = A.b h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4858d464d60eca4d">
+<h3><a href="#d-4858d464d60eca4d">NeuralCodes.HalfSpaces.GP</a></h3>
+<p>General position: no point lies on the boundary of more than <code>m</code> half-spaces.</p><pre class="source" tabindex="0"><code>def GP : Prop :=
+  ∀ x, (A.act x).card ≤ m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bea556cc4265dde6">
+<h3><a href="#d-bea556cc4265dde6">NeuralCodes.HalfSpaces.IsVertex</a></h3>
+<p>A vertex: the normals of the half-spaces with <code>x</code> on their boundary span <code>ℝ^m</code>.</p><pre class="source" tabindex="0"><code>def IsVertex (x : E m) : Prop :=
+  Submodule.span ℝ (A.a &#39;&#39; ↑(A.act x)) = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a2989fa057cc5a20">
+<h3><a href="#d-a2989fa057cc5a20">NeuralCodes.HalfSpaces.Generic</a></h3>
+<p>A generic linear functional: it is not a combination of fewer than <code>m</code> normals, and it takes distinct values at distinct vertices.</p><pre class="source" tabindex="0"><code>def Generic (f : E m) : Prop :=
+  (∀ S : Finset (ι), S.card &lt; m → f ∉ Submodule.span ℝ (A.a &#39;&#39; ↑S)) ∧
+    ∀ v w, A.IsVertex v → A.IsVertex w → inner ℝ f v = inner ℝ f w → v = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c08113f76d7d52b">
+<h3><a href="#d-7c08113f76d7d52b">NeuralCodes.HalfSpaces.antitone_region</a></h3>
+<pre class="source" tabindex="0"><code>theorem antitone_region : Antitone A.region</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b37316b5aa68ca0">
+<h3><a href="#d-6b37316b5aa68ca0">NeuralCodes.HalfSpaces.antitone_region_inter</a></h3>
+<pre class="source" tabindex="0"><code>theorem antitone_region_inter (f : E m) (t : ℝ) :
+    Antitone fun ν =&gt; A.region ν ∩ {x | inner ℝ f x ≤ t}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63e38ff7584bdefe">
+<h3><a href="#d-63e38ff7584bdefe">NeuralCodes.HalfSpaces.nerve</a></h3>
+<p>The nerve of the regions of the neurons.</p><pre class="source" tabindex="0"><code>def nerve : PreAbstractSimplicialComplex (Fin n) :=
+  nerveOf A.region A.antitone_region</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-86a9ac5fd967d5b8">
+<h3><a href="#d-86a9ac5fd967d5b8">NeuralCodes.HalfSpaces.sublevelNerve</a></h3>
+<p>The nerve of the regions cut by the sublevel set <code>{⟪f, x⟫ ≤ t}</code>.</p><pre class="source" tabindex="0"><code>def sublevelNerve (f : E m) (t : ℝ) : PreAbstractSimplicialComplex (Fin n) :=
+  nerveOf (fun ν =&gt; A.region ν ∩ {x | inner ℝ f x ≤ t}) (A.antitone_region_inter f t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9228831dccae5aa1">
+<h3><a href="#d-9228831dccae5aa1">NeuralCodes.HalfSpaces.nerveInter</a></h3>
+<p>The nerve of the regions cut by a set <code>H</code>; for an open half-space <code>H</code>, the nerve of the <code>P_i ∩ K ∩ H</code> in Lemma 5.7.</p><pre class="source" tabindex="0"><code>def nerveInter (H : Set (E m)) : PreAbstractSimplicialComplex (Fin n) :=
+  nerveOf (fun ν =&gt; A.region ν ∩ H) fun _ _ hνν&#39; =&gt;
+    Set.inter_subset_inter_left _ (A.antitone_region hνν&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0fc9198d7e753d78">
+<h3><a href="#d-0fc9198d7e753d78">NeuralCodes.HalfSpaces.mem_act</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_act {x : E m} {h : ι} : h ∈ A.act x ↔ inner ℝ (A.a h) x = A.b h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad31c1b637bc0b40">
+<h3><a href="#d-ad31c1b637bc0b40">NeuralCodes.HalfSpaces.region_antitone</a></h3>
+<pre class="source" tabindex="0"><code>theorem region_antitone {ν ν&#39; : Finset (Fin n)} (hνν&#39; : ν ⊆ ν&#39;) : A.region ν&#39; ⊆ A.region ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb4914f59bee14b9">
+<h3><a href="#d-eb4914f59bee14b9">NeuralCodes.HalfSpaces.region_subset_region_empty</a></h3>
+<pre class="source" tabindex="0"><code>theorem region_subset_region_empty (ν : Finset (Fin n)) : A.region ν ⊆ A.region ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbe364f96bf96f6c">
+<h3><a href="#d-dbe364f96bf96f6c">NeuralCodes.HalfSpaces.isClosed_region</a></h3>
+<pre class="source" tabindex="0"><code>theorem isClosed_region (ν : Finset (Fin n)) : IsClosed (A.region ν)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5fbae5f07206f31e">
+<h3><a href="#d-5fbae5f07206f31e">NeuralCodes.HalfSpaces.mem_region_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_region_iff {ν : Finset (Fin n)} (hν : ν.Nonempty) {x : E m} :
+    x ∈ A.region ν ↔ ∀ i ∈ ν, x ∈ A.region {i}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab1a285c8a759da1">
+<h3><a href="#d-ab1a285c8a759da1">NeuralCodes.HalfSpaces.mem_sublevelNerve</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_sublevelNerve {f : E m} {t : ℝ} {ν : Finset (Fin n)} :
+    ν ∈ A.sublevelNerve f t ↔ ν.Nonempty ∧ ∃ x ∈ A.region ν, inner ℝ f x ≤ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0f5e28f7c0a7dc1b">
+<h3><a href="#d-0f5e28f7c0a7dc1b">NeuralCodes.HalfSpaces.mem_nerveInter</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_nerveInter {H : Set (E m)} {ν : Finset (Fin n)} :
+    ν ∈ A.nerveInter H ↔ ν.Nonempty ∧ ∃ x ∈ A.region ν, x ∈ H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51d61667b66a1ba5">
+<h3><a href="#d-51d61667b66a1ba5">NeuralCodes.HalfSpaces.inner_add_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem inner_add_smul (v x d : E m) (s : ℝ) :
+    inner ℝ v (x + s • d) = inner ℝ v x + s * inner ℝ v d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1a86f2c3f1606f0">
+<h3><a href="#d-f1a86f2c3f1606f0">NeuralCodes.HalfSpaces.eventually_mem_region</a></h3>
+<p>Moving from a point of a region in a direction that does not leave the half-spaces with the point on their boundary stays in the region for small times.</p><pre class="source" tabindex="0"><code>theorem eventually_mem_region {ν : Finset (Fin n)} {x d : E m} (hx : x ∈ A.region ν)
+    (hd : ∀ h, A.Rel ν h → h ∈ A.act x → inner ℝ (A.a h) d ≤ 0) :
+    ∀ᶠ s in 𝓝[&gt;] (0 : ℝ), x + s • d ∈ A.region ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59462d5077060ee2">
+<h3><a href="#d-59462d5077060ee2">NeuralCodes.HalfSpaces.finrank_span_le_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem finrank_span_le_card (S : Finset (ι)) :
+    finrank ℝ (Submodule.span ℝ (A.a &#39;&#39; ↑S)) ≤ S.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-406925a2b63f17f3">
+<h3><a href="#d-406925a2b63f17f3">NeuralCodes.HalfSpaces.card_le_of_span_eq_top</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_le_of_span_eq_top {S : Finset (ι)}
+    (hS : Submodule.span ℝ (A.a &#39;&#39; ↑S) = ⊤) : m ≤ S.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e5b332e1e9e18e8">
+<h3><a href="#d-7e5b332e1e9e18e8">NeuralCodes.HalfSpaces.card_act_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_act_eq (hGP : A.GP) {x : E m} (hx : A.IsVertex x) : (A.act x).card = m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b8af8a72a6f263c">
+<h3><a href="#d-6b8af8a72a6f263c">NeuralCodes.HalfSpaces.eq_zero_of_inner_act</a></h3>
+<p>A vector orthogonal to the normals at a vertex is zero.</p><pre class="source" tabindex="0"><code>theorem eq_zero_of_inner_act {x d : E m} (hx : A.IsVertex x)
+    (hd : ∀ h ∈ A.act x, inner ℝ (A.a h) d = 0) : d = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-16c40e7f28f3c146">
+<h3><a href="#d-16c40e7f28f3c146">NeuralCodes.HalfSpaces.exists_inner_eq</a></h3>
+<p>At a vertex, the inner products with the normals can be prescribed.</p><pre class="source" tabindex="0"><code>theorem exists_inner_eq (hGP : A.GP) {x : E m} (hx : A.IsVertex x) (g : ι → ℝ) :
+    ∃ d : E m, ∀ h ∈ A.act x, inner ℝ (A.a h) d = g h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14c7cddaf04adf95">
+<h3><a href="#d-14c7cddaf04adf95">NeuralCodes.HalfSpaces.isVertex_of_mem_extremePoints</a></h3>
+<p>An extreme point of a region is a vertex, and its active half-spaces belong to the region.</p><pre class="source" tabindex="0"><code>theorem isVertex_of_mem_extremePoints (hGP : A.GP) {ν : Finset (Fin n)} {x : E m}
+    (hx : x ∈ (A.region ν).extremePoints ℝ) :
+    A.IsVertex x ∧ ∀ h ∈ A.act x, A.Rel ν h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L239">Source · L239 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e9371a4bdfd08cb">
+<h3><a href="#d-4e9371a4bdfd08cb">NeuralCodes.HalfSpaces.exists_vertex_isMinOn</a></h3>
+<p>On a nonempty region of a bounded ambient polytope, a linear functional attains its minimum at a vertex whose active half-spaces belong to the region.</p><pre class="source" tabindex="0"><code>theorem exists_vertex_isMinOn (hGP : A.GP) (hb : Bornology.IsBounded (A.region ∅)) (f : E m)
+    {ν : Finset (Fin n)} (hne : (A.region ν).Nonempty) :
+    ∃ x ∈ A.region ν, (∀ y ∈ A.region ν, inner ℝ f x ≤ inner ℝ f y) ∧ A.IsVertex x ∧
+      ∀ h ∈ A.act x, A.Rel ν h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L272">Source · L272 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85988919df1789b7">
+<h3><a href="#d-85988919df1789b7">NeuralCodes.HalfSpaces.exists_coeff</a></h3>
+<p>At a vertex, every vector is a combination of the active normals.</p><pre class="source" tabindex="0"><code>theorem exists_coeff {x : E m} (hx : A.IsVertex x) (f : E m) :
+    ∃ c : ι → ℝ, ∑ h ∈ A.act x, c h • A.a h = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0329595811ce29b6">
+<h3><a href="#d-0329595811ce29b6">NeuralCodes.HalfSpaces.inner_le_of_coeff</a></h3>
+<p>A negative combination of the active normals at <code>x</code> is minimized at <code>x</code> on the intersection of the active half-spaces.</p><pre class="source" tabindex="0"><code>theorem inner_le_of_coeff {f x : E m} {c : ι → ℝ}
+    (hc : ∑ h ∈ A.act x, c h • A.a h = f) (hneg : ∀ h ∈ A.act x, c h ≤ 0) {y : E m}
+    (hy : ∀ h ∈ A.act x, inner ℝ (A.a h) y ≤ A.b h) : inner ℝ f x ≤ inner ℝ f y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L317">Source · L317 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51d078bf9f3e87f7">
+<h3><a href="#d-51d078bf9f3e87f7">NeuralCodes.HalfSpaces.coeff_neg</a></h3>
+<p>At a vertex minimizing a generic functional on a region, the functional is a combination of the active normals with negative coefficients.</p><pre class="source" tabindex="0"><code>theorem coeff_neg (hGP : A.GP) {f : E m} (hf : A.Generic f) {ν : Finset (Fin n)} {x : E m}
+    (hx : x ∈ A.region ν) (hmin : ∀ y ∈ A.region ν, inner ℝ f x ≤ inner ℝ f y)
+    (hv : A.IsVertex x) {c : ι → ℝ} (hc : ∑ h ∈ A.act x, c h • A.a h = f) :
+    ∀ h ∈ A.act x, c h &lt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L327">Source · L327 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8532fcd0c2c8748">
+<h3><a href="#d-c8532fcd0c2c8748">NeuralCodes.HalfSpaces.finite_vertices</a></h3>
+<p>The vertices form a finite set.</p><pre class="source" tabindex="0"><code>theorem finite_vertices : {x : E m | A.IsVertex x}.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L365">Source · L365 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76c2306a29d1d1c8">
+<h3><a href="#d-76c2306a29d1d1c8">NeuralCodes.HalfSpaces.exists_generic</a></h3>
+<p>Generic linear functionals exist.</p><pre class="source" tabindex="0"><code>theorem exists_generic : ∃ f, A.Generic f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L374">Source · L374 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a251947f49858fdf">
+<h3><a href="#d-a251947f49858fdf">NeuralCodes.HalfSpaces.owners</a></h3>
+<p>The neurons owning the half-spaces with <code>x</code> on their boundary.</p><pre class="source" tabindex="0"><code>noncomputable def owners (x : E m) : Finset (Fin n) :=
+  Finset.univ.filter fun i =&gt; ∃ h ∈ A.act x, A.o h = some i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L399">Source · L399 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef66ff96eb2b404c">
+<h3><a href="#d-ef66ff96eb2b404c">NeuralCodes.HalfSpaces.rel_act_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem rel_act_iff {x : E m} {ν : Finset (Fin n)} :
+    (∀ h ∈ A.act x, A.Rel ν h) ↔ A.owners x ⊆ ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L402">Source · L402 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7d45d62cf37fb07">
+<h3><a href="#d-d7d45d62cf37fb07">NeuralCodes.HalfSpaces.rel_empty_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem rel_empty_iff {h : ι} : A.Rel ∅ h ↔ A.o h = none</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L412">Source · L412 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40af4f7350ee17e8">
+<h3><a href="#d-40af4f7350ee17e8">NeuralCodes.HalfSpaces.rel_singleton_of</a></h3>
+<pre class="source" tabindex="0"><code>theorem rel_singleton_of {h : ι} {i : Fin n} (ho : A.o h = some i) : A.Rel {i} h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L419">Source · L419 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a364d69d9c5e36d7">
+<h3><a href="#d-a364d69d9c5e36d7">NeuralCodes.HalfSpaces.inside</a></h3>
+<p>The neurons whose polytope contains <code>x</code>.</p><pre class="source" tabindex="0"><code>noncomputable def inside {ι : Type*} (A : HalfSpaces m n ι) (x : E m) : Finset (Fin n) :=
+  Finset.univ.filter fun i =&gt; x ∈ A.region {i}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L426">Source · L426 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17712296cfe20933">
+<h3><a href="#d-17712296cfe20933">NeuralCodes.HalfSpaces.mem_inside</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_inside {x : E m} {i : Fin n} : i ∈ A.inside x ↔ x ∈ A.region {i}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L430">Source · L430 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-15259ce81686639e">
+<h3><a href="#d-15259ce81686639e">NeuralCodes.HalfSpaces.card_owners_le</a></h3>
+<p>In general position, at most <code>m</code> neurons own a half-space with <code>x</code> on its boundary.</p><pre class="source" tabindex="0"><code>theorem card_owners_le (hGP : A.GP) (x : E m) : (A.owners x).card ≤ m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L434">Source · L434 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67a9ca38ac1e529a">
+<h3><a href="#d-67a9ca38ac1e529a">NeuralCodes.HalfSpaces.nerve_eq_sublevelNerve</a></h3>
+<p>If the ambient polytope lies in the ball of radius <code>r</code>, the sublevel nerve at <code>‖f‖ * r</code> is the nerve.</p><pre class="source" tabindex="0"><code>theorem nerve_eq_sublevelNerve {r : ℝ} (hr : A.region ∅ ⊆ Metric.closedBall 0 r) (f : E m) :
+    A.nerve = A.sublevelNerve f (‖f‖ * r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L448">Source · L448 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3724638f11fb0fac">
+<h3><a href="#d-3724638f11fb0fac">NeuralCodes.HalfSpaces.exists_sweep_vertex</a></h3>
+<p>One step of the sweep. For a generic functional <code>f</code> and a nonempty sublevel nerve, let <code>x₀</code> be the vertex at which the largest of the minima of <code>f</code> over the regions of the faces is attained, <code>σ</code> the set of neurons owning a half-space with <code>x₀</code> on its boundary, and <code>τ</code> the set of neurons whose polytope contains <code>x₀</code>. Then <code>x₀</code> lies in <code>K</code>, <code>σ ⊆ τ</code>, every face containing <code>σ</code> lies in <code>τ</code>, <code>f ≥ ⟪f, x₀⟫</code> on the region of every set containing <code>σ</code>, and removing the faces containing <code>σ</code> leaves the nerve of a lower sublevel set.</p><pre class="source" tabindex="0"><code>theorem exists_sweep_vertex (hGP : A.GP) (hb : Bornology.IsBounded (A.region ∅)) {f : E m}
+    (hf : A.Generic f) {t : ℝ} (hne : (A.sublevelNerve f t).faces.Nonempty) :
+    ∃ x₀, A.IsVertex x₀ ∧ inner ℝ f x₀ ≤ t ∧ x₀ ∈ A.region ∅ ∧ A.owners x₀ ⊆ A.inside x₀ ∧
+      (A.inside x₀).Nonempty ∧
+      (∀ ν ∈ A.sublevelNerve f t, A.owners x₀ ⊆ ν → ν ⊆ A.inside x₀) ∧
+      (∀ ν, A.owners x₀ ⊆ ν → ∀ y ∈ A.region ν, inner ℝ f x₀ ≤ inner ℝ f y) ∧
+      ∃ t₁ &lt; inner ℝ f x₀, deletion (A.sublevelNerve f t) (A.owners x₀) =
+        A.sublevelNerve f t₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L464">Source · L464 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-390ed5975b78b2ba">
+<h3><a href="#d-390ed5975b78b2ba">NeuralCodes.HalfSpaces.paperCollapsible_sublevelNerve</a></h3>
+<p>The sweep: the nerve of the regions cut by a sublevel set of a generic functional collapses to a point, by induction on the number of faces, each step being <code>exists_sweep_vertex</code>.</p><pre class="source" tabindex="0"><code>theorem paperCollapsible_sublevelNerve (hGP : A.GP) (hb : Bornology.IsBounded (A.region ∅))
+    (hcov : ∀ x ∈ A.region ∅, ∃ i, x ∈ A.region {i}) {f : E m} (hf : A.Generic f) :
+    ∀ (k : ℕ) (t : ℝ), (A.sublevelNerve f t).faces.ncard ≤ k →
+      (A.sublevelNerve f t).faces.Nonempty → PaperCollapsible (A.sublevelNerve f t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L537">Source · L537 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1424790db65ac69">
+<h3><a href="#d-c1424790db65ac69">NeuralCodes.HalfSpaces.lemma_5_7</a></h3>
+<p>Lemma 5.7 (Wegner), for polytopes in general position. Let the ambient polytope <code>K</code> be bounded, let the sets <code>P_i ∩ K</code> be nonempty, and let them have no common point, so that their nerve has at least two facets. Then for some open half-space <code>H = {x | ⟪f, x⟫ &lt; t}</code> (<code>f ≠ 0</code>), passing from the nerve of the sets <code>P_i ∩ K</code> to the nerve of the sets <code>P_i ∩ K ∩ H</code> is an elementary <code>m</code>-collapse.</p><pre class="source" tabindex="0"><code>theorem lemma_5_7 (hGP : A.GP) (hb : Bornology.IsBounded (A.region ∅))
+    (hne : ∀ i, (A.region {i}).Nonempty) (hsep : ¬ ∃ x, ∀ i, x ∈ A.region {i}) :
+    ∃ f : E m, f ≠ 0 ∧ ∃ (t : ℝ) (σ τ : Finset (Fin n)),
+      ElemDCollapse m A.nerve (A.nerveInter {x | inner ℝ f x &lt; t}) σ τ</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-c1424790db65ac69/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L633">Source · L633 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/Audit.lean#L680">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-197f9cd1ca93f126">
+<h3><a href="#d-197f9cd1ca93f126">NeuralCodes.HalfSpaces.paperCollapsible_nerve</a></h3>
+<p>The sweep: if the ambient polytope <code>K</code> is bounded, nonempty and covered by the polytopes <code>P_i</code> in general position, the nerve of the sets <code>P_i ∩ K</code> collapses to a point.</p><pre class="source" tabindex="0"><code>theorem paperCollapsible_nerve (hGP : A.GP) (hb : Bornology.IsBounded (A.region ∅))
+    (hcov : ∀ x ∈ A.region ∅, ∃ i, x ∈ A.region {i}) (hne : (A.region ∅).Nonempty) :
+    PaperCollapsible A.nerve</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/NeuralCodes/Sweep.lean#L686">Source · L686 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1803.11516/Audit.lean#L631">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.Collapse/">NeuralCodes.Collapse</a><a class="ref" href="../../modules/NeuralCodes.Realization/">NeuralCodes.Realization</a><span class="ref muted">Mathlib.Analysis.Convex.KreinMilman</span><span class="ref muted">Mathlib.Analysis.InnerProductSpace.Projection.Submodule</span><span class="ref muted">Mathlib.Algebra.Module.Submodule.Union</span><span class="ref muted">Mathlib.LinearAlgebra.Finsupp.LinearCombination</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.Approx/">NeuralCodes.Approx</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AdmissiblePrescribable.Statement · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
 <link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../static/site.css">
 <script defer src="../../static/site.js"></script>
@@ -21,143 +22,144 @@
 </nav>
 </div></header>
 <main id="main"><div class="page wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/AdmissiblePrescribable/">AdmissiblePrescribable</a><span>/</span>Statement</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/AdmissiblePrescribable/">AdmissiblePrescribable</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Statement</span></nav>
 <div class="columns"><article>
 <span class="eyebrow">Paper · 2612.02152 &nbsp; / &nbsp; Module</span>
 <h1>Theorem 1.3 of arXiv:2612.02152: the definitions a reader must check</h1>
-<p>This file and TopComb/Basic/Defs.lean of the library lib/ are the trusted surface of the formalization. Together they contain every definition that occurs in the statement of the main theorem (theorem_1_3 in AdmissiblePrescribable/Main.lean) and in the two literature inputs OzaydinStatement and AKSStatement, and nothing else. The library file has the general definitions (the action tupAct, 𝔖_r-maps IsSrMap, W, SW, supp, the simplex, the deleted product X, the deleted join J, Cone, Join, k1, Real…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+
+<p>This file and <code>TopComb/Basic/Defs.lean</code> of the library <code>lib/</code> are the trusted surface of the formalization. Together they contain every definition that occurs in the statement of the main theorem (<code>theorem_1_3</code> in <code>AdmissiblePrescribable/Main.lean</code>) and in the two literature inputs <code>OzaydinStatement</code> and <code>AKSStatement</code>, and nothing else. The library file has the general definitions (the action <code>tupAct</code>, <code>𝔖_r</code>-maps <code>IsSrMap</code>, <code>W</code>, <code>SW</code>, <code>supp</code>, the simplex, the deleted product <code>X</code>, the deleted…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
 <pre tabindex="0"><code>import AdmissiblePrescribable.Statement</code></pre></div>
-<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean">View module source ↗</a></p>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean">View module source ↗</a></p>
 <h2>Declarations</h2>
 <p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
 <label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d7529c780e3f569c">
 <h3><a href="#d-d7529c780e3f569c">AdmissiblePrescribable.phi0</a></h3>
-<p>φ₀ of [paper, Def. 3.3], shifted to start at 0: phi0 dd i is the number of distinct values of dd that are smaller than dd i.</p><pre class="source" tabindex="0"><code>def phi0 {r : ℕ} (dd : Fin r → ℕ) (i : Fin r) : Fin (r + 1) :=
+<p><code>φ₀</code> of [paper, Def. 3.3], shifted to start at <code>0</code>: <code>phi0 dd i</code> is the number of distinct values of <code>dd</code> that are smaller than <code>dd i</code>.</p><pre class="source" tabindex="0"><code>def phi0 {r : ℕ} (dd : Fin r → ℕ) (i : Fin r) : Fin (r + 1) :=
   ⟨((univ.image dd).filter (· &lt; dd i)).card,
     Nat.lt_succ_of_le ((card_filter_le _ _).trans (card_image_le.trans (by simp)))⟩</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L47">Source · L47 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-f55fbc0b07d422fd">
 <h3><a href="#d-f55fbc0b07d422fd">AdmissiblePrescribable.Pre</a></h3>
-<p>The order of [paper, Def. 3.2]: φ ⪯ ψ iff ψ i ≤ φ i for all i.</p><pre class="source" tabindex="0"><code>def Pre {r : ℕ} (φ ψ : Fin r → Fin (r + 1)) : Prop :=
+<p>The order of [paper, Def. 3.2]: <code>φ ⪯ ψ</code> iff <code>ψ i ≤ φ i</code> for all <code>i</code>.</p><pre class="source" tabindex="0"><code>def Pre {r : ℕ} (φ ψ : Fin r → Fin (r + 1)) : Prop :=
   ∀ i, ψ i ≤ φ i</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L52">Source · L52 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-213666774a0b80ab">
 <h3><a href="#d-213666774a0b80ab">AdmissiblePrescribable.P</a></h3>
-<p>P = {φ | ∃ σ, σ • φ₀ ⪯ φ}.</p><pre class="source" tabindex="0"><code>def P {r : ℕ} (dd : Fin r → ℕ) : Set (Fin r → Fin (r + 1)) :=
+<p><code>P = {φ | ∃ σ, σ • φ₀ ⪯ φ}</code>.</p><pre class="source" tabindex="0"><code>def P {r : ℕ} (dd : Fin r → ℕ) : Set (Fin r → Fin (r + 1)) :=
   {φ | ∃ σ : Equiv.Perm (Fin r), Pre (tupAct σ (phi0 dd)) φ}</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L56">Source · L56 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-d1477741161474a7">
 <h3><a href="#d-d1477741161474a7">AdmissiblePrescribable.Q</a></h3>
-<p>Q = {φ ∈ P | im φ ⊆ {1, 2}} (values 0, 1 after the shift).</p><pre class="source" tabindex="0"><code>def Q {r : ℕ} (dd : Fin r → ℕ) : Set (Fin r → Fin (r + 1)) :=
+<p><code>Q = {φ ∈ P | im φ ⊆ {1, 2}}</code> (values <code>0, 1</code> after the shift).</p><pre class="source" tabindex="0"><code>def Q {r : ℕ} (dd : Fin r → ℕ) : Set (Fin r → Fin (r + 1)) :=
   {φ | φ ∈ P dd ∧ ∀ i, (φ i : ℕ) ≤ 1}</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L60">Source · L60 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-a98c6c78c625cbe3">
 <h3><a href="#d-a98c6c78c625cbe3">AdmissiblePrescribable.top</a></h3>
-<p>The maximum 1̂ ≡ 1 of Q (the constant 0 after the shift).</p><pre class="source" tabindex="0"><code>def top {r : ℕ} : Fin r → Fin (r + 1) :=
+<p>The maximum <code>1̂ ≡ 1</code> of <code>Q</code> (the constant <code>0</code> after the shift).</p><pre class="source" tabindex="0"><code>def top {r : ℕ} : Fin r → Fin (r + 1) :=
   fun _ =&gt; 0</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L64">Source · L64 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-6803bab75333a6c8">
 <h3><a href="#d-6803bab75333a6c8">AdmissiblePrescribable.Qlt</a></h3>
-<p>Q_{≺1̂} = Q ∖ {1̂}.</p><pre class="source" tabindex="0"><code>def Qlt {r : ℕ} (dd : Fin r → ℕ) : Set (Fin r → Fin (r + 1)) :=
+<p><code>Q_{≺1̂} = Q ∖ {1̂}</code>.</p><pre class="source" tabindex="0"><code>def Qlt {r : ℕ} (dd : Fin r → ℕ) : Set (Fin r → Fin (r + 1)) :=
   {φ | φ ∈ Q dd ∧ φ ≠ top}</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L68">Source · L68 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-368d7920eef2fde4">
 <h3><a href="#d-368d7920eef2fde4">AdmissiblePrescribable.Y</a></h3>
-<p>The order complex Y = |Δ(Q_{≺1̂})|, as probability vectors on Fin r → Fin (r + 1) that are supported on a chain of Q_{≺1̂}.</p><pre class="source" tabindex="0"><code>def Y {r : ℕ} (dd : Fin r → ℕ) : Set ((Fin r → Fin (r + 1)) → ℝ) :=
+<p>The order complex <code>Y = |Δ(Q_{≺1̂})|</code>, as probability vectors on <code>Fin r → Fin (r + 1)</code> that are supported on a chain of <code>Q_{≺1̂}</code>.</p><pre class="source" tabindex="0"><code>def Y {r : ℕ} (dd : Fin r → ℕ) : Set ((Fin r → Fin (r + 1)) → ℝ) :=
   {y | (∀ φ, 0 ≤ y φ) ∧ (∀ φ, y φ ≠ 0 → φ ∈ Qlt dd) ∧ ∑ φ, y φ = 1 ∧
     ∀ φ ψ, y φ ≠ 0 → y ψ ≠ 0 → Pre φ ψ ∨ Pre ψ φ}</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L73">Source · L73 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L73">Source · L73 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-35d66958139d01c3">
 <h3><a href="#d-35d66958139d01c3">AdmissiblePrescribable.qAct</a></h3>
-<p>The action on ℝ^{Q}: (σ • y) φ = y (σ⁻¹ • φ).</p><pre class="source" tabindex="0"><code>def qAct {r : ℕ} (π : Equiv.Perm (Fin r)) (y : (Fin r → Fin (r + 1)) → ℝ) :
+<p>The action on <code>ℝ^{Q}</code>: <code>(σ • y) φ = y (σ⁻¹ • φ)</code>.</p><pre class="source" tabindex="0"><code>def qAct {r : ℕ} (π : Equiv.Perm (Fin r)) (y : (Fin r → Fin (r + 1)) → ℝ) :
     (Fin r → Fin (r + 1)) → ℝ :=
   fun φ =&gt; y (tupAct π.symm φ)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L78">Source · L78 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-68317e5bacf0a078">
 <h3><a href="#d-68317e5bacf0a078">AdmissiblePrescribable.omega1</a></h3>
-<p>ω₁(A) = (1/r) ∑ A, which is 1 on X_{N,k}.</p><pre class="source" tabindex="0"><code>def omega1 {r N : ℕ} (A : Fin r → Fin (N + 1) → ℝ) : ℝ :=
+<p><code>ω₁(A) = (1/r) ∑ A</code>, which is <code>1</code> on <code>X_{N,k}</code>.</p><pre class="source" tabindex="0"><code>def omega1 {r N : ℕ} (A : Fin r → Fin (N + 1) → ℝ) : ℝ :=
   (∑ i, ∑ v, A i v) / r</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L85">Source · L85 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-21cbe5dd2772a4d0">
 <h3><a href="#d-21cbe5dd2772a4d0">AdmissiblePrescribable.omega2</a></h3>
-<p>ω₂(B) = ∑ B, which is 1 on Y.</p><pre class="source" tabindex="0"><code>def omega2 {r : ℕ} (B : (Fin r → Fin (r + 1)) → ℝ) : ℝ :=
+<p><code>ω₂(B) = ∑ B</code>, which is <code>1</code> on <code>Y</code>.</p><pre class="source" tabindex="0"><code>def omega2 {r : ℕ} (B : (Fin r → Fin (r + 1)) → ℝ) : ℝ :=
   ∑ φ, B φ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L89">Source · L89 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-1ce7e3ffcf8541f3">
 <h3><a href="#d-1ce7e3ffcf8541f3">AdmissiblePrescribable.Hocolim</a></h3>
-<p>The model 𝓗 = G(1̂) * |Δ(Q_{≺1̂})| = X_{N,k₁} * Y of hocolim(G) (Blueprint D1, §3.4).</p><pre class="source" tabindex="0"><code>def Hocolim (r N : ℕ) (dd : Fin r → ℕ) :
+<p>The model <code>𝓗 = G(1̂) * |Δ(Q_{≺1̂})| = X_{N,k₁} * Y</code> of <code>hocolim(G)</code> (Blueprint D1, §3.4).</p><pre class="source" tabindex="0"><code>def Hocolim (r N : ℕ) (dd : Fin r → ℕ) :
     Set ((Fin r → Fin (N + 1) → ℝ) × ((Fin r → Fin (r + 1)) → ℝ)) :=
   Join omega1 omega2 (X r N (k1 dd)) (Y dd)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L93">Source · L93 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-5e1fc79debadbd37">
 <h3><a href="#d-5e1fc79debadbd37">AdmissiblePrescribable.hAct</a></h3>
-<p>The diagonal action on the ambient space of Hocolim.</p><pre class="source" tabindex="0"><code>def hAct {r N : ℕ} (π : Equiv.Perm (Fin r))
+<p>The diagonal action on the ambient space of <code>Hocolim</code>.</p><pre class="source" tabindex="0"><code>def hAct {r N : ℕ} (π : Equiv.Perm (Fin r))
     (p : (Fin r → Fin (N + 1) → ℝ) × ((Fin r → Fin (r + 1)) → ℝ)) :
     (Fin r → Fin (N + 1) → ℝ) × ((Fin r → Fin (r + 1)) → ℝ) :=
   (tupAct π p.1, qAct π p.2)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L98">Source · L98 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L98">Source · L98 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-d63e0832861add36">
 <h3><a href="#d-d63e0832861add36">AdmissiblePrescribable.dimX</a></h3>
-<p>Dimension of the cell structure of X_{N,k}: the maximum of ∑ᵢ (|σᵢ| - 1) over product cells σ₁ × ⋯ × σ_r with pairwise disjoint nonempty σᵢ, |σᵢ| ≤ k + 1; -1 if there is none.</p><pre class="source" tabindex="0"><code>def dimX (r N k : ℕ) : ℤ :=
+<p>Dimension of the cell structure of <code>X_{N,k}</code>: the maximum of <code>∑ᵢ (|σᵢ| - 1)</code> over product cells <code>σ₁ × ⋯ × σ_r</code> with pairwise disjoint nonempty <code>σᵢ</code>, <code>|σᵢ| ≤ k + 1</code>; <code>-1</code> if there is none.</p><pre class="source" tabindex="0"><code>def dimX (r N k : ℕ) : ℤ :=
   let cells := (univ : Finset (Fin r → Finset (Fin (N + 1)))).filter fun σ =&gt;
     (∀ i, (σ i).Nonempty ∧ (σ i).card ≤ k + 1) ∧ ∀ i j, i ≠ j → Disjoint (σ i) (σ j)
   if h : cells.Nonempty then cells.sup&#39; h (fun σ =&gt; ∑ i, (((σ i).card : ℤ) - 1)) else -1</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L106">Source · L106 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L106">Source · L106 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-043854e2ad813b78">
 <h3><a href="#d-043854e2ad813b78">AdmissiblePrescribable.dimY</a></h3>
-<p>Dimension of the order complex Δ(Q_{≺1̂}): the maximum of |τ| - 1 over nonempty chains τ; -1 if there is none.</p><pre class="source" tabindex="0"><code>def dimY {r : ℕ} (dd : Fin r → ℕ) : ℤ :=
+<p>Dimension of the order complex <code>Δ(Q_{≺1̂})</code>: the maximum of <code>|τ| - 1</code> over nonempty chains <code>τ</code>; <code>-1</code> if there is none.</p><pre class="source" tabindex="0"><code>def dimY {r : ℕ} (dd : Fin r → ℕ) : ℤ :=
   let chains := (univ : Finset (Finset (Fin r → Fin (r + 1)))).filter fun τ =&gt;
     τ.Nonempty ∧ (∀ φ ∈ τ, φ ∈ Qlt dd) ∧ ∀ φ ∈ τ, ∀ ψ ∈ τ, Pre φ ψ ∨ Pre ψ φ
   if h : chains.Nonempty then chains.sup&#39; h (fun τ =&gt; (τ.card : ℤ) - 1) else -1</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L114">Source · L114 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-43faf8b840e7fe1b">
 <h3><a href="#d-43faf8b840e7fe1b">AdmissiblePrescribable.cellDim</a></h3>
-<p>dim 𝓗: the dimension of the join cell structure, dim X + dim Y + 1 (Blueprint D5).</p><pre class="source" tabindex="0"><code>def cellDim (r N : ℕ) (dd : Fin r → ℕ) : ℤ :=
+<p><code>dim 𝓗</code>: the dimension of the join cell structure, <code>dim X + dim Y + 1</code> (Blueprint D5).</p><pre class="source" tabindex="0"><code>def cellDim (r N : ℕ) (dd : Fin r → ℕ) : ℤ :=
   dimX r N (k1 dd) + dimY dd + 1</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L120">Source · L120 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2612.02152/AdmissiblePrescribable/Statement.lean#L120">Source · L120 ↗</a>
 </div>
 </section>
 <p class="empty" hidden>No declarations matched.</p>
@@ -169,7 +171,8 @@
 </main>
 <footer><div class="wrap">
 <div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
-<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
 <nav aria-label="Footer">
 <a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
 <a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>

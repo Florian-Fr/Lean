@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.AntipodalCoincidence.FineMap · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FineMap</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Fine colored triangulations of the sphere</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p>A <code>FineColoredMap d δ</code> is the data used to turn closed coverings of <code>Sᵈ</code> into labelings: a simplicial complex <code>T</code>, a map <code>c : Sᵈ → |T|</code>, positions <code>w v ∈ Sᵈ</code> of the vertices and colors <code>col v ∈ [d + 1]</code> that are pairwise different on every face, such that the vertices of every face are placed within <code>δ</code> of each other and the vertices of the support of <code>c x</code> within <code>δ</code> of <code>x</code>. No symmetry is required.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.AntipodalCoincidence.FineMap</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/FineMap.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-b834d644e838b9b4">
+<h3><a href="#d-b834d644e838b9b4">TopComb.AntipodalCoincidence.FineColoredMap</a></h3>
+<p>Fine colored data on <code>Sᵈ</code> at scale <code>δ</code>.</p><pre class="source" tabindex="0"><code>structure FineColoredMap (d : ℕ) (δ : ℝ) where
+   
+  V : Type
+   
+  T : AbstractSimplicialComplex V
+   
+  c : C(Sphere d, T.Realization)
+   
+  w : V → Sphere d
+   
+  col : V → Fin (d + 1)
+  col_injOn : ∀ τ ∈ T, Set.InjOn col τ
+  dist_face : ∀ τ ∈ T, ∀ v ∈ τ, ∀ v&#39; ∈ τ, dist (w v) (w v&#39;) &lt; δ
+  dist_point : ∀ x, ∀ v ∈ (c x).1.support, dist (w v) x &lt; δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/FineMap.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a67473006933f36e">
+<h3><a href="#d-a67473006933f36e">TopComb.AntipodalCoincidence.abs_sub_le_of_support_subset</a></h3>
+<p>Two points of <code>|sd_m K|</code> supported in one face have barycentric coordinates in <code>|K|</code> within <code>2 / m</code>.</p><pre class="source" tabindex="0"><code>theorem abs_sub_le_of_support_subset (y y&#39; : (K.edgewiseSubdivision m).Realization)
+    {ρ : Finset (K.EdgewiseVertex m)} (hρ : ρ ∈ K.edgewiseSubdivision m)
+    (hy : y.1.support ⊆ ρ) (hy&#39; : y&#39;.1.support ⊆ ρ) (i : ι) :
+    |(edgewiseSubdivisionRealizationMap K m y).1 i -
+      (edgewiseSubdivisionRealizationMap K m y&#39;).1 i| ≤ 2 * (m : ℝ)⁻¹</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/FineMap.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-02b6b756cc93426b">
+<h3><a href="#d-02b6b756cc93426b">TopComb.AntipodalCoincidence.subset_support_barycentricSubdivisionRealizationMap</a></h3>
+<p>Barycentric subdivision: a face-vertex in the support of a point lies in the support of its image.</p><pre class="source" tabindex="0"><code>theorem subset_support_barycentricSubdivisionRealizationMap {ι : Type}
+    {E : AbstractSimplicialComplex ι}
+    (r : (TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision
+      E.toPreAbstractSimplicialComplex).Realization) {F : TauCeti.SetLike.Face E}
+    (hF : F ∈ r.1.support) : F.1 ⊆ (barycentricSubdivisionRealizationMap E r).1.support</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/FineMap.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58b4a365f3155f53">
+<h3><a href="#d-58b4a365f3155f53">TopComb.AntipodalCoincidence.support_faceBarycenter</a></h3>
+<p>The barycenter of a face has the face as its support.</p><pre class="source" tabindex="0"><code>theorem support_faceBarycenter {ι : Type} {E : AbstractSimplicialComplex ι}
+    (F : TauCeti.SetLike.Face E) : (faceBarycenter E F).support = F.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/FineMap.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d273fc3a5536c76">
+<h3><a href="#d-0d273fc3a5536c76">TopComb.AntipodalCoincidence.nonempty_fineColoredMap_of_chart</a></h3>
+<p>Fine colored data from a chart. If <code>Sᵈ</code> is a retract of the realization of a finite complex <code>K</code> with faces of at most <code>d + 1</code> vertices, there are fine colored data on <code>Sᵈ</code> at every scale <code>δ &gt; 0</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_fineColoredMap_of_chart {ι : Type} [Finite ι] (K : AbstractSimplicialComplex ι)
+    {d : ℕ} (hK : ∀ σ ∈ K, σ.card ≤ d + 1) (p : C(Sphere d, K.Realization))
+    (s : C(K.Realization, Sphere d)) (hsp : ∀ x, s (p x) = x) {δ : ℝ} (hδ : 0 &lt; δ) :
+    Nonempty (FineColoredMap d δ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/AntipodalCoincidence/FineMap.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/AntipodalCoincidence.lean#L145">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.AntipodalCoincidence.Theorem/">TopComb.AntipodalCoincidence.Theorem</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Homeomorph</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.AntipodalCoincidence.Rainbow/">TopComb.AntipodalCoincidence.Rainbow</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Smith.Singular · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Singular</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Smith theory in singular homology of the realization</h1>
+<div class="chips"><a href="../../topics/dold-volovikov-ozaydin/" class="method">Dold, Volovikov and Özaydin</a></div>
+<p>The topological forms of Bredon's results of Sections III.4–III.5 (*Introduction to Compact Transformation Groups*, pp. 126–131): the hypotheses and conclusions are about the singular homology of the spaces <code>|K|</code>, <code>|K|^G</code> (the fixed set of the realized action) and <code>|K|/G</code> (its orbit space). The comparison with the simplicial homology of <code>K</code>, <code>K^G</code> and <code>K/G</code> is TauCeti's <code>TauCeti.orderedSimplicialHomologyIsoSingularHomology</code>, through <code>Smith.relChainComplexBotIso</code> (…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Smith.Singular</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e5a8ace69d5e9ef7">
+<h3><a href="#d-e5a8ace69d5e9ef7">TopComb.Smith.singularHomologyModule</a></h3>
+<p>Singular homology <code>H_n(X; R)</code> of a space, as an <code>R</code>-module.</p><pre class="source" tabindex="0"><code>abbrev singularHomologyModule (R : Type) [Ring R] (X : Type) [TopologicalSpace X] (n : ℕ) :
+    ModuleCat.{0} R :=
+  ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} R) n).obj (ModuleCat.of R R)).obj
+    (TopCat.of X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f25c0cf7e79d26a4">
+<h3><a href="#d-f25c0cf7e79d26a4">TopComb.Smith.singularHomologyEquivOfHomeomorph</a></h3>
+<p>Homeomorphic spaces have isomorphic singular homology.</p><pre class="source" tabindex="0"><code>def singularHomologyEquivOfHomeomorph (e : X ≃ₜ Y) (n : ℕ) :
+    singularHomologyModule R X n ≃ₗ[R] singularHomologyModule R Y n :=
+  (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} R) n).obj
+    (ModuleCat.of R R)).mapIso (TopCat.isoOfHomeo e)).toLinearEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c5bbf6726668180a">
+<h3><a href="#d-c5bbf6726668180a">TopComb.Smith.relHomologyBotIsoSingularHomology</a></h3>
+<p>Simplicial homology is singular homology of the realization, for any vertex order: <code>H_n(K; R) ≅ H_n(|K|; R)</code>.</p><pre class="source" tabindex="0"><code>def relHomologyBotIsoSingularHomology {ι : Type} [LinearOrder ι]
+    (K : AbstractSimplicialComplex ι) (n : ℕ) :
+    (relChainComplex K ⊥ R).homology n ≅ singularHomologyModule R K.Realization n :=
+  (HomologicalComplex.homologyFunctor _ _ n).mapIso (relChainComplexBotIso K R) ≪≫
+    orderedSimplicialHomologyIsoSingularHomology K R n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L30">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-27ac1fbd991fcdca">
+<h3><a href="#d-27ac1fbd991fcdca">TopComb.Smith.relHomologyBotEquivSingular</a></h3>
+<p><code>H_n(K; R) ≃ H_n(|K|; R)</code> as a linear equivalence.</p><pre class="source" tabindex="0"><code>def relHomologyBotEquivSingular {ι : Type} [LinearOrder ι] (K : AbstractSimplicialComplex ι)
+    (n : ℕ) : (relChainComplex K ⊥ R).homology n ≃ₗ[R] singularHomologyModule R K.Realization n :=
+  (relHomologyBotIsoSingularHomology R K n).toLinearEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48340faf09eb5cc0">
+<h3><a href="#d-48340faf09eb5cc0">TopComb.Smith.IsSingularModHomologySphere</a></h3>
+<p>A space is a mod <code>p</code> homology <code>n</code>-sphere in singular homology: <code>H_i(X; 𝔽_p) ≅ H_i(Sⁿ; 𝔽_p)</code> for all <code>i</code>.</p><pre class="source" tabindex="0"><code>def IsSingularModHomologySphere (X : Type) [TopologicalSpace X] (n : ℕ) : Prop :=
+  ∀ i, rankENat (ZMod p) (singularHomologyModule (ZMod p) X i) =
+    (((if i = 0 then 1 else 0) + (if i = n then 1 else 0) : ℕ) : ℕ∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3bf6bd9129292f8d">
+<h3><a href="#d-3bf6bd9129292f8d">TopComb.Smith.IsSingularModAcyclic</a></h3>
+<p>A space is mod <code>p</code> acyclic in singular homology: <code>H_0(X; 𝔽_p) ≅ 𝔽_p</code> and <code>H_i(X; 𝔽_p) = 0</code> for <code>i ≥ 1</code>.</p><pre class="source" tabindex="0"><code>def IsSingularModAcyclic (X : Type) [TopologicalSpace X] : Prop :=
+  ∀ i, rankENat (ZMod p) (singularHomologyModule (ZMod p) X i) = ((if i = 0 then 1 else 0 : ℕ) : ℕ∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05267a48f7c03c7d">
+<h3><a href="#d-05267a48f7c03c7d">TopComb.Smith.singularEulerChar</a></h3>
+<p>The Euler characteristic <code>∑ (−1)^i dim H_i(X; k)</code> of a space in singular homology over a field <code>k</code> (a <code>finsum</code>; meaningful when the total rank is finite).</p><pre class="source" tabindex="0"><code>def singularEulerChar (k : Type) [Field k] (X : Type) [TopologicalSpace X] : ℤ :=
+  ∑ᶠ j : ℕ, (-1) ^ j * (Module.finrank k (singularHomologyModule k X j) : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6eabf07ed96b7d5a">
+<h3><a href="#d-6eabf07ed96b7d5a">TopComb.Smith.IsSingularAcyclic</a></h3>
+<p>A space is acyclic over <code>R</code> in singular homology: <code>H_0(X; R) ≅ R</code> and <code>H_i(X; R) = 0</code> for <code>i ≥ 1</code> (for <code>R ≠ 0</code> commutative: <code>X</code> is path-connected with vanishing reduced homology).</p><pre class="source" tabindex="0"><code>def IsSingularAcyclic (X : Type) [TopologicalSpace X] : Prop :=
+  (∀ i, Subsingleton (singularHomologyModule R X (i + 1))) ∧
+    Nonempty (singularHomologyModule R X 0 ≃ₗ[R] R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6eddc279110b2faf">
+<h3><a href="#d-6eddc279110b2faf">TopComb.Smith.tsum_rankENat_congr</a></h3>
+<p>Degreewise isomorphic families have the same total rank.</p><pre class="source" tabindex="0"><code>theorem tsum_rankENat_congr : ∑&#39; i, rankENat k (A i) = ∑&#39; i, rankENat k (B i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f9524f222cf4cdb">
+<h3><a href="#d-4f9524f222cf4cdb">TopComb.Smith.finsum_finrank_congr</a></h3>
+<p>Degreewise isomorphic families have the same Euler characteristic.</p><pre class="source" tabindex="0"><code>theorem finsum_finrank_congr :
+    ∑ᶠ j : ℕ, (-1 : ℤ) ^ j * (Module.finrank k (A j) : ℤ) =
+      ∑ᶠ j : ℕ, (-1 : ℤ) ^ j * (Module.finrank k (B j) : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51c2320586a9752e">
+<h3><a href="#d-51c2320586a9752e">TopComb.Smith.isAcyclic_iff</a></h3>
+<p>Acyclicity through <code>H_0 ≅ R</code>: over a nonzero commutative ring, <code>K</code> is acyclic iff <code>H_i(K; R) = 0</code> for <code>i ≥ 1</code> and <code>H_0(K; R)</code> is isomorphic to <code>R</code> (by any isomorphism).</p><pre class="source" tabindex="0"><code>theorem isAcyclic_iff :
+    IsAcyclic K R ↔ (∀ i, Subsingleton ((relChainComplex K ⊥ R).homology (i + 1))) ∧
+      Nonempty ((relChainComplex K ⊥ R).homology 0 ≃ₗ[R] R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L129">Source · L129 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b4eeb0b954a47d73">
+<h3><a href="#d-b4eeb0b954a47d73">TopComb.Smith.isModHomologySphere_iff_of_equiv</a></h3>
+<p>Mod <code>p</code> homology spheres, through degreewise isomorphisms with singular homology.</p><pre class="source" tabindex="0"><code>theorem isModHomologySphere_iff_of_equiv {p : ℕ} [Fact p.Prime] (E : ∀ j,
+    (relChainComplex K ⊥ (ZMod p)).homology j ≃ₗ[ZMod p] singularHomologyModule (ZMod p) Y j)
+    {n : ℕ} : IsModHomologySphere p K n ↔ IsSingularModHomologySphere p Y n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L191">Source · L191 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L44">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7c61678c52458b3d">
+<h3><a href="#d-7c61678c52458b3d">TopComb.Smith.isModHomologyDisk_bot_zero_iff_of_equiv</a></h3>
+<p>Mod <code>p</code> acyclicity, through degreewise isomorphisms with singular homology.</p><pre class="source" tabindex="0"><code>theorem isModHomologyDisk_bot_zero_iff_of_equiv {p : ℕ} [Fact p.Prime] (E : ∀ j,
+    (relChainComplex K ⊥ (ZMod p)).homology j ≃ₗ[ZMod p] singularHomologyModule (ZMod p) Y j) :
+    IsModHomologyDisk p K ⊥ 0 ↔ IsSingularModAcyclic p Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L197">Source · L197 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L51">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8e1504a4d4a86b99">
+<h3><a href="#d-8e1504a4d4a86b99">TopComb.Smith.homologyEulerChar_eq_of_equiv</a></h3>
+<p>Euler characteristics, through degreewise isomorphisms with singular homology.</p><pre class="source" tabindex="0"><code>theorem homologyEulerChar_eq_of_equiv {k : Type} [Field k]
+    (E : ∀ j, (relChainComplex K ⊥ k).homology j ≃ₗ[k] singularHomologyModule k Y j) :
+    homologyEulerChar (relChainComplex K ⊥ k) = singularEulerChar k Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L203">Source · L203 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L58">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3739aba8e3595b52">
+<h3><a href="#d-3739aba8e3595b52">TopComb.Smith.isAcyclic_iff_of_equiv</a></h3>
+<p>Acyclicity over <code>R</code>, through degreewise isomorphisms with singular homology.</p><pre class="source" tabindex="0"><code>theorem isAcyclic_iff_of_equiv {R : Type} [CommRing R] [Nontrivial R]
+    (E : ∀ j, (relChainComplex K ⊥ R).homology j ≃ₗ[R] singularHomologyModule R Y j) :
+    IsAcyclic K R ↔ IsSingularAcyclic R Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L209">Source · L209 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L65">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-173e25541b27acdf">
+<h3><a href="#d-173e25541b27acdf">TopComb.Smith.isModHomologySphere_iff_singular</a></h3>
+<p>A complex is a mod <code>p</code> homology sphere iff its realization is one in singular homology; in particular the condition does not depend on the vertex order.</p><pre class="source" tabindex="0"><code>theorem isModHomologySphere_iff_singular {p : ℕ} [Fact p.Prime] {n : ℕ} :
+    IsModHomologySphere p K n ↔ IsSingularModHomologySphere p K.Realization n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L219">Source · L219 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L72">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9dc389c577eae219">
+<h3><a href="#d-9dc389c577eae219">TopComb.Smith.isAcyclic_iff_singular</a></h3>
+<p>A complex is acyclic over <code>R</code> iff its realization is, in singular homology; in particular the condition does not depend on the vertex order.</p><pre class="source" tabindex="0"><code>theorem isAcyclic_iff_singular {R : Type} [CommRing R] [Nontrivial R] :
+    IsAcyclic K R ↔ IsSingularAcyclic R K.Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L225">Source · L225 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L79">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-03e639e0f9ee8671">
+<h3><a href="#d-03e639e0f9ee8671">TopComb.Smith.isEmpty_realization</a></h3>
+<p>The realization of a complex on an empty vertex type is empty.</p><pre class="source" tabindex="0"><code>theorem isEmpty_realization {κ : Type*} [IsEmpty κ] (K : AbstractSimplicialComplex κ) :
+    IsEmpty K.Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L238">Source · L238 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L86">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9cc0aacad2889f71">
+<h3><a href="#d-9cc0aacad2889f71">TopComb.Smith.isClosedEmbedding_fixedRealizationMap</a></h3>
+<p>The realization of the inclusion <code>K^G → K</code> is a closed embedding.</p><pre class="source" tabindex="0"><code>theorem isClosedEmbedding_fixedRealizationMap : IsClosedEmbedding (fixedRealizationMap K G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L248">Source · L248 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-df7b5dfcd5942d9b">
+<h3><a href="#d-df7b5dfcd5942d9b">TopComb.Smith.fixedRealizationHomeomorph</a></h3>
+<p><code>|K^G| ≅ |K|^G</code> (Bredon, p. 117): under (A), the realization of the fixed complex is homeomorphic to the fixed set of the realized action.</p><pre class="source" tabindex="0"><code>def fixedRealizationHomeomorph [K.IsSimplicialAction G] (hA : ConditionA K G) :
+    letI := realizationMulAction K G
+    (fixedComplex G K).Realization ≃ₜ MulAction.fixedPoints G K.Realization :=
+  letI := realizationMulAction K G
+  (isClosedEmbedding_fixedRealizationMap K G).isEmbedding.toHomeomorph.trans
+    (Homeomorph.setCongr (range_fixedRealizationMap hA))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L253">Source · L253 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L100">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8e35cf7132e8771b">
+<h3><a href="#d-8e35cf7132e8771b">TopComb.Smith.fixedPointsHomeomorph</a></h3>
+<p>A <code>G</code>-homeomorphism restricts to the fixed sets.</p><pre class="source" tabindex="0"><code>def fixedPointsHomeomorph : MulAction.fixedPoints G X ≃ₜ MulAction.fixedPoints G Y :=
+  e.subtype fun x =&gt; ⟨fun h g =&gt; by rw [← he, h g], fun h g =&gt; e.injective (by rw [he, h g])⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L265">Source · L265 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L107">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9d25944b15c79067">
+<h3><a href="#d-9d25944b15c79067">TopComb.Smith.homeomorph_symm_smul</a></h3>
+<p>The inverse of a <code>G</code>-homeomorphism is equivariant.</p><pre class="source" tabindex="0"><code>theorem homeomorph_symm_smul (g : G) (y : Y) : e.symm (g • y) = g • e.symm y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L269">Source · L269 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-29a4b00998b67d04">
+<h3><a href="#d-29a4b00998b67d04">TopComb.Smith.orbitRelQuotientHomeomorph</a></h3>
+<p>A <code>G</code>-homeomorphism induces a homeomorphism of orbit spaces.</p><pre class="source" tabindex="0"><code>def orbitRelQuotientHomeomorph :
+    MulAction.orbitRel.Quotient G X ≃ₜ MulAction.orbitRel.Quotient G Y where
+  toFun := Quotient.map&#39; e fun x y ⟨g, hg⟩ =&gt; ⟨g, show g • e y = e x by rw [← he, ← hg]⟩
+  invFun := Quotient.map&#39; e.symm fun x y ⟨g, hg⟩ =&gt;
+    ⟨g, show g • e.symm y = e.symm x by rw [← homeomorph_symm_smul e he, ← hg]⟩
+  left_inv q := by
+    induction q using Quotient.inductionOn&#39; with
+    | h x =&gt; exact congrArg Quotient.mk&#39;&#39; (e.symm_apply_apply x)
+  right_inv q := by
+    induction q using Quotient.inductionOn&#39; with
+    | h x =&gt; exact congrArg Quotient.mk&#39;&#39; (e.apply_symm_apply x)
+  continuous_toFun := e.continuous.quotient_map&#39; _
+  continuous_invFun := e.symm.continuous.quotient_map&#39; _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L273">Source · L273 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L114">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7ca444fc05ff0333">
+<h3><a href="#d-7ca444fc05ff0333">TopComb.Smith.exists_regularModel</a></h3>
+<p>Every simplicial <code>G</code>-complex has a regular model: the second barycentric subdivision <code>K'</code> is a regular <code>G</code>-complex, <code>G</code>-homeomorphic to <code>K</code> and finite-dimensional if <code>K</code> is (Bredon, p. 117).</p><pre class="source" tabindex="0"><code>theorem exists_regularModel [K.IsSimplicialAction G] :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L298">Source · L298 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L121">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ec25ac19382125bd">
+<h3><a href="#d-ec25ac19382125bd">TopComb.Smith.fixedHomologyEquivOfModel</a></h3>
+<p><code>H_j(K'^G; R) ≅ H_j(Y^G; R)</code> for a <code>G</code>-homeomorphism <code>|K'| ≅ Y</code>.</p><pre class="source" tabindex="0"><code>def fixedHomologyEquivOfModel [K&#39;.IsSimplicialAction G] (hA : ConditionA K&#39; G)
+    (e : K&#39;.Realization ≃ₜ Y)
+    (he : letI := realizationMulAction K&#39; G; ∀ (g : G) x, e (g • x) = g • e x) (j : ℕ) :
+    (relChainComplex (fixedComplex G K&#39;) ⊥ R).homology j ≃ₗ[R]
+      singularHomologyModule R (MulAction.fixedPoints G Y) j :=
+  letI := realizationMulAction K&#39; G
+  (relHomologyBotEquivSingular R (fixedComplex G K&#39;) j).trans
+    (singularHomologyEquivOfHomeomorph R
+      ((fixedRealizationHomeomorph K&#39; G hA).trans (fixedPointsHomeomorph e he)) j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L332">Source · L332 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L128">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-755a762a3f78d152">
+<h3><a href="#d-755a762a3f78d152">TopComb.Smith.quotientHomologyEquivOfModel</a></h3>
+<p><code>H_j(K'/G; R) ≅ H_j(Y/G; R)</code> for a regular <code>G</code>-complex <code>K'</code> and a <code>G</code>-homeomorphism <code>|K'| ≅ Y</code>.</p><pre class="source" tabindex="0"><code>def quotientHomologyEquivOfModel [IsRegularAction K&#39; G]
+    [LinearOrder (MulAction.orbitRel.Quotient G W)] (e : K&#39;.Realization ≃ₜ Y)
+    (he : letI := realizationMulAction K&#39; G; ∀ (g : G) x, e (g • x) = g • e x) (j : ℕ) :
+    (relChainComplex (K&#39;.quotient G) ⊥ R).homology j ≃ₗ[R]
+      singularHomologyModule R (MulAction.orbitRel.Quotient G Y) j :=
+  letI := realizationMulAction K&#39; G
+  (relHomologyBotEquivSingular R (K&#39;.quotient G) j).trans
+    (singularHomologyEquivOfHomeomorph R
+      ((realizationQuotientHomeomorph K&#39; G).symm.trans (orbitRelQuotientHomeomorph e he)) j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L344">Source · L344 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L135">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-49962fba324baba2">
+<h3><a href="#d-49962fba324baba2">TopComb.Smith.homologyEquivOfModel</a></h3>
+<p><code>H_j(K'; R) ≅ H_j(Y; R)</code> for a homeomorphism <code>|K'| ≅ Y</code>.</p><pre class="source" tabindex="0"><code>def homologyEquivOfModel (e : K&#39;.Realization ≃ₜ Y) (j : ℕ) :
+    (relChainComplex K&#39; ⊥ R).homology j ≃ₗ[R] singularHomologyModule R Y j :=
+  (relHomologyBotEquivSingular R K&#39; j).trans (singularHomologyEquivOfHomeomorph R e j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L355">Source · L355 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c9f450c79ec1202">
+<h3><a href="#d-3c9f450c79ec1202">TopComb.Smith.singular_floyd_euler</a></h3>
+<p>Floyd's Euler characteristic formula in singular homology (Bredon, Theorem III.4.3 for <code>L = ∅</code>): for a simplicial action of a group of prime order <code>p</code> on a finite-dimensional complex <code>K</code> whose realization has finite total rank over <code>𝔽_p</code>, the fixed set and the orbit space have finite total rank and <code>χ(|K|) + (p − 1) χ(|K|^G) = p χ(|K|/G)</code>; in particular <code>χ(|K|^G) ≡ χ(|K|) (mod p)</code>.</p><pre class="source" tabindex="0"><code>theorem singular_floyd_euler (hG : Nat.card G = p) (hK : ∃ N, ∀ s ∈ K, s.card ≤ N)
+    (hfin : ∑&#39; j, rankENat (ZMod p) (singularHomologyModule (ZMod p) K.Realization j) &lt; ⊤) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L373">Source · L373 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L142">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-51849f741c321923">
+<h3><a href="#d-51849f741c321923">TopComb.Smith.singular_fixed_isModHomologySphere</a></h3>
+<p>Smith's theorem on homology spheres in singular homology (Bredon, Theorem III.5.1): if a <code>p</code>-group acts simplicially on a finite-dimensional complex whose realization is a mod <code>p</code> homology <code>n</code>-sphere, then <code>|K|^G</code> is empty (with <code>n</code> odd if <code>p</code> is odd) or a mod <code>p</code> homology <code>r</code>-sphere for some <code>r ≤ n</code> (with <code>n − r</code> even if <code>p</code> is odd).</p><pre class="source" tabindex="0"><code>theorem singular_fixed_isModHomologySphere [Finite G] (hG : IsPGroup p G)
+    (hK : ∃ N, ∀ s ∈ K, s.card ≤ N) {n : ℕ}
+    (hS : IsSingularModHomologySphere p K.Realization n) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L417">Source · L417 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L149">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-be9413237e198557">
+<h3><a href="#d-be9413237e198557">TopComb.Smith.exists_regularModel_fixed_acyclic</a></h3>
+<p>For a <code>p</code>-group acting simplicially on a finite-dimensional complex with mod <code>p</code> acyclic realization, the fixed complex of a regular model is mod <code>p</code> acyclic.</p><pre class="source" tabindex="0"><code>theorem exists_regularModel_fixed_acyclic [Finite G] (hG : IsPGroup p G)
+    (hK : ∃ N, ∀ s ∈ K, s.card ≤ N) (hac : IsSingularModAcyclic p K.Realization) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L443">Source · L443 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L156">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4955b91acab0310e">
+<h3><a href="#d-4955b91acab0310e">TopComb.Smith.singular_fixed_isModAcyclic</a></h3>
+<p>Smith's theorem on acyclic complexes in singular homology (Bredon, Theorem III.5.2 for <code>L = ∅</code>, the remark after (5.3), p. 131): if a <code>p</code>-group acts simplicially on a finite-dimensional complex whose realization is mod <code>p</code> acyclic, then the fixed set <code>|K|^G</code> is mod <code>p</code> acyclic.</p><pre class="source" tabindex="0"><code>theorem singular_fixed_isModAcyclic [Finite G] (hG : IsPGroup p G)
+    (hK : ∃ N, ∀ s ∈ K, s.card ≤ N) (hac : IsSingularModAcyclic p K.Realization) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L466">Source · L466 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5dc8c8a018b51bb8">
+<h3><a href="#d-5dc8c8a018b51bb8">TopComb.Smith.exists_fixedPoint_of_isPGroup</a></h3>
+<p>The fixed-point theorem for <code>p</code>-groups: a finite <code>p</code>-group acting simplicially on a finite-dimensional complex whose realization is mod <code>p</code> acyclic (in singular homology) has a fixed point in <code>|K|</code>.</p><pre class="source" tabindex="0"><code>theorem exists_fixedPoint_of_isPGroup [Finite G] (hG : IsPGroup p G)
+    (hK : ∃ N, ∀ s ∈ K, s.card ≤ N) (hac : IsSingularModAcyclic p K.Realization) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L479">Source · L479 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L170">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-12613ad263f8b340">
+<h3><a href="#d-12613ad263f8b340">TopComb.Smith.singular_quotient_isAcyclic</a></h3>
+<p>Acyclic orbit spaces in singular homology (Bredon, Theorem III.5.4): if a finite group acts simplicially on a finite-dimensional complex whose realization is acyclic over the integers, then the orbit space <code>|K|/G</code> is acyclic over the integers.</p><pre class="source" tabindex="0"><code>theorem singular_quotient_isAcyclic [Fintype G] (hK : ∃ N, ∀ s ∈ K, s.card ≤ N)
+    (hac : IsSingularAcyclic ℤ K.Realization) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/Singular.lean#L495">Source · L495 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithSingular.lean#L177">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Smith.Acyclic/">TopComb.Smith.Acyclic</a><a class="ref" href="../../modules/TopComb.Smith.Floyd/">TopComb.Smith.Floyd</a><a class="ref" href="../../modules/TopComb.Smith.Realization/">TopComb.Smith.Realization</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.FreeQuotientCovering/">PaperLib.AlgebraicTopology.SimplicialComplex.FreeQuotientCovering</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.OrderedChainComplex</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Restriction</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/CompactTransformationGroups.ChapterIII.TopologicalForms/">CompactTransformationGroups.ChapterIII.TopologicalForms</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

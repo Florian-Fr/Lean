@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.Dihedral.NonfreeHomotopy · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">NonfreeHomotopy</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Homotopies of antipodal maps into a punctured representation</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p>Two equivariant maps from <code>Sⁿ</code> to a punctured real representation are equivariantly homotopic when the representation has dimension greater than <code>n + 1</code> (<code>TopComb.AntipodalHomotopy.exists_nonzero_homotopy</code>). The maps and the resulting homotopy are defined on the Euclidean ambient space; nonvanishing is required only on the unit sphere.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.Dihedral.NonfreeHomotopy</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/Dihedral/NonfreeHomotopy.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-cfdd6ea1102f7738">
+<h3><a href="#d-cfdd6ea1102f7738">TopComb.AntipodalHomotopy.dimH_image_Icc_prod_sphere_le</a></h3>
+<p>A time interval times an <code>n</code>-sphere has differentiable images of Hausdorff dimension at most <code>n + 1</code>. This is the one-factor case of the coordinate-stratum estimate.</p><pre class="source" tabindex="0"><code>theorem dimH_image_Icc_prod_sphere_le {n : ℕ}
+    {g : ℝ × EuclideanSpace ℝ (Fin (n + 1)) → Y} (hg : Differentiable ℝ g) :
+    dimH (g &#39;&#39; (Icc (0 : ℝ) 1 ×ˢ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) ≤
+      (n + 1 : ℕ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/Dihedral/NonfreeHomotopy.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/DihedralUnshielded.lean#L25">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4cc1e21fd83889f5">
+<h3><a href="#d-4cc1e21fd83889f5">TopComb.AntipodalHomotopy.exists_nonzero_homotopy</a></h3>
+<p>Equivariant homotopy into a punctured representation. Let <code>T</code> be a linear involution on a finite-dimensional real space whose dimension exceeds <code>n + 1</code>. Two continuous maps on the ambient space of <code>Sⁿ</code>, antipodal with respect to <code>T</code> and nonzero on the unit sphere, are joined by a continuous equivariant homotopy with the exact endpoints and no zero on the sphere. This supplies the antipodal homotopy step of Proposition 5.3 of arXiv:2210.15423.</p><pre class="source" tabindex="0"><code>theorem exists_nonzero_homotopy [FiniteDimensional ℝ Y] {n : ℕ}
+    (T : Y →L[ℝ] Y) (hT : Function.Involutive T)
+    (hdim : n + 1 &lt; finrank ℝ Y)
+    {f g : EuclideanSpace ℝ (Fin (n + 1)) → Y} (hf : Continuous f) (hg : Continuous g)
+    (hfe : ∀ x, f (-x) = T (f x)) (hge : ∀ x, g (-x) = T (g x))
+    (hfn : ∀ x ∈ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, f x ≠ 0)
+    (hgn : ∀ x ∈ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, g x ≠ 0) :
+    ∃ H : ℝ × EuclideanSpace ℝ (Fin (n + 1)) → Y,
+      Continuous H ∧ (∀ t x, H (t, -x) = T (H (t, x))) ∧
+      (∀ x, H (0, x) = f x) ∧ (∀ x, H (1, x) = g x) ∧
+      ∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1,
+        H (t, x) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/Dihedral/NonfreeHomotopy.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/DihedralUnshielded.lean#L33">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-de708a008cca67e0">
+<h3><a href="#d-de708a008cca67e0">TopComb.AntipodalHomotopy.exists_nonzero_homotopy_zero</a></h3>
+<p>The antipodal homotopy step of Proposition 5.3 of arXiv:2210.15423 may fix the origin when both endpoints vanish there. The correction is supported inside the unit ball, so nonvanishing on its boundary is preserved.</p><pre class="source" tabindex="0"><code>theorem exists_nonzero_homotopy_zero [FiniteDimensional ℝ Y] {n : ℕ}
+    (T : Y →L[ℝ] Y) (hT : Function.Involutive T)
+    (hdim : n + 1 &lt; finrank ℝ Y)
+    {f g : EuclideanSpace ℝ (Fin (n + 1)) → Y} (hf : Continuous f) (hg : Continuous g)
+    (hfe : ∀ x, f (-x) = T (f x)) (hge : ∀ x, g (-x) = T (g x))
+    (hf0 : f 0 = 0) (hg0 : g 0 = 0)
+    (hfn : ∀ x ∈ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, f x ≠ 0)
+    (hgn : ∀ x ∈ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, g x ≠ 0) :
+    ∃ H : ℝ × EuclideanSpace ℝ (Fin (n + 1)) → Y,
+      Continuous H ∧ (∀ t x, H (t, -x) = T (H (t, x))) ∧
+      (∀ x, H (0, x) = f x) ∧ (∀ x, H (1, x) = g x) ∧ (∀ t, H (t, 0) = 0) ∧
+      ∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1,
+        H (t, x) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/Dihedral/NonfreeHomotopy.lean#L185">Source · L185 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/DihedralUnshielded.lean#L41">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.Hyperoctahedral.Avoid/">TopComb.Index.Hyperoctahedral.Avoid</a><a class="ref" href="../../modules/TopComb.Index.Products.SphereStrata/">TopComb.Index.Products.SphereStrata</a><span class="ref muted">Mathlib.Algebra.GroupWithZero.Units.Fintype</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Index.Dihedral.UnshieldedHomotopy/">TopComb.Index.Dihedral.UnshieldedHomotopy</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

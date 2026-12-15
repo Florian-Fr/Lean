@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EuclideanRips.Defs · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/EuclideanRips/">EuclideanRips</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Defs</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1602.04131 &nbsp; / &nbsp; Module</span>
+<h1>The projection onto the shadow and the conjectures of Section 7</h1>
+
+<p>Definition 1.2 of arXiv:1602.04131: the projection <code>p : |R(X)| → S(X)</code> with its codomain restricted to the shadow is <code>projShadow</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import EuclideanRips.Defs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Defs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-152837371e0f33bd">
+<h3><a href="#d-152837371e0f33bd">EuclideanRips.projShadow</a></h3>
+<p>The projection <code>p : |R(X)| → S(X)</code> of Definition 1.2 of arXiv:1602.04131, with its codomain restricted to the shadow.</p><pre class="source" tabindex="0"><code>def projShadow (X : Finset E) : C(Nerve.Poly (Rips X 1), shadow X 1) where
+  toFun x := ⟨proj X 1 x, range_proj X 1 ▸ Set.mem_range_self x⟩
+  continuous_toFun := (continuous_proj X 1).subtype_mk _</code></pre>
+<div class="actions">
+<a href="../../results/1602.04131/d-152837371e0f33bd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Defs.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76a8ce20d4d50f80">
+<h3><a href="#d-76a8ce20d4d50f80">EuclideanRips.coe_projShadow_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem coe_projShadow_apply (X : Finset E) (x : Nerve.Poly (Rips X 1)) :
+    (projShadow X x : E) = proj X 1 x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Defs.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0846673c2af99669">
+<h3><a href="#d-0846673c2af99669">EuclideanRips.Conjecture_7_1</a></h3>
+<p>Conjecture 7.1 of arXiv:1602.04131: for every finite <code>X ⊆ ℝ³</code> and <code>v ∈ X</code>, the inclusion <code>S(X_v) ↪ S(X^v) ∩ S(X − v)</code> is <code>1</code>-connected. A proposition; no proof is asserted.</p><pre class="source" tabindex="0"><code>def Conjecture_7_1 : Prop :=
+  open Classical in
+  ∀ (X : Finset (EuclideanSpace ℝ (Fin 3))) (v : EuclideanSpace ℝ (Fin 3)), v ∈ X →
+    IsOneConnected (⟨Set.inclusion (shadow_linkPts_subset X v),
+      continuous_inclusion (shadow_linkPts_subset X v)⟩ :
+        C(shadow (linkPts X v) 1, ↥(shadow (starPts X v) 1 ∩ shadow (X.erase v) 1)))</code></pre>
+<div class="actions">
+<a href="../../results/1602.04131/d-0846673c2af99669/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Defs.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-220fbd2d95c52364">
+<h3><a href="#d-220fbd2d95c52364">EuclideanRips.Conjecture_7_2</a></h3>
+<p>Conjecture 7.2 of arXiv:1602.04131: for every finite <code>X ⊆ ℝⁿ</code>, the projection <code>p : |R(X)| → S(X)</code> is injective on fundamental groups. A proposition; no proof is asserted.</p><pre class="source" tabindex="0"><code>def Conjecture_7_2 : Prop :=
+  ∀ (n : ℕ) (X : Finset (EuclideanSpace ℝ (Fin n))) (x : Nerve.Poly (Rips X 1)),
+    Function.Injective (FundamentalGroup.map (projShadow X) x)</code></pre>
+<div class="actions">
+<a href="../../results/1602.04131/d-220fbd2d95c52364/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/Defs.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1602.04131/">On homotopy types of Euclidean Rips complexes</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1602.04131/">On homotopy types of Euclidean Rips complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/EuclideanRips.Local/">EuclideanRips.Local</a><a class="ref" href="../../modules/TopComb.Homotopy.Triad/">TopComb.Homotopy.Triad</a><a class="ref" href="../../modules/TopComb.Combinatorics.Pseudomanifold.Normal/">TopComb.Combinatorics.Pseudomanifold.Normal</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/EuclideanRips.Crosspolytope/">EuclideanRips.Crosspolytope</a><a class="ref" href="../../modules/EuclideanRips.Triad/">EuclideanRips.Triad</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

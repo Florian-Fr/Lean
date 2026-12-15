@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MetricThickening.Circle.DiameterCondition · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">DiameterCondition</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Conjectures 6 and 22 of arXiv:1907.06276, as definitions</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p>## Conjecture 6</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MetricThickening.Circle.DiameterCondition</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/MetricThickening/Circle/DiameterCondition.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-4f0ff34178a7217d">
+<h3><a href="#d-4f0ff34178a7217d">TopComb.CircleThickening.SphereHomotopyType</a></h3>
+<p>Conjecture 6 of arXiv:1907.06276: for <code>2π(k−1)/(2k−1) ≤ r &lt; 2πk/(2k+1)</code> the metric thickening <code>VR^m(S¹; r)</code> is homotopy equivalent to <code>S^{2k−1}</code>.</p><pre class="source" tabindex="0"><code>def SphereHomotopyType (k : ℕ) : Prop :=
+  ∀ r : ℝ, 2 * π * (k - 1) / (2 * k - 1) ≤ r → r &lt; 2 * π * k / (2 * k + 1) →
+    Nonempty (ContinuousMap.HomotopyEquiv (MetricThickening (GeoSphere 1) r)
+      (Examples.Sphere (2 * k - 1)))</code></pre>
+<div class="actions">
+<a href="../../results/1907.06276/d-4f0ff34178a7217d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/MetricThickening/Circle/DiameterCondition.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f9022ddc6d4953b">
+<h3><a href="#d-4f9022ddc6d4953b">TopComb.CircleThickening.DiameterConditionAt</a></h3>
+<p>Conjecture 22 of arXiv:1907.06276 at the scale <code>r</code>, in relational form: for every <code>μ ∈ VR^m(S¹; r)</code> and every <code>ν ∈ VR^m(S¹; 2π(k−1)/(2k−1))</code> with <code>sm_{2k}(ν) = p(sm_{2k}(μ))</code>, <code>diam(supp μ ∪ supp ν) = diam(supp μ)</code>.</p><pre class="source" tabindex="0"><code>def DiameterConditionAt (k : ℕ) (r : ℝ) : Prop :=
+  ∀ (μ : MetricThickening (GeoSphere 1) r) (ν : MetricThickening (GeoSphere 1) (faceScale k)),
+    smExt k ν = radialProj k (smExt k μ) →
+      Metric.diam ((↑μ.weights.support : Set (GeoSphere 1)) ∪ ↑ν.weights.support) =
+        Metric.diam (↑μ.weights.support : Set (GeoSphere 1))</code></pre>
+<div class="actions">
+<a href="../../results/1907.06276/d-4f9022ddc6d4953b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/MetricThickening/Circle/DiameterCondition.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-602a78834dbae7ee">
+<h3><a href="#d-602a78834dbae7ee">TopComb.CircleThickening.DiameterCondition</a></h3>
+<p>Conjecture 22 of arXiv:1907.06276, in relational form: <code>DiameterConditionAt k r</code> for every <code>r</code> with <code>2π(k−1)/(2k−1) ≤ r &lt; 2πk/(2k+1)</code>.</p><pre class="source" tabindex="0"><code>def DiameterCondition (k : ℕ) : Prop :=
+  ∀ r : ℝ, 2 * π * (k - 1) / (2 * k - 1) ≤ r → r &lt; 2 * π * k / (2 * k + 1) → DiameterConditionAt k r</code></pre>
+<div class="actions">
+<a href="../../results/1907.06276/d-602a78834dbae7ee/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/MetricThickening/Circle/DiameterCondition.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1907.06276/">Metric thickenings, Borsuk–Ulam theorems, and orbitopes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MetricThickening.Metric/">TopComb.MetricThickening.Metric</a><a class="ref" href="../../modules/TopComb.Rips.Critical.GeoSphere/">TopComb.Rips.Critical.GeoSphere</a><span class="ref muted">Mathlib.Topology.Homotopy.Equiv</span><a class="ref" href="../../modules/TopComb.MetricThickening.Circle.Inclusion/">TopComb.MetricThickening.Circle.Inclusion</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MetricThickening.Circle.CircleDiameter/">TopComb.MetricThickening.Circle.CircleDiameter</a><a class="ref" href="../../modules/ThickeningsOrbitopes.Conjectures/">ThickeningsOrbitopes.Conjectures</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

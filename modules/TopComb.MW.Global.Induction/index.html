@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TopComb.MW.Global.Induction · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
 <link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../static/site.css">
 <script defer src="../../static/site.js"></script>
@@ -21,72 +22,73 @@
 </nav>
 </div></header>
 <main id="main"><div class="page wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span>/</span><a href="../../modules/">Modules</a><span>/</span><a href="../../modules/by/TopComb/">TopComb</a><span>/</span>Induction</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Induction</span></nav>
 <div class="columns"><article>
 <span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
-<h1>The induction over the orbits of cells of Π</h1>
-<p>[Sk17, Thm 4.1] with E₀ = ∅, E₁ = Π: starting from a PL map in strong general position (plApproxInput, a theorem of 2612.02152) and S = ∅, add the 𝔖_r-orbits of the cells of Π in order of dimension (HInv.step), re-approximating the map by one in strong general position after each step (HInv.reapprox). At the end f^r has no point on the diagonal over Π (exists_fr_mem_Ydel).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<h1>The induction over the orbits of cells of <code>Π</code></h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Cohomological index and obstruction theory</a></div>
+<p>[Sk17, Thm 4.1] with <code>E₀ = ∅</code>, <code>E₁ = Π</code>: starting from a PL map in strong general position (<code>plApproxInput</code>, a theorem of 2612.02152) and <code>S = ∅</code>, add the <code>𝔖_r</code>-orbits of the cells of <code>Π</code> in order of dimension (<code>HInv.step</code>), re-approximating the map by one in strong general position after each step (<code>HInv.reapprox</code>). At the end <code>f^r</code> has no point on the diagonal over <code>Π</code> (<code>exists_fr_mem_Ydel</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
 <pre tabindex="0"><code>import TopComb.MW.Global.Induction</code></pre></div>
-<p><a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MW/Global/Induction.lean">View module source ↗</a></p>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/MW/Global/Induction.lean">View module source ↗</a></p>
 <h2>Declarations</h2>
 <p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
 <section class="declaration" data-item id="d-7dfa8b8ffcd70146">
 <h3><a href="#d-7dfa8b8ffcd70146">TopComb.MW.LocInjR</a></h3>
-<p>Local injectivity at r-fold points (the hypothesis of the Ball Lemma that gives injectivity on the disks, for every cell of pairwise disjoint faces): f is injective near every r-fold point of a cell on the closed face.</p><pre class="source" tabindex="0"><code>def LocInjR (r : ℕ) (K : Cx N) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) : Prop :=
+<p>Local injectivity at <code>r</code>-fold points (the hypothesis of the Ball Lemma that gives injectivity on the disks, for every cell of pairwise disjoint faces): <code>f</code> is injective near every <code>r</code>-fold point of a cell on the closed face.</p><pre class="source" tabindex="0"><code>def LocInjR (r : ℕ) (K : Cx N) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) : Prop :=
   ∀ σ : Fin r → Finset (Fin (N + 1)), (∀ i, σ i ∈ K.faces) →
     (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) → ∀ x ∈ cellSet σ, (∀ i j, f (x i) = f (x j)) →
       ∀ i, ∃ U ∈ 𝓝 (x i), InjOn f (U ∩ face (σ i))</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MW/Global/Induction.lean#L35">Source · L35 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/MW/Global/Induction.lean#L35">Source · L35 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-4bcd9a5e617dfe67">
 <h3><a href="#d-4bcd9a5e617dfe67">TopComb.MW.plApprox_li</a></h3>
-<p>PL approximation with local injectivity: PLApproxInput (general position and strong general position) together with LocInjR, by generic transverse interpolations.</p><pre class="source" tabindex="0"><code>theorem plApprox_li {k : ℕ} (hr : 2 ≤ r) (hdd : ∀ i, dd i ≤ d) (hK : ∀ τ ∈ K.faces, card τ ≤ k + 1)
+<p>PL approximation with local injectivity: <code>PLApproxInput</code> (general position and strong general position) together with <code>LocInjR</code>, by generic transverse interpolations.</p><pre class="source" tabindex="0"><code>theorem plApprox_li {k : ℕ} (hr : 2 ≤ r) (hdd : ∀ i, dd i ≤ d) (hK : ∀ τ ∈ K.faces, card τ ≤ k + 1)
     (hrange : (r + 1) * k ≤ r * d) {f : (Fin (N + 1) → ℝ) → Fin d → ℝ}
     (hf : ContinuousOn f K.space) {ε : ℝ} (hε : 0 &lt; ε) :
     ∃ g : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsGP K dd g ∧ IsPLOn K g ∧ IsStrongGP K g ∧
       LocInjR r K g ∧ ∀ x ∈ K.space, ‖g x - f x‖ &lt; ε</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MW/Global/Induction.lean#L42">Source · L42 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/MW.lean#L216">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/MW/Global/Induction.lean#L42">Source · L42 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/MW.lean#L216">Audit ↗</a></div>
 </section>
 <section class="declaration" data-item id="d-324fe4eac3f15054">
 <h3><a href="#d-324fe4eac3f15054">TopComb.MW.HInv.reapprox</a></h3>
-<p>Re-approximation: the invariant survives a small perturbation of f, so f can be replaced by a PL map in strong general position.</p><pre class="source" tabindex="0"><code>theorem HInv.reapprox {g : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin d → ℝ}
+<p>Re-approximation: the invariant survives a small perturbation of <code>f</code>, so <code>f</code> can be replaced by a PL map in strong general position.</p><pre class="source" tabindex="0"><code>theorem HInv.reapprox {g : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin d → ℝ}
     {S : Finset (Fin r → Finset (Fin (N + 1)))} {f₁ : (Fin (N + 1) → ℝ) → Fin d → ℝ}
     (hI : HInv K dd g S f₁) (hr : 2 ≤ r) (hdd : ∀ i, dd i ≤ d) {k : ℕ}
     (hK : ∀ τ ∈ K.faces, card τ ≤ k + 1) (hrange : (r + 1) * k ≤ r * d) :
     ∃ f, HInv K dd g S f ∧ IsPLOn K f ∧ IsStrongGP K f ∧ LocInjR r K f</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MW/Global/Induction.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/MW/Global/Induction.lean#L59">Source · L59 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-e5f44db52ca5cdc3">
 <h3><a href="#d-e5f44db52ca5cdc3">TopComb.MW.piCells</a></h3>
-<p>The cells of Π_r^{dd}(K).</p><pre class="source" tabindex="0"><code>noncomputable def piCells (K : Cx N) (dd : Fin r → ℕ) : Finset (Fin r → Finset (Fin (N + 1))) := by
+<p>The cells of <code>Π_r^{dd}(K)</code>.</p><pre class="source" tabindex="0"><code>noncomputable def piCells (K : Cx N) (dd : Fin r → ℕ) : Finset (Fin r → Finset (Fin (N + 1))) := by
   classical exact Finset.univ.filter (IsPiCell K dd)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MW/Global/Induction.lean#L141">Source · L141 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/MW/Global/Induction.lean#L141">Source · L141 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-feb60982c91c342e">
 <h3><a href="#d-feb60982c91c342e">TopComb.MW.mem_piCells</a></h3>
 <pre class="source" tabindex="0"><code>theorem mem_piCells {σ : Fin r → Finset (Fin (N + 1))} : σ ∈ piCells K dd ↔ IsPiCell K dd σ</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MW/Global/Induction.lean#L144">Source · L144 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/MW/Global/Induction.lean#L144">Source · L144 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-a9b2db2fdd49b266">
 <h3><a href="#d-a9b2db2fdd49b266">TopComb.MW.cellUnion_empty</a></h3>
 <pre class="source" tabindex="0"><code>theorem cellUnion_empty : cellUnion (∅ : Finset (Fin r → Finset (Fin (N + 1)))) = ∅</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MW/Global/Induction.lean#L148">Source · L148 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/MW/Global/Induction.lean#L148">Source · L148 ↗</a>
 </div>
 </section>
 <section class="declaration" data-item id="d-2dbddb87f9be5cb9">
 <h3><a href="#d-2dbddb87f9be5cb9">TopComb.MW.exists_fr_mem_Ydel</a></h3>
-<p>[Sk17, Thm 4.1] with E₀ = ∅, E₁ = Π, from the interfaces: a complex of dimension ≤ k ≤ d - 3 with an 𝔖_r-map Π → S(W_r^{⊕d}) has a map f whose f^r misses the diagonal on Π.</p><pre class="source" tabindex="0"><code>theorem exists_fr_mem_Ydel {Reg : FamilyClass r d} (hReg : Reg.HasPL)
+<p>[Sk17, Thm 4.1] with <code>E₀ = ∅</code>, <code>E₁ = Π</code>, from the interfaces: a complex of dimension <code>≤ k ≤ d - 3</code> with an <code>𝔖_r</code>-map <code>Π → S(W_r^{⊕d})</code> has a map <code>f</code> whose <code>f^r</code> misses the diagonal on <code>Π</code>.</p><pre class="source" tabindex="0"><code>theorem exists_fr_mem_Ydel {Reg : FamilyClass r d} (hReg : Reg.HasPL)
     (ld : LocalDisjunctionStmt r d Reg) (lr : LocalRealizationStmt r d Reg)
     {k : ℕ} (ball : BallLemmaStmt r d k) (hr : 2 ≤ r) (hk : (r + 1) * k + 3 ≤ r * d)
     (hkd : k + 3 ≤ d)
@@ -96,16 +98,11 @@
     ∃ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f K.space ∧
       ∀ σ, IsPiCell K dd σ → MapsTo (fr f) (cellSet σ) (Ydel r d)</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/TopComb/MW/Global/Induction.lean#L153">Source · L153 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03/lib/Audit/MW.lean#L162">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/MW/Global/Induction.lean#L153">Source · L153 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/MW.lean#L162">Audit ↗</a></div>
 </section>
 <p class="empty" hidden>No declarations matched.</p>
 </article><aside>
-<h2 id="used-in-proofs">Used in proofs</h2>
-<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
-<a href="../../papers/1502.00947/">Counterexamples to the topological Tverberg conjecture</a>
-<a href="../../papers/1607.01003/">Intersection patterns of finite sets and of convex sets</a>
-<a href="../../papers/2612.02152/">The admissible-prescribable conjecture</a>
 <h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
 <details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MW.Global.StepMain/">TopComb.MW.Global.StepMain</a><a class="ref" href="../../modules/TopComb.CoreLemma.Main/">TopComb.CoreLemma.Main</a><a class="ref" href="../../modules/TopComb.PLApprox.Unconditional/">TopComb.PLApprox.Unconditional</a><a class="ref" href="../../modules/TopComb.MW.Global.Ball.LocInj/">TopComb.MW.Global.Ball.LocInj</a></details>
 <details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MW.Main.Global/">TopComb.MW.Main.Global</a></details>
@@ -113,7 +110,8 @@
 </main>
 <footer><div class="wrap">
 <div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
-<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/9b2a43ec6bdb1d62577736a3eb2dc194961e0a03">9b2a43e</a></p></div>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
 <nav aria-label="Footer">
 <a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
 <a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>

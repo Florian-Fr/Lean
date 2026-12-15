@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem 6.4 · 2509.07247 · TopComb</title>
+<meta name="description" content="Let d = 2ᵗ, x₀, …, x_M ∈ ℝ^{2d−2}, and let A_0^{(j)}, …, A_M^{(j)} ⊆ Sᵈ × S^{d−1} (j ∈ [2d]) be closed with A_i^{(j)} ∩ g₁A_i^{(k)} = ∅ and A_i^{(j)} ∩ g₂A_i^{(k)} = ∅ for j ≠ k, whose …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../papers/2509.07247/">2509.07247</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Theorem 6.4</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>Theorem 6.4</h1>
+<p class="subtitle"><a href="../../../papers/2509.07247/#row-48">Covering and labeling generalizations of the Borsuk-Ulam theorem · arXiv 2509.07247v1</a></p><p class="lean-name"><code>FanCovering.theorem_6_4</code></p>
+<div class="chips"><a href="../../../topics/fair-division/" class="area">Mass partitions and fair division</a></div>
+<p class="intro">Let <code>d = 2ᵗ</code>, <code>x₀, …, x_M ∈ ℝ^{2d−2}</code>, and let <code>A_0^{(j)}, …, A_M^{(j)} ⊆ Sᵈ × S^{d−1}</code> (<code>j ∈ [2d]</code>) be closed with <code>A_i^{(j)} ∩ g₁A_i^{(k)} = ∅</code> and <code>A_i^{(j)} ∩ g₂A_i^{(k)} = ∅</code> for <code>j ≠ k</code>, whose orbits <code>G · A_i^{(j)}</code> cover for every <code>j</code>. Then there are disjoint <code>S, T</code> with <code>conv{xᵢ | i ∈ S} ∩ conv{xᵢ | i ∈ T} ≠ ∅</code>, choices <code>α(i) ∈ {g₁, g₂}</code> (<code>true</code>, <code>false</code>) for <code>i ∈ S</code> and <code>β(i) ∈ {g₁g₂, 1}</code> (<code>true</code>, <code>false</code>) for <code>i ∈ T</code>, and <code>π</code> injective on <code>S ∪ T</code>, such that <code>⋂_{i ∈ S} α(i)A_i^{(π i)} ∩ ⋂_{i ∈ T} β(i)A_i^{(π i)} ≠ ∅</code>. Theorem 6.4 of arXiv:2509.07247.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import FanCovering.ColorfulProduct
+
+#check FanCovering.theorem_6_4</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the paper package. Run the example from <code>papers/2509.07247/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem theorem_6_4 (t M : ℕ)
+    (A : Fin (2 * 2 ^ t) → Fin (M + 1) → Set (Sphere (2 ^ t) × Sphere (2 ^ t - 1)))
+    (hA : ∀ j i, IsClosed (A j i))
+    (hd : ∀ i j k, j ≠ k → ∀ v ∈ A j i, g₁ v ∉ A k i ∧ g₂ v ∉ A k i)
+    (hcov : ∀ j v, ∃ i, v ∈ A j i ∨ g₁ v ∈ A j i ∨ g₂ v ∈ A j i ∨ g₁ (g₂ v) ∈ A j i)
+    (x : Fin (M + 1) → Fin (2 * 2 ^ t - 2) → ℝ) :
+    ∃ S T : Finset (Fin (M + 1)), Disjoint S T ∧
+      (convexHull ℝ (x &#39;&#39; S) ∩ convexHull ℝ (x &#39;&#39; T)).Nonempty ∧
+      ∃ π : Fin (M + 1) → Fin (2 * 2 ^ t), Set.InjOn π ↑(S ∪ T) ∧
+      ∃ (α β : Fin (M + 1) → Bool) (v : Sphere (2 ^ t) × Sphere (2 ^ t - 1)),
+        (∀ i ∈ S, act₁₂ (α i) v ∈ A (π i) i) ∧ ∀ i ∈ T, act₀₃ (β i) v ∈ A (π i) i</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/ColorfulProduct.lean#L592">Lean source ↗</a>
+<a href="../../../modules/FanCovering.ColorfulProduct/#d-b4b8836e68d8311d">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/Audit.lean#L515">Axiom audit ↗</a></div>
+<h2>In the literature</h2>
+<a class="row" href="../../../papers/2509.07247/#row-48"><small>Theorem 6.4 · 2509.07247v1</small><h3>Covering and labeling generalizations of the Borsuk-Ulam theorem →</h3><p>Florian Frick, Zoe Wellner</p></a>
+</article>
+<aside>
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/2509.07247/FanCovering/ColorfulProduct.lean#L592">FanCovering.theorem_6_4 ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The paper package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+FanCovering.theorem_6_4+2509.07247&amp;body=Revision+3279c4b89dc83b387cc28d6c0ab758a25127fd0c%0AReference%3A+FanCovering.theorem_6_4+2509.07247%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

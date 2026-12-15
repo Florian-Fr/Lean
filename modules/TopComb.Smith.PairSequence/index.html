@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Smith.PairSequence · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PairSequence</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The sequence of a pair <code>(K, K|S)</code> and the fixed complex in the orbit complex</h1>
+<div class="chips"><a href="../../topics/dold-volovikov-ozaydin/" class="method">Dold, Volovikov and Özaydin</a></div>
+<p>For a simplicial complex <code>K</code> and a set <code>S</code> of vertices, <code>K|S</code> is the full subcomplex on <code>S</code> (TauCeti's <code>AbstractSimplicialComplex.restrict</code>, on the subtype <code>S</code>, with the induced order), and <code>Smith.restrictSubcomplex K S</code> is the same set of faces as a subcomplex of <code>K</code> on the vertex type of <code>K</code>. The inclusion and the projection give a short exact sequence of chain complexes</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Smith.PairSequence</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0e992a49502c32b9">
+<h3><a href="#d-0e992a49502c32b9">TopComb.Smith.restrictSubcomplex</a></h3>
+<p>The full subcomplex <code>K|S</code> as a subcomplex on the vertex type of <code>K</code>: the faces of <code>K</code> with all vertices in <code>S</code>.</p><pre class="source" tabindex="0"><code>def restrictSubcomplex : PreAbstractSimplicialComplex ι where
+  faces := {σ | σ ∈ K ∧ (σ : Set ι) ⊆ S}
+  isRelLowerSet_faces := fun {_} hs =&gt;
+    ⟨(K.isRelLowerSet_faces hs.1).1, fun {_} hts ht =&gt;
+      ⟨(K.isRelLowerSet_faces hs.1).2 hts ht, (Finset.coe_subset.mpr hts).trans hs.2⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-226731ad9b51debf">
+<h3><a href="#d-226731ad9b51debf">TopComb.Smith.mem_restrictSubcomplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_restrictSubcomplex {σ : Finset ι} :
+    σ ∈ restrictSubcomplex K S ↔ σ ∈ K ∧ (σ : Set ι) ⊆ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d884113f2898d272">
+<h3><a href="#d-d884113f2898d272">TopComb.Smith.mem_restrict_iff_image</a></h3>
+<p>Faces of <code>K|S</code>, with the decidable equality of the order.</p><pre class="source" tabindex="0"><code>theorem mem_restrict_iff_image (σ : Finset S) : σ ∈ K.restrict S ↔ σ.image Subtype.val ∈ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7c12c1142291a46">
+<h3><a href="#d-e7c12c1142291a46">TopComb.Smith.restrictIncl</a></h3>
+<p>The inclusion <code>K|S → K</code> as a simplicial map.</p><pre class="source" tabindex="0"><code>def restrictIncl :
+    PreAbstractSimplicialComplex.SimplicialMap (K.restrict S).toPreAbstractSimplicialComplex
+      K.toPreAbstractSimplicialComplex where
+  toFun := Subtype.val
+  map_face&#39; σ hσ := (mem_restrict_iff_image σ).mp hσ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f07c3a6ab6d016d5">
+<h3><a href="#d-f07c3a6ab6d016d5">TopComb.Smith.coe_restrictIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_restrictIncl : ⇑(restrictIncl K S) = Subtype.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8eb6c5e6c72a3dc9">
+<h3><a href="#d-8eb6c5e6c72a3dc9">TopComb.Smith.inclCell</a></h3>
+<p>The cell of <code>K</code> of a cell of <code>K|S</code>.</p><pre class="source" tabindex="0"><code>def inclCell (c : RelCell (K.restrict S) ⊥ n) : RelCell K ⊥ n :=
+  ⟨c.cell.map (restrictIncl K S) (by simp), fun h =&gt; h.elim⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b683faa424e507e">
+<h3><a href="#d-6b683faa424e507e">TopComb.Smith.inclCell_cell_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem inclCell_cell_val (c : RelCell (K.restrict S) ⊥ n) :
+    (inclCell c).cell.1.1 = c.cell.1.1.image Subtype.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2e46922c829ca3f">
+<h3><a href="#d-e2e46922c829ca3f">TopComb.Smith.inclCell_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem inclCell_injective : Function.Injective (inclCell (K := K) (S := S) (n := n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-28a49997aaba9f1a">
+<h3><a href="#d-28a49997aaba9f1a">TopComb.Smith.mem_range_inclCell</a></h3>
+<p>The cells of <code>K</code> in <code>K|S</code> are the cells of <code>K|S</code>.</p><pre class="source" tabindex="0"><code>theorem mem_range_inclCell {c : RelCell K ⊥ n}
+    (hc : c.cell.1.1 ∈ restrictSubcomplex K S) : c ∈ Set.range (inclCell (S := S))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-662ebdbb7933375e">
+<h3><a href="#d-662ebdbb7933375e">TopComb.Smith.botCell</a></h3>
+<p>A cell of <code>(K, K|S)</code> as a cell of <code>K</code>.</p><pre class="source" tabindex="0"><code>def botCell (d : RelCell K (restrictSubcomplex K S) n) : RelCell K ⊥ n :=
+  ⟨d.cell, fun h =&gt; h.elim⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6de8e207adba96d8">
+<h3><a href="#d-6de8e207adba96d8">TopComb.Smith.botCell_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem botCell_injective : Function.Injective (botCell (K := K) (S := S) (n := n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa22b0a90643a6e0">
+<h3><a href="#d-aa22b0a90643a6e0">TopComb.Smith.botCell_notMem_range</a></h3>
+<pre class="source" tabindex="0"><code>theorem botCell_notMem_range (d : RelCell K (restrictSubcomplex K S) n) :
+    botCell d ∉ Set.range (inclCell (S := S))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a68e0f48b05ae8c">
+<h3><a href="#d-6a68e0f48b05ae8c">TopComb.Smith.restrictInclusion_mapsTo</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictInclusion_mapsTo :
+    ∀ ⦃s : Finset S⦄, s ∈ (⊥ : PreAbstractSimplicialComplex S) →
+      s.image (restrictIncl K S) ∈ (⊥ : PreAbstractSimplicialComplex ι)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c40d602ceeac4d4">
+<h3><a href="#d-0c40d602ceeac4d4">TopComb.Smith.id_mapsTo_restrictSubcomplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem id_mapsTo_restrictSubcomplex :
+    ∀ ⦃s : Finset ι⦄, s ∈ (⊥ : PreAbstractSimplicialComplex ι) →
+      s.image (PreAbstractSimplicialComplex.SimplicialMap.id K.toPreAbstractSimplicialComplex) ∈
+        restrictSubcomplex K S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43c94fa80358e318">
+<h3><a href="#d-43c94fa80358e318">TopComb.Smith.pairInclusion</a></h3>
+<p>The inclusion <code>C(K|S) → C(K)</code>.</p><pre class="source" tabindex="0"><code>def pairInclusion : relChainComplex (K.restrict S) ⊥ R ⟶ relChainComplex K ⊥ R :=
+  relChainComplexMap R (restrictIncl K S) restrictInclusion_mapsTo</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d0388393498d627f">
+<h3><a href="#d-d0388393498d627f">TopComb.Smith.pairProjection</a></h3>
+<p>The projection <code>C(K) → C(K, K|S)</code>.</p><pre class="source" tabindex="0"><code>def pairProjection : relChainComplex K ⊥ R ⟶ relChainComplex K (restrictSubcomplex K S) R :=
+  relChainComplexMap R
+    (PreAbstractSimplicialComplex.SimplicialMap.id K.toPreAbstractSimplicialComplex)
+    id_mapsTo_restrictSubcomplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e0d7ec0f71b1113">
+<h3><a href="#d-2e0d7ec0f71b1113">TopComb.Smith.pairInclusion_apply</a></h3>
+<p>The inclusion on chains is <code>Finsupp.mapDomain</code> of <code>Smith.inclCell</code>.</p><pre class="source" tabindex="0"><code>theorem pairInclusion_apply (x : RelChain (K.restrict S) ⊥ R n) :
+    RelChain.map R (restrictIncl K S) restrictInclusion_mapsTo n x =
+      Finsupp.mapDomain inclCell x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-482842c19e4ac458">
+<h3><a href="#d-482842c19e4ac458">TopComb.Smith.pairProjection_apply</a></h3>
+<p>The projection on chains: the coefficient of a cell of <code>(K, K|S)</code>.</p><pre class="source" tabindex="0"><code>theorem pairProjection_apply (x : RelChain K ⊥ R n) (d : RelCell K (restrictSubcomplex K S) n) :
+    RelChain.map R (PreAbstractSimplicialComplex.SimplicialMap.id K.toPreAbstractSimplicialComplex)
+      id_mapsTo_restrictSubcomplex n x d = x (botCell d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9b2c9c5a60c3f2c">
+<h3><a href="#d-a9b2c9c5a60c3f2c">TopComb.Smith.pairProjection_pairInclusion</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairProjection_pairInclusion (x : RelChain (K.restrict S) ⊥ R n) :
+    RelChain.map R (PreAbstractSimplicialComplex.SimplicialMap.id K.toPreAbstractSimplicialComplex)
+      (id_mapsTo_restrictSubcomplex (S := S)) n
+        (RelChain.map R (restrictIncl K S) restrictInclusion_mapsTo n x) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b0fd40572499194">
+<h3><a href="#d-1b0fd40572499194">TopComb.Smith.pairInclusion_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairInclusion_injective :
+    Function.Injective (RelChain.map R (restrictIncl K S) restrictInclusion_mapsTo n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0e941cf973b3bf4">
+<h3><a href="#d-b0e941cf973b3bf4">TopComb.Smith.pairProjection_surjective</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairProjection_surjective :
+    Function.Surjective (RelChain.map R
+      (PreAbstractSimplicialComplex.SimplicialMap.id K.toPreAbstractSimplicialComplex)
+      (id_mapsTo_restrictSubcomplex (S := S)) n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1787225a636f60d8">
+<h3><a href="#d-1787225a636f60d8">TopComb.Smith.exists_pairInclusion_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_pairInclusion_eq (x : RelChain K ⊥ R n)
+    (hx : RelChain.map R
+      (PreAbstractSimplicialComplex.SimplicialMap.id K.toPreAbstractSimplicialComplex)
+      (id_mapsTo_restrictSubcomplex (S := S)) n x = 0) :
+    ∃ y, RelChain.map R (restrictIncl K S) restrictInclusion_mapsTo n y = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L214">Source · L214 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3be050bc1ec74dd0">
+<h3><a href="#d-3be050bc1ec74dd0">TopComb.Smith.pairShortComplex</a></h3>
+<p>The sequence of the pair <code>0 → C(K|S) → C(K) → C(K, K|S) → 0</code>.</p><pre class="source" tabindex="0"><code>def pairShortComplex : ShortComplex (ChainComplex (ModuleCat.{max u v} R) ℕ) :=
+  ShortComplex.mk (pairInclusion K S R) (pairProjection K S R) (by
+    refine HomologicalComplex.hom_ext _ _ fun n =&gt; ?_
+    ext x
+    exact pairProjection_pairInclusion R x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L232">Source · L232 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8485e0dd860b764">
+<h3><a href="#d-f8485e0dd860b764">TopComb.Smith.pairShortComplex_shortExact</a></h3>
+<p>The sequence of a pair is short exact.</p><pre class="source" tabindex="0"><code>theorem pairShortComplex_shortExact : (pairShortComplex K S R).ShortExact</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L239">Source · L239 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithPairSequence.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a3e747da1e8fe06c">
+<h3><a href="#d-a3e747da1e8fe06c">TopComb.Smith.bot_mapsTo</a></h3>
+<p>Every map sends the empty subcomplex anywhere.</p><pre class="source" tabindex="0"><code>theorem bot_mapsTo {α β : Type*} [DecidableEq β] (f : α → β)
+    (L&#39; : PreAbstractSimplicialComplex β) :
+    ∀ ⦃s : Finset α⦄, s ∈ (⊥ : PreAbstractSimplicialComplex α) → s.image f ∈ L&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L254">Source · L254 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-533e328c9eabb407">
+<h3><a href="#d-533e328c9eabb407">TopComb.Smith.fixedOrbits</a></h3>
+<p>The orbits of the fixed vertices, a set of vertices of <code>K/G</code>.</p><pre class="source" tabindex="0"><code>def fixedOrbits : Set (MulAction.orbitRel.Quotient G ι) :=
+  Set.range fun v : MulAction.fixedPoints G ι =&gt; orbitQuotMk G (v : ι)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-acdc6f1806a38613">
+<h3><a href="#d-acdc6f1806a38613">TopComb.Smith.eq_of_orbitQuotMk_eq</a></h3>
+<p>The orbit of a fixed vertex is that vertex.</p><pre class="source" tabindex="0"><code>theorem eq_of_orbitQuotMk_eq {v : MulAction.fixedPoints G ι} {w : ι}
+    (h : orbitQuotMk G w = orbitQuotMk G (v : ι)) : w = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L275">Source · L275 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-779648d0d4663ead">
+<h3><a href="#d-779648d0d4663ead">TopComb.Smith.fixedOrbitEquiv</a></h3>
+<p>The fixed vertices correspond to their orbits, <code>v ↦ v*</code>.</p><pre class="source" tabindex="0"><code>def fixedOrbitEquiv : MulAction.fixedPoints G ι ≃ fixedOrbits ι G :=
+  Equiv.ofBijective (fun v =&gt; ⟨orbitQuotMk G (v : ι), v, rfl⟩)
+    ⟨fun _ _ h =&gt; Subtype.ext (eq_of_orbitQuotMk_eq G (congrArg Subtype.val h)),
+      fun ⟨_, v, hv⟩ =&gt; ⟨v, Subtype.ext hv⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-886fedd080b72da0">
+<h3><a href="#d-886fedd080b72da0">TopComb.Smith.coe_fixedOrbitEquiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_fixedOrbitEquiv (v : MulAction.fixedPoints G ι) :
+    (fixedOrbitEquiv ι G v : MulAction.orbitRel.Quotient G ι) = orbitQuotMk G (v : ι)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L290">Source · L290 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8c8e916e8324c72">
+<h3><a href="#d-a8c8e916e8324c72">TopComb.Smith.fixedOrbitSimplicialMap</a></h3>
+<p><code>v ↦ v*</code> as a simplicial map <code>K^G → K*|fixed orbits</code>.</p><pre class="source" tabindex="0"><code>def fixedOrbitSimplicialMap :
+    PreAbstractSimplicialComplex.SimplicialMap (fixedComplex G K).toPreAbstractSimplicialComplex
+      ((K.quotient G).restrict (fixedOrbits ι G)).toPreAbstractSimplicialComplex where
+  toFun := fixedOrbitEquiv ι G
+  map_face&#39; s hs := by
+    rw [mem_toPreAbstractSimplicialComplex, mem_restrict_iff_image, Finset.image_image]
+    refine mem_quotient_iff_image.mpr ⟨s.image Subtype.val, (mem_restrict_iff_image s).mp hs, ?_⟩
+    rw [Finset.image_image]
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L295">Source · L295 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eec89d2f50f75d07">
+<h3><a href="#d-eec89d2f50f75d07">TopComb.Smith.fixedOrbitSimplicialMapInv</a></h3>
+<p>The inverse <code>v* ↦ v</code> as a simplicial map <code>K*|fixed orbits → K^G</code>.</p><pre class="source" tabindex="0"><code>def fixedOrbitSimplicialMapInv :
+    PreAbstractSimplicialComplex.SimplicialMap
+      ((K.quotient G).restrict (fixedOrbits ι G)).toPreAbstractSimplicialComplex
+      (fixedComplex G K).toPreAbstractSimplicialComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L306">Source · L306 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-645de9dd9ef78f3a">
+<h3><a href="#d-645de9dd9ef78f3a">TopComb.Smith.fixedComplexChainIso</a></h3>
+<p><code>K^G</code> is the full subcomplex of <code>K*</code> on the fixed orbits (Bredon, p. 122): the isomorphism <code>C(K^G) ≅ C(K*|fixed orbits)</code> induced by <code>v ↦ v*</code>.</p><pre class="source" tabindex="0"><code>def fixedComplexChainIso :
+    relChainComplex (fixedComplex G K) ⊥ R ≅
+      relChainComplex ((K.quotient G).restrict (fixedOrbits ι G)) ⊥ R where
+  hom := relChainComplexMap R (fixedOrbitSimplicialMap K G) fun _ h =&gt; h.elim
+  inv := relChainComplexMap R (fixedOrbitSimplicialMapInv K G) fun _ h =&gt; h.elim
+  hom_inv_id := by
+    rw [← relChainComplexMap_comp R _ _ _ _ (bot_mapsTo _ _)]
+    exact relChainComplexMap_id R _ (fun v =&gt; by
+      rw [PreAbstractSimplicialComplex.SimplicialMap.comp_apply]
+      exact (fixedOrbitEquiv ι G).symm_apply_apply v) _
+  inv_hom_id := by
+    rw [← relChainComplexMap_comp R _ _ _ _ (bot_mapsTo _ _)]
+    exact relChainComplexMap_id R _ (fun q =&gt; by
+      rw [PreAbstractSimplicialComplex.SimplicialMap.comp_apply]
+      exact (fixedOrbitEquiv ι G).apply_symm_apply q) _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L337">Source · L337 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithPairSequence.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fa7f9d7c6b9702a4">
+<h3><a href="#d-fa7f9d7c6b9702a4">TopComb.Smith.fixedComplexChainIso_hom_comp_pairInclusion</a></h3>
+<p>The isomorphism followed by the inclusion into <code>C(K*)</code> is the chain map of <code>v ↦ v*</code>, the orbit map restricted to <code>K^G</code>.</p><pre class="source" tabindex="0"><code>theorem fixedComplexChainIso_hom_comp_pairInclusion :
+    (fixedComplexChainIso K G R).hom ≫ pairInclusion (K.quotient G) (fixedOrbits ι G) R =
+      relChainComplexMap R ((K.quotientProjSimplicialMap G).comp (fixedInclusion K G))
+        (bot_mapsTo _ _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/PairSequence.lean#L355">Source · L355 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithPairSequence.lean#L36">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Smith.FixedQuotient/">TopComb.Smith.FixedQuotient</a><span class="ref muted">Mathlib.Algebra.Homology.HomologySequence</span><span class="ref muted">Mathlib.Algebra.Homology.HomologicalComplexAbelian</span><span class="ref muted">Mathlib.Algebra.Homology.ShortComplex.ModuleCat</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Smith.QuotientVanishing/">TopComb.Smith.QuotientVanishing</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.OddMaps.BukhCox.Gram · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Gram</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The Bukh–Cox Gram construction</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p>Lemma 16 of arXiv:1803.02949 constructs nearly orthogonal unit vectors from a symmetric matrix with bounded entries and a large top eigenspace. The positive-semidefinite matrix <code>(b * lam - 1)⁻¹ • (b * lam • 1 - C ⊗ J_b)</code> has unit diagonal and a kernel containing the constant-on-block copies of the eigenspace of <code>C</code> at <code>lam</code>. Its rank gives the ambient dimension of the resulting code. The construction supplies the linear-algebra ingredient of Theorem 6 of arXiv:2106.14677.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.OddMaps.BukhCox.Gram</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Gram.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8f8a0bc87b9d9d6e">
+<h3><a href="#d-8f8a0bc87b9d9d6e">TopComb.OddMaps.BukhCox.one_le_of_psd_gap</a></h3>
+<p>A spectral upper bound for a matrix with unit diagonal is at least one, as in the denominator estimate in Lemma 16 of arXiv:1803.02949.</p><pre class="source" tabindex="0"><code>theorem one_le_of_psd_gap [Nonempty ι] (C : Matrix ι ι ℝ) (lam : ℝ)
+    (hdiag : ∀ i, C i i = 1) (hgap : (lam • 1 - C).PosSemidef) : 1 ≤ lam</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Gram.lean#L33">Source · L33 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/BukhCox.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9abfe5260aec2f3b">
+<h3><a href="#d-9abfe5260aec2f3b">TopComb.OddMaps.BukhCox.allOnes</a></h3>
+<p>The all-ones matrix <code>J_b</code> in Lemma 16 of arXiv:1803.02949.</p><pre class="source" tabindex="0"><code>def allOnes (b : ℕ) : Matrix (Fin b) (Fin b) ℝ := fun _ _ =&gt; 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Gram.lean#L39">Source · L39 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/BukhCox.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1c8ff94092b0266a">
+<h3><a href="#d-1c8ff94092b0266a">TopComb.OddMaps.BukhCox.gramMatrix</a></h3>
+<p>The matrix used in Lemma 16 of arXiv:1803.02949, indexed by copies of the original indices.</p><pre class="source" tabindex="0"><code>def gramMatrix (C : Matrix ι ι ℝ) (lam : ℝ) (b : ℕ) :
+    Matrix (ι × Fin b) (ι × Fin b) ℝ :=
+  (1 / ((b : ℝ) * lam - 1)) • (((b : ℝ) * lam) • 1 - C ⊗ₖ allOnes b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Gram.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/BukhCox.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-783f7b305ea2d61a">
+<h3><a href="#d-783f7b305ea2d61a">TopComb.OddMaps.BukhCox.hasCode_of_psd_gap</a></h3>
+<p>The Gram construction of Lemma 16 of arXiv:1803.02949 from a positive-semidefinite spectral difference and a lower bound on its nullity. The code has <code>d + k</code> unit vectors in <code>ℝ^d</code>.</p><pre class="source" tabindex="0"><code>theorem hasCode_of_psd_gap (C : Matrix ι ι ℝ) (lam : ℝ) {k b d : ℕ}
+    (hdiag : ∀ i, C i i = 1) (hbound : ∀ i j, |C i j| ≤ 1)
+    (hgap : (lam • 1 - C).PosSemidef)
+    (hker : k ≤ Module.finrank ℝ (LinearMap.ker (lam • 1 - C).mulVecLin))
+    (hb : 0 &lt; b) (hbl : 1 &lt; (b : ℝ) * lam) (hdim : d + k = Fintype.card ι * b) :
+    HasCode d (d + k) (1 / ((b : ℝ) * lam - 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Gram.lean#L148">Source · L148 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/BukhCox.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5c7dca3fa32b071a">
+<h3><a href="#d-5c7dca3fa32b071a">TopComb.OddMaps.BukhCox.hasCode_sub_of_psd_gap</a></h3>
+<p>The ambient dimension <code>nb - k</code> form of the construction in Lemma 16 of arXiv:1803.02949.</p><pre class="source" tabindex="0"><code>theorem hasCode_sub_of_psd_gap (C : Matrix ι ι ℝ) (lam : ℝ) {k b : ℕ}
+    (hdiag : ∀ i, C i i = 1) (hbound : ∀ i j, |C i j| ≤ 1)
+    (hgap : (lam • 1 - C).PosSemidef)
+    (hker : k ≤ Module.finrank ℝ (LinearMap.ker (lam • 1 - C).mulVecLin))
+    (hb : 0 &lt; b) (hbl : 1 &lt; (b : ℝ) * lam) (hkb : k ≤ Fintype.card ι * b) :
+    HasCode (Fintype.card ι * b - k) (Fintype.card ι * b)
+      (1 / ((b : ℝ) * lam - 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Gram.lean#L173">Source · L173 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/BukhCox.lean#L101">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.OddMaps.BukhCox.Code/">TopComb.OddMaps.BukhCox.Code</a><span class="ref muted">TauCeti.Analysis.Matrix.GramFactorization</span><span class="ref muted">Mathlib.Analysis.Matrix.PosDef</span><span class="ref muted">Mathlib.Algebra.Order.BigOperators.Ring.Finset</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.OddMaps.BukhCox.MUB/">TopComb.OddMaps.BukhCox.MUB</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

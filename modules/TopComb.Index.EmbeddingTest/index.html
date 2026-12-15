@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.EmbeddingTest · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">EmbeddingTest</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The deleted join test for embeddings</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p>For a simplicial complex <code>K ⊆ Δ_N</code> (<code>TopComb.Cx N</code>), the deleted join <code>K^{*2}_Δ</code> is the subspace of <code>(Δ_N)^{*2}_Δ</code> of the points <code>t x ⊕ (1 - t) y</code> whose two factors are supported on faces of <code>K</code> (<code>Z2.complexDeletedJoin K</code>), with the exchange of the factors.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.EmbeddingTest</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EmbeddingTest.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5a1060df93c84920">
+<h3><a href="#d-5a1060df93c84920">TopComb.Z2.complexDeletedJoin</a></h3>
+<p>The deleted join <code>K^{*2}_Δ</code> of a complex <code>K ⊆ Δ_N</code>: the points of <code>(Δ_N)^{*2}_Δ</code> whose nonzero factors are supported on faces of <code>K</code>.</p><pre class="source" tabindex="0"><code>def complexDeletedJoin {N : ℕ} (K : Cx N) : SubMulAction ℤˣ (SimplexDeletedJoin N) where
+  carrier := {z | ∀ i, (supp (z.pt i)).Nonempty → supp (z.pt i) ∈ K.faces}
+  smul_mem&#39; u z hz := by
+    rcases Int.units_eq_one_or u with rfl | rfl
+    · simpa using hz
+    · intro i
+      rw [z.pt_neg_one_smul]
+      exact hz _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EmbeddingTest.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52db6b5e98985f51">
+<h3><a href="#d-52db6b5e98985f51">TopComb.Z2.indexLE_complexDeletedJoin_of_mem_aemb</a></h3>
+<p>The deleted join test map: an almost-embedding of <code>K</code> in <code>ℝ^d</code> gives <code>ind K^{*2}_Δ ≤ d</code>.</p><pre class="source" tabindex="0"><code>theorem indexLE_complexDeletedJoin_of_mem_aemb {N d : ℕ} (K : Cx N) {f : C(K.space, E d)}
+    (hf : f ∈ AEmb K d) : IndexLE (complexDeletedJoin K) d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EmbeddingTest.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Invariants.lean#L585">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3accaf5c4f4ea6c3">
+<h3><a href="#d-3accaf5c4f4ea6c3">TopComb.Z2.aemb_eq_empty_of_not_indexLE</a></h3>
+<p>U7, almost-embeddings: if <code>ind K^{*2}_Δ ≥ d + 1</code>, then <code>K</code> has no almost-embedding in <code>ℝ^d</code>.</p><pre class="source" tabindex="0"><code>theorem aemb_eq_empty_of_not_indexLE {N d : ℕ} (K : Cx N)
+    (h : ¬ IndexLE (complexDeletedJoin K) d) : AEmb K d = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EmbeddingTest.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b14e8ea03a19afd7">
+<h3><a href="#d-b14e8ea03a19afd7">TopComb.Z2.not_isEmbedding_of_not_indexLE</a></h3>
+<p>U7: if <code>ind K^{*2}_Δ ≥ d + 1</code>, then <code>K</code> does not embed in <code>ℝ^d</code>.</p><pre class="source" tabindex="0"><code>theorem not_isEmbedding_of_not_indexLE {N d : ℕ} (K : Cx N)
+    (h : ¬ IndexLE (complexDeletedJoin K) d) (f : C(K.space, E d)) : ¬ IsEmbedding f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EmbeddingTest.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Invariants.lean#L592">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a40d2b3f6b5b7e2d">
+<h3><a href="#d-a40d2b3f6b5b7e2d">TopComb.Z2.not_isEmbedding_of_lt_ind</a></h3>
+<p>U7, numerical form: if <code>d &lt; ind K^{*2}_Δ</code>, then <code>K</code> does not embed in <code>ℝ^d</code>.</p><pre class="source" tabindex="0"><code>theorem not_isEmbedding_of_lt_ind {N d : ℕ} (K : Cx N)
+    (h : (d : WithBot ℕ∞) &lt; ind (complexDeletedJoin K)) (f : C(K.space, E d)) :
+    ¬ IsEmbedding f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/EmbeddingTest.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.Spaces/">TopComb.Index.Spaces</a><a class="ref" href="../../modules/TopComb.Embedding.Spaces/">TopComb.Embedding.Spaces</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Kneser.SarkariaIndex/">TopComb.Kneser.SarkariaIndex</a><a class="ref" href="../../modules/UsingBorsukUlam.Chapter5/">UsingBorsukUlam.Chapter5</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,6 +1,6 @@
 "use strict";
 const normalize = value => value.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
-  .replace(/[_/–—‑−-]+/g, " ").replace(/\s+/g, " ").trim();
+  .replace(/\bz\s*\/\s*2z?\b/g, "z2").replace(/[_/–—‑−-]+/g, " ").replace(/\s+/g, " ").trim();
 
 const query = document.querySelector("#q");
 if (query) {
@@ -42,6 +42,9 @@ if (filter) {
       item.hidden = !terms.every(t => text[i].includes(t));
       if (!item.hidden) count++;
     });
+    for (const group of document.querySelectorAll("[data-group]")) {
+      group.hidden = !group.querySelector("[data-item]:not([hidden])");
+    }
     document.querySelector(".empty").hidden = count !== 0;
   };
   filter.addEventListener("input", update);

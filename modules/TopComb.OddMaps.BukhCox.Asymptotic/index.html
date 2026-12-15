@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.OddMaps.BukhCox.Asymptotic · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Asymptotic</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Bukh–Cox codes in every sufficiently large dimension</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p>The Gram construction of Lemma 16 of arXiv:1803.02949 gives codes when <code>d + k</code> is divisible by the matrix size <code>n</code>. Orthogonal padding fills the other dimensions. The rounding remainder is bounded, so the resulting coherence has leading term <code>(n / lam) / d</code>. The error function in the projective-code statement tends to zero, and its values in finitely many dimensions use the convention <code>arccos 1 = 0</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.OddMaps.BukhCox.Asymptotic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Asymptotic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8dffe0202a1a9aae">
+<h3><a href="#d-8dffe0202a1a9aae">TopComb.OddMaps.BukhCox.quotientCoherence</a></h3>
+<p>The coherence obtained by rounding down to a dimension of the construction in Lemma 16 of arXiv:1803.02949.</p><pre class="source" tabindex="0"><code>def quotientCoherence (n k : ℕ) (lam : ℝ) (d : ℕ) : ℝ :=
+  1 / (((((d + k) / n : ℕ) : ℝ) * lam) - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Asymptotic.lean#L73">Source · L73 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/BukhCox.lean#L269">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-40864a51a475bff5">
+<h3><a href="#d-40864a51a475bff5">TopComb.OddMaps.BukhCox.tendsto_mul_quotientCoherence</a></h3>
+<p>Rounding to the preceding admissible dimension preserves the leading coefficient in the asymptotic bound of Section 3 of arXiv:1803.02949.</p><pre class="source" tabindex="0"><code>theorem tendsto_mul_quotientCoherence (n k : ℕ) (hn : 0 &lt; n) (lam : ℝ)
+    (hlam : 0 &lt; lam) :
+    Tendsto (fun d : ℕ =&gt; (d : ℝ) * quotientCoherence n k lam d)
+      atTop (𝓝 ((n : ℝ) / lam))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Asymptotic.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/BukhCox.lean#L277">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-90aa30f85f598e3c">
+<h3><a href="#d-90aa30f85f598e3c">TopComb.OddMaps.BukhCox.eventually_hasCode_of_arithmetic_progression</a></h3>
+<p>Orthogonal padding extends the arithmetic progression of codes in Lemma 16 of arXiv:1803.02949 to every sufficiently large dimension.</p><pre class="source" tabindex="0"><code>theorem eventually_hasCode_of_arithmetic_progression {n k : ℕ} {lam : ℝ}
+    (hn : 0 &lt; n) (hlam : 0 &lt; lam)
+    (hfamily : ∀ b : ℕ, 0 &lt; b → 1 &lt; (b : ℝ) * lam → k ≤ n * b →
+      HasCode (n * b - k) (n * b) (1 / ((b : ℝ) * lam - 1))) :
+    ∀ᶠ d : ℕ in atTop, HasCode d (d + k) (quotientCoherence n k lam d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Asymptotic.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/BukhCox.lean#L285">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8724679b5e174fbf">
+<h3><a href="#d-8724679b5e174fbf">TopComb.OddMaps.BukhCox.exists_projective_asymptotic_of_eventually_hasCode</a></h3>
+<p>A code family with coherence asymptotic to <code>c / d</code> gives a projective bound with a vanishing error function. This is the form used for Theorem 6 of arXiv:2106.14677.</p><pre class="source" tabindex="0"><code>theorem exists_projective_asymptotic_of_eventually_hasCode {k : ℕ} {c : ℝ} (hc : 0 &lt; c)
+    (mu : ℕ → ℝ) (hlim : Tendsto (fun d : ℕ =&gt; (d : ℝ) * mu d) atTop (𝓝 c))
+    (hcode : ∀ᶠ d : ℕ in atTop, HasCode d (d + k) (mu d)) :
+    ∃ err : ℕ → ℝ, Tendsto err atTop (𝓝 0) ∧ ∀ d : ℕ, 1 ≤ d →
+      Real.arccos ((1 + err d) * c / d) ≤ projCode (d - 1) (d + k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Asymptotic.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/BukhCox.lean#L293">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cfbd2b9a61bbfbdc">
+<h3><a href="#d-cfbd2b9a61bbfbdc">TopComb.OddMaps.BukhCox.exists_projective_asymptotic_of_arithmetic_progression</a></h3>
+<p>The arithmetic progression of the Bukh–Cox construction yields the leading constant <code>n / lam</code> in every dimension, by Section 3 of arXiv:1803.02949.</p><pre class="source" tabindex="0"><code>theorem exists_projective_asymptotic_of_arithmetic_progression {n k : ℕ} {lam : ℝ}
+    (hn : 0 &lt; n) (hlam : 0 &lt; lam)
+    (hfamily : ∀ b : ℕ, 0 &lt; b → 1 &lt; (b : ℝ) * lam → k ≤ n * b →
+      HasCode (n * b - k) (n * b) (1 / ((b : ℝ) * lam - 1))) :
+    ∃ err : ℕ → ℝ, Tendsto err atTop (𝓝 0) ∧ ∀ d : ℕ, 1 ≤ d →
+      Real.arccos ((1 + err d) * ((n : ℝ) / lam) / d) ≤
+        projCode (d - 1) (d + k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Asymptotic.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/BukhCox.lean#L301">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-79da2ee56e23d7e3">
+<h3><a href="#d-79da2ee56e23d7e3">TopComb.OddMaps.BukhCox.exists_projective_asymptotic_of_psd_gap</a></h3>
+<p>A real unit-diagonal matrix with bounded entries and a positive-semidefinite spectral difference gives projective codes with leading constant <code>n / lam</code>. This combines Lemma 16 with the monotonicity in <code>d</code> used in Section 3 of arXiv:1803.02949.</p><pre class="source" tabindex="0"><code>theorem exists_projective_asymptotic_of_psd_gap {ι : Type*} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] (C : Matrix ι ι ℝ) (lam : ℝ) {k : ℕ}
+    (hdiag : ∀ i, C i i = 1) (hbound : ∀ i j, |C i j| ≤ 1)
+    (hgap : (lam • 1 - C).PosSemidef)
+    (hker : k ≤ Module.finrank ℝ (LinearMap.ker (lam • 1 - C).mulVecLin)) :
+    ∃ err : ℕ → ℝ, Tendsto err atTop (𝓝 0) ∧ ∀ d : ℕ, 1 ≤ d →
+      Real.arccos ((1 + err d) * ((Fintype.card ι : ℝ) / lam) / d) ≤
+        projCode (d - 1) (d + k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Asymptotic.lean#L157">Source · L157 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/BukhCox.lean#L309">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0baa5a80420d60a1">
+<h3><a href="#d-0baa5a80420d60a1">TopComb.OddMaps.BukhCox.exists_projective_asymptotic_of_mutuallyUnbiased</a></h3>
+<p>A family of <code>ℓ</code> real mutually unbiased bases in <code>ℝ^k</code> gives the asymptotic coefficient <code>kℓ / (√k(ℓ - 1) + 1)</code>, by Lemma 20 and Section 3 of arXiv:1803.02949.</p><pre class="source" tabindex="0"><code>theorem exists_projective_asymptotic_of_mutuallyUnbiased {k ℓ : ℕ}
+    (B : Fin ℓ → OrthonormalBasis (Fin k) ℝ (EuclideanSpace ℝ (Fin k)))
+    (hk : 0 &lt; k) (hℓ : 0 &lt; ℓ) (hB : IsMutuallyUnbiased B) :
+    ∃ err : ℕ → ℝ, Tendsto err atTop (𝓝 0) ∧ ∀ d : ℕ, 1 ≤ d →
+      Real.arccos ((1 + err d) * (((k : ℝ) * ℓ) / mubEigenvalue k ℓ) / d) ≤
+        projCode (d - 1) (d + k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/OddMaps/BukhCox/Asymptotic.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/BukhCox.lean#L317">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.OddMaps.BukhCox.MUB/">TopComb.OddMaps.BukhCox.MUB</a><span class="ref muted">Mathlib.Analysis.SpecificLimits.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.OddMaps.BukhCox.Bound/">TopComb.OddMaps.BukhCox.Bound</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

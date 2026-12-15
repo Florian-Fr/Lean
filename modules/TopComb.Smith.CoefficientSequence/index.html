@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Smith.CoefficientSequence · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CoefficientSequence</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The coefficient sequence <code>0 → ℤ → ℤ → 𝔽_p → 0</code> on relative chains</h1>
+<div class="chips"><a href="../../topics/dold-volovikov-ozaydin/" class="method">Dold, Volovikov and Özaydin</a></div>
+<p>For a prime <code>p</code>, multiplication by <code>p</code> and reduction mod <code>p</code> give a short exact sequence of chain complexes of abelian groups</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Smith.CoefficientSequence</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d2f145c524308950">
+<h3><a href="#d-d2f145c524308950">TopComb.Smith.restrictModP</a></h3>
+<p>Restriction of scalars from <code>𝔽_p</code> to <code>ℤ</code>.</p><pre class="source" tabindex="0"><code>abbrev restrictModP : ModuleCat.{u} (ZMod p) ⥤ ModuleCat.{u} ℤ :=
+  ModuleCat.restrictScalars (Int.castRingHom (ZMod p))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7de328e6e5f09f33">
+<h3><a href="#d-7de328e6e5f09f33">TopComb.Smith.modPChainComplex</a></h3>
+<p>The chains <code>C(K, L; 𝔽_p)</code> as a complex of abelian groups.</p><pre class="source" tabindex="0"><code>abbrev modPChainComplex : ChainComplex (ModuleCat.{u} ℤ) ℕ :=
+  ((restrictModP p).mapHomologicalComplex _).obj (relChainComplex K L (ZMod p))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3fcd84801e6961b">
+<h3><a href="#d-d3fcd84801e6961b">TopComb.Smith.reduction</a></h3>
+<p>Reduction mod <code>p</code> of the coefficients, <code>C_n(K, L; ℤ) → C_n(K, L; 𝔽_p)</code>.</p><pre class="source" tabindex="0"><code>def reduction (n : ℕ) : RelChain K L ℤ n →+ RelChain K L (ZMod p) n :=
+  Finsupp.mapRange.addMonoidHom (Int.castAddHom (ZMod p))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa4a8b9112a70c5f">
+<h3><a href="#d-fa4a8b9112a70c5f">TopComb.Smith.reduction_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem reduction_apply (n : ℕ) (x : RelChain K L ℤ n) (c : RelCell K L n) :
+    reduction p n x c = ((x c : ℤ) : ZMod p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35ee82c1a5e16a68">
+<h3><a href="#d-35ee82c1a5e16a68">TopComb.Smith.reduction_single</a></h3>
+<pre class="source" tabindex="0"><code>theorem reduction_single {n : ℕ} (c : RelCell K L n) (r : ℤ) :
+    reduction p n (single c r) = single c ((r : ℤ) : ZMod p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd5ef62cfc38cd38">
+<h3><a href="#d-bd5ef62cfc38cd38">TopComb.Smith.reduction_boundary</a></h3>
+<p>Reduction commutes with the boundaries.</p><pre class="source" tabindex="0"><code>theorem reduction_boundary (n : ℕ) (x : RelChain K L ℤ (n + 1)) :
+    reduction p n (RelChain.boundary ℤ n x) =
+      RelChain.boundary (ZMod p) n (reduction p (n + 1) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithCoefficientSequence.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fe7fe2f3e8842be0">
+<h3><a href="#d-fe7fe2f3e8842be0">TopComb.Smith.reductionLinearMap</a></h3>
+<p>Reduction mod <code>p</code> as a <code>ℤ</code>-linear map into the chains of <code>C(K, L; 𝔽_p)</code> regarded as an abelian group.</p><pre class="source" tabindex="0"><code>def reductionLinearMap (n : ℕ) : RelChain K L ℤ n →ₗ[ℤ] (modPChainComplex K L p).X n where
+  toFun := reduction p n
+  map_add&#39; := map_add _
+  map_smul&#39; z x := by
+    change reduction p n (z • x) = (Int.castRingHom (ZMod p) z) • reduction p n x
+    ext c
+    simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d45207d97e904d7">
+<h3><a href="#d-0d45207d97e904d7">TopComb.Smith.reduction_smul_p</a></h3>
+<pre class="source" tabindex="0"><code>theorem reduction_smul_p (n : ℕ) (x : RelChain K L ℤ n) : reduction p n (p • x) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50f2e0d429fc62df">
+<h3><a href="#d-50f2e0d429fc62df">TopComb.Smith.exists_smul_eq_of_reduction_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_smul_eq_of_reduction_eq_zero (n : ℕ) (x : RelChain K L ℤ n)
+    (hx : reduction p n x = 0) : ∃ y : RelChain K L ℤ n, p • y = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56f14efff734133c">
+<h3><a href="#d-56f14efff734133c">TopComb.Smith.smul_p_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem smul_p_injective (n : ℕ) :
+    Function.Injective fun x : RelChain K L ℤ n =&gt; p • x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c80b04a5b442f7ef">
+<h3><a href="#d-c80b04a5b442f7ef">TopComb.Smith.reduction_surjective</a></h3>
+<pre class="source" tabindex="0"><code>theorem reduction_surjective (n : ℕ) : Function.Surjective (reduction (K := K) (L := L) p n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54feca6fb26989c3">
+<h3><a href="#d-54feca6fb26989c3">TopComb.Smith.reductionChainMap</a></h3>
+<p>Reduction mod <code>p</code> as a chain map <code>C(K, L; ℤ) → C(K, L; 𝔽_p)</code>.</p><pre class="source" tabindex="0"><code>def reductionChainMap : relChainComplex K L ℤ ⟶ modPChainComplex K L p where
+  f n := ConcreteCategory.ofHom (C := ModuleCat ℤ) (reductionLinearMap p n)
+  comm&#39; i j h := by
+    obtain rfl : j + 1 = i := h
+    ext x
+    simp only [ModuleCat.hom_comp, LinearMap.comp_apply, Functor.mapHomologicalComplex_obj_d,
+      relChainComplex_d]
+    exact (reduction_boundary p j x).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithCoefficientSequence.lean#L30">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e240bdfbe4197ffe">
+<h3><a href="#d-e240bdfbe4197ffe">TopComb.Smith.coefficientShortComplex</a></h3>
+<p>The coefficient sequence <code>0 → C(K, L; ℤ) → C(K, L; ℤ) → C(K, L; 𝔽_p) → 0</code>: multiplication by <code>p</code>, then reduction mod <code>p</code>.</p><pre class="source" tabindex="0"><code>def coefficientShortComplex : ShortComplex (ChainComplex (ModuleCat.{u} ℤ) ℕ) :=
+  ShortComplex.mk (p • 𝟙 (relChainComplex K L ℤ)) (reductionChainMap p) (by
+    ext n x
+    simp only [HomologicalComplex.comp_f, HomologicalComplex.nsmul_f_apply,
+      HomologicalComplex.id_f, ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_nsmul,
+      ModuleCat.hom_id, LinearMap.smul_apply, LinearMap.id_apply, HomologicalComplex.zero_f,
+      ModuleCat.hom_zero, LinearMap.zero_apply]
+    exact reduction_smul_p p n x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-864955816c7ddcfe">
+<h3><a href="#d-864955816c7ddcfe">TopComb.Smith.coefficientShortComplex_shortExact</a></h3>
+<p>The coefficient sequence is short exact.</p><pre class="source" tabindex="0"><code>theorem coefficientShortComplex_shortExact : (coefficientShortComplex K L p).ShortExact</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithCoefficientSequence.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8fed72849663aa06">
+<h3><a href="#d-8fed72849663aa06">TopComb.Smith.modPHomologyIso</a></h3>
+<p>The homology of <code>C(K, L; 𝔽_p)</code> as a complex of abelian groups is <code>H_n(K, L; 𝔽_p)</code>.</p><pre class="source" tabindex="0"><code>def modPHomologyIso (n : ℕ) :
+    (modPChainComplex K L p).homology n ≅
+      (restrictModP p).obj ((relChainComplex K L (ZMod p)).homology n) :=
+  ((relChainComplex K L (ZMod p)).sc n).mapHomologyIso (restrictModP p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L158">Source · L158 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithCoefficientSequence.lean#L44">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dc67190b8457ec26">
+<h3><a href="#d-dc67190b8457ec26">TopComb.Smith.surjective_smul_of_subsingleton_modP</a></h3>
+<p>Bredon, p. 131: if <code>H_n(K, L; 𝔽_p) = 0</code>, then multiplication by <code>p</code> on <code>H_n(K, L; ℤ)</code> is onto, by the exact sequence <code>H_n(ℤ) → H_n(ℤ) → H_n(𝔽_p)</code>.</p><pre class="source" tabindex="0"><code>theorem surjective_smul_of_subsingleton_modP (n : ℕ)
+    (h : Subsingleton ((relChainComplex K L (ZMod p)).homology n)) :
+    Function.Surjective fun x : (relChainComplex K L ℤ).homology n =&gt; p • x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Smith/CoefficientSequence.lean#L165">Source · L165 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/SmithCoefficientSequence.lean#L51">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Smith.Chains/">TopComb.Smith.Chains</a><span class="ref muted">Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact</span><span class="ref muted">Mathlib.Algebra.Homology.HomologySequence</span><span class="ref muted">Mathlib.Algebra.Homology.HomologicalComplexAbelian</span><span class="ref muted">Mathlib.Algebra.Homology.ShortComplex.ModuleCat</span><span class="ref muted">Mathlib.Algebra.Homology.ShortComplex.PreservesHomology</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Smith.Acyclic/">TopComb.Smith.Acyclic</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

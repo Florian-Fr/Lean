@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Nerve.NeighborhoodComplex · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">NeighborhoodComplex</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Neighbourhood complexes and Lovász's bound</h1>
+<div class="chips"><a href="../../topics/pl-topology/" class="method">Combinatorial and PL topology</a></div>
+<p>The neighbourhood complex <code>N(G)</code> of a graph <code>G</code> (<code>TopComb.neighborhoodPre G</code>) has the nonempty sets of vertices with a common neighbour as its faces (L. Lovász, *Kneser's conjecture, chromatic number, and homotopy*, J. Combin. Theory Ser. A 25 (1978); J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 130). It is a precomplex on the vertex type, so isolated vertices are not faces of it.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Nerve.NeighborhoodComplex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Nerve/NeighborhoodComplex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-a47b7c99a84f0490">
+<h3><a href="#d-a47b7c99a84f0490">TopComb.neighborhoodPre</a></h3>
+<p>The neighbourhood complex <code>N(G)</code>: the nonempty sets of vertices with a common neighbour.</p><pre class="source" tabindex="0"><code>def neighborhoodPre : PreAbstractSimplicialComplex V where
+  faces := {A | A.Nonempty ∧ ∃ v, ∀ a ∈ A, G.Adj a v}
+  isRelLowerSet_faces := fun _ hA =&gt;
+    ⟨hA.1, fun _ hB hne =&gt; ⟨hne, hA.2.imp fun _ hv a ha =&gt; hv a (hB ha)⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Nerve/NeighborhoodComplex.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f25ee2ba0c456e4d">
+<h3><a href="#d-f25ee2ba0c456e4d">TopComb.mem_neighborhoodPre</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_neighborhoodPre {A : Finset V} :
+    A ∈ neighborhoodPre G ↔ A.Nonempty ∧ ∃ v, ∀ a ∈ A, G.Adj a v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Nerve/NeighborhoodComplex.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-015d0ca6d2f8d726">
+<h3><a href="#d-015d0ca6d2f8d726">TopComb.FlagComplex.pointsHomeomorph</a></h3>
+<p>The coordinate model <code>points G</code> of a reflexive flag complex is homeomorphic to the realization of the flag complex.</p><pre class="source" tabindex="0"><code>def pointsHomeomorph : points G ≃ₜ (complex G hG).Realization :=
+  (Homeomorph.setCongr (by
+    ext p
+    refine ⟨fun hp =&gt; points_mem_range hG ⟨p, hp⟩, ?_⟩
+    rintro ⟨x, rfl⟩
+    refine ⟨⟨fun j =&gt; AbstractSimplicialComplex.Realization.nonneg _ x j, ?_⟩, fun i j hi hj =&gt; ?_⟩
+    · rw [← AbstractSimplicialComplex.Realization.sum_eq_one (complex G hG) x,
+        Finsupp.sum_fintype _ _ (fun _ =&gt; rfl)]
+    · have hs := support_mem (complex G hG) x
+      exact hs.2 i (Finsupp.mem_support_iff.2 hi) j (Finsupp.mem_support_iff.2 hj))).trans
+    ((complex G hG).realizationHomeomorphRange (Set.toFinite _)).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Nerve/NeighborhoodComplex.lean#L91">Source · L91 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Nerve.lean#L374">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e5c6a6ef25e0f9ac">
+<h3><a href="#d-e5c6a6ef25e0f9ac">TopComb.NeighborhoodComplex.connGE_kneser</a></h3>
+<p>The neighbourhood complex of the Kneser graph <code>KG(n, k)</code> is <code>(n - 2k - 1)</code>-connected (Lovász 1978), for <code>k ≥ 1</code>.</p><pre class="source" tabindex="0"><code>theorem connGE_kneser (hk : 1 ≤ k) :
+    ConnGE (Nerve.Poly (neighborhoodPre (SimpleGraph.kneserGraph (Fin n) k)))
+      ((n : ℤ) - 2 * k - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Nerve/NeighborhoodComplex.lean#L165">Source · L165 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Nerve.lean#L395">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d7aca61020b53895">
+<h3><a href="#d-d7aca61020b53895">TopComb.NeighborhoodComplex.connGE_points</a></h3>
+<p>The box complex is a suspension of the neighbourhood complex, for connectivity: if <code>N(G)</code> is <code>(m - 1)</code>-connected, then <code>B₀(G)</code> is <code>m</code>-connected.</p><pre class="source" tabindex="0"><code>theorem connGE_points {m : ℕ} (h : ConnGE (Nerve.Poly (neighborhoodPre G)) ((m : ℤ) - 1)) :
+    ConnGE (FlagComplex.points (graph G)) m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Nerve/NeighborhoodComplex.lean#L438">Source · L438 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Nerve.lean#L381">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-31675401e2da0594">
+<h3><a href="#d-31675401e2da0594">TopComb.NeighborhoodComplex.natCast_le_chromaticNumber</a></h3>
+<p>Lovász's bound (L. Lovász, *Kneser's conjecture, chromatic number, and homotopy*, J. Combin. Theory Ser. A 25 (1978); J. Matoušek, *Using the Borsuk–Ulam Theorem*, Theorem 5.9.4, p. 130): if the neighbourhood complex <code>N(G)</code> is <code>(m - 1)</code>-connected, then <code>χ(G) ≥ m + 2</code>; that is, <code>χ(G) ≥ conn N(G) + 3</code>.</p><pre class="source" tabindex="0"><code>theorem natCast_le_chromaticNumber {m : ℕ}
+    (h : ConnGE (Nerve.Poly (neighborhoodPre G)) ((m : ℤ) - 1)) :
+    ((m + 2 : ℕ) : ℕ∞) ≤ G.chromaticNumber</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Nerve/NeighborhoodComplex.lean#L477">Source · L477 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Nerve.lean#L388">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8bcbc61767ef8e94">
+<h3><a href="#d-8bcbc61767ef8e94">TopComb.NeighborhoodComplex.chromaticNumber_kneser_ge</a></h3>
+<p>Kneser's conjecture (Lovász 1978): <code>χ(KG(n, k)) ≥ n - 2k + 2</code> for <code>n ≥ 2k ≥ 2</code>, from <code>natCast_le_chromaticNumber</code> and <code>connGE_kneser</code>. The exact value is <code>SimpleGraph.chromaticNumber_kneserGraph_fin</code>.</p><pre class="source" tabindex="0"><code>theorem chromaticNumber_kneser_ge {n k : ℕ} (hk : 1 ≤ k) (h : 2 * k ≤ n) :
+    ((n - 2 * k + 2 : ℕ) : ℕ∞) ≤ (SimpleGraph.kneserGraph (Fin n) k).chromaticNumber</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Nerve/NeighborhoodComplex.lean#L493">Source · L493 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/Nerve.lean#L402">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (10)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Nerve.FiberLemma/">TopComb.Nerve.FiberLemma</a><a class="ref" href="../../modules/TopComb.Nerve.Polyhedron/">TopComb.Nerve.Polyhedron</a><a class="ref" href="../../modules/TopComb.Nerve.NerveLemma/">TopComb.Nerve.NerveLemma</a><a class="ref" href="../../modules/TopComb.Nerve.OrderComplex/">TopComb.Nerve.OrderComplex</a><a class="ref" href="../../modules/TopComb.Connectivity.Join/">TopComb.Connectivity.Join</a><a class="ref" href="../../modules/TopComb.Combinatorics.RankSelected/">TopComb.Combinatorics.RankSelected</a><a class="ref" href="../../modules/TopComb.Index.Use/">TopComb.Index.Use</a><a class="ref" href="../../modules/TopComb.Index.Relations/">TopComb.Index.Relations</a><a class="ref" href="../../modules/TopComb.Rips.Coindex/">TopComb.Rips.Coindex</a><a class="ref" href="../../modules/PaperLib.Combinatorics.SimpleGraph.Kneser/">PaperLib.Combinatorics.SimpleGraph.Kneser</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Index.LovaszComplex/">TopComb.Index.LovaszComplex</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

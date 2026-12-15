@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.GIndexBounds · TopComb</title>
+<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GIndexBounds</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Bounds for the <code>G</code>-index from simplicial <code>G</code>-complexes</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p>For a group <code>G</code>, a *simplicial <code>E_n G</code> space* (<code>IsSimplicialEnG</code>) is a finite simplicial complex with a simplicial <code>G</code>-action that is free on the realization, of dimension <code>n</code>, whose realization is <code>(n - 1)</code>-connected (Definition 6.2.1 of J. Matoušek, *Using the Borsuk–Ulam Theorem*, for simplicial complexes). The canonical example is <code>G^{*(n+1)}</code> (<code>isSimplicialEnG_E</code>). With the equivariant extension (<code>nonempty_equivariantMap_of_isConnBelow</code>) and Dold's theorem:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.GIndexBounds</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexBounds.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5a3e5df4a2489e0a">
+<h3><a href="#d-5a3e5df4a2489e0a">TopComb.GIndex.IsSimplicialEnG</a></h3>
+<p>A simplicial <code>E_n G</code> space (Definition 6.2.1 of J. Matoušek, *Using the Borsuk–Ulam Theorem*, for simplicial complexes): a finite simplicial complex with a simplicial <code>G</code>-action, free on the realization, of dimension <code>n</code>, with <code>(n - 1)</code>-connected realization.</p><pre class="source" tabindex="0"><code>structure IsSimplicialEnG (n : ℕ) : Prop where
+  finite : Finite V
+  free : let _ := K.realizationMulAction G; IsFreeAction G K.Realization
+  dimension_eq : K.dimension = (n : WithBot ℕ∞)
+  isConnBelow : TopologicalSpace.IsConnBelow n K.Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexBounds.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cf787dfdfd6200c">
+<h3><a href="#d-5cf787dfdfd6200c">TopComb.GIndex.IsSimplicialEnG.nonempty_equivariantMap_of_isConnBelow</a></h3>
+<p>There is a <code>G</code>-map from a simplicial <code>E_n G</code> space to every <code>(n - 1)</code>-connected <code>G</code>-space.</p><pre class="source" tabindex="0"><code>theorem IsSimplicialEnG.nonempty_equivariantMap_of_isConnBelow {n : ℕ}
+    (hK : IsSimplicialEnG G K n) {Y : Type*} [TopologicalSpace Y] [MulAction G Y]
+    [ContinuousConstSMul G Y] (hY : TopologicalSpace.IsConnBelow n Y) :
+    let _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexBounds.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cfc4a6d8c7eaab15">
+<h3><a href="#d-cfc4a6d8c7eaab15">TopComb.GIndex.IsSimplicialEnG.nonempty_equivariantMap</a></h3>
+<p>There is a <code>G</code>-map between any two simplicial <code>E_n G</code> spaces (Lemma 6.2.2 of J. Matoušek, *Using the Borsuk–Ulam Theorem*).</p><pre class="source" tabindex="0"><code>theorem IsSimplicialEnG.nonempty_equivariantMap {n : ℕ} (hK : IsSimplicialEnG G K n)
+    {W : Type*} {L : AbstractSimplicialComplex W} [MulAction G W] [L.IsSimplicialAction G]
+    (hL : IsSimplicialEnG G L n) :
+    let _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexBounds.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/GroupIndex.lean#L54">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ef1c10ae72133890">
+<h3><a href="#d-ef1c10ae72133890">TopComb.GIndex.IsSimplicialEnG.isEmpty_equivariantMap_succ</a></h3>
+<p>No <code>G</code>-map from <code>E_{n+1} G</code> to <code>E_n G</code>. Theorem 6.2.5 of J. Matoušek, *Using the Borsuk–Ulam Theorem*, for simplicial complexes: for a nontrivial finite group <code>G</code> there is no <code>G</code>-map from a simplicial <code>E_{n+1} G</code> space to a simplicial <code>E_n G</code> space.</p><pre class="source" tabindex="0"><code>theorem IsSimplicialEnG.isEmpty_equivariantMap_succ [Finite G] [Nontrivial G] {n : ℕ}
+    (hK : IsSimplicialEnG G K (n + 1)) {W : Type*} {L : AbstractSimplicialComplex W}
+    [MulAction G W] [L.IsSimplicialAction G] (hL : IsSimplicialEnG G L n) :
+    let _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexBounds.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/GroupIndex.lean#L64">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e6b7842d6da0a80f">
+<h3><a href="#d-e6b7842d6da0a80f">TopComb.GIndex.isSimplicialEnG_E</a></h3>
+<p><code>G^{*(n+1)}</code> is a simplicial <code>E_n G</code> space for a nontrivial finite group <code>G</code>.</p><pre class="source" tabindex="0"><code>theorem isSimplicialEnG_E [Finite G] [Nontrivial G] (n : ℕ) : IsSimplicialEnG G (E G n) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexBounds.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/GroupIndex.lean#L44">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ead4c778590a1844">
+<h3><a href="#d-ead4c778590a1844">TopComb.GIndex.natCast_le_gIndex_of_isConnBelow</a></h3>
+<p>Connectivity bounds the <code>G</code>-index from below. Proposition 6.2.4(iv) of J. Matoušek, *Using the Borsuk–Ulam Theorem*: for a nontrivial finite group <code>G</code>, an <code>(n - 1)</code>-connected <code>G</code>-space has <code>ind_G X ≥ n</code> (for <code>n = 0</code>: a nonempty space has <code>ind_G X ≥ 0</code>).</p><pre class="source" tabindex="0"><code>theorem natCast_le_gIndex_of_isConnBelow [Finite G] [Nontrivial G] [ContinuousConstSMul G X]
+    {n : ℕ} (hX : TopologicalSpace.IsConnBelow n X) : (n : WithBot ℕ∞) ≤ gIndex G X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexBounds.lean#L122">Source · L122 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/GroupIndex.lean#L74">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-de303488bc68e699">
+<h3><a href="#d-de303488bc68e699">TopComb.GIndex.gIndex_le_of_dimension_le</a></h3>
+<p>The <code>G</code>-index of a free complex is at most its dimension. Proposition 6.2.4(v) of J. Matoušek, *Using the Borsuk–Ulam Theorem*, for simplicial complexes: a finite simplicial complex with a simplicial <code>G</code>-action that is free on the realization, of dimension at most <code>n</code>, has <code>ind_G ≤ n</code>.</p><pre class="source" tabindex="0"><code>theorem gIndex_le_of_dimension_le
+    (hfree : let _ := K.realizationMulAction G; IsFreeAction G K.Realization) {n : ℕ}
+    (hdim : K.dimension ≤ (n : WithBot ℕ∞)) :
+    let _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexBounds.lean#L139">Source · L139 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/GroupIndex.lean#L84">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8a4757691deb6487">
+<h3><a href="#d-8a4757691deb6487">TopComb.GIndex.IsSimplicialEnG.gIndex_eq</a></h3>
+<p>The <code>G</code>-index of <code>E_n G</code> is <code>n</code>. Proposition 6.2.4(ii) of J. Matoušek, *Using the Borsuk–Ulam Theorem*, for simplicial complexes: for a nontrivial finite group <code>G</code>, every simplicial <code>E_n G</code> space has <code>ind_G = n</code>.</p><pre class="source" tabindex="0"><code>theorem IsSimplicialEnG.gIndex_eq [Finite G] [Nontrivial G] {W : Type*}
+    {L : AbstractSimplicialComplex W} [MulAction G W] [L.IsSimplicialAction G] {n : ℕ}
+    (hL : IsSimplicialEnG G L n) :
+    let _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/TopComb/Index/GIndexBounds.lean#L152">Source · L152 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/lib/Audit/GroupIndex.lean#L94">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.GIndexExtension/">TopComb.Index.GIndexExtension</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Prime.DeletedProductIndex/">TopComb.Prime.DeletedProductIndex</a><a class="ref" href="../../modules/UsingBorsukUlam.Chapter6/">UsingBorsukUlam.Chapter6</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
