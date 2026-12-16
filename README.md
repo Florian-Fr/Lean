@@ -88,9 +88,9 @@ explains where the formal statements differ from the printed ones.
 everything that is not specific to one package, such as equivariant topology and Tverberg-type
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
-intersections. This release contains the part of the library that the papers and books above use,
-and a few further modules: 1,798 modules, about 415,000 lines, plus 164 modules vendored from the
-PaperLib library of
+intersections. This release contains the part of the library that the papers and books above and the
+catalogue use, and a few further modules: 1,906 modules, about 451,000 lines, plus 193 modules
+vendored from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`), 7 modules vendored from
 [leanprover/cslib](https://github.com/leanprover/cslib) and
@@ -104,6 +104,14 @@ PaperLib library of
 `TopComb.PLMfd.CrossSphereMesh` and `TopComb.Index.FadellHusseini.VolovikovIndex`. The library's
 `Audit/` files check the axioms of its main results.
 
+## The Catalogue of Topological Bounds
+
+[`catalogue/`](catalogue/README.md) is the Lake package `topBounds` (library `TopBounds`): bounds
+for the spaces of topological combinatorics (index, coindex, height, connectivity, genus and
+equivariant maps), one YAML file per entry with its sources and status, Lean statements tagged
+with the entry labels and checked against the library, and a static website. Its data and text
+are licensed under CC BY 4.0, its code under the Apache License 2.0.
+
 ## Layout
 
 ```
@@ -113,6 +121,7 @@ scripts/         fetch-cache.sh: prebuilt Mathlib and TauCeti oleans; lake-cache
 lib/             the library TopComb (Lake package `topcomb`); lib/scripts/verify.sh
 papers/<id>/     one Lake package per paper; papers/<id>/scripts/verify.sh
 books/<name>/    one Lake package per book; books/<name>/scripts/verify.sh
+catalogue/       the Catalogue of Topological Bounds (Lake package `topBounds`)
 .github/         the continuous-integration workflow (build, audits)
 ```
 

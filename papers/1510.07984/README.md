@@ -141,9 +141,9 @@ of this package through Lean's kernel with `leanchecker`. It also runs
 `../../lib/Audit/TverbergNumbers.lean`, the audit of the six Tverberg-number modules listed under
 "Dependencies", and replays the twelve library modules listed there together with the five modules
 of this package. The replay uses [`KernelReplay.lean`](KernelReplay.lean), which calls the
-`replayFromImports` routine of the installed `leanchecker` directly, one module per process, avoiding the command line tool's
-recursive module-discovery scan; the kernel check is the same. This driver is not imported by any
-mathematical module. [`VERIFICATION.md`](VERIFICATION.md) and
+`replayFromImports` routine of the installed `leanchecker` directly, one module per process,
+avoiding the command line tool's recursive module-discovery scan; the kernel check is the same.
+This driver is not imported by any mathematical module. [`VERIFICATION.md`](VERIFICATION.md) and
 [`verification.json`](verification.json) record a run. All packages share `../../.lake/packages`;
 do not run `lake update`.
 

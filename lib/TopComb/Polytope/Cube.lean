@@ -235,6 +235,13 @@ private theorem eq_of_coe_mul_eq {s : SignType} {t : ℝ} (hs : s ≠ 0) (h : (s
   have : (s : ℝ) ≠ 0 := by cases s <;> simp_all
   exact mul_left_cancel₀ this h
 
+/-- The faces of the cube are convex. -/
+theorem convex_toSet (F : CubeFace n) : Convex ℝ F.toSet := by
+  intro x hx y hy a b ha hb hab
+  refine ⟨(convex_closedBall (0 : Fin n → ℝ) 1) hx.1 hy.1 ha hb hab, fun j hj => ?_⟩
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hx.2 j hj, hy.2 j hj]
+  rw [← add_mul, hab, one_mul]
+
 /-- Every face of the cube is exposed: it maximizes `x ↦ ∑ⱼ F j * x j`. -/
 theorem isFace_toSet (F : CubeFace n) : Convex.IsFace (cube n) F.toSet := by
   rw [Convex.isFace_iff]

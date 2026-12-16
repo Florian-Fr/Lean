@@ -61,6 +61,22 @@ info: 'UsingBorsukUlam.proposition_4_4_3' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms UsingBorsukUlam.proposition_4_4_3
 
+#check UsingBorsukUlam.proposition_4_4_3_cw
+/--
+info: 'UsingBorsukUlam.proposition_4_4_3_cw' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms UsingBorsukUlam.proposition_4_4_3_cw
+
+#check UsingBorsukUlam.proposition_4_4_3_triangulable
+/--
+info: 'UsingBorsukUlam.proposition_4_4_3_triangulable' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms UsingBorsukUlam.proposition_4_4_3_triangulable
+
 #check UsingBorsukUlam.theorem_4_4_4
 /--
 info: 'UsingBorsukUlam.theorem_4_4_4' depends on axioms:

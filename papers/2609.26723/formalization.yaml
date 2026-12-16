@@ -27,15 +27,27 @@ sources:
   relationship: formalizes
   author_endorsement: participated
   note: Result numbers follow arXiv version 1.
+- title: On signal reconstruction without phase
+  authors:
+  - R. Balan
+  - P. G. Casazza
+  - D. Edidin
+  id: doi:10.1016/j.acha.2005.07.001
+  type: article
+  location: Theorem 2.2 and Corollaries 2.6 and 2.7(1), pages 350–351.
+  relationship: background
+  note: Cited in the proof of Corollary 5.1 of arXiv:2609.26723; Theorem 2.2 and Corollaries 2.6
+    and 2.7(1) are proved in the library.
 related_formalizations:
 - id: ../../lib
   relationship: builds-on
   note: Required by path. `TopComb.PhaseRetrieval` supplies phase retrieval and the numbers
-    `pPlus` and `rho` and the bound of Balan, Casazza and Edidin; `TopComb.MassPartition`
-    supplies equipartitions, the Gaussian criterion, the compressed covariance forms, the test
-    map for measures with the bound of Mani-Levitska, Vrećica and Živaljević, uniform measures
-    on ellipsoids, the lower bound of Avis and Ramos, and the bounds Δ(2^s,2) ≤ 3·2^{s−1} and
-    Δ(2^s+1,2) ≤ 3·2^{s−1}+2 of Blagojević, Frick, Haase and Ziegler with the number delta2;
+    `pPlus` and `rho`, and the bound and genericity of Balan, Casazza and Edidin;
+    `TopComb.MassPartition` supplies equipartitions, the Gaussian criterion, the compressed
+    covariance forms, the test map for measures with the bound of Mani-Levitska, Vrećica and
+    Živaljević, uniform measures on ellipsoids, the lower bound of Avis and Ramos, and the bounds
+    Δ(2^s,2) ≤ 3·2^{s−1} and Δ(2^s+1,2) ≤ 3·2^{s−1}+2 of Blagojević, Frick, Haase and Ziegler
+    with the number delta2;
     `TopComb.Dihedral` supplies the zeros of shielded D₄-maps behind those bounds;
     `TopComb.Products` supplies the Fadell–Husseini criterion for products of spheres;
     `TopComb.Gaussian` supplies Sheppard's Gaussian quadrant formula.
@@ -50,9 +62,10 @@ status:
     Δ(6,2) = 10, the negation of Ramos' conjecture for two hyperplanes, Propositions 2.1 and
     3.1, Lemmas 3.2 and 4.1, Theorem 3.3 with (4) and (5), equations (2) and (3), Corollary 5.1
     and p₊(4) = 6, and the cited values Δ(2,2) = 3, Δ(m,2) ≥ ⌈3m/2⌉ and the cases of equality
-    of Section 1. The genericity in the bound of Balan, Casazza and Edidin, the center and
-    covariance of the ellipsoid measures, the six-projection remark and cited results the paper
-    does not use are not formalized; README.md lists the reasons.
+    of Section 1, together with the generic rank-one phase retrieval assertion cited in the
+    proof of Corollary 5.1. The center and covariance of the ellipsoid measures, the
+    six-projection remark and cited results the paper does not use are not formalized;
+    README.md lists the reasons.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -159,6 +172,15 @@ status:
   - declaration: TopComb.PhaseRetrieval.pPlus_le_two_mul_sub_one
     file: ../../lib/TopComb/PhaseRetrieval/General.lean
     sorry_count: 0
+  - declaration: RamosCounterexamples.corollary_5_1_generic
+    file: RamosCounterexamples/Genericity.lean
+    sorry_count: 0
+  - declaration: TopComb.PhaseRetrieval.exists_open_dense_doesPR_rankOne
+    file: ../../lib/TopComb/PhaseRetrieval/GenericTopology.lean
+    sorry_count: 0
+  - declaration: TopComb.PhaseRetrieval.doesPR_rankOne_iff_fullSpark
+    file: ../../lib/TopComb/PhaseRetrieval/GenericConverse.lean
+    sorry_count: 0
   - declaration: RamosCounterexamples.corollary_5_1
     file: RamosCounterexamples/SharpCounts.lean
     sorry_count: 0
@@ -227,9 +249,10 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Compared against arXiv v1. `scripts/verify.sh` runs a strict build, checks the
-    statements and transitive axioms in `Audit.lean`, and replays the twelve paper modules and
-    the library modules of the bounds of Blagojević, Frick, Haase and Ziegler through Lean's
-    kernel. The library has separate audits and kernel checks.
+    statements and transitive axioms in `Audit.lean` and the library audit
+    `Audit/PhaseRetrieval.lean`, and replays the paper modules and the library modules for the
+    bounds and the genericity assertion through Lean's kernel. The library has separate audits
+    and kernel checks.
 alignment:
   namespace: RamosCounterexamples
   statements:
@@ -240,7 +263,8 @@ alignment:
     note: Δ(4n−2,2) ≥ 6n−2 is stated as failure of EquipartProp in every dimension d ≤ 6n−3.
       This convention is confirmed by the author.
   - source: Theorem 1.1, remark on smooth densities
-    lean: theorem_1_1_smooth_densities, TopComb.MassPartition.multivariateGaussian_has_smooth_positive_density
+    lean: theorem_1_1_smooth_densities,
+      TopComb.MassPartition.multivariateGaussian_has_smooth_positive_density
     module: RamosCounterexamples/Variants.lean, ../../lib/TopComb/MassPartition/Density.lean
     status: proved
     note: Smooth means ContDiff ℝ ∞.
@@ -311,8 +335,21 @@ alignment:
     note: The lower bounds come from equation (5) and the bounds Δ(2^{k+1},2) ≤ 3·2^k and
       Δ(2^{k+1}+1,2) ≤ 3·2^k+2 of Blagojević, Frick, Haase and Ziegler, proved in the library.
       The odd upper bound uses an explicit family of 2r − 1 rank-one measurements (Balan,
-      Casazza and Edidin); their genericity is not formalized. The odd case holds for every
-      k ≥ 0.
+      Casazza and Edidin). The genericity assertion is stated separately. The odd case holds
+      for every k ≥ 0.
+  - source: Proof of Corollary 5.1, generic rank-one phase retrieval (Balan–Casazza–Edidin)
+    lean: corollary_5_1_generic, TopComb.PhaseRetrieval.isOpen_dense_doesPR_rankOne,
+      TopComb.PhaseRetrieval.exists_open_dense_doesPR_rankOne,
+      TopComb.PhaseRetrieval.doesPR_rankOne_iff_fullSpark
+    module: RamosCounterexamples/Genericity.lean,
+      ../../lib/TopComb/PhaseRetrieval/GenericTopology.lean,
+      ../../lib/TopComb/PhaseRetrieval/GenericConverse.lean
+    status: proved
+    note: Families are parametrized by measuring vectors with the Euclidean topology. At
+      2r − 1 measurements, phase retrieval is equivalent to every r selected vectors being
+      linearly independent. For m ≥ 2r − 1, the full-spark families form an open dense set of
+      families that do phase retrieval. The zero-dimensional case is included. This reading is
+      confirmed by the author.
   - source: p₊(4) = 6 (Section 5)
     lean: pPlus_four, pPlus_four_le_six
     module: RamosCounterexamples/SharpCounts.lean, RamosCounterexamples/Corollaries.lean

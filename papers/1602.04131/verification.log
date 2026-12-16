@@ -1,11 +1,62 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-Build completed successfully (9174 jobs).
+✔ [9276/9286] Built EuclideanRips.Sampling (1.6s)
+✔ [9278/9286] Built EuclideanRips.NerveModel (1.7s)
+✔ [9280/9286] Built EuclideanRips.Main (1.6s)
+✔ [9282/9286] Built EuclideanRips.Infinite (3.9s)
+✔ [9284/9286] Built EuclideanRips (2.2s)
+Build completed successfully (9286 jobs).
 Declarations and transitive axioms
 EuclideanRips.remark_1_4_strict.{u_1} {E : Type u_1} [PseudoMetricSpace E] (X : Finset E) {r : ℝ} (hr : 0 < r) :
   ∃ s, 0 < s ∧ s < r ∧ EuclideanRips.Rips X r = EuclideanRips.RipsLE X s
 EuclideanRips.remark_1_4_closed.{u_1} {E : Type u_1} [PseudoMetricSpace E] (X : Finset E) (r : ℝ) :
   ∃ s, r < s ∧ EuclideanRips.RipsLE X r = EuclideanRips.Rips X s
+EuclideanRips.lemma_5_1.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : Set E} {o : E}
+  (hF : StarConvex ℝ o F) (hne : F.Nonempty) {r : ℝ} (hr : 0 < r) :
+  ContractibleSpace (TopComb.Nerve.Poly (EuclideanRips.RipsSet F r))
+EuclideanRips.isCrushing_starCrushing.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : Set E} {o : E}
+  (hF : StarConvex ℝ o F) (hne : F.Nonempty) : TopComb.Rips.IsCrushing (EuclideanRips.starCrushing hF) ⟨o, ⋯⟩
+TopComb.Rips.contractibleSpace_vietorisRipsComplex_of_isCrushing.{u_1} {X : Type u_1} [PseudoMetricSpace X]
+  {H : C(X × ↑unitInterval, X)} {o : X} (hH : TopComb.Rips.IsCrushing H o) (r : ℝ) (hr : 0 < r) :
+  ContractibleSpace (AbstractSimplicialComplex.vietorisRipsComplex X r hr).Realization
+EuclideanRips.theorem_5_2.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (L : Geometry.SimplicialComplex ℝ E) (hL : L.faces.Finite) :
+  ∃ ε₀ > 0,
+    ∀ (ε : ℝ),
+      0 < ε →
+        ε < ε₀ →
+          Nonempty
+            (ContinuousMap.HomotopyEquiv (TopComb.Nerve.Poly (EuclideanRips.RipsSet L.space ε))
+              (TopComb.Nerve.Poly (TopComb.vertexComplex L)))
+EuclideanRips.ripsSet_model_of_stars.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (L : Geometry.SimplicialComplex ℝ E) [Fintype ↑L.vertices] (F : Set E) (ε : ℝ)
+  (hcover : ∀ s ∈ EuclideanRips.RipsSet F ε, ∃ v, ∀ x ∈ s, x ∈ EuclideanRips.openStar L {v})
+  (hne : ∀ σ ∈ TopComb.vertexComplex L, (F ∩ EuclideanRips.openStar L σ).Nonempty)
+  (hcontr :
+    ∀ σ ∈ TopComb.vertexComplex L,
+      ContractibleSpace (TopComb.Nerve.Poly (EuclideanRips.RipsSet (F ∩ EuclideanRips.openStar L σ) ε))) :
+  Nonempty
+    (ContinuousMap.HomotopyEquiv (TopComb.Nerve.Poly (EuclideanRips.RipsSet F ε))
+      (TopComb.Nerve.Poly (TopComb.vertexComplex L)))
+EuclideanRips.rips_space_model_of_stars.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (L : Geometry.SimplicialComplex ℝ E) [Fintype ↑L.vertices] {ε : ℝ} (hε : 0 < ε)
+  (hcover : ∀ s ∈ EuclideanRips.RipsSet L.space ε, ∃ v, ∀ x ∈ s, x ∈ EuclideanRips.openStar L {v}) :
+  Nonempty
+    (ContinuousMap.HomotopyEquiv (TopComb.Nerve.Poly (EuclideanRips.RipsSet L.space ε))
+      (TopComb.Nerve.Poly (TopComb.vertexComplex L)))
+TopComb.Nerve.exists_homotopyEquiv_orderComplexMap.{u_1, u_2} {P : Type u_1} {Q : Type u_2} [PartialOrder P]
+  [PartialOrder Q] [Finite Q] [DecidableEq Q] (f : P →o Q)
+  (hf : ∀ (y : Q), ContractibleSpace (TauCeti.AbstractSimplicialComplex.orderComplex { x // f x ≤ y }).Realization) :
+  ∃ e, ⇑e.toFun = ⇑(TauCeti.AbstractSimplicialComplex.orderComplexMap f).realizationMap
+TopComb.Nerve.nonempty_homotopyEquiv_nerve_of_finite_cover.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2}
+  {P : PreAbstractSimplicialComplex α} {U : ι → PreAbstractSimplicialComplex α} [Finite ι] (hUP : ∀ (i : ι), U i ≤ P)
+  (hcover : ∀ σ ∈ P, ∃ i, σ ∈ U i) (hU : ∀ (i : ι), (U i).faces.Nonempty)
+  (hcontr :
+    ∀ τ ∈ AbstractSimplicialComplex.nerve (fun i => (U i).faces) hU,
+      ContractibleSpace (TopComb.Nerve.Poly (⨅ i ∈ τ, U i))) :
+  Nonempty
+    (ContinuousMap.HomotopyEquiv (TopComb.Nerve.Poly P)
+      (TopComb.Nerve.Poly (AbstractSimplicialComplex.nerve (fun i => (U i).faces) hU).toPreAbstractSimplicialComplex))
 EuclideanRips.lemma_5_3.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {F : Set E} {o : E}
   (hF : StarConvex ℝ o F) (hb : Bornology.IsBounded F) {r : ℝ} (hr : 0 < r) :
   ∃ δ > 0,
@@ -196,6 +247,21 @@ TopComb.Pseudomanifold.IsNormalPseudomanifold.link_singleton.{u_1} {ι : Type u_
 EuclideanRips.isNormalPseudomanifold_linkPts.{u_1} {E : Type u_1} [MetricSpace E] [DecidableEq E] {d : ℕ} (hd : 2 ≤ d)
   {X : Finset E} (hX : TopComb.Pseudomanifold.IsNormalPseudomanifold (EuclideanRips.Rips X 1) d) {v : E} (hv : v ∈ X) :
   TopComb.Pseudomanifold.IsNormalPseudomanifold (EuclideanRips.Rips (EuclideanRips.linkPts X v) 1) (d - 1)
+EuclideanRips.lemma_6_1 {n : ℕ} [NeZero n] {p : Fin n → EuclideanSpace ℝ (Fin 2)}
+  (hp : TopComb.Planar.IsSimplePolygon p) {v : EuclideanSpace ℝ (Fin 2)}
+  (hv : v ∈ TopComb.Planar.polygon p ∨ ¬Bornology.IsBounded (connectedComponentIn (TopComb.Planar.polygon p)ᶜ v))
+  (hray : ∀ (j : Fin n) (t : ℝ), 0 ≤ t → p j ≠ v → v + t • (p j - v) ∈ TopComb.Planar.polygon p → t ≤ 1) :
+  ∃ i, ∀ (j : Fin n), (segment ℝ v (p j) ∩ segment ℝ (p i) (p (i + 1))).Nonempty
+TopComb.Planar.IsSimplePolygon.jordan {n : ℕ} [NeZero n] {p : Fin n → EuclideanSpace ℝ (Fin 2)}
+  (hp : TopComb.Planar.IsSimplePolygon p) :
+  ∃ A B,
+    PaperLib.GraphMinor.Surface.IsJordanSplit (TopComb.Planar.polygon p) A B ∧
+      Bornology.IsBounded A ∧ ¬Bornology.IsBounded B
+TopComb.Planar.IsSimplePolygon.exists_isBounded_connectedComponentIn {n : ℕ} [NeZero n]
+  {p : Fin n → EuclideanSpace ℝ (Fin 2)} (hp : TopComb.Planar.IsSimplePolygon p) {x : EuclideanSpace ℝ (Fin 2)}
+  (hx : x ∈ TopComb.Planar.polygon p) {ρ : ℝ} (hρ : 0 < ρ) :
+  ∃ y ∈ Metric.ball x ρ,
+    y ∉ TopComb.Planar.polygon p ∧ Bornology.IsBounded (connectedComponentIn (TopComb.Planar.polygon p)ᶜ y)
 EuclideanRips.proposition_6_2 (X : Finset (EuclideanSpace ℝ (Fin 2)))
   (hX : TopComb.Pseudomanifold.IsNormalPseudomanifold (EuclideanRips.Rips X 1) 2) :
   X.card = 6 ∧ ∃ f, Finset.map f Finset.univ = X ∧ EuclideanRips.Rips X 1 = (TopComb.Nerve.crossBoundary 3).map ⇑f
@@ -223,6 +289,7 @@ replaying EuclideanRips.Basic
 replaying EuclideanRips.Crossing
 replaying EuclideanRips.Crosspolytope
 replaying EuclideanRips.Defs
+replaying EuclideanRips.Infinite
 replaying EuclideanRips.LinkCycle
 replaying EuclideanRips.LinkParity
 replaying EuclideanRips.Links
@@ -239,4 +306,23 @@ replaying EuclideanRips.Tetrahedra
 replaying EuclideanRips.TheoremI
 replaying EuclideanRips.TheoremIV
 replaying EuclideanRips.Triad
+replaying EuclideanRips.Visibility
+Build completed successfully (8892 jobs).
+Shared declarations and transitive axioms (Hausmann audit)
+TopComb.contractibleSpace_of_isCompact_subset_nullhomotopic.{u_1} {X : Type u_1} [TopologicalSpace X] [TauCeti.CWType X]
+  [Nonempty X]
+  (h : ∀ (s : Set X), IsCompact s → ∃ Y, s ⊆ Y ∧ { toFun := Subtype.val, continuous_toFun := ⋯ }.Nullhomotopic) :
+  ContractibleSpace X
+TopComb.cwType_realization.{u_1} {ι : Type u_1} (K : AbstractSimplicialComplex ι) : TauCeti.CWType K.Realization
+TopComb.contractibleSpace_realization_of_nullhomotopic.{u_1} {ι : Type u_1} [Nonempty ι]
+  (K : AbstractSimplicialComplex ι) (h : ∀ (V : Finset ι), (K.restrictInclusion ↑V).realizationMap.Nullhomotopic) :
+  ContractibleSpace K.Realization
+TopComb.Rips.contractibleSpace_vietorisRipsComplex_of_isCrushing.{u_1} {X : Type u_1} [PseudoMetricSpace X]
+  {H : C(X × ↑unitInterval, X)} {o : X} (hH : TopComb.Rips.IsCrushing H o) (r : ℝ) (hr : 0 < r) :
+  ContractibleSpace (AbstractSimplicialComplex.vietorisRipsComplex X r hr).Realization
+Replaying the shared modules through Lean's kernel
+replaying TopComb.Nerve.FiberLemma
+replaying TopComb.Nerve.NerveLemma
+replaying TopComb.Connectivity.CompactSubsets
+replaying TopComb.Rips.Hausmann
 Paper verification passed.

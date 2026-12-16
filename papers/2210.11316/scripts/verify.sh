@@ -90,7 +90,9 @@ echo "Library: vanishing of the homology of flag complexes and of random induced
 echo "Library: the six-vertex real projective plane is homeomorphic to RP^2"
 (
   cd ../../lib
-  lake --wfail build TopComb.Embedding.HemiIcosahedron
+  # The shared audit covers more embedding modules than HemiIcosahedron's import closure.
+  mapfile -t embedding_modules < <(sed -n 's/^import //p' Audit/Embedding.lean)
+  lake --wfail build "${embedding_modules[@]}"
   lake env lean -DwarningAsError=true Audit/Embedding.lean
   lake env leanchecker -v TopComb.Embedding.HemiIcosahedron
 )

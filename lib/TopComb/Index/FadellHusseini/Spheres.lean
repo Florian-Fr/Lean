@@ -111,17 +111,11 @@ theorem X_pow_mem_index (n : Fin k → ℕ) (i : Fin k) :
 
 /-! ### The lower bound -/
 
-private theorem mono_succ_eq_cup {X : Type} [TopologicalSpace X] (a : H X 1) (j : ℕ) :
-    mono a (j + 1) = cup (show 1 + j = j + 1 by omega) a (mono a j) := by
-  cases j with
-  | zero => exact (cup_one_right _ a).symm
-  | succ j => rfl
-
 /-- The powers of the generator `e ∈ H¹(B(ℤ/2); 𝔽₂)` are nonzero. -/
 theorem mono_gen_ne_zero : ∀ j, mono gen j ≠ 0
   | 0 => one_ne_zero
   | j + 1 => by
-    rw [mono_succ_eq_cup]
+    rw [Height.mono_succ]
     intro h
     exact mono_gen_ne_zero j (gen_spec j (j + 1) _ (h.trans (map_zero _).symm))
 

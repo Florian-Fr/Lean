@@ -682,3 +682,79 @@ Prints the statement of every result of the package and checks that each depends
 /-- info: 'RandomInvolution.theorem_26_large' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms RandomInvolution.theorem_26_large
+
+/-! Singular homology of the quotient and both realizations. -/
+
+#check RandomInvolution.zCx
+
+#check RandomInvolution.cxFaces_zCx
+/--
+info: 'RandomInvolution.cxFaces_zCx' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.cxFaces_zCx
+
+#check RandomInvolution.Zpoints_eq_range
+/--
+info: 'RandomInvolution.Zpoints_eq_range' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.Zpoints_eq_range
+
+#check RandomInvolution.zpointsHomeomorphRealization
+/--
+info: 'RandomInvolution.zpointsHomeomorphRealization' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.zpointsHomeomorphRealization
+
+#check RandomInvolution.subsingleton_homology_Z_iff_hZero
+/--
+info: 'RandomInvolution.subsingleton_homology_Z_iff_hZero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.subsingleton_homology_Z_iff_hZero
+
+#check RandomInvolution.subsingleton_homology_Z_iff_hZero_of_pos
+/--
+info: 'RandomInvolution.subsingleton_homology_Z_iff_hZero_of_pos' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.subsingleton_homology_Z_iff_hZero_of_pos
+
+#check RandomInvolution.theorem_1_4_singular
+/--
+info: 'RandomInvolution.theorem_1_4_singular' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_1_4_singular
+
+#check RandomInvolution.theorem_26_not_hZero_singular
+/--
+info: 'RandomInvolution.theorem_26_not_hZero_singular' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_26_not_hZero_singular
+
+#check RandomInvolution.theorem_26_weak_singular
+/--
+info: 'RandomInvolution.theorem_26_weak_singular' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_26_weak_singular
+
+#check RandomInvolution.theorem_26_large_singular
+/--
+info: 'RandomInvolution.theorem_26_large_singular' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_26_large_singular

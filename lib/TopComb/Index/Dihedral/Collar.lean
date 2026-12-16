@@ -23,6 +23,12 @@ collar map has degree `0`, and additivity (`TopComb.brouwerDegree_eq_add`) split
 
 with `slabLo(α, w) = Φ(a − α, χ(a, w))` and `slabHi(α, w) = Φ(α − b, χ(b, w))`.
 
+If `Φ 1` is only known to have no zeros on the two walls (`CollarHypRel`), the same argument
+moves the time of the collar map to `1` and gives the **relative collar identity**
+(`collar_identity_rel`):
+
+`deg(Φ 0 ∘ χ, (a, b) × B) + deg(slabLo) + deg(slabHi) = deg(Φ 1 ∘ χ, (a, b) × B)`.
+
 A slab splits further along a hypersurface of the wall where the homotopy has no zeros
 (`brouwerDegree_slab_split`), and pieces exchanged by a symmetry have equal degrees up to sign
 (`TopComb.brouwerDegree_image_of_equivariant`).
@@ -65,6 +71,26 @@ structure CollarHyp (Φ : ℝ → X → ℝ × W) (χ : ℝ × W → X) (a b : �
   corner : ∀ t ∈ Icc (0 : ℝ) 1, ∀ α ∈ Icc a b, ∀ w ∈ frontier B, Φ t (χ (α, w)) ≠ 0
   wallLo : ∀ w ∈ closure B, Φ 0 (χ (a, w)) ≠ 0
   wallHi : ∀ w ∈ closure B, Φ 0 (χ (b, w)) ≠ 0
+
+/-- The hypotheses of the relative collar identity: those of `CollarHyp`, with `Φ 1` nonzero
+only on the two walls. -/
+structure CollarHypRel (Φ : ℝ → X → ℝ × W) (χ : ℝ × W → X) (a b : ℝ) (B : Set W) : Prop where
+  lt : a < b
+  isOpen : IsOpen B
+  isBounded : Bornology.IsBounded B
+  continuous : Continuous fun p : ℝ × X => Φ p.1 p.2
+  continuous_chart : Continuous χ
+  oneLo : ∀ w ∈ closure B, Φ 1 (χ (a, w)) ≠ 0
+  oneHi : ∀ w ∈ closure B, Φ 1 (χ (b, w)) ≠ 0
+  corner : ∀ t ∈ Icc (0 : ℝ) 1, ∀ α ∈ Icc a b, ∀ w ∈ frontier B, Φ t (χ (α, w)) ≠ 0
+  wallLo : ∀ w ∈ closure B, Φ 0 (χ (a, w)) ≠ 0
+  wallHi : ∀ w ∈ closure B, Φ 0 (χ (b, w)) ≠ 0
+
+theorem CollarHyp.toRel {Φ : ℝ → X → ℝ × W} {χ : ℝ × W → X} {a b : ℝ} {B : Set W}
+    (h : CollarHyp Φ χ a b B) : CollarHypRel Φ χ a b B :=
+  ⟨h.lt, h.isOpen, h.isBounded, h.continuous, h.continuous_chart,
+    fun w hw => h.one a ⟨le_rfl, h.lt.le⟩ w hw, fun w hw => h.one b ⟨h.lt.le, le_rfl⟩ w hw,
+    h.corner, h.wallLo, h.wallHi⟩
 
 theorem continuous_timeOf (a b : ℝ) : Continuous (timeOf a b) := by
   unfold timeOf; fun_prop
@@ -113,15 +139,24 @@ theorem timeOf_eq_one {a b α : ℝ} (hab : a ≤ b) (h : α = a - 1 ∨ α = b 
 
 variable {Φ : ℝ → X → ℝ × W} {χ : ℝ × W → X} {a b : ℝ} {B : Set W}
 
-theorem CollarHyp.continuous_comp (h : CollarHyp Φ χ a b B) {f : ℝ × W → ℝ}
+theorem CollarHypRel.continuous_comp (h : CollarHypRel Φ χ a b B) {f : ℝ × W → ℝ}
     {g : ℝ × W → ℝ × W} (hf : Continuous f) (hg : Continuous g) :
     Continuous fun u => Φ (f u) (χ (g u)) :=
   h.continuous.comp (hf.prodMk (h.continuous_chart.comp hg))
 
-theorem CollarHyp.continuous_collarMap (h : CollarHyp Φ χ a b B) :
+theorem CollarHypRel.continuous_collarMap (h : CollarHypRel Φ χ a b B) :
     Continuous (collarMap Φ χ a b) :=
   h.continuous_comp ((continuous_timeOf a b).comp continuous_fst)
     (((continuous_clampA a b).comp continuous_fst).prodMk continuous_snd)
+
+theorem CollarHyp.continuous_comp (h : CollarHyp Φ χ a b B) {f : ℝ × W → ℝ}
+    {g : ℝ × W → ℝ × W} (hf : Continuous f) (hg : Continuous g) :
+    Continuous fun u => Φ (f u) (χ (g u)) :=
+  h.toRel.continuous_comp hf hg
+
+theorem CollarHyp.continuous_collarMap (h : CollarHyp Φ χ a b B) :
+    Continuous (collarMap Φ χ a b) :=
+  h.toRel.continuous_collarMap
 
 /-- The collar domain `(a − 1, b + 1) × B`. -/
 def colDom (a b : ℝ) (B : Set W) : Set (ℝ × W) := Ioo (a - 1) (b + 1) ×ˢ B
@@ -184,7 +219,7 @@ theorem brouwerDegree_collarMap_eq_zero (h : CollarHyp Φ χ a b B) :
 omit [NormedSpace ℝ W] [FiniteDimensional ℝ W] in
 /-- Zeros of the collar map in the closed collar domain lie in the open domain and off the two
 walls. -/
-theorem collarMap_ne_zero (h : CollarHyp Φ χ a b B) {u : ℝ × W}
+theorem collarMap_ne_zero (h : CollarHypRel Φ χ a b B) {u : ℝ × W}
     (hu : u ∈ Icc (a - 1) (b + 1) ×ˢ closure B)
     (hz : collarMap Φ χ a b u = 0) :
     u ∈ colDom a b B ∧ u.1 ≠ a ∧ u.1 ≠ b := by
@@ -197,12 +232,15 @@ theorem collarMap_ne_zero (h : CollarHyp Φ χ a b B) {u : ℝ × W}
   refine ⟨⟨⟨?_, ?_⟩, hw⟩, ?_, ?_⟩
   · rcases h1.1.lt_or_eq with h1' | h1'
     · exact h1'
-    · exfalso; apply h.one _ hcl _ h2
-      rw [← timeOf_eq_one h.lt.le (Or.inl h1'.symm)]; exact hz
+    · exfalso; apply h.oneLo _ h2
+      rw [← clampA_of_le h.lt.le (by linarith : u.1 ≤ a),
+        ← timeOf_eq_one h.lt.le (Or.inl h1'.symm)]
+      exact hz
   · rcases h1.2.lt_or_eq with h1' | h1'
     · exact h1'
-    · exfalso; apply h.one _ hcl _ h2
-      rw [← timeOf_eq_one h.lt.le (Or.inr h1')]; exact hz
+    · exfalso; apply h.oneHi _ h2
+      rw [← clampA_of_ge h.lt.le (by linarith : b ≤ u.1), ← timeOf_eq_one h.lt.le (Or.inr h1')]
+      exact hz
   · intro hua
     apply h.wallLo _ h2
     have := hz
@@ -216,12 +254,13 @@ theorem collarMap_ne_zero (h : CollarHyp Φ χ a b B) {u : ℝ × W}
       clampA_of_mem ⟨h.lt.le, le_rfl⟩] at this
     exact this
 
-/-- **The collar identity**: the degree of `Φ 0 ∘ χ` on the cell plus the degrees of the two
-slab homotopies is `0`. -/
-theorem collar_identity (h : CollarHyp Φ χ a b B) :
-    brouwerDegree (fun u => Φ 0 (χ u)) (Ioo a b ×ˢ B) 0 +
-      brouwerDegree (slabLo Φ χ a) (Ioo (a - 1) a ×ˢ B) 0 +
-      brouwerDegree (slabHi Φ χ b) (Ioo b (b + 1) ×ˢ B) 0 = 0 := by
+/-- The degree of the collar map is the degree of `Φ 0 ∘ χ` on the cell plus the degrees of the
+two slab homotopies. -/
+theorem brouwerDegree_collarMap_eq_add (h : CollarHypRel Φ χ a b B) :
+    brouwerDegree (collarMap Φ χ a b) (colDom a b B) 0 =
+      brouwerDegree (fun u => Φ 0 (χ u)) (Ioo a b ×ˢ B) 0 +
+        brouwerDegree (slabLo Φ χ a) (Ioo (a - 1) a ×ˢ B) 0 +
+        brouwerDegree (slabHi Φ χ b) (Ioo b (b + 1) ×ˢ B) 0 := by
   have hab : a - 1 < b + 1 := by linarith [h.lt]
   have hD : IsOpen (colDom a b B) := isOpen_Ioo.prod h.isOpen
   have hA := h.continuous_collarMap
@@ -294,37 +333,119 @@ theorem collar_identity (h : CollarHyp Φ χ a b B) :
     refine brouwerDegree_congr_on fun u hu => ?_
     simp [collarMap, slabHi, timeOf_of_ge h.lt.le hu.1.1.le, clampA_of_ge h.lt.le hu.1.1.le]
   rw [← e0, ← e1, ← e2, add_assoc, ← h2, ← h1]
+
+/-- **The collar identity**: the degree of `Φ 0 ∘ χ` on the cell plus the degrees of the two
+slab homotopies is `0`. -/
+theorem collar_identity (h : CollarHyp Φ χ a b B) :
+    brouwerDegree (fun u => Φ 0 (χ u)) (Ioo a b ×ˢ B) 0 +
+      brouwerDegree (slabLo Φ χ a) (Ioo (a - 1) a ×ˢ B) 0 +
+      brouwerDegree (slabHi Φ χ b) (Ioo b (b + 1) ×ˢ B) 0 = 0 := by
+  rw [← brouwerDegree_collarMap_eq_add h.toRel]
   exact brouwerDegree_collarMap_eq_zero h
+
+/-- Moving the time of the collar map to `1`: its degree is that of `Φ 1 ∘ χ` on the cell, as
+`Φ 1` has no zeros on the walls. -/
+theorem brouwerDegree_collarMap_eq_one (h : CollarHypRel Φ χ a b B) :
+    brouwerDegree (collarMap Φ χ a b) (colDom a b B) 0 =
+      brouwerDegree (fun u => Φ 1 (χ u)) (Ioo a b ×ˢ B) 0 := by
+  have hab : a - 1 < b + 1 := by linarith [h.lt]
+  have hD : IsOpen (Ioo (a - 1) (b + 1) ×ˢ B) := isOpen_Ioo.prod h.isOpen
+  have hDb : Bornology.IsBounded (Ioo (a - 1) (b + 1) ×ˢ B) := isBounded_Ioo_prod h.isBounded
+  let K : ℝ × (ℝ × W) → ℝ × W := fun p =>
+    Φ (max p.1 (timeOf a b p.2.1)) (χ (clampA a b p.2.1, p.2.2))
+  have hK : Continuous K := h.continuous.comp
+    ((continuous_fst.max ((continuous_timeOf a b).comp
+      (continuous_fst.comp continuous_snd))).prodMk (h.continuous_chart.comp
+      (((continuous_clampA a b).comp (continuous_fst.comp continuous_snd)).prodMk
+        (continuous_snd.comp continuous_snd))))
+  let A₁ : ℝ × W → ℝ × W := fun u => Φ 1 (χ (clampA a b u.1, u.2))
+  have hA₁ : Continuous A₁ := h.continuous_comp continuous_const
+    (((continuous_clampA a b).comp continuous_fst).prodMk continuous_snd)
+  have h0 : EqOn (collarMap Φ χ a b) (fun u => K (0, u)) (Ioo (a - 1) (b + 1) ×ˢ B) :=
+    fun u _ => by simp only [collarMap, K, max_eq_right (timeOf_nonneg a b u.1)]
+  have h1 : EqOn (fun u => K (1, u)) A₁ (Ioo (a - 1) (b + 1) ×ˢ B) := fun u hu => by
+    simp only [K, A₁, max_eq_left (timeOf_le_one h.lt.le (Ioo_subset_Icc_self hu.1))]
+  have hwall : ∀ u : ℝ × W, u.2 ∈ closure B → u.1 ∉ Ioo a b → A₁ u ≠ 0 := by
+    intro u hw hu
+    rcases le_or_gt u.1 a with hle | hlt
+    · simp only [A₁, clampA_of_le h.lt.le hle]; exact h.oneLo _ hw
+    · have hge : b ≤ u.1 := not_lt.1 fun hb => hu ⟨hlt, hb⟩
+      simp only [A₁, clampA_of_ge h.lt.le hge]; exact h.oneHi _ hw
+  show brouwerDegree _ (Ioo (a - 1) (b + 1) ×ˢ B) 0 = _
+  rw [brouwerDegree_congr_on h0, brouwerDegree_eq_of_homotopyOn hD hDb hK.continuousOn ?_,
+    brouwerDegree_congr_on h1]
+  · rw [← brouwerDegree_subset_of_zeros_subset (isOpen_Ioo.prod h.isOpen) hD
+      (prod_mono (Ioo_subset_Ioo (by linarith : a - 1 ≤ a) (by linarith : b ≤ b + 1))
+        subset_rfl) hDb
+      hA₁.continuousOn fun u hu hz => ?_]
+    · refine brouwerDegree_congr_on fun u hu => ?_
+      simp only [A₁, clampA_of_mem (Ioo_subset_Icc_self hu.1)]
+    · rw [closure_Ioo_prod hab] at hu
+      by_cases hα : u.1 ∈ Ioo a b
+      · refine ⟨hα, ?_⟩
+        by_contra hw
+        exact h.corner 1 ⟨zero_le_one, le_rfl⟩ _ (clampA_mem h.lt.le _) _
+          ⟨hu.2, by rwa [h.isOpen.interior_eq]⟩ hz
+      · exact absurd hz (hwall u hu.2 hα)
+  · intro t ht u hu
+    rcases frontier_Ioo_prod hab u hu with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · exact h.corner _ ⟨le_max_of_le_left ht.1, max_le ht.2 (timeOf_le_one h.lt.le h1)⟩ _
+        (clampA_mem h.lt.le _) _ h2
+    · have hK1 : K (t, u) = A₁ u := by
+        simp only [K, A₁, timeOf_eq_one h.lt.le h1, max_eq_right ht.2]
+      rw [hK1]
+      refine hwall u h2 fun hα => ?_
+      rcases h1 with h1 | h1 <;> rw [h1] at hα <;> linarith [hα.1, hα.2, h.lt]
+
+/-- **The relative collar identity**: if `Φ 1` has no zeros on the two walls, the degree of
+`Φ 0 ∘ χ` on the cell plus the degrees of the two slab homotopies is the degree of `Φ 1 ∘ χ` on
+the cell. -/
+theorem collar_identity_rel (h : CollarHypRel Φ χ a b B) :
+    brouwerDegree (fun u => Φ 0 (χ u)) (Ioo a b ×ˢ B) 0 +
+      brouwerDegree (slabLo Φ χ a) (Ioo (a - 1) a ×ˢ B) 0 +
+      brouwerDegree (slabHi Φ χ b) (Ioo b (b + 1) ×ˢ B) 0 =
+      brouwerDegree (fun u => Φ 1 (χ u)) (Ioo a b ×ˢ B) 0 := by
+  rw [← brouwerDegree_collarMap_eq_add h, brouwerDegree_collarMap_eq_one h]
 
 /-! ### Splitting and pairing the slabs -/
 
 omit [NormedSpace ℝ W] [FiniteDimensional ℝ W] in
 /-- The slab homotopy over the wall `α = b` has no zeros on the frontier of the slab. -/
-theorem slabHi_ne_zero_of_frontier (h : CollarHyp Φ χ a b B) {u : ℝ × W}
+theorem slabHi_ne_zero_of_frontier (h : CollarHypRel Φ χ a b B) {u : ℝ × W}
     (hu : u ∈ frontier (Ioo b (b + 1) ×ˢ B)) : slabHi Φ χ b u ≠ 0 := by
   rcases frontier_Ioo_prod (by linarith : b < b + 1) u hu with ⟨h1, h2⟩ | ⟨h1 | h1, h2⟩
   · exact h.corner _ ⟨by linarith [h1.1], by linarith [h1.2]⟩ _ ⟨h.lt.le, le_rfl⟩ _ h2
   · simp only [slabHi, h1, sub_self]; exact h.wallHi _ h2
-  · simp only [slabHi, h1, add_sub_cancel_left]; exact h.one _ ⟨h.lt.le, le_rfl⟩ _ h2
+  · simp only [slabHi, h1, add_sub_cancel_left]; exact h.oneHi _ h2
 
 omit [NormedSpace ℝ W] [FiniteDimensional ℝ W] in
 /-- The slab homotopy over the wall `α = a` has no zeros on the frontier of the slab. -/
-theorem slabLo_ne_zero_of_frontier (h : CollarHyp Φ χ a b B) {u : ℝ × W}
+theorem slabLo_ne_zero_of_frontier (h : CollarHypRel Φ χ a b B) {u : ℝ × W}
     (hu : u ∈ frontier (Ioo (a - 1) a ×ˢ B)) : slabLo Φ χ a u ≠ 0 := by
   rcases frontier_Ioo_prod (by linarith : a - 1 < a) u hu with ⟨h1, h2⟩ | ⟨h1 | h1, h2⟩
   · exact h.corner _ ⟨by linarith [h1.2], by linarith [h1.1]⟩ _ ⟨le_rfl, h.lt.le⟩ _ h2
-  · simp only [slabLo, h1, sub_sub_cancel]; exact h.one _ ⟨le_rfl, h.lt.le⟩ _ h2
+  · simp only [slabLo, h1, sub_sub_cancel]; exact h.oneLo _ h2
   · simp only [slabLo, h1, sub_self]; exact h.wallLo _ h2
 
 omit [NormedSpace ℝ W] [FiniteDimensional ℝ W] in
-theorem CollarHyp.continuous_slabHi (h : CollarHyp Φ χ a b B) : Continuous (slabHi Φ χ b) :=
+theorem CollarHypRel.continuous_slabHi (h : CollarHypRel Φ χ a b B) :
+    Continuous (slabHi Φ χ b) :=
   h.continuous_comp (continuous_fst.sub continuous_const)
     (continuous_const.prodMk continuous_snd)
 
 omit [NormedSpace ℝ W] [FiniteDimensional ℝ W] in
-theorem CollarHyp.continuous_slabLo (h : CollarHyp Φ χ a b B) : Continuous (slabLo Φ χ a) :=
+theorem CollarHypRel.continuous_slabLo (h : CollarHypRel Φ χ a b B) :
+    Continuous (slabLo Φ χ a) :=
   h.continuous_comp (continuous_const.sub continuous_fst)
     (continuous_const.prodMk continuous_snd)
+
+omit [NormedSpace ℝ W] [FiniteDimensional ℝ W] in
+theorem CollarHyp.continuous_slabHi (h : CollarHyp Φ χ a b B) : Continuous (slabHi Φ χ b) :=
+  h.toRel.continuous_slabHi
+
+omit [NormedSpace ℝ W] [FiniteDimensional ℝ W] in
+theorem CollarHyp.continuous_slabLo (h : CollarHyp Φ χ a b B) : Continuous (slabLo Φ χ a) :=
+  h.toRel.continuous_slabLo
 
 /-- **Splitting a slab** along a part of the wall where the homotopy has no zeros. -/
 theorem brouwerDegree_slab_split {S : ℝ × W → ℝ × W} {c d : ℝ}

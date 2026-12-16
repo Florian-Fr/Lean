@@ -1,0 +1,91 @@
+module
+
+public import TopBounds.Attr
+public import TopComb.Index.Relations
+public import TopComb.Cohomology.Grassmann.Height
+
+@[expose] public section
+
+/-!
+# Grassmannians
+
+The oriented Grassmannian `G̃r_k(ℝ^n)` of oriented `k`-planes in `ℝ^n` (TauCeti's
+`finiteOrientedGrassmannian k n`) with the free involution that reverses the orientation
+(`VectorBundleOrientationCover.deck`), as a ℤ/2-space by the action
+`TopComb.Geometry.grassmannOrientationSigns k n`. Its orbit space is the Grassmannian `Gr_k(ℝ^n)`
+(`TopComb.Geometry.grassmann_orientation_principal`), and the characteristic class of the double
+cover `G̃r_k(ℝ^n) → Gr_k(ℝ^n)` is the first Stiefel–Whitney class `w₁(γ_k)` of the tautological
+bundle (`TopComb.Geometry.grassmannOrientationClass`).
+
+* `oriented-grassmannian.z2.coind`: `coind G̃r_k(ℝ^n) ≥ n - k` for `k ≥ 1`, by an odd map from
+  `S^{n-k}` that rotates the last vector of a frame.
+* `grassmannian.ht`: `ht G̃r_k(ℝ^n) ≥ n - k`, that is, `w₁(γ_k)^{n-k} ≠ 0` in
+  `H^{n-k}(Gr_k(ℝ^n); 𝔽₂)`; and some class in `H¹(Gr_k(ℝ^n); 𝔽₂)` has nonzero powers up to the
+  larger of `k` and `n - k`. The exact heights (R. E. Stong, 1982) are not formalized.
+
+The statements fix the rank `k = a + 1` and the dimension `n = a + (d + 1)`, so that `n - k = d`.
+-/
+
+namespace TopBounds.Grassmannian
+
+open TopComb TopComb.Geometry TauCeti
+
+/-! ### The coindex of the oriented Grassmannian -/
+
+/-- **The oriented Grassmannian has ℤ/2-coindex at least its corank**: there is an equivariant
+map from `S^d` to `G̃r_{a+1}(ℝ^{a+d+1})` with orientation reversal, so
+`coind G̃r_k(ℝ^n) ≥ n - k`. -/
+@[topbounds "oriented-grassmannian.z2.coind"]
+theorem le_coind (a d : ℕ) :
+    letI := grassmannOrientationSigns ⟨a + 1, a.succ_pos⟩ (a + (d + 1))
+    (d : WithBot ℕ∞) ≤ Z2.coind (finiteOrientedGrassmannian ⟨a + 1, a.succ_pos⟩ (a + (d + 1))) :=
+  letI := grassmannOrientationSigns ⟨a + 1, a.succ_pos⟩ (a + (d + 1))
+  ((Z2.coindexGE_ofInvolution_iff VectorBundleOrientationCover.deck_deck).mpr
+    (grassmann_orientation_coindex a d)).le_coind
+
+/-- **The oriented Grassmannian has ℤ/2-coindex at least its corank**, for the orientation-reversing
+involution (`TopComb.CoindexGE`, an odd map from `S^d`). -/
+@[topbounds "oriented-grassmannian.z2.coind"]
+theorem coindexGE (a d : ℕ) :
+    CoindexGE (VectorBundleOrientationCover.deck :
+      finiteOrientedGrassmannian ⟨a + 1, a.succ_pos⟩ (a + (d + 1)) ≃ₜ _) d :=
+  grassmann_orientation_coindex a d
+
+/-! ### The height of the tautological bundle -/
+
+/-- **The orientation cover of the Grassmannian has height at least its corank**:
+`ht G̃r_k(ℝ^n) ≥ n - k`, that is, `w₁(γ_k)^{n-k} ≠ 0` in `H^{n-k}(Gr_k(ℝ^n); 𝔽₂)`. -/
+@[topbounds "grassmannian.ht"]
+theorem heightGE (a d : ℕ) :
+    letI := grassmannOrientationSigns ⟨a + 1, a.succ_pos⟩ (a + (d + 1))
+    Z2.HeightGE (finiteOrientedGrassmannian ⟨a + 1, a.succ_pos⟩ (a + (d + 1))) d :=
+  letI := grassmannOrientationSigns ⟨a + 1, a.succ_pos⟩ (a + (d + 1))
+  Z2.CoindexGE.heightGE_of_cover (grassmann_orientation_principal _ _)
+    ((Z2.coindexGE_ofInvolution_iff VectorBundleOrientationCover.deck_deck).mpr
+      (grassmann_orientation_coindex a d))
+
+/-- **The orientation cover of the Grassmannian has height at least its corank**, for the
+numerical height: `ht G̃r_k(ℝ^n) ≥ n - k`. -/
+@[topbounds "grassmannian.ht"]
+theorem le_ht (a d : ℕ) :
+    letI := grassmannOrientationSigns ⟨a + 1, a.succ_pos⟩ (a + (d + 1))
+    (d : WithBot ℕ∞) ≤ Z2.ht (finiteOrientedGrassmannian ⟨a + 1, a.succ_pos⟩ (a + (d + 1))) :=
+  letI := grassmannOrientationSigns ⟨a + 1, a.succ_pos⟩ (a + (d + 1))
+  (heightGE a d).le_ht
+
+/-- **Powers of `w₁(γ_k)`**: on `Gr_k(ℝ^n)`, `k ≥ 1`, the class `w₁(γ_k)` of the tautological
+bundle has `w₁^{j+1} ≠ 0` for `j < n - k` (`Height.power w j` is `w^{j+1}`). -/
+@[topbounds "grassmannian.ht"]
+theorem power_ne_zero (r : ℕ+) (n j : ℕ) (hj : j < n - r.val) :
+    Height.power (grassmannOrientationClass r n) j ≠ 0 :=
+  grassmann_orientation_powers r n j hj
+
+/-- **A degree-one class of large height**: for `0 < k < n` some class `w ∈ H¹(Gr_k(ℝ^n); 𝔽₂)`
+has `w^{j+1} ≠ 0` for all `j < max k (n - k)` (the class `w₁(γ_k)`, or its image under the
+duality `Gr_k(ℝ^n) ≅ Gr_{n-k}(ℝ^n)`). -/
+@[topbounds "grassmannian.ht"]
+theorem exists_power_ne_zero (k n : ℕ) (hk : 0 < k) (hn : k < n) :
+    ∃ w : Height.H (RGr k n) 1, ∀ j, j < max k (n - k) → Height.power w j ≠ 0 :=
+  real_grassmannian_degree_one_powers k n hk hn
+
+end TopBounds.Grassmannian

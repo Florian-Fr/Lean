@@ -5,7 +5,8 @@ project:
   name: "Geodesic complexity in Lean"
   description: >-
     Lean 4 formalization of arXiv:2508.19362: geodesic motion planning rules, geodesic complexity,
-    the lower bound by families of embedded simplices, and the lower bound for the flat torus.
+    the lower bound by families of embedded simplices, the lower bound for the flat torus, the
+    unfolding of face walks of convex polyhedra and the convexity of property ⋆.
   authors:
     - "AI coding agents under the direction of Florian Frick"
   responsible_maintainers:
@@ -20,7 +21,7 @@ sources:
     id: "arXiv:2508.19362"
     type: "article"
     location: >-
-      Version 4. Definitions 1.1-1.8, 2.1-2.4, 2.8 and 2.9, Theorem 2.1, Lemmas 2.1, 2.6 and 3.1,
+      Version 4. Definitions 1.1-1.8 and 2.1-2.9, Theorem 2.1, Lemmas 2.1, 2.2, 2.5, 2.6 and 3.1,
       and the lower bound for the flat torus of Section 3.1.
     relationship: "formalizes"
     author_endorsement: "participated"
@@ -38,9 +39,9 @@ classification:
 
 status:
   scope: >-
-    Definitions 1.1–1.8, 2.1–2.4, 2.8 and 2.9, Theorem 2.1, Lemmas 2.1, 2.6, 3.1 and the
-    flat-torus bound of Section 3.1; Theorem 1.1 and the geometry of polyhedral surfaces are not
-    formalized.
+    Definitions 1.1–1.8 and 2.1–2.9, Theorem 2.1, Lemmas 2.1, 2.2, 2.5, 2.6, 3.1 and the
+    flat-torus bound of Section 3.1; Theorem 1.1, Lemmas 2.3, 2.4, 2.7, 2.8, Algorithms 1 and 2
+    and the geometry of polyhedral surfaces are not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -59,6 +60,12 @@ status:
       sorry_count: 0
     - declaration: "GeodesicComplexity.lemma_2_1"
       file: "GeodesicComplexity/SimplexEmbedding.lean"
+      sorry_count: 0
+    - declaration: "GeodesicComplexity.lemma_2_2"
+      file: "GeodesicComplexity/Unfolding.lean"
+      sorry_count: 0
+    - declaration: "GeodesicComplexity.lemma_2_5"
+      file: "GeodesicComplexity/StarConvex.lean"
       sorry_count: 0
     - declaration: "GeodesicComplexity.torus_planner_card"
       file: "GeodesicComplexity/TorusBound.lean"
@@ -86,7 +93,12 @@ fidelity:
     subset Y of any real normed space and every k >= 0. Hypothesis (c)(i) of Theorem 2.1 allows
     any injective vertex map from Delta_i to a facet of Delta_{i+1}. The covering statement of
     Definition 2.8 assumes P nonempty, as the paper implicitly does; this convention is
-    confirmed by the author.
+    confirmed by the author. A walk unfolding (Definition 2.6) is a family of isometric
+    embeddings, one for each term of the walk, rather than one map on the union of the faces;
+    consecutive maps glue to a homeomorphism of F_i ∪ F_{i+1} onto its image. This reading is
+    confirmed by the author. Property ⋆ (Definition 2.7) is read in order along the segment: it
+    runs through f(F_0), ..., f(F_n) in this order, with breakpoints on the shared edges. This
+    reading is confirmed by the author.
 
 review:
   status: "agent-reviewed"
@@ -146,6 +158,35 @@ alignment:
       lean: "lemma_2_6"
       module: "GeodesicComplexity/Voronoi.lean"
       status: "proved"
+    - source: "Convex polyhedra, Definitions 2.5 and 2.6"
+      lean: >-
+        Convex.IsPolytope, IsPolygonFace, IsPolyhedronEdge, FacesAdjacent, IsFaceWalk,
+        IsFacePath, IsWalkUnfolding, TopComb.HingeEmbedding
+      module: "GeodesicComplexity/Unfolding.lean"
+      status: "defined"
+      note: >-
+        Faces and edges are the exposed subsets spanning a plane or a line. A walk unfolding is a
+        family of isometric embeddings, one for each term of the walk; consecutive maps glue to a
+        homeomorphism of F_i ∪ F_{i+1} onto its image. This reading is confirmed by the author.
+    - source: "Lemma 2.2"
+      lean: "lemma_2_2, existsUnique_walkUnfolding, TopComb.existsUnique_hingeEmbedding"
+      module: "GeodesicComplexity/Unfolding.lean"
+      status: "proved"
+      note: >-
+        The step from one face to the next, TopComb.existsUnique_hingeEmbedding in
+        lib/TopComb/Convex/Unfolding.lean, holds for exposed faces of any compact convex set in a
+        real inner product space.
+    - source: "Definition 2.7"
+      lean: "HasStar, edgeImage"
+      module: "GeodesicComplexity/StarConvex.lean"
+      status: "defined"
+      note: >-
+        Read in order along the segment from f(p) to f(q): it runs through f(F_0), ..., f(F_n) in
+        this order, with breakpoints on the shared edges. This reading is confirmed by the author.
+    - source: "Lemma 2.5"
+      lean: "lemma_2_5, hasStar_of_mem_convexHull"
+      module: "GeodesicComplexity/StarConvex.lean"
+      status: "proved"
     - source: "Definitions 2.3 and 2.4"
       lean: "T, S, D, AffineIndependent"
       module: "GeodesicComplexity/SimplexEmbedding.lean"
@@ -183,8 +224,11 @@ alignment:
       note: >-
         Needs the intrinsic metric, geodesics and cut loci of polyhedral surfaces, which neither
         Mathlib nor the library provides.
-    - source: "Lemmas 2.2-2.5, 2.7, 2.8, Definitions 2.5-2.7, Algorithms 1-2"
+    - source: "Lemmas 2.3, 2.4, 2.7, 2.8, Algorithms 1-2"
       status: "not-formalized"
-      note: "Geometry of polyhedral surfaces and the cut locus algorithm."
+      note: >-
+        Lemmas 2.3 and 2.4 concern geodesics on a polyhedral surface, Lemma 2.7 the cut locus as a
+        Voronoi diagram, and Lemma 2.8 and the algorithms rest on Lemma 2.7; they belong to the
+        plan for Theorem 1.1.
     - source: "Conjectures C.1-C.4"
       status: "open"

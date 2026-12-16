@@ -75,6 +75,71 @@ each. -/
 #guard_msgs (whitespace := lax) in
 #print axioms GeodesicComplexity.lemma_2_6
 
+#check GeodesicComplexity.lemma_2_2
+/-- info: 'GeodesicComplexity.lemma_2_2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.lemma_2_2
+
+#check GeodesicComplexity.existsUnique_walkUnfolding
+/-- info: 'GeodesicComplexity.existsUnique_walkUnfolding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.existsUnique_walkUnfolding
+
+#check GeodesicComplexity.FacesAdjacent.existsUnique
+/-- info: 'GeodesicComplexity.FacesAdjacent.existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.FacesAdjacent.existsUnique
+
+#check GeodesicComplexity.IsPolygonFace
+/-- info: 'GeodesicComplexity.IsPolygonFace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.IsPolygonFace
+
+#check GeodesicComplexity.IsPolyhedronEdge
+/-- info: 'GeodesicComplexity.IsPolyhedronEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.IsPolyhedronEdge
+
+#check GeodesicComplexity.FacesAdjacent
+/-- info: 'GeodesicComplexity.FacesAdjacent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.FacesAdjacent
+
+#check GeodesicComplexity.IsFaceWalk
+/-- info: 'GeodesicComplexity.IsFaceWalk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.IsFaceWalk
+
+#check GeodesicComplexity.IsFacePath
+/-- info: 'GeodesicComplexity.IsFacePath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.IsFacePath
+
+#check GeodesicComplexity.IsWalkUnfolding
+/-- info: 'GeodesicComplexity.IsWalkUnfolding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.IsWalkUnfolding
+
+#check GeodesicComplexity.lemma_2_5
+/-- info: 'GeodesicComplexity.lemma_2_5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.lemma_2_5
+
+#check GeodesicComplexity.hasStar_of_mem_convexHull
+/-- info: 'GeodesicComplexity.hasStar_of_mem_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.hasStar_of_mem_convexHull
+
+#check GeodesicComplexity.HasStar
+/-- info: 'GeodesicComplexity.HasStar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.HasStar
+
+#check GeodesicComplexity.edgeImage
+/-- info: 'GeodesicComplexity.edgeImage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.edgeImage
+
 #check GeodesicComplexity.lemma_3_1
 /-- info: 'GeodesicComplexity.lemma_3_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

@@ -27,6 +27,18 @@ each. -/
 
 #check MetricReconstruction.IsRegularTriangle
 
+#check MetricReconstruction.SO2
+
+#check MetricReconstruction.rotation
+
+#check MetricReconstruction.A3
+
+#check MetricReconstruction.SO2ModA3
+
+#check TopComb.QuotientJoin
+
+#check TopComb.Examples.Sphere
+
 #check MetricReconstruction.karcherFun
 
 #check MetricReconstruction.remarkA2X
@@ -745,6 +757,105 @@ info: 'MetricReconstruction.proposition_5_3_circle_chordal_critical' depends on 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms MetricReconstruction.proposition_5_3_circle_chordal_critical
+
+#check MetricReconstruction.image_ofSphere_mem_vietorisRipsLe_sqrt_three
+
+/--
+info: 'MetricReconstruction.image_ofSphere_mem_vietorisRipsLe_sqrt_three' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.image_ofSphere_mem_vietorisRipsLe_sqrt_three
+
+#check MetricReconstruction.image_toSphere_mem_vietorisRipsLe_two_pi_div_three
+
+/--
+info: 'MetricReconstruction.image_toSphere_mem_vietorisRipsLe_two_pi_div_three' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.image_toSphere_mem_vietorisRipsLe_two_pi_div_three
+
+#check MetricReconstruction.nonempty_angSphere_isometryEquiv_geoSphere
+
+/--
+info: 'MetricReconstruction.nonempty_angSphere_isometryEquiv_geoSphere' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.nonempty_angSphere_isometryEquiv_geoSphere
+
+#check MetricReconstruction.theorem_5_4_circle
+
+/--
+info: 'MetricReconstruction.theorem_5_4_circle' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.theorem_5_4_circle
+
+#check MetricReconstruction.theorem_5_4_circle_chordal
+
+/--
+info: 'MetricReconstruction.theorem_5_4_circle_chordal' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.theorem_5_4_circle_chordal
+
+#check MetricReconstruction.orbitSpaceHomeomorph
+
+/--
+info: 'MetricReconstruction.orbitSpaceHomeomorph' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.orbitSpaceHomeomorph
+
+#check MetricReconstruction.remark_5_5_orbitSpace
+
+/--
+info: 'MetricReconstruction.remark_5_5_orbitSpace' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.remark_5_5_orbitSpace
+
+#check MetricReconstruction.remark_5_5_join
+
+/--
+info: 'MetricReconstruction.remark_5_5_join' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.remark_5_5_join
+
+#check MetricReconstruction.joinOrbitSpaceHomeomorph
+
+/--
+info: 'MetricReconstruction.joinOrbitSpaceHomeomorph' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.joinOrbitSpaceHomeomorph
+
+#check MetricReconstruction.theorem_5_4_circle_join
+
+/--
+info: 'MetricReconstruction.theorem_5_4_circle_join' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.theorem_5_4_circle_join
+
+#check MetricReconstruction.theorem_5_4_circle_chordal_join
+
+/--
+info: 'MetricReconstruction.theorem_5_4_circle_chordal_join' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.theorem_5_4_circle_chordal_join
 
 #check MetricReconstruction.exists_cap
 

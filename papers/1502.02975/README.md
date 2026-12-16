@@ -39,6 +39,9 @@ machine-readable form.
 | Lemma 5.6 for `j = 2^t + 1`, `t ≥ 2` (`deg φ̃ ≡ 4 mod 8`) | `lemma_5_6_two_pow_add_one` | [`StandardDegree.lean`](GHRTopology/StandardDegree.lean) |
 | Lemma 5.7 (Kummer) | `lemma_5_7` | [`TwoPowPlusOne.lean`](GHRTopology/TwoPowPlusOne.lean) |
 | proof of Theorem 5.1, `2·C(2^t + 1, 2^{t−1})` is not divisible by `8` | `not_eight_dvd_two_mul_choose` | [`TwoPowPlusOne.lean`](GHRTopology/TwoPowPlusOne.lean) |
+| Proposition 7.1 (Ramos), zeros of `Φ` are equipartitions | `proposition_7_1` | [`RamosTestMap.lean`](GHRTopology/RamosTestMap.lean) |
+| Proposition 7.1, the bound `Δ(j, k) ≤ d` | `proposition_7_1_massDelta` | [`RamosTestMap.lean`](GHRTopology/RamosTestMap.lean) |
+| Proposition 7.3 (Ramos), antipodality of `Φ` | `proposition_7_3` | [`RamosTestMap.lean`](GHRTopology/RamosTestMap.lean) |
 | Example 7.7, Lemma 7.6 fails for `(1, 3)` | `example_7_7` | [`RamosExample.lean`](GHRTopology/RamosExample.lean) |
 | Example 7.7, the map and its zeros | `exampleMap_isNDPL`, `exampleMap_isSymmetricBoundaryZeros`, `exampleMap_isAntipodalLast`, `exampleMap_zeros`, `exampleMap_topLid_zeros` | [`RamosExample.lean`](GHRTopology/RamosExample.lean) |
 
@@ -51,11 +54,8 @@ formalized; the only result that uses it, the remark after Theorem 5.1, follows 
 `Δ(2^t, 2) = 3·2^{t−1}` of the library. Section 6 (Theorems 6.1 and 6.3, Corollary 6.2, Lemma 6.4
 and the claim on the cohomological dimension of `Z_{d,k}`) needs Bredon-type equivariant cohomology,
 Smith theory, Poincaré–Lefschetz duality and a nerve lemma for the type-`B` partition lattice, none
-of which is available in Mathlib or the library. Propositions 7.1 and 7.3 describe the
-configuration space and the test map of Ramos's paper (which need a unique bisector of the first
-mass in every direction); Example 7.7 does not use them. Definition 7.2 is formalized only in the
-case used by Lemma 7.6 (`IsAntipodalLast`). Lemma 7.6 does not hold in general (Example 7.7); it is
-stated as a definition. Section 8 discusses other papers and has no numbered results.
+of which is available in Mathlib or the library. Lemma 7.6 does not hold in general (Example 7.7);
+it is stated as a definition. Section 8 discusses other papers and has no numbered results.
 
 ## Definitions
 
@@ -82,7 +82,12 @@ stated as a definition. Section 8 discusses other papers and has no numbered res
 | pseudomanifold `T` of Definition 7.4 | `Triangulation`, `face`, `openFace` | [`RamosLemma.lean`](GHRTopology/RamosLemma.lean) |
 | Definition 7.4, NDPL maps | `IsPL`, `IsNondegenerate`, `IsNDPL` | [`RamosLemma.lean`](GHRTopology/RamosLemma.lean) |
 | Definition 7.5, symmetric for boundary zeros | `IsSymmetricBoundaryZeros`, `RPrimeZero` | [`RamosLemma.lean`](GHRTopology/RamosLemma.lean) |
-| Definition 7.2, antipodal in the last component | `IsAntipodalLast` | [`RamosLemma.lean`](GHRTopology/RamosLemma.lean) |
+| `B^{n_1} × ⋯ × B^{n_k}`, the inclusion `B^m ⊆ B^{d−1} → S^{d−1}`, the normals `x_i` | `BallPt`, `ballProd`, `hemi`, `ramosNormal` | [`RamosTestMap.lean`](GHRTopology/RamosTestMap.lean) |
+| bisecting hyperplanes, unique bisectors in every direction, `H(x_i)` | `TopComb.MassPartition.IsBisector`, `TopComb.MassPartition.HasUniqueBisectors`, `TopComb.MassPartition.bisector` | [`MassPartition/Bisector.lean`](../../lib/TopComb/MassPartition/Bisector.lean) |
+| closed orthants `⋂ H^{α_i}(x_i)`, the maps `ψ`, `U`, `U^{⊕j} ∘ ψ` and the test map `Φ` of Ramos | `closedOrthant`, `ramosPsi`, `walshU`, `ramosPsiU`, `ramosTestMap` | [`RamosTestMap.lean`](GHRTopology/RamosTestMap.lean) |
+| Definition 7.2, antipodal maps and antipodality matrices | `IsAntipodalIn`, `IsAntipodal`, `IsAntipodalityMatrix` | [`RamosTestMap.lean`](GHRTopology/RamosTestMap.lean) |
+| the antipodality matrices of Proposition 7.3 | `ramosMatrix`, `ramosMatrixU` | [`RamosTestMap.lean`](GHRTopology/RamosTestMap.lean) |
+| antipodality of the last component on `(B^p)^q_≤` (Definition 7.2 as used in Lemma 7.6) | `IsAntipodalLast` | [`RamosLemma.lean`](GHRTopology/RamosLemma.lean) |
 | Lemma 7.6 (Ramos), as a proposition | `Lemma_7_6` | [`RamosLemma.lean`](GHRTopology/RamosLemma.lean) |
 | the map and triangulation of Example 7.7 | `exampleMap`, `exampleTriangulation` | [`RamosExample.lean`](GHRTopology/RamosExample.lean) |
 
@@ -135,6 +140,25 @@ paper's degrees are defined up to sign; the Lean statements hold for every pair 
 product, modelled on `ℝ^{(2^k−1)j−1}`. Both are simply connected for `d ≥ 3` and
 `(2^k − 1)j ≥ 3`, hence orientable (`TopComb.SphereDegree.nonempty_orientation_spherePow`,
 `TopComb.SphereDegree.nonempty_orientation_testSphere`).
+
+**The test map of Ramos.** A point of `B^{n_1} × ⋯ × B^{n_k}` (`ballProd n`) is a tuple `x` of
+vectors `x i` of Euclidean `n_i`-space of norm at most `1`. With `n_i ≤ d − 1`, `hemi d (x i)` is
+the vector `(x_i, 0, …, 0, √(1 − ‖x_i‖²))` of the unit sphere of `ℝ^d` (`ramosNormal d x i`):
+`B^{n_i}` sits in the first coordinates of `B^{d−1}`, which is the upper hemisphere of `S^{d−1}`. A
+hyperplane `⟪y, u⟫ = a` bisects `μ` if its closed half-spaces `H^0 = {⟪y, u⟫ ≥ a}` and
+`H^1 = {⟪y, u⟫ ≤ a}` have the same measure; for a mass and `u ≠ 0` one exists, and `bisector μ u` is
+a chosen one, the unique one under the hypothesis `HasUniqueBisectors μ`; Section 7 assumes this for
+the first mass, and so does `proposition_7_3`. `H(x_i)` is the hyperplane with normal
+`ramosNormal d x i` and offset `bisector (μ 0) (ramosNormal d x i)`, `μ 0` being the first mass.
+`ramosPsi μ n x l α` is the measure `μ_l(H^{α_1}(x_1) ∩ ⋯ ∩ H^{α_k}(x_k))` (`closedOrthant`),
+`walshU v i` is `∑_α (−1)^{⟨i, α⟩} v_α`, `ramosPsiU` is `U^{⊕j} ∘ ψ` with components indexed by
+`(l, i) ∈ [j] × (ℤ/2)^k`, and `ramosTestMap` is `Φ`, its components with `i ≠ 0`, a map to
+`U_k^{⊕j} = ℝ^{[j] × ((ℤ/2)^k ∖ {0})}`. In Definition 7.2, maps are functions on all of
+`ℝ^{n_1} × ⋯ × ℝ^{n_k}` with values in `ℝ^ι`; `IsAntipodalIn f p q a` says that `f` is continuous on
+`B^{n_1} × ⋯ × B^{n_k}` and that `f_p(x_1, …, −x_q, …, x_k) = (−1)^a f_p(x)` whenever `‖x_q‖ = 1`.
+`IsAntipodalityMatrix f A` says that `f` is antipodal in every component `p` with respect to every
+ball `q` with antipodality `A p q`, and `IsAntipodal f` that some antipodality exists for each `p`
+and `q` (`isAntipodal_iff_exists_isAntipodalityMatrix`).
 
 **NDPL maps.** A point of `(ℝ^p)^q` is a `q`-tuple of vectors of Euclidean `p`-space (`Pt p q`),
 indexed from `0`, so that `x (q-1)` is the paper's `x_q`. A map `r : (B^p)^q_≤ → ℝ^{pq}` is a
@@ -226,6 +250,18 @@ the computed value `±2·C(2^{t−1}, 2^{t−2})` have the common residue `4 mod
 (`lemma_5_6_two_pow_add_one`), which is what the proof of Theorem 5.1 uses. This correction is
 confirmed by the author.
 
+**Proposition 7.1.** `proposition_7_1` holds for every first mass, with `H(x_i)` given by the
+chosen bisector `bisector (μ 0) (ramosNormal d x i)`, and both propositions hold for all
+`n_1, …, n_k ≤ d − 1`, without the condition `∑ n_i = (2^k − 1)j − k`. The printed map `ψ` reads
+`μ_1(⋂_i H^{α_i}(x_1)), …, μ_j(⋂_i H^{α_i}(x_k))`, and the printed Proposition 7.1 reads `x ∈ ℝ^d`;
+the formalization uses the intended `μ_l(⋂_i H^{α_i}(x_i))` for the `l`-th mass and
+`x ∈ B^{n_1} × ⋯ × B^{n_k}`. This reading is confirmed by the author. The last sentence, "if
+`Φ(x) = 0`, then `Δ(j, k) ≤ d`", is read as: if the test map of any `j` masses on `ℝ^d` whose
+first mass has unique bisectors has a zero in `B^{n_1} × ⋯ × B^{n_k}`, then `Δ(j, k) ≤ d`
+(`proposition_7_1_massDelta`, through
+`TopComb.MassPartition.massEquipartPropK_of_hasUniqueBisectors`). This reading is confirmed by the
+author.
+
 **Definition 7.4.** The paper defines NDPL maps on a pseudomanifold `T` triangulating
 `(B^p)^q_≤`. `Triangulation` encodes `T` as a finite family of `pq`-simplices in some `ℝ^d` that
 intersect in common faces, with every `(pq-1)`-face in at most two of them, and a map from their
@@ -295,6 +331,11 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   on the slice (`SliceReference.lean`, `TopComb.MassPartition.brouwerDegree_sliceRef_eq`) and the
   signed count `[m, k]_{q=−1}` (`SignedCount.lean`), on TauCeti's local degrees
   (`localDegree_eq_sum_localIndex`, `localIndex_comap_eq_sign_det`) and Mathlib's Brouwer degree;
+* `TopComb/MassPartition/Bisector.lean`: bisecting hyperplanes of a mass, the continuity of the
+  bisector under uniqueness (`TopComb.MassPartition.HasUniqueBisectors.continuousOn_bisector`)
+  and the reduction to masses with unique bisectors
+  (`TopComb.MassPartition.massEquipartPropK_of_hasUniqueBisectors`), with the continuity of
+  half-space masses of `MassPartition/HalfSpace.lean`, for Propositions 7.1 and 7.3;
 * Mathlib's convex hulls, affine independence and Euclidean spaces for Section 7
   ([`RamosLemma.lean`](GHRTopology/RamosLemma.lean)).
 
@@ -309,8 +350,8 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also builds, audits and replays the
-ten library modules listed in the script (the `W_k` scheme, the reductions, the equivariant
-extension, the degrees on products of spheres and the standard configuration).
+eleven library modules listed in the script (the `W_k` scheme, the reductions, the equivariant
+extension, the bisectors, the degrees on products of spheres and the standard configuration).
 [`verification.log`](verification.log) is the output of a run.
 
 ## Layout
@@ -325,6 +366,7 @@ GHRTopology/
   StandardDegree.lean    Section 5: Lemma 5.6
   TwoPowPlusOne.lean     Section 5: Theorem 5.1, Lemmas 5.5, 5.7
   RamosLemma.lean        Section 7: (B^p)^q_≤, Definitions 7.4, 7.5, Lemma 7.6 as a definition
+  RamosTestMap.lean      Section 7: Propositions 7.1, 7.3, Definition 7.2
   RamosExample.lean      Section 7: Example 7.7
 Audit.lean               statements and axiom checks
 scripts/verify.sh        verification of this package

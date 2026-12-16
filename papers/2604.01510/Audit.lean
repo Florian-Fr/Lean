@@ -32,6 +32,7 @@ axioms are exactly `propext`, `Classical.choice` and `Quot.sound`.
 #check SignRank.corollary_12
 #check SignRank.lemma_13
 #check SignRank.lemma_13_connGE
+#check SignRank.lemma_14
 #check SignRank.fact_16
 #check SignRank.HasCrossCopy
 #check SignRank.omegaDiamond
@@ -92,6 +93,26 @@ axioms are exactly `propext`, `Classical.choice` and `Quot.sound`.
 #check SignRank.theorem_21_of_le
 #check SignRank.lt_alpha
 #check SignRank.claim_23
+#check SignRank.vrT
+#check SignRank.vrTAction
+#check SignRank.vrTIncl
+#check SignRank.TFace
+#check SignRank.cover
+#check SignRank.kT
+#check SignRank.kTHomotopyEquiv
+#check SignRank.vrT_le
+#check SignRank.vrTAction_involutive
+#check SignRank.vrTAction_ne
+#check SignRank.isClosedEmbedding_vrTIncl
+#check SignRank.vrTIncl_action
+#check SignRank.biInf_cover
+#check SignRank.connGE_biInf_cover
+#check SignRank.connGE_kT
+#check SignRank.nerve_cover_eq
+#check SignRank.connGE_nerve_cover
+#check SignRank.connGE_vrT
+#check SignRank.lemma_22_vrT
+#check SignRank.lemma_22
 #check SignRank.ghdMap_action
 #check SignRank.lemma_20
 #check SignRank.theorem_17
@@ -163,6 +184,10 @@ axioms are exactly `propext`, `Classical.choice` and `Quot.sound`.
 /-- info: 'SignRank.lemma_13_connGE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms SignRank.lemma_13_connGE
+
+/-- info: 'SignRank.lemma_14' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.lemma_14
 
 /-- info: 'SignRank.fact_16' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -259,6 +284,58 @@ axioms are exactly `propext`, `Classical.choice` and `Quot.sound`.
 /-- info: 'SignRank.claim_23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms SignRank.claim_23
+
+/-- info: 'SignRank.vrT_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.vrT_le
+
+/-- info: 'SignRank.vrTAction_involutive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.vrTAction_involutive
+
+/-- info: 'SignRank.vrTAction_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.vrTAction_ne
+
+/-- info: 'SignRank.isClosedEmbedding_vrTIncl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.isClosedEmbedding_vrTIncl
+
+/-- info: 'SignRank.vrTIncl_action' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.vrTIncl_action
+
+/-- info: 'SignRank.biInf_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.biInf_cover
+
+/-- info: 'SignRank.connGE_biInf_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.connGE_biInf_cover
+
+/-- info: 'SignRank.connGE_kT' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.connGE_kT
+
+/-- info: 'SignRank.nerve_cover_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.nerve_cover_eq
+
+/-- info: 'SignRank.connGE_nerve_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.connGE_nerve_cover
+
+/-- info: 'SignRank.connGE_vrT' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.connGE_vrT
+
+/-- info: 'SignRank.lemma_22_vrT' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.lemma_22_vrT
+
+/-- info: 'SignRank.lemma_22' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.lemma_22
 
 /-- info: 'SignRank.ghdMap_action' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

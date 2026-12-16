@@ -5,11 +5,12 @@
 
 The paper's results are formalized: Corollary 3, Theorem 4 and the closing remarks, together with
 Theorem 1 (Mabillard–Wagner), which the paper cites, and the background statements it recalls: the
-affine case and the case `d = 1` of the introduction, the theorem of Volovikov and Sarkaria, and
-Özaydin's Lemma 2.1 on fixed points. Lemma 2 (Özaydin), which the paper also cites and the formal
-proofs do not use, is listed under "Not formalized". The package also contains later
-strengthenings of the counterexample by Avvakumov, Mabillard, Skopenkov and Wagner and by
-Avvakumov, Karasev and Skopenkov (see "Beyond the paper").
+affine case and the case `d = 1` of the introduction, the theorem of Volovikov and Sarkaria,
+Özaydin's Lemma 2.1 on fixed points, and Matoušek's Lemma 6.2.2 on equivariant maps into highly
+connected spaces. Lemma 2 (Özaydin), which the paper also cites and the formal proofs do not use, is
+listed under "Not formalized". The package also contains later strengthenings of the counterexample
+by Avvakumov, Mabillard, Skopenkov and Wagner and by Avvakumov, Karasev and Skopenkov (see "Beyond
+the paper").
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -33,11 +34,11 @@ in machine-readable form.
 | Introduction, the case `d = 1` | `topTverberg_one` | [`Background.lean`](TverbergCounterexamples/Background.lean) |
 | Proof of Corollary 3, Özaydin's Lemma 2.1 (cited) | `ozaydin_fixed_point`, `TopComb.exists_fixed_mem_SW_of_isPGroup` | [`Background.lean`](TverbergCounterexamples/Background.lean), [`Basic/PGroupFixed.lean`](../../lib/TopComb/Basic/PGroupFixed.lean) |
 | After Corollary 3, Volovikov and Sarkaria (cited) | `volovikov_sarkaria`, `not_corollary_3_of_isPrimePow` | [`Background.lean`](TverbergCounterexamples/Background.lean) |
+| After Corollary 3, Matoušek's Lemma 6.2.2 (cited), simplicial and CW complexes | `matousek_equivariant_map`, `matousek_equivariant_map_cw`, `TopComb.GIndex.nonempty_equivariantMap_of_isConnBelow`, `TopComb.CellAction.nonempty_equivariantMap_of_isConnBelow` | [`Background.lean`](TverbergCounterexamples/Background.lean), [`Index/GIndexExtension.lean`](../../lib/TopComb/Index/GIndexExtension.lean), [`CellAction/EquivariantExtension.lean`](../../lib/TopComb/CellAction/EquivariantExtension.lean) |
 
-**Not formalized:** Lemma 2 (Özaydin's Sylow reduction; cited and not used by the formal proofs)
-and Matoušek's Lemma 6.2.2 cited after Corollary 3, both of which need equivariant obstruction
-theory for free `G`-CW complexes; the informal remark on generic affine subspaces after
-Corollary 3.
+**Not formalized:** Lemma 2 (Özaydin's Sylow reduction; cited and not used by the formal proofs),
+which needs the primary equivariant obstruction class in `H^d_G(X; π_{d−1}(Y))` and its transfer
+to the Sylow subgroups; the informal remark on generic affine subspaces after Corollary 3.
 
 ## Definitions
 
@@ -48,9 +49,14 @@ Corollary 3.
 | simplex `Δ_N`, `W_r^{⊕d}`, its unit sphere, `𝔖_r`-maps | `TopComb.Simplex`, `TopComb.W`, `TopComb.SW`, `TopComb.tupAct`, `TopComb.IsSrMap` | [`Basic/Defs.lean`](../../lib/TopComb/Basic/Defs.lean) |
 | simplicial complexes, intersecting face images | `TopComb.Cx`, `TopComb.ImagesMeet` | [`Prescribable/Defs.lean`](../../lib/TopComb/Prescribable/Defs.lean) |
 | almost `r`-embedding | `TopComb.IsAlmostEmb` | [`Tverberg/AlmostEmbedding.lean`](../../lib/TopComb/Tverberg/AlmostEmbedding.lean) |
+| simplicial complex, its realization and dimension | `AbstractSimplicialComplex`, `AbstractSimplicialComplex.Realization`, `AbstractSimplicialComplex.dimension` | Mathlib `AlgebraicTopology/SimplicialComplex/Basic.lean`; TauCeti `AlgebraicTopology/SimplicialComplex/Realization/Basic.lean`, `…/Dimension.lean` |
+| free simplicial `𝔖_r`-action | `AbstractSimplicialComplex.IsSimplicialAction`, `AbstractSimplicialComplex.realizationMulAction`, `IsFreeAction` | [`SimplicialQuotient.lean`](../../lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/SimplicialQuotient.lean), [`EquivariantHomotopy.lean`](../../lib/Vendor/PaperLib/Topology/BorsukUlam/EquivariantHomotopy.lean) |
+| CW complex, its open cells | `Topology.CWComplex`, `Topology.RelCWComplex.Finite`, `Topology.RelCWComplex.cell`, `Topology.RelCWComplex.openCell` | Mathlib `Topology/CWComplex/Classical/Basic.lean`, `…/Finite.lean` |
+| `(n−1)`-connected space, equivariant map | `TopologicalSpace.IsConnBelow n`, `EquivariantMap` | [`GroupComplexity.lean`](../../lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/GroupComplexity.lean), [`EquivariantHomotopy.lean`](../../lib/Vendor/PaperLib/Topology/BorsukUlam/EquivariantHomotopy.lean) |
 
 **Library encodings.** The encodings are the library's (`TopComb`, `Prescribable/Defs.lean`),
-except the first two.
+except the first two, which are the package's, and the last four, which are Mathlib's, TauCeti's
+and those of the vendored PaperLib.
 
 **Topological Tverberg conjecture.** It is stated in the first paragraph of the paper. For all
 `r ≥ 2`, `d ≥ 1`, `TopTverberg` is `TopComb.TopTverbergConjecture` (`topTverbergConjecture_iff`).
@@ -68,6 +74,17 @@ factors, and `S(W_r^{⊕d})` is its unit sphere `SW r d`. An `𝔖_r`-map is `Is
 
 **Almost embeddings.** A continuous map `F : Δ_N → ℝ^d` with `F(σ₁) ∩ ⋯ ∩ F(σ_r) = ∅` for any `r`
 pairwise disjoint faces is an almost `r`-embedding, `TopComb.IsAlmostEmb r F`.
+
+**Free `𝔖_r`-complexes.** Matoušek's Lemma 6.2.2 is stated in two forms. In
+`matousek_equivariant_map`, an `n`-dimensional, finite, free `𝔖_r`-complex is a simplicial complex
+`K` on a finite vertex type on which `𝔖_r` acts simplicially (`K.IsSimplicialAction`) and freely on
+the realization `|K|` (`IsFreeAction` for `K.realizationMulAction`), with `K.dimension = n`, as in
+Matoušek's Lemma 6.2.2. In `matousek_equivariant_map_cw`, it is a finite Hausdorff CW complex `E` on
+which `𝔖_r` acts by homeomorphisms carrying open `m`-cells onto open `m`-cells, with only the
+identity carrying an open cell onto itself, and which has `n`-cells and no cells of dimension above
+`n`. In both, an `(n−1)`-connected `𝔖_r`-space is a space `Y` with an action by homeomorphisms
+(`ContinuousConstSMul`) and `TopologicalSpace.IsConnBelow n Y`, which says that `Y` is nonempty and
+`π_k(Y)` is trivial for `k < n`; for `n = 0` it says only that `Y` is nonempty.
 
 ## Differences from the paper
 
@@ -130,8 +147,11 @@ This package requires [`lib/`](../../lib/README.md) and
 * from the library, `TopComb/MW/`: `MWPosInput` and its proof `TopComb.mwPosInput`;
 * from the library, for the background statements: `TopComb.affine_tverberg`
   (`Tverberg/Constraints/Affine.lean`), `TopComb.van_kampen_flores_general`
-  (`Tverberg/VanKampenFlores.lean`), `TopComb.TopPrescribableAt.mono` (`Prescribable/Exact.lean`)
-  and `TopComb.exists_fixed_mem_SW_of_isPGroup` (`Basic/PGroupFixed.lean`);
+  (`Tverberg/VanKampenFlores.lean`), `TopComb.TopPrescribableAt.mono` (`Prescribable/Exact.lean`),
+  `TopComb.exists_fixed_mem_SW_of_isPGroup` (`Basic/PGroupFixed.lean`),
+  `TopComb.GIndex.nonempty_equivariantMap_of_isConnBelow` (`Index/GIndexExtension.lean`) and
+  `TopComb.CellAction.nonempty_equivariantMap_of_isConnBelow`
+  (`CellAction/EquivariantExtension.lean`);
 * from 2612.02152, `AdmissiblePrescribable/Results/Existence.lean`:
   `AdmissiblePrescribable.exists_srMap_PiK_SW` (the `𝔖_r`-map of Corollary 3), and Theorem 4.3
   with its codimension-2 inputs.
@@ -144,14 +164,14 @@ lake build                      # this package and the packages it requires
 scripts/verify.sh               # build, axiom audit, kernel replay of this package's modules
 ```
 
-`scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
-(the statement of every result and a `#print axioms` guard for each), and replays the modules
-of this package through Lean's kernel with `leanchecker`. The packages it requires have their own
-checks (`../../lib/scripts/verify.sh`, `../2612.02152/scripts/verify.sh`). With the library's
-proof of `MWPosInput` in the import closure, the kernel replay of `AKS.lean` and the run of
-`Audit.lean` come close to the default memory-map limit (about 64,850 of 65,530 maps); see the
-[repository README](../../README.md) if they fail. [`verification.log`](verification.log) is the
-output of a run.
+`scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean) (the
+statement of every result and a `#print axioms` guard for each), and replays the modules of this
+package through Lean's kernel with `leanchecker`. The packages it requires have their own checks
+(`../../lib/scripts/verify.sh`, `../2612.02152/scripts/verify.sh`). With the library's proof of
+`MWPosInput` in the import closure, the run of `Audit.lean` and the kernel replay of `AKS.lean` each
+use about 41,000 memory maps at their peak, below the default limit of 65,530; see the [repository
+README](../../README.md) if they fail. [`verification.log`](verification.log) is the output of a
+run.
 
 ## Layout
 
@@ -159,7 +179,8 @@ output of a run.
 TverbergCounterexamples/Defs.lean      the deleted product K^{×r}_{Δ(2)}, the conjecture TopTverberg
 TverbergCounterexamples/Results.lean   the results of the paper
 TverbergCounterexamples/Background.lean
-                                       background: affine case, d = 1, Volovikov–Sarkaria, Lemma 2.1
+                                       background: affine case, d = 1, Volovikov–Sarkaria,
+                                       Lemma 2.1, Lemma 6.2.2
 TverbergCounterexamples/Counterexample.lean, AKS.lean, IntegerAlmostEmbedding.lean
                                        beyond the paper: MW14 Thm 7, AMSW and AKS
 Audit.lean                             statements and axiom checks

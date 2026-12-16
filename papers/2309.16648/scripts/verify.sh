@@ -77,12 +77,11 @@ riemann_modules=(
   TopComb.Riemannian.Jung.NormalBall
   TopComb.Riemannian.Jung.FirstVariation
   TopComb.Riemannian.Jung.Hinge
-  TopComb.Riemannian.Jung.SphereModel
   TopComb.Riemannian.Jung.Dekster
-  TopComb.Riemannian.Jung.DeksterPos
   TopComb.Riemannian.Jung.ModelSpace
   TopComb.Riemannian.Jung.ModelHinge
   TopComb.Riemannian.Jung.DeksterModel
+  TopComb.Riemannian.Jung.DeksterPos
   HausdorffGH.Jung
   TopComb.Riemannian.FlatTorus
   HausdorffGH.FlatTorus

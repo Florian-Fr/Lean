@@ -1,7 +1,7 @@
 module
 
 public import VietorisThickening.OpenCover
-public import TopComb.Nerve.LevelN
+public import TopComb.Nerve.LevelNSharp
 public import TopComb.MetricThickening.RealizationComplex
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Homotopy
 public import TauCeti.Topology.Homotopy.HomotopyGroup.BasepointChange
@@ -23,6 +23,10 @@ contraction of Proposition 4.4 keeps supports within a finite set on each closed
 the compact set of points supported in a finite set the barycentric map is a closed embedding
 (`continuous_toRealization`). The comparison theorem of `TopComb.Nerve.LevelN` then gives
 bijections on `π_k`.
+
+Lemma 5.1 (`lemma_5_1`, `lemma_5_1_mulEquiv`) compares `π_k(𝒱^m(𝒰))` with `π_k` of the nerve of the
+cover `(M̃_{U i})` of Proposition 4.4 for `0 ≤ k ≤ n − 1`, by the comparison theorem of
+`TopComb.Nerve.LevelNSharp`.
 -/
 
 noncomputable section
@@ -337,36 +341,39 @@ section Lemma51
 
 variable {X : Type u} [MetricSpace X] {ι : Type u} {U : ι → Set X} {hU : ⋃ i, U i = univ}
 
-/-- **Lemma 5.1**, for `2 ^ k + 1 ≤ n`. Let `𝒰` be a cover of `X` by nonempty bounded open sets, and
-`1 − 1/n < p < 1`. Then `π_k(𝒱^m(𝒰), μ)` is in bijection with `π_k` of the realization of the
-nerve of the cover `(M̃_{U i})` at the vertex of any `M̃_{U i}` containing `μ`. -/
+/-- **Lemma 5.1.** Let `𝒰` be a cover of `X` by nonempty bounded open sets, `n ≥ 1`,
+`1 − 1/n < p < 1`, and let the sets `M̃_{U i}` be built with any admissible radii. Then for
+`0 ≤ k ≤ n − 1`, `π_k(𝒱^m(𝒰), μ)` is in bijection with `π_k` of the realization of the nerve of
+the cover `(M̃_{U i})` at the vertex of any `M̃_{U i}` containing `μ`. -/
 theorem lemma_5_1 (hUo : ∀ i, IsOpen (U i)) (hB : ∀ i, Bornology.IsBounded (U i)) {n : ℕ}
     {p : ℝ} (hpn : 1 - 1 / (n : ℝ) < p) (hp1 : p < 1)
-    (hne : ∀ i, (U i).Nonempty) (k : ℕ) (hk : 2 ^ k + 1 ≤ n)
-    {μ : Thickening U hU} {i₀ : ι} (hμ : μ ∈ mTildeOpen U hU hUo p i₀) :
+    {r : ι → FiniteProbability X → ℝ} (hr : ∀ i, IsAdmissibleRadius (U i) p (r i))
+    (hne : ∀ i, (U i).Nonempty) (k : ℕ) (hk : k + 1 ≤ n)
+    {μ : Thickening U hU} {i₀ : ι} (hμ : μ ∈ mTildeOpen U hU r i₀) :
     Nonempty (HomotopyGroup (Fin k) (Thickening U hU) μ ≃
       HomotopyGroup (Fin k)
-        (nerve (mTildeOpen U hU hUo p) (nonempty_mTildeOpen hUo hne)).Realization
+        (nerve (mTildeOpen U hU r) (nonempty_mTildeOpen r hne)).Realization
         (TopComb.Nerve.nerveVertex _ _ (TopComb.Nerve.singleton_mem_nerve _ _ hμ))) := by
-  have P := proposition_4_4 (hU := hU) hUo hB ((Nat.le_add_left 1 _).trans hk) hpn hp1
-  exact TopComb.Nerve.nonempty_equiv_homotopyGroup_nerve (hW := nonempty_mTildeOpen hUo hne)
+  have P := proposition_4_4 (hU := hU) hUo hB ((Nat.le_add_left 1 _).trans hk) hpn hp1 hr
+  exact TopComb.Nerve.nonempty_equiv_homotopyGroup_nerve_sharp _ (nonempty_mTildeOpen r hne)
     P.1 (fun y => mem_iUnion.mp (P.2.1.symm ▸ mem_univ y)) (Fin k) (by rwa [Fintype.card_fin])
     (fun τ hτ hτn h => (P.2.2.2.2.2 τ hτ hτn).2 h) hμ
 
-/-- **Lemma 5.1** in positive dimensions, for `2 ^ k + 1 ≤ n`: the bijection is a group
+/-- **Lemma 5.1** in positive dimensions `1 ≤ k + 1 ≤ n − 1`: the bijection is a group
 isomorphism. -/
 theorem lemma_5_1_mulEquiv (hUo : ∀ i, IsOpen (U i)) (hB : ∀ i, Bornology.IsBounded (U i))
     {n : ℕ} {p : ℝ} (hpn : 1 - 1 / (n : ℝ) < p) (hp1 : p < 1)
-    (hne : ∀ i, (U i).Nonempty) (k : ℕ) (hk : 2 ^ (k + 1) + 1 ≤ n)
-    {μ : Thickening U hU} {i₀ : ι} (hμ : μ ∈ mTildeOpen U hU hUo p i₀) :
+    {r : ι → FiniteProbability X → ℝ} (hr : ∀ i, IsAdmissibleRadius (U i) p (r i))
+    (hne : ∀ i, (U i).Nonempty) (k : ℕ) (hk : k + 2 ≤ n)
+    {μ : Thickening U hU} {i₀ : ι} (hμ : μ ∈ mTildeOpen U hU r i₀) :
     Nonempty (HomotopyGroup (Fin (k + 1)) (Thickening U hU) μ ≃*
       HomotopyGroup (Fin (k + 1))
-        (nerve (mTildeOpen U hU hUo p) (nonempty_mTildeOpen hUo hne)).Realization
+        (nerve (mTildeOpen U hU r) (nonempty_mTildeOpen r hne)).Realization
         (TopComb.Nerve.nerveVertex _ _ (TopComb.Nerve.singleton_mem_nerve _ _ hμ))) := by
-  have P := proposition_4_4 (hU := hU) hUo hB ((Nat.le_add_left 1 _).trans hk) hpn hp1
-  exact TopComb.Nerve.nonempty_mulEquiv_homotopyGroup_nerve (hW := nonempty_mTildeOpen hUo hne)
+  have P := proposition_4_4 (hU := hU) hUo hB ((Nat.le_add_left 1 _).trans hk) hpn hp1 hr
+  exact TopComb.Nerve.nonempty_mulEquiv_homotopyGroup_nerve_sharp _ (nonempty_mTildeOpen r hne)
     P.1 (fun y => mem_iUnion.mp (P.2.1.symm ▸ mem_univ y)) (Fin (k + 1))
-    (by rwa [Fintype.card_fin])
+    (by rw [Fintype.card_fin]; omega)
     (fun τ hτ hτn h => (P.2.2.2.2.2 τ hτ hτn).2 h) hμ
 
 end Lemma51

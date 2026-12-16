@@ -1,5 +1,6 @@
 import TopComb.Spaces.Staircase
 import TopComb.AKS.DeletedProduct
+import TopComb.AKS.Ozaydin
 
 /-! Public statements and their transitive axioms. -/
 
@@ -67,6 +68,14 @@ info: 'TopComb.Staircase.Theta_mem_realization' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Staircase.Theta_mem_realization
 
+#check TopComb.AKS.exists_srMap_X_of_staircase
+/--
+info: 'TopComb.AKS.exists_srMap_X_of_staircase' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.AKS.exists_srMap_X_of_staircase
+
 #check TopComb.AKS.exists_srMap_X_offDiag_of_not_isPrimePow
 /--
 info: 'TopComb.AKS.exists_srMap_X_offDiag_of_not_isPrimePow' depends on axioms:
@@ -90,3 +99,35 @@ info: 'TopComb.AKS.exists_srMap_X_SW_of_not_isPrimePow' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.AKS.exists_srMap_X_SW_of_not_isPrimePow
+
+#check TopComb.Staircase.IsFace.card_add_le
+/--
+info: 'TopComb.Staircase.IsFace.card_add_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Staircase.IsFace.card_add_le
+
+#check TopComb.AKS.exists_srMap_Wne_of_card_le
+/--
+info: 'TopComb.AKS.exists_srMap_Wne_of_card_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.AKS.exists_srMap_Wne_of_card_le
+
+#check TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow_of_one_le
+/--
+info: 'TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow_of_one_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow_of_one_le
+
+#check TopComb.AKS.exists_srMap_X_SW_of_not_isPrimePow_of_one_le
+/--
+info: 'TopComb.AKS.exists_srMap_X_SW_of_not_isPrimePow_of_one_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.AKS.exists_srMap_X_SW_of_not_isPrimePow_of_one_le

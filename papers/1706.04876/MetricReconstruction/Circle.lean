@@ -638,6 +638,33 @@ theorem proposition_5_3_circle_chordal_lt (hE : Module.finrank ℝ E = 2) {c : �
     exact (chord_lt_iff hc0.le hc2 _ _).mpr (hτ.2 x hx y hy)
 
 open scoped Classical in
+/-- A face of `VR_≤(S¹; √3)` for the chordal metric is a face of `VR_≤(S¹; 2π/3)` for the
+geodesic metric. -/
+theorem image_ofSphere_mem_vietorisRipsLe_sqrt_three :
+    ∀ σ ∈ vietorisRipsLe (Metric.sphere (0 : E) 1) √3,
+      σ.image AngSphere.ofSphere ∈ vietorisRipsLe (AngSphere E) (2 * π / 3) := by
+  intro σ hσ
+  refine ⟨hσ.1.image _, ?_⟩
+  simp only [Finset.mem_image]
+  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+  rw [← two_mul_arcsin_sqrt_three]
+  exact (chord_le_iff (sqrt_nonneg 3) sqrt_three_le_two x y).mp (hσ.2 x hx y hy)
+
+open scoped Classical in
+/-- A face of `VR_≤(S¹; 2π/3)` for the geodesic metric is a face of `VR_≤(S¹; √3)` for the
+chordal metric. -/
+theorem image_toSphere_mem_vietorisRipsLe_two_pi_div_three :
+    ∀ τ ∈ vietorisRipsLe (AngSphere E) (2 * π / 3),
+      τ.image AngSphere.toSphere ∈ vietorisRipsLe (Metric.sphere (0 : E) 1) √3 := by
+  intro τ hτ
+  refine ⟨hτ.1.image _, ?_⟩
+  simp only [Finset.mem_image]
+  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+  refine (chord_le_iff (sqrt_nonneg 3) sqrt_three_le_two _ _).mpr ?_
+  rw [two_mul_arcsin_sqrt_three]
+  exact hτ.2 x hx y hy
+
+open scoped Classical in
 /-- The set `W` for the circle with the chordal metric: the laws of `VR^m_≤(S¹; √3)` whose
 support is a regular triangle. -/
 def circleWChordal : Set (ComplexThickening (vietorisRipsLe (Metric.sphere (0 : E) 1) √3)) :=
@@ -654,29 +681,12 @@ theorem proposition_5_3_circle_chordal_critical (hE : Module.finrank ℝ E = 2) 
       ∀ x, (e.invFun x).1 =
         ComplexThickening.diracMap (singleton_mem_vietorisRipsLe (sqrt_nonneg 3)) x := by
   classical
-  have hc2 : √3 ≤ 2 := sqrt_three_le_two
-  have h3 : (0 : ℝ) ≤ √3 := sqrt_nonneg 3
-  have hKL : ∀ σ ∈ vietorisRipsLe (Metric.sphere (0 : E) 1) √3,
-      σ.image AngSphere.ofSphere ∈ vietorisRipsLe (AngSphere E) (2 * π / 3) := by
-    intro σ hσ
-    refine ⟨hσ.1.image _, ?_⟩
-    simp only [Finset.mem_image]
-    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
-    rw [← two_mul_arcsin_sqrt_three]
-    exact (chord_le_iff h3 hc2 x y).mp (hσ.2 x hx y hy)
-  have hLK : ∀ τ ∈ vietorisRipsLe (AngSphere E) (2 * π / 3),
-      τ.image AngSphere.toSphere ∈ vietorisRipsLe (Metric.sphere (0 : E) 1) √3 := by
-    intro τ hτ
-    refine ⟨hτ.1.image _, ?_⟩
-    simp only [Finset.mem_image]
-    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
-    refine (chord_le_iff h3 hc2 _ _).mpr ?_
-    rw [two_mul_arcsin_sqrt_three]
-    exact hτ.2 x hx y hy
-  let h₀ := (chordAngleHomeomorph hKL hLK).subtype (p := fun μ => μ ∉ circleWChordal)
+  let h₀ := (chordAngleHomeomorph (image_ofSphere_mem_vietorisRipsLe_sqrt_three (E := E))
+    image_toSphere_mem_vietorisRipsLe_two_pi_div_three).subtype (p := fun μ => μ ∉ circleWChordal)
     (q := fun μ => μ ∉ circleW) fun μ => by
       change ¬ IsRegularTriangle _ ↔ ¬ IsRegularTriangle _
-      rw [show (chordAngleHomeomorph hKL hLK μ).1.weights.support =
+      rw [show (chordAngleHomeomorph (image_ofSphere_mem_vietorisRipsLe_sqrt_three (E := E))
+          image_toSphere_mem_vietorisRipsLe_two_pi_div_three μ).1.weights.support =
         μ.1.weights.support.image AngSphere.ofSphere from FiniteProbability.support_map _ _]
   obtain ⟨e₀, h₁, h₂⟩ := proposition_5_3_circle_critical hE
   refine ⟨(h₀.toHomotopyEquiv.trans e₀).trans AngSphere.homeomorph.toHomotopyEquiv,

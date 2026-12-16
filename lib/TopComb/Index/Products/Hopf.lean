@@ -17,7 +17,8 @@ Corollaries of the Borsuk–Ulam theorem for products of spheres (`Products.exis
 * `ramos_mixed`: a map `S^p × S^q → ℝ^a × ℝ^b × ℝ^c`, `p + q = a + b + c`, odd in both variables on
   the first block, in the first variable only on the second block and in the second variable only
   on the third block, has a zero when `p - b` and `q - c` have disjoint binary digits.
-* `Conf₂ X`, `Conf₂.swap`, `hopf_conf₂`: Hopf's theorem with the first sphere replaced by the
+* `Conf₂ X`, `Conf₂.swap` (with `Conf₂.swap_involutive`, `Conf₂.continuous_swap`,
+  `Conf₂.swap_ne`), `hopf_conf₂`: Hopf's theorem with the first sphere replaced by the
   ordered configuration space of two distinct points of `X`, given an equivariant map from
   the sphere.
 
@@ -242,6 +243,16 @@ abbrev Conf₂ (X : Type*) := {p : X × X // p.1 ≠ p.2}
 
 /-- The involution of the ordered configuration space. -/
 def Conf₂.swap {X : Type*} (p : Conf₂ X) : Conf₂ X := ⟨p.val.swap, p.property.symm⟩
+
+theorem Conf₂.swap_involutive (X : Type*) : Function.Involutive (Conf₂.swap (X := X)) :=
+  fun _ => rfl
+
+theorem Conf₂.continuous_swap (X : Type*) [TopologicalSpace X] :
+    Continuous (Conf₂.swap (X := X)) :=
+  (_root_.continuous_swap.comp continuous_subtype_val).subtype_mk _
+
+theorem Conf₂.swap_ne {X : Type*} (p : Conf₂ X) : Conf₂.swap p ≠ p := fun h =>
+  p.2 (congrArg (fun q : Conf₂ X => q.1.2) h)
 
 /-- **Hopf's theorem on a configuration space** (Corollary 7 of arXiv:2109.05985). If `m` and `q`
 share no binary digit `1` and there is a continuous map `e : Sᵐ → Conf₂ X` with

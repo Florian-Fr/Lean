@@ -5,13 +5,13 @@
 
 The sign complex framework of Sections 2, 3 and 5 is formalized: Lemma 1 and Corollary 2, the
 universality of sign complexes (Lemmas 10, 15, Claim 24), Definition 25, Theorem 26, Proposition 6
-and the chain (3), with Fact 16, the background results Proposition 11, Corollary 12 and Lemma 13,
-the lower bound for Gap Hamming Distance of Section 4 (Theorems 3, 4, Lemma 5 and the remark after
-it, Theorem 17, Lemma 18, Definition 19, Lemma 20, Theorem 21, Claim 23), and from Sections 6 and 7
-Theorem 27, Lemma 28, Theorem 29, Lemmas 30, 31, Theorem 32, Lemma 35, the index half of
-Proposition 34, Proposition 8, Questions 7, 9, 37, Conjecture 39, the implication from Question 9
-to Conjecture 39 and Theorem 38. The other results are listed under "Not formalized". The first
-inequality of Theorem 26 is stated in a corrected form; see "Differences from the paper".
+and the chain (3), with Fact 16, the background results Proposition 11, Corollary 12 and Lemmas 13
+and 14, the lower bound for Gap Hamming Distance of Section 4 (Theorems 3, 4, Lemma 5 and the remark
+after it, Theorem 17, Lemma 18, Definition 19, Lemma 20, Theorem 21, Lemma 22, Claim 23), and from
+Sections 6 and 7 Theorem 27, Lemma 28, Theorem 29, Lemmas 30, 31, Theorem 32, Lemma 35, the index
+half of Proposition 34, Proposition 8, Questions 7, 9, 37, Conjecture 39, the implication from
+Question 9 to Conjecture 39 and Theorem 38. The other results are listed under "Not formalized". The
+first inequality of Theorem 26 is stated in a corrected form; see "Differences from the paper".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -38,12 +38,14 @@ machine-readable form.
 | Proposition 11 (Matoušek, cited) | `proposition_11` | [`Background.lean`](SignRank/Background.lean) |
 | Corollary 12 | `corollary_12` | [`Background.lean`](SignRank/Background.lean) |
 | Lemma 13, nerve lemma (cited) | `lemma_13`, `lemma_13_connGE` | [`Background.lean`](SignRank/Background.lean) |
+| Lemma 14, connectivity nerve lemma (Björner, cited) | `lemma_14` | [`Background.lean`](SignRank/Background.lean) |
 | Lemma 15 and the remark before it | `lemma_15`, `lemma_15_exists` | [`Universality.lean`](SignRank/Universality.lean) |
 | Fact 16 | `fact_16` | [`GHDUpper.lean`](SignRank/GHDUpper.lean) |
 | Theorem 17, weak bound | `theorem_17` | [`GHD.lean`](SignRank/GHD.lean) |
 | Lemma 18 (cited) | `lemma_18`, `lemma_18_cube` | [`Rips.lean`](SignRank/Rips.lean) |
 | Lemma 20 | `lemma_20` | [`GHD.lean`](SignRank/GHD.lean) |
 | Theorem 21 (Bendersky–Grbić, cited) | `theorem_21`, `theorem_21_of_le` | [`Rips.lean`](SignRank/Rips.lean) |
+| Lemma 22, a highly connected subcomplex of `VR(Q_n, k)` | `lemma_22`, `lemma_22_vrT` | [`Subcomplex.lean`](SignRank/Subcomplex.lean) |
 | Claim 23 | `claim_23`, `lt_alpha` | [`Rips.lean`](SignRank/Rips.lean) |
 | Claim 24 | `claim_24` | [`Universality.lean`](SignRank/Universality.lean) |
 | Dual sign rank after Definition 25 | `omegaDiamond_faces` | [`VC.lean`](SignRank/VC.lean) |
@@ -62,12 +64,11 @@ machine-readable form.
 | Conjecture 39, as a definition | `conjecture_39` | [`Questions.lean`](SignRank/Questions.lean) |
 | Question 9 implies Conjecture 39 (Section 7) | `question_9_imp_conjecture_39` | [`Questions.lean`](SignRank/Questions.lean) |
 
-**Not formalized:** Lemma 14 (Björner, cited) and Lemma 22, which the proof of Lemma 5 here does not
-use; Theorem 33 (Warren, cited) and the sign rank half of Proposition 34, which need real algebraic
-geometry; Theorem 36 (Adiprasito–Avvakumov–Karasev, cited), which the proof of Proposition 8 does
-not use; the cited sign rank lower bounds of Forster and of Alon–Frankl–Rödl; Section 6.3 (Stolz,
-Singh, Matsushita, cited); and the remarks of the introduction and of Section 7 on parameter regimes
-and computational complexity.
+**Not formalized:** Theorem 33 (Warren, cited) and the sign rank half of Proposition 34, which need
+real algebraic geometry; Theorem 36 (Adiprasito–Avvakumov–Karasev, cited), which the proof of
+Proposition 8 does not use; the cited sign rank lower bounds of Forster and of Alon–Frankl–Rödl;
+Section 6.3 (Stolz, Singh, Matsushita, cited); and the remarks of the introduction and of Section 7
+on parameter regimes and computational complexity.
 
 ## Definitions
 
@@ -91,6 +92,9 @@ and computational complexity.
 | `GHD_k^n` | `ghd` | [`Defs.lean`](SignRank/Defs.lean) |
 | cube `[0, 1]ⁿ`, `[-1, 1]ⁿ`, faces, `r`-skeleton | `Set.Icc 0 1`, `TopComb.Polytope.cube`, `TopComb.Polytope.CubeFace`, `TopComb.Polytope.skeleton` | [`Polytope/Cube.lean`](../../lib/TopComb/Polytope/Cube.lean), [`Polytope/Skeleton.lean`](../../lib/TopComb/Polytope/Skeleton.lean) |
 | `VR(Q_n, k)` (Definition 19), its involution | `vr`, `vrAction`, `TopComb.HammingVR.vr` | [`Rips.lean`](SignRank/Rips.lean), [`Rips/Hamming.lean`](../../lib/TopComb/Rips/Hamming.lean) |
+| `VR^t(Q_n, k)` (proof of Lemma 22), its involution and inclusion | `vrT`, `vrTAction`, `vrTIncl` | [`Subcomplex.lean`](SignRank/Subcomplex.lean) |
+| the cover `𝒞` by the `U(F) = VR(Q_n, k)\|_F`, `F` a `t`-face | `TFace`, `cover` | [`Subcomplex.lean`](SignRank/Subcomplex.lean) |
+| nerve `Nrv(𝒞)` of a cover | `AbstractSimplicialComplex.nerve` | [`MetricComplex.lean`](../../lib/Vendor/PaperLib/AlgebraicTopology/SimplicialComplex/MetricComplex.lean) |
 | the map `h : \|VR(Q_n, k)\| → \|S(GHD_k^n)\|` | `ghdMap` | [`GHD.lean`](SignRank/GHD.lean) |
 | the parameter `t` of Lemma 5 | `tOf` | [`GHD.lean`](SignRank/GHD.lean) |
 | `𝓡(A)`, `𝓘(A)`, height `h(A)` | `shores`, `interFamily`, `HasChain`, `height` | [`Height.lean`](SignRank/Height.lean) |
@@ -128,7 +132,9 @@ and `k` (the library's `HammingVR.vr`); for `k < n` it is the library's flag com
 by the complement `x ↦ x̄`. The cube is `[-1, 1]ⁿ` with the involution `x ↦ -x`, the image of the
 printed `[0, 1]ⁿ` with `x ↦ 1 − x` under `x ↦ 2x − 1`. `tOf k` is the paper's `t`: the largest
 `t ≤ 2k` with `k > t/2 + 2√(t log t)`, with the natural logarithm, as in the Chernoff bound of
-Claim 23.
+Claim 23. `ℤ₂`-complexes are simplicial complexes with a free simplicial involution, as in
+Section 2; `lemma_22` gives a subcomplex of `VR(Q_n, k)` closed under the complement, with the
+inclusion of realizations a closed embedding.
 
 **Probability.** A uniformly random `N × N` sign matrix is a uniformly random element of
 `Fin N → Fin N → Bool`, and "with probability `1 − o(1)`" says that the fraction of the `2^{N²}`
@@ -170,6 +176,10 @@ reading is confirmed by the author.
 first inequality is the form `d + 1 ≤ VC(A) → d ≤ coind(S(A))`. This convention is confirmed by the
 author.
 
+**Lemma 14.** The paper states Lemma 14 for a finite cover of a CW complex by subcomplexes;
+`lemma_14` is stated for a finite simplicial complex covered by finitely many nonempty subcomplexes,
+which is the case used in the proof of Lemma 22. This version is confirmed by the author.
+
 **Fact 16.** The statement assumes `2k < n`, the range in which `GHD_k^n` is defined. This
 convention is confirmed by the author.
 
@@ -184,6 +194,11 @@ confirmed by the author.
 `n ≤ k` the sum in `α_{n,k}` is empty and the complex is a simplex, `m`-connected for every `m`
 (`connGE_vr_of_le`); `theorem_21` and `theorem_21_of_le` cover this case with the convention
 `x/0 = 0`.
+
+**Lemma 22.** The paper prints a `(1 − o_k(1))·2k`-connected complex. As for Lemma 5, `lemma_22`
+gives the term explicitly: the complex is `r`-connected with `r ≥ 2k − 2 − 4√(2k log 2k)` for all
+`k < n/2`, where `r = t − 1` and `t = tOf k` (`lemma_22_vrT`). This reading is confirmed by the
+author.
 
 **Theorem 26.** The paper prints `ω_◇(S(A))/2 ≤ VC(A)`. The Lean statement `theorem_26` has
 `ω_◇(S(A)) ≤ 2 VC(A) + 1`, which is the printed inequality for even `ω_◇(S(A))`
@@ -220,6 +235,7 @@ This package requires [`lib/`](../../lib/README.md) and
   `Radial.radial`, `Radial.expose` and `Radial.face_extend`;
 * from the library: `IndexLE`, `index`, `CoindexGE`, `Z2.ind`, `Z2.coind`, `ConnGE`,
   `ConnectedCover.coindex`, the nerve lemma `Nerve.nonempty_homotopyEquiv_realization_nerve`,
+  Björner's connectivity nerve lemma `Nerve.connGE_realization_of_nerve`,
   `simplex`, for Section 4 `VR(Q_n, k)` as `HammingVR.vr`, the cube and the connectivity of its
   skeleta (`Polytope/Cube.lean`), the equivariant extension over cube skeleta (through
   `HammingVR.coindexGE_of_connGE_carrier`), the Vietoris–Rips complexes of the Hamming cube with the
@@ -227,7 +243,7 @@ This package requires [`lib/`](../../lib/README.md) and
   and the binomial tail bound `sum_choose_Ioc_le`, and for Theorem 27, Lemmas 28 and 35 the index
   bounds through barycentric subdivisions and order complexes `indexLE_orderComplex_of_monotone` and
   `indexLE_realizationMap_of_faceMonotone`, with Lemma 28 as `orderComplexMap_comp_eq_of_commute`;
-* from the vendored PaperLib: the nerve of a cover `PreAbstractSimplicialComplex.nerve`, with
+* from the vendored PaperLib: the nerve of a cover `AbstractSimplicialComplex.nerve`, with
   provenance in [`NOTICE`](../../lib/Vendor/PaperLib/NOTICE).
 
 ## Building and checking
@@ -248,13 +264,14 @@ their own checks (`../../lib/scripts/verify.sh`, `../2609.10402/scripts/verify.s
 
 ```
 SignRank/Defs.lean             sign rank, crosspolytope realization, linear index, S(A), GHD
-SignRank/Background.lean       Proposition 11, Corollary 12, Lemma 13
+SignRank/Background.lean       Proposition 11, Corollary 12, Lemmas 13, 14
 SignRank/MainLemma.lean        Lemma 1, the remark after it, Corollary 2
 SignRank/Universality.lean     Lemmas 10, 15, Claim 24
 SignRank/VC.lean               Definition 25, Theorem 26, Proposition 6, the chain (3)
 SignRank/GHDUpper.lean         Fact 16
 SignRank/Rips.lean             Definition 19, Lemma 18, Theorem 21, Claim 23
 SignRank/GHD.lean              Lemma 20, Theorem 17, Lemma 5 and the remark after it, Theorems 4, 3
+SignRank/Subcomplex.lean       Lemma 22: the subcomplex VR^t(Q_n, k), Steps 1–3 of its proof
 SignRank/Height.lean           the intersection family 𝓘(A) and the height h(A)
 SignRank/Random.lean           Lemma 30, Theorem 29 (height bound)
 SignRank/Hadamard.lean         Lemma 31, the lower bound of Theorem 32

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build the package, audit the transitive axioms, and replay through Lean's kernel the modules of
-# this paper (nine in the package, thirty-one in the library).
+# this paper (ten in the package, thirty-two in the library).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -24,6 +24,7 @@ modules=(
   TopComb.Prescribable.Defs
   TopComb.Prescribable.Inputs
   TopComb.Convex.Kirchberger
+  TopComb.Convex.StrongGeneralPosition
   TopComb.Por.Defs
   TopComb.Por.Occurs
   TopComb.Por.Tverberg
@@ -56,6 +57,7 @@ modules=(
   ColorfulWords.Chunks
   ColorfulWords.Graph
   ColorfulWords.Universal
+  ColorfulWords.StrongPosition
 )
 for module in "${modules[@]}"; do
   CW_REPLAY_MODULE="$module" lake env lean KernelReplay.lean

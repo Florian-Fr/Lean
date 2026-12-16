@@ -32,9 +32,14 @@ results of arXiv:2205.04776 in `ColorfulWords`, and the library theorems they re
 #check ColorfulWords.corollary_17
 #check ColorfulWords.corollary_19
 #check ColorfulWords.proposition_20_tverberg
+#check TopComb.StrongGeneralPosition
+#check TopComb.FullyIndependent
+#check ColorfulWords.theorem_11
 #check TopComb.exists_isTverbergTuple_card_le
 #check TopComb.isColorfulTuple_iff_minimal
 #check TopComb.exists_subseq_isColorfulTuple_iff
+#check TopComb.exists_subset_strongGeneralPosition_fullyIndependent
+#check TopComb.LinearFullyIndependent.insert
 
 /-- info: 'ColorfulWords.proposition_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -144,6 +149,10 @@ results of arXiv:2205.04776 in `ColorfulWords`, and the library theorems they re
 #guard_msgs in
 #print axioms ColorfulWords.proposition_20_tverberg
 
+/-- info: 'ColorfulWords.theorem_11' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ColorfulWords.theorem_11
+
 /-- info: 'TopComb.exists_isTverbergTuple_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.exists_isTverbergTuple_card_le
@@ -155,3 +164,15 @@ results of arXiv:2205.04776 in `ColorfulWords`, and the library theorems they re
 /-- info: 'TopComb.exists_subseq_isColorfulTuple_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.exists_subseq_isColorfulTuple_iff
+
+/--
+info: 'TopComb.exists_subset_strongGeneralPosition_fullyIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.exists_subset_strongGeneralPosition_fullyIndependent
+
+/-- info: 'TopComb.LinearFullyIndependent.insert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.LinearFullyIndependent.insert

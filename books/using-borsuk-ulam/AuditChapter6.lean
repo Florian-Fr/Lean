@@ -85,6 +85,22 @@ info: 'UsingBorsukUlam.theorem_6_2_5' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms UsingBorsukUlam.theorem_6_2_5
 
+#check UsingBorsukUlam.theorem_6_2_6_paracompact
+/--
+info: 'UsingBorsukUlam.theorem_6_2_6_paracompact' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms UsingBorsukUlam.theorem_6_2_6_paracompact
+
+#check UsingBorsukUlam.proposition_6_2_4_v_paracompact
+/--
+info: 'UsingBorsukUlam.proposition_6_2_4_v_paracompact' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms UsingBorsukUlam.proposition_6_2_4_v_paracompact
+
 #check UsingBorsukUlam.theorem_6_2_6
 /--
 info: 'UsingBorsukUlam.theorem_6_2_6' depends on axioms:

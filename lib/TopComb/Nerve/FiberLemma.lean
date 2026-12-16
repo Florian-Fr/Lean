@@ -11,10 +11,10 @@ public import TauCeti.Order.Chain
 /-!
 # The fiber lemma
 
-* `TopComb.Nerve.exists_homotopyEquiv_orderComplexMap`: **the fiber lemma for finite posets**
-  (McCord, Quillen; Theorem 1.1 of arXiv:1005.0538): if `f : P →o Q` is a monotone map of finite
-  posets and the order complex of `f⁻¹(U_y) = {x | f x ≤ y}` is contractible for every `y`, then
-  the induced map of order complexes is a homotopy equivalence.
+* `TopComb.Nerve.exists_homotopyEquiv_orderComplexMap`: **the fiber lemma** (McCord, Quillen;
+  Theorem 1.1 of arXiv:1005.0538): if `f : P →o Q` is a monotone map from an arbitrary poset to a
+  finite poset and the order complex of `f⁻¹(U_y) = {x | f x ≤ y}` is contractible for every
+  `y`, then the induced map of order complexes is a homotopy equivalence.
 * `TopComb.Nerve.exists_homotopyEquiv_realizationMap_of_contractible_preimage`: **the simplicial
   fiber lemma** (the homotopy-equivalence part of Theorem 4.2 of arXiv:1005.0538): a simplicial
   map `φ : K → L` of finite complexes such that the preimage of every closed simplex of `L` is
@@ -28,11 +28,13 @@ public import TauCeti.Order.Chain
   and the preimage of `τ` otherwise.
 
 The poset version follows Barmak's proof (arXiv:1005.0538, §3). In the non-Hausdorff mapping
-cylinder `B(f)`, the points of `P` are removed from the top down: the points above a maximal one
-`x` form `F_{f(x)}` in `Q`, so the link of `x` is a cone with apex `f x`. The points of `Q` are
-removed from the bottom up: the points below a minimal one `y` form `f⁻¹(U_y)`, so the link of `y`
-is a join with a contractible complex. Both inclusions `|K(P)| ↪ |K(B(f))| ↩ |K(Q)|` are therefore
-homotopy equivalences. Quillen's monotone homotopy lemma (`i ≤ j ∘ f`, from the vendored
+cylinder `B(f)`, the points of the finite poset `Q` are removed from the bottom up: the points
+below a minimal one `y` form `f⁻¹(U_y)`, so the link of `y` is a join with a contractible complex;
+this needs no finiteness of `P`. The inclusion of `Q` has the retraction `B(f) → Q`, `x ↦ f x` on
+`P`, as homotopy inverse: its composite with the inclusion lies above the identity of `B(f)`.
+(For finite `P`, `TopComb.Nerve.inclusionHomotopyEquiv_range_inr` removes the points of `P` from
+the top down instead.) Both inclusions `|K(P)| ↪ |K(B(f))| ↩ |K(Q)|` are therefore homotopy
+equivalences. Quillen's monotone homotopy lemma (`i ≤ j ∘ f`, from the vendored
 `PaperLib.AbstractSimplicialComplex.orderComplexMap_homotopic_of_le`) and the two-out-of-three
 property finish the proof.
 
@@ -136,6 +138,37 @@ theorem range_fiberEmbedding (y : Q) :
   · rintro ⟨x, hx, rfl⟩
     exact ⟨⟨x, hx⟩, rfl⟩
 
+/-- A point `inr y` of `range inl ∪ inr '' A` comes from `A`. -/
+theorem mem_of_inr_mem_range_inl_union {A : Finset Q} {y : Q}
+    (h : inr f y ∈ Set.range (inl f) ∪ inr f '' ↑A) : y ∈ A := by
+  rcases h with ⟨x, hx⟩ | ⟨y', hy', hyy⟩
+  · exact absurd hx inl_ne_inr
+  · rw [(inr f).injective hyy] at hy'
+    exact hy'
+
+/-- Deleting `inr y` from `range inl ∪ inr '' A` deletes `y` from `A`. -/
+theorem range_inl_union_image_inr_diff [DecidableEq Q] (A : Finset Q) (y : Q) :
+    (Set.range (inl f) ∪ inr f '' ↑A) \ {inr f y} =
+      Set.range (inl f) ∪ inr f '' ↑(A.erase y) := by
+  ext t
+  rcases eq_inl_or_eq_inr t with ⟨x, rfl⟩ | ⟨y', rfl⟩
+  · simp only [Set.mem_sdiff, Set.mem_union, Set.mem_range, Set.mem_singleton_iff]
+    constructor
+    · rintro ⟨h, -⟩
+      exact Or.inl (h.elim id fun ⟨y'', _, hxy⟩ => absurd hxy.symm inl_ne_inr)
+    · rintro (h | ⟨y'', _, hxy⟩)
+      · exact ⟨Or.inl h, inl_ne_inr⟩
+      · exact absurd hxy.symm inl_ne_inr
+  · simp only [Set.mem_sdiff, Set.mem_union, Set.mem_range, Set.mem_image,
+      Finset.coe_erase, Set.mem_singleton_iff, (inr f).injective.eq_iff]
+    constructor
+    · rintro ⟨⟨x, hx⟩ | ⟨y'', hy'', rfl⟩, hne'⟩
+      · exact absurd hx inl_ne_inr
+      · exact Or.inr ⟨y'', ⟨hy'', hne'⟩, rfl⟩
+    · rintro (⟨x, hx⟩ | ⟨y'', ⟨hy'', hne'⟩, rfl⟩)
+      · exact absurd hx inl_ne_inr
+      · exact ⟨Or.inr ⟨y'', hy'', rfl⟩, hne'⟩
+
 /-- **Removing the points of `Q` from the bottom up.** If every fiber `f⁻¹(U_y)` has contractible
 order complex, the inclusion of the order complex of `P` into that of `P ∪ A`, for `A ⊆ Q`, is a
 homotopy equivalence (arXiv:1005.0538, proof of Theorem 1.1, second half). -/
@@ -152,30 +185,9 @@ theorem inclusionHomotopyEquiv_range_inl [DecidableEq P] [DecidableEq Q]
   obtain ⟨y, hy⟩ := Finset.exists_minimal hne
   set S : Set (MappingCylinder f) := Set.range (inl f) ∪ inr f '' ↑A with hS
   have hyS : inr f y ∈ S := Or.inr ⟨y, hy.prop, rfl⟩
-  have hmemS : ∀ y', inr f y' ∈ S → y' ∈ A := by
-    rintro y' (⟨x, hx⟩ | ⟨y'', hy'', hyy⟩)
-    · exact absurd hx inl_ne_inr
-    · rw [(inr f).injective hyy] at hy''
-      exact hy''
-  have hdel : S \ {inr f y} = Set.range (inl f) ∪ inr f '' ↑(A.erase y) := by
-    ext t
-    rcases eq_inl_or_eq_inr t with ⟨x, rfl⟩ | ⟨y', rfl⟩
-    · simp only [hS, Set.mem_sdiff, Set.mem_union, Set.mem_range, Set.mem_singleton_iff]
-      constructor
-      · rintro ⟨h, -⟩
-        exact Or.inl (h.elim id fun ⟨y'', _, hxy⟩ => absurd hxy.symm inl_ne_inr)
-      · rintro (h | ⟨y'', _, hxy⟩)
-        · exact ⟨Or.inl h, inl_ne_inr⟩
-        · exact absurd hxy.symm inl_ne_inr
-    · simp only [hS, Set.mem_sdiff, Set.mem_union, Set.mem_range, Set.mem_image,
-        Finset.coe_erase, Set.mem_singleton_iff, (inr f).injective.eq_iff]
-      constructor
-      · rintro ⟨⟨x, hx⟩ | ⟨y'', hy'', rfl⟩, hne'⟩
-        · exact absurd hx inl_ne_inr
-        · exact Or.inr ⟨y'', ⟨hy'', hne'⟩, rfl⟩
-      · rintro (⟨x, hx⟩ | ⟨y'', ⟨hy'', hne'⟩, rfl⟩)
-        · exact absurd hx inl_ne_inr
-        · exact ⟨Or.inr ⟨y'', hy'', rfl⟩, hne'⟩
+  have hmemS : ∀ y', inr f y' ∈ S → y' ∈ A := fun y' => mem_of_inr_mem_range_inl_union
+  have hdel : S \ {inr f y} = Set.range (inl f) ∪ inr f '' ↑(A.erase y) :=
+    range_inl_union_image_inr_diff A y
   -- The link of `y`: the fiber `f⁻¹(U_y)` below, the points of `A` above `y`.
   have hlink : {t | t ∈ S ∧ (t < inr f y ∨ inr f y < t)} =
       Set.range (fiberEmbedding f y) ∪ ↑((A.filter (y < ·)).image (inr f)) := by
@@ -213,35 +225,81 @@ theorem inclusionHomotopyEquiv_range_inl [DecidableEq P] [DecidableEq Q]
   rw [← hdel]
   exact inclusionHomotopyEquiv_fullSub_diff hyS
 
-/-- **The fiber lemma for finite posets** (McCord, Quillen; Theorem 1.1 of arXiv:1005.0538, with
-Barmak's proof): if `f : P →o Q` is a monotone map of finite posets such that for every `y` the
-order complex of `f⁻¹(U_y) = {x | f x ≤ y}` is contractible, then the induced map of order
-complexes is a homotopy equivalence. -/
-theorem exists_homotopyEquiv_orderComplexMap [Finite P] [Finite Q] [DecidableEq Q] (f : P →o Q)
+namespace MappingCylinder
+
+/-- The retraction of the mapping cylinder `B(f)` onto `Q`: `x ↦ f x` on `P`, the identity on
+`Q`. -/
+def retract (f : P →o Q) : MappingCylinder f →o Q where
+  toFun a := Sum.elim (⇑f) id (show P ⊕ Q from a)
+  monotone' := by
+    intro a b hab
+    rcases eq_inl_or_eq_inr a with ⟨x, rfl⟩ | ⟨y, rfl⟩ <;>
+      rcases eq_inl_or_eq_inr b with ⟨x', rfl⟩ | ⟨y', rfl⟩
+    · exact f.monotone ((inl f).le_iff_le.1 hab)
+    · exact inl_le_inr.1 hab
+    · exact absurd hab not_inr_le_inl
+    · exact (inr f).le_iff_le.1 hab
+
+theorem retract_comp_inr :
+    (retract f).comp (inr f : Q →o MappingCylinder f) = OrderHom.id :=
+  OrderHom.ext _ _ rfl
+
+theorem id_le_inr_comp_retract :
+    (OrderHom.id : MappingCylinder f →o MappingCylinder f) ≤
+      (inr f : Q →o MappingCylinder f).comp (retract f) := by
+  intro a
+  rcases eq_inl_or_eq_inr a with ⟨x, rfl⟩ | ⟨y, rfl⟩
+  · exact inl_le_inr.2 le_rfl
+  · exact le_rfl
+
+end MappingCylinder
+
+open MappingCylinder
+
+/-- **The inclusion of `Q` into the mapping cylinder** induces a homotopy equivalence of order
+complexes, for an arbitrary poset `P`: the retraction `B(f) → Q` is a homotopy inverse. -/
+theorem exists_homotopyEquiv_orderComplexMap_inr [DecidableEq P] [DecidableEq Q] :
+    ∃ e : Realization (orderComplex Q) ≃ₕ Realization (orderComplex (MappingCylinder f)),
+      ⇑e.toFun = (orderComplexMap (inr f : Q →o MappingCylinder f)).realizationMap := by
+  refine ⟨{ toFun := (orderComplexMap (inr f : Q →o MappingCylinder f)).realizationMap
+            invFun := (orderComplexMap (retract f)).realizationMap
+            left_inv := ?_
+            right_inv := ?_ }, rfl⟩
+  · rw [← PreAbstractSimplicialComplex.SimplicialMap.realizationMap_comp,
+      ← orderComplexMap_comp, retract_comp_inr, orderComplexMap_id,
+      PreAbstractSimplicialComplex.SimplicialMap.realizationMap_id]
+  · have h := PaperLib.AbstractSimplicialComplex.orderComplexMap_homotopic_of_le
+      (id_le_inr_comp_retract (f := f))
+    rw [orderComplexMap_id, PreAbstractSimplicialComplex.SimplicialMap.realizationMap_id,
+      orderComplexMap_comp, PreAbstractSimplicialComplex.SimplicialMap.realizationMap_comp] at h
+    exact h.symm
+
+/-- **The fiber lemma** (McCord, Quillen; Theorem 1.1 of arXiv:1005.0538, with Barmak's proof):
+if `f : P →o Q` is a monotone map from an arbitrary poset to a finite poset and the order complex
+of `f⁻¹(U_y) = {x | f x ≤ y}` is contractible for every `y`, then the induced map of order
+complexes is a homotopy equivalence. The points of `Q` are removed from the mapping cylinder from
+the bottom up; the inclusion of `Q` has the retraction `x ↦ f x` as homotopy inverse. -/
+theorem exists_homotopyEquiv_orderComplexMap [Finite Q] [DecidableEq Q] (f : P →o Q)
     (hf : ∀ y : Q, ContractibleSpace (Realization (orderComplex {x : P // f x ≤ y}))) :
     ∃ e : Realization (orderComplex P) ≃ₕ Realization (orderComplex Q),
       ⇑e.toFun = (orderComplexMap f).realizationMap := by
   classical
-  have := Fintype.ofFinite P
   have := Fintype.ofFinite Q
-  -- `|K(P)| ↪ |K(B(f))|` and `|K(Q)| ↪ |K(B(f))|` are homotopy equivalences.
+  -- `|K(P)| ↪ |K(B(f))|` is a homotopy equivalence: remove the points of `Q` from the bottom up.
   obtain ⟨eP, heP⟩ := (inclusionHomotopyEquiv_range_inl hf Finset.univ).trans
     (InclusionHomotopyEquiv.of_eq (Q := 𝒦 f) (by
       rw [Finset.coe_univ, Set.image_univ]
       convert fullSub_univ (𝒦 f)
       ext t
       rcases eq_inl_or_eq_inr t with ⟨x, rfl⟩ | ⟨y, rfl⟩ <;> simp))
-  obtain ⟨eQ, heQ⟩ := (inclusionHomotopyEquiv_range_inr (f := f) Finset.univ).trans
-    (InclusionHomotopyEquiv.of_eq (Q := 𝒦 f) (by
-      rw [Finset.coe_univ, Set.image_univ]
-      convert fullSub_univ (𝒦 f)
-      ext t
-      rcases eq_inl_or_eq_inr t with ⟨x, rfl⟩ | ⟨y, rfl⟩ <;> simp))
+  -- `|K(Q)| → |K(B(f))|` is a homotopy equivalence: retract onto `Q`.
+  obtain ⟨eQ, heQ⟩ := exists_homotopyEquiv_orderComplexMap_inr (f := f)
+  let E := realizationHomeomorph (orderComplex (MappingCylinder f))
   let H := (orderComplexHomeomorph (inl f)).toHomotopyEquiv.trans eP
-  let G := (orderComplexHomeomorph (inr f)).toHomotopyEquiv.trans eQ
-  let E : C(Realization (orderComplex (MappingCylinder f)), Poly (𝒦 f)) :=
-    (realizationHomeomorph (orderComplex (MappingCylinder f)) : _)
-  have hH : H.toFun = E.comp (orderComplexMap (inl f : P →o MappingCylinder f)).realizationMap := by
+  let G := eQ.trans E.toHomotopyEquiv
+  let E' : C(Realization (orderComplex (MappingCylinder f)), Poly (𝒦 f)) := E
+  have hH : H.toFun =
+      E'.comp (orderComplexMap (inl f : P →o MappingCylinder f)).realizationMap := by
     refine ContinuousMap.ext fun x => Subtype.ext (Subtype.ext ?_)
     change (eP.toFun (orderComplexHomeomorph (inl f) x)).1.1 = _
     rw [heP, orderComplexHomeomorph_val]
@@ -249,18 +307,16 @@ theorem exists_homotopyEquiv_orderComplexMap [Finite P] [Finite Q] [DecidableEq 
     rw [realizationHomeomorph_val, PreAbstractSimplicialComplex.SimplicialMap.realizationMap_val,
       coe_orderComplexMap]
     rfl
-  have hG : G.toFun = E.comp (orderComplexMap (inr f : Q →o MappingCylinder f)).realizationMap := by
-    refine ContinuousMap.ext fun x => Subtype.ext (Subtype.ext ?_)
-    change (eQ.toFun (orderComplexHomeomorph (inr f) x)).1.1 = _
-    rw [heQ, orderComplexHomeomorph_val]
-    change _ = (realizationHomeomorph _ _).1.1
-    rw [realizationHomeomorph_val, PreAbstractSimplicialComplex.SimplicialMap.realizationMap_val,
-      coe_orderComplexMap]
+  have hG : G.toFun =
+      E'.comp (orderComplexMap (inr f : Q →o MappingCylinder f)).realizationMap := by
+    refine ContinuousMap.ext fun x => ?_
+    change E (eQ.toFun x) = _
+    rw [heQ]
     rfl
   refine exists_homotopyEquiv_of_homotopic_comp G H _ ?_
   rw [hG, hH, ContinuousMap.comp_assoc,
     ← PreAbstractSimplicialComplex.SimplicialMap.realizationMap_comp, ← orderComplexMap_comp]
-  exact (ContinuousMap.Homotopic.refl E).comp
+  exact (ContinuousMap.Homotopic.refl E').comp
     (PaperLib.AbstractSimplicialComplex.orderComplexMap_homotopic_of_le inl_le_inr_comp).symm
 
 end Poset

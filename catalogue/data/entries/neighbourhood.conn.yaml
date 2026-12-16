@@ -1,0 +1,69 @@
+label: neighbourhood.conn
+title: 'Lovász''s bound: connectivity of neighbourhood complexes'
+space: neighbourhood-complex
+parameters:
+  n: 'integer, $n \ge 2k$ (Kneser graphs)'
+  k: 'integer, $k \ge 1$'
+action: none
+invariant: conn
+relation: ge
+bound: 'n - 2k - 1'
+bound_tex: '\operatorname{conn} N(\mathrm{KG}(n,k)) \ge n - 2k - 1, \qquad \chi(G) \ge \operatorname{conn} N(G) + 3'
+sharp: "yes: $\\chi(\\mathrm{KG}(n,k)) = n - 2k + 2$"
+status: formalized
+statement: >-
+  For every graph $G$, if the neighbourhood complex $N(G)$ is $m$-connected then $\chi(G) \ge m + 3$
+  (Lovász's bound). The neighbourhood complex of the Kneser graph $\mathrm{KG}(n,k)$ ($k$-subsets
+  of $[n]$, adjacent when disjoint) is $(n - 2k - 1)$-connected. Together they give Kneser's
+  conjecture $\chi(\mathrm{KG}(n,k)) \ge n - 2k + 2$, and the coloring by the least element (with
+  all sets in $\{n - 2k + 2, \dots, n\}$ in one class) shows equality.
+notes: >-
+  Schultz writes $\mathrm{KG}_{n,k}$ for the Kneser graph of the $n$-subsets of a $(2n+k)$-set and
+  states the connectivity as $k - 1$; Babson and Kozlov state Lovász's bound for $\mathrm{Hom}(K_2,
+  G)$, which is homotopy equivalent to $N(G)$. In Lean, $N(G)$ is a precomplex on the vertex type
+  of $G$; isolated vertices are not faces of it. Lovász's bound is stated for $\operatorname{conn}
+  N(G) \ge m - 1$ with $m \ge 0$, the form printed by Schultz (Theorem 1.2, $r \ge 0$) and
+  Matoušek's Theorem 5.9.4 with $k = m - 1 \ge -1$ (Definition 4.3.1). The case
+  $\operatorname{conn} N(G) = -2$ is excluded: it would say $\chi(G) \ge 1$, which holds for
+  graphs with a vertex and fails for the graph with no vertices. The proof shows that the box
+  complex $B_0(G)$ is $m$-connected when $N(G)$ is $(m-1)$-connected: the face poset of $B_0(G)$
+  maps to the ordinal sum of the two-element antichain of shores and the poset of faces meeting
+  both shores, with contractible fibres, so $B_0(G)$ is homotopy equivalent to the suspension of
+  that poset's order complex, which is homotopy equivalent to $N(G)$ (the left shore). So the
+  coindex of $B_0(G)$ is at least $m + 1$ and $\chi(G) \ge m + 2$. Matoušek proves Theorem 5.9.4
+  through a deformation retract $L(G)$ of $N(G)$ instead (Lemma 5.9.5). For the Kneser graph, the
+  union of the sets of a face is a monotone map from the face poset of $N(\mathrm{KG}(n,k))$ to
+  the subsets of $[n]$ with $k$ to $n - k$ elements, with contractible fibres, and the order
+  complex of that rank-selected Boolean lattice is shellable (rank selection preserves
+  shellability, Björner's Theorem 4.1; the Lean proof constructs the shelling directly). The exact
+  value
+  $\chi(\mathrm{KG}(n,k)) = n - 2k + 2$ is in the entry `box-complex.kneser.z2`. Lovász's Theorem 2
+  (p. 320) is printed with the hypothesis that $N(G)$ is $(k+2)$-connected; the abstract (p. 319),
+  the maps $\varphi_r$, $r \le k - 1$, of the proof (pp. 321–322) and the deduction of Theorem 1
+  from Theorems 2 and 3 (p. 321) use $(k-2)$-connectedness, the form stated here. This reading is
+  confirmed by the maintainer.
+topology: 'the polyhedron in the simplex on the vertex set $V$ of $G$'
+lean:
+  - decl: TopBounds.Neighbourhood.le_chromaticNumber
+    covers: >-
+      Lovász's bound: if $N(G)$ is $(m-1)$-connected, $m \ge 0$, then $\chi(G) \ge m + 2$
+  - decl: TopBounds.Neighbourhood.connGE_boxComplex
+    covers: 'if $N(G)$ is $(m-1)$-connected, then $B_0(G)$ is $m$-connected'
+  - decl: TopBounds.Neighbourhood.connGE_kneser
+    covers: '$N(\mathrm{KG}(n,k))$ is $(n - 2k - 1)$-connected, for $k \ge 1$'
+  - decl: TopBounds.Neighbourhood.le_conn_kneser
+    covers: '$\operatorname{conn} N(\mathrm{KG}(n,k)) \ge n - 2k - 1$, for $k \ge 1$'
+  - decl: TopBounds.Neighbourhood.chromaticNumber_kneser_ge
+    covers: >-
+      Kneser's conjecture $\chi(\mathrm{KG}(n,k)) \ge n - 2k + 2$, for $n \ge 2k \ge 2$
+sources:
+  - {key: Lovasz1978, loc: 'Theorem 2, p. 320 (the bound, in the $(k-2)$ form of the abstract; see the notes), and Theorem 3 with the sentence after it, p. 321 ($N(KG_{n,k})$ is $(k-1)$-connected for the $n$-subsets of a $(2n+k)$-element set, which is $\mathrm{KG}(2n+k, n)$ here)', checked: true}
+  - {key: Matousek2003, loc: "Theorem 5.9.4 (p. 130)", checked: true}
+  - {key: Schultz2010, loc: "Theorems 1.2 and 1.3 (quoted from Lovász)", checked: true}
+  - {key: BabsonKozlov2007, loc: "Theorem 1.4, quoted from Lovász (arXiv:math/0402395v3)", checked: true}
+  - {key: Bjorner1980, loc: "Theorem 4.1, pp. 170–171 (rank selections of shellable posets are shellable)", checked: true}
+applications: [chromatic-numbers]
+related: [box-complex.z2.chain, box-complex.kneser.z2, kneser-hypergraph.sym, schrijver.z2.ind,
+  hom-complex.chromatic]
+keywords: [Lovász bound, Kneser graph, neighbourhood complex]
+contributors: ["AI coding agents under the direction of Florian Frick"]

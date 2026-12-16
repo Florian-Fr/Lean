@@ -3,6 +3,7 @@ module
 public import TopComb.Tverberg.AffineColored
 public import TopComb.GroupTheory.PrimeCyclicFree
 public import TopComb.Index.GIndexBounds
+public import TopComb.Dimension.Dold
 public import TopComb.Index.GIndexJoin
 public import TopComb.Index.KneserHypergraphIndex
 public import TopComb.Index.PFoldSpaceJoin
@@ -39,8 +40,9 @@ Conventions:
   formal combinations `t₁ x₁ ⊕ ⋯ ⊕ t_p x_p` (`xᵢ` irrelevant where `tᵢ = 0`), with `ℤ_p` permuting
   the copies, and `X^{*p}_Δ` (`PFoldJoin.DeletedJoin`) omits the points
   `(1/p) x ⊕ ⋯ ⊕ (1/p) x`.
-* Clauses about cell complexes and paracompact spaces are not formalized; Lemma 6.2.2,
-  Proposition 6.2.4(ii), (v), Theorems 6.2.5 and 6.2.6 are stated for simplicial complexes.
+* Lemma 6.2.2, Proposition 6.2.4(ii), (v), Theorems 6.2.5 and 6.2.6 are stated here for
+  simplicial complexes; the clauses about cell complexes are in `CellComplexes.lean`, and the
+  clause of Theorem 6.2.6 about paracompact spaces is not formalized.
 * Maps on the simplex `σ^N` or on a complex `K ⊆ σ^N` (`TopComb.Cx N`, faces on `Fin (N + 1)`)
   are maps `ℝ^{N+1} → ℝ^d` continuous on the polyhedron (`Simplex N`, `K.space`); `face F` is the
   closed face spanned by `F`.
@@ -162,6 +164,26 @@ theorem theorem_6_2_6 [Finite G] [Nontrivial G] {X : Type*} [TopologicalSpace X]
     let _ := K.realizationMulAction G
     IsEmpty (EquivariantMap G X K.Realization) :=
   K.isEmpty_equivariantMap_realization hX hfree hdim
+
+/-- **Theorem 6.2.6** (Dold's theorem; paracompact spaces), J. Matoušek, *Using the Borsuk–Ulam
+Theorem*, p. 153. Let `G` be a finite group with `|G| > 1`, let `X` be an `n`-connected `G`-space,
+and let `Y` be a free `G`-space that is paracompact (Hausdorff, p. 96) of covering dimension at most
+`n` (`TopComb.CoveringDimLE Y n`: every finite open cover has a finite open refinement in which
+every point lies in at most `n + 1` sets, p. 96). Then there is no `G`-map `X → Y`. -/
+theorem theorem_6_2_6_paracompact [Finite G] [Nontrivial G] {X : Type*} [TopologicalSpace X]
+    [MulAction G X] [ContinuousConstSMul G X] {n : ℕ}
+    (hX : TopologicalSpace.IsConnBelow (n + 1) X) {Y : Type*} [TopologicalSpace Y]
+    [MulAction G Y] [ContinuousConstSMul G Y] [ParacompactSpace Y] [T2Space Y]
+    (hfree : IsFreeAction G Y) (hdim : CoveringDimLE Y n) : IsEmpty (EquivariantMap G X Y) :=
+  isEmpty_equivariantMap_of_coveringDimLE hX hfree hdim
+
+/-- **Proposition 6.2.4(v)** for paracompact spaces (footnote 3 on p. 151), J. Matoušek, *Using
+the Borsuk–Ulam Theorem*: a free `G`-space `Y` that is paracompact of covering dimension at most
+`n` has `ind_G Y ≤ n`. -/
+theorem proposition_6_2_4_v_paracompact [Finite G] {Y : Type*} [TopologicalSpace Y]
+    [MulAction G Y] [ContinuousConstSMul G Y] [ParacompactSpace Y] [T2Space Y] {n : ℕ}
+    (hfree : IsFreeAction G Y) (hdim : CoveringDimLE Y n) : gIndex G Y ≤ n :=
+  gIndex_le_of_coveringDimLE hfree hdim
 
 section Sarkaria
 

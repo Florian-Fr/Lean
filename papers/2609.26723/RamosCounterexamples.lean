@@ -5,3 +5,4 @@ public import RamosCounterexamples.Corollaries
 public import RamosCounterexamples.ExactValues
 public import RamosCounterexamples.Variants
 public import RamosCounterexamples.SharpCounts
+public import RamosCounterexamples.Genericity

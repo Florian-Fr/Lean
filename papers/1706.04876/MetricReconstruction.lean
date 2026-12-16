@@ -9,6 +9,7 @@ public import MetricReconstruction.Nerve
 public import MetricReconstruction.Persistence
 public import MetricReconstruction.Spheres
 public import MetricReconstruction.Circle
+public import MetricReconstruction.Theorem54
 public import MetricReconstruction.Frechet
 public import MetricReconstruction.GromovHausdorff
 public import MetricReconstruction.LemmaA3Example

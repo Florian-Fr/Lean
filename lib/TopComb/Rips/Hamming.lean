@@ -237,6 +237,65 @@ def baseVertex (F : CubeFace n) : Fin n → Bool := fun j => decide (F j = 1)
 theorem baseVertex_mem (F : CubeFace n) : baseVertex F ∈ vertices F :=
   mem_vertices.2 fun j _ => by simp [baseVertex]
 
+/-- The vertex `x` of the cube as a `0`-dimensional face. -/
+def pointFace (x : Fin n → Bool) : CubeFace n := fun j => if x j then 1 else -1
+
+theorem dim_pointFace (x : Fin n → Bool) : (pointFace x).dim = 0 := by
+  rw [dim, Finset.card_eq_zero]
+  refine Finset.eq_empty_of_forall_notMem fun j hj => ?_
+  rw [mem_free] at hj
+  unfold pointFace at hj
+  split_ifs at hj
+
+theorem mem_vertices_pointFace (x : Fin n → Bool) : x ∈ vertices (pointFace x) :=
+  HammingVR.mem_vertices.2 fun j _ => by unfold pointFace; cases x j <;> decide
+
+/-- The intersection of the faces `F i`, `i ∈ τ`, through a common vertex `x`: its free
+coordinates are those free in every `F i`, and its other coordinates are those of `x`. -/
+def meetFace {ι : Type*} (τ : Finset ι) (F : ι → CubeFace n) (x : Fin n → Bool) : CubeFace n :=
+  open scoped Classical in fun j => if ∀ i ∈ τ, F i j = 0 then 0 else if x j then 1 else -1
+
+/-- The vertices of `meetFace τ F x` are the common vertices of the faces `F i`, `i ∈ τ`, if `x` is
+one of them. -/
+theorem mem_vertices_meetFace {ι : Type*} {τ : Finset ι} {F : ι → CubeFace n}
+    {x : Fin n → Bool} (hx : ∀ i ∈ τ, x ∈ vertices (F i)) {y : Fin n → Bool} :
+    y ∈ vertices (meetFace τ F x) ↔ ∀ i ∈ τ, y ∈ vertices (F i) := by
+  classical
+  have hval : ∀ j, ¬ (∀ i ∈ τ, F i j = 0) → meetFace τ F x j = if x j then 1 else -1 :=
+    fun j hj => by simp only [meetFace, hj, ite_false]
+  have hone : ∀ b : Bool, ((if b then 1 else -1 : SignType) = 1 ↔ b = true) := by decide
+  constructor
+  · intro hy i hi
+    rw [HammingVR.mem_vertices] at hy ⊢
+    intro j hj
+    have hnot : ¬ (∀ i ∈ τ, F i j = 0) := fun h => hj (h i hi)
+    have h1 := hy j (by rw [hval j hnot]; split <;> decide)
+    rw [hval j hnot, hone] at h1
+    rw [h1]
+    exact (HammingVR.mem_vertices.1 (hx i hi)) j hj
+  · intro hy
+    rw [HammingVR.mem_vertices]
+    intro j hj
+    have hnot : ¬ (∀ i ∈ τ, F i j = 0) := fun h => hj (by
+      simp only [meetFace]
+      split_ifs
+      rfl)
+    push Not at hnot
+    obtain ⟨i, hi, hij⟩ := hnot
+    rw [hval j (fun h => hij (h i hi)), hone]
+    rw [(HammingVR.mem_vertices.1 (hy i hi)) j hij, (HammingVR.mem_vertices.1 (hx i hi)) j hij]
+
+theorem dim_meetFace_le {ι : Type*} {τ : Finset ι} {F : ι → CubeFace n} (x : Fin n → Bool)
+    {i : ι} (hi : i ∈ τ) : (meetFace τ F x).dim ≤ (F i).dim := by
+  classical
+  refine Finset.card_le_card fun j hj => ?_
+  rw [mem_free] at hj ⊢
+  by_contra hne
+  have hnot : ¬ (∀ i ∈ τ, F i j = 0) := fun h => hne (h i hi)
+  simp only [meetFace, hnot, ite_false] at hj
+  revert hj
+  split <;> decide
+
 /-- The coordinates where two words differ. -/
 def diffSet (v w : Fin n → Bool) : Finset (Fin n) := univ.filter fun j => v j ≠ w j
 

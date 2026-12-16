@@ -6,10 +6,10 @@
 Version 3 of the paper ([arXiv:2205.04776v3](https://arxiv.org/abs/2205.04776v3)) is formalized: the
 graph that is not weakly `d'`-Tverberg for any `d' ≤ d` (Theorems 1 and 14), the characterization of
 weakly `d`-Tverberg complexes by `d`-colorful words (Theorem 4) with Lemma 13 and Pór's universality
-theorem for sequences in general position (Theorem 12), Example 5, Proposition 9, Lemma 15,
-Propositions 16, 18 and 20, Corollaries 17 and 19, and Remark 6 (general `d`-word-representable
-graphs). Definition 10, Theorem 11 and the questions of Section 5 are listed under "Not
-formalized".
+theorem for sequences in general position (Theorem 12), Example 5, Proposition 9, Definition 10
+and Theorem 11 (strong general position and full independence), Lemma 15, Propositions 16, 18
+and 20, Corollaries 17 and 19, and Remark 6 (general `d`-word-representable graphs). The
+questions of Section 5 are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -28,6 +28,7 @@ machine-readable form.
 | Remark 6, two-letter colorful words | `isColorfulWord_pair_iff`, `hasColorful_pair_iff_alt` | [`Alternation.lean`](ColorfulWords/Alternation.lean) |
 | Remark 6, general `d`-word-representable graphs are the 1-skeleta of `d`-colorfully representable complexes; the notions coincide for triangle-free graphs | `remark_6`, `remark_6_cliqueFree` | [`Graph.lean`](ColorfulWords/Graph.lean) |
 | Proposition 9 (Pór, cited) | `proposition_9` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
+| Theorem 11 | `theorem_11` | [`StrongPosition.lean`](ColorfulWords/StrongPosition.lean) |
 | Theorem 12 (Pór, cited) | `theorem_12` | [`Universal.lean`](ColorfulWords/Universal.lean) |
 | Lemma 13 | `lemma_13` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
 | Theorem 14, `G_d` is not `d'`-colorfully representable | `theorem_14`, `exists_two_le_choose_lt` | [`Graph.lean`](ColorfulWords/Graph.lean) |
@@ -39,9 +40,7 @@ machine-readable form.
 | Proposition 20, first sentence | `proposition_20` | [`Propositions.lean`](ColorfulWords/Propositions.lean) |
 | Proposition 20, second sentence | `proposition_20_tverberg` | [`Universal.lean`](ColorfulWords/Universal.lean) |
 
-**Not formalized:** Definition 10 and Theorem 11, which the paper uses to obtain Theorem 12 from
-Pór's theorem for sets in strong general position; the formal proof of Theorem 12 does not use
-them (see "Differences from the paper"); the questions of Section 5, which are open.
+**Not formalized:** the questions of Section 5, which are open.
 
 ## Definitions
 
@@ -53,6 +52,10 @@ them (see "Differences from the paper"); the questions of Section 5, which are o
 | `d`-colorfully representable (Definition 3) | `Represents`, `ColorfullyRepresentable` | [`Defs.lean`](ColorfulWords/Defs.lean) |
 | the complex and the word of Example 5 | `example5Complex`, `example5Word` | [`Example.lean`](ColorfulWords/Example.lean) |
 | general position | `GeneralPosition` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
+| strong general position (Definition 10) | `TopComb.StrongGeneralPosition` | [`Convex/StrongGeneralPosition.lean`](../../lib/TopComb/Convex/StrongGeneralPosition.lean) |
+| fully independent (Section 2.1) | `TopComb.FullyIndependent` | [`Convex/StrongGeneralPosition.lean`](../../lib/TopComb/Convex/StrongGeneralPosition.lean) |
+| dimension of an affine subspace (`-1` for the empty one) | `TopComb.affDim` | [`Convex/StrongGeneralPosition.lean`](../../lib/TopComb/Convex/StrongGeneralPosition.lean) |
+| projective hull, projective dimension | `TopComb.projectiveHull`, `TopComb.projectiveDim` | [`Convex/StrongGeneralPosition.lean`](../../lib/TopComb/Convex/StrongGeneralPosition.lean) |
 | partition induced on `P` | `PartitionInduced` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
 | `d`-Tverberg (Definition 7) | `IsTverberg` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
 | weakly `d`-Tverberg (Definition 8) | `IsWeaklyTverberg` | [`Tverberg.lean`](ColorfulWords/Tverberg.lean) |
@@ -82,6 +85,15 @@ covering `P`, such that a nonempty `σ` lies in `Δ` if and only if the convex h
 parts is a tuple `S : Fin r → Finset (Fin m)` of index sets; `MinimalColorful d p` says that for
 every `r ≥ 1` the `d`-colorful tuples are exactly the Tverberg tuples none of whose proper
 sub-tuples is a Tverberg tuple.
+
+**Strong general position and full independence.** The dimension of an affine subspace is an
+integer, `-1` for the empty subspace (`TopComb.affDim`). `TopComb.StrongGeneralPosition d P`
+states Definition 10 for every `r ≥ 1` and every tuple `P_1, …, P_r` of pairwise disjoint subsets
+of `P`. For full independence, `ℝP^d` is modelled by the linear subspaces of `ℝ^{d+1}`: a point
+`x ∈ ℝ^d` is the line through `(x, 1)`, the projective hull of `S ⊆ ℝ^d` is the span of these
+vectors (`TopComb.projectiveHull`), and the dimension of a projective subspace is its linear
+dimension minus one (`TopComb.projectiveDim`). `TopComb.FullyIndependent d P` is condition
+`(⋆)` of Definition 10 with projective hulls in place of affine hulls.
 
 **Cones.** A cone (`IsCone Δ`) is a set system with a vertex `c` such that `{c} ∈ Δ` and
 `σ ∪ {c} ∈ Δ` for every `σ ∈ Δ`; for a simplicial complex with at least one vertex, this says
@@ -171,6 +183,10 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   (`TopComb.stretchedPts`), its general position (`TopComb.affineIndependent_stretchedPts`), and
   that its minimal Tverberg tuples are exactly the colorful ones
   (`TopComb.isColorfulTuple_iff_minimal`), for Lemma 13, Theorem 4 and Lemma 15;
+* `TopComb/Convex/StrongGeneralPosition.lean`: strong general position and full independence
+  (`TopComb.StrongGeneralPosition`, `TopComb.FullyIndependent`), Lemma 1 of Doignon and Valette,
+  which the paper cites in the proof of Theorem 11 (`TopComb.LinearFullyIndependent.insert`), and
+  Theorem 11 (`TopComb.exists_subset_strongGeneralPosition_fullyIndependent`);
 * `TopComb/Por/TverbergUniversal.lean`, with `Por/StablePattern.lean`, `Por/StablePair.lean`,
   `Por/Dominance.lean`, `Por/DominantTerm.lean`, `Por/DominantConverse.lean`,
   `Por/GenericLinear.lean`, `Por/Universal.lean` and the modules they import: Pór's Theorem 1.7
@@ -187,8 +203,8 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
-of this package through Lean's kernel with `leanchecker`. The audit also guards the three library
-theorems that the results rely on, and the replay includes the thirty-one library modules
+of this package through Lean's kernel with `leanchecker`. The audit also guards the five library
+theorems that the results rely on, and the replay includes the thirty-two library modules
 imported by the package. The replay uses [`KernelReplay.lean`](KernelReplay.lean), which calls the
 `replayFromImports` routine of the installed `leanchecker` directly, one module per process; the
 kernel check is the same. [`verification.log`](verification.log) is the output of a run. All
@@ -208,6 +224,7 @@ ColorfulWords/Chunks.lean         chunks and insertion patterns, Claim 1 of Sect
 ColorfulWords/Graph.lean          the graph G_d, Theorems 14 and 1, Remark 6
 ColorfulWords/Universal.lean      Theorem 12, Theorem 4, Corollaries 17 and 19, Proposition 20
                                   (second sentence)
+ColorfulWords/StrongPosition.lean Theorem 11
 Audit.lean                        statements and axiom checks
 KernelReplay.lean                 kernel replay driver used by scripts/verify.sh
 scripts/verify.sh                 verification of this package

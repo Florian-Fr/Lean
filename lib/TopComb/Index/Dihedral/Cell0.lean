@@ -17,7 +17,9 @@ the swap of the factors. In the chart both symmetries are linear in `w` and fix 
 (`even_of_slab_pair`). Hence (`even_degree_cell₀`): if a homotopy `Φ` is equivariant for these
 two symmetries and has no zeros on the separators `{x₀ = x₁ = 0}` and `{x₀ = y₀, x₁ = y₁}`
 (besides the hypotheses of the collar identity), then `Φ 0 ∘ chart₀` has even degree on the cell.
-No sign has to be computed: `d ± d` is even.
+No sign has to be computed: `d ± d` is even. With the relative collar identity
+(`collar_identity_rel`) the same pairing gives `even_sub_degree_cell₀`: if `Φ 1` has no zeros on
+the two walls, the degrees of `Φ 0 ∘ chart₀` and `Φ 1 ∘ chart₀` on the cell have the same parity.
 -/
 
 noncomputable section
@@ -123,23 +125,22 @@ theorem chart₀_swapW (w : Fin 2 → Fin n → ℝ) :
   · simp [chart₀, rad, swapW_apply, sqn_comp_swap, cos_pi_div_four, sin_pi_div_four]
   · simp [chart₀, rad, swapW_apply, sqn_comp_swap, cos_pi_div_four, sin_pi_div_four]
 
-/-- **Parity on `θ₀`.** Let `Φ` satisfy the hypotheses of the collar identity for the chart
-`chart₀` of `θ₀`, be equivariant for the antipodal map of the first factor and for the swap
-(through linear automorphisms `T₀`, `Tτ` of the target), and have no zeros on the separators
-`{x₀ = x₁ = 0}` and `{x₀ = y₀, x₁ = y₁}` of the two walls for `t ∈ [0, 1]`. Then
-`deg(Φ 0 ∘ chart₀, θ₀)` is even. -/
-theorem even_degree_cell₀ {Φ : ℝ → Amb n → Dom n} (j : Fin n)
-    (h : CollarHyp Φ chart₀ (π / 4) (π / 2) (ballW n)) (T₀ Tτ : Dom n ≃L[ℝ] Dom n)
+/-- **The wall slabs of `θ₀` have even degree.** Let `Φ` satisfy the hypotheses of the relative
+collar identity for the chart `chart₀` of `θ₀`, be equivariant for the antipodal map of the first
+factor and for the swap (through linear automorphisms `T₀`, `Tτ` of the target), and have no
+zeros on the separators `{x₀ = x₁ = 0}` and `{x₀ = y₀, x₁ = y₁}` of the two walls for
+`t ∈ [0, 1]`. Then both slab homotopies have even degree. -/
+theorem even_slabs_cell₀ {Φ : ℝ → Amb n → Dom n} (j : Fin n)
+    (h : CollarHypRel Φ chart₀ (π / 4) (π / 2) (ballW n)) (T₀ Tτ : Dom n ≃L[ℝ] Dom n)
     (heq₀ : ∀ t z, Φ t (Function.update z 0 (-z 0)) = T₀ (Φ t z))
     (heqτ : ∀ t z, Φ t (z ∘ Equiv.swap 0 1) = Tτ (Φ t z))
     (hsep₀ : ∀ t ∈ Icc (0 : ℝ) 1, ∀ w ∈ ballW n, w 0 j = 0 → Φ t (chart₀ (π / 2, w)) ≠ 0)
     (hsepτ : ∀ t ∈ Icc (0 : ℝ) 1, ∀ w ∈ ballW n, w 0 j = w 1 j →
       Φ t (chart₀ (π / 4, w)) ≠ 0) :
-    Even (brouwerDegree (fun u => Φ 0 (chart₀ u)) (cellDom₀ n) 0) := by
-  have hc := collar_identity h
+    Even (brouwerDegree (slabLo Φ chart₀ (π / 4)) (Ioo (π / 4 - 1) (π / 4) ×ˢ ballW n) 0) ∧
+      Even (brouwerDegree (slabHi Φ chart₀ (π / 2)) (Ioo (π / 2) (π / 2 + 1) ×ˢ ballW n) 0) := by
   have hc0 : ∀ (i : Fin 2) (k : Fin n), Continuous fun w : Fin 2 → Fin n → ℝ => w i k :=
     fun i k => (continuous_apply k).comp (continuous_apply i)
-  rw [← cellDom₀_eq] at hc
   -- the wall `x₀ = 0`
   have hHi : Even (brouwerDegree (slabHi Φ chart₀ (π / 2)) (Ioo (π / 2) (π / 2 + 1) ×ˢ ballW n)
       0) := by
@@ -206,7 +207,48 @@ theorem even_degree_cell₀ {Φ : ℝ → Amb n → Dom n} (j : Fin n)
         exact hsepτ _ ⟨by linarith [hu.1.2], by linarith [hu.1.1]⟩ _ hu.2 hz
     · simp only [slabLo]
       rw [chart₀_swapW, heqτ]
+  exact ⟨hLo, hHi⟩
+
+/-- **Parity on `θ₀`.** Let `Φ` satisfy the hypotheses of the collar identity for the chart
+`chart₀` of `θ₀`, be equivariant for the antipodal map of the first factor and for the swap
+(through linear automorphisms `T₀`, `Tτ` of the target), and have no zeros on the separators
+`{x₀ = x₁ = 0}` and `{x₀ = y₀, x₁ = y₁}` of the two walls for `t ∈ [0, 1]`. Then
+`deg(Φ 0 ∘ chart₀, θ₀)` is even. -/
+theorem even_degree_cell₀ {Φ : ℝ → Amb n → Dom n} (j : Fin n)
+    (h : CollarHyp Φ chart₀ (π / 4) (π / 2) (ballW n)) (T₀ Tτ : Dom n ≃L[ℝ] Dom n)
+    (heq₀ : ∀ t z, Φ t (Function.update z 0 (-z 0)) = T₀ (Φ t z))
+    (heqτ : ∀ t z, Φ t (z ∘ Equiv.swap 0 1) = Tτ (Φ t z))
+    (hsep₀ : ∀ t ∈ Icc (0 : ℝ) 1, ∀ w ∈ ballW n, w 0 j = 0 → Φ t (chart₀ (π / 2, w)) ≠ 0)
+    (hsepτ : ∀ t ∈ Icc (0 : ℝ) 1, ∀ w ∈ ballW n, w 0 j = w 1 j →
+      Φ t (chart₀ (π / 4, w)) ≠ 0) :
+    Even (brouwerDegree (fun u => Φ 0 (chart₀ u)) (cellDom₀ n) 0) := by
+  have hc := collar_identity h
+  rw [← cellDom₀_eq] at hc
+  obtain ⟨hLo, hHi⟩ := even_slabs_cell₀ j h.toRel T₀ Tτ heq₀ heqτ hsep₀ hsepτ
   have : brouwerDegree (fun u => Φ 0 (chart₀ u)) (cellDom₀ n) 0 =
+      -(brouwerDegree (slabLo Φ chart₀ (π / 4)) (Ioo (π / 4 - 1) (π / 4) ×ˢ ballW n) 0 +
+        brouwerDegree (slabHi Φ chart₀ (π / 2)) (Ioo (π / 2) (π / 2 + 1) ×ˢ ballW n) 0) := by
+    linarith
+  rw [this]
+  exact (hLo.add hHi).neg
+
+/-- **Relative parity on `θ₀`.** Under the hypotheses of `even_degree_cell₀`, with `Φ 1` asked
+to have no zeros only on the two walls (`CollarHypRel`), `deg(Φ 0 ∘ chart₀, θ₀)` and
+`deg(Φ 1 ∘ chart₀, θ₀)` have the same parity. -/
+theorem even_sub_degree_cell₀ {Φ : ℝ → Amb n → Dom n} (j : Fin n)
+    (h : CollarHypRel Φ chart₀ (π / 4) (π / 2) (ballW n)) (T₀ Tτ : Dom n ≃L[ℝ] Dom n)
+    (heq₀ : ∀ t z, Φ t (Function.update z 0 (-z 0)) = T₀ (Φ t z))
+    (heqτ : ∀ t z, Φ t (z ∘ Equiv.swap 0 1) = Tτ (Φ t z))
+    (hsep₀ : ∀ t ∈ Icc (0 : ℝ) 1, ∀ w ∈ ballW n, w 0 j = 0 → Φ t (chart₀ (π / 2, w)) ≠ 0)
+    (hsepτ : ∀ t ∈ Icc (0 : ℝ) 1, ∀ w ∈ ballW n, w 0 j = w 1 j →
+      Φ t (chart₀ (π / 4, w)) ≠ 0) :
+    Even (brouwerDegree (fun u => Φ 0 (chart₀ u)) (cellDom₀ n) 0 -
+      brouwerDegree (fun u => Φ 1 (chart₀ u)) (cellDom₀ n) 0) := by
+  have hc := collar_identity_rel h
+  rw [← cellDom₀_eq] at hc
+  obtain ⟨hLo, hHi⟩ := even_slabs_cell₀ j h T₀ Tτ heq₀ heqτ hsep₀ hsepτ
+  have : brouwerDegree (fun u => Φ 0 (chart₀ u)) (cellDom₀ n) 0 -
+      brouwerDegree (fun u => Φ 1 (chart₀ u)) (cellDom₀ n) 0 =
       -(brouwerDegree (slabLo Φ chart₀ (π / 4)) (Ioo (π / 4 - 1) (π / 4) ×ˢ ballW n) 0 +
         brouwerDegree (slabHi Φ chart₀ (π / 2)) (Ioo (π / 2) (π / 2 + 1) ×ˢ ballW n) 0) := by
     linarith

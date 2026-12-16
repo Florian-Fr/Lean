@@ -17,6 +17,8 @@ import TopComb.Index.Dihedral.Cell1
 import TopComb.Index.Dihedral.Signs
 import TopComb.Index.Dihedral.Transfer
 import TopComb.Index.Dihedral.Theta1
+import TopComb.Index.Dihedral.JoinCount
+import TopComb.Index.Dihedral.OddOrbits
 import TopComb.Tverberg.MultiRadonDihedral
 
 /-! Axiom audit of the `D₄` engine (`TopComb/Index/Dihedral/`), the Brouwer degree calculus
@@ -1633,3 +1635,126 @@ info: 'TopComb.Dihedral.D4Act.exists_differentiable_equivariant_near' depends on
 /-- info: 'TopComb.Dihedral.exists_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.Dihedral.exists_zero
+
+#check @TopComb.Dihedral.CollarHyp.toRel
+/-- info: 'TopComb.Dihedral.CollarHyp.toRel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.CollarHyp.toRel
+
+#check @TopComb.Dihedral.CollarHypRel.continuous_comp
+/-- info: 'TopComb.Dihedral.CollarHypRel.continuous_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.CollarHypRel.continuous_comp
+
+#check @TopComb.Dihedral.CollarHypRel.continuous_collarMap
+/-- info: 'TopComb.Dihedral.CollarHypRel.continuous_collarMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.CollarHypRel.continuous_collarMap
+
+#check @TopComb.Dihedral.brouwerDegree_collarMap_eq_add
+/-- info: 'TopComb.Dihedral.brouwerDegree_collarMap_eq_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.brouwerDegree_collarMap_eq_add
+
+#check @TopComb.Dihedral.brouwerDegree_collarMap_eq_one
+/-- info: 'TopComb.Dihedral.brouwerDegree_collarMap_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.brouwerDegree_collarMap_eq_one
+
+#check @TopComb.Dihedral.collar_identity_rel
+/-- info: 'TopComb.Dihedral.collar_identity_rel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.collar_identity_rel
+
+#check @TopComb.Dihedral.CollarHypRel.continuous_slabHi
+/-- info: 'TopComb.Dihedral.CollarHypRel.continuous_slabHi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.CollarHypRel.continuous_slabHi
+
+#check @TopComb.Dihedral.CollarHypRel.continuous_slabLo
+/-- info: 'TopComb.Dihedral.CollarHypRel.continuous_slabLo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.CollarHypRel.continuous_slabLo
+
+#check @TopComb.Dihedral.even_slabs_cell₀
+/-- info: 'TopComb.Dihedral.even_slabs_cell₀' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.even_slabs_cell₀
+
+#check @TopComb.Dihedral.even_sub_degree_cell₀
+/-- info: 'TopComb.Dihedral.even_sub_degree_cell₀' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.even_sub_degree_cell₀
+
+#check @TopComb.Dihedral.exists_avoid_strata₀
+/-- info: 'TopComb.Dihedral.exists_avoid_strata₀' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.exists_avoid_strata₀
+
+#check @TopComb.Dihedral.chart₀_mem_walls₀_of_frontier
+/-- info: 'TopComb.Dihedral.chart₀_mem_walls₀_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.chart₀_mem_walls₀_of_frontier
+
+#check @TopComb.Dihedral.odd_degree_cell₀_of_isJoinHomotopy
+/-- info: 'TopComb.Dihedral.odd_degree_cell₀_of_isJoinHomotopy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.odd_degree_cell₀_of_isJoinHomotopy
+
+#check @TopComb.Dihedral.ncard_eq_two_mul_ncard_inter
+/-- info: 'TopComb.Dihedral.ncard_eq_two_mul_ncard_inter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.ncard_eq_two_mul_ncard_inter
+
+#check @TopComb.Dihedral.update_neg_mem_joinZeros
+/-- info: 'TopComb.Dihedral.update_neg_mem_joinZeros' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.update_neg_mem_joinZeros
+
+#check @TopComb.Dihedral.comp_swap_mem_joinZeros
+/-- info: 'TopComb.Dihedral.comp_swap_mem_joinZeros' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.comp_swap_mem_joinZeros
+
+#check @TopComb.Dihedral.ncard_joinZeros_eq
+/-- info: 'TopComb.Dihedral.ncard_joinZeros_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.ncard_joinZeros_eq
+
+#check @TopComb.Dihedral.exists_chart₀_eq
+/-- info: 'TopComb.Dihedral.exists_chart₀_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.exists_chart₀_eq
+
+#check @TopComb.Dihedral.odd_ncard_cell₀
+/-- info: 'TopComb.Dihedral.odd_ncard_cell₀' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.odd_ncard_cell₀
+
+#check @TopComb.Dihedral.mem_joinSkeleton_of_walls₀
+/-- info: 'TopComb.Dihedral.mem_joinSkeleton_of_walls₀' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.mem_joinSkeleton_of_walls₀
+
+#check @TopComb.Dihedral.notMem_zeroSet_of_joinSkeleton
+/-- info: 'TopComb.Dihedral.notMem_zeroSet_of_joinSkeleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.notMem_zeroSet_of_joinSkeleton
+
+#check @TopComb.Dihedral.exists_odd_ncard_joinZeros_of_isJoinHomotopy
+/--
+info: 'TopComb.Dihedral.exists_odd_ncard_joinZeros_of_isJoinHomotopy' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Dihedral.exists_odd_ncard_joinZeros_of_isJoinHomotopy
+
+#check @TopComb.Dihedral.exists_odd_ncard_joinZeros
+/-- info: 'TopComb.Dihedral.exists_odd_ncard_joinZeros' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.exists_odd_ncard_joinZeros
+
+#check @TopComb.Dihedral.exists_odd_ncard_joinZeros_of_isShielded
+/-- info: 'TopComb.Dihedral.exists_odd_ncard_joinZeros_of_isShielded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Dihedral.exists_odd_ncard_joinZeros_of_isShielded

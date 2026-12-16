@@ -15,8 +15,8 @@ The **standard map** `stdF` has Walsh coordinate `⟨x₀, x₁⟩` at the chara
 other Walsh coordinates zero (`walsh11_stdF`); it is a shielded `D₄`-map. The homotopy runs along
 the piecewise linear path `(φ, ψ) → (stdF, 0) → (F, G)` (`pathF`, `pathG`) and joins it
 (`homotopy`). For shielded `φ`, `F` every map on the path is shielded, and for `t ∈ (0, 1)` the
-path has positive `(1, 1)`-coordinates on the diagonal `x₁ = x₀`. So if `(φ, ψ)` has no zeros on
-the diagonal and `(F, G)` has none at all, the homotopy has no zeros on the non-free part
+path has positive `(1, 1)`-coordinates on the diagonal `x₁ = x₀`. So if `(φ, ψ)` and `(F, G)` have
+no zeros on the diagonal, the homotopy has no zeros on the non-free part
 `{x = 0} ∪ {y = 0} ∪ {x = y} ∪ {x = −y}` of the join for `t ∈ [0, 1]`
 (`homotopy_ne_zero_of_not_free`). This replaces the equivariant extension of the homotopy from
 the non-free part used in arXiv:1509.02959.
@@ -303,7 +303,8 @@ theorem update_neg_mem_zeroSet {F : Pt n → Fin m → (Fin 2 → ZMod 2) → �
 /-- On the diagonal, the path has no zeros for `t ∈ [0, 1]`. -/
 theorem path_notMem_zeroSet_diag {φ F : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ}
     {ψ G : Pt n → Fin 2 → Fin e → ℝ} (hm : 0 < m) (hφ : IsShielded φ) (hF : IsShielded F)
-    (hφd : ∀ x : Pt n, x 1 = x 0 → x ∉ zeroSet φ ψ) (hF0 : ∀ x, x ∉ zeroSet F G)
+    (hφd : ∀ x : Pt n, x 1 = x 0 → x ∉ zeroSet φ ψ)
+    (hF0 : ∀ x : Pt n, x 1 = x 0 → x ∉ zeroSet F G)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) {x : Pt n} (hx : x 1 = x 0) :
     x ∉ zeroSet (pathF φ F t) (pathG ψ G t) := by
   rintro ⟨hFx, hGx⟩
@@ -312,7 +313,7 @@ theorem path_notMem_zeroSet_diag {φ F : Pt n → Fin m → (Fin 2 → ZMod 2) �
     exact hφd x hx ⟨hFx, hGx⟩
   rcases eq_or_lt_of_le ht.2 with rfl | ht1
   · rw [pathF_one, pathG_one] at *
-    exact hF0 x ⟨hFx, hGx⟩
+    exact hF0 x hx ⟨hFx, hGx⟩
   let l : Fin m := ⟨0, hm⟩
   have hw : walsh11 (pathF φ F t x l) = walsh11 ((0 : Fin m → (Fin 2 → ZMod 2) → ℝ) l) := by
     rw [hFx]
@@ -338,7 +339,8 @@ theorem path_notMem_zeroSet_diag {φ F : Pt n → Fin m → (Fin 2 → ZMod 2) �
 theorem homotopy_ne_zero_of_not_free {φ F : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ}
     {ψ G : Pt n → Fin 2 → Fin e → ℝ} (hm : 0 < m) (h₀ : IsD4Map φ ψ) (h₁ : IsD4Map F G)
     (hφ : IsShielded φ) (hF : IsShielded F)
-    (hφd : ∀ x : Pt n, x 1 = x 0 → x ∉ zeroSet φ ψ) (hF0 : ∀ x, x ∉ zeroSet F G)
+    (hφd : ∀ x : Pt n, x 1 = x 0 → x ∉ zeroSet φ ψ)
+    (hF0 : ∀ x : Pt n, x 1 = x 0 → x ∉ zeroSet F G)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) {z : Amb n} (hz : ‖z 0‖ ^ 2 + ‖z 1‖ ^ 2 = 1)
     (hnf : z 0 = 0 ∨ z 1 = 0 ∨ z 1 = z 0 ∨ z 1 = -z 0) : homotopy φ F ψ G (t, z) ≠ 0 := by
   have hp := isD4Map_path h₀ h₁ t

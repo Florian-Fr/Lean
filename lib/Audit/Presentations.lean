@@ -2,6 +2,7 @@ module
 
 import TopComb.GroupTheory.FreeAbelianDeficiency
 import TopComb.Simplicial.EdgePathPresentation
+import TopComb.LinAlg.IntegerLattice
 
 /-! # Axiom audit of the library: presentations of free abelian groups and of edge-path groups
 
@@ -11,8 +12,9 @@ Run with `lake env lean -DwarningAsError=true Audit/Presentations.lean`.
 The file imports only the modules of the results it checks, not the root `TopComb`.
 
 From the formalization of arXiv:2109.11952: the case `ℤⁿ` of Epstein's inequality (§3 there),
-cocycles and path systems for edge-path groups, and the presentation of an edge-path group by the
-edges outside a spanning tree (Lemmas 2.2, 2.5 and 3.3 there). -/
+cocycles and path systems for edge-path groups, the presentation of an edge-path group by the
+edges outside a spanning tree (Lemmas 2.2, 2.5 and 3.3 there), and sublattices of `ℤⁿ` and their
+real spans (Lemmas 3.15 and 3.16 there). -/
 
 #check TopComb.choose_two_add_card_le_card_add
 
@@ -85,3 +87,21 @@ info: 'TopComb.edgePresentationEquiv' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.edgePresentationEquiv
+
+#check TopComb.finrank_span_int_eq
+
+/--
+info: 'TopComb.finrank_span_int_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.finrank_span_int_eq
+
+#check TopComb.exists_proj_ker_eq
+
+/--
+info: 'TopComb.exists_proj_ker_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.exists_proj_ker_eq

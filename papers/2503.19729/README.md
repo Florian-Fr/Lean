@@ -5,10 +5,10 @@
 
 This package formalizes zeros of compositions of linear functionals with equivariant maps from
 the circle (Theorems 1.1, 1.3, 2.1) and from the torus (Lemma 5.1, Theorems 5.2, 1.2), the
-configuration space / test map scheme of Sections 2 and 3, and the cubature Theorem 1.4 for finite
-simplicial complexes. The results not formalized are listed under "Not formalized". The refined
-form of Remark 4.3 is stated for some interval, not every interval, and Proposition 2.12 for
-compact sets; see "Differences from the paper".
+configuration space / test map scheme of Sections 2 and 3, and the cubature Theorem 1.4. The
+results not formalized are listed under "Not formalized". The refined form of Remark 4.3 is stated
+for some interval, not every interval, and Proposition 2.12 for compact sets; see "Differences
+from the paper".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -23,8 +23,10 @@ machine-readable form.
 | Theorem 1.2 | `theorem_1_2` | [`Multivariate.lean`](ZeroMeanRoots/Multivariate.lean) |
 | Theorem 1.3 | `theorem_1_3`, `theorem_1_3_convexHull` | [`Theorem13.lean`](ZeroMeanRoots/Theorem13.lean) |
 | Section 1, application of Theorem 1.3 | `theorem_1_3_trigPoly` | [`Theorem13.lean`](ZeroMeanRoots/Theorem13.lean) |
-| Theorem 1.4, mean zero | `theorem_1_4_complex` | [`Cubature.lean`](ZeroMeanRoots/Cubature.lean) |
-| Theorem 1.4, invariant measure | `theorem_1_4_complex_invariant` | [`Cubature.lean`](ZeroMeanRoots/Cubature.lean) |
+| Theorem 1.4, mean zero | `theorem_1_4` | [`Cubature.lean`](ZeroMeanRoots/Cubature.lean) |
+| Theorem 1.4, invariant measure | `theorem_1_4_invariant` | [`Cubature.lean`](ZeroMeanRoots/Cubature.lean) |
+| Theorem 1.4 for finite simplicial complexes, mean zero | `theorem_1_4_complex` | [`Cubature.lean`](ZeroMeanRoots/Cubature.lean) |
+| Theorem 1.4 for finite simplicial complexes, invariant measure | `theorem_1_4_complex_invariant` | [`Cubature.lean`](ZeroMeanRoots/Cubature.lean) |
 | Theorem 2.1 (Babenko, cited) | `theorem_2_1` | [`Babenko.lean`](ZeroMeanRoots/Babenko.lean) |
 | Theorem 2.4 (Dold, cited) | `theorem_2_4` | [`Cited.lean`](ZeroMeanRoots/Cited.lean) |
 | Theorem 2.5 (Volovikov, cited) | `theorem_2_5` | [`Cited.lean`](ZeroMeanRoots/Cited.lean) |
@@ -55,10 +57,8 @@ Chebyshev spaces, which needs Theorem 2.8 or Lemma 4.1; the cited Theorems 2.2, 
 (Richter–Tchakaloff, Gauss–Legendre), 2.13 and 2.14 (Adams–Frick–Virk, Adamaszek–Adams), which no
 proof here uses (Theorem 1.3 uses finite samples of the circle instead); the remark after
 Theorem 1.3 on the regular `(2d+1)`-gon, which no result here uses, and the optimality remark
-after it, cited from arXiv:1907.06276, Theorem 4; Theorem 1.4 for compact metric spaces that are
-not realizations of finite simplicial complexes, since the proof needs
-`conn (X ∗ Y) ≥ conn X + conn Y + 2` for joins of topological spaces, which the libraries provide
-only for finite simplicial complexes; and the second part of Remark 5.3, an open conjecture.
+after it, cited from arXiv:1907.06276, Theorem 4; and the second part of Remark 5.3, an open
+conjecture.
 
 ## Definitions
 
@@ -110,12 +110,17 @@ is confirmed by the author. In Section 3, `X` is a compact topological space wit
 σ-algebra (the paper's compact metric spaces are a special case), and `G` acts on `P(X, 𝓕)` by
 push-forward, `g · μ = (x ↦ g • x)_* μ`.
 
-**Simplicial actions and joins.** In Theorem 1.4, `X = |K|` is `K.Realization` for a finite
-complex `K : AbstractSimplicialComplex ι`; `G` acts on the vertices with `K.IsSimplicialAction G`,
-and the action on `|K|` permutes barycentric coordinates: `(g • x) v = x (g⁻¹ • v)`. The
-`k`-fold join is `TopComb.iJoin` of `k` copies of `K`, on the vertices `Σ _ : Fin k, ι`, with the
-diagonal action. An elementary abelian group `(ℤ/p)^k` (Theorem 2.5, `lemma_3_3_elementary`) is a
-finite commutative group of exponent `p`.
+**Spaces, simplicial actions and joins.** In Theorem 1.4, `X` is a compact topological space with
+its Borel σ-algebra (the paper's compact metric spaces are a special case), and `G` acts on `X` by
+homeomorphisms (`ContinuousConstSMul G X`). In `theorem_1_4_complex`, `X = |K|` is `K.Realization`
+for a finite complex `K : AbstractSimplicialComplex ι`; `G` acts on the vertices with
+`K.IsSimplicialAction G`, and the action on `|K|` permutes barycentric coordinates:
+`(g • x) v = x (g⁻¹ • v)`. The `k`-fold join is `TopComb.iJoin` of `k` copies of `K`, on the
+vertices `Σ _ : Fin k, ι`, with the diagonal action. For a general `X` the formal proof uses a
+different argument: it maps `E_{c+1} G = G^{∗(c+2)}` equivariantly to `X` (Lemma 6.2.2 of
+J. Matoušek, *Using the Borsuk–Ulam Theorem*) and applies the case of complexes to the composition
+with `γ`. An elementary abelian group `(ℤ/p)^k` (Theorem 2.5, `lemma_3_3_elementary`) is a finite
+commutative group of exponent `p`.
 
 ## Differences from the paper
 
@@ -134,12 +139,13 @@ linear actions. This restriction to linear actions is confirmed by the author. T
 
 **Theorem 1.4.** The paper states Theorem 1.4 for a `c`-connected compact metric space with an
 action of a nontrivial group `G`, an action on `ℝ^n` that is free on `ℝ^n ∖ {0}`, and any
-probability measure `μ`. `theorem_1_4_complex` takes for `X` the realization of a finite simplicial
-complex with a simplicial action (the general case is listed under "Not formalized"), a finite group
-`G` acting linearly on `ℝ^n`, and adds the hypothesis `∫ γ dμ = 0`: the proof applies Proposition
-2.12 with the coordinates of `γ` as a basis of the zero-mean part of `V`, which requires
-`∫ γ dμ = 0`. `theorem_1_4_complex_invariant` replaces it by the `G`-invariance of `μ`, from which
-it follows. These restrictions and the hypothesis `∫ γ dμ = 0` are confirmed by the author.
+probability measure `μ`. `theorem_1_4` takes a finite group `G` acting linearly on `ℝ^n`, and
+adds the hypothesis `∫ γ dμ = 0`: the proof applies Proposition 2.12 with the coordinates of `γ` as
+a basis of the zero-mean part of `V`, which requires `∫ γ dμ = 0`. `theorem_1_4_invariant`
+replaces it by the `G`-invariance of `μ`, from which it follows. These restrictions and the
+hypothesis `∫ γ dμ = 0` are confirmed by the author. `theorem_1_4_complex` and
+`theorem_1_4_complex_invariant` are the same statements for the realization of a finite simplicial
+complex with a simplicial action.
 
 **Theorems 2.4 and 2.5.** The paper states Dold's and Volovikov's theorems for cellular actions on
 CW complexes and equivariant maps to a sphere `S^n` with a free (fixed-point free) action.
@@ -265,6 +271,10 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   (`TopComb.OddMaps.affineExtension_smul`) and zeros of equivariant vertex maps on faces of
   `N̄(pm, k)` (`TopComb.Nerve.Circular.exists_mem_cliqueComplex_zero_mem_convexHull`), with its
   audit [`Audit/NerveShift.lean`](../../lib/Audit/NerveShift.lean);
+* for Theorem 1.4, equivariant maps from free simplicial `G`-complexes to highly connected
+  `G`-spaces (`TopComb.GIndex.nonempty_equivariantMap_of_isConnBelow` in
+  `TopComb/Index/GIndexExtension.lean`) and the complexes `E_m G = G^{∗(m+1)}`
+  (`TopComb.GIndex.EG` in `TopComb/Index/GIndex.lean`);
 * for Theorem 1.3, [`Convex/LimitCombination.lean`](../../lib/TopComb/Convex/LimitCombination.lean)
   (shared with arXiv:1907.06276): convex combinations of small sets under limits
   (`TopComb.exists_finset_diam_le_of_forall_lt`);
@@ -302,7 +312,7 @@ ZeroMeanRoots/Remark53Thickening.lean  Remark 5.3, first part, for the metric th
 ZeroMeanRoots/SignChange.lean          Lemma 2.9 and Proposition 2.12
 ZeroMeanRoots/Scheme.lean              metric thickenings and the test map; Lemmas 3.1, 3.3, 3.4
 ZeroMeanRoots/Cited.lean               Theorems 2.4, 2.5, 2.6 and Lemma 2.15 from the libraries
-ZeroMeanRoots/Cubature.lean            Theorem 1.4 for finite simplicial complexes
+ZeroMeanRoots/Cubature.lean            Theorem 1.4
 Audit.lean                             statements and axiom checks
 scripts/verify.sh                      verification of this package
 ```

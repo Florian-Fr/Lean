@@ -45,9 +45,6 @@ theorem smul_mk (g : G) (p : X × Y × I) :
     g • mk p = mk (g • p.1, g • p.2.1, p.2.2) :=
   rfl
 
-theorem exists_mk (z : QuotientJoin X Y) : ∃ p, mk p = z :=
-  Quotient.exists_rep z
-
 instance : MulAction G (QuotientJoin X Y) where
   one_smul z := by
     obtain ⟨p, rfl⟩ := exists_mk z

@@ -285,10 +285,11 @@ results it checks, not the root `TopComb`. -/
 /-! ## The fiber lemma and the nerve lemma
 
 The fiber lemma (posets and simplicial maps, with its stable form) and the nerve lemma for finite
-covers by subcomplexes, from `TopComb/Nerve/MappingCylinder.lean`, `TopComb/Nerve/FiberLemma.lean`
-and `TopComb/Nerve/NerveLemma.lean`. -/
+covers by subcomplexes, also of complexes with infinitely many faces, from
+`TopComb/Nerve/MappingCylinder.lean`, `TopComb/Nerve/FiberLemma.lean` and
+`TopComb/Nerve/NerveLemma.lean`. -/
 
--- The fiber lemma for finite posets, Theorem 1.1 of arXiv:1005.0538 (Nerve/FiberLemma.lean).
+-- The fiber lemma for finite targets, Theorem 1.1 of arXiv:1005.0538 (Nerve/FiberLemma.lean).
 #check TopComb.Nerve.exists_homotopyEquiv_orderComplexMap
 
 /-- info: 'TopComb.Nerve.exists_homotopyEquiv_orderComplexMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -329,6 +330,13 @@ and `TopComb/Nerve/NerveLemma.lean`. -/
 /-- info: 'TopComb.Nerve.nonempty_homotopyEquiv_nerve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Nerve.nonempty_homotopyEquiv_nerve
+
+-- The nerve lemma for finite covers of arbitrary precomplexes (Nerve/NerveLemma.lean).
+#check TopComb.Nerve.nonempty_homotopyEquiv_nerve_of_finite_cover
+
+/-- info: 'TopComb.Nerve.nonempty_homotopyEquiv_nerve_of_finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.nonempty_homotopyEquiv_nerve_of_finite_cover
 
 -- The nerve lemma for realizations (Nerve/NerveLemma.lean).
 #check TopComb.Nerve.nonempty_homotopyEquiv_realization_nerve

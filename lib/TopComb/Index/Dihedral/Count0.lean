@@ -89,31 +89,17 @@ theorem ptOf_chart₀_mem_of_joinMap_eq_zero {φ : Pt n → Fin m → (Fin 2 →
     normalize_coe_apply (chart₀_ne_zero hu 1), ← hnorm]
   exact ⟨mul_pos (inv_pos.2 hpos) c1, mul_lt_mul_of_pos_left c2 (inv_pos.2 hpos)⟩
 
-/-- Every zero of `(φ, ψ)` in `region₀` lies under a zero of the joined map on the cell. -/
-theorem exists_mem_cellDom₀_of_mem {φ : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ}
-    {ψ : Pt n → Fin 2 → Fin e → ℝ} (hsum : ∀ x l, ∑ β, φ x l β = 0) {p : Pt n}
-    (hp : p ∈ zeroSet φ ψ ∩ region₀ n) :
-    ∃ u ∈ cellDom₀ n, joinMap φ ψ (chart₀ u) = 0 ∧ ptOf (chart₀ u) = p := by
-  obtain ⟨hzero, hp1, hp2⟩ := hp
-  set s : ℝ := (√2)⁻¹
-  have hs : 0 < s := by positivity
-  have hs2 : s ^ 2 = 1 / 2 := by simp [s, inv_pow]
-  let z : Amb n := fun i => s • (p i : EuclideanSpace ℝ (Fin (n + 1)))
-  have hzi (i : Fin 2) (k : Fin (n + 1)) : z i k = s * (p i : EuclideanSpace ℝ (Fin (n + 1))) k :=
-    rfl
-  have hnp (i : Fin 2) : ‖(p i : EuclideanSpace ℝ (Fin (n + 1)))‖ = 1 := by simp
-  have hnz (i : Fin 2) : ‖z i‖ ^ 2 = 1 / 2 := by
-    simp only [z, norm_smul, Real.norm_of_nonneg hs.le, hnp, mul_one, hs2]
+/-- The angle chart maps the cell domain onto `θ₀`: every point `z` of the join with
+`0 < x₀ < y₀` is `chart₀ u` for some `u` in the cell domain. -/
+theorem exists_chart₀_eq {z : Amb n} (hJ' : ‖z 0‖ ^ 2 + ‖z 1‖ ^ 2 = 1) (ha : 0 < z 0 0)
+    (hab : z 0 0 < z 1 0) : ∃ u ∈ cellDom₀ n, chart₀ u = z := by
   set a := z 0 0
   set b := z 1 0
-  have ha : 0 < a := by simp only [a, hzi]; exact mul_pos hs hp1
-  have hab : a < b := by simp only [a, b, hzi]; exact mul_lt_mul_of_pos_left hp2 hs
   let w : Fin 2 → Fin n → ℝ := fun i j => z i j.succ
   have hsqn : sqn w = 1 - (a ^ 2 + b ^ 2) := by
     have h0 := norm_sq_eq_sum (z 0)
     have h1 := norm_sq_eq_sum (z 1)
     simp only [sqn, Fin.sum_univ_two, w]
-    rw [hnz] at h0 h1
     simp only [a, b]
     linarith
   set t := b / a
@@ -131,24 +117,40 @@ theorem exists_mem_cellDom₀_of_mem {φ : Pt n → Fin m → (Fin 2 → ZMod 2)
     rw [chart₀_apply_zero_zero, hR, cos_arctan, hRt]; field_simp
   have e1 : chart₀ (arctan t, w) 1 0 = b := by
     rw [chart₀_apply_one_zero, hR, sin_arctan, hRt]; simp only [t]; field_simp
-  have hchart : chart₀ (arctan t, w) = z := by
-    ext1 i
-    ext k
-    fin_cases i <;> refine Fin.cases ?_ (fun j => ?_) k
-    · exact e0
-    · simp [chart₀, col_succ, w]
-    · exact e1
-    · simp [chart₀, col_succ, w]
+  ext1 i
+  ext k
+  fin_cases i <;> refine Fin.cases ?_ (fun j => ?_) k
+  · exact e0
+  · simp [chart₀, col_succ, w]
+  · exact e1
+  · simp [chart₀, col_succ, w]
+
+/-- Every zero of `(φ, ψ)` in `region₀` lies under a zero of the joined map on the cell. -/
+theorem exists_mem_cellDom₀_of_mem {φ : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ}
+    {ψ : Pt n → Fin 2 → Fin e → ℝ} (hsum : ∀ x l, ∑ β, φ x l β = 0) {p : Pt n}
+    (hp : p ∈ zeroSet φ ψ ∩ region₀ n) :
+    ∃ u ∈ cellDom₀ n, joinMap φ ψ (chart₀ u) = 0 ∧ ptOf (chart₀ u) = p := by
+  obtain ⟨hzero, hp1, hp2⟩ := hp
+  set s : ℝ := (√2)⁻¹
+  have hs : 0 < s := by positivity
+  have hs2 : s ^ 2 = 1 / 2 := by simp [s, inv_pow]
+  let z : Amb n := fun i => s • (p i : EuclideanSpace ℝ (Fin (n + 1)))
+  have hzi (i : Fin 2) (k : Fin (n + 1)) : z i k = s * (p i : EuclideanSpace ℝ (Fin (n + 1))) k :=
+    rfl
+  have hnp (i : Fin 2) : ‖(p i : EuclideanSpace ℝ (Fin (n + 1)))‖ = 1 := by simp
+  have hnz (i : Fin 2) : ‖z i‖ ^ 2 = 1 / 2 := by
+    simp only [z, norm_smul, Real.norm_of_nonneg hs.le, hnp, mul_one, hs2]
+  have hz : ‖z 0‖ ^ 2 + ‖z 1‖ ^ 2 = 1 := by rw [hnz, hnz]; norm_num
   have hpt : ptOf z = p := by
     ext1 i
     simp only [ptOf, z]
     rw [normalize_smul hs, normalize_of_norm_eq_one]
-  rw [hchart]
-  refine ⟨?_, hpt⟩
-  have hz : ‖z 0‖ ^ 2 + ‖z 1‖ ^ 2 = 1 := by rw [hnz, hnz]; norm_num
-  refine (joinMap_eq_zero_iff hsum hz).2 ⟨?_, hpt ▸ hzero⟩
-  have := (sq_eq_sq₀ (norm_nonneg (z 0)) (norm_nonneg (z 1))).1 (by rw [hnz, hnz])
-  exact this
+  obtain ⟨u, hu, hzu⟩ := exists_chart₀_eq hz (show 0 < z 0 0 by rw [hzi]; exact mul_pos hs hp1)
+    (show z 0 0 < z 1 0 by rw [hzi, hzi]; exact mul_lt_mul_of_pos_left hp2 hs)
+  refine ⟨u, hu, ?_, by rw [hzu, hpt]⟩
+  rw [hzu]
+  refine (joinMap_eq_zero_iff hsum hz).2 ⟨?_, by rw [hpt]; exact hzero⟩
+  exact (sq_eq_sq₀ (norm_nonneg (z 0)) (norm_nonneg (z 1))).1 (by rw [hnz, hnz])
 
 /-- On the cell, `|x|² − |y|²` and the Walsh coordinates of `(x̂, ŷ)` determine the point. -/
 theorem eq_of_joinMap_eq {φ : Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ}

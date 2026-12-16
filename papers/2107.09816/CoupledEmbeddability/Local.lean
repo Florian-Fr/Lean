@@ -27,8 +27,10 @@ local notation "E" d:max => EuclideanSpace ℝ (Fin d)
 variable {m n d : ℕ}
 
 /-- `f` is a local coupled embedding at `(x, y)` (Definition 3.7 of arXiv:2107.09816): it has no
-axis-aligned parallelogram on some product neighborhood of `(x, y)`. -/
-def IsLocalCoupledEmbeddingAt (f : E m × E n → E d) (x : E m) (y : E n) : Prop :=
+axis-aligned parallelogram on some product neighborhood of `(x, y)`. It is stated for maps on any
+product of topological spaces `X × Y`. -/
+def IsLocalCoupledEmbeddingAt {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : X × Y → E d) (x : X) (y : Y) : Prop :=
   ∃ U ∈ 𝓝 x, ∃ V ∈ 𝓝 y, ∀ x₁ ∈ U, ∀ x₂ ∈ U, ∀ y₁ ∈ V, ∀ y₂ ∈ V, x₁ ≠ x₂ → y₁ ≠ y₂ →
     rectangularDifference f x₁ x₂ y₁ y₂ ≠ 0
 

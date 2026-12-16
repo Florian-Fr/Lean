@@ -1,7 +1,7 @@
 module
 
 public import QuantifyingDiscontinuity.CriticalScale
-public import TopComb.AKS.DeletedProduct
+public import TopComb.AKS.Ozaydin
 
 @[expose] public section
 
@@ -9,10 +9,11 @@ public import TopComb.AKS.DeletedProduct
 # Equivariant maps for `r` not a prime power
 
 The existence direction of Proposition 4.7 and the last sentence of Lemma 4.8 of
-arXiv:2511.07636, for `d ≥ 2`. If `r` is not a prime power, the deleted product of `Δ_N` admits
-an `𝔖_r`-map to `(ℝ²)^r` minus the diagonal (`TopComb.AKS.exists_srMap_X_offDiag_of_not_isPrimePow`,
-from the Avvakumov–Karasev–Skopenkov theorem); centering lands in `W_r^{⊕2} ∖ 0 ⊆ W_r^{⊕d} ∖ 0`,
-and radial projection gives an `𝔖_r`-map to `S(W_r^{⊕d})`. Composed with Dirac masses, it is an
+arXiv:2511.07636, for `d ≥ 1`. If `r` is not a prime power, the deleted product of `Δ_N`,
+`N = (r - 1)(d + 1)`, admits an `𝔖_r`-map to `W_r^{⊕d} ∖ 0`
+(`TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow_of_one_le`: Özaydin's theorem in the form of
+Theorem 3.3 of arXiv:1605.05141, through the staircase triangulation of the deleted product), and
+radial projection gives an `𝔖_r`-map to `S(W_r^{⊕d})`. Composed with Dirac masses, it is an
 `𝔖_r`-map into the metric thickening at scale `0`.
 -/
 
@@ -79,36 +80,36 @@ theorem exists_equivariant_angular_of_isSrMap {r d N k : ℕ}
     SumZero.isometry π (‖sumZeroOfIsSrMap hf x‖⁻¹ • sumZeroOfIsSrMap hf x)
   rw [sumZeroOfIsSrMap_perm, (SumZero.isometry π).norm_map, (SumZero.isometry π).map_smul]
 
-/-- Proposition 4.7 of arXiv:2511.07636, the existence direction for `d ≥ 2`: if `r ≥ 2` is not
+/-- Proposition 4.7 of arXiv:2511.07636, the existence direction: if `r ≥ 2` is not
 a prime power, there is an `𝔖_r`-map `Conf_r^Δ(Δ_N) → S(W_r^{⊕d})` with `N = (r - 1)(d + 1)`. -/
-theorem proposition_4_7_exists {r d : ℕ} (hr : 2 ≤ r) (hd : 2 ≤ d) (hnp : ¬ IsPrimePow r) :
+theorem proposition_4_7_exists {r d : ℕ} (hr : 2 ≤ r) (hd : 1 ≤ d) (hnp : ¬ IsPrimePow r) :
     ∃ g : C(X r ((r - 1) * (d + 1)) ((r - 1) * (d + 1)),
         Metric.sphere (0 : SumZero r d) 1),
       ∀ π x, (g (deletedPerm π x) : SumZero r d) = SumZero.isometry π (g x) := by
-  obtain ⟨f, hf⟩ := AKS.exists_srMap_X_Wne_of_not_isPrimePow hr hnp hd
-    ((r - 1) * (d + 1)) ((r - 1) * (d + 1))
+  obtain ⟨f, hf⟩ := AKS.exists_srMap_X_Wne_of_not_isPrimePow_of_one_le hr hnp hd le_rfl
+    ((r - 1) * (d + 1))
   obtain ⟨g, hg⟩ := exists_equivariant_angular_of_isSrMap hf
   exact ⟨⟨fun x => (g x).toSphere, AngSphere.homeomorph.continuous.comp g.continuous⟩, hg⟩
 
-/-- Proposition 4.7 of arXiv:2511.07636 for `d ≥ 2`: with `N = (r - 1)(d + 1)`, there is an
+/-- Proposition 4.7 of arXiv:2511.07636: with `N = (r - 1)(d + 1)`, there is an
 `𝔖_r`-map `Conf_r^Δ(Δ_N) → S(W_r^{⊕d})` if and only if `r` is not a prime power. -/
-theorem proposition_4_7_iff {r d : ℕ} (hr : 2 ≤ r) (hd : 2 ≤ d) :
+theorem proposition_4_7_iff {r d : ℕ} (hr : 2 ≤ r) (hd : 1 ≤ d) :
     (∃ g : C(X r ((r - 1) * (d + 1)) ((r - 1) * (d + 1)),
         Metric.sphere (0 : SumZero r d) 1),
       ∀ π x, (g (deletedPerm π x) : SumZero r d) = SumZero.isometry π (g x)) ↔
       ¬ IsPrimePow r :=
   ⟨fun h hpp => proposition_4_7 hpp (by omega) h, proposition_4_7_exists hr hd⟩
 
-/-- Lemma 4.8 of arXiv:2511.07636, the last sentence, for `d ≥ 2`: if `r ≥ 2` is not a prime
+/-- Lemma 4.8 of arXiv:2511.07636, the last sentence: if `r ≥ 2` is not a prime
 power, the least scale `ρ ≥ 0` admitting an `𝔖_r`-map `Conf_r^Δ(Δ_N) → VR^m(S(W_r^{⊕d}); ρ)` is
 `0`; the map at scale `0` is the composite of an `𝔖_r`-map to `S(W_r^{⊕d})` with Dirac masses. -/
-theorem lemma_4_8_not_isPrimePow {r d : ℕ} (hr : 2 ≤ r) (hd : 2 ≤ d) (hnp : ¬ IsPrimePow r) :
+theorem lemma_4_8_not_isPrimePow {r d : ℕ} (hr : 2 ≤ r) (hd : 1 ≤ d) (hnp : ¬ IsPrimePow r) :
     IsLeast {ρ : ℝ | 0 ≤ ρ ∧
       ∃ g : C(X r ((r - 1) * (d + 1)) ((r - 1) * (d + 1)),
           MetricThickening (AngSphere (SumZero r d)) ρ),
         ∀ π x, g (deletedPerm π x) = thickeningPerm π (g x)} 0 := by
-  obtain ⟨f, hf⟩ := AKS.exists_srMap_X_Wne_of_not_isPrimePow hr hnp hd
-    ((r - 1) * (d + 1)) ((r - 1) * (d + 1))
+  obtain ⟨f, hf⟩ := AKS.exists_srMap_X_Wne_of_not_isPrimePow_of_one_le hr hnp hd le_rfl
+    ((r - 1) * (d + 1))
   obtain ⟨g, hg⟩ := exists_equivariant_angular_of_isSrMap hf
   refine ⟨⟨le_rfl, ⟨fun x => MetricThickening.dirac le_rfl (g x),
     (MetricThickening.isometry_dirac le_rfl).continuous.comp g.continuous⟩, fun π x => ?_⟩,
@@ -121,9 +122,9 @@ theorem lemma_4_8_not_isPrimePow {r d : ℕ} (hr : 2 ≤ r) (hd : 2 ≤ d) (hnp 
   simp only [ContinuousMap.coe_mk, thickeningPerm, MetricThickening.weights_map,
     MetricThickening.weights_dirac, Finsupp.mapDomain_single, hgx]
 
-/-- Lemma 4.8 of arXiv:2511.07636, the last sentence, for `d ≥ 2`, in the form of
+/-- Lemma 4.8 of arXiv:2511.07636, the last sentence, in the form of
 `lemma_4_8_two`: if `r ≥ 2` is not a prime power, the infimum of the scales is `0`. -/
-theorem lemma_4_8_not_isPrimePow_sInf {r d : ℕ} (hr : 2 ≤ r) (hd : 2 ≤ d)
+theorem lemma_4_8_not_isPrimePow_sInf {r d : ℕ} (hr : 2 ≤ r) (hd : 1 ≤ d)
     (hnp : ¬ IsPrimePow r) :
     sInf {ρ : ℝ | 0 ≤ ρ ∧
       ∃ g : C(X r ((r - 1) * (d + 1)) ((r - 1) * (d + 1)),

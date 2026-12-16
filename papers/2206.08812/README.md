@@ -6,9 +6,10 @@
 The formalization covers all numbered results of Sections 2–5 and Theorems 1 and 2: the Vietoris
 complex and thickening, the descriptions of Vietoris–Rips and Čech complexes as Vietoris complexes,
 Lemmas 2.1 and 2.2, the cover `M_𝒰` of Section 3, Definitions 4.1 and 4.2, Lemma 4.3, Proposition
-4.4, Lemmas 5.1 and 5.2, and Theorems 1 and 2. Lemma 5.1 is proved for a smaller range of degrees,
-and the statement of Proposition 4.4 on `n`-skeleta for a smaller range of `p` (see "Differences
-from the paper"). The results that are not formalized are listed under "Not formalized".
+4.4, Lemmas 5.1 and 5.2, and Theorems 1 and 2. The statement of Proposition 4.4 on `n`-skeleta is
+proved under the printed bound on `p` for a suitable choice of the radii in the construction of
+`M̃_U`, and for every choice under a stronger bound (see "Differences from the paper"). The results
+that are not formalized are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -27,7 +28,7 @@ machine-readable form.
 | Section 3, `M_𝒰` is a good cover | `iUnion_mCover`, `iInter_mCover`, `contractibleSpace_iInter_mCover`, `nerve_mCover` | [`GoodCover.lean`](VietorisThickening/GoodCover.lean) |
 | Section 3, footnote, `M_U` need not be open | `not_isOpen_mCover` | [`GoodCover.lean`](VietorisThickening/GoodCover.lean) |
 | Lemma 4.3 | `lemma_4_3` | [`Pumping.lean`](VietorisThickening/Pumping.lean) |
-| Proposition 4.4 | `proposition_4_4`, `proposition_4_4_nerve` | [`OpenCover.lean`](VietorisThickening/OpenCover.lean) |
+| Proposition 4.4 | `proposition_4_4`, `proposition_4_4_exists`, `proposition_4_4_nerve` | [`OpenCover.lean`](VietorisThickening/OpenCover.lean) |
 | Lemma 5.1 | `lemma_5_1`, `lemma_5_1_mulEquiv` | [`WeakEquivalence.lean`](VietorisThickening/WeakEquivalence.lean) |
 | Lemma 5.2 | `lemma_5_2` | [`Separable.lean`](VietorisThickening/Separable.lean) |
 | Theorem 1 | `theorem_1` | [`WeakEquivalence.lean`](VietorisThickening/WeakEquivalence.lean) |
@@ -53,6 +54,7 @@ cited work of Gillespie, as the paper notes.
 | Definition 4.1, mass concentration `MCP(p, U)` | `MCP` | [`Pumping.lean`](VietorisThickening/Pumping.lean) |
 | Definition 4.2, `U`-pumping convexity | `PumpingConvex` | [`Pumping.lean`](VietorisThickening/Pumping.lean) |
 | pump along `φ` | `FiniteProbability.pump` | [`Pumping.lean`](VietorisThickening/Pumping.lean) |
+| admissible radii `r_μ` for `M̃_U` | `IsAdmissibleRadius`, `tildeRadius` | [`OpenCover.lean`](VietorisThickening/OpenCover.lean) |
 | the sets `M̃_U` | `mTilde`, `mTildeCover`, `mTildeOpen` | [`OpenCover.lean`](VietorisThickening/OpenCover.lean) |
 | isomorphic homotopy groups | `HomotopyGroupsIso` | [`WeakEquivalence.lean`](VietorisThickening/WeakEquivalence.lean) |
 
@@ -63,9 +65,12 @@ with the first Wasserstein metric of `TopComb.FiniteProbability`. A cover is a f
 within the sets.
 
 **The sets `M̃_U`.** `mTildeStage` is the paper's increasing sequence of sets of laws, alternately
-thickened by balls `B(μ; r_μ)` with `0 < r_μ < (μ(U) − p) d(supp μ ∩ U, X ∖ U)` and closed under
-pumping into `U`; `mTilde` is its union, and `mTildeOpen` the corresponding subset of the Vietoris
-thickening. The family structure used in Proposition 4.4 is `IsPumpingFamily`.
+thickened by balls `B(μ; r_μ)` and closed under pumping into `U`; `mTilde` is its union, and
+`mTildeOpen` the corresponding subset of the Vietoris thickening. The radii are a parameter: a
+choice is admissible for `p` (`IsAdmissibleRadius`) if `0 < r_μ < (μ(U) − p) d(supp μ ∩ U, X ∖ U)`
+whenever `μ(U) > p`, the distance being the infimum over `supp μ ∩ U` and `X ∖ U`; `tildeRadius`
+is one admissible choice. The radius of a law is the same at every stage, as the notation `r_μ`
+suggests. The family structure used in Proposition 4.4 is `IsPumpingFamily`.
 
 **Isomorphic homotopy groups.** `HomotopyGroupsIso Y Y'` is the paper's notion: a bijection `e`
 between the path components of `Y` and `Y'` such that `π_k(Y, y) ≅ π_k(Y', y')` as groups for every
@@ -88,31 +93,37 @@ does not need `U` open; the distances within `U` are bounded, as the finite diam
 requires.
 
 **Proposition 4.4.** The paper assumes `n ≥ 2`, `1 − 1/n < p < 1` and a uniformly bounded cover,
-and states that the cover `(M̃_{U i})` is open and good up to level `n` and that the `n`-skeleta of
-the nerves of `(M̃_{U i})` and `𝒰`, their faces of dimension at most `n`, coincide. The Lean
-statements hold for every `n ≥ 1` and assume only that each set of the cover is bounded. With the
-printed bound `1 − 1/n < p`, `proposition_4_4` states that the cover is open and good up to level
-`n` and that the two nerves have the same faces of dimension at most `n − 1`, the intersections
-of at most `n` sets; this is the range of the mass bound `μ(U₁ ∩ ⋯ ∩ U_k) > 1 − k(1 − p)` in the
-paper's proof. For the faces of dimension `n`, the intersections of `n + 1` sets, additional
-details are needed for a full Lean formalization under the printed bound. For instance, cover the
-three-point space `{a, b, c}` with the discrete metric by `{a, c}`, `{a, b}`, `{b, c}` and the
-whole space, and take `n = 2` and `1/2 < p < 2/3`: for a suitable choice of the radii `r_μ`, the
-uniform law on `{a, b, c}` lies in the sets `M̃_U` of the first three sets, which have no common
-point. `proposition_4_4_nerve` assumes `1 − 1/(n + 1) < p < 1`, under which the mass bound covers
-`n + 1` sets, and states that the `n`-skeleta coincide. This version is confirmed by the author.
+builds `M̃_U` with radii `r_μ` as above, and states that the cover `(M̃_{U i})` is open and good
+up to level `n` and that the `n`-skeleta of the nerves of `(M̃_{U i})` and `𝒰`, their faces of
+dimension at most `n`, coincide. The Lean statements hold for every `n ≥ 1` and every admissible
+choice of radii, and assume only that each set of the cover is bounded. With the printed bound
+`1 − 1/n < p`, `proposition_4_4` states that the cover is open and good up to level `n` and that
+the two nerves have the same faces of dimension at most `n − 1`, the intersections of at most `n`
+sets; this is the range of the mass bound `μ(U₁ ∩ ⋯ ∩ U_k) > 1 − k(1 − p)` in the paper's proof.
+`proposition_4_4_nerve` assumes `1 − 1/(n + 1) < p < 1`, under which the mass bound covers
+`n + 1` sets, and states that the `n`-skeleta coincide for every admissible choice of radii. This
+version is confirmed by the author. Under the printed bound, the statement on the faces of
+dimension `n` is read as holding for a suitable choice of the radii: `proposition_4_4_exists`
+gives admissible radii for which, in addition, the `n`-skeleta coincide. There are radii
+admissible for both `p` and some `p' > 1 − 1/(n + 1)` (an admissible choice for `p'` on the laws
+with `μ(U) > p'`, and for `p` on the others), and with them `proposition_4_4_nerve` applies at
+`p'`. For other admissible choices the faces of dimension `n` can differ. For instance, cover
+the three-point space `{a, b, c}` with the discrete metric by `{a, c}`, `{a, b}`, `{b, c}` and the
+whole space, and take `n = 2` and `1/2 < p < 2/3`: for a suitable choice of the radii, the uniform
+law on `{a, b, c}` lies in the sets `M̃_U` of the first three sets, which have no common point.
+This reading is confirmed by the author.
 
-**Lemma 5.1.** The paper states Lemma 5.1 for `0 ≤ k ≤ n − 1` and a uniformly bounded open cover
-of a separable metric space. The Lean statements (`lemma_5_1`, and `lemma_5_1_mulEquiv` for the
-group structure) assume `2 ^ k + 1 ≤ n`, and assume neither separability nor uniform boundedness:
-the sets of the cover are nonempty, bounded and open. They give a bijection between
-`π_k(𝒱^m(𝒰), μ)` and `π_k` of the realization of the nerve of the sets `M̃_{U i}` at the vertex of
-any `M̃_{U i}` containing `μ`. The formal proof uses a different argument in place of Nagórko's
-carrier theorem: maps of cubes into `𝒱^m(𝒰)` are lifted to Hatcher's homotopy colimit with at most
-`2 ^ k + 1` sets of the cover at each point, and that part of the homotopy colimit is homotopy
-equivalent to the points of the nerve with at most `2 ^ k + 1` vertices (`TopComb.Nerve`,
-`Nerve/LevelN.lean`). This is the source of the range. The space `X` and the index type of the
-cover are in one universe. This version is confirmed by the author.
+**Lemma 5.1.** The paper states Lemma 5.1 for `n ≥ 2` and a uniformly bounded open cover of a
+separable metric space. The Lean statements (`lemma_5_1`, and `lemma_5_1_mulEquiv` for the group
+structure) hold for every `n ≥ 1` and every admissible choice of radii, and assume neither
+separability nor uniform boundedness: the sets of the cover are nonempty, bounded and open. For
+`0 ≤ k ≤ n − 1`, as printed, they give a bijection between `π_k(𝒱^m(𝒰), μ)` and `π_k` of the
+realization of the nerve of the sets `M̃_{U i}` at the vertex of any `M̃_{U i}` containing `μ`, a
+group isomorphism for `k ≥ 1`. The space `X` and the index type of the cover are in one universe,
+which includes the paper's setting of a cover indexed by its members. The formal proof uses a
+different argument in place of Nagórko's carrier theorem, which needs neither separability nor
+local contractibility: Hatcher's homotopy colimit, cut down to at most `n` sets of the cover at each point
+(`TopComb.Nerve.nonempty_equiv_homotopyGroup_nerve_sharp`, `Nerve/LevelNSharp.lean`).
 
 **Theorem 1.** The paper assumes that `X` is separable. The Lean statement (`theorem_1`) has no
 separability hypothesis. The formal proof uses a different argument, which needs neither Lemma 5.1
@@ -143,7 +154,7 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   (`TopComb.ComplexThickening.toThickening`, `ofRealization_bijective`);
 * `TopComb/Nerve/`: Hatcher's homotopy colimit of a cover and its levels
   (`TopComb.Nerve.exists_homotopyEquiv_stage`), and the comparison of homotopy groups through a
-  level of the nerve (`TopComb.Nerve.nonempty_equiv_homotopyGroup_nerve`,
+  level of the nerve (`TopComb.Nerve.nonempty_equiv_homotopyGroup_nerve_sharp`,
   `bijective_homotopyGroupMap_of_levelN`);
 * TauCeti: weak realizations of simplicial complexes, the connectivity of skeleta of CW complexes,
   homotopy groups, base point change and weak homotopy equivalences;
@@ -163,7 +174,7 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also replays the library modules
-`TopComb.Nerve.HomotopyNerveMap` and `TopComb.Nerve.LevelN`.
+`TopComb.Nerve.HomotopyNerveMap`, `TopComb.Nerve.LevelN` and `TopComb.Nerve.LevelNSharp`.
 [`verification.log`](verification.log) is the output of a run.
 
 ## Layout

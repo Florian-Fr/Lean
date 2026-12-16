@@ -7,6 +7,7 @@ public import FreeAbelianPi1.Hypergraph
 public import FreeAbelianPi1.LowerBound
 public import FreeAbelianPi1.NormalForm
 public import FreeAbelianPi1.Presentation
+public import FreeAbelianPi1.Sparse
 public import FreeAbelianPi1.Spur
 public import FreeAbelianPi1.Tietze
 public import FreeAbelianPi1.WComplex

@@ -21,16 +21,17 @@ lake env bash -eu -c '
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
     xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 '
-echo "Library modules for this package (W_k scheme, reductions, equivariant extension)"
+echo "Library modules for this package (W_k scheme, reductions, equivariant extension, bisectors)"
 # Build the library modules of this package, run their audit and replay them through the kernel
 # (the whole library is checked by ../../lib/scripts/verify.sh).
 (
   cd ../../lib
   export LAKE_CONFIG="$PWD/../scripts/lake-cache.toml"
   scheme_modules=(TopComb.Basic.AverageGroup TopComb.MassPartition.Reductions
-    TopComb.MassPartition.Scheme)
+    TopComb.MassPartition.Scheme TopComb.MassPartition.Bisector)
   lake build "${scheme_modules[@]}"
   lake env lean -DwarningAsError=true Audit/MassPartitionScheme.lean
+  lake env lean -DwarningAsError=true Audit/Bisector.lean
   for m in "${scheme_modules[@]}"; do
     lake env leanchecker -v "$m"
   done

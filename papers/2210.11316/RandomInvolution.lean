@@ -19,6 +19,8 @@ public import RandomInvolution.FaceCount
 public import RandomInvolution.Theorem28
 public import RandomInvolution.ZtildeHomology
 public import RandomInvolution.ZHomology
+public import RandomInvolution.ZSingularHomology
+public import RandomInvolution.ZSingularConsequences
 public import RandomInvolution.Examples
 public import RandomInvolution.Bipartite
 public import RandomInvolution.OpenProblems
@@ -50,5 +52,6 @@ Theorem 17, and with them Theorem 9 (2)–(3) and Theorem 1 (3) with high probab
 homology of `Z̃(G)` and `Z(G)` in degree `2d + 2` for a graph containing it, and with high
 probability for `1/(d + 1) < α < (4d + 6)/(4d² + 8d + 5)`; Theorem 2 (5) for `α > 1/(d + 1)` and
 the vanishing of the homology of `Z̃(G)` and `Z(G)` in degrees `k ≥ 3d + 3`, and in degrees
-`k ≥ 2d + 2` for `α > max(1/d, 2/(d + 2))`.
+`k ≥ 2d + 2` for `α > max(1/d, 2/(d + 2))`. Theorem 1 (4) and these nonvanishing and
+high-degree vanishing results are stated for both simplicial and singular homology.
 -/

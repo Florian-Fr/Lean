@@ -1,6 +1,25 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-Build completed successfully (21097 jobs).
+✔ [10898/11186] Built SignRank.Background (1.7s)
+✔ [11474/11756] Built TopologicalFLM.PostnikovFactor (1.9s)
+✔ [11994/12022] Built TopologicalFLM.CohomologyFactor (1.7s)
+✔ [11999/12024] Built TopologicalFLM.GeneratedClasses (1.6s)
+✔ [12005/12030] Built SignRank.Rips (3.4s)
+✔ [12008/12032] Built SignRank.GHD (2.6s)
+✔ [12014/12032] Built TopologicalFLM.ComputationalSkeleton (2.8s)
+✔ [12020/12040] Built TopologicalFLM.FaceExpansion (2.2s)
+✔ [12022/12324] Built SignRank.Subcomplex (3.2s)
+✔ [12591/12635] Built TopologicalFLM.AlgorithmBudget (2.0s)
+✔ [12595/12635] Built TopologicalFLM.FacetAction (2.2s)
+✔ [12599/12635] Built SignRank.SignComplex (2.8s)
+✔ [12603/12635] Built SignRank.Questions (6.2s)
+✔ [12605/12635] Built TopologicalFLM.SimplicialFLM (3.9s)
+✔ [12609/12635] Built SignRank.ChainHeight (5.0s)
+✔ [12613/12635] Built SignRank.Universality (2.5s)
+✔ [12619/12635] Built SignRank.IndexBounds (2.8s)
+✔ [12631/12635] Built SignRank.ProjectivePlane (2.9s)
+✔ [12633/12635] Built SignRank (2.3s)
+Build completed successfully (12635 jobs).
 Declarations and transitive axioms
 SignRank.signRank.{u_1, u_2} {I : Type u_1} {J : Type u_2} (A : I → J → ℝ) : ℕ
 SignRank.SignRankLE.{u_1, u_2} {I : Type u_1} {J : Type u_2} (A : I → J → ℝ) (d : ℕ) : Prop
@@ -75,6 +94,15 @@ SignRank.lemma_13_connGE.{u_1, u_2} {α : Type u_1} {ι : Type u_2} [DecidableEq
   (k : ℤ) :
   TopComb.ConnGE K.Realization k ↔
     TopComb.ConnGE (AbstractSimplicialComplex.nerve (fun i => (U i).faces) hU).Realization k
+SignRank.lemma_14 {α ι : Type} [DecidableEq α] [Finite ι] {K : AbstractSimplicialComplex α}
+  {U : ι → PreAbstractSimplicialComplex α} (hK : K.faces.Finite)
+  (hUK : ∀ (i : ι), U i ≤ K.toPreAbstractSimplicialComplex) (hcover : ∀ σ ∈ K, ∃ i, σ ∈ U i)
+  (hU : ∀ (i : ι), (U i).faces.Nonempty) {k : ℤ}
+  (hN : TopComb.ConnGE (AbstractSimplicialComplex.nerve (fun i => (U i).faces) hU).Realization k)
+  (hint :
+    ∀ τ ∈ AbstractSimplicialComplex.nerve (fun i => (U i).faces) hU,
+      TopComb.ConnGE (TopComb.Nerve.Poly (⨅ i ∈ τ, U i)) (k - ↑τ.card + 1)) :
+  TopComb.ConnGE K.Realization k
 SignRank.fact_16 {n k : ℕ} (h : 2 * k < n) : SignRank.signRank (SignRank.ghd n k) ≤ 2 * k + 1
 SignRank.HasCrossCopy.{u_3} {V : Type u_3} (F : Set (Finset V)) (s : V → V) (k : ℕ) : Prop
 SignRank.omegaDiamond.{u_3} {V : Type u_3} (F : Set (Finset V)) (s : V → V) : ℕ
@@ -205,6 +233,52 @@ SignRank.lt_alpha {k t m : ℕ} (ht : 2 ≤ t) (hkt : ↑t / 2 + 2 * √(↑t * 
   ↑t < 2 ^ m / (2 * ∑ i ∈ Finset.Ioc k m, ↑(m.choose i))
 SignRank.claim_23 {k t t' : ℕ} (hk : 5 ≤ k) (ht : 2 ≤ t) (hkt : ↑t / 2 + 2 * √(↑t * Real.log ↑t) < ↑k) (ht' : t' ≤ t) :
   TopComb.ConnGE (SignRank.vr t' k).Realization (↑t - 1)
+SignRank.vrT (n k t : ℕ) (ht : t ≤ n) : AbstractSimplicialComplex (Fin n → Bool)
+SignRank.vrTAction (n k t : ℕ) (ht : t ≤ n) :
+  C((SignRank.vrT n k t ht).Realization, (SignRank.vrT n k t ht).Realization)
+SignRank.vrTIncl (n k t : ℕ) (ht : t ≤ n) : C((SignRank.vrT n k t ht).Realization, (SignRank.vr n k).Realization)
+SignRank.TFace (n t : ℕ) : Type
+SignRank.cover (n k t : ℕ) (F : SignRank.TFace n t) : PreAbstractSimplicialComplex (Fin n → Bool)
+SignRank.kT (n t : ℕ) (ht : t ≤ n) : AbstractSimplicialComplex (Fin n → Bool)
+SignRank.kTHomotopyEquiv {n t : ℕ} (ht : t < n) :
+  ContinuousMap.HomotopyEquiv (SignRank.kT n t ⋯).Realization ↑(TopComb.Polytope.skeleton (TopComb.Polytope.cube n) t)
+SignRank.vrT_le {n k t : ℕ} (ht : t ≤ n) : SignRank.vrT n k t ht ≤ SignRank.vr n k
+SignRank.vrTAction_involutive {n k t : ℕ} (ht : t ≤ n) : Function.Involutive ⇑(SignRank.vrTAction n k t ht)
+SignRank.vrTAction_ne {n k t : ℕ} (hk : k < n) (ht : t ≤ n) (y : (SignRank.vrT n k t ht).Realization) :
+  (SignRank.vrTAction n k t ht) y ≠ y
+SignRank.isClosedEmbedding_vrTIncl {n k t : ℕ} (ht : t ≤ n) : Topology.IsClosedEmbedding ⇑(SignRank.vrTIncl n k t ht)
+SignRank.vrTIncl_action {n k t : ℕ} (hk : k < n) (ht : t ≤ n) (y : (SignRank.vrT n k t ht).Realization) :
+  (SignRank.vrTIncl n k t ht) ((SignRank.vrTAction n k t ht) y) = (SignRank.vrAction hk) ((SignRank.vrTIncl n k t ht) y)
+SignRank.biInf_cover {n k t : ℕ} {τ : Finset (SignRank.TFace n t)} (hτ : τ.Nonempty) {x : Fin n → Bool}
+  (hx : ∀ F ∈ τ, x ∈ TopComb.HammingVR.vertices ↑F) :
+  ⨅ F ∈ τ, SignRank.cover n k t F =
+    TopComb.CliqueConn.cliqueCx (TopComb.HammingVR.graph n k)
+      ↑(TopComb.HammingVR.vertices (TopComb.HammingVR.meetFace τ (fun F => ↑F) x))
+SignRank.connGE_biInf_cover {n k : ℕ} (h : 2 * k < n) {τ : Finset (SignRank.TFace n (SignRank.tOf k))}
+  (hτ : τ ∈ AbstractSimplicialComplex.nerve (fun F => (SignRank.cover n k (SignRank.tOf k) F).faces) ⋯) :
+  TopComb.ConnGE (TopComb.Nerve.Poly (⨅ F ∈ τ, SignRank.cover n k (SignRank.tOf k) F)) (↑(SignRank.tOf k) - 1)
+SignRank.connGE_kT {n t : ℕ} (ht : t < n) : TopComb.ConnGE (SignRank.kT n t ⋯).Realization (↑t - 1)
+SignRank.nerve_cover_eq {n k t : ℕ} :
+  AbstractSimplicialComplex.nerve (fun F => (SignRank.cover n k t F).faces) ⋯ =
+    AbstractSimplicialComplex.nerve (fun F => (SignRank.simplexCover n t F).faces) ⋯
+SignRank.connGE_nerve_cover {n k t : ℕ} (ht : t < n) :
+  TopComb.ConnGE (AbstractSimplicialComplex.nerve (fun F => (SignRank.cover n k t F).faces) ⋯).Realization (↑t - 1)
+SignRank.connGE_vrT {n k : ℕ} (h : 2 * k < n) :
+  TopComb.ConnGE (SignRank.vrT n k (SignRank.tOf k) ⋯).Realization (↑(SignRank.tOf k) - 1)
+SignRank.lemma_22_vrT {n k : ℕ} (h : 2 * k < n) :
+  TopComb.ConnGE (SignRank.vrT n k (SignRank.tOf k) ⋯).Realization (↑(SignRank.tOf k) - 1) ∧
+    2 * ↑k - 2 - 4 * √(2 * ↑k * Real.log (2 * ↑k)) ≤ ↑(↑(SignRank.tOf k) - 1)
+SignRank.lemma_22 {n k : ℕ} (h : 2 * k < n) :
+  ∃ L τ e r,
+    L ≤ SignRank.vr n k ∧
+      (∀ s ∈ L, Finset.image (⇑(TopComb.HammingVR.compl n)) s ∈ L ∧ Finset.image (⇑(TopComb.HammingVR.compl n)) s ≠ s) ∧
+        (∀ (y : L.Realization) (v : Fin n → Bool), ↑(τ y) v = ↑y ((TopComb.HammingVR.compl n) v)) ∧
+          (∀ (y : L.Realization), ↑(e y) = ↑y) ∧
+            Function.Involutive ⇑τ ∧
+              (∀ (y : L.Realization), τ y ≠ y) ∧
+                Topology.IsClosedEmbedding ⇑e ∧
+                  (∀ (y : L.Realization), e (τ y) = (SignRank.vrAction ⋯) (e y)) ∧
+                    TopComb.ConnGE L.Realization r ∧ 2 * ↑k - 2 - 4 * √(2 * ↑k * Real.log (2 * ↑k)) ≤ ↑r
 SignRank.ghdMap_action {n k : ℕ} (h : 2 * k < n) (y : (SignRank.vr n k).Realization) :
   (SignRank.ghdMap h) ((SignRank.vrAction ⋯) y) = TopologicalFLM.Sign.neg (SignRank.ghd n k) ((SignRank.ghdMap h) y)
 SignRank.lemma_20 {n k : ℕ} (h : 2 * k < n) {d : ℕ} (hd : TopComb.CoindexGE (⇑(SignRank.vrAction ⋯)) d) :
@@ -266,6 +340,7 @@ replaying SignRank.Questions
 replaying SignRank.Random
 replaying SignRank.Rips
 replaying SignRank.SignComplex
+replaying SignRank.Subcomplex
 replaying SignRank.Universality
 replaying SignRank.VC
 replaying SignRank.VCvsCoindex

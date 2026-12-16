@@ -22,6 +22,7 @@ lib_modules=(
   TopComb.GroupTheory.FreeAbelianDeficiency
   TopComb.Simplicial.EdgePathCocycle
   TopComb.Simplicial.EdgePathPresentation
+  TopComb.LinAlg.IntegerLattice
   PaperLib.AlgebraicTopology.SimplicialComplex.EdgePathGroup.Basic
   PaperLib.AlgebraicTopology.SimplicialComplex.EdgePathGroup.Realization
   PaperLib.Combinatorics.Configuration.SylvesterGallai

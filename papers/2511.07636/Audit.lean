@@ -2,6 +2,14 @@ import QuantifyingDiscontinuity
 
 /-! Public statements and their transitive axioms. -/
 
+#check QuantifyingDiscontinuity.theorem_1_1
+/--
+info: 'QuantifyingDiscontinuity.theorem_1_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.theorem_1_1
+
 #check QuantifyingDiscontinuity.odd_modulus_bound
 /--
 info: 'QuantifyingDiscontinuity.odd_modulus_bound' depends on axioms:
@@ -113,6 +121,14 @@ info: 'QuantifyingDiscontinuity.lemma_4_8_two' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms QuantifyingDiscontinuity.lemma_4_8_two
+
+#check QuantifyingDiscontinuity.lemma_4_8_one
+/--
+info: 'QuantifyingDiscontinuity.lemma_4_8_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.lemma_4_8_one
 
 #check QuantifyingDiscontinuity.lemma_4_8_not_isPrimePow
 /--

@@ -25,7 +25,9 @@ variable {G Y : Type} [Group G] {d : ℕ}
 
 /-- A finite free action on an absolute CW structure. The action is free on
 cell labels and acts by translation of characteristic maps (with disk
-parameters unchanged). This exhibits free equivariant cells in each degree. -/
+parameters unchanged). This exhibits free equivariant cells in each degree. It is stronger than a
+free action by cellular homeomorphisms, the hypothesis of `TopComb.CellAction` (see
+`TopComb.CellAction.isEmpty_equivariantMap_of_cellular`). -/
 def FreeCells (G Y : Type) [Group G] [TopologicalSpace Y] [MulAction G Y] (d : ℕ) :=
   ∃ (_ : T2Space Y) (_ : ContinuousConstSMul G Y) (_ : IsCancelSMul G Y) (_ : CWComplex (univ : Set Y)),
     RelCWComplex.Finite (univ : Set Y) ∧ (∀ n,d < n → IsEmpty (cell (univ : Set Y) n)) ∧

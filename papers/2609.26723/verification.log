@@ -1,10 +1,21 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Build
-✔ [10742/10748] Built RamosCounterexamples.ExactValues (2.5s)
-✔ [10744/10748] Built RamosCounterexamples.SharpCounts (2.1s)
-✔ [10746/10748] Built RamosCounterexamples (2.1s)
-Build completed successfully (10748 jobs).
+✔ [8025/8045] Built RamosCounterexamples.Block (1.6s)
+✔ [8029/8045] Built RamosCounterexamples.PolynomialCore (2.6s)
+✔ [8031/8045] Built RamosCounterexamples.CommonNormals (1.5s)
+✔ [8033/8045] Built RamosCounterexamples.Transfer (1.5s)
+✔ [8035/8045] Built RamosCounterexamples.Polynomial (1.6s)
+✔ [8037/8047] Built RamosCounterexamples.UpperThreshold (1.4s)
+✔ [8039/8087] Built RamosCounterexamples.Corollaries (1.3s)
+✔ [10746/10762] Built RamosCounterexamples.Threshold (1.4s)
+✔ [10750/10762] Built RamosCounterexamples.Genericity (1.3s)
+✔ [10752/10762] Built RamosCounterexamples.Results (1.7s)
+✔ [10754/10762] Built RamosCounterexamples.Variants (1.7s)
+✔ [10756/10762] Built RamosCounterexamples.ExactValues (1.8s)
+✔ [10758/10762] Built RamosCounterexamples.SharpCounts (1.7s)
+✔ [10760/10762] Built RamosCounterexamples (1.6s)
+Build completed successfully (10762 jobs).
 Declarations and transitive axioms
 RamosCounterexamples.theorem_1_1 {n : ℕ} (hn : 2 ≤ n) :
   ∃ c S,
@@ -111,11 +122,79 @@ RamosCounterexamples.corollary_5_1 {k : ℕ} (hk : 1 ≤ k) :
   TopComb.PhaseRetrieval.pPlus (2 ^ k + 1) = 2 ^ (k + 1) + 1 ∧
     TopComb.PhaseRetrieval.pPlus (2 ^ k + 2) = 2 ^ (k + 1) + 2
 RamosCounterexamples.pPlus_four : TopComb.PhaseRetrieval.pPlus 4 = 6
+RamosCounterexamples.corollary_5_1_generic (r : ℕ) :
+  IsOpen {w | TopComb.PhaseRetrieval.DoesPR fun i => Matrix.vecMulVec (w i) (w i)} ∧
+    Dense {w | TopComb.PhaseRetrieval.DoesPR fun i => Matrix.vecMulVec (w i) (w i)}
+Library declarations and transitive axioms (phase retrieval)
+TopComb.PhaseRetrieval.doesPR_iff_nonsingular.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype κ]
+  {A : ι → Matrix κ κ ℝ} (hA : ∀ (i : ι), (A i).IsSymm) :
+  TopComb.PhaseRetrieval.DoesPR A ↔ TopComb.PhaseRetrieval.Nonsingular A
+TopComb.PhaseRetrieval.nonsingular_iff_span.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype κ] [Fintype ι]
+  {A : ι → Matrix κ κ ℝ} (hA : ∀ (i : ι), (A i).IsSymm) :
+  TopComb.PhaseRetrieval.Nonsingular A ↔ ∀ (u : κ → ℝ), u ≠ 0 → Submodule.span ℝ (Set.range fun i => (A i).mulVec u) = ⊤
+TopComb.PhaseRetrieval.prpsd_iff_exists_posDef {m r : ℕ} :
+  TopComb.PhaseRetrieval.PRPSD m r ↔ ∃ A, (∀ (i : Fin m), (A i).PosDef) ∧ TopComb.PhaseRetrieval.DoesPR A
+TopComb.PhaseRetrieval.DoesPR.sum_posDef.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype κ] [Fintype ι]
+  {A : ι → Matrix κ κ ℝ} (h : TopComb.PhaseRetrieval.DoesPR A) (hA : ∀ (i : ι), (A i).PosSemidef) : (∑ i, A i).PosDef
+TopComb.PhaseRetrieval.add_sum_reconstruction.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  (A : ι → Matrix κ κ ℝ) (i : ι) : A i = ∑ j, A j + A i - (↑(Fintype.card ι) + 1)⁻¹ • ∑ j, (∑ k, A k + A j)
+TopComb.PhaseRetrieval.DoesPR.exists_posDef.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype κ] [Fintype ι]
+  {A : ι → Matrix κ κ ℝ} (h : TopComb.PhaseRetrieval.DoesPR A) (hA : ∀ (i : ι), (A i).PosSemidef) :
+  ∃ B, (∀ (i : ι), (B i).PosDef) ∧ TopComb.PhaseRetrieval.DoesPR B
+TopComb.PhaseRetrieval.PRPSD.mono_measurements {m m' r : ℕ} (h : TopComb.PhaseRetrieval.PRPSD m r) (hm : m ≤ m') :
+  TopComb.PhaseRetrieval.PRPSD m' r
+TopComb.PhaseRetrieval.PRPSD.mono_dimension {m r s : ℕ} (h : TopComb.PhaseRetrieval.PRPSD m r) (hs : s ≤ r) :
+  TopComb.PhaseRetrieval.PRPSD m s
+TopComb.PhaseRetrieval.PRPSD.dimension_le {m r : ℕ} (h : TopComb.PhaseRetrieval.PRPSD m r) : r ≤ m
+TopComb.PhaseRetrieval.exists_prpsd (r : ℕ) : ∃ m, TopComb.PhaseRetrieval.PRPSD m r
+TopComb.PhaseRetrieval.pPlus_isLeast (r : ℕ) :
+  IsLeast {m | TopComb.PhaseRetrieval.PRPSD m r} (TopComb.PhaseRetrieval.pPlus r)
+TopComb.PhaseRetrieval.pPlus_posDef_isLeast (r : ℕ) :
+  IsLeast {m | ∃ A, (∀ (i : Fin m), (A i).PosDef) ∧ TopComb.PhaseRetrieval.DoesPR A} (TopComb.PhaseRetrieval.pPlus r)
+TopComb.PhaseRetrieval.rho_isGreatest {m : ℕ} (hm : 1 ≤ m) :
+  IsGreatest {r | 1 ≤ r ∧ TopComb.PhaseRetrieval.PRPSD m r} (TopComb.PhaseRetrieval.rho m)
+TopComb.PhaseRetrieval.prpsd_iff_le_rho {m r : ℕ} (hm : 1 ≤ m) :
+  TopComb.PhaseRetrieval.PRPSD m r ↔ r ≤ TopComb.PhaseRetrieval.rho m
+TopComb.PhaseRetrieval.eq_zero_of_dotProduct_momentVector {r : ℕ} {u : Fin r → ℝ} (s : Finset ℝ) (hs : r ≤ s.card)
+  (h : ∀ t ∈ s, u ⬝ᵥ TopComb.PhaseRetrieval.momentVector r t = 0) : u = 0
+TopComb.PhaseRetrieval.nonsingular_momentVector (r : ℕ) :
+  TopComb.PhaseRetrieval.Nonsingular fun i =>
+    Matrix.vecMulVec (TopComb.PhaseRetrieval.momentVector r ↑↑i) (TopComb.PhaseRetrieval.momentVector r ↑↑i)
+TopComb.PhaseRetrieval.prpsd_two_mul_sub_one (r : ℕ) : TopComb.PhaseRetrieval.PRPSD (2 * r - 1) r
+TopComb.PhaseRetrieval.pPlus_le_two_mul_sub_one (r : ℕ) : TopComb.PhaseRetrieval.pPlus r ≤ 2 * r - 1
+TopComb.PhaseRetrieval.FullSpark {m r : ℕ} (w : Fin m → Fin r → ℝ) : Prop
+TopComb.PhaseRetrieval.FullSpark.mulVec_injective {m r : ℕ} {w : Fin m → Fin r → ℝ}
+  (hw : TopComb.PhaseRetrieval.FullSpark w) (e : Fin r ↪ Fin m) : Function.Injective fun u i => w (e i) ⬝ᵥ u
+TopComb.PhaseRetrieval.FullSpark.eq_zero_of_card_le {m r : ℕ} {w : Fin m → Fin r → ℝ}
+  (hw : TopComb.PhaseRetrieval.FullSpark w) (s : Finset (Fin m)) (hs : r ≤ s.card) {u : Fin r → ℝ}
+  (hu : ∀ i ∈ s, w i ⬝ᵥ u = 0) : u = 0
+TopComb.PhaseRetrieval.FullSpark.nonsingular {m r : ℕ} {w : Fin m → Fin r → ℝ} (hw : TopComb.PhaseRetrieval.FullSpark w)
+  (hm : 2 * r - 1 ≤ m) : TopComb.PhaseRetrieval.Nonsingular fun i => Matrix.vecMulVec (w i) (w i)
+TopComb.PhaseRetrieval.FullSpark.doesPR {m r : ℕ} {w : Fin m → Fin r → ℝ} (hw : TopComb.PhaseRetrieval.FullSpark w)
+  (hm : 2 * r - 1 ≤ m) : TopComb.PhaseRetrieval.DoesPR fun i => Matrix.vecMulVec (w i) (w i)
+TopComb.PhaseRetrieval.DoesPR.fullSpark {r : ℕ} {w : Fin (2 * r - 1) → Fin r → ℝ}
+  (h : TopComb.PhaseRetrieval.DoesPR fun i => Matrix.vecMulVec (w i) (w i)) : TopComb.PhaseRetrieval.FullSpark w
+TopComb.PhaseRetrieval.doesPR_rankOne_iff_fullSpark {r : ℕ} {w : Fin (2 * r - 1) → Fin r → ℝ} :
+  (TopComb.PhaseRetrieval.DoesPR fun i => Matrix.vecMulVec (w i) (w i)) ↔ TopComb.PhaseRetrieval.FullSpark w
+TopComb.PhaseRetrieval.isOpen_fullSpark (m r : ℕ) : IsOpen {w | TopComb.PhaseRetrieval.FullSpark w}
+TopComb.PhaseRetrieval.dense_fullSpark (m r : ℕ) : Dense {w | TopComb.PhaseRetrieval.FullSpark w}
+TopComb.PhaseRetrieval.isOpen_dense_fullSpark (m r : ℕ) :
+  IsOpen {w | TopComb.PhaseRetrieval.FullSpark w} ∧ Dense {w | TopComb.PhaseRetrieval.FullSpark w}
+TopComb.PhaseRetrieval.dense_doesPR_rankOne {m r : ℕ} (hm : 2 * r - 1 ≤ m) :
+  Dense {w | TopComb.PhaseRetrieval.DoesPR fun i => Matrix.vecMulVec (w i) (w i)}
+TopComb.PhaseRetrieval.exists_open_dense_doesPR_rankOne {m r : ℕ} (hm : 2 * r - 1 ≤ m) :
+  ∃ U, IsOpen U ∧ Dense U ∧ ∀ w ∈ U, TopComb.PhaseRetrieval.DoesPR fun i => Matrix.vecMulVec (w i) (w i)
+TopComb.PhaseRetrieval.isOpen_doesPR_rankOne (r : ℕ) :
+  IsOpen {w | TopComb.PhaseRetrieval.DoesPR fun i => Matrix.vecMulVec (w i) (w i)}
+TopComb.PhaseRetrieval.isOpen_dense_doesPR_rankOne (r : ℕ) :
+  IsOpen {w | TopComb.PhaseRetrieval.DoesPR fun i => Matrix.vecMulVec (w i) (w i)} ∧
+    Dense {w | TopComb.PhaseRetrieval.DoesPR fun i => Matrix.vecMulVec (w i) (w i)}
 Replaying the paper's modules through Lean's kernel
 replaying RamosCounterexamples.Block
 replaying RamosCounterexamples.CommonNormals
 replaying RamosCounterexamples.Corollaries
 replaying RamosCounterexamples.ExactValues
+replaying RamosCounterexamples.Genericity
 replaying RamosCounterexamples.Polynomial
 replaying RamosCounterexamples.PolynomialCore
 replaying RamosCounterexamples.Results
@@ -124,7 +203,7 @@ replaying RamosCounterexamples.Threshold
 replaying RamosCounterexamples.Transfer
 replaying RamosCounterexamples.UpperThreshold
 replaying RamosCounterexamples.Variants
-Replaying the library modules behind Corollary 5.1's lower bounds through Lean's kernel
+Replaying the library modules for Corollary 5.1 through Lean's kernel
 replaying TopComb.Index.Dihedral.Action
 replaying TopComb.Index.Dihedral.Avoid
 replaying TopComb.Index.Dihedral.Basic
@@ -139,7 +218,10 @@ replaying TopComb.Index.Dihedral.FixedTarget
 replaying TopComb.Index.Dihedral.Homotopy
 replaying TopComb.Index.Dihedral.HomotopyData
 replaying TopComb.Index.Dihedral.Join
+replaying TopComb.Index.Dihedral.JoinCount
 replaying TopComb.Index.Dihedral.NonfreeHomotopy
+replaying TopComb.Index.Dihedral.NonfreePart
+replaying TopComb.Index.Dihedral.OddOrbits
 replaying TopComb.Index.Dihedral.Signs
 replaying TopComb.Index.Dihedral.Slice
 replaying TopComb.Index.Dihedral.Strata
@@ -151,6 +233,7 @@ replaying TopComb.Index.Dihedral.UnshieldedHomotopy
 replaying TopComb.MassPartition.MomentCurve.AvisRamos
 replaying TopComb.MassPartition.MomentCurve.Chart
 replaying TopComb.MassPartition.MomentCurve.Classify
+replaying TopComb.MassPartition.MomentCurve.Crossing
 replaying TopComb.MassPartition.MomentCurve.Curve
 replaying TopComb.MassPartition.MomentCurve.GrayCount
 replaying TopComb.MassPartition.MomentCurve.GrayZeros
@@ -178,4 +261,7 @@ replaying TopComb.MassPartition.MomentCurve.Windows
 replaying TopComb.MassPartition.MomentCurve.Zeros
 replaying TopComb.MassPartition.TwoHyperplanes
 replaying TopComb.Obstruction.DegreeCalculus
+replaying TopComb.PhaseRetrieval.Generic
+replaying TopComb.PhaseRetrieval.GenericConverse
+replaying TopComb.PhaseRetrieval.GenericTopology
 Paper verification passed.

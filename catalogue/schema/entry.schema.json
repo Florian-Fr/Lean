@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:topbounds:schema:entry",
+  "title": "An entry of the Catalogue of Topological Bounds",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "title",
+    "space",
+    "invariant",
+    "relation",
+    "bound",
+    "status",
+    "sources",
+    "contributors"
+  ],
+  "properties": {
+    "label": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)*$",
+      "description": "permanent; equal to the file name"
+    },
+    "title": {
+      "type": "string",
+      "description": "Prose: formulas are written in TeX between dollar signs, as in `$S^n$`."
+    },
+    "space": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "a file data/spaces/<space>.yaml"
+    },
+    "target": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "map entries: the target space"
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "the parameters and their ranges; each value is prose (formulas in `$…$`)"
+    },
+    "action": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "a file data/actions/<action>.yaml, or none"
+    },
+    "invariant": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        }
+      ]
+    },
+    "relation": {
+      "enum": [
+        "eq",
+        "le",
+        "ge",
+        "no-map",
+        "map",
+        "zero"
+      ]
+    },
+    "bound": {
+      "type": "string",
+      "description": "for `eq`, `le` and `ge`: the value of the bound as a TeX formula (math mode, without dollar signs), which the derived bounds compute with; for `no-map`, `map` and `zero`: a sentence, with formulas in `$…$`"
+    },
+    "bound_tex": {
+      "type": "string",
+      "description": "the whole bound as one displayed TeX formula (math mode, without dollar signs)"
+    },
+    "bounds": {
+      "type": "array",
+      "minItems": 1,
+      "description": "optional: one bound per invariant and direction, for entries whose invariants have different bounds or that bound an invariant from both sides; the derived bounds and the look-up use these instead of `invariant`, `relation` and `bound`",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "invariant",
+          "relation",
+          "bound"
+        ],
+        "properties": {
+          "invariant": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "relation": {
+            "enum": [
+              "eq",
+              "le",
+              "ge"
+            ]
+          },
+          "bound": {
+            "type": "string",
+            "description": "a TeX formula (math mode, without dollar signs)"
+          }
+        }
+      }
+    },
+    "sharp": {
+      "type": "string",
+      "description": "Prose: formulas are written in TeX between dollar signs, as in `$S^n$`."
+    },
+    "status": {
+      "enum": [
+        "formalized",
+        "partial",
+        "stated",
+        "literature",
+        "withdrawn"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "description": "Prose: formulas are written in TeX between dollar signs, as in `$S^n$`."
+    },
+    "topology": {
+      "type": "string",
+      "description": "the topology, where several are in use. Prose: formulas are written in TeX between dollar signs, as in `$S^n$`."
+    },
+    "notes": {
+      "type": "string",
+      "description": "comparison with other conventions. Prose: formulas are written in TeX between dollar signs, as in `$S^n$`."
+    },
+    "lean": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "decl"
+        ],
+        "properties": {
+          "decl": {
+            "type": "string",
+            "pattern": "^[^\\s]+$"
+          },
+          "covers": {
+            "type": "string",
+            "description": "what the declaration covers. Prose: formulas are written in TeX between dollar signs, as in `$S^n$`."
+          },
+          "planned": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "applications": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)*$"
+      },
+      "uniqueItems": true
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "contributors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "withdrawn_by": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)*$",
+      "description": "withdrawn entries: the entry that replaces this one"
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "loc"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "a BibTeX key of data/references.bib"
+        },
+        "loc": {
+          "type": "string",
+          "description": "the theorem number or place, as printed"
+        },
+        "checked": {
+          "type": "boolean",
+          "description": "whether `loc` was checked against the printed source"
+        }
+      }
+    }
+  }
+}

@@ -60,6 +60,21 @@ each. -/
 #guard_msgs (whitespace := lax) in
 #print axioms ZeroMeanRoots.theorem_1_4_complex_invariant
 
+#check ZeroMeanRoots.theorem_1_4
+/-- info: 'ZeroMeanRoots.theorem_1_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.theorem_1_4
+
+#check ZeroMeanRoots.theorem_1_4_invariant
+/-- info: 'ZeroMeanRoots.theorem_1_4_invariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.theorem_1_4_invariant
+
+#check ZeroMeanRoots.exists_finset_sum_smul_eq_zero
+/-- info: 'ZeroMeanRoots.exists_finset_sum_smul_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.exists_finset_sum_smul_eq_zero
+
 #check ZeroMeanRoots.theorem_2_1
 /-- info: 'ZeroMeanRoots.theorem_2_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

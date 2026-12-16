@@ -2,6 +2,7 @@ module
 
 import TopComb.PhaseRetrieval.Numbers
 import TopComb.PhaseRetrieval.General
+import TopComb.PhaseRetrieval.GenericTopology
 
 /-! # Axiom audit of the library: real quadratic phase retrieval
 
@@ -12,7 +13,9 @@ The file imports only the modules of the results it checks, not the root `TopCom
 
 From the formalization of arXiv:2609.26723 (`papers/2609.26723`), Proposition 2.1, equation (2),
 the numbers `p₊(r)` and `ρ(m)`, and the bound `p₊(r) ≤ 2r − 1` of Balan, Casazza and Edidin
-behind the odd upper bound of Corollary 5.1. -/
+behind the odd upper bound of Corollary 5.1; and Balan–Casazza–Edidin, Theorem 2.2 and
+Corollaries 2.6 and 2.7(1), as cited in the proof of Corollary 5.1: full-spark families, their
+open dense locus, and phase retrieval at and above the count `2r − 1`. -/
 
 #check TopComb.PhaseRetrieval.doesPR_iff_nonsingular
 /-- info: 'TopComb.PhaseRetrieval.doesPR_iff_nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -103,3 +106,109 @@ behind the odd upper bound of Corollary 5.1. -/
 /-- info: 'TopComb.PhaseRetrieval.pPlus_le_two_mul_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.PhaseRetrieval.pPlus_le_two_mul_sub_one
+
+#check TopComb.PhaseRetrieval.FullSpark
+
+#check TopComb.PhaseRetrieval.FullSpark.mulVec_injective
+/--
+info: 'TopComb.PhaseRetrieval.FullSpark.mulVec_injective' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.FullSpark.mulVec_injective
+
+#check TopComb.PhaseRetrieval.FullSpark.eq_zero_of_card_le
+/--
+info: 'TopComb.PhaseRetrieval.FullSpark.eq_zero_of_card_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.FullSpark.eq_zero_of_card_le
+
+#check TopComb.PhaseRetrieval.FullSpark.nonsingular
+/--
+info: 'TopComb.PhaseRetrieval.FullSpark.nonsingular' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.FullSpark.nonsingular
+
+#check TopComb.PhaseRetrieval.FullSpark.doesPR
+/--
+info: 'TopComb.PhaseRetrieval.FullSpark.doesPR' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.FullSpark.doesPR
+
+#check TopComb.PhaseRetrieval.DoesPR.fullSpark
+/--
+info: 'TopComb.PhaseRetrieval.DoesPR.fullSpark' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.DoesPR.fullSpark
+
+#check TopComb.PhaseRetrieval.doesPR_rankOne_iff_fullSpark
+/--
+info: 'TopComb.PhaseRetrieval.doesPR_rankOne_iff_fullSpark' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.doesPR_rankOne_iff_fullSpark
+
+#check TopComb.PhaseRetrieval.isOpen_fullSpark
+/--
+info: 'TopComb.PhaseRetrieval.isOpen_fullSpark' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.isOpen_fullSpark
+
+#check TopComb.PhaseRetrieval.dense_fullSpark
+/--
+info: 'TopComb.PhaseRetrieval.dense_fullSpark' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.dense_fullSpark
+
+#check TopComb.PhaseRetrieval.isOpen_dense_fullSpark
+/--
+info: 'TopComb.PhaseRetrieval.isOpen_dense_fullSpark' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.isOpen_dense_fullSpark
+
+#check TopComb.PhaseRetrieval.dense_doesPR_rankOne
+/--
+info: 'TopComb.PhaseRetrieval.dense_doesPR_rankOne' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.dense_doesPR_rankOne
+
+#check TopComb.PhaseRetrieval.exists_open_dense_doesPR_rankOne
+/--
+info: 'TopComb.PhaseRetrieval.exists_open_dense_doesPR_rankOne' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.exists_open_dense_doesPR_rankOne
+
+#check TopComb.PhaseRetrieval.isOpen_doesPR_rankOne
+/--
+info: 'TopComb.PhaseRetrieval.isOpen_doesPR_rankOne' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.isOpen_doesPR_rankOne
+
+#check TopComb.PhaseRetrieval.isOpen_dense_doesPR_rankOne
+/--
+info: 'TopComb.PhaseRetrieval.isOpen_dense_doesPR_rankOne' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PhaseRetrieval.isOpen_dense_doesPR_rankOne

@@ -10,6 +10,8 @@ public import GeodesicComplexity.Lemma31
 public import GeodesicComplexity.SimplexEmbedding
 public import GeodesicComplexity.FlatTorus
 public import GeodesicComplexity.TorusBound
+public import GeodesicComplexity.Unfolding
+public import GeodesicComplexity.StarConvex
 
 /-!
 # Geodesic complexity of the octahedron, and an algorithm for cut loci on convex polyhedra

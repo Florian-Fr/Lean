@@ -78,6 +78,14 @@ info: 'UsingBorsukUlam.proposition_5_3_2_iv' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms UsingBorsukUlam.proposition_5_3_2_iv
 
+#check UsingBorsukUlam.proposition_5_3_2_v_paracompact
+/--
+info: 'UsingBorsukUlam.proposition_5_3_2_v_paracompact' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms UsingBorsukUlam.proposition_5_3_2_v_paracompact
+
 #check UsingBorsukUlam.proposition_5_3_2_v
 /--
 info: 'UsingBorsukUlam.proposition_5_3_2_v' depends on axioms:

@@ -1,0 +1,138 @@
+# Continuous integration of the Catalogue of Topological Bounds (catalogue/README.md): checks the
+# data, builds the catalogue with warnings as errors, runs its audit and the check of the data
+# against the Lean export in both directions, builds the website with a link check, and on the
+# default branch publishes the website on GitHub Pages. The kernel replay of the catalogue's
+# modules is optional (run the workflow by hand with "replay" checked).
+name: catalogue
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      replay:
+        description: "Also replay the catalogue's modules through Lean's kernel (leanchecker)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: catalogue-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      LAKE_CONFIG: ${{ github.workspace }}/scripts/lake-cache.toml
+      LEAN_NUM_THREADS: "4"
+    defaults:
+      run:
+        working-directory: catalogue
+    steps:
+      - name: Free disk space
+        working-directory: .
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Python packages of the checks
+        run: python -m pip install pyyaml jsonschema
+
+      - name: Check the data (schemas, cross-references, audit file)
+        run: python scripts/check.py --write-refs build/refs.txt
+
+      - name: Install elan
+        working-directory: .
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore the build outputs of an earlier run
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lib/.lake/build
+            catalogue/.lake/build
+          key: catalogue-${{ hashFiles('lib/lean-toolchain', 'lib/lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            catalogue-${{ hashFiles('lib/lean-toolchain', 'lib/lake-manifest.json') }}-
+
+      - name: Fetch the Mathlib and TauCeti caches
+        working-directory: .
+        run: scripts/fetch-cache.sh
+
+      - name: Build the catalogue and the modules its data names
+        run: |
+          lake build TopBounds topbounds-export
+          lake build $(cat build/refs.modules.txt)
+
+      - name: Save the build outputs
+        if: ${{ always() && steps.restore.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lib/.lake/build
+            catalogue/.lake/build
+          key: catalogue-${{ hashFiles('lib/lean-toolchain', 'lib/lake-manifest.json') }}-${{ github.sha }}
+
+      - name: Audit (axioms of the entries)
+        run: lake env lean -DwarningAsError=true Audit.lean
+
+      - name: Export the tagged declarations and check the data against them
+        run: |
+          lake exe topbounds-export --refs build/refs.txt --out build/entries.json
+          python scripts/check.py --export build/entries.json
+
+      - name: Kernel replay of the catalogue's modules
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.replay }}
+        run: |
+          lake env bash -eu -c '
+            find TopBounds -name "*.lean" | sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
+              xargs -n 1 -P 2 leanchecker -v
+          '
+
+      - name: Build the website
+        run: |
+          python scripts/site.py --export build/entries.json --out _site --check-links \
+            --source-url "https://github.com/${{ github.repository }}/blob/${{ github.sha }}/"
+
+      - name: Keep the export and the website
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalogue
+          path: |
+            catalogue/build/entries.json
+            catalogue/_site/catalogue.json
+
+      - name: Prepare the website for GitHub Pages
+        if: ${{ github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: catalogue/_site
+
+  pages:
+    needs: check
+    if: ${{ github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish the website
+        id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,6 +1,6 @@
 module
 
-public import TopComb.Riemannian.Jung.DeksterPos
+public import TopComb.Riemannian.Jung.Dekster
 public import TopComb.Riemannian.Jung.ModelHinge
 
 /-!
@@ -15,11 +15,10 @@ a compact set `A ⊆ M` with `diam A < ρ(M)` (`TopComb.convexityRadius`):
 * for `κ > 0` and `R(A) ≤ π/(2√κ)`, `diam A ≥ (2/√κ) arcsin(√((n+1)/(2n)) sin(√κ R(A)))`
   (`TopComb.Jung.dekster_jung_pos_arcsin`).
 
-The proof is that of `TopComb.Jung.dekster_jung_nonpos` and `TopComb.Jung.dekster_jung_pos`, with
-the hinge comparison against the model space of curvature `κ`
-(`TopComb.Jung.exists_modelCurve_of_hinge`, `TopComb.Jung.arccos_modelCos_le`,
-`TopComb.Jung.arcosh_modelCos_le`) and the spherical and hyperbolic laws of cosines
-(`TopComb.Jung.two_mul_arcsin_le_arccos_modelCos`,
+The proof is that of `TopComb.Jung.dekster_jung_nonpos`, with the hinge comparison against the
+model space of curvature `κ` (`TopComb.Jung.exists_modelCurve_of_hinge`,
+`TopComb.Jung.arccos_modelCos_le`, `TopComb.Jung.arcosh_modelCos_le`) and the spherical and
+hyperbolic laws of cosines (`TopComb.Jung.two_mul_arcsin_le_arccos_modelCos`,
 `TopComb.Jung.two_mul_arsinh_le_arcosh_modelCos`). For `n = 0` the constant
 `√((n+1)/(2n))` is `0` in Lean and both bounds read `diam A ≥ 0`.
 
@@ -153,18 +152,13 @@ theorem dekster_jung_neg [CompactSpace M] {κ : ℝ} (hκ : κ < 0) (hK : Sectio
     exact sinh_le_sinh.2 (mul_le_mul_of_nonneg_left hrr' hk.le)
   rcases (circumradius_nonneg A).eq_or_lt with hR0 | hR0
   · rw [← hR0, mul_zero, sinh_zero, mul_zero, arsinh_zero, mul_zero]; exact diam_nonneg
-  have hne : A.Nonempty := by
-    by_contra h
-    rw [not_nonempty_iff_eq_empty] at h
-    subst h
-    simp [circumradius, radiusAt] at hR0
-  have : Nonempty M := hne.to_subtype.map Subtype.val
   obtain ⟨s, -, hds, hsρ⟩ := ENNReal.lt_iff_exists_real_btwn.1 hdiam
   have hds' : diam A < s := (ENNReal.ofReal_lt_ofReal_iff'.1 hds).1
   have hs : 0 < s := diam_nonneg.trans_lt hds'
   -- the finite case
   have hfin : ∀ A' ⊆ A, A'.Finite → A'.Nonempty → f (circumradius A') ≤ diam A := by
     intro A' hA'A hA'f hne'
+    have : Nonempty M := hne'.to_subtype.map Subtype.val
     obtain ⟨c, hc⟩ := exists_isCircumcenter (X := M) hA'f.isBounded
     have hdiam' : diam A' ≤ diam A := diam_mono hA'A hA.isBounded
     have hRc : radiusAt A' c < s := by
@@ -198,23 +192,9 @@ theorem dekster_jung_neg [CompactSpace M] {κ : ℝ} (hκ : κ < 0) (hK : Sectio
       simp only [f]
       rw [div_mul_eq_mul_div, div_le_iff₀ hk]
       linarith
-  have hr : ∀ r, 0 ≤ r → r < circumradius A → f r ≤ diam A := by
-    intro r hr0 hrR
-    obtain ⟨A', hA'A, hA'f, hrA'⟩ := exists_finite_lt_circumradius hA.isBounded hrR
-    have hne' : A'.Nonempty := by
-      by_contra h
-      rw [not_nonempty_iff_eq_empty] at h
-      subst h
-      simp [circumradius, radiusAt] at hrA'
-      linarith
-    exact (hfmono hrA'.le).trans (hfin A' hA'A hA'f hne')
   have hcont : Continuous f := continuous_const.mul (continuous_arsinh.comp
     (continuous_const.mul (continuous_sinh.comp (continuous_const.mul continuous_id))))
-  have hlim : Tendsto f (𝓝[<] circumradius A) (𝓝 (f (circumradius A))) :=
-    (hcont.tendsto _).mono_left nhdsWithin_le_nhds
-  refine le_of_tendsto hlim ?_
-  filter_upwards [Ioo_mem_nhdsLT hR0] with r hr'
-  exact hr r hr'.1.le hr'.2
+  exact le_of_forall_finite_circumradius_le hA.isBounded hR0 hcont (hfmono.monotoneOn _) hfin
 
 /-- **Dekster's Jung theorem, `κ > 0`** (Theorem 7.1 of arXiv:2309.16648 for `κ > 0`). Let `M` be
 a compact Riemannian manifold of dimension `n` with sectional curvatures `≤ κ`, `κ > 0`, and
@@ -248,12 +228,6 @@ theorem dekster_jung_pos_arcsin [CompactSpace M] {κ : ℝ} (hκ : 0 < κ)
       (mul_le_mul_of_nonneg_left hrr' hk.le)
   rcases (circumradius_nonneg A).eq_or_lt with hR0 | hR0
   · rw [← hR0, mul_zero, sin_zero, mul_zero, arcsin_zero, mul_zero]; exact diam_nonneg
-  have hne : A.Nonempty := by
-    by_contra h
-    rw [not_nonempty_iff_eq_empty] at h
-    subst h
-    simp [circumradius, radiusAt] at hR0
-  have : Nonempty M := hne.to_subtype.map Subtype.val
   obtain ⟨s₀, -, hds, hsρ⟩ := ENNReal.lt_iff_exists_real_btwn.1 hdiam
   have hds' : diam A < s₀ := (ENNReal.ofReal_lt_ofReal_iff'.1 hds).1
   set s := min s₀ (π / √κ)
@@ -263,6 +237,7 @@ theorem dekster_jung_pos_arcsin [CompactSpace M] {κ : ℝ} (hκ : 0 < κ)
   -- the finite case
   have hfin : ∀ A' ⊆ A, A'.Finite → A'.Nonempty → f (circumradius A') ≤ diam A := by
     intro A' hA'A hA'f hne'
+    have : Nonempty M := hne'.to_subtype.map Subtype.val
     obtain ⟨c, hc⟩ := exists_isCircumcenter (X := M) hA'f.isBounded
     have hdiam' : diam A' ≤ diam A := diam_mono hA'A hA.isBounded
     have hR' : circumradius A' ≤ circumradius A := circumradius_mono hA'A hA.isBounded
@@ -300,21 +275,7 @@ theorem dekster_jung_pos_arcsin [CompactSpace M] {κ : ℝ} (hκ : 0 < κ)
       simp only [f]
       rw [div_mul_eq_mul_div, div_le_iff₀ hk]
       linarith
-  have hr : ∀ r, 0 ≤ r → r < circumradius A → f r ≤ diam A := by
-    intro r hr0 hrR
-    obtain ⟨A', hA'A, hA'f, hrA'⟩ := exists_finite_lt_circumradius hA.isBounded hrR
-    have hne' : A'.Nonempty := by
-      by_contra h
-      rw [not_nonempty_iff_eq_empty] at h
-      subst h
-      simp [circumradius, radiusAt] at hrA'
-      linarith
-    have hR' : circumradius A' ≤ circumradius A := circumradius_mono hA'A hA.isBounded
-    exact (hfmono r _ hr0 hrA'.le (hR'.trans hR)).trans (hfin A' hA'A hA'f hne')
-  have hlim : Tendsto f (𝓝[<] circumradius A) (𝓝 (f (circumradius A))) :=
-    ((by fun_prop : Continuous f).tendsto _).mono_left nhdsWithin_le_nhds
-  refine le_of_tendsto hlim ?_
-  filter_upwards [Ioo_mem_nhdsLT hR0] with r hr'
-  exact hr r hr'.1.le hr'.2
+  exact le_of_forall_finite_circumradius_le hA.isBounded hR0 (by fun_prop)
+    (fun r hr r' hr' hrr' ↦ hfmono r r' hr.1 hrr' (hr'.2.trans hR)) hfin
 
 end TopComb.Jung

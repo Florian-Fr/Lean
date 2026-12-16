@@ -4,9 +4,12 @@ import TopComb.Index.Conn
 import TopComb.Index.Relations
 import TopComb.Index.GroupRelations
 import TopComb.Index.Use
+import TopComb.Index.Genus
 import TopComb.Index.Spaces
+import TopComb.Index.BierSphere
 import TopComb.Index.EmbeddingTest
 import TopComb.Index.JoinBounds
+import TopComb.Index.BoxComplexJoin
 
 /-! # Axiom audit of the library: the uniform ℤ/2-invariants
 
@@ -360,6 +363,48 @@ the results it checks, not the root `TopComb`. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Z2.le_coind_join_succ
 
+-- `B₀(G) × B₀(H) × [0,1] → B₀(G * H)` is a quotient map (Index/BoxComplexJoin.lean).
+#check TopComb.BoxComplex.isQuotientMap_joinPoint
+
+/-- info: 'TopComb.BoxComplex.isQuotientMap_joinPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BoxComplex.isQuotientMap_joinPoint
+
+-- Its fibers are those of the join (Index/BoxComplexJoin.lean).
+#check TopComb.BoxComplex.joinPoint_eq_iff
+
+/-- info: 'TopComb.BoxComplex.joinPoint_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BoxComplex.joinPoint_eq_iff
+
+-- Index of the box complex of a join of graphs (Index/BoxComplexJoin.lean).
+#check TopComb.BoxComplex.indexLE_completeJoin
+
+/-- info: 'TopComb.BoxComplex.indexLE_completeJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BoxComplex.indexLE_completeJoin
+
+-- Coindex of the box complex of a join of graphs (Index/BoxComplexJoin.lean).
+#check TopComb.BoxComplex.coindexGE_completeJoin
+
+/-- info: 'TopComb.BoxComplex.coindexGE_completeJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BoxComplex.coindexGE_completeJoin
+
+-- `ind B₀(G * H) ≤ ind B₀(G) + ind B₀(H) + 1` (Index/BoxComplexJoin.lean).
+#check TopComb.BoxComplex.ind_completeJoin_le
+
+/-- info: 'TopComb.BoxComplex.ind_completeJoin_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BoxComplex.ind_completeJoin_le
+
+-- `coind B₀(G) + coind B₀(H) + 1 ≤ coind B₀(G * H)` (Index/BoxComplexJoin.lean).
+#check TopComb.BoxComplex.le_coind_completeJoin
+
+/-- info: 'TopComb.BoxComplex.le_coind_completeJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BoxComplex.le_coind_completeJoin
+
 -- Dold's theorem (Index/GroupRelations.lean).
 #check TopComb.le_of_equivariantMap_freeCells
 
@@ -514,6 +559,27 @@ the results it checks, not the root `TopComb`. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.FlagComplex.continuous_action
 
+-- R11: a cover by n + 1 open sets with trivial double cover gives an odd map to S^n (Index/Genus.lean).
+#check TopComb.Z2.GenusLE.indexLE
+
+/-- info: 'TopComb.Z2.GenusLE.indexLE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.GenusLE.indexLE
+
+-- R11: an odd map to S^d gives a cover of genus at most d + 1 (Index/Genus.lean).
+#check TopComb.Z2.IndexLE.genusLE
+
+/-- info: 'TopComb.Z2.IndexLE.genusLE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.IndexLE.genusLE
+
+-- R11: the genus is the index plus one (Index/Genus.lean).
+#check TopComb.Z2.genus_eq_succ_iff
+
+/-- info: 'TopComb.Z2.genus_eq_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.genus_eq_succ_iff
+
 -- The k-skeleton of the cross-polytope has index k (Index/Spaces.lean).
 #check TopComb.Z2.ind_crossSkeleton
 
@@ -541,6 +607,41 @@ the results it checks, not the root `TopComb`. -/
 /-- info: 'TopComb.Z2.indexLE_skeletonDeletedJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Z2.indexLE_skeletonDeletedJoin
+
+-- The median of 2n + 3 numbers is odd (Index/BierSphere.lean).
+#check TopComb.Z2.BierSphere.median_neg
+
+/-- info: 'TopComb.Z2.BierSphere.median_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.BierSphere.median_neg
+
+-- The deleted join of the n-skeleton of the (2n+2)-simplex has coindex at least 2n + 1 (Index/BierSphere.lean).
+#check TopComb.Z2.coindexGE_skeletonDeletedJoin
+
+/-- info: 'TopComb.Z2.coindexGE_skeletonDeletedJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.coindexGE_skeletonDeletedJoin
+
+-- Its index is 2n + 1 (Index/BierSphere.lean).
+#check TopComb.Z2.ind_skeletonDeletedJoin
+
+/-- info: 'TopComb.Z2.ind_skeletonDeletedJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.ind_skeletonDeletedJoin
+
+-- Its coindex is 2n + 1 (Index/BierSphere.lean).
+#check TopComb.Z2.coind_skeletonDeletedJoin
+
+/-- info: 'TopComb.Z2.coind_skeletonDeletedJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.coind_skeletonDeletedJoin
+
+-- Its Stiefel-Whitney height is 2n + 1 (Index/BierSphere.lean).
+#check TopComb.Z2.ht_skeletonDeletedJoin
+
+/-- info: 'TopComb.Z2.ht_skeletonDeletedJoin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Z2.ht_skeletonDeletedJoin
 
 -- Stiefel manifolds: coindex at least n - k (Index/Spaces.lean).
 #check TopComb.Z2.coindexGE_stiefel

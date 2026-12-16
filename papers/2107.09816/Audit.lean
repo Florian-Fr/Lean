@@ -233,6 +233,83 @@ info: 'CoupledEmbeddability.proposition_3_9_at' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms CoupledEmbeddability.proposition_3_9_at
 
+#check CoupledEmbeddability.IsLocalCoupledEmbedding
+#check CoupledEmbeddability.writtenInProdCharts
+#check CoupledEmbeddability.IsMfdCoupledNonsingularAt
+#check CoupledEmbeddability.IsCoupledNonsingular
+
+#check CoupledEmbeddability.proposition_3_9_manifold
+
+/--
+info: 'CoupledEmbeddability.proposition_3_9_manifold' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.proposition_3_9_manifold
+
+#check CoupledEmbeddability.proposition_3_9_manifold_at
+
+/--
+info: 'CoupledEmbeddability.proposition_3_9_manifold_at' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.proposition_3_9_manifold_at
+
+#check CoupledEmbeddability.isMfdCoupledNonsingularAt_iff_forall
+
+/--
+info: 'CoupledEmbeddability.isMfdCoupledNonsingularAt_iff_forall' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.isMfdCoupledNonsingularAt_iff_forall
+
+#check CoupledEmbeddability.isMfdCoupledNonsingularAt_iff_extChartAt
+
+/--
+info: 'CoupledEmbeddability.isMfdCoupledNonsingularAt_iff_extChartAt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.isMfdCoupledNonsingularAt_iff_extChartAt
+
+#check CoupledEmbeddability.isMfdCoupledNonsingularAt_iff_euclidean
+
+/--
+info: 'CoupledEmbeddability.isMfdCoupledNonsingularAt_iff_euclidean' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.isMfdCoupledNonsingularAt_iff_euclidean
+
+#check CoupledEmbeddability.isLocalCoupledEmbeddingAt_iff_nhds
+
+/--
+info: 'CoupledEmbeddability.isLocalCoupledEmbeddingAt_iff_nhds' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.isLocalCoupledEmbeddingAt_iff_nhds
+
+#check CoupledEmbeddability.contDiffAt_writtenInProdCharts
+
+/--
+info: 'CoupledEmbeddability.contDiffAt_writtenInProdCharts' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.contDiffAt_writtenInProdCharts
+
+#check CoupledEmbeddability.isCoupledNonsingularAt_writtenInProdCharts_of
+
+/--
+info: 'CoupledEmbeddability.isCoupledNonsingularAt_writtenInProdCharts_of' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.isCoupledNonsingularAt_writtenInProdCharts_of
+
 /-! ## Section 4 -/
 
 #check CoupledEmbeddability.lemma_4_2

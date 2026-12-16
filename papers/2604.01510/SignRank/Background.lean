@@ -1,13 +1,14 @@
 module
 
 public import TopComb.Nerve.NerveLemma
+public import TopComb.Nerve.Connectivity
 public import TopComb.Index.Conn
 public import TopComb.Index.Sphere
 
 @[expose] public section
 
 /-!
-# Connectivity, coindex and the nerve lemma
+# Connectivity, coindex and the nerve lemmas
 
 The background results of Section 2 of arXiv:2604.01510, from the library:
 
@@ -17,7 +18,10 @@ The background results of Section 2 of arXiv:2604.01510, from the library:
   from below;
 * `lemma_13`, `lemma_13_connGE` (Lemma 13, the nerve lemma): a finite simplicial complex covered by
   subcomplexes with contractible nonempty intersections is homotopy equivalent to the nerve of the
-  cover, so both have the same connectivity.
+  cover, so both have the same connectivity;
+* `lemma_14` (Lemma 14, A. Björner's connectivity nerve lemma): if the nerve of a finite cover of a
+  finite simplicial complex by subcomplexes is `k`-connected and every nonempty intersection of
+  `s` members of the cover is `(k - s + 1)`-connected, the complex is `k`-connected.
 
 Connectivity is lib's `ConnGE X k` (`X` is `k`-connected, with Matoušek's conventions).
 -/
@@ -70,5 +74,19 @@ theorem lemma_13_connGE {α ι : Type*} [DecidableEq α] [Finite ι]
     ConnGE (Realization K) k ↔ ConnGE (Realization (nerve (fun i => (U i).faces) hU)) k := by
   obtain ⟨e⟩ := lemma_13 hK hUK hcover hU hcontr
   exact connGE_congr e
+
+/-- **Lemma 14** of arXiv:2604.01510 (A. Björner's connectivity nerve lemma, cited): let a
+finite simplicial complex `K` be covered by subcomplexes `U i`, `i` in a finite set. If the nerve of
+the cover is `k`-connected and every nonempty intersection `⋂ i ∈ τ, U i` of `s = |τ|` members of
+the cover is `(k - s + 1)`-connected, then `|K|` is `k`-connected. -/
+theorem lemma_14 {α ι : Type} [DecidableEq α] [Finite ι] {K : AbstractSimplicialComplex α}
+    {U : ι → PreAbstractSimplicialComplex α} (hK : K.faces.Finite)
+    (hUK : ∀ i, U i ≤ K.toPreAbstractSimplicialComplex) (hcover : ∀ σ ∈ K, ∃ i, σ ∈ U i)
+    (hU : ∀ i, (U i).faces.Nonempty) {k : ℤ}
+    (hN : ConnGE (Realization (nerve (fun i => (U i).faces) hU)) k)
+    (hint : ∀ τ ∈ nerve (fun i => (U i).faces) hU,
+      ConnGE (Nerve.Poly (⨅ i ∈ τ, U i)) (k - τ.card + 1)) :
+    ConnGE (Realization K) k :=
+  Nerve.connGE_realization_of_nerve hK hUK hcover hU hN hint
 
 end SignRank

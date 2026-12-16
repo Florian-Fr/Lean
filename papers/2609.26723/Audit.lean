@@ -7,10 +7,10 @@ import RamosCounterexamples
 
 The statement of every formalized result of arXiv:2609.26723 (Theorem 1.1, Corollary 1.2,
 Propositions 2.1 and 3.1, Lemmas 3.2 and 4.1, Theorem 3.3 with (4) and (5), Corollary 5.1 with
-`p₊(4) = 6`, the smooth densities and the ellipsoid variant of the counterexamples, `Δ(2,2) = 3`,
-and the negation of Ramos' conjecture for two hyperplanes), with a guard on the axioms of each. The
-conjecture itself is the proposition `RamosCounterexamples.RamosConjectureTwo`, and `Δ(m,2)` is
-`RamosCounterexamples.Delta2`.
+`p₊(4) = 6`, the genericity assertion in its proof, the smooth densities and the ellipsoid variant
+of the counterexamples, `Δ(2,2) = 3`, and the negation of Ramos' conjecture for two hyperplanes),
+with a guard on the axioms of each. The conjecture itself is the proposition
+`RamosCounterexamples.RamosConjectureTwo`, and `Δ(m,2)` is `RamosCounterexamples.Delta2`.
 -/
 
 #check RamosCounterexamples.theorem_1_1
@@ -231,3 +231,11 @@ conjecture itself is the proposition `RamosCounterexamples.RamosConjectureTwo`, 
 /-- info: 'RamosCounterexamples.pPlus_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms RamosCounterexamples.pPlus_four
+
+#check RamosCounterexamples.corollary_5_1_generic
+/--
+info: 'RamosCounterexamples.corollary_5_1_generic' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms RamosCounterexamples.corollary_5_1_generic

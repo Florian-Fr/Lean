@@ -6,9 +6,10 @@ import EuclideanRips
 # Statements and transitive axioms
 
 The results of arXiv:1602.04131 formalized by this package, the structural steps
-in the finite Euclidean realization theorem, the geometric lemmas behind
+in the realization theorems for infinite and finite vertex sets, Hausmann's theorem and the fiber
+and nerve lemmas for infinite complexes from the library, the geometric lemmas behind
 Proposition 3.6, the triad proposition and the planar lemmas behind Theorems I and IV,
-and the statements of Conjectures 7.1 and 7.2.
+the visibility lemma for simple polygons, and the statements of Conjectures 7.1 and 7.2.
 -/
 
 #check EuclideanRips.remark_1_4_strict
@@ -22,6 +23,54 @@ and the statements of Conjectures 7.1 and 7.2.
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms EuclideanRips.remark_1_4_closed
+
+#check EuclideanRips.lemma_5_1
+/-- info: 'EuclideanRips.lemma_5_1' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.lemma_5_1
+
+#check EuclideanRips.isCrushing_starCrushing
+/-- info: 'EuclideanRips.isCrushing_starCrushing' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.isCrushing_starCrushing
+
+#check TopComb.Rips.contractibleSpace_vietorisRipsComplex_of_isCrushing
+/-- info: 'TopComb.Rips.contractibleSpace_vietorisRipsComplex_of_isCrushing' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rips.contractibleSpace_vietorisRipsComplex_of_isCrushing
+
+#check EuclideanRips.theorem_5_2
+/-- info: 'EuclideanRips.theorem_5_2' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.theorem_5_2
+
+#check EuclideanRips.ripsSet_model_of_stars
+/-- info: 'EuclideanRips.ripsSet_model_of_stars' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.ripsSet_model_of_stars
+
+#check EuclideanRips.rips_space_model_of_stars
+/-- info: 'EuclideanRips.rips_space_model_of_stars' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.rips_space_model_of_stars
+
+#check TopComb.Nerve.exists_homotopyEquiv_orderComplexMap
+/-- info: 'TopComb.Nerve.exists_homotopyEquiv_orderComplexMap' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.exists_homotopyEquiv_orderComplexMap
+
+#check TopComb.Nerve.nonempty_homotopyEquiv_nerve_of_finite_cover
+/-- info: 'TopComb.Nerve.nonempty_homotopyEquiv_nerve_of_finite_cover' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Nerve.nonempty_homotopyEquiv_nerve_of_finite_cover
 
 #check EuclideanRips.lemma_5_3
 /-- info: 'EuclideanRips.lemma_5_3' depends on axioms:
@@ -250,6 +299,24 @@ and the statements of Conjectures 7.1 and 7.2.
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms EuclideanRips.isNormalPseudomanifold_linkPts
+
+#check EuclideanRips.lemma_6_1
+/-- info: 'EuclideanRips.lemma_6_1' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.lemma_6_1
+
+#check TopComb.Planar.IsSimplePolygon.jordan
+/-- info: 'TopComb.Planar.IsSimplePolygon.jordan' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Planar.IsSimplePolygon.jordan
+
+#check TopComb.Planar.IsSimplePolygon.exists_isBounded_connectedComponentIn
+/-- info: 'TopComb.Planar.IsSimplePolygon.exists_isBounded_connectedComponentIn' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Planar.IsSimplePolygon.exists_isBounded_connectedComponentIn
 
 #check EuclideanRips.proposition_6_2
 /-- info: 'EuclideanRips.proposition_6_2' depends on axioms:

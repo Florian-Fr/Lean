@@ -5,9 +5,9 @@
 
 The package formalizes Theorem 1.9, the bilinear, biskew and configuration-space results of
 Section 2, and the combinatorial obstructions of Section 4. It includes Corollary 2.11, Example
-3.4, Proposition 3.9 in local coordinates, and the exact dimensions of Corollary 4.9 for finite
-complexes and for the manifolds `ℝP²` and `ℂP²` paired with a sphere. Results outside this scope
-are listed under "Not formalized".
+3.4, Proposition 3.9 in local coordinates and on products of smooth manifolds, and the exact
+dimensions of Corollary 4.9 for finite complexes and for the manifolds `ℝP²` and `ℂP²` paired
+with a sphere. Results outside this scope are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -36,6 +36,7 @@ machine-readable form.
 | Proposition 2.13 | `proposition_2_13` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
 | Example 3.4 | `example_3_4` | [`ProjectiveManifolds.lean`](CoupledEmbeddability/ProjectiveManifolds.lean) |
 | Proposition 3.9, in local coordinates | `proposition_3_9`, `proposition_3_9_at` | [`Local.lean`](CoupledEmbeddability/Local.lean) |
+| Proposition 3.9, on products of smooth manifolds | `proposition_3_9_manifold`, `proposition_3_9_manifold_at` | [`LocalManifolds.lean`](CoupledEmbeddability/LocalManifolds.lean) |
 | Lemma 4.2 (Ramos, cited) | `lemma_4_2` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
 | Lemma 4.3 | `lemma_4_3` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
 | Corollary 4.4 | `corollary_4_4` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
@@ -76,8 +77,9 @@ Haefliger on smooth embeddings; Conjecture 3.6.
 | Kneser graph `KG(Σ)` of nonfaces | `TopComb.kneserGraph` | [`Family.lean`](../../lib/TopComb/Kneser/Family.lean) |
 | Join of three-point sets `[3]^{*(k+1)}` | `TopComb.Embedding.threeJoin` | [`Complexes.lean`](../../lib/TopComb/Embedding/Complexes.lean) |
 | `Σ_{ℝP²}`, `Σ_{ℂP²}` | `TopComb.Embedding.rp2Six`, `TopComb.Embedding.cp2Nine` | [`ProjectiveComplexes.lean`](../../lib/TopComb/Embedding/ProjectiveComplexes.lean) |
-| Definition 3.7, local coupled embedding | `IsLocalCoupledEmbeddingAt` | [`Local.lean`](CoupledEmbeddability/Local.lean) |
+| Definition 3.7, local coupled embedding | `IsLocalCoupledEmbeddingAt`, `IsLocalCoupledEmbedding` | [`Local.lean`](CoupledEmbeddability/Local.lean), [`LocalManifolds.lean`](CoupledEmbeddability/LocalManifolds.lean) |
 | Definition 3.8, coupled nonsingular map | `IsCoupledNonsingularAt`, `mixedDeriv` | [`Local.lean`](CoupledEmbeddability/Local.lean) |
+| Definition 3.8 on a product of smooth manifolds | `IsMfdCoupledNonsingularAt`, `IsCoupledNonsingular`, `writtenInProdCharts` | [`LocalManifolds.lean`](CoupledEmbeddability/LocalManifolds.lean) |
 
 **Finite complexes.** `Cx N` uses the ground set `Fin (N+1)`. A point of `K.space` is a
 nonnegative barycentric vector of total weight one whose support is a face of `K`. Disjoint
@@ -112,12 +114,30 @@ plane is continuous and sends points with disjoint supports to different points
 (`kuehnelBanchoffMap_ne`); this is what a coupled almost-embedding of `cp2Nine` with a sphere
 requires. The paper instead uses that `cp2Nine` triangulates `ℂP²`.
 
-**Local coupled embeddings.** Definitions 3.7 and 3.8 and Proposition 3.9 are stated in local
-coordinates, for maps `f : ℝ^m × ℝ^n → ℝ^d`. `IsLocalCoupledEmbeddingAt f x y` asks for
-neighborhoods `U` of `x` and `V` of `y` such that `f` has no axis-aligned parallelogram with
-corners in `U × V`; every neighborhood of `(x, y)` contains such a product. `mixedDeriv f x y u v`
-is the second derivative of `f` at `(x, y)` on the pair `(u, 0)`, `(0, v)`, and
-`IsCoupledNonsingularAt f x y` asks that it be nonzero whenever `u ≠ 0` and `v ≠ 0`.
+**Local coupled embeddings.** Definitions 3.7 and 3.8 and Proposition 3.9 are first stated in local
+coordinates, for maps `f : ℝ^m × ℝ^n → ℝ^d`. `IsLocalCoupledEmbeddingAt f x y`, defined for maps on
+any product of spaces, asks for neighborhoods `U` of `x` and `V` of `y` such that `f` has no
+axis-aligned parallelogram with corners in `U × V`; every neighborhood of `(x, y)` contains such a
+product. `mixedDeriv f x y u v` is the second derivative of `f` at `(x, y)` on the pair `(u, 0)`,
+`(0, v)`, and `IsCoupledNonsingularAt f x y` asks that it be nonzero whenever `u ≠ 0` and `v ≠ 0`.
+
+**Products of smooth manifolds.** The smooth manifolds `M` and `N` of dimensions `m` and `n` are
+charted spaces modelled on `ℝ^m` and `ℝ^n` with `IsManifold 𝓘(ℝ, ℝ^m) ∞ M` and `IsManifold 𝓘(ℝ, ℝ^n)
+∞ N`; a smooth map `M × N → ℝ^d` is `ContMDiff` of order `∞` for the product model.
+`IsLocalCoupledEmbeddingAt f x y` applies to such maps, and `isLocalCoupledEmbeddingAt_iff_nhds`
+shows that it is the printed condition on a single neighborhood of `(x, y)` in `M × N`;
+`IsLocalCoupledEmbedding f` asks for it at every point. `IsMfdCoupledNonsingularAt m n f x y` asks
+for charts `e` at `x` and `e'` at `y` of the maximal smooth atlases such that the coordinate
+expression `writtenInProdCharts f e e'`, the map `z ↦ f (e.symm z.1, e'.symm z.2)`, is coupled
+nonsingular at `(e x, e' y)`. For a map that is `C²` at `(x, y)` this then holds in every such pair
+of charts (`isMfdCoupledNonsingularAt_iff_forall`), in particular in the preferred charts
+`extChartAt` (`isMfdCoupledNonsingularAt_iff_extChartAt`): a change of charts precomposes the
+coordinate expression with a product of transition maps, which changes the mixed second derivative
+by their invertible first derivatives. On `ℝ^m × ℝ^n` the notion is the local one
+(`isMfdCoupledNonsingularAt_iff_euclidean`). The dimensions are explicit arguments of
+`IsMfdCoupledNonsingularAt` and `IsCoupledNonsingular`, which quantifies over all points. The
+statement `proposition_3_9_manifold` follows from `proposition_3_9_at` in a pair of charts, since
+charts are injective.
 
 ## Differences from the paper
 
@@ -154,10 +174,13 @@ dimensions, as the paper implicitly does, written as charted spaces modelled on 
 
 **Proposition 3.9.** The printed definition of a coupled nonsingular map gives two formulations:
 `∂²f/∂x_i∂y_j ≠ 0` for all `i, j` in some local coordinates, and the second derivative nonzero on
-all pairs `(u,0)`, `(0,v)`. The statements `proposition_3_9` and `proposition_3_9_at` use the
-second, which the proof uses. They are stated in local coordinates, for maps that are twice
-continuously differentiable on an open subset of `ℝ^m × ℝ^n`, where the paper considers smooth
-maps on a product of manifolds. This reading is confirmed by the author.
+all pairs `(u,0)`, `(0,v)`. The local statements `proposition_3_9` and `proposition_3_9_at` use
+the second, which the proof uses, for maps that are twice continuously differentiable on an open
+subset of `ℝ^m × ℝ^n` or at a point. This reading is confirmed by the author.
+`proposition_3_9_manifold`, for smooth maps on a product of smooth manifolds, and
+`proposition_3_9_manifold_at`, for maps that are `C²` at the point, use the second formulation in
+some pair of charts of the smooth structures of `M` and `N`. This reading is confirmed by the
+author.
 
 **Corollary 4.4.** `corollary_4_4` assumes positive simplex dimensions, written as `m+1` and
 `n+1`. The binary condition is on `m,n`, and the target is `ℝ^(m+n)`. This convention is
@@ -194,7 +217,12 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   `TopComb.DisjointBits` and `DisjointBits.two_mul`;
 * `TopComb.Index.Crosspolytope`: the antipodal map of a sphere into a deleted join;
 * `TopComb.Por.StretchedSeq`: `affineIndependent_stretchedPts`;
-* Mathlib's Tietze extension theorem.
+* `TopComb.Manifold.ProductCharts`: coordinate expressions in pairs of charts, transition maps
+  and the mixed second derivative of `g ∘ (α × β)` (`fderiv_fderiv_prodMap_apply`);
+* TauCeti's transition maps of charts (`contDiffAt_symm_trans_of_mem_maximalAtlas`,
+  `exists_hasFDerivAt_symm_trans`);
+* Mathlib's Tietze extension theorem; Mathlib's smooth manifolds (`IsManifold`, `ContMDiff`,
+  maximal atlases).
 
 ## Building and checking
 
@@ -207,8 +235,10 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also checks
-[`Coupled.lean`](../../lib/Audit/Coupled.lean) and replays the shared modules in
-`TopComb/Coupled/`. [`verification.log`](verification.log) is the output of a run.
+[`Coupled.lean`](../../lib/Audit/Coupled.lean) and
+[`ProductCharts.lean`](../../lib/Audit/ProductCharts.lean), and replays the shared modules in
+`TopComb/Coupled/` and `TopComb/Manifold/ProductCharts.lean`.
+[`verification.log`](verification.log) is the output of a run.
 
 ## Layout
 
@@ -217,6 +247,7 @@ CoupledEmbeddability.lean                       package imports
 CoupledEmbeddability/Basic.lean                 bilinear, biskew and configuration-space results
 CoupledEmbeddability/Manifolds.lean             sphere maps from manifold charts
 CoupledEmbeddability/Local.lean                 local coupled embeddings
+CoupledEmbeddability/LocalManifolds.lean        local coupled embeddings of products of manifolds
 CoupledEmbeddability/Main.lean                  coloring constraints and embedding-space coindex
 CoupledEmbeddability/Bounds.lean                dimension lower bounds
 CoupledEmbeddability/Sharp.lean                 exact and universal dimensions

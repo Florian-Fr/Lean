@@ -3,6 +3,7 @@ module
 public import ZeroMeanRoots.Scheme
 public import TopComb.Connectivity.IJoin
 public import TopComb.Index.JoinAction
+public import TopComb.Index.GIndexExtension
 public import Mathlib.MeasureTheory.Function.L2Space
 
 @[expose] public section
@@ -10,13 +11,14 @@ public import Mathlib.MeasureTheory.Function.L2Space
 /-!
 # Cubature for compositions of affine functionals with equivariant maps (Theorem 1.4)
 
-Theorem 1.4 for `X = |K|` the realization of a finite simplicial complex `K` with a simplicial
-action of a nontrivial finite group `G`. Let `γ : |K| → ℝ^n` be continuous and `G`-equivariant
-for a linear action on `ℝ^n` that is free on `ℝ^n ∖ {0}`, and `μ` a probability measure on `|K|`
-with `∫ γ dμ = 0`. If `|K|` is `c`-connected and `k (c + 2) > n`, then the maps
-`x ↦ ⟪a, γ x⟫ + b` are integrated exactly by a weighted sum over at most `k` points of `|K|`.
+Theorem 1.4: let `X` be a `c`-connected compact space with a continuous action of a nontrivial
+finite group `G`, let `γ : X → ℝ^n` be continuous and `G`-equivariant for a linear action on `ℝ^n`
+that is free on `ℝ^n ∖ {0}`, and let `μ` be a probability measure on `X` with `∫ γ dμ = 0`. If
+`k (c + 2) > n`, then the maps `x ↦ ⟪a, γ x⟫ + b` are integrated exactly by a weighted sum over
+at most `k` points of `X`.
 
-The proof follows the paper. The `k`-fold join `K^{∗k}` (`TopComb.iJoin`, on the vertices
+For `X = |K|`, the realization of a finite simplicial complex `K` with a simplicial action, the
+proof follows the paper. The `k`-fold join `K^{∗k}` (`TopComb.iJoin`, on the vertices
 `Σ _ : Fin k, ι`) is `(kc + 2k − 2)`-connected (`TopComb.isConnBelow_iJoin_const`), and `G` acts
 on it diagonally. Its point with barycentric coordinates `λ_i x_i` on the `i`-th copy (`x_i ∈ |K|`)
 is sent to `∑ λ_i γ(x_i)` (`joinMap`): in coordinates, each copy contributes the cone extension
@@ -24,9 +26,19 @@ is sent to `∑ λ_i γ(x_i)` (`joinMap`): in coordinates, each copy contributes
 because `γ` is bounded. This map is equivariant, so it has a zero by Dold's theorem
 (`TopComb.exists_eq_zero_of_freeRepresentation`), and the zero gives the points and weights.
 
+For a general space `X` the paper uses the `k`-fold join `X^{∗k}` of the space `X` and its
+connectivity. Here `X` is replaced by `E_{c+1} G = |G^{∗(c+2)}|` (`TopComb.GIndex.EG`), a finite
+simplicial complex of dimension `c + 1` on which `G` acts freely and which is `c`-connected. Since
+`X` is `c`-connected, there is a `G`-map `f : E_{c+1} G → X` (Lemma 6.2.2 of J. Matoušek, *Using
+the Borsuk–Ulam Theorem*, `TopComb.GIndex.nonempty_equivariantMap_of_isConnBelow`). The case of
+complexes, applied to `γ ∘ f`, gives at most `k` points of `E_{c+1} G` with weights, and their
+images under `f` are the points of `X` sought.
+
 * `theorem_1_4_complex`: Theorem 1.4 for finite simplicial complexes, with `∫ γ dμ = 0`;
 * `theorem_1_4_complex_invariant`: the same for a `G`-invariant `μ`, where `∫ γ dμ = 0` follows
-  from the freeness of the action.
+  from the freeness of the action;
+* `theorem_1_4`: Theorem 1.4 for `c`-connected compact spaces, with `∫ γ dμ = 0`;
+* `theorem_1_4_invariant`: the same for a `G`-invariant `μ`.
 -/
 
 noncomputable section
@@ -238,8 +250,35 @@ theorem joinMap_smul [K.IsSimplicialAction G] [MulAction G K.Realization]
 
 /-! ### Theorem 1.4 -/
 
+/-- Collecting equal points: weights `l ≥ 0` on a finite family of points `p i`, `i ∈ S`, with
+`∑ l i = 1` and `∑ l i γ(p i) = 0` give the set `A = p(S)` of at most `|S|` points and weights in
+`[0, 1]` with the same sums. -/
+theorem exists_finset_of_family {J X : Type*} (S : Finset J) (p : J → X) (l : J → ℝ)
+    (hl0 : ∀ i ∈ S, 0 ≤ l i) (hl1 : ∑ i ∈ S, l i = 1) {γ : X → V n}
+    (hγ : ∑ i ∈ S, l i • γ (p i) = 0) :
+    ∃ (A : Finset X) (w : X → ℝ), A.card ≤ S.card ∧ (∀ y ∈ A, 0 ≤ w y ∧ w y ≤ 1) ∧
+      ∑ y ∈ A, w y = 1 ∧ ∑ y ∈ A, w y • γ y = 0 := by
+  classical
+  set A := S.image p
+  set w : X → ℝ := fun y => ∑ i ∈ S with p i = y, l i
+  have hsum : ∀ f : X → V n, ∑ y ∈ A, w y • f y = ∑ i ∈ S, l i • f (p i) := by
+    intro f
+    simp only [w, Finset.sum_smul]
+    rw [← Finset.sum_fiberwise_of_maps_to (g := p) (t := A)
+      (fun i hi => Finset.mem_image_of_mem p hi)]
+    refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun i hi => ?_
+    rw [(Finset.mem_filter.1 hi).2]
+  have hw1 : ∑ y ∈ A, w y = 1 := by
+    simp only [w]
+    rw [Finset.sum_fiberwise_of_maps_to (fun i hi => Finset.mem_image_of_mem p hi), hl1]
+  have hw0 : ∀ y, 0 ≤ w y := fun y =>
+    Finset.sum_nonneg fun i hi => hl0 i (Finset.mem_filter.1 hi).1
+  refine ⟨A, w, Finset.card_image_le, fun y hy => ⟨hw0 y, ?_⟩, hw1, by rw [hsum γ, hγ]⟩
+  rw [← hw1]
+  exact Finset.single_le_sum (fun z _ => hw0 z) hy
+
 /-- A zero of `joinMap` gives at most `k` points of `|K|` and weights in `[0, 1]` summing to one
-with `∑ w(y) γ(y) = 0`, and the same weighted sums as the zero for every function. -/
+with `∑ w(y) γ(y) = 0`. -/
 theorem exists_finset_of_joinMap_eq_zero {γ : K.Realization → V n} [Nonempty K.Realization]
     {k : ℕ} {x : (joinPow K k).Realization} (hx : joinMap γ x = 0) :
     ∃ (A : Finset K.Realization) (w : K.Realization → ℝ), A.card ≤ k ∧
@@ -265,45 +304,21 @@ theorem exists_finset_of_joinMap_eq_zero {γ : K.Realization → V n} [Nonempty 
   have hS0 : ∑ i ∈ S, l i • γ (p i) = 0 := by
     rw [← hx, joinMap, Finset.sum_filter]
     exact Finset.sum_congr rfl fun i _ => (hcone i).symm
-  -- collect equal points
-  set A := S.image p
-  set w : K.Realization → ℝ := fun y => ∑ i ∈ S with p i = y, l i
-  have hsum : ∀ f : K.Realization → V n, ∑ y ∈ A, w y • f y = ∑ i ∈ S, l i • f (p i) := by
-    intro f
-    simp only [w, Finset.sum_smul]
-    rw [← Finset.sum_fiberwise_of_maps_to (g := p) (t := A)
-      (fun i hi => Finset.mem_image_of_mem p hi)]
-    refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun i hi => ?_
-    rw [(Finset.mem_filter.1 hi).2]
-  have hw1 : ∑ y ∈ A, w y = 1 := by
-    simp only [w]
-    rw [Finset.sum_fiberwise_of_maps_to (fun i hi => Finset.mem_image_of_mem p hi), hS1]
-  have hw0 : ∀ y, 0 ≤ w y := fun y => Finset.sum_nonneg fun i _ => hl0 i
-  refine ⟨A, w, Finset.card_image_le.trans ((Finset.card_filter_le _ _).trans (by simp)),
-    fun y hy => ⟨hw0 y, ?_⟩, hw1, by rw [hsum γ, hS0]⟩
-  rw [← hw1]
-  exact Finset.single_le_sum (fun z _ => hw0 z) hy
+  obtain ⟨A, w, hA, hw⟩ := exists_finset_of_family S p l (fun i _ => hl0 i) hS1 hS0
+  exact ⟨A, w, hA.trans ((Finset.card_filter_le _ _).trans (by simp)), hw⟩
 
-/-- **Theorem 1.4** of arXiv:2503.19729, for the realization `X = |K|` of a finite simplicial
-complex `K` with a simplicial action of a nontrivial finite group `G` (the action on `|K|`
-permutes barycentric coordinates by the action on the vertices), and with the hypothesis
-`∫ γ dμ = 0`. Let `|K|` be `c`-connected, let `G` act linearly on `ℝ^n`, freely on
-`ℝ^n ∖ {0}`, let `γ : |K| → ℝ^n` be continuous and `G`-equivariant, and let `μ` be a probability
-measure on `|K|` with `∫ γ dμ = 0`. If `k (c + 2) > n`, then there are a set `A ⊆ |K|` of at
-most `k` points and weights `w : A → [0, 1]` with `∫ g dμ = ∑_{a ∈ A} w(a) g(a)` for every
-`g = ⟪a, γ ·⟫ + b`. -/
-theorem theorem_1_4_complex {G : Type} [Group G] [Finite G] [Nontrivial G] [MulAction G ι]
-    [K.IsSimplicialAction G] [MulAction G K.Realization]
+/-- The topological core of Theorem 1.4 for finite simplicial complexes: if `|K|` is
+`c`-connected, `γ : |K| → ℝ^n` is equivariant and `k (c + 2) > n`, then there are at most `k`
+points of `|K|` and weights in `[0, 1]` summing to one with `∑ w(y) γ(y) = 0`. By Dold's theorem
+on the `(k (c + 2) − 2)`-connected join `|K^{∗k}|`. -/
+theorem exists_finset_sum_smul_eq_zero {G : Type} [Group G] [Finite G] [Nontrivial G]
+    [MulAction G ι] [K.IsSimplicialAction G] [MulAction G K.Realization]
     (hact : ∀ (g : G) (x : K.Realization) (v : ι), (g • x).1 v = x.1 (g⁻¹ • v)) {c k : ℕ}
     (hK : TopologicalSpace.IsNConnected c K.Realization) (ρ : Representation ℝ G (V n))
     (hfree : ∀ (g : G) (v : V n), v ≠ 0 → ρ g v = v → g = 1) {γ : K.Realization → V n}
-    (hγ : Continuous γ) (hγe : ∀ (g : G) x, γ (g • x) = ρ g (γ x))
-    [MeasurableSpace K.Realization] [BorelSpace K.Realization] (μ : Measure K.Realization)
-    [IsProbabilityMeasure μ] (hmean : ∫ x, γ x ∂μ = 0) (hk : n < k * (c + 2)) :
+    (hγ : Continuous γ) (hγe : ∀ (g : G) x, γ (g • x) = ρ g (γ x)) (hk : n < k * (c + 2)) :
     ∃ (A : Finset K.Realization) (w : K.Realization → ℝ), A.card ≤ k ∧
-      (∀ x ∈ A, 0 ≤ w x ∧ w x ≤ 1) ∧
-      ∀ (a : V n) (b : ℝ), ∫ x, (inner ℝ a (γ x) + b) ∂μ =
-        ∑ x ∈ A, w x * (inner ℝ a (γ x) + b) := by
+      (∀ y ∈ A, 0 ≤ w y ∧ w y ≤ 1) ∧ ∑ y ∈ A, w y = 1 ∧ ∑ y ∈ A, w y • γ y = 0 := by
   obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := Nat.exists_eq_succ_of_ne_zero (by rintro rfl; simp at hk)
   have : Nonempty K.Realization := by
     rw [TopologicalSpace.isNConnected_def] at hK
@@ -326,8 +341,15 @@ theorem theorem_1_4_complex {G : Type} [Group G] [Finite G] [Nontrivial G] [MulA
   have := continuousConstSMul_realization (joinPow K (m + 1)) G
   obtain ⟨x, hx⟩ := exists_eq_zero_of_freeRepresentation ρ hfree hdim hJ
     (continuous_joinMap hγ (m + 1)) (joinMap_smul hact ρ hγe)
-  obtain ⟨A, w, hA, hw, hw1, hwγ⟩ := exists_finset_of_joinMap_eq_zero hx
-  refine ⟨A, w, hA, hw, fun a b => ?_⟩
+  exact exists_finset_of_joinMap_eq_zero hx
+
+/-- Weights with `∑ w(x) = 1` and `∑ w(x) γ(x) = 0` integrate every `⟪a, γ⟫ + b` exactly for a
+probability measure `μ` with `∫ γ dμ = 0`. -/
+theorem integral_eq_sum_of_sum_smul_eq_zero {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    [MeasurableSpace X] [OpensMeasurableSpace X] {γ : X → V n} (hγ : Continuous γ)
+    (μ : Measure X) [IsProbabilityMeasure μ] (hmean : ∫ x, γ x ∂μ = 0) {A : Finset X}
+    {w : X → ℝ} (hw1 : ∑ x ∈ A, w x = 1) (hwγ : ∑ x ∈ A, w x • γ x = 0) (a : V n) (b : ℝ) :
+    ∫ x, (inner ℝ a (γ x) + b) ∂μ = ∑ x ∈ A, w x * (inner ℝ a (γ x) + b) := by
   have hint : Integrable γ μ := integrable_of_continuous_of_compact hγ μ
   rw [integral_add (hint.const_inner a) (integrable_const b), integral_inner hint, hmean,
     inner_zero_right, integral_const, probReal_univ, one_smul, zero_add]
@@ -336,6 +358,47 @@ theorem theorem_1_4_complex {G : Type} [Group G] [Finite G] [Nontrivial G] [MulA
     rw [inner_sum]
     exact Finset.sum_congr rfl fun x _ => (inner_smul_right _ _ _).symm
   rw [this, hwγ, inner_zero_right, zero_add]
+
+/-- For a `G`-invariant probability measure `μ` and an equivariant `γ`, `∫ γ dμ` is fixed by
+every `g ∈ G`, hence `0` when `G` is nontrivial and acts freely on `ℝ^n ∖ {0}`. -/
+theorem integral_eq_zero_of_invariant {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    [MeasurableSpace X] [BorelSpace X] {G : Type*} [Group G] [Nontrivial G] [MulAction G X]
+    [ContinuousConstSMul G X] (ρ : Representation ℝ G (V n))
+    (hfree : ∀ (g : G) (v : V n), v ≠ 0 → ρ g v = v → g = 1) {γ : X → V n}
+    (hγ : Continuous γ) (hγe : ∀ (g : G) x, γ (g • x) = ρ g (γ x)) (μ : Measure X)
+    [IsProbabilityMeasure μ] (hμ : ∀ g : G, μ.map (fun x => g • x) = μ) :
+    ∫ x, γ x ∂μ = 0 := by
+  obtain ⟨g, hg⟩ := exists_ne (1 : G)
+  have hfix : ρ g (∫ x, γ x ∂μ) = ∫ x, γ x ∂μ := by
+    have h := meanMap_map ρ hγ hγe g ⟨μ, inferInstance⟩
+    change ∫ x, γ x ∂(Measure.map (fun x => g • x) μ) = ρ g (∫ x, γ x ∂μ) at h
+    rw [hμ g] at h
+    exact h.symm
+  by_contra h0
+  exact hg (hfree g _ h0 hfix)
+
+/-- **Theorem 1.4** of arXiv:2503.19729, for the realization `X = |K|` of a finite simplicial
+complex `K` with a simplicial action of a nontrivial finite group `G` (the action on `|K|`
+permutes barycentric coordinates by the action on the vertices), and with the hypothesis
+`∫ γ dμ = 0`. Let `|K|` be `c`-connected, let `G` act linearly on `ℝ^n`, freely on
+`ℝ^n ∖ {0}`, let `γ : |K| → ℝ^n` be continuous and `G`-equivariant, and let `μ` be a probability
+measure on `|K|` with `∫ γ dμ = 0`. If `k (c + 2) > n`, then there are a set `A ⊆ |K|` of at
+most `k` points and weights `w : A → [0, 1]` with `∫ g dμ = ∑_{a ∈ A} w(a) g(a)` for every
+`g = ⟪a, γ ·⟫ + b`. -/
+theorem theorem_1_4_complex {G : Type} [Group G] [Finite G] [Nontrivial G] [MulAction G ι]
+    [K.IsSimplicialAction G] [MulAction G K.Realization]
+    (hact : ∀ (g : G) (x : K.Realization) (v : ι), (g • x).1 v = x.1 (g⁻¹ • v)) {c k : ℕ}
+    (hK : TopologicalSpace.IsNConnected c K.Realization) (ρ : Representation ℝ G (V n))
+    (hfree : ∀ (g : G) (v : V n), v ≠ 0 → ρ g v = v → g = 1) {γ : K.Realization → V n}
+    (hγ : Continuous γ) (hγe : ∀ (g : G) x, γ (g • x) = ρ g (γ x))
+    [MeasurableSpace K.Realization] [BorelSpace K.Realization] (μ : Measure K.Realization)
+    [IsProbabilityMeasure μ] (hmean : ∫ x, γ x ∂μ = 0) (hk : n < k * (c + 2)) :
+    ∃ (A : Finset K.Realization) (w : K.Realization → ℝ), A.card ≤ k ∧
+      (∀ x ∈ A, 0 ≤ w x ∧ w x ≤ 1) ∧
+      ∀ (a : V n) (b : ℝ), ∫ x, (inner ℝ a (γ x) + b) ∂μ =
+        ∑ x ∈ A, w x * (inner ℝ a (γ x) + b) := by
+  obtain ⟨A, w, hA, hw, hw1, hwγ⟩ := exists_finset_sum_smul_eq_zero hact hK ρ hfree hγ hγe hk
+  exact ⟨A, w, hA, hw, integral_eq_sum_of_sum_smul_eq_zero hγ μ hmean hw1 hwγ⟩
 
 /-- **Theorem 1.4** of arXiv:2503.19729 for finite simplicial complexes and a `G`-invariant
 probability measure `μ`: here `∫ γ dμ` is fixed by every `g ∈ G`, hence `0` by freeness. -/
@@ -360,13 +423,68 @@ theorem theorem_1_4_complex_invariant {G : Type} [Group G] [Finite G] [Nontrivia
     refine continuous_pi fun v => ?_
     simp only [Function.comp_apply, hact]
     exact (continuous_apply _).comp (continuous_realization_coe K)
-  obtain ⟨g, hg⟩ := exists_ne (1 : G)
-  have hfix : ρ g (∫ x, γ x ∂μ) = ∫ x, γ x ∂μ := by
-    have h := meanMap_map ρ hγ hγe g ⟨μ, inferInstance⟩
-    change ∫ x, γ x ∂(Measure.map (fun x => g • x) μ) = ρ g (∫ x, γ x ∂μ) at h
-    rw [hμ g] at h
-    exact h.symm
-  by_contra h0
-  exact hg (hfree g _ h0 hfix)
+  exact integral_eq_zero_of_invariant ρ hfree hγ hγe μ hμ
+
+/-! ### Theorem 1.4 for `c`-connected compact spaces -/
+
+/-- A `c`-connected space `X` with an action of a finite group `G` receives a `G`-map from
+`E_{c+1} G = |G^{∗(c+2)}|`, a free `G`-complex of dimension `c + 1` (Lemma 6.2.2 of
+J. Matoušek, *Using the Borsuk–Ulam Theorem*,
+`TopComb.GIndex.nonempty_equivariantMap_of_isConnBelow`). -/
+theorem nonempty_equivariantMap_EG {X : Type*} [TopologicalSpace X] {G : Type} [Group G]
+    [Finite G] [MulAction G X] [ContinuousConstSMul G X] {c : ℕ}
+    (hX : TopologicalSpace.IsNConnected c X) :
+    Nonempty (EquivariantMap G (GIndex.EG G (c + 1)) X) := by
+  have := Fintype.ofFinite G
+  exact GIndex.nonempty_equivariantMap_of_isConnBelow (GIndex.E G (c + 1))
+    (GIndex.isFreeAction_E G (c + 1)) (GIndex.dimension_E_le G (c + 1))
+    (isConnBelow_succ_iff_isNConnected'.2 hX)
+
+/-- **Theorem 1.4** of arXiv:2503.19729, with the hypothesis `∫ γ dμ = 0`. Let `X` be a
+`c`-connected compact space (the paper's compact metric spaces are a special case) with a
+continuous action of a nontrivial finite group `G`, let `G` act linearly on `ℝ^n`, freely on
+`ℝ^n ∖ {0}`, let `γ : X → ℝ^n` be continuous and `G`-equivariant, and let `μ` be a Borel
+probability measure on `X` with `∫ γ dμ = 0`. If `k (c + 2) > n`, then there are a set `A ⊆ X` of
+at most `k` points and weights `w : A → [0, 1]` with `∫ g dμ = ∑_{a ∈ A} w(a) g(a)` for every
+`g = ⟪a, γ ·⟫ + b`. -/
+theorem theorem_1_4 {X : Type*} [TopologicalSpace X] [CompactSpace X] {G : Type} [Group G]
+    [Finite G] [Nontrivial G] [MulAction G X] [ContinuousConstSMul G X] {c k : ℕ}
+    (hX : TopologicalSpace.IsNConnected c X) (ρ : Representation ℝ G (V n))
+    (hfree : ∀ (g : G) (v : V n), v ≠ 0 → ρ g v = v → g = 1) {γ : X → V n}
+    (hγ : Continuous γ) (hγe : ∀ (g : G) x, γ (g • x) = ρ g (γ x))
+    [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
+    (hmean : ∫ x, γ x ∂μ = 0) (hk : n < k * (c + 2)) :
+    ∃ (A : Finset X) (w : X → ℝ), A.card ≤ k ∧ (∀ x ∈ A, 0 ≤ w x ∧ w x ≤ 1) ∧
+      ∀ (a : V n) (b : ℝ), ∫ x, (inner ℝ a (γ x) + b) ∂μ =
+        ∑ x ∈ A, w x * (inner ℝ a (γ x) + b) := by
+  have := Fintype.ofFinite G
+  -- a `G`-map `f : E_{c+1} G → X`
+  obtain ⟨f⟩ := nonempty_equivariantMap_EG (G := G) hX
+  -- the case of complexes for `γ ∘ f` on `E_{c+1} G`, which is `c`-connected
+  have hE : TopologicalSpace.IsNConnected c (GIndex.EG G (c + 1)) :=
+    isConnBelow_succ_iff_isNConnected'.1 (GIndex.isConnBelow_E G (c + 1))
+  have hfe : ∀ (g : G) y, γ (f (g • y)) = ρ g (γ (f y)) := fun g y => by
+    rw [show f (g • y) = g • f y from f.map_smul' g y, hγe]
+  obtain ⟨A, w, hA, hw, hw1, hwγ⟩ := exists_finset_sum_smul_eq_zero (K := GIndex.E G (c + 1))
+    (fun g y v => SimplicialJoin.realization_smul_apply (GIndex.E G (c + 1)) g y v) hE ρ hfree
+    (hγ.comp (map_continuous f)) hfe hk
+  -- the images of the points under `f`, with the weights of equal images added
+  obtain ⟨B, w', hB, hw', hw1', hwγ'⟩ :=
+    exists_finset_of_family A f w (fun y hy => (hw y hy).1) hw1 hwγ
+  exact ⟨B, w', hB.trans hA, hw', integral_eq_sum_of_sum_smul_eq_zero hγ μ hmean hw1' hwγ'⟩
+
+/-- **Theorem 1.4** of arXiv:2503.19729 for `c`-connected compact spaces and a `G`-invariant
+probability measure `μ`: here `∫ γ dμ` is fixed by every `g ∈ G`, hence `0` by freeness. -/
+theorem theorem_1_4_invariant {X : Type*} [TopologicalSpace X] [CompactSpace X] {G : Type}
+    [Group G] [Finite G] [Nontrivial G] [MulAction G X] [ContinuousConstSMul G X] {c k : ℕ}
+    (hX : TopologicalSpace.IsNConnected c X) (ρ : Representation ℝ G (V n))
+    (hfree : ∀ (g : G) (v : V n), v ≠ 0 → ρ g v = v → g = 1) {γ : X → V n}
+    (hγ : Continuous γ) (hγe : ∀ (g : G) x, γ (g • x) = ρ g (γ x))
+    [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
+    (hμ : ∀ g : G, μ.map (fun x => g • x) = μ) (hk : n < k * (c + 2)) :
+    ∃ (A : Finset X) (w : X → ℝ), A.card ≤ k ∧ (∀ x ∈ A, 0 ≤ w x ∧ w x ≤ 1) ∧
+      ∀ (a : V n) (b : ℝ), ∫ x, (inner ℝ a (γ x) + b) ∂μ =
+        ∑ x ∈ A, w x * (inner ℝ a (γ x) + b) :=
+  theorem_1_4 hX ρ hfree hγ hγe μ (integral_eq_zero_of_invariant ρ hfree hγ hγe μ hμ) hk
 
 end ZeroMeanRoots

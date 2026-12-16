@@ -1,16 +1,18 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [4245/4719] Built ColorfulWords.Defs (791ms)
-✔ [8837/8853] Built ColorfulWords.Alternation (940ms)
-✔ [8843/8853] Built ColorfulWords.Example (1.6s)
-✔ [8846/8928] Built ColorfulWords.Chunks (1.6s)
-✔ [8916/8928] Built ColorfulWords.Stretched (1.8s)
-✔ [8918/8928] Built ColorfulWords.Propositions (1.7s)
-✔ [8920/8928] Built ColorfulWords.Tverberg (1.9s)
-✔ [8922/8928] Built ColorfulWords.Universal (1.4s)
-✔ [8924/8928] Built ColorfulWords.Graph (3.5s)
-✔ [8926/8928] Built ColorfulWords (1.3s)
-Build completed successfully (8928 jobs).
+✔ [5769/6061] Built ColorfulWords.Defs (1.3s)
+✔ [8827/8853] Built ColorfulWords.Alternation (1.4s)
+✔ [8843/8875] Built ColorfulWords.Example (1.0s)
+✔ [8854/8932] Built ColorfulWords.Chunks (2.1s)
+✔ [8903/8932] Built ColorfulWords.Stretched (2.1s)
+✔ [8910/8932] Built ColorfulWords.Propositions (1.9s)
+✔ [8920/8932] Built TopComb.Convex.StrongGeneralPosition (3.6s)
+✔ [8922/8932] Built ColorfulWords.Tverberg (2.4s)
+✔ [8924/8932] Built ColorfulWords.StrongPosition (1.6s)
+✔ [8925/8932] Built ColorfulWords.Universal (1.6s)
+✔ [8928/8932] Built ColorfulWords.Graph (4.5s)
+✔ [8930/8932] Built ColorfulWords (1.4s)
+Build completed successfully (8932 jobs).
 Declarations and transitive axioms
 ColorfulWords.proposition_9 {d r : ℕ} (P : Fin r → Set (Fin d → ℝ))
   (hP : ∀ (i j : Fin r), i ≠ j → Disjoint (P i) (P j)) :
@@ -90,6 +92,14 @@ ColorfulWords.corollary_19.{u_1} {α : Type u_1} [DecidableEq α] (facets : Fins
   ColorfulWords.IsTverberg (facets.card + 1) Δ
 ColorfulWords.proposition_20_tverberg.{u_1} {α : Type u_1} [DecidableEq α] {d : ℕ} (hd : 1 ≤ d) {Δ : Set (Finset α)}
   (h : ColorfulWords.IsWeaklyTverberg d Δ) : ColorfulWords.IsWeaklyTverberg (d + 1) Δ
+TopComb.StrongGeneralPosition (d : ℕ) (P : Finset (Fin d → ℝ)) : Prop
+TopComb.FullyIndependent (d : ℕ) (P : Finset (Fin d → ℝ)) : Prop
+ColorfulWords.theorem_11 (n d : ℕ) (_hn : 1 ≤ n) (_hd : 1 ≤ d) :
+  ∃ N ≥ 1,
+    ∀ (X : Finset (Fin d → ℝ)),
+      X.card = N →
+        ColorfulWords.GeneralPosition d X →
+          ∃ P ⊆ X, P.card = n ∧ TopComb.StrongGeneralPosition d P ∧ TopComb.FullyIndependent d P
 TopComb.exists_isTverbergTuple_card_le.{u_1, u_2} {E : Type u_1} {ι : Type u_2} [AddCommGroup E] [Module ℝ E]
   [FiniteDimensional ℝ E] (x : ι → E) {r : ℕ} {S : Fin r → Finset ι} (hS : TopComb.IsTverbergTuple x S) :
   ∃ S',
@@ -112,6 +122,21 @@ TopComb.exists_subseq_isColorfulTuple_iff (d m : ℕ) :
                   TopComb.IsTverbergTuple (x ∘ ⇑e) S ∧
                     ∀ (S' : Fin r → Finset (Fin m)),
                       (∀ (j : Fin r), S' j ⊆ S j) → S' ≠ S → ¬TopComb.IsTverbergTuple (x ∘ ⇑e) S'
+TopComb.exists_subset_strongGeneralPosition_fullyIndependent (d n : ℕ) :
+  ∃ N ≥ 1,
+    ∀ (X : Finset (Fin d → ℝ)),
+      X.card = N →
+        (∀ T ⊆ X, T.card ≤ d + 1 → AffineIndependent ℝ Subtype.val) →
+          ∃ P ⊆ X, P.card = n ∧ TopComb.StrongGeneralPosition d P ∧ TopComb.FullyIndependent d P
+TopComb.LinearFullyIndependent.insert.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+  [DecidableEq V] {Z : Finset V} (hZ : TopComb.LinearFullyIndependent Z) {p : V}
+  (hp :
+    ∀ (ι : Type) [Fintype ι] (Y : ι → Finset V) (j : ι),
+      (∀ (i : ι), Y i ⊆ Z) →
+        Pairwise (Function.onFun Disjoint Y) →
+          Submodule.span ℝ ↑(Y j) ⊔ ⨅ i, ⨅ (_ : i ≠ j), Submodule.span ℝ ↑(Y i) ≠ ⊤ →
+            p ∉ Submodule.span ℝ ↑(Y j) ⊔ ⨅ i, ⨅ (_ : i ≠ j), Submodule.span ℝ ↑(Y i)) :
+  TopComb.LinearFullyIndependent (insert p Z)
 Replaying the paper's modules through Lean's kernel
 replaying TopComb.Basic.Defs
 passed TopComb.Basic.Defs
@@ -129,6 +154,8 @@ replaying TopComb.Prescribable.Inputs
 passed TopComb.Prescribable.Inputs
 replaying TopComb.Convex.Kirchberger
 passed TopComb.Convex.Kirchberger
+replaying TopComb.Convex.StrongGeneralPosition
+passed TopComb.Convex.StrongGeneralPosition
 replaying TopComb.Por.Defs
 passed TopComb.Por.Defs
 replaying TopComb.Por.Occurs
@@ -193,4 +220,6 @@ replaying ColorfulWords.Graph
 passed ColorfulWords.Graph
 replaying ColorfulWords.Universal
 passed ColorfulWords.Universal
+replaying ColorfulWords.StrongPosition
+passed ColorfulWords.StrongPosition
 arXiv:2205.04776 verification passed.

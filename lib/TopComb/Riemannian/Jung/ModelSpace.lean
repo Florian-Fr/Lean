@@ -1,6 +1,7 @@
 module
 
-public import TopComb.Riemannian.Jung.SphereModel
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Curvature.Basic
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
@@ -64,6 +65,17 @@ namespace TopComb.Jung
 open TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+/-- The norm of an inner product space is differentiable away from `0`, with derivative
+`z ↦ ⟪v, z⟫ / ‖v‖`. -/
+theorem hasFDerivAt_norm_of_ne_zero {v : V} (hv : v ≠ 0) :
+    HasFDerivAt (fun x : V ↦ ‖x‖) (‖v‖⁻¹ • innerSL ℝ v) v := by
+  have h := (hasStrictFDerivAt_norm_sq v).hasFDerivAt.sqrt (by positivity)
+  simp only [sqrt_sq (norm_nonneg _)] at h
+  convert h using 1
+  ext z
+  simp
+  field_simp
 
 /-- The vector part `(s_K(‖v‖)/‖v‖) v` of the model point `exp_o v` in `ℝ × V`. -/
 def modelVec (K : ℝ) (v : V) : V := (curvatureSine K ‖v‖ / ‖v‖) • v

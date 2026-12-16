@@ -3,6 +3,9 @@ module
 public import TopComb.BorsukUlam
 public import TopComb.Connectivity.Bridge
 public import TopComb.Connectivity.Join
+public import TopComb.Connectivity.SpaceJoin
+public import Mathlib.Topology.CWComplex.Classical.Basic
+public import TauCeti.Topology.Triangulable.Basic
 public import TopComb.Connectivity.Skeleton
 public import TopComb.Nerve.NerveLemma
 public import TopComb.Spaces.GeometricJoin
@@ -104,6 +107,25 @@ theorem proposition_4_4_3 {α β : Type} [Finite α] [Finite β] (K : AbstractSi
     (L : AbstractSimplicialComplex β) {a b : ℕ} (hK : IsConnBelow a K.Realization)
     (hL : IsConnBelow b L.Realization) : IsConnBelow (a + b + 1) (K.join L).Realization :=
   isConnBelow_join hK hL
+
+/-- **Proposition 4.4.3** (connectivity of join; CW complexes), J. Matoušek, *Using the
+Borsuk–Ulam Theorem*, p. 81. If `X` is `k`-connected and `Y` is `l`-connected (`k, l ≥ -1`), where
+`X` and `Y` are CW complexes, then the join `X * Y` (`QuotientJoin X Y`, Definition 4.2.3) is
+`(k + l + 2)`-connected. Written with `a = k + 1` and `b = l + 1`. The CW structures record the
+book's hypothesis; `TopComb.isConnBelow_quotientJoin` holds for all spaces. -/
+theorem proposition_4_4_3_cw {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X]
+    [T2Space Y] [Topology.CWComplex (univ : Set X)] [Topology.CWComplex (univ : Set Y)] {a b : ℕ}
+    (hX : IsConnBelow a X) (hY : IsConnBelow b Y) : IsConnBelow (a + b + 1) (QuotientJoin X Y) :=
+  isConnBelow_quotientJoin hX hY
+
+/-- **Proposition 4.4.3** (connectivity of join; triangulable spaces), J. Matoušek, *Using the
+Borsuk–Ulam Theorem*, p. 81. If `X` is `k`-connected and `Y` is `l`-connected (`k, l ≥ -1`), where
+`X` and `Y` are triangulable, then the join `X * Y` (`QuotientJoin X Y`) is `(k + l + 2)`-connected.
+Written with `a = k + 1` and `b = l + 1`. -/
+theorem proposition_4_4_3_triangulable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (_ : IsTriangulable.{0} X) (_ : IsTriangulable.{0} Y) {a b : ℕ} (hX : IsConnBelow a X)
+    (hY : IsConnBelow b Y) : IsConnBelow (a + b + 1) (QuotientJoin X Y) :=
+  isConnBelow_quotientJoin hX hY
 
 open Nerve in
 /-- **Theorem 4.4.4** (nerve theorem), J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 81. Let

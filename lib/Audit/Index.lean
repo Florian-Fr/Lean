@@ -3,9 +3,13 @@ import TopComb.Index.Connectivity
 import TopComb.Index.Sphere
 import TopComb.Rips.Coindex
 import TopComb.Rips.CoverIndex
+import TopComb.Rips.CircleIndex
+import TopComb.Rips.SphereConn
+import TopComb.Connectivity.CompactSubsets
 import TopComb.Rips.Critical.CircleUpper
 import TopComb.Rips.Critical.SimplexThreshold
 import TopComb.Index.GIndex
+import TopComb.Index.CyclicSphere
 
 /-! # Axiom audit of the library: the Z/2-index, box and Vietoris–Rips complexes
 
@@ -91,6 +95,29 @@ with their guards from that paper's `Audit.lean`. -/
 #guard_msgs in
 #print axioms TopComb.Rips.index_le_covering
 
+-- An odd map VR(S^1; r) -> S^{2l+1} (Rips/CircleIndex.lean) and the connectivity of
+-- VR(S^n; pi - delta), Adams-Bush-Virk (Rips/SphereConn.lean).
+#check TopComb.Rips.indexLE_vr_circle
+#check TopComb.Rips.isConnBelow_vr_sphere
+#check TopComb.isConnBelow_of_isCompact_subset
+#check TopComb.Rips.exists_pos_not_cover
+
+/-- info: 'TopComb.Rips.indexLE_vr_circle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Rips.indexLE_vr_circle
+
+/-- info: 'TopComb.Rips.isConnBelow_vr_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Rips.isConnBelow_vr_sphere
+
+/-- info: 'TopComb.isConnBelow_of_isCompact_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.isConnBelow_of_isCompact_subset
+
+/-- info: 'TopComb.Rips.exists_pos_not_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Rips.exists_pos_not_cover
+
 -- The circle critical scales c_{1,2l} = c_{1,2l+1} = 2 pi l/(2l+1), Theorem 5.1 of arXiv:2301.00246 (Rips/Critical/CircleUpper.lean).
 #check TopComb.Rips.cnk_circle
 
@@ -125,3 +152,17 @@ with their guards from that paper's `Audit.lean`. -/
 /-- info: 'TopComb.GIndex.natCast_succ_le_gIndex_of_isConnBelow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.GIndex.natCast_succ_le_gIndex_of_isConnBelow
+
+-- The Z/p-index of S(C^(m+1)), scalar action, from the diagonal one (Index/CyclicSphere.lean).
+#check TopComb.CyclicSphere.gIndex_sphere
+
+/-- info: 'TopComb.CyclicSphere.gIndex_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CyclicSphere.gIndex_sphere
+
+-- The Z/p-index of S(C^(m+1)), free diagonal actions (Index/CyclicSphere.lean).
+#check TopComb.CyclicSphere.gIndex_sphereW
+
+/-- info: 'TopComb.CyclicSphere.gIndex_sphereW' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CyclicSphere.gIndex_sphereW

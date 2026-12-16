@@ -303,3 +303,44 @@ modules of the results it checks, not the root `TopComb`. -/
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.indexLE_realizationMap_of_faceMonotone
+
+-- Faces of the cube are convex; every face extends to a face of any larger dimension
+-- (Polytope/Cube.lean, Index/CubeCarrier.lean).
+#check TopComb.Polytope.CubeFace.convex_toSet
+
+/-- info: 'TopComb.Polytope.CubeFace.convex_toSet' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.CubeFace.convex_toSet
+#check TopComb.Polytope.CubeFace.exists_le_dim_eq
+
+/-- info: 'TopComb.Polytope.CubeFace.exists_le_dim_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.CubeFace.exists_le_dim_eq
+
+-- Vertices as faces and intersections of faces through a common vertex (Rips/Hamming.lean).
+#check TopComb.HammingVR.dim_pointFace
+
+/-- info: 'TopComb.HammingVR.dim_pointFace' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.HammingVR.dim_pointFace
+#check TopComb.HammingVR.mem_vertices_pointFace
+
+/-- info: 'TopComb.HammingVR.mem_vertices_pointFace' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.HammingVR.mem_vertices_pointFace
+#check TopComb.HammingVR.mem_vertices_meetFace
+
+/-- info: 'TopComb.HammingVR.mem_vertices_meetFace' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.HammingVR.mem_vertices_meetFace
+#check TopComb.HammingVR.dim_meetFace_le
+
+/-- info: 'TopComb.HammingVR.dim_meetFace_le' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.HammingVR.dim_meetFace_le

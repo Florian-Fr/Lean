@@ -49,20 +49,19 @@ machine-readable form.
 | Theorem 5.2 | `theorem_5_2`, `theorem_5_2_not_colorable`, `theorem_5_2_chromatic` | [`Box.lean`](StableKneser/Box.lean) |
 | Example 5.3, chromatic and affine assertions | `example_5_3_chromatic`, `example_5_3_affine` | [`Box.lean`](StableKneser/Box.lean) |
 | Example 5.3, prime-power obstruction | `example_5_3_no_map` | [`Box.lean`](StableKneser/Box.lean) |
-| Example 5.3, non-prime-power maps, `c ≥ 4` | `example_5_3_map`, `example_5_3_map_iff` | [`Box.lean`](StableKneser/Box.lean) |
+| Example 5.3, non-prime-power maps, `c ≥ 3` | `example_5_3_map`, `example_5_3_map_iff` | [`Box.lean`](StableKneser/Box.lean) |
 | Theorem 5.4 | `theorem_5_4` | [`DeletedJoin.lean`](StableKneser/DeletedJoin.lean) |
 
 **Not formalized:** Lemma 5.1 for cohomology spheres and mod-`p` acyclicity, which needs the Serre
 spectral sequence and the localization theorem for the Borel construction; Remarks 3.7 and 4.4,
 which cite other results; a triangulated `d`-ball for every `d` in the comparison of the two
 defects, which needs an explicit triangulation with an embedding in `ℝ^d`; and the existence of
-continuous maps in Example 5.3 for `r` with two distinct prime divisors and `c ∈ {2, 3}`, which
-needs Özaydin's theorem for the full symmetric group on the deleted join in low dimension (the
-library's maps from the deleted product, through the Avvakumov–Karasev–Skopenkov theorem, need a
-target `W_r^{⊕d}` with `d ≥ 2`, and the lift to the deleted join adds one dimension, so they give
-`c ≥ 4`). Conjecture 3.9 is a proposition only. Conjecture
-4.11 is not stated, following the counterexamples of H. R. Daneshpajouh in
-[arXiv:2203.03019](https://arxiv.org/abs/2203.03019).
+continuous maps in Example 5.3 for `r` with two distinct prime divisors and `c = 2`, which needs
+an equivariant map on the deleted join beyond Özaydin's existence theorem for free complexes (the
+library's maps from the deleted product, through that theorem, need a target `W_r^{⊕d}` with
+`d ≥ 1`, and the lift to the deleted join adds one dimension, so they give `c ≥ 3`). Conjecture
+3.9 is a proposition only. Conjecture 4.11 is not stated, following the counterexamples of
+H. R. Daneshpajouh in [arXiv:2203.03019](https://arxiv.org/abs/2203.03019).
 
 ## Definitions
 
@@ -212,9 +211,9 @@ This package requires [`lib/`](../../lib/README.md) and
   5.1;
 * `TopComb.Volovikov.Ozaydin` and `TopComb.Basic.Rep` for the continuous prime-power obstruction
   of Example 5.3 (`TopComb.not_exists_srMap_of_isPrimePow`, `TopComb.exists_srMap_SW_iff`);
-* `TopComb.AKS.DeletedProduct`, `TopComb.Spaces.Deleted` and `TopComb.Spaces.JoinLift` for the
-  continuous maps of Example 5.3 when `r` is not a prime power
-  (`TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow`, `TopComb.X_eq_PiSet`,
+* `TopComb.AKS.Ozaydin`, `TopComb.Spaces.Deleted` and `TopComb.Spaces.JoinLift` for the
+  continuous maps of Example 5.3 when `r` is not a prime power, through Özaydin's existence
+  theorem (`TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow_of_one_le`, `TopComb.X_eq_PiSet`,
   `TopComb.exists_srMap_Sigma_of_Pi`);
 * `IntersectionPatterns.example_4_11`, through the packages for arXiv:1502.00947 and
   arXiv:2612.02152, for the non-prime-power remarks;

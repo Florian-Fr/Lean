@@ -24,7 +24,9 @@ Here `max_{a ∈ A} d(a, m)` is `TopComb.radiusAt A m`, the supremum of `dist a 
   `TopComb.exists_isCircumcenter_of_proper`: so does every bounded set in a proper space.
 * `TopComb.circumradius_le_diam`: `R(A) ≤ diam A` for nonempty bounded `A`.
 * `TopComb.exists_finite_lt_circumradius`: in a compact metric space the circumradius of `A` is
-  approximated from below by circumradii of finite subsets of `A`.
+  approximated from below by circumradii of finite subsets of `A`;
+  `TopComb.le_of_forall_finite_circumradius_le`: hence a bound `f(R(A')) ≤ b` for the finite
+  subsets `A'` of `A`, with `f` continuous and monotone, passes to `A`.
 -/
 
 @[expose] public section
@@ -171,5 +173,26 @@ theorem exists_finite_lt_circumradius [CompactSpace X] [Nonempty X] {A : Set X}
   rw [← hcirc]
   obtain ⟨a, ha, hlt⟩ := mem_iUnion₂.1 (hsub (mem_univ c))
   exact hlt.trans_le (dist_le_radiusAt htb ha c)
+
+/-- **Circumradius bounds from finite subsets.** In a compact metric space, let `A` be bounded with
+`R(A) > 0`, and `f` continuous and monotone on `[0, R(A)]`. If `f(R(A')) ≤ b` for every finite
+nonempty `A' ⊆ A`, then `f(R(A)) ≤ b`. -/
+theorem le_of_forall_finite_circumradius_le [CompactSpace X] {A : Set X} (hA : IsBounded A)
+    (hR : 0 < circumradius A) {f : ℝ → ℝ} {b : ℝ} (hf : Continuous f)
+    (hmono : MonotoneOn f (Icc 0 (circumradius A)))
+    (hfin : ∀ A' ⊆ A, A'.Finite → A'.Nonempty → f (circumradius A') ≤ b) :
+    f (circumradius A) ≤ b := by
+  have hne (B : Set X) (hB : 0 < circumradius B) : B.Nonempty := by
+    by_contra h
+    rw [not_nonempty_iff_eq_empty] at h
+    subst h
+    simp [circumradius, radiusAt] at hB
+  have : Nonempty X := (hne A hR).to_subtype.map Subtype.val
+  refine le_of_tendsto ((hf.tendsto _).mono_left
+    (nhdsWithin_le_nhds (s := Iio (circumradius A)))) ?_
+  filter_upwards [Ioo_mem_nhdsLT hR] with r hr
+  obtain ⟨A', hA'A, hA'f, hrA'⟩ := exists_finite_lt_circumradius hA hr.2
+  exact (hmono ⟨hr.1.le, hr.2.le⟩ ⟨hr.1.le.trans hrA'.le, circumradius_mono hA'A hA⟩ hrA'.le).trans
+    (hfin A' hA'A hA'f (hne A' (hr.1.trans hrA')))
 
 end TopComb

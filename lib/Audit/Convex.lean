@@ -18,6 +18,7 @@ import TopComb.Por.Tverberg
 import TopComb.Por.Universal
 import TopComb.Convex.MomentCurve
 import TopComb.LinAlg.StrongGenPosFaces
+import TopComb.Convex.StrongGeneralPosition
 
 /-! # Axiom audit of the library: convex geometry and linear algebra
 
@@ -300,3 +301,29 @@ info: 'TopComb.exists_affMap_not_imagesMeet' depends on axioms:
 /-- info: 'TopComb.MomentCurve.exists_alternating' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.MomentCurve.exists_alternating
+
+-- Definition 10 and Theorem 11 of arXiv:2205.04776: strong general position and full
+-- independence; Lemma 1 of Doignon and Valette.
+#check TopComb.StrongGeneralPosition
+#check TopComb.FullyIndependent
+#check TopComb.LinearFullyIndependent
+
+#check TopComb.LinearFullyIndependent.insert
+/-- info: 'TopComb.LinearFullyIndependent.insert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.LinearFullyIndependent.insert
+
+#check TopComb.strongGeneralPosition_of_linear
+/-- info: 'TopComb.strongGeneralPosition_of_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.strongGeneralPosition_of_linear
+
+#check TopComb.fullyIndependent_of_linear
+/-- info: 'TopComb.fullyIndependent_of_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.fullyIndependent_of_linear
+
+#check TopComb.exists_subset_strongGeneralPosition_fullyIndependent
+/-- info: 'TopComb.exists_subset_strongGeneralPosition_fullyIndependent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.exists_subset_strongGeneralPosition_fullyIndependent

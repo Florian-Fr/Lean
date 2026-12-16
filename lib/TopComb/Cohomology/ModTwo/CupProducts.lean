@@ -3,6 +3,7 @@ module
 public import TopComb.Cohomology.ModTwo.CupAction
 public import TopComb.Cohomology.Powers
 public import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
+import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 
 @[expose] public section
 
@@ -12,7 +13,11 @@ public import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
 * `Height.one X`: the unit class of `H⁰(X; F₂)`; it is nonzero on a nonempty space and acts as
   the identity on total cohomology (`cupAction_one`).
 * `Height.mono a n`: the power `aⁿ ∈ Hⁿ(X; F₂)` of `a ∈ H¹(X; F₂)`, with `a⁰ = 1`; it acts as
-  the `n`-th power of the action of `a` (`cupAction_mono`) and is natural (`pull_mono`).
+  the `n`-th power of the action of `a` (`cupAction_mono`) and is natural (`pull_mono`);
+  `mono_succ`: `aᵐ⁺¹ = a ⌣ aᵐ`.
+* `Height.cup_self_zero`: a degree-zero class is idempotent; `Height.mono_cup_of_eq`: if
+  `x = c ⌣ e` with `c` of degree zero, then `xᵈ ⌣ c = xᵈ` for `d ≥ 1`.
+* `Height.singularCup_rho`: TauCeti's cup product with the right unitor is `Height.cup`.
 * `Height.prod a`: the product `a₀ ⌣ ⋯ ⌣ a_{N-1} ∈ H^N(X; F₂)` of `N` degree-one classes.
 * `Height.prod_zero_of_cover`: if `X` is covered by open sets `U₀, …, U_{N-1}` and `aⱼ` restricts
   to zero on `Uⱼ` for every `j`, then `a₀ ⌣ ⋯ ⌣ a_{N-1} = 0` (relative cup products), the form
@@ -69,6 +74,44 @@ theorem pull_mono (f : C(X,Y)) (a : H Y 1) (n : ℕ) :
   cases n with
   | zero => exact pull_one f
   | succ n => exact Geometry.height_map a f n
+
+/-- `aᵐ⁺¹ = a ⌣ aᵐ`. -/
+theorem mono_succ (a : H X 1) (m : ℕ) :
+    mono a (m + 1) = cup (show 1 + m = m + 1 by omega) a (mono a m) := by
+  cases m with
+  | zero => exact (cup_one_right (show 1 + 0 = 1 by omega) a).symm
+  | succ j => rfl
+
+/-- TauCeti's cup product with the unitors `λ_ 𝟙` and `ρ_ R` is the cup product `Height.cup`. -/
+theorem singularCup_rho {p q m : ℕ} (h : p + q = m) (a : H X p) (c : H X q) :
+    (TopCat.of X).singularCup F (λ_ (𝟙_ (ModuleCat.{0} F))).inv (ρ_ R).hom p q m h a c =
+      cup h a c := by
+  rw [show (ρ_ R).hom = (λ_ R).hom from (unitors_equal (C := ModuleCat.{0} F)).symm]
+  rfl
+
+/-- A degree-zero mod-2 class is idempotent. -/
+theorem cup_self_zero (c : H X 0) : cup rfl c c = c := by
+  apply singularCohomologyZero_ext
+  intro x
+  refine (singularCohomologyZeroEval_singularCup (k := F) x c c).trans ?_
+  exact (show ∀ t : ZMod 2, t * t = t by decide) _
+
+/-- If `x = c ⌣ e` with `c` of degree zero, then `xᵈ ⌣ c = xᵈ` for `d ≥ 1` (`c ⌣ c = c`). -/
+theorem mono_cup_of_eq {d : ℕ} (hd : 1 ≤ d) {x e : H X 1} {c : H X 0}
+    (hx : x = cup (show 0 + 1 = 1 from rfl) c e) :
+    cup (show d + 0 = d from rfl) (mono x d) c = mono x d := by
+  apply cupAction_injective
+  rw [cupAction_product, cupAction_mono, hx, cupAction_product]
+  have hcc : cupAction c * cupAction c = cupAction c := by
+    rw [← cupAction_product (show 0 + 0 = 0 from rfl), cup_self_zero]
+  have hcomm : Commute (cupAction c) (cupAction e) := cupAction_commute _ _
+  have hpow : ∀ j, cupAction c ^ (j + 1) = cupAction c := by
+    intro j
+    induction j with
+    | zero => rw [pow_one]
+    | succ j ih => rw [pow_succ, ih, hcc]
+  obtain ⟨k, rfl⟩ : ∃ k, d = k + 1 := ⟨d - 1, by omega⟩
+  rw [hcomm.mul_pow, hpow, mul_assoc, ← (hcomm.pow_right (k + 1)).eq, ← mul_assoc, hcc]
 
 /-- The product `a₀ ⌣ ⋯ ⌣ a_{N-1}` of degree-one classes, with the empty product `1`. -/
 def prod : {N : ℕ} → (Fin N → H X 1) → H X N

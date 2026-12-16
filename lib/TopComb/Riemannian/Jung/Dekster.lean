@@ -126,41 +126,23 @@ theorem dekster_jung_nonpos [CompactSpace M] (hK : SectionalCurvatureLE I M 0) {
   rcases (circumradius_nonneg A).eq_or_lt with hR | hR
   · rw [← hR]; simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero]
     positivity
-  have hne : A.Nonempty := by
-    by_contra h
-    rw [not_nonempty_iff_eq_empty] at h
-    subst h
-    simp [circumradius, radiusAt] at hR
-  have : Nonempty M := hne.to_subtype.map Subtype.val
   obtain ⟨s, -, hds, hsρ⟩ := ENNReal.lt_iff_exists_real_btwn.1 hdiam
   have hds' : diam A < s := (ENNReal.ofReal_lt_ofReal_iff'.1 hds).1
   have hs : 0 < s := diam_nonneg.trans_lt hds'
-  -- every `0 ≤ r < R(A)` satisfies `2 (n + 1) r² ≤ n diam(A)²`
-  have hr : ∀ r, 0 ≤ r → r < circumradius A → 2 * (n + 1) * r ^ 2 ≤ n * diam A ^ 2 := by
-    intro r hr0 hrR
-    obtain ⟨A', hA'A, hA'f, hrA'⟩ := exists_finite_lt_circumradius hA.isBounded hrR
-    have hne' : A'.Nonempty := by
-      by_contra h
-      rw [not_nonempty_iff_eq_empty] at h
-      subst h
-      simp [circumradius, radiusAt] at hrA'
-      linarith
-    obtain ⟨c, hc⟩ := exists_isCircumcenter (X := M) hA'f.isBounded
-    have hdiam' : diam A' ≤ diam A := diam_mono hA'A hA.isBounded
-    have hRc : radiusAt A' c ≤ diam A := by
-      rw [hc]; exact (circumradius_le_diam hA'f.isBounded hne').trans hdiam'
-    have h := dekster_jung_nonpos_of_finite hK hA'f hne' hc (hRc.trans_lt hds')
-      (geodesicallyConvex_ball_of_lt_convexityRadius hs hsρ c)
-    rw [hc] at h
-    have h1 : r ^ 2 ≤ circumradius A' ^ 2 := pow_le_pow_left₀ hr0 hrA'.le 2
-    have h2 : diam A' ^ 2 ≤ diam A ^ 2 := pow_le_pow_left₀ diam_nonneg hdiam' 2
-    nlinarith
-  have hlim : Tendsto (fun r : ℝ ↦ 2 * (n + 1) * r ^ 2) (𝓝[<] circumradius A)
-      (𝓝 (2 * (n + 1) * circumradius A ^ 2)) :=
-    ((continuous_const.mul (continuous_pow 2)).tendsto _).mono_left nhdsWithin_le_nhds
-  refine le_of_tendsto hlim ?_
-  filter_upwards [Ioo_mem_nhdsLT hR] with r hr'
-  exact hr r hr'.1.le hr'.2
+  -- the finite case, then the passage to `A`
+  refine le_of_forall_finite_circumradius_le (f := fun r ↦ 2 * (n + 1) * r ^ 2) hA.isBounded hR
+    (by fun_prop) (fun r hr r' _ hrr' ↦ mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr.1 hrr' 2)
+      (by positivity)) fun A' hA'A hA'f hne' ↦ ?_
+  have : Nonempty M := hne'.to_subtype.map Subtype.val
+  obtain ⟨c, hc⟩ := exists_isCircumcenter (X := M) hA'f.isBounded
+  have hdiam' : diam A' ≤ diam A := diam_mono hA'A hA.isBounded
+  have hRc : radiusAt A' c ≤ diam A := by
+    rw [hc]; exact (circumradius_le_diam hA'f.isBounded hne').trans hdiam'
+  have h := dekster_jung_nonpos_of_finite hK hA'f hne' hc (hRc.trans_lt hds')
+    (geodesicallyConvex_ball_of_lt_convexityRadius hs hsρ c)
+  rw [hc] at h
+  have h2 : diam A' ^ 2 ≤ diam A ^ 2 := pow_le_pow_left₀ diam_nonneg hdiam' 2
+  nlinarith
 
 /-- **Dekster's Jung theorem, `K ≤ 0`**, in the printed form `diam A ≥ 2 R(A) √((n + 1)/(2n))`
 (for `n ≥ 1`). -/

@@ -331,7 +331,8 @@ SpacesOfEmbeddings/DivisionAlgebra.lean   Hurwitz–Radon bilinear constructions
 SpacesOfEmbeddings/Bounds.lean            sphere and simplex-boundary coindex
 SpacesOfEmbeddings/Isotopy.lean           jointly continuous isotopies
 SpacesOfEmbeddings/Main.lean              coloring and constraint-map obstructions
-SpacesOfEmbeddings/Chirality.lean         Corollaries 1.2, 1.3, `ℝP² → ℝ⁴`, `ℂP² → ℝ⁷`, complete graphs
+SpacesOfEmbeddings/Chirality.lean         Corollaries 1.2, 1.3, `ℝP² → ℝ⁴`, `ℂP² → ℝ⁷`,
+                                          complete graphs
 SpacesOfEmbeddings/Projective.lean        Corollary 1.1
 SpacesOfEmbeddings/Configuration.lean     Lemma 5.2 and Corollary 5.3
 SpacesOfEmbeddings/Smooth.lean            Lemma 5.4 and Corollary 5.5

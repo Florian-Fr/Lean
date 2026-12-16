@@ -400,7 +400,8 @@ theorem exists_zero_of_isReference₁ (hdim : 2 * (n + 1) = 3 * m + 2 * e + 1)
   push Not at hno
   have hm : 0 < m := by omega
   obtain ⟨x, hx⟩ := exists_zero_of_isReference₁_of_homotopy hdim hc href hFG
-    (isJoinHomotopy_shielded hm href.isD4Map hFG href.isShielded hF href.notMem_diag hno)
+    (isJoinHomotopy_shielded hm href.isD4Map hFG href.isShielded hF href.notMem_diag
+      fun x _ => hno x)
   exact hno x hx
 
 end TopComb.Dihedral

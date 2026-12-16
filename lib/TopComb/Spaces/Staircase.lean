@@ -354,6 +354,49 @@ theorem IsFace.eq_one_of_map_eq (hc : IsFace c) {π : Equiv.Perm (Fin r)}
   rw [Equiv.symm_apply_apply] at this
   exact this.symm
 
+/-- **Dimension bound.** A face of the deleted staircase complex of `(Δ_N)^r` has at most
+`N + 2 - r` vertices: along the chain each step adds a new value to some projection, and the
+projections are disjoint subsets of `Fin (N + 1)`. -/
+theorem IsFace.card_add_le (hc : IsFace c) : c.card + r ≤ N + 2 := by
+  classical
+  let φ : (Fin r → Fin (N + 1)) → ℕ := fun w => ∑ i, ((proj c i).filter (· ≤ w i)).card
+  have hlo : ∀ w ∈ c, r ≤ φ w := fun w hw => by
+    calc r = ∑ _i : Fin r, 1 := by simp
+      _ ≤ φ w := Finset.sum_le_sum fun i _ =>
+        Finset.card_pos.2 ⟨w i, mem_filter.2 ⟨apply_mem_proj hw i, le_rfl⟩⟩
+  have hup : ∀ w, φ w ≤ N + 1 := fun w => by
+    calc φ w ≤ ∑ i, (proj c i).card := Finset.sum_le_sum fun i _ => card_filter_le _ _
+      _ = (univ.biUnion (proj c)).card :=
+        (card_biUnion fun i _ j _ hij => hc.2.2 i j hij).symm
+      _ ≤ N + 1 := by simpa using card_le_univ (univ.biUnion (proj c))
+  have hlt : ∀ w ∈ c, ∀ w' ∈ c, w ≤ w' → w ≠ w' → φ w < φ w' := by
+    intro w hw w' hw' hle hne
+    obtain ⟨i, hi⟩ : ∃ i, w i ≠ w' i := by
+      by_contra h
+      push Not at h
+      exact hne (funext h)
+    have hsub : ∀ j, (proj c j).filter (· ≤ w j) ⊆ (proj c j).filter (· ≤ w' j) := by
+      intro j v hv
+      rw [mem_filter] at hv ⊢
+      exact ⟨hv.1, hv.2.trans (hle j)⟩
+    refine Finset.sum_lt_sum (fun j _ => card_le_card (hsub j)) ⟨i, mem_univ _, card_lt_card ?_⟩
+    refine (Finset.ssubset_iff_of_subset (hsub i)).2 ⟨w' i, ?_, fun h => ?_⟩
+    · exact mem_filter.2 ⟨apply_mem_proj hw' i, le_rfl⟩
+    · exact absurd (le_antisymm (hle i) (mem_filter.1 h).2) hi
+  have hinj : Set.InjOn φ c := by
+    intro w hw w' hw' h
+    by_contra hne
+    rcases hc.2.1 w hw w' hw' with hle | hle
+    · exact (hlt w hw w' hw' hle hne).ne h
+    · exact (hlt w' hw' w hw hle (Ne.symm hne)).ne h.symm
+  have hcard := Finset.card_le_card_of_injOn φ (t := Icc r (N + 1))
+    (fun w hw => mem_Icc.2 ⟨hlo w hw, hup w⟩) hinj
+  obtain ⟨w, hw⟩ := hc.1
+  have := hlo w hw
+  have := hup w
+  rw [Nat.card_Icc] at hcard
+  omega
+
 end Faces
 
 /-- On the deleted product, `Θ(x)` lies in the realization of the deleted staircase complex. -/

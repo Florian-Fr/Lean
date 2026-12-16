@@ -9,3 +9,4 @@ public import ColorfulWords.Example
 public import ColorfulWords.Chunks
 public import ColorfulWords.Graph
 public import ColorfulWords.Universal
+public import ColorfulWords.StrongPosition

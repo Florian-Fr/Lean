@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the package with warnings as errors, audit the transitive axioms of the paper's results
 # and of the library modules written for it, and replay through Lean's kernel every module of
-# the package and the eleven library modules written for it. Writes no tracked file.
+# the package and the thirty-two library modules written for it. Writes no tracked file.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -15,6 +15,8 @@ lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
 echo "Shared declarations and transitive axioms"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Discontinuity.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/AKSDeletedProduct.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/ProjectiveConf.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/TopObstruction.lean
 echo "Replaying the paper and shared modules through Lean's kernel"
 # One process per module. The root `QuantifyingDiscontinuity` contains imports only and is
 # skipped; every declaration-bearing module of the package is found below.
@@ -29,8 +31,29 @@ echo "Replaying the paper and shared modules through Lean's kernel"
     TopComb.MetricThickening.Barycenter \
     TopComb.Spaces.Staircase \
     TopComb.AKS.DeletedProduct \
+    TopComb.Basic.PGroupFixed \
+    TopComb.TopObstruction.Defs \
+    TopComb.TopObstruction.Cochain \
+    TopComb.TopObstruction.Homogeneous \
+    TopComb.TopObstruction.Facet \
+    TopComb.TopObstruction.Chart \
+    TopComb.TopObstruction.Hopf \
+    TopComb.TopObstruction.Extension \
+    TopComb.TopObstruction.Generic \
+    TopComb.TopObstruction.Primary \
+    TopComb.TopObstruction.Alternating \
+    TopComb.TopObstruction.Bubble \
+    TopComb.TopObstruction.BubbleDegree \
+    TopComb.TopObstruction.Cancel \
+    TopComb.TopObstruction.Ozaydin \
+    TopComb.AKS.Ozaydin \
     TopComb.Rips.Critical.OddSelector \
-    TopComb.Rips.Critical.ModulusSharp
+    TopComb.Rips.Critical.ModulusSharp \
+    TopComb.Cohomology.Flags.RealCut \
+    TopComb.Cohomology.ThomLine \
+    TopComb.ProjectiveConf.Flag \
+    TopComb.ProjectiveConf.CircleBundle \
+    TopComb.ProjectiveConf.Height
   find QuantifyingDiscontinuity -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort
 } |

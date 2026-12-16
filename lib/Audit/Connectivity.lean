@@ -1,14 +1,20 @@
+import TopComb.Combinatorics.Chessboard.Connectivity
 import TopComb.Connectivity.AugChains
 import TopComb.Connectivity.Bridge
 import TopComb.Connectivity.Glue
 import TopComb.Connectivity.GlueComplex
+import TopComb.Connectivity.GlueCover
 import TopComb.Connectivity.IJoin
 import TopComb.Connectivity.Join
 import TopComb.Connectivity.JoinChains
 import TopComb.Connectivity.JoinLow
 import TopComb.Connectivity.Polyhedron
 import TopComb.Connectivity.TensorConn
-
+import TopComb.Connectivity.ArrangementComplement
+import TopComb.Connectivity.Configuration
+import TopComb.Connectivity.DeletedProduct
+import TopComb.Connectivity.GlueConnGE
+import TopComb.Homotopy.LineRetract
 /-! # Axiom audit of the library: gluing and the connectivity of joins
 
 Prints the gluing lemma for connectivity (open covers of spaces and unions of subcomplexes), the
@@ -177,3 +183,96 @@ of the results it checks, not the root `TopComb`. -/
 /-- info: 'TopComb.isConnBelow_iJoin_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.isConnBelow_iJoin_const
+
+-- Gluing along a finite cover whose intersections are suitably connected
+-- (Connectivity/GlueCover.lean).
+#check TopComb.isConnBelow_poly_biSup
+
+/-- info: 'TopComb.isConnBelow_poly_biSup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.isConnBelow_poly_biSup
+
+-- The stars of the squares of one row cover the board
+-- (Combinatorics/Chessboard/Connectivity.lean).
+#check TopComb.Chessboard.rookPre_eq_biSup_rookStar
+
+/-- info: 'TopComb.Chessboard.rookPre_eq_biSup_rookStar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Chessboard.rookPre_eq_biSup_rookStar
+
+-- Two or more stars of one row meet in a smaller chessboard complex.
+#check TopComb.Chessboard.biInf_rookStar
+
+/-- info: 'TopComb.Chessboard.biInf_rookStar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Chessboard.biInf_rookStar
+
+-- Connectivity of chessboard complexes, for rook placements on given rows and columns.
+#check TopComb.Chessboard.isConnBelow_poly_rookPre
+
+/-- info: 'TopComb.Chessboard.isConnBelow_poly_rookPre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Chessboard.isConnBelow_poly_rookPre
+
+-- The chessboard complex sigmaCx r N 0 is the complex of rook placements.
+#check TopComb.sigmaCx_zero_eq_rookPre
+
+/-- info: 'TopComb.sigmaCx_zero_eq_rookPre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.sigmaCx_zero_eq_rookPre
+
+-- Connectivity of chessboard complexes (Theorem 1.1 of arXiv:math/0409054).
+#check TopComb.connGE_sigmaCx_zero
+
+/-- info: 'TopComb.connGE_sigmaCx_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.connGE_sigmaCx_zero
+
+-- General position: spheres in arrangement complements bound balls (Connectivity/ArrangementComplement.lean).
+#check TopComb.Arrangement.nullhomotopic_of_arrangement
+
+/-- info: 'TopComb.Arrangement.nullhomotopic_of_arrangement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Arrangement.nullhomotopic_of_arrangement
+
+-- Connectivity of complements of affine arrangements (Connectivity/ArrangementComplement.lean).
+#check TopComb.Arrangement.connGE_compl_arr
+
+/-- info: 'TopComb.Arrangement.connGE_compl_arr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Arrangement.connGE_compl_arr
+
+-- conn Conf_n(R^d) = d - 2 (Connectivity/Configuration.lean).
+#check TopComb.Configuration.conn_conf
+
+/-- info: 'TopComb.Configuration.conn_conf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Configuration.conn_conf
+
+-- Deleted products of a simplex are (|V| - |C| - 1)-connected (Connectivity/DeletedProduct.lean).
+#check TopComb.DeletedProduct.connGE_DP
+
+/-- info: 'TopComb.DeletedProduct.connGE_DP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.DeletedProduct.connGE_DP
+
+-- (Delta_N)^(xr)_Delta is (N - r)-connected (Connectivity/DeletedProduct.lean).
+#check TopComb.DeletedProduct.connGE_X
+
+/-- info: 'TopComb.DeletedProduct.connGE_X' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.DeletedProduct.connGE_X
+
+-- The gluing lemma for open covers in the ConnGE form (Connectivity/GlueConnGE.lean).
+#check TopComb.connGE_of_isOpen_cover
+
+/-- info: 'TopComb.connGE_of_isOpen_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.connGE_of_isOpen_cover
+
+-- Straight-line deformation retractions are homotopy equivalences (Homotopy/LineRetract.lean).
+#check TopComb.nonempty_homotopyEquiv_of_lineRetract
+
+/-- info: 'TopComb.nonempty_homotopyEquiv_of_lineRetract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.nonempty_homotopyEquiv_of_lineRetract

@@ -24,7 +24,7 @@ machine-readable form.
 | Theorem 1 (1)–(2), from `CommonNbhdConn G d` | `theorem_1_1_of_commonNbhdConn`, `theorem_1_2_of_commonNbhdConn`, `theorem_1_2_of_isNConnected` | [`Consequences.lean`](RandomInvolution/Consequences.lean) |
 | Theorem 1 (3) | `theorem_1_3` | [`Theorem9Rational.lean`](RandomInvolution/Theorem9Rational.lean) |
 | Theorem 1 (3), deterministic step | `theorem_1_3_of_isNConnected` | [`RationalHomotopy.lean`](RandomInvolution/RationalHomotopy.lean) |
-| Theorem 1 (4) | `theorem_1_4` | [`ZHomology.lean`](RandomInvolution/ZHomology.lean) |
+| Theorem 1 (4) | `theorem_1_4`, `theorem_1_4_singular` | [`ZHomology.lean`](RandomInvolution/ZHomology.lean), [`ZSingularHomology.lean`](RandomInvolution/ZSingularHomology.lean) |
 | Proof of Theorem 1 (4), `f_i(Z̃) = 2 f_i(Z)` | `faceCount_eq_two_mul` | [`ZHomology.lean`](RandomInvolution/ZHomology.lean) |
 | Theorem 2 (5) (Kahle), for `d ≥ 0` and `α > 1/(d + 1)` | `theorem_2_5`, `TopComb.RandomGraph.whp_hZero_induced` | [`Theorem26Weak.lean`](RandomInvolution/Theorem26Weak.lean), [`SmallSubgraphs.lean`](../../lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean) |
 | Theorem 3 | `theorem_3` | [`Theorem9.lean`](RandomInvolution/Theorem9.lean) |
@@ -95,6 +95,7 @@ and `QuestionIntegerVanishing`.
 | faces of `Z̃(G)/(ℤ/2)` | `quotFaces` | [`Defs.lean`](RandomInvolution/Defs.lean) |
 | number of edges of a triangle | `triangleEdges` | [`Defs.lean`](RandomInvolution/Defs.lean) |
 | `Z(G)` and `|Z(G)|` | `Zfaces`, `Zpoints` | [`Defs.lean`](RandomInvolution/Defs.lean) |
+| `Z(G)` as an abstract simplicial complex and its coordinate realization | `zCx`, `Zpoints_eq_range`, `zpointsHomeomorphRealization` | [`ZSingularHomology.lean`](RandomInvolution/ZSingularHomology.lean) |
 | quotient map `|Z̃(G)| → |Z(G)|` | `proj` | [`Cover.lean`](RandomInvolution/Cover.lean) |
 | separated deleted join of a complex | `sepJoinCx` | [`Collapse.lean`](RandomInvolution/Collapse.lean) |
 | `Σ_f` | `sigmaF` | [`Collapse.lean`](RandomInvolution/Collapse.lean) |
@@ -171,6 +172,14 @@ augmented boundary that sends a vertex to `∅`; this is the vanishing of the re
 singular homology of the realization `|K|`
 (`TopComb.SetChain.isZero_singularHomology_iff_hZero`).
 
+For the quotient complex, `cxFaces_zCx` identifies the faces of `zCx G`, together with `∅`,
+with `zFaces G`. The homeomorphism `zpointsHomeomorphRealization` identifies `Zpoints G` with
+the realization of `zCx G` through barycentric coordinates. For every commutative ring `R` and
+every `k ≥ 1`, `subsingleton_homology_Z_iff_hZero_of_pos` identifies
+`Subsingleton (((TauCeti.singularChains R).obj (TopCat.of (Zpoints G))).homology k)` with
+`SetChain.HZero R (zFaces G) k`. The comparison concerns positive degrees, where ordinary and
+reduced homology agree.
+
 **Spectral gap.** `TopComb.Spectral.gap G` is the infimum of the Rayleigh quotients
 `∑_{uv ∈ E} (f u − f v)² / ∑_v deg v · f(v)²` over the functions `f` with
 `∑_v deg v · f(v) = 0` and nonzero denominator. For a graph without isolated vertices this is the
@@ -231,10 +240,10 @@ through the double cover; this deduction is formalized for a fixed graph `G`:
 `pi_one_Z_of_simplyConnected` assumes that `|Z̃(G)|` is simply connected and concludes
 `π₁(|Z(G)|, y) ≅ ℤ/2` at every basepoint `y`, and `homotopyGroup_Z_equiv` gives
 `π_k(|Z̃(G)|, x) ≅ π_k(|Z(G)|, proj G x)` for every `k ≥ 2`. This version is confirmed by the
-author. Part (4) is stated for the reduced simplicial homology of `Z(G)`,
-`¬ SetChain.HZero R (zFaces G) (2d + 1)` for `R = ℚ` and `R = ℤ`, where `zFaces G` consists of the
-faces of `Z(G)` and `∅`; `theorem_1_4` has the printed range and also allows `d = 0`. This version
-is confirmed by the author.
+author. Part (4) is stated for the singular homology of `|Z(G)|` over `ℚ` and `ℤ`
+(`theorem_1_4_singular`) and for the reduced simplicial homology of the face family `zFaces G` (the
+faces of `Z(G)` and `∅`) over `ℚ` and `ℤ` (`theorem_1_4`); both have the printed range and also
+allow `d = 0`.
 
 **Theorem 3 and Corollary 5.** The printed statements hold with high probability for `Z̃(2n, p)`
 and `G(n, p)`, `d ≥ 1` and `1/(d + 1) < α < 1/d`; `theorem_3` and `corollary_5` assume `d ≥ 1` and
@@ -423,12 +432,14 @@ is confirmed by the author. The second question is answered positively by
 | The face numbers satisfy `f_{2d} + f_{2d+2} < f_{2d+1}` | `faceCount_middle_dominates` | [`Theorem28.lean`](RandomInvolution/Theorem28.lean) |
 | Question 29, positive answer for every `0 ≤ ε < 1` | `question_29` | [`Bipartite.lean`](RandomInvolution/Bipartite.lean) |
 | `H̃_{2d+2}(Z̃(G))`, `H̃_{2d+2}(Z(G))` nonzero with high probability for `G ∼ G(n, n^{-α})`, `d ≥ 0`, `1/(d + 1) < α < (4d + 6)/(4d² + 8d + 5)` | `theorem_26_not_hZero` | [`LinkedConesRandom.lean`](RandomInvolution/LinkedConesRandom.lean) |
+| The same nonvanishing in singular homology of `|Z̃(G)|` and `|Z(G)|`, over every nonzero commutative ring | `theorem_26_not_hZero_singular` | [`ZSingularConsequences.lean`](RandomInvolution/ZSingularConsequences.lean) |
 | A good copy of `P_d` in `G(n, n^{-α})` in that range | `whp_goodCopy` | [`LinkedConesRandom.lean`](RandomInvolution/LinkedConesRandom.lean) |
 | A good copy of `P_d` gives nonzero `H̃_{2d+2}(Z̃(G); R)`, `H̃_{2d+2}(Z(G); R)` | `not_hZero_of_goodCopy` | [`LinkedCones.lean`](RandomInvolution/LinkedCones.lean) |
 | The clique complex `P̄_d` of `P_d` collapses to a point, `H̃_{2d+2}(Z̃(P_d))`, `H̃_{2d+2}(Z(P_d))` nonzero | `theorem_26_example` | [`LinkedCones.lean`](RandomInvolution/LinkedCones.lean) |
 | `H̃_q(X[W]; ℤ) = 0` for every induced subcomplex `X[W]` of the clique complex of `G(n, n^{-α})` and all `q ≥ d + 1`, with high probability, `α > 1/(d + 1)` | `TopComb.RandomGraph.whp_hZero_induced` | [`SmallSubgraphs.lean`](../../lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean) |
 | `H̃_k(Z̃(G); ℤ) = H̃_k(Z(G); ℤ) = 0` for all `k ≥ 3d + 3` with high probability, `d ≥ 0`, `α > 1/(d + 1)` | `theorem_26_weak` | [`Theorem26Weak.lean`](RandomInvolution/Theorem26Weak.lean) |
 | `H̃_k(Z̃(G); ℤ) = H̃_k(Z(G); ℤ) = 0` for all `k ≥ 2d + 2` with high probability, `d ≥ 1`, `α > max(1/d, 2/(d + 2))` | `theorem_26_large` | [`Theorem26Weak.lean`](RandomInvolution/Theorem26Weak.lean) |
+| The same high-degree vanishing in integer singular homology of `|Z̃(G)|` and `|Z(G)|`, with the respective ranges of `theorem_26_weak` and `theorem_26_large` | `theorem_26_weak_singular`, `theorem_26_large_singular` | [`ZSingularConsequences.lean`](RandomInvolution/ZSingularConsequences.lean) |
 | `H̃_k(Z̃(G)) = H̃_k(Z(G)) = 0` for `k ≥ ω + d + 1` if all induced subcomplexes of the clique complex have `H̃_q = 0` for `q ≥ d + 1` and the cliques have at most `ω` vertices | `hZero_of_hereditary` | [`Theorem26Weak.lean`](RandomInvolution/Theorem26Weak.lean) |
 | Homology of flag complexes: on at most `2j + 1` vertices, on `(2d + 1)`-degenerate vertex sets, through strong classes of cliques; separated joins of induced subcomplexes | `TopComb.SetChain.hZero_cliqueFaces_of_card_le`, `TopComb.SetChain.hZero_cliqueFaces_of_degenerate`, `TopComb.SetChain.hZero_cliqueFaces_of_strongClass`, `TopComb.SetChain.hZero_sepFaces` | [`FlagVanishing.lean`](../../lib/TopComb/Simplicial/Homology/FlagVanishing.lean) |
 | Two questions on the degrees of vanishing for `α > 1/(d + 1)` | `QuestionTheorem26Upper`, `QuestionTheorem26Shift` | [`OpenProblems.lean`](RandomInvolution/OpenProblems.lean) |
@@ -450,6 +461,8 @@ coefficient `±1` and lies in no larger face. `theorem_26_not_hZero` holds for e
 every nonzero commutative ring `R`, with homology as in Theorems 1 (4) and 9 (4).
 `TopComb.RandomGraph.whp_exists_induced_free` (in `lib`) gives the good copies of `P_d`
 (`whp_goodCopy`) from the balance of `P_d` (`linkedCones_balanced`).
+`theorem_26_not_hZero_singular` gives the same nonvanishing for the singular homology of the two
+realizations, using their simplicial–singular comparisons in degree `2d + 2`.
 
 **Vanishing in high degrees.** `TopComb.RandomGraph.whp_hZero_induced` is a homological form of
 the collapsibility theorem of G. Malen (arXiv:1903.05055, Theorem 1.1): for `d ≥ 0` and
@@ -472,6 +485,9 @@ probability for `α > 2/(d + 2)`, it gives `theorem_26_large`. `QuestionTheorem2
 the vanishing for `k ≥ 2d + 2` holds for `(4d + 6)/(4d² + 8d + 5) ≤ α < 1/d`, and
 `QuestionTheorem26Shift` whether `H̃_k(Z̃(G); ℤ) = 0` for `k ≥ 2d + 3` and all `α > 1/(d + 1)`;
 both are stated without a claim.
+`theorem_26_weak_singular` and `theorem_26_large_singular` give the conclusions of
+`theorem_26_weak` and `theorem_26_large`, respectively, for integer singular homology of both
+realizations, with the same degree and parameter ranges.
 
 ## Dependencies
 
@@ -493,7 +509,12 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   top of the gluing lemma `TopComb.isConnBelow_poly_sup`;
 * `TopComb.Simplicial.Homology.SetChains`, `TopComb.Simplicial.Homology.Bridge` and
   `TopComb.Simplicial.Garland` for simplicial homology, its comparison with singular homology and
-  Theorem 6;
+  Theorem 6, and `TopComb.SetChain.isZero_singularHomology_iff_hZero` (in `Bridge`) for the
+  singular forms of Theorems 9 (4), 17 and 1 (4) (`theorem_1_4_singular`);
+* TauCeti's `AbstractSimplicialComplex.realizationHomeomorphRange` and
+  `mem_range_realization_coe_iff` (the realization in barycentric coordinates) and
+  `TauCeti.singularChains` for `zpointsHomeomorphRealization` and the singular forms of
+  Theorem 1 (4);
 * `TopComb.Probability.RandomGraph` (`G(n, p)`, `pw`, `WOP`, `WHP`, union bounds, restriction and
   independence of the independent-edge random graph, tails, spectral gaps of random graphs),
   built on Mathlib's `SimpleGraph.binomialRandom`, for Definition 15, Lemma 16 and Lemma 18;
@@ -572,6 +593,9 @@ RandomInvolution/FaceCount.lean          faces of Z̃(G) by sign type: probabili
 RandomInvolution/Theorem28.lean          Theorem 28 (face numbers of Z̃(G))
 RandomInvolution/ZtildeHomology.lean     Theorem 9 (4)
 RandomInvolution/ZHomology.lean          f_i(Z̃) = 2 f_i(Z), Theorem 1 (4), Theorem 28 for Z
+RandomInvolution/ZSingularHomology.lean  Z(G) realization; Theorem 1 (4) in singular homology
+RandomInvolution/ZSingularConsequences.lean
+                                         singular homology in high degrees
 RandomInvolution/Examples.lean           the examples of §1
 RandomInvolution/Bipartite.lean          Question 29 and Claim 30
 RandomInvolution/OpenProblems.lean       Conjecture 4 and the questions of §8

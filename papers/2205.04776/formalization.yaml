@@ -8,9 +8,10 @@ project:
     d-Tverberg Complexes" (arXiv:2205.04776): for every d a graph that is not weakly
     d'-Tverberg for any 1 <= d' <= d (Theorems 1 and 14), a complex is weakly d-Tverberg if and
     only if it is d-colorfully representable (Theorem 4, with Lemma 13 and Pór's universality
-    theorem for sequences in general position, Theorem 12), Example 5, Proposition 9, Lemma 15,
-    Propositions 16, 18 and 20, Corollaries 17 and 19, and Remark 6 (general
-    d-word-representable graphs).
+    theorem for sequences in general position, Theorem 12), Example 5, Proposition 9,
+    Definition 10 and Theorem 11 (large sets in general position contain large subsets in strong
+    general position that are fully independent), Lemma 15, Propositions 16, 18 and 20,
+    Corollaries 17 and 19, and Remark 6 (general d-word-representable graphs).
     No sorry, no axioms beyond the standard ones and no literature hypotheses.
   authors:
     - "AI coding agents under the direction of Florian Frick"
@@ -26,8 +27,9 @@ sources:
     id: "arXiv:2205.04776"
     type: "article"
     location: >-
-      Version 3 (arXiv:2205.04776v3). Theorems 1, 4, 12 and 14, Example 5, Proposition 9,
-      Lemmas 13 and 15, Propositions 16, 18 and 20, Corollaries 17 and 19, and Remark 6.
+      Version 3 (arXiv:2205.04776v3). Theorems 1, 4, 11, 12 and 14, Definition 10, Example 5,
+      Proposition 9, Lemmas 13 and 15, Propositions 16, 18 and 20, Corollaries 17 and 19, and
+      Remark 6.
     relationship: "formalizes"
     author_endorsement: "participated"
     note: "One of the authors of the paper maintains this repository."
@@ -40,9 +42,11 @@ related_formalizations:
       and the multipartite Kirchberger theorem) and Por/StretchedSeq, StretchedLeading,
       StretchedColorful, LevelGreedy, LevelPair, StretchedBridge, StretchedConverse and
       StretchedTuples (the stretched moment curve, whose minimal Tverberg tuples are exactly
-      the colorful ones); Por/StablePattern, StablePair, Dominance, DominantTerm,
-      DominantConverse, GenericLinear and TverbergUniversal, with Por/Ramsey, Generic, PLines,
-      Stretch and Universal (Pór's Theorem 1.7 for sequences in general position).
+      the colorful ones); Convex/StrongGeneralPosition (Definition 10, full independence,
+      Lemma 1 of Doignon and Valette and Theorem 11); Por/StablePattern, StablePair, Dominance,
+      DominantTerm, DominantConverse, GenericLinear and TverbergUniversal, with Por/Ramsey,
+      Generic, PLines, Stretch and Universal (Pór's Theorem 1.7 for sequences in general
+      position).
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
@@ -62,11 +66,9 @@ automation:
 
 status:
   scope: >-
-    Theorems 1, 4, 12 and 14, Lemma 13, Example 5, Proposition 9, Lemma 15, Propositions 16, 18
-    and 20, Corollaries 17 and 19, and Remark 6. Not formalized: Definition 10 and Theorem 11,
-    which the paper uses to obtain Theorem 12 from Pór's theorem for strong general position
-    (the formal proof of Theorem 12 does not use them); the questions of Section 5, which are
-    open.
+    Theorems 1, 4, 11, 12 and 14, Definition 10, Lemma 13, Example 5, Proposition 9, Lemma 15,
+    Propositions 16, 18 and 20, Corollaries 17 and 19, and Remark 6. Not formalized: the
+    questions of Section 5, which are open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -94,6 +96,9 @@ status:
       sorry_count: 0
     - declaration: ColorfulWords.proposition_9
       file: ColorfulWords/Tverberg.lean
+      sorry_count: 0
+    - declaration: ColorfulWords.theorem_11
+      file: ColorfulWords/StrongPosition.lean
       sorry_count: 0
     - declaration: ColorfulWords.theorem_12
       file: ColorfulWords/Universal.lean
@@ -150,9 +155,9 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    The statements were compared against arXiv v3. Audit.lean (30 guards) checks the transitive
-    axioms; scripts/verify.sh builds the package and replays the forty modules of this paper
-    (nine in the package, thirty-one in the library) through Lean's kernel.
+    The statements were compared against arXiv v3. Audit.lean (33 guards) checks the transitive
+    axioms; scripts/verify.sh builds the package and replays the forty-two modules of this paper
+    (ten in the package, thirty-two in the library) through Lean's kernel.
 
 alignment:
   namespace: "ColorfulWords"
@@ -198,11 +203,25 @@ alignment:
       module: "ColorfulWords/Tverberg.lean"
       status: "proved"
       note: "From TopComb.exists_isTverbergTuple_card_le."
-    - source: "Definition 10 and Theorem 11"
-      status: "not-formalized"
+    - source: "Definition 10, strong general position"
+      lean: "TopComb.StrongGeneralPosition, TopComb.affDim"
+      module: "../../lib/TopComb/Convex/StrongGeneralPosition.lean"
+      status: "defined"
+      note: "The empty affine subspace has dimension -1."
+    - source: "Definition 10, full independence"
+      lean: "TopComb.FullyIndependent, TopComb.projectiveHull, TopComb.projectiveDim"
+      module: "../../lib/TopComb/Convex/StrongGeneralPosition.lean"
+      status: "defined"
       note: >-
-        The paper uses them to obtain Theorem 12 from Pór's theorem for strong general position;
-        the formal proof of Theorem 12 does not use them.
+        Projective subspaces of RP^d are the linear subspaces of R^(d+1); the projective hull of a
+        set is the span of the vectors (x, 1), and its dimension is the linear dimension minus one.
+    - source: "Theorem 11"
+      lean: "theorem_11"
+      module: "ColorfulWords/StrongPosition.lean"
+      status: "proved"
+      note: >-
+        From TopComb.exists_subset_strongGeneralPosition_fullyIndependent; Lemma 1 of Doignon and
+        Valette, cited in the paper, is TopComb.LinearFullyIndependent.insert.
     - source: "Theorem 12"
       lean: "theorem_12"
       module: "ColorfulWords/Universal.lean"

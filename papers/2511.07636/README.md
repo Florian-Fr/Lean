@@ -3,14 +3,14 @@
 > H. Adams, F. Frick, M. Harrison, N. Sadovek, M. Superdock, *Quantifying discontinuity*,
 > J. Appl. Comput. Topol. 10 (2026), 31, [arXiv:2511.07636](https://arxiv.org/abs/2511.07636).
 
-The formalization follows version 3 of the paper and covers Theorems 1.2–1.5, the supporting
+The formalization follows version 3 of the paper and covers Theorems 1.1–1.5, the supporting
 embedding and continuity results of Section 3, the equivariant obstructions, existence results
 and thickness bounds of Section 4, and the critical-scale results of Section 2 listed below.
-Lemma 4.8 is formalized as a lower bound for every prime power, an equality for two factors, and,
-for `d ≥ 2`, a zero infimum, attained at scale `0`, when `r` is not a prime power; Proposition
-4.7 is formalized in both directions for `d ≥ 2` and in its prime-power direction for every
-`d ≥ 1`. Theorem 3.3 is proved for metrizable rather than compact spaces (see "Differences from
-the paper"); the other results are listed under "Not formalized".
+Lemma 4.8 is formalized as a lower bound for every prime power, an equality for two factors and
+for `d = 1`, and, for every `d ≥ 1`, a zero infimum, attained at scale `0`, when `r` is not a
+prime power; Proposition 4.7 is formalized in both directions for every `d ≥ 1`. Theorem 3.3 is
+proved for metrizable rather than compact spaces; the other results are listed under "Not
+formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -21,6 +21,7 @@ in machine-readable form.
 
 | Paper | Lean | File |
 | --- | --- | --- |
+| Theorem 1.1, injective functions on `ℝP^{2ᵏ}` | `theorem_1_1` | [`ProjectiveSpace.lean`](QuantifyingDiscontinuity/ProjectiveSpace.lean) |
 | Theorem 1.2, injective functions on spheres | `theorem_1_2` | [`Coindex.lean`](QuantifyingDiscontinuity/Coindex.lean) |
 | Theorem 1.3, quantified van Kampen–Flores | `theorem_1_3` | [`DeletedPair.lean`](QuantifyingDiscontinuity/DeletedPair.lean) |
 | Theorem 1.4, quantified topological Tverberg | `theorem_1_4` | [`Tverberg.lean`](QuantifyingDiscontinuity/Tverberg.lean) |
@@ -47,11 +48,12 @@ in machine-readable form.
 | Theorem 4.3, quantified topological Tverberg | `theorem_4_3` | [`Tverberg.lean`](QuantifyingDiscontinuity/Tverberg.lean) |
 | Remark 4.6, continuous almost injective functions | `remark_4_6` | [`TverbergDefs.lean`](QuantifyingDiscontinuity/TverbergDefs.lean) |
 | Proposition 4.7, prime-power nonexistence | `proposition_4_7` | [`Tverberg.lean`](QuantifyingDiscontinuity/Tverberg.lean) |
-| Proposition 4.7, existence for `r` not a prime power, `d ≥ 2` | `proposition_4_7_exists` | [`TverbergExistence.lean`](QuantifyingDiscontinuity/TverbergExistence.lean) |
-| Proposition 4.7, both directions, `d ≥ 2` | `proposition_4_7_iff` | [`TverbergExistence.lean`](QuantifyingDiscontinuity/TverbergExistence.lean) |
+| Proposition 4.7, existence for `r` not a prime power | `proposition_4_7_exists` | [`TverbergExistence.lean`](QuantifyingDiscontinuity/TverbergExistence.lean) |
+| Proposition 4.7, both directions | `proposition_4_7_iff` | [`TverbergExistence.lean`](QuantifyingDiscontinuity/TverbergExistence.lean) |
 | Lemma 4.8, lower bound | `lemma_4_8_le` | [`Tverberg.lean`](QuantifyingDiscontinuity/Tverberg.lean) |
 | Lemma 4.8, exact value for two factors | `lemma_4_8_two` | [`CriticalScale.lean`](QuantifyingDiscontinuity/CriticalScale.lean) |
-| Lemma 4.8, zero infimum attained at `0` for `r` not a prime power, `d ≥ 2` | `lemma_4_8_not_isPrimePow`, `lemma_4_8_not_isPrimePow_sInf` | [`TverbergExistence.lean`](QuantifyingDiscontinuity/TverbergExistence.lean) |
+| Lemma 4.8, exact value for `d = 1` | `lemma_4_8_one` | [`CriticalScale.lean`](QuantifyingDiscontinuity/CriticalScale.lean) |
+| Lemma 4.8, zero infimum attained at `0` for `r` not a prime power | `lemma_4_8_not_isPrimePow`, `lemma_4_8_not_isPrimePow_sInf` | [`TverbergExistence.lean`](QuantifyingDiscontinuity/TverbergExistence.lean) |
 | Lemma 4.10, radial normalization estimate | `lemma_4_10` | [`Normalization.lean`](QuantifyingDiscontinuity/Normalization.lean) |
 | Lemma 4.11, modulus under radial normalization | `lemma_4_11` | [`Normalization.lean`](QuantifyingDiscontinuity/Normalization.lean) |
 | Lemma 4.12, Euclidean product modulus | `lemma_4_12` | [`ThicknessLemmas.lean`](QuantifyingDiscontinuity/ThicknessLemmas.lean) |
@@ -59,22 +61,19 @@ in machine-readable form.
 | Proposition 4.14, angular modulus and thickness | `proposition_4_14` | [`Thickness.lean`](QuantifyingDiscontinuity/Thickness.lean) |
 | Theorem 4.15, thickness lower bound | `theorem_4_15` | [`Thickness.lean`](QuantifyingDiscontinuity/Thickness.lean) |
 
-**Not formalized:** Theorem 1.1, which needs the characteristic-class obstruction for real
-projective spaces; Theorem 3.1 and Corollary 3.4, which need the Haefliger–Weber embedding
-theorem; the equality in Lemma 4.8 for `r ≥ 3`, which needs equivariant obstruction theory and
-the homotopy type of the thickening at the critical scale; the existence half of Proposition 4.7
-and the non-prime-power assertion of Lemma 4.8 for `d = 1`, which need Özaydin's construction by
-equivariant obstruction theory (the library's route through the Avvakumov–Karasev–Skopenkov
-theorem gives maps to `(ℝ²)ʳ` minus the diagonal and so covers `d ≥ 2`); the other cited
-background in Section 2, including Gillespie's weak equivalence, the homotopy types of spherical
-thickenings, the equality between the two critical scale definitions, and the covering bound,
-which need the corresponding comparison and classification results.
+**Not formalized:** Theorem 3.1 and Corollary 3.4, which need the Haefliger–Weber embedding
+theorem; the equality in Lemma 4.8 for `r ≥ 3` and `d ≥ 2`, which needs the homotopy type of the
+thickening at the critical scale; the other cited background in Section 2, including Gillespie's
+weak equivalence, the homotopy types of spherical thickenings, the equality between the two
+critical scale definitions, and the covering bound, which need the corresponding comparison and
+classification results.
 
 ## Definitions
 
 | Paper | Lean | File |
 | --- | --- | --- |
 | configuration space `Conf₂(X)` | `TopComb.Conf₂`, `TopComb.Conf₂.swap` | [`Index/Products/Hopf.lean`](../../lib/TopComb/Index/Products/Hopf.lean) |
+| real projective space `ℝPⁿ` | `TopComb.Examples.RP` | [`Index/Antipodal.lean`](../../lib/TopComb/Index/Antipodal.lean) |
 | unit sphere with geodesic distance | `TopComb.Discontinuity.AngSphere` | [`Discontinuity/AngularSphere.lean`](../../lib/TopComb/Discontinuity/AngularSphere.lean) |
 | modulus of discontinuity `δ` | `TopComb.Rips.modDisc` | [`Rips/Critical/Modulus.lean`](../../lib/TopComb/Rips/Critical/Modulus.lean) |
 | critical scale `cₙ,ₖ` | `TopComb.Rips.cnk` | [`Rips/Critical/CriticalScale.lean`](../../lib/TopComb/Rips/Critical/CriticalScale.lean) |
@@ -103,6 +102,10 @@ points, with the subspace topology and the coordinate swap. `TopComb.Simplex N` 
 The Section 4 functions have the simplex subtype as their domain. The Section 3.3 functions
 are written on the ambient barycentric coordinate space and restricted to the skeleton or
 deleted product in their hypotheses and moduli.
+
+**Real projective space.** `TopComb.Examples.RP n` is TauCeti's `RealProjectiveSpace n`, the
+quotient of the unit sphere of `ℝⁿ⁺¹` by the antipodal map, with the quotient topology; it is
+metrizable (`TopComb.ProjectiveConf.instMetrizableSpaceRP`).
 
 **Orthogonal representations.** `SumZero r d` is the sum-zero subspace of
 `EuclideanSpace ℝ (Fin r × Fin d)`, with its induced Euclidean norm and dimension `d * (r - 1)`
@@ -161,7 +164,13 @@ as in the subsequent thickness estimates. This reading is confirmed by the autho
 | Continuous vector integration on metric thickenings | `TopComb.MetricThickening.continuous_linearExtVec` | [`MetricThickening/Barycenter.lean`](../../lib/TopComb/MetricThickening/Barycenter.lean) |
 | Equivariant normalized barycenter below the simplex angle | `TopComb.MetricThickening.normalizedBarycenter`, `TopComb.MetricThickening.normalizedBarycenter_map` | [`MetricThickening/Barycenter.lean`](../../lib/TopComb/MetricThickening/Barycenter.lean) |
 | Staircase coordinates of deleted products in a free complex | `TopComb.Staircase.Theta_mem_realization`, `TopComb.Staircase.IsFace.eq_one_of_map_eq` | [`Spaces/Staircase.lean`](../../lib/TopComb/Spaces/Staircase.lean) |
-| Equivariant maps from deleted products for `r` not a prime power | `TopComb.AKS.exists_srMap_X_offDiag_of_not_isPrimePow`, `TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow`, `TopComb.AKS.exists_srMap_X_SW_of_not_isPrimePow` | [`AKS/DeletedProduct.lean`](../../lib/TopComb/AKS/DeletedProduct.lean) |
+| Stiefel–Whitney height of `Conf₂(ℝP^{2ᵏ})` | `TopComb.ProjectiveConf.heightGE_conf₂_rp` | [`ProjectiveConf/Height.lean`](../../lib/TopComb/ProjectiveConf/Height.lean) |
+| No odd map `Conf₂(ℝP^{2ᵏ}) → S^{2^{k+1}−2}` | `TopComb.ProjectiveConf.not_exists_odd_conf₂_rp` | [`ProjectiveConf/Height.lean`](../../lib/TopComb/ProjectiveConf/Height.lean) |
+| `(x₁ + x₂)^{2n−2} ≠ 0` on orthogonal line pairs, `n = 2ᵏ` | `TopComb.ProjectiveConf.power_ne_zero_fl` | [`ProjectiveConf/Flag.lean`](../../lib/TopComb/ProjectiveConf/Flag.lean) |
+| Thom isomorphism for real line bundles | `TopComb.ThomLine.bijective_thomMap` | [`Cohomology/ThomLine.lean`](../../lib/TopComb/Cohomology/ThomLine.lean) |
+| Özaydin's existence theorem in the top dimension (Theorem 3.3 of arXiv:1605.05141) | `TopComb.TopObstruction.exists_equivariant_ne_zero_of_sylow_fixed` | [`TopObstruction/Ozaydin.lean`](../../lib/TopComb/TopObstruction/Ozaydin.lean) |
+| Özaydin's existence theorem for `𝔖_r` and for deleted products, every `d ≥ 1` | `TopComb.AKS.exists_srMap_Wne_of_card_le`, `TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow_of_one_le`, `TopComb.AKS.exists_srMap_X_SW_of_not_isPrimePow_of_one_le` | [`AKS/Ozaydin.lean`](../../lib/TopComb/AKS/Ozaydin.lean) |
+| Faces of the deleted staircase complex have at most `N + 2 - r` vertices | `TopComb.Staircase.IsFace.card_add_le` | [`Spaces/Staircase.lean`](../../lib/TopComb/Spaces/Staircase.lean) |
 
 ## Dependencies
 
@@ -176,11 +185,19 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   approximation, equivariant sphere maps and the normalization estimate;
 * `TopComb/Index/Sphere.lean`: `CoindexGE`, sphere coindex and the Borsuk–Ulam theorem;
 * `TopComb/Index/Products/Hopf.lean`: the configuration space `Conf₂` and its swap;
+* `TopComb/ProjectiveConf`, `TopComb/Cohomology/ThomLine.lean` and
+  `TopComb/Cohomology/Flags/RealCut.lean`: for Theorem 1.1, the cut lemma on the orthogonal pairs
+  of lines, the circle bundle over them, the mod-2 Thom isomorphism for real line bundles (from
+  TauCeti's Thom pairs and Mayer–Vietoris step), the eigenline map to `Conf₂(ℝPⁿ)` and the height
+  bound, with the Stiefel–Whitney height of `TopComb/Index/Height.lean` and mod-2 cohomology of
+  `TopComb/Cohomology/ModTwo`;
 * `TopComb/Tverberg/DeletedProduct.lean`: the prime-power and van Kampen–Flores deleted-product
   obstructions, using the deleted-join lift, Özaydin's theorem, Volovikov's theorem and symmetric
   chessboard connectivity;
-* `TopComb/AKS` and `TopComb/Spaces/Staircase.lean`: the Avvakumov–Karasev–Skopenkov theorem
-  and its form for deleted products, through staircase coordinates, for the existence half of
+* `TopComb/TopObstruction`, `TopComb/AKS` and `TopComb/Spaces/Staircase.lean`: the
+  top-dimensional obstruction theory and Özaydin's existence theorem (Theorem 3.3 of
+  arXiv:1605.05141), and
+  its form for deleted products, through staircase coordinates, for the existence half of
   Proposition 4.7;
 * `TopComb/MetricThickening`: finite probability laws, their Wasserstein metric, isometric
   pushforward, the realization transfer `coindexGE_thickening` and normalized barycenters;
@@ -201,11 +218,17 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also runs
-[`../../lib/Audit/Discontinuity.lean`](../../lib/Audit/Discontinuity.lean) and
-[`../../lib/Audit/AKSDeletedProduct.lean`](../../lib/Audit/AKSDeletedProduct.lean), and replays
-the eleven shared modules in `TopComb/Discontinuity`, `TopComb/Tverberg/DeletedProduct.lean`,
+[`../../lib/Audit/Discontinuity.lean`](../../lib/Audit/Discontinuity.lean),
+[`../../lib/Audit/AKSDeletedProduct.lean`](../../lib/Audit/AKSDeletedProduct.lean),
+[`../../lib/Audit/ProjectiveConf.lean`](../../lib/Audit/ProjectiveConf.lean) and
+[`../../lib/Audit/TopObstruction.lean`](../../lib/Audit/TopObstruction.lean), and replays the
+thirty-two shared modules in `TopComb/Discontinuity`, `TopComb/Tverberg/DeletedProduct.lean`,
 `TopComb/MetricThickening/Barycenter.lean`, `TopComb/Spaces/Staircase.lean`,
-`TopComb/AKS/DeletedProduct.lean` and `TopComb/Rips/Critical/{OddSelector,ModulusSharp}.lean`. The replay uses
+`TopComb/Basic/PGroupFixed.lean`, `TopComb/TopObstruction`,
+`TopComb/AKS/{DeletedProduct,Ozaydin}.lean`,
+`TopComb/Rips/Critical/{OddSelector,ModulusSharp}.lean`,
+`TopComb/Cohomology/Flags/RealCut.lean`, `TopComb/Cohomology/ThomLine.lean` and
+`TopComb/ProjectiveConf/{Flag,CircleBundle,Height}.lean`. The replay uses
 [`KernelReplay.lean`](KernelReplay.lean), which calls the installed `leanchecker` routine
 `replayFromImports` directly, one module per process; it is not imported by any mathematical
 module. [`verification.log`](verification.log) is the output of a run.
@@ -217,6 +240,7 @@ QuantifyingDiscontinuity/Configuration.lean     configuration spaces and Euclide
 QuantifyingDiscontinuity/Defs.lean              normalized differences and the modulus α
 QuantifyingDiscontinuity/Background.lean        critical-scale results of Section 2
 QuantifyingDiscontinuity/Embedding.lean         Theorem 3.3
+QuantifyingDiscontinuity/ProjectiveSpace.lean   Theorem 1.1
 QuantifyingDiscontinuity/Coindex.lean           Theorems 1.2 and 3.5, Corollary 3.6
 QuantifyingDiscontinuity/Detection.lean         Theorem 3.7, Corollary 3.8 and Lemma 3.9
 QuantifyingDiscontinuity/DeletedPair.lean       Theorems 1.3, 3.10 and 3.11, thickening map
@@ -226,7 +250,8 @@ QuantifyingDiscontinuity/TverbergDefs.lean      almost r-injectivity, α⁽ʳ⁾
 QuantifyingDiscontinuity/Tverberg.lean          Tverberg bounds and equivariant nonexistence
 QuantifyingDiscontinuity/TverbergExistence.lean equivariant maps for r not a prime power
 QuantifyingDiscontinuity/RepresentationTwo.lean exact-scale equivariant maps for two factors
-QuantifyingDiscontinuity/CriticalScale.lean     Lemma 4.8 for two factors
+QuantifyingDiscontinuity/RegularSimplex.lean    the invariant regular simplex for d = 1
+QuantifyingDiscontinuity/CriticalScale.lean     Lemma 4.8 for two factors and for d = 1
 QuantifyingDiscontinuity/Normalization.lean     Lemmas 4.10 and 4.11
 QuantifyingDiscontinuity/ThicknessLemmas.lean   Lemmas 4.12 and 4.13
 QuantifyingDiscontinuity/Thickness.lean         Proposition 4.14, Theorems 1.5 and 4.15

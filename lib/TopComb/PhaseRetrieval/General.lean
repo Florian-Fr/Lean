@@ -15,7 +15,8 @@ Harmon. Anal. 20 (2006)). The vectors here are points of the moment curve,
 vectors is orthogonal to at least `r` of the `wᵢ`, so `u = 0` or `v = 0`: the family is
 nonsingular. Hence `PRPSD (2r − 1) r` and `p₊(r) ≤ 2r − 1` (`pPlus_le_two_mul_sub_one`).
 
-Only this existence statement is proved; that generic families have the property is not.
+Open density of the phase-retrieving families is proved in `GenericTopology.lean`
+(`isOpen_dense_doesPR_rankOne`, `exists_open_dense_doesPR_rankOne`).
 
 From the formalization of arXiv:2609.26723 (`papers/2609.26723`): the odd upper bound of its
 Corollary 5.1.

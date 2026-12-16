@@ -191,7 +191,8 @@ Avvakumov–Mabillard–Skopenkov–Wagner, arXiv:1511.03501, Thm 1.3 (a)),
 #guard_msgs in
 #print axioms TverbergCounterexamples.codimTwoPL
 
--- Background statements: the affine case, d = 1, Volovikov–Sarkaria, Özaydin's Lemma 2.1.
+-- Background statements: the affine case, d = 1, Volovikov–Sarkaria, Özaydin's Lemma 2.1,
+-- Matoušek's Lemma 6.2.2.
 #check TverbergCounterexamples.topTverberg_affine
 
 /-- info: 'TverbergCounterexamples.topTverberg_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -221,6 +222,18 @@ Avvakumov–Mabillard–Skopenkov–Wagner, arXiv:1511.03501, Thm 1.3 (a)),
 /-- info: 'TverbergCounterexamples.ozaydin_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TverbergCounterexamples.ozaydin_fixed_point
+
+#check TverbergCounterexamples.matousek_equivariant_map
+
+/-- info: 'TverbergCounterexamples.matousek_equivariant_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergCounterexamples.matousek_equivariant_map
+
+#check TverbergCounterexamples.matousek_equivariant_map_cw
+
+/-- info: 'TverbergCounterexamples.matousek_equivariant_map_cw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TverbergCounterexamples.matousek_equivariant_map_cw
 
 /-- The counterexample to the topological Tverberg conjecture is unconditional. -/
 example : ¬ TopComb.TopTverbergConjecture :=

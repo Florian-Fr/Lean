@@ -24,6 +24,8 @@ depends on no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. Run 
 #check FreeAbelianPi1.ThreePres.Critical
 #check FreeAbelianPi1.Word3.dropGen
 #check FreeAbelianPi1.Word3.mergeGen
+#check FreeAbelianPi1.Word3.map
+#check FreeAbelianPi1.dropGens
 #check FreeAbelianPi1.IsPlanarHypergraph
 
 #check FreeAbelianPi1.theorem_1_1_a
@@ -217,6 +219,30 @@ info: 'FreeAbelianPi1.ThreePres.corollary_3_14' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms FreeAbelianPi1.ThreePres.corollary_3_14
+
+#check FreeAbelianPi1.ThreePres.lemma_3_15
+/--
+info: 'FreeAbelianPi1.ThreePres.lemma_3_15' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FreeAbelianPi1.ThreePres.lemma_3_15
+
+#check FreeAbelianPi1.ThreePres.lemma_3_15_of_minimal
+/--
+info: 'FreeAbelianPi1.ThreePres.lemma_3_15_of_minimal' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FreeAbelianPi1.ThreePres.lemma_3_15_of_minimal
+
+#check FreeAbelianPi1.ThreePres.lemma_3_16
+/--
+info: 'FreeAbelianPi1.ThreePres.lemma_3_16' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FreeAbelianPi1.ThreePres.lemma_3_16
 
 #check FreeAbelianPi1.theorem_3_19
 /--

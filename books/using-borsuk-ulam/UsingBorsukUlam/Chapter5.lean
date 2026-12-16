@@ -11,6 +11,7 @@ public import TopComb.Index.EuclideanDeletedJoin
 public import TopComb.Index.EmbeddingTest
 public import TopComb.Index.PFoldDeletedJoin
 public import TopComb.Index.QuotientJoinIndex
+public import TopComb.Dimension.Dold
 public import TopComb.Simplicial.BierComplex
 
 /-!
@@ -162,6 +163,13 @@ theorem proposition_5_3_2_v {V : Type*} [Finite V] (K : AbstractSimplicialComple
     [MulAction ℤˣ V] [K.IsSimplicialAction ℤˣ] (hfree : IsFreeAction ℤˣ K.Realization) {n : ℕ}
     (hdim : K.dimension ≤ n) : ind K.Realization ≤ n :=
   ind_realization_le_of_isFreeAction K hfree hdim
+
+/-- **Proposition 5.3.2(v)** for paracompact spaces (footnote 2 on p. 96), J. Matoušek, *Using the
+Borsuk–Ulam Theorem*: a free `ℤ₂`-space `Y` that is paracompact (Hausdorff) of covering dimension
+at most `n` (`TopComb.CoveringDimLE Y n`) has `ind Y ≤ n`. -/
+theorem proposition_5_3_2_v_paracompact [ContinuousConstSMul ℤˣ Y] [ParacompactSpace Y]
+    [T2Space Y] (hfree : IsFreeAction ℤˣ Y) {n : ℕ} (hdim : CoveringDimLE Y n) : ind Y ≤ n :=
+  ind_le_of_coveringDimLE hfree hdim
 
 end Section53
 

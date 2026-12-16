@@ -6,12 +6,14 @@ public import PaperLib.AlgebraicTopology.SimplicialComplex.MetricComplex
 /-!
 # The nerve lemma
 
-* `TopComb.Nerve.nonempty_homotopyEquiv_nerve`: **the nerve lemma** for finite covers by
-  subcomplexes (Theorem 10.6 of Björner, *Topological methods*; Theorem 4.3 of arXiv:1005.0538):
-  let `P` be a finite precomplex covered by subcomplexes `U i`, `i ∈ ι` finite, such that every
-  nonempty intersection `⋂ i ∈ τ, U i` (`τ` nonempty) has contractible polyhedron. Then the
-  polyhedron of `P` is homotopy equivalent to the polyhedron of the nerve of the cover, the
-  vendored `AbstractSimplicialComplex.nerve` of the face sets `(U i).faces`.
+* `TopComb.Nerve.nonempty_homotopyEquiv_nerve_of_finite_cover`: **the nerve lemma** for finite
+  covers by subcomplexes (Theorem 10.6 of Björner, *Topological methods*; Theorem 4.3 of
+  arXiv:1005.0538): let `P` be a precomplex, possibly with infinitely many faces, covered by
+  subcomplexes `U i`, `i ∈ ι` finite, such that every nonempty intersection `⋂ i ∈ τ, U i`
+  (`τ` nonempty) has contractible polyhedron. Then the polyhedron of `P` is homotopy equivalent
+  to the polyhedron of the nerve of the cover, the vendored `AbstractSimplicialComplex.nerve` of
+  the face sets `(U i).faces`. `TopComb.Nerve.nonempty_homotopyEquiv_nerve` is the case of a
+  finite precomplex.
 * `TopComb.Nerve.nonempty_homotopyEquiv_realization_nerve`: the same for a finite simplicial
   complex `K`, as a homotopy equivalence `|K| ≃ₕ |N(U)|` of realizations.
 
@@ -138,17 +140,16 @@ def coverFiberOrderIso [Fintype ι] (hUP : ∀ i, U i ≤ P) (hU : ∀ i, (U i).
   map_rel_iff' := Iff.rfl
 
 /-- **The nerve lemma** for finite covers by subcomplexes (Theorem 10.6 of Björner, *Topological
-methods*; Theorem 4.3 of arXiv:1005.0538): if the finite precomplex `P` is the union of
-subcomplexes `U i`, `i ∈ ι` finite, and every nonempty intersection `⋂ i ∈ τ, U i` (that is, every
-face `τ` of the nerve) has contractible polyhedron, then the polyhedron of `P` is homotopy
-equivalent to the polyhedron of the nerve of the cover. -/
-theorem nonempty_homotopyEquiv_nerve [Finite ι] (hP : P.faces.Finite) (hUP : ∀ i, U i ≤ P)
+methods*; Theorem 4.3 of arXiv:1005.0538): if a precomplex `P`, possibly with infinitely many
+faces, is the union of finitely many subcomplexes `U i` and every nonempty intersection
+`⋂ i ∈ τ, U i` (that is, every face `τ` of the nerve) has contractible polyhedron, then the
+polyhedron of `P` is homotopy equivalent to the polyhedron of the nerve of the cover. -/
+theorem nonempty_homotopyEquiv_nerve_of_finite_cover [Finite ι] (hUP : ∀ i, U i ≤ P)
     (hcover : ∀ σ ∈ P, ∃ i, σ ∈ U i) (hU : ∀ i, (U i).faces.Nonempty)
     (hcontr : ∀ τ ∈ nerve (fun i => (U i).faces) hU, ContractibleSpace (Poly (⨅ i ∈ τ, U i))) :
     Nonempty (Poly P ≃ₕ Poly (nerve (fun i => (U i).faces) hU).toPreAbstractSimplicialComplex) := by
   classical
   have := Fintype.ofFinite ι
-  have := finite_face hP
   have : Finite (Face (nerve (fun i => (U i).faces) hU).toPreAbstractSimplicialComplex) :=
     finite_face (Set.toFinite _)
   obtain ⟨e, -⟩ := exists_homotopyEquiv_orderComplexMap (coverFaceOrderHom hU hcover) fun y =>
@@ -158,6 +159,14 @@ theorem nonempty_homotopyEquiv_nerve [Finite ι] (hP : P.faces.Finite) (hUP : �
   exact ⟨(orderComplexFaceHomeomorph P).symm.toHomotopyEquiv.trans (e.trans
     ((realizationHomeomorph _).trans ((orderComplexOrderDualHomeomorph _).trans
       ((realizationHomeomorph _).symm.trans (orderComplexFaceHomeomorph _)))).toHomotopyEquiv)⟩
+
+/-- **The nerve lemma** for a finite precomplex covered by finitely many subcomplexes, the case of
+`nonempty_homotopyEquiv_nerve_of_finite_cover` with finitely many faces. -/
+theorem nonempty_homotopyEquiv_nerve [Finite ι] (_hP : P.faces.Finite) (hUP : ∀ i, U i ≤ P)
+    (hcover : ∀ σ ∈ P, ∃ i, σ ∈ U i) (hU : ∀ i, (U i).faces.Nonempty)
+    (hcontr : ∀ τ ∈ nerve (fun i => (U i).faces) hU, ContractibleSpace (Poly (⨅ i ∈ τ, U i))) :
+    Nonempty (Poly P ≃ₕ Poly (nerve (fun i => (U i).faces) hU).toPreAbstractSimplicialComplex) :=
+  nonempty_homotopyEquiv_nerve_of_finite_cover hUP hcover hU hcontr
 
 /-- **The nerve lemma** (Theorem 10.6 of Björner, *Topological methods*) for a finite simplicial
 complex `K` covered by subcomplexes, as a homotopy equivalence of realizations. -/

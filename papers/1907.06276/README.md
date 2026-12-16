@@ -306,10 +306,12 @@ thickenings (`TopComb/MetricThickening/`). Library modules for this package:
 * [`MetricThickening/Circle/`](../../lib/TopComb/MetricThickening/Circle): odd maps, orbitope
   faces and circle thickenings, in the namespace `TopComb.CircleThickening`; the paper modules
   expose these results under the names in the tables above;
-* [`MetricThickening/CircleThickening.lean`](../../lib/TopComb/MetricThickening/CircleThickening.lean):
-  the homotopy equivalences with `S¹` for `0 ≤ r < 2π/3` and with `S³` at `r = 2π/3`;
+* [`MetricThickening/CircleThickening.lean`][circle-thickening]: the homotopy equivalences with
+  `S¹` for `0 ≤ r < 2π/3` and with `S³` at `r = 2π/3`;
 * [`Audit/CircleThickening.lean`](../../lib/Audit/CircleThickening.lean): the audit of the
   circle-thickening results, run by `scripts/verify.sh`.
+
+[circle-thickening]: ../../lib/TopComb/MetricThickening/CircleThickening.lean
 
 Corollary 21 uses TauCeti's singular homology and cohomology of spheres and its homotopy groups
 of spheres.

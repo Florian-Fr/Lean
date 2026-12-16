@@ -69,6 +69,11 @@ def QuotientJoin.mk {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (p :
     QuotientJoin X Y :=
   Quotient.mk _ p
 
+/-- Every point of the join is the class of a triple. -/
+theorem QuotientJoin.exists_mk {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (z : QuotientJoin X Y) : ∃ p, QuotientJoin.mk p = z :=
+  Quotient.exists_rep z
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 /-- Two affine subspaces are skew: they are disjoint and the affine hull of their union has

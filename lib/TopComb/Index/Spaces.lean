@@ -451,25 +451,21 @@ instance (d : ℕ) : TopologicalSpace (ConfTwo d) :=
 instance (d : ℕ) : T2Space (ConfTwo d) :=
   inferInstanceAs (T2Space (Conf₂ (EuclideanSpace ℝ (Fin d))))
 
-theorem conf₂_swap_involutive (X : Type*) : Function.Involutive (Conf₂.swap (X := X)) :=
-  fun _ => rfl
+@[deprecated (since := "2026-12-16")] alias conf₂_swap_involutive := Conf₂.swap_involutive
 
-theorem continuous_conf₂_swap (X : Type*) [TopologicalSpace X] :
-    Continuous (Conf₂.swap (X := X)) := by
-  have h : Continuous fun p : Conf₂ X => p.val.swap := continuous_swap.comp continuous_subtype_val
-  exact h.subtype_mk _
+@[deprecated (since := "2026-12-16")] alias continuous_conf₂_swap := Conf₂.continuous_swap
 
 /-- The exchange of the two points. -/
 def ConfTwo.swap {d : ℕ} : ConfTwo d → ConfTwo d := Conf₂.swap
 
 instance (d : ℕ) : MulAction ℤˣ (ConfTwo d) :=
-  ofInvolution ConfTwo.swap (conf₂_swap_involutive _)
+  ofInvolution ConfTwo.swap (Conf₂.swap_involutive _)
 
 instance (d : ℕ) : ContinuousConstSMul ℤˣ (ConfTwo d) :=
-  continuousConstSMul_ofInvolution (conf₂_swap_involutive _) (continuous_conf₂_swap _)
+  continuousConstSMul_ofInvolution (Conf₂.swap_involutive _) (Conf₂.continuous_swap _)
 
 theorem ConfTwo.neg_one_smul {d : ℕ} (p : ConfTwo d) : (-1 : ℤˣ) • p = ConfTwo.swap p :=
-  ofInvolution_neg_one_smul (conf₂_swap_involutive _) p
+  ofInvolution_neg_one_smul (Conf₂.swap_involutive _) p
 
 /-- The two points `(x, y)` of a configuration. -/
 def ConfTwo.pt {d : ℕ} (p : ConfTwo d) : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) :=

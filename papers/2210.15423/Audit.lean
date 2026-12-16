@@ -11,6 +11,7 @@ import TransversalEquipartitions.Convex
 import TransversalEquipartitions.TwoRadonPairs
 import TransversalEquipartitions.Measures
 import TransversalEquipartitions.NonfreeHomotopy
+import TransversalEquipartitions.Proposition65
 
 /-!
 # Statement and axiom audit for arXiv:2210.15423
@@ -404,6 +405,33 @@ info: 'TransversalEquipartitions.remark_5_4' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms TransversalEquipartitions.remark_5_4
 
+#check TransversalEquipartitions.exists_nonfree_homotopy_on
+
+/--
+info: 'TransversalEquipartitions.exists_nonfree_homotopy_on' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.exists_nonfree_homotopy_on
+
+#check TransversalEquipartitions.proposition_5_3_a
+
+/--
+info: 'TransversalEquipartitions.proposition_5_3_a' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.proposition_5_3_a
+
+#check TransversalEquipartitions.remark_5_4_a
+
+/--
+info: 'TransversalEquipartitions.remark_5_4_a' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.remark_5_4_a
+
 #check TransversalEquipartitions.proposition_6_2_b
 
 /--
@@ -421,6 +449,33 @@ info: 'TransversalEquipartitions.remark_6_3' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TransversalEquipartitions.remark_6_3
+
+#check TransversalEquipartitions.proposition_6_2_a
+
+/--
+info: 'TransversalEquipartitions.proposition_6_2_a' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.proposition_6_2_a
+
+#check TransversalEquipartitions.remark_6_3_a
+
+/--
+info: 'TransversalEquipartitions.remark_6_3_a' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.remark_6_3_a
+
+#check TransversalEquipartitions.proposition_6_2
+
+/--
+info: 'TransversalEquipartitions.proposition_6_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.proposition_6_2
 
 #check TransversalEquipartitions.theorem_6_1
 
@@ -592,3 +647,39 @@ info: 'TopComb.exists_radonPairs_of_admissibleOdd' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.exists_radonPairs_of_admissibleOdd
+
+#check TransversalEquipartitions.proposition_6_5
+
+/--
+info: 'TransversalEquipartitions.proposition_6_5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.proposition_6_5
+
+#check TransversalEquipartitions.proposition_6_5_shielded
+
+/--
+info: 'TransversalEquipartitions.proposition_6_5_shielded' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.proposition_6_5_shielded
+
+#check TopComb.Dihedral.exists_odd_ncard_joinZeros
+
+/--
+info: 'TopComb.Dihedral.exists_odd_ncard_joinZeros' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Dihedral.exists_odd_ncard_joinZeros
+
+#check TopComb.Dihedral.exists_odd_ncard_joinZeros_of_isShielded
+
+/--
+info: 'TopComb.Dihedral.exists_odd_ncard_joinZeros_of_isShielded' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Dihedral.exists_odd_ncard_joinZeros_of_isShielded

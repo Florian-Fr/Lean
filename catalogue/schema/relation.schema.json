@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:topbounds:schema:relation",
+  "title": "A relation between invariants",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "statement",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^R[0-9]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Prose: formulas are written in TeX between dollar signs, as in `$S^n$`."
+    },
+    "statement": {
+      "type": "string",
+      "description": "Prose: formulas are written in TeX between dollar signs, as in `$S^n$`."
+    },
+    "status": {
+      "enum": [
+        "formalized",
+        "partial",
+        "stated",
+        "literature",
+        "withdrawn"
+      ]
+    },
+    "implications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "bound"
+        ],
+        "properties": {
+          "from": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "invariant",
+              "relation"
+            ],
+            "properties": {
+              "invariant": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "relation": {
+                "enum": [
+                  "ge",
+                  "le"
+                ]
+              }
+            }
+          },
+          "to": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "invariant",
+              "relation"
+            ],
+            "properties": {
+              "invariant": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "relation": {
+                "enum": [
+                  "ge",
+                  "le"
+                ]
+              }
+            }
+          },
+          "bound": {
+            "type": "string",
+            "pattern": "\\{b\\}",
+            "description": "the new bound; {b} is the old one"
+          },
+          "requires": {
+            "enum": [
+              "free-z2"
+            ],
+            "description": "free-z2: the action is a free ℤ/2-action"
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "description": "the invariants that the relation connects, for the diagram of the relations, from the invariant that gives the bound to the one that receives it; `from` equal to `to` for a property of one invariant (monotonicity, products, joins). Without it, the edges are those of the implications.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        }
+      }
+    },
+    "lean": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/leanref"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    }
+  },
+  "$defs": {
+    "leanref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decl",
+        "module"
+      ],
+      "properties": {
+        "decl": {
+          "type": "string",
+          "pattern": "^[^\\s]+$"
+        },
+        "module": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9_]*(\\.[A-Za-z0-9_']+)*$"
+        },
+        "role": {
+          "enum": [
+            "upper",
+            "lower",
+            "number",
+            "bridge"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "description": "Prose: formulas are written in TeX between dollar signs, as in `$S^n$`."
+        },
+        "planned": {
+          "type": "boolean",
+          "description": "the declaration is to be written; the check reports it as missing without failing"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "loc"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "a BibTeX key of data/references.bib"
+        },
+        "loc": {
+          "type": "string",
+          "description": "the theorem number or place, as printed"
+        },
+        "checked": {
+          "type": "boolean",
+          "description": "whether `loc` was checked against the printed source"
+        }
+      }
+    }
+  }
+}

@@ -5,6 +5,8 @@ public import TopComb.Tverberg.Constraints.Affine
 public import TopComb.Tverberg.VanKampenFlores
 public import TopComb.Prescribable.Exact
 public import TopComb.Basic.PGroupFixed
+public import TopComb.Index.GIndexExtension
+public import TopComb.CellAction.EquivariantExtension
 
 @[expose] public section
 
@@ -24,6 +26,11 @@ Statements that arXiv:1502.00947 recalls in passing:
 * **Proof of Corollary 3, Özaydin's Lemma 2.1** (`TopComb.exists_fixed_mem_SW_of_isPGroup`,
   `ozaydin_fixed_point`): for `r` not a prime power, `p`-subgroups of `𝔖_r` have fixed points in
   `S(W_r^{⊕rk})`.
+* **After Corollary 3, Matoušek's Lemma 6.2.2** (`matousek_equivariant_map` for simplicial
+  complexes and `matousek_equivariant_map_cw` for CW complexes, from the library's
+  `TopComb.GIndex.nonempty_equivariantMap_of_isConnBelow` and
+  `TopComb.CellAction.nonempty_equivariantMap_of_isConnBelow`): an `n`-dimensional, finite, free
+  `𝔖_r`-complex admits an equivariant map into every `(n−1)`-connected `𝔖_r`-space.
 -/
 
 noncomputable section
@@ -119,5 +126,41 @@ theorem ozaydin_fixed_point {k p : ℕ} [Fact p.Prime] (hr : 2 ≤ r) (hnpp : ¬
     (hk : 1 ≤ k) (H : Subgroup (Equiv.Perm (Fin r))) (hH : IsPGroup p H) :
     ∃ y ∈ SW r (r * k), ∀ π ∈ H, tupAct π y = y :=
   exists_fixed_mem_SW_of_isPGroup hr hnpp (Nat.one_le_iff_ne_zero.2 (by positivity)) H hH
+
+/-- **Matoušek's Lemma 6.2.2** (cited after Corollary 3): an `n`-dimensional, finite, free
+`𝔖_r`-complex admits an equivariant map into every `(n−1)`-connected `𝔖_r`-space. Here the
+complex is a finite simplicial complex `K` on which `𝔖_r` acts simplicially, freely on the
+realization `|K|`, and `(n−1)`-connected is `IsConnBelow n` (for `n = 0`: nonempty). -/
+theorem matousek_equivariant_map {V : Type*} [Finite V] (K : AbstractSimplicialComplex V)
+    [MulAction (Equiv.Perm (Fin r)) V] [K.IsSimplicialAction (Equiv.Perm (Fin r))]
+    (hfree : let _ := K.realizationMulAction (Equiv.Perm (Fin r))
+      IsFreeAction (Equiv.Perm (Fin r)) K.Realization)
+    {n : ℕ} (hdim : K.dimension = (n : WithBot ℕ∞))
+    {Y : Type*} [TopologicalSpace Y] [MulAction (Equiv.Perm (Fin r)) Y]
+    [ContinuousConstSMul (Equiv.Perm (Fin r)) Y] (hY : TopologicalSpace.IsConnBelow n Y) :
+    let _ := K.realizationMulAction (Equiv.Perm (Fin r))
+    Nonempty (EquivariantMap (Equiv.Perm (Fin r)) K.Realization Y) :=
+  GIndex.nonempty_equivariantMap_of_isConnBelow K hfree hdim.le hY
+
+open Topology.RelCWComplex in
+open scoped Pointwise in
+/-- **Matoušek's Lemma 6.2.2** (cited after Corollary 3) for CW complexes: an `n`-dimensional,
+finite, free `𝔖_r`-complex admits an equivariant map into every `(n−1)`-connected `𝔖_r`-space.
+Here the complex is a finite Hausdorff CW complex `E` with an action of `𝔖_r` by homeomorphisms
+that carries each open `m`-cell onto an open `m`-cell, such that only the identity carries an
+open cell onto itself; it has `n`-cells and no cells of dimension above `n`. -/
+theorem matousek_equivariant_map_cw {E : Type*} [TopologicalSpace E] [T2Space E]
+    [Topology.CWComplex (Set.univ : Set E)] [Topology.RelCWComplex.Finite (Set.univ : Set E)]
+    [MulAction (Equiv.Perm (Fin r)) E] [ContinuousConstSMul (Equiv.Perm (Fin r)) E]
+    (hcell : ∀ (g : Equiv.Perm (Fin r)) (m : ℕ) (i : cell (Set.univ : Set E) m),
+      ∃ j : cell (Set.univ : Set E) m, g • openCell m i = openCell m j)
+    (hfree : ∀ (g : Equiv.Perm (Fin r)) (m : ℕ) (i : cell (Set.univ : Set E) m),
+      g • openCell m i = openCell m i → g = 1)
+    {n : ℕ} (hdim : Nonempty (cell (Set.univ : Set E) n) ∧
+      ∀ m, n < m → IsEmpty (cell (Set.univ : Set E) m))
+    {Y : Type*} [TopologicalSpace Y] [MulAction (Equiv.Perm (Fin r)) Y]
+    [ContinuousConstSMul (Equiv.Perm (Fin r)) Y] (hY : TopologicalSpace.IsConnBelow n Y) :
+    Nonempty (EquivariantMap (Equiv.Perm (Fin r)) E Y) :=
+  CellAction.nonempty_equivariantMap_of_isConnBelow hcell hfree hdim.2 hY
 
 end TverbergCounterexamples

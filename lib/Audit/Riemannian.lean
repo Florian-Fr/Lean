@@ -78,6 +78,10 @@ Comments cite the numbering of the paper a result first served ("[2309.16648, ..
 /-- info: 'TopComb.exists_finite_lt_circumradius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.exists_finite_lt_circumradius
+#check TopComb.le_of_forall_finite_circumradius_le
+/-- info: 'TopComb.le_of_forall_finite_circumradius_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.le_of_forall_finite_circumradius_le
 #check TopComb.exists_isCircumcenter_of_proper
 /-- info: 'TopComb.exists_isCircumcenter_of_proper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -156,10 +160,6 @@ Comments cite the numbering of the paper a result first served ("[2309.16648, ..
 /-- info: 'TopComb.Jung.norm_sub_le_of_hinge_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Jung.norm_sub_le_of_hinge_id
-#check TopComb.Jung.exists_hasFDerivAt_orthoMap
-/-- info: 'TopComb.Jung.exists_hasFDerivAt_orthoMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TopComb.Jung.exists_hasFDerivAt_orthoMap
 
 -- Dekster's Jung theorem [2309.16648, Thm. 7.1].
 #check TopComb.Jung.dekster_jung_nonpos

@@ -1,15 +1,13 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [10103/10127] Built GHRTopology.RamosLemma (2.0s)
-✔ [10116/10160] Built GHRTopology.EquatorDegree (2.7s)
-✔ [10132/10160] Built GHRTopology.Scheme (2.1s)
-✔ [10133/10160] Built GHRTopology.Bounds (4.0s)
-✔ [10148/10160] Built GHRTopology.TwoTwo (1.8s)
-✔ [10152/10160] Built GHRTopology.TwoPowPlusOne (3.5s)
-✔ [10154/10160] Built GHRTopology.RamosExample (15s)
-✔ [10156/10160] Built GHRTopology.StandardDegree (4.2s)
-✔ [10158/10160] Built GHRTopology (1.5s)
-Build completed successfully (10160 jobs).
+✔ [10148/10157] Built GHRTopology.Scheme (1.7s)
+✔ [10153/10190] Built GHRTopology.Bounds (3.1s)
+✔ [10162/10190] Built GHRTopology.RamosTestMap (2.6s)
+✔ [10182/10190] Built GHRTopology.TwoTwo (1.9s)
+✔ [10184/10190] Built GHRTopology.TwoPowPlusOne (3.0s)
+✔ [10186/10190] Built GHRTopology.StandardDegree (4.2s)
+✔ [10188/10190] Built GHRTopology (1.6s)
+Build completed successfully (10190 jobs).
 Declarations and transitive axioms
 GHRTopology.testMap_isWkMap {d k j : ℕ} (μ : Fin j → MeasureTheory.Measure (EuclideanSpace ℝ (Fin d)))
   (hμ : ∀ (l : Fin j), TopComb.MassPartition.IsMass (μ l)) :
@@ -119,17 +117,68 @@ GHRTopology.face_eq_convexHull.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ
   (S : Finset (Fin (n + 1))) : GHRTopology.face v S = (convexHull ℝ) (v '' ↑S)
 GHRTopology.beta_mapsTo {p q : ℕ} (m n : Fin q) :
   Set.MapsTo (GHRTopology.beta m n) (GHRTopology.cSet p q m n) (GHRTopology.cSet p q m n)
+GHRTopology.proposition_7_1 {d j k : ℕ} [NeZero j] (hd : 1 ≤ d) {n : Fin k → ℕ} (hn : ∀ (i : Fin k), n i ≤ d - 1)
+  {μ : Fin j → MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (hμ : ∀ (l : Fin j), TopComb.MassPartition.IsMass (μ l)) {x : GHRTopology.BallPt n}
+  (hx : x ∈ GHRTopology.ballProd n) :
+  GHRTopology.ramosTestMap μ n x = 0 ↔
+    ∀ (l : Fin j),
+      TopComb.MassPartition.IsEquipartitionK (μ l) (GHRTopology.ramosNormal d x) fun i =>
+        TopComb.MassPartition.bisector (μ 0) (GHRTopology.ramosNormal d x i)
+GHRTopology.proposition_7_1_massDelta {d j k : ℕ} [NeZero j] (hd : 1 ≤ d) {n : Fin k → ℕ}
+  (hn : ∀ (i : Fin k), n i ≤ d - 1)
+  (h :
+    ∀ (μ : Fin j → MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))),
+      (∀ (l : Fin j), TopComb.MassPartition.IsMass (μ l)) →
+        TopComb.MassPartition.HasUniqueBisectors (μ 0) →
+          ∃ x ∈ GHRTopology.ballProd n, GHRTopology.ramosTestMap μ n x = 0) :
+  TopComb.MassPartition.massDelta j k ≤ d
+GHRTopology.isAntipodal_iff_exists_isAntipodalityMatrix.{u_1} {k : ℕ} {n : Fin k → ℕ} {ι : Type u_1}
+  (f : GHRTopology.BallPt n → ι → ℝ) : GHRTopology.IsAntipodal f ↔ ∃ A, GHRTopology.IsAntipodalityMatrix f A
+GHRTopology.proposition_7_3 {d j k : ℕ} {n : Fin k → ℕ} [NeZero j] (hd : 1 ≤ d) (hn : ∀ (i : Fin k), n i ≤ d - 1)
+  {μ : Fin j → MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (hμ : ∀ (l : Fin j), TopComb.MassPartition.IsMass (μ l)) (hu : TopComb.MassPartition.HasUniqueBisectors (μ 0)) :
+  GHRTopology.IsAntipodal (GHRTopology.ramosTestMap μ n) ∧
+    GHRTopology.IsAntipodalityMatrix (GHRTopology.ramosTestMap μ n) GHRTopology.ramosMatrixU ∧
+      GHRTopology.IsAntipodalityMatrix (GHRTopology.ramosPsiU μ n) GHRTopology.ramosMatrix ∧
+        (∀ (v : Fin k → ZMod 2), {p | GHRTopology.ramosMatrix p = v}.card = j) ∧
+          ∀ (v : Fin k → ZMod 2), {p | GHRTopology.ramosMatrixU p = v}.card = if v = 0 then 0 else j
+GHRTopology.continuousOn_ramosPsi {d j k : ℕ} {n : Fin k → ℕ} [NeZero j] (hd : 1 ≤ d) (hn : ∀ (i : Fin k), n i ≤ d - 1)
+  {μ : Fin j → MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (hμ : ∀ (l : Fin j), TopComb.MassPartition.IsMass (μ l)) (hu : TopComb.MassPartition.HasUniqueBisectors (μ 0)) :
+  ContinuousOn (GHRTopology.ramosPsi μ n) (GHRTopology.ballProd n)
+GHRTopology.measure_closedOrthant {d k : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (hμ : TopComb.MassPartition.IsMass μ) {u : Fin k → EuclideanSpace ℝ (Fin d)} (hu : ∀ (i : Fin k), u i ≠ 0)
+  (a : Fin k → ℝ) (α : Fin k → ZMod 2) :
+  μ (GHRTopology.closedOrthant u a α) = μ (TopComb.MassPartition.affineOrthant u a α)
+GHRTopology.closedOrthant_update_neg {d k : ℕ} (u : Fin k → EuclideanSpace ℝ (Fin d)) (a : Fin k → ℝ)
+  (α : Fin k → ZMod 2) (q : Fin k) :
+  GHRTopology.closedOrthant (Function.update u q (-u q)) (Function.update a q (-a q)) α =
+    GHRTopology.closedOrthant u a (α + Pi.single q 1)
+GHRTopology.walshU_eq_walsh {k : ℕ} (v : (Fin k → ZMod 2) → ℝ) (i : Fin k → ZMod 2) :
+  GHRTopology.walshU v i = TopComb.Products.walsh v {q | i q = 1}
+GHRTopology.walshU_eq_zero_iff {k : ℕ} (v : (Fin k → ZMod 2) → ℝ) :
+  (∀ (i : Fin k → ZMod 2), i ≠ 0 → GHRTopology.walshU v i = 0) ↔ ∀ (α β : Fin k → ZMod 2), v α = v β
+GHRTopology.walshU_translate {k : ℕ} (v : (Fin k → ZMod 2) → ℝ) (q : Fin k) (i : Fin k → ZMod 2) :
+  GHRTopology.walshU (fun α => v (α + Pi.single q 1)) i = (-1) ^ (i q).val * GHRTopology.walshU v i
+GHRTopology.ramosNormal_ne_zero {d k : ℕ} {n : Fin k → ℕ} (hd : 1 ≤ d) (hn : ∀ (i : Fin k), n i ≤ d - 1)
+  {x : GHRTopology.BallPt n} (hx : x ∈ GHRTopology.ballProd n) (i : Fin k) : GHRTopology.ramosNormal d x i ≠ 0
+GHRTopology.hemi_ne_zero {d m : ℕ} (hm : m < d) {x : EuclideanSpace ℝ (Fin m)} (hx : ‖x‖ ≤ 1) : GHRTopology.hemi d x ≠ 0
+GHRTopology.hemi_neg {d m : ℕ} {x : EuclideanSpace ℝ (Fin m)} (hx : ‖x‖ = 1) :
+  GHRTopology.hemi d (-x) = -GHRTopology.hemi d x
+GHRTopology.continuous_hemi (d m : ℕ) : Continuous (GHRTopology.hemi d)
 Replaying the paper's modules through Lean's kernel
 replaying GHRTopology.Bounds
 replaying GHRTopology.EquatorDegree
 replaying GHRTopology.RamosExample
 replaying GHRTopology.RamosLemma
+replaying GHRTopology.RamosTestMap
 replaying GHRTopology.Scheme
 replaying GHRTopology.StandardDegree
 replaying GHRTopology.TwoPowPlusOne
 replaying GHRTopology.TwoTwo
-Library modules for this package (W_k scheme, reductions, equivariant extension)
-Build completed successfully (10106 jobs).
+Library modules for this package (W_k scheme, reductions, equivariant extension, bisectors)
+Build completed successfully (10134 jobs).
 TopComb.exists_equivariant_extension_group.{u_1, u_2, u_4} {G : Type u_1} [Group G] {X : Type u_2} [Fintype G]
   [TopologicalSpace X] [NormalSpace X] {V : Type u_4} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {actX : G → X → X} (hX : TopComb.IsGroupAct actX) (hcX : ∀ (g : G), Continuous (actX g)) {actV : G → V →ₗ[ℝ] V}
@@ -232,11 +281,63 @@ TopComb.MassPartition.massEquipartPropK_of_forall_exists_zero {d k j : ℕ} (hd 
     ∀ (F : (Fin k → TopComb.Examples.Sphere d) → TopComb.MassPartition.WkTarget j k),
       TopComb.MassPartition.IsWkMapOn S F → ∃ x ∈ S, F x = 0) :
   TopComb.MassPartition.MassEquipartPropK j k d
+TopComb.MassPartition.isBisector_neg_iff {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  {u : EuclideanSpace ℝ (Fin d)} {a : ℝ} :
+  TopComb.MassPartition.IsBisector μ (-u) (-a) ↔ TopComb.MassPartition.IsBisector μ u a
+TopComb.MassPartition.antitone_halfDiff {d : ℕ} (μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d)))
+  [MeasureTheory.IsFiniteMeasure μ] (u : EuclideanSpace ℝ (Fin d)) : Antitone (TopComb.MassPartition.halfDiff μ u)
+TopComb.MassPartition.IsMass.continuousOn_halfDiff {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (hμ : TopComb.MassPartition.IsMass μ) : ContinuousOn (fun p => TopComb.MassPartition.halfDiff μ p.1 p.2) {p | p.1 ≠ 0}
+TopComb.MassPartition.IsMass.continuous_halfDiff_offset {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (hμ : TopComb.MassPartition.IsMass μ) {u : EuclideanSpace ℝ (Fin d)} (hu : u ≠ 0) :
+  Continuous (TopComb.MassPartition.halfDiff μ u)
+TopComb.MassPartition.IsMass.exists_halfDiff_nonneg {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (hμ : TopComb.MassPartition.IsMass μ) {u : EuclideanSpace ℝ (Fin d)} (hu : u ≠ 0) :
+  ∃ a, 0 ≤ TopComb.MassPartition.halfDiff μ u a
+TopComb.MassPartition.IsMass.exists_isBisector {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (hμ : TopComb.MassPartition.IsMass μ) {u : EuclideanSpace ℝ (Fin d)} (hu : u ≠ 0) :
+  ∃ a, TopComb.MassPartition.IsBisector μ u a
+TopComb.MassPartition.IsMass.isBisector_bisector {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (hμ : TopComb.MassPartition.IsMass μ) {u : EuclideanSpace ℝ (Fin d)} (hu : u ≠ 0) :
+  TopComb.MassPartition.IsBisector μ u (TopComb.MassPartition.bisector μ u)
+TopComb.MassPartition.HasUniqueBisectors.eq_bisector {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (h : TopComb.MassPartition.HasUniqueBisectors μ) (hμ : TopComb.MassPartition.IsMass μ) {u : EuclideanSpace ℝ (Fin d)}
+  (hu : u ≠ 0) {a : ℝ} (ha : TopComb.MassPartition.IsBisector μ u a) : a = TopComb.MassPartition.bisector μ u
+TopComb.MassPartition.HasUniqueBisectors.bisector_neg {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (h : TopComb.MassPartition.HasUniqueBisectors μ) (hμ : TopComb.MassPartition.IsMass μ) {u : EuclideanSpace ℝ (Fin d)}
+  (hu : u ≠ 0) : TopComb.MassPartition.bisector μ (-u) = -TopComb.MassPartition.bisector μ u
+TopComb.MassPartition.HasUniqueBisectors.continuousOn_bisector {d : ℕ}
+  {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))} (h : TopComb.MassPartition.HasUniqueBisectors μ)
+  (hμ : TopComb.MassPartition.IsMass μ) : ContinuousOn (TopComb.MassPartition.bisector μ) {u | u ≠ 0}
+TopComb.MassPartition.halfDiff_stdGaussian {d : ℕ} {u : EuclideanSpace ℝ (Fin d)} (hu : u ≠ 0) (a : ℝ) :
+  TopComb.MassPartition.halfDiff (ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d))) u a =
+    1 - 2 * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gaussianReal 0 1)) (a / ‖u‖)
+TopComb.MassPartition.strictAnti_halfDiff_stdGaussian {d : ℕ} {u : EuclideanSpace ℝ (Fin d)} (hu : u ≠ 0) :
+  StrictAnti (TopComb.MassPartition.halfDiff (ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d))) u)
+TopComb.MassPartition.IsMass.add_smul_stdGaussian {d : ℕ} {ν : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (hν : TopComb.MassPartition.IsMass ν) (c : NNReal) :
+  TopComb.MassPartition.IsMass (ν + c • ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d)))
+TopComb.MassPartition.measureReal_add_smul_stdGaussian {d : ℕ} (ν : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d)))
+  [MeasureTheory.IsFiniteMeasure ν] (c : NNReal) (s : Set (EuclideanSpace ℝ (Fin d))) :
+  (ν + c • ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d))).real s =
+    ν.real s + ↑c * (ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d))).real s
+TopComb.MassPartition.hasUniqueBisectors_add_smul_stdGaussian {d : ℕ}
+  {ν : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))} (hν : TopComb.MassPartition.IsMass ν) {c : NNReal}
+  (hc : c ≠ 0) :
+  TopComb.MassPartition.HasUniqueBisectors (ν + c • ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d)))
+TopComb.MassPartition.massEquipartPropK_of_hasUniqueBisectors {d j k : ℕ} [NeZero j] (hd : 1 ≤ d)
+  (h :
+    ∀ (μ : Fin j → MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))),
+      (∀ (l : Fin j), TopComb.MassPartition.IsMass (μ l)) →
+        TopComb.MassPartition.HasUniqueBisectors (μ 0) →
+          ∃ u a, ∀ (l : Fin j), TopComb.MassPartition.IsEquipartitionK (μ l) u a) :
+  TopComb.MassPartition.MassEquipartPropK j k d
 replaying TopComb.Basic.AverageGroup
 replaying TopComb.MassPartition.Reductions
 replaying TopComb.MassPartition.Scheme
+replaying TopComb.MassPartition.Bisector
 Library modules for this package (degrees on products of spheres, standard configuration)
-Build completed successfully (10140 jobs).
+Build completed successfully (10166 jobs).
 TopComb.SphereDegree.simplyConnectedSpace_pi.{u_1, u_2} {ι : Type u_1} {X : ι → Type u_2}
   [(i : ι) → TopologicalSpace (X i)] [∀ (i : ι), SimplyConnectedSpace (X i)] : SimplyConnectedSpace ((i : ι) → X i)
 TopComb.SphereDegree.nonempty_orientation_spherePow (k : ℕ) {n : ℕ} (hn : 2 ≤ n) :

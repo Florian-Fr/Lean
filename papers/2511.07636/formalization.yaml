@@ -20,7 +20,7 @@ sources:
   - M. Superdock
   id: arXiv:2511.07636
   type: article
-  location: Version 3. Theorems 1.2–1.5, 3.3, 3.5, 3.7, 3.10 and 3.11, Corollaries 3.6
+  location: Version 3. Theorems 1.1–1.5, 3.3, 3.5, 3.7, 3.10 and 3.11, Corollaries 3.6
     and 3.8, Lemma 3.9, the supporting results of Section 4, and the listed background
     of Section 2.
   relationship: formalizes
@@ -29,8 +29,11 @@ related_formalizations:
 - id: ../../lib
   relationship: builds-on
   note: TopComb supplies the critical Vietoris–Rips scales, moduli of discontinuity, Özaydin
-    and Volovikov obstructions, the Avvakumov–Karasev–Skopenkov theorem, symmetric chessboard
-    connectivity, equivariant approximation, spherical Jung bounds, and metric thickenings.
+    and Volovikov obstructions, the top-dimensional equivariant obstruction theory and Özaydin's
+    existence theorem, staircase coordinates of deleted products, symmetric chessboard
+    connectivity, equivariant approximation, spherical Jung bounds, metric thickenings, and the
+    Stiefel–Whitney height of the configuration space of two points of ℝP^{2^k}, through the mod-2
+    Thom isomorphism for real line bundles.
 - id: https://github.com/leanprover-community/mathlib4
   relationship: builds-on
 - id: https://github.com/TauCetiProject/TauCeti
@@ -43,16 +46,15 @@ automation:
       the build, an axiom audit and a kernel replay.
   notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
 status:
-  scope: Theorems 1.2–1.5; Theorems 3.3, 3.5 and 3.7; Corollaries 3.6 and 3.8; Lemma 3.9;
+  scope: Theorems 1.1–1.5; Theorems 3.3, 3.5 and 3.7; Corollaries 3.6 and 3.8; Lemma 3.9;
     Theorems 3.10 and 3.11 with the disjoint-face reading; the odd thickening map at r_{2d−1}
-    from the remark after Theorem 3.11; Theorems 4.2 and 4.3; Remark 4.6; Proposition 4.7 for
-    prime powers and, for d ≥ 2, in both directions; Lemma 4.8 as a lower bound for prime
-    powers, an equality for r = 2 and, for d ≥ 2, a zero infimum attained at 0 when r is not a
-    prime power;
-    Lemmas 4.10–4.13; Proposition 4.14; Theorem 4.15; and the listed critical-scale results of
-    Section 2, including the tightness of the Dubins–Schwarz and odd-function bounds. Theorem
-    1.1, Theorem 3.1, Corollary 3.4, the equality in Lemma 4.8 for r ≥ 3, the non-prime-power
-    existence statements for d = 1 and unused cited background are not formalized.
+    from the remark after Theorem 3.11; Theorems 4.2 and 4.3; Remark 4.6; Proposition 4.7 in
+    both directions for every d ≥ 1; Lemma 4.8 as a lower bound for prime powers, an equality
+    for r = 2 and for d = 1 and, for every d ≥ 1, a zero infimum attained at 0 when r is not a
+    prime power; Lemmas 4.10–4.13; Proposition 4.14; Theorem 4.15; and the listed
+    critical-scale results of Section 2, including the tightness of the Dubins–Schwarz and
+    odd-function bounds. Theorem 3.1, Corollary 3.4, the equality in Lemma 4.8 for r ≥ 3 and
+    d ≥ 2 and unused cited background are not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -60,6 +62,9 @@ status:
   - Classical.choice
   - Quot.sound
   main_results:
+  - declaration: QuantifyingDiscontinuity.theorem_1_1
+    file: QuantifyingDiscontinuity/ProjectiveSpace.lean
+    sorry_count: 0
   - declaration: QuantifyingDiscontinuity.theorem_1_2
     file: QuantifyingDiscontinuity/Coindex.lean
     sorry_count: 0
@@ -156,6 +161,9 @@ status:
   - declaration: QuantifyingDiscontinuity.lemma_4_8_two
     file: QuantifyingDiscontinuity/CriticalScale.lean
     sorry_count: 0
+  - declaration: QuantifyingDiscontinuity.lemma_4_8_one
+    file: QuantifyingDiscontinuity/CriticalScale.lean
+    sorry_count: 0
   - declaration: QuantifyingDiscontinuity.lemma_4_8_not_isPrimePow
     file: QuantifyingDiscontinuity/TverbergExistence.lean
     sorry_count: 0
@@ -195,16 +203,20 @@ review:
   status: agent-reviewed
   notes: >-
     The statements are compared with arXiv:2511.07636 version 3. Audit.lean and
-    lib/Audit/Discontinuity.lean and lib/Audit/AKSDeletedProduct.lean check the transitive
-    axioms. scripts/verify.sh builds with warnings as errors and replays the paper and its nine
-    shared modules through Lean’s kernel.
+    lib/Audit/Discontinuity.lean, lib/Audit/AKSDeletedProduct.lean,
+    lib/Audit/ProjectiveConf.lean and lib/Audit/TopObstruction.lean check the transitive
+    axioms. scripts/verify.sh builds with warnings as errors and replays the paper and its
+    thirty-two shared modules through Lean’s kernel.
 
 alignment:
   namespace: QuantifyingDiscontinuity
   statements:
   - source: Theorem 1.1
-    status: not-formalized
-    note: Needs the characteristic-class obstruction for real projective spaces.
+    lean: theorem_1_1
+    module: QuantifyingDiscontinuity/ProjectiveSpace.lean
+    status: proved
+    note: Through Theorem 3.3 and the Stiefel–Whitney height of the configuration space of two
+      points of ℝP^{2^k} (TopComb.ProjectiveConf.heightGE_conf₂_rp) instead of Corollary 3.4.
   - source: Theorem 1.2
     lean: theorem_1_2
     module: QuantifyingDiscontinuity/Coindex.lean
@@ -347,19 +359,14 @@ alignment:
     lean: proposition_4_7
     module: QuantifyingDiscontinuity/Tverberg.lean
     status: proved
-  - source: Proposition 4.7, existence for r not a prime power, d ≥ 2
+  - source: Proposition 4.7, existence for r not a prime power
     lean: proposition_4_7_exists
     module: QuantifyingDiscontinuity/TverbergExistence.lean
     status: proved
-  - source: Proposition 4.7, both directions, d ≥ 2
+  - source: Proposition 4.7, both directions
     lean: proposition_4_7_iff
     module: QuantifyingDiscontinuity/TverbergExistence.lean
     status: proved
-  - source: Proposition 4.7, existence for r not a prime power, d = 1
-    status: not-formalized
-    note: Needs Özaydin's construction by equivariant obstruction theory; the library's route
-      through the Avvakumov–Karasev–Skopenkov theorem gives maps to (ℝ²)^r minus the diagonal and
-      so covers d ≥ 2.
   - source: Lemma 4.8, lower bound
     lean: lemma_4_8_le
     module: QuantifyingDiscontinuity/Tverberg.lean
@@ -368,22 +375,26 @@ alignment:
     lean: lemma_4_8_two
     module: QuantifyingDiscontinuity/CriticalScale.lean
     status: proved
-  - source: Lemma 4.8, zero infimum attained at 0 for r not a prime power, d ≥ 2
+  - source: Lemma 4.8, d = 1
+    lean: lemma_4_8_one
+    module: QuantifyingDiscontinuity/CriticalScale.lean
+    status: proved
+    note: The map at the critical scale is the constant map at the uniform law on the r points
+      (e_i − 𝟙/r)/‖e_i − 𝟙/r‖ of S(W_r), which form a regular simplex permuted by 𝔖_r.
+  - source: Lemma 4.8, zero infimum attained at 0 for r not a prime power
     lean: lemma_4_8_not_isPrimePow
     module: QuantifyingDiscontinuity/TverbergExistence.lean
     status: proved
-  - source: Lemma 4.8, zero infimum for r not a prime power, d ≥ 2, infimum form
+  - source: Lemma 4.8, zero infimum for r not a prime power, infimum form
     lean: lemma_4_8_not_isPrimePow_sInf
     module: QuantifyingDiscontinuity/TverbergExistence.lean
     status: proved
-  - source: Lemma 4.8, zero infimum for r not a prime power, d = 1
+  - source: Lemma 4.8, equality for r ≥ 3 and d ≥ 2
     status: not-formalized
-    note: Rests on the existence half of Proposition 4.7 for d = 1, which needs Özaydin's
-      construction by equivariant obstruction theory.
-  - source: Lemma 4.8, equality for r ≥ 3
-    status: not-formalized
-    note: Needs equivariant obstruction theory and the homotopy type
-      of the thickening at the critical scale.
+    note: Needs the homotopy type of the thickening at the critical scale; the obstruction step
+      of the proof is Matoušek's Lemma 6.2.2, which the library proves in its simplicial and cell
+      forms (TopComb.GIndex.nonempty_equivariantMap_of_isConnBelow,
+      TopComb.CellAction.nonempty_equivariantMap_of_isConnBelow).
   - source: Definition 4.9
     lean: kappaR
     module: QuantifyingDiscontinuity/TverbergDefs.lean

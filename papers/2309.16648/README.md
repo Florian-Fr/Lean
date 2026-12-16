@@ -280,8 +280,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb/Manifold/FundamentalClassModTwo.lean`: `H_n(M; ℤ/2) ≅ ℤ/2`, from TauCeti's local
   homology of manifolds;
 * `TopComb/Riemannian/Jung/` (`Circumradius.lean`, `Euclidean.lean`, `Rauch.lean`,
-  `NormalBall.lean`, `FirstVariation.lean`, `Hinge.lean`, `SphereModel.lean`, `Dekster.lean`,
-  `DeksterPos.lean`, `ModelSpace.lean`, `ModelHinge.lean`, `DeksterModel.lean`): circumcenters,
+  `NormalBall.lean`, `FirstVariation.lean`, `Hinge.lean`, `Dekster.lean`, `ModelSpace.lean`,
+  `ModelHinge.lean`, `DeksterModel.lean`, `DeksterPos.lean`): circumcenters,
   the Euclidean Jung theorem, the Rauch bounds for the exponential map, the spherical and
   hyperbolic laws of cosines, the hinge comparison against the model spaces and Dekster's
   theorem, from TauCeti's Rauch comparison theorem;

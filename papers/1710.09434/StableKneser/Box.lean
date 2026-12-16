@@ -2,19 +2,19 @@ module
 
 public import TopComb.Kneser.CompleteBox
 public import TopComb.Volovikov.Representation
-public import TopComb.AKS.DeletedProduct
+public import TopComb.AKS.Ozaydin
 public import TopComb.Spaces.JoinLift
 
 /-!
 # The box-complex bound for chromatic numbers
 
 Lemma 5.1 for linear representation spheres, Theorem 5.2, and the chromatic, affine,
-prime-power nonexistence and (for `c ≥ 4`) existence assertions of Example 5.3 of
+prime-power nonexistence and (for `c ≥ 3`) existence assertions of Example 5.3 of
 arXiv:1710.09434, in join coordinates. The existence of a continuous `𝔖_r`-map for `r` not a
-prime power comes from the Avvakumov–Karasev–Skopenkov maps on the deleted product
-(`TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow`, target dimension at least `2`), lifted to
-the deleted join by `TopComb.exists_srMap_Sigma_of_Pi`, which raises the target dimension by
-one.
+prime power comes from Özaydin's existence theorem on the deleted product
+(`TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow_of_one_le`, target `W_r^{⊕d}` with `d ≥ 1`),
+lifted to the deleted join by `TopComb.exists_srMap_Sigma_of_Pi`, which raises the target
+dimension by one.
 Connectivity in degree `-1` is represented by nonemptiness through
 `TopologicalSpace.IsConnBelow`.
 -/
@@ -97,11 +97,11 @@ theorem sigmaSet_const_eq_J (r N : ℕ) : SigmaSet r N (fun _ => N) = J r N := b
   refine ⟨fun h => h.1, fun h => ⟨h, 1, fun i => ?_⟩⟩
   simpa using Finset.card_le_univ (supp (z i))
 
-/-- The existence assertion of Example 5.3 of arXiv:1710.09434, for `c ≥ 4`: if `r ≥ 2` is not
+/-- The existence assertion of Example 5.3 of arXiv:1710.09434, for `c ≥ 3`: if `r ≥ 2` is not
 a prime power (equivalently, `r` has two distinct prime divisors), the complete `r`-uniform
 hypergraph on `(r - 1) * (c - 1) + 1` vertices has a continuous `𝔖_r`-equivariant map from its
 box complex to `W_r^{⊕(c-1)} ∖ {0}`. -/
-theorem example_5_3_map {r c : ℕ} (hr : 2 ≤ r) (hnp : ¬ IsPrimePow r) (hc : 4 ≤ c) :
+theorem example_5_3_map {r c : ℕ} (hr : 2 ≤ r) (hnp : ¬ IsPrimePow r) (hc : 3 ≤ c) :
     ∃ f : (Fin r → Fin ((r - 1) * (c - 1) + 1) → ℝ) → (Fin r → Fin (c - 1) → ℝ),
       IsSrMap tupAct tupAct
         (boxSpace r {e : Finset (Fin ((r - 1) * (c - 1) + 1)) | e.card = r})
@@ -114,16 +114,17 @@ theorem example_5_3_map {r c : ℕ} (hr : 2 ≤ r) (hnp : ¬ IsPrimePow r) (hc :
   set N := (r - 1) * (c - 1)
   obtain ⟨e, he⟩ : ∃ e, c - 1 = e + 1 := ⟨c - 2, by omega⟩
   rw [he]
-  obtain ⟨g, hg⟩ := AKS.exists_srMap_X_Wne_of_not_isPrimePow (d := e) hr hnp (by omega) N N
+  obtain ⟨g, hg⟩ := AKS.exists_srMap_X_Wne_of_not_isPrimePow_of_one_le (d := e) hr hnp (by omega)
+    (le_of_eq (by show (r - 1) * (c - 1) = _; rw [he])) N
   rw [X_eq_PiSet] at hg
   obtain ⟨L, hL⟩ := exists_srMap_Sigma_of_Pi (by omega) hg
   rw [sigmaSet_const_eq_J] at hL
   exact ⟨L, hL⟩
 
-/-- Example 5.3 of arXiv:1710.09434 for `c ≥ 4`, both directions: for `r ≥ 2`, the box complex
+/-- Example 5.3 of arXiv:1710.09434 for `c ≥ 3`, both directions: for `r ≥ 2`, the box complex
 of the complete `r`-uniform hypergraph on `(r - 1) * (c - 1) + 1` vertices has a continuous
 `𝔖_r`-equivariant map to `W_r^{⊕(c-1)} ∖ {0}` if and only if `r` is not a prime power. -/
-theorem example_5_3_map_iff {r c : ℕ} (hr : 2 ≤ r) (hc : 4 ≤ c) :
+theorem example_5_3_map_iff {r c : ℕ} (hr : 2 ≤ r) (hc : 3 ≤ c) :
     (∃ f : (Fin r → Fin ((r - 1) * (c - 1) + 1) → ℝ) → (Fin r → Fin (c - 1) → ℝ),
       IsSrMap tupAct tupAct
         (boxSpace r {e : Finset (Fin ((r - 1) * (c - 1) + 1)) | e.card = r})

@@ -12,7 +12,8 @@ public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 # Singular cohomology and pullbacks
 
 `Postnikov.H X M n`, singular cohomology with coefficients in a module, the pullback
-`Postnikov.pull` along continuous maps, its functoriality and homotopy invariance, and
+`Postnikov.pull` along continuous maps, its functoriality (`pull_id`, `pull_comp`) and homotopy
+invariance, and
 `Postnikov.Surj r f`: `f` is surjective on cohomology up to degree `r`.
 
 From the formalization of arXiv:2609.10402 (`papers/2609.10402`):
@@ -31,6 +32,9 @@ def pull (f : C(X,Y)) (M : ModuleCat.{0} R) (n : ℕ) : H Y M n ⟶ H X M n := T
 theorem pull_comp (f : C(X,Y)) (g : C(Y,B)) (M : ModuleCat.{0} R) (n) (x : H B M n) :
     pull (g.comp f) M n x = pull f M n (pull g M n x) :=
   ConcreteCategory.congr_hom (TopCat.singularCohomologyMap_comp (TopCat.ofHom f) (TopCat.ofHom g) n) x
+theorem pull_id {M : ModuleCat.{0} R} {n : ℕ} (x : H X M n) :
+    pull (ContinuousMap.id X) M n x = x :=
+  ConcreteCategory.congr_hom (TopCat.singularCohomologyMap_id (TopCat.of X) n) x
 theorem pull_homotopic {f g : C(X,Y)} (h : f.Homotopic g) (M : ModuleCat.{0} R) (n) :
     pull f M n = pull g M n := by
   obtain ⟨F⟩ := h

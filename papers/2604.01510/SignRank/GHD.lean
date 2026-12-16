@@ -26,12 +26,12 @@ Section 4 of arXiv:2604.01510 and the main results of the introduction:
   `theorem_3_ratio`: `rank^±(GHD_k^n) ≥ (1 − 4√(log k / k))·2k` for `k ≥ 2`.
 
 Logarithms are natural. The paper proves Lemma 5 by showing that a subcomplex `VR^t(Q_n, k)` is
-`(t − 1)`-connected (Lemma 22, with the nerve lemmas 13 and 14). Here Lemma 5 is proved by an
-equivariant map from the `t`-skeleton of the cube `[-1, 1]ⁿ`, which is `(t − 1)`-connected by
-Lemma 18, to `|VR(Q_n, k)|`, sending each face `F` of the cube into the full subcomplex of
-`VR(Q_n, k)` on the vertices of `F` (`TopComb.HammingVR.coindexGE_of_connGE_carrier`); these
-subcomplexes are copies of `VR(Q_{dim F}, k)` and are `(dim F − 1)`-connected by the argument of
-Claim 23.
+`(t − 1)`-connected (Lemma 22, with the nerve lemmas 13 and 14; formalized in `Subcomplex.lean`).
+Here Lemma 5 is proved by an equivariant map from the `t`-skeleton of the cube `[-1, 1]ⁿ`, which is
+`(t − 1)`-connected by Lemma 18, to `|VR(Q_n, k)|`, sending each face `F` of the cube into the full
+subcomplex of `VR(Q_n, k)` on the vertices of `F` (`TopComb.HammingVR.coindexGE_of_connGE_carrier`);
+these subcomplexes are copies of `VR(Q_{dim F}, k)` and are `(dim F − 1)`-connected by the argument
+of Claim 23.
 -/
 
 noncomputable section

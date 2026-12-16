@@ -24,7 +24,9 @@ open Topology.RelCWComplex
 open scoped Pointwise
 
 /-- Dold's dimension obstruction for arbitrary nontrivial finite groups and the
-finite free CW targets used in the equivariant sampling argument. -/
+finite free CW targets used in the equivariant sampling argument. The same conclusion, for
+targets with a free cellular action and domains with any action, is
+`TopComb.CellAction.isEmpty_equivariantMap_of_cellular` (`CellAction/GIndex.lean`). -/
 theorem finite_cell_dold : CellDold := by
   classical
   intro G _ _ _ E _ _ _ _ d hd m Y _ _ hY f hf

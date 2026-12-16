@@ -3,10 +3,11 @@
 > F. Frick, P. Rajbhandari, *Geodesic complexity of the octahedron, and an algorithm for cut loci
 > on convex polyhedra*, [arXiv:2508.19362](https://arxiv.org/abs/2508.19362).
 
-This package formalizes Definitions 1.1–1.8, 2.1–2.4, 2.8 and 2.9, the lower bound of Theorem 2.1
-with Lemmas 2.1, 2.6 and 3.1, and the lower bound for the flat torus of Section 3.1, with other
-families of simplices, described under "Differences from the paper". The results not formalized
-are listed under "Not formalized".
+This package formalizes Definitions 1.1–1.8 and 2.1–2.9, the lower bound of Theorem 2.1 with
+Lemmas 2.1, 2.6 and 3.1, the unfolding of face walks of convex polyhedra and the convexity of
+property `⋆` (Lemmas 2.2 and 2.5), and the lower bound for the flat torus of Section 3.1, with
+other families of simplices, described under "Differences from the paper". The results not
+formalized are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -22,6 +23,8 @@ machine-readable form.
 | Theorem 2.1, planner form | `theorem_2_1_card` | [`Theorem21.lean`](GeodesicComplexity/Theorem21.lean) |
 | Theorem 2.1 | `theorem_2_1` | [`Theorem21.lean`](GeodesicComplexity/Theorem21.lean) |
 | Lemma 2.1 | `lemma_2_1` | [`SimplexEmbedding.lean`](GeodesicComplexity/SimplexEmbedding.lean) |
+| Lemma 2.2 | `lemma_2_2` | [`Unfolding.lean`](GeodesicComplexity/Unfolding.lean) |
+| Lemma 2.5 | `lemma_2_5` | [`StarConvex.lean`](GeodesicComplexity/StarConvex.lean) |
 | Definition 2.8, the Voronoi diagram covers `X` | `sUnion_voronoiDiagram`, `mem_voronoiCell_iff` | [`Voronoi.lean`](GeodesicComplexity/Voronoi.lean) |
 | Lemma 2.6 | `lemma_2_6` | [`Voronoi.lean`](GeodesicComplexity/Voronoi.lean) |
 | Section 3.1, geodesics of the flat torus | `FlatTorus.eq_segment`, `FlatTorus.segment_dist` | [`FlatTorus.lean`](GeodesicComplexity/FlatTorus.lean) |
@@ -31,12 +34,12 @@ machine-readable form.
 | Lemma 3.1 | `lemma_3_1` | [`Lemma31.lean`](GeodesicComplexity/Lemma31.lean) |
 
 **Not formalized:** Theorem 1.1 (the octahedron has geodesic complexity four), the tetrahedron
-bound of Section 3.2 and Appendices A–B, Lemmas 2.2–2.5, 2.7 and 2.8, Algorithms 1 and 2, and
-Definitions 2.5–2.7. They concern the intrinsic metric of the surfaces of convex polyhedra, their
-geodesics, unfoldings and cut loci, and the explicit regions and coordinates computed by the
-paper's implementation; neither Mathlib nor the library has a theory of geodesics on polyhedral
-surfaces. The upper bound `GC((S¹)ⁿ) = n` is cited (Cohen–Pruidze), and Conjectures
-C.1–C.4 are open.
+bound of Section 3.2 and Appendices A–B, and the explicit regions and coordinates computed by the
+paper's implementation; Lemmas 2.3 and 2.4 (geodesics on a polyhedral surface), Lemma 2.7 (the cut
+locus as a Voronoi diagram, cited from Agarwal et al.), Lemma 2.8 and Algorithms 1 and 2 (their
+correctness rests on Lemma 2.7). These belong to the formalization of polyhedral surfaces planned
+for Theorem 1.1; neither Mathlib nor the library has the intrinsic metric of these surfaces. The
+upper bound `GC((S¹)ⁿ) = n` is cited (Cohen–Pruidze), and Conjectures C.1–C.4 are open.
 
 ## Definitions
 
@@ -56,6 +59,11 @@ C.1–C.4 are open.
 | Definition 2.4, affine independence | `AffineIndependent` | [`Independent.lean`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/AffineSpace/Independent.lean) |
 | Simplex `Δ_i` and its embeddings | `Δ`, `EmbSimplex` | [`Defs.lean`](GeodesicComplexity/Defs.lean) |
 | Theorem 2.1 (c)(i), `F` is a face of `F′` | `IsFace`, `vertexMap` | [`Defs.lean`](GeodesicComplexity/Defs.lean) |
+| Convex polyhedron | `Convex.IsPolytope` | [`Zonotope.lean`](../../lib/Vendor/PaperLib/Geometry/Convex/Zonotope.lean) |
+| Faces and edges of a convex polyhedron | `IsPolygonFace`, `IsPolyhedronEdge` | [`Unfolding.lean`](GeodesicComplexity/Unfolding.lean) |
+| Definition 2.5, graph of faces, face walk, face path | `FacesAdjacent`, `IsFaceWalk`, `IsFacePath` | [`Unfolding.lean`](GeodesicComplexity/Unfolding.lean) |
+| Definition 2.6, walk unfolding and path unfolding | `IsWalkUnfolding`, `TopComb.HingeEmbedding` | [`Unfolding.lean`](GeodesicComplexity/Unfolding.lean), [`Convex/Unfolding.lean`](../../lib/TopComb/Convex/Unfolding.lean) |
+| Definition 2.7, property `⋆` | `HasStar`, `edgeImage` | [`StarConvex.lean`](GeodesicComplexity/StarConvex.lean) |
 | Definition 2.8, Voronoi cell and diagram | `voronoiCell`, `voronoiDiagram` | [`Voronoi.lean`](GeodesicComplexity/Voronoi.lean) |
 | Definition 2.9, cut locus and total cut locus | `cutLocus`, `totalCutLocus` | [`Defs.lean`](GeodesicComplexity/Defs.lean) |
 | Section 3.1, the flat torus `(S¹)ⁿ = ℝⁿ/ℤⁿ` | `FlatTorus`, `intLattice`, `FlatTorus.mk` | [`FlatTorus.lean`](GeodesicComplexity/FlatTorus.lean) |
@@ -91,6 +99,21 @@ where `vertexMap v : Δ i → Δ (i + 1)` is the affine map that sends the `b`-t
 metric. This reading is confirmed by the author. Hypothesis (b) says that for every geodesic
 `γ` with `π γ ∈ relint F` there is a GMPR `Γ` on `range F` with `Γ.Extends {γ}`.
 
+**Polyhedra, face walks and unfoldings.** A convex polyhedron is the convex hull of a finite
+subset of `ℝ³` (`EuclideanSpace ℝ (Fin 3)`), PaperLib's `Convex.IsPolytope`. Its (polygonal)
+faces are its faces in PaperLib's sense (`Convex.IsFace`, the exposed subsets: the points where a
+linear functional attains its maximum on `X`) of affine dimension 2 (`Convex.affineDim`), and its
+edges those of affine dimension 1. Two faces are joined in the graph of Definition 2.5
+(`FacesAdjacent`) if they are different and contain a common edge. A face walk `F 0, …, F n` is a
+map `Fin (n + 1) → Set ℝ³` whose terms are faces, consecutive terms joined; a face path is an
+injective face walk. In a walk unfolding (Definition 2.6), each `f i : F i → ℝ²` is an isometric
+embedding (`Isometry` of the subspace), and "`f|_{F_i ∪ F_{i+1}}` is a homeomorphism" is read as
+a homeomorphism onto its image: `TopComb.HingeEmbedding (F i) (F (i + 1)) (f i) (f (i + 1))` says
+that `f i` and `f (i + 1)` are the restrictions of one topological embedding of
+`F i ∪ F (i + 1)` into `ℝ²`. A path unfolding is a walk unfolding of a face path. In property `⋆`
+(Definition 2.7, `HasStar`), `P` is the segment `t ↦ lineMap (f p) (f q) t`, `t ∈ [0, 1]`, and
+`f(F_i ∩ F_{i+1})` is `edgeImage F f i (i + 1)`, the image under `f i`.
+
 **Voronoi cells.** `voronoiCell P p` is `{x | ∀ p' ∈ P, d(x, p) ≤ d(x, p')}` for a finite set
 `P`; for `p ∈ P` this is the printed `{x | d(x, p) = min_{p' ∈ P} d(x, p')}`
 (`mem_voronoiCell_iff`).
@@ -110,6 +133,22 @@ is the sup metric, which has other geodesics.) This choice of metric is confirme
 `FlatTorus.rnd` the coordinatewise rounding.
 
 ## Differences from the paper
+
+**Definition 2.6.** The paper writes a walk unfolding as one map on the union `F_0 ∪ … ∪ F_n`.
+In the formalization it is a family of isometric embeddings `f i : F i → ℝ²`, one for each term
+of the walk (`IsWalkUnfolding F f` with `f : ∀ i, F i → ℝ²`); consecutive maps glue to a
+homeomorphism of `F i ∪ F (i + 1)` onto its image. Equivalently, it is one map on the disjoint
+union of the terms. With one map on the union, a point common to two non-consecutive terms would
+need one image. Unfolding does not give that in general: for three faces of a regular tetrahedron
+at a vertex, the common edge of the first and the third face gets two images. Lemma 2.2
+(`lemma_2_2`) holds for the family. This reading is confirmed by the author.
+
+**Definition 2.7.** Property `⋆` is read in order along `P`, as Algorithm 1 tests it (`HasStar`):
+there are parameters `0 = c 0 ≤ c 1 ≤ ⋯ ≤ c (n + 1) = 1` such that the piece of `P` between
+`c i` and `c (i + 1)` lies in `f(F i)` and, for `i < n`, the breakpoint `c (i + 1)` lies on
+`f(F i ∩ F (i + 1))`. So `P` runs through `f(F_0), …, f(F_n)` in this order, with breakpoints on
+the shared edges, and conditions (a)–(c) hold with "path from … to …" taken along `P`. Lemma 2.5
+(`lemma_2_5`) is stated for this property. This reading is confirmed by the author.
 
 **Definition 2.8.** `sUnion_voronoiDiagram` states that the Voronoi diagram covers `X`. The
 statement assumes `P` nonempty, as the paper implicitly does. This convention is confirmed by the
@@ -136,6 +175,9 @@ conclusion `GC((S¹)ⁿ) ≥ n` is the same. This version is confirmed by the au
 | Motion planning rules are homotopy sections | `nonempty_motionPlanningRule_iff` | [`TopologicalComplexity.lean`](GeodesicComplexity/TopologicalComplexity.lean) |
 | Lemma 2.1 for a subset of any real normed space and every `k ≥ 0` | `lemma_2_1` | [`SimplexEmbedding.lean`](GeodesicComplexity/SimplexEmbedding.lean) |
 | The distance of the flat torus, coordinatewise | `FlatTorus.norm_mk`, `FlatTorus.norm_mk_eq_norm` | [`FlatTorus.lean`](GeodesicComplexity/FlatTorus.lean) |
+| Unfolding along an edge, faces of compact convex sets | `TopComb.existsUnique_hingeEmbedding` | [`Convex/Unfolding.lean`](../../lib/TopComb/Convex/Unfolding.lean) |
+| Unique walk unfoldings of sequences of sets | `existsUnique_walkUnfolding` | [`Unfolding.lean`](GeodesicComplexity/Unfolding.lean) |
+| `⋆` on the convex hull of points with `⋆` (Algorithm 1) | `hasStar_of_mem_convexHull` | [`StarConvex.lean`](GeodesicComplexity/StarConvex.lean) |
 
 **Generality of Theorem 2.1.** The paper states Theorem 2.1 for length spaces and partitions into
 locally compact sets (Definition 1.8). `theorem_2_1_card` holds for every metric space `X` and
@@ -149,6 +191,17 @@ extension is confirmed by the author.
 **Lemma 2.1.** The paper takes `Y` in a Euclidean space and `k, k' > 0`. `lemma_2_1` holds for a
 subset `Y` of any real normed space and assumes only `k' > 0`.
 
+**Unfolding along an edge.** `TopComb.existsUnique_hingeEmbedding` is the step of Lemma 2.2:
+for two different exposed subsets `A`, `B` of a compact convex set in a real inner product space,
+each spanning a plane, with at least two common points, every isometric embedding of `A` into a
+two-dimensional real inner product space extends by exactly one isometric embedding of `B` to a
+homeomorphism of `A ∪ B` onto its image. `existsUnique_walkUnfolding` derives Lemma 2.2 from it
+for any finite sequence of sets.
+
+**Algorithm 1.** The filter algorithm tests `⋆` only at the vertices of the convex polygon
+`C ∩ f(F_n)`. `hasStar_of_mem_convexHull` is this step: if every point of `V ⊆ F_n` has `⋆`, so
+has every point of the convex hull of `V`.
+
 **The flat torus.** `torus_planner_card` and `torus_GC` hold for every `n`, including `n = 0`
 (where they say that a planner has at least one set and `GC ≥ 0`).
 
@@ -159,7 +212,13 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 
 * from the vendored PaperLib: `PaperLib/Topology/Homotopy/SectionalCategory.lean`
   (`TauCeti.topologicalComplexityCount`, `TauCeti.hasHomotopySectionOn_freePathEndpoints_iff`),
-  with provenance in [`NOTICE`](../../lib/Vendor/PaperLib/NOTICE).
+  with provenance in [`NOTICE`](../../lib/Vendor/PaperLib/NOTICE);
+* from the vendored PaperLib: `Convex.IsPolytope`, `Convex.IsFace` and `Convex.affineDim`
+  (`PaperLib/Geometry/Convex/Zonotope.lean`, `PaperLib/Geometry/Convex/RegularPolytope.lean`,
+  `PaperLib/Analysis/PolyhedralBanach/Polytope.lean`);
+* [`TopComb/Convex/Unfolding.lean`](../../lib/TopComb/Convex/Unfolding.lean): unfolding a face
+  of a convex set along a common edge (`TopComb.HingeEmbedding`,
+  `TopComb.existsUnique_hingeEmbedding`, the step of Lemma 2.2), and `TopComb.isometry_lineMap`.
 
 Nothing else from the library is used.
 
@@ -189,6 +248,8 @@ GeodesicComplexity/Lemma31.lean                Lemma 3.1
 GeodesicComplexity/SimplexEmbedding.lean       Definition 2.3, Lemma 2.1
 GeodesicComplexity/FlatTorus.lean              the flat torus and its geodesics (Section 3.1)
 GeodesicComplexity/TorusBound.lean             the simplex families of Section 3.1, GC((S¹)ⁿ) ≥ n
+GeodesicComplexity/Unfolding.lean              Definitions 2.5, 2.6, Lemma 2.2 (unfoldings)
+GeodesicComplexity/StarConvex.lean             Definition 2.7, Lemma 2.5 (property ⋆)
 Audit.lean                                     statements and axiom checks
 scripts/verify.sh                              verification of this package
 ```

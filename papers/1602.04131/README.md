@@ -8,8 +8,9 @@ Theorems I, II and IV are formalized: Theorem I with Proposition 2.3 for `k = 1`
 its finite geometric form Theorem 5.4, Lemma 5.3 and the scale conventions of Remark 1.4, and
 Theorem IV with Proposition 6.2 and Theorem 6.3. The package also covers Definitions 1.1 and 1.2,
 the Euclidean geometry of Sections 2–4 (Lemma 2.2, Propositions 3.1, 3.2, 3.6 and 4.1 and Remarks
-3.4, 3.5, 4.2 and 4.3), Example 6.4, and Conjectures 7.1 and 7.2 as definitions. Other results
-are listed under "Not formalized".
+3.4, 3.5, 4.2 and 4.3), Lemma 5.1 and Theorem 5.2 on Rips complexes with infinite vertex sets,
+Lemma 6.1 on simple polygons, Example 6.4, and Conjectures 7.1 and 7.2 as definitions. Other
+results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -35,9 +36,15 @@ machine-readable form.
 | Proposition 4.1 | `proposition_4_1`, `proposition_4_1_zerothHomotopy` | [`Local.lean`](EuclideanRips/Local.lean) |
 | Remark 4.2 | `remark_4_2` | [`Local.lean`](EuclideanRips/Local.lean) |
 | Remark 4.3 | `remark_4_3` | [`Local.lean`](EuclideanRips/Local.lean) |
+| Lemma 5.1 | `lemma_5_1`, `isCrushing_starCrushing` | [`Infinite.lean`](EuclideanRips/Infinite.lean) |
+| Lemma 5.1, Hausmann (cited) | `TopComb.Rips.contractibleSpace_vietorisRipsComplex_of_isCrushing` | [`Rips/Hausmann.lean`](../../lib/TopComb/Rips/Hausmann.lean) |
+| Theorem 5.2 | `theorem_5_2`, `rips_space_model_of_stars` | [`Infinite.lean`](EuclideanRips/Infinite.lean) |
+| Theorem 5.2, Björner (cited) | `TopComb.Nerve.nonempty_homotopyEquiv_nerve_of_finite_cover` | [`Nerve/NerveLemma.lean`](../../lib/TopComb/Nerve/NerveLemma.lean) |
 | Lemma 5.3 | `lemma_5_3`, `lemma_5_3_of_nonempty` | [`StarConvex.lean`](EuclideanRips/StarConvex.lean) |
 | Theorem 5.4 | `theorem_5_4` | [`Main.lean`](EuclideanRips/Main.lean) |
 | Section 6, links of normal pseudomanifolds | `TopComb.Pseudomanifold.IsNormalPseudomanifold.link_singleton`, `isNormalPseudomanifold_linkPts` | [`Pseudomanifold/Normal.lean`](../../lib/TopComb/Combinatorics/Pseudomanifold/Normal.lean), [`Crosspolytope.lean`](EuclideanRips/Crosspolytope.lean) |
+| Section 6, Jordan curve theorem for polygons | `TopComb.Planar.IsSimplePolygon.jordan`, `TopComb.Planar.IsSimplePolygon.exists_isBounded_connectedComponentIn` | [`Planar/SimplePolygon.lean`](../../lib/TopComb/Planar/SimplePolygon.lean) |
+| Lemma 6.1 | `lemma_6_1` | [`Visibility.lean`](EuclideanRips/Visibility.lean) |
 | Proposition 6.2 | `proposition_6_2` | [`TheoremIV.lean`](EuclideanRips/TheoremIV.lean) |
 | Proposition 6.2, `\|X_v\| = 4` | `links_two` | [`Links.lean`](EuclideanRips/Links.lean) |
 | Theorem 6.3 | `theorem_6_3` | [`TheoremIV.lean`](EuclideanRips/TheoremIV.lean) |
@@ -48,9 +55,7 @@ machine-readable form.
 Dieck, of which Theorem I uses only the case `k = 1`; Remark 4.4, a configuration in `ℂ² = ℝ⁴` on
 which no other result depends; Theorem 1.3, the cited theorem of Chambers, de Silva, Erickson and
 Ghrist, which no formalized result uses; Theorem III, which requires the cited Dranishnikov–Repovš
-realization theorem for finitely presented groups; Lemma 5.1 and Theorem 5.2, which concern Rips
-complexes with infinite vertex sets; Lemma 6.1, a lemma on simple polygons that the formal proof
-of Proposition 6.2, by a different argument, does not need; Problem 7.3, an open question.
+realization theorem for finitely presented groups; Problem 7.3, an open question.
 
 ## Definitions
 
@@ -60,6 +65,8 @@ of Proposition 6.2, by a different argument, does not need; Problem 7.3, an open
 | Definition 1.2, shadow `S(X; r)` of a finite set | `shadow` | [`Shadow.lean`](EuclideanRips/Shadow.lean) |
 | Definition 1.2, projection `p` | `proj` | [`Shadow.lean`](EuclideanRips/Shadow.lean) |
 | Definition 1.2, projection onto the shadow | `projShadow` | [`Defs.lean`](EuclideanRips/Defs.lean) |
+| Section 5, Rips complex `R(F; r)` of an arbitrary set | `RipsSet` | [`NerveModel.lean`](EuclideanRips/NerveModel.lean) |
+| Lemma 5.1, crushing (Hausmann) | `TopComb.Rips.IsCrushing`, `starCrushing` | [`Rips/Hausmann.lean`](../../lib/TopComb/Rips/Hausmann.lean), [`Infinite.lean`](EuclideanRips/Infinite.lean) |
 | Remark 1.4, non-strict Rips complex | `RipsLE` | [`Scale.lean`](EuclideanRips/Scale.lean) |
 | Notation 2.1, `X^v` and `X_v` | `starPts`, `linkPts` | [`Shadow.lean`](EuclideanRips/Shadow.lean) |
 | Section 2, `0`- and `1`-connected maps | `TopComb.IsZeroConnected`, `TopComb.IsOneConnected` | [`Homotopy/Triad.lean`](../../lib/TopComb/Homotopy/Triad.lean) |
@@ -69,6 +76,7 @@ of Proposition 6.2, by a different argument, does not need; Problem 7.3, an open
 | Section 5, barycenter of a face | `faceBarycenter`, `coordBarycenter` | [`OpenStars.lean`](EuclideanRips/OpenStars.lean) |
 | Theorem 5.4, abstract complex of a geometric complex | `TopComb.vertexComplex` | [`PLMfd/Geometric.lean`](../../lib/TopComb/PLMfd/Geometric.lean) |
 | Section 6, normal pseudomanifold | `TopComb.Pseudomanifold.IsNormalPseudomanifold` | [`Pseudomanifold/Normal.lean`](../../lib/TopComb/Combinatorics/Pseudomanifold/Normal.lean) |
+| Section 6, simple polygon, its edges | `TopComb.Planar.IsSimplePolygon`, `TopComb.Planar.polygon`, `TopComb.Planar.edge` | [`Planar/SimplePolygon.lean`](../../lib/TopComb/Planar/SimplePolygon.lean) |
 | Section 6, boundary `O_d` of the crosspolytope | `TopComb.Nerve.crossBoundary` | [`Nerve/Models.lean`](../../lib/TopComb/Nerve/Models.lean) |
 | Example 6.4, regular polygon | `regularPolygon`, `polygonPoint`, `crossVertex` | [`Polygon.lean`](EuclideanRips/Polygon.lean) |
 | Conjecture 7.1 | `Conjecture_7_1` | [`Defs.lean`](EuclideanRips/Defs.lean) |
@@ -78,6 +86,17 @@ of Proposition 6.2, by a different argument, does not need; Problem 7.3, an open
 nonempty subsets of the finite set `X` with pairwise distances below `r`. At positive scale,
 `mem_Rips_iff` includes equal pairs and agrees with the paper's diameter convention.
 `Nerve.Poly` is the geometric realization of a precomplex, including one with unused vertices.
+`RipsSet F r` is the Rips complex of an arbitrary subset `F`, possibly infinite: its faces are
+the nonempty finite subsets of `F` with pairwise distances below `r`; for finite `X`,
+`RipsSet X r = Rips X r` (`RipsSet_coe`). `R(|K|; ε)` is `RipsSet L.space ε`. Realizations carry
+the weak topology: a set is closed when it meets every closed simplex in a closed set.
+
+**Crushings.** `Rips.IsCrushing H o` (in the library) says that `H : X × [0, 1] → X` is a homotopy
+from the constant map at `o` (time `0`) to the identity (time `1`) along which the distance of any
+two points does not decrease in time, as in the proof of Lemma 5.1. Hausmann's crushings to `o`
+run in the opposite direction of time and also fix `o`; `IsCrushing` does not require
+`H(o, t) = o`, so the library's form of Hausmann's theorem has a weaker hypothesis.
+`starCrushing` is the linear homotopy `h(x, t) = t x + (1 − t) o` of a set star-shaped about `o`.
 
 **Shadows.** `shadow X r` is the union of the convex hulls of the faces of `Rips X r`. The
 projection `proj X r` sends a point of `Nerve.Poly (Rips X r)` with barycentric coordinates `x_v`
@@ -94,6 +113,16 @@ every basepoint; `IsZeroConnected f` is surjectivity on path components. These a
 two faces with `d + 1` vertices), together with the library's `IsConnectedComplex K` (`K` has a
 vertex and any two vertices are joined by a path of edges) and `HasConnectedLinks K d` (the link
 of every face with at most `d − 1` vertices is connected).
+
+**Simple polygons.** For `p : Fin n → ℝ²`, `polygon p` is the union of the edges
+`edge p i = [p i, p (i + 1)]`, indices mod `n`. `IsSimplePolygon p` requires `n ≥ 3`, pairwise
+distinct vertices `p i`, and that two distinct edges meet only in common vertices. Consecutive
+edges may be collinear; the vertices are the given points `p i`. A point `v` is
+outside or on the polygon if it lies on it or its component in the complement is unbounded; by
+the Jordan curve theorem (`IsSimplePolygon.jordan`, from the vendored PaperLib theorem for
+`O`-arcs) the complement has exactly one bounded and one unbounded component. In `lemma_6_1` the
+hypothesis on rays reads: for every vertex `p j ≠ v`, a point `v + t • (p j - v)` with `t ≥ 0` on
+the polygon has `t ≤ 1`.
 
 **Open stars.** `openStar L σ` consists of the points of `L.space` whose barycentric coordinates
 at all vertices of `σ` are positive. The barycentric map identifies the coordinate realization
@@ -142,6 +171,15 @@ pointwise form used in the proof: every point of `S(X^v) ∩ S(X − v)` is join
 set to a point of `S(X_v)` (the inclusion is `shadow_linkPts_subset`). Both hold in every
 finite-dimensional real inner product space of dimension at most `3` and for every point `v`.
 
+**Lemma 5.1.** The paper states the lemma for a bounded star-shaped set in `ℝⁿ`. `lemma_5_1`
+holds in every real normed space and does not assume `F` bounded. As `lemma_5_3_of_nonempty`, it
+assumes `F` nonempty, since Mathlib's `StarConvex` admits the empty set. This convention is
+confirmed by the author.
+
+**Theorem 5.2.** As in Theorem 5.4, `theorem_5_2` takes a geometric simplicial complex `L` with
+finitely many faces, here in any real normed space, and represents its abstract realization by
+`Nerve.Poly (vertexComplex L)`.
+
 **Lemma 5.3.** Mathlib's `StarConvex` admits the empty set; `lemma_5_3_of_nonempty` assumes `F`
 nonempty, as star-shaped sets in the paper are. `lemma_5_3` assumes instead that `X` is
 nonempty. This convention is confirmed by the author.
@@ -154,8 +192,7 @@ by the author.
 **Proposition 6.2.** The paper assumes, for a finite `X ⊆ ℝ²`, that `R(X)` is homeomorphic to a
 surface without boundary, and concludes that `|X| = 6` and `R(X)` is the boundary of the
 octahedron. `proposition_6_2` has the same conclusion and assumes that `R(X)` is a 2-dimensional
-normal pseudomanifold. This reading is confirmed by the
-author.
+normal pseudomanifold. This reading is confirmed by the author.
 
 **Theorem 6.3.** The proof cites Deza et al. for the statement "the only complex in which all
 vertex links are isomorphic to `O_{d−1}` is `O_d`". `exists_crossBoundary_of_links` states it for
@@ -178,10 +215,16 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 [TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
 
 * `TopComb.Homotopy.Triad`, especially `IsOneConnected` and `isOneConnected_of_triad_convexCover`;
+* `TopComb.Planar.SimplePolygon`, especially `IsSimplePolygon`, `IsSimplePolygon.isOArc` and
+  `IsSimplePolygon.exists_isBounded_connectedComponentIn`;
 * `TopComb.Combinatorics.Pseudomanifold.Normal`, especially `IsNormalPseudomanifold` and
   `IsNormalPseudomanifold.link_singleton`, built on `IsConnectedComplex` and `HasConnectedLinks`;
 * `TopComb.Nerve.Gluing`, especially `Nerve.contractibleSpace_of_deletion_dominated`;
-* `TopComb.Nerve.NerveLemma`, especially `Nerve.nonempty_homotopyEquiv_nerve`;
+* `TopComb.Nerve.NerveLemma`, especially `Nerve.nonempty_homotopyEquiv_nerve_of_finite_cover`;
+* `TopComb.Rips.Hausmann`, especially `Rips.contractibleSpace_vietorisRipsComplex_of_isCrushing`,
+  and `TopComb.Connectivity.CompactSubsets`, especially
+  `contractibleSpace_of_isCompact_subset_nullhomotopic`, with TauCeti's Whitehead theorem, CW
+  structure on weak realizations and compact subsets of weak realizations;
 * `TopComb.Nerve.Models` and `TopComb.Nerve.Polyhedron`, especially `Nerve.crossBoundary` and
   `Nerve.relabelHomeomorph`;
 * `TopComb.PLMfd.Geometric`, especially `vertexComplex`, `baryMap`, `injOn_baryMap` and
@@ -192,9 +235,11 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   theorem and affine bases;
 * Mathlib's fundamental groups, path homotopies, complex arguments and cycle graphs
   (`SimpleGraph.IsCycles`);
-* the vendored PaperLib closed weak pseudomanifolds;
+* the vendored PaperLib closed weak pseudomanifolds and the PaperLib Jordan curve theorem for
+  `O`-arcs in the plane, through the library;
 * the vendored PaperLib definition of a nerve and its face criterion, through the library's
-  nerve lemma; see [`NOTICE`](../../lib/Vendor/PaperLib/NOTICE).
+  nerve lemma, and its Vietoris–Rips complexes (`vietorisRipsComplex`); see
+  [`NOTICE`](../../lib/Vendor/PaperLib/NOTICE).
 
 ## Building and checking
 
@@ -206,7 +251,9 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
-of this package through Lean's kernel with `leanchecker`.
+of this package through Lean's kernel with `leanchecker`. It also runs the library audit
+[`Audit/Hausmann.lean`](../../lib/Audit/Hausmann.lean) and replays `TopComb.Nerve.FiberLemma`,
+`TopComb.Nerve.NerveLemma`, `TopComb.Connectivity.CompactSubsets` and `TopComb.Rips.Hausmann`.
 [`verification.log`](verification.log) is the output of a run.
 
 ## Layout
@@ -217,8 +264,9 @@ EuclideanRips/Scale.lean          strict and non-strict scales; homotheties
 EuclideanRips/StarConvex.lean     dense samples of bounded star-shaped sets
 EuclideanRips/OpenStars.lean      coordinate stars and their geometry
 EuclideanRips/Sampling.lean       finite samples and Lebesgue numbers
-EuclideanRips/NerveModel.lean     the nerve of sampled vertex stars
+EuclideanRips/NerveModel.lean     Rips complexes of arbitrary sets; the nerve of vertex stars
 EuclideanRips/Main.lean           Theorem 5.4 and Theorem II
+EuclideanRips/Infinite.lean       infinite vertex sets: Lemma 5.1 and Theorem 5.2
 EuclideanRips/Shadow.lean         shadows, the projection and Lemma 2.2
 EuclideanRips/Apex.lean           apexes: Propositions 3.1 and 3.2, Remarks 3.4 and 3.5
 EuclideanRips/Tetrahedra.lean     intersecting tetrahedra: Proposition 3.6
@@ -235,6 +283,7 @@ EuclideanRips/LinkCycle.lean      the link of a vertex as a cycle
 EuclideanRips/Crossing.lean       rays meeting the sides of a triangle
 EuclideanRips/LinkParity.lean     parity of the link edges met by a ray
 EuclideanRips/Links.lean          the links are squares
+EuclideanRips/Visibility.lean     visibility in simple polygons: Lemma 6.1
 EuclideanRips/TheoremIV.lean      Proposition 6.2, Theorem 6.3, Theorem IV
 Audit.lean                        statements and axiom checks
 scripts/verify.sh                 verification of this package

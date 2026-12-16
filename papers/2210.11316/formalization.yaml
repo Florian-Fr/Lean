@@ -6,7 +6,8 @@ project:
     the double cover between them, the connectivity of Z̃(G(n, n^{-α})), Garland's method, spectral
     gaps of random graphs and of bipartite expanders, the rational Hurewicz theorem, the vanishing
     of the rational homology of Z̃(G(n, n^{-α})) in degrees 2d − 1 and 2d with the rational
-    homotopy groups below, and the face numbers and top homology of Z̃(G(n, n^{-α})).
+    homotopy groups below, the face numbers, and the simplicial and singular homology of
+    Z̃(G(n, n^{-α})) and Z(G(n, n^{-α})).
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -181,6 +182,18 @@ status:
   - declaration: RandomInvolution.theorem_1_4
     file: RandomInvolution/ZHomology.lean
     sorry_count: 0
+  - declaration: RandomInvolution.theorem_1_4_singular
+    file: RandomInvolution/ZSingularHomology.lean
+    sorry_count: 0
+  - declaration: RandomInvolution.zpointsHomeomorphRealization
+    file: RandomInvolution/ZSingularHomology.lean
+    sorry_count: 0
+  - declaration: RandomInvolution.subsingleton_homology_Z_iff_hZero
+    file: RandomInvolution/ZSingularHomology.lean
+    sorry_count: 0
+  - declaration: RandomInvolution.subsingleton_homology_Z_iff_hZero_of_pos
+    file: RandomInvolution/ZSingularHomology.lean
+    sorry_count: 0
   - declaration: RandomInvolution.theorem_28_lower_Z
     file: RandomInvolution/ZHomology.lean
     sorry_count: 0
@@ -217,6 +230,9 @@ status:
   - declaration: RandomInvolution.theorem_26_not_hZero
     file: RandomInvolution/LinkedConesRandom.lean
     sorry_count: 0
+  - declaration: RandomInvolution.theorem_26_not_hZero_singular
+    file: RandomInvolution/ZSingularConsequences.lean
+    sorry_count: 0
   - declaration: RandomInvolution.lemma_18_connected
     file: RandomInvolution/TwoParameter.lean
     sorry_count: 0
@@ -234,6 +250,12 @@ status:
     sorry_count: 0
   - declaration: RandomInvolution.theorem_26_large
     file: RandomInvolution/Theorem26Weak.lean
+    sorry_count: 0
+  - declaration: RandomInvolution.theorem_26_weak_singular
+    file: RandomInvolution/ZSingularConsequences.lean
+    sorry_count: 0
+  - declaration: RandomInvolution.theorem_26_large_singular
+    file: RandomInvolution/ZSingularConsequences.lean
     sorry_count: 0
   - declaration: TopComb.RandomGraph.whp_hZero_induced
     file: ../../lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean
@@ -307,6 +329,10 @@ automation:
     framework: Claude Code
     tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the
       build, an axiom audit and a kernel replay.
+  - method: agent
+    framework: Codex
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the
+      build, an axiom audit and a kernel replay.
   notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
 fidelity:
   divergences: >-
@@ -317,36 +343,34 @@ fidelity:
     The statements with high probability of Theorems 1, 3 and 9 and Corollary 5 assume
     0 < α < 1/d in place of 1/(d + 1) < α < 1/d, and Lemmas 16, 24, 25 and Theorem 17 assume
     α > 0, as the paper implicitly does; this convention is confirmed by the author. Theorems
-    1 (4) and 9 (4) are stated for reduced simplicial homology over ℚ and ℤ, and Theorem 9 (4) also
-    for the singular homology of |Z̃(G)|; Theorem 1 (4) for Z(G) in simplicial homology only is
-    confirmed by the author. Theorem 6 is formalized without the connectedness of the links, with
-    the variational spectral gap and reduced homology; the printed "second-largest eigenvalue" is
-    read as the second smallest, a reading confirmed by the author. Lemma 12 reads path-connected
-    as nonempty and path-connected (confirmed); lemma_12_exact has the printed hypothesis on sets
-    of exactly 2d + 1 vertices and assumes in addition |V| ≥ 2d + 1, which the statement needs
-    (for d = 3 and the edgeless graph on 5 vertices Z̃(G) is K_{5,5} minus a perfect matching);
-    this correction is confirmed by the author. lemma_12 assumes common neighbours for sets of at
-    most 2d + 1 vertices and allows d = 0. Theorem 13 (Björner's nerve theorem) is formalized in
-    the case used (TopComb.isConnBelow_poly_biSup_of_antiRel in lib), and Theorem 22 with explicit
-    constants and a separate diagonal bound; these versions are confirmed by the author. Lemma 18 is
-    formalized under
-    the hypothesis n p₀ p₁ ≥ n^c for some c > 0, which holds in every application in the paper,
-    with failure probability n^{-ω(1)}; this version is confirmed by the author. Spectral gaps are
-    read as TopComb.Spectral.HasGap, which ignores isolated vertices and holds for an edgeless
-    graph, so lemma_18, lemma_24 and lemma_25 do not assert connectedness or nonemptiness; this
-    reading is confirmed by the author. Corollary 19 is not stated; the proof of Lemma 21 applies
-    its argument to the links that occur (confirmed). Theorem 23's numerator C ε log(K/ε) + C is
-    read as C ε (log(K/ε) + 1), a reading confirmed by the author. Lemma 27 assumes in addition
-    that Σ_f = Σ_{f ∪ {v}}, with the separation taken in a fixed graph G; the printed statement
-    needs this hypothesis, as the path 0 – 1 – 2 with the free pair ({0}, {0, 1}) of its clique
-    complex shows (lemma_27_example). This correction is confirmed by the author. Theorem 28 is
-    proved with high probability, where the paper prints with overwhelming probability, with
-    f_i ≫ f_{i−1} read as n^γ f_{i−1} ≤ f_i for every γ below the exponent gap (confirmed); its
-    second part assumes in addition α (⌈i/2⌉ − 1) < 2, which holds for i = 2d + 2. In Section 8,
-    m ≈ n^{1−ε} is read as ⌊n^{1−ε}⌋, e(U, B) in Claim 30 as e(U, V), exp(−o(n)) as at least
-    e^{−cn} for every c > 0, and the first question as integer vanishing in degrees at most
-    2d − 2 and 2d; these readings are confirmed by the author. Faces are nonempty sets; see
-    README.md for the encoding of the complexes and their realizations.
+    1 (4) and 9 (4) are stated for singular homology and for reduced simplicial homology over ℚ and
+    ℤ, with the printed range and also for d = 0. Theorem 6 is formalized without the connectedness
+    of the links, with the variational spectral gap and reduced homology; the printed
+    "second-largest eigenvalue" is read as the second smallest, a reading confirmed by the author.
+    Lemma 12 reads path-connected as nonempty and path-connected (confirmed); lemma_12_exact has the
+    printed hypothesis on sets of exactly 2d + 1 vertices and assumes in addition |V| ≥ 2d + 1,
+    which the statement needs (for d = 3 and the edgeless graph on 5 vertices Z̃(G) is K_{5,5}
+    minus a perfect matching); this correction is confirmed by the author. lemma_12 assumes common
+    neighbours for sets of at most 2d + 1 vertices and allows d = 0. Theorem 13 (Björner's nerve
+    theorem) is formalized in the case used (TopComb.isConnBelow_poly_biSup_of_antiRel in lib), and
+    Theorem 22 with explicit constants and a separate diagonal bound; these versions are confirmed
+    by the author. Lemma 18 is formalized under the hypothesis n p₀ p₁ ≥ n^c for some c > 0, which
+    holds in every application in the paper, with failure probability n^{-ω(1)}; this version is
+    confirmed by the author. Spectral gaps are read as TopComb.Spectral.HasGap, which ignores
+    isolated vertices and holds for an edgeless graph, so lemma_18, lemma_24 and lemma_25 do not
+    assert connectedness or nonemptiness; this reading is confirmed by the author. Corollary 19 is
+    not stated; the proof of Lemma 21 applies its argument to the links that occur (confirmed).
+    Theorem 23's numerator C ε log(K/ε) + C is read as C ε (log(K/ε) + 1), a reading confirmed by
+    the author. Lemma 27 assumes in addition that Σ_f = Σ_{f ∪ {v}}, with the separation taken in a
+    fixed graph G; the printed statement needs this hypothesis, as the path 0 – 1 – 2 with the free
+    pair ({0}, {0, 1}) of its clique complex shows (lemma_27_example). This correction is confirmed
+    by the author. Theorem 28 is proved with high probability, where the paper prints with
+    overwhelming probability, with f_i ≫ f_{i−1} read as n^γ f_{i−1} ≤ f_i for every γ below the
+    exponent gap (confirmed); its second part assumes in addition α (⌈i/2⌉ − 1) < 2, which holds
+    for i = 2d + 2. In Section 8, m ≈ n^{1−ε} is read as ⌊n^{1−ε}⌋, e(U, B) in Claim 30 as
+    e(U, V), exp(−o(n)) as at least e^{−cn} for every c > 0, and the first question as integer
+    vanishing in degrees at most 2d − 2 and 2d; these readings are confirmed by the author. Faces
+    are nonempty sets; see README.md for the encoding of the complexes and their realizations.
 review:
   status: agent-reviewed
   notes: The statements were compared against arXiv v1. Audit.lean checks the transitive axioms
@@ -489,11 +513,20 @@ alignment:
       ordered lexicographically (theorem_9_4), and singular homology of |Z̃(G)| over ℚ and ℤ
       (theorem_9_4_singular); also for d = 0.
   - source: Theorem 1 (4)
-    lean: theorem_1_4, faceCount_eq_two_mul
-    module: RandomInvolution/ZHomology.lean
+    lean: theorem_1_4, theorem_1_4_singular, faceCount_eq_two_mul
+    module: RandomInvolution/ZHomology.lean, RandomInvolution/ZSingularHomology.lean
     status: proved
-    note: Reduced simplicial homology of the face family of Z(G) over ℚ and ℤ (confirmed by the
-      author); also for d = 0.
+    note: Singular homology of |Z(G)| over ℚ and ℤ (theorem_1_4_singular, through
+      subsingleton_homology_Z_iff_hZero) and reduced simplicial homology of the face family of Z(G)
+      over ℚ and ℤ (theorem_1_4); the printed range, also for d = 0.
+  - source: Realization and simplicial–singular comparison for Z(G)
+    lean: zCx, cxFaces_zCx, Zpoints_eq_range, zpointsHomeomorphRealization,
+      subsingleton_homology_Z_iff_hZero, subsingleton_homology_Z_iff_hZero_of_pos
+    module: RandomInvolution/ZSingularHomology.lean
+    status: proved
+    note: The coordinate model Zpoints G is homeomorphic to the realization of zCx G.
+      For every commutative ring and every positive degree, singular homology vanishes exactly
+      when the reduced simplicial homology encoded by SetChain.HZero does.
   - source: Section 1, examples Z(C₅) and Z(K₆ ∖ C₅)
     lean: zfaces_cycleGraph_five, zfaces_k6MinusC5
     module: RandomInvolution/Examples.lean
@@ -525,16 +558,19 @@ alignment:
     note: Positive answer, through Garland's method (theorem_17_hZero for α < 1/d); beyond the
       paper.
   - source: Two cones over cross-polytope boundaries with adjacent apexes, P_d (beyond the paper)
-    lean: theorem_26_not_hZero, whp_goodCopy, not_hZero_of_goodCopy, theorem_26_example,
+    lean: theorem_26_not_hZero, theorem_26_not_hZero_singular, whp_goodCopy,
+      not_hZero_of_goodCopy, theorem_26_example,
       linkedCones_balanced, TopComb.RandomGraph.whp_exists_induced_free
     module: RandomInvolution/LinkedCones.lean, RandomInvolution/LinkedConesRandom.lean,
+      RandomInvolution/ZSingularConsequences.lean,
       ../../lib/TopComb/Probability/RandomGraph/InducedCopies.lean
     status: proved
     note: For d ≥ 0 and 1/(d + 1) < α < (4d + 6)/(4d² + 8d + 5), with high probability
       H̃_{2d+2}(Z̃(G); R) ≠ 0 and H̃_{2d+2}(Z(G); R) ≠ 0 for G ∼ G(n, n^{-α}) and every nonzero
       commutative ring R (theorem_26_not_hZero), through a good copy of P_d (whp_goodCopy, from
       the balance linkedCones_balanced and whp_exists_induced_free; not_hZero_of_goodCopy); the
-      clique complex of P_d collapses to a point (theorem_26_example).
+      clique complex of P_d collapses to a point (theorem_26_example). The same nonvanishing
+      holds for singular homology of both realizations (theorem_26_not_hZero_singular).
   - source: Theorem 2 (5) (Kahle)
     lean: theorem_2_5, TopComb.RandomGraph.whp_hZero_induced
     module: RandomInvolution/Theorem26Weak.lean,
@@ -544,15 +580,19 @@ alignment:
       integer coefficients. whp_hZero_induced gives the same vanishing for every induced
       subcomplex X[W], from two first-moment estimates (a homological form of Malen's theorem).
   - source: Vanishing of H_k(Z̃(G); ℤ) and H_k(Z(G); ℤ) in high degrees (beyond the paper)
-    lean: theorem_26_weak, theorem_26_large, hZero_of_hereditary, TopComb.SetChain.hZero_sepFaces,
+    lean: theorem_26_weak, theorem_26_large, theorem_26_weak_singular, theorem_26_large_singular,
+      hZero_of_hereditary, TopComb.SetChain.hZero_sepFaces,
       TopComb.SetChain.hZero_cliqueFaces_of_strongClass
     module: RandomInvolution/Theorem26Weak.lean,
+      RandomInvolution/ZSingularConsequences.lean,
       ../../lib/TopComb/Simplicial/Homology/FlagVanishing.lean
     status: proved
     note: For d ≥ 0 and α > 1/(d + 1), with high probability H̃_k(Z̃(G); ℤ) = H̃_k(Z(G); ℤ) = 0 for
       all k ≥ 3d + 3 (theorem_26_weak); for d ≥ 1 and α > max(1/d, 2/(d + 2)) for all
       k ≥ 2d + 2 (theorem_26_large). Deterministic core hZero_of_hereditary, for vanishing
       homology of all induced subcomplexes and clique number at most ω, in degrees ≥ ω + d + 1.
+      The same degree and parameter ranges hold for integer singular homology of both
+      realizations (theorem_26_weak_singular, theorem_26_large_singular).
   - source: Two questions on the degrees of vanishing for α > 1/(d + 1) (beyond the paper)
     lean: QuestionTheorem26Upper, QuestionTheorem26Shift
     module: RandomInvolution/OpenProblems.lean

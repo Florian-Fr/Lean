@@ -2,9 +2,16 @@ module
 
 public import CompactTransformationGroups.Basic
 public import CompactTransformationGroups.Chapter0
+public import CompactTransformationGroups.Chapter0Section4
+public import CompactTransformationGroups.Chapter0Section5
 public import CompactTransformationGroups.Chapter0Section6
 public import CompactTransformationGroups.ChapterI
 public import CompactTransformationGroups.ChapterII
+public import CompactTransformationGroups.ChapterIISection5
+public import CompactTransformationGroups.ChapterIISection6
+public import CompactTransformationGroups.ChapterIISection7
+public import CompactTransformationGroups.ChapterIISection8
+public import CompactTransformationGroups.ChapterIISection9
 public import CompactTransformationGroups.ChapterIII.Section1
 public import CompactTransformationGroups.ChapterIII.Section2
 public import CompactTransformationGroups.ChapterIII.Section3

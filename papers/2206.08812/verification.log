@@ -1,7 +1,7 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [8950/8956] Built VietorisThickening.Separable (1.8s)
-Build completed successfully (8956 jobs).
+✔ [8948/8958] Built VietorisThickening.OpenCover (3.7s)
+Build completed successfully (8958 jobs).
 Declarations and transitive axioms
 VietorisThickening.vietorisComplex.{u_1, u_2} {X : Type u_1} {ι : Type u_2} (U : ι → Set X) (hU : ⋃ i, U i = Set.univ) :
   AbstractSimplicialComplex X
@@ -26,14 +26,19 @@ VietorisThickening.IsPumpingFamily.{u_1, u_2} {X : Type u_1} {ι : Type u_2} [Me
   (hU : ⋃ i, U i = Set.univ) (p : ℝ) (V : ι → Set (TopComb.FiniteProbability X)) : Prop
 VietorisThickening.massGt.{u_1, u_2} {X : Type u_1} {ι : Type u_2} (U : ι → Set X) (hU : ⋃ i, U i = Set.univ) (p : ℝ)
   (i : ι) : Set (TopComb.FiniteProbability X)
-VietorisThickening.mTildeStage.{u_1} {X : Type u_1} [MetricSpace X] (Th : Set (TopComb.FiniteProbability X)) {Y : Set X}
-  (hY : IsOpen Y) (p : ℝ) : ℕ → Set (TopComb.FiniteProbability X)
-VietorisThickening.mTilde.{u_1} {X : Type u_1} [MetricSpace X] (Th : Set (TopComb.FiniteProbability X)) {Y : Set X}
-  (hY : IsOpen Y) (p : ℝ) : Set (TopComb.FiniteProbability X)
+VietorisThickening.IsAdmissibleRadius.{u_1} {X : Type u_1} [MetricSpace X] (Y : Set X) (p : ℝ)
+  (r : TopComb.FiniteProbability X → ℝ) : Prop
+VietorisThickening.tildeRadius.{u_1} {X : Type u_1} [MetricSpace X] {Y : Set X} (hY : IsOpen Y) (p : ℝ)
+  (μ : TopComb.FiniteProbability X) : ℝ
+VietorisThickening.mTildeStage.{u_1} {X : Type u_1} [MetricSpace X] (Th : Set (TopComb.FiniteProbability X)) (Y : Set X)
+  (r : TopComb.FiniteProbability X → ℝ) : ℕ → Set (TopComb.FiniteProbability X)
+VietorisThickening.mTilde.{u_1} {X : Type u_1} [MetricSpace X] (Th : Set (TopComb.FiniteProbability X)) (Y : Set X)
+  (r : TopComb.FiniteProbability X → ℝ) : Set (TopComb.FiniteProbability X)
 VietorisThickening.mTildeCover.{u_1, u_2} {X : Type u_1} {ι : Type u_2} [MetricSpace X] (U : ι → Set X)
-  (hU : ⋃ i, U i = Set.univ) (hUo : ∀ (i : ι), IsOpen (U i)) (p : ℝ) (i : ι) : Set (TopComb.FiniteProbability X)
+  (hU : ⋃ i, U i = Set.univ) (r : ι → TopComb.FiniteProbability X → ℝ) (i : ι) : Set (TopComb.FiniteProbability X)
 VietorisThickening.mTildeOpen.{u_1, u_2} {X : Type u_1} {ι : Type u_2} [MetricSpace X] (U : ι → Set X)
-  (hU : ⋃ i, U i = Set.univ) (hUo : ∀ (i : ι), IsOpen (U i)) (p : ℝ) (i : ι) : Set (VietorisThickening.Thickening U hU)
+  (hU : ⋃ i, U i = Set.univ) (r : ι → TopComb.FiniteProbability X → ℝ) (i : ι) :
+  Set (VietorisThickening.Thickening U hU)
 VietorisThickening.vietorisComplex_ripsCover.{u_1} {X : Type u_1} [MetricSpace X] {r : ℝ} (hr : 0 < r) :
   VietorisThickening.vietorisComplex (VietorisThickening.ripsCover X r) ⋯ = TopComb.vietorisRipsLtComplex X hr
 VietorisThickening.uniformlyBounded_ripsCover.{u_1} {X : Type u_1} [MetricSpace X] (r : ℝ) :
@@ -95,30 +100,55 @@ VietorisThickening.isPumpingFamily_massGt.{u_1, u_2} {X : Type u_1} {ι : Type u
   {hU : ⋃ i, U i = Set.univ} (hUo : ∀ (i : ι), IsOpen (U i)) {p : ℝ} (hp1 : p < 1) :
   VietorisThickening.IsPumpingFamily U hU p (VietorisThickening.massGt U hU p)
 VietorisThickening.isPumpingFamily_mTilde.{u_1, u_2} {X : Type u_1} {ι : Type u_2} [MetricSpace X] {U : ι → Set X}
-  {hU : ⋃ i, U i = Set.univ} (hUo : ∀ (i : ι), IsOpen (U i)) {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) :
-  VietorisThickening.IsPumpingFamily U hU p (VietorisThickening.mTildeCover U hU hUo p)
+  {hU : ⋃ i, U i = Set.univ} {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) {r : ι → TopComb.FiniteProbability X → ℝ}
+  (hr : ∀ (i : ι), VietorisThickening.IsAdmissibleRadius (U i) p (r i)) :
+  VietorisThickening.IsPumpingFamily U hU p (VietorisThickening.mTildeCover U hU r)
 VietorisThickening.nonempty_mTildeOpen.{u_1, u_2} {X : Type u_1} {ι : Type u_2} [MetricSpace X] {U : ι → Set X}
-  {hU : ⋃ i, U i = Set.univ} (hUo : ∀ (i : ι), IsOpen (U i)) {p : ℝ} (hne : ∀ (i : ι), (U i).Nonempty) (i : ι) :
-  (VietorisThickening.mTildeOpen U hU hUo p i).Nonempty
+  {hU : ⋃ i, U i = Set.univ} (r : ι → TopComb.FiniteProbability X → ℝ) (hne : ∀ (i : ι), (U i).Nonempty) (i : ι) :
+  (VietorisThickening.mTildeOpen U hU r i).Nonempty
 VietorisThickening.proposition_4_4.{u_1, u_2} {X : Type u_1} {ι : Type u_2} [MetricSpace X] {U : ι → Set X}
   {hU : ⋃ i, U i = Set.univ} (hUo : ∀ (i : ι), IsOpen (U i)) (hB : ∀ (i : ι), Bornology.IsBounded (U i)) {n : ℕ}
-  (hn : 1 ≤ n) {p : ℝ} (hpn : 1 - 1 / ↑n < p) (hp1 : p < 1) :
-  (∀ (i : ι), IsOpen (VietorisThickening.mTildeOpen U hU hUo p i)) ∧
-    ⋃ i, VietorisThickening.mTildeOpen U hU hUo p i = Set.univ ∧
-      (∀ (i : ι), VietorisThickening.M (U i) ⊆ VietorisThickening.mTildeCover U hU hUo p i) ∧
-        (∀ (i : ι), VietorisThickening.MCP p (U i) (VietorisThickening.mTildeCover U hU hUo p i)) ∧
-          (∀ (i : ι), VietorisThickening.PumpingConvex (U i) (VietorisThickening.mTildeCover U hU hUo p i)) ∧
+  (hn : 1 ≤ n) {p : ℝ} (hpn : 1 - 1 / ↑n < p) (hp1 : p < 1) {r : ι → TopComb.FiniteProbability X → ℝ}
+  (hr : ∀ (i : ι), VietorisThickening.IsAdmissibleRadius (U i) p (r i)) :
+  (∀ (i : ι), IsOpen (VietorisThickening.mTildeOpen U hU r i)) ∧
+    ⋃ i, VietorisThickening.mTildeOpen U hU r i = Set.univ ∧
+      (∀ (i : ι), VietorisThickening.M (U i) ⊆ VietorisThickening.mTildeCover U hU r i) ∧
+        (∀ (i : ι), VietorisThickening.MCP p (U i) (VietorisThickening.mTildeCover U hU r i)) ∧
+          (∀ (i : ι), VietorisThickening.PumpingConvex (U i) (VietorisThickening.mTildeCover U hU r i)) ∧
             ∀ (s : Finset ι),
               s.Nonempty →
                 s.card ≤ n →
-                  ((⋂ i ∈ s, VietorisThickening.mTildeOpen U hU hUo p i).Nonempty ↔ (⋂ i ∈ s, U i).Nonempty) ∧
-                    ((⋂ i ∈ s, VietorisThickening.mTildeOpen U hU hUo p i).Nonempty →
-                      ContractibleSpace ↑(⋂ i ∈ s, VietorisThickening.mTildeOpen U hU hUo p i))
+                  ((⋂ i ∈ s, VietorisThickening.mTildeOpen U hU r i).Nonempty ↔ (⋂ i ∈ s, U i).Nonempty) ∧
+                    ((⋂ i ∈ s, VietorisThickening.mTildeOpen U hU r i).Nonempty →
+                      ContractibleSpace ↑(⋂ i ∈ s, VietorisThickening.mTildeOpen U hU r i))
 VietorisThickening.proposition_4_4_nerve.{u_1, u_2} {X : Type u_1} {ι : Type u_2} [MetricSpace X] {U : ι → Set X}
-  {hU : ⋃ i, U i = Set.univ} (hUo : ∀ (i : ι), IsOpen (U i)) (hne : ∀ (i : ι), (U i).Nonempty) {n : ℕ} {p : ℝ}
-  (hpn : 1 - 1 / (↑n + 1) < p) (hp1 : p < 1) {s : Finset ι} (hsn : s.card ≤ n + 1) :
-  s ∈ AbstractSimplicialComplex.nerve (VietorisThickening.mTildeOpen U hU hUo p) ⋯ ↔
+  {hU : ⋃ i, U i = Set.univ} (hne : ∀ (i : ι), (U i).Nonempty) {n : ℕ} {p : ℝ} (hpn : 1 - 1 / (↑n + 1) < p)
+  (hp1 : p < 1) {r : ι → TopComb.FiniteProbability X → ℝ}
+  (hr : ∀ (i : ι), VietorisThickening.IsAdmissibleRadius (U i) p (r i)) {s : Finset ι} (hsn : s.card ≤ n + 1) :
+  s ∈ AbstractSimplicialComplex.nerve (VietorisThickening.mTildeOpen U hU r) ⋯ ↔
     s ∈ AbstractSimplicialComplex.nerve U hne
+VietorisThickening.isAdmissibleRadius_tildeRadius.{u_1} {X : Type u_1} [MetricSpace X] {Y : Set X} (hY : IsOpen Y)
+  (p : ℝ) : VietorisThickening.IsAdmissibleRadius Y p (VietorisThickening.tildeRadius hY p)
+VietorisThickening.proposition_4_4_exists.{u_1, u_2} {X : Type u_1} {ι : Type u_2} [MetricSpace X] {U : ι → Set X}
+  {hU : ⋃ i, U i = Set.univ} (hUo : ∀ (i : ι), IsOpen (U i)) (hB : ∀ (i : ι), Bornology.IsBounded (U i))
+  (hne : ∀ (i : ι), (U i).Nonempty) {n : ℕ} (hn : 1 ≤ n) {p : ℝ} (hpn : 1 - 1 / ↑n < p) (hp1 : p < 1) :
+  ∃ r,
+    (∀ (i : ι), VietorisThickening.IsAdmissibleRadius (U i) p (r i)) ∧
+      ((∀ (i : ι), IsOpen (VietorisThickening.mTildeOpen U hU r i)) ∧
+          ⋃ i, VietorisThickening.mTildeOpen U hU r i = Set.univ ∧
+            (∀ (i : ι), VietorisThickening.M (U i) ⊆ VietorisThickening.mTildeCover U hU r i) ∧
+              (∀ (i : ι), VietorisThickening.MCP p (U i) (VietorisThickening.mTildeCover U hU r i)) ∧
+                (∀ (i : ι), VietorisThickening.PumpingConvex (U i) (VietorisThickening.mTildeCover U hU r i)) ∧
+                  ∀ (s : Finset ι),
+                    s.Nonempty →
+                      s.card ≤ n →
+                        ((⋂ i ∈ s, VietorisThickening.mTildeOpen U hU r i).Nonempty ↔ (⋂ i ∈ s, U i).Nonempty) ∧
+                          ((⋂ i ∈ s, VietorisThickening.mTildeOpen U hU r i).Nonempty →
+                            ContractibleSpace ↑(⋂ i ∈ s, VietorisThickening.mTildeOpen U hU r i))) ∧
+        ∀ (s : Finset ι),
+          s.card ≤ n + 1 →
+            (s ∈ AbstractSimplicialComplex.nerve (VietorisThickening.mTildeOpen U hU r) ⋯ ↔
+              s ∈ AbstractSimplicialComplex.nerve U hne)
 VietorisThickening.separableSpace_finiteProbability.{u_1} {X : Type u_1} [MetricSpace X]
   [TopologicalSpace.SeparableSpace X] : TopologicalSpace.SeparableSpace (TopComb.FiniteProbability X)
 VietorisThickening.lemma_5_2.{u_1, u_2} {X : Type u_1} [MetricSpace X] {ι : Type u_2}
@@ -132,21 +162,24 @@ VietorisThickening.HomotopyGroupsIso.{u_1, u_2} (Y : Type u_1) (Y' : Type u_2) [
   [TopologicalSpace Y'] : Prop
 VietorisThickening.lemma_5_1.{u} {X : Type u} [MetricSpace X] {ι : Type u} {U : ι → Set X} {hU : ⋃ i, U i = Set.univ}
   (hUo : ∀ (i : ι), IsOpen (U i)) (hB : ∀ (i : ι), Bornology.IsBounded (U i)) {n : ℕ} {p : ℝ} (hpn : 1 - 1 / ↑n < p)
-  (hp1 : p < 1) (hne : ∀ (i : ι), (U i).Nonempty) (k : ℕ) (hk : 2 ^ k + 1 ≤ n) {μ : VietorisThickening.Thickening U hU}
-  {i₀ : ι} (hμ : μ ∈ VietorisThickening.mTildeOpen U hU hUo p i₀) :
+  (hp1 : p < 1) {r : ι → TopComb.FiniteProbability X → ℝ}
+  (hr : ∀ (i : ι), VietorisThickening.IsAdmissibleRadius (U i) p (r i)) (hne : ∀ (i : ι), (U i).Nonempty) (k : ℕ)
+  (hk : k + 1 ≤ n) {μ : VietorisThickening.Thickening U hU} {i₀ : ι}
+  (hμ : μ ∈ VietorisThickening.mTildeOpen U hU r i₀) :
   Nonempty
     (HomotopyGroup (Fin k) (VietorisThickening.Thickening U hU) μ ≃
-      HomotopyGroup (Fin k) (AbstractSimplicialComplex.nerve (VietorisThickening.mTildeOpen U hU hUo p) ⋯).Realization
-        (TopComb.Nerve.nerveVertex (VietorisThickening.mTildeOpen U hU hUo p) ⋯ ⋯))
+      HomotopyGroup (Fin k) (AbstractSimplicialComplex.nerve (VietorisThickening.mTildeOpen U hU r) ⋯).Realization
+        (TopComb.Nerve.nerveVertex (VietorisThickening.mTildeOpen U hU r) ⋯ ⋯))
 VietorisThickening.lemma_5_1_mulEquiv.{u} {X : Type u} [MetricSpace X] {ι : Type u} {U : ι → Set X}
   {hU : ⋃ i, U i = Set.univ} (hUo : ∀ (i : ι), IsOpen (U i)) (hB : ∀ (i : ι), Bornology.IsBounded (U i)) {n : ℕ} {p : ℝ}
-  (hpn : 1 - 1 / ↑n < p) (hp1 : p < 1) (hne : ∀ (i : ι), (U i).Nonempty) (k : ℕ) (hk : 2 ^ (k + 1) + 1 ≤ n)
-  {μ : VietorisThickening.Thickening U hU} {i₀ : ι} (hμ : μ ∈ VietorisThickening.mTildeOpen U hU hUo p i₀) :
+  (hpn : 1 - 1 / ↑n < p) (hp1 : p < 1) {r : ι → TopComb.FiniteProbability X → ℝ}
+  (hr : ∀ (i : ι), VietorisThickening.IsAdmissibleRadius (U i) p (r i)) (hne : ∀ (i : ι), (U i).Nonempty) (k : ℕ)
+  (hk : k + 2 ≤ n) {μ : VietorisThickening.Thickening U hU} {i₀ : ι}
+  (hμ : μ ∈ VietorisThickening.mTildeOpen U hU r i₀) :
   Nonempty
     (HomotopyGroup (Fin (k + 1)) (VietorisThickening.Thickening U hU) μ ≃*
-      HomotopyGroup (Fin (k + 1))
-        (AbstractSimplicialComplex.nerve (VietorisThickening.mTildeOpen U hU hUo p) ⋯).Realization
-        (TopComb.Nerve.nerveVertex (VietorisThickening.mTildeOpen U hU hUo p) ⋯ ⋯))
+      HomotopyGroup (Fin (k + 1)) (AbstractSimplicialComplex.nerve (VietorisThickening.mTildeOpen U hU r) ⋯).Realization
+        (TopComb.Nerve.nerveVertex (VietorisThickening.mTildeOpen U hU r) ⋯ ⋯))
 VietorisThickening.isWeakHomotopyEquivalence_toThickening.{u, u_1} {X : Type u} [MetricSpace X] {ι : Type u_1}
   (U : ι → Set X) (hU : ⋃ i, U i = Set.univ) (hUo : ∀ (i : ι), IsOpen (U i))
   (hB : ∀ (i : ι), Bornology.IsBounded (U i)) :
@@ -176,4 +209,5 @@ replaying VietorisThickening.Separable
 replaying VietorisThickening.WeakEquivalence
 replaying TopComb.Nerve.HomotopyNerveMap
 replaying TopComb.Nerve.LevelN
+replaying TopComb.Nerve.LevelNSharp
 Paper verification passed.

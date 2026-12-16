@@ -19,6 +19,7 @@ the realization of the deleted staircase complex, a finite simplicial complex wi
 mean gives a nonzero vector of `W_r^{⊕2}`, which sits in `W_r^{⊕d}` through the first two
 coordinates.
 
+* `exists_srMap_X_of_staircase`: maps on the deleted staircase complex give maps on `X r N k`;
 * `exists_srMap_X_offDiag_of_not_isPrimePow`: the map to `(ℝ²)^r ∖ Δ`;
 * `exists_srMap_X_Wne_of_not_isPrimePow`, `exists_srMap_X_SW_of_not_isPrimePow`: the maps to
   `W_r^{⊕d} ∖ 0` and to `S(W_r^{⊕d})` for `d ≥ 2`.
@@ -30,29 +31,42 @@ namespace TopComb.AKS
 
 variable {r : ℕ}
 
+/-- **Maps through the staircase coordinates.** An `𝔖_r`-map from the realization of the
+deleted staircase complex of `(Δ_N)^r` to `Y` gives an `𝔖_r`-map from the deleted product
+`X r N k` to `Y`: compose with the staircase coordinates `Θ`. -/
+theorem exists_srMap_X_of_staircase {n N : ℕ} (hr : 0 < r) (k : ℕ)
+    {Y : Set (Fin r → Fin n → ℝ)} {a : ((Fin r → Fin (N + 1)) → ℝ) → Fin r → Fin n → ℝ}
+    (hac : ContinuousOn a (Realization (Staircase.faces r N)))
+    (haY : ∀ p ∈ Realization (Staircase.faces r N), a p ∈ Y)
+    (hae : ∀ (π : Equiv.Perm (Fin r)), ∀ p ∈ Realization (Staircase.faces r N),
+      a (fun w => p (tupAct π⁻¹ w)) = tupAct π (a p)) :
+    ∃ f : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin n → ℝ,
+      IsSrMap tupAct tupAct (X r N k) Y f := by
+  have hreal : ∀ x ∈ X r N k, (fun w => Staircase.Theta x w) ∈ Realization (Staircase.faces r N) :=
+    fun x hx => Staircase.Theta_mem_realization hr hx
+  refine ⟨fun x => a fun w => Staircase.Theta x w, ?_, fun x hx => haY _ (hreal x hx), ?_⟩
+  · exact hac.comp (continuous_pi fun w => Staircase.continuous_Theta w).continuousOn hreal
+  · intro π x hx
+    have h2 : (fun w => Staircase.Theta (tupAct π x) w) =
+        fun w => Staircase.Theta x (tupAct π⁻¹ w) :=
+      funext fun w => Staircase.Theta_tupAct_apply π x w
+    change a (fun w => Staircase.Theta (tupAct π x) w) = _
+    rw [h2]
+    exact hae π _ (hreal x hx)
+
 /-- **AKS for deleted products.** If `r ≥ 2` is not a prime power, there is an `𝔖_r`-map from
 the deleted product `X r N k` to `(ℝ²)^r` minus the diagonal. -/
 theorem exists_srMap_X_offDiag_of_not_isPrimePow (hr : 2 ≤ r) (hnp : ¬ IsPrimePow r)
     (N k : ℕ) : ∃ f : (Fin r → Fin (N + 1) → ℝ) → Fin r → Fin 2 → ℝ,
       IsSrMap tupAct tupAct (X r N k) {y | ¬ ∀ i j, y i = y j} f := by
   classical
-  have hr0 : 0 < r := by omega
   let _ : MulAction (Equiv.Perm (Fin r)) (Fin r → Fin (N + 1)) := tupMulAction
   obtain ⟨a, ha⟩ := exists_srMap_offDiag_of_not_isPrimePow r hr hnp (Fin r → Fin (N + 1))
     (Staircase.faces r N) (fun c hc => hc.1) (fun c hc c' h hne => Staircase.IsFace.mono hc h hne)
     (fun π c hc => Staircase.IsFace.map hc π)
     (fun π c hc h => Staircase.IsFace.eq_one_of_map_eq hc h)
-  have hreal : ∀ x ∈ X r N k, (fun w => Staircase.Theta x w) ∈ Realization (Staircase.faces r N) :=
-    fun x hx => Staircase.Theta_mem_realization hr0 hx
-  refine ⟨fun x => a fun w => Staircase.Theta x w, ?_, fun x hx => ha.2.1 (hreal x hx), ?_⟩
-  · exact ha.1.comp (continuous_pi fun w => Staircase.continuous_Theta w).continuousOn hreal
-  · intro π x hx
-    have h2 : (fun w => Staircase.Theta (tupAct π x) w) =
-        fun w => Staircase.Theta x (π⁻¹ • w) :=
-      funext fun w => Staircase.Theta_tupAct_apply π x w
-    change a (fun w => Staircase.Theta (tupAct π x) w) = _
-    rw [h2]
-    exact ha.2.2 π _ (hreal x hx)
+  exact exists_srMap_X_of_staircase (by omega) k ha.1 (fun p hp => ha.2.1 hp)
+    fun π p hp => ha.2.2 π p hp
 
 /-- If `r ≥ 2` is not a prime power and `d ≥ 2`, there is an `𝔖_r`-map from the deleted product
 `X r N k` to `W_r^{⊕d} ∖ 0`. -/

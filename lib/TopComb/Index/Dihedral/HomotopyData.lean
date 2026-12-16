@@ -38,7 +38,7 @@ theorem isJoinHomotopy_shielded {φ F : Pt n → Fin m → (Fin 2 → ZMod 2) �
     {ψ G : Pt n → Fin 2 → Fin e → ℝ} (hm : 0 < m) (hφ : IsD4Map φ ψ)
     (hFG : IsD4Map F G) (hφs : IsShielded φ) (hFs : IsShielded F)
     (hφd : ∀ x : Pt n, x 1 = x 0 → x ∉ zeroSet φ ψ)
-    (hF0 : ∀ x, x ∉ zeroSet F G) :
+    (hF0 : ∀ x : Pt n, x 1 = x 0 → x ∉ zeroSet F G) :
     IsJoinHomotopy φ F ψ G (homotopy φ F ψ G) where
   continuous := continuous_homotopy hφ hFG
   equivariant := homotopy_equivariant hφ hFG

@@ -109,6 +109,30 @@ theorem exists_ne_zero_of_dim_lt {F : CubeFace n} (h : F.dim < n) : ∃ j, F j �
   rw [dim, this, Finset.card_univ, Fintype.card_fin] at h
   exact lt_irrefl _ h
 
+/-- Every face of dimension at most `t ≤ n` lies in a face of dimension `t`. -/
+theorem exists_le_dim_eq {t : ℕ} (G : CubeFace n) (hG : G.dim ≤ t) (ht : t ≤ n) :
+    ∃ F : CubeFace n, G ≤ F ∧ F.dim = t := by
+  classical
+  obtain ⟨d, hd⟩ : ∃ d, t = G.dim + d := ⟨t - G.dim, by omega⟩
+  induction d generalizing G with
+  | zero => exact ⟨G, le_rfl, by omega⟩
+  | succ d ih =>
+    obtain ⟨j, hj⟩ := exists_ne_zero_of_dim_lt (F := G) (by omega)
+    let G' : CubeFace n := fun i => if i = j then 0 else G i
+    have hle : G ≤ G' := fun i hi => by
+      have hij : i ≠ j := fun h => hi (by simp [G', h])
+      simp [G', hij]
+    have hfree : G'.free = insert j G.free := by
+      ext i
+      rw [mem_free, Finset.mem_insert, mem_free]
+      by_cases hij : i = j
+      · simp [G', hij]
+      · simp [G', hij]
+    have hdim : G'.dim = G.dim + 1 := by
+      rw [dim, hfree, Finset.card_insert_of_notMem (fun h => hj (mem_free.1 h)), dim]
+    obtain ⟨F, hF, hFd⟩ := ih G' (by omega) (by omega)
+    exact ⟨F, hle.trans hF, hFd⟩
+
 theorem eq_of_le_of_dim_eq {F G : CubeFace n} (h : F ≤ G) (hd : F.dim = G.dim) : F = G := by
   have hfree : F.free = G.free :=
     Finset.eq_of_subset_of_card_le (free_mono h) (by rw [← dim, ← dim, hd])

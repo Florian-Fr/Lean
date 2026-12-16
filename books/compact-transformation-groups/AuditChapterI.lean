@@ -3,8 +3,8 @@ module
 import CompactTransformationGroups.ChapterI
 
 /-! The statements of Chapter I, Sections 1–4 (group actions, orbit spaces and homogeneous spaces)
-in `CompactTransformationGroups/ChapterI.lean`: each `#print axioms` is guarded to list only Lean's
-three standard axioms. -/
+and Exercises 5, 8, 10 and 11 in `CompactTransformationGroups/ChapterI.lean`: each
+`#print axioms` is guarded to list only Lean's three standard axioms. -/
 
 #check CompactTransformationGroups.proposition_I_1_1
 /--
@@ -45,6 +45,14 @@ info: 'CompactTransformationGroups.theorem_I_2_3' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms CompactTransformationGroups.theorem_I_2_3
+
+#check CompactTransformationGroups.exercise_I_8
+/--
+info: 'CompactTransformationGroups.exercise_I_8' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.exercise_I_8
 
 #check CompactTransformationGroups.theorem_I_3_1_part1
 /--
@@ -181,3 +189,35 @@ info: 'CompactTransformationGroups.corollary_I_4_4' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms CompactTransformationGroups.corollary_I_4_4
+
+#check CompactTransformationGroups.exercise_I_5_part1
+/--
+info: 'CompactTransformationGroups.exercise_I_5_part1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.exercise_I_5_part1
+
+#check CompactTransformationGroups.exercise_I_5_part2
+/--
+info: 'CompactTransformationGroups.exercise_I_5_part2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.exercise_I_5_part2
+
+#check CompactTransformationGroups.exercise_I_10
+/--
+info: 'CompactTransformationGroups.exercise_I_10' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.exercise_I_10
+
+#check CompactTransformationGroups.exercise_I_11
+/--
+info: 'CompactTransformationGroups.exercise_I_11' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.exercise_I_11

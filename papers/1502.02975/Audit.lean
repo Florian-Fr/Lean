@@ -188,3 +188,73 @@ each. -/
 /-- info: 'GHRTopology.beta_mapsTo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GHRTopology.beta_mapsTo
+
+#check GHRTopology.proposition_7_1
+/-- info: 'GHRTopology.proposition_7_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.proposition_7_1
+
+#check GHRTopology.proposition_7_1_massDelta
+/-- info: 'GHRTopology.proposition_7_1_massDelta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.proposition_7_1_massDelta
+
+#check GHRTopology.isAntipodal_iff_exists_isAntipodalityMatrix
+/-- info: 'GHRTopology.isAntipodal_iff_exists_isAntipodalityMatrix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.isAntipodal_iff_exists_isAntipodalityMatrix
+
+#check GHRTopology.proposition_7_3
+/-- info: 'GHRTopology.proposition_7_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.proposition_7_3
+
+#check GHRTopology.continuousOn_ramosPsi
+/-- info: 'GHRTopology.continuousOn_ramosPsi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.continuousOn_ramosPsi
+
+#check GHRTopology.measure_closedOrthant
+/-- info: 'GHRTopology.measure_closedOrthant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.measure_closedOrthant
+
+#check GHRTopology.closedOrthant_update_neg
+/-- info: 'GHRTopology.closedOrthant_update_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.closedOrthant_update_neg
+
+#check GHRTopology.walshU_eq_walsh
+/-- info: 'GHRTopology.walshU_eq_walsh' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.walshU_eq_walsh
+
+#check GHRTopology.walshU_eq_zero_iff
+/-- info: 'GHRTopology.walshU_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.walshU_eq_zero_iff
+
+#check GHRTopology.walshU_translate
+/-- info: 'GHRTopology.walshU_translate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.walshU_translate
+
+#check GHRTopology.ramosNormal_ne_zero
+/-- info: 'GHRTopology.ramosNormal_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.ramosNormal_ne_zero
+
+#check GHRTopology.hemi_ne_zero
+/-- info: 'GHRTopology.hemi_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.hemi_ne_zero
+
+#check GHRTopology.hemi_neg
+/-- info: 'GHRTopology.hemi_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.hemi_neg
+
+#check GHRTopology.continuous_hemi
+/-- info: 'GHRTopology.continuous_hemi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.continuous_hemi

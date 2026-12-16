@@ -18,10 +18,12 @@ lake env bash -eu -c '
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
     xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 '
-echo "Replaying the library modules of Theorems 4.1, 5.1 and 6.1 through Lean's kernel"
+echo "Replaying the library modules of Theorems 4.1, 5.1, 6.1 and Proposition 6.5"
 # Theorem 4.1 (Tverberg/MultiRadon), Theorems 5.1 and 6.1 (Tverberg/MultiRadonDihedral, the D4
-# theorem of Index/Dihedral and the reference maps of MassPartition/MomentCurve), and the moment
-# curve used for the bound of Avis and Ramos (MassPartition/MomentCurve).
+# theorem of Index/Dihedral and the reference maps of MassPartition/MomentCurve), Proposition 6.5
+# (the relative degree argument and the count over the top cells in Index/Dihedral: Theta0,
+# JoinCount, OddOrbits), and the moment curve used for the bound of Avis and Ramos
+# (MassPartition/MomentCurve).
 lake env bash -eu -c '
   {
     echo TopComb.Tverberg.MultiRadon

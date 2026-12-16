@@ -1,0 +1,68 @@
+label: box-complex.kneser.z2
+title: Box complexes of Kneser graphs
+space: box-complex
+parameters:
+  n: 'integer, $n \ge 2k$'
+  k: 'integer, $k \ge 1$'
+action: swap
+invariant: [ind, coind]
+relation: eq
+bound: 'n - 2k + 1'
+bound_tex: '\operatorname{ind} B_0(\mathrm{KG}(n,k)) = \operatorname{coind} B_0(\mathrm{KG}(n,k)) = n - 2k + 1, \quad \chi(\mathrm{KG}(n,k)) = n - 2k + 2'
+sharp: "yes (equality)"
+status: formalized
+statement: >-
+  For the Kneser graph $\mathrm{KG}(n, k)$ of the $k$-subsets of $[n]$, $n \ge 2k$, $k \ge 1$:
+  $\operatorname{ind} B_0(\mathrm{KG}(n,k)) = \operatorname{coind} B_0(\mathrm{KG}(n,k)) = n - 2k +
+  1$ and $\chi(\mathrm{KG}(n,k)) = n - 2k + 2$. The upper bound comes from the coloring with $n -
+  2k + 2$ colors. Bárány's proof of Lovász's theorem, through Gale's lemma, gives an equivariant map
+  from $S^{n-2k}$ to Matoušek's box complex $\mathsf B(\mathrm{KG}(n,k))$; with lifted points the
+  same construction gives an odd map from $S^{n-2k+1}$ to $B_0(\mathrm{KG}(n,k))$. For
+  $\mathsf B(\mathrm{KG}(n,k))$, $\operatorname{ind} = \operatorname{coind} = \operatorname{ht}
+  = n - 2k$.
+notes: >-
+  In Lean the lower bound $\operatorname{coind} B_0(\mathrm{KG}(n,k)) \ge n - 2k + 1$ is proved
+  twice. Lovász's route: the neighbourhood complex $N(\mathrm{KG}(n,k))$ is $(n - 2k -
+  1)$-connected, so $B_0(\mathrm{KG}(n,k))$ is $(n - 2k)$-connected (the entry
+  `neighbourhood.conn`), and R4 gives the coindex. Bárány's route, through Gale's lemma: the map of
+  Gale's lemma with the lifted points $(w_i, 1)$ is an odd map from $S^{n-2k+1}$ to $B_0$ of the
+  Schrijver graph (the entry `schrijver.z2.ind`), followed by the embedding $\mathrm{SG}(n,k) \to
+  \mathrm{KG}(n,k)$. Bárány's map itself is the equivariant map from $S^{n-2k}$ to
+  $\mathsf B(\mathrm{KG}(n,k))$ (Schultz, Remark 3.4); in Lean it comes from the same embedding and
+  gives the coindex of $\mathsf B(\mathrm{KG}(n,k))$, and the action on $\mathsf B(G)$ is free. The
+  chromatic number is proved through Schrijver's theorem. Bárány's proof uses Gale's theorem on
+  points on the sphere with many points in every open hemisphere; the formulation through an odd
+  map to the box complex is a modern reading of that argument, not a statement of the paper.
+  Listing Bárány's route and the results for $\mathsf B(\mathrm{KG}(n,k))$ in this entry is
+  confirmed by the maintainer.
+lean:
+  - decl: TopBounds.BoxComplex.ind_le_kneser
+    covers: '$\operatorname{ind} B_0(\mathrm{KG}(n,k)) \le n - 2k + 1$'
+  - decl: TopBounds.BoxComplex.le_coind_kneser
+    covers: >-
+      $\operatorname{coind} B_0(\mathrm{KG}(n,k)) \ge n - 2k + 1$, through the connectivity of the
+      neighbourhood complex $N(\mathrm{KG}(n,k))$
+  - decl: TopBounds.BoxComplex.le_coind_kneser_gale
+    covers: >-
+      $\operatorname{coind} B_0(\mathrm{KG}(n,k)) \ge n - 2k + 1$, through Gale's lemma and the
+      Schrijver graph
+  - decl: TopBounds.BoxComplex.ind_eq_kneser
+    covers: '$\operatorname{ind} B_0(\mathrm{KG}(n,k)) = n - 2k + 1$'
+  - decl: TopBounds.BoxComplex.coind_eq_kneser
+    covers: '$\operatorname{coind} B_0(\mathrm{KG}(n,k)) = n - 2k + 1$'
+  - decl: TopBounds.BoxComplex.chromaticNumber_kneser
+    covers: '$\chi(\mathrm{KG}(n,k)) = n - 2k + 2$ (Lovász)'
+  - decl: TopBounds.BoxComplex.ind_boxB_kneser
+    covers: '$\operatorname{ind} \mathsf B(\mathrm{KG}(n,k)) = n - 2k$'
+  - decl: TopBounds.BoxComplex.coind_boxB_kneser
+    covers: '$\operatorname{coind} \mathsf B(\mathrm{KG}(n,k)) = n - 2k$'
+  - decl: TopBounds.BoxComplex.ht_boxB_kneser
+    covers: '$\operatorname{ht} \mathsf B(\mathrm{KG}(n,k)) = n - 2k$'
+sources:
+  - {key: Lovasz1978, loc: 'Theorem 1 and Theorem 1'', p. 319 ($\chi(KG_{n,k}) = k + 2$ for the $n$-subsets of a $(2n+k)$-element set, with the coloring by the first element before Theorem 1''; the catalogue''s $\mathrm{KG}(n,k)$ is Lovász''s $KG_{k,n-2k}$; the index and the coindex are not stated there)', checked: true}
+  - {key: Barany1978, loc: "the unnumbered theorem (Kneser's conjecture), p. 325, through Gale's theorem, p. 325; the proof, p. 326", checked: true}
+  - {key: Schultz2010, loc: "Remark 3.4 (Bárány's covering as an equivariant map S^{n−2k} → Hom(K₂, KG(n,k)))", checked: true}
+applications: [chromatic-numbers]
+related: [box-complex.z2.chain, neighbourhood.conn, kneser-hypergraph.sym, schrijver.z2.ind]
+keywords: [Kneser graph, Lovász bound, Gale's lemma]
+contributors: ["AI coding agents under the direction of Florian Frick"]

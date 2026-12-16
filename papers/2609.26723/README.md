@@ -10,8 +10,9 @@ consequences (4) and (5), equations (2) and (3), and Corollary 5.1 with `p₊(4)
 bound of Corollary 1.2 rests on the bound of Mani-Levitska, Vrećica and Živaljević, the lower
 bounds of Corollary 5.1 on the sharp values of Blagojević, Frick, Haase and Ziegler, and its odd
 upper bound on the bound of Balan, Casazza and Edidin; all three are proved in the library. The
-remaining statements, which rely on cited theorems or are remarks, are listed under "Not
-formalized".
+genericity assertion cited in the proof of Corollary 5.1 is formalized: the families of `2r − 1`
+rank-one measurements that do phase retrieval form an open dense set. The remaining statements,
+which rely on cited theorems or are remarks, are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -46,14 +47,13 @@ machine-readable form.
 | `p₊(4) = 6` (Section 5) | `pPlus_four`, `pPlus_four_le_six` | [`SharpCounts.lean`](RamosCounterexamples/SharpCounts.lean), [`Corollaries.lean`](RamosCounterexamples/Corollaries.lean) |
 | Proof of Corollary 5.1, cited bounds (Blagojević–Frick–Haase–Ziegler) | `TopComb.MassPartition.equipartProp_two_pow`, `TopComb.MassPartition.equipartProp_two_pow_add_one` | [`TwoHyperplanes.lean`](../../lib/TopComb/MassPartition/TwoHyperplanes.lean) |
 | `p₊(r) ≤ 2r − 1` (Balan–Casazza–Edidin, cited) | `TopComb.PhaseRetrieval.pPlus_le_two_mul_sub_one`, `TopComb.PhaseRetrieval.nonsingular_momentVector` | [`General.lean`](../../lib/TopComb/PhaseRetrieval/General.lean) |
+| Proof of Corollary 5.1, genericity | `corollary_5_1_generic`, `TopComb.PhaseRetrieval.isOpen_dense_doesPR_rankOne` | [`Genericity.lean`](RamosCounterexamples/Genericity.lean), [`GenericTopology.lean`](../../lib/TopComb/PhaseRetrieval/GenericTopology.lean) |
 
-**Not formalized:** that generic families of `2r − 1` rank-one measurements do phase retrieval
-(only the existence of such a family is proved, which is what Corollary 5.1 uses); the center
-`c_i` and the covariance `Σ_i/(d+2)` of the uniform measure on an ellipsoid, which the argument
-does not use; the remark after Lemma 3.2 on six orthogonal projections on `ℝ⁴`, which relies on
-cited constructions; and the cited results of Sections 1 and 5 that the paper does not use (Ramos'
-conjecture for `k` hyperplanes, Soberón's `Δ(1,4) = 5`, Simon's perpendicular version, the counts
-of Wang and Xu).
+**Not formalized:** the center `c_i` and the covariance `Σ_i/(d+2)` of the uniform measure on an
+ellipsoid, which the argument does not use; the remark after Lemma 3.2 on six orthogonal
+projections on `ℝ⁴`, which relies on cited constructions; and the cited results of Sections 1 and
+5 that the paper does not use (Ramos' conjecture for `k` hyperplanes, Soberón's `Δ(1,4) = 5`,
+Simon's perpendicular version, the counts of Wang and Xu).
 
 ## Definitions
 
@@ -65,6 +65,7 @@ of Wang and Xu).
 | the ellipsoid `E_i = c_i + Σ_i^{1/2} B^d` and its uniform measure | `TopComb.MassPartition.ellipsoid`, `TopComb.MassPartition.uniformEllipsoid` | [`Ellipsoid.lean`](../../lib/TopComb/MassPartition/Ellipsoid.lean) |
 | phase retrieval, condition (1) | `TopComb.PhaseRetrieval.DoesPR`, `TopComb.PhaseRetrieval.Nonsingular` | [`Basic.lean`](../../lib/TopComb/PhaseRetrieval/Basic.lean) |
 | `p₊(r)`, `ρ(m)` | `TopComb.PhaseRetrieval.PRPSD`, `TopComb.PhaseRetrieval.pPlus`, `TopComb.PhaseRetrieval.rho` | [`Numbers.lean`](../../lib/TopComb/PhaseRetrieval/Numbers.lean) |
+| general-position measuring vectors (full spark) | `TopComb.PhaseRetrieval.FullSpark` | [`Generic.lean`](../../lib/TopComb/PhaseRetrieval/Generic.lean) |
 | common normal space `V`, forms `A_i` | `TopComb.MassPartition.normalSpace`, `TopComb.MassPartition.compressedMatrix` | [`Compression.lean`](../../lib/TopComb/MassPartition/Compression.lean) |
 
 **Equipartitions.** `IsEquipartition μ u a v b` states that each of the four open regions
@@ -88,6 +89,17 @@ confirmed by the author.
 `ℝ^r` do phase retrieval. `pPlus r` is the least such `m` and `rho m` the largest `r ≥ 1` with
 `PRPSD m r`; both are attained (`TopComb.PhaseRetrieval.pPlus_isLeast`,
 `TopComb.PhaseRetrieval.rho_isGreatest`).
+
+**Genericity.** A family is parametrized by its measuring vectors
+`w : Fin m → Fin r → ℝ`, with rank-one forms `wᵢwᵢᵀ` and measurements `⟪wᵢ, x⟫²`.
+`FullSpark w` means that every `r` selected rows have nonzero determinant. The topology is the
+Euclidean topology on all vector families. Open density is the meaning of genericity in
+Theorem 2.2 of R. Balan, P. G. Casazza and D. Edidin,
+[*On signal reconstruction without phase*](https://doi.org/10.1016/j.acha.2005.07.001),
+Appl. Comput. Harmon. Anal. 20 (2006), 345–356, cited in the proof of Corollary 5.1.
+Its Corollaries 2.6 and 2.7(1) identify the phase-retrieving families at `m = 2r − 1` with the
+full-spark families. The statements include `r = 0`, where the vector space has one point. This
+reading is confirmed by the author.
 
 ## Differences from the paper
 
@@ -134,6 +146,8 @@ This convention is confirmed by the author.
 | The uniform measure on the ball and the standard Gaussian have the same equipartitions | `TopComb.MassPartition.isEquipartition_uniformBall_iff` | [`Ellipsoid.lean`](../../lib/TopComb/MassPartition/Ellipsoid.lean) |
 | The odd case of Corollary 5.1 for `k = 0`: `p₊(2) = 3` | `corollary_5_1_odd`, `corollary_5_1_odd_lower`, `corollary_5_1_odd_upper` | [`SharpCounts.lean`](RamosCounterexamples/SharpCounts.lean), [`Corollaries.lean`](RamosCounterexamples/Corollaries.lean) |
 | `p₊(2n) ≤ 4n − 2` for all `n ≥ 2` | `pPlus_even_le`, `pPlus_four_le_six` | [`Corollaries.lean`](RamosCounterexamples/Corollaries.lean) |
+| Generic phase retrieval for `m ≥ 2r − 1` | `TopComb.PhaseRetrieval.exists_open_dense_doesPR_rankOne`, `TopComb.PhaseRetrieval.dense_doesPR_rankOne` | [`GenericTopology.lean`](../../lib/TopComb/PhaseRetrieval/GenericTopology.lean) |
+| Phase retrieval at `2r − 1` iff full spark | `TopComb.PhaseRetrieval.doesPR_rankOne_iff_fullSpark` | [`GenericConverse.lean`](../../lib/TopComb/PhaseRetrieval/GenericConverse.lean) |
 
 ## Dependencies
 
@@ -141,7 +155,9 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 [TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
 
 * `TopComb/PhaseRetrieval/`: phase retrieval, the nonsingularity and spanning criteria, the
-  numbers `pPlus` and `rho`;
+  numbers `pPlus` and `rho`, general-position rank-one families and their genericity;
+* `TopComb/Por/GenericLinear.lean`: open density of the nonzero locus of a determinant whose
+  entries depend affinely on parameters;
 * `TopComb/MassPartition/`: equipartitions, the Gaussian criterion, the common normal space and
   compressed forms, monotonicity in the dimension, densities, the test map for measures and the
   bound of Mani-Levitska, Vrećica and Živaljević, uniform measures on ellipsoids;
@@ -168,9 +184,11 @@ scripts/verify.sh               # build, axiom audit, kernel replay
 ```
 
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean) (the
-statement of every result and a `#print axioms` guard for each), and replays the modules of this
+statement of every result and a `#print axioms` guard for each) and the library audit
+[`Audit/PhaseRetrieval.lean`](../../lib/Audit/PhaseRetrieval.lean), and replays the modules of this
 package, and the library modules of `TopComb/Index/Dihedral/`, `TopComb/MassPartition/MomentCurve/`,
-`TopComb/Obstruction/DegreeCalculus.lean` and `TopComb/MassPartition/TwoHyperplanes.lean`, through
+`TopComb/Obstruction/DegreeCalculus.lean`, `TopComb/MassPartition/TwoHyperplanes.lean` and
+`TopComb/PhaseRetrieval/Generic.lean`, `GenericConverse.lean` and `GenericTopology.lean`, through
 Lean's kernel with `leanchecker`. `REPLAY_JOBS` sets the number of parallel kernel processes. The
 library has its own check, `../../lib/scripts/verify.sh`.
 
@@ -192,6 +210,7 @@ RamosCounterexamples/SharpCounts.lean         Corollary 5.1, lower bounds and eq
 RamosCounterexamples/ExactValues.lean         Δ(m,2) as a number, Corollary 1.2, Δ(2,2) = 3,
                                               Ramos' conjecture
 RamosCounterexamples/Variants.lean            smooth densities, the ellipsoid variant
+RamosCounterexamples/Genericity.lean          generic rank-one phase retrieval
 Audit.lean                                    statements and axiom checks
 scripts/verify.sh                             verification of this package
 ```

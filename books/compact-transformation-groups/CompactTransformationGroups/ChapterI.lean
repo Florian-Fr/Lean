@@ -3,20 +3,34 @@ module
 public import TopComb.TransformationGroups.OrbitSpace
 public import TopComb.TransformationGroups.Extension
 public import TopComb.TransformationGroups.Homogeneous
+public import TopComb.TransformationGroups.TubeExistence
+public import TopComb.TransformationGroups.OrbitStructure
+public import TopComb.TransformationGroups.Pullback
 
 /-!
 # Chapter I, Sections 1–4: group actions, orbit spaces and homogeneous spaces
 
 Statements of Sections 1–4 of Chapter I of G. E. Bredon, *Introduction to Compact Transformation
-Groups*. A `G`-space is a Hausdorff space `X` with a continuous action `G × X → X` of a
-(Hausdorff) topological group `G` (p. 32): every statement assumes
+Groups*, and of Exercises 5, 8, 10 and 11 of Chapter I (used in Sections II.5 and II.7). A `G`-space
+is a Hausdorff space `X` with a continuous action `G × X → X` of a (Hausdorff) topological group `G`
+(p. 32): every statement assumes
 `[IsTopologicalGroup G] [T2Space G] [T2Space X] [ContinuousSMul G X]`, and the same for a second
 `G`-space `Y`. "Map" means continuous map. The orbit space `X/G` is
 `MulAction.orbitRel.Quotient G X` with the quotient topology, `π : X → X/G` is
 `Quotient.mk (MulAction.orbitRel G X)`, the saturation `G(A)` is `(univ : Set G) • A`, the orbit
 `G(x)` is `MulAction.orbit G x` and the isotropy group `G_x` is `MulAction.stabilizer G x`.
 Equivariant maps and equivalences of `G`-spaces are `EquivariantMap G X Y` and
-`EquivariantHomeomorph G X Y`.
+`EquivariantHomeomorph G X Y`. A completely regular space is `CompletelyRegularSpace X`.
+
+The set `𝒪_G` of orbit types is `OrbitType G`, the conjugacy classes of subgroups of `G`;
+the orbit structure `τ : X/G → 𝒪_G` of a `G`-space is `TopComb.orbitStructure G`. An orbit
+structure on a space `Y` is a function `Y → OrbitType G`: the book asks it to be continuous
+for the topology of Exercise I.4, and these statements do not use that topology. A map
+`f : Y₁ → Y₂` preserves orbit structures `t₁`, `t₂` when `t₂ ∘ f = t₁`
+(`TopComb.PreservesOrbitStructure`). The map of orbit spaces induced by an equivariant `f` is
+`TopComb.orbitSpaceMap f f.map_smul`. The pull-back `f*X` of `X` along `f : Y → X/G` (Section
+I.6(B)) is `TopComb.Pullback f`, and the canonical homeomorphism `(f*X)/G ≈ Y` is
+`TopComb.Pullback.orbitHomeomorph f`.
 -/
 
 @[expose] public section
@@ -84,6 +98,24 @@ theorem theorem_I_2_3 [IsTopologicalGroup G] [T2Space G] [T2Space X]
     hAG ▸ smul_mem_smul (mem_univ g) ha
   exact TopComb.exists_equivariant_extension_of_compactSpace ρ hρ hA hmem φ
     fun g a => hφ g a _ rfl
+
+/-- **Exercise I.8** (p. 69). The Tietze–Gleason theorem (Theorem I.2.3) holds for a completely
+regular space `X` and a compact invariant subspace `A`: for a compact group `G`, a representation
+`ρ : G → GL(n, ℝ)` and an equivariant map `φ : A → ℝⁿ`, `φ(g(a)) = ρ(g) φ(a)`, there is an
+equivariant extension `ψ : X → ℝⁿ` of `φ`. -/
+theorem exercise_I_8 [IsTopologicalGroup G] [T2Space G] [T2Space X] [ContinuousSMul G X]
+    [CompactSpace G] [CompletelyRegularSpace X] {n : ℕ}
+    (ρ : G →* Matrix.GeneralLinearGroup (Fin n) ℝ) (hρ : Continuous ρ) (A : Set X)
+    (hA : IsCompact A) (hAG : (univ : Set G) • A = A) (φ : C(A, Fin n → ℝ))
+    (hφ : ∀ (g : G) (a b : A), (b : X) = g • (a : X) →
+      φ b = (ρ g : Matrix (Fin n) (Fin n) ℝ).mulVec (φ a)) :
+    ∃ ψ : C(X, Fin n → ℝ),
+      (∀ (g : G) (x : X), ψ (g • x) = (ρ g : Matrix (Fin n) (Fin n) ℝ).mulVec (ψ x)) ∧
+        ∀ a : A, ψ a = φ a := by
+  have hmem : ∀ g : G, ∀ a ∈ A, g • a ∈ A := fun g a ha =>
+    hAG ▸ smul_mem_smul (mem_univ g) ha
+  exact TopComb.exists_equivariant_extension_of_isCompact ((Units.coeHom _).comp ρ)
+    (Units.continuous_val.comp hρ) hA hmem φ fun g a => hφ g a _ rfl
 
 /-! ### Section 3: orbits and orbit spaces -/
 
@@ -239,5 +271,52 @@ theorem corollary_I_4_4 [IsTopologicalGroup G] [T2Space G] [CompactSpace G] (H K
       (∃ e : EquivariantHomeomorph G (G ⧸ K) (G ⧸ H), ⇑e = ⇑f') ∧
         ∃ a : G, H.map (MulAut.conj a).toMonoidHom = K :=
   TopComb.equivariantHomeomorph_of_equivariantMap_of_equivariantMap hH f f'
+
+/-! ### Exercises 5, 10 and 11: orbit structures and pull-backs -/
+
+open TopComb in
+/-- **Exercise I.5**, first part (p. 68). For a compact group `G`, a `G`-space `X` and a map
+`f : Y → X/G`, the orbit structure of the `G`-space `f*X` is canonically equivalent to
+`τ ∘ f : Y → 𝒪_G`: the canonical homeomorphism `(f*X)/G ≈ Y` carries the orbit structure of
+`f*X` to `τ ∘ f`. -/
+theorem exercise_I_5_part1 [IsTopologicalGroup G] [T2Space G] [T2Space X] [ContinuousSMul G X]
+    [CompactSpace G] {Y : Type*} [TopologicalSpace Y] [T2Space Y]
+    (f : C(Y, orbitRel.Quotient G X)) :
+    PreservesOrbitStructure G (orbitStructure G) (orbitStructure G ∘ f)
+      (Pullback.orbitHomeomorph f) := fun q =>
+  (Pullback.orbitStructure_eq q).symm
+
+open TopComb in
+/-- **Exercise I.5**, second part (p. 68). For a compact group `G`, an equivariant map
+`f : X₁ → X₂` of `G`-spaces preserves the orbit structure (its induced map `X₁/G → X₂/G` does) if
+and only if its restriction to each orbit of `X₁` is a homeomorphism onto its image in `X₂`. -/
+theorem exercise_I_5_part2 [IsTopologicalGroup G] [T2Space G] [T2Space X] [ContinuousSMul G X]
+    [CompactSpace G] {Y : Type*} [TopologicalSpace Y] [T2Space Y] [MulAction G Y]
+    [ContinuousSMul G Y] (f : EquivariantMap G X Y) :
+    PreservesOrbitStructure G (orbitStructure G) (orbitStructure G)
+        (orbitSpaceMap f f.map_smul) ↔
+      ∀ x : X, IsEmbedding fun y : orbit G x => f (y : X) :=
+  preservesOrbitStructure_iff_forall_isEmbedding f.continuous f.map_smul
+
+open TopComb in
+/-- **Exercise I.10** (p. 69). For a compact group `G`, an equivariant orbit structure preserving
+map `f : X → Y` of `G`-spaces is open if and only if the induced map `f' : X/G → Y/G` is open. -/
+theorem exercise_I_10 [IsTopologicalGroup G] [T2Space G] [T2Space X] [ContinuousSMul G X]
+    [CompactSpace G] {Y : Type*} [TopologicalSpace Y] [T2Space Y] [MulAction G Y]
+    [ContinuousSMul G Y] (f : EquivariantMap G X Y)
+    (hf : PreservesOrbitStructure G (orbitStructure G) (orbitStructure G)
+      (orbitSpaceMap f f.map_smul)) :
+    IsOpenMap f ↔ IsOpenMap (orbitSpaceMap f f.map_smul) :=
+  ⟨isOpenMap_orbitSpaceMap f.map_smul, isOpenMap_of_isOpenMap_orbitSpaceMap f.continuous
+    f.map_smul fun x => ((preservesOrbitStructure_iff_stabilizer_eq f.map_smul).1 hf x).le⟩
+
+open TopComb in
+/-- **Exercise I.11** (p. 69). For a compact group `G` and a `G`-space `X`, an equivariant map
+`f : X → X` with `π ∘ f = π` is an equivalence of `G`-spaces. -/
+theorem exercise_I_11 [IsTopologicalGroup G] [T2Space G] [T2Space X] [ContinuousSMul G X]
+    [CompactSpace G] (f : EquivariantMap G X X)
+    (hf : ∀ x, Quotient.mk (orbitRel G X) (f x) = Quotient.mk (orbitRel G X) x) :
+    ∃ e : EquivariantHomeomorph G X X, ⇑e = ⇑f :=
+  exists_equivariantHomeomorph_of_orbitRel_mk_eq f hf
 
 end CompactTransformationGroups

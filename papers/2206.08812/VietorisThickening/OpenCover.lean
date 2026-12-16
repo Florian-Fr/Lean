@@ -25,11 +25,16 @@ convexity and open preimages in `𝒱^m(𝒰)` (`IsPumpingFamily`):
   `U i` deforms it into `M_W`, which contracts to a Dirac mass.
 
 The paper's sets `M̃_U` (`mTilde`) are built by alternately taking a ball `B(μ; r_μ)` around each
-law of the previous stage, with `r_μ < (μ(U) − p) d(supp μ ∩ U, X ∖ U)`, and closing under pumping
-into `U` (`mTildeStage`). They form such a family (`isPumpingFamily_mTilde`), which gives
-Proposition 4.4: for `1 − 1/n < p < 1` the cover is good up to level `n` and the nerves have the
-same faces of dimension at most `n − 1` (`proposition_4_4`), and for `1 − 1/(n + 1) < p < 1` they
-have the same `n`-skeleton, the faces of dimension at most `n` (`proposition_4_4_nerve`).
+law of the previous stage, with any radii `0 < r_μ < (μ(U) − p) d(supp μ ∩ U, X ∖ U)`
+(`IsAdmissibleRadius`), and closing under pumping into `U` (`mTildeStage`). For every admissible
+choice they form such a family (`isPumpingFamily_mTilde`), which gives Proposition 4.4: for
+`1 − 1/n < p < 1` the cover is good up to level `n` and the nerves have the same faces of
+dimension at most `n − 1` (`proposition_4_4`), for `1 − 1/(n + 1) < p < 1` they have the same
+`n`-skeleton, the faces of dimension at most `n` (`proposition_4_4_nerve`), and for
+`1 − 1/n < p < 1` there are admissible radii for which the `n`-skeleta also agree
+(`proposition_4_4_exists`): there are radii admissible for both `p` and some
+`p' > 1 − 1/(n + 1)` (an admissible choice for `p'` on the laws with `μ(U) > p'`, and for `p` on
+the others), and with them `proposition_4_4_nerve` applies at `p'`.
 
 The family of the sets `{μ ∈ 𝒱^m(𝒰) : μ(U i) > p}` also has these properties
 (`isPumpingFamily_massGt`).
@@ -318,6 +323,13 @@ theorem isPumpingFamily_massGt (hUo : ∀ i, IsOpen (U i)) {p : ℝ} (hp1 : p < 
 
 /-! ### The paper's sets `M̃_U` -/
 
+/-- **Admissible radii.** A choice of radii `r_μ` for the construction of `M̃_Y` with `p`: for every
+law with `μ(Y) > p`, `0 < r_μ < (μ(Y) − p) d(supp μ ∩ Y, X ∖ Y)`, the distance being the infimum
+of `dist x y` over `x ∈ supp μ ∩ Y` and `y ∉ Y` (any positive `r_μ` when `Y = X`). -/
+def IsAdmissibleRadius (Y : Set X) (p : ℝ) (r : FiniteProbability X → ℝ) : Prop :=
+  ∀ μ : FiniteProbability X, p < mass μ Y → 0 < r μ ∧
+    ∃ ε, r μ < (mass μ Y - p) * ε ∧ ∀ x ∈ μ.weights.support, x ∈ Y → ∀ y ∉ Y, ε ≤ dist x y
+
 /-- A separation radius for the support of `μ` and the complement of the open set `Y`. -/
 def sepRadius {Y : Set X} (hY : IsOpen Y) (μ : FiniteProbability X) : ℝ :=
   Classical.choose (exists_pos_sep μ.weights.support hY)
@@ -330,78 +342,87 @@ theorem sepRadius_spec {Y : Set X} (hY : IsOpen Y) (μ : FiniteProbability X) :
     ∀ x ∈ μ.weights.support, x ∈ Y → ∀ y ∉ Y, sepRadius hY μ ≤ dist x y :=
   (Classical.choose_spec (exists_pos_sep μ.weights.support hY)).2
 
-/-- The radius `r_μ = (μ(Y) − p) ε_μ / 2 < (μ(Y) − p) d(supp μ ∩ Y, X ∖ Y)`. -/
+/-- One admissible choice of radii, `r_μ = (μ(Y) − p) ε_μ / 2` with a separation radius
+`ε_μ ≤ d(supp μ ∩ Y, X ∖ Y)`. -/
 def tildeRadius {Y : Set X} (hY : IsOpen Y) (p : ℝ) (μ : FiniteProbability X) : ℝ :=
   (mass μ Y - p) * sepRadius hY μ / 2
 
-/-- The stages `Q_k` of the construction of `M̃_Y` inside a set `Th` of laws: `Q_0 = M_Y`, and
-`Q_{k+1}` is the closure under pumping into `Y` of `N_{k+1}`, the laws of `Th` within `r_μ` of some
-`μ ∈ Q_k`. -/
-def mTildeStage (Th : Set (FiniteProbability X)) {Y : Set X} (hY : IsOpen Y) (p : ℝ) :
+theorem isAdmissibleRadius_tildeRadius {Y : Set X} (hY : IsOpen Y) (p : ℝ) :
+    IsAdmissibleRadius Y p (tildeRadius hY p) := by
+  intro μ hμ
+  have h1 := sepRadius_pos hY μ
+  have h2 : 0 < mass μ Y - p := by linarith
+  refine ⟨by unfold tildeRadius; positivity, sepRadius hY μ, ?_, sepRadius_spec hY μ⟩
+  unfold tildeRadius
+  nlinarith [mul_pos h2 h1]
+
+/-- The stages `Q_k` of the construction of `M̃_Y` inside a set `Th` of laws, with radii `r`:
+`Q_0 = M_Y`, and `Q_{k+1}` is the closure under pumping into `Y` of `N_{k+1}`, the laws of `Th`
+within `r_ν` of some `ν ∈ Q_k`. -/
+def mTildeStage (Th : Set (FiniteProbability X)) (Y : Set X) (r : FiniteProbability X → ℝ) :
     ℕ → Set (FiniteProbability X)
   | 0 => M Y
   | k + 1 =>
-    {l | ∃ μ ∈ Th, (∃ ν ∈ mTildeStage Th hY p k, dist μ ν < tildeRadius hY p ν) ∧
+    {l | ∃ μ ∈ Th, (∃ ν ∈ mTildeStage Th Y r k, dist μ ν < r ν) ∧
       ∃ ν : FiniteProbability X, (ν.weights.support : Set X) ⊆ ↑μ.weights.support ∩ Y ∧
         ∃ t : I, l = mix t μ ν}
 
-theorem mTildeStage_zero (Th : Set (FiniteProbability X)) {Y : Set X} (hY : IsOpen Y) (p : ℝ) :
-    mTildeStage Th hY p 0 = M Y := rfl
+theorem mTildeStage_zero (Th : Set (FiniteProbability X)) (Y : Set X)
+    (r : FiniteProbability X → ℝ) : mTildeStage Th Y r 0 = M Y := rfl
 
-theorem mem_mTildeStage_succ_iff {Th : Set (FiniteProbability X)} {Y : Set X} {hY : IsOpen Y}
-    {p : ℝ} {k : ℕ} {l : FiniteProbability X} :
-    l ∈ mTildeStage Th hY p (k + 1) ↔
-      ∃ μ ∈ Th, (∃ ν ∈ mTildeStage Th hY p k, dist μ ν < tildeRadius hY p ν) ∧
+theorem mem_mTildeStage_succ_iff {Th : Set (FiniteProbability X)} {Y : Set X}
+    {r : FiniteProbability X → ℝ} {k : ℕ} {l : FiniteProbability X} :
+    l ∈ mTildeStage Th Y r (k + 1) ↔
+      ∃ μ ∈ Th, (∃ ν ∈ mTildeStage Th Y r k, dist μ ν < r ν) ∧
         ∃ ν : FiniteProbability X, (ν.weights.support : Set X) ⊆ ↑μ.weights.support ∩ Y ∧
           ∃ t : I, l = mix t μ ν := Iff.rfl
 
 /-- The set `M̃_Y = ⋃ₖ Q_k`. -/
-def mTilde (Th : Set (FiniteProbability X)) {Y : Set X} (hY : IsOpen Y) (p : ℝ) :
+def mTilde (Th : Set (FiniteProbability X)) (Y : Set X) (r : FiniteProbability X → ℝ) :
     Set (FiniteProbability X) :=
-  ⋃ k, mTildeStage Th hY p k
+  ⋃ k, mTildeStage Th Y r k
 
-/-- The sets `M̃_{U i}` of Proposition 4.4. -/
-def mTildeCover (U : ι → Set X) (hU : ⋃ i, U i = univ) (hUo : ∀ i, IsOpen (U i)) (p : ℝ)
+/-- The sets `M̃_{U i}` of Proposition 4.4, built with the radii `r i`. -/
+def mTildeCover (U : ι → Set X) (hU : ⋃ i, U i = univ) (r : ι → FiniteProbability X → ℝ)
     (i : ι) : Set (FiniteProbability X) :=
-  mTilde (thick U hU) (hUo i) p
+  mTilde (thick U hU) (U i) (r i)
 
 section MTilde
 
-variable {Th : Set (FiniteProbability X)} {Y : Set X} {hY : IsOpen Y} {p : ℝ}
+variable {Th : Set (FiniteProbability X)} {Y : Set X} {p : ℝ} {r : FiniteProbability X → ℝ}
 
-theorem mem_ball_tildeRadius {μ ν : FiniteProbability X} (hν : p < mass ν Y)
-    (h : dist μ ν < tildeRadius hY p ν) : p < mass μ Y := by
-  refine lt_mass_of_dist_lt (sepRadius_pos hY ν) (sepRadius_spec hY ν) ?_
+theorem mem_ball_of_isAdmissibleRadius (hr : IsAdmissibleRadius Y p r) {μ ν : FiniteProbability X}
+    (hν : p < mass ν Y) (h : dist μ ν < r ν) : p < mass μ Y := by
+  obtain ⟨hpos, ε, hε, hsep⟩ := hr ν hν
+  have hε0 : 0 < ε := by
+    by_contra hc
+    have : (mass ν Y - p) * ε ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (by linarith) (not_lt.1 hc)
+    linarith
+  refine lt_mass_of_dist_lt hε0 hsep ?_
   rw [dist_comm]
-  have := sepRadius_pos hY ν
-  unfold tildeRadius at h
-  nlinarith
-
-theorem tildeRadius_pos {ν : FiniteProbability X} (hν : p < mass ν Y) : 0 < tildeRadius hY p ν := by
-  have := sepRadius_pos hY ν
-  unfold tildeRadius
-  have : 0 < mass ν Y - p := by linarith
-  positivity
+  linarith
 
 /-- Every stage lies in `Th` and has `MCP(p, Y)`, when `Th` contains `M_Y`, is closed under passing
-to laws with smaller support and `p < 1`. -/
+to laws with smaller support, the radii are admissible and `p < 1`. -/
 theorem mTildeStage_subset (hTh : ∀ μ ∈ Th, ∀ ν : FiniteProbability X,
-      ν.weights.support ⊆ μ.weights.support → ν ∈ Th) (hMTh : M Y ⊆ Th) (hp1 : p < 1) :
-    ∀ k, ∀ μ ∈ mTildeStage Th hY p k, μ ∈ Th ∧ p < mass μ Y
+      ν.weights.support ⊆ μ.weights.support → ν ∈ Th) (hMTh : M Y ⊆ Th)
+    (hr : IsAdmissibleRadius Y p r) (hp1 : p < 1) :
+    ∀ k, ∀ μ ∈ mTildeStage Th Y r k, μ ∈ Th ∧ p < mass μ Y
   | 0, μ, hμ => by
     rw [mTildeStage_zero] at hμ
     exact ⟨hMTh hμ, (mass_of_subset hμ).symm ▸ hp1⟩
   | k + 1, l, hl => by
     obtain ⟨μ, hμTh, ⟨ν, hνk, hdist⟩, ν', hν', t, rfl⟩ := mem_mTildeStage_succ_iff.mp hl
     exact ⟨hTh μ hμTh _ (support_mix_pump_subset hν' t),
-      (mem_ball_tildeRadius (mTildeStage_subset hTh hMTh hp1 k ν hνk).2 hdist).trans_le
-        (mass_le_mass_mix_pump hν' t)⟩
+      (mem_ball_of_isAdmissibleRadius hr (mTildeStage_subset hTh hMTh hr hp1 k ν hνk).2
+        hdist).trans_le (mass_le_mass_mix_pump hν' t)⟩
 
 theorem mem_mTildeStage_succ {μ : FiniteProbability X} (hμTh : μ ∈ Th) {k : ℕ}
-    {ν : FiniteProbability X} (hν : ν ∈ mTildeStage Th hY p k)
-    (hdist : dist μ ν < tildeRadius hY p ν)
+    {ν : FiniteProbability X} (hν : ν ∈ mTildeStage Th Y r k)
+    (hdist : dist μ ν < r ν)
     {ν' : FiniteProbability X} (hν' : (ν'.weights.support : Set X) ⊆ ↑μ.weights.support ∩ Y)
-    (t : I) : mix t μ ν' ∈ mTildeStage Th hY p (k + 1) :=
+    (t : I) : mix t μ ν' ∈ mTildeStage Th Y r (k + 1) :=
   mem_mTildeStage_succ_iff.mpr ⟨μ, hμTh, ⟨ν, hν, hdist⟩, ν', hν', t, rfl⟩
 
 end MTilde
@@ -411,27 +432,28 @@ theorem thick_down_closed (μ : FiniteProbability X) (hμ : μ ∈ thick U hU) (
     (h : ν.weights.support ⊆ μ.weights.support) : ν ∈ thick U hU :=
   mem_thick_of_support_subset hμ h
 
-/-- The sets `M̃_{U i}` have the properties used in Proposition 4.4. -/
-theorem isPumpingFamily_mTilde (hUo : ∀ i, IsOpen (U i)) {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) :
-    IsPumpingFamily U hU p (mTildeCover U hU hUo p) := by
-  have hsub := fun i => mTildeStage_subset (Th := thick U hU) (hY := hUo i)
-    thick_down_closed (M_subset_thick i) hp1
+/-- The sets `M̃_{U i}`, for any admissible radii, have the properties used in Proposition 4.4. -/
+theorem isPumpingFamily_mTilde {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1)
+    {r : ι → FiniteProbability X → ℝ} (hr : ∀ i, IsAdmissibleRadius (U i) p (r i)) :
+    IsPumpingFamily U hU p (mTildeCover U hU r) := by
+  have hsub := fun i => mTildeStage_subset (Th := thick U hU) (Y := U i)
+    thick_down_closed (M_subset_thick i) (hr i) hp1
   -- a law of the thickening near a law of a stage lies in the next stage
   have hnext : ∀ i k (μ ν : FiniteProbability X), μ ∈ thick U hU →
-      ν ∈ mTildeStage (thick U hU) (hUo i) p k → dist μ ν < tildeRadius (hUo i) p ν →
-      μ ∈ mTildeStage (thick U hU) (hUo i) p (k + 1) := fun i k μ ν hμTh hν hdist => by
+      ν ∈ mTildeStage (thick U hU) (U i) (r i) k → dist μ ν < r i ν →
+      μ ∈ mTildeStage (thick U hU) (U i) (r i) (k + 1) := fun i k μ ν hμTh hν hdist => by
     obtain ⟨x, hxs, hxU⟩ := exists_mem_support_of_mass_pos
-      (hp0.trans_lt (mem_ball_tildeRadius (hsub i k ν hν).2 hdist))
+      (hp0.trans_lt (mem_ball_of_isAdmissibleRadius (hr i) (hsub i k ν hν).2 hdist))
     have hx : ((dirac x).weights.support : Set X) ⊆ ↑μ.weights.support ∩ U i := by
       intro y hy
       simp only [FiniteProbability.support_dirac, Finset.coe_singleton, mem_singleton_iff] at hy
       subst hy
       exact ⟨hxs, hxU⟩
     simpa using mem_mTildeStage_succ hμTh hν hdist hx 0
-  have hself : ∀ i k μ, μ ∈ mTildeStage (thick U hU) (hUo i) p k →
-      dist μ μ < tildeRadius (hUo i) p μ := fun i k μ hμ => by
-    rw [dist_self]; exact tildeRadius_pos (hsub i k μ hμ).2
-  refine ⟨fun i μ hμ => mem_iUnion.mpr ⟨0, (mTildeStage_zero (thick U hU) (hUo i) p).symm ▸ hμ⟩,
+  have hself : ∀ i k μ, μ ∈ mTildeStage (thick U hU) (U i) (r i) k →
+      dist μ μ < r i μ := fun i k μ hμ => by
+    rw [dist_self]; exact (hr i μ (hsub i k μ hμ).2).1
+  refine ⟨fun i μ hμ => mem_iUnion.mpr ⟨0, (mTildeStage_zero (thick U hU) (U i) (r i)).symm ▸ hμ⟩,
     fun i μ hμ => ?_, fun i μ hμ => ?_, fun i μ hμ ν hν t => ?_, fun i => ?_⟩
   · obtain ⟨k, hk⟩ := mem_iUnion.mp hμ
     exact (hsub i k μ hk).1
@@ -439,9 +461,9 @@ theorem isPumpingFamily_mTilde (hUo : ∀ i, IsOpen (U i)) {p : ℝ} (hp0 : 0 �
     exact (hsub i k μ hk).2
   · obtain ⟨k, hk⟩ := mem_iUnion.mp hμ
     exact mem_iUnion.mpr ⟨k + 1, mem_mTildeStage_succ (hsub i k μ hk).1 hk (hself i k μ hk) hν t⟩
-  · have : (Subtype.val ⁻¹' mTildeCover U hU hUo p i : Set (Thickening U hU)) =
-        ⋃ k, ⋃ ν ∈ mTildeStage (thick U hU) (hUo i) p k,
-          Subtype.val ⁻¹' ball ν (tildeRadius (hUo i) p ν) := by
+  · have : (Subtype.val ⁻¹' mTildeCover U hU r i : Set (Thickening U hU)) =
+        ⋃ k, ⋃ ν ∈ mTildeStage (thick U hU) (U i) (r i) k,
+          Subtype.val ⁻¹' ball ν (r i ν) := by
       ext μ
       simp only [mTildeCover, mTilde, mem_preimage, mem_iUnion, mem_ball, exists_prop]
       constructor
@@ -454,56 +476,117 @@ theorem isPumpingFamily_mTilde (hUo : ∀ i, IsOpen (U i)) {p : ℝ} (hp0 : 0 �
       isOpen_ball.preimage continuous_subtype_val
 
 /-- The sets `M̃_{U i}` as subsets of the Vietoris thickening. -/
-def mTildeOpen (U : ι → Set X) (hU : ⋃ i, U i = univ) (hUo : ∀ i, IsOpen (U i)) (p : ℝ)
+def mTildeOpen (U : ι → Set X) (hU : ⋃ i, U i = univ) (r : ι → FiniteProbability X → ℝ)
     (i : ι) : Set (Thickening U hU) :=
-  Subtype.val ⁻¹' mTildeCover U hU hUo p i
+  Subtype.val ⁻¹' mTildeCover U hU r i
 
 /-- Each `M̃_{U i}` contains the Dirac masses at the points of `U i`, so it is nonempty when
 `U i` is. -/
-theorem nonempty_mTildeOpen (hUo : ∀ i, IsOpen (U i)) {p : ℝ} (hne : ∀ i, (U i).Nonempty)
-    (i : ι) : (mTildeOpen U hU hUo p i).Nonempty := by
+theorem nonempty_mTildeOpen (r : ι → FiniteProbability X → ℝ) (hne : ∀ i, (U i).Nonempty)
+    (i : ι) : (mTildeOpen U hU r i).Nonempty := by
   obtain ⟨x, hx⟩ := hne i
   have hd : dirac x ∈ M (U i) := dirac_mem_M.mpr hx
   exact ⟨⟨dirac x, M_subset_thick (hU := hU) i hd⟩, mem_iUnion.mpr ⟨0, hd⟩⟩
 
-/-- **Proposition 4.4.** Let `𝒰` be a cover of `X` by bounded open sets, `n ≥ 1` and
-`1 − 1/n < p < 1`. The sets `M̃_{U i}` form an open cover of `𝒱^m(𝒰)` that is good up to level
-`n`: each contains `M_{U i}`, has `MCP(p, U i)` and is `U i`-pumping convex, and every nonempty
-intersection of at most `n` of them is contractible. Moreover, at most `n` of the sets `M̃_{U i}`
-meet exactly when the corresponding `U i` do, so the nerves of `(M̃_{U i})` and `𝒰` have the same
-faces of dimension at most `n − 1`. The faces of dimension at most `n` are compared in
-`proposition_4_4_nerve`, for `1 − 1/(n + 1) < p < 1`. -/
+theorem nonneg_of_one_sub_inv_lt {n : ℕ} (hn : 1 ≤ n) {p : ℝ} (hpn : 1 - 1 / (n : ℝ) < p) :
+    0 ≤ p := by
+  have : (1 : ℝ) / n ≤ 1 := by
+    rw [div_le_one (by exact_mod_cast hn)]; exact_mod_cast hn
+  linarith
+
+/-- **Proposition 4.4.** Let `𝒰` be a cover of `X` by bounded open sets, `n ≥ 1`,
+`1 − 1/n < p < 1`, and let `M̃_{U i}` be built with any admissible radii. The sets `M̃_{U i}` form
+an open cover of `𝒱^m(𝒰)` that is good up to level `n`: each contains `M_{U i}`, has `MCP(p, U i)`
+and is `U i`-pumping convex, and every nonempty intersection of at most `n` of them is
+contractible. Moreover, at most `n` of the sets `M̃_{U i}` meet exactly when the corresponding
+`U i` do, so the nerves of `(M̃_{U i})` and `𝒰` have the same faces of dimension at most `n − 1`.
+The faces of dimension at most `n` are compared in `proposition_4_4_nerve` and
+`proposition_4_4_exists`. -/
 theorem proposition_4_4 (hUo : ∀ i, IsOpen (U i)) (hB : ∀ i, Bornology.IsBounded (U i)) {n : ℕ}
-    (hn : 1 ≤ n) {p : ℝ} (hpn : 1 - 1 / (n : ℝ) < p) (hp1 : p < 1) :
-    (∀ i, IsOpen (mTildeOpen U hU hUo p i)) ∧ (⋃ i, mTildeOpen U hU hUo p i = univ) ∧
-    (∀ i, M (U i) ⊆ mTildeCover U hU hUo p i) ∧ (∀ i, MCP p (U i) (mTildeCover U hU hUo p i)) ∧
-    (∀ i, PumpingConvex (U i) (mTildeCover U hU hUo p i)) ∧
+    (hn : 1 ≤ n) {p : ℝ} (hpn : 1 - 1 / (n : ℝ) < p) (hp1 : p < 1)
+    {r : ι → FiniteProbability X → ℝ} (hr : ∀ i, IsAdmissibleRadius (U i) p (r i)) :
+    (∀ i, IsOpen (mTildeOpen U hU r i)) ∧ (⋃ i, mTildeOpen U hU r i = univ) ∧
+    (∀ i, M (U i) ⊆ mTildeCover U hU r i) ∧ (∀ i, MCP p (U i) (mTildeCover U hU r i)) ∧
+    (∀ i, PumpingConvex (U i) (mTildeCover U hU r i)) ∧
     ∀ s : Finset ι, s.Nonempty → s.card ≤ n →
-      ((⋂ i ∈ s, mTildeOpen U hU hUo p i).Nonempty ↔ (⋂ i ∈ s, U i).Nonempty) ∧
-      ((⋂ i ∈ s, mTildeOpen U hU hUo p i).Nonempty →
-        ContractibleSpace (⋂ i ∈ s, mTildeOpen U hU hUo p i)) := by
-  have hp0 : 0 ≤ p := by
-    have : (1 : ℝ) / n ≤ 1 := by
-      rw [div_le_one (by exact_mod_cast hn)]; exact_mod_cast hn
-    linarith
-  have hV := isPumpingFamily_mTilde (hU := hU) hUo hp0 hp1
+      ((⋂ i ∈ s, mTildeOpen U hU r i).Nonempty ↔ (⋂ i ∈ s, U i).Nonempty) ∧
+      ((⋂ i ∈ s, mTildeOpen U hU r i).Nonempty →
+        ContractibleSpace (⋂ i ∈ s, mTildeOpen U hU r i)) := by
+  have hV := isPumpingFamily_mTilde (hU := hU) (nonneg_of_one_sub_inv_lt hn hpn) hp1 hr
   exact ⟨hV.isOpen, hV.iUnion_eq_univ, hV.M_subset, hV.mcp, hV.pumpingConvex,
     fun s hs hsn => ⟨hV.nonempty_iff hn hpn hs hsn, hV.contractibleSpace hUo hB hn hpn hs hsn⟩⟩
 
-/-- **Proposition 4.4**, the `n`-skeleta. For `1 − 1/(n + 1) < p < 1`, the nerves of
-`(M̃_{U i})` and of a cover `𝒰` by nonempty open sets have the same `n`-skeleton: the same faces
-of dimension at most `n`, that is, with at most `n + 1` vertices. -/
-theorem proposition_4_4_nerve (hUo : ∀ i, IsOpen (U i)) (hne : ∀ i, (U i).Nonempty) {n : ℕ}
-    {p : ℝ} (hpn : 1 - 1 / ((n : ℝ) + 1) < p) (hp1 : p < 1) {s : Finset ι}
-    (hsn : s.card ≤ n + 1) :
-    s ∈ AbstractSimplicialComplex.nerve (mTildeOpen U hU hUo p) (nonempty_mTildeOpen hUo hne) ↔
-      s ∈ AbstractSimplicialComplex.nerve U hne := by
-  have hp0 : 0 ≤ p := by
-    have : (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 := by
-      rw [div_le_one (by positivity)]; linarith [(n.cast_nonneg : (0 : ℝ) ≤ n)]
+/-- **Proposition 4.4**, the `n`-skeleta. For `1 − 1/(n + 1) < p < 1` and any admissible radii, the
+nerves of `(M̃_{U i})` and of a cover `𝒰` by nonempty open sets have the same `n`-skeleton: the
+same faces of dimension at most `n`, that is, with at most `n + 1` vertices. -/
+theorem proposition_4_4_nerve (hne : ∀ i, (U i).Nonempty) {n : ℕ}
+    {p : ℝ} (hpn : 1 - 1 / ((n : ℝ) + 1) < p) (hp1 : p < 1)
+    {r : ι → FiniteProbability X → ℝ} (hr : ∀ i, IsAdmissibleRadius (U i) p (r i))
+    {s : Finset ι} (hsn : s.card ≤ n + 1) :
+    s ∈ AbstractSimplicialComplex.nerve (mTildeOpen U hU r) (nonempty_mTildeOpen r hne) ↔
+      s ∈ AbstractSimplicialComplex.nerve U hne :=
+  (isPumpingFamily_mTilde (hU := hU)
+    (nonneg_of_one_sub_inv_lt (n := n + 1) (Nat.le_add_left 1 n) (by push_cast; exact hpn))
+    hp1 hr).mem_nerve_iff (n := n + 1) (Nat.le_add_left 1 n) (by push_cast; exact hpn) hne
+    (nonempty_mTildeOpen r hne) hsn
+
+/-- Radii admissible for `p'` on the laws with `μ(Y) > p'`, and for `p ≤ p'` on the others. -/
+def tildeRadius₂ {Y : Set X} (hY : IsOpen Y) (p p' : ℝ) (μ : FiniteProbability X) : ℝ :=
+  open Classical in if p' < mass μ Y then tildeRadius hY p' μ else tildeRadius hY p μ
+
+theorem isAdmissibleRadius_tildeRadius₂ {Y : Set X} (hY : IsOpen Y) {p p' : ℝ} (hpp' : p ≤ p') :
+    IsAdmissibleRadius Y p (tildeRadius₂ hY p p') ∧
+      IsAdmissibleRadius Y p' (tildeRadius₂ hY p p') := by
+  refine ⟨fun μ hμ => ?_, fun μ hμ => ?_⟩
+  · unfold tildeRadius₂
+    split_ifs with h
+    · obtain ⟨hpos, ε, hε, hsep⟩ := isAdmissibleRadius_tildeRadius hY p' μ h
+      have hε0 : 0 < ε := by
+        by_contra hc
+        have : (mass μ Y - p') * ε ≤ 0 :=
+          mul_nonpos_of_nonneg_of_nonpos (by linarith) (not_lt.1 hc)
+        linarith
+      exact ⟨hpos, ε, by nlinarith, hsep⟩
+    · exact isAdmissibleRadius_tildeRadius hY p μ hμ
+  · unfold tildeRadius₂
+    rw [ite_eq_left hμ]
+    exact isAdmissibleRadius_tildeRadius hY p' μ hμ
+
+/-- **Proposition 4.4** with the printed bound `1 − 1/n < p < 1`, for a suitable choice of radii.
+Let `𝒰` be a cover of `X` by nonempty bounded open sets. There are admissible radii for `p` for
+which the sets `M̃_{U i}` have all the properties of `proposition_4_4` and, in addition, the
+nerves of `(M̃_{U i})` and `𝒰` have the same `n`-skeleton (the faces of dimension at most `n`). -/
+theorem proposition_4_4_exists (hUo : ∀ i, IsOpen (U i)) (hB : ∀ i, Bornology.IsBounded (U i))
+    (hne : ∀ i, (U i).Nonempty) {n : ℕ} (hn : 1 ≤ n) {p : ℝ} (hpn : 1 - 1 / (n : ℝ) < p)
+    (hp1 : p < 1) :
+    ∃ r : ι → FiniteProbability X → ℝ, (∀ i, IsAdmissibleRadius (U i) p (r i)) ∧
+      ((∀ i, IsOpen (mTildeOpen U hU r i)) ∧ (⋃ i, mTildeOpen U hU r i = univ) ∧
+        (∀ i, M (U i) ⊆ mTildeCover U hU r i) ∧ (∀ i, MCP p (U i) (mTildeCover U hU r i)) ∧
+        (∀ i, PumpingConvex (U i) (mTildeCover U hU r i)) ∧
+        ∀ s : Finset ι, s.Nonempty → s.card ≤ n →
+          ((⋂ i ∈ s, mTildeOpen U hU r i).Nonempty ↔ (⋂ i ∈ s, U i).Nonempty) ∧
+          ((⋂ i ∈ s, mTildeOpen U hU r i).Nonempty →
+            ContractibleSpace (⋂ i ∈ s, mTildeOpen U hU r i))) ∧
+      ∀ s : Finset ι, s.card ≤ n + 1 →
+        (s ∈ AbstractSimplicialComplex.nerve (mTildeOpen U hU r) (nonempty_mTildeOpen r hne) ↔
+          s ∈ AbstractSimplicialComplex.nerve U hne) := by
+  set q : ℝ := 1 - 1 / (2 * ((n : ℝ) + 1))
+  set p' : ℝ := max p q
+  have hn0 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+  have hq1 : q < 1 := by
+    have : 0 < 1 / (2 * ((n : ℝ) + 1)) := by positivity
     linarith
-  exact (isPumpingFamily_mTilde (hU := hU) hUo hp0 hp1).mem_nerve_iff (n := n + 1)
-    (Nat.le_add_left 1 n) (by push_cast; exact hpn) hne (nonempty_mTildeOpen hUo hne) hsn
+  have hqn : 1 - 1 / ((n : ℝ) + 1) < q := by
+    have : 1 / (2 * ((n : ℝ) + 1)) < 1 / ((n : ℝ) + 1) := by
+      rw [div_lt_div_iff_of_pos_left one_pos (by positivity) hn0]
+      linarith
+    linarith
+  have hp'1 : p' < 1 := max_lt hp1 hq1
+  have hp'n : 1 - 1 / ((n : ℝ) + 1) < p' := hqn.trans_le (le_max_right _ _)
+  have hr := fun i => isAdmissibleRadius_tildeRadius₂ (hUo i) (le_max_left p q)
+  exact ⟨fun i => tildeRadius₂ (hUo i) p p', fun i => (hr i).1,
+    proposition_4_4 hUo hB hn hpn hp1 fun i => (hr i).1,
+    fun s hs => proposition_4_4_nerve hne hp'n hp'1 (fun i => (hr i).2) hs⟩
 
 end Family
 

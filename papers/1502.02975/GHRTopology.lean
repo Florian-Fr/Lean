@@ -4,6 +4,7 @@ public import GHRTopology.Bounds
 public import GHRTopology.EquatorDegree
 public import GHRTopology.RamosExample
 public import GHRTopology.RamosLemma
+public import GHRTopology.RamosTestMap
 public import GHRTopology.Scheme
 public import GHRTopology.StandardDegree
 public import GHRTopology.TwoPowPlusOne

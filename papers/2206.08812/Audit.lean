@@ -35,6 +35,10 @@ each. -/
 
 #check VietorisThickening.massGt
 
+#check VietorisThickening.IsAdmissibleRadius
+
+#check VietorisThickening.tildeRadius
+
 #check VietorisThickening.mTildeStage
 
 #check VietorisThickening.mTilde
@@ -84,6 +88,10 @@ each. -/
 #check VietorisThickening.proposition_4_4
 
 #check VietorisThickening.proposition_4_4_nerve
+
+#check VietorisThickening.isAdmissibleRadius_tildeRadius
+
+#check VietorisThickening.proposition_4_4_exists
 
 #check VietorisThickening.separableSpace_finiteProbability
 
@@ -253,6 +261,20 @@ info: 'VietorisThickening.proposition_4_4_nerve' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms VietorisThickening.proposition_4_4_nerve
+
+/--
+info: 'VietorisThickening.isAdmissibleRadius_tildeRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms VietorisThickening.isAdmissibleRadius_tildeRadius
+
+/--
+info: 'VietorisThickening.proposition_4_4_exists' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms VietorisThickening.proposition_4_4_exists
 
 /--
 info: 'VietorisThickening.separableSpace_finiteProbability' depends on axioms:

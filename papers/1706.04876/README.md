@@ -7,13 +7,14 @@ The formalization covers Section 3 (Lemmas 3.6, 3.7, 3.9, Remark 3.8, the thicke
 Vietoris–Rips and Čech thickenings and the conventions for scale `0`), Remark 4.3 (with an
 additional hypothesis for the homotopy equivalence, see "Differences from the paper"), Remark 5.1,
 Lemma 5.2, Proposition 5.3 for scales `0 < r ≤ π/2` (geodesic metric) and `0 < r ≤ √2` (Euclidean
-metric), and for the circle `S¹` in all three clauses, Section 6 apart from the corollaries that
-rest on cited theorems (Propositions 6.1–6.3, 6.6, Corollaries 6.4, 6.10, Remarks 6.5, 6.7), Main
-Theorem (1)–(3), Lemma A.1, Remark A.2, the inequality `≤` of Lemma A.3, Lemma B.1, Examples C.1,
-C.2 and Theorems D.1, D.2; for Lemma A.3 an example shows that the two sides can differ (see
-"Differences from the paper"). Proposition 6.3 and Corollary 6.4 are stated for complexes containing
-all short edges, which covers the Vietoris–Rips and Čech complexes (see "Differences from the
-paper"). The remaining results are listed under "Not formalized".
+metric), and for the circle `S¹` in all three clauses, Theorem 5.4 for `n = 1` (see "Differences
+from the paper") with Remark 5.5, Section 6 apart from the corollaries that rest on cited theorems
+(Propositions 6.1–6.3, 6.6, Corollaries 6.4, 6.10, Remarks 6.5, 6.7), Main Theorem (1)–(3), Lemma
+A.1, Remark A.2, the inequality `≤` of Lemma A.3, Lemma B.1, Examples C.1, C.2, the thickening half
+of Example C.3 and Theorems D.1, D.2; for Lemma A.3 an example shows that the two sides can differ
+(see "Differences from the paper"). Proposition 6.3 and Corollary 6.4 are stated for complexes
+containing all short edges, which covers the Vietoris–Rips and Čech complexes (see "Differences
+from the paper"). The remaining results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -45,6 +46,11 @@ machine-readable form.
 | Proposition 5.3 for `S¹`, first two clauses | `proposition_5_3_circle_le`, `proposition_5_3_circle_lt` | [`Circle.lean`](MetricReconstruction/Circle.lean) |
 | Proposition 5.3 for `S¹`, third clause | `proposition_5_3_circle_critical` | [`Circle.lean`](MetricReconstruction/Circle.lean) |
 | Proposition 5.3 for `S¹`, Euclidean metric | `proposition_5_3_circle_chordal_le`, `proposition_5_3_circle_chordal_lt`, `proposition_5_3_circle_chordal_critical` | [`Circle.lean`](MetricReconstruction/Circle.lean) |
+| Theorem 5.4 for `n = 1`, `VR^m_≤(S¹; r_1) ≃ S³` | `theorem_5_4_circle`, `theorem_5_4_circle_chordal` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean) |
+| Theorem 5.4 for `n = 1`, `VR^m_≤(S¹; r_1) ≃ Σ² SO(2)/A_3` | `theorem_5_4_circle_join`, `theorem_5_4_circle_chordal_join` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean) |
+| Remark 5.5, `SO(2)/A_3 ≅ S¹` | `orbitSpaceHomeomorph`, `remark_5_5_orbitSpace` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean) |
+| Remark 5.5, `S¹ ∗ S¹ ≅ S³` | `remark_5_5_join`, `TopComb.QuotientJoin.sphereHomeomorph` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean), [`SphereJoin.lean`](../../lib/TopComb/Spaces/SphereJoin.lean) |
+| Remark 5.5, `VR^m_≤(S¹; r_1) ≃ S³` | `theorem_5_4_circle`, `theorem_5_4_circle_chordal` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean) |
 | Section 6, the bijection `K → K^m` | `realization_bijective` | [`Realization.lean`](MetricReconstruction/Realization.lean) |
 | Proposition 6.1 | `proposition_6_1` | [`Realization.lean`](MetricReconstruction/Realization.lean) |
 | Proposition 6.2 | `proposition_6_2` | [`Realization.lean`](MetricReconstruction/Realization.lean) |
@@ -60,6 +66,7 @@ machine-readable form.
 | Lemma B.1 | `lemma_B_1_vietorisRipsLt`, `lemma_B_1_vietorisRipsLe`, `lemma_B_1_cechLt`, `lemma_B_1_cechLe` | [`Crushing.lean`](MetricReconstruction/Crushing.lean) |
 | Example C.1 | `exampleC1Crushing_boundedSpeed`, `example_C_1` | [`CrushingExamples.lean`](MetricReconstruction/CrushingExamples.lean) |
 | Example C.2 | `exampleC2Crushing_boundedSpeed`, `example_C_2` | [`CrushingExamples.lean`](MetricReconstruction/CrushingExamples.lean) |
+| Example C.3, `VR^m_≤(S¹; 1/3) ≃ S³` (see "Definitions") | `theorem_5_4_circle` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean) |
 | Examples C.1, C.2, the thickenings of two points at distance `1` | `twoPoint_homeomorph`, `twoPoint_contractibleSpace` | [`CrushingExamples.lean`](MetricReconstruction/CrushingExamples.lean) |
 | Section D, the skeleta `S_n(K^m)` are closed | `isClosed_skeleton` | [`Completeness.lean`](MetricReconstruction/Completeness.lean) |
 | Theorem D.1 | `theorem_D_1` | [`Completeness.lean`](MetricReconstruction/Completeness.lean) |
@@ -70,11 +77,15 @@ machine-readable form.
 can leave `VR^m(S^n; r)` (three points on `S²` at mutual angle 109° with masses 0.49, 0.49, 0.02),
 so that the cited step from [AM] needs additional details there; Lemma 4.1, Theorems 4.2 and 4.4 and
 Main Theorem (4), which need Karcher means on Riemannian manifolds with sectional curvature bounds;
-Theorem 5.4, Remarks 5.5, 5.6 and Example C.3, which need the homotopy type of the orbit space
-`SO(n+1)/A_{n+2}`; Corollaries 6.8 and 6.13, which rest on the cited theorems of Latschev and of
-Chazal, de Silva and Oudot; Remarks 3.2–3.4 and 6.11 and the paragraph on configuration spaces in
-Section 3, which quote results from the literature, as do the statements on the homology of `VR_≤(X;
-r)` in Examples C.1 and C.2; Conjectures 5.7, 6.9, 6.12 and 6.14, which are open.
+Theorem 5.4 for `n ≥ 2`, whose proof rests on the third clause of Proposition 5.3 at `r_n` for
+`n ≥ 2` (`πf : VR^m_≤(S^n; r_n) ∖ W → S^n` is a homotopy equivalence), which is not formalized;
+Remark 5.6, which computes the homology of `VR^m_≤(S^n; r_n)` from Theorem 5.4 for all `n` and the
+homology of `SO(n+1)/A_{n+2}`; the adjunction-space description `S¹ ∪_h (D² × S¹)` in Remark
+5.5, which belongs to the printed proof of Theorem 5.4; Corollaries 6.8 and 6.13, which rest on the
+cited theorems of Latschev and of Chazal, de Silva and Oudot; Remarks 3.2–3.4 and 6.11 and the
+paragraph on configuration spaces in Section 3, which quote results from the literature, as do the
+statements on the homology of `VR_≤(X; r)` in Examples C.1 and C.2 and the statement
+`VR_≤(S¹; 1/3) ≃ ⋁^𝔠 S²` in Example C.3; Conjectures 5.7, 6.9, 6.12 and 6.14, which are open.
 
 ## Definitions
 
@@ -107,6 +118,10 @@ r)` in Examples C.1 and C.2; Conjectures 5.7, 6.9, 6.12 and 6.14, which are open
 | the map `f : VR^m(S^n; r) → ℝ^{n+1}` | `sphereMean` | [`Spheres.lean`](MetricReconstruction/Spheres.lean) |
 | regular triangle inscribed in `S¹` | `IsRegularTriangle` | [`Circle.lean`](MetricReconstruction/Circle.lean) |
 | the set `W` for `S¹` | `circleW`, `circleWChordal` | [`Circle.lean`](MetricReconstruction/Circle.lean) |
+| the spheres `S¹`, `S³` in the targets of Theorem 5.4 and Remark 5.5, unit spheres of `ℝ²`, `ℝ⁴` | `TopComb.Examples.Sphere 1`, `TopComb.Examples.Sphere 3` | [`BorsukUlam.lean`](../../lib/TopComb/BorsukUlam.lean) |
+| `SO(2)`, the rotation `R_θ` | `SO2`, `rotation` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean) |
+| `A_3 ≤ SO(2)` and the orbit space `SO(2)/A_3` | `A3`, `SO2ModA3` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean) |
+| join `X ∗ Y` | `TopComb.QuotientJoin` | [`GeometricJoin.lean`](../../lib/TopComb/Spaces/GeometricJoin.lean) |
 | crushing, bounded speed | `Crushing`, `Crushing.BoundedSpeed` | [`Crushing.lean`](MetricReconstruction/Crushing.lean) |
 | `X` and the crushings of Examples C.1, C.2 | `exampleC1Set`, `exampleC1Crushing`, `exampleC2Set`, `exampleC2Crushing` | [`CrushingExamples.lean`](MetricReconstruction/CrushingExamples.lean) |
 | skeleton `S_n(K^m)` | `skeleton` | [`Completeness.lean`](MetricReconstruction/Completeness.lean) |
@@ -161,7 +176,16 @@ topology, `ℝ²` is `EuclideanSpace ℝ (Fin 2)` and `ℝ³` with the `ℓ¹` m
 For the circle, `E` is two-dimensional and `r_1 = 2π/3` (Euclidean metric: `√3`). A regular
 triangle is a set of three points at mutual distance `r_1`, and `W` is the set of laws of
 `VR^m_≤(S¹; r_1)` whose support is a regular triangle; `VR^m_≤(S¹; r_1) ∖ W` is the subtype of the
-laws not in `W`.
+laws not in `W`. In Theorem 5.4 for `n = 1`, `S³` is the unit sphere of `ℝ⁴`
+(`TopComb.Examples.Sphere 3`). `SO(2)` is Mathlib's group of `2 × 2` real orthogonal matrices of
+determinant `1`, with the topology of the entries, and `A_3` is the subgroup generated by the
+rotation by `2π/3`, the rotation group of the regular triangle with vertices
+`(cos (2πk/3), sin (2πk/3))`; it acts on `SO(2)` by left multiplication, and `SO(2)/A_3` is the
+orbit space with the quotient topology. `Σ² M` is the join `S¹ ∗ M` (`TopComb.QuotientJoin`, the
+quotient of `S¹ × M × [0, 1]`), as in the proof of Theorem 5.4, where joining with `S^n` gives the
+iterated suspension. In the paragraph before Proposition 5.3 and in Example C.3 the circle has
+circumference `1` and `r_1 = 1/3`; the statements use the unit circle, the same metric space scaled
+by `2π`, with `r_1 = 2π/3`.
 
 **Appendix A.** `VR^m(X; ∞)`, the thickening of the complex of all finite subsets of `X`, is the
 space `TopComb.FiniteProbability X` of all finitely supported probability laws on `X`. The common
@@ -195,6 +219,12 @@ give all three clauses. The remaining cases, for `n ≥ 2`, are listed under "No
 `n ≥ 2` this restriction is confirmed by the author. The statements are for the unit sphere of any
 finite-dimensional real inner product space of positive dimension, of dimension two for the
 circle.
+
+**Theorem 5.4.** The paper states the theorem for all `n ≥ 1`. `theorem_5_4_circle` and
+`theorem_5_4_circle_chordal` give it for `n = 1` with the target `S³`, as Remark 5.5 evaluates it,
+and `theorem_5_4_circle_join` and `theorem_5_4_circle_chordal_join` with the printed target
+`Σ² SO(2)/A_3`, for the geodesic and the Euclidean metric. The cases `n ≥ 2` are listed under "Not
+formalized". This restriction is confirmed by the author.
 
 **Proposition 6.3 and Corollary 6.4.** The paper assumes that `K^m` is a metric `r`-thickening.
 `proposition_6_3` and `corollary_6_4` assume in addition that, for some `ε > 0`, every two points
@@ -293,6 +323,19 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   push-forward along an isometry is isometric (`TopComb.FiniteProbability.isometry_map`);
 * `TopComb/GromovHausdorff/RThickening.lean` and `TopComb/GromovHausdorff/Hausdorff.lean`:
   `r`-thickenings and `d_GH ≤ r` (`TopComb.IsRThickening.correspondenceEGHDist_le`);
+* `TopComb/MetricThickening/CircleThickening.lean`: the homotopy equivalence
+  `VR^m_≤(S¹; 2π/3) ≃ S³` of the geodesic circle (`nonempty_circleCriticalHomotopyEquiv`, from
+  Proposition 30 and Theorem 23 of arXiv:1907.06276, through the trigonometric moment curve and
+  the Carathéodory orbitope), with `vietorisRipsLeIsometryEquiv`, `mapIsometryEquiv`
+  (`TopComb/MetricThickening/Isometry.lean`) and the isometry `AngSphere.geoSphereIsometry` of the
+  angular and the geodesic sphere, for Theorem 5.4;
+* `TopComb/Spaces/GeometricJoin.lean`, `TopComb/Spaces/QuotientJoinTopology.lean` and
+  `TopComb/Spaces/SphereJoin.lean`: the join `X ∗ Y`, homeomorphisms of joins
+  (`TopComb.QuotientJoin.congr`) and `Sᵃ ∗ Sᵇ ≅ S^{a+b+1}`
+  (`TopComb.QuotientJoin.sphereHomeomorph`, through the round parametrization
+  `TopComb.SphereJoin.map` of `TopComb/Index/JoinMaps.lean`), for Remark 5.5;
+* Mathlib's special orthogonal group (`Matrix.specialOrthogonalGroup`) and primitive cube roots
+  of unity (`Complex.isPrimitiveRoot_exp`), for `SO(2)/A_3 ≅ S¹`;
 * vendored code: `PaperLib.Topology.MetricSpace.Correspondence` (correspondences and `d_GH`) and
   `PaperLib.AlgebraicTopology.SimplicialComplex.HomotopyNerve` (Hatcher's nerve theorem for open
   covers of pseudometric spaces, `AbstractSimplicialComplex.nerveHomotopyEquiv_of_pseudoMetric`),
@@ -311,9 +354,10 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 statement of every result and a `#print axioms` guard for each), and replays the modules of this
 package through Lean's kernel with `leanchecker`. It also builds, audits
 (`lib/Audit/ThickeningComplex.lean`, `lib/Audit/GromovHausdorffGluing.lean`,
-`lib/Audit/ThickeningWeightMoves.lean`, `lib/Audit/SphereSmall.lean`) and replays the library
-modules written for this paper, `MetricThickening/Mass.lean`, `MetricThickening/SphereMean.lean`
-and `MetricThickening/SphereSmall.lean`.
+`lib/Audit/ThickeningWeightMoves.lean`, `lib/Audit/SphereSmall.lean`, `lib/Audit/SphereJoin.lean`)
+and replays the library modules written for this paper, `MetricThickening/Mass.lean`,
+`MetricThickening/SphereMean.lean`, `MetricThickening/SphereSmall.lean` and
+`Spaces/SphereJoin.lean`, with `Spaces/QuotientJoinTopology.lean` (homeomorphisms of joins).
 [`verification.log`](verification.log) is the output of a run.
 
 ## Layout
@@ -326,6 +370,7 @@ MetricReconstruction/Examples.lean          Remarks 3.8, 5.1
 MetricReconstruction/Euclidean.lean         Lemma 5.2 and Lipschitz maps to ℝⁿ
 MetricReconstruction/Spheres.lean           Proposition 5.3 for r ≤ π/2 and the Euclidean metric
 MetricReconstruction/Circle.lean            Proposition 5.3 for the circle
+MetricReconstruction/Theorem54.lean         Theorem 5.4 for the circle, Remark 5.5
 MetricReconstruction/Realization.lean       Propositions 6.1, 6.2
 MetricReconstruction/LocallyFinite.lean     Proposition 6.3, Corollary 6.4, Main Theorem (2)
 MetricReconstruction/Nerve.lean             Remarks 6.5, 6.7, Proposition 6.6, Main Theorem (3)
