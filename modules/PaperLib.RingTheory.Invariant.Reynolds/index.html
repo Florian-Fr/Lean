@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.RingTheory.Invariant.Reynolds · TopComb</title>
+<meta name="description" content="Lean module PaperLib.RingTheory.Invariant.Reynolds, vendored from PaperLib into TopComb. Reynolds Operators, Eakin–Fogarty Noetherian Descent, and Hilbert&#39;s Graded Finiteness Theorem. Let A → B be a homomorphism of commutative (semi)rings and let G …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/PaperLib.RingTheory.Invariant.Reynolds/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PaperLib.RingTheory.Invariant.Reynolds">
+<meta property="og:description" content="Lean module PaperLib.RingTheory.Invariant.Reynolds, vendored from PaperLib into TopComb. Reynolds Operators, Eakin–Fogarty Noetherian Descent, and Hilbert&#39;s Graded Finiteness Theorem. Let A → B be a homomorphism of commutative (semi)rings and let G …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/PaperLib.RingTheory.Invariant.Reynolds/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PaperLib.RingTheory.Invariant.Reynolds">
+<meta name="twitter:description" content="Lean module PaperLib.RingTheory.Invariant.Reynolds, vendored from PaperLib into TopComb. Reynolds Operators, Eakin–Fogarty Noetherian Descent, and Hilbert&#39;s Graded Finiteness Theorem. Let A → B be a homomorphism of commutative (semi)rings and let G …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+<link rel="stylesheet" href="../../static/temml.css">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Reynolds</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">PaperLib (vendored) &nbsp; / &nbsp; Module</span>
+<h1>Reynolds Operators, Eakin–Fogarty Noetherian Descent, and Hilbert's Graded Finiteness Theorem</h1>
+
+<p class="provenance">Vendored unmodified from PaperLib, Google DeepMind’s formal-papers (Apache License 2.0). <a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/NOTICE">NOTICE ↗</a></p><p>Let <math alttext="A \to B"><mrow><mi>A</mi><mo>→</mo><mi>B</mi></mrow></math> be a homomorphism of commutative (semi)rings and let <math alttext="G"><mi>G</mi></math> be a finite group acting on a commutative ring <math alttext="B"><mi>B</mi></math> by <math alttext="A"><mi>A</mi></math>-algebra automorphisms. This module develops:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.RingTheory.Invariant.Reynolds</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-08096ea4f14bc86d">
+<h3><a href="#d-08096ea4f14bc86d">AddMonoidHom.IsReynoldsProjection</a></h3>
+<p>An additive endomorphism <code>R : B →+ B</code> on a semiring <code>B</code> is a *Reynolds projection* if <code>R 1 = 1</code>, <code>R (R x) = R x</code>, and <code>R (x * R y) = R x * R y</code> for all <code>x, y : B</code>.</p><pre class="source" tabindex="0"><code>def IsReynoldsProjection (R : B →+ B) : Prop :=
+  R 1 = 1 ∧ (∀ x : B, R (R x) = R x) ∧ ∀ x y : B, R (x * R y) = R x * R y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-405d9ce758f20e3d">
+<h3><a href="#d-405d9ce758f20e3d">AddMonoidHom.isReynoldsProjection_def</a></h3>
+<p>Explicit unfolding of <code>AddMonoidHom.IsReynoldsProjection</code>.</p><pre class="source" tabindex="0"><code>theorem isReynoldsProjection_def (R : B →+ B) :
+    R.IsReynoldsProjection =
+      (R 1 = 1 ∧ (∀ x : B, R (R x) = R x) ∧ ∀ x y : B, R (x * R y) = R x * R y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d2394ee60ef9104">
+<h3><a href="#d-2d2394ee60ef9104">AddMonoidHom.isReynoldsProjection_iff</a></h3>
+<p>Characterization of <code>AddMonoidHom.IsReynoldsProjection</code> by unitality, idempotence, and the right Reynolds identity.</p><pre class="source" tabindex="0"><code>theorem isReynoldsProjection_iff {R : B →+ B} :
+    R.IsReynoldsProjection ↔
+      R 1 = 1 ∧ (∀ x : B, R (R x) = R x) ∧ ∀ x y : B, R (x * R y) = R x * R y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8df61696eea8e8a5">
+<h3><a href="#d-8df61696eea8e8a5">AddMonoidHom.IsReynoldsProjection.map_one</a></h3>
+<p>Normalization on the multiplicative identity <code>R 1 = 1</code> for a Reynolds projection.</p><pre class="source" tabindex="0"><code>theorem IsReynoldsProjection.map_one {R : B →+ B} (hR : R.IsReynoldsProjection) : R 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a548b3321f75e71">
+<h3><a href="#d-9a548b3321f75e71">AddMonoidHom.IsReynoldsProjection.idempotent</a></h3>
+<p>Idempotence <code>R (R x) = R x</code> for a Reynolds projection.</p><pre class="source" tabindex="0"><code>theorem IsReynoldsProjection.idempotent {R : B →+ B} (hR : R.IsReynoldsProjection) (x : B) :
+    R (R x) = R x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e238dd2523b64c7f">
+<h3><a href="#d-e238dd2523b64c7f">AddMonoidHom.IsReynoldsProjection.map_mul_apply</a></h3>
+<p>Right Reynolds identity <code>R (x * R y) = R x * R y</code> for a Reynolds projection.</p><pre class="source" tabindex="0"><code>theorem IsReynoldsProjection.map_mul_apply {R : B →+ B} (hR : R.IsReynoldsProjection) (x y : B) :
+    R (x * R y) = R x * R y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4e2cbf192b1ff66">
+<h3><a href="#d-e4e2cbf192b1ff66">AddMonoidHom.isReynoldsProjection_id</a></h3>
+<p>The identity additive endomorphism on any semiring is a Reynolds projection.</p><pre class="source" tabindex="0"><code>theorem isReynoldsProjection_id : (AddMonoidHom.id B).IsReynoldsProjection</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf3dda4f7255a4b0">
+<h3><a href="#d-cf3dda4f7255a4b0">AddMonoidHom.IsReynoldsProjection.apply_eq_self_iff_mem_range</a></h3>
+<p>A Reynolds projection fixes an element <code>u : B</code> if and only if <code>u</code> lies in <code>Set.range R</code>.</p><pre class="source" tabindex="0"><code>theorem IsReynoldsProjection.apply_eq_self_iff_mem_range {R : B →+ B} (hR : R.IsReynoldsProjection)
+    {u : B} : R u = u ↔ u ∈ Set.range R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5e7143dbaa039ee">
+<h3><a href="#d-e5e7143dbaa039ee">AddMonoidHom.IsReynoldsProjection.mul_mem_range</a></h3>
+<p>The range of a Reynolds projection on a semiring is closed under multiplication.</p><pre class="source" tabindex="0"><code>theorem IsReynoldsProjection.mul_mem_range {R : B →+ B} (hR : R.IsReynoldsProjection) {u v : B}
+    (hu : u ∈ Set.range R) (hv : v ∈ Set.range R) : u * v ∈ Set.range R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-138e4955183ccfca">
+<h3><a href="#d-138e4955183ccfca">AddMonoidHom.reynoldsRangeSubsemiring</a></h3>
+<p>The image subsemiring <code>im(R) ⊆ B</code> of a Reynolds projection <code>R : B →+ B</code> on a semiring <code>B</code>.</p><pre class="source" tabindex="0"><code>def reynoldsRangeSubsemiring (R : B →+ B) (hR : R.IsReynoldsProjection) : Subsemiring B where
+  carrier := Set.range R
+  mul_mem&#39; := hR.mul_mem_range
+  one_mem&#39; := ⟨1, hR.map_one⟩
+  add_mem&#39; := by rintro _ _ ⟨x, rfl⟩ ⟨y, rfl⟩; exact ⟨x + y, map_add R x y⟩
+  zero_mem&#39; := ⟨0, map_zero R⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00627f3bdfeabed1">
+<h3><a href="#d-00627f3bdfeabed1">AddMonoidHom.reynoldsRangeSubsemiring_def</a></h3>
+<p>Underlying carrier of <code>AddMonoidHom.reynoldsRangeSubsemiring</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsRangeSubsemiring_def (R : B →+ B) (hR : R.IsReynoldsProjection) :
+    (R.reynoldsRangeSubsemiring hR : Set B) = Set.range R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-62968906ca39b001">
+<h3><a href="#d-62968906ca39b001">AddMonoidHom.mem_reynoldsRangeSubsemiring_iff</a></h3>
+<p>Membership in <code>R.reynoldsRangeSubsemiring hR</code> coincides with membership in <code>Set.range R</code>.</p><pre class="source" tabindex="0"><code>theorem mem_reynoldsRangeSubsemiring_iff {R : B →+ B} (hR : R.IsReynoldsProjection) {x : B} :
+    x ∈ R.reynoldsRangeSubsemiring hR ↔ x ∈ Set.range R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7983a10eed3e8396">
+<h3><a href="#d-7983a10eed3e8396">AddMonoidHom.mem_reynoldsRangeSubsemiring_iff_apply_eq</a></h3>
+<p>An element belongs to <code>R.reynoldsRangeSubsemiring hR</code> if and only if it is fixed by <code>R</code>.</p><pre class="source" tabindex="0"><code>theorem mem_reynoldsRangeSubsemiring_iff_apply_eq {R : B →+ B} (hR : R.IsReynoldsProjection)
+    {x : B} : x ∈ R.reynoldsRangeSubsemiring hR ↔ R x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c7c276fcd543d7f">
+<h3><a href="#d-7c7c276fcd543d7f">AddMonoidHom.IsReynoldsProjection.map_apply_mul</a></h3>
+<p>On a commutative semiring <code>B</code>, any Reynolds projection satisfies <code>R (R x * y) = R x * R y</code>.</p><pre class="source" tabindex="0"><code>theorem map_apply_mul {R : B →+ B} (hR : R.IsReynoldsProjection) (x y : B) :
+    R (R x * y) = R x * R y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e83d4a1544ab9866">
+<h3><a href="#d-e83d4a1544ab9866">AddMonoidHom.IsReynoldsProjection.reynoldsRetraction</a></h3>
+<p>On a commutative semiring <code>B</code>, a Reynolds projection restricts in codomain to an <code>R.reynoldsRangeSubsemiring hR</code>-linear retraction.</p><pre class="source" tabindex="0"><code>def reynoldsRetraction {R : B →+ B} (hR : R.IsReynoldsProjection) :
+    B →ₗ[R.reynoldsRangeSubsemiring hR] R.reynoldsRangeSubsemiring hR where
+  toFun b := ⟨R b, ⟨b, rfl⟩⟩
+  map_add&#39; x y := Subtype.ext (map_add R x y)
+  map_smul&#39; a x := Subtype.ext &lt;| by
+    obtain ⟨y, hy⟩ := a.2; change R ((a : B) * x) = (a : B) * R x; rw [← hy, hR.map_apply_mul]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a504d92acaaa82c">
+<h3><a href="#d-3a504d92acaaa82c">AddMonoidHom.IsReynoldsProjection.reynoldsRetraction_def</a></h3>
+<p>Explicit unfolding of <code>AddMonoidHom.IsReynoldsProjection.reynoldsRetraction</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsRetraction_def {R : B →+ B} (hR : R.IsReynoldsProjection) (b : B) :
+    (hR.reynoldsRetraction b : B) = R b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae83580b103c3b5d">
+<h3><a href="#d-ae83580b103c3b5d">AddMonoidHom.IsReynoldsProjection.coe_reynoldsRetraction</a></h3>
+<p>Underlying value of <code>hR.reynoldsRetraction b</code> in <code>B</code>.</p><pre class="source" tabindex="0"><code>theorem coe_reynoldsRetraction {R : B →+ B} (hR : R.IsReynoldsProjection) (b : B) :
+    (hR.reynoldsRetraction b : B) = R b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5fbde881d13dd5a">
+<h3><a href="#d-f5fbde881d13dd5a">AddMonoidHom.IsReynoldsProjection.reynoldsRetraction_algebraMap</a></h3>
+<p><code>hR.reynoldsRetraction</code> is a left inverse to the inclusion of <code>R.reynoldsRangeSubsemiring hR</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsRetraction_algebraMap {R : B →+ B} (hR : R.IsReynoldsProjection)
+    (a : R.reynoldsRangeSubsemiring hR) :
+    hR.reynoldsRetraction (algebraMap (R.reynoldsRangeSubsemiring hR) B a) = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f734e139fa596af8">
+<h3><a href="#d-f734e139fa596af8">AddMonoidHom.IsReynoldsProjection.reynoldsRetraction_one</a></h3>
+<p><code>hR.reynoldsRetraction</code> preserves <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsRetraction_one {R : B →+ B} (hR : R.IsReynoldsProjection) :
+    hR.reynoldsRetraction 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad9b6adb6740bce7">
+<h3><a href="#d-ad9b6adb6740bce7">AddMonoidHom.IsReynoldsProjection.isLinearlySplit_reynoldsRangeSubsemiring</a></h3>
+<p>Every Reynolds projection <code>R : B →+ B</code> on a commutative semiring <code>B</code> exhibits <code>B</code> as linearly split over <code>R.reynoldsRangeSubsemiring hR</code>.</p><pre class="source" tabindex="0"><code>theorem isLinearlySplit_reynoldsRangeSubsemiring {R : B →+ B} (hR : R.IsReynoldsProjection) :
+    Algebra.IsLinearlySplit (R.reynoldsRangeSubsemiring hR) B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d1a415374928545">
+<h3><a href="#d-3d1a415374928545">LinearMap.reynoldsRangeSubalgebra</a></h3>
+<p>The image <code>k</code>-subalgebra <code>im(R) ⊆ B</code> of a <code>k</code>-linear Reynolds projection <code>R : B →ₗ[k] B</code>.</p><pre class="source" tabindex="0"><code>def reynoldsRangeSubalgebra [CommSemiring k] [Semiring B] [Algebra k B]
+    (R : B →ₗ[k] B) (hR : R.toAddMonoidHom.IsReynoldsProjection) : Subalgebra k B where
+  toSubsemiring := R.toAddMonoidHom.reynoldsRangeSubsemiring hR
+  algebraMap_mem&#39; r := ⟨algebraMap k B r, by
+    change R (algebraMap k B r) = algebraMap k B r
+    rw [Algebra.algebraMap_eq_smul_one, map_smul, show R 1 = 1 from hR.map_one]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f1e67d913a93105">
+<h3><a href="#d-8f1e67d913a93105">LinearMap.reynoldsRangeSubalgebra_def</a></h3>
+<p>Underlying carrier of <code>LinearMap.reynoldsRangeSubalgebra</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsRangeSubalgebra_def [CommSemiring k] [Semiring B] [Algebra k B]
+    (R : B →ₗ[k] B) (hR : R.toAddMonoidHom.IsReynoldsProjection) :
+    (R.reynoldsRangeSubalgebra hR : Set B) = Set.range R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee788d2e61f0e67c">
+<h3><a href="#d-ee788d2e61f0e67c">LinearMap.mem_reynoldsRangeSubalgebra_iff</a></h3>
+<p>Membership in <code>R.reynoldsRangeSubalgebra hR</code> coincides with membership in <code>Set.range R</code>.</p><pre class="source" tabindex="0"><code>theorem mem_reynoldsRangeSubalgebra_iff [CommSemiring k] [Semiring B] [Algebra k B]
+    {R : B →ₗ[k] B} (hR : R.toAddMonoidHom.IsReynoldsProjection) {x : B} :
+    x ∈ R.reynoldsRangeSubalgebra hR ↔ x ∈ Set.range R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b429aa47b1ed6f7">
+<h3><a href="#d-5b429aa47b1ed6f7">LinearMap.comp_algebraLinearMap_eq_id_iff</a></h3>
+<p>Given <code>E : B →ₗ[A] A</code>, <code>E ∘ₗ Algebra.linearMap A B = LinearMap.id</code> holds iff <code>E 1 = 1</code>.</p><pre class="source" tabindex="0"><code>theorem comp_algebraLinearMap_eq_id_iff [CommSemiring A] [Semiring B] [Algebra A B]
+    (E : B →ₗ[A] A) : E.comp (Algebra.linearMap A B) = LinearMap.id ↔ E 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8cdb24085f9a54f0">
+<h3><a href="#d-8cdb24085f9a54f0">LinearMap.forall_algebraMap_eq_iff_apply_one_eq_one</a></h3>
+<p>Characterization of <code>∀ a, E (algebraMap A B a) = a</code> by <code>E 1 = 1</code> for <code>E : B →ₗ[A] A</code>.</p><pre class="source" tabindex="0"><code>theorem forall_algebraMap_eq_iff_apply_one_eq_one [CommSemiring A] [Semiring B] [Algebra A B]
+    (E : B →ₗ[A] A) : (∀ a : A, E (algebraMap A B a) = a) ↔ E 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ae28855612d7b7a">
+<h3><a href="#d-9ae28855612d7b7a">LinearMap.reynoldsProjection</a></h3>
+<p>The *associated Reynolds projection* <code>R_E := ι_{A, B} ∘ E : B →ₗ[A] B</code> of <code>E : B →ₗ[A] A</code>.</p><pre class="source" tabindex="0"><code>def reynoldsProjection [CommSemiring A] [Semiring B] [Algebra A B] (E : B →ₗ[A] A) : B →ₗ[A] B :=
+  (Algebra.linearMap A B).comp E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d1a80905ff6d204">
+<h3><a href="#d-3d1a80905ff6d204">LinearMap.reynoldsProjection_def</a></h3>
+<p>Explicit unfolding of <code>LinearMap.reynoldsProjection</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsProjection_def [CommSemiring A] [Semiring B] [Algebra A B] (E : B →ₗ[A] A) :
+    E.reynoldsProjection = (Algebra.linearMap A B).comp E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L226">Source · L226 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a92ce78adf3af1eb">
+<h3><a href="#d-a92ce78adf3af1eb">LinearMap.reynoldsProjection_apply</a></h3>
+<p>Evaluation of <code>LinearMap.reynoldsProjection</code> at <code>b : B</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsProjection_apply [CommSemiring A] [Semiring B] [Algebra A B]
+    (E : B →ₗ[A] A) (b : B) : E.reynoldsProjection b = algebraMap A B (E b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L231">Source · L231 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f541cb1d5b9c614">
+<h3><a href="#d-8f541cb1d5b9c614">LinearMap.isReynoldsProjection_reynoldsProjection</a></h3>
+<p>For any <code>A</code>-linear retraction <code>E : B →ₗ[A] A</code> (<code>E 1 = 1</code>) on a commutative <code>A</code>-algebra <code>B</code>, <code>E.reynoldsProjection : B →ₗ[A] B</code> is a Reynolds projection.</p><pre class="source" tabindex="0"><code>theorem isReynoldsProjection_reynoldsProjection [CommSemiring A] [CommSemiring B] [Algebra A B]
+    (E : B →ₗ[A] A) (hE : E 1 = 1) :
+    E.reynoldsProjection.toAddMonoidHom.IsReynoldsProjection</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L236">Source · L236 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07ab5d74f5b77da4">
+<h3><a href="#d-07ab5d74f5b77da4">LinearMap.range_reynoldsProjection</a></h3>
+<p>For any <code>A</code>-linear retraction <code>E : B →ₗ[A] A</code> (<code>E 1 = 1</code>), the range of <code>E.reynoldsProjection</code> equals <code>Set.range (algebraMap A B)</code>.</p><pre class="source" tabindex="0"><code>theorem range_reynoldsProjection [CommSemiring A] [Semiring B] [Algebra A B]
+    (E : B →ₗ[A] A) (hE : E 1 = 1) :
+    Set.range E.reynoldsProjection = Set.range (algebraMap A B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L248">Source · L248 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac7cc9ac66c96b56">
+<h3><a href="#d-ac7cc9ac66c96b56">LinearMap.reynoldsRetractionEquiv</a></h3>
+<p>When <code>FaithfulSMul A B</code> holds on a commutative <code>A</code>-algebra <code>B</code>, <code>A</code>-linear retractions <code>{E : B →ₗ[A] A // E 1 = 1}</code> correspond bijectively via <code>reynoldsProjection</code> to <code>A</code>-linear Reynolds projections onto <code>Set.range (algebraMap A B)</code>.</p><pre class="source" tabindex="0"><code>noncomputable def reynoldsRetractionEquiv [CommSemiring A] [CommSemiring B] [Algebra A B]
+    [FaithfulSMul A B] :
+    {E : B →ₗ[A] A // E 1 = 1} ≃
+      {R : B →ₗ[A] B // R.toAddMonoidHom.IsReynoldsProjection ∧
+        Set.range R = Set.range (algebraMap A B)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L269">Source · L269 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2aa41f279b0a1621">
+<h3><a href="#d-2aa41f279b0a1621">LinearMap.coe_reynoldsRetractionEquiv_apply</a></h3>
+<p>Evaluation of the forward map of <code>LinearMap.reynoldsRetractionEquiv</code>.</p><pre class="source" tabindex="0"><code>theorem coe_reynoldsRetractionEquiv_apply [CommSemiring A] [CommSemiring B] [Algebra A B]
+    [FaithfulSMul A B] (E : {E : B →ₗ[A] A // E 1 = 1}) (b : B) :
+    (reynoldsRetractionEquiv E).1 b = algebraMap A B (E.1 b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L289">Source · L289 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18e061abf94cfe9e">
+<h3><a href="#d-18e061abf94cfe9e">LinearMap.algebraMap_reynoldsRetractionEquiv_symm_apply</a></h3>
+<p>Evaluation of <code>algebraMap A B</code> composed with the inverse of <code>LinearMap.reynoldsRetractionEquiv</code>.</p><pre class="source" tabindex="0"><code>theorem algebraMap_reynoldsRetractionEquiv_symm_apply [CommSemiring A] [CommSemiring B]
+    [Algebra A B] [FaithfulSMul A B]
+    (R : {R : B →ₗ[A] B // R.toAddMonoidHom.IsReynoldsProjection ∧
+      Set.range R = Set.range (algebraMap A B)}) (b : B) :
+    algebraMap A B ((reynoldsRetractionEquiv.symm R).1 b) = R.1 b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L296">Source · L296 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59bbd842e262e500">
+<h3><a href="#d-59bbd842e262e500">Polynomial.constantTermEndo</a></h3>
+<p>The constant-term endomorphism <code>f ↦ C (f.coeff 0)</code> on <code>R[X]</code>.</p><pre class="source" tabindex="0"><code>noncomputable def constantTermEndo (R : Type u) [CommSemiring R] : R[X] →ₗ[R] R[X] :=
+  (Polynomial.lcoeff R 0).reynoldsProjection</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3050f1f0ce440eaa">
+<h3><a href="#d-3050f1f0ce440eaa">Polynomial.constantTermEndo_def</a></h3>
+<p>Explicit unfolding of <code>Polynomial.constantTermEndo</code>.</p><pre class="source" tabindex="0"><code>theorem constantTermEndo_def (R : Type u) [CommSemiring R] :
+    constantTermEndo R = (Polynomial.lcoeff R 0).reynoldsProjection</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a65e374e856826e">
+<h3><a href="#d-9a65e374e856826e">Polynomial.constantTermEndo_apply</a></h3>
+<p>Evaluation of <code>Polynomial.constantTermEndo</code> on a polynomial <code>p : R[X]</code>.</p><pre class="source" tabindex="0"><code>theorem constantTermEndo_apply {R : Type u} [CommSemiring R] (p : R[X]) :
+    constantTermEndo R p = C (p.coeff 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L324">Source · L324 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd50f339bb5f1aa1">
+<h3><a href="#d-cd50f339bb5f1aa1">Polynomial.isReynoldsProjection_constantTermEndo</a></h3>
+<p>Positive witness on <code>[Nontrivial]</code> carriers (such as <code>ℚ[X]</code>): <code>Polynomial.constantTermEndo R</code> is a Reynolds projection with range <code>Set.range C</code>.</p><pre class="source" tabindex="0"><code>theorem isReynoldsProjection_constantTermEndo (R : Type u) [CommSemiring R] :
+    (constantTermEndo R).toAddMonoidHom.IsReynoldsProjection</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L329">Source · L329 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0cda9e44b4ad59e">
+<h3><a href="#d-b0cda9e44b4ad59e">Polynomial.not_isReynoldsProjection_truncDegOne</a></h3>
+<p>Negative witness on any <code>[Nontrivial]</code> commutative semiring <code>R</code>: the <code>R</code>-linear degree-<code>≤ 1</code> truncation <code>p ↦ C (p.coeff 0) + X * C (p.coeff 1)</code> on <code>R[X]</code> is idempotent and fixes <code>1</code>, yet is not a Reynolds projection since <code>X * X</code> truncates to <code>0 ≠ X * X</code>.</p><pre class="source" tabindex="0"><code>theorem not_isReynoldsProjection_truncDegOne (R : Type u) [CommSemiring R] [Nontrivial R] :
+    ¬ ((constantTermEndo R +
+        (LinearMap.mulLeft R (X : R[X])).comp
+          (Polynomial.lcoeff R 1).reynoldsProjection).toAddMonoidHom).IsReynoldsProjection</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L337">Source · L337 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ff47c20405f449f">
+<h3><a href="#d-2ff47c20405f449f">Algebra.IsInvariant.isUnit_natCard_iff</a></h3>
+<p>Along an injective invariant extension <code>A → B</code> of commutative rings under a group <code>G</code>, <code>Nat.card G</code> maps to a unit in <code>A</code> if and only if it maps to a unit in <code>B</code>.</p><pre class="source" tabindex="0"><code>theorem isUnit_natCard_iff {A : Type u} {B : Type v} (G : Type w) [CommRing A] [CommRing B]
+    [Algebra A B] [Group G] [MulSemiringAction G B] [Algebra.IsInvariant A B G]
+    [FaithfulSMul A B] : IsUnit (Nat.card G : A) ↔ IsUnit (Nat.card G : B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L363">Source · L363 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8fe02f5923c521b">
+<h3><a href="#d-c8fe02f5923c521b">Algebra.IsInvariant.isUnit_card_iff</a></h3>
+<p><code>Fintype.card</code> version of <code>Algebra.IsInvariant.isUnit_natCard_iff</code>.</p><pre class="source" tabindex="0"><code>theorem isUnit_card_iff {A : Type u} {B : Type v} (G : Type w) [CommRing A] [CommRing B]
+    [Algebra A B] [Group G] [Fintype G] [MulSemiringAction G B] [Algebra.IsInvariant A B G]
+    [FaithfulSMul A B] : IsUnit (Fintype.card G : A) ↔ IsUnit (Fintype.card G : B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L380">Source · L380 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8435da6172b15882">
+<h3><a href="#d-8435da6172b15882">MulSemiringAction.reynoldsRetraction</a></h3>
+<p>The *group-averaging Reynolds retraction* <code>ρ_{A, B, G} : B →ₗ[A] A</code> for a finite group <code>G</code> acting on <code>B</code> by <code>A</code>-algebra automorphisms over an injective invariant base <code>A</code> with <code>IsUnit (Nat.card G : B)</code>.</p><pre class="source" tabindex="0"><code>noncomputable def reynoldsRetraction (hG : IsUnit (Nat.card G : B)) : B →ₗ[A] A :=
+  let _ : Fintype G := Fintype.ofFinite G
+  ((((Algebra.IsInvariant.isUnit_natCard_iff (A := A) (B := B) G).mpr hG).unit⁻¹ : Aˣ) : A) •
+    TauCeti.MulSemiringAction.traceCoord G (1 : B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L396">Source · L396 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e6439eb7643e3d1">
+<h3><a href="#d-1e6439eb7643e3d1">MulSemiringAction.reynoldsRetraction_def</a></h3>
+<p>Explicit unfolding of <code>MulSemiringAction.reynoldsRetraction</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsRetraction_def (hG : IsUnit (Nat.card G : B)) :
+    let _ : Fintype G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L402">Source · L402 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ea68f2429c225ca">
+<h3><a href="#d-2ea68f2429c225ca">MulSemiringAction.algebraMap_reynoldsRetraction</a></h3>
+<p>Applying <code>algebraMap A B</code> to <code>MulSemiringAction.reynoldsRetraction hG b</code> computes the normalized orbit average <code>|G|⁻¹ * ∑ g : G, g • b</code> in <code>B</code>.</p><pre class="source" tabindex="0"><code>theorem algebraMap_reynoldsRetraction (hG : IsUnit (Nat.card G : B)) (b : B) :
+    let _ : Fintype G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L410">Source · L410 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06e20728e155b265">
+<h3><a href="#d-06e20728e155b265">MulSemiringAction.eq_reynoldsRetraction_of_algebraMap_eq</a></h3>
+<p>Uniqueness of the group-averaging Reynolds retraction via its image in <code>B</code>.</p><pre class="source" tabindex="0"><code>theorem eq_reynoldsRetraction_of_algebraMap_eq (hG : IsUnit (Nat.card G : B)) {f : B → A}
+    (hf : let _ : Fintype G := Fintype.ofFinite G
+      ∀ b : B, algebraMap A B (f b) = ((hG.unit⁻¹ : Bˣ) : B) * ∑ g : G, g • b) (b : B) :
+    f b = reynoldsRetraction (A := A) hG b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L426">Source · L426 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ed384cd26feffcd">
+<h3><a href="#d-7ed384cd26feffcd">MulSemiringAction.reynoldsRetraction_algebraMap</a></h3>
+<p>The group-averaging Reynolds retraction fixes every element of the invariant base <code>A</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsRetraction_algebraMap (hG : IsUnit (Nat.card G : B)) (a : A) :
+    reynoldsRetraction (A := A) hG (algebraMap A B a) = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L436">Source · L436 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f7c4decf9ce4084">
+<h3><a href="#d-9f7c4decf9ce4084">MulSemiringAction.reynoldsRetraction_one</a></h3>
+<p>The group-averaging Reynolds retraction preserves <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsRetraction_one (hG : IsUnit (Nat.card G : B)) :
+    reynoldsRetraction (A := A) hG 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L450">Source · L450 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7748eb9ee9807b8">
+<h3><a href="#d-f7748eb9ee9807b8">MulSemiringAction.reynoldsRetraction_smul_group</a></h3>
+<p>The group-averaging Reynolds retraction is invariant under the action of <code>G</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsRetraction_smul_group (hG : IsUnit (Nat.card G : B)) (g : G) (b : B) :
+    reynoldsRetraction (A := A) hG (g • b) = reynoldsRetraction (A := A) hG b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L456">Source · L456 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2680766c96efe039">
+<h3><a href="#d-2680766c96efe039">Algebra.IsInvariant.isLinearlySplit_of_isUnit_natCard</a></h3>
+<p>Every injective finite-group invariant extension <code>A → B</code> with <code>IsUnit (Nat.card G : B)</code> is <code>A</code>-linearly split via the group-averaging Reynolds retraction.</p><pre class="source" tabindex="0"><code>theorem isLinearlySplit_of_isUnit_natCard (hG : IsUnit (Nat.card G : B)) :
+    Algebra.IsLinearlySplit A B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L473">Source · L473 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-095a0ba618d88d36">
+<h3><a href="#d-095a0ba618d88d36">Algebra.IsInvariant.isCyclicallyPure_algebraMap_of_isUnit_natCard</a></h3>
+<p>Every injective finite-group invariant extension <code>A → B</code> with <code>IsUnit (Nat.card G : B)</code> has cyclically pure structure homomorphism <code>algebraMap A B</code>.</p><pre class="source" tabindex="0"><code>theorem isCyclicallyPure_algebraMap_of_isUnit_natCard (hG : IsUnit (Nat.card G : B)) :
+    (algebraMap A B).IsCyclicallyPure</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L480">Source · L480 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc464859da7bff23">
+<h3><a href="#d-fc464859da7bff23">FixedPoints.reynoldsSubring</a></h3>
+<p>Canonical group-averaging Reynolds retraction onto <code>FixedPoints.subring B G</code>.</p><pre class="source" tabindex="0"><code>noncomputable def reynoldsSubring [Finite G] (hG : IsUnit (Nat.card G : B)) :
+    B →ₗ[FixedPoints.subring B G] FixedPoints.subring B G :=
+  MulSemiringAction.reynoldsRetraction (A := FixedPoints.subring B G) (G := G) hG</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L507">Source · L507 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7cd229822e534f24">
+<h3><a href="#d-7cd229822e534f24">FixedPoints.reynoldsSubring_def</a></h3>
+<p>Explicit unfolding of <code>FixedPoints.reynoldsSubring</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsSubring_def [Finite G] (hG : IsUnit (Nat.card G : B)) :
+    reynoldsSubring G hG =
+      MulSemiringAction.reynoldsRetraction (A := FixedPoints.subring B G) (G := G) hG</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L512">Source · L512 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e038cd750427f45f">
+<h3><a href="#d-e038cd750427f45f">FixedPoints.coe_reynoldsSubring</a></h3>
+<p>Underlying value of <code>FixedPoints.reynoldsSubring G hG b</code> in <code>B</code> as a normalized orbit sum.</p><pre class="source" tabindex="0"><code>theorem coe_reynoldsSubring [Finite G] (hG : IsUnit (Nat.card G : B)) (b : B) :
+    let _ : Fintype G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L517">Source · L517 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b316f66fc1d40eee">
+<h3><a href="#d-b316f66fc1d40eee">FixedPoints.coe_reynoldsSubring_of_fintype</a></h3>
+<p>Underlying value of <code>FixedPoints.reynoldsSubring G hG b</code> in <code>B</code> using an explicit <code>Fintype G</code>.</p><pre class="source" tabindex="0"><code>theorem coe_reynoldsSubring_of_fintype [Fintype G] (hG : IsUnit (Nat.card G : B)) (b : B) :
+    (reynoldsSubring G hG b : B) = ((hG.unit⁻¹ : Bˣ) : B) * ∑ g : G, g • b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L525">Source · L525 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51396685bd6e81ed">
+<h3><a href="#d-51396685bd6e81ed">FixedPoints.reynoldsSubring_coe</a></h3>
+<p><code>FixedPoints.reynoldsSubring</code> fixes every element of <code>FixedPoints.subring B G</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsSubring_coe [Finite G] (hG : IsUnit (Nat.card G : B))
+    (a : FixedPoints.subring B G) : reynoldsSubring G hG a = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L533">Source · L533 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3dc5215f90dc6382">
+<h3><a href="#d-3dc5215f90dc6382">FixedPoints.reynoldsSubring_one</a></h3>
+<p><code>FixedPoints.reynoldsSubring</code> preserves <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsSubring_one [Finite G] (hG : IsUnit (Nat.card G : B)) :
+    reynoldsSubring G hG 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L539">Source · L539 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5eedcf3bc4b8e444">
+<h3><a href="#d-5eedcf3bc4b8e444">FixedPoints.reynoldsSubring_smul_group</a></h3>
+<p><code>FixedPoints.reynoldsSubring</code> is invariant under the action of <code>G</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsSubring_smul_group [Finite G] (hG : IsUnit (Nat.card G : B)) (g : G) (b : B) :
+    reynoldsSubring G hG (g • b) = reynoldsSubring G hG b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L544">Source · L544 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-39a310f6fdf5cad9">
+<h3><a href="#d-39a310f6fdf5cad9">FixedPoints.reynoldsSubalgebra</a></h3>
+<p>Canonical group-averaging Reynolds retraction onto <code>FixedPoints.subalgebra R B G</code>.</p><pre class="source" tabindex="0"><code>noncomputable def reynoldsSubalgebra [Finite G] (hG : IsUnit (Nat.card G : B)) :
+    B →ₗ[FixedPoints.subalgebra R B G] FixedPoints.subalgebra R B G :=
+  MulSemiringAction.reynoldsRetraction (A := FixedPoints.subalgebra R B G) (G := G) hG</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L556">Source · L556 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8dc5ada51311d3a7">
+<h3><a href="#d-8dc5ada51311d3a7">FixedPoints.reynoldsSubalgebra_def</a></h3>
+<p>Explicit unfolding of <code>FixedPoints.reynoldsSubalgebra</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsSubalgebra_def [Finite G] (hG : IsUnit (Nat.card G : B)) :
+    reynoldsSubalgebra R G hG =
+      MulSemiringAction.reynoldsRetraction (A := FixedPoints.subalgebra R B G) (G := G) hG</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L561">Source · L561 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a50de666fe1b449">
+<h3><a href="#d-6a50de666fe1b449">FixedPoints.coe_reynoldsSubalgebra</a></h3>
+<p>Underlying value of <code>FixedPoints.reynoldsSubalgebra R G hG b</code> in <code>B</code> as a normalized orbit sum.</p><pre class="source" tabindex="0"><code>theorem coe_reynoldsSubalgebra [Finite G] (hG : IsUnit (Nat.card G : B)) (b : B) :
+    let _ : Fintype G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L567">Source · L567 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae14e87c4a14c004">
+<h3><a href="#d-ae14e87c4a14c004">FixedPoints.coe_reynoldsSubalgebra_of_fintype</a></h3>
+<p>Underlying value of <code>FixedPoints.reynoldsSubalgebra R G hG b</code> in <code>B</code> using an explicit <code>Fintype G</code>.</p><pre class="source" tabindex="0"><code>theorem coe_reynoldsSubalgebra_of_fintype [Fintype G] (hG : IsUnit (Nat.card G : B)) (b : B) :
+    (reynoldsSubalgebra R G hG b : B) = ((hG.unit⁻¹ : Bˣ) : B) * ∑ g : G, g • b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L575">Source · L575 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa66cd8c6b76dcb3">
+<h3><a href="#d-aa66cd8c6b76dcb3">FixedPoints.reynoldsSubalgebra_coe</a></h3>
+<p><code>FixedPoints.reynoldsSubalgebra</code> fixes every element of <code>FixedPoints.subalgebra R B G</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsSubalgebra_coe [Finite G] (hG : IsUnit (Nat.card G : B))
+    (a : FixedPoints.subalgebra R B G) : reynoldsSubalgebra R G hG a = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L583">Source · L583 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-655e062faedaaa59">
+<h3><a href="#d-655e062faedaaa59">FixedPoints.reynoldsSubalgebra_one</a></h3>
+<p><code>FixedPoints.reynoldsSubalgebra</code> preserves <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsSubalgebra_one [Finite G] (hG : IsUnit (Nat.card G : B)) :
+    reynoldsSubalgebra R G hG 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L589">Source · L589 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0799344a8f9b141e">
+<h3><a href="#d-0799344a8f9b141e">FixedPoints.reynoldsSubalgebra_smul_group</a></h3>
+<p><code>FixedPoints.reynoldsSubalgebra</code> is invariant under the action of <code>G</code>.</p><pre class="source" tabindex="0"><code>theorem reynoldsSubalgebra_smul_group [Finite G] (hG : IsUnit (Nat.card G : B)) (g : G) (b : B) :
+    reynoldsSubalgebra R G hG (g • b) = reynoldsSubalgebra R G hG b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L594">Source · L594 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ddfbc86b57f9d1d">
+<h3><a href="#d-2ddfbc86b57f9d1d">RingHom.IsCyclicallyPure.isNoetherianRing</a></h3>
+<p>Eakin–Fogarty / Reynolds Noetherian descent along cyclically pure homomorphisms. If <code>f : A →+* B</code> is cyclically pure and <code>B</code> is Noetherian, then <code>A</code> is Noetherian—with *no* finite-generation or integrality hypothesis on <code>f</code>.</p><pre class="source" tabindex="0"><code>theorem RingHom.IsCyclicallyPure.isNoetherianRing {A : Type u} {B : Type v}
+    [CommSemiring A] [CommSemiring B] [IsNoetherianRing B] {f : A →+* B} (hf : f.IsCyclicallyPure) :
+    IsNoetherianRing A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L611">Source · L611 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-add3126d20f68b10">
+<h3><a href="#d-add3126d20f68b10">Algebra.IsLinearlySplit.isNoetherianRing</a></h3>
+<p>Every <code>A</code>-linearly split commutative <code>A</code>-algebra <code>B</code> that is a Noetherian semiring forces <code>A</code> to be Noetherian, without any finite-generation or integrality hypothesis.</p><pre class="source" tabindex="0"><code>theorem Algebra.IsLinearlySplit.isNoetherianRing {A : Type u} (B : Type v)
+    [CommSemiring A] [CommSemiring B] [IsNoetherianRing B] [Algebra A B]
+    [Algebra.IsLinearlySplit A B] :
+    IsNoetherianRing A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L624">Source · L624 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46756b8db597f6d0">
+<h3><a href="#d-46756b8db597f6d0">Algebra.IsPure.isNoetherianRing</a></h3>
+<p>Every universally module-injective (pure) commutative <code>A</code>-algebra <code>B</code> that is a Noetherian ring forces <code>A</code> to be Noetherian (unifying Reynolds splitting and faithfully flat descent).</p><pre class="source" tabindex="0"><code>theorem Algebra.IsPure.isNoetherianRing {A : Type u} (B : Type v)
+    [CommRing A] [CommRing B] [IsNoetherianRing B] [Algebra A B] [Algebra.IsPure A B] :
+    IsNoetherianRing A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L632">Source · L632 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b02ea0ddfea7733">
+<h3><a href="#d-1b02ea0ddfea7733">Algebra.IsInvariant.isNoetherianRing_of_isUnit_natCard</a></h3>
+<p>Along an injective finite-group invariant extension <code>A → B</code> of a Noetherian ring <code>B</code> with <code>IsUnit (Nat.card G : B)</code>, the invariant base <code>A</code> is Noetherian.</p><pre class="source" tabindex="0"><code>theorem Algebra.IsInvariant.isNoetherianRing_of_isUnit_natCard (A : Type u) {B : Type v}
+    (G : Type w) [CommRing A] [CommRing B] [IsNoetherianRing B] [Algebra A B] [Group G] [Finite G]
+    [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G] [FaithfulSMul A B]
+    (hG : IsUnit (Nat.card G : B)) : IsNoetherianRing A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L639">Source · L639 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d41a113b08ca847">
+<h3><a href="#d-5d41a113b08ca847">FixedPoints.isNoetherianRing_subring</a></h3>
+<p>For any finite group <code>G</code> acting on a Noetherian commutative ring <code>B</code> with <code>IsUnit (Nat.card G : B)</code>, <code>FixedPoints.subring B G</code> is Noetherian.</p><pre class="source" tabindex="0"><code>theorem FixedPoints.isNoetherianRing_subring {B : Type u} (G : Type v) [CommRing B]
+    [IsNoetherianRing B] [Group G] [Finite G] [MulSemiringAction G B]
+    (hG : IsUnit (Nat.card G : B)) : IsNoetherianRing (FixedPoints.subring B G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L647">Source · L647 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-444da5eefd893e1d">
+<h3><a href="#d-444da5eefd893e1d">FixedPoints.isNoetherianRing_subalgebra</a></h3>
+<p>For any finite group <code>G</code> acting by <code>R</code>-algebra automorphisms on a Noetherian commutative <code>R</code>-algebra <code>B</code> with <code>IsUnit (Nat.card G : B)</code>, <code>FixedPoints.subalgebra R B G</code> is Noetherian (without assuming <code>R</code> is Noetherian or <code>B</code> is finitely generated over <code>R</code>).</p><pre class="source" tabindex="0"><code>theorem FixedPoints.isNoetherianRing_subalgebra (R : Type u) {B : Type v} (G : Type w)
+    [CommSemiring R] [CommRing B] [IsNoetherianRing B] [Algebra R B] [Group G] [Finite G]
+    [MulSemiringAction G B] [SMulCommClass G R B] (hG : IsUnit (Nat.card G : B)) :
+    IsNoetherianRing (FixedPoints.subalgebra R B G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L655">Source · L655 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e7861bbc5de9011">
+<h3><a href="#d-6e7861bbc5de9011">Subalgebra.fg_of_retraction_mem_grade</a></h3>
+<p>Hilbert's graded finiteness theorem via Reynolds retractions. Let <code>S = ⨁_{n : ℕ} 𝒜 n</code> be a Noetherian <code>ℕ</code>-graded commutative <code>k</code>-algebra whose degree-zero component lies in <code>⊥</code>, and let <code>B</code> be a <code>k</code>-subalgebra of <code>S</code>. If <code>E : S →ₗ[B] B</code> is a <code>B</code>-linear retraction (<code>∀ b : B, E b = b</code>) preserving every homogeneous component <code>𝒜 n</code>, then <code>B</code> is finitely generated over <code>k</code> (<code>B.FG</code>).</p><pre class="source" tabindex="0"><code>theorem Subalgebra.fg_of_retraction_mem_grade {k : Type u} {S : Type v}
+    [CommSemiring k] [CommSemiring S] [Algebra k S] [IsNoetherianRing S]
+    (𝒜 : ℕ → Submodule k S) [GradedAlgebra 𝒜]
+    (h𝒜 : ∀ x ∈ 𝒜 0, x ∈ (⊥ : Subalgebra k S)) (B : Subalgebra k S)
+    (E : S →ₗ[B] B) (hE_id : ∀ b : B, E b = b)
+    (hE_homog : ∀ n (s : S), s ∈ 𝒜 n → (E s : S) ∈ 𝒜 n) : B.FG</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L674">Source · L674 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a2cd332401e00db">
+<h3><a href="#d-3a2cd332401e00db">Subalgebra.finiteType_of_retraction_mem_grade</a></h3>
+<p><code>Algebra.FiniteType</code> version of <code>Subalgebra.fg_of_retraction_mem_grade</code>.</p><pre class="source" tabindex="0"><code>theorem Subalgebra.finiteType_of_retraction_mem_grade {k : Type u} {S : Type v}
+    [CommSemiring k] [CommSemiring S] [Algebra k S] [IsNoetherianRing S]
+    (𝒜 : ℕ → Submodule k S) [GradedAlgebra 𝒜]
+    (h𝒜 : ∀ x ∈ 𝒜 0, x ∈ (⊥ : Subalgebra k S)) (B : Subalgebra k S)
+    (E : S →ₗ[B] B) (hE_id : ∀ b : B, E b = b)
+    (hE_homog : ∀ n (s : S), s ∈ 𝒜 n → (E s : S) ∈ 𝒜 n) : Algebra.FiniteType k B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L704">Source · L704 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a2f227592bb5297">
+<h3><a href="#d-8a2f227592bb5297">FixedPoints.fg_subalgebra_of_mem_grade</a></h3>
+<p>Hilbert's graded finiteness theorem for nonmodular finite-group invariants. If a finite group <code>G</code> acts on a Noetherian <code>ℕ</code>-graded commutative <code>k</code>-algebra <code>S</code> (with <code>S</code> a ring and <code>𝒜 0 ≤ ⊥</code>) by degree-preserving <code>k</code>-algebra automorphisms and <code>IsUnit (Nat.card G : S)</code>, then <code>FixedPoints.subalgebra k S G</code> is finitely generated as a <code>k</code>-algebra.</p><pre class="source" tabindex="0"><code>theorem FixedPoints.fg_subalgebra_of_mem_grade {k : Type u} {S : Type v} (G : Type w)
+    [CommSemiring k] [CommRing S] [Algebra k S] [IsNoetherianRing S]
+    (𝒜 : ℕ → Submodule k S) [GradedAlgebra 𝒜] (h𝒜 : ∀ x ∈ 𝒜 0, x ∈ (⊥ : Subalgebra k S))
+    [Group G] [Finite G] [MulSemiringAction G S] [SMulCommClass G k S]
+    (hG_grade : ∀ (g : G) (n : ℕ) {s : S}, s ∈ 𝒜 n → g • s ∈ 𝒜 n)
+    (hG : IsUnit (Nat.card G : S)) : (FixedPoints.subalgebra k S G).FG</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L749">Source · L749 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a14ff9fa267e7bc3">
+<h3><a href="#d-a14ff9fa267e7bc3">FixedPoints.finiteType_subalgebra_of_mem_grade</a></h3>
+<p><code>Algebra.FiniteType</code> version of <code>FixedPoints.fg_subalgebra_of_mem_grade</code>.</p><pre class="source" tabindex="0"><code>theorem FixedPoints.finiteType_subalgebra_of_mem_grade {k : Type u} {S : Type v} (G : Type w)
+    [CommSemiring k] [CommRing S] [Algebra k S] [IsNoetherianRing S]
+    (𝒜 : ℕ → Submodule k S) [GradedAlgebra 𝒜] (h𝒜 : ∀ x ∈ 𝒜 0, x ∈ (⊥ : Subalgebra k S))
+    [Group G] [Finite G] [MulSemiringAction G S] [SMulCommClass G k S]
+    (hG_grade : ∀ (g : G) (n : ℕ) {s : S}, s ∈ 𝒜 n → g • s ∈ 𝒜 n)
+    (hG : IsUnit (Nat.card G : S)) : Algebra.FiniteType k (FixedPoints.subalgebra k S G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/RingTheory/Invariant/Reynolds.lean#L774">Source · L774 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/PaperLib.RingTheory.BigCohenMacaulay.CyclicPurity/">PaperLib.RingTheory.BigCohenMacaulay.CyclicPurity</a><span class="ref muted">Mathlib.RingTheory.GradedAlgebra.Basic</span><span class="ref muted">TauCeti.RingTheory.Invariant.Basic</span><span class="ref muted">TauCeti.RingTheory.GradedAlgebra.FiniteType</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/PaperLib.Geometry.RealAlgebraic.CompactLieModel/">PaperLib.Geometry.RealAlgebraic.CompactLieModel</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/255a99bcd439fab3455ad26551aadde789bffdc0">255a99b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

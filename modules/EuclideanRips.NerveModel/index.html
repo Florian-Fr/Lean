@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EuclideanRips.NerveModel · TopComb</title>
-<meta name="description" content="Lean formalizations of papers by Florian Frick and coauthors, and TopComb, their shared library: find a theorem, see how it was formalized, and use it in Lean.">
+<meta name="description" content="Lean module EuclideanRips.NerveModel of the formalization of Euclidean Rips complexes (arXiv:1602.04131). The nerve of sampled vertex stars. RipsSet F r is the strict Rips complex of an arbitrary, possibly infinite, subset F of a pseudometric space, …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/EuclideanRips.NerveModel/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="EuclideanRips.NerveModel">
+<meta property="og:description" content="Lean module EuclideanRips.NerveModel of the formalization of Euclidean Rips complexes (arXiv:1602.04131). The nerve of sampled vertex stars. RipsSet F r is the strict Rips complex of an arbitrary, possibly infinite, subset F of a pseudometric space, …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/EuclideanRips.NerveModel/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EuclideanRips.NerveModel">
+<meta name="twitter:description" content="Lean module EuclideanRips.NerveModel of the formalization of Euclidean Rips complexes (arXiv:1602.04131). The nerve of sampled vertex stars. RipsSet F r is the strict Rips complex of an arbitrary, possibly infinite, subset F of a pseudometric space, …">
 <link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../static/site.css">
 <script defer src="../../static/site.js"></script>
@@ -27,11 +36,75 @@
 <span class="eyebrow">Paper · 1602.04131 &nbsp; / &nbsp; Module</span>
 <h1>The nerve of sampled vertex stars</h1>
 
-<p>The Rips subcomplexes supported in vertex stars have nerve equal to the underlying complex, provided the sample meets every face star. Contractibility of their intersections and the covering property then give the homotopy equivalence in Theorem 5.4 of arXiv:1602.04131.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<p><code>RipsSet F r</code> is the strict Rips complex of an arbitrary, possibly infinite, subset <code>F</code> of a pseudometric space, as a precomplex on the ambient space. The Rips subcomplexes of <code>F</code> supported in vertex stars have nerve equal to the underlying complex, provided <code>F</code> meets every face star. Contractibility of their intersections and the covering property then give the homotopy equivalences in Theorems 5.2 and 5.4 of arXiv:1602.04131 (<code>ripsSet_model_of_stars</code>); for a finite sample this is…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
 <pre tabindex="0"><code>import EuclideanRips.NerveModel</code></pre></div>
-<p><a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/NerveModel.lean">View module source ↗</a></p>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/papers/1602.04131/EuclideanRips/NerveModel.lean">View module source ↗</a></p>
 <h2>Declarations</h2>
 <p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-2812bf97a8e11486">
+<h3><a href="#d-2812bf97a8e11486">EuclideanRips.RipsSet</a></h3>
+<p>The strict Rips complex <code>R(F; r)</code> of an arbitrary subset <code>F</code> (Section 5 of arXiv:1602.04131): its faces are the nonempty finite subsets of <code>F</code> whose distinct points have distance below <code>r</code>.</p><pre class="source" tabindex="0"><code>def RipsSet (F : Set E) (r : ℝ) : PreAbstractSimplicialComplex E where
+  faces := {s | s.Nonempty ∧ (s : Set E) ⊆ F ∧ (s : Set E).Pairwise (fun x y =&gt; dist x y &lt; r)}
+  isRelLowerSet_faces := by
+    intro s hs
+    exact ⟨hs.1, fun t hts ht =&gt; ⟨ht, (Finset.coe_subset.2 hts).trans hs.2.1,
+      hs.2.2.mono (Finset.coe_subset.2 hts)⟩⟩</code></pre>
+<div class="actions">
+<a href="../../results/1602.04131/d-2812bf97a8e11486/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/papers/1602.04131/EuclideanRips/NerveModel.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab7f52fddb1795a1">
+<h3><a href="#d-ab7f52fddb1795a1">EuclideanRips.mem_RipsSet</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_RipsSet {F : Set E} {r : ℝ} {s : Finset E} :
+    s ∈ RipsSet F r ↔ s.Nonempty ∧ (s : Set E) ⊆ F ∧
+      (s : Set E).Pairwise (fun x y =&gt; dist x y &lt; r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/papers/1602.04131/EuclideanRips/NerveModel.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-332f26f9edbbf9c1">
+<h3><a href="#d-332f26f9edbbf9c1">EuclideanRips.RipsSet_coe</a></h3>
+<p>For a finite set, <code>RipsSet</code> is the finite Rips complex of Definition 1.1.</p><pre class="source" tabindex="0"><code>theorem RipsSet_coe (X : Finset E) (r : ℝ) : RipsSet (X : Set E) r = Rips X r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/papers/1602.04131/EuclideanRips/NerveModel.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e7edbc296e48bb0">
+<h3><a href="#d-2e7edbc296e48bb0">EuclideanRips.RipsSet_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem RipsSet_mono {F G : Set E} (h : F ⊆ G) (r : ℝ) : RipsSet F r ≤ RipsSet G r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/papers/1602.04131/EuclideanRips/NerveModel.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de59dbb630569ddd">
+<h3><a href="#d-de59dbb630569ddd">EuclideanRips.iInf_RipsSet</a></h3>
+<p>Intersections of Rips subcomplexes are Rips complexes of the intersections.</p><pre class="source" tabindex="0"><code>theorem iInf_RipsSet {ι : Type*} (r : ℝ) (U : ι → Set E) (σ : Finset ι) (hσ : σ.Nonempty) :
+    (⨅ i ∈ σ, RipsSet (U i) r) = RipsSet (⋂ i ∈ σ, U i) r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/papers/1602.04131/EuclideanRips/NerveModel.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a58ca240ca0cce7a">
+<h3><a href="#d-a58ca240ca0cce7a">EuclideanRips.coe_filter_mem</a></h3>
+<p>The finite set <code>X</code> filtered by a set <code>G</code>, as a set, is <code>X ∩ G</code>.</p><pre class="source" tabindex="0"><code>theorem coe_filter_mem (X : Finset E) (G : Set E) :
+    ((X.filter (· ∈ G) : Finset E) : Set E) = (X : Set E) ∩ G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/papers/1602.04131/EuclideanRips/NerveModel.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-15be452ae49bee69">
+<h3><a href="#d-15be452ae49bee69">EuclideanRips.ripsSet_model_of_stars</a></h3>
+<p>The nerve-lemma step of Theorems 5.2 and 5.4 of arXiv:1602.04131, for an arbitrary set <code>F</code> of points: if the Rips complexes of <code>F</code> in the open vertex stars cover <code>R(F; ε)</code>, meet every face star, and are contractible on every face star, then <code>R(F; ε) ≃ K</code>.</p><pre class="source" tabindex="0"><code>theorem ripsSet_model_of_stars (L : SimplicialComplex ℝ E) [Fintype L.vertices]
+    (F : Set E) (ε : ℝ)
+    (hcover : ∀ s ∈ RipsSet F ε, ∃ v : L.vertices, ∀ x ∈ s, x ∈ openStar L {v})
+    (hne : ∀ σ ∈ vertexComplex L, (F ∩ openStar L σ).Nonempty)
+    (hcontr : ∀ σ ∈ vertexComplex L,
+      ContractibleSpace (Nerve.Poly (RipsSet (F ∩ openStar L σ) ε))) :
+    Nonempty (Nerve.Poly (RipsSet F ε) ≃ₕ Nerve.Poly (vertexComplex L))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/papers/1602.04131/EuclideanRips/NerveModel.lean#L81">Source · L81 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/papers/1602.04131/Audit.lean#L55">Audit ↗</a></div>
+</section>
 <section class="declaration" data-item id="d-acfe34f55d138bd0">
 <h3><a href="#d-acfe34f55d138bd0">EuclideanRips.rips_model_of_stars</a></h3>
 <p>The nerve-lemma step of Theorem 5.4 of arXiv:1602.04131.</p><pre class="source" tabindex="0"><code>theorem rips_model_of_stars (L : SimplicialComplex ℝ E) [Fintype L.vertices]
@@ -43,20 +116,22 @@
       ContractibleSpace (Nerve.Poly (Rips (X.filter (· ∈ openStar L σ)) ε))) :
     Nonempty (Nerve.Poly (Rips X ε) ≃ₕ Nerve.Poly (vertexComplex L))</code></pre>
 <div class="actions">
-<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/EuclideanRips/NerveModel.lean#L27">Source · L27 ↗</a>
-<a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/papers/1602.04131/Audit.lean#L84">Audit ↗</a></div>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/papers/1602.04131/EuclideanRips/NerveModel.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/papers/1602.04131/Audit.lean#L133">Audit ↗</a></div>
 </section>
 <p class="empty" hidden>No declarations matched.</p>
 </article><aside>
-<h2>Package</h2><a href="../../papers/1602.04131/">On homotopy types of Euclidean Rips complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<h2>Package</h2><a href="../../papers/1602.04131/">On homotopy types of Euclidean Rips complexes</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1602.04131/">On homotopy types of Euclidean Rips complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
 <details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/EuclideanRips.OpenStars/">EuclideanRips.OpenStars</a><a class="ref" href="../../modules/EuclideanRips.Sampling/">EuclideanRips.Sampling</a></details>
-<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/EuclideanRips.Main/">EuclideanRips.Main</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/EuclideanRips.Infinite/">EuclideanRips.Infinite</a><a class="ref" href="../../modules/EuclideanRips.Main/">EuclideanRips.Main</a></details>
 </aside></div></div>
 </main>
 <footer><div class="wrap">
 <div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
-<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/3279c4b89dc83b387cc28d6c0ab758a25127fd0c">3279c4b</a></p>
-<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/3279c4b89dc83b387cc28d6c0ab758a25127fd0c/README.md#license">Apache License 2.0</a></p></div>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/255a99bcd439fab3455ad26551aadde789bffdc0">255a99b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/README.md#license">Apache License 2.0</a></p></div>
 <nav aria-label="Footer">
 <a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
 <a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>

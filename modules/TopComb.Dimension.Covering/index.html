@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Dimension.Covering · TopComb</title>
+<meta name="description" content="Lean module TopComb.Dimension.Covering of TopComb. Covering dimension. TopComb.CoveringDimLE X n is the Čech–Lebesgue covering dimension bound dim X ≤ n: every finite open cover of X has a finite open refinement of order at most …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Dimension.Covering/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Dimension.Covering">
+<meta property="og:description" content="Lean module TopComb.Dimension.Covering of TopComb. Covering dimension. TopComb.CoveringDimLE X n is the Čech–Lebesgue covering dimension bound dim X ≤ n: every finite open cover of X has a finite open refinement of order at most …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Dimension.Covering/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Dimension.Covering">
+<meta name="twitter:description" content="Lean module TopComb.Dimension.Covering of TopComb. Covering dimension. TopComb.CoveringDimLE X n is the Čech–Lebesgue covering dimension bound dim X ≤ n: every finite open cover of X has a finite open refinement of order at most …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Covering</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Covering dimension</h1>
+<div class="chips"><a href="../../topics/dold-volovikov-ozaydin/" class="method">Dold, Volovikov and Özaydin</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p><code>TopComb.CoveringDimLE X n</code> is the Čech–Lebesgue covering dimension bound <code>dim X ≤ n</code>: every finite open cover of <code>X</code> has a finite open refinement of order at most <code>n + 1</code>, that is, every point lies in at most <code>n + 1</code> members. This is the definition of J. Matoušek, *Using the Borsuk–Ulam Theorem*, p. 96, footnote 2, and of R. Engelking, *General Topology*, 1989, Section 7.1.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Dimension.Covering</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/Dimension/Covering.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-65577772f4f05b67">
+<h3><a href="#d-65577772f4f05b67">TopComb.CoveringDimLE</a></h3>
+<p>Covering dimension at most <code>n</code> (Čech–Lebesgue): every finite open cover of <code>X</code> has a finite open refinement in which every point lies in at most <code>n + 1</code> members.</p><pre class="source" tabindex="0"><code>def CoveringDimLE (X : Type*) [TopologicalSpace X] (n : ℕ) : Prop :=
+  ∀ (ι : Type) [Finite ι] (U : ι → Set X), (∀ i, IsOpen (U i)) → ⋃ i, U i = univ →
+    ∃ (κ : Type) (_ : Finite κ) (V : κ → Set X), (∀ j, IsOpen (V j)) ∧ ⋃ j, V j = univ ∧
+      (∀ j, ∃ i, V j ⊆ U i) ∧ ∀ x, {j | x ∈ V j}.encard ≤ n + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/Dimension/Covering.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-735133e0a576fcb9">
+<h3><a href="#d-735133e0a576fcb9">TopComb.CoveringDimLE.exists_refinement</a></h3>
+<p>The covering dimension bound for finite index types in any universe.</p><pre class="source" tabindex="0"><code>theorem CoveringDimLE.exists_refinement (h : CoveringDimLE X n) {ι : Type*} [Finite ι]
+    (U : ι → Set X) (hU : ∀ i, IsOpen (U i)) (hcov : ⋃ i, U i = univ) :
+    ∃ (κ : Type) (_ : Finite κ) (V : κ → Set X), (∀ j, IsOpen (V j)) ∧ ⋃ j, V j = univ ∧
+      (∀ j, ∃ i, V j ⊆ U i) ∧ ∀ x, {j | x ∈ V j}.encard ≤ n + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/Dimension/Covering.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/Dimension.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7a37cd5c7245e105">
+<h3><a href="#d-7a37cd5c7245e105">TopComb.CoveringDimLE.mono</a></h3>
+<p>The covering dimension bound is monotone in <code>n</code>.</p><pre class="source" tabindex="0"><code>theorem CoveringDimLE.mono {m : ℕ} (h : CoveringDimLE X m) (hmn : m ≤ n) : CoveringDimLE X n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/Dimension/Covering.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/Dimension.lean#L28">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-596e0519b455fed6">
+<h3><a href="#d-596e0519b455fed6">TopComb.coveringDimLE_zero_of_discreteTopology</a></h3>
+<p>A discrete space has covering dimension <code>0</code>: send every point to one member containing it.</p><pre class="source" tabindex="0"><code>theorem coveringDimLE_zero_of_discreteTopology [DiscreteTopology X] : CoveringDimLE X 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/Dimension/Covering.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/Dimension.lean#L35">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-362ca97bc718e211">
+<h3><a href="#d-362ca97bc718e211">TopComb.CoveringDimLE.exists_shrinking_on</a></h3>
+<p>The relative shrinking step. Let <code>dim X ≤ n</code> and let <code>C</code> be closed. For an open cover <code>U</code> of <code>X</code> of which only finitely many members meet <code>C</code>, there are open sets <code>W i ⊆ U i</code> covering <code>C</code> such that every point of <code>C</code> lies in at most <code>n + 1</code> of them.</p><pre class="source" tabindex="0"><code>theorem CoveringDimLE.exists_shrinking_on (h : CoveringDimLE X n) {C : Set X} (hC : IsClosed C)
+    {ι : Type*} (U : ι → Set X) (hU : ∀ i, IsOpen (U i)) (hcov : ⋃ i, U i = univ)
+    (hfin : {i | (U i ∩ C).Nonempty}.Finite) :
+    ∃ W : ι → Set X, (∀ i, IsOpen (W i)) ∧ (∀ i, W i ⊆ U i) ∧ C ⊆ ⋃ i, W i ∧
+      ∀ c ∈ C, {i | c ∈ W i}.encard ≤ n + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/Dimension/Covering.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/Dimension.lean#L42">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../books/using-borsuk-ulam/">Using the Borsuk–Ulam Theorem. Lectures on Topological Methods in Combinatorics and Geometry</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Data.Set.Card</span><span class="ref muted">Mathlib.Topology.Order</span><span class="ref muted">Mathlib.Data.Fintype.Option</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Dimension.FreeAction/">TopComb.Dimension.FreeAction</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/255a99bcd439fab3455ad26551aadde789bffdc0">255a99b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

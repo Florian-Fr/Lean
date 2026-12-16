@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TopObstruction.Facet · TopComb</title>
+<meta name="description" content="Lean module TopComb.TopObstruction.Facet of TopComb. The facet identity. For an affinely independent simplex Y in V with 0 not on its boundary, and a direction w ≠ 0 whose ray misses the faces of codimension two, …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TopObstruction.Facet/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TopObstruction.Facet">
+<meta property="og:description" content="Lean module TopComb.TopObstruction.Facet of TopComb. The facet identity. For an affinely independent simplex Y in V with 0 not on its boundary, and a direction w ≠ 0 whose ray misses the faces of codimension two, …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TopObstruction.Facet/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TopObstruction.Facet">
+<meta name="twitter:description" content="Lean module TopComb.TopObstruction.Facet of TopComb. The facet identity. For an affinely independent simplex Y in V with 0 not on its boundary, and a direction w ≠ 0 whose ray misses the faces of codimension two, …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Facet</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The facet identity</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Cohomological index and obstruction theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 2 papers ↓</a></p><p>For an affinely independent simplex <code>Y</code> in <code>V</code> with <code>0</code> not on its boundary, and a direction <code>w ≠ 0</code> whose ray misses the faces of codimension two, <code>[0 ∈ int Y] · sign (hdet b Y) = ∑ⱼ (-1)ʲ · (-[ℝ_{&gt;0} w meets facet j] · sign (rdet b w facetⱼ))</code> (<code>facet_identity</code>): the ray from <code>0</code> leaves the simplex once if <code>0</code> is inside, and enters and leaves it (or misses it) otherwise. This is step 5 of the proof of Özaydin's theorem in arXiv:1605.05141, §3.2, with the conventions of <code>TopObstruction.Defs</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TopObstruction.Facet</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/TopObstruction/Facet.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-803f9bbf526b5294">
+<h3><a href="#d-803f9bbf526b5294">TopComb.TopObstruction.IsHit</a></h3>
+<p>The ray <code>t ↦ α + t β</code> crosses the facet opposite to <code>j</code> at a positive time, transversally, at a point where all other coordinates are positive.</p><pre class="source" tabindex="0"><code>def IsHit {k : ℕ} (α β : Fin k → ℝ) (j : Fin k) : Prop :=
+  β j ≠ 0 ∧ 0 &lt; -α j / β j ∧ ∀ i, i ≠ j → 0 &lt; α i + (-α j / β j) * β i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/TopObstruction/Facet.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-581cd16c988f9827">
+<h3><a href="#d-581cd16c988f9827">TopComb.TopObstruction.sum_isHit</a></h3>
+<p>Counting crossings. The signed number of crossings of the ray <code>t ↦ α + t β</code>, <code>t &gt; 0</code>, with the facets of the simplex is <code>-1</code> if the ray starts inside and <code>0</code> otherwise.</p><pre class="source" tabindex="0"><code>theorem sum_isHit {k : ℕ} (α β : Fin k → ℝ) (hβ : ∑ i, β i = 0) (hβ0 : ∃ i, β i ≠ 0)
+    (h1 : (∀ i, 0 ≤ α i) → ∀ i, 0 &lt; α i)
+    (h2 : ∀ t : ℝ, 0 &lt; t → (∀ i, 0 ≤ α i + t * β i) → ∀ i j, i ≠ j →
+      α i + t * β i = 0 → α j + t * β j ≠ 0) :
+    ∑ j, (if IsHit α β j then (SignType.sign (β j) : ℤ) else 0) =
+      -(if ∀ i, 0 &lt; α i then 1 else 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/TopObstruction/Facet.lean#L36">Source · L36 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/TopObstruction.lean#L25">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f4b5c72df2bf54de">
+<h3><a href="#d-f4b5c72df2bf54de">TopComb.TopObstruction.sign_neg_one_pow_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem sign_neg_one_pow_mul (j : ℕ) (x : ℝ) :
+    (SignType.sign ((-1) ^ j * x) : ℤ) = (-1) ^ j * (SignType.sign x : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/TopObstruction/Facet.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7046f5b94de8a63">
+<h3><a href="#d-d7046f5b94de8a63">TopComb.TopObstruction.facet_identity</a></h3>
+<p>The facet identity. For an affinely independent simplex <code>Y</code> whose boundary misses <code>0</code> and a direction <code>w ≠ 0</code> whose ray misses the faces of codimension two of <code>Y</code>, the orientation term <code>[0 ∈ int Y] · sign (hdet b Y)</code> is the coboundary of the ray terms of the facets.</p><pre class="source" tabindex="0"><code>theorem facet_identity (Y : Fin (m + 2) → V) (hY : hdet b Y ≠ 0) {w : V} (hw : w ≠ 0)
+    (h1 : ∀ α : Fin (m + 2) → ℝ, (∀ i, 0 ≤ α i) → ∑ i, α i = 1 → ∑ i, α i • Y i = 0 →
+      ∀ i, 0 &lt; α i)
+    (h2 : ∀ t : ℝ, 0 &lt; t → ∀ α : Fin (m + 2) → ℝ, (∀ i, 0 ≤ α i) → ∑ i, α i = 1 →
+      ∑ i, α i • Y i = t • w → ∀ i j, i ≠ j → α i = 0 → α j ≠ 0) :
+    (if Inside Y then (SignType.sign (hdet b Y) : ℤ) else 0) =
+      ∑ j : Fin (m + 2), (-1) ^ (j : ℕ) *
+        (if RayHits w (fun i =&gt; Y (j.succAbove i)) then
+          -(SignType.sign (rdet b w fun i =&gt; Y (j.succAbove i)) : ℤ) else 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/TopObstruction/Facet.lean#L231">Source · L231 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/TopObstruction.lean#L33">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../papers/1710.09434/">Chromatic numbers of stable Kneser hypergraphs via topological Tverberg-type theorems</a>
+<a href="../../papers/2511.07636/">Quantifying discontinuity</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TopObstruction.Homogeneous/">TopComb.TopObstruction.Homogeneous</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TopObstruction.Primary/">TopComb.TopObstruction.Primary</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/255a99bcd439fab3455ad26551aadde789bffdc0">255a99b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

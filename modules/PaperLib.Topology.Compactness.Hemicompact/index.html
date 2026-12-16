@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.Topology.Compactness.Hemicompact · TopComb</title>
+<meta name="description" content="Lean module PaperLib.Topology.Compactness.Hemicompact, vendored from PaperLib into TopComb. Hemicompact Spaces and Arens&#39;s Compact-Open Metrizability Theorem. This module develops hemicompact subsets (IsHemicompact) and hemicompact topological …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/PaperLib.Topology.Compactness.Hemicompact/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PaperLib.Topology.Compactness.Hemicompact">
+<meta property="og:description" content="Lean module PaperLib.Topology.Compactness.Hemicompact, vendored from PaperLib into TopComb. Hemicompact Spaces and Arens&#39;s Compact-Open Metrizability Theorem. This module develops hemicompact subsets (IsHemicompact) and hemicompact topological …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/PaperLib.Topology.Compactness.Hemicompact/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PaperLib.Topology.Compactness.Hemicompact">
+<meta name="twitter:description" content="Lean module PaperLib.Topology.Compactness.Hemicompact, vendored from PaperLib into TopComb. Hemicompact Spaces and Arens&#39;s Compact-Open Metrizability Theorem. This module develops hemicompact subsets (IsHemicompact) and hemicompact topological …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+<link rel="stylesheet" href="../../static/temml.css">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Hemicompact</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">PaperLib (vendored) &nbsp; / &nbsp; Module</span>
+<h1>Hemicompact Spaces and Arens's Compact-Open Metrizability Theorem</h1>
+
+<p class="provenance">Vendored unmodified from PaperLib, Google DeepMind’s formal-papers (Apache License 2.0). <a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/NOTICE">NOTICE ↗</a></p><p>This module develops hemicompact subsets (<code>IsHemicompact</code>) and hemicompact topological spaces (<code>HemicompactSpace</code>), establishes their four-way characterization via monotone compact cofinal sequences and countably generated cocompact filters, proves their permanence properties and equivalence with <math alttext="\sigma"><mi>σ</mi></math>-compactness on weakly locally compact spaces, proves Arens's compact-open metrizability theorem (including the six-way Tychonoff equivalence for <math alttext="C(X, \mathbb{R})"><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>ℝ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>), and constructs the two…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.Topology.Compactness.Hemicompact</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8c4593c2c9416928">
+<h3><a href="#d-8c4593c2c9416928">HemicompactSpace</a></h3>
+<p>A topological space <math alttext="X"><mi>X</mi></math> is *hemicompact* if there exists a sequence <math alttext="(K_n)_{n \in \mathbb{N}}"><msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>K</mi><mi>n</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>∈</mo><mi>ℕ</mi></mrow></msub></math> of compact subsets of <math alttext="X"><mi>X</mi></math> that is cofinal under inclusion among all compact subsets of <math alttext="X"><mi>X</mi></math>.</p><pre class="source" tabindex="0"><code>class HemicompactSpace (X : Type*) [TopologicalSpace X] : Prop where
+   
+  exists_isCompact_cofinal : ∃ K : ℕ → Set X, (∀ n, IsCompact (K n)) ∧
+    ∀ L : Set X, IsCompact L → ∃ n, L ⊆ K n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21a1bb78efe54207">
+<h3><a href="#d-21a1bb78efe54207">IsHemicompact</a></h3>
+<p>A subset <math alttext="s \subseteq X"><mrow><mi>s</mi><mo>⊆</mo><mi>X</mi></mrow></math> of a topological space is *hemicompact* if there exists a sequence <math alttext="(K_n)_{n \in \mathbb{N}}"><msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>K</mi><mi>n</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>∈</mo><mi>ℕ</mi></mrow></msub></math> of compact subsets of <math alttext="X"><mi>X</mi></math> contained in <math alttext="s"><mi>s</mi></math> such that every compact subset <math alttext="L \subseteq X"><mrow><mi>L</mi><mo>⊆</mo><mi>X</mi></mrow></math> with <math alttext="L \subseteq s"><mrow><mi>L</mi><mo>⊆</mo><mi>s</mi></mrow></math> is contained in <math alttext="K_n"><msub><mi>K</mi><mi>n</mi></msub></math> for some <math alttext="n \in \mathbb{N}"><mrow><mi>n</mi><mo>∈</mo><mi>ℕ</mi></mrow></math>.</p><pre class="source" tabindex="0"><code>def IsHemicompact (s : Set X) : Prop := ∃ K : ℕ → Set X, (∀ n, IsCompact (K n)) ∧ (∀ n, K n ⊆ s) ∧
+    ∀ L, IsCompact L → L ⊆ s → ∃ n, L ⊆ K n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-592e4e73840299ef">
+<h3><a href="#d-592e4e73840299ef">isHemicompact_def</a></h3>
+<pre class="source" tabindex="0"><code>theorem isHemicompact_def (s : Set X) :
+    IsHemicompact s = (∃ K : ℕ → Set X, (∀ n, IsCompact (K n)) ∧ (∀ n, K n ⊆ s) ∧
+      ∀ L, IsCompact L → L ⊆ s → ∃ n, L ⊆ K n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be2ebfa81905d693">
+<h3><a href="#d-be2ebfa81905d693">isHemicompact_iff</a></h3>
+<p>Logical unfolding equivalence for <code>IsHemicompact</code>.</p><pre class="source" tabindex="0"><code>theorem isHemicompact_iff {s : Set X} :
+    IsHemicompact s ↔ ∃ K : ℕ → Set X, (∀ n, IsCompact (K n)) ∧ (∀ n, K n ⊆ s) ∧
+      ∀ L, IsCompact L → L ⊆ s → ∃ n, L ⊆ K n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8817a06d6da4f483">
+<h3><a href="#d-8817a06d6da4f483">hemicompactSpace_iff</a></h3>
+<p>Unfolding characterization of <code>HemicompactSpace</code>.</p><pre class="source" tabindex="0"><code>theorem hemicompactSpace_iff :
+    HemicompactSpace X ↔ ∃ K : ℕ → Set X, (∀ n, IsCompact (K n)) ∧
+      ∀ L : Set X, IsCompact L → ∃ n, L ⊆ K n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11a3193623c963b1">
+<h3><a href="#d-11a3193623c963b1">isHemicompact_univ_iff</a></h3>
+<p>The whole space <code>Set.univ : Set X</code> is hemicompact if and only if <math alttext="X"><mi>X</mi></math> is a hemicompact space.</p><pre class="source" tabindex="0"><code>theorem isHemicompact_univ_iff : IsHemicompact (univ : Set X) ↔ HemicompactSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d0cc79df6d5fe366">
+<h3><a href="#d-d0cc79df6d5fe366">isHemicompact_univ</a></h3>
+<p>In a hemicompact space <math alttext="X"><mi>X</mi></math>, <code>Set.univ</code> is a hemicompact subset.</p><pre class="source" tabindex="0"><code>theorem isHemicompact_univ [h : HemicompactSpace X] : IsHemicompact (univ : Set X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0238c453a38a657d">
+<h3><a href="#d-0238c453a38a657d">IsCompact.isHemicompact</a></h3>
+<p>Every compact subset <math alttext="s \subseteq X"><mrow><mi>s</mi><mo>⊆</mo><mi>X</mi></mrow></math> is hemicompact.</p><pre class="source" tabindex="0"><code>theorem IsCompact.isHemicompact {s : Set X} (hs : IsCompact s) : IsHemicompact s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e1577b6f24fbce7">
+<h3><a href="#d-0e1577b6f24fbce7">isHemicompact_empty</a></h3>
+<p>The empty subset of a topological space is hemicompact.</p><pre class="source" tabindex="0"><code>theorem isHemicompact_empty : IsHemicompact (∅ : Set X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01f955692009304a">
+<h3><a href="#d-01f955692009304a">Topology.IsEmbedding.isHemicompact_iff</a></h3>
+<p>Along a topological embedding <math alttext="f : X \to Y"><mrow><mi>f</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>X</mi><mo>→</mo><mi>Y</mi></mrow></math>, a subset <math alttext="s \subseteq X"><mrow><mi>s</mi><mo>⊆</mo><mi>X</mi></mrow></math> is hemicompact if and only if its image <math alttext="f(s) \subseteq Y"><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⊆</mo><mi>Y</mi></mrow></math> is hemicompact.</p><pre class="source" tabindex="0"><code>theorem Topology.IsEmbedding.isHemicompact_iff {f : X → Y} {s : Set X} (hf : IsEmbedding f) :
+    IsHemicompact s ↔ IsHemicompact (f &#39;&#39; s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f6242ab8b7f47542">
+<h3><a href="#d-f6242ab8b7f47542">Subtype.isHemicompact_iff</a></h3>
+<p>A subset of a subtype is hemicompact if and only if its coercion image in the ambient space is hemicompact.</p><pre class="source" tabindex="0"><code>theorem Subtype.isHemicompact_iff {p : X → Prop} {s : Set {a // p a}} :
+    IsHemicompact s ↔ IsHemicompact ((↑) &#39;&#39; s : Set X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c5d2a4f3581065e3">
+<h3><a href="#d-c5d2a4f3581065e3">isHemicompact_iff_hemicompactSpace</a></h3>
+<p>A subset <math alttext="s \subseteq X"><mrow><mi>s</mi><mo>⊆</mo><mi>X</mi></mrow></math> is hemicompact in <math alttext="X"><mi>X</mi></math> if and only if <math alttext="s"><mi>s</mi></math> equipped with the subspace topology is a hemicompact space.</p><pre class="source" tabindex="0"><code>theorem isHemicompact_iff_hemicompactSpace {s : Set X} :
+    IsHemicompact s ↔ HemicompactSpace s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f7a889a0f7890c3">
+<h3><a href="#d-4f7a889a0f7890c3">compactCofinalSeq</a></h3>
+<p>A canonical monotone cofinal sequence of compact subsets of a hemicompact space <math alttext="X"><mi>X</mi></math>, obtained by accumulating a chosen cofinal compact sequence.</p><pre class="source" tabindex="0"><code>noncomputable def compactCofinalSeq : ℕ → Set X :=
+  accumulate (HemicompactSpace.exists_isCompact_cofinal (X := X)).choose</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89ad67b1a0c650a5">
+<h3><a href="#d-89ad67b1a0c650a5">compactCofinalSeq_def</a></h3>
+<pre class="source" tabindex="0"><code>theorem compactCofinalSeq_def :
+    compactCofinalSeq X =
+      accumulate (HemicompactSpace.exists_isCompact_cofinal (X := X)).choose</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-09bc9fb07afa8aca">
+<h3><a href="#d-09bc9fb07afa8aca">isCompact_compactCofinalSeq</a></h3>
+<p>Every term of <code>compactCofinalSeq X</code> is compact.</p><pre class="source" tabindex="0"><code>theorem isCompact_compactCofinalSeq (n : ℕ) : IsCompact (compactCofinalSeq X n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04df5e840cb6168e">
+<h3><a href="#d-04df5e840cb6168e">monotone_compactCofinalSeq</a></h3>
+<p>The sequence <code>compactCofinalSeq X</code> is monotone with respect to inclusion.</p><pre class="source" tabindex="0"><code>theorem monotone_compactCofinalSeq : Monotone (compactCofinalSeq X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-55159237e8cfc8b4">
+<h3><a href="#d-55159237e8cfc8b4">exists_subset_compactCofinalSeq</a></h3>
+<p>Every compact subset <math alttext="L \subseteq X"><mrow><mi>L</mi><mo>⊆</mo><mi>X</mi></mrow></math> of a hemicompact space is contained in some stage of <code>compactCofinalSeq X</code>.</p><pre class="source" tabindex="0"><code>theorem exists_subset_compactCofinalSeq {L : Set X} (hL : IsCompact L) :
+    ∃ n, L ⊆ compactCofinalSeq X n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5d8ab2a09a3a0f8">
+<h3><a href="#d-a5d8ab2a09a3a0f8">hasAntitoneBasis_cocompact_compactCofinalSeq</a></h3>
+<p>In a hemicompact space <math alttext="X"><mi>X</mi></math>, the complements <code>(compactCofinalSeq X n)ᶜ</code> form an antitone basis for <code>Filter.cocompact X</code>.</p><pre class="source" tabindex="0"><code>theorem hasAntitoneBasis_cocompact_compactCofinalSeq :
+    (cocompact X).HasAntitoneBasis fun n ↦ (compactCofinalSeq X n)ᶜ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be9de96199c09cd5">
+<h3><a href="#d-be9de96199c09cd5">hemicompactSpace_tfae</a></h3>
+<p>Four-way characterization of hemicompact spaces: a topological space <math alttext="X"><mi>X</mi></math> is hemicompact if and only if it admits a monotone compact cofinal sequence, if and only if the cocompact filter admits an antitone basis of complements of compact sets, if and only if <code>Filter.cocompact X</code> is countably generated.</p><pre class="source" tabindex="0"><code>theorem hemicompactSpace_tfae :
+    List.TFAE [
+      HemicompactSpace X,
+      ∃ K : ℕ → Set X, Monotone K ∧ (∀ n, IsCompact (K n)) ∧
+        ∀ L : Set X, IsCompact L → ∃ n, L ⊆ K n,
+      ∃ K : ℕ → Set X, (∀ n, IsCompact (K n)) ∧
+        (cocompact X).HasAntitoneBasis (fun n ↦ (K n)ᶜ),
+      (cocompact X).IsCountablyGenerated]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L189">Source · L189 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-748d49edb601f9e7">
+<h3><a href="#d-748d49edb601f9e7">hemicompactSpace_iff_exists_monotone</a></h3>
+<p>A topological space <math alttext="X"><mi>X</mi></math> is hemicompact if and only if there exists a monotone cofinal sequence of compact subsets of <math alttext="X"><mi>X</mi></math>.</p><pre class="source" tabindex="0"><code>theorem hemicompactSpace_iff_exists_monotone :
+    HemicompactSpace X ↔ ∃ K : ℕ → Set X, Monotone K ∧ (∀ n, IsCompact (K n)) ∧
+      ∀ L : Set X, IsCompact L → ∃ n, L ⊆ K n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d84cd2905231d78c">
+<h3><a href="#d-d84cd2905231d78c">hemicompactSpace_iff_isCountablyGenerated_cocompact</a></h3>
+<p>A topological space <math alttext="X"><mi>X</mi></math> is hemicompact if and only if <code>Filter.cocompact X</code> is countably generated.</p><pre class="source" tabindex="0"><code>theorem hemicompactSpace_iff_isCountablyGenerated_cocompact :
+    HemicompactSpace X ↔ (cocompact X).IsCountablyGenerated</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a905d0479bcaea35">
+<h3><a href="#d-a905d0479bcaea35">IsHemicompact.isSigmaCompact</a></h3>
+<p>Every hemicompact subset <math alttext="s \subseteq X"><mrow><mi>s</mi><mo>⊆</mo><mi>X</mi></mrow></math> is <math alttext="\sigma"><mi>σ</mi></math>-compact.</p><pre class="source" tabindex="0"><code>theorem IsHemicompact.isSigmaCompact {s : Set X} (hs : IsHemicompact s) : IsSigmaCompact s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2381ff152bb2eb6">
+<h3><a href="#d-e2381ff152bb2eb6">IsHemicompact.of_isClosed_subset</a></h3>
+<p>A closed subset <math alttext="s"><mi>s</mi></math> contained in a hemicompact subset <math alttext="t \subseteq X"><mrow><mi>t</mi><mo>⊆</mo><mi>X</mi></mrow></math> is hemicompact.</p><pre class="source" tabindex="0"><code>theorem IsHemicompact.of_isClosed_subset {s t : Set X} (ht : IsHemicompact t) (hs : IsClosed s)
+    (hst : s ⊆ t) : IsHemicompact s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L244">Source · L244 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-02bc130e2b3e8d77">
+<h3><a href="#d-02bc130e2b3e8d77">IsClosed.isHemicompact</a></h3>
+<p>Every closed subset of a hemicompact space is hemicompact.</p><pre class="source" tabindex="0"><code>theorem IsClosed.isHemicompact [HemicompactSpace X] {s : Set X} (hs : IsClosed s) :
+    IsHemicompact s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L253">Source · L253 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-807d8232c7bbfdfa">
+<h3><a href="#d-807d8232c7bbfdfa">IsClosed.hemicompactSpace</a></h3>
+<p>Every closed subset of a hemicompact space is a hemicompact subspace.</p><pre class="source" tabindex="0"><code>theorem IsClosed.hemicompactSpace [HemicompactSpace X] {s : Set X} (hs : IsClosed s) :
+    HemicompactSpace s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c891fd1022042638">
+<h3><a href="#d-c891fd1022042638">IsProperMap.hemicompactSpace_domain</a></h3>
+<p>Hemicompactness pulls back along any Bourbaki-proper map <math alttext="f : X \to Y"><mrow><mi>f</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>X</mi><mo>→</mo><mi>Y</mi></mrow></math> into a hemicompact space <math alttext="Y"><mi>Y</mi></math>.</p><pre class="source" tabindex="0"><code>theorem IsProperMap.hemicompactSpace_domain [HemicompactSpace Y] {f : X → Y} (hf : IsProperMap f) :
+    HemicompactSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L262">Source · L262 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-998907a3588d3862">
+<h3><a href="#d-998907a3588d3862">IsProperMap.hemicompactSpace</a></h3>
+<p>Hemicompactness transfers to the codomain of any surjective Bourbaki-proper map <math alttext="f : X \to Y"><mrow><mi>f</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>X</mi><mo>→</mo><mi>Y</mi></mrow></math> out of a hemicompact space <math alttext="X"><mi>X</mi></math>.</p><pre class="source" tabindex="0"><code>theorem IsProperMap.hemicompactSpace [HemicompactSpace X] {f : X → Y} (hf : IsProperMap f)
+    (hsurj : Surjective f) : HemicompactSpace Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L271">Source · L271 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a89447fc3ec64e17">
+<h3><a href="#d-a89447fc3ec64e17">Topology.IsClosedEmbedding.hemicompactSpace</a></h3>
+<p>If <math alttext="e : X \to Y"><mrow><mi>e</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>X</mi><mo>→</mo><mi>Y</mi></mrow></math> is a closed embedding into a hemicompact space <math alttext="Y"><mi>Y</mi></math>, then <math alttext="X"><mi>X</mi></math> is hemicompact.</p><pre class="source" tabindex="0"><code>protected theorem Topology.IsClosedEmbedding.hemicompactSpace [HemicompactSpace Y] {e : X → Y}
+    (he : IsClosedEmbedding e) : HemicompactSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L280">Source · L280 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a2bcf6b91b397052">
+<h3><a href="#d-a2bcf6b91b397052">Homeomorph.hemicompactSpace_iff</a></h3>
+<p>Hemicompactness is invariant under homeomorphisms <math alttext="X \simeq_t Y"><mrow><mi>X</mi><msub><mo>≃</mo><mi>t</mi></msub><mi>Y</mi></mrow></math>.</p><pre class="source" tabindex="0"><code>theorem Homeomorph.hemicompactSpace_iff (e : X ≃ₜ Y) : HemicompactSpace X ↔ HemicompactSpace Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L284">Source · L284 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce50da9063fbad45">
+<h3><a href="#d-ce50da9063fbad45">hemicompactSpace_iff_sigmaCompactSpace</a></h3>
+<p>On a weakly locally compact topological space <math alttext="X"><mi>X</mi></math>, hemicompactness is equivalent to <math alttext="\sigma"><mi>σ</mi></math>-compactness.</p><pre class="source" tabindex="0"><code>theorem hemicompactSpace_iff_sigmaCompactSpace [WeaklyLocallyCompactSpace X] :
+    HemicompactSpace X ↔ SigmaCompactSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L321">Source · L321 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4311a2fd923ffa9f">
+<h3><a href="#d-4311a2fd923ffa9f">ContinuousMap.hasAntitoneBasis_compactConvergenceUniformity_of_hemicompactSpace</a></h3>
+<p>When <math alttext="X"><mi>X</mi></math> is hemicompact and <math alttext="(V_n)_{n \in \mathbb{N}}"><msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>V</mi><mi>n</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>∈</mo><mi>ℕ</mi></mrow></msub></math> is an antitone basis of entourages of <math alttext="Y"><mi>Y</mi></math>, the sets <math alttext="\{(f, g) \in C(X, Y) \times C(X, Y) \mid \forall x \in K_n,\, (f(x), g(x)) \in V_n\}"><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>f</mi><mo separator="true">,</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>∈</mo><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>×</mo><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>∀</mi><mi>x</mi><mo>∈</mo><msub><mi>K</mi><mi>n</mi></msub><mo separator="true">,</mo><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>∈</mo><msub><mi>V</mi><mi>n</mi></msub><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></math> along <code>compactCofinalSeq X</code> form an antitone basis for the compact-convergence uniformity on <math alttext="C(X, Y)"><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</p><pre class="source" tabindex="0"><code>theorem ContinuousMap.hasAntitoneBasis_compactConvergenceUniformity_of_hemicompactSpace
+    {V : ℕ → Set (Y × Y)} (hb : (𝓤 Y).HasAntitoneBasis V) :
+    (𝓤 C(X, Y)).HasAntitoneBasis
+      fun n ↦ {fg : C(X, Y) × C(X, Y) | ∀ x ∈ compactCofinalSeq X n, (fg.1 x, fg.2 x) ∈ V n}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L337">Source · L337 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e9dba7c8a4b1be42">
+<h3><a href="#d-e9dba7c8a4b1be42">ContinuousMap.pseudoMetrizableSpace_of_hemicompactSpace</a></h3>
+<p>If <math alttext="X"><mi>X</mi></math> is hemicompact and the uniformity of <math alttext="Y"><mi>Y</mi></math> is countably generated, then <math alttext="C(X, Y)"><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> with the compact-open topology is pseudometrizable.</p><pre class="source" tabindex="0"><code>theorem ContinuousMap.pseudoMetrizableSpace_of_hemicompactSpace [IsCountablyGenerated (𝓤 Y)] :
+    PseudoMetrizableSpace C(X, Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L357">Source · L357 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4308be829f5b051c">
+<h3><a href="#d-4308be829f5b051c">ContinuousMap.firstCountableTopology_of_hemicompactSpace</a></h3>
+<p>If <math alttext="X"><mi>X</mi></math> is hemicompact and the uniformity of <math alttext="Y"><mi>Y</mi></math> is countably generated, then <math alttext="C(X, Y)"><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> with the compact-open topology is first-countable.</p><pre class="source" tabindex="0"><code>theorem ContinuousMap.firstCountableTopology_of_hemicompactSpace [IsCountablyGenerated (𝓤 Y)] :
+    FirstCountableTopology C(X, Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L362">Source · L362 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d962a7c08abfeb10">
+<h3><a href="#d-d962a7c08abfeb10">ContinuousMap.metrizableSpace_of_hemicompactSpace</a></h3>
+<p>If <math alttext="X"><mi>X</mi></math> is hemicompact and <math alttext="Y"><mi>Y</mi></math> is a <math alttext="T_0"><msub><mi>T</mi><mn>0</mn></msub></math> uniform space with countably generated uniformity, then <math alttext="C(X, Y)"><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> with the compact-open topology is metrizable.</p><pre class="source" tabindex="0"><code>theorem ContinuousMap.metrizableSpace_of_hemicompactSpace [IsCountablyGenerated (𝓤 Y)]
+    [T0Space Y] : MetrizableSpace C(X, Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L367">Source · L367 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-62bef38e17e00ea2">
+<h3><a href="#d-62bef38e17e00ea2">HemicompactSpace.of_isCountablyGenerated_nhds_zero</a></h3>
+<p>Arens's converse: if <math alttext="X"><mi>X</mi></math> is a Tychonoff (<code>T35Space</code>) space and the neighborhood filter of the constant zero map <math alttext="0 \in C(X, \mathbb{R})"><mrow><mn>0</mn><mo>∈</mo><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>ℝ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> in the compact-open topology is countably generated, then <math alttext="X"><mi>X</mi></math> is hemicompact.</p><pre class="source" tabindex="0"><code>theorem HemicompactSpace.of_isCountablyGenerated_nhds_zero [T35Space X]
+    [h0 : (𝓝 (0 : C(X, ℝ))).IsCountablyGenerated] : HemicompactSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L392">Source · L392 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1e0514c7084c49f">
+<h3><a href="#d-c1e0514c7084c49f">ContinuousMap.hemicompactSpace_tfae_of_t35Space</a></h3>
+<p>Arens's six-way metrizability equivalence: for a Tychonoff (<code>T35Space</code>) topological space <math alttext="X"><mi>X</mi></math>, hemicompactness of <math alttext="X"><mi>X</mi></math> is equivalent to countable generation of the compact-convergence uniformity on <math alttext="C(X, \mathbb{R})"><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>ℝ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, metrizability, pseudometrizability, and first-countability of <math alttext="C(X, \mathbb{R})"><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>ℝ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, and countable generation of <math alttext="\mathcal{N}(0)"><mrow><mi class="mathcal">𝒩</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> in <math alttext="C(X, \mathbb{R})"><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>ℝ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</p><pre class="source" tabindex="0"><code>theorem ContinuousMap.hemicompactSpace_tfae_of_t35Space [T35Space X] :
+    List.TFAE [
+      HemicompactSpace X,
+      IsCountablyGenerated (𝓤 C(X, ℝ)),
+      MetrizableSpace C(X, ℝ),
+      PseudoMetrizableSpace C(X, ℝ),
+      FirstCountableTopology C(X, ℝ),
+      (𝓝 (0 : C(X, ℝ))).IsCountablyGenerated]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L425">Source · L425 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-302f98bb20e52938">
+<h3><a href="#d-302f98bb20e52938">ContinuousMap.metrizableSpace_iff_hemicompactSpace</a></h3>
+<p>For a Tychonoff (<code>T35Space</code>) space <math alttext="X"><mi>X</mi></math>, <math alttext="C(X, \mathbb{R})"><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>ℝ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> with the compact-open topology is metrizable if and only if <math alttext="X"><mi>X</mi></math> is hemicompact.</p><pre class="source" tabindex="0"><code>theorem ContinuousMap.metrizableSpace_iff_hemicompactSpace [T35Space X] :
+    MetrizableSpace C(X, ℝ) ↔ HemicompactSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L443">Source · L443 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aeeca01b484f3bf1">
+<h3><a href="#d-aeeca01b484f3bf1">ContinuousMap.firstCountableTopology_iff_hemicompactSpace</a></h3>
+<p>For a Tychonoff (<code>T35Space</code>) space <math alttext="X"><mi>X</mi></math>, <math alttext="C(X, \mathbb{R})"><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>ℝ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> with the compact-open topology is first-countable if and only if <math alttext="X"><mi>X</mi></math> is hemicompact.</p><pre class="source" tabindex="0"><code>theorem ContinuousMap.firstCountableTopology_iff_hemicompactSpace [T35Space X] :
+    FirstCountableTopology C(X, ℝ) ↔ HemicompactSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L449">Source · L449 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-277d8c23d6373807">
+<h3><a href="#d-277d8c23d6373807">Rat.not_hemicompactSpace</a></h3>
+<p>The rational line <math alttext="\mathbb{Q}"><mi>ℚ</mi></math> is not hemicompact.</p><pre class="source" tabindex="0"><code>theorem Rat.not_hemicompactSpace : ¬ HemicompactSpace ℚ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L465">Source · L465 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d0287c2064718e48">
+<h3><a href="#d-d0287c2064718e48">ContinuousMap.not_firstCountableTopology_rat_real</a></h3>
+<p>The space <math alttext="C(\mathbb{Q}, \mathbb{R})"><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ℚ</mi><mo separator="true">,</mo><mi>ℝ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> with the compact-open topology is not first-countable.</p><pre class="source" tabindex="0"><code>theorem ContinuousMap.not_firstCountableTopology_rat_real : ¬ FirstCountableTopology C(ℚ, ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L469">Source · L469 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-078fcab08a87d4cd">
+<h3><a href="#d-078fcab08a87d4cd">ContinuousMap.not_metrizableSpace_rat_real</a></h3>
+<p>The space <math alttext="C(\mathbb{Q}, \mathbb{R})"><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ℚ</mi><mo separator="true">,</mo><mi>ℝ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> with the compact-open topology is not metrizable.</p><pre class="source" tabindex="0"><code>theorem ContinuousMap.not_metrizableSpace_rat_real : ¬ MetrizableSpace C(ℚ, ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L473">Source · L473 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f550835329351994">
+<h3><a href="#d-f550835329351994">exists_nontrivial_isHemicompact</a></h3>
+<p>There exists a nontrivial subset of <math alttext="\mathbb{R}"><mi>ℝ</mi></math> that is hemicompact.</p><pre class="source" tabindex="0"><code>theorem exists_nontrivial_isHemicompact : ∃ s : Set ℝ, s.Nontrivial ∧ IsHemicompact s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L477">Source · L477 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd15dcbf2c3c0241">
+<h3><a href="#d-dd15dcbf2c3c0241">exists_nontrivial_not_isHemicompact</a></h3>
+<p>There exists a nontrivial subset of <math alttext="\mathbb{R}"><mi>ℝ</mi></math> that is not hemicompact, witnessed by the embedded copy of <math alttext="\mathbb{Q}"><mi>ℚ</mi></math> inside <math alttext="\mathbb{R}"><mi>ℝ</mi></math>.</p><pre class="source" tabindex="0"><code>theorem exists_nontrivial_not_isHemicompact : ∃ s : Set ℝ, s.Nontrivial ∧ ¬ IsHemicompact s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L482">Source · L482 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e54e7eb3db5916a">
+<h3><a href="#d-1e54e7eb3db5916a">exists_nontrivial_hemicompactSpace</a></h3>
+<p>There exists a nontrivial hemicompact topological space, witnessed by <math alttext="\mathbb{R}"><mi>ℝ</mi></math>.</p><pre class="source" tabindex="0"><code>theorem exists_nontrivial_hemicompactSpace :
+    ∃ (X : Type) (t : TopologicalSpace X), Nontrivial X ∧ @HemicompactSpace X t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L489">Source · L489 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-607016e5b721e941">
+<h3><a href="#d-607016e5b721e941">exists_nontrivial_sigmaCompact_not_hemicompactSpace</a></h3>
+<p>There exists a nontrivial <math alttext="\sigma"><mi>σ</mi></math>-compact, metrizable, second-countable topological space that is not hemicompact, witnessed by <math alttext="\mathbb{Q}"><mi>ℚ</mi></math>.</p><pre class="source" tabindex="0"><code>theorem exists_nontrivial_sigmaCompact_not_hemicompactSpace :
+    ∃ (X : Type) (t : TopologicalSpace X),
+      Nontrivial X ∧ @SigmaCompactSpace X t ∧ @MetrizableSpace X t ∧
+        @SecondCountableTopology X t ∧ ¬ @HemicompactSpace X t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L495">Source · L495 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e9053892a4d3888a">
+<h3><a href="#d-e9053892a4d3888a">TopologicalSpace.countableIntervalStarSetoid</a></h3>
+<p>Setoid on <math alttext="\mathbb{N} \times [0, 1]"><mrow><mi>ℕ</mi><mo>×</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow></math> identifying <math alttext="(n, 0)"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> with <math alttext="(m, 0)"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>m</mi><mo separator="true">,</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> for all <math alttext="n, m \in \mathbb{N}"><mrow><mi>n</mi><mo separator="true">,</mo><mi>m</mi><mo>∈</mo><mi>ℕ</mi></mrow></math> while leaving positive-coordinate points distinct.</p><pre class="source" tabindex="0"><code>def countableIntervalStarSetoid : Setoid (ℕ × I) where
+  r p q := p.2 = q.2 ∧ (p.1 = q.1 ∨ p.2 = 0)
+  iseqv := {
+    refl p := ⟨rfl, Or.inl rfl⟩
+    symm {p q} h := ⟨h.1.symm, h.2.imp Eq.symm fun hp0 ↦ h.1.symm.trans hp0⟩
+    trans {p q r} h₁ h₂ := ⟨h₁.1.trans h₂.1, by
+      rcases h₁.2 with hpq | hp0
+      · exact h₂.2.imp (hpq.trans ·) (h₁.1.trans ·)
+      · exact Or.inr hp0⟩
+  }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L528">Source · L528 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5f4a0d6c8d562a7">
+<h3><a href="#d-f5f4a0d6c8d562a7">TopologicalSpace.countableIntervalStarSetoid_rel_def</a></h3>
+<pre class="source" tabindex="0"><code>lemma countableIntervalStarSetoid_rel_def (p q : ℕ × I) :
+    countableIntervalStarSetoid.r p q = (p.2 = q.2 ∧ (p.1 = q.1 ∨ p.2 = 0))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L539">Source · L539 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9edcd93e5d4bf6f2">
+<h3><a href="#d-9edcd93e5d4bf6f2">TopologicalSpace.countableIntervalStarSetoid_rel</a></h3>
+<pre class="source" tabindex="0"><code>lemma countableIntervalStarSetoid_rel {p q : ℕ × I} :
+    countableIntervalStarSetoid.r p q ↔ p.2 = q.2 ∧ (p.1 = q.1 ∨ p.2 = 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L543">Source · L543 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74e7d3aa149b370c">
+<h3><a href="#d-74e7d3aa149b370c">TopologicalSpace.CountableIntervalStar</a></h3>
+<p>The *countable bouquet of unit intervals* <math alttext="S_\omega := (\mathbb{N} \times [0, 1]) / {\sim}"><mrow><msub><mi>S</mi><mi>ω</mi></msub><mo lspace="0.2222em" rspace="0em">:</mo><mo lspace="0em">=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ℕ</mi><mo>×</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mo lspace="0em" rspace="0em">∼</mo></mrow></math>, obtained from <math alttext="\mathbb{N} \times [0, 1]"><mrow><mi>ℕ</mi><mo>×</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow></math> by collapsing <math alttext="\mathbb{N} \times \{0\}"><mrow><mi>ℕ</mi><mo>×</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math> to a single vertex and equipped with the quotient topology.</p><pre class="source" tabindex="0"><code>abbrev CountableIntervalStar : Type := Quotient countableIntervalStarSetoid</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L549">Source · L549 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c10ad0518119d05">
+<h3><a href="#d-2c10ad0518119d05">TopologicalSpace.CountableIntervalStar.mk</a></h3>
+<p>Canonical quotient map <math alttext="\pi : \mathbb{N} \times [0, 1] \to S_\omega"><mrow><mi>π</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>ℕ</mi><mo>×</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>→</mo><msub><mi>S</mi><mi>ω</mi></msub></mrow></math>.</p><pre class="source" tabindex="0"><code>def mk (p : ℕ × I) : CountableIntervalStar := Quotient.mk countableIntervalStarSetoid p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L554">Source · L554 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd01b9493be6b3d1">
+<h3><a href="#d-dd01b9493be6b3d1">TopologicalSpace.CountableIntervalStar.mk_def</a></h3>
+<pre class="source" tabindex="0"><code>lemma mk_def (p : ℕ × I) : mk p = Quotient.mk countableIntervalStarSetoid p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L556">Source · L556 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec220e49877b6aa2">
+<h3><a href="#d-ec220e49877b6aa2">TopologicalSpace.CountableIntervalStar.mk_eq_mk_iff</a></h3>
+<pre class="source" tabindex="0"><code>lemma mk_eq_mk_iff {p q : ℕ × I} :
+    mk p = mk q ↔ p.2 = q.2 ∧ (p.1 = q.1 ∨ p.2 = 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L559">Source · L559 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e8a255f58c4e8d9">
+<h3><a href="#d-6e8a255f58c4e8d9">TopologicalSpace.CountableIntervalStar.continuous_mk</a></h3>
+<p>The quotient map <code>CountableIntervalStar.mk</code> is continuous.</p><pre class="source" tabindex="0"><code>theorem continuous_mk : Continuous mk</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L563">Source · L563 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c5cd92bd51bff3b">
+<h3><a href="#d-0c5cd92bd51bff3b">TopologicalSpace.CountableIntervalStar.isQuotientMap_mk</a></h3>
+<p>The quotient map <code>CountableIntervalStar.mk</code> is a topological quotient map.</p><pre class="source" tabindex="0"><code>theorem isQuotientMap_mk : IsQuotientMap mk</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L566">Source · L566 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93523357005c3d1f">
+<h3><a href="#d-93523357005c3d1f">TopologicalSpace.CountableIntervalStar.vertex</a></h3>
+<p>The central vertex <math alttext="v_0 := \pi(0, 0)"><mrow><msub><mi>v</mi><mn>0</mn></msub><mo lspace="0.2222em" rspace="0em">:</mo><mo lspace="0em">=</mo><mi>π</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> of <code>CountableIntervalStar</code>.</p><pre class="source" tabindex="0"><code>def vertex : CountableIntervalStar := mk (0, 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L569">Source · L569 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43858ab0834fe917">
+<h3><a href="#d-43858ab0834fe917">TopologicalSpace.CountableIntervalStar.vertex_def</a></h3>
+<pre class="source" tabindex="0"><code>lemma vertex_def : vertex = mk (0, 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L571">Source · L571 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7c1addf26f97c83">
+<h3><a href="#d-f7c1addf26f97c83">TopologicalSpace.CountableIntervalStar.mk_zero</a></h3>
+<pre class="source" tabindex="0"><code>lemma mk_zero (n : ℕ) : mk (n, 0) = vertex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L574">Source · L574 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fde9e949b3ac90e0">
+<h3><a href="#d-fde9e949b3ac90e0">TopologicalSpace.CountableIntervalStar.coord</a></h3>
+<p>The <math alttext="k"><mi>k</mi></math>-th branch coordinate projection <math alttext="\mathrm{coord}_k : S_\omega \to \mathbb{R}"><mrow><msub><mpadded lspace="0"><mi>coord</mi></mpadded><mi>k</mi></msub><mo lspace="0.2222em" rspace="0.2222em">:</mo><msub><mi>S</mi><mi>ω</mi></msub><mo>→</mo><mi>ℝ</mi></mrow></math>, sending <math alttext="\pi(n, t)"><mrow><mi>π</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> to <math alttext="t \in \mathbb{R}"><mrow><mi>t</mi><mo>∈</mo><mi>ℝ</mi></mrow></math> when <math alttext="n = k"><mrow><mi>n</mi><mo>=</mo><mi>k</mi></mrow></math> and to <math alttext="0"><mn>0</mn></math> otherwise.</p><pre class="source" tabindex="0"><code>def coord (k : ℕ) : CountableIntervalStar → ℝ := Quotient.lift (s := countableIntervalStarSetoid)
+    (fun p : ℕ × I ↦ if p.1 = k then (p.2 : ℝ) else 0)
+    fun p q h ↦ by
+      rcases h with ⟨ht, hnq | hp0⟩
+      · simp [hnq, ht]
+      · have hq0 : q.2 = 0 := ht.symm.trans hp0
+        simp [hp0, hq0]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L578">Source · L578 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3a3523365bbe6f9">
+<h3><a href="#d-b3a3523365bbe6f9">TopologicalSpace.CountableIntervalStar.coord_def</a></h3>
+<pre class="source" tabindex="0"><code>lemma coord_def (k : ℕ) :
+    coord k = Quotient.lift (s := countableIntervalStarSetoid)
+      (fun p : ℕ × I ↦ if p.1 = k then (p.2 : ℝ) else 0)
+      (fun p q h ↦ by
+        rcases h with ⟨ht, hnq | hp0⟩
+        · simp [hnq, ht]
+        · have hq0 : q.2 = 0 := ht.symm.trans hp0
+          simp [hp0, hq0])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L586">Source · L586 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9cdf53c15c2f63d3">
+<h3><a href="#d-9cdf53c15c2f63d3">TopologicalSpace.CountableIntervalStar.coord_mk</a></h3>
+<pre class="source" tabindex="0"><code>lemma coord_mk (k : ℕ) (p : ℕ × I) :
+    coord k (mk p) = if p.1 = k then (p.2 : ℝ) else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L596">Source · L596 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-25f7f58aef527e09">
+<h3><a href="#d-25f7f58aef527e09">TopologicalSpace.CountableIntervalStar.coord_vertex</a></h3>
+<pre class="source" tabindex="0"><code>lemma coord_vertex (k : ℕ) : coord k vertex = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L600">Source · L600 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bcd52974adc26541">
+<h3><a href="#d-bcd52974adc26541">TopologicalSpace.CountableIntervalStar.continuous_coord</a></h3>
+<p>Every branch coordinate projection <code>coord k : CountableIntervalStar → ℝ</code> is continuous.</p><pre class="source" tabindex="0"><code>theorem continuous_coord (k : ℕ) : Continuous (coord k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L605">Source · L605 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e192e9cfa3795482">
+<h3><a href="#d-e192e9cfa3795482">TopologicalSpace.CountableIntervalStar.coord_injective</a></h3>
+<p>The bundled coordinate evaluation <code>x ↦ (fun k ↦ coord k x)</code> into <code>ℕ → ℝ</code> is injective.</p><pre class="source" tabindex="0"><code>theorem coord_injective : Injective (fun x : CountableIntervalStar ↦ fun k : ℕ ↦ coord k x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L617">Source · L617 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f30134781710e0e">
+<h3><a href="#d-9f30134781710e0e">TopologicalSpace.CountableIntervalStar.finBouquet</a></h3>
+<p>The finite sub-bouquet <math alttext="K_N := \pi(\{k \in \mathbb{N} \mid k &lt; N\} \times [0, 1])"><mrow><msub><mi>K</mi><mi>N</mi></msub><mo lspace="0.2222em" rspace="0em">:</mo><mo lspace="0em">=</mo><mi>π</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mi>k</mi><mo>∈</mo><mi>ℕ</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>k</mi><mo>&lt;</mo><mi>N</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mo>×</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> of the first <math alttext="N"><mi>N</mi></math> branches in <code>CountableIntervalStar</code>.</p><pre class="source" tabindex="0"><code>def finBouquet (N : ℕ) : Set CountableIntervalStar := mk &#39;&#39; ({n : ℕ | n &lt; N} ×ˢ univ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L657">Source · L657 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06d9561c1779aee6">
+<h3><a href="#d-06d9561c1779aee6">TopologicalSpace.CountableIntervalStar.finBouquet_def</a></h3>
+<pre class="source" tabindex="0"><code>lemma finBouquet_def (N : ℕ) : finBouquet N = mk &#39;&#39; ({n : ℕ | n &lt; N} ×ˢ univ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L659">Source · L659 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ed884a3a3a5050e">
+<h3><a href="#d-2ed884a3a3a5050e">TopologicalSpace.CountableIntervalStar.isCompact_finBouquet</a></h3>
+<p>Every finite sub-bouquet <code>finBouquet N</code> is compact in <code>CountableIntervalStar</code>.</p><pre class="source" tabindex="0"><code>theorem isCompact_finBouquet (N : ℕ) : IsCompact (finBouquet N)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L662">Source · L662 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fff43cdd13cdbd0a">
+<h3><a href="#d-fff43cdd13cdbd0a">TopologicalSpace.CountableIntervalStar.vertex_mem_finBouquet_succ</a></h3>
+<p>The central vertex belongs to <code>finBouquet (N + 1)</code> for every <math alttext="N \in \mathbb{N}"><mrow><mi>N</mi><mo>∈</mo><mi>ℕ</mi></mrow></math>.</p><pre class="source" tabindex="0"><code>theorem vertex_mem_finBouquet_succ (N : ℕ) : vertex ∈ finBouquet (N + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L666">Source · L666 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6179203e7350bb24">
+<h3><a href="#d-6179203e7350bb24">TopologicalSpace.CountableIntervalStar.mk_mem_finBouquet_iff_of_ne_zero</a></h3>
+<p>Away from the vertex (<math alttext="t \neq 0"><mrow><mi>t</mi><mo>≠</mo><mn>0</mn></mrow></math>), a branch point <math alttext="\pi(n, t)"><mrow><mi>π</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> lies in <code>finBouquet N</code> if and only if <math alttext="n &lt; N"><mrow><mi>n</mi><mo>&lt;</mo><mi>N</mi></mrow></math>.</p><pre class="source" tabindex="0"><code>theorem mk_mem_finBouquet_iff_of_ne_zero {n N : ℕ} {t : I} (ht : t ≠ 0) :
+    mk (n, t) ∈ finBouquet N ↔ n &lt; N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L672">Source · L672 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17e9ca0f55efe8f2">
+<h3><a href="#d-17e9ca0f55efe8f2">TopologicalSpace.CountableIntervalStar.exists_subset_finBouquet</a></h3>
+<p>Every compact subset <math alttext="L \subseteq S_\omega"><mrow><mi>L</mi><mo>⊆</mo><msub><mi>S</mi><mi>ω</mi></msub></mrow></math> is contained in <code>finBouquet N</code> for some <math alttext="N \in \mathbb{N}"><mrow><mi>N</mi><mo>∈</mo><mi>ℕ</mi></mrow></math>.</p><pre class="source" tabindex="0"><code>theorem exists_subset_finBouquet {L : Set CountableIntervalStar} (hL : IsCompact L) :
+    ∃ N, L ⊆ finBouquet N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L683">Source · L683 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85598fa64b2be98c">
+<h3><a href="#d-85598fa64b2be98c">TopologicalSpace.CountableIntervalStar.not_weaklyLocallyCompactSpace</a></h3>
+<p>The countable bouquet of unit intervals is not weakly locally compact, because no neighborhood of <code>vertex</code> is contained in finitely many branches.</p><pre class="source" tabindex="0"><code>theorem not_weaklyLocallyCompactSpace : ¬ WeaklyLocallyCompactSpace CountableIntervalStar</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L732">Source · L732 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-31c380ecabd67950">
+<h3><a href="#d-31c380ecabd67950">TopologicalSpace.exists_hemicompactSpace_not_weaklyLocallyCompactSpace</a></h3>
+<p>There exists a nontrivial Hausdorff, compactly coherent, hemicompact topological space that is not weakly locally compact, witnessed by <code>CountableIntervalStar</code>.</p><pre class="source" tabindex="0"><code>theorem exists_hemicompactSpace_not_weaklyLocallyCompactSpace :
+    ∃ (X : Type) (t : TopologicalSpace X),
+      Nontrivial X ∧ @T2Space X t ∧ @CompactlyCoherentSpace X t ∧
+        @HemicompactSpace X t ∧ ¬ @WeaklyLocallyCompactSpace X t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/Topology/Compactness/Hemicompact.lean#L756">Source · L756 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Topology.ContinuousMap.Algebra</span><span class="ref muted">Mathlib.Topology.Separation.CompletelyRegular</span><span class="ref muted">Mathlib.Topology.Instances.RatLemmas</span><span class="ref muted">TauCeti.Topology.Compactness.Compact</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/PaperLib.Topology.Compactness.Metacompact/">PaperLib.Topology.Compactness.Metacompact</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/255a99bcd439fab3455ad26551aadde789bffdc0">255a99b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

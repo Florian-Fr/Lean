@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Definition II.9.6, n-universal G-spaces · Compact transformation groups · TopComb</title>
+<meta name="description" content="A G-space Y of type Σ = (H₁, …, H_k) is n-universal for G-structures of type Σ when it satisfies the conclusion of Theorem II.9.5: for every metrizable G-space X of type Σ with dim X/G ≤ n, …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/results/compact-transformation-groups/d-94e6f074cc780e6a/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Definition II.9.6, n-universal G-spaces · Compact transformation groups">
+<meta property="og:description" content="A G-space Y of type Σ = (H₁, …, H_k) is n-universal for G-structures of type Σ when it satisfies the conclusion of Theorem II.9.5: for every metrizable G-space X of type Σ with dim X/G ≤ n, …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/results/compact-transformation-groups/d-94e6f074cc780e6a/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Definition II.9.6, n-universal G-spaces · Compact transformation groups">
+<meta name="twitter:description" content="A G-space Y of type Σ = (H₁, …, H_k) is n-universal for G-structures of type Σ when it satisfies the conclusion of Theorem II.9.5: for every metrizable G-space X of type Σ with dim X/G ≤ n, …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../books/compact-transformation-groups/">Compact transformation groups</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Definition II.9.6, n-universal G-spaces</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>Definition II.9.6, n-universal G-spaces</h1>
+<p class="subtitle"><a href="../../../books/compact-transformation-groups/#row-97">Introduction to Compact Transformation Groups · LCCN 75-180794</a></p><p class="lean-name"><code>CompactTransformationGroups.isNUniversal_iff</code></p>
+<div class="chips"><a href="../../../topics/transformation-groups/" class="area">Transformation groups</a></div>
+<p class="intro">A <code>G</code>-space <code>Y</code> of type <code>Σ = (H₁, …, H_k)</code> is <code>n</code>-universal for <code>G</code>-structures of type <code>Σ</code> when it satisfies the conclusion of Theorem II.9.5: for every metrizable <code>G</code>-space <code>X</code> of type <code>Σ</code> with <code>dim X/G ≤ n</code>, any orbit structure preserving equivariant map <code>φ : A → Y</code> on a closed invariant subspace <code>A</code> of <code>X</code> can be extended to an orbit structure preserving equivariant map <code>ψ : X → Y</code>.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CompactTransformationGroups.ChapterIISection9
+
+#check CompactTransformationGroups.isNUniversal_iff</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the book package. Run the example from <code>books/compact-transformation-groups/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem isNUniversal_iff {G : Type*} [Group G] [TopologicalSpace G] (n : ℕ) {k : ℕ}
+    (Hs : Fin k → Subgroup G) (Y : Type*) [TopologicalSpace Y] [MulAction G Y] :
+    IsNUniversal.{u} G n (range fun i =&gt; OrbitType.mk (Hs i)) Y ↔
+      HasOrbitTypesIn G (range fun i =&gt; OrbitType.mk (Hs i)) Y ∧
+        ∀ (X : Type u) [TopologicalSpace X] [MetrizableSpace X] [MulAction G X]
+          [ContinuousSMul G X], HasOrbitTypesIn G (range fun i =&gt; OrbitType.mk (Hs i)) X →
+          HasCoveringDimLE (orbitRel.Quotient G X) n →
+          ∀ A : SubMulAction G X, IsClosed (A : Set X) → ∀ φ : EquivariantMap G A Y,
+            PreservesOrbitStructure G (orbitStructure G) (orbitStructure G)
+              (orbitSpaceMap φ φ.map_smul) →
+            ∃ ψ : EquivariantMap G X Y,
+              PreservesOrbitStructure G (orbitStructure G) (orbitStructure G)
+                (orbitSpaceMap ψ ψ.map_smul) ∧ ∀ a : A, ψ a = φ a</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/books/compact-transformation-groups/CompactTransformationGroups/ChapterIISection9.lean#L60">Lean source ↗</a>
+<a href="../../../modules/CompactTransformationGroups.ChapterIISection9/#d-94e6f074cc780e6a">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/books/compact-transformation-groups/AuditChapterIISection9.lean#L24">Axiom audit ↗</a></div>
+<h2>In the literature</h2>
+<a class="row" href="../../../books/compact-transformation-groups/#row-97"><small>Definition II.9.6, n-universal G-spaces · LCCN 75-180794</small><h3>Introduction to Compact Transformation Groups →</h3><p>Glen E. Bredon</p></a>
+</article>
+<aside>
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/books/compact-transformation-groups/CompactTransformationGroups/ChapterIISection9.lean#L60">CompactTransformationGroups.isNUniversal_iff ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The book package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+CompactTransformationGroups.isNUniversal_iff+compact-transformation-groups&amp;body=Revision+255a99bcd439fab3455ad26551aadde789bffdc0%0AReference%3A+CompactTransformationGroups.isNUniversal_iff+compact-transformation-groups%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/255a99bcd439fab3455ad26551aadde789bffdc0">255a99b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

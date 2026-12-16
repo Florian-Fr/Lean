@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.CompactLie.Orthogonal · TopComb</title>
+<meta name="description" content="Lean module TopComb.CompactLie.Orthogonal of TopComb. Orthogonal representations of compact groups. Results of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), Chapter 0, Section 4, on homomorphisms of a compact …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.CompactLie.Orthogonal/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.CompactLie.Orthogonal">
+<meta property="og:description" content="Lean module TopComb.CompactLie.Orthogonal of TopComb. Orthogonal representations of compact groups. Results of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), Chapter 0, Section 4, on homomorphisms of a compact …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.CompactLie.Orthogonal/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.CompactLie.Orthogonal">
+<meta name="twitter:description" content="Lean module TopComb.CompactLie.Orthogonal of TopComb. Orthogonal representations of compact groups. Results of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), Chapter 0, Section 4, on homomorphisms of a compact …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Orthogonal</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Orthogonal representations of compact groups</h1>
+<div class="chips"><a href="../../topics/dold-volovikov-ozaydin/" class="method">Dold, Volovikov and Özaydin</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>Results of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), Chapter 0, Section 4, on homomorphisms of a compact group into the orthogonal group <code>O(n) = Matrix.orthogonalGroup (Fin n) ℝ</code> (with the subspace topology of the matrices):</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.CompactLie.Orthogonal</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/CompactLie/Orthogonal.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5aa2c9b963c3e5be">
+<h3><a href="#d-5aa2c9b963c3e5be">TopComb.orthogonalHomOfIsUnitary</a></h3>
+<p>Matrices of a unitary representation: a representation of <code>G</code> on <code>ℝⁿ</code> preserving the standard inner product, as a homomorphism into <code>O(n)</code>; <code>g</code> acts by the matrix of <code>π g</code> in the standard basis.</p><pre class="source" tabindex="0"><code>noncomputable def orthogonalHomOfIsUnitary {n : ℕ}
+    (π : ContRepresentation ℝ G (EuclideanSpace ℝ (Fin n))) (hπ : π.IsUnitary) :
+    G →* Matrix.orthogonalGroup (Fin n) ℝ where
+  toFun g := ⟨(Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm (π g),
+    Unitary.map_mem (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm
+    (IsUnit.mem_unitary_of_star_mul_self ((Group.isUnit g).map π)
+      ((π g).norm_map_iff_adjoint_comp_self.mp (hπ.norm_map g)))⟩
+  map_one&#39; := Subtype.ext (by simp)
+  map_mul&#39; g h := Subtype.ext (by simp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/CompactLie/Orthogonal.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/CompactLie.lean#L18">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7897609f9adf1e9e">
+<h3><a href="#d-7897609f9adf1e9e">TopComb.toEuclideanLin_orthogonalHomOfIsUnitary</a></h3>
+<p>Action of <code>orthogonalHomOfIsUnitary</code>: the matrix of <code>g</code> acts on <code>ℝⁿ</code> as <code>π g</code>.</p><pre class="source" tabindex="0"><code>theorem toEuclideanLin_orthogonalHomOfIsUnitary {n : ℕ}
+    (π : ContRepresentation ℝ G (EuclideanSpace ℝ (Fin n))) (hπ : π.IsUnitary) (g : G)
+    (v : EuclideanSpace ℝ (Fin n)) :
+    Matrix.toEuclideanLin (orthogonalHomOfIsUnitary π hπ g : Matrix (Fin n) (Fin n) ℝ) v =
+      π g v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/CompactLie/Orthogonal.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/CompactLie.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-73180815e49926c8">
+<h3><a href="#d-73180815e49926c8">TopComb.continuous_orthogonalHomOfIsUnitary</a></h3>
+<p>Continuity of <code>orthogonalHomOfIsUnitary</code>: the homomorphism into <code>O(n)</code> is continuous when <code>π</code> is.</p><pre class="source" tabindex="0"><code>theorem continuous_orthogonalHomOfIsUnitary {n : ℕ}
+    (π : ContRepresentation ℝ G (EuclideanSpace ℝ (Fin n))) (hπ : π.IsUnitary)
+    (hc : Continuous π) : Continuous (orthogonalHomOfIsUnitary π hπ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/CompactLie/Orthogonal.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/CompactLie.lean#L28">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fd3d2f38f30f1c45">
+<h3><a href="#d-fd3d2f38f30f1c45">TopComb.exists_orthogonalHom_of_contRepresentation</a></h3>
+<p>Theorem 0.3.5 as a homomorphism into <code>O(n)</code>: a continuous representation <code>π</code> of a compact group on a finite-dimensional real normed space <code>V</code> is equivalent, through a linear isomorphism <code>e : V ≃ ℝⁿ</code>, to a continuous homomorphism <code>ψ : G →* O(n)</code>: <code>ψ g (e v) = e (π g v)</code>. See Bredon, *Introduction to Compact Transformation Groups*, Theorem 0.3.5 (p. 12).</p><pre class="source" tabindex="0"><code>theorem exists_orthogonalHom_of_contRepresentation {V : Type*} [NormedAddCommGroup V]
+    [NormedSpace ℝ V] [FiniteDimensional ℝ V] (π : ContRepresentation ℝ G V) (hπ : Continuous π) :
+    ∃ (e : V ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ V)))
+      (ψ : G →* Matrix.orthogonalGroup (Fin (Module.finrank ℝ V)) ℝ), Continuous ψ ∧
+      ∀ (g : G) (v : V),
+        Matrix.toEuclideanLin (ψ g : Matrix (Fin _) (Fin _) ℝ) (e v) = e (π g v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/CompactLie/Orthogonal.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/CompactLie.lean#L33">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8fedcf2cd0136f0c">
+<h3><a href="#d-8fedcf2cd0136f0c">TopComb.exists_orthogonalHom_ker_subset</a></h3>
+<p>Corollary 0.4.4: for a neighbourhood <code>U</code> of <code>1</code> in a compact group <code>G</code> there is a continuous homomorphism <code>ψ : G →* O(n)</code>, for some <code>n</code>, whose kernel lies in <code>U</code>. For each <code>g</code> outside an open <code>W ⊆ U</code> some continuous representation moves <code>g</code> (Peter–Weyl, TauCeti's <code>exists_contRepresentation_apply_ne</code>); finitely many cover the compact <code>G \ W</code>, and their direct sum, made orthogonal by Theorem 0.3.5, is <code>ψ</code>. See Bredon, *Introduction to Compact Transformation Groups*, Corollary 0.4.4 (p. 21).</p><pre class="source" tabindex="0"><code>theorem exists_orthogonalHom_ker_subset [T2Space G] {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
+    ∃ (n : ℕ) (ψ : G →* Matrix.orthogonalGroup (Fin n) ℝ), Continuous ψ ∧ (ψ.ker : Set G) ⊆ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/CompactLie/Orthogonal.lean#L107">Source · L107 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/CompactLie.lean#L38">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d8be901895d1fc4e">
+<h3><a href="#d-d8be901895d1fc4e">TopComb.exists_orthogonalHom_injective</a></h3>
+<p>Faithful orthogonal representation without small subgroups: a compact group with a neighbourhood of <code>1</code> containing no subgroup other than <code>{1}</code> has a continuous injective homomorphism into some <code>O(n)</code> (the first half of Corollary 0.4.5 of Bredon, *Introduction to Compact Transformation Groups*, p. 21).</p><pre class="source" tabindex="0"><code>theorem exists_orthogonalHom_injective [T2Space G]
+    (hG : TopologicalGroup.HasNoSmallSubgroups G) :
+    ∃ (n : ℕ) (ψ : G →* Matrix.orthogonalGroup (Fin n) ℝ), Continuous ψ ∧
+      Function.Injective ψ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/CompactLie/Orthogonal.lean#L149">Source · L149 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/CompactLie.lean#L43">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-35fa2761d74b51e1">
+<h3><a href="#d-35fa2761d74b51e1">TopComb.exists_isClosed_orthogonal_of_hasNoSmallSubgroups</a></h3>
+<p>A compact group without small subgroups is a closed subgroup of <code>O(n)</code>: it is isomorphic, as a topological group, to a closed subgroup of some <code>O(n)</code> (the first half of Corollary 0.4.5 of Bredon, *Introduction to Compact Transformation Groups*, p. 21).</p><pre class="source" tabindex="0"><code>theorem exists_isClosed_orthogonal_of_hasNoSmallSubgroups [T2Space G]
+    (hG : TopologicalGroup.HasNoSmallSubgroups G) :
+    ∃ (n : ℕ) (K : Subgroup (Matrix.orthogonalGroup (Fin n) ℝ)),
+      IsClosed (K : Set (Matrix.orthogonalGroup (Fin n) ℝ)) ∧ Nonempty (G ≃ₜ* K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/CompactLie/Orthogonal.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/CompactLie.lean#L48">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (8)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.Representation/">TopComb.TransformationGroups.Representation</a><span class="ref muted">TauCeti.RepresentationTheory.Compact.RepresentativeDensity</span><span class="ref muted">Mathlib.Analysis.CStarAlgebra.Matrix</span><span class="ref muted">Mathlib.Topology.Algebra.Star.Unitary</span><span class="ref muted">TauCeti.RepresentationTheory.Continuous.Transport</span><a class="ref" href="../../modules/PaperLib.Topology.LocallyCompactGroupLie.Basic/">PaperLib.Topology.LocallyCompactGroupLie.Basic</a><span class="ref muted">TauCeti.Topology.Algebra.UnitaryGroup</span><span class="ref muted">TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.CompactLie.LieBridge/">TopComb.CompactLie.LieBridge</a><a class="ref" href="../../modules/TopComb.CompactLie.RepresentativeCoeff/">TopComb.CompactLie.RepresentativeCoeff</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/255a99bcd439fab3455ad26551aadde789bffdc0">255a99b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

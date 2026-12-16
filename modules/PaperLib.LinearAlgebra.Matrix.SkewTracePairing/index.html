@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLib.LinearAlgebra.Matrix.SkewTracePairing · TopComb</title>
+<meta name="description" content="Lean module PaperLib.LinearAlgebra.Matrix.SkewTracePairing, vendored from PaperLib into TopComb. Skew-Symmetric Matrix Exterior Duality and Trace Pairings. This module develops the characteristic-free submodule of alternating (zero-diagonal …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/PaperLib.LinearAlgebra.Matrix.SkewTracePairing/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PaperLib.LinearAlgebra.Matrix.SkewTracePairing">
+<meta property="og:description" content="Lean module PaperLib.LinearAlgebra.Matrix.SkewTracePairing, vendored from PaperLib into TopComb. Skew-Symmetric Matrix Exterior Duality and Trace Pairings. This module develops the characteristic-free submodule of alternating (zero-diagonal …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/PaperLib.LinearAlgebra.Matrix.SkewTracePairing/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PaperLib.LinearAlgebra.Matrix.SkewTracePairing">
+<meta name="twitter:description" content="Lean module PaperLib.LinearAlgebra.Matrix.SkewTracePairing, vendored from PaperLib into TopComb. Skew-Symmetric Matrix Exterior Duality and Trace Pairings. This module develops the characteristic-free submodule of alternating (zero-diagonal …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/PaperLib/">PaperLib</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SkewTracePairing</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">PaperLib (vendored) &nbsp; / &nbsp; Module</span>
+<h1>Skew-Symmetric Matrix Exterior Duality and Trace Pairings</h1>
+
+<p class="provenance">Vendored unmodified from PaperLib, Google DeepMind’s formal-papers (Apache License 2.0). <a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/NOTICE">NOTICE ↗</a></p><p>This module develops the characteristic-free submodule of alternating (zero-diagonal skew-symmetric) square matrices over commutative rings, its canonical linear isomorphism with alternating <code>2</code>-forms on finite coordinate and basis-equipped modules, congruence transformation under linear pullback, dual functional representation via trace pairings when <code>2</code> is a unit, perfection of the skew-symmetric trace pairing, isotropic equivalence with bilinear forms, and characteristic-<code>2</code> sharpness.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import PaperLib.LinearAlgebra.Matrix.SkewTracePairing</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-110999cfdbdf34a4">
+<h3><a href="#d-110999cfdbdf34a4">Matrix.altMatrixSubmodule</a></h3>
+<p>The characteristic-free <code>R</code>-submodule of alternating <code>ι × ι</code> matrices over <code>R</code>, consisting of matrices <code>M</code> satisfying <code>Mᵀ = -M</code> and <code>∀ i, M i i = 0</code>. Over rings in which <code>2</code> is a unit, this coincides with the full submodule of skew-symmetric matrices <code>{M | Mᵀ = -M}</code>.</p><pre class="source" tabindex="0"><code>def altMatrixSubmodule (ι R : Type*) [CommRing R] : Submodule R (Matrix ι ι R) where
+  carrier := {M : Matrix ι ι R | Mᵀ = -M ∧ ∀ i, M i i = 0}
+  zero_mem&#39; := ⟨by simp, fun _ ↦ rfl⟩
+  add_mem&#39; {A B} hA hB :=
+    ⟨by rw [transpose_add, hA.1, hB.1, neg_add], fun i ↦ by simp [hA.2 i, hB.2 i]⟩
+  smul_mem&#39; c {A} hA :=
+    ⟨by rw [transpose_smul, hA.1, smul_neg], fun i ↦ by simp [hA.2 i]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d9fd3453922148a4">
+<h3><a href="#d-d9fd3453922148a4">Matrix.altMatrixSubmodule_def</a></h3>
+<p>Definitional carrier equation for <code>Matrix.altMatrixSubmodule</code>.</p><pre class="source" tabindex="0"><code>theorem altMatrixSubmodule_def (ι R : Type*) [CommRing R] :
+    (altMatrixSubmodule ι R : Set (Matrix ι ι R)) =
+      {M : Matrix ι ι R | Mᵀ = -M ∧ ∀ i, M i i = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f7c6d9adaaea3e1">
+<h3><a href="#d-8f7c6d9adaaea3e1">Matrix.mem_altMatrixSubmodule_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_altMatrixSubmodule_iff {M : Matrix ι ι R} :
+    M ∈ altMatrixSubmodule ι R ↔ Mᵀ = -M ∧ ∀ i, M i i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6cae26c6c2f22049">
+<h3><a href="#d-6cae26c6c2f22049">Matrix.apply_symm_of_mem_altMatrixSubmodule</a></h3>
+<p>Off-diagonal antisymmetry <code>M j i = -M i j</code> for <code>M ∈ Matrix.altMatrixSubmodule ι R</code>.</p><pre class="source" tabindex="0"><code>theorem apply_symm_of_mem_altMatrixSubmodule {M : Matrix ι ι R}
+    (hM : M ∈ altMatrixSubmodule ι R) (i j : ι) :
+    M j i = -M i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d2a25fe05064322">
+<h3><a href="#d-3d2a25fe05064322">Matrix.transpose_mem_altMatrixSubmodule</a></h3>
+<p>Transposing a matrix in <code>Matrix.altMatrixSubmodule ι R</code> preserves membership.</p><pre class="source" tabindex="0"><code>theorem transpose_mem_altMatrixSubmodule {M : Matrix ι ι R}
+    (hM : M ∈ altMatrixSubmodule ι R) :
+    Mᵀ ∈ altMatrixSubmodule ι R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f2d63b29f7bc8fe">
+<h3><a href="#d-1f2d63b29f7bc8fe">Matrix.transpose_mem_altMatrixSubmodule_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem transpose_mem_altMatrixSubmodule_iff {M : Matrix ι ι R} :
+    Mᵀ ∈ altMatrixSubmodule ι R ↔ M ∈ altMatrixSubmodule ι R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bea1188ee9da1624">
+<h3><a href="#d-bea1188ee9da1624">Matrix.mem_altMatrixSubmodule_iff_transpose_eq_neg</a></h3>
+<p>When <code>2</code> is a unit in <code>R</code>, a matrix belongs to <code>Matrix.altMatrixSubmodule ι R</code> if and only if it is skew-symmetric (<code>Mᵀ = -M</code>), because <code>2 • M i i = 0</code> forces <code>M i i = 0</code>.</p><pre class="source" tabindex="0"><code>theorem mem_altMatrixSubmodule_iff_transpose_eq_neg (h2 : IsUnit (2 : R)) {M : Matrix ι ι R} :
+    M ∈ altMatrixSubmodule ι R ↔ Mᵀ = -M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c40fc1edb859ee35">
+<h3><a href="#d-c40fc1edb859ee35">Matrix.mem_altMatrixSubmodule_iff_isAlt_toBilin&#39;</a></h3>
+<p>Over a finite index type <code>ι</code>, a matrix belongs to <code>Matrix.altMatrixSubmodule ι R</code> if and only if its associated bilinear form <code>Matrix.toBilin' M</code> is alternating.</p><pre class="source" tabindex="0"><code>theorem mem_altMatrixSubmodule_iff_isAlt_toBilin&#39; [Fintype ι] [DecidableEq ι]
+    {M : Matrix ι ι R} :
+    M ∈ altMatrixSubmodule ι R ↔ LinearMap.IsAlt (toBilin&#39; M)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b4e9cbcd3250472">
+<h3><a href="#d-0b4e9cbcd3250472">Matrix.transpose_mul_mul_mem_altMatrixSubmodule</a></h3>
+<p>Congruence <code>Pᵀ * N * P</code> preserves <code>Matrix.altMatrixSubmodule</code> in every characteristic.</p><pre class="source" tabindex="0"><code>theorem transpose_mul_mul_mem_altMatrixSubmodule [Fintype ι] {N : Matrix ι ι R}
+    (hN : N ∈ altMatrixSubmodule ι R) (P : Matrix ι κ R) :
+    Pᵀ * N * P ∈ altMatrixSubmodule κ R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbd459d3b79af68e">
+<h3><a href="#d-dbd459d3b79af68e">Matrix.mul_mul_transpose_mem_altMatrixSubmodule</a></h3>
+<p>Congruence <code>M * H * Mᵀ</code> preserves <code>Matrix.altMatrixSubmodule</code> in every characteristic.</p><pre class="source" tabindex="0"><code>theorem mul_mul_transpose_mem_altMatrixSubmodule [Fintype κ] {H : Matrix κ κ R}
+    (hH : H ∈ altMatrixSubmodule κ R) (M : Matrix ι κ R) :
+    M * H * Mᵀ ∈ altMatrixSubmodule ι R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-def5531b5071a930">
+<h3><a href="#d-def5531b5071a930">Matrix.altBasisMatrix</a></h3>
+<p>The elementary skew-symmetric basis matrix <code>E_{ij} - E_{ji}</code> (<code>single i j 1 - single j i 1</code>).</p><pre class="source" tabindex="0"><code>def altBasisMatrix [DecidableEq ι] (i j : ι) : Matrix ι ι R :=
+  single i j 1 - single j i 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-507940896cd460f7">
+<h3><a href="#d-507940896cd460f7">Matrix.altBasisMatrix_def</a></h3>
+<p>Definitional unfolding of <code>Matrix.altBasisMatrix</code>.</p><pre class="source" tabindex="0"><code>theorem altBasisMatrix_def [DecidableEq ι] (i j : ι) :
+    (altBasisMatrix i j : Matrix ι ι R) = single i j 1 - single j i 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9d7b2751e4b4490">
+<h3><a href="#d-c9d7b2751e4b4490">Matrix.altBasisMatrix_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem altBasisMatrix_apply [DecidableEq ι] (i j a b : ι) :
+    (altBasisMatrix i j : Matrix ι ι R) a b =
+      (if i = a ∧ j = b then 1 else 0) - (if j = a ∧ i = b then 1 else 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26003dfb95552df6">
+<h3><a href="#d-26003dfb95552df6">Matrix.transpose_altBasisMatrix</a></h3>
+<pre class="source" tabindex="0"><code>theorem transpose_altBasisMatrix [DecidableEq ι] (i j : ι) :
+    (altBasisMatrix i j : Matrix ι ι R)ᵀ = -altBasisMatrix i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-490cd93852931cb1">
+<h3><a href="#d-490cd93852931cb1">Matrix.altBasisMatrix_swap</a></h3>
+<pre class="source" tabindex="0"><code>theorem altBasisMatrix_swap [DecidableEq ι] (i j : ι) :
+    (altBasisMatrix j i : Matrix ι ι R) = -altBasisMatrix i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a00ee3e73cb84864">
+<h3><a href="#d-a00ee3e73cb84864">Matrix.altBasisMatrix_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem altBasisMatrix_self [DecidableEq ι] (i : ι) :
+    (altBasisMatrix i i : Matrix ι ι R) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76a8e338dbdd3256">
+<h3><a href="#d-76a8e338dbdd3256">Matrix.altBasisMatrix_diag</a></h3>
+<pre class="source" tabindex="0"><code>theorem altBasisMatrix_diag [DecidableEq ι] (i j k : ι) :
+    (altBasisMatrix i j : Matrix ι ι R) k k = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a5e0cb369b7c730">
+<h3><a href="#d-8a5e0cb369b7c730">Matrix.altBasisMatrix_mem_altMatrixSubmodule</a></h3>
+<p>Every elementary skew matrix <code>Matrix.altBasisMatrix i j</code> belongs to <code>Matrix.altMatrixSubmodule ι R</code>.</p><pre class="source" tabindex="0"><code>theorem altBasisMatrix_mem_altMatrixSubmodule [DecidableEq ι] (i j : ι) :
+    (altBasisMatrix i j : Matrix ι ι R) ∈ altMatrixSubmodule ι R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d894d2c27a5a982c">
+<h3><a href="#d-d894d2c27a5a982c">Matrix.altBasisMatrixSubmodule</a></h3>
+<p>Bundled element of <code>Matrix.altMatrixSubmodule ι R</code> corresponding to <code>Matrix.altBasisMatrix i j</code>.</p><pre class="source" tabindex="0"><code>def altBasisMatrixSubmodule [DecidableEq ι] (i j : ι) : altMatrixSubmodule ι R :=
+  ⟨altBasisMatrix i j, altBasisMatrix_mem_altMatrixSubmodule i j⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0415c886e26fd842">
+<h3><a href="#d-0415c886e26fd842">Matrix.altBasisMatrixSubmodule_def</a></h3>
+<p>Definitional unfolding of <code>Matrix.altBasisMatrixSubmodule</code>.</p><pre class="source" tabindex="0"><code>theorem altBasisMatrixSubmodule_def [DecidableEq ι] (i j : ι) :
+    (altBasisMatrixSubmodule i j : altMatrixSubmodule ι R) =
+      ⟨altBasisMatrix i j, altBasisMatrix_mem_altMatrixSubmodule i j⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4dff2893da1909c">
+<h3><a href="#d-a4dff2893da1909c">Matrix.coe_altBasisMatrixSubmodule</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_altBasisMatrixSubmodule [DecidableEq ι] (i j : ι) :
+    ((altBasisMatrixSubmodule i j : altMatrixSubmodule ι R) : Matrix ι ι R) =
+      altBasisMatrix i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0302bbd87a1e1a3d">
+<h3><a href="#d-0302bbd87a1e1a3d">Matrix.altBasisMatrixSubmodule_swap</a></h3>
+<pre class="source" tabindex="0"><code>theorem altBasisMatrixSubmodule_swap [DecidableEq ι] (i j : ι) :
+    (altBasisMatrixSubmodule j i : altMatrixSubmodule ι R) = -altBasisMatrixSubmodule i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa5cf122deb7d2ee">
+<h3><a href="#d-fa5cf122deb7d2ee">Matrix.altBasisMatrixSubmodule_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem altBasisMatrixSubmodule_self [DecidableEq ι] (i : ι) :
+    (altBasisMatrixSubmodule i i : altMatrixSubmodule ι R) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L214">Source · L214 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3fe69bef9397ad5">
+<h3><a href="#d-c3fe69bef9397ad5">AlternatingMap.stdCovectorWedge</a></h3>
+<p>The elementary coordinate alternating <code>2</code>-form <code>e_i^* ∧ e_j^*</code> on <code>ι → R</code>, sending <code>(v, w)</code> to <code>v i * w j - v j * w i</code>.</p><pre class="source" tabindex="0"><code>def stdCovectorWedge (i j : ι) : AlternatingMap R (ι → R) R (Fin 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cfd7da3387fc6f69">
+<h3><a href="#d-cfd7da3387fc6f69">AlternatingMap.stdCovectorWedge_def</a></h3>
+<p>Definitional unfolding of <code>AlternatingMap.stdCovectorWedge</code> as a function on <code>Fin 2 → ι → R</code>.</p><pre class="source" tabindex="0"><code>theorem stdCovectorWedge_def (i j : ι) :
+    (stdCovectorWedge i j : (Fin 2 → ι → R) → R) =
+      fun v ↦ v 0 i * v 1 j - v 0 j * v 1 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36e18b84fc0770fb">
+<h3><a href="#d-36e18b84fc0770fb">AlternatingMap.stdCovectorWedge_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem stdCovectorWedge_apply (i j : ι) (v : Fin 2 → ι → R) :
+    stdCovectorWedge i j v = v 0 i * v 1 j - v 0 j * v 1 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L262">Source · L262 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4842ed28c3301d3e">
+<h3><a href="#d-4842ed28c3301d3e">AlternatingMap.stdCovectorWedge_swap</a></h3>
+<pre class="source" tabindex="0"><code>theorem stdCovectorWedge_swap (i j : ι) :
+    (stdCovectorWedge j i : AlternatingMap R (ι → R) R (Fin 2)) = -stdCovectorWedge i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L266">Source · L266 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce69ac2ed03c8a70">
+<h3><a href="#d-ce69ac2ed03c8a70">AlternatingMap.stdCovectorWedge_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem stdCovectorWedge_self (i : ι) :
+    (stdCovectorWedge i i : AlternatingMap R (ι → R) R (Fin 2)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L271">Source · L271 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fcfba6d761271e7f">
+<h3><a href="#d-fcfba6d761271e7f">Matrix.alternatingMapEquivAltMatrix</a></h3>
+<p>Canonical <code>R</code>-linear isomorphism <code>AlternatingMap R (ι → R) R (Fin 2) ≃ₗ[R] altMatrixSubmodule ι R</code> sending an alternating <code>2</code>-form <code>β</code> on <code>ι → R</code> to its coordinate matrix <code>M_β i j = β ![Pi.single i 1, Pi.single j 1]</code>, with explicit inverse sending <code>M</code> to <code>(v, w) ↦ ∑ i, ∑ j, v i * M i j * w j</code>.</p><pre class="source" tabindex="0"><code>def alternatingMapEquivAltMatrix :
+    AlternatingMap R (ι → R) R (Fin 2) ≃ₗ[R] altMatrixSubmodule ι R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L290">Source · L290 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c0ea412854ba206">
+<h3><a href="#d-3c0ea412854ba206">Matrix.alternatingMapEquivAltMatrix_def</a></h3>
+<p>Definitional unfolding of <code>Matrix.alternatingMapEquivAltMatrix</code> on <code>β</code>.</p><pre class="source" tabindex="0"><code>theorem alternatingMapEquivAltMatrix_def (β : AlternatingMap R (ι → R) R (Fin 2)) :
+    (alternatingMapEquivAltMatrix β : Matrix ι ι R) =
+      LinearMap.BilinForm.toMatrix&#39; β.toMultilinearMap.toBilinMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L313">Source · L313 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85b86fbb73e594e5">
+<h3><a href="#d-85b86fbb73e594e5">Matrix.coe_alternatingMapEquivAltMatrix_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_alternatingMapEquivAltMatrix_apply
+    (β : AlternatingMap R (ι → R) R (Fin 2)) (i j : ι) :
+    (alternatingMapEquivAltMatrix β : Matrix ι ι R) i j =
+      β ![Pi.single i 1, Pi.single j 1]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41fbf0dd50116856">
+<h3><a href="#d-41fbf0dd50116856">Matrix.alternatingMapEquivAltMatrix_symm_apply</a></h3>
+<p>Evaluating <code>Matrix.alternatingMapEquivAltMatrix.symm M</code> on <code>v : Fin 2 → ι → R</code> yields <code>∑ i, ∑ j, v 0 i * M.1 i j * v 1 j</code>.</p><pre class="source" tabindex="0"><code>theorem alternatingMapEquivAltMatrix_symm_apply
+    (M : altMatrixSubmodule ι R) (v : Fin 2 → ι → R) :
+    alternatingMapEquivAltMatrix.symm M v =
+      ∑ i : ι, ∑ j : ι, v 0 i * M.1 i j * v 1 j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L329">Source · L329 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30b9642cc0083f81">
+<h3><a href="#d-30b9642cc0083f81">Matrix.alternatingMapEquivAltMatrix_symm_apply&#39;</a></h3>
+<p>Dot-product form of <code>Matrix.alternatingMapEquivAltMatrix_symm_apply</code>: <code>alternatingMapEquivAltMatrix.symm M v = v 0 ⬝ᵥ M.1 *ᵥ v 1</code>.</p><pre class="source" tabindex="0"><code>theorem alternatingMapEquivAltMatrix_symm_apply&#39;
+    (M : altMatrixSubmodule ι R) (v : Fin 2 → ι → R) :
+    alternatingMapEquivAltMatrix.symm M v = v 0 ⬝ᵥ M.1 *ᵥ v 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L338">Source · L338 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df4c57ecc31dd133">
+<h3><a href="#d-df4c57ecc31dd133">Matrix.alternatingMapEquivAltMatrix_stdCovectorWedge</a></h3>
+<p>Under <code>Matrix.alternatingMapEquivAltMatrix</code>, the elementary coordinate wedge <code>e_i^* ∧ e_j^*</code> maps to the elementary skew matrix <code>E_{ij} - E_{ji}</code> (<code>Matrix.altBasisMatrixSubmodule i j</code>).</p><pre class="source" tabindex="0"><code>theorem alternatingMapEquivAltMatrix_stdCovectorWedge (i j : ι) :
+    alternatingMapEquivAltMatrix (AlternatingMap.stdCovectorWedge i j :
+      AlternatingMap R (ι → R) R (Fin 2)) =
+      altBasisMatrixSubmodule i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L347">Source · L347 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a8a61e100d79507">
+<h3><a href="#d-6a8a61e100d79507">Matrix.alternatingMapEquivAltMatrix_symm_altBasisMatrixSubmodule</a></h3>
+<pre class="source" tabindex="0"><code>theorem alternatingMapEquivAltMatrix_symm_altBasisMatrixSubmodule (i j : ι) :
+    alternatingMapEquivAltMatrix.symm (altBasisMatrixSubmodule i j : altMatrixSubmodule ι R) =
+      AlternatingMap.stdCovectorWedge i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L363">Source · L363 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec043f23319c54c5">
+<h3><a href="#d-ec043f23319c54c5">Matrix.coe_alternatingMapEquivAltMatrix_compLinearMap</a></h3>
+<p>Pullback congruence formula. Pulling back an alternating <code>2</code>-form <code>β : AlternatingMap R (ι → R) R (Fin 2)</code> along a linear map <code>φ : (κ → R) →ₗ[R] (ι → R)</code> corresponds under <code>Matrix.alternatingMapEquivAltMatrix</code> to congruence <code>(LinearMap.toMatrix' φ)ᵀ * M_β * LinearMap.toMatrix' φ</code>.</p><pre class="source" tabindex="0"><code>theorem coe_alternatingMapEquivAltMatrix_compLinearMap
+    (β : AlternatingMap R (ι → R) R (Fin 2)) (φ : (κ → R) →ₗ[R] (ι → R)) :
+    (alternatingMapEquivAltMatrix (β.compLinearMap φ) : Matrix κ κ R) =
+      (LinearMap.toMatrix&#39; φ)ᵀ * (alternatingMapEquivAltMatrix β : Matrix ι ι R) *
+        LinearMap.toMatrix&#39; φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L373">Source · L373 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b95c387e915dee4">
+<h3><a href="#d-7b95c387e915dee4">Matrix.alternatingMapEquivAltMatrix_compLinearMap</a></h3>
+<p>Submodule-valued pullback congruence formula for <code>Matrix.alternatingMapEquivAltMatrix</code>.</p><pre class="source" tabindex="0"><code>theorem alternatingMapEquivAltMatrix_compLinearMap
+    (β : AlternatingMap R (ι → R) R (Fin 2)) (φ : (κ → R) →ₗ[R] (ι → R)) :
+    alternatingMapEquivAltMatrix (β.compLinearMap φ) =
+      ⟨(LinearMap.toMatrix&#39; φ)ᵀ * (alternatingMapEquivAltMatrix β : Matrix ι ι R) *
+          LinearMap.toMatrix&#39; φ,
+        transpose_mul_mul_mem_altMatrixSubmodule (alternatingMapEquivAltMatrix β).2
+          (LinearMap.toMatrix&#39; φ)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L393">Source · L393 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c105351d7cef3462">
+<h3><a href="#d-c105351d7cef3462">Module.Basis.covectorWedge</a></h3>
+<p>The elementary dual-basis wedge <code>b_i^* ∧ b_j^*</code> on <code>V</code> associated to a basis <code>b : Module.Basis ι R V</code>, sending <code>(v, w)</code> to <code>b.coord i v * b.coord j w - b.coord j v * b.coord i w</code>.</p><pre class="source" tabindex="0"><code>noncomputable def covectorWedge (b : Module.Basis ι R V) (i j : ι) :
+    AlternatingMap R V R (Fin 2) :=
+  (AlternatingMap.stdCovectorWedge i j).compLinearMap b.equivFun.toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L416">Source · L416 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0111075acebd7914">
+<h3><a href="#d-0111075acebd7914">Module.Basis.covectorWedge_def</a></h3>
+<p>Definitional unfolding of <code>Module.Basis.covectorWedge</code>.</p><pre class="source" tabindex="0"><code>theorem covectorWedge_def (b : Module.Basis ι R V) (i j : ι) :
+    b.covectorWedge i j =
+      (AlternatingMap.stdCovectorWedge i j).compLinearMap b.equivFun.toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L421">Source · L421 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e967e01ba44ce7a3">
+<h3><a href="#d-e967e01ba44ce7a3">Module.Basis.covectorWedge_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem covectorWedge_apply (b : Module.Basis ι R V) (i j : ι) (v : Fin 2 → V) :
+    b.covectorWedge i j v =
+      b.repr (v 0) i * b.repr (v 1) j - b.repr (v 0) j * b.repr (v 1) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L427">Source · L427 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-79cbd6538606c8ed">
+<h3><a href="#d-79cbd6538606c8ed">Module.Basis.alternatingMapEquivAltMatrix</a></h3>
+<p>Canonical basis-indexed <code>R</code>-linear isomorphism <code>AlternatingMap R V R (Fin 2) ≃ₗ[R] Matrix.altMatrixSubmodule ι R</code> sending <code>β</code> to the alternating matrix <code>M_β i j = β ![b i, b j]</code>.</p><pre class="source" tabindex="0"><code>noncomputable def alternatingMapEquivAltMatrix (b : Module.Basis ι R V) :
+    AlternatingMap R V R (Fin 2) ≃ₗ[R] Matrix.altMatrixSubmodule ι R := by
+  classical
+  exact (AlternatingMap.domLCongr R R (Fin 2) R b.equivFun).trans
+    Matrix.alternatingMapEquivAltMatrix</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L443">Source · L443 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17b88b109102833c">
+<h3><a href="#d-17b88b109102833c">Module.Basis.coe_alternatingMapEquivAltMatrix_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_alternatingMapEquivAltMatrix_apply (b : Module.Basis ι R V)
+    (β : AlternatingMap R V R (Fin 2)) (i j : ι) :
+    (b.alternatingMapEquivAltMatrix β : Matrix ι ι R) i j = β ![b i, b j]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L450">Source · L450 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f4f6769dbb42757">
+<h3><a href="#d-4f4f6769dbb42757">Module.Basis.alternatingMapEquivAltMatrix_symm_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem alternatingMapEquivAltMatrix_symm_apply (b : Module.Basis ι R V)
+    (M : Matrix.altMatrixSubmodule ι R) (v : Fin 2 → V) :
+    b.alternatingMapEquivAltMatrix.symm M v =
+      ∑ i : ι, ∑ j : ι, b.repr (v 0) i * M.1 i j * b.repr (v 1) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L463">Source · L463 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-73320f3adc69a719">
+<h3><a href="#d-73320f3adc69a719">Module.Basis.alternatingMapEquivAltMatrix_covectorWedge</a></h3>
+<p>Under <code>b.alternatingMapEquivAltMatrix</code>, the dual-basis wedge <code>b.covectorWedge i j</code> maps to the elementary skew matrix <code>Matrix.altBasisMatrixSubmodule i j</code>.</p><pre class="source" tabindex="0"><code>theorem alternatingMapEquivAltMatrix_covectorWedge [DecidableEq ι] (b : Module.Basis ι R V)
+    (i j : ι) :
+    b.alternatingMapEquivAltMatrix (b.covectorWedge i j) =
+      Matrix.altBasisMatrixSubmodule i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L477">Source · L477 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95ea5bab366bd9c8">
+<h3><a href="#d-95ea5bab366bd9c8">Module.Basis.coe_alternatingMapEquivAltMatrix_compLinearMap</a></h3>
+<p>Basis-indexed pullback congruence formula: for bases <code>b : Basis ι R V</code> and <code>c : Basis κ R W</code> and a linear map <code>φ : W →ₗ[R] V</code>, pulling back <code>β : AlternatingMap R V R (Fin 2)</code> along <code>φ</code> corresponds to <code>(LinearMap.toMatrix c b φ)ᵀ * M_β * LinearMap.toMatrix c b φ</code>.</p><pre class="source" tabindex="0"><code>theorem coe_alternatingMapEquivAltMatrix_compLinearMap [DecidableEq κ]
+    (b : Module.Basis ι R V) (c : Module.Basis κ R W)
+    (β : AlternatingMap R V R (Fin 2)) (φ : W →ₗ[R] V) :
+    (c.alternatingMapEquivAltMatrix (β.compLinearMap φ) : Matrix κ κ R) =
+      (LinearMap.toMatrix c b φ)ᵀ * (b.alternatingMapEquivAltMatrix β : Matrix ι ι R) *
+        LinearMap.toMatrix c b φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L505">Source · L505 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f927891a3ba15760">
+<h3><a href="#d-f927891a3ba15760">Module.Basis.alternatingMapEquivAltMatrix_compLinearMap</a></h3>
+<p>Submodule-valued basis-indexed pullback congruence formula.</p><pre class="source" tabindex="0"><code>theorem alternatingMapEquivAltMatrix_compLinearMap [DecidableEq κ]
+    (b : Module.Basis ι R V) (c : Module.Basis κ R W)
+    (β : AlternatingMap R V R (Fin 2)) (φ : W →ₗ[R] V) :
+    c.alternatingMapEquivAltMatrix (β.compLinearMap φ) =
+      ⟨(LinearMap.toMatrix c b φ)ᵀ * (b.alternatingMapEquivAltMatrix β : Matrix ι ι R) *
+          LinearMap.toMatrix c b φ,
+        Matrix.transpose_mul_mul_mem_altMatrixSubmodule (b.alternatingMapEquivAltMatrix β).2
+          (LinearMap.toMatrix c b φ)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L527">Source · L527 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8bc1e9e3936b2b94">
+<h3><a href="#d-8bc1e9e3936b2b94">Matrix.trace_altBasisMatrix_mul_of_transpose_eq_neg</a></h3>
+<p>Contracting an elementary skew matrix <code>E_{ij} - E_{ji}</code> on the left with any matrix <code>X</code> satisfying <code>Xᵀ = -X</code> yields <code>trace ((E_{ij} - E_{ji}) * X) = 2 * X j i</code> in every characteristic.</p><pre class="source" tabindex="0"><code>theorem trace_altBasisMatrix_mul_of_transpose_eq_neg {X : Matrix ι ι R} (hX : Xᵀ = -X) (i j : ι) :
+    trace (altBasisMatrix i j * X) = 2 * X j i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L551">Source · L551 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d2fdc99222145d3">
+<h3><a href="#d-2d2fdc99222145d3">Matrix.trace_mul_altBasisMatrix_of_transpose_eq_neg</a></h3>
+<p>Contracting an elementary skew matrix <code>E_{ij} - E_{ji}</code> on the right with any matrix <code>X</code> satisfying <code>Xᵀ = -X</code> yields <code>trace (X * (E_{ij} - E_{ji})) = 2 * X j i</code> in every characteristic.</p><pre class="source" tabindex="0"><code>theorem trace_mul_altBasisMatrix_of_transpose_eq_neg {X : Matrix ι ι R} (hX : Xᵀ = -X) (i j : ι) :
+    trace (X * altBasisMatrix i j) = 2 * X j i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L560">Source · L560 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-121ec61ad5a1c7b3">
+<h3><a href="#d-121ec61ad5a1c7b3">Matrix.two_smul_eq_sum_altBasisMatrix</a></h3>
+<p>For <code>M ∈ Matrix.altMatrixSubmodule ι R</code>, doubling <code>M</code> expands over all index pairs as <code>∑ i, ∑ j, M i j • altBasisMatrix i j</code>.</p><pre class="source" tabindex="0"><code>theorem two_smul_eq_sum_altBasisMatrix {M : Matrix ι ι R} (hM : M ∈ altMatrixSubmodule ι R) :
+    (2 : R) • M = ∑ i : ι, ∑ j : ι, M i j • altBasisMatrix i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L566">Source · L566 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3bd5959ca9b3ec96">
+<h3><a href="#d-3bd5959ca9b3ec96">Matrix.eq_sum_altBasisMatrixSubmodule</a></h3>
+<p>When <code>2</code> is a unit in <code>R</code>, every <code>M : Matrix.altMatrixSubmodule ι R</code> decomposes as <code>(↑h2.unit⁻¹ : R) • ∑ i, ∑ j, M i j • altBasisMatrixSubmodule i j</code>.</p><pre class="source" tabindex="0"><code>theorem eq_sum_altBasisMatrixSubmodule (h2 : IsUnit (2 : R)) (M : altMatrixSubmodule ι R) :
+    M = (↑h2.unit⁻¹ : R) • ∑ i : ι, ∑ j : ι, M.1 i j • altBasisMatrixSubmodule i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L580">Source · L580 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-87f6e3e70b519fd3">
+<h3><a href="#d-87f6e3e70b519fd3">Matrix.skewDualMatrix</a></h3>
+<p>The skew-symmetric representing matrix <code>H̃</code> of a linear functional <code>H : altMatrixSubmodule ι R →ₗ[R] R</code> when <code>2</code> is a unit in <code>R</code>, with <code>(i, j)</code>-entry <code>(↑h2.unit⁻¹ : R) * H (altBasisMatrixSubmodule j i)</code>.</p><pre class="source" tabindex="0"><code>noncomputable def skewDualMatrix (H : altMatrixSubmodule ι R →ₗ[R] R) (h2 : IsUnit (2 : R)) :
+    Matrix ι ι R :=
+  of fun i j ↦ (↑h2.unit⁻¹ : R) * H (altBasisMatrixSubmodule j i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L601">Source · L601 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f29fc6b84589cf78">
+<h3><a href="#d-f29fc6b84589cf78">Matrix.skewDualMatrix_def</a></h3>
+<p>Definitional unfolding of <code>Matrix.skewDualMatrix</code>.</p><pre class="source" tabindex="0"><code>theorem skewDualMatrix_def (H : altMatrixSubmodule ι R →ₗ[R] R) (h2 : IsUnit (2 : R)) :
+    skewDualMatrix H h2 = of fun i j ↦ (↑h2.unit⁻¹ : R) * H (altBasisMatrixSubmodule j i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L606">Source · L606 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-62b8ac68800dc6f8">
+<h3><a href="#d-62b8ac68800dc6f8">Matrix.skewDualMatrix_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem skewDualMatrix_apply (H : altMatrixSubmodule ι R →ₗ[R] R) (h2 : IsUnit (2 : R))
+    (i j : ι) :
+    skewDualMatrix H h2 i j = (↑h2.unit⁻¹ : R) * H (altBasisMatrixSubmodule j i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L611">Source · L611 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-582b4b7273124e71">
+<h3><a href="#d-582b4b7273124e71">Matrix.skewDualMatrix_mem_altMatrixSubmodule</a></h3>
+<p><code>Matrix.skewDualMatrix H h2</code> belongs to <code>Matrix.altMatrixSubmodule ι R</code>.</p><pre class="source" tabindex="0"><code>theorem skewDualMatrix_mem_altMatrixSubmodule (H : altMatrixSubmodule ι R →ₗ[R] R)
+    (h2 : IsUnit (2 : R)) :
+    skewDualMatrix H h2 ∈ altMatrixSubmodule ι R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L617">Source · L617 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ec03cdd1d9215e8">
+<h3><a href="#d-7ec03cdd1d9215e8">Matrix.transpose_skewDualMatrix</a></h3>
+<pre class="source" tabindex="0"><code>theorem transpose_skewDualMatrix (H : altMatrixSubmodule ι R →ₗ[R] R) (h2 : IsUnit (2 : R)) :
+    (skewDualMatrix H h2)ᵀ = -skewDualMatrix H h2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L627">Source · L627 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a23ccd1ebd7abf2">
+<h3><a href="#d-5a23ccd1ebd7abf2">Matrix.trace_skewDualMatrix_mul</a></h3>
+<p>Dual functional trace representation on <code>Matrix.altMatrixSubmodule</code>. When <code>2</code> is a unit in <code>R</code>, every linear functional <code>H : altMatrixSubmodule ι R →ₗ[R] R</code> is represented on all <code>M ∈ altMatrixSubmodule ι R</code> by <code>H ⟨M, hM⟩ = trace (skewDualMatrix H h2 * M)</code>.</p><pre class="source" tabindex="0"><code>theorem trace_skewDualMatrix_mul [Fintype ι] [DecidableEq ι]
+    (H : altMatrixSubmodule ι R →ₗ[R] R) (h2 : IsUnit (2 : R))
+    {M : Matrix ι ι R} (hM : M ∈ altMatrixSubmodule ι R) :
+    trace (skewDualMatrix H h2 * M) = H ⟨M, hM⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L640">Source · L640 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-474cd5de01cfeefb">
+<h3><a href="#d-474cd5de01cfeefb">Matrix.apply_transpose_mul_mul_eq_trace_skewDualMatrix</a></h3>
+<p>Combined congruence and dual trace formula on <code>Matrix.altMatrixSubmodule</code>: for any <code>N ∈ altMatrixSubmodule ι R</code> and <code>P : Matrix ι κ R</code>, evaluating <code>H</code> on <code>Pᵀ * N * P</code> equals <code>trace (skewDualMatrix H h2 * Pᵀ * N * P)</code>.</p><pre class="source" tabindex="0"><code>theorem apply_transpose_mul_mul_eq_trace_skewDualMatrix [Fintype ι] [Fintype κ] [DecidableEq κ]
+    (H : altMatrixSubmodule κ R →ₗ[R] R) (h2 : IsUnit (2 : R))
+    {N : Matrix ι ι R} (hN : N ∈ altMatrixSubmodule ι R) (P : Matrix ι κ R) :
+    H ⟨Pᵀ * N * P, transpose_mul_mul_mem_altMatrixSubmodule hN P⟩ =
+      trace (skewDualMatrix H h2 * Pᵀ * N * P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L655">Source · L655 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d9732295bf4db19">
+<h3><a href="#d-0d9732295bf4db19">Matrix.altMapDualMatrix</a></h3>
+<p>The skew-symmetric representing matrix of a linear functional <code>H : AlternatingMap R (ι → R) R (Fin 2) →ₗ[R] R</code> on exterior <code>2</code>-forms when <code>2</code> is a unit in <code>R</code>, with <code>(i, j)</code>-entry <code>(↑h2.unit⁻¹ : R) * H (stdCovectorWedge j i)</code>.</p><pre class="source" tabindex="0"><code>noncomputable def altMapDualMatrix [Fintype ι] [DecidableEq ι]
+    (H : AlternatingMap R (ι → R) R (Fin 2) →ₗ[R] R) (h2 : IsUnit (2 : R)) : Matrix ι ι R :=
+  skewDualMatrix (H.comp alternatingMapEquivAltMatrix.symm.toLinearMap) h2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L667">Source · L667 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-facf973031b106fc">
+<h3><a href="#d-facf973031b106fc">Matrix.altMapDualMatrix_def</a></h3>
+<p>Definitional unfolding of <code>Matrix.altMapDualMatrix</code> via <code>Matrix.skewDualMatrix</code>.</p><pre class="source" tabindex="0"><code>theorem altMapDualMatrix_def [Fintype ι] [DecidableEq ι]
+    (H : AlternatingMap R (ι → R) R (Fin 2) →ₗ[R] R) (h2 : IsUnit (2 : R)) :
+    altMapDualMatrix H h2 =
+      skewDualMatrix (H.comp alternatingMapEquivAltMatrix.symm.toLinearMap) h2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L672">Source · L672 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ba7f24b3822ac8c">
+<h3><a href="#d-5ba7f24b3822ac8c">Matrix.altMapDualMatrix_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem altMapDualMatrix_apply [Fintype ι] [DecidableEq ι]
+    (H : AlternatingMap R (ι → R) R (Fin 2) →ₗ[R] R) (h2 : IsUnit (2 : R)) (i j : ι) :
+    altMapDualMatrix H h2 i j = (↑h2.unit⁻¹ : R) * H (AlternatingMap.stdCovectorWedge j i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L679">Source · L679 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a77400cf2f44e5ef">
+<h3><a href="#d-a77400cf2f44e5ef">Matrix.altMapDualMatrix_mem_altMatrixSubmodule</a></h3>
+<p><code>Matrix.altMapDualMatrix H h2</code> belongs to <code>Matrix.altMatrixSubmodule ι R</code>.</p><pre class="source" tabindex="0"><code>theorem altMapDualMatrix_mem_altMatrixSubmodule [Fintype ι] [DecidableEq ι]
+    (H : AlternatingMap R (ι → R) R (Fin 2) →ₗ[R] R) (h2 : IsUnit (2 : R)) :
+    altMapDualMatrix H h2 ∈ altMatrixSubmodule ι R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L686">Source · L686 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1225be7898b14a24">
+<h3><a href="#d-1225be7898b14a24">Matrix.transpose_altMapDualMatrix</a></h3>
+<pre class="source" tabindex="0"><code>theorem transpose_altMapDualMatrix [Fintype ι] [DecidableEq ι]
+    (H : AlternatingMap R (ι → R) R (Fin 2) →ₗ[R] R) (h2 : IsUnit (2 : R)) :
+    (altMapDualMatrix H h2)ᵀ = -altMapDualMatrix H h2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L692">Source · L692 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8981fd797285cf74">
+<h3><a href="#d-8981fd797285cf74">Matrix.altMapDual_eq_trace</a></h3>
+<p>Dual functional trace formula on <code>AlternatingMap</code>. For every <code>γ : AlternatingMap R (ι → R) R (Fin 2)</code>, <code>H γ = trace (altMapDualMatrix H h2 * M_γ)</code>.</p><pre class="source" tabindex="0"><code>theorem altMapDual_eq_trace [Fintype ι] [DecidableEq ι]
+    (H : AlternatingMap R (ι → R) R (Fin 2) →ₗ[R] R) (h2 : IsUnit (2 : R))
+    (γ : AlternatingMap R (ι → R) R (Fin 2)) :
+    H γ = trace (altMapDualMatrix H h2 * (alternatingMapEquivAltMatrix γ : Matrix ι ι R))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L699">Source · L699 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c840ea3513ebed76">
+<h3><a href="#d-c840ea3513ebed76">Matrix.altMapDual_compLinearMap_eq_trace</a></h3>
+<p>Combined pullback and dual trace formula. For any linear map <code>φ : (κ → R) →ₗ[R] (ι → R)</code>, <code>β : AlternatingMap R (ι → R) R (Fin 2)</code>, and dual functional <code>H : AlternatingMap R (κ → R) R (Fin 2) →ₗ[R] R</code>, <code>H (β.compLinearMap φ) = trace (altMapDualMatrix H h2 * M_φᵀ * M_β * M_φ)</code>.</p><pre class="source" tabindex="0"><code>theorem altMapDual_compLinearMap_eq_trace [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+    (H : AlternatingMap R (κ → R) R (Fin 2) →ₗ[R] R) (h2 : IsUnit (2 : R))
+    (β : AlternatingMap R (ι → R) R (Fin 2)) (φ : (κ → R) →ₗ[R] (ι → R)) :
+    H (β.compLinearMap φ) =
+      trace (altMapDualMatrix H h2 * (LinearMap.toMatrix&#39; φ)ᵀ *
+        (alternatingMapEquivAltMatrix β : Matrix ι ι R) * LinearMap.toMatrix&#39; φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L711">Source · L711 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2db7cca849a14c1c">
+<h3><a href="#d-2db7cca849a14c1c">Matrix.trace_mul_alt_eq_zero_iff</a></h3>
+<p>Perfectness of the trace pairing on <code>Matrix.altMatrixSubmodule</code> (left kernel). When <code>2</code> is a unit in <code>R</code> and <code>X ∈ altMatrixSubmodule ι R</code>, <code>trace (X * N) = 0</code> for all <code>N ∈ altMatrixSubmodule ι R</code> if and only if <code>X = 0</code>.</p><pre class="source" tabindex="0"><code>theorem trace_mul_alt_eq_zero_iff [Fintype ι] (h2 : IsUnit (2 : R)) {X : Matrix ι ι R}
+    (hX : X ∈ altMatrixSubmodule ι R) :
+    (∀ N ∈ altMatrixSubmodule ι R, trace (X * N) = 0) ↔ X = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L731">Source · L731 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-703789fb2d87f279">
+<h3><a href="#d-703789fb2d87f279">Matrix.trace_alt_mul_eq_zero_iff</a></h3>
+<p>Perfectness of the trace pairing on <code>Matrix.altMatrixSubmodule</code> (right kernel). When <code>2</code> is a unit in <code>R</code> and <code>Y ∈ altMatrixSubmodule ι R</code>, <code>trace (N * Y) = 0</code> for all <code>N ∈ altMatrixSubmodule ι R</code> if and only if <code>Y = 0</code>.</p><pre class="source" tabindex="0"><code>theorem trace_alt_mul_eq_zero_iff [Fintype ι] (h2 : IsUnit (2 : R)) {Y : Matrix ι ι R}
+    (hY : Y ∈ altMatrixSubmodule ι R) :
+    (∀ N ∈ altMatrixSubmodule ι R, trace (N * Y) = 0) ↔ Y = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L746">Source · L746 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ceea8213cf6a0a7">
+<h3><a href="#d-6ceea8213cf6a0a7">Matrix.forall_trace_mul_transpose_mul_eq_zero_iff</a></h3>
+<p>Cyclic trace orthogonality criterion. When <code>2</code> is a unit in <code>R</code>, for any <code>H ∈ altMatrixSubmodule κ R</code> and rectangular matrix <code>M : Matrix ι κ R</code>, <code>(∀ N ∈ altMatrixSubmodule ι R, trace (H * Mᵀ * N * M) = 0)</code> holds if and only if <code>M * H * Mᵀ = 0</code> (and equivalently <code>M * Hᵀ * Mᵀ = 0</code>).</p><pre class="source" tabindex="0"><code>theorem forall_trace_mul_transpose_mul_eq_zero_iff [Fintype ι] [Fintype κ] (h2 : IsUnit (2 : R))
+    {H : Matrix κ κ R} (hH : H ∈ altMatrixSubmodule κ R) (M : Matrix ι κ R) :
+    (∀ N ∈ altMatrixSubmodule ι R, trace (H * Mᵀ * N * M) = 0) ↔ M * H * Mᵀ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L756">Source · L756 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20f0e5448d7b1022">
+<h3><a href="#d-20f0e5448d7b1022">Matrix.mul_mul_transpose_eq_zero_iff_toBilin&#39;_comp</a></h3>
+<p>Isotropic bilinear form bridge. For any square matrix <code>H : Matrix κ κ R</code> and rectangular matrix <code>M : Matrix ι κ R</code>, <code>M * H * Mᵀ = 0</code> if and only if the linear map <code>Matrix.toLin' Mᵀ : (ι → R) →ₗ[R] (κ → R)</code> pulls back <code>Matrix.toBilin' Hᵀ</code> to zero.</p><pre class="source" tabindex="0"><code>theorem mul_mul_transpose_eq_zero_iff_toBilin&#39;_comp (H : Matrix κ κ R) (M : Matrix ι κ R) :
+    M * H * Mᵀ = 0 ↔ (toBilin&#39; Hᵀ).comp (toLin&#39; Mᵀ) (toLin&#39; Mᵀ) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L774">Source · L774 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4182b348f9cd7f42">
+<h3><a href="#d-4182b348f9cd7f42">Matrix.isotropicAltTraceEquiv</a></h3>
+<p>Explicit bijection <code>M ↦ Matrix.toLin' Mᵀ</code> between rectangular matrices <code>M : Matrix ι κ R</code> satisfying <code>∀ N ∈ altMatrixSubmodule ι R, trace (H * Mᵀ * N * M) = 0</code> and <code>R</code>-linear maps <code>φ : (ι → R) →ₗ[R] (κ → R)</code> isotropic for <code>Matrix.toBilin' Hᵀ</code> (<code>(toBilin' Hᵀ).comp φ φ = 0</code>), whenever <code>2</code> is a unit in <code>R</code> and <code>H ∈ altMatrixSubmodule κ R</code>.</p><pre class="source" tabindex="0"><code>def isotropicAltTraceEquiv (h2 : IsUnit (2 : R)) {H : Matrix κ κ R}
+    (hH : H ∈ altMatrixSubmodule κ R) :
+    {M : Matrix ι κ R // ∀ N ∈ altMatrixSubmodule ι R, trace (H * Mᵀ * N * M) = 0} ≃
+      {φ : (ι → R) →ₗ[R] (κ → R) // (toBilin&#39; Hᵀ).comp φ φ = 0} where
+  toFun M :=
+    ⟨toLin&#39; M.1ᵀ,
+      (mul_mul_transpose_eq_zero_iff_toBilin&#39;_comp H M.1).mp
+        ((forall_trace_mul_transpose_mul_eq_zero_iff h2 hH M.1).mp M.2)⟩
+  invFun φ :=
+    ⟨(LinearMap.toMatrix&#39; φ.1)ᵀ,
+      (forall_trace_mul_transpose_mul_eq_zero_iff h2 hH (LinearMap.toMatrix&#39; φ.1)ᵀ).mpr &lt;| by
+        rw [mul_mul_transpose_eq_zero_iff_toBilin&#39;_comp H, transpose_transpose, toLin&#39;_toMatrix&#39;]
+        exact φ.2⟩
+  left_inv M := Subtype.ext (by simp)
+  right_inv φ := Subtype.ext (by simp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L786">Source · L786 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6e4c9cbfd3d70c3">
+<h3><a href="#d-b6e4c9cbfd3d70c3">Matrix.coe_isotropicAltTraceEquiv_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_isotropicAltTraceEquiv_apply (h2 : IsUnit (2 : R)) {H : Matrix κ κ R}
+    (hH : H ∈ altMatrixSubmodule κ R)
+    (M : {M : Matrix ι κ R // ∀ N ∈ altMatrixSubmodule ι R, trace (H * Mᵀ * N * M) = 0}) :
+    ((isotropicAltTraceEquiv h2 hH M :
+        {φ : (ι → R) →ₗ[R] (κ → R) // (toBilin&#39; Hᵀ).comp φ φ = 0}) :
+        (ι → R) →ₗ[R] (κ → R)) =
+      toLin&#39; M.1ᵀ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L803">Source · L803 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b32ee356ea16f805">
+<h3><a href="#d-b32ee356ea16f805">Matrix.coe_isotropicAltTraceEquiv_symm_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_isotropicAltTraceEquiv_symm_apply (h2 : IsUnit (2 : R)) {H : Matrix κ κ R}
+    (hH : H ∈ altMatrixSubmodule κ R)
+    (φ : {φ : (ι → R) →ₗ[R] (κ → R) // (toBilin&#39; Hᵀ).comp φ φ = 0}) :
+    (((isotropicAltTraceEquiv h2 hH).symm φ :
+        {M : Matrix ι κ R // ∀ N ∈ altMatrixSubmodule ι R, trace (H * Mᵀ * N * M) = 0}) :
+        Matrix ι κ R) =
+      (LinearMap.toMatrix&#39; φ.1)ᵀ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L813">Source · L813 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbdd02f75cd25fd3">
+<h3><a href="#d-cbdd02f75cd25fd3">Matrix.isAlt_toBilin&#39;_transpose_skewDualMatrix</a></h3>
+<p><code>Matrix.toBilin' (skewDualMatrix H h2)ᵀ</code> is always an alternating bilinear form on <code>κ → R</code>.</p><pre class="source" tabindex="0"><code>theorem isAlt_toBilin&#39;_transpose_skewDualMatrix
+    (H : altMatrixSubmodule κ R →ₗ[R] R) (h2 : IsUnit (2 : R)) :
+    (toBilin&#39; (skewDualMatrix H h2)ᵀ).IsAlt</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L823">Source · L823 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4548e952242a7e58">
+<h3><a href="#d-4548e952242a7e58">Matrix.isAlt_toBilin&#39;_transpose_altMapDualMatrix</a></h3>
+<p><code>Matrix.toBilin' (altMapDualMatrix H h2)ᵀ</code> is always an alternating bilinear form on <code>κ → R</code>.</p><pre class="source" tabindex="0"><code>theorem isAlt_toBilin&#39;_transpose_altMapDualMatrix
+    (H : AlternatingMap R (κ → R) R (Fin 2) →ₗ[R] R) (h2 : IsUnit (2 : R)) :
+    (toBilin&#39; (altMapDualMatrix H h2)ᵀ).IsAlt</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L830">Source · L830 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ec9c4fcfba44443">
+<h3><a href="#d-0ec9c4fcfba44443">Matrix.skewDualMatrix_of_bilinForm</a></h3>
+<p>Nondegeneracy bridge (<code>skewDualMatrix</code> form). If a functional <code>H : altMatrixSubmodule κ R →ₗ[R] R</code> evaluates on elementary skew matrices as <code>H (altBasisMatrixSubmodule i j) = B (Pi.single i 1) (Pi.single j 1)</code> for a bilinear form <code>B</code> on <code>κ → R</code>, then <code>skewDualMatrix H h2 = (↑h2.unit⁻¹ : R) • (B.toMatrix')ᵀ</code>.</p><pre class="source" tabindex="0"><code>theorem skewDualMatrix_of_bilinForm
+    (H : altMatrixSubmodule κ R →ₗ[R] R) (h2 : IsUnit (2 : R))
+    (B : LinearMap.BilinForm R (κ → R))
+    (hHB : ∀ i j : κ, H (altBasisMatrixSubmodule i j) = B (Pi.single i 1) (Pi.single j 1)) :
+    skewDualMatrix H h2 = (↑h2.unit⁻¹ : R) • (LinearMap.BilinForm.toMatrix&#39; B)ᵀ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L839">Source · L839 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-314ea7ce8745805a">
+<h3><a href="#d-314ea7ce8745805a">Matrix.altMapDualMatrix_of_bilinForm</a></h3>
+<p>Nondegeneracy bridge (<code>AlternatingMap</code> form). If a functional <code>H : AlternatingMap R (κ → R) R (Fin 2) →ₗ[R] R</code> evaluates on elementary coordinate wedges as <code>H (stdCovectorWedge i j) = B (Pi.single i 1) (Pi.single j 1)</code> for a bilinear form <code>B</code> on <code>κ → R</code>, then <code>altMapDualMatrix H h2 = (↑h2.unit⁻¹ : R) • (B.toMatrix')ᵀ</code>.</p><pre class="source" tabindex="0"><code>theorem altMapDualMatrix_of_bilinForm
+    (H : AlternatingMap R (κ → R) R (Fin 2) →ₗ[R] R) (h2 : IsUnit (2 : R))
+    (B : LinearMap.BilinForm R (κ → R))
+    (hHB : ∀ i j : κ,
+      H (AlternatingMap.stdCovectorWedge i j) = B (Pi.single i 1) (Pi.single j 1)) :
+    altMapDualMatrix H h2 = (↑h2.unit⁻¹ : R) • (LinearMap.BilinForm.toMatrix&#39; B)ᵀ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L852">Source · L852 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01afc8808542f532">
+<h3><a href="#d-01afc8808542f532">Matrix.nondegenerate_toBilin&#39;_transpose_skewDualMatrix_of_bilinForm</a></h3>
+<p>If <code>H : altMatrixSubmodule κ R →ₗ[R] R</code> is induced on elementary skew matrices by a nondegenerate alternating bilinear form <code>B</code> on <code>κ → R</code>, then <code>Matrix.toBilin' (skewDualMatrix H h2)ᵀ</code> equals <code>(↑h2.unit⁻¹ : R) • B</code> and is both alternating and nondegenerate.</p><pre class="source" tabindex="0"><code>theorem nondegenerate_toBilin&#39;_transpose_skewDualMatrix_of_bilinForm
+    (H : altMatrixSubmodule κ R →ₗ[R] R) (h2 : IsUnit (2 : R))
+    {B : LinearMap.BilinForm R (κ → R)} (hB : B.Nondegenerate)
+    (hHB : ∀ i j : κ, H (altBasisMatrixSubmodule i j) = B (Pi.single i 1) (Pi.single j 1)) :
+    (toBilin&#39; (skewDualMatrix H h2)ᵀ).IsAlt ∧ (toBilin&#39; (skewDualMatrix H h2)ᵀ).Nondegenerate</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L875">Source · L875 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-656050e76f35ed49">
+<h3><a href="#d-656050e76f35ed49">Matrix.nondegenerate_toBilin&#39;_transpose_altMapDualMatrix_of_bilinForm</a></h3>
+<p>If <code>H : AlternatingMap R (κ → R) R (Fin 2) →ₗ[R] R</code> is induced on elementary coordinate wedges by a nondegenerate alternating bilinear form <code>B</code> on <code>κ → R</code>, then <code>Matrix.toBilin' (altMapDualMatrix H h2)ᵀ</code> is both alternating and nondegenerate.</p><pre class="source" tabindex="0"><code>theorem nondegenerate_toBilin&#39;_transpose_altMapDualMatrix_of_bilinForm
+    (H : AlternatingMap R (κ → R) R (Fin 2) →ₗ[R] R) (h2 : IsUnit (2 : R))
+    {B : LinearMap.BilinForm R (κ → R)} (hB : B.Nondegenerate)
+    (hHB : ∀ i j : κ,
+      H (AlternatingMap.stdCovectorWedge i j) = B (Pi.single i 1) (Pi.single j 1)) :
+    (toBilin&#39; (altMapDualMatrix H h2)ᵀ).IsAlt ∧
+      (toBilin&#39; (altMapDualMatrix H h2)ᵀ).Nondegenerate</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L888">Source · L888 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff4c840e922e4cca">
+<h3><a href="#d-ff4c840e922e4cca">Matrix.skewTracePairing_zmod_two_sharpness</a></h3>
+<p>Characteristic-<code>2</code> sharpness over <code>ZMod 2</code>. The off-diagonal swap matrix <code>X = [[0, 1], [1, 0]]</code> belongs to <code>altMatrixSubmodule (Fin 2) (ZMod 2)</code> and is nonzero, yet <code>trace (X * N) = 0</code> for every <code>N ∈ altMatrixSubmodule (Fin 2) (ZMod 2)</code>, showing that <code>IsUnit (2 : R)</code> cannot be dropped in <code>Matrix.trace_mul_alt_eq_zero_iff</code>.</p><pre class="source" tabindex="0"><code>theorem skewTracePairing_zmod_two_sharpness :
+    let X : Matrix (Fin 2) (Fin 2) (ZMod 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Vendor/PaperLib/LinearAlgebra/Matrix/SkewTracePairing.lean#L910">Source · L910 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.LinearAlgebra.Matrix.BilinearForm</span><span class="ref muted">TauCeti.LinearAlgebra.BilinearMap.Multilinear</span><span class="ref muted">TauCeti.LinearAlgebra.Matrix.Alternating</span><span class="ref muted">Mathlib.Algebra.Field.ZMod</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/PaperLib.Geometry.RealAlgebraic.OrthogonalGroup/">PaperLib.Geometry.RealAlgebraic.OrthogonalGroup</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/255a99bcd439fab3455ad26551aadde789bffdc0">255a99b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

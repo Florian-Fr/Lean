@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TopObstruction.Ozaydin · TopComb</title>
+<meta name="description" content="Lean module TopComb.TopObstruction.Ozaydin of TopComb. Özaydin&#39;s existence theorem in the top dimension. Özaydin&#39;s existence theorem, in the form of Theorem 3.3 of arXiv:1605.05141 (A.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TopObstruction.Ozaydin/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TopObstruction.Ozaydin">
+<meta property="og:description" content="Lean module TopComb.TopObstruction.Ozaydin of TopComb. Özaydin&#39;s existence theorem in the top dimension. Özaydin&#39;s existence theorem, in the form of Theorem 3.3 of arXiv:1605.05141 (A.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TopObstruction.Ozaydin/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TopObstruction.Ozaydin">
+<meta name="twitter:description" content="Lean module TopComb.TopObstruction.Ozaydin of TopComb. Özaydin&#39;s existence theorem in the top dimension. Özaydin&#39;s existence theorem, in the form of Theorem 3.3 of arXiv:1605.05141 (A.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Ozaydin</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Özaydin's existence theorem in the top dimension</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Cohomological index and obstruction theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 2 papers ↓</a></p><p>Özaydin's existence theorem, in the form of Theorem 3.3 of arXiv:1605.05141 (A. Skopenkov; the proof in §3.2 with R. Karasev), for finite free simplicial complexes in which no face contains two vertices of one orbit (<code>exists_equivariant_ne_zero_of_sylow_fixed</code>): let a finite group <code>G</code> act on the vertex set of such a complex <code>K</code>, and linearly on a real vector space <code>V</code> of dimension at least two, and let the faces of <code>K</code> have at most <code>dim V + 1</code> vertices. If for every prime <code>p</code> some subgroup of…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TopObstruction.Ozaydin</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/TopObstruction/Ozaydin.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-9247acabdec0652b">
+<h3><a href="#d-9247acabdec0652b">TopComb.TopObstruction.exists_equivariant_ne_zero_of_sylow_fixed</a></h3>
+<p>Özaydin's existence theorem (top dimension; arXiv:1605.05141, Theorem 3.3): a finite group <code>G</code> acts freely on a finite simplicial complex <code>K</code> whose faces meet each orbit at most once and have at most <code>dim V + 1</code> vertices; if for every prime <code>p</code> a subgroup of index prime to <code>p</code> fixes a nonzero vector of <code>V</code>, there is a <code>G</code>-map <code>|K| → V ∖ 0</code>.</p><pre class="source" tabindex="0"><code>theorem exists_equivariant_ne_zero_of_sylow_fixed {G U : Type*} [Group G] [Fintype G]
+    [MulAction G U] [Fintype U] [DecidableEq U] {V : Type} [NormedAddCommGroup V]
+    [NormedSpace ℝ V] [FiniteDimensional ℝ V] (hV : 2 ≤ Module.finrank ℝ V)
+    (ρ : G →* (V ≃L[ℝ] V)) {K : Set (Finset U)} (hK : AKS.FreeCx G K)
+    (htr : ∀ c ∈ K, ∀ u ∈ c, ∀ g : G, g • u ∈ c → g • u = u)
+    (hdim : ∀ c ∈ K, c.card ≤ Module.finrank ℝ V + 1)
+    (hsyl : ∀ p : ℕ, p.Prime → ∃ P : Subgroup G, ¬ p ∣ P.index ∧
+      ∃ w : V, w ≠ 0 ∧ ∀ g ∈ P, ρ g w = w) :
+    ∃ f : (U → ℝ) → V, ContinuousOn f (Realization K) ∧ (∀ p ∈ Realization K, f p ≠ 0) ∧
+      ∀ (g : G), ∀ p ∈ Realization K, f (AKS.pAct g p) = ρ g (f p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/TopComb/TopObstruction/Ozaydin.lean#L35">Source · L35 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/lib/Audit/TopObstruction.lean#L177">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../papers/1710.09434/">Chromatic numbers of stable Kneser hypergraphs via topological Tverberg-type theorems</a>
+<a href="../../papers/2511.07636/">Quantifying discontinuity</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TopObstruction.Cancel/">TopComb.TopObstruction.Cancel</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.AKS.Ozaydin/">TopComb.AKS.Ozaydin</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/255a99bcd439fab3455ad26551aadde789bffdc0">255a99b</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/255a99bcd439fab3455ad26551aadde789bffdc0/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
