@@ -189,6 +189,15 @@ info: 'AffineTverbergType.theorem_3_2_sigmaCx' depends on axioms:
 #check AffineTverbergType.problem_2_6_balanced_optimal
 #check AffineTverbergType.theorem_2_8_tame
 #check AffineTverbergType.corollary_2_13_not_isPrimePow
+#check AffineTverbergType.lemma_3_3_cohomologySphere
+
+/--
+info: 'AffineTverbergType.lemma_3_3_cohomologySphere' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.lemma_3_3_cohomologySphere
+
 #check AffineTverbergType.lemma_3_3
 #check AffineTverbergType.lemma_4_3
 #check AffineTverbergType.theorem_4_4_cycleJoin

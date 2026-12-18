@@ -53,7 +53,7 @@ Lean declarations and explains where the formal statements differ from the print
 | [`papers/2206.08812`](papers/2206.08812/) | Adams, Frick, Virk, *Vietoris thickenings and complexes have isomorphic homotopy groups*, [arXiv:2206.08812](https://arxiv.org/abs/2206.08812) | `vietorisThickening` | `lib/` |
 | [`papers/2210.11316`](papers/2210.11316/) | Frick, Newman, *Random complexes with free involution*, [arXiv:2210.11316](https://arxiv.org/abs/2210.11316) | `randomInvolution` | `lib/` |
 | [`papers/2210.13981`](papers/2210.13981/) | Asimov, Frick, Harrison, Pegden, *Unit sphere fibrations in Euclidean space*, [arXiv:2210.13981](https://arxiv.org/abs/2210.13981) | `unitSphereFib` | `lib/` |
-| [`papers/2210.15423`](papers/2210.15423/) | Frick, Murray, Simon, Stemmler, *Transversal generalizations of hyperplane equipartitions*, [arXiv:2210.15423](https://arxiv.org/abs/2210.15423) | `transversalEquipartitions` | `lib/` |
+| [`papers/2210.15423`](papers/2210.15423/) | Frick, Murray, Simon, Stemmler, *Transversal generalizations of hyperplane equipartitions*, [arXiv:2210.15423](https://arxiv.org/abs/2210.15423) | `transversalEquipartitions` | `lib/`, `papers/1509.02959/` |
 | [`papers/2301.00246`](papers/2301.00246/) | Adams et al., *Gromov–Hausdorff distances, Borsuk–Ulam theorems, and Vietoris–Rips complexes*, [arXiv:2301.00246](https://arxiv.org/abs/2301.00246) | `ghSpheres` | `lib/` |
 | [`papers/2309.14539`](papers/2309.14539/) | Frick, Wellner, *Colorful Borsuk–Ulam theorems and applications*, [arXiv:2309.14539](https://arxiv.org/abs/2309.14539) | `colorfulBU` | `lib/` |
 | [`papers/2309.16648`](papers/2309.16648/) | Adams, Frick, Majhi, McBride, *Hausdorff vs Gromov–Hausdorff distances*, [arXiv:2309.16648](https://arxiv.org/abs/2309.16648) | `hausdorffGH` | `lib/` |
@@ -89,7 +89,7 @@ everything that is not specific to one package, such as equivariant topology and
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
 intersections. This release contains the part of the library that the papers and books above and the
-catalogue use, and a few further modules: 2,126 modules, about 533,000 lines, plus 199 modules
+catalogue use, and a few further modules: 2,374 modules, about 601,000 lines, plus 199 modules
 vendored from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`), 291 modules vendored from
@@ -104,8 +104,10 @@ vendored from the PaperLib library of
 `TopComb.Smith.QuotientTripleCohomology`, `TopComb.Cech.SmithSequence`,
 `TopComb.MetricThickening.Isometry`, `TopComb.Index.Dihedral.Unshielded`,
 `TopComb.KTheory.BottTensor`, `TopComb.KTheory.BundleSum`, `TopComb.KTheory.BundleRange`,
-`TopComb.PLMfd.CrossSphereMesh` and `TopComb.Index.FadellHusseini.VolovikovIndex`. The library's
-`Audit/` files check the axioms of its main results.
+`TopComb.PLMfd.CrossSphereMesh`, `TopComb.Index.FadellHusseini.VolovikovIndex`,
+`TopComb.Volovikov.InfiniteExample`, `TopComb.Volovikov.SerreRows`,
+`TopComb.Cohomology.Grassmann.Stong` and `TopComb.Cohomology.Grassmann.WronskianBound`. The
+library's `Audit/` files check the axioms of its main results.
 
 ## The Catalogue of Topological Bounds
 
@@ -118,7 +120,7 @@ are licensed under CC BY 4.0, its code under the Apache License 2.0.
 ## Results from the literature
 
 [`literature/`](literature/) has one folder per paper by other authors whose main results are
-formalized in this collection (66 papers); the authors of these papers were not involved. Each
+formalized in this collection (68 papers); the authors of these papers were not involved. Each
 `README.md` maps the paper's numbered results to the Lean declarations that state them (in the
 library, a paper package or a book package), lists the differences from the printed statements
 and what is not formalized, and names the sources consulted; `formalization.yaml` records the

@@ -14,6 +14,7 @@ import TopComb.MW.Global.LowConnProd
 import TopComb.MW.L4.AgreeConf
 import TopComb.MW.L4.FrOntoLin
 import TopComb.MW.L4.PDrInj
+import TopComb.MW.LinearFrame.Approx
 import TopComb.MW.LinearFrame.Bridge.Assemble
 import TopComb.MW.LinearFrame.Bridge.DimTools
 import TopComb.MW.LinearFrame.Bridge.Final
@@ -74,7 +75,7 @@ position and push-offs, the `r = 2` removal, the PL route for `r ≥ 3` (`MW/PLB
 linear frame, the globalization, and the endpoints `mwPosInput_two` (unconditional) and
 `mwPosInput_all_of_lml` (from `∀ k, LMLInput k`), from the MWPos program. LML itself (`lmlInput`)
 and the unconditional `TopComb.mwPosInput` are audited in `Audit/LML.lean`. It imports only the
-modules it checks. For each main result (123 here), a `#guard_msgs` check that its axioms are only
+modules it checks. For each main result (124 here), a `#guard_msgs` check that its axioms are only
 `propext`, `Classical.choice` and `Quot.sound`. Run by `scripts/verify.sh` as
 `lake env lean -DwarningAsError=true Audit/MW.lean`. -/
 
@@ -329,6 +330,12 @@ example {d : ℕ} (ld : TopComb.MW.LocalDisjunctionStmt 2 d (TopComb.MW.FamilyCl
 /-- info: 'TopComb.MW.LinearFrame.exists_glPos_extension_of_stab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.MW.LinearFrame.exists_glPos_extension_of_stab
+
+#check TopComb.MW.LinearFrame.exists_pl_approx_mapsTo
+
+/-- info: 'TopComb.MW.LinearFrame.exists_pl_approx_mapsTo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.MW.LinearFrame.exists_pl_approx_mapsTo
 
 #check TopComb.MW.LinearFrame.Model.mem_Pstar_iff
 

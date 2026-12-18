@@ -3,7 +3,7 @@
 > F. Frick and M. Harrison, *Coupled embeddability*,
 > [arXiv:2107.09816](https://arxiv.org/abs/2107.09816).
 
-The package formalizes Theorems 1.7(a) and 1.9, the bilinear, biskew and configuration-space results of
+The package formalizes Theorems 1.7 and 1.9, the bilinear, biskew and configuration-space results of
 Section 2, and the combinatorial obstructions of Section 4. It includes Corollary 2.11, Example
 3.4, Proposition 3.9 in local coordinates and on products of smooth manifolds, and the exact
 dimensions of Corollary 4.9 for finite complexes and for the manifolds `ℝP²` and `ℂP²` paired
@@ -21,6 +21,7 @@ machine-readable form.
 | Remark 1.5 | `corollary_2_4_polynomial` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
 | Theorem 1.7(a), generic smooth coupled embeddings | `theorem_1_7_a` | [`Theorem17a.lean`](CoupledEmbeddability/Theorem17a.lean) |
 | Theorem 1.7(a), decomposition-based embeddings | `theorem_1_7_a_decomposition` | [`Theorem17a.lean`](CoupledEmbeddability/Theorem17a.lean) |
+| Theorem 1.7(b) | `theorem_1_7_b` | [`Theorem17b.lean`](CoupledEmbeddability/Theorem17b.lean) |
 | Theorem 1.9, universal minimum | `theorem_1_9`, `theorem_1_9_embedding`, `theorem_1_9_upper` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean) |
 | Theorem 1.9, simplex skeleta | `theorem_1_9_skeleton`, `theorem_1_9_skeleton_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
 | Theorem 1.9, skeleton and triple join | `theorem_1_9_mixed`, `theorem_1_9_mixed_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
@@ -55,8 +56,7 @@ machine-readable form.
 | Corollary 4.9(5), six-vertex complex | `corollary_4_9_5`, `corollary_4_9_5_lower` | [`Sharp.lean`](CoupledEmbeddability/Sharp.lean), [`Bounds.lean`](CoupledEmbeddability/Bounds.lean) |
 
 **Not formalized:** Problems 1.2, 1.3, 1.4 and 1.8, which are questions; Remark 1.6, which cites
-an embedding `ℝP² × ℝP³ → ℝ⁷` of Akhmetiev–Repovš–Skopenkov; Theorem 1.7(b), which needs the
-strong Whitney embedding theorem; Remark 2.8, which cites a nonsingular
+an embedding `ℝP² × ℝP³ → ℝ⁷` of Akhmetiev–Repovš–Skopenkov; Remark 2.8, which cites a nonsingular
 biskew map of Gitler–Lam; in Section 3, Theorem 3.1, a multijet transversality theorem for smooth
 maps, and Remark 3.2, which applies it; Problem 3.3, a question; Theorem 3.5, a cited theorem of
 Haefliger on smooth embeddings; Conjecture 3.6.
@@ -165,6 +165,12 @@ which agrees with the strong Whitney topology for the compact source `M × N`. T
 Sard's theorem directly to scalar bump perturbations of the rectangular difference. It uses the
 equation-based notion described above. The decomposition-based embeddings also form a residual
 set by `theorem_1_7_a_decomposition`.
+
+**Theorem 1.7(b).** The dimensions are positive, `1 ≤ p` and `1 ≤ q`; confirmed by the author
+(2026-12-18). The manifolds are encoded as for Theorem 1.7(a). The proof composes continuous
+injections `M → ℝ^{2p}` and `N → ℝ^{2q}` with a nonsingular bilinear map from complex polynomial
+multiplication, as printed. The injections come from the library's strong Whitney embedding
+theorem up to smoothness, `TopComb.StrongWhitney.exists_continuous_injective_two_mul`.
 
 **Theorem 1.9.** `theorem_1_9` and `theorem_1_9_embedding` quantify over finite complexes of
 dimensions at most `p` and `q`. This convention is confirmed by the author.

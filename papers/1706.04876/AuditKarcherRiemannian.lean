@@ -3,6 +3,10 @@ module
 import MetricReconstruction.KarcherRiemannian
 import MetricReconstruction.KarcherRipsReconstruction
 import MetricReconstruction.KarcherEndpointRanges
+import MetricReconstruction.KarcherRadialProjection
+import MetricReconstruction.KarcherSupportRangeFlatTorus
+import MetricReconstruction.KarcherHemisphere
+import MetricReconstruction.KarcherHemisphereRips
 
 /-! Statements and transitive axioms for the Riemannian reconstruction theorems. -/
 
@@ -311,3 +315,263 @@ info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_mul_le_
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_mul_le_pi_div_three
+
+#check MetricReconstruction.exists_radial_projection_dist_lt_of_five_quarters_le_convexityRadius
+/--
+info: 'MetricReconstruction.exists_radial_projection_dist_lt_of_five_quarters_le_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.exists_radial_projection_dist_lt_of_five_quarters_le_convexityRadius
+
+#check MetricReconstruction.mem_closedBall_of_karcherMinimizer_of_five_quarters_le_convexityRadius
+/--
+info: 'MetricReconstruction.mem_closedBall_of_karcherMinimizer_of_five_quarters_le_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.mem_closedBall_of_karcherMinimizer_of_five_quarters_le_convexityRadius
+
+#check MetricReconstruction.existsUnique_karcherMean_riemannian_closedBall_of_five_quarters_le_convexityRadius
+/--
+info: 'MetricReconstruction.existsUnique_karcherMean_riemannian_closedBall_of_five_quarters_le_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.existsUnique_karcherMean_riemannian_closedBall_of_five_quarters_le_convexityRadius
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLe_of_five_quarters_le_convexityRadius
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLe_of_five_quarters_le_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLe_of_five_quarters_le_convexityRadius
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLt_of_five_quarters_le_convexityRadius
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLt_of_five_quarters_le_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLt_of_five_quarters_le_convexityRadius
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_five_quarters_le_convexityRadius
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_five_quarters_le_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_five_quarters_le_convexityRadius
+
+#check MetricReconstruction.existsUnique_karcherMean_riemannian_closedBall_of_localizedMinimizers
+/--
+info: 'MetricReconstruction.existsUnique_karcherMean_riemannian_closedBall_of_localizedMinimizers' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.existsUnique_karcherMean_riemannian_closedBall_of_localizedMinimizers
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLe_of_localizedMinimizers
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLe_of_localizedMinimizers' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLe_of_localizedMinimizers
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLt_of_localizedMinimizers
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLt_of_localizedMinimizers' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLt_of_localizedMinimizers
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_localizedMinimizers
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_localizedMinimizers' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_localizedMinimizers
+
+#check MetricReconstruction.exists_inward_point_dist_lt_of_lt_convexityRadius
+
+/--
+info: 'MetricReconstruction.exists_inward_point_dist_lt_of_lt_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.exists_inward_point_dist_lt_of_lt_convexityRadius
+
+#check MetricReconstruction.mem_closedBall_of_karcherMinimizer_of_lt_convexityRadius
+
+/--
+info: 'MetricReconstruction.mem_closedBall_of_karcherMinimizer_of_lt_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.mem_closedBall_of_karcherMinimizer_of_lt_convexityRadius
+
+#check MetricReconstruction.existsUnique_karcherMean_riemannian_closedBall_of_lt_convexityRadius
+
+/--
+info: 'MetricReconstruction.existsUnique_karcherMean_riemannian_closedBall_of_lt_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.existsUnique_karcherMean_riemannian_closedBall_of_lt_convexityRadius
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLe_of_lt_convexityRadius
+
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLe_of_lt_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLe_of_lt_convexityRadius
+
+#check MetricReconstruction.unique_karcherMean_mem_openBall_of_le_convexityRadius
+
+/--
+info: 'MetricReconstruction.unique_karcherMean_mem_openBall_of_le_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.unique_karcherMean_mem_openBall_of_le_convexityRadius
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLt_of_le_convexityRadius
+
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLt_of_le_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLt_of_le_convexityRadius
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_le_convexityRadius
+
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_le_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_le_convexityRadius
+
+#check MetricReconstruction.exists_karcherMinimizer_outside_closedBall_at_convexityRadius_flatTorus
+
+/--
+info: 'MetricReconstruction.exists_karcherMinimizer_outside_closedBall_at_convexityRadius_flatTorus' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.exists_karcherMinimizer_outside_closedBall_at_convexityRadius_flatTorus
+
+#check MetricReconstruction.exists_nonunique_karcherMean_cechLe_at_convexityRadius_flatTorus
+
+/--
+info: 'MetricReconstruction.exists_nonunique_karcherMean_cechLe_at_convexityRadius_flatTorus' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.exists_nonunique_karcherMean_cechLe_at_convexityRadius_flatTorus
+
+#check MetricReconstruction.karcherFun_cos_gap_of_lt_convexityRadius
+
+/--
+info: 'MetricReconstruction.karcherFun_cos_gap_of_lt_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherFun_cos_gap_of_lt_convexityRadius
+
+#check MetricReconstruction.karcherFun_sq_gap_of_lt_convexityRadius
+
+/--
+info: 'MetricReconstruction.karcherFun_sq_gap_of_lt_convexityRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherFun_sq_gap_of_lt_convexityRadius
+
+#check MetricReconstruction.existsUnique_karcherMean_riemannian_closedBall_of_lt_hemisphereRadius
+
+/--
+info: 'MetricReconstruction.existsUnique_karcherMean_riemannian_closedBall_of_lt_hemisphereRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.existsUnique_karcherMean_riemannian_closedBall_of_lt_hemisphereRadius
+
+#check MetricReconstruction.unique_karcherMean_mem_openBall_of_le_hemisphereRadius
+
+/--
+info: 'MetricReconstruction.unique_karcherMean_mem_openBall_of_le_hemisphereRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.unique_karcherMean_mem_openBall_of_le_hemisphereRadius
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLe_of_lt_hemisphereRadius
+
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLe_of_lt_hemisphereRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLe_of_lt_hemisphereRadius
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLt_of_le_hemisphereRadius
+
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLt_of_le_hemisphereRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_cechLt_of_le_hemisphereRadius
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_le_hemisphereRadius
+
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_le_hemisphereRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_ballCover_of_le_hemisphereRadius
+
+#check MetricReconstruction.exists_tendsto_openSupportBall_of_support_diam_le_hemisphereRadius
+
+/--
+info: 'MetricReconstruction.exists_tendsto_openSupportBall_of_support_diam_le_hemisphereRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.exists_tendsto_openSupportBall_of_support_diam_le_hemisphereRadius
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_le_hemisphereRadius
+
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_le_hemisphereRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_le_hemisphereRadius
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_le_hemisphereRadius
+
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_le_hemisphereRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_le_hemisphereRadius
+
+#check MetricReconstruction.karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_lt_hemisphereRadius
+
+/--
+info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_lt_hemisphereRadius' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_lt_hemisphereRadius

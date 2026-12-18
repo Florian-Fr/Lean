@@ -11,7 +11,10 @@ import TransversalEquipartitions.Convex
 import TransversalEquipartitions.TwoRadonPairs
 import TransversalEquipartitions.Measures
 import TransversalEquipartitions.NonfreeHomotopy
+import TransversalEquipartitions.LowDimensions
+import TransversalEquipartitions.ZeroFree
 import TransversalEquipartitions.DegreeComputations
+import TransversalEquipartitions.Theorem64
 import TransversalEquipartitions.Proposition65
 import TransversalEquipartitions.Proposition66
 import TransversalEquipartitions.TransverseHomotopyCutoff
@@ -708,6 +711,60 @@ info: 'TopComb.exists_radonPairs_of_admissibleOdd' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.exists_radonPairs_of_admissibleOdd
 
+#check TransversalEquipartitions.theorem_6_4
+
+/--
+info: 'TransversalEquipartitions.theorem_6_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.theorem_6_4
+
+#check TransversalEquipartitions.mem_joinNonFreePart_iff
+
+/--
+info: 'TransversalEquipartitions.mem_joinNonFreePart_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.mem_joinNonFreePart_iff
+
+#check TransversalEquipartitions.card_joinCW_topCells
+
+/--
+info: 'TransversalEquipartitions.card_joinCW_topCells' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.card_joinCW_topCells
+
+#check TransversalEquipartitions.joinSubcomplex_cell_dim_le
+
+/--
+info: 'TransversalEquipartitions.joinSubcomplex_cell_dim_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.joinSubcomplex_cell_dim_le
+
+#check TransversalEquipartitions.joinSubcomplex_has_top_cell
+
+/--
+info: 'TransversalEquipartitions.joinSubcomplex_has_top_cell' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.joinSubcomplex_has_top_cell
+
+#check TransversalEquipartitions.joinCWSkeleton_eq_joinSkeleton
+
+/--
+info: 'TransversalEquipartitions.joinCWSkeleton_eq_joinSkeleton' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.joinCWSkeleton_eq_joinSkeleton
+
 #check TransversalEquipartitions.proposition_6_5
 
 /--
@@ -815,3 +872,138 @@ info: 'TransversalEquipartitions.proposition_6_7_of_proposition_6_6' depends on 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TransversalEquipartitions.proposition_6_7_of_proposition_6_6
+
+#check TransversalEquipartitions.ProductHomotopicOn.diag
+
+/--
+info: 'TransversalEquipartitions.ProductHomotopicOn.diag' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.ProductHomotopicOn.diag
+
+#check TransversalEquipartitions.ProductHomotopic.diag
+
+/--
+info: 'TransversalEquipartitions.ProductHomotopic.diag' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.ProductHomotopic.diag
+
+#check TransversalEquipartitions.JoinHomotopicOn.diag
+
+/--
+info: 'TransversalEquipartitions.JoinHomotopicOn.diag' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.JoinHomotopicOn.diag
+
+#check TransversalEquipartitions.JoinHomotopic.diag
+
+/--
+info: 'TransversalEquipartitions.JoinHomotopic.diag' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.JoinHomotopic.diag
+
+#check TransversalEquipartitions.diagonal_coordinates
+
+/--
+info: 'TransversalEquipartitions.diagonal_coordinates' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.diagonal_coordinates
+
+#check TransversalEquipartitions.realize_diagonal
+
+/--
+info: 'TransversalEquipartitions.realize_diagonal' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.realize_diagonal
+
+#check TransversalEquipartitions.loopParity
+
+/--
+info: 'TransversalEquipartitions.loopParity' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.loopParity
+
+#check TransversalEquipartitions.circle_loop
+
+/--
+info: 'TransversalEquipartitions.circle_loop' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.circle_loop
+
+#check TransversalEquipartitions.DiagonalPath.distinct_classes
+
+/--
+info: 'TransversalEquipartitions.DiagonalPath.distinct_classes' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.DiagonalPath.distinct_classes
+
+#check TransversalEquipartitions.separated_maps_of_eq
+
+/--
+info: 'TransversalEquipartitions.separated_maps_of_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.separated_maps_of_eq
+
+#check TransversalEquipartitions.counterexample_5_3
+
+/--
+info: 'TransversalEquipartitions.counterexample_5_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.counterexample_5_3
+
+#check TransversalEquipartitions.counterexample_5_4_6_2
+
+/--
+info: 'TransversalEquipartitions.counterexample_5_4_6_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.counterexample_5_4_6_2
+
+#check TransversalEquipartitions.counterexample_6_3
+
+/--
+info: 'TransversalEquipartitions.counterexample_6_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.counterexample_6_3
+
+#check TransversalEquipartitions.exists_zero_free_two
+
+/--
+info: 'TransversalEquipartitions.exists_zero_free_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.exists_zero_free_two
+
+#check TransversalEquipartitions.counterexample_6_5
+
+/--
+info: 'TransversalEquipartitions.counterexample_6_5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TransversalEquipartitions.counterexample_6_5

@@ -6,6 +6,9 @@ public import TopComb.Nerve.PartitionNerve
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Segment
 
 import Mathlib.Topology.EMetricSpace.Paracompact
+import MetricReconstruction.KarcherHemisphereRips
+import MetricReconstruction.LatschevHemisphere
+import MetricReconstruction.LatschevHemisphereGeometry
 
 @[expose] public section
 
@@ -147,58 +150,29 @@ private def ripsSubdivisionMap_lt {Y Z : Type*} [MetricSpace Y] [MetricSpace Z]
 
 variable [MeasurableSpace M] [BorelSpace M]
 
-/-- An arbitrary metric space sufficiently close to a compact Riemannian manifold
-has a closed Rips realization homotopy equivalent to the manifold. The
-distortion bound is uniform over the scale band. -/
-theorem closedRips_realization_reconstruction {κ R : ℝ} (hκ : 0 < κ)
-    (hK : SectionalCurvatureLE I M κ) (hR : 0 < R)
-    (hρR : ENNReal.ofReal (3 * R) < convexityRadius M) (hsmallR : √κ * (2 * R) ≤ 1 / 2) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ {r : ℝ} (hrlow : R / 2 < r), r ≤ R →
-      ∀ (Y : Type*) [MetricSpace Y],
-      ∀ {S : Set (M × Y)}, IsCorrespondence S → edistortion S < ENNReal.ofReal ε →
-        Nonempty (Realization (vietorisRipsLeComplex Y ((half_pos hR).trans hrlow).le) ≃ₕ M) := by
+private theorem closedRips_realization_reconstruction_of_circumradius_bound
+    {Y : Type*} [MetricSpace Y] {κ r ε δ s : ℝ} (hκ : 0 < κ)
+    (hK : SectionalCurvatureLE I M κ) (hr : 0 < r) (hε : 0 < ε)
+    (hεr : 3 * ε ≤ r) (hεδ : ε < δ) (hεs : ε ≤ s) (hsr : s + 2 * ε ≤ r)
+    (hσρ : ENNReal.ofReal s ≤ convexityRadius M) (hsκ : √κ * s ≤ π / 2)
+    (hbound : ∀ {A : Set M}, A.Finite → A.Nonempty → diam A ≤ r + ε → circumradius A < s)
+    (hhom : ∀ a : C(M, M), (∀ x, dist x (a x) < δ) → (ContinuousMap.id M).Homotopic a)
+    {S : Set (M × Y)} (hS : IsCorrespondence S) (hdS : edistortion S < ENNReal.ofReal ε) :
+    ∃ e : Realization (vietorisRipsLeComplex Y hr.le) ≃ₕ M,
+      ∀ x y, y ∈ (e.invFun x).1.support → ∃ z, (z, y) ∈ S ∧ dist z x < ε := by
   classical
-  obtain ⟨δ, hδ, hhom⟩ := exists_pos_homotopic_id_of_dist_lt (I := I) (M := M)
-  let ε := min δ (R / 64) / 2
-  have hε : 0 < ε := half_pos (lt_min hδ (by positivity))
-  have hεδ : ε < δ := by
-    have h := min_le_left δ (R / 64)
-    dsimp [ε]
-    linarith
-  refine ⟨ε, hε, fun {r} hlow hupp Y _ S hS hdS => ?_⟩
-  have hr : 0 < r := by linarith
-  have hεr : ε < r / 32 := by
-    have h := min_le_right δ (R / 64)
-    dsimp [ε]
-    linarith
-  have hρ := (ENNReal.ofReal_le_ofReal (by linarith : 3 * r ≤ 3 * R)).trans_lt hρR
-  have hsmall := (mul_le_mul_of_nonneg_left (by linarith : 2 * r ≤ 2 * R)
-    (sqrt_nonneg κ)).trans hsmallR
-  let s := 7 / 8 * r
-  have hs₀ : 0 < s := by dsimp [s]; positivity
-  have hsr : s + 2 * ε ≤ r := by dsimp [s]; linarith
-  have hscale := (ENNReal.ofReal_le_ofReal (by linarith : r + ε ≤ 3 * r)).trans_lt hρ
-  have hscale' := (mul_le_mul_of_nonneg_left (by linarith : r + ε ≤ 2 * r)
-    (sqrt_nonneg κ)).trans hsmall
-  have hsle : 3 * s ≤ 3 * r := by dsimp [s]; linarith
-  have hσρ := (ENNReal.ofReal_le_ofReal hsle).trans_lt hρ
-  have hsκ : √κ * (2 * s) ≤ π / 2 :=
-    ((mul_le_mul_of_nonneg_left (show 2 * s ≤ 2 * r by dsimp [s]; linarith)
-      (sqrt_nonneg κ)).trans hsmall).trans (by linarith [two_le_pi])
-  have hs : 3 / 4 * (r + ε) < s := by dsimp [s]; linarith
-  have hερ := (ENNReal.ofReal_le_ofReal (by linarith : 3 * ε ≤ 3 * r)).trans_lt hρ
-  have hεκ : √κ * (2 * ε) ≤ π / 2 :=
-    ((mul_le_mul_of_nonneg_left (by linarith : 2 * ε ≤ 2 * r)
-      (sqrt_nonneg κ)).trans hsmall).trans (by linarith [two_le_pi])
+  have hs₀ : 0 < s := hε.trans_le hεs
+  have hερ := (ENNReal.ofReal_le_ofReal hεs).trans hσρ
+  have hεκ := (mul_le_mul_of_nonneg_left hεs (sqrt_nonneg κ)).trans hsκ
   have hb {x x' : M} {y y' : Y} (h₁ : (x, y) ∈ S) (h₂ : (x', y') ∈ S) :
       |dist x x' - dist y y'| < ε := by
     apply (ENNReal.ofReal_lt_ofReal_iff hε).mp
     rw [← Real.dist_eq, ← edist_dist]
     exact (edist_dist_le_edistortion h₁ h₂).trans_lt hdS
   choose f hf using hS.exists_left
-  obtain ⟨i, hi⟩ := exists_ripsRealizationPartitionSection (r := r) hε (by linarith) hS hdS f hf
-  obtain ⟨c, g, hgc, hcc, _, hcn, hgy, hgn⟩ :=
-    exists_nested_rips_face_centers hκ hK hε hscale hscale' hσρ hsκ hs hS hdS f hf
+  obtain ⟨i, hi⟩ := exists_ripsRealizationPartitionSection (r := r) hε hεr hS hdS f hf
+  obtain ⟨c, g, hgc, hcc, hcn, hgy, hgn⟩ :=
+    exists_nested_rips_face_centers_of_circumradius_bound hκ hK hε hσρ hsκ hbound hS hdS f hf
   let K := vietorisRipsLeComplex Y hr.le
   let T := vietorisRipsLtComplex M hs₀
   let D := ripsFaceSubdivision Y r
@@ -217,8 +191,7 @@ theorem closedRips_realization_reconstruction {κ R : ℝ} (hκ : 0 < κ)
   let Q := toT.comp (cMap.realizationMap (K := D) (L := T))
   let G := gMap.realizationMap (K := D) (L := K)
   obtain ⟨eM, heM, _⟩ :=
-    karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_support_diam_lt hκ hs₀ hK
-      ((ENNReal.ofReal_le_ofReal (by linarith : s ≤ 3 * s)).trans_lt hσρ) hsκ
+    karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_le_hemisphereRadius hκ hs₀ hK hσρ hsκ
   let p := eM.toFun.comp Q
   let P := p.comp eInv
   have hQ (u : Realization D) : (Q u).1.weights.support = u.1.support.image c :=
@@ -238,10 +211,11 @@ theorem closedRips_realization_reconstruction {κ R : ℝ} (hκ : 0 < κ)
       have hca : c σ ∈ (Q u).1.weights.support := by
         rw [hQ]
         exact Finset.mem_image_of_mem c hσ
-      have hdpc : dist (p u) (c σ) < s :=
-        mem_ball.mp (mem_ball_of_karcherMinimizer_of_support_diam_lt hκ hK
-          ((ENNReal.ofReal_le_ofReal (by linarith : s ≤ 3 * s)).trans_lt hσρ) hsκ
-          (Q u).2.2 hca ((isFrechetBarycenter_two_iff _ _).mp (heM (Q u))))
+      have hball (a : M) (ha : a ∈ (Q u).1.weights.support) : a ∈ ball (c σ) s :=
+        mem_ball.mpr ((Q u).2.2 a ha (c σ) hca)
+      have hdpc : dist (p u) (c σ) < s := mem_ball.mp
+        ((unique_karcherMean_mem_openBall_of_le_hemisphereRadius hκ hK hσρ hsκ hball).2
+          (p u) (heM (Q u)))
       linarith [dist_triangle (f a) (p u) (c σ), hi (p u) a ha,
         (abs_lt.mp (hb (hf a) (hgc σ))).1]
     refine ⟨(show (i (p u)).1.support ∈ vietorisRipsLe Y r from support_mem K (i (p u))).1.mono
@@ -284,13 +258,171 @@ theorem closedRips_realization_reconstruction {κ R : ℝ} (hκ : 0 < κ)
       have hA : (f '' (σ.val : Set Y)).Finite := σ.val.finite_toSet.image f
       have hne : (f '' (σ.val : Set Y)).Nonempty :=
         (Finset.coe_nonempty.mpr σ.property.1).image f
-      refine mem_ball_of_isCircumcenter hκ hK hερ hεκ hA hne ?_ (hcc σ)
+      refine mem_ball_of_isCircumcenter_of_le_hemisphereRadius hκ hK hερ hεκ
+        hA.isCompact hne ?_ (hcc σ)
       rintro _ ⟨y, hy, rfl⟩
       exact hi x y (hτ' ▸ hτ σ hσ hy)
     rw [dist_comm]
-    exact (mem_ball.mp (mem_ball_of_karcherMinimizer_of_sectionalCurvatureLE hκ hK hερ hεκ
-      hloc ((isFrechetBarycenter_two_iff _ _).mp (heM (Q u))))).trans hεδ
-  exact ⟨⟨P, i, hleft, hright⟩⟩
+    exact (mem_ball.mp ((unique_karcherMean_mem_openBall_of_le_hemisphereRadius
+      hκ hK hερ hεκ hloc).2 (p u) (heM (Q u)))).trans hεδ
+  exact ⟨⟨P, i, hleft, hright⟩, fun x y hy => ⟨f y, hf y, hi x y hy⟩⟩
+
+/-- An arbitrary metric space sufficiently close to a compact Riemannian manifold
+has a closed Rips realization homotopy equivalent to the manifold. The
+distortion bound is uniform over the scale band. -/
+theorem closedRips_realization_reconstruction {κ R : ℝ} (hκ : 0 < κ)
+    (hK : SectionalCurvatureLE I M κ) (hR : 0 < R)
+    (hρR : ENNReal.ofReal (3 * R) < convexityRadius M) (hsmallR : √κ * (2 * R) ≤ 1 / 2) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ {r : ℝ} (hrlow : R / 2 < r), r ≤ R →
+      ∀ (Y : Type*) [MetricSpace Y],
+      ∀ {S : Set (M × Y)}, IsCorrespondence S → edistortion S < ENNReal.ofReal ε →
+        Nonempty (Realization (vietorisRipsLeComplex Y ((half_pos hR).trans hrlow).le) ≃ₕ M) := by
+  classical
+  obtain ⟨δ, hδ, hhom⟩ := exists_pos_homotopic_id_of_dist_lt (I := I) (M := M)
+  let ε := min δ (R / 64) / 2
+  have hε : 0 < ε := half_pos (lt_min hδ (by positivity))
+  have hεδ : ε < δ := by
+    have h := min_le_left δ (R / 64)
+    dsimp [ε]
+    linarith
+  refine ⟨ε, hε, fun {r} hlow hupp Y _ S hS hdS => ?_⟩
+  have hr : 0 < r := by linarith
+  have hεr : ε < r / 32 := by
+    have h := min_le_right δ (R / 64)
+    dsimp [ε]
+    linarith
+  let s := 7 / 8 * r
+  have hsle : s ≤ r := by dsimp [s]; linarith
+  have hσρ : ENNReal.ofReal s ≤ convexityRadius M :=
+    (ENNReal.ofReal_le_ofReal (by linarith)).trans hρR.le
+  have hsκ : √κ * s ≤ π / 2 :=
+    ((mul_le_mul_of_nonneg_left (by linarith) (sqrt_nonneg κ)).trans hsmallR).trans
+      (by linarith [two_le_pi])
+  refine (closedRips_realization_reconstruction_of_circumradius_bound hκ hK hr hε
+    (by linarith) hεδ (by dsimp [s]; linarith) (by dsimp [s]; linarith)
+    hσρ hsκ ?_ hhom hS hdS).nonempty
+  intro A hA hne hAd
+  have hR := circumradius_le_three_quarters_diam_of_small_curvature hκ hK hA.isCompact hne
+    ((ENNReal.ofReal_le_ofReal (by linarith)).trans_lt hρR)
+    ((mul_le_mul_of_nonneg_left (by linarith) (sqrt_nonneg κ)).trans hsmallR)
+  dsimp [s]
+  linarith
+
+/-- The inverse of the ordinary closed Rips reconstruction is supported on vertices
+that correspond to manifold points within the distortion threshold of its argument. -/
+theorem closedRips_realization_reconstruction_with_local_section_of_lt_hemisphereRadius
+    {κ R : ℝ} (hκ : 0 < κ) (hK : SectionalCurvatureLE I M κ) (hR : 0 < R)
+    (hρR : ENNReal.ofReal R < convexityRadius M) (hRκ : √κ * R < π / 2) :
+    ∃ ε : ℝ, 0 < ε ∧ ε < R / 8 ∧ ∀ {r : ℝ} (hrlow : R / 2 < r), r ≤ R →
+      ∀ (Y : Type*) [MetricSpace Y],
+      ∀ {S : Set (M × Y)}, IsCorrespondence S → edistortion S < ENNReal.ofReal ε →
+        ∃ e : Realization (vietorisRipsLeComplex Y ((half_pos hR).trans hrlow).le) ≃ₕ M,
+          ∀ x y, y ∈ (e.invFun x).1.support → ∃ z, (z, y) ∈ S ∧ dist z x < ε := by
+  have hk := sqrt_pos.mpr hκ
+  obtain ⟨d₀, -, hRd₀, hd₀ρ⟩ := ENNReal.lt_iff_exists_real_btwn.mp hρR
+  let d := min d₀ (π / (2 * √κ))
+  have hRd : R < d := lt_min (ENNReal.ofReal_lt_ofReal_iff'.mp hRd₀).1 (by
+    apply (lt_div_iff₀ (show 0 < 2 * √κ by positivity)).2
+    nlinarith)
+  have hdρ : ENNReal.ofReal d < convexityRadius M :=
+    (ENNReal.ofReal_le_ofReal (min_le_left _ _)).trans_lt hd₀ρ
+  have hdκ : √κ * d ≤ π / 2 := by
+    calc
+      √κ * d ≤ √κ * (π / (2 * √κ)) := mul_le_mul_of_nonneg_left (min_le_right _ _) hk.le
+      _ = π / 2 := by field_simp
+  obtain ⟨q, hq, hJ⟩ :=
+    exists_uniform_circumradius_factor_of_le_hemisphereDiameter hκ hK (hR.trans hRd).le hdκ
+  obtain ⟨δ, hδ, hhom⟩ := exists_pos_homotopic_id_of_dist_lt (I := I) (M := M)
+  let margin := min (d - R) ((1 - q) * R / 8)
+  let cutoff := min δ (min (R / 8) margin)
+  let ε := cutoff / 2
+  have hcut : 0 < cutoff := by
+    dsimp [cutoff, margin]
+    have := sub_pos.mpr hRd
+    have := sub_pos.mpr hq.2
+    positivity
+  have hε : 0 < ε := half_pos hcut
+  have hεcut : ε < cutoff := half_lt_self hcut
+  have hεδ : ε < δ := hεcut.trans_le (min_le_left _ _)
+  have hεscale : ε < min (R / 8) margin := hεcut.trans_le (min_le_right _ _)
+  have hεR : ε < R / 8 := hεscale.trans_le (min_le_left _ _)
+  have hεmargin : ε < margin := hεscale.trans_le (min_le_right _ _)
+  have hεd : ε < d - R := hεmargin.trans_le (min_le_left _ _)
+  have hεq : ε < (1 - q) * R / 8 := hεmargin.trans_le (min_le_right _ _)
+  refine ⟨ε, hε, hεR, fun {r} hlow hupp Y _ _ hS hdS => ?_⟩
+  have hr : 0 < r := (half_pos hR).trans hlow
+  let s := (q * r + r) / 2
+  have hqr : q * r < r := by nlinarith [hq.2]
+  have hsle : s ≤ r := by dsimp [s]; linarith
+  have hδε : r + ε ≤ d := by linarith
+  have hqmargin : 2 * ε < (1 - q) * r / 2 := by
+    have h := mul_le_mul_of_nonneg_left hlow.le (sub_nonneg.mpr hq.2.le)
+    nlinarith
+  have hsr : s + 2 * ε ≤ r := by dsimp [s]; linarith
+  have hσρ : ENNReal.ofReal s ≤ convexityRadius M :=
+    (ENNReal.ofReal_le_ofReal (by linarith)).trans hρR.le
+  have hsκ : √κ * s ≤ π / 2 :=
+    ((mul_le_mul_of_nonneg_left (by linarith) hk.le).trans hRκ.le)
+  refine closedRips_realization_reconstruction_of_circumradius_bound hκ hK hr hε
+    (by linarith) hεδ (by dsimp [s]; nlinarith [mul_nonneg hq.1.le hr.le])
+    hsr hσρ hsκ ?_ hhom hS hdS
+  intro A hA hne hAd
+  have hAd' := hAd.trans hδε
+  have hR_A := hJ hA.isCompact hne ((ENNReal.ofReal_le_ofReal hAd').trans_lt hdρ) hAd'
+  have hAq : q * diam A ≤ q * (r + ε) := mul_le_mul_of_nonneg_left hAd hq.1.le
+  have hqε : q * ε ≤ ε := by nlinarith [mul_le_mul_of_nonneg_right hq.2.le hε.le]
+  dsimp [s]
+  linarith
+
+/-- The ordinary closed Rips realization of a sufficiently close metric approximant
+reconstructs the compact Riemannian manifold below the convexity and hemisphere radii.
+A single distortion bound works on the scale band `(R / 2, R]`. -/
+theorem closedRips_realization_reconstruction_of_lt_hemisphereRadius
+    {κ R : ℝ} (hκ : 0 < κ) (hK : SectionalCurvatureLE I M κ) (hR : 0 < R)
+    (hρR : ENNReal.ofReal R < convexityRadius M) (hRκ : √κ * R < π / 2) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ {r : ℝ} (hrlow : R / 2 < r), r ≤ R →
+      ∀ (Y : Type*) [MetricSpace Y],
+      ∀ {S : Set (M × Y)}, IsCorrespondence S → edistortion S < ENNReal.ofReal ε →
+        Nonempty (Realization (vietorisRipsLeComplex Y ((half_pos hR).trans hrlow).le) ≃ₕ M) := by
+  obtain ⟨ε, hε, -, hrec⟩ :=
+    closedRips_realization_reconstruction_with_local_section_of_lt_hemisphereRadius hκ hK hR hρR hRκ
+  exact ⟨ε, hε, fun hrlow hupp Y _ _ hS hdS => (hrec hrlow hupp Y hS hdS).nonempty⟩
+
+/-- Sufficiently close approximants in extended Gromov–Hausdorff distance have
+ordinary closed Rips realizations of the manifold's homotopy type throughout
+the scale band `(R / 2, R]`. -/
+theorem corollary_6_8_closedRealization_of_correspondenceEGHDist_of_lt_hemisphereRadius
+    {κ R : ℝ} (hκ : 0 < κ) (hK : SectionalCurvatureLE I M κ) (hR : 0 < R)
+    (hρR : ENNReal.ofReal R < convexityRadius M) (hRκ : √κ * R < π / 2) :
+    ∃ η : ℝ, 0 < η ∧ ∀ {r : ℝ} (hrlow : R / 2 < r), r ≤ R →
+      ∀ (Y : Type*) [MetricSpace Y], correspondenceEGHDist M Y < ENNReal.ofReal η →
+        Nonempty (Realization (vietorisRipsLeComplex Y ((half_pos hR).trans hrlow).le) ≃ₕ M) := by
+  obtain ⟨ε, hε, hrec⟩ :=
+    closedRips_realization_reconstruction_of_lt_hemisphereRadius hκ hK hR hρR hRκ
+  refine ⟨ε / 2, half_pos hε, fun {r} hlow hupp Y _ hGH => ?_⟩
+  rw [correspondenceEGHDist_def,
+    ENNReal.div_lt_iff (Or.inl two_ne_zero) (Or.inl ENNReal.ofNat_ne_top),
+    ← ENNReal.ofReal_ofNat 2, ← ENNReal.ofReal_mul (half_pos hε).le,
+    div_mul_cancel₀ _ (by norm_num : (2 : ℝ) ≠ 0)] at hGH
+  obtain ⟨S, hS⟩ := iInf_lt_iff.mp hGH
+  obtain ⟨hS', hSd⟩ := iInf_lt_iff.mp hS
+  exact hrec hlow hupp Y hS' hSd
+
+/-- Nonempty compact approximants sufficiently close in Gromov–Hausdorff distance
+reconstruct the compact Riemannian manifold by their ordinary closed Rips realizations
+throughout the scale band `(R / 2, R]`. -/
+theorem corollary_6_8_closedRealization_of_ghDist_of_lt_hemisphereRadius
+    [Nonempty M] {κ R : ℝ} (hκ : 0 < κ) (hK : SectionalCurvatureLE I M κ) (hR : 0 < R)
+    (hρR : ENNReal.ofReal R < convexityRadius M) (hRκ : √κ * R < π / 2) :
+    ∃ η : ℝ, 0 < η ∧ ∀ {r : ℝ} (hrlow : R / 2 < r), r ≤ R →
+      ∀ (Y : Type*) [MetricSpace Y] [CompactSpace Y] [Nonempty Y],
+        GromovHausdorff.ghDist M Y < η →
+        Nonempty (Realization (vietorisRipsLeComplex Y ((half_pos hR).trans hrlow).le) ≃ₕ M) := by
+  obtain ⟨η, hη, hrec⟩ :=
+    corollary_6_8_closedRealization_of_correspondenceEGHDist_of_lt_hemisphereRadius hκ hK hR hρR hRκ
+  refine ⟨η, hη, fun {r} hlow hupp Y _ _ _ hGH => hrec hlow hupp Y ?_⟩
+  rw [GromovHausdorff.correspondenceEGHDist_eq_ofReal_ghDist]
+  exact (ENNReal.ofReal_lt_ofReal_iff hη).mpr hGH
 
 /-- Small-distortion approximations by discrete metric spaces have metric Rips
 thickenings homotopy equivalent to the compact Riemannian manifold. -/

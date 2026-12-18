@@ -178,3 +178,12 @@ info: 'UnitSphereFib.lemma_2_3_of_linked' depends on axioms: [propext,
 /-- info: 'UnitSphereFib.lemma_3_2_c' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms UnitSphereFib.lemma_3_2_c
+
+
+#check UnitSphereFib.eq_zero_or_one_or_three_or_seven_of_isSkewFibration
+/--
+info: 'UnitSphereFib.eq_zero_or_one_or_three_or_seven_of_isSkewFibration' depends on axioms: [propext,
+  Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms UnitSphereFib.eq_zero_or_one_or_three_or_seven_of_isSkewFibration

@@ -9,9 +9,10 @@ Propositions 2.1, 2.2, 4.2 and 7.1, Lemma 3.1, Theorems 3.3, 4.1, 5.1 and 6.1, R
 3.4, the lower bound of Avis and Ramos and the passage from measures to finite point sets recalled
 in Section 1.1, the extension of Theorems 1.2, 1.5 and 1.6 to convex sets, Propositions 5.3
 and 6.2(b) with Remarks 5.4 and 6.3 for maps on the whole product, Propositions 5.3 and 6.2(a)
-with Remarks 5.4 and 6.3 for maps on the non-free part, and Propositions 6.5–6.7, in the ranges
-described under "Differences from the paper". It also formalizes Lemma 5.2 and the three degree
-computations in Section 5. Result numbers refer to arXiv v3.
+with Remarks 5.4 and 6.3 for maps on the non-free part, Theorem 6.4, and Propositions 6.5–6.7,
+in the ranges described under "Differences from the paper". It also formalizes Lemma 5.2 and
+the three degree computations in Section 5. Counterexamples at the excluded parameters appear
+under "Beyond the paper". Result numbers refer to arXiv v3.
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -66,6 +67,9 @@ in machine-readable form.
 | Proposition 6.2(a) | `proposition_6_2_a`, `TopComb.Dihedral.exists_joinHomotopy_nonFreePart` | [`NonfreeHomotopy.lean`](TransversalEquipartitions/NonfreeHomotopy.lean) |
 | Proposition 6.2, (a) and (b) | `proposition_6_2` | [`NonfreeHomotopy.lean`](TransversalEquipartitions/NonfreeHomotopy.lean) |
 | Remark 6.3 | `remark_6_3`, `remark_6_3_a` | [`NonfreeHomotopy.lean`](TransversalEquipartitions/NonfreeHomotopy.lean) |
+| Theorem 6.4, the dihedral CW structure of the join | `theorem_6_4` | [`Theorem64.lean`](TransversalEquipartitions/Theorem64.lean) |
+| The eight top cells and the `2n`-skeleton used in Proposition 6.5 | `card_joinCW_topCells`, `joinCWSkeleton_eq_joinSkeleton` | [`JoinCWCells.lean`](TransversalEquipartitions/JoinCWCells.lean) |
+| The non-free subcomplex has dimension `n` | `joinSubcomplex_cell_dim_le`, `joinSubcomplex_has_top_cell` | [`JoinCWNonfreeDim.lean`](TransversalEquipartitions/JoinCWNonfreeDim.lean) |
 | Proposition 6.5 | `proposition_6_5` | [`Proposition65.lean`](TransversalEquipartitions/Proposition65.lean) |
 | Proposition 6.5, shielded maps | `proposition_6_5_shielded` | [`Proposition65.lean`](TransversalEquipartitions/Proposition65.lean) |
 | Proposition 6.6 and the zero count following it | `proposition_6_6` | [`Proposition66.lean`](TransversalEquipartitions/Proposition66.lean) |
@@ -77,10 +81,8 @@ in machine-readable form.
 | Proposition 7.1 | `proposition_7_1`, `proposition_7_1_of_le` | [`TopReduction.lean`](TransversalEquipartitions/TopReduction.lean) |
 
 **Not formalized.** The general manifold form of Theorem 5.5 needs a version of the equivariant
-degree congruence for general actions. The cited Theorem 6.4 needs the full `D₄`-equivariant CW
-structure of the join. The remaining cases of Propositions 5.3, 6.2 and 6.5 and Remarks 5.4 and 6.3
-need the connectivity and parity arguments described under "Differences from the paper". The
-approximation from finite point sets to measures in Section 1.1 is unused by the formal proofs.
+degree congruence for general actions. The approximation from finite point sets to measures in
+Section 1.1 is unused by the formal proofs.
 
 ## Definitions
 
@@ -103,6 +105,10 @@ approximation from finite point sets to measures in Section 1.1 is unused by the
 | join `J(f)` of a map on `(Sⁿ)²` | `TopComb.Dihedral.joinMap` | [`Index/Dihedral/Join.lean`](../../lib/TopComb/Index/Dihedral/Join.lean) |
 | non-free part `(Sⁿ)^{*2}_{>1}` of the join | `TopComb.Dihedral.joinNonFreePart` | [`Index/Dihedral/NonfreePart.lean`](../../lib/TopComb/Index/Dihedral/NonfreePart.lean) |
 | `D_4`-homotopy of joins, nonzero on the non-free part | `TopComb.Dihedral.IsJoinHomotopy` | [`Index/Dihedral/HomotopyData.lean`](../../lib/TopComb/Index/Dihedral/HomotopyData.lean) |
+| Homotopies on the product and its non-free part | `ProductHomotopic`, `ProductHomotopicOn` | [`DiagonalDefs.lean`](TransversalEquipartitions/DiagonalDefs.lean) |
+| Homotopies on the join and its non-free part | `JoinHomotopic`, `JoinHomotopicOn` | [`DiagonalDefs.lean`](TransversalEquipartitions/DiagonalDefs.lean) |
+| Restriction to the diagonal | `diagRestriction`, `DiagHomotopic` | [`DiagonalDefs.lean`](TransversalEquipartitions/DiagonalDefs.lean) |
+| Maps in distinct homotopy classes | `HasSeparatedMaps` | [`LowDimensions.lean`](TransversalEquipartitions/LowDimensions.lean) |
 | `2c`-skeleton `[(S^c)^{*2}]^{(2c)}` of the join | `TopComb.Dihedral.joinSkeleton` | [`Index/Dihedral/JoinCount.lean`](../../lib/TopComb/Index/Dihedral/JoinCount.lean) |
 | zeros `J(G)^{-1}(0)` of the join | `TopComb.Dihedral.joinZeros` | [`Index/Dihedral/JoinCount.lean`](../../lib/TopComb/Index/Dihedral/JoinCount.lean) |
 | `Δ(m,k) ≤ c` and `Δ(m,k)` | `PointEquipartProp`, `pointDelta` | [`Piercing.lean`](TransversalEquipartitions/Piercing.lean) |
@@ -175,6 +181,13 @@ homotopy of `proposition_6_2_a` is continuous, `D_4`-equivariant and nonzero on
 the non-free part, and whose join agrees with its join on the non-free part of the join.
 `proposition_6_2` states parts (a) and (b) together.
 
+**Theorem 6.4.** `HyperplaneEOT.Strata.joinCW n 2` is the finite regular CW structure on the
+unit join sphere. The sign flips negate the corresponding factors, and the transposition
+switches the factors. The non-free subcomplex is the union of the
+two join axes and the two diagonals `z₁ = ±z₀`, intersected with the unit join sphere. The group
+acts freely on the other cells. The open cell `0 < z₀(0) < z₁(0)` generates all top cells, whose
+dimension is `2n + 1`.
+
 **Proposition 6.5.** Here `m = 2^s` and `c = 3·2^{s−1}`. The paper's map `G : (S^c)² → U₂^{⊕m}`
 is a pair `(f, g)` with `TopComb.Dihedral.IsD4Map f g`, `g` with values in `(ℝ^0)²`, and `J(G)` is
 `TopComb.Dihedral.joinMap f g` (see the previous paragraph); the factor 2 in its `W₂` coordinate
@@ -183,7 +196,7 @@ structure of Theorem 6.4 (Theorem 3.11 of arXiv:1509.02959) are the eight open s
 `{0 < ±x₀ < ±y₀}` and `{0 < ±y₀ < ±x₀}` of the join, where `x₀`, `y₀` are the first coordinates
 of `z₀`, `z₁`; they form one free orbit, and all other cells have dimension at most `2c`. The
 `2c`-skeleton is therefore the set `TopComb.Dihedral.joinSkeleton c` of points of the join with
-`x₀ y₀ (x₀² − y₀²) = 0`, and "non-vanishing on `[(S^c)^{*2}]^{(2c)}`" is non-vanishing there. The
+`x₀ y₀ (x₀² − y₀²) = 0` (`joinCWSkeleton_eq_joinSkeleton`). The
 zero set `J(G)^{-1}(0)` is `TopComb.Dihedral.joinZeros f g`, its number of points `Set.ncard`,
 and "local homeomorphism at each zero" is `IsLocalHomeomorphOn` for `J(G)` on the join
 `{z | jn z = 1}` with values in `W₂ ⊕ U₂^{⊕m}`, on the set of zeros.
@@ -243,41 +256,29 @@ equatorial fibre and the degree of the product with the identity on the normal f
 signs give residue `4` modulo `8` for the moment-curve reference of Lemma 5.2. For (5.3),
 the inclusion of the product of equators is nullhomotopic.
 
-**Propositions 5.3 and 6.2(b), Remarks 5.4 and 6.3.** The paper states Proposition 5.3 for
-`m ≥ 1`, and Remark 5.4, Proposition 6.2 and Remark 6.3 for `m ≥ 2`, with `c = ⌈3m/2⌉`; the
-homotopy is built cell by cell, using that `U^± ∖ {0}` is highly connected. In
-`proposition_5_3` and `remark_5_4` the maps are defined and `D_4`-equivariant on the whole product
-`(Sⁿ)²` and nonzero on its non-free part (`NonFree`), and the homotopy is defined and equivariant
-on the whole product and nonzero on the non-free part; the paper's maps in Proposition 5.3 and
-Remark 5.4 are defined on the non-free part only. The formal proof applies avoidance for the
-finite group to the linear homotopy in the swap-fixed part of the target, of dimension `2m + e`,
-which needs `N + 1 < 2m + e` for the domain `(Sᴺ)²` (`exists_nonfree_homotopy`). With this
-dimension count, `proposition_5_3` holds for `m ≥ 2`, and `remark_5_4`, `proposition_6_2_b` and
-`remark_6_3` hold for `m ≥ 4`. Proposition 5.3 for `m = 1` and Remark 5.4, Proposition 6.2(b)
-and Remark 6.3 for `m = 2, 3` are not formalized. The proofs of Theorems 5.1 and 6.1 do not use
-these results. This version is confirmed by the author.
+**Proposition 5.3 and Remark 5.4.** The paper states Proposition 5.3 for `m ≥ 1` and
+Remark 5.4 for `m ≥ 2`. The maps and homotopies in `proposition_5_3_a` and `remark_5_4_a` are
+defined on the non-free part, as printed. In `proposition_5_3` and `remark_5_4` they are defined
+on the whole product and required to be nonzero on the non-free part. Both forms hold for
+`m ≥ 2` in Proposition 5.3 and `m ≥ 4` in Remark 5.4. These ranges are confirmed by the author.
+At `m = 1` in Proposition 5.3 and `m = 2, 3` in Remark 5.4, the diagonal sphere and the unit
+sphere of the swap-fixed target have equal dimension. The maps in `counterexample_5_3` and
+`counterexample_5_4_6_2` have restrictions in distinct equivariant homotopy classes.
 
-**Proposition 6.2(a).** `proposition_6_2_a` is stated, as printed, for `D_4`-maps defined on the
-non-free part only (`TopComb.Dihedral.IsD4MapOn`), and holds for `m ≥ 4` (printed `m ≥ 2`), the
-range of Proposition 6.2(b) above; `remark_6_3_a` is its case `e = 0`. Proposition 6.2(a) for
-`m = 2, 3` is not formalized. This range is confirmed by the author.
+**Proposition 6.2 and Remark 6.3.** The paper states these results for `m ≥ 2`.
+`proposition_6_2_a` concerns maps on the non-free part and `proposition_6_2_b` concerns maps on
+the whole product. Both hold for `m ≥ 4`, as do `remark_6_3_a` and `remark_6_3` for `e = 0`.
+This range is confirmed by the author. At `m = 2, 3` the extra coordinate in the join target
+vanishes on the diagonal by equivariance under the swap. The same obstruction therefore applies
+to the joins (`counterexample_5_4_6_2`, `counterexample_6_3`).
 
-**Proposition 5.3 and Remark 5.4 for maps on the non-free part.** `proposition_5_3_a` and
-`remark_5_4_a` are stated, as printed, for `D_4`-maps defined on the non-free part only, with the
-homotopy continuous, equivariant and nonzero on `[0, 1] × (Sᴺ)²_{>1}`. They hold in the ranges of
-`proposition_5_3` and `remark_5_4` above: `m ≥ 2` (printed `m ≥ 1`) and `m ≥ 4` (printed
-`m ≥ 2`). Proposition 5.3 for `m = 1` and Remark 5.4 for `m = 2, 3` are not formalized.
-
-**Proposition 6.5.** The paper states Proposition 6.5 for `s ≥ 1`. Its proof joins `J(G)` to
-the join of a reference map by the homotopy of Remark 6.3, which the formalization provides for
-`m ≥ 4` (see above); so `proposition_6_5` holds for `s ≥ 2`. `proposition_6_5_shielded` holds
-for all `s ≥ 1` under the additional hypothesis that `f` satisfies the sign condition
-`TopComb.Dihedral.IsShielded f` on the diagonal: for every `x` and every `U₂`-component `r` of
-`f(x, x)`, `r_{(0,0)} + r_{(1,1)} − r_{(0,1)} − r_{(1,0)} ≥ 0` (this is `0 ≤ walsh11 r`), which the
-test map in the proofs of Theorems 5.1 and 6.1 satisfies (`TopComb.walsh11_familyMap_nonneg`);
-under this condition the formal proof joins `J(G)` to the reference map without the dimension
-count. Proposition 6.5 for `s = 1` without the sign condition is not formalized. This range is
-confirmed by the author.
+**Proposition 6.5.** The paper states Proposition 6.5 for `s ≥ 1`. The conclusion holds for
+`s ≥ 2` in `proposition_6_5` and for `s ≥ 1` in `proposition_6_5_shielded` under the sign
+condition `TopComb.Dihedral.IsShielded f`. This range is confirmed by the author. The sign
+condition requires `0 ≤ walsh11 r` for every component `r` of `f(x, x)`, where
+`walsh11 r = r_{(0,0)} + r_{(1,1)} − r_{(0,1)} − r_{(1,0)}`. The test maps for
+Theorems 5.1 and 6.1 satisfy it (`TopComb.walsh11_familyMap_nonneg`). At `s = 1` the other
+hypotheses alone allow an empty zero set (`counterexample_6_5`).
 
 **Proposition 6.6.** Smoothness of the product map is witnessed by an ambient Walsh-coordinate
 extension. The join has surjective derivative on its zero set, expressed by adjoining the scalar
@@ -316,11 +317,31 @@ confirmed by the author.
 | Theorem 1.7 for finite families of convex sets | `theorem_1_7_convex` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
 | Proposition 6.5 for every `e`; free orbits after Proposition 6.6 | `TopComb.Dihedral.exists_odd_ncard_joinZeros` | [`Index/Dihedral/OddOrbits.lean`](../../lib/TopComb/Index/Dihedral/OddOrbits.lean) |
 | The same for shielded maps, every `s ≥ 1` | `TopComb.Dihedral.exists_odd_ncard_joinZeros_of_isShielded` | [`Index/Dihedral/OddOrbits.lean`](../../lib/TopComb/Index/Dihedral/OddOrbits.lean) |
+| Distinct classes at `N + 1 = 2m + e` | `separated_maps_of_eq` | [`LowDimensions.lean`](TransversalEquipartitions/LowDimensions.lean) |
+| Proposition 5.3 at `m = 1` | `counterexample_5_3` | [`LowDimensions.lean`](TransversalEquipartitions/LowDimensions.lean) |
+| Remarks 5.4 and 6.3 and Proposition 6.2 at `m = 2, 3` | `counterexample_5_4_6_2`, `counterexample_6_3` | [`LowDimensions.lean`](TransversalEquipartitions/LowDimensions.lean) |
+| Zero-free join at `s = 1` | `counterexample_6_5`, `exists_zero_free_two` | [`ZeroFree.lean`](TransversalEquipartitions/ZeroFree.lean) |
+
+`HasSeparatedMaps N m e` gives a single pair of maps on `(Sᴺ)²` satisfying both the whole-product
+and the non-free-part hypotheses. Neither the maps nor their joins admit the required homotopy,
+even on the non-free part. On the diagonal write the source coordinates as `(u,v,s)`, with
+`u ∈ ℝ^{m+e}`, `v ∈ ℝ^{m−1}` and `s ∈ ℝ`. The endpoints of
+`(u, clip(s)v, 2ts² − 1)`, where `clip(s) = max(−1, min(1, 2s))`, represent distinct classes.
+Closing this path with a nonvanishing equivariant homotopy would give a map on `Sᴺ × S¹`
+with a single locally injective zero in the upper hemispheres. Its degree parity would be odd,
+whereas the constant map in the last coordinate gives even parity.
+
+For `counterexample_6_5`, write a point of `S³` as `(a,z) ∈ ℝ² × ℂ`. The three Walsh blocks
+of the product map are `a₀`, `a₁` and `z₀z₁`. If the first two vanish, both complex numbers
+have modulus one. The join is therefore zero-free and the local homeomorphism condition at
+each zero holds vacuously. The formal proofs of Theorems 5.1 and 6.1 are unaffected.
 
 ## Dependencies
 
-This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
-[TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
+This package requires [`lib/`](../../lib/README.md) and
+[`HyperplaneEOT`](../1509.02959/README.md) by path, with Lean `v4.36.0`, Mathlib and
+[TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses
+the following results and supporting definitions.
 
 * `TopComb.Convex.Gale` for coordinate rows, affine relations, the existence of Gale transforms,
   and `IsGaleDual.affRel_iff_exists_inner`;
@@ -333,6 +354,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   (`TopComb.exists_two_radonPairs_dihedral`), which rests on the `D_4` zero theorem
   `TopComb.Dihedral.exists_zero` of `TopComb.Index.Dihedral` for the parameters
   `TopComb.Dihedral.Admissible m c`;
+* `TopComb.Index.Products.RamosDegree.Invariant` for the parity obstruction on the diagonal
+  (`TopComb.Products.degParity_eq_of_admissible` and `TopComb.Products.degParity_eq_ncard_zeros`).
 * `TopComb.Index.Dihedral.UnshieldedHomotopy` for the equivariant homotopy on the non-free part of
   the join (`TopComb.Dihedral.exists_joinHomotopy_unshielded`,
   `TopComb.Dihedral.exists_joinHomotopy_unshielded_fst`), for Propositions 5.3 and 6.2(b) and
@@ -341,6 +364,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   extension to the whole product and the homotopy of their joins
   (`TopComb.Dihedral.exists_joinHomotopy_nonFreePart`), for Propositions 5.3 and 6.2(a) and
   Remarks 5.4 and 6.3 for maps on the non-free part;
+* `HyperplaneEOT.StrataCW` and `HyperplaneEOT.StrataStatements` for the regular CW structure,
+  non-free subcomplex and orbit of top cells of arXiv:1509.02959, Theorem 3.11;
 * `TopComb.Index.EquivHopf.Spheres` for the Kushkuley–Balanov congruence on products of spheres,
   `TopComb.Index.DegreeExcision` and `TopComb.Index.ProductDegree` for the product lift, and
   `TopComb.Index.SphereDegree` for the equatorial restriction;
@@ -384,8 +409,12 @@ behind Theorems 4.1, 5.1 and 6.1, Proposition 6.5 and the moment curve:
 `TopComb.Tverberg.MultiRadon`, `TopComb.Tverberg.MultiRadonDihedral`,
 `TopComb.Obstruction.DegreeCalculus`, `TopComb.Index.EquivHopf.{Cylinder,Spheres}`,
 `TopComb.Index.{DegreeExcision,ProductDegree}`, `TopComb.MassPartition.WkDegree`,
+`TopComb.Index.Products.RamosDegree.{Chart,Basic,Avoid,Invariant}`,
+`TopComb.Index.Products.RamosInvariance` for the diagonal obstruction,
 and the modules of `TopComb/Index/Dihedral/` and
-`TopComb/MassPartition/MomentCurve/`, and the library modules behind Theorem 1.4(v)–(vi):
+`TopComb/MassPartition/MomentCurve/`. For Theorem 6.4 it replays the cone CW construction and
+the cited stratification and CW modules in `HyperplaneEOT`. It also replays the library modules
+behind Theorem 1.4(v)–(vi):
 `TopComb.MassPartition.{Masses,TestMap,OddEquiparting}`,
 `TopComb/Combinatorics/GrayCode{,Count,Enum,Table,Values}.lean` and
 `TopComb/Index/Hyperoctahedral/` but `TargetSigns.lean`.
@@ -395,6 +424,7 @@ checked in [`Gale.lean`](../../lib/Audit/Gale.lean), [`Kneser.lean`](../../lib/A
 [`DihedralNonfreePart.lean`](../../lib/Audit/DihedralNonfreePart.lean),
 [`EquivHopf.lean`](../../lib/Audit/EquivHopf.lean),
 [`ProductDegree.lean`](../../lib/Audit/ProductDegree.lean),
+[`RamosDegree.lean`](../../lib/Audit/RamosDegree.lean),
 [`StandardDegree.lean`](../../lib/Audit/StandardDegree.lean),
 [`MomentCurve.lean`](../../lib/Audit/MomentCurve.lean) and
 [`ReferenceK.lean`](../../lib/Audit/ReferenceK.lean).
@@ -418,6 +448,16 @@ TransversalEquipartitions/Convex.lean         Theorems 1.2, 1.5 and 1.6 for conv
 TransversalEquipartitions/TwoRadonPairs.lean  Theorems 5.1, 6.1, 1.6, 1.7, 1.9, 1.4(ii)–(iv)
 TransversalEquipartitions/Measures.lean       measures to point sets, Theorem 1.4(v)–(vi)
 TransversalEquipartitions/NonfreeHomotopy.lean Propositions 5.3, 6.2, Remarks 5.4, 6.3
+TransversalEquipartitions/DiagonalDefs.lean  product, join and diagonal homotopies
+TransversalEquipartitions/DiagonalRestriction.lean restriction to the diagonal
+TransversalEquipartitions/RealizeDiagonal.lean extension from the diagonal
+TransversalEquipartitions/DiagonalCoordinates.lean sign and fixed coordinates
+TransversalEquipartitions/DiagonalPath.lean  a path with one pair of zeros
+TransversalEquipartitions/CircleLoop.lean    gluing the paths on the circle
+TransversalEquipartitions/LoopParity.lean    degree parity on a product with a circle
+TransversalEquipartitions/DiagonalObstruction.lean distinct equivariant homotopy classes
+TransversalEquipartitions/LowDimensions.lean bounds in Propositions 5.3 and 6.2
+TransversalEquipartitions/ZeroFree.lean      Proposition 6.5 at s = 1
 TransversalEquipartitions/DegreeReference.lean moment-curve reference and Lemma 5.2
 TransversalEquipartitions/DegreeCoordinates.lean Euclidean targets and dihedral equivariance
 TransversalEquipartitions/DegreeCongruence.lean equations (5.1) and (5.3)
@@ -426,6 +466,10 @@ TransversalEquipartitions/DegreeLiftChart.lean chart formulas near the reference
 TransversalEquipartitions/DegreeLiftDegree.lean equation (5.2)
 TransversalEquipartitions/DegreeLiftEquivariance.lean equivariance of the product lift
 TransversalEquipartitions/DegreeComputations.lean degree contradiction in Theorem 5.1
+TransversalEquipartitions/JoinCWAction.lean equivalence of the two join models and their non-free parts
+TransversalEquipartitions/JoinCWCells.lean top cells and skeleton of the dihedral CW structure
+TransversalEquipartitions/JoinCWNonfreeDim.lean dimension of the non-free subcomplex
+TransversalEquipartitions/Theorem64.lean Theorem 6.4
 TransversalEquipartitions/Proposition65.lean  Proposition 6.5
 TransversalEquipartitions/Proposition66.lean  Proposition 6.6 and the odd zero count
 TransversalEquipartitions/TransverseMap*.lean smooth equivariant maps, skeleton avoidance and zero count

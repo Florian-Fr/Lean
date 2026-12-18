@@ -99,20 +99,6 @@ private def netInclusion (r δ : ℝ≥0) :
 private theorem le_double_shift (r δ : ℝ≥0) : r ≤ r + δ + δ :=
   (le_shift r δ).trans (le_shift (r + δ) δ)
 
-private theorem union_mem_rips_of_near {Y : Type u} [MetricSpace Y] [DecidableEq Y]
-    {σ τ : Finset Y} {r δ : ℝ≥0} (hσ : σ ∈ vietorisRipsLe Y r)
-    (hnear : ∀ a ∈ τ, ∃ x ∈ σ, dist a x ≤ δ) :
-    τ ∪ σ ∈ vietorisRipsLe Y (r + δ + δ : ℝ≥0) := by
-  have h (a : Y) (ha : a ∈ τ ∪ σ) : ∃ x ∈ σ, dist a x ≤ δ := by
-    rcases Finset.mem_union.mp ha with ha | ha
-    · exact hnear a ha
-    · exact ⟨a, ha, by simp⟩
-  refine ⟨hσ.1.mono Finset.subset_union_right, fun a ha b hb => ?_⟩
-  obtain ⟨x, hx, hax⟩ := h a ha
-  obtain ⟨y, hy, hby⟩ := h b hb
-  push_cast
-  linarith [hσ.2 x hx y hy, dist_triangle a x b, dist_triangle x y b, dist_comm y b]
-
 private def netProjectionNatTrans {ρ : PartitionOfUnity (Net A) X univ}
     (hρ : ρ.IsSubordinate (fun a : Net A => ball (a : X) ε)) :
     ripsThickeningFunctor X ⟶

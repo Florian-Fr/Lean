@@ -303,3 +303,23 @@ each. -/
 /-- info: 'GHRTopology.theorem_6_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GHRTopology.theorem_6_3
+
+#check GHRTopology.theorem_6_1_of_le
+/-- info: 'GHRTopology.theorem_6_1_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.theorem_6_1_of_le
+
+#check GHRTopology.theorem_6_1_of_le_succ
+/-- info: 'GHRTopology.theorem_6_1_of_le_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.theorem_6_1_of_le_succ
+
+#check GHRTopology.theorem_6_1_three
+/-- info: 'GHRTopology.theorem_6_1_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.theorem_6_1_three
+
+#check GHRTopology.corollary_6_2
+/-- info: 'GHRTopology.corollary_6_2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.corollary_6_2

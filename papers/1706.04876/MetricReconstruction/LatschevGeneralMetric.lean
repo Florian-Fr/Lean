@@ -5,6 +5,8 @@ public import MetricReconstruction.FinitePartitionIntegration
 public import MetricReconstruction.Reweight
 
 import Mathlib.Topology.EMetricSpace.Paracompact
+import MetricReconstruction.KarcherHemisphereRips
+import MetricReconstruction.LatschevHemisphere
 import TopComb.MetricThickening.Isometry
 
 @[expose] public section
@@ -26,6 +28,8 @@ open TauCeti.SetLike TopComb.Nerve
 open scoped ContDiff ContinuousMap ENNReal Manifold
 
 namespace MetricReconstruction
+
+universe u
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 
@@ -107,17 +111,21 @@ variable
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M] [MeasurableSpace M] [BorelSpace M]
 
-private theorem ripsThickening_reconstruction_of_complex [DecidableEq Y] {κ r ε δ : ℝ}
+private theorem ripsThickening_reconstruction_of_complex [DecidableEq Y] {κ r ε δ s : ℝ}
     (hκ : 0 < κ) (hK : SectionalCurvatureLE I M κ) (hr : 0 < r)
-    (hρ : ENNReal.ofReal (3 * r) < convexityRadius M) (hsmall : √κ * (2 * r) ≤ 1 / 2)
-    (hε : 0 < ε) (hεr : ε < r / 100) (hεδ : 4 * ε < δ)
+    (hρ : ENNReal.ofReal (r + 8 * ε) ≤ convexityRadius M)
+    (hsmall : √κ * (r + 8 * ε) ≤ π / 2)
+    (hε : 0 < ε) (hεδ : 4 * ε < δ) (hs : 0 ≤ s) (hmargin : s + 3 * ε ≤ r)
+    (henclose : ∀ {A : Set M}, A.Finite → A.Nonempty → diam A ≤ r + 7 * ε →
+      ∃ c, A ⊆ closedBall c (s - 3 * ε))
     (hhom : ∀ a : C(M, M), (∀ x, dist x (a x) < δ) → (ContinuousMap.id M).Homotopic a)
     {S : Set (M × Y)} (hS : IsCorrespondence S) (hdS : edistortion S < ENNReal.ofReal ε)
     {K : PreAbstractSimplicialComplex Y} (hlow : vietorisRipsLe Y (3 * ε) ≤ K)
     (hupp : K ≤ vietorisRipsLe Y r)
     (hunion : ∀ {A B : Finset Y}, A ∈ K → B ∈ K →
       (∀ a ∈ A, ∀ b ∈ B, dist a b < r) → A ∪ B ∈ K) :
-    Nonempty (ComplexThickening K ≃ₕ M) := by
+    ∃ e : ComplexThickening K ≃ₕ M,
+      ∀ x y, y ∈ (e.invFun x).1.weights.support → ∃ z, (z, y) ∈ S ∧ dist z x < ε := by
   classical
   have hb {x x' : M} {y y' : Y} (h₁ : (x, y) ∈ S) (h₂ : (x', y') ∈ S) :
       |dist x x' - dist y y'| < ε := by
@@ -162,24 +170,18 @@ private theorem ripsThickening_reconstruction_of_complex [DecidableEq Y] {κ r �
       (hupp μ.2).2 y hy z hz, hf' y z]
   let t := r + 8 * ε
   have ht : 0 < t := by dsimp [t]; positivity
-  have htρ := (ENNReal.ofReal_le_ofReal (by dsimp [t]; linarith : t ≤ 3 * r)).trans_lt hρ
-  have htκ : √κ * (2 * t) ≤ π / 2 :=
-    (mul_le_mul_of_nonneg_left (by dsimp [t]; linarith : 2 * t ≤ 2 * (2 * r))
-      (sqrt_nonneg κ)).trans (by nlinarith [two_le_pi])
   let q : C(ComplexThickening K, ComplexThickening (vietorisRipsLt M t)) :=
     { toFun := fun μ =>
         ⟨Q μ, (Q μ).support_nonempty, fun _ ha _ hb' =>
           (hQdiam ha hb').trans (by dsimp [t]; linarith)⟩
       continuous_toFun := hQcontinuous.subtype_mk _ }
-  obtain ⟨e, he, _⟩ := karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_support_diam_lt
-    hκ ht hK htρ htκ
+  obtain ⟨e, he, _⟩ := karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_le_hemisphereRadius
+    hκ ht hK hρ hsmall
   let P := e.toFun.comp q
   obtain ⟨j₀, hj₀⟩ := exists_ripsPartitionSection (r := 3 * ε) hε le_rfl hS hdS f hf
   let j : C(M, ComplexThickening K) :=
     { toFun := fun x => ⟨(j₀ x).1, hlow (j₀ x).2⟩
       continuous_toFun := (continuous_subtype_val.comp j₀.continuous).subtype_mk _ }
-  let s := 7 / 8 * r
-  have hs : 0 ≤ s := by dsimp [s]; positivity
   let w (μ : ComplexThickening K) := trimWeight f s (P μ)
   have hw (μ : ComplexThickening K) (y : Y) : 0 ≤ w μ y := le_max_left _ _
   have hwle (μ : ComplexThickening K) (y : Y) : w μ y ≤ s :=
@@ -191,17 +193,13 @@ private theorem ripsThickening_reconstruction_of_complex [DecidableEq Y] {κ r �
     have hdiam : diam B ≤ r + 7 * ε := by
       refine diam_le_of_forall_dist_le (by positivity) fun a ha b hb' => ?_
       exact (hQdiam ha hb').le
-    have hbρ := (ENNReal.ofReal_le_ofReal (show diam B ≤ 3 * r by linarith)).trans_lt hρ
-    have hbκ := (mul_le_mul_of_nonneg_left (show diam B ≤ 2 * r by linarith)
-      (sqrt_nonneg κ)).trans hsmall
-    obtain ⟨c, _, hc⟩ := exists_small_circumcenter hκ hK hfin hne hbρ hbκ
+    obtain ⟨c, hc⟩ := henclose hfin hne hdiam
     obtain ⟨b, hb', hp⟩ := exists_support_dist_le_of_karcherMinimizer
       ((isFrechetBarycenter_two_iff (Q μ) (P μ)).mp (he (q μ))) (fun a ha => hc ha)
     obtain ⟨y, hy, hyb⟩ := hQ hb'
     have hp' : distanceEnvelope f (P μ) y < s := by
       have h := distanceEnvelope_le f (P μ) y y
       rw [dist_self, add_zero] at h
-      dsimp [s]
       linarith [dist_triangle (P μ) b (f y)]
     have hypos : 0 < w μ y := (sub_pos.mpr hp').trans_le (le_max_right _ _)
     exact (mul_pos (lt_of_le_of_ne (μ.1.nonneg y) (Finsupp.mem_support_iff.mp hy).symm)
@@ -239,7 +237,6 @@ private theorem ripsThickening_reconstruction_of_complex [DecidableEq Y] {κ r �
         sub_pos.mp ((lt_max_iff.mp hy').resolve_left (lt_irrefl 0))
       have hz' := hj₀ (P μ) z hz
       have hd := dist_le_distanceEnvelope_add hf' (P μ) y
-      dsimp [s] at hy''
       linarith [dist_triangle (f y) (P μ) (f z), dist_comm (f y) (P μ),
         dist_comm (P μ) (f z), (abs_lt.mp (hb (hf y) (hf z))).1]
   have hright : (P.comp j).Homotopic (ContinuousMap.id _) := by
@@ -250,14 +247,14 @@ private theorem ripsThickening_reconstruction_of_complex [DecidableEq Y] {κ r �
       obtain ⟨y, hy, hya⟩ := hQ ha
       exact mem_ball.mpr (lt_of_le_of_lt (dist_triangle a (f y) x)
         (by linarith [hj₀ x y hy]))
-    have hερ := (ENNReal.ofReal_le_ofReal (by linarith : 3 * (4 * ε) ≤ 3 * r)).trans_lt hρ
-    have hεκ : √κ * (2 * (4 * ε)) ≤ π / 2 :=
-      ((mul_le_mul_of_nonneg_left (by linarith : 2 * (4 * ε) ≤ 2 * r)
-        (sqrt_nonneg κ)).trans hsmall).trans (by linarith [two_le_pi])
+    have hεt : 4 * ε ≤ r + 8 * ε := by linarith
+    have hερ := (ENNReal.ofReal_le_ofReal hεt).trans hρ
+    have hεκ := (mul_le_mul_of_nonneg_left hεt (sqrt_nonneg κ)).trans hsmall
     rw [dist_comm]
-    exact (mem_ball.mp (mem_ball_of_karcherMinimizer_of_sectionalCurvatureLE
-      hκ hK hερ hεκ hloc ((isFrechetBarycenter_two_iff _ _).mp (he (q (j x)))))).trans hεδ
-  exact ⟨⟨P, j, (hfirst.trans hsecond).symm, hright⟩⟩
+    exact (mem_ball.mp ((unique_karcherMean_mem_openBall_of_le_hemisphereRadius
+      hκ hK hερ hεκ hloc).2 (P (j x)) (he (q (j x))))).trans hεδ
+  exact ⟨⟨P, j, (hfirst.trans hsecond).symm, hright⟩,
+    fun x y hy => ⟨f y, hf y, hj₀ x y hy⟩⟩
 
 private theorem union_pairs {Z : Type*} [DecidableEq Z] {L : Z → Z → Prop}
     (hL : ∀ {a b}, L a b → L b a)
@@ -270,6 +267,35 @@ private theorem union_pairs {Z : Type*} [DecidableEq Z] {L : Z → Z → Prop}
   · exact hL (hcross b hb a ha)
   · exact hB a ha b hb
 
+private theorem openClosedRips_reconstruction_of_enclosingBall {κ r ε δ s : ℝ}
+    (hκ : 0 < κ) (hK : SectionalCurvatureLE I M κ) (hr : 0 < r)
+    (hρ : ENNReal.ofReal (r + 8 * ε) ≤ convexityRadius M)
+    (hsmall : √κ * (r + 8 * ε) ≤ π / 2)
+    (hε : 0 < ε) (hεr : 3 * ε < r) (hεδ : 4 * ε < δ)
+    (hs : 0 ≤ s) (hmargin : s + 3 * ε ≤ r)
+    (henclose : ∀ {A : Set M}, A.Finite → A.Nonempty → diam A ≤ r + 7 * ε →
+      ∃ c, A ⊆ closedBall c (s - 3 * ε))
+    (hhom : ∀ a : C(M, M), (∀ x, dist x (a x) < δ) → (ContinuousMap.id M).Homotopic a)
+    {S : Set (M × Y)} (hS : IsCorrespondence S) (hdS : edistortion S < ENNReal.ofReal ε) :
+    (∃ e : ComplexThickening (vietorisRipsLt Y r) ≃ₕ M,
+      ∀ x y, y ∈ (e.invFun x).1.weights.support → ∃ z, (z, y) ∈ S ∧ dist z x < ε) ∧
+    (∃ e : ComplexThickening (vietorisRipsLe Y r) ≃ₕ M,
+      ∀ x y, y ∈ (e.invFun x).1.weights.support → ∃ z, (z, y) ∈ S ∧ dist z x < ε) := by
+  classical
+  have hltLe : vietorisRipsLt Y r ≤ vietorisRipsLe Y r := fun σ hσ =>
+    ⟨hσ.1, fun a ha b hb => (hσ.2 a ha b hb).le⟩
+  have hleLt : vietorisRipsLe Y (3 * ε) ≤ vietorisRipsLt Y r := fun σ hσ =>
+    ⟨hσ.1, fun a ha b hb => (hσ.2 a ha b hb).trans_lt hεr⟩
+  refine ⟨ripsThickening_reconstruction_of_complex hκ hK hr hρ hsmall hε hεδ hs hmargin
+    henclose hhom hS hdS hleLt hltLe ?_, ripsThickening_reconstruction_of_complex
+    hκ hK hr hρ hsmall hε hεδ hs hmargin henclose hhom hS hdS (hleLt.trans hltLe) le_rfl ?_⟩
+  · intro A B hA hB hcross
+    exact ⟨hA.1.mono Finset.subset_union_left, union_pairs
+      (fun {a b} h => (dist_comm a b) ▸ h) hA.2 hB.2 hcross⟩
+  · intro A B hA hB hcross
+    exact ⟨hA.1.mono Finset.subset_union_left, union_pairs
+      (fun {a b} h => (dist_comm a b) ▸ h) hA.2 hB.2 (fun a ha b hb => (hcross a ha b hb).le)⟩
+
 /-- A small-distortion correspondence reconstructs a compact Riemannian manifold from
 both open and closed Rips metric thickenings of an arbitrary metric space. -/
 theorem metricApprox_openClosedRips_thickening_reconstruction {κ r : ℝ}
@@ -279,26 +305,133 @@ theorem metricApprox_openClosedRips_thickening_reconstruction {κ r : ℝ}
       ∀ {S : Set (M × Y)}, IsCorrespondence S → edistortion S < ENNReal.ofReal ε →
         Nonempty (ComplexThickening (vietorisRipsLt Y r) ≃ₕ M) ∧
         Nonempty (ComplexThickening (vietorisRipsLe Y r) ≃ₕ M) := by
-  classical
   obtain ⟨δ, hδ, hhom⟩ := exists_pos_homotopic_id_of_dist_lt (I := I) (M := M)
   let ε := min (δ / 4) (r / 100) / 2
   have hε : 0 < ε := half_pos (lt_min (by positivity) (by positivity))
   have hεr : ε < r / 100 := by dsimp [ε]; linarith [min_le_right (δ / 4) (r / 100)]
   have hεδ : 4 * ε < δ := by dsimp [ε]; linarith [min_le_left (δ / 4) (r / 100)]
-  refine ⟨ε, hε, fun Y _ S hS hdS => ?_⟩
-  have hltLe : vietorisRipsLt Y r ≤ vietorisRipsLe Y r := fun σ hσ =>
-    ⟨hσ.1, fun a ha b hb => (hσ.2 a ha b hb).le⟩
-  have hleLt : vietorisRipsLe Y (3 * ε) ≤ vietorisRipsLt Y r := fun σ hσ =>
-    ⟨hσ.1, fun a ha b hb => (hσ.2 a ha b hb).trans_lt (by linarith)⟩
-  refine ⟨ripsThickening_reconstruction_of_complex hκ hK hr hρ hsmall hε hεr hεδ
-    hhom hS hdS hleLt hltLe ?_, ripsThickening_reconstruction_of_complex
-    hκ hK hr hρ hsmall hε hεr hεδ hhom hS hdS (hleLt.trans hltLe) le_rfl ?_⟩
-  · intro A B hA hB hcross
-    exact ⟨hA.1.mono Finset.subset_union_left, union_pairs
-      (fun {a b} h => (dist_comm a b) ▸ h) hA.2 hB.2 hcross⟩
-  · intro A B hA hB hcross
-    exact ⟨hA.1.mono Finset.subset_union_left, union_pairs
-      (fun {a b} h => (dist_comm a b) ▸ h) hA.2 hB.2 (fun a ha b hb => (hcross a ha b hb).le)⟩
+  have htρ : ENNReal.ofReal (r + 8 * ε) ≤ convexityRadius M :=
+    (ENNReal.ofReal_le_ofReal (by linarith)).trans hρ.le
+  have htκ : √κ * (r + 8 * ε) ≤ π / 2 :=
+    ((mul_le_mul_of_nonneg_left (by linarith) (sqrt_nonneg κ)).trans hsmall).trans
+      (by linarith [two_le_pi])
+  let s := 7 / 8 * r
+  refine ⟨ε, hε, fun Y _ _ hS hdS => ?_⟩
+  have hrec := openClosedRips_reconstruction_of_enclosingBall hκ hK hr htρ htκ hε
+    (by linarith) hεδ (show 0 ≤ s by dsimp [s]; positivity)
+    (show s + 3 * ε ≤ r by dsimp [s]; linarith) ?_ hhom hS hdS
+  exact ⟨hrec.1.nonempty, hrec.2.nonempty⟩
+  intro A hA hne hAd
+  obtain ⟨c, -, hc⟩ := exists_small_circumcenter hκ hK hA hne
+    ((ENNReal.ofReal_le_ofReal (by linarith)).trans_lt hρ)
+    ((mul_le_mul_of_nonneg_left (by linarith) (sqrt_nonneg κ)).trans hsmall)
+  exact ⟨c, hc.trans (closedBall_subset_closedBall (by dsimp [s]; linarith))⟩
+
+/-- The inverse maps of the metric Rips reconstructions use vertices that correspond
+to manifold points within the distortion threshold of their argument. One threshold
+works throughout the scale band `(R / 2, R]`. -/
+theorem metricApprox_openClosedRips_thickening_reconstruction_with_local_sections_of_lt_hemisphereRadius
+    {κ R : ℝ} (hκ : 0 < κ) (hK : SectionalCurvatureLE I M κ) (hR : 0 < R)
+    (hρ : ENNReal.ofReal R < convexityRadius M) (hRκ : √κ * R < π / 2) :
+    ∃ ε : ℝ, 0 < ε ∧ 3 * ε < R / 2 ∧ ∀ {r : ℝ}, R / 2 < r → r ≤ R →
+      ∀ (Y : Type*) [MetricSpace Y],
+      ∀ {S : Set (M × Y)}, IsCorrespondence S → edistortion S < ENNReal.ofReal ε →
+        (∃ e : ComplexThickening (vietorisRipsLt Y r) ≃ₕ M,
+          ∀ x y, y ∈ (e.invFun x).1.weights.support → ∃ z, (z, y) ∈ S ∧ dist z x < ε) ∧
+        (∃ e : ComplexThickening (vietorisRipsLe Y r) ≃ₕ M,
+          ∀ x y, y ∈ (e.invFun x).1.weights.support → ∃ z, (z, y) ∈ S ∧ dist z x < ε) := by
+  have hk := sqrt_pos.mpr hκ
+  obtain ⟨d₀, -, hRd₀, hd₀ρ⟩ := ENNReal.lt_iff_exists_real_btwn.mp hρ
+  let d := min d₀ (π / (2 * √κ))
+  have hRd : R < d := lt_min ((ENNReal.ofReal_lt_ofReal_iff'.mp hRd₀).1) (by
+    apply (lt_div_iff₀ (by positivity : 0 < 2 * √κ)).2
+    nlinarith)
+  have hdρ : ENNReal.ofReal d < convexityRadius M :=
+    (ENNReal.ofReal_le_ofReal (min_le_left _ _)).trans_lt hd₀ρ
+  have hdκ : √κ * d ≤ π / 2 := by
+    calc
+      √κ * d ≤ √κ * (π / (2 * √κ)) := mul_le_mul_of_nonneg_left (min_le_right _ _) hk.le
+      _ = π / 2 := by field_simp
+  obtain ⟨q, hq, hJ⟩ :=
+    exists_uniform_circumradius_factor_of_le_hemisphereDiameter hκ hK (hR.trans hRd).le hdκ
+  obtain ⟨δ, hδ, hhom⟩ := exists_pos_homotopic_id_of_dist_lt (I := I) (M := M)
+  let margin := (1 - q) * R / 4
+  let cutoff := min (δ / 4) (min (R / 200) (min ((d - R) / 8) (margin / 10)))
+  let ε := cutoff / 2
+  have hcut : 0 < cutoff := by
+    have := sub_pos.mpr hRd
+    have := sub_pos.mpr hq.2
+    dsimp [cutoff, margin]
+    positivity
+  have hε : 0 < ε := half_pos hcut
+  have hεcut : ε < cutoff := half_lt_self hcut
+  have hεscale := hεcut.trans_le (min_le_right (δ / 4) _)
+  have hεdiam := hεscale.trans_le (min_le_right (R / 200) _)
+  have hεδ : 4 * ε < δ := by linarith [hεcut.trans_le (min_le_left (δ / 4) _)]
+  have hεR : 3 * ε < R / 2 := by linarith [hεscale.trans_le (min_le_left (R / 200) _)]
+  have hεd : R + 8 * ε ≤ d := by linarith [hεdiam.trans_le (min_le_left ((d - R) / 8) _)]
+  have hεmargin : 10 * ε < margin := by linarith [hεdiam.trans_le (min_le_right _ (margin / 10))]
+  refine ⟨ε, hε, hεR, fun {r} hlow hupp Y _ _ hS hdS => ?_⟩
+  have hr : 0 < r := (half_pos hR).trans hlow
+  let s := (q * r + r) / 2
+  have hmargin : margin ≤ (1 - q) * r / 2 := by
+    have h := mul_le_mul_of_nonneg_left hlow.le (sub_nonneg.mpr hq.2.le)
+    dsimp [margin]
+    linarith
+  have hs : 0 ≤ s := by dsimp [s]; have := hq.1; positivity
+  have hεs : s + 3 * ε ≤ r := by dsimp [s]; linarith
+  have hεq : q * (r + 7 * ε) ≤ s - 3 * ε := by
+    dsimp [s]
+    nlinarith [mul_le_mul_of_nonneg_right hq.2.le hε.le]
+  have hrd : r + 8 * ε ≤ d := by linarith
+  refine openClosedRips_reconstruction_of_enclosingBall hκ hK hr
+    ((ENNReal.ofReal_le_ofReal hrd).trans hdρ.le)
+    ((mul_le_mul_of_nonneg_left hrd hk.le).trans hdκ)
+    hε (hεR.trans hlow) hεδ hs hεs ?_ hhom hS hdS
+  intro A hA hne hAd
+  have hAd' : diam A ≤ d := by linarith
+  have hR_A := hJ hA.isCompact hne ((ENNReal.ofReal_le_ofReal hAd').trans_lt hdρ) hAd'
+  let : Nonempty M := hne.to_type
+  obtain ⟨c, hc⟩ := exists_isCircumcenter hA.isBounded
+  refine ⟨c, fun x hx => mem_closedBall.mpr ?_⟩
+  have hxc := dist_le_radiusAt hA.isBounded hx c
+  rw [hc] at hxc
+  exact hxc.trans (hR_A.trans ((mul_le_mul_of_nonneg_left hAd hq.1.le).trans hεq))
+
+/-- Open and closed Rips metric thickenings of sufficiently close approximating spaces
+reconstruct a compact Riemannian manifold below the convexity and hemisphere radii. -/
+theorem metricApprox_openClosedRips_thickening_reconstruction_of_lt_hemisphereRadius
+    {κ r : ℝ} (hκ : 0 < κ) (hK : SectionalCurvatureLE I M κ) (hr : 0 < r)
+    (hρ : ENNReal.ofReal r < convexityRadius M) (hrκ : √κ * r < π / 2) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ (Y : Type*) [MetricSpace Y],
+      ∀ {S : Set (M × Y)}, IsCorrespondence S → edistortion S < ENNReal.ofReal ε →
+        Nonempty (ComplexThickening (vietorisRipsLt Y r) ≃ₕ M) ∧
+        Nonempty (ComplexThickening (vietorisRipsLe Y r) ≃ₕ M) := by
+  obtain ⟨ε, hε, -, hrec⟩ :=
+    metricApprox_openClosedRips_thickening_reconstruction_with_local_sections_of_lt_hemisphereRadius
+      hκ hK hr hρ hrκ
+  refine ⟨ε, hε, fun Y _ _ hS hdS => ?_⟩
+  have h := hrec (r := r) (by linarith) le_rfl Y hS hdS
+  exact ⟨h.1.nonempty, h.2.nonempty⟩
+
+private theorem exists_openClosedRips_threshold_of_correspondence {r : ℝ}
+    (happrox : ∃ ε : ℝ, 0 < ε ∧ ∀ (Y : Type u) [MetricSpace Y],
+      ∀ {S : Set (X × Y)}, IsCorrespondence S → edistortion S < ENNReal.ofReal ε →
+        Nonempty (ComplexThickening (vietorisRipsLt Y r) ≃ₕ X) ∧
+        Nonempty (ComplexThickening (vietorisRipsLe Y r) ≃ₕ X)) :
+    ∃ η : ℝ, 0 < η ∧ ∀ (Y : Type u) [MetricSpace Y],
+      correspondenceEGHDist X Y < ENNReal.ofReal η →
+        Nonempty (ComplexThickening (vietorisRipsLt Y r) ≃ₕ X) ∧
+        Nonempty (ComplexThickening (vietorisRipsLe Y r) ≃ₕ X) := by
+  obtain ⟨ε, hε, hreconstruct⟩ := happrox
+  refine ⟨ε / 2, half_pos hε, fun Y _ hGH => ?_⟩
+  rw [correspondenceEGHDist_def,
+    ENNReal.div_lt_iff (Or.inl two_ne_zero) (Or.inl ENNReal.ofNat_ne_top),
+    ← ENNReal.ofReal_ofNat 2, ← ENNReal.ofReal_mul (half_pos hε).le,
+    div_mul_cancel₀ _ (by norm_num : (2 : ℝ) ≠ 0)] at hGH
+  obtain ⟨S, hS⟩ := iInf_lt_iff.mp hGH
+  obtain ⟨hS', hSd⟩ := iInf_lt_iff.mp hS
+  exact hreconstruct Y hS' hSd
 
 /-- Corollary 6.8 under sufficient radius bounds, using the correspondence definition
 of the extended Gromov–Hausdorff distance on arbitrary metric spaces. -/
@@ -308,17 +441,22 @@ theorem corollary_6_8_of_correspondenceEGHDist {κ r : ℝ}
     ∃ η : ℝ, 0 < η ∧ ∀ (Y : Type*) [MetricSpace Y],
       correspondenceEGHDist M Y < ENNReal.ofReal η →
         Nonempty (ComplexThickening (vietorisRipsLt Y r) ≃ₕ M) ∧
-        Nonempty (ComplexThickening (vietorisRipsLe Y r) ≃ₕ M) := by
-  obtain ⟨ε, hε, hreconstruct⟩ :=
-    metricApprox_openClosedRips_thickening_reconstruction hκ hK hr hρ hsmall
-  refine ⟨ε / 2, half_pos hε, fun Y _ hGH => ?_⟩
-  rw [correspondenceEGHDist_def,
-    ENNReal.div_lt_iff (Or.inl two_ne_zero) (Or.inl ENNReal.ofNat_ne_top),
-    ← ENNReal.ofReal_ofNat 2, ← ENNReal.ofReal_mul (half_pos hε).le,
-    div_mul_cancel₀ _ (by norm_num : (2 : ℝ) ≠ 0)] at hGH
-  obtain ⟨S, hS⟩ := iInf_lt_iff.mp hGH
-  obtain ⟨hS', hSd⟩ := iInf_lt_iff.mp hS
-  exact hreconstruct Y hS' hSd
+        Nonempty (ComplexThickening (vietorisRipsLe Y r) ≃ₕ M) :=
+  exists_openClosedRips_threshold_of_correspondence
+    (metricApprox_openClosedRips_thickening_reconstruction hκ hK hr hρ hsmall)
+
+/-- Sufficiently close approximants in extended Gromov–Hausdorff distance reconstruct a
+compact Riemannian manifold by their Rips metric thickenings below the convexity and
+hemisphere radii. -/
+theorem corollary_6_8_of_correspondenceEGHDist_of_lt_hemisphereRadius {κ r : ℝ}
+    (hκ : 0 < κ) (hK : SectionalCurvatureLE I M κ) (hr : 0 < r)
+    (hρ : ENNReal.ofReal r < convexityRadius M) (hrκ : √κ * r < π / 2) :
+    ∃ η : ℝ, 0 < η ∧ ∀ (Y : Type*) [MetricSpace Y],
+      correspondenceEGHDist M Y < ENNReal.ofReal η →
+        Nonempty (ComplexThickening (vietorisRipsLt Y r) ≃ₕ M) ∧
+        Nonempty (ComplexThickening (vietorisRipsLe Y r) ≃ₕ M) :=
+  exists_openClosedRips_threshold_of_correspondence
+    (metricApprox_openClosedRips_thickening_reconstruction_of_lt_hemisphereRadius hκ hK hr hρ hrκ)
 
 /-- Corollary 6.8 under sufficient radius bounds, for the ordinary
 Gromov–Hausdorff distance between nonempty compact metric spaces. -/
@@ -335,6 +473,22 @@ theorem corollary_6_8_of_ghDist [Nonempty M] {κ r : ℝ}
   refine hreconstruct Y (isCorrespondence_optimalCorrespondence M Y) ?_
   rw [edistortion_optimalCorrespondence]
   exact (ENNReal.ofReal_lt_ofReal_iff hε).mpr (by linarith)
+
+/-- Sufficiently close compact approximants in Gromov–Hausdorff distance reconstruct a
+compact Riemannian manifold by their Rips metric thickenings below the convexity and
+hemisphere radii. -/
+theorem corollary_6_8_of_ghDist_of_lt_hemisphereRadius [Nonempty M] {κ r : ℝ}
+    (hκ : 0 < κ) (hK : SectionalCurvatureLE I M κ) (hr : 0 < r)
+    (hρ : ENNReal.ofReal r < convexityRadius M) (hrκ : √κ * r < π / 2) :
+    ∃ η : ℝ, 0 < η ∧ ∀ (Y : Type*) [MetricSpace Y] [CompactSpace Y] [Nonempty Y],
+      ghDist M Y < η →
+        Nonempty (ComplexThickening (vietorisRipsLt Y r) ≃ₕ M) ∧
+        Nonempty (ComplexThickening (vietorisRipsLe Y r) ≃ₕ M) := by
+  obtain ⟨η, hη, hrec⟩ :=
+    corollary_6_8_of_correspondenceEGHDist_of_lt_hemisphereRadius hκ hK hr hρ hrκ
+  refine ⟨η, hη, fun Y _ _ _ hGH => hrec Y ?_⟩
+  rw [correspondenceEGHDist_eq_ofReal_ghDist]
+  exact (ENNReal.ofReal_lt_ofReal_iff hη).mpr hGH
 
 /-- A positive convexity radius and a positive upper curvature bound give
 a positive interval of reconstruction scales for arbitrary approximating spaces. -/

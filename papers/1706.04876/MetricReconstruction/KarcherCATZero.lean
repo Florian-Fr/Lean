@@ -23,7 +23,8 @@ namespace MetricReconstruction
 
 variable {X : Type*} [MetricSpace X] [IsCATZeroSpace X]
 
-private theorem karcherFun_geodesic_le (μ : FiniteProbability X) {x y : X} {γ : ℝ → X}
+/-- Squared-distance energy is strongly convex along a CAT(0) geodesic segment. -/
+theorem karcherFun_geodesic_le (μ : FiniteProbability X) {x y : X} {γ : ℝ → X}
     (hγ : IsGeodesicSegment γ x y) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     karcherFun μ (γ t) ≤
       (1 - t) * karcherFun μ x + t * karcherFun μ y -

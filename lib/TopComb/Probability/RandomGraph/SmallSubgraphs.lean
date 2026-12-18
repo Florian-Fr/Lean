@@ -23,7 +23,7 @@ public import Mathlib.Data.Nat.Choose.Cast
 
 `whp_hZero_induced` is a homological form of G. Malen's theorem on the collapsibility of random
 clique complexes (arXiv:1903.05055, Theorem 1.1, through its Theorem 3.1 and Lemma 3.6 with
-M. Kahle's Lemma 5.1 of arXiv:math/0605478), proved from two first-moment estimates: with high
+M. Kahle's Lemma 5.1 of arXiv:math/0605536), proved from two first-moment estimates: with high
 probability every class of `StrongAdj G d` has fewer than `M` vertices, and every set of at most
 `M` vertices has a vertex with at most `2d + 1` neighbours in it; then
 `SetChain.hZero_cliqueFaces_of_strongClass` applies. For `W` the whole vertex set it is the

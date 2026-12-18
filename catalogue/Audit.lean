@@ -421,6 +421,12 @@ a guard that it depends only on the axioms `propext`, `Classical.choice` and
 
 -- grassmannian.ht (formalized)
 
+#check @TopBounds.Grassmannian.ht_eq_stongHeight
+/-- info: 'TopBounds.Grassmannian.ht_eq_stongHeight' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.Grassmannian.ht_eq_stongHeight
+
 #check @TopBounds.Grassmannian.le_ht
 /-- info: 'TopBounds.Grassmannian.le_ht' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/

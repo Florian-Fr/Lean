@@ -691,3 +691,13 @@ the results it checks, not the root `TopComb`. -/
 /-- info: 'TopComb.Z2.not_isEmbedding_of_not_indexLE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Z2.not_isEmbedding_of_not_indexLE
+
+-- Further guards (2026-12-18).
+
+#check TopComb.ConnGE.heightGE
+/--
+info: 'TopComb.ConnGE.heightGE' depends on axioms: [propext,
+  Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.ConnGE.heightGE

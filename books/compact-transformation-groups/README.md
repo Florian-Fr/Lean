@@ -23,15 +23,19 @@ orbit spaces, with their topological forms in singular homology and the fixed-po
 (Chapter III, Section 6), Smith theory in Čech cohomology for finitistic spaces: the transfer, the
 Smith sequences, Floyd's theorems, Smith's theorems for `p`-groups, acyclic orbit spaces and the
 vanishing of the cohomology of orbit spaces (Chapter III, Section 7), free actions on Čech
-cohomology spheres (Chapter III, Section 8), fixed sets of toral actions, the Smith–Gysin sequence
-of circle actions and powers of classes on finitistic spaces (Chapter III, Section 10),
-and locally smooth actions with the principal orbit theorem, the finiteness of orbit types of toral
-actions on mod `p` acyclic manifolds, the dimensions of the orbit-type strata and the manifold part
-of the orbit space, and actions with orbits of codimension one or two (Chapter IV, Sections 1, 3, 4
-and 8). Of the 165 numbered results of Chapters 0–III, 141 are formalized, and 21 of the 56 of
-Chapter IV; the rest is listed under "Not formalized". Some statements are formalized in a precise
-reading or a more general form, as explained under "Differences from the book". Page numbers are
-those of the 1972 edition.
+cohomology spheres (Chapter III, Section 8), Newman's theorem (Chapter III, Section 9), fixed sets
+of toral actions, the Smith–Gysin sequence of circle actions, powers of classes on finitistic
+spaces, vanishing and finite generation for circle actions, the rational Floyd theorems and Borel's
+formula (Chapter III, Section 10), and locally smooth actions with the principal orbit theorem, the
+finiteness of orbit types of toral actions on mod `p` acyclic manifolds and the acyclicity of their
+fixed sets, the dimensions of the orbit-type strata and the manifold part of the orbit space,
+actions with orbits of codimension one or two (Chapter IV, Sections 1, 3, 4 and 8), orientation
+in Čech cohomology with fixed sets of maps of prime period, orientability of orbits and the
+reduction to finite principal isotropy groups (Chapter IV, Sections 2, 3 and 5), and actions of
+compact Lie groups on tori (Chapter IV, Section 9). Of the 165 numbered results of Chapters 0–III,
+155 are formalized, and 34 of the 56 of Chapter IV; the rest is listed under "Not formalized". Some
+statements are formalized in a precise reading or a more general form, as explained under
+"Differences from the book". Page numbers are those of the 1972 edition.
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -213,7 +217,7 @@ remark after Corollary II.10.2, and Definitions II.4.1 (`TopComb.IsSlice`, see
 
 ### Chapter III
 
-Chapter III: 32 of 50 numbered results, Definitions III.1.2 and III.3.2, the displays (2.2), (2.3),
+Chapter III: 46 of 50 numbered results, Definitions III.1.2 and III.3.2, the displays (2.2), (2.3),
 (2.5), (2.6), (3.4)–(3.10) and (5.3), the displays (7.1), (7.5), (7.6) and (7.8) in Čech cohomology,
 the displays (10.5) and (10.6), the remark on p. 143 on (3.8), Theorem III.2.4 in cohomology and the
 composition of transfers (p. 121), the remark on p. 126 on contiguous maps, Theorems III.4.1,
@@ -285,6 +289,13 @@ Proposition III.6.5, the remark on p. 141 for Theorem III.6.7, the remark on p. 
 | Theorem III.8.1, `ℤ_p ⊕ ℤ_p` does not act freely on a finitistic mod `p` cohomology sphere | `theorem_III_8_1` | [`CechFreeActions.lean`](CompactTransformationGroups/ChapterIII/CechFreeActions.lean) |
 | Theorem III.8.2, groups acting freely on a finitistic integral cohomology sphere | `theorem_III_8_2` | [`CechFreeActions.lean`](CompactTransformationGroups/ChapterIII/CechFreeActions.lean) |
 | The remark on p. 148 for finite groups and even `n`, in Čech cohomology | `remark_III_8_even_cech` | [`CechFreeActions.lean`](CompactTransformationGroups/ChapterIII/CechFreeActions.lean) |
+| Lemma III.9.1, `π^*` is onto when the nerve of `𝒰` carries `Ȟⁿ(X, A)` and `π⁻¹𝒱` refines `𝒰` | `lemma_III_9_1` | [`Newman.lean`](CompactTransformationGroups/ChapterIII/Newman.lean) |
+| Theorem III.9.2, no effective action of `ℤ_p` with every orbit in a member of `𝒰` | `theorem_III_9_2` | [`Newman.lean`](CompactTransformationGroups/ChapterIII/Newman.lean) |
+| Theorem III.9.3, the same for compact Lie groups, integral coefficients | `theorem_III_9_3` | [`Newman.lean`](CompactTransformationGroups/ChapterIII/Newman.lean) |
+| Theorem III.9.4, a finite open covering of `M⁺` that admits no action with small orbits | `theorem_III_9_4` | [`Newman.lean`](CompactTransformationGroups/ChapterIII/Newman.lean) |
+| Theorem III.9.5, Newman's theorem: `M^G` is nowhere dense | `theorem_III_9_5` | [`Newman.lean`](CompactTransformationGroups/ChapterIII/Newman.lean) |
+| Corollary III.9.6, an orbit of diameter larger than `ε` | `corollary_III_9_6` | [`Newman.lean`](CompactTransformationGroups/ChapterIII/Newman.lean) |
+| Corollary III.9.7, orbits on `ℝⁿ` of unbounded diameter | `corollary_III_9_7` | [`Newman.lean`](CompactTransformationGroups/ChapterIII/Newman.lean) |
 | Lemma III.10.1, the elements of `p`-power order are dense in `Tᵏ` | `lemma_III_10_1` | [`ToralActions.lean`](CompactTransformationGroups/ChapterIII/ToralActions.lean) |
 | Theorem III.10.2, toral actions on integral cohomology spheres | `theorem_III_10_2` | [`ToralActions.lean`](CompactTransformationGroups/ChapterIII/ToralActions.lean) |
 | Theorem III.10.3, toral actions on integral cohomology disks | `theorem_III_10_3` | [`ToralActions.lean`](CompactTransformationGroups/ChapterIII/ToralActions.lean) |
@@ -294,7 +305,19 @@ Proposition III.6.5, the remark on p. 141 for Theorem III.6.7, the remark on p. 
 | (10.5), finitely many orbit types, rational coefficients | `equation_III_10_5_rational` | [`SmithGysin.lean`](CompactTransformationGroups/ChapterIII/SmithGysin.lean) |
 | (10.6), the Smith–Gysin sequence of a pair | `equation_III_10_6` | [`SmithGysin.lean`](CompactTransformationGroups/ChapterIII/SmithGysin.lean) |
 | The remark on p. 162: `μ^*` is the cup product with the Euler class | `remark_III_10_5` | [`SmithGysin.lean`](CompactTransformationGroups/ChapterIII/SmithGysin.lean) |
+| Proposition III.10.7, vanishing above a degree for `X^T` and `X*`, rational and integral coefficients | `proposition_III_10_7` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
+| Proposition III.10.7, semifree circle actions | `proposition_III_10_7_semifree` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
 | Lemma III.10.8, `αᵏβ = 0` for large `k` on finitistic spaces | `lemma_III_10_8` | [`CupPowers.lean`](CompactTransformationGroups/ChapterIII/CupPowers.lean) |
+| Theorem III.10.9, ranks of `Ȟ(X^T, A^T; ℚ)` and Euler characteristics | `theorem_III_10_9` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
+| Theorem III.10.9, semifree circle actions | `theorem_III_10_9_semifree` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
+| Corollary III.10.10, toral actions on rational cohomology spheres and disks | `corollary_III_10_10_sphere`, `corollary_III_10_10_disk` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
+| Corollary III.10.10, semifree circle actions | `corollary_III_10_10_semifree_sphere`, `corollary_III_10_10_semifree_disk` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
+| Corollary III.10.11, rational cohomology in one parity | `corollary_III_10_11` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
+| Corollary III.10.11, semifree circle actions | `corollary_III_10_11_semifree` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
+| Theorem III.10.12, Borel's formula `n + 1 = ∑_H (r(H) + 1)` | `theorem_III_10_12` | [`BorelFormula.lean`](CompactTransformationGroups/ChapterIII/BorelFormula.lean) |
+| Theorem III.10.13, finite generation of `Ȟ*(X^T, A^T; ℤ)` and `Ȟ*(X*, A*; ℤ)` | `theorem_III_10_13` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
+| Theorem III.10.13, semifree circle actions | `theorem_III_10_13_semifree` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
+| Corollary III.10.14, Theorems III.10.2 and III.10.3 for `Tᵏ`-finitistic spaces without finite type | `corollary_III_10_14_sphere`, `corollary_III_10_14_disk` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
 
 **Not formalized:**
 
@@ -310,9 +333,8 @@ Proposition III.6.5, the remark on p. 141 for Theorem III.6.7, the remark on p. 
   pp. 147–148.
 * Corollary III.7.15: it uses a Künneth or Vietoris–Begle theorem in Čech cohomology for
   `Ȟ(Y) → Ȟ(X × Y)`.
-* Section III.9 (Newman's theorem).
-* III.10.7 and III.10.9–III.10.14 (vanishing theorems, the rational Floyd theorems, Borel's
-  formula and finite generation), and the sequence (10.6) with rational coefficients.
+* The sequence (10.6) with rational coefficients, and the remark after Theorem III.10.12 on
+  actions with stationary points.
 * Lemma III.10.4 and the sequences (10.5) and (10.6) when the orbit space `X*` is not finitistic.
 * Theorems III.8.3–III.8.5 (Milnor's theorem on involutions, the degree of maps commuting with a
   free involution, compact Lie groups acting freely on spheres): they apply Smith theory to
@@ -321,7 +343,7 @@ Proposition III.6.5, the remark on p. 141 for Theorem III.6.7, the remark on p. 
 
 ### Chapter IV
 
-Chapter IV: 21 of 56 numbered results, the remarks of pp. 170–172 on locally smooth actions, the mod
+Chapter IV: 34 of 56 numbered results, the remarks of pp. 170–172 on locally smooth actions, the mod
 `p` form of Corollary IV.1.5, the display (3.10) of Section IV.3, the discussion of pp. 204–205 on
 orbits of codimension one, the remark after Theorem IV.8.1, and the sentence after Proposition
 IV.8.3 on the corners of `∂M*`.
@@ -339,7 +361,14 @@ IV.8.3 on the corners of `∂M*`.
 | Lemma IV.1.4, fixed sets of subgroups converging to `G` | `lemma_IV_1_4` | [`ToralOrbitTypes.lean`](CompactTransformationGroups/ChapterIV/ToralOrbitTypes.lean) |
 | p. 174, in the proof of Lemma IV.1.4: `F(G_i, M) = F(G, M)` for large `i` | `remark_IV_1_4_fixedPoints` | [`ToralOrbitTypes.lean`](CompactTransformationGroups/ChapterIV/ToralOrbitTypes.lean) |
 | p. 173, convergence of subgroups in the Hausdorff metric | `remark_IV_1_4_hausdorff` | [`ToralOrbitTypes.lean`](CompactTransformationGroups/ChapterIV/ToralOrbitTypes.lean) |
+| Corollary IV.1.5, `M^T` is acyclic over the integers | `corollary_IV_1_5` | [`ToralOrbitTypes.lean`](CompactTransformationGroups/ChapterIV/ToralOrbitTypes.lean) |
 | Corollary IV.1.5, mod `p` form: `M^T` is mod `p` acyclic | `corollary_IV_1_5_mod` | [`ToralOrbitTypes.lean`](CompactTransformationGroups/ChapterIV/ToralOrbitTypes.lean) |
+| Theorem IV.2.1, groups of odd order (solvable) | `theorem_IV_2_1` | [`FixedPointSets.lean`](CompactTransformationGroups/ChapterIV/FixedPointSets.lean) |
+| Theorem IV.2.1, tori | `theorem_IV_2_1_torus` | [`FixedPointSets.lean`](CompactTransformationGroups/ChapterIV/FixedPointSets.lean) |
+| Theorem IV.2.2, `M^G` is homologous to zero mod `p` in `M*` | `theorem_IV_2_2` | [`FixedPointSets.lean`](CompactTransformationGroups/ChapterIV/FixedPointSets.lean) |
+| Corollary IV.2.3, no action of `ℤ_p` with exactly one fixed point | `corollary_IV_2_3` | [`FixedPointSets.lean`](CompactTransformationGroups/ChapterIV/FixedPointSets.lean) |
+| Corollary IV.2.4, an involution with isolated fixed points has an even number of them | `corollary_IV_2_4` | [`FixedPointSets.lean`](CompactTransformationGroups/ChapterIV/FixedPointSets.lean) |
+| Corollary IV.2.5 | `corollary_IV_2_5` | [`FixedPointSets.lean`](CompactTransformationGroups/ChapterIV/FixedPointSets.lean) |
 | Theorem IV.3.1, the principal orbit theorem | `theorem_IV_3_1` | [`PrincipalOrbits.lean`](CompactTransformationGroups/ChapterIV/PrincipalOrbits.lean) |
 | Theorem IV.3.2 | `theorem_IV_3_2_i`, `theorem_IV_3_2_ii`, `theorem_IV_3_2_iii`, `theorem_IV_3_2_iv`, `theorem_IV_3_2_v` | [`PrincipalOrbits.lean`](CompactTransformationGroups/ChapterIV/PrincipalOrbits.lean) |
 | Theorem IV.3.3 | `theorem_IV_3_3` | [`Strata.lean`](CompactTransformationGroups/ChapterIV/Strata.lean) |
@@ -349,6 +378,9 @@ IV.8.3 on the corners of `∂M*`.
 | Proposition IV.3.7 | `proposition_IV_3_7` | [`Strata.lean`](CompactTransformationGroups/ChapterIV/Strata.lean) |
 | Theorem IV.3.8 | `theorem_IV_3_8` | [`Strata.lean`](CompactTransformationGroups/ChapterIV/Strata.lean) |
 | Display (3.10) of Section IV.3 | `equation_IV_3_10` | [`Strata.lean`](CompactTransformationGroups/ChapterIV/Strata.lean) |
+| Proposition IV.3.9, `Ȟᵏ(G(M^K)⁺, ∞; ℤ₂) ≠ 0` | `proposition_IV_3_9` | [`OrientationOrbits.lean`](CompactTransformationGroups/ChapterIV/OrientationOrbits.lean) |
+| Remark after Proposition IV.3.9, over `ℤ₂` (p. 185) | `remark_IV_3_9` | [`OrientationOrbits.lean`](CompactTransformationGroups/ChapterIV/OrientationOrbits.lean) |
+| Proposition IV.3.11, orientability of principal and special exceptional orbits | `proposition_IV_3_11` | [`OrientationOrbits.lean`](CompactTransformationGroups/ChapterIV/OrientationOrbits.lean) |
 | Lemma IV.4.1 | `lemma_IV_4_1` | [`ManifoldPart.lean`](CompactTransformationGroups/ChapterIV/ManifoldPart.lean) |
 | Lemma IV.4.2 | `lemma_IV_4_2` | [`ManifoldPart.lean`](CompactTransformationGroups/ChapterIV/ManifoldPart.lean) |
 | Theorem IV.4.3 | `theorem_IV_4_3` | [`ManifoldPart.lean`](CompactTransformationGroups/ChapterIV/ManifoldPart.lean) |
@@ -360,16 +392,27 @@ IV.8.3 on the corners of `∂M*`.
 | p. 207, for `n = d + 2`: the set `C*` of corners of `∂M*` is discrete | `remark_IV_8_corners` | [`CodimensionTwoCorners.lean`](CompactTransformationGroups/ChapterIV/CodimensionTwoCorners.lean) |
 | Lemma IV.8.4 | `lemma_IV_8_4` | [`CodimensionTwoCorners.lean`](CompactTransformationGroups/ChapterIV/CodimensionTwoCorners.lean) |
 | Lemma IV.5.1 | `lemma_IV_5_1` | [`LocallySmooth.lean`](CompactTransformationGroups/ChapterIV/LocallySmooth.lean) |
+| Theorem IV.5.2, `M₀^T/N(T) ≅ M/G`, matching principal orbits | `theorem_IV_5_2`, `theorem_IV_5_2_homeomorph`, `theorem_IV_5_2_isPrincipalOrbit` | [`FinitePrincipalIsotropy.lean`](CompactTransformationGroups/ChapterIV/FinitePrincipalIsotropy.lean) |
+| Theorem IV.5.3, `dim M^{T'} ≤ n − d − r` | `theorem_IV_5_3` | [`FinitePrincipalIsotropy.lean`](CompactTransformationGroups/ChapterIV/FinitePrincipalIsotropy.lean) |
+| Theorem IV.5.3 for rational homology spheres with `M^{T'} = ∅` | `theorem_IV_5_3_sphere` | [`FinitePrincipalIsotropy.lean`](CompactTransformationGroups/ChapterIV/FinitePrincipalIsotropy.lean) |
+| Corollary IV.5.4 | `corollary_IV_5_4`, `corollary_IV_5_4_manifold` | [`FinitePrincipalIsotropy.lean`](CompactTransformationGroups/ChapterIV/FinitePrincipalIsotropy.lean) |
+| In the proof of Corollary IV.5.4: an effective action is effective on `G/H` | `corollary_IV_5_4_faithfulSMul` | [`FinitePrincipalIsotropy.lean`](CompactTransformationGroups/ChapterIV/FinitePrincipalIsotropy.lean) |
 | Proposition IV.9.1 | `proposition_IV_9_1` | [`LocallySmooth.lean`](CompactTransformationGroups/ChapterIV/LocallySmooth.lean) |
+| Theorem IV.9.2, `G` acts effectively on `π₁(Tᵏ, x)` | `theorem_IV_9_2` | [`ActionsOnTori.lean`](CompactTransformationGroups/ChapterIV/ActionsOnTori.lean) |
+| Lemma IV.9.4, `π₁(S(x)) → π₁(Tᵏ)` is injective | `lemma_IV_9_4` | [`ActionsOnTori.lean`](CompactTransformationGroups/ChapterIV/ActionsOnTori.lean) |
 
 **Not formalized:**
 
-* Corollary IV.1.5 with integral coefficients: it rests on Theorem III.10.14.
-* Section IV.2, Proposition IV.3.9, Theorem
-  IV.3.12, Theorems IV.4.4–IV.4.7 and the remaining results of Sections IV.5–IV.10: they rest on
-  the Čech cohomology of Sections III.6 and III.7, or on results proved with it.
-* Proposition IV.3.11 (principal orbits of an orientable manifold are orientable): it needs
-  orientations of products in local homology.
+* The second statement of the remark after Proposition IV.3.9 (`Ȟᵏ(A⁺, ∞; ℤ)` has `2`-torsion when
+  `U` is not orientable): the top-degree Čech cohomology of nonorientable manifolds over `ℤ` is not
+  formalized.
+* Theorem IV.2.6 and Theorem IV.3.12: they use Alexander and Poincaré duality.
+* Theorem IV.2.1 for groups of odd order that are not known to be solvable: the reduction to
+  solvable groups is the Feit–Thompson theorem.
+* Theorems IV.4.4–IV.4.7 and the remaining results of Sections IV.6–IV.10: they rest on the Čech
+  cohomology of Sections III.6 and III.7, or on results proved with it.
+* Theorem IV.9.3: the conclusion that `G` is a torus uses Theorem 0.6.10. The freeness of the action
+  is proved (`TopComb.Torus.eq_one_of_smul_eq`, see "Beyond the numbered results").
 
 ## Definitions
 
@@ -425,6 +468,10 @@ IV.8.3 on the corners of `∂M*`.
 | acyclic over `R` | `TopComb.Smith.IsAcyclic` | [`Acyclic.lean`](../../lib/TopComb/Smith/Acyclic.lean) |
 | singular homology of the realization, its fixed set and its orbit space | `TopComb.Smith.singularHomologyModule` | [`Singular.lean`](../../lib/TopComb/Smith/Singular.lean) |
 | linear slice, locally smooth `G`-space, linear tube (p. 170) | `TopComb.IsLinearSlice G x S`, `TopComb.IsLocallySmooth G X`; linear tubes: `remark_IV_1_linearTube` | [`LocallySmooth.lean`](../../lib/TopComb/TransformationGroups/LocallySmooth.lean) |
+| open `n`-cell, space locally Euclidean of dimension `n` (Section IV.2) | `TopComb.Cech.IsOpenCell n U`, `TopComb.Cech.IsLocallyEuclidean n X` | [`ManifoldCells.lean`](../../lib/TopComb/Cech/ManifoldCells.lean) |
+| orientation and orientability over `R` in Čech cohomology (Section IV.2) | `TopComb.Cech.IsOrientation R n X ε`, `TopComb.Cech.IsOrientable R n X` | [`Orientation.lean`](../../lib/TopComb/Cech/Orientation.lean) |
+| maximal torus of a subgroup, rank (Section IV.5) | `TopComb.IsMaximalTorusOf K T`, `TopComb.lieRank K` | [`MaximalRankOrbits.lean`](../../lib/TopComb/TransformationGroups/MaximalRankOrbits.lean), [`LieRank.lean`](../../lib/TopComb/TransformationGroups/LieRank.lean) |
+| `M₀^T` (Theorem IV.5.2) | `TopComb.principalFixedComponents G H T M` | [`ReductionPrincipal.lean`](../../lib/TopComb/TransformationGroups/ReductionPrincipal.lean) |
 | maximum orbit type `G/H`, principal isotropy group (p. 179) | `TopComb.IsPrincipalIsotropy G X H` | [`LocallySmooth.lean`](../../lib/TopComb/TransformationGroups/LocallySmooth.lean) |
 | principal, exceptional, singular orbits (p. 181), special exceptional orbits (p. 185) | `TopComb.IsPrincipalOrbit`, `TopComb.IsExceptionalOrbit`, `TopComb.IsSingularOrbit`, `TopComb.IsSpecialExceptionalOrbit` | [`PrincipalOrbit.lean`](../../lib/TopComb/TransformationGroups/PrincipalOrbit.lean), [`StrataEstimates.lean`](../../lib/TopComb/TransformationGroups/StrataEstimates.lean) |
 | `M_(K)`, `M*_(K)`, `B_(K)`, `E_(K)` (pp. 182–183) | `TopComb.pointsOfType G K`, `TopComb.quotientPointsOfType G K`, `TopComb.singularSet G K`, `TopComb.exceptionalSet G K` | [`OrbitTypeSets.lean`](../../lib/TopComb/TransformationGroups/OrbitTypeSets.lean), [`StrataDimension.lean`](../../lib/TopComb/TransformationGroups/StrataDimension.lean) |
@@ -442,6 +489,10 @@ IV.8.3 on the corners of `∂M*`.
 | transfer `μ^*`, `π^*` and `g^*` in Čech cohomology (pp. 141–142) | `TopComb.Cech.transferCohomology`, `TopComb.Cech.quotientProjCohomologyMap`, `TopComb.Cech.smulCohomologyMap` | [`Transfer.lean`](../../lib/TopComb/Cech/Transfer.lean) |
 | mod `p` Čech cohomology sphere and disk (p. 145) | `TopComb.Cech.IsModCohomologySphere`, `TopComb.Cech.IsModCohomologyDisk` | [`Spheres.lean`](../../lib/TopComb/Cech/Spheres.lean) |
 | acyclic in integral Čech cohomology (p. 145) | `TopComb.Cech.IsAcyclic X` | [`Acyclic.lean`](../../lib/TopComb/Cech/Acyclic.lean) |
+| finitely generated `Ȟ*(X, A; M)` (Theorem III.10.13) | `TopComb.Cech.CohomologyFG X A M` | [`GradedFinite.lean`](../../lib/TopComb/Cech/GradedFinite.lean) |
+| rational Čech cohomology sphere and disk (Corollary III.10.10) | `TopComb.Cech.IsRatCohomologySphere`, `TopComb.Cech.IsRatCohomologyDisk` | [`RationalSpheres.lean`](../../lib/TopComb/Cech/RationalSpheres.lean) |
+| `Tᵏ`-finitistic (p. 164) | `TopComb.Cech.TorusFinitistic k X` | [`ToralIteration.lean`](../../lib/TopComb/Cech/ToralIteration.lean) |
+| subtori of `Tᵏ` of dimension `k − 1` (Theorem III.10.12) | `TopComb.Cech.codimOneSubtori k` | [`TorusCharacters.lean`](../../lib/TopComb/Cech/TorusCharacters.lean) |
 | mod `p` cohomology sphere and disk | `TopComb.Smith.IsModCohomologySphere`, `TopComb.Smith.IsModCohomologyDisk` | [`CohomologyRank.lean`](../../lib/TopComb/Smith/CohomologyRank.lean) |
 | manifold with boundary of dimension `k + 1`, its boundary | `TopComb.IsManifoldWithBoundaryOfDim X k`, `TopComb.manifoldBoundary X k` | [`WithBoundary.lean`](../../lib/TopComb/Manifold/WithBoundary.lean) |
 | the set `C*` of corners of `∂M*` (p. 207) | `TopComb.orbitTypeCorners G M` | [`CodimensionTwoCorners.lean`](../../lib/TopComb/TransformationGroups/CodimensionTwoCorners.lean) |
@@ -853,6 +904,36 @@ dimension, mod `p` for every prime `p` dividing `|G|` and integral, and is prove
 characteristics (III.7.10) in place of the Lefschetz fixed point theorem; compact Lie groups are
 not covered (`remark_III_8_even_cech`). These readings are confirmed by the maintainer.
 
+**Section III.9.** In Lemma III.9.1 to Theorem III.9.3 the spaces are paracompact Hausdorff,
+finitistic where the book says so; a vanishing group is `Subsingleton`, and `Ȟⁿ(X, A) ≅ ℤ_p`,
+`Ȟⁿ(X, A) ≅ ℤ` are linear isomorphisms. An `n`-manifold is a Hausdorff space with charts to `ℝⁿ`
+(`ChartedSpace (EuclideanSpace ℝ (Fin n)) M`), without second countability, and `M⁺` is
+`OnePoint M`; a compact Lie group is a compact group `G` with
+`TopologicalGroup.IsFiniteDimRealLieGroup G`, acting continuously; in Theorem III.9.4 and
+Corollary III.9.6 the groups range over `G : Type`, and the finite covering of Theorem III.9.4 is a
+finite family of open sets of `M⁺`. In Theorems III.9.3–III.9.5 and Corollaries III.9.6 and
+III.9.7 the group `G` is nontrivial: the trivial group acts effectively with one-point orbits and
+fixes every point. These readings are confirmed by the maintainer.
+
+The top-degree Čech cohomology is proved for connected open subsets `W ⊆ ℝⁿ`: `Ȟⁿ(W⁺, ∞; M) ≅ M`
+is carried by every closed ball in `W`, `Ȟⁱ(W⁺, ∞; M) = 0` for `i > n`, and for `n > 0` the
+restriction to a proper closed subset is zero (`TopComb.Cech.onePointTopEquiv`,
+`TopComb.Cech.cohomologyMap_subtype_eq_zero_of_ne_univ`). Theorem III.9.5 is proved by a local
+argument in place of the orientable double covering: a boundary point of the interior of `M^G` has
+a connected invariant open neighbourhood in a chart, on which an element of prime order modulo the
+kernel acts nontrivially while fixing a ball, and Theorem III.9.2 applies to the covering pulled
+back from `ℝⁿ⁺` by the collapse onto that ball. Theorem III.9.4 is proved for every connected `M`
+by the book's construction with two disks `D ⊆ int D'` in one chart; the orientable case is not
+stated separately. A connected `0`-manifold is a point, on which no nontrivial group acts
+effectively. This route is confirmed by the maintainer.
+
+The group `ℤ_p` of Theorem III.9.2 is any group of order `p`, acting by homeomorphisms. The
+conclusion "there does not exist an action" is stated for each effective action: some orbit lies
+in no member of the covering; in Theorem III.9.4 an orbit lies in a member when its image in `M⁺`
+does. In Lemma III.9.1 the closedness of `B` is kept as printed and is not used. In Corollaries
+III.9.6 and III.9.7 the actions are effective. Theorem III.9.5 states that `M^G` is nowhere dense
+(`IsNowhereDense`). This reading is confirmed by the maintainer.
+
 **Section III.10.** `Tᵏ` is `Fin k → Circle`, acting continuously (`ContinuousSMul`) on a
 paracompact Hausdorff finitistic space; "finitely many orbit types" is the finiteness of the set
 of isotropy groups (`Tᵏ` is commutative), and "`Ȟ*(X^G; ℤ)` has finite type" is that every
@@ -886,6 +967,38 @@ sequence is stated separately, and the third map is `(a, h) ↦ μ^*a − δh`; 
 with `Ȟ(Y; R)` acting on `Ȟ(Y, B; M)` for a module `M` over a commutative ring `R`; in Lemma
 III.10.8, `αᵏβ` is `αᵏ ∪ β` (`lemma_III_10_8`). These readings are confirmed by the
 maintainer.
+
+**Proposition III.10.7 to Corollary III.10.14.** "Finitely many orbit types" is kept in the
+rational results, as printed, and read as finitely many isotropy groups. "`Ȟ*(X, A)` is finitely
+generated" is graded: every `Ȟⁱ(X, A)` is finitely generated and `Ȟⁱ(X, A) = 0` for large `i`
+(`TopComb.Cech.CohomologyFG`). Ranks are in `ℕ∞` (`rankENat`) and the sums of Theorem III.10.9
+and Corollary III.10.11 are sums in `ℕ∞`, so infinite ranks are allowed. Rational Čech cohomology
+spheres and disks are defined by ranks with coefficients in `ℚ`, like the mod `p` ones
+(`TopComb.Cech.IsRatCohomologySphere`, `TopComb.Cech.IsRatCohomologyDisk`). "`X` is
+`Tᵏ`-finitistic" is that the orbit spaces of all subtori, the closed connected subgroups with the
+trivial one included, are finitistic (`TopComb.Cech.TorusFinitistic`). These readings are confirmed
+by the maintainer. Rational coefficients in Proposition III.10.7 are modules over a commutative
+`ℚ`-algebra, and the proposition is one statement whose conclusion is the conjunction of the
+rational and the integral case; `X` finitistic is used in the integral case only. Theorem III.10.9
+is split into `n ≥ 1`, with `Ȟⁿ⁻¹`, and `n = 0`, reading `Ȟ⁻¹ = 0`, and Corollary III.10.11 is the
+conjunction of the odd and the even case ("respectively"). In Theorem III.10.9 and Corollary
+III.10.11 the hypothesis "`X` finitistic" is kept as printed and is not used in the proofs.
+Corollary III.10.10 is stated as Theorems III.10.2 and III.10.3 with rational coefficients and
+"`Tᵏ`-finitistic" in place of "finitistic"; Corollary III.10.14 is stated as Theorems III.10.2 and
+III.10.3 without the finite type hypothesis and with "`Tᵏ`-finitistic", which contains
+"finitistic" through the trivial subtorus. Theorem III.10.13 is stated with integral coefficients,
+as printed. Proposition III.10.7, Theorem III.10.9, Corollaries III.10.10 and III.10.11 and Theorem
+III.10.13 are also stated for semifree circle actions (`…_semifree`), the case to which the book's
+proofs reduce through `X/K`: there only `X*` is assumed finitistic, and the coefficients are any
+module in Proposition III.10.7 and any module over a Noetherian ring in Theorem III.10.13. In
+Corollary III.10.11 the book adds and cancels the sums `∑ rk Ȟʲ(X*, A* ∪ X^T)`; since these may be
+infinite in `ℕ∞`, the proof first shows that `Ȟ(X*, A* ∪ X^T)` vanishes in one parity. In Theorem
+III.10.12 the subtori of `Tᵏ` of dimension `k − 1` are the kernels of the characters
+`t ↦ ∏ t_j^{a_j}` with primitive weights (`TopComb.Cech.codimOneSubtori`), and "no stationary
+points" is `Z^{Tᵏ} = ∅`. The sum over all such `H` is stated over the finite set `𝓗` of those with
+`Z^H ≠ ∅`, whose finiteness is part of the conclusion, as is the existence of `r(H) ≤ n` with
+`Z^H` a rational Čech cohomology `r(H)`-sphere; every other `H` has `Z^H = ∅` (`r(H) = −1`) and
+contributes `0`.
 
 **Section III.8 for simplicial complexes.** The book states Theorems III.8.1 and III.8.2 for
 finitistic spaces with the Čech cohomology of a sphere. The forms under "Beyond the numbered
@@ -946,10 +1059,48 @@ subgroups are taken in the Vietoris sense, and "`ord H_i → ∞`" is replaced b
 `χ(H_i)` for a character `χ` that detects the action on that subspace; connected fixed sets that
 agree near a point are equal by a clopen argument in linear charts, in place of invariance of
 domain. Theorem IV.1.3 holds for every compact commutative Lie group; the connectedness of the
-toral group is kept as printed. Corollary IV.1.5 is formalized mod `p` for a single prime: if `M`
-is acyclic mod `p`, then so is `M^T` (`corollary_IV_1_5_mod`); that `M` is finitistic is
+toral group is kept as printed. Corollary IV.1.5 is also formalized mod `p` for a single prime: if
+`M` is acyclic mod `p`, then so is `M^T` (`corollary_IV_1_5_mod`); that `M` is finitistic is
 proved, since a mod `p` acyclic paracompact manifold is connected
-(`TopComb.finitistic_of_isModCohomologyDisk`). These readings are confirmed by the maintainer.
+(`TopComb.finitistic_of_isModCohomologyDisk`). With integral coefficients, "acyclic" is
+`TopComb.Cech.IsAcyclic`, which is equivalent to an integral Čech cohomology `0`-disk relative to
+`∅` (`TopComb.Cech.isAcyclic_iff_isIntCohomologyDisk`); `M` is `Tᵏ`-finitistic through an
+isomorphism `G ≅ Tᵏ`, as Corollary III.10.14 requires (`corollary_IV_1_5`). These readings are
+confirmed by the maintainer.
+
+**Orientation (Sections IV.2, IV.3 and IV.5).** Orientation is defined in Čech cohomology. An open
+`n`-cell of a Hausdorff space `X` is an open set homeomorphic to `ℝⁿ` (`TopComb.Cech.IsOpenCell`),
+and `X` is locally Euclidean of dimension `n` if every point lies in an open `n`-cell
+(`TopComb.Cech.IsLocallyEuclidean`). For an open `n`-cell `U` the group `Ȟⁿ(X⁺, X⁺ − U; R)` of the
+one-point compactification is `R`, and an `R`-orientation is a choice of generators of these groups,
+compatible with the maps `Ȟⁿ(X⁺, X⁺ − U; R) → Ȟⁿ(X⁺, X⁺ − U′; R)` for `U ⊆ U′`
+(`TopComb.Cech.IsOrientation`, `TopComb.Cech.IsOrientable R n X`). For connected `X` this is
+equivalent to the bijectivity of `Ȟⁿ(X⁺, X⁺ − U; R) → Ȟⁿ(X⁺, ∞; R)`, the form in which the book uses
+orientability. Every such space is orientable over `ℤ₂`, and for an odd prime `p` orientability over
+`ℤ` is equivalent to `Ȟⁿ(X⁺, ∞; ℤ_p) ≠ 0`. "Orientable" means orientable over `ℤ`, and "orientable
+over `ℤ_p`" is `TopComb.Cech.IsOrientable (ZMod p) n M`. The comparison with orientations in
+singular local homology is not formalized. This definition is confirmed by the maintainer.
+
+**Section IV.2.** `M` is an `n`-manifold as in Section IV.3, with a locally smooth action. The
+component of `M^G` through `x` is `connectedComponentIn (fixedPoints G M) x`, and "`F` is an
+`r`-manifold" is `IsLocallyEuclidean r F`. A finite group carries the discrete topology, and a torus
+is a compact connected commutative Lie group. Theorem IV.2.1 for groups of odd order is stated for
+finite solvable groups of odd order; every group of odd order is solvable by the Feit–Thompson
+theorem, which is not formalized. This reading is confirmed by the maintainer. The conclusion of
+Theorem IV.2.1 is that the component of `M^G` through each fixed point is a manifold of some
+dimension `r ≤ n`, orientable over `ℤ` (`theorem_IV_2_1`, `theorem_IV_2_1_torus`). "The cyclic group
+of order `p`" is a group `G` with `Nat.card G = p`, and an involution is an action of a group of
+order `2`. Theorem IV.2.2 and Corollary IV.2.5 are stated for connected `M` and a nontrivial action,
+the setting of their proofs, which use `Ȟⁿ(M; ℤ_p) ≅ ℤ_p` and components of `M^G` of dimension less
+than `n`; for the trivial action `M^G = M` is a retract of `M* = M`. This restriction is confirmed
+by the maintainer. Corollaries IV.2.3 and IV.2.4 are stated for `n > 0`: in dimension `0`, the group
+`ℤ_p` permuting `p + 1` points with one fixed point is an action on a compact `0`-manifold. This
+restriction is confirmed by the maintainer. In Theorem IV.2.2 the components of dimension `r` are
+indexed by their points, and a class `λᵢ ∈ Ȟʳ(Fᵢ; ℤ_p)` is a class of `Ȟʳ(M^G; ℤ_p)` that restricts
+to a nonzero class on `Fᵢ` and to zero on the other components (`theorem_IV_2_2`). In Corollary
+IV.2.4 "only isolated fixed points" is the discrete topology on `M^G`, and the conclusion includes
+the finiteness of `M^G` (`corollary_IV_2_4`). In Corollary IV.2.5 "`F` is a retract of `M*`" is a
+map `ρ : M* → M` with values in `F` and `ρ(π(z)) = z` for `z ∈ F` (`corollary_IV_2_5`).
 
 **Section IV.3.** `M` is an `n`-manifold: a Hausdorff, second countable space with charts to `ℝⁿ`.
 The maximum orbit type `G/H` of Theorem IV.3.1 is stated as a principal isotropy group `H`, of
@@ -987,6 +1138,22 @@ The proofs combine local bounds at linear slices by the sum theorem for countabl
 closed sets, in place of the book's induction on orbit types in Lemma IV.3.5 and the use of Lemma
 IV.3.4 in Theorem IV.3.6. These readings are confirmed by the maintainer.
 
+**Proposition IV.3.9 and the remark after it.** `G(M^K)` is `(univ : Set G) • fixedPoints K M`, the
+union of the orbits of type at most `G/K`, and the dimension of `M_(K)` is its covering dimension.
+Proposition IV.3.9 holds for every locally smooth action of a compact Lie group on an `n`-manifold;
+the connectedness of `M/G` is not used (`proposition_IV_3_9`). The remark is stated over `ℤ₂`: for a
+closed `A ⊇ G(M^K)` and a nonempty `U ⊆ A ∩ M_(K)`, open in `A` and locally Euclidean of dimension
+`k`, `Ȟᵏ(A⁺, ∞; ℤ₂) ≠ 0`; the hypothesis `k = dim M_(K)` is not used (`remark_IV_3_9`). This version
+is confirmed by the maintainer. The proof uses one twisted product `G ×_{N(K)} F`, where `F` is the
+union of the parts of `M^K` of one local dimension, in place of the components of `G ×_{N(K)} M^K`.
+
+**Proposition IV.3.11.** An orbit is a subspace of `M`; as `G(x) ≅ G/G_x`, it is locally Euclidean
+of some dimension `k`, and its orientability is stated in that dimension. "Nonorientable" means not
+orientable over `ℤ` (over `ℤ₂` every orbit is orientable), and "the principal orbits are connected"
+is the hypothesis that every principal orbit is connected. `G` and `M` lie in one universe
+(`proposition_IV_3_11`). This reading is confirmed by the maintainer. In the library the first part
+holds over every coefficient ring, and the second over every ring in which `2 ≠ 0`.
+
 **Section IV.4.** The book's `(n − d)`-manifold with boundary is
 `TopComb.IsManifoldWithBoundaryOfDim M* k` for `n = d + k + 1`, a space locally homeomorphic to open
 subsets of the half-space `EuclideanHalfSpace (k + 1)`; for `n = d` a `0`-manifold is read as a
@@ -996,6 +1163,26 @@ of `M*_(K)` through `q` (`lemma_IV_4_2`). In Theorem IV.4.3 `C*` is the union of
 of the sets `M*_(K)` with `dim D + d + 3 ≤ n`, and `M* − C*` is the subspace of the complement
 (`theorem_IV_4_3`). The proof shows that `C*` is closed from the local structure at linear slices,
 in place of Lemma IV.3.4. These readings are confirmed by the maintainer.
+
+**Section IV.5.** `G` is a compact Lie group acting locally smoothly on an `n`-manifold `M` with
+`M*` connected, as in Section IV.3, and `H` is a principal isotropy group. A maximal torus `T` of
+`H` is `TopComb.IsMaximalTorusOf H T`: `T ≤ H`, and `T` is a maximal torus of `H` (TauCeti's
+`IsMaximalTorus`, a maximal compact connected commutative subgroup). `M₀^T` is
+`TopComb.principalFixedComponents G H T M`, the union of the components of `M^T` that meet `M_(H)`;
+the natural map is a homeomorphism `e` with `e(N(T)(x)) = G(x)`, and a set of principal orbits is
+the set of orbits of points on principal orbits (`theorem_IV_5_2`). The rank of a subgroup `K` is
+`TopComb.lieRank K`, the largest covering dimension of a torus in `K`. The inequality of Theorem
+IV.5.3 is stated as `dim M^{T′} + d + rank G ≤ n + rank H` (`theorem_IV_5_3`). For a rational
+homology `n`-sphere with `M^{T′} = ∅` (the book's `dim ∅ = −1`) it is stated as `d + rank G ≤ n + 1
++ rank H`, where a rational homology `n`-sphere is a compact manifold that is a rational Čech
+cohomology `n`-sphere (`theorem_IV_5_3_sphere`). This form is confirmed by the maintainer. The proof
+of Theorem IV.5.3 runs by induction over orthogonal representations and reduces to linear slices,
+and for spheres it applies Borel's formula (Theorem III.10.12) at a point fixed by a subtorus of
+codimension one, in place of the reduction through `N(T)/T`. Corollary IV.5.4 is stated for
+connected `G` (`corollary_IV_5_4`, `corollary_IV_5_4_manifold`): for `G = T² ⋊ ℤ₂`, with `ℤ₂`
+exchanging the two circle factors, and `H = S¹ × 1`, the group `G` acts effectively on `G/H` and
+`dim G/H = 1 < 3 = rank G + rank H`. This restriction is confirmed by the maintainer. The step of
+its proof that an effective action is effective on `G/H` is `corollary_IV_5_4_faithfulSMul`.
 
 **Section IV.8.** `M` is an `n`-manifold with a locally smooth action of a compact Lie group `G`
 whose principal orbits have dimension `d`, and `M*` is connected, as in Sections IV.3 and IV.4.
@@ -1042,6 +1229,18 @@ whose principal orbits have dimension `d`, and `M*` is connected, as in Sections
 The trivial action on `ℝ` as a formula, the mapping cylinders with their `G`-action, the form
 `M = A₀ ∪ A₁` of Theorem IV.8.2 and the universe of Theorem IV.8.1 are encodings confirmed by the
 maintainer.
+
+**Section IV.9.** `Tᵏ = ℝᵏ/ℤᵏ` is `Fin k → AddCircle (1 : ℝ)`, with universal covering
+`TopComb.Torus.cover k : EuclideanSpace ℝ (Fin k) → Tᵏ`. A compact Lie group is a compact group
+`G : Type` with `TopologicalGroup.IsFiniteDimRealLieGroup G`, acting continuously and faithfully. In
+Theorem IV.9.2 "`G` acts effectively on `π₁(M, x)`" means that `g ↦ (g_* : π₁(Tᵏ, x) → π₁(Tᵏ, x))`
+is injective (`theorem_IV_9_2`); the subgroup acting trivially on `π₁` is handled through the closed
+subgroup of the elements whose lift to `ℝᵏ` commutes with the translations by `ℤᵏ`, which acts on
+`ℝᵏ` with orbits of bounded diameter, in place of the passage to the identity component. In Lemma
+IV.9.4 the circle group is `Circle`, the orbit `S(x)` is the subspace `MulAction.orbit Circle x`
+with base point `x`, and "monomorphism" means injective (`lemma_IV_9_4`); the covering action of `ℝ`
+on `ℝᵏ` is constructed directly, and a compact covering group is excluded by Corollary III.9.7 in
+place of Theorem III.7.11. These readings are confirmed by the maintainer.
 
 **Exercise IV.1.** The exercise is stated for effective actions with `M/G` connected: for the
 trivial action of the circle on a point the principal isotropy group is the circle
@@ -1243,6 +1442,13 @@ one continuous `ρ : G →* O(m)` in which every separable metric `G`-space of t
 | Homotopy invariance of Čech cohomology for paracompact Hausdorff spaces: homotopic maps of pairs, homotopy equivalences and deformation retracts (used for Corollary III.7.14) | `TopComb.Cech.cohomologyMap_eq_of_homotopy`, `TopComb.Cech.cohomologyIsoOfHomotopyEquiv`, `TopComb.Cech.isIso_cohomologyMap_of_deformationRetract` | [`Homotopy.lean`](../../lib/TopComb/Cech/Homotopy.lean) |
 | Mapping cylinders of maps of paracompact Hausdorff spaces are paracompact Hausdorff (proof of Corollary III.7.14, p. 147) | `TopComb.MappingCylinder.paracompactSpace`, `TopComb.MappingCylinder.t2Space` | [`MappingCylinder.lean`](../../lib/TopComb/Cech/MappingCylinder.lean) |
 | The exact sequence of a closed pair `(X, S)` in Čech cohomology, with `Ȟ(S)` the Čech cohomology of the subspace | `TopComb.Cech.exact_closedPair₁`, `TopComb.Cech.exact_closedPair₂`, `TopComb.Cech.exact_closedPair₃` | [`ClosedSubspace.lean`](../../lib/TopComb/Cech/ClosedSubspace.lean) |
+| Čech cohomology of disks and spheres in every dimension: `Ȟⁿ(Dⁿ, Sⁿ⁻¹; M) ≅ M` and `Ȟⁿ(ℝⁿ⁺, ∞; M) ≅ M`, zero in other degrees (used for Section III.9) | `TopComb.Cech.unitDiskTopEquiv`, `TopComb.Cech.onePointSphereEquiv` | [`EuclideanSpheres.lean`](../../lib/TopComb/Cech/EuclideanSpheres.lean) |
+| Top-degree Čech cohomology of a connected open `W ⊆ ℝⁿ`: `Ȟⁿ(W⁺, ∞; M) ≅ M`, carried by every closed ball in `W` (used for Section III.9) | `TopComb.Cech.onePointTopEquiv`, `TopComb.Cech.bijective_restrictMap_onePointTrace` | [`TopDegree.lean`](../../lib/TopComb/Cech/TopDegree.lean) |
+| Top-degree Čech cohomology of a connected manifold `X`: `Ȟⁱ(X⁺, ∞; M) = 0` for `i > n`, and every open `n`-cell carries `Ȟⁿ(X⁺, ∞; M)` (used for Section IV.2) | `TopComb.Cech.subsingleton_cohomology_onePoint_of_isLocallyEuclidean`, `TopComb.Cech.surjective_toInftyMap` | [`ManifoldTopDegree.lean`](../../lib/TopComb/Cech/ManifoldTopDegree.lean) |
+| Orientability over `ℤ` and over `ℤ_p`: `X` is `ℤ`-orientable if and only if `Ȟⁿ(X⁺, ∞; ℤ_p) ≠ 0` for an odd prime `p`, and every manifold is `ℤ₂`-orientable | `TopComb.Cech.isOrientable_int_iff_nontrivial`, `TopComb.Cech.isOrientable_zmod_two` | [`OrientationCoeff.lean`](../../lib/TopComb/Cech/OrientationCoeff.lean) |
+| `X × ℝᵐ` is orientable if and only if `X` is (used for Proposition IV.3.11) | `TopComb.Cech.isOrientable_prod_iff` | [`OrientationProduct.lean`](../../lib/TopComb/Cech/OrientationProduct.lean) |
+| A reflection of `ℝⁿ` acts by `−1` on `Ȟⁿ(ℝⁿ⁺, ∞; M)` | `TopComb.Cech.cohomologyMap_coordReflection_eq_neg` | [`OrientationReflection.lean`](../../lib/TopComb/Cech/OrientationReflection.lean) |
+| Theorem IV.9.3, first part: a compact connected Lie group acting effectively on `Tᵏ` acts freely (p. 216) | `TopComb.Torus.eq_one_of_smul_eq` | [`TorusActions.lean`](../../lib/TopComb/TransformationGroups/TorusActions.lean) |
 
 The topological forms of Theorems III.4.3 and III.5.2 concern `L = ∅`: singular homology of pairs
 is not available in the library. In them the vertex type `V` is in `Type`, the universe of
@@ -1311,21 +1517,28 @@ CompactTransformationGroups/ChapterIII/CechAcyclic.lean      III.7.12: acyclic o
 CompactTransformationGroups/ChapterIII/CechQuotientVanishing.lean III.7.13: orbit spaces
 CompactTransformationGroups/ChapterIII/CechOrbitMaps.lean    III.7.14: maps of orbit spaces
 CompactTransformationGroups/ChapterIII/CechFreeActions.lean  III.8.1, III.8.2: free actions
+CompactTransformationGroups/ChapterIII/Newman.lean           III.9.1–III.9.7: Newman's theorem
 CompactTransformationGroups/ChapterIII/ToralActions.lean     III.10.1–III.10.3: toral actions
 CompactTransformationGroups/ChapterIII/SmithGysin.lean       III.10.4, (10.5), (10.6): Smith–Gysin
 CompactTransformationGroups/ChapterIII/CupPowers.lean        III.10.8: powers of classes
+CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean III.10.7, III.10.9–III.10.14
+CompactTransformationGroups/ChapterIII/BorelFormula.lean     III.10.12: Borel's formula
 CompactTransformationGroups/ChapterIII/Section8.lean         Section III.8: free actions on spheres
 CompactTransformationGroups/ChapterIII/Exercises.lean        Chapter III: Exercises 3–5
 CompactTransformationGroups/ChapterIII/TopologicalForms.lean the forms in singular homology
 CompactTransformationGroups/ChapterIV/LocallySmooth.lean     Section IV.1, IV.5.1, IV.9.1
 CompactTransformationGroups/ChapterIV/ToralOrbitTypes.lean   IV.1.3–IV.1.5: toral actions
+CompactTransformationGroups/ChapterIV/FixedPointSets.lean    IV.2.1–IV.2.5: maps of prime period
 CompactTransformationGroups/ChapterIV/PrincipalOrbits.lean   IV.3.1, IV.3.2, Exercises II.2, IV.1
 CompactTransformationGroups/ChapterIV/Strata.lean            IV.3.3–IV.3.8: dimensions of strata
+CompactTransformationGroups/ChapterIV/OrientationOrbits.lean IV.3.9, IV.3.11: orientability
 CompactTransformationGroups/ChapterIV/ManifoldPart.lean      IV.4.1–IV.4.3: the orbit space M*
+CompactTransformationGroups/ChapterIV/FinitePrincipalIsotropy.lean IV.5.2–IV.5.4: reduction
 CompactTransformationGroups/ChapterIV/CodimensionOne.lean    IV.8.1: codimension one
 CompactTransformationGroups/ChapterIV/CodimensionOneCompact.lean IV.8.2: mapping cylinders
 CompactTransformationGroups/ChapterIV/CodimensionTwo.lean    IV.8.3: codimension two
 CompactTransformationGroups/ChapterIV/CodimensionTwoCorners.lean IV.8.4: corners of ∂M*
+CompactTransformationGroups/ChapterIV/ActionsOnTori.lean     IV.9.2, IV.9.4: actions on tori
 CompactTransformationGroups/Basic.lean                       the namespace
 CompactTransformationGroups.lean                             imports every module
 Audit*.lean                                                  statements and axiom checks

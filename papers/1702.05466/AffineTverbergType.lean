@@ -1,5 +1,6 @@
 module
 
+public import AffineTverbergType.Volovikov
 public import AffineTverbergType.Defs
 public import AffineTverbergType.Section2
 public import AffineTverbergType.Chessboard

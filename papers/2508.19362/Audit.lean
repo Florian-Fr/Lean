@@ -204,3 +204,163 @@ each. -/
 /-- info: 'GeodesicComplexity.tetrahedron_GC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GeodesicComplexity.tetrahedron_GC
+
+#check GeodesicComplexity.lemma_2_3
+/-- info: 'GeodesicComplexity.lemma_2_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.lemma_2_3
+
+#check GeodesicComplexity.Octahedron.intrinsicEDist_eq_of_lineMap
+/-- info: 'GeodesicComplexity.Octahedron.intrinsicEDist_eq_of_lineMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.intrinsicEDist_eq_of_lineMap
+
+#check GeodesicComplexity.Octahedron.edist_surface
+/-- info: 'GeodesicComplexity.Octahedron.edist_surface' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.edist_surface
+
+#check GeodesicComplexity.Octahedron.variation_ofChord
+/-- info: 'GeodesicComplexity.Octahedron.variation_ofChord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.variation_ofChord
+
+#check GeodesicComplexity.Octahedron.isLengthSpace_surface
+/-- info: 'GeodesicComplexity.Octahedron.isLengthSpace_surface' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.isLengthSpace_surface
+
+#check GeodesicComplexity.Octahedron.dist_eq_of_same
+/-- info: 'GeodesicComplexity.Octahedron.dist_eq_of_same' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.dist_eq_of_same
+
+#check GeodesicComplexity.Octahedron.exists_geodesic
+/-- info: 'GeodesicComplexity.Octahedron.exists_geodesic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.exists_geodesic
+
+#check GeodesicComplexity.Octahedron.ordConnected_geodesic_face
+/-- info: 'GeodesicComplexity.Octahedron.ordConnected_geodesic_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.ordConnected_geodesic_face
+
+#check GeodesicComplexity.Octahedron.exists_family_geodesics
+/-- info: 'GeodesicComplexity.Octahedron.exists_family_geodesics' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.exists_family_geodesics
+
+#check GeodesicComplexity.Octahedron.reflection_le
+/-- info: 'GeodesicComplexity.Octahedron.reflection_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.reflection_le
+
+#check GeodesicComplexity.Octahedron.reflection_eq
+/-- info: 'GeodesicComplexity.Octahedron.reflection_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.reflection_eq
+
+#check GeodesicComplexity.Octahedron.realize
+/-- info: 'GeodesicComplexity.Octahedron.realize' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.realize
+
+#check GeodesicComplexity.Octahedron.exists_cost_chart
+/-- info: 'GeodesicComplexity.Octahedron.exists_cost_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.exists_cost_chart
+
+#check GeodesicComplexity.Octahedron.five_le_of_balanced_choices
+/-- info: 'GeodesicComplexity.Octahedron.five_le_of_balanced_choices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.five_le_of_balanced_choices
+
+#check GeodesicComplexity.Octahedron.five_le_of_timed_contacts
+/-- info: 'GeodesicComplexity.Octahedron.five_le_of_timed_contacts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.five_le_of_timed_contacts
+
+#check GeodesicComplexity.Octahedron.eventually_windows
+/-- info: 'GeodesicComplexity.Octahedron.eventually_windows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.eventually_windows
+
+#check GeodesicComplexity.Octahedron.dist_le_image
+/-- info: 'GeodesicComplexity.Octahedron.dist_le_image' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.dist_le_image
+
+#check GeodesicComplexity.Octahedron.image_le_dist_of_contact
+/-- info: 'GeodesicComplexity.Octahedron.image_le_dist_of_contact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.image_le_dist_of_contact
+
+#check GeodesicComplexity.Octahedron.exists_short_order
+/-- info: 'GeodesicComplexity.Octahedron.exists_short_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.exists_short_order
+
+#check GeodesicComplexity.Octahedron.exists_pattern_order
+/-- info: 'GeodesicComplexity.Octahedron.exists_pattern_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.exists_pattern_order
+
+#check GeodesicComplexity.Octahedron.exists_sign_strata
+/-- info: 'GeodesicComplexity.Octahedron.exists_sign_strata' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.exists_sign_strata
+
+#check GeodesicComplexity.Octahedron.exists_cost_strata
+/-- info: 'GeodesicComplexity.Octahedron.exists_cost_strata' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.exists_cost_strata
+
+#check GeodesicComplexity.Octahedron.firstCross_spec
+/-- info: 'GeodesicComplexity.Octahedron.firstCross_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.firstCross_spec
+
+#check GeodesicComplexity.Octahedron.continuousAt_firstCross
+/-- info: 'GeodesicComplexity.Octahedron.continuousAt_firstCross' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.continuousAt_firstCross
+
+#check GeodesicComplexity.Octahedron.Chain.paths
+/-- info: 'GeodesicComplexity.Octahedron.Chain.paths' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.Chain.paths
+
+#check GeodesicComplexity.Octahedron.dist_isLeast_cost
+/-- info: 'GeodesicComplexity.Octahedron.dist_isLeast_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.dist_isLeast_cost
+
+#check GeodesicComplexity.Octahedron.pattern_planner
+/-- info: 'GeodesicComplexity.Octahedron.pattern_planner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.pattern_planner
+
+#check GeodesicComplexity.Octahedron.gc_le_of_patterns
+/-- info: 'GeodesicComplexity.Octahedron.gc_le_of_patterns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Octahedron.gc_le_of_patterns
+
+#check GeodesicComplexity.octahedron_planner_card
+/-- info: 'GeodesicComplexity.octahedron_planner_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.octahedron_planner_card
+
+#check GeodesicComplexity.octahedron_GC_lower
+/-- info: 'GeodesicComplexity.octahedron_GC_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.octahedron_GC_lower
+
+#check GeodesicComplexity.octahedron_GC_upper
+/-- info: 'GeodesicComplexity.octahedron_GC_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.octahedron_GC_upper
+
+#check GeodesicComplexity.theorem_1_1
+/-- info: 'GeodesicComplexity.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.theorem_1_1

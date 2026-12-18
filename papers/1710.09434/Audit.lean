@@ -395,6 +395,15 @@ info: 'StableKneser.StairBall.nonempty_homeomorph_closedBall' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms StableKneser.StairBall.nonempty_homeomorph_closedBall
 
+#check StableKneser.lemma_5_1_cohomologySphere
+
+/--
+info: 'StableKneser.lemma_5_1_cohomologySphere' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.lemma_5_1_cohomologySphere
+
 #check StableKneser.lemma_5_1
 
 /--

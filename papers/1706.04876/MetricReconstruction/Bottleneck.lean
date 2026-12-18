@@ -37,7 +37,8 @@ abbrev RipsComponents (r : ℝ≥0) :=
 /-- The number of components of the closed Rips graph at radius `r`. -/
 def ripsComponentCount (r : ℝ≥0) : ℕ := Nat.card (RipsComponents X r)
 
-private theorem pair_mem_rips_iff {r : ℝ≥0} {x y : X} :
+/-- A pair is a face of the closed Rips complex exactly when its distance is at most the scale. -/
+theorem pair_mem_rips_iff {r : ℝ≥0} {x y : X} :
     letI := Classical.decEq X
     ({x, y} : Finset X) ∈ vietorisRipsLeFiltration X r ↔ nndist x y ≤ r := by
   classical
@@ -58,7 +59,7 @@ private theorem pair_mem_rips_iff {r : ℝ≥0} {x y : X} :
     · simp
 
 /-- A vertex map that shifts edge distances by at most `δ` acts on Rips components. -/
-private def ripsComponentsMap {Y : Type v} [MetricSpace Y] (f : X → Y) {r δ : ℝ≥0}
+def ripsComponentsMap {Y : Type v} [MetricSpace Y] (f : X → Y) {r δ : ℝ≥0}
     (hf : ∀ x y, nndist x y ≤ r → nndist (f x) (f y) ≤ r + δ) :
     RipsComponents X r → RipsComponents Y (r + δ) := by
   exact Quot.lift (fun x => Quot.mk _ (f x)) (fun x y h =>
@@ -67,9 +68,10 @@ private def ripsComponentsMap {Y : Type v} [MetricSpace Y] (f : X → Y) {r δ :
 private instance [Finite X] {r : ℝ≥0} : Finite (RipsComponents X r) :=
   inferInstanceAs (Finite (Quot _))
 
-/-- The number of Rips components is nonincreasing in the radius. -/
-theorem antitone_ripsComponentCount [Finite X] : Antitone (ripsComponentCount X) := by
-  intro r s hrs
+/-- Increasing the radius does not increase the number of components if the source has finitely
+many components. -/
+theorem ripsComponentCount_le_of_le {r s : ℝ≥0} (hrs : r ≤ s) [Finite (RipsComponents X r)] :
+    ripsComponentCount X s ≤ ripsComponentCount X r := by
   have hs : r + (s - r) = s := add_tsub_cancel_of_le hrs
   let f := ripsComponentsMap X id (r := r) (δ := s - r)
     (fun _ _ h => hs.symm ▸ (h.trans hrs))
@@ -78,6 +80,10 @@ theorem antitone_ripsComponentCount [Finite X] : Antitone (ripsComponentCount X)
   intro y
   induction y using Quot.ind with
   | _ y => exact ⟨Quot.mk _ y, rfl⟩
+
+/-- The number of Rips components is nonincreasing in the radius. -/
+theorem antitone_ripsComponentCount [Finite X] : Antitone (ripsComponentCount X) :=
+  fun _ _ hrs => ripsComponentCount_le_of_le X hrs
 
 /-- At radius zero the Rips graph has one component per vertex. -/
 theorem ripsComponentCount_zero : ripsComponentCount X 0 = Nat.card X := by
@@ -153,11 +159,12 @@ theorem epi_ripsDegreeZero_map [Finite X] (k : Type u) [Field k] {r s : ℝ≥0}
     infer_instance
   exact epi_of_epi (e.hom.app r) ((thickeningFunctor K hK ⋙ H).map (homOfLE hrs))
 
-/-- A correspondence of distortion at most `δ` gives surjections of Rips components in both
-directions after increasing the radius by `δ`. -/
-theorem ripsComponentCount_le_of_edistortion_le {Y : Type v} [MetricSpace Y]
-    [Finite X] [Finite Y] {S : Set (X × Y)} (hS : IsCorrespondence S)
-    {δ : ℝ≥0} (hδ : edistortion S ≤ (δ : ℝ≥0∞)) (r : ℝ≥0) :
+/-- A correspondence of distortion at most `δ` bounds the shifted component counts whenever
+the original counts are finite. -/
+theorem ripsComponentCount_le_of_edistortion_le_of_finiteComponents {Y : Type v} [MetricSpace Y]
+    {S : Set (X × Y)} (hS : IsCorrespondence S)
+    {δ : ℝ≥0} (hδ : edistortion S ≤ (δ : ℝ≥0∞)) (r : ℝ≥0)
+    [Finite (RipsComponents X r)] [Finite (RipsComponents Y r)] :
     ripsComponentCount X (r + δ) ≤ ripsComponentCount Y r ∧
       ripsComponentCount Y (r + δ) ≤ ripsComponentCount X r := by
   have hb {x x' : X} {y y' : Y} (h₁ : (x,y) ∈ S) (h₂ : (x',y') ∈ S) :
@@ -192,6 +199,15 @@ theorem ripsComponentCount_le_of_edistortion_le {Y : Type v} [MetricSpace Y]
       have h := (abs_le.mp (hb (hf (g y)) (hg y))).1
       simp only [dist_self, zero_sub, neg_le_neg_iff] at h
       exact (show nndist (f (g y)) y ≤ δ from h).trans (le_add_of_nonneg_left zero_le)
+
+/-- A correspondence of distortion at most `δ` gives surjections of Rips components in both
+directions after increasing the radius by `δ`. -/
+theorem ripsComponentCount_le_of_edistortion_le {Y : Type v} [MetricSpace Y]
+    [Finite X] [Finite Y] {S : Set (X × Y)} (hS : IsCorrespondence S)
+    {δ : ℝ≥0} (hδ : edistortion S ≤ (δ : ℝ≥0∞)) (r : ℝ≥0) :
+    ripsComponentCount X (r + δ) ≤ ripsComponentCount Y r ∧
+      ripsComponentCount Y (r + δ) ≤ ripsComponentCount X r :=
+  ripsComponentCount_le_of_edistortion_le_of_finiteComponents X hS hδ r
 
 section DeathTimes
 

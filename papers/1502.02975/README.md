@@ -4,9 +4,10 @@
 > hyperplane mass partition problem*, Trans. Amer. Math. Soc. 370 (2018),
 > [arXiv:1502.02975](https://arxiv.org/abs/1502.02975).
 
-This package formalizes results of Sections 2–5 and 7 of the paper, and Lemma 6.4 and the case
-`dim X ≤ dim W` of Theorem 6.3 from Section 6. The results not formalized are listed under "Not
-formalized". Lemma 5.6 is stated with the computed value of the degree (see
+This package formalizes results of Sections 2–5 and 7 of the paper, and Lemma 6.4, the case
+`dim X ≤ dim W` of Theorem 6.3, the case `dk ≤ (2^k − 1) j + 1` of Theorem 6.1 (which is all of
+Theorem 6.1 for `k = 3`) and Corollary 6.2 from Section 6. The results not formalized are listed
+under "Not formalized". Lemma 5.6 is stated with the computed value of the degree (see
 "Differences from the paper").
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
@@ -48,6 +49,17 @@ machine-readable form.
 | Lemma 6.4, for pairs `(X, A)` | `TopComb.Smith.quotient_subsingleton_cohomology_int_gt` | [`Smith/TopVanishing.lean`](../../lib/TopComb/Smith/TopVanishing.lean) |
 | Theorem 6.3, for `dim X ≤ dim W` | `theorem_6_3` | [`EquivariantMaps.lean`](GHRTopology/EquivariantMaps.lean) |
 | proof of Theorem 6.3, the obstruction in `H^{dim W}(X/G; ℤ)` | `TopComb.TopObstruction.exists_equivariant_ne_zero_of_subsingleton` | [`TopObstruction/Cohomological.lean`](../../lib/TopComb/TopObstruction/Cohomological.lean) |
+| Theorem 6.1, for `dk ≤ (2^k − 1) j` | `theorem_6_1_of_le` | [`EquivariantMaps.lean`](GHRTopology/EquivariantMaps.lean) |
+| proof of Theorem 6.1, a `W_k`-equivariant triangulation of `Y_{d,k} = (S^d)^k` in which `Y_{d,k}^{>1}` is a subcomplex | `TopComb.MassPartition.triHomeo`, `TopComb.MassPartition.triHomeo_pAct`, `TopComb.MassPartition.mem_freeConfig_triHomeo_iff` | [`MassPartition/CubeTriangulation.lean`](../../lib/TopComb/MassPartition/CubeTriangulation.lean) |
+| proof of Theorem 6.1, a `W_k`-map from `Z_{d,k}` to a free `W_k`-complex of dimension `dk − 1` | `TopComb.MassPartition.freeMap_wkAct`, `TopComb.MassPartition.exists_spine`, `TopComb.MassPartition.eq_one_of_smul_eq` | [`MassPartition/FreeComplex.lean`](../../lib/TopComb/MassPartition/FreeComplex.lean), [`MassPartition/Spine.lean`](../../lib/TopComb/MassPartition/Spine.lean) |
+| proof of Theorem 6.1, the case `dk ≤ (2^k − 1) j` for `d ≥ 1`, `k ≥ 2` | `TopComb.MassPartition.exists_wkMap_of_le` | [`MassPartition/FreeMaps.lean`](../../lib/TopComb/MassPartition/FreeMaps.lean) |
+| Theorem 6.1, for `dk ≤ (2^k − 1) j + 1` | `theorem_6_1_of_le_succ` | [`EquivariantMaps.lean`](GHRTopology/EquivariantMaps.lean) |
+| Theorem 6.1, for `k = 3` | `theorem_6_1_three` | [`EquivariantMaps.lean`](GHRTopology/EquivariantMaps.lean) |
+| Corollary 6.2 | `corollary_6_2` | [`EquivariantMaps.lean`](GHRTopology/EquivariantMaps.lean) |
+| proof of Theorem 6.1, `H_{dk−1}(Z_{d,k}; F) = 0` for `d ≥ 2`, `k ≥ 3` (Poincaré duality, `H¹_c(Z_{d,k}) = 0`) | `TopComb.MassPartition.subsingleton_homology_freeOpens`, `TopComb.CodimOne.subsingleton_singularHomology_of_isOpen` | [`MassPartition/FreeHomology.lean`](../../lib/TopComb/MassPartition/FreeHomology.lean), [`Cohomology/OpenCodimOne.lean`](../../lib/TopComb/Cohomology/OpenCodimOne.lean) |
+| proof of Theorem 6.1, the spine is a retract of `Z_{d,k}` and has no top homology | `TopComb.MassPartition.spineRetr_spineIncl`, `TopComb.MassPartition.subsingleton_spine_homology` | [`MassPartition/SpineHomology.lean`](../../lib/TopComb/MassPartition/SpineHomology.lean) |
+| proof of Theorem 6.1 (ii), `W_k` acts on `U_k^{⊕j}` with determinant `1` for `k ≥ 3` | `TopComb.MassPartition.det_wkTest` | [`MassPartition/WkDeterminant.lean`](../../lib/TopComb/MassPartition/WkDeterminant.lean) |
+| proof of Theorem 6.1, the case `dk ≤ (2^k − 1) j + 1` for `d ≥ 2`, `k ≥ 3` | `TopComb.MassPartition.exists_wkMap_of_le_succ` | [`MassPartition/SpineHomology.lean`](../../lib/TopComb/MassPartition/SpineHomology.lean) |
 | Lemma 5.7 (Kummer) | `lemma_5_7` | [`TwoPowPlusOne.lean`](GHRTopology/TwoPowPlusOne.lean) |
 | proof of Theorem 5.1, `2·C(2^t + 1, 2^{t−1})` is not divisible by `8` | `not_eight_dvd_two_mul_choose` | [`TwoPowPlusOne.lean`](GHRTopology/TwoPowPlusOne.lean) |
 | Proposition 7.1 (Ramos), zeros of `Φ` are equipartitions | `proposition_7_1` | [`RamosTestMap.lean`](GHRTopology/RamosTestMap.lean) |
@@ -67,12 +79,13 @@ formalized; the only result that uses it, the remark after Theorem 5.1, follows 
 `Δ(2^t, 2) = 3·2^{t−1}` of the library. In Section 6, Theorem 6.3 is formalized in the case
 `dim X ≤ dim W`, where the only obstruction lies in `H^{dim W}(X/G; ℤ)`; for `dim X > dim W` its
 proof uses the obstructions with coefficients `π_{dim W}(S(W)) ≅ π_{dim W + 1}(S(W)) ≅ ℤ/2`, and
-obstruction theory with these coefficients is not available in the library. Theorem 6.1,
-Corollary 6.2 and the claim `cohdim Z_{d,k} = (d − 1)k + 1` are not formalized: they need
-Poincaré–Lefschetz duality for the complement of `Y_{d,k}^{>1}` in `(S^d)^k`, the nerve lemma for
-the cover by the `L^±_{s,r}` with the homotopy type of the type-`B` intersection poset, a finite
-free `W_k`-complex onto which `Z_{d,k}` retracts equivariantly, and, for Corollary 6.2
-(`dim Z_{4,4} = 16 = dim U_4 + 1`), Theorem 6.3 beyond the case above. Lemma 7.6 does not hold
+obstruction theory with these coefficients is not available in the library. Theorem 6.1 is
+formalized in the case `dk ≤ (2^k − 1) j + 1` (see "Differences"), which contains the case `k = 3`
+and Corollary 6.2 (`dk = 16 = dim U_4 + 1`). The case `dk = (2^k − 1) j + 2` (possible for
+`k ≥ 4`) and the claim `cohdim Z_{d,k} = (d − 1)k + 1` are not formalized: the former needs
+Theorem 6.3 beyond the case above, the latter Poincaré–Lefschetz duality for the complement of
+`Y_{d,k}^{>1}` in `(S^d)^k` in all degrees and the nerve lemma for the cover by the `L^±_{s,r}`
+with the homotopy type of the type-`B` intersection poset. Lemma 7.6 does not hold
 in general (Example 7.7);
 it is stated as a definition. Section 8 discusses other papers and has no numbered results.
 
@@ -344,6 +357,38 @@ for `dim X ≤ dim W`, so that `I ⊆ {dim W − 1}`; hypothesis (i) is
 with positive determinant", which is how the proof of Theorem 6.1 (ii) verifies it. These readings
 are confirmed by the author.
 
+**Section 6, Theorem 6.1 for `dk ≤ (2^k − 1) j`.** The statement is the printed one with the
+additional hypothesis `dk ≤ (2^k − 1) j`; the map `Z_{d,k} → S(U_k^{⊕j})` is continuous on the
+free configuration space `freeConfig d k ⊆ (S^d)^k` and `W_k`-equivariant for the action
+`wkTest` on `U_k^{⊕j}`. The printed proof applies Theorem 6.3 to a `dk`-dimensional
+`W_k`-deformation retract of `Z_{d,k}`; for `dk ≤ (2^k − 1) j` the formalization uses a
+`(dk − 1)`-dimensional complex instead: an equivariant triangulation `T` of `(S^d)^k` (the order
+complex of `k` copies of the face poset of the boundary of the cross-polytope, in which
+`Y_{d,k}^{>1}` is a subcomplex `L`), the map of `Z_{d,k} = |T| ∖ |L|` to the order complex of the
+faces of `T` outside `L`, and an equivariant collapse of its top faces through free facets. On that
+complex the only obstruction lies in `H^{dim U}` of a complex of dimension `dk − 1 < dim U`, which
+vanishes, so neither the cohomological dimension of `Z_{d,k}` nor positive determinants are needed.
+The hypothesis `(2^k − 1) j + 2 ≥ max {dk, dk + 4 − k}` is not used, and the library result
+`TopComb.MassPartition.exists_wkMap_of_le` holds for all `d ≥ 1`, `k ≥ 2`, `j ≥ 1` with
+`dk ≤ (2^k − 1) j`. This version is confirmed by the author.
+
+**Section 6, Theorem 6.1 for `dk ≤ (2^k − 1) j + 1` and Corollary 6.2.** `theorem_6_1_of_le_succ`
+is the printed statement with the additional hypothesis `dk ≤ (2^k − 1) j + 1`; for `k = 3` the
+printed hypothesis implies it, and `theorem_6_1_three` is Theorem 6.1 for `k = 3` as printed.
+`corollary_6_2` is the printed statement, with the map continuous on `Z_{4,4}` and equivariant for
+`wkTest 1 4`. The printed proof uses `cohdim Z_{d,k} = (d − 1)k + 1` (the claim); the
+formalization uses only the top degree of the `(dk − 1)`-dimensional spine `X` above: for
+`dk = (2^k − 1) j + 1 = dim U + 1` the obstruction lies in `H^{dim U}(X/W_k; ℤ)`, which vanishes
+(Lemma 6.4 in its mod `p` form) because `H_{dk−1}(X; 𝔽_p) = 0`. The realization of `X` is a
+retract of `Z_{d,k}` (the subdivision map `|X| → |T| ∖ |L|` followed by the map to
+`Δ(T ∖ L)` and the spine retraction is the identity), and
+`H_{dk−1}(Z_{d,k}) ≅ H¹_c(Z_{d,k}) = 0` by the library's Poincaré duality for the open subset
+`Z_{d,k}` of the simply connected oriented manifold `(S^d)^k` (`d ≥ 2`): every compact subset of
+`Z_{d,k}` avoids an `ε`-thickening of `Y_{d,k}^{>1}`, which is path-connected for `k ≥ 3`. The
+hypothesis (ii) of Theorem 6.3 holds in the positive-determinant reading: `W_k` acts on
+`U_k^{⊕j}` with determinant `1` for `k ≥ 3` (`TopComb.MassPartition.det_wkTest`). These versions
+are confirmed by the author.
+
 **Example 7.7.** The paper specifies the map `r` by two rotations and a translation of
 `(B¹)³_≤` and a figure. `example_7_7` proves `¬ Lemma_7_6 1 3` with the explicit affine map
 `r(x, y, z) = (z - 1/2, x/3 + y - 8/15, x - 1/5)` (`exampleMap`) and the triangulation of
@@ -418,6 +463,16 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   obstruction theory of `TopObstruction/` (generic vertex values, bubbles, extension over the top
   faces) the case `dim X ≤ dim W` of Theorem 6.3
   (`TopComb.TopObstruction.exists_equivariant_ne_zero_of_subsingleton`);
+* `TopComb/MassPartition/CubeTriangulation.lean`, `FreeComplex.lean`, `Spine.lean`,
+  `FreeMaps.lean` (with `TopComb/Nerve/ProductChains.lean`, `ComplementDual.lean`,
+  `Collapse.lean`): the triangulation of `(S^d)^k` with `Y_{d,k}^{>1}` a subcomplex, the map of
+  `Z_{d,k}` to the order complex of the faces outside it, its codimension-one `W_k`-spine and the
+  case `dk ≤ (2^k − 1) j` of Theorem 6.1;
+* `TopComb/MassPartition/FreeHomology.lean`, `SpineHomology.lean`, `WkDeterminant.lean` (with
+  `TopComb/Cohomology/OpenCodimOne.lean`, the library's Poincaré duality
+  `TopComb.bijective_dualityMap`, and `TopComb/Nerve/ComplementEval.lean`):
+  `H_{dk−1}(Z_{d,k}) = 0`, the spine as a retract of `Z_{d,k}`, the positive determinants, and the
+  case `dk ≤ (2^k − 1) j + 1` of Theorem 6.1;
 * Mathlib's convex hulls, affine independence and Euclidean spaces for Section 7
   ([`RamosLemma.lean`](GHRTopology/RamosLemma.lean)).
 
@@ -432,8 +487,10 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also builds, audits and replays the
-eleven library modules listed in the script (the `W_k` scheme, the reductions, the equivariant
-extension, the bisectors, the degrees on products of spheres and the standard configuration).
+twenty-two library modules listed in the script (the `W_k` scheme, the reductions, the
+equivariant extension, the bisectors, the degrees on products of spheres and the standard
+configuration, the equivariant Hopf theorem, and for Section 6 the orbit complexes, the top
+obstruction and the spine of `Z_{d,k}`).
 [`verification.log`](verification.log) is the output of a run.
 
 ## Layout
@@ -447,7 +504,8 @@ GHRTopology/
   EquatorDegree.lean     Section 5: Lemma 5.2
   StandardDegree.lean    Section 5: Lemma 5.6
   TwoPowPlusOne.lean     Section 5: Theorem 5.1, Lemmas 5.5, 5.7
-  EquivariantMaps.lean   Section 6: Lemma 6.4, Theorem 6.3 for dim X ≤ dim W
+  EquivariantMaps.lean   Section 6: Lemma 6.4, Theorem 6.3 for dim X ≤ dim W, Theorem 6.1 for
+                         dk ≤ (2^k − 1) j + 1, Corollary 6.2
   RamosLemma.lean        Section 7: (B^p)^q_≤, Definitions 7.4, 7.5, Lemma 7.6 as a definition
   RamosTestMap.lean      Section 7: Propositions 7.1, 7.3, Definition 7.2
   RamosExample.lean      Section 7: Example 7.7

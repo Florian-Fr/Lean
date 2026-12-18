@@ -238,3 +238,29 @@ Avvakumov–Mabillard–Skopenkov–Wagner, arXiv:1511.03501, Thm 1.3 (a)),
 /-- The counterexample to the topological Tverberg conjecture is unconditional. -/
 example : ¬ TopComb.TopTverbergConjecture :=
   TverbergCounterexamples.not_topTverbergConjecture_of_codimTwoPL
+
+-- The `[CodimTwoPL]` main forms (the instance `codimTwoPL` is guarded above).
+
+#check TverbergCounterexamples.amsw_almost_embedding
+/--
+info: 'TverbergCounterexamples.amsw_almost_embedding' depends on axioms: [propext,
+  Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergCounterexamples.amsw_almost_embedding
+
+#check TverbergCounterexamples.exists_isAlmostEmb_of_not_isPrimePow
+/--
+info: 'TverbergCounterexamples.exists_isAlmostEmb_of_not_isPrimePow' depends on axioms: [propext,
+  Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergCounterexamples.exists_isAlmostEmb_of_not_isPrimePow
+
+#check TverbergCounterexamples.mw14_deleted_product_criterion
+/--
+info: 'TverbergCounterexamples.mw14_deleted_product_criterion' depends on axioms: [propext,
+  Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergCounterexamples.mw14_deleted_product_criterion

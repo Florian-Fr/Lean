@@ -32,7 +32,8 @@ namespace MetricReconstruction
 
 open RegularFrame
 
-private abbrev modCoefficients (p : ℕ) : ShortComplex (ModuleCat.{0} ℤ) :=
+/-- Multiplication by `p` followed by reduction modulo `p` on integral coefficients. -/
+abbrev modCoefficients (p : ℕ) : ShortComplex (ModuleCat.{0} ℤ) :=
   ModuleCat.shortComplexOfCompEqZero
     (p • (LinearMap.id : ℤ →ₗ[ℤ] ℤ)) (Int.castAddHom (ZMod p)).toIntLinearMap (by
       apply LinearMap.ext
@@ -40,7 +41,8 @@ private abbrev modCoefficients (p : ℕ) : ShortComplex (ModuleCat.{0} ℤ) :=
       change ((p • x : ℤ) : ZMod p) = 0
       simp)
 
-private theorem modCoefficients_shortExact (p : ℕ) (hp : p ≠ 0) :
+/-- The integral coefficient sequence for reduction modulo a nonzero natural number is short exact. -/
+theorem modCoefficients_shortExact (p : ℕ) (hp : p ≠ 0) :
     (modCoefficients p).ShortExact := by
   refine ModuleCat.shortComplex_shortExact _ ?_ ?_ ZMod.intCast_surjective
   · intro x
@@ -52,7 +54,9 @@ private theorem modCoefficients_shortExact (p : ℕ) (hp : p ≠ 0) :
     change (p : ℤ) * (x : ℤ) = p * (y : ℤ) at h
     exact mul_left_cancel₀ (by exact_mod_cast hp) h
 
-private theorem codimensionOne_mul_prime_injective {M : Type} [TopologicalSpace M] [T2Space M]
+/-- Prime multiplication is injective one degree below the top of a compact connected
+manifold whose top integral homology is infinite cyclic. -/
+theorem codimensionOne_mul_prime_injective {M : Type} [TopologicalSpace M] [T2Space M]
     [CompactSpace M] [ConnectedSpace M] {d : ℕ}
     [ChartedSpace (EuclideanSpace ℝ (Fin (d + 1))) M] (x : M)
     (topEquiv : ((singularChains ℤ).obj (TopCat.of M)).homology (d + 1) ≃ₗ[ℤ] ℤ)

@@ -1,5 +1,6 @@
 import TopComb.Cohomology.Grassmann.TwoInFour
 import TopComb.Cohomology.Grassmann.TwoInEight
+import TopComb.Cohomology.Grassmann.ModTwoAlternant
 
 /-! # Axiom audit of Grassmannian orientation heights -/
 
@@ -63,6 +64,21 @@ import TopComb.Cohomology.Grassmann.TwoInEight
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Geometry.grassmann_orientation_ht_fullRank
 
+#check @TopComb.Geometry.ModTwoAlternant.sum_X_pow_mem_annihilator
+/-- info: 'TopComb.Geometry.ModTwoAlternant.sum_X_pow_mem_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Geometry.ModTwoAlternant.sum_X_pow_mem_annihilator
+
+#check @TopComb.Geometry.ModTwoAlternant.sum_X_pow_mem_annihilator_two
+/-- info: 'TopComb.Geometry.ModTwoAlternant.sum_X_pow_mem_annihilator_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Geometry.ModTwoAlternant.sum_X_pow_mem_annihilator_two
+
+#check @TopComb.Geometry.ModTwoAlternant.sum_X_pow_notMem_annihilator_two
+/-- info: 'TopComb.Geometry.ModTwoAlternant.sum_X_pow_notMem_annihilator_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Geometry.ModTwoAlternant.sum_X_pow_notMem_annihilator_two
+
 #check @TopComb.Geometry.grassmann_orientation_indexLE_two_four
 /-- info: 'TopComb.Geometry.grassmann_orientation_indexLE_two_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -82,3 +98,18 @@ import TopComb.Cohomology.Grassmann.TwoInEight
 /-- info: 'TopComb.Geometry.grassmann_orientation_ht_two_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Geometry.grassmann_orientation_ht_two_eight
+
+#check @TopComb.Geometry.ModTwoAlternant.sum_X_pow_ne_zero_iff_two
+/-- info: 'TopComb.Geometry.ModTwoAlternant.sum_X_pow_ne_zero_iff_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Geometry.ModTwoAlternant.sum_X_pow_ne_zero_iff_two
+
+#check @TopComb.Geometry.ModTwoAlternant.completeRelationsTwo_le_annihilator
+/-- info: 'TopComb.Geometry.ModTwoAlternant.completeRelationsTwo_le_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Geometry.ModTwoAlternant.completeRelationsTwo_le_annihilator
+
+#check @TopComb.Geometry.ModTwoAlternant.sum_X_pow_ne_zero_iff_completeRelationsTwo
+/-- info: 'TopComb.Geometry.ModTwoAlternant.sum_X_pow_ne_zero_iff_completeRelationsTwo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Geometry.ModTwoAlternant.sum_X_pow_ne_zero_iff_completeRelationsTwo

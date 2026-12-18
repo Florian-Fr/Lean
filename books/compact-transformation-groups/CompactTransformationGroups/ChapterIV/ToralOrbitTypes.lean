@@ -2,20 +2,24 @@ module
 
 public import TopComb.CompactLie.LieBridge
 public import TopComb.TransformationGroups.ToralOrbitTypes
+public import TopComb.TransformationGroups.ToralAcyclic
 
 /-!
-# Toral actions on acyclic manifolds: Theorem IV.1.3, Lemma IV.1.4, Corollary IV.1.5 (mod `p`)
+# Toral actions on acyclic manifolds: Theorem IV.1.3, Lemma IV.1.4, Corollary IV.1.5
 
 Statements of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press,
-1972): Theorem IV.1.3, Lemma IV.1.4 and the mod `p` form of Corollary IV.1.5 (pp. 173–174), with
-the convergence of subgroups used in their proofs.
+1972): Theorem IV.1.3, Lemma IV.1.4 and Corollary IV.1.5, over the integers and mod `p`
+(pp. 173–174), with the convergence of subgroups used in their proofs.
 
 Encodings. A compact Lie group is a compact group with a smooth structure `LieGroup I ∞ G`
 modelled on a finite-dimensional real space `E`; a toral group is a compact connected commutative
 Lie group (a torus, by Theorem 0.5.4). `M` is a paracompact Hausdorff manifold modelled on `ℝⁿ`
 with a locally smooth action of `G` (`TopComb.IsLocallySmooth`). "`M` has acyclic mod `p`
 cohomology" is `TopComb.Cech.IsModCohomologyDisk p M ∅ 0` (Čech cohomology with coefficients in
-`𝔽_p`). The fixed set `F(K, M)` of a subgroup `K` is `MulAction.fixedPoints K M`; the orbit types
+`𝔽_p`). "`M` is acyclic over the integers" is `TopComb.Cech.IsAcyclic M`: `M` is nonempty and
+`M → pt` induces isomorphisms in integral Čech cohomology; equivalently
+(`TopComb.Cech.isAcyclic_iff_isIntCohomologyDisk`), `M` is an integral Čech cohomology `0`-disk
+relative to `∅`. The fixed set `F(K, M)` of a subgroup `K` is `MulAction.fixedPoints K M`; the orbit types
 are the values of `TopComb.orbitTypeOf G`. "The subgroups `G_i` converge to `G`" (in the
 Hausdorff metric) is stated as: every nonempty open subset of `G` meets `G_i` for all large `i`;
 for a compact metric group this is convergence to `G` in the Hausdorff metric
@@ -88,5 +92,12 @@ theorem corollary_IV_1_5_mod [ConnectedSpace G] (hM : IsLocallySmooth G M) {p : 
     Cech.IsModCohomologyDisk p (fixedPoints G M) ∅ 0 :=
   isModCohomologyDisk_fixedPoints_of_connectedSpace (isFiniteDimRealLieGroup_of_lieGroup I G) hM
     (n := n) h
+
+/-- **Corollary IV.1.5** (p. 174). If `M` is a paracompact manifold which is acyclic over the
+integers and the toral group `G` acts locally smoothly on `M`, then `M^G` is also acyclic over
+the integers. -/
+theorem corollary_IV_1_5 [ConnectedSpace G] (hM : IsLocallySmooth G M) (h : Cech.IsAcyclic M) :
+    Cech.IsAcyclic (fixedPoints G M) :=
+  isAcyclic_fixedPoints_of_connectedSpace (isFiniteDimRealLieGroup_of_lieGroup I G) hM (n := n) h
 
 end CompactTransformationGroups

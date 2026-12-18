@@ -6,15 +6,18 @@ parameters:
   k: 'integer, $k \ge 1$ (the rank)'
 action: orientation
 invariant: ht
-relation: ge
-bound: 'n - k'
-bound_tex: '\operatorname{ht} \widetilde{\mathrm{Gr}}_k(\mathbb R^n) \ge n-k'
-sharp: "the corank bound is sharp for lines, in full rank, and for two-planes in dimensions four and eight"
+relation: eq
+bound: "Stong's formula: 0 if k = n; n - 1 if k = 1 or k = n - 1; otherwise, with 2^s < n <= 2^(s+1) and m = min(k, n - k), 2^(s+1) - 2 if m = 2, or m = 3 and n = 2^s + 1, and 2^(s+1) - 1 else"
+bound_tex: '\operatorname{ht} \widetilde{\mathrm{Gr}}_k(\mathbb R^n) = \begin{cases} 0 & k = n \\ n-1 & k = 1 \text{ or } k = n-1 \\ 2^{s+1}-2 & m = 2, \text{ or } m = 3 \text{ and } n = 2^s+1 \\ 2^{s+1}-1 & \text{otherwise} \end{cases} \quad (2^s < n \le 2^{s+1},\ m = \min(k, n-k))'
+sharp: "equality"
 status: formalized
 statement: >-
   The double cover $\widetilde{\mathrm{Gr}}_k(\mathbb R^n) \to \mathrm{Gr}_k(\mathbb R^n)$ has
-  characteristic class $w_1(\gamma_k)$, and $w_1(\gamma_k)^{n-k} \ne 0$, so $\operatorname{ht}
-  \widetilde{\mathrm{Gr}}_k(\mathbb R^n) \ge n - k$. If $0 < k < n$, then $w_1(\gamma_k)$ has
+  characteristic class $w_1(\gamma_k)$, and its height is given by Stong's formula for every
+  rank $1 \le k \le n$: $0$ in full rank, $n-1$ for lines and hyperplanes, and otherwise, with
+  $2^s < n \le 2^{s+1}$ and $m = \min(k, n-k)$, $2^{s+1}-2$ if $m = 2$, or $m = 3$ and
+  $n = 2^s + 1$, and $2^{s+1}-1$ else. In particular $w_1(\gamma_k)^{n-k} \ne 0$, so
+  $\operatorname{ht} \widetilde{\mathrm{Gr}}_k(\mathbb R^n) \ge n - k$. If $0 < k < n$, then $w_1(\gamma_k)$ has
   nonzero powers up to degree $\max(k, n-k)$. The height is $n-1$ for lines and hyperplanes,
   $0$ in full rank, $2$ on $\mathrm{Gr}_2(\mathbb R^4)$ and $6$ on $\mathrm{Gr}_2(\mathbb R^8)$ and
   $\mathrm{Gr}_6(\mathbb R^8)$.
@@ -27,13 +30,17 @@ notes: >-
   complementary ranks. The oriented lines form the antipodal sphere, yielding the projective
   height. In full rank, the signed maximal minor gives an odd map to $S^0$. For two-planes in
   dimensions four and eight, self-dual bivectors and octonion multiplication give odd maps to
-  $S^2$ and $S^6$, respectively. Stong's uniform interior-rank formula remains open in Lean.
+  $S^2$ and $S^6$, respectively. Stong's formula is proved in the library by a mod-two alternant lower bound and geometric
+  upper bounds, with the dyadic interval chosen by the integer logarithm
+  ($\texttt{TopComb.Geometry.grassmann\_orientation\_ht\_eq}$).
   arXiv:2609.10402 (Corollary 8) bounds the number of vertices of triangulations of
   real Grassmannians through $p_1(\gamma)^{ab} \ne 0$; the formalization of that corollary in this
   repository (papers/2609.10402) uses $w_1(\gamma_k)^{n-k} \ne 0$ instead. Stong's Proposition is
   stated for $2 \le k \le n - k$, with the exceptional cases specified there; for $k = 1$ the
   Grassmannian is real projective space.
 lean:
+  - decl: TopBounds.Grassmannian.ht_eq_stongHeight
+    covers: "exact height, Stong's formula, every rank $1 \\le k \\le n$"
   - decl: TopBounds.Grassmannian.le_ht
     covers: '$\operatorname{ht} \ge n - k$'
   - decl: TopBounds.Grassmannian.heightGE

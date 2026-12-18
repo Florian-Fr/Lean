@@ -1,11 +1,13 @@
 module
 
 public import TopComb.TopObstruction.Cohomological
+public import TopComb.MassPartition.FreeMaps
+public import TopComb.MassPartition.SpineHomology
 
 @[expose] public section
 
 /-!
-# Section 6: Lemma 6.4 and Theorem 6.3
+# Section 6: Lemma 6.4, Theorem 6.3, Theorem 6.1 for `dk ≤ (2^k − 1) j + 1`, Corollary 6.2
 
 Simplicial models: a compact `G`-CW complex `X` is a finite simplicial complex `K` on a finite
 linearly ordered vertex type `ι` with a regular simplicial action of the finite group `G`
@@ -20,6 +22,18 @@ acting by `AKS.pAct`.
 * `theorem_6_3`: Theorem 6.3 in the case `dim X ≤ dim W`, that is `|I| ≤ 1`, where only the
   primary obstruction occurs; the hypothesis (ii) for `i = dim W − 1` is read as: every element
   of `G` acts on `W` with positive determinant.
+* `theorem_6_1_of_le`: Theorem 6.1 in the case `dk ≤ (2^k − 1) j = dim U_k^{⊕j}`, from a
+  codimension-one `W_k`-spine of `Z_{d,k}` (`TopComb.MassPartition.exists_spine`), on which the
+  only obstruction lies in `H^{dim U}` of a complex of dimension `dk − 1 < dim U`
+  (`TopComb.MassPartition.exists_wkMap_of_le`).
+* `theorem_6_1_of_le_succ`: Theorem 6.1 in the case `dk ≤ (2^k − 1) j + 1`; for
+  `dk = (2^k − 1) j + 1` the obstruction lies in `H^{dim U}(X/W_k; ℤ)` for the spine `X` of
+  dimension `dk − 1 = dim U`, which vanishes because `H_{dk−1}(X; 𝔽_p) = 0`: `|X|` is a retract of
+  `Z_{d,k}`, and `H_{dk−1}(Z_{d,k}) ≅ H¹_c(Z_{d,k}) = 0` by Poincaré duality
+  (`TopComb.MassPartition.exists_wkMap_of_le_succ`).
+* `theorem_6_1_three`: Theorem 6.1 for `k = 3`, as printed (the hypothesis gives
+  `3d ≤ 7j + 1`).
+* `corollary_6_2`: Corollary 6.2, a `W_4`-map `Z_{4,4} → S(U_4)` (`dk = 16 = dim U_4 + 1`).
 -/
 
 noncomputable section
@@ -95,5 +109,66 @@ theorem theorem_6_3 {G : Type*} [Group G] [Fintype G] {ι : Type} [LinearOrder �
     rw [hfe g p hp]
     change ‖ρ g (f p)‖⁻¹ • ρ g (f p) = ρ g (‖f p‖⁻¹ • f p)
     rw [LinearIsometryEquiv.norm_map, map_smul]
+
+/-- **Theorem 6.1** of arXiv:1502.02975, in the case `dk ≤ (2^k − 1) j`: let `d ≥ k ≥ 3` and
+`(2^k − 1) j + 2 ≥ max {dk, dk + 4 − k}`. If `dk ≤ (2^k − 1) j`, there is a `W_k`-equivariant map
+`Z_{d,k} → S(U_k^{⊕j})` (continuous on `Z_{d,k}`). -/
+theorem theorem_6_1_of_le {d k j : ℕ} (hdk : k ≤ d) (hk : 3 ≤ k)
+    (_hj : max (d * k) (d * k + 4 - k) ≤ (2 ^ k - 1) * j + 2) (hle : d * k ≤ (2 ^ k - 1) * j) :
+    ∃ f : (Fin k → TopComb.Examples.Sphere d) → TopComb.SphereDegree.testSpace j k,
+      ContinuousOn f (TopComb.MassPartition.freeConfig d k) ∧
+      Set.MapsTo f (TopComb.MassPartition.freeConfig d k) (Metric.sphere 0 1) ∧
+      ∀ g, ∀ x ∈ TopComb.MassPartition.freeConfig d k,
+        f (TopComb.MassPartition.wkAct g x) = TopComb.MassPartition.wkTest j k g (f x) := by
+  have hj1 : 1 ≤ j := by
+    rcases Nat.eq_zero_or_pos j with rfl | h
+    · rw [mul_zero] at hle
+      have : 0 < d * k := Nat.mul_pos (by omega) (by omega)
+      omega
+    · exact h
+  exact TopComb.MassPartition.exists_wkMap_of_le (by omega) (by omega) hj1 hle
+
+theorem one_le_of_dk_le {d k j : ℕ} (hdk : k ≤ d) (hk : 3 ≤ k) (h : d * k ≤ (2 ^ k - 1) * j + 1) :
+    1 ≤ j := by
+  rcases Nat.eq_zero_or_pos j with rfl | h'
+  · rw [mul_zero] at h
+    have : 9 ≤ d * k := Nat.mul_le_mul (by omega : 3 ≤ d) hk
+    omega
+  · exact h'
+
+/-- **Theorem 6.1** of arXiv:1502.02975, in the case `dk ≤ (2^k − 1) j + 1`: let `d ≥ k ≥ 3` and
+`(2^k − 1) j + 2 ≥ max {dk, dk + 4 − k}`. If `dk ≤ (2^k − 1) j + 1`, there is a
+`W_k`-equivariant map `Z_{d,k} → S(U_k^{⊕j})` (continuous on `Z_{d,k}`). -/
+theorem theorem_6_1_of_le_succ {d k j : ℕ} (hdk : k ≤ d) (hk : 3 ≤ k)
+    (_hj : max (d * k) (d * k + 4 - k) ≤ (2 ^ k - 1) * j + 2)
+    (hle : d * k ≤ (2 ^ k - 1) * j + 1) :
+    ∃ f : (Fin k → TopComb.Examples.Sphere d) → TopComb.SphereDegree.testSpace j k,
+      ContinuousOn f (TopComb.MassPartition.freeConfig d k) ∧
+      Set.MapsTo f (TopComb.MassPartition.freeConfig d k) (Metric.sphere 0 1) ∧
+      ∀ g, ∀ x ∈ TopComb.MassPartition.freeConfig d k,
+        f (TopComb.MassPartition.wkAct g x) = TopComb.MassPartition.wkTest j k g (f x) :=
+  TopComb.MassPartition.exists_wkMap_of_le_succ (by omega) hk (one_le_of_dk_le hdk hk hle) hle
+
+/-- **Theorem 6.1** of arXiv:1502.02975 for `k = 3`, as printed: let `d ≥ 3` and
+`7j + 2 ≥ max {3d, 3d + 1}`. Then there is a `W_3`-equivariant map `Z_{d,3} → S(U_3^{⊕j})`
+(continuous on `Z_{d,3}`). -/
+theorem theorem_6_1_three {d j : ℕ} (hdk : 3 ≤ d)
+    (hj : max (d * 3) (d * 3 + 4 - 3) ≤ (2 ^ 3 - 1) * j + 2) :
+    ∃ f : (Fin 3 → TopComb.Examples.Sphere d) → TopComb.SphereDegree.testSpace j 3,
+      ContinuousOn f (TopComb.MassPartition.freeConfig d 3) ∧
+      Set.MapsTo f (TopComb.MassPartition.freeConfig d 3) (Metric.sphere 0 1) ∧
+      ∀ g, ∀ x ∈ TopComb.MassPartition.freeConfig d 3,
+        f (TopComb.MassPartition.wkAct g x) = TopComb.MassPartition.wkTest j 3 g (f x) :=
+  theorem_6_1_of_le_succ hdk le_rfl hj (by omega)
+
+/-- **Corollary 6.2** of arXiv:1502.02975 (Živaljević's Theorem 5.9): there is a
+`W_4`-equivariant map `f : Z_{4,4} → S(U_4)` (continuous on `Z_{4,4}`). -/
+theorem corollary_6_2 :
+    ∃ f : (Fin 4 → TopComb.Examples.Sphere 4) → TopComb.SphereDegree.testSpace 1 4,
+      ContinuousOn f (TopComb.MassPartition.freeConfig 4 4) ∧
+      Set.MapsTo f (TopComb.MassPartition.freeConfig 4 4) (Metric.sphere 0 1) ∧
+      ∀ g, ∀ x ∈ TopComb.MassPartition.freeConfig 4 4,
+        f (TopComb.MassPartition.wkAct g x) = TopComb.MassPartition.wkTest 1 4 g (f x) :=
+  theorem_6_1_of_le_succ le_rfl (by norm_num) (by norm_num) (by norm_num)
 
 end GHRTopology

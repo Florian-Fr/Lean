@@ -128,9 +128,10 @@ theorem cos_dist_le_modelCos_of_normalBall {κ : ℝ} (hκ : 0 < κ)
     (fun hγ => hconv.mem hx hy hγ) hxyπ
 
 /-- In a complete Riemannian manifold, the exponential vectors to the two ends of a metric
-segment are opposite at its midpoint whenever a convex set contains both ends. Their norm is half the distance between the endpoints. -/
-private theorem exists_opposite_exp_of_metric_midpoint {m x y : M} {s : Set M}
-    (hconv : GeodesicallyConvex s) (hx : x ∈ s) (hy : y ∈ s)
+segment are opposite at its midpoint if the segment is unique. Their norm is half the distance
+between the endpoints. -/
+private theorem exists_opposite_exp_of_metric_midpoint {m x y : M}
+    (huniq : ∃! γ : unitInterval → M, IsMetricSegment γ x y)
     {γ : unitInterval → M} (hγ : IsMetricSegment γ x y)
     (hm : γ ⟨1 / 2, by constructor <;> norm_num⟩ = m) :
     ∃ v : TangentSpace I m, riemannianExp I M m (-v) = x ∧ riemannianExp I M m v = y ∧
@@ -140,7 +141,7 @@ private theorem exists_opposite_exp_of_metric_midpoint {m x y : M} {s : Set M}
   have he (t : ℝ) : riemannianExp I M x (t • w) = σ t := riemannianExp_smul x w t
   have hmid : σ (1 / 2) = m := by
     rw [← he (1 / 2)]
-    have hsame := hconv.eq hx hy hseg hγ
+    have hsame := huniq.unique hseg hγ
     exact (congrFun hsame ⟨1 / 2, by constructor <;> norm_num⟩).trans hm
   rw [← hmid]
   have hdom : geodesicInterval I M x w = univ := by
@@ -159,11 +160,10 @@ private theorem exists_opposite_exp_of_metric_midpoint {m x y : M} {s : Set M}
 
 /-- Cosine comparison at the midpoint of a geodesic whose two sides to a third point
 lie in the comparison normal ball. -/
-theorem cos_add_le_mul_cos_of_normalTriangle {K : ℝ} (hK0 : 0 < K)
+private theorem cos_add_le_mul_cos_of_normalTriangle_of_unique {K : ℝ} (hK0 : 0 < K)
     (hK' : SectionalCurvatureLE I M K) {R : ℝ} (hKR : R ≤ π / √K)
-    {p m x y : M} {s : Set M} (hconv : GeodesicallyConvex s)
+    {p m x y : M} (huniq : ∃! γ : unitInterval → M, IsMetricSegment γ x y)
     (hU : IsNormalDomain I M m (ball 0 R))
-    (hxs : x ∈ s) (hys : y ∈ s)
     (hp : p ∈ ball m R) (hx : x ∈ ball m R)
     (hpxπ : √K * dist p x ≤ π) (hpyπ : √K * dist p y ≤ π)
     (hpx : ∀ {δ : unitInterval → M}, IsMetricSegment δ p x → ∀ t, δ t ∈ ball m R)
@@ -172,7 +172,7 @@ theorem cos_add_le_mul_cos_of_normalTriangle {K : ℝ} (hK0 : 0 < K)
     (hm : γ ⟨1 / 2, by constructor <;> norm_num⟩ = m) :
     cos (√K * dist p x) + cos (√K * dist p y) ≤
       2 * cos (√K * dist p m) * cos (√K * (dist x y / 2)) := by
-  obtain ⟨v, hvx, hvy, hvnorm⟩ := exists_opposite_exp_of_metric_midpoint (I := I) hconv hxs hys hγ hm
+  obtain ⟨v, hvx, hvy, hvnorm⟩ := exists_opposite_exp_of_metric_midpoint (I := I) huniq hγ hm
   obtain ⟨w, hw, hwp⟩ := hU.mem_image_riemannianExp_ball subset_rfl
     (show dist m p < R by rwa [dist_comm])
   have hnorm : ‖v‖ < R := by
@@ -201,13 +201,31 @@ theorem cos_add_le_mul_cos_of_normalTriangle {K : ℝ} (hK0 : 0 < K)
   rw [← hvnorm, ← hcancel]
   exact add_le_add hcx hcy
 
-/-- Strict midpoint comparison when the two shorter sides stay in a comparison normal ball.
-A convex set containing the endpoints ensures uniqueness of the side whose midpoint is used. -/
-theorem dist_sq_midpoint_lt_of_sectionalCurvatureLE_of_normalTriangle {K : ℝ} (hK0 : 0 < K)
-    (hK' : SectionalCurvatureLE I M K) {R : ℝ} (hKR : √K * R ≤ π / 2)
+/-- Cosine comparison at the midpoint of a geodesic whose two sides to a third point
+lie in the comparison normal ball. -/
+theorem cos_add_le_mul_cos_of_normalTriangle {K : ℝ} (hK0 : 0 < K)
+    (hK' : SectionalCurvatureLE I M K) {R : ℝ} (hKR : R ≤ π / √K)
     {p m x y : M} {s : Set M} (hconv : GeodesicallyConvex s)
     (hU : IsNormalDomain I M m (ball 0 R))
-    (hxs : x ∈ s) (hys : y ∈ s) (hxy : x ≠ y)
+    (hxs : x ∈ s) (hys : y ∈ s)
+    (hp : p ∈ ball m R) (hx : x ∈ ball m R)
+    (hpxπ : √K * dist p x ≤ π) (hpyπ : √K * dist p y ≤ π)
+    (hpx : ∀ {δ : unitInterval → M}, IsMetricSegment δ p x → ∀ t, δ t ∈ ball m R)
+    (hpy : ∀ {δ : unitInterval → M}, IsMetricSegment δ p y → ∀ t, δ t ∈ ball m R)
+    {γ : unitInterval → M} (hγ : IsMetricSegment γ x y)
+    (hm : γ ⟨1 / 2, by constructor <;> norm_num⟩ = m) :
+    cos (√K * dist p x) + cos (√K * dist p y) ≤
+      2 * cos (√K * dist p m) * cos (√K * (dist x y / 2)) :=
+  cos_add_le_mul_cos_of_normalTriangle_of_unique hK0 hK' hKR (hconv x hxs y hys).1
+    hU hp hx hpxπ hpyπ hpx hpy hγ hm
+
+/-- Strict midpoint comparison along a unique minimizing geodesic segment when the two sides
+to the third point stay in a comparison normal ball. -/
+theorem dist_sq_midpoint_lt_of_sectionalCurvatureLE_of_normalTriangle_of_unique {K : ℝ} (hK0 : 0 < K)
+    (hK' : SectionalCurvatureLE I M K) {R : ℝ} (hKR : √K * R ≤ π / 2)
+    {p m x y : M} (huniq : ∃! γ : unitInterval → M, IsMetricSegment γ x y)
+    (hU : IsNormalDomain I M m (ball 0 R))
+    (hxy : x ≠ y)
     (hp : p ∈ ball m R) (hx : x ∈ ball m R) (hy : y ∈ ball m R)
     (hpx : ∀ {δ : unitInterval → M}, IsMetricSegment δ p x → ∀ t, δ t ∈ ball m R)
     (hpy : ∀ {δ : unitInterval → M}, IsMetricSegment δ p y → ∀ t, δ t ∈ ball m R)
@@ -226,8 +244,8 @@ theorem dist_sq_midpoint_lt_of_sectionalCurvatureLE_of_normalTriangle {K : ℝ} 
     have hd := mul_le_mul_of_nonneg_left (dist_triangle p m a) hk.le
     rw [mul_add, dist_comm m a] at hd
     linarith [hhalf _ (mem_ball.mp hp), hhalf _ (mem_ball.mp ha)]
-  have hcmp := cos_add_le_mul_cos_of_normalTriangle hK0 hK' hR' hconv hU
-    hxs hys hp hx (harg x hx).2 (harg y hy).2 hpx hpy hγ hm
+  have hcmp := cos_add_le_mul_cos_of_normalTriangle_of_unique hK0 hK' hR' huniq hU
+    hp hx (harg x hx).2 (harg y hy).2 hpx hpy hγ hm
   have hhalfDist : dist x y / 2 < R := by
     have hdist := hγ.dist_source ⟨1 / 2, by constructor <;> norm_num⟩
     rw [hm] at hdist
@@ -250,6 +268,22 @@ theorem dist_sq_midpoint_lt_of_sectionalCurvatureLE_of_normalTriangle {K : ℝ} 
   calc
     K * dist p m ^ 2 < (K * dist p x ^ 2 + K * dist p y ^ 2) / 2 := hsq
     _ = K * ((dist p x ^ 2 + dist p y ^ 2) / 2) := by ring
+
+/-- Strict midpoint comparison when the two shorter sides stay in a comparison normal ball.
+A convex set containing the endpoints ensures uniqueness of the side whose midpoint is used. -/
+theorem dist_sq_midpoint_lt_of_sectionalCurvatureLE_of_normalTriangle {K : ℝ} (hK0 : 0 < K)
+    (hK' : SectionalCurvatureLE I M K) {R : ℝ} (hKR : √K * R ≤ π / 2)
+    {p m x y : M} {s : Set M} (hconv : GeodesicallyConvex s)
+    (hU : IsNormalDomain I M m (ball 0 R))
+    (hxs : x ∈ s) (hys : y ∈ s) (hxy : x ≠ y)
+    (hp : p ∈ ball m R) (hx : x ∈ ball m R) (hy : y ∈ ball m R)
+    (hpx : ∀ {δ : unitInterval → M}, IsMetricSegment δ p x → ∀ t, δ t ∈ ball m R)
+    (hpy : ∀ {δ : unitInterval → M}, IsMetricSegment δ p y → ∀ t, δ t ∈ ball m R)
+    {γ : unitInterval → M} (hγ : IsMetricSegment γ x y)
+    (hm : γ ⟨1 / 2, by constructor <;> norm_num⟩ = m) :
+    dist p m ^ 2 < (dist p x ^ 2 + dist p y ^ 2) / 2 :=
+  dist_sq_midpoint_lt_of_sectionalCurvatureLE_of_normalTriangle_of_unique hK0 hK' hKR
+    (hconv x hxs y hys).1 hU hxy hp hx hy hpx hpy hγ hm
 
 /-- Squared distance to a point is strictly midpoint convex within a geodesically convex
 subset of a comparison normal ball. -/

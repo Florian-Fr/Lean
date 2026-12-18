@@ -3,11 +3,10 @@
 > F. Frick, P. Rajbhandari, *Geodesic complexity of the octahedron, and an algorithm for cut loci
 > on convex polyhedra*, [arXiv:2508.19362](https://arxiv.org/abs/2508.19362).
 
-This package formalizes Definitions 1.1–1.8 and 2.1–2.9, the lower bound of Theorem 2.1 with
-Lemmas 2.1, 2.6 and 3.1, the unfolding of face walks of convex polyhedra and the convexity of
-property `⋆` (Lemmas 2.2 and 2.5), the flat torus lower bound of Section 3.1, and the regular
-tetrahedron lower bound of Section 3.2. The formalization uses local configurations for both
-lower bounds.
+This package formalizes Theorem 1.1 on the intrinsic regular octahedron and Theorem 2.1
+on lower bounds for geodesic complexity. It also covers Definitions 1.1–1.8 and 2.1–2.9,
+Lemmas 2.1–2.3, 2.5, 2.6 and 3.1, and the lower bounds for flat tori and the regular
+tetrahedron. The remaining results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -18,12 +17,14 @@ machine-readable form.
 
 | Paper | Lean | File |
 | --- | --- | --- |
+| Theorem 1.1, geodesic complexity four | `theorem_1_1` | [`OctaBound.lean`](GeodesicComplexity/OctaBound.lean) |
 | Definition 1.3, open covers with motion planning rules | `topologicalComplexityCount_eq` | [`TopologicalComplexity.lean`](GeodesicComplexity/TopologicalComplexity.lean) |
 | Definition 2.2 for the standard simplex | `intrinsicInterior_Δ`, `relint_eq_image_intrinsicInterior` | [`Relint.lean`](GeodesicComplexity/Relint.lean) |
 | Theorem 2.1, planner form | `theorem_2_1_card` | [`Theorem21.lean`](GeodesicComplexity/Theorem21.lean) |
 | Theorem 2.1 | `theorem_2_1` | [`Theorem21.lean`](GeodesicComplexity/Theorem21.lean) |
 | Lemma 2.1 | `lemma_2_1` | [`SimplexEmbedding.lean`](GeodesicComplexity/SimplexEmbedding.lean) |
 | Lemma 2.2 | `lemma_2_2` | [`Unfolding.lean`](GeodesicComplexity/Unfolding.lean) |
+| Lemma 2.3 | `lemma_2_3` | [`OctaConvex.lean`](GeodesicComplexity/OctaConvex.lean) |
 | Lemma 2.5 | `lemma_2_5` | [`StarConvex.lean`](GeodesicComplexity/StarConvex.lean) |
 | Definition 2.8, the Voronoi diagram covers `X` | `sUnion_voronoiDiagram`, `mem_voronoiCell_iff` | [`Voronoi.lean`](GeodesicComplexity/Voronoi.lean) |
 | Lemma 2.6 | `lemma_2_6` | [`Voronoi.lean`](GeodesicComplexity/Voronoi.lean) |
@@ -34,14 +35,16 @@ machine-readable form.
 | Section 3.2, tetrahedron planners need at least four sets | `tetrahedron_planner_card` | [`TetraBound.lean`](GeodesicComplexity/TetraBound.lean) |
 | Section 3.2, the tetrahedron has `GC ≥ 3` | `tetrahedron_GC` | [`TetraBound.lean`](GeodesicComplexity/TetraBound.lean) |
 | Lemma 3.1 | `lemma_3_1` | [`Lemma31.lean`](GeodesicComplexity/Lemma31.lean) |
+| Section 3.3.2, five domains necessary | `octahedron_planner_card`, `octahedron_GC_lower` | [`OctaLower.lean`](GeodesicComplexity/OctaLower.lean) |
+| Section 3.3.3, five domains sufficient | `octahedron_GC_upper` | [`OctaUpper.lean`](GeodesicComplexity/OctaUpper.lean) |
 
-**Not formalized:** Theorem 1.1 (the octahedron has geodesic complexity four), Appendices A–B,
-and the global cut-locus regions and coordinates computed by the paper's implementation;
-Lemmas 2.3 and 2.4 (geodesics on a polyhedral surface), Lemma 2.7 (the cut locus as a Voronoi
-diagram, cited from Agarwal et al.), Lemma 2.8 and Algorithms 1 and 2 (their
-correctness rests on Lemma 2.7). These belong to the formalization of polyhedral surfaces planned
-for Theorem 1.1; neither Mathlib nor the library has the intrinsic metric of these surfaces. The
-upper bound `GC((S¹)ⁿ) = n` is cited (Cohen–Pruidze), and Conjectures C.1–C.4 are open.
+**Not formalized:** Lemma 2.4 concerns the decomposition and unfolding of geodesics on
+general polyhedral surfaces. The argument for the octahedron uses coordinate reflections
+specific to this surface. Lemma 2.7 requires the general cut-locus description by a Voronoi
+diagram cited from Agarwal et al. Lemma 2.8 and Algorithms 1 and 2 rely on that description.
+The region and coordinate computations of Appendices A–B are omitted because Theorem 1.1
+uses a direct distance formula. The upper bound for the flat torus is cited from
+Cohen–Pruidze. Conjectures C.1–C.4 are open.
 
 ## Definitions
 
@@ -70,6 +73,7 @@ upper bound `GC((S¹)ⁿ) = n` is cited (Cohen–Pruidze), and Conjectures C.1�
 | Definition 2.9, cut locus and total cut locus | `cutLocus`, `totalCutLocus` | [`Defs.lean`](GeodesicComplexity/Defs.lean) |
 | Section 3.1, the flat torus `(S¹)ⁿ = ℝⁿ/ℤⁿ` | `FlatTorus`, `intLattice`, `FlatTorus.mk` | [`FlatTorus.lean`](GeodesicComplexity/FlatTorus.lean) |
 | Section 3.1, the families `𝓕_i` | `TorusBound.torusFamily`, `TorusBound.torusSimplex` | [`TorusBound.lean`](GeodesicComplexity/TorusBound.lean) |
+| Section 3.3, regular octahedral surface | `Octahedron.Surface`, `Octahedron.edist_surface` | [`OctaSurface.lean`](GeodesicComplexity/OctaSurface.lean) |
 
 **Paths and geodesics.** `PX` is `C(I, X)` with Mathlib's compact-open topology, which for a
 metric space `X` is the topology of the sup metric. The maps of Definitions 1.2 and 1.7 are
@@ -140,6 +144,12 @@ vertex, the translation lattice is generated by `(4√3, 0)` and `(2√3, 6)`. T
 classes is the least Euclidean distance from a lift of the first class to the lifts of the
 second class (`Tetrahedron.exists_dist_eq`). This choice of model is confirmed by the author.
 
+**The regular octahedron.** `Octahedron.Surface` is the set of points in Euclidean three-space
+with `∑ i, |x i| = √6`. Its six vertices are `±√6 eᵢ` and its edges have length `2√3`.
+`Octahedron.Chord` is the same set with the ambient Euclidean distance. The metric of
+`Octahedron.Surface` is its intrinsic path metric, given by `TauCeti.intrinsicEDist` on
+`Octahedron.Chord`. The two metrics induce the same topology and agree on each face.
+
 ## Differences from the paper
 
 **Definition 2.6.** The paper writes a walk unfolding as one map on the union `F_0 ∪ … ∪ F_n`.
@@ -192,6 +202,8 @@ excludes its whole domain in a neighborhood of the perturbed pair.
 | Unfolding along an edge, faces of compact convex sets | `TopComb.existsUnique_hingeEmbedding` | [`Convex/Unfolding.lean`](../../lib/TopComb/Convex/Unfolding.lean) |
 | Unique walk unfoldings of sequences of sets | `existsUnique_walkUnfolding` | [`Unfolding.lean`](GeodesicComplexity/Unfolding.lean) |
 | `⋆` on the convex hull of points with `⋆` (Algorithm 1) | `hasStar_of_mem_convexHull` | [`StarConvex.lean`](GeodesicComplexity/StarConvex.lean) |
+| Intrinsic distance as a minimum over orders | `Octahedron.dist_isLeast_cost` | [`OctaUpper.lean`](GeodesicComplexity/OctaUpper.lean) |
+| Polynomial sign partitions in four variables | `Octahedron.exists_sign_strata` | [`OctaStrata.lean`](GeodesicComplexity/OctaStrata.lean) |
 
 **Generality of Theorem 2.1.** The paper states Theorem 2.1 for length spaces and partitions into
 locally compact sets (Definition 1.8). `theorem_2_1_card` holds for every metric space `X` and
@@ -219,11 +231,30 @@ has every point of the convex hull of `V`.
 **The flat torus.** `torus_planner_card` and `torus_GC` hold for every `n`, including `n = 0`
 (where they say that a planner has at least one set and `GC ≥ 0`).
 
+**Lemma 2.3.** For any convex subset `F` of a set `S` in Euclidean three-space,
+`lemma_2_3` says that the times spent in `F` form an interval whenever intrinsic distances
+along the path add on ordered triples of times. This applies to every convex face of a
+polyhedral surface.
+
+**The regular octahedron.** Fold both endpoints into the nonnegative face by taking absolute
+values. The intrinsic distance is the minimum of the developed lengths over the orders of
+the coordinates with opposite, nonzero signs. Near opposite face centres the six orders
+give four independent squared-distance differences. The lower bound
+`octahedron_planner_card` applies even to partitions without a local compactness assumption.
+For the upper bound, `Octahedron.exists_sign_strata` partitions four-space into five locally
+closed sets on which the signs of a finite family of polynomials are locally constant. Applied
+to the folded endpoint coordinates and the squared-distance comparisons, it gives five domains
+for continuous choices of geodesics. See the [proof of Theorem 1.1](docs/Octahedron.md).
+
 ## Dependencies
 
 This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
 [TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
 
+* from TauCeti, the intrinsic metric and geodesics of proper length spaces
+  (`TauCeti/Topology/MetricSpace/Intrinsic/Basic.lean` and
+  `TauCeti/Topology/MetricSpace/Length/Proper.lean`),
+* from Mathlib, the inverse function theorem and the Krull dimension of polynomial rings,
 * from the vendored PaperLib: `PaperLib/Topology/Homotopy/SectionalCategory.lean`
   (`TauCeti.topologicalComplexityCount`, `TauCeti.hasHomotopySectionOn_freePathEndpoints_iff`),
   with provenance in [`NOTICE`](../../lib/Vendor/PaperLib/NOTICE);
@@ -269,6 +300,28 @@ GeodesicComplexity/TetraPlanner.lean          the local obstruction to continuou
 GeodesicComplexity/TetraBound.lean            the tetrahedron lower bound of Section 3.2
 GeodesicComplexity/Unfolding.lean              Definitions 2.5, 2.6, Lemma 2.2 (unfoldings)
 GeodesicComplexity/StarConvex.lean             Definition 2.7, Lemma 2.5 (property ⋆)
+GeodesicComplexity/OctaSurface.lean            intrinsic metric on the regular octahedron
+GeodesicComplexity/OctaConvex.lean             Lemma 2.3 and face segments
+GeodesicComplexity/OctaFold.lean               folding and reflection in the face plane
+GeodesicComplexity/OctaOpposite.lean           paths between opposite faces
+GeodesicComplexity/OctaReflection.lean         equality in the reflection bound
+GeodesicComplexity/OctaRealize.lean            realization of the six orders
+GeodesicComplexity/OctaTimes.lean              separation of contact times
+GeodesicComplexity/OctaContacts.lean           contact orders and continuity
+GeodesicComplexity/OctaChart.lean              squared-distance coordinates
+GeodesicComplexity/OctaPlanner.lean            obstruction for balanced costs
+GeodesicComplexity/OctaPullback.lean           the obstruction on endpoint pairs
+GeodesicComplexity/OctaLower.lean              the lower bound of Section 3.3.2
+GeodesicComplexity/OctaWalk.lean               developing a list of crossings
+GeodesicComplexity/OctaMin.lean                an order from a shortest path
+GeodesicComplexity/OctaOptimal.lean            a minimizing order for a pattern
+GeodesicComplexity/OctaSegments.lean           successive edge crossings
+GeodesicComplexity/OctaStrata.lean             polynomial signs in four variables
+GeodesicComplexity/OctaPolynomial.lean         polynomial distance comparisons
+GeodesicComplexity/OctaConcat.lean             constant-speed concatenation
+GeodesicComplexity/OctaGlue.lean               combining continuous planners
+GeodesicComplexity/OctaUpper.lean              distance formula and Section 3.3.3
+GeodesicComplexity/OctaBound.lean              Theorem 1.1
 Audit.lean                                     statements and axiom checks
 scripts/verify.sh                              verification of this package
 ```

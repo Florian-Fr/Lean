@@ -76,3 +76,12 @@ info: 'TopComb.cos_add_le_mul_cos_of_normalTriangle' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.cos_add_le_mul_cos_of_normalTriangle
+
+#check TopComb.dist_sq_midpoint_lt_of_sectionalCurvatureLE_of_normalTriangle_of_unique
+
+/--
+info: 'TopComb.dist_sq_midpoint_lt_of_sectionalCurvatureLE_of_normalTriangle_of_unique' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.dist_sq_midpoint_lt_of_sectionalCurvatureLE_of_normalTriangle_of_unique

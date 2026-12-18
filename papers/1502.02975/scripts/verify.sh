@@ -58,12 +58,15 @@ lake env lean -DwarningAsError=true ../../lib/Audit/EquivHopf.lean
 for module in "${kb_modules[@]}"; do
   lake env leanchecker -v "$module"
 done
-# Library modules for Lemma 6.4 and Theorem 6.3: build, audit and replay.
-echo "Library modules for this package (vanishing on orbit complexes, top-dimensional obstruction)"
-sec6_modules=(TopComb.Smith.TopVanishing TopComb.TopObstruction.Cohomological)
+# Library modules for Lemma 6.4, Theorems 6.3 and 6.1 and Corollary 6.2: build, audit and replay.
+echo "Library modules for this package (orbit complexes, top obstruction, spine of Z_{d,k})"
+sec6_modules=(TopComb.Smith.TopVanishing TopComb.TopObstruction.Cohomological
+  TopComb.MassPartition.FreeMaps TopComb.MassPartition.SpineHomology)
 lake build "${sec6_modules[@]}"
 lake env lean -DwarningAsError=true ../../lib/Audit/SmithTopVanishing.lean
 lake env lean -DwarningAsError=true ../../lib/Audit/TopObstructionCohomological.lean
+lake env lean -DwarningAsError=true ../../lib/Audit/MassPartitionCubeTriangulation.lean
+lake env lean -DwarningAsError=true ../../lib/Audit/MassPartitionSpineHomology.lean
 for module in "${sec6_modules[@]}"; do
   lake env leanchecker -v "$module"
 done

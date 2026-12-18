@@ -75,9 +75,9 @@ private theorem nsmul_id_eq_zero_of_iso {R : Type} [Ring R] {X Y : ModuleCat R}
   rw [Preadditive.nsmul_comp, Category.id_comp, zero_comp]
   simpa only [Preadditive.comp_nsmul, Category.comp_id, comp_zero] using congrArg (e.inv ≫ ·) h
 
-private theorem two_nsmul_id_rotationSecondHomology_eq_zero (R : Type) [Ring R]
-    (n : ℕ) (hn : 2 ≤ n) :
-    2 • 𝟙 (((singularChains R).obj (TopCat.of (Rotation n))).homology 2) = 0 := by
+/-- The Spin cover of the rotation group is two-connected in dimensions at least three. -/
+theorem isTwoConnected_rotationSpin (n : ℕ) (hn : 2 ≤ n) :
+    IsNConnected 2 (realCliffordSpinGroupZero (n + 1)) := by
   let G := realCliffordSpinGroupZero (n + 1)
   let B := QuadraticMap.specialOrthogonalGroup (realCliffordForm (n + 1) 0)
   let : NeZero (n + 1) := ⟨Nat.succ_ne_zero _⟩
@@ -90,15 +90,22 @@ private theorem two_nsmul_id_rotationSecondHomology_eq_zero (R : Type) [Ring R]
   have hG : Subsingleton (HomotopyGroup (Fin 2) G 1) :=
     (realCliffordSpinProjectionZeroHomotopyGroupMulEquiv (N := Fin 2) (n + 1)).subsingleton
   let : SimplyConnectedSpace G := simplyConnectedSpace_realCliffordSpinGroupZero _ (by omega)
-  have hc : IsNConnected 2 G := by
-    rw [isNConnected_iff]
-    refine ⟨inferInstance, fun k hk x => ?_⟩
-    interval_cases k
-    · exact (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero x).mp inferInstance
-    · exact HomotopyGroup.pi1EquivFundamentalGroup.subsingleton
-    · exact subsingleton_homotopyGroup_of_pathConnectedSpace hG
+  rw [isNConnected_iff]
+  refine ⟨inferInstance, fun k hk x => ?_⟩
+  interval_cases k
+  · exact (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero x).mp inferInstance
+  · exact HomotopyGroup.pi1EquivFundamentalGroup.subsingleton
+  · exact subsingleton_homotopyGroup_of_pathConnectedSpace hG
+
+private theorem two_nsmul_id_rotationSecondHomology_eq_zero (R : Type) [Ring R]
+    (n : ℕ) (hn : 2 ≤ n) :
+    2 • 𝟙 (((singularChains R).obj (TopCat.of (Rotation n))).homology 2) = 0 := by
+  let G := realCliffordSpinGroupZero (n + 1)
+  let B := QuadraticMap.specialOrthogonalGroup (realCliffordForm (n + 1) 0)
+  let : NeZero (n + 1) := ⟨Nat.succ_ne_zero _⟩
+  let e := QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm (n + 1)
   have hz : IsZero (((singularChains R).obj (TopCat.of G)).homology 2) :=
-    hc.isZero_singularHomology R (by decide) le_rfl
+    (isTwoConnected_rotationSpin n hn).isZero_singularHomology R (by decide) le_rfl
   let p : TopCat.of G ⟶ TopCat.of B :=
     TopCat.ofHom (realCliffordSpinProjectionZero (n + 1) : C(G, B))
   have hp : IsCoveringMap p := isCoveringMap_realCliffordSpinProjectionZero _

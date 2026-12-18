@@ -22,13 +22,14 @@ lake env bash -eu -c '
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
     xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 '
-echo "Replaying the library modules of Theorems 4.1, 5.1, 6.1 and Propositions 6.5–6.7"
+echo "Replaying the shared modules of Theorems 4.1, 5.1, 6.1, 6.4 and Propositions 6.5–6.7"
 # Theorem 4.1 (Tverberg/MultiRadon), Theorems 5.1 and 6.1 (Tverberg/MultiRadonDihedral, the D4
 # theorem of Index/Dihedral and the reference maps of MassPartition/MomentCurve), Proposition 6.5
 # (the relative degree argument and the count over the top cells in Index/Dihedral: Theta0,
 # JoinCount, OddOrbits), and the moment curve used for the bound of Avis and Ramos
 # (MassPartition/MomentCurve). Propositions 6.6 and 6.7 also use equivariant smoothing and
 # perturbation (Index/Dihedral) and the regular fiber and cobordism lemmas below.
+# Theorem 6.4 specializes the regular cone CW structure from arXiv:1509.02959.
 mapfile -t replay_library_modules < <(
   {
     echo TopComb.Tverberg.MultiRadon
@@ -36,11 +37,23 @@ mapfile -t replay_library_modules < <(
     echo TopComb.Obstruction.DegreeCalculus
     echo TopComb.Index.EquivHopf.Cylinder
     echo TopComb.Index.EquivHopf.Spheres
+    echo TopComb.Index.Products.RamosDegree.Chart
+    echo TopComb.Index.Products.RamosDegree.Basic
+    echo TopComb.Index.Products.RamosDegree.Avoid
+    echo TopComb.Index.Products.RamosInvariance
+    echo TopComb.Index.Products.RamosDegree.Invariant
     echo TopComb.Index.ProductDegree
     echo TopComb.Index.DegreeExcision
     echo TopComb.MassPartition.WkDegree
     echo TopComb.Manifold.RegularFiber
     echo TopComb.Manifold.RegularZeroCobordism
+    echo TopComb.CW.ConeCell
+    echo TopComb.CW.ConeComplex
+    echo HyperplaneEOT.StrataBasic
+    echo HyperplaneEOT.StrataCones
+    echo HyperplaneEOT.StrataModel
+    echo HyperplaneEOT.StrataCW
+    echo HyperplaneEOT.StrataStatements
     (cd ../../lib && find TopComb/Index/Dihedral TopComb/MassPartition/MomentCurve -name "*.lean" |
       sed -e "s/\.lean$//" -e "s|/|.|g" | sort)
   }

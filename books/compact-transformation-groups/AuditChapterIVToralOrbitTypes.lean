@@ -2,9 +2,9 @@ module
 
 import CompactTransformationGroups.ChapterIV.ToralOrbitTypes
 
-/-! The statements of Theorem IV.1.3, Lemma IV.1.4 and the mod `p` form of Corollary IV.1.5 in
-`CompactTransformationGroups/ChapterIV/ToralOrbitTypes.lean`: each `#print axioms` is guarded to list
-only axioms among Lean's three standard ones. -/
+/-! The statements of Theorem IV.1.3, Lemma IV.1.4 and Corollary IV.1.5 (over the integers and
+mod `p`) in `CompactTransformationGroups/ChapterIV/ToralOrbitTypes.lean`: each `#print axioms` is
+guarded to list only axioms among Lean's three standard ones. -/
 
 #check CompactTransformationGroups.remark_IV_1_4_hausdorff
 /-- info: 'CompactTransformationGroups.remark_IV_1_4_hausdorff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -31,3 +31,7 @@ only axioms among Lean's three standard ones. -/
 #guard_msgs (whitespace := lax) in
 #print axioms CompactTransformationGroups.corollary_IV_1_5_mod
 
+#check CompactTransformationGroups.corollary_IV_1_5
+/-- info: 'CompactTransformationGroups.corollary_IV_1_5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.corollary_IV_1_5

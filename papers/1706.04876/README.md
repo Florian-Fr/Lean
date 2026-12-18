@@ -8,19 +8,23 @@ Vietoris–Rips and Čech thickenings and the conventions for scale `0`), Remark
 additional hypothesis for the homotopy equivalence, see "Differences from the paper"), Remark 5.1,
 Lemma 5.2, Proposition 5.3 and Theorem 5.4 for every `n` in both metrics (with a different proof
 of Proposition 5.3, see "Differences from the paper"), Remark 5.5, the reduced homology shift
-and several rotation-quotient homology computations in Remark 5.6, Section 6 apart from the
-corollaries that rest on cited theorems (Propositions 6.1–6.3, 6.6, Corollaries 6.4, 6.10, Remarks
-6.5, 6.7), reconstruction from approximating spaces for Corollary 6.8, the interleaving bound
-on totally bounded spaces and bottleneck bound in every degree on finite nonempty spaces for Corollary 6.13, Main Theorem (1)–(3),
+the vanishing, top degree and two-sphere case of Remark 5.6, Propositions 6.1–6.3 and 6.6,
+Corollaries 6.4 and 6.10, Remarks 6.5 and 6.7, reconstruction from approximating spaces
+for Corollary 6.8, and the interleaving bound
+on arbitrary metric spaces and the bottleneck bound in every degree on totally bounded
+spaces for both Rips conventions for Corollary 6.13, Main Theorem (1)–(3), Main Theorem (4) for
+compact Riemannian manifolds and for complete ones under explicit convexity-radius and scale
+bounds (see "Differences from the paper"),
 Lemma A.1, Remark A.2, the inequality
 `≤` of Lemma A.3, Lemma B.1, Examples C.1 and C.2 at the critical scale, both
 Rips results in Example C.3, and Theorems D.1 and D.2. For Lemma A.3 an example
 shows that the two sides can differ
 (see "Differences from the paper"). Proposition 6.3 and Corollary 6.4 are stated for complexes
 containing all short edges, which covers the Vietoris–Rips and Čech complexes (see "Differences
-from the paper"). Section 4 also includes Karcher reconstruction for proper CAT(0) spaces and for complete
-Riemannian manifolds under explicit sufficient scale bounds. The remaining results are listed
-under "Not formalized".
+from the paper"). Section 4 also includes Karcher reconstruction for complete CAT(0) spaces and for complete
+Riemannian manifolds under explicit sufficient scale bounds. Results that go beyond the paper,
+including cases of Conjectures 6.12 and 6.14 and further computations for Remark 5.6, are listed
+under "Beyond the paper". The remaining results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -47,6 +51,7 @@ machine-readable form.
 | Section 4, existence of Karcher means on proper metric spaces | `exists_karcherMinimizer` | [`KarcherEnergy.lean`](MetricReconstruction/KarcherEnergy.lean) |
 | Section 4, continuity and mean retraction on proper spaces | `continuous_karcherMean_of_proper`, `exists_karcher_homotopyEquiv_of_face` | [`KarcherReconstruction.lean`](MetricReconstruction/KarcherReconstruction.lean) |
 | Section 4, proper CAT(0) spaces, uniqueness and reconstruction | `existsUnique_karcherMean_of_catZero`, `vietorisRipsLt_karcher_of_catZero`, `vietorisRipsLe_karcher_of_catZero`, `cechLt_karcher_of_catZero`, `cechLe_karcher_of_catZero` | [`KarcherCATZero.lean`](MetricReconstruction/KarcherCATZero.lean) |
+| Section 4, complete CAT(0) spaces, 1-Lipschitz Karcher mean and reconstruction | `exists_karcherMinimizer_of_complete_catZero`, `lipschitzWith_catZeroKarcherMean`, `vietorisRipsLt_karcher_of_complete_catZero`, `vietorisRipsLe_karcher_of_complete_catZero`, `cechLt_karcher_of_complete_catZero`, `cechLe_karcher_of_complete_catZero` | [`KarcherHadamard.lean`](MetricReconstruction/KarcherHadamard.lean) |
 | Section 4, radial localization on Riemannian manifolds | `mem_ball_of_karcherMinimizer_of_sectionalCurvatureLE` | [`KarcherRadial.lean`](MetricReconstruction/KarcherRadial.lean) |
 | Section 4, Riemannian reconstruction under sufficient scale bounds | `existsUnique_karcherMean_riemannian`, `karcherHomotopyEquiv_riemannian_vietorisRipsLt`, `karcherHomotopyEquiv_riemannian_vietorisRipsLe`, `karcherHomotopyEquiv_riemannian_cechLt`, `karcherHomotopyEquiv_riemannian_cechLe`, `karcherHomotopyEquiv_riemannian_ballCover`, `exists_karcherReconstruction_scale` | [`KarcherRiemannian.lean`](MetricReconstruction/KarcherRiemannian.lean) |
 | Section 4, strict Vietoris–Rips reconstruction below the convexity radius | `karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_support_diam_lt` | [`KarcherRipsReconstruction.lean`](MetricReconstruction/KarcherRipsReconstruction.lean) |
@@ -54,6 +59,14 @@ machine-readable form.
 | Section 4, Čech and ball-cover reconstruction when `3r/2 < ρ(M)` | `karcherHomotopyEquiv_riemannian_cechLt_of_half_triple_lt_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLe_of_half_triple_lt_convexityRadius`, `karcherHomotopyEquiv_riemannian_ballCover_of_half_triple_lt_convexityRadius` | [`KarcherPrintedRanges.lean`](MetricReconstruction/KarcherPrintedRanges.lean) |
 | Section 4, simultaneous endpoints of the Riemannian scale bounds for Vietoris–Rips, Čech and ball covers | `karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLt_of_half_triple_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLe_of_half_triple_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_ballCover_of_half_triple_le_convexityRadius` | [`KarcherEndpointRanges.lean`](MetricReconstruction/KarcherEndpointRanges.lean) |
 | Section 4, support-ball localization and uniqueness and Čech and ball-cover reconstruction when `r√κ ≤ π/3` and `3r/2 ≤ ρ(M)` | `mem_closedBall_of_karcherMinimizer_of_mul_le_pi_div_three`, `existsUnique_karcherMean_riemannian_closedBall_of_mul_le_pi_div_three`, `karcherHomotopyEquiv_riemannian_cechLt_of_mul_le_pi_div_three`, `karcherHomotopyEquiv_riemannian_cechLe_of_mul_le_pi_div_three`, `karcherHomotopyEquiv_riemannian_ballCover_of_mul_le_pi_div_three` | [`KarcherSupportRange.lean`](MetricReconstruction/KarcherSupportRange.lean) |
+| Section 4, convexity-radius bound for support-ball localization and uniqueness, Čech thickenings, and variable-radius ball covers | `mem_closedBall_of_karcherMinimizer_of_five_quarters_le_convexityRadius`, `existsUnique_karcherMean_riemannian_closedBall_of_five_quarters_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLt_of_five_quarters_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLe_of_five_quarters_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_ballCover_of_five_quarters_le_convexityRadius` | [`KarcherRadialProjection.lean`](MetricReconstruction/KarcherRadialProjection.lean) |
+| Section 4, closed-ball endpoint counterexample | `exists_karcherMinimizer_outside_closedBall_at_convexityRadius_flatTorus`, `exists_nonunique_karcherMean_cechLe_at_convexityRadius_flatTorus` | [`KarcherSupportRangeFlatTorus.lean`](MetricReconstruction/KarcherSupportRangeFlatTorus.lean) |
+| Section 4 and Main Theorem (4), Rips reconstruction at both hemisphere endpoints | `exists_tendsto_openSupportBall_of_support_diam_le_hemisphereRadius`, `karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_le_hemisphereRadius`, `karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_le_hemisphereRadius`, `karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_lt_hemisphereRadius` | [`KarcherHemisphereRips.lean`](MetricReconstruction/KarcherHemisphereRips.lean) |
+| Section 4, the hemisphere range for support balls and Čech reconstruction | `karcherFun_cos_gap_of_lt_convexityRadius`, `karcherFun_sq_gap_of_lt_convexityRadius`, `existsUnique_karcherMean_riemannian_closedBall_of_lt_hemisphereRadius`, `unique_karcherMean_mem_openBall_of_le_hemisphereRadius`, `karcherHomotopyEquiv_riemannian_cechLe_of_lt_hemisphereRadius`, `karcherHomotopyEquiv_riemannian_cechLt_of_le_hemisphereRadius`, `karcherHomotopyEquiv_riemannian_ballCover_of_le_hemisphereRadius` | [`KarcherHemisphere.lean`](MetricReconstruction/KarcherHemisphere.lean) |
+| Section 4, strict convexity-radius localization and reconstruction | `exists_inward_point_dist_lt_of_lt_convexityRadius`, `mem_closedBall_of_karcherMinimizer_of_lt_convexityRadius`, `existsUnique_karcherMean_riemannian_closedBall_of_lt_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLe_of_lt_convexityRadius`, `unique_karcherMean_mem_openBall_of_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLt_of_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_ballCover_of_le_convexityRadius` | [`KarcherRadialProjection.lean`](MetricReconstruction/KarcherRadialProjection.lean) |
+| Section 4, geometric bounds for compact Riemannian manifolds | `exists_pos_sectionalCurvatureLE_of_compactSpace`, `convexityRadius_pos_of_compactSpace` | [`CompactCurvature.lean`](MetricReconstruction/CompactCurvature.lean), [`CompactConvexityRadius.lean`](MetricReconstruction/CompactConvexityRadius.lean) |
+| Section 4, strict Rips and Čech reconstruction at sufficiently small scales on compact Riemannian manifolds | `exists_karcherReconstruction_scale_of_compactSpace` | [`LatschevCompact.lean`](MetricReconstruction/LatschevCompact.lean) |
+| Main Theorem (4) and Section 4, a uniform compact-manifold ball-cover bound and reconstruction in all four open and closed conventions | `exists_karcherBallCover_reconstruction_scale_of_compactSpace`, `exists_openClosed_karcherReconstruction_scale_of_compactSpace` | [`LatschevCompact.lean`](MetricReconstruction/LatschevCompact.lean) |
 | Remark 5.1 | `remark_5_1` | [`Examples.lean`](MetricReconstruction/Examples.lean) |
 | Lemma 5.2 | `lemma_5_2` | [`Euclidean.lean`](MetricReconstruction/Euclidean.lean) |
 | Section 5, Lipschitz maps to `ℝⁿ` | `lemma_5_2_lipschitzWith` | [`Euclidean.lean`](MetricReconstruction/Euclidean.lean) |
@@ -74,18 +87,12 @@ machine-readable form.
 | Remark 5.5, the adjunction model `S¹ ∪_h (D² × S¹)` with `h(x,y) = x` | `circleProjectionAttachmentHomeomorph`, `remark_5_5_circleProjectionAttachment` | [`CircleAdjunction.lean`](MetricReconstruction/CircleAdjunction.lean) |
 | Remark 5.6, `H₁(SU(2)/2T; ℤ) ≅ ℤ/3` for the binary tetrahedral subgroup `2T` | `commutator_binaryTetrahedralSubgroup`, `binaryTetrahedralFirstHomologyAddEquiv` | [`TetrahedralAbelianization.lean`](MetricReconstruction/TetrahedralAbelianization.lean), [`TetrahedralFirstHomology.lean`](MetricReconstruction/TetrahedralFirstHomology.lean) |
 | Remark 5.6, `SO(3)/A₄ ≅ SU(2)/2T` as spaces and `H₁(SO(3)/A₄; ℤ) ≅ ℤ/3` | `tetrahedralSpaceHomeomorph`, `tetrahedralRotationQuotientFirstHomologyAddEquiv` | [`TetrahedralQuotient.lean`](MetricReconstruction/TetrahedralQuotient.lean) |
-| Remark 5.6, reduced homology shift by `n + 1` in both metrics | `criticalGeodesicSphereReducedHomologyShiftIso`, `criticalChordalSphereReducedHomologyShiftIso` | [`JoinSphereHomology.lean`](MetricReconstruction/JoinSphereHomology.lean) |
+| Remark 5.6, reduced homology shift by `n + 1` and vanishing through degree `n + 1` in both metrics | `criticalGeodesicSphereReducedHomologyShiftIso`, `criticalChordalSphereReducedHomologyShiftIso`, `isZero_criticalGeodesicSphereReducedHomology`, `isZero_criticalChordalSphereReducedHomology` | [`JoinSphereHomology.lean`](MetricReconstruction/JoinSphereHomology.lean) |
 | Remark 5.6, `H₄ ≅ ℤ/3` for the critical two-sphere thickening in both metrics | `criticalGeodesicTwoSphereFourthHomologyAddEquiv`, `criticalChordalTwoSphereFourthHomologyAddEquiv` | [`JoinSphereHomology.lean`](MetricReconstruction/JoinSphereHomology.lean) |
 | Remark 5.6, `H₆ ≅ ℤ` for the critical two-sphere thickening in both metrics | `criticalGeodesicTwoSphereSixthHomologyLinearEquiv`, `criticalChordalTwoSphereSixthHomologyLinearEquiv` | [`TetrahedralHomology.lean`](MetricReconstruction/TetrahedralHomology.lean) |
 | Remark 5.6, vanishing in degree five and above degree six for the critical two-sphere thickening | `isZero_criticalGeodesicTwoSphereFifthHomology`, `isZero_criticalChordalTwoSphereFifthHomology`, `isZero_criticalGeodesicTwoSphereHomology_of_six_lt`, `isZero_criticalChordalTwoSphereHomology_of_six_lt` | [`TetrahedralHomology.lean`](MetricReconstruction/TetrahedralHomology.lean) |
 | Remark 5.6, integral homology vanishing above the dimension bound for every `n` | `isZero_rotationQuotientHomology_of_dim_lt`, `isZero_criticalGeodesicSphereHomology_of_dim_lt`, `isZero_criticalChordalSphereHomology_of_dim_lt` | [`RotationQuotientHomology.lean`](MetricReconstruction/RotationQuotientHomology.lean) |
-| Remark 5.6, rational homology comparison with `SO(n+1)` | `rotationQuotientRationalHomologyIso` | [`RotationQuotientHomology.lean`](MetricReconstruction/RotationQuotientHomology.lean) |
-| Remark 5.6 for `n ≥ 3`, vanishing of the quotient's `H₁` and the critical thickenings' `H_{n+2}` | `isZero_rotationQuotientFirstHomology`, `isZero_criticalGeodesicSphereHomology_shiftedFirst`, `isZero_criticalChordalSphereHomology_shiftedFirst` | [`RotationQuotientFirstHomology.lean`](MetricReconstruction/RotationQuotientFirstHomology.lean) |
 | Remark 5.6, the top integral homology of the quotient and its shift for `n ≥ 1` are `ℤ` | `rotationQuotientTopHomologyLinearEquiv`, `criticalGeodesicSphereTopHomologyLinearEquiv`, `criticalChordalSphereTopHomologyLinearEquiv` | [`RotationQuotientTopHomology.lean`](MetricReconstruction/RotationQuotientTopHomology.lean) |
-| Remark 5.6 for `n ≥ 2`, vanishing of the quotient's rational `H₂` and the critical thickenings' rational `H_{n+3}` | `isZero_rotationQuotientSecondRationalHomology`, `isZero_criticalGeodesicSphereRationalHomology_add_three`, `isZero_criticalChordalSphereRationalHomology_add_three` | [`RotationQuotientSecondHomology.lean`](MetricReconstruction/RotationQuotientSecondHomology.lean) |
-| Remark 5.6 for `n ≥ 2`, `(n+2)!` kills the corresponding integral groups | `factorial_nsmul_id_rotationQuotientSecondHomology_eq_zero`, `factorial_nsmul_id_criticalGeodesicSphereHomology_add_three_eq_zero`, `factorial_nsmul_id_criticalChordalSphereHomology_add_three_eq_zero` | [`RotationQuotientSecondHomology.lean`](MetricReconstruction/RotationQuotientSecondHomology.lean) |
-| Remark 5.6, integral homology one degree below the top | `isZero_rotationQuotientCodimensionOneHomology`, `isZero_criticalGeodesicSphereCodimensionOneHomology`, `isZero_criticalChordalSphereCodimensionOneHomology` | [`RotationQuotientIntegralCodimensionOne.lean`](MetricReconstruction/RotationQuotientIntegralCodimensionOne.lean) |
-| Remark 5.6, vanishing first and second integral cohomology of the rotation quotient for `n ≥ 3` | `isZero_rotationQuotientFirstCohomology`, `isZero_rotationQuotientSecondCohomology` | [`RotationQuotientIntegralCohomology.lean`](MetricReconstruction/RotationQuotientIntegralCohomology.lean) |
 | Section 6, the bijection `K → K^m` | `realization_bijective` | [`Realization.lean`](MetricReconstruction/Realization.lean) |
 | Proposition 6.1 | `proposition_6_1` | [`Realization.lean`](MetricReconstruction/Realization.lean) |
 | Proposition 6.2 | `proposition_6_2` | [`Realization.lean`](MetricReconstruction/Realization.lean) |
@@ -100,15 +107,60 @@ machine-readable form.
 | Corollary 6.8, sufficiently close finite approximants of a compact Riemannian manifold, both Rips conventions | `corollary_6_8_finiteApprox_of_ghDist`, `exists_finiteApprox_openClosedRips_reconstruction_scale` | [`LatschevFiniteScale.lean`](MetricReconstruction/LatschevFiniteScale.lean) |
 | Corollary 6.8, closed ordinary Rips reconstruction with arbitrary approximants and closed metric Rips reconstruction with discrete approximants | `closedRips_realization_reconstruction`, `discreteApprox_closedRips_thickening_reconstruction` | [`LatschevGeneral.lean`](MetricReconstruction/LatschevGeneral.lean) |
 | Corollary 6.8, open and closed Rips thickening reconstruction with arbitrary metric approximants | `metricApprox_openClosedRips_thickening_reconstruction`, `corollary_6_8_of_correspondenceEGHDist`, `corollary_6_8_of_ghDist`, `exists_openClosedRips_reconstruction_scale` | [`LatschevGeneralMetric.lean`](MetricReconstruction/LatschevGeneralMetric.lean) |
+| Corollary 6.8, positive reconstruction scales from compactness of the Riemannian manifold | `exists_openClosedRips_reconstruction_scale_of_compactSpace`, `exists_openClosedRips_reconstruction_scale_ghDist_of_compactSpace` | [`LatschevCompact.lean`](MetricReconstruction/LatschevCompact.lean) |
+| Corollary 6.8, ordinary open Rips reconstruction and open barycentric maps | `cwType_compactRiemannianSpace`, `corollary_6_8_openRealization_of_correspondenceEGHDist`, `exists_openRips_realization_reconstruction_scale_of_compactSpace`, `exists_openBarycentric_homotopyEquiv_scale_of_compactSpace` | [`LatschevOpenRealization.lean`](MetricReconstruction/LatschevOpenRealization.lean) |
+| Corollary 6.8, reconstruction below the convexity and hemisphere radii | `exists_uniform_circumradius_factor_of_le_hemisphereDiameter`, `metricApprox_openClosedRips_thickening_reconstruction_of_lt_hemisphereRadius`, `corollary_6_8_of_ghDist_of_lt_hemisphereRadius`, `corollary_6_8_openRealization_of_ghDist_of_lt_hemisphereRadius` | [`LatschevHemisphere.lean`](MetricReconstruction/LatschevHemisphere.lean), [`LatschevGeneralMetric.lean`](MetricReconstruction/LatschevGeneralMetric.lean), [`LatschevOpenRealization.lean`](MetricReconstruction/LatschevOpenRealization.lean) |
+| Corollary 6.8, ordinary closed Rips reconstruction below the convexity and hemisphere radii | `closedRips_realization_reconstruction_of_lt_hemisphereRadius`, `corollary_6_8_closedRealization_of_correspondenceEGHDist_of_lt_hemisphereRadius`, `corollary_6_8_closedRealization_of_ghDist_of_lt_hemisphereRadius` | [`LatschevGeneral.lean`](MetricReconstruction/LatschevGeneral.lean), [`LatschevHemisphereGeometry.lean`](MetricReconstruction/LatschevHemisphereGeometry.lean) |
+| Section 6, canonical closed Rips comparison and persistent homology for sufficiently close metric approximants | `toThickening_closedRips_homotopyEquiv_of_correspondenceEGHDist_of_lt_hemisphereRadius`, `toThickening_closedRips_homotopyEquiv_of_ghDist_of_lt_hemisphereRadius`, `closedRipsRealizationPersistentHomologyIso_of_correspondenceEGHDist_of_lt_hemisphereRadius` | [`LatschevClosedComparison.lean`](MetricReconstruction/LatschevClosedComparison.lean) |
 | Corollary 6.10 | `corollary_6_10_vietorisRipsLt`, `corollary_6_10_vietorisRipsLe`, `corollary_6_10_cechLt`, `corollary_6_10_cechLe` | [`Persistence.lean`](MetricReconstruction/Persistence.lean) |
+| Section 6, weak equivalence and persistence at open Rips scales | `toThickening_openRips_isWeakHomotopyEquivalence`, `openRipsRealizationPersistentHomologyIso` | [`OpenRipsWeakEquivalence.lean`](MetricReconstruction/OpenRipsWeakEquivalence.lean) |
+| Section 6, canonical open Rips and Čech homotopy equivalences on arbitrary metric spaces | `toThickening_openRips_homotopyEquiv`, `toThickening_openCech_homotopyEquiv` | [`OpenGeneralHomotopyEquivalence.lean`](MetricReconstruction/OpenGeneralHomotopyEquivalence.lean) |
+| Section 6, open Rips and Čech homotopy equivalences on separable metric spaces | `toThickening_openRips_homotopyEquiv_of_separable`, `toThickening_openCech_homotopyEquiv_of_separable`, `toThickening_homotopyEquiv_of_open_separable_partition` | [`OpenHomotopyEquivalence.lean`](MetricReconstruction/OpenHomotopyEquivalence.lean) |
+| Section 6, open Rips and Čech homotopy equivalences from fine star-finite covers | `toThickening_openRips_homotopyEquiv_of_fine_starFinite_open_covers`, `toThickening_openCech_homotopyEquiv_of_fine_starFinite_open_covers` | [`OpenHomotopyEquivalence.lean`](MetricReconstruction/OpenHomotopyEquivalence.lean) |
+| Section 6, open Rips and Čech homotopy equivalences on disjoint unions of separable open subspaces | `toThickening_openRips_homotopyEquiv_of_open_separable_pieces`, `toThickening_openCech_homotopyEquiv_of_open_separable_pieces` | [`OpenSeparablePieces.lean`](MetricReconstruction/OpenSeparablePieces.lean) |
+| Section 6, open Rips and Čech homotopy equivalences on nonempty complete CAT(0) spaces | `toThickening_openRips_homotopyEquiv_of_complete_catZero`, `toThickening_openCech_homotopyEquiv_of_complete_catZero` | [`CATZeroRealization.lean`](MetricReconstruction/CATZeroRealization.lean) |
+| Section 6, closed Rips and Čech realizations on CAT(0) spaces | `contractibleSpace_vietorisRipsLeRealization_of_catZero`, `contractibleSpace_cechLeRealization_of_catZero`, `toThickening_closedRips_homotopyEquiv_of_complete_catZero`, `toThickening_closedCech_homotopyEquiv_of_complete_catZero` | [`CATZeroClosedRealization.lean`](MetricReconstruction/CATZeroClosedRealization.lean) |
+| Section 6, comparison at open Čech scales | `toThickening_openCech_isWeakHomotopyEquivalence`, `openCechRealizationPersistentHomologyIso` | [`OpenRipsWeakEquivalence.lean`](MetricReconstruction/OpenRipsWeakEquivalence.lean) |
+| Section 6, comparison for complexes whose faces lie in open sets spanning faces | `toThickening_isWeakHomotopyEquivalence_of_open_face_cover`, `locallyContractibleSpace_thickening_of_open_face_cover` | [`OpenCoverWeakEquivalence.lean`](MetricReconstruction/OpenCoverWeakEquivalence.lean) |
 | Interleaving bound for Corollary 6.13, `d_I ≤ 2 d_GH` for finite spaces, closed Rips thickenings | `vietorisRipsLe_thickening_interleavingDist_le` | [`Stability.lean`](MetricReconstruction/Stability.lean) |
 | Corollary 6.13, interleaving bound and q-tameness for closed Rips thickenings of totally bounded spaces | `vietorisRipsLe_thickening_interleavingDist_le_of_totallyBounded`, `vietorisRipsLe_thickening_interleavingDist_le_ghDist`, `finiteDimensional_range_vietorisRipsLe_thickening_map` | [`ThickeningStability.lean`](MetricReconstruction/ThickeningStability.lean) |
+| Corollaries 6.10 and 6.13, zero interleaving distance between closed Rips realizations and thickenings and stability on arbitrary metric spaces | `vietorisRipsLe_realization_thickening_interleavingDist_eq_zero`, `vietorisRipsLe_thickening_interleavingDist_le_of_metricSpace` | [`RipsRealizationInterleaving.lean`](MetricReconstruction/RipsRealizationInterleaving.lean) |
+| Section 6, persistence stability of both Čech conventions on arbitrary metric spaces | `cechLt_thickening_interleavingDist_le`, `cechLe_thickening_interleavingDist_le`, `cechLt_realization_interleavingDist_le`, `cechLe_realization_interleavingDist_le`, `cechLt_realization_thickening_interleavingDist_eq_zero`, `cechLe_realization_thickening_interleavingDist_eq_zero` | [`CechBallInterleaving.lean`](MetricReconstruction/CechBallInterleaving.lean), [`CechWeakInterleaving.lean`](MetricReconstruction/CechWeakInterleaving.lean) |
+| Section 6, q-tameness and bottleneck stability for both Čech conventions on totally bounded spaces | `isQTame_cechLt_realization`, `isQTame_cechLe_realization`, `isQTame_cechLt_thickening`, `isQTame_cechLe_thickening`, `cechLt_realization_bottleneckDistance_le`, `cechLe_realization_bottleneckDistance_le`, `cechLt_thickening_bottleneckDistance_le`, `cechLe_thickening_bottleneckDistance_le` | [`CechTamePersistence.lean`](MetricReconstruction/CechTamePersistence.lean) |
+| Corollary 6.13, arbitrary metric spaces and open Rips thickenings | `vietorisRipsLtLe_thickening_interleavingDist_eq_zero`, `finiteDimensional_range_vietorisRipsLt_thickening_map`, `vietorisRipsLt_thickening_interleavingDist_le_of_metricSpace` | [`RipsOpenClosedInterleaving.lean`](MetricReconstruction/RipsOpenClosedInterleaving.lean) |
+| Corollary 6.13, q-tame rectangle counts and the interleaving box inequality | `IsQTamePersistenceModule.fourCorner`, `persistenceRectangleCount_add_birth`, `persistenceRectangleCount_add_death`, `persistenceRectangleCount_le_of_interleaving`, `closedRipsThickeningPersistence_rectangleCount_le` | [`PersistenceTameDiagram.lean`](MetricReconstruction/PersistenceTameDiagram.lean), [`PersistenceTameDiagramBox.lean`](MetricReconstruction/PersistenceTameDiagramBox.lean), [`RipsTamePersistence.lean`](MetricReconstruction/RipsTamePersistence.lean) |
+| Corollary 6.13, finite barcode approximations of positive-degree Rips persistence on totally bounded spaces | `closedRipsThickeningPersistence_exists_interleaving_finiteBarcode`, `openRipsThickeningPersistence_exists_interleaving_finiteBarcode`, `closedRipsThickeningPersistence_finite_approximants_bottleneckDistance_le`, `openRipsThickeningPersistence_finite_approximants_bottleneckDistance_le` | [`RipsTamePersistence.lean`](MetricReconstruction/RipsTamePersistence.lean), [`PersistenceTameDiagramApproximation.lean`](MetricReconstruction/PersistenceTameDiagramApproximation.lean) |
 | Corollary 6.13, finite critical-scale indexing and interval decomposition | `vietorisRipsLe_persistentHomologyIso_finiteIndex`, `finitePersistence_existsBarcode` | [`PersistenceFiniteFiltration.lean`](MetricReconstruction/PersistenceFiniteFiltration.lean), [`PersistenceDecomposition.lean`](MetricReconstruction/PersistenceDecomposition.lean) |
 | Corollary 6.13, induced matching for injective barcode morphisms with shifted image containment | `exists_inducedMatching_of_injective_barModule` | [`PersistenceInterleavingMatching.lean`](MetricReconstruction/PersistenceInterleavingMatching.lean) |
 | Corollary 6.13, finite barcode of closed Rips thickening homology, with finite deaths in positive degrees | `vietorisRipsLe_thickening_existsBarcode`, `vietorisRipsLe_thickening_existsBarcode_finiteDeaths` | [`PersistenceRipsBarcode.lean`](MetricReconstruction/PersistenceRipsBarcode.lean) |
 | Corollary 6.13, interleaving-to-bottleneck bound for finite barcodes with finite deaths | `persistenceBottleneckDistance_le_interleavingDist` | [`PersistenceBottleneck.lean`](MetricReconstruction/PersistenceBottleneck.lean) |
 | Corollary 6.13 in positive degrees for finite nonempty spaces and closed Rips thickenings | `corollary_6_13_finite_positiveDegree`, `vietorisRipsLe_thickening_bottleneckDistance_le` | [`RipsBottleneck.lean`](MetricReconstruction/RipsBottleneck.lean) |
+| Corollary 6.13, attainment for locally finite bar families | `nonempty_persistencePartialMatching_of_larger_shifts`, `nonempty_persistencePartialMatching_iff_bottleneckDistance_le` | [`PersistenceTameMatchingLimit.lean`](MetricReconstruction/PersistenceTameMatchingLimit.lean) |
+| Corollary 6.13, locally finite bottleneck matchings | `nonempty_persistencePartialMatching_of_hall`, `nonempty_persistencePartialMatching_of_finite_choices`, `nonempty_persistencePartialMatching_of_finite_restrictions` | [`PersistenceTameMatching.lean`](MetricReconstruction/PersistenceTameMatching.lean) |
+| Corollary 6.13, local finiteness of the interior diagram as a bar family | `persistenceInteriorDiagramBar_locallyFinite` | [`PersistenceTameDiagramMatching.lean`](MetricReconstruction/PersistenceTameDiagramMatching.lean) |
+| Corollary 6.13, positive rectangle counts have interior diagram points | `PersistenceDiagramRectangle.exists_pos_persistencePointMultiplicity_of_count_pos` | [`PersistenceTameDiagramPointsExistence.lean`](MetricReconstruction/PersistenceTameDiagramPointsExistence.lean) |
+| Corollary 6.13, triangle inequality and passage of bottleneck bounds through approximation | `persistenceBottleneckDistance_triangle`, `persistenceBottleneckDistance_le_of_approximations` | [`PersistenceTameMatchingComposition.lean`](MetricReconstruction/PersistenceTameMatchingComposition.lean) |
+| Corollary 6.13, exact recovery of rectangle counts | `PersistenceDiagramRectangle.finite_pointSupport`, `PersistenceDiagramRectangle.count_eq_sum_persistencePointMultiplicity` | [`PersistenceTameDiagramPointsRecovery.lean`](MetricReconstruction/PersistenceTameDiagramPointsRecovery.lean) |
+| Corollary 6.13, interior point multiplicities | `exists_count_eq_persistencePointMultiplicity`, `sum_persistencePointMultiplicity_le_count`, `finite_persistenceInteriorDiagramLabels_in_window` | [`PersistenceTameDiagramPoints.lean`](MetricReconstruction/PersistenceTameDiagramPoints.lean) |
+| Corollary 6.13, positive-degree finite open Rips barcodes and stability | `vietorisRipsLt_thickening_existsRightClosedBarcode_finiteDeaths`, `vietorisRipsLt_thickening_bottleneckDistance_le`, `corollary_6_13_finite_open_positiveDegree` | [`RipsOpenBottleneck.lean`](MetricReconstruction/RipsOpenBottleneck.lean) |
+| Corollary 6.13, exact finite open Rips barcodes in every degree | `vietorisRipsLt_thickening_existsRightClosedBarcode`, `vietorisRipsLt_thickening_existsRightClosedBarcode_degreeZero`, `vietorisRipsLt_thickening_bottleneckDistance_le_with_essential`, `corollary_6_13_finite_open` | [`RipsOpenBarcode.lean`](MetricReconstruction/RipsOpenBarcode.lean) |
+| Corollary 6.13, finite interval sums with infinite deaths | `nonempty_persistencePartialMatching_of_interleaving_with_essential`, `persistenceBottleneckDistance_le_interleavingDist_with_essential` | [`PersistenceEssentialFinite.lean`](MetricReconstruction/PersistenceEssentialFinite.lean) |
+| Corollary 6.13, open and closed Rips bottleneck stability on totally bounded spaces | `corollary_6_13_closed_totallyBounded`, `corollary_6_13_open_totallyBounded`, `nonempty_openClosedRipsDiagramMatching_zero` | [`RipsDiagramStability.lean`](MetricReconstruction/RipsDiagramStability.lean) |
+| Corollary 6.13, algebraic stability for arbitrary q-tame modules | `nonempty_persistenceFiniteDiagramMatching_of_qTame_interleaving`, `nonempty_persistenceDiagramMatching_of_qTame_interleaving`, `persistenceDiagramBottleneckDistance_le_interleavingDist` | [`PersistenceTameDiagramStability.lean`](MetricReconstruction/PersistenceTameDiagramStability.lean) |
+| Corollary 6.13, full undecorated diagrams and the finite-essential splitting | `persistenceDiagramBar_locallyFinite`, `persistenceDiagramBottleneckDistance_eq_max` | [`PersistenceTameFullDiagram.lean`](MetricReconstruction/PersistenceTameFullDiagram.lean) |
+| Corollary 6.13, upper truncation preserves interleavings and labels below the cutoff | `IsQTamePersistenceModule.truncateAt`, `persistenceTruncateAtInterleaving`, `persistenceFiniteDiagramLabelTruncateAtEquiv`, `persistenceFiniteDiagramLabelTruncateAtEquiv_bar` | [`PersistenceTameTruncation.lean`](MetricReconstruction/PersistenceTameTruncation.lean) |
+| Corollary 6.13, stability for eventually zero q-tame modules | `nonempty_persistenceFiniteDiagramMatching_of_interleaving`, `persistenceFiniteDiagramBottleneckDistance_le_interleavingDist` | [`PersistenceTameFiniteDiagramStability.lean`](MetricReconstruction/PersistenceTameFiniteDiagramStability.lean) |
+| Corollary 6.13, matching finite grid barcodes to canonical points | `exists_persistenceDiagramGridClean_lt`, `nonempty_persistencePartialMatching_interiorDiagram_gridBarcode` | [`PersistenceTameGridMatching.lean`](MetricReconstruction/PersistenceTameGridMatching.lean) |
+| Corollary 6.13, a sampled bar count as a persistence rectangle count | `persistenceShiftImageGridCell_count_eq_natCard` | [`PersistenceTameGridCount.lean`](MetricReconstruction/PersistenceTameGridCount.lean) |
+| Corollary 6.13, matching essential bars | `nonempty_persistenceEssentialMatching_of_interleaving`, `persistenceEssentialBottleneckDistance_le_interleavingDist` | [`PersistenceTameEssentialMatching.lean`](MetricReconstruction/PersistenceTameEssentialMatching.lean) |
+| Corollary 6.13, essential diagram labels and multiplicities | `IsQTamePersistenceModule.exists_persistenceRank_eq_essentialRank`, `card_persistenceEssentialLabels_le`, `card_persistenceEssentialLabels_eq`, `isEmpty_persistenceEssentialLabel_of_eventually_isZero` | [`PersistenceTameEssential.lean`](MetricReconstruction/PersistenceTameEssential.lean) |
+| Corollary 6.13, finite-death diagram including births at zero | `PersistenceDiagramRectangle.isLeast_persistenceFinitePointMultiplicity_birth_zero`, `persistenceFiniteDiagramBar_locallyFinite`, `persistenceFiniteDiagramMatching_of_padAtZero`, `PersistenceDiagramRectangle.count_eq_card_persistenceFiniteDiagramLabels`, `PersistenceDiagramRectangle.countFromZero_eq_card_persistenceFiniteDiagramLabels` | [`PersistenceTameFiniteDiagram.lean`](MetricReconstruction/PersistenceTameFiniteDiagram.lean) |
+| Corollary 6.13, all four finite endpoint decorations and exact rectangle counts | `persistenceFinitePointMultiplicity_eq_add_decorations`, `PersistenceDiagramRectangle.count_eq_sum_finiteDecoratedContribution`, `PersistenceDiagramRectangle.countFromZero_eq_sum_finiteDecoratedContribution` | [`PersistenceTameDecoratedFiniteDiagram.lean`](MetricReconstruction/PersistenceTameDecoratedFiniteDiagram.lean) |
+| Corollary 6.13, essential birth decorations and recovery of every strict structure-map rank | `card_persistenceEssentialLabels_alive`, `exists_persistenceRank_eq_decoratedCounts` | [`PersistenceTameEssentialDecorations.lean`](MetricReconstruction/PersistenceTameEssentialDecorations.lean), [`PersistenceDecoratedRank.lean`](MetricReconstruction/PersistenceDecoratedRank.lean) |
+| Corollary 6.13, canonical labels of q-tame interval sums with positive-length decorated bars | `exists_persistenceFiniteDecoratedLabel_equiv_of_iso_decoratedBarModule`, `exists_persistenceEssentialLabel_equiv_of_iso_decoratedBarModule`, `persistenceDiagramBottleneckDistance_decoratedBarModule_eq` | [`PersistenceDecoratedBarcodeIso.lean`](MetricReconstruction/PersistenceDecoratedBarcodeIso.lean), [`PersistenceTameEssentialBarcode.lean`](MetricReconstruction/PersistenceTameEssentialBarcode.lean), [`PersistenceDecoratedBarcodeMatching.lean`](MetricReconstruction/PersistenceDecoratedBarcodeMatching.lean) |
+| Corollary 6.13, translating the birth at zero into the interior | `IsQTamePersistenceModule.padAtZero`, `persistenceRank_padAtZero_add_one`, `persistencePadAtZeroInterleaving` | [`PersistenceTameDiagramPadding.lean`](MetricReconstruction/PersistenceTameDiagramPadding.lean) |
 | Corollary 6.13 in degree zero for finite nonempty spaces and closed Rips thickenings | `corollary_6_13_degreeZero`, `ripsDegreeZero_alive_card`, `epi_ripsDegreeZero_map` | [`Bottleneck.lean`](MetricReconstruction/Bottleneck.lean) |
+| Corollary 6.13 in degree zero for totally bounded spaces, with exact rank recovery on compact spaces | `corollary_6_13_degreeZero_totallyBounded`, `corollary_6_13_degreeZero_compact`, `ripsDegreeZero_persistenceRank_eq_alive_card_of_compact`, `exists_ripsDegreeZero_persistenceRank_eq_alive_card_right` | [`CompactDegreeZeroBottleneck.lean`](MetricReconstruction/CompactDegreeZeroBottleneck.lean) |
 | Lemma A.1 | `lemma_A_1_vietorisRipsLe`, `lemma_A_1_vietorisRipsLt`, `lemma_A_1_cechLe`, `lemma_A_1_cechLt` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
 | Remark A.2 | `remark_A_2_le`, `remark_A_2_lt` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
 | Lemma A.3, the inequality `≤` | `lemma_A_3_le` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
@@ -127,17 +179,23 @@ machine-readable form.
 | Theorem D.2 | `theorem_D_2` | [`Completeness.lean`](MetricReconstruction/Completeness.lean) |
 
 The reduced integral homology of the critical two-sphere thickening is `ℤ/3` in degree
-four and `ℤ` in degree six. It vanishes in all other degrees.
+four and `ℤ` in degree six. It vanishes in all other degrees. Further computations for Remark 5.6
+are listed under "Beyond the paper".
 
 **Not formalized**
 
-The full Karcher mean scale ranges of Lemma 4.1, Theorems 4.2 and 4.4, and Main Theorem (4)
-remain open. For Remark 5.6 the remaining integral rotation-quotient groups have degrees
-`2 ≤ j < (n+1).choose 2 - 1` for `n ≥ 3`. Corollary 6.8 uses geometric hypotheses on the
-compact manifold, and the extension of the bottleneck bound of Corollary 6.13 to general
-q-tame diagrams remains open. Remarks 3.2–3.4 and 6.11 and the paragraph on configuration
-spaces in Section 3 quote results from the literature. Conjectures 5.7, 6.9, 6.12 and 6.14
-remain open.
+The closed support-ball endpoint at the convexity radius can have nonunique Karcher means,
+as described below. For Remark 5.6, the intermediate integral homology groups
+of the rotation quotient are partly computed for `n ≥ 4`. The group homology
+comparisons and annihilator bounds leave the isomorphism types of the torsion
+in degree three and the group in degree four undetermined. The formalization
+lacks full rational Betti tables for `n ≥ 12`. The bottleneck cost for q-tame
+modules uses the numerical endpoints, and the decorated rank formula concerns
+maps between distinct scales.
+Remarks 3.2–3.4 and 6.11 and the paragraph on configuration spaces in Section 3 quote results
+from the literature. Conjectures 5.7 and 6.9 are not formalized. For Conjectures 6.12 and 6.14
+the cases proved are listed under "Beyond the paper"; the endpoint statement of Conjecture 6.12
+and the bottleneck bound of Conjecture 6.14 for spaces that are not totally bounded remain open.
 
 ## Definitions
 
@@ -163,6 +221,11 @@ remain open.
 | star `st(σ)` | `vertexStar` | [`Nerve.lean`](MetricReconstruction/Nerve.lean) |
 | filtrations `K(−)` and `K^m(−)` | `realizationFunctor`, `thickeningFunctor` | [`Persistence.lean`](MetricReconstruction/Persistence.lean) |
 | Vietoris–Rips and Čech filtrations | `vietorisRipsLtFiltration`, `vietorisRipsLeFiltration`, `cechLtFiltration`, `cechLeFiltration` | [`Persistence.lean`](MetricReconstruction/Persistence.lean) |
+| persistent homology with coefficients in a field `k` | `closedRipsThickeningPersistence`, `openRipsThickeningPersistence`, `closedCechThickeningPersistence`, `openCechThickeningPersistence`, `closedCechRealizationPersistence`, `openCechRealizationPersistence` | [`RipsTamePersistence.lean`](MetricReconstruction/RipsTamePersistence.lean), [`CechTamePersistence.lean`](MetricReconstruction/CechTamePersistence.lean) |
+| interleaving distance `d_I` | `PaperLib.CategoryTheory.interleavingDist` | [`Interleaving.lean`](../../lib/Vendor/PaperLib/AlgebraicTopology/PersistentHomology/Interleaving.lean) |
+| q-tame persistence module | `IsQTamePersistenceModule` | [`PersistenceTameDiagram.lean`](MetricReconstruction/PersistenceTameDiagram.lean) |
+| bar, persistence diagram of a q-tame module | `PersistenceBar`, `persistenceDiagramBar` | [`PersistenceBarcode.lean`](MetricReconstruction/PersistenceBarcode.lean), [`PersistenceTameFullDiagram.lean`](MetricReconstruction/PersistenceTameFullDiagram.lean) |
+| bottleneck distance `d_b` | `persistenceBottleneckDistance`, `persistenceDecoratedDiagramBottleneckDistance` | [`PersistenceStability.lean`](MetricReconstruction/PersistenceStability.lean), [`PersistenceTameDecoratedStability.lean`](MetricReconstruction/PersistenceTameDecoratedStability.lean) |
 | Karcher mean of a law | `TauCeti.IsFrechetBarycenter 2` | [`Basic.lean`](https://github.com/TauCetiProject/TauCeti/blob/d91980bd/TauCeti/MeasureTheory/Measure/FrechetMean/Basic.lean) |
 | the function `y ↦ ∫ d(y, x)² dμ(x)` | `karcherFun` | [`KarcherEnergy.lean`](MetricReconstruction/KarcherEnergy.lean) |
 | `S^n` with the geodesic metric | `TopComb.Discontinuity.AngSphere` | [`AngularSphere.lean`](../../lib/TopComb/Discontinuity/AngularSphere.lean) |
@@ -251,6 +314,21 @@ iterated suspension. In the paragraph before Proposition 5.3 and in Example C.3 
 circumference `1` and `r_1 = 1/3`; the statements use the unit circle, the same metric space scaled
 by `2π`, with `r_1 = 2π/3`.
 
+**Persistence diagrams.** For Corollary 6.13 and Conjecture 6.14 the persistence modules have
+coefficients in a field `k`. A module `V` indexed by the scales `ℝ≥0` is q-tame when each map
+`V(s) → V(t)` with `s < t` has finite-dimensional image (`IsQTamePersistenceModule`). Its diagram
+(`persistenceDiagramBar`) consists of the bars with finite death, including those born at `0`, and
+the essential bars, each with its multiplicity. The bottleneck distance of two families of bars
+(`persistenceBottleneckDistance`) is the infimum of the `δ` admitting a partial matching that
+moves matched endpoints by at most `δ` and leaves unmatched only bars of length at most `2δ`; it
+uses the numerical endpoints and can be infinite. The Rips statements bound
+`persistenceBottleneckDistance` of the diagrams `persistenceDiagramBar`. The Čech statements use
+`persistenceDecoratedDiagramBottleneckDistance`, whose diagram labels also record whether each
+endpoint is open or closed; the cost is again computed from the numerical endpoints. For q-tame
+modules the two distances are equal (`persistenceDecoratedDiagramBottleneckDistance_eq`), so both
+readings give the same bound. The interleaving distance is PaperLib's `interleavingDist` for the
+translations of `ℝ≥0`.
+
 **Appendix A.** `VR^m(X; ∞)`, the thickening of the complex of all finite subsets of `X`, is the
 space `TopComb.FiniteProbability X` of all finitely supported probability laws on `X`. The common
 metric space `Z` of the proofs is the disjoint union `X ⊔ Y` glued along a correspondence
@@ -265,17 +343,50 @@ says that `H(μ, t) = (1 − t)μ + t f(μ)` lies in `K^m`. The estimate of its 
 `d((1 − t)μ + tν, (1 − t')μ' + t'ν') ≤ max {d(μ, μ'), d(ν, ν')} + |t' − t| d(μ', ν')`, is
 `lemma_3_9_dist_le` for all finitely supported laws. This version is confirmed by the author.
 
-**Small Riemannian scales.** The reconstruction results for complete Riemannian manifolds use
-a positive upper sectional-curvature bound `κ`. For Vietoris–Rips thickenings they assume
-`r ≤ ρ(M)` and `r√κ ≤ π/4`, where `ρ(M)` is the convexity radius. The Čech and ball-cover results
-assume `3r/2 ≤ ρ(M)` and `r√κ ≤ π/3`, with `r` the upper bound on the radii for ball covers.
+**Main Theorem (4), Lemma 4.1 and Theorems 4.2, 4.4.** Main Theorem (4) is stated for complete
+Riemannian manifolds with sectional curvature bounded above and below and for `r` sufficiently
+small; its proof uses a radius `ρ > 0` for which every ball of radius `ρ` is convex, the hypothesis
+(i) of Section 4. The formalization proves it for compact Riemannian manifolds, where compactness
+gives a positive upper curvature bound and a positive convexity radius
+(`exists_pos_sectionalCurvatureLE_of_compactSpace`, `convexityRadius_pos_of_compactSpace`), in all
+four Rips and Čech conventions (`exists_openClosed_karcherReconstruction_scale_of_compactSpace`).
+For complete Riemannian manifolds it is proved under the explicit bounds on the convexity radius
+`ρ(M)`, an upper sectional-curvature bound `κ > 0` and the scale `r` described in the next
+paragraph; no lower curvature bound is used. A complete non-compact manifold whose convexity radius
+is zero is not covered, since no positive `ρ` satisfies (i). Lemma 4.1 and Theorems 4.2 and 4.4
+follow under these bounds: the continuity of the Karcher mean map is
+`continuous_karcherMean_of_proper` (a complete Riemannian manifold is proper), Theorem 4.2 is
+`karcherHomotopyEquiv_riemannian_vietorisRipsLt`, `karcherHomotopyEquiv_riemannian_vietorisRipsLe`
+and, up to the convexity radius,
+`karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_le_convexityRadius` and
+`karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_le_convexityRadius`, and Theorem 4.4 is
+`karcherHomotopyEquiv_riemannian_cechLt`, `karcherHomotopyEquiv_riemannian_cechLe`,
+`karcherHomotopyEquiv_riemannian_cechLt_of_half_triple_le_convexityRadius` and
+`karcherHomotopyEquiv_riemannian_cechLe_of_half_triple_le_convexityRadius`. This restriction is
+confirmed by the author.
+
+**Riemannian scale bounds.** The reconstruction results for complete Riemannian
+manifolds use a positive upper sectional-curvature bound `κ`. For positive `r`, both
+Vietoris–Rips conventions, open Čech, and open-ball covers allow `r ≤ ρ(M)` and
+`r√κ ≤ π/2`, where `ρ(M)` is the convexity radius and `r` bounds the cover radii.
+Closed support-ball localization and uniqueness and closed Čech use `r < ρ(M)` and
+`r√κ < π/2`. At `r = ρ(M)`, an equally weighted two-point law on a flat torus has two
+global minimizers, one outside the closed support ball. The example meets `r√κ ≤ π/4`.
+This reading is confirmed by the author.
 
 **Approximation in Corollary 6.8.** For a compact Riemannian manifold with positive upper
-sectional-curvature bound `κ`, the scale-specific statement uses `0 < r`, `3r < ρ(M)`, and
-`2r√κ ≤ 1/2`. At each such scale one threshold in the extended correspondence
+sectional-curvature bound `κ`, the scale-specific statement uses `0 < r < ρ(M)` and
+`r√κ < π/2`. At each such scale one threshold in the extended correspondence
 Gromov–Hausdorff distance works for both open and closed Rips thickenings of arbitrary
-metric approximants. The ordinary Gromov–Hausdorff distance statement covers nonempty
-compact spaces.
+metric approximants and for the ordinary open realization. The ordinary Gromov–Hausdorff
+distance statement covers nonempty compact spaces. Compactness of the Riemannian manifold supplies the curvature bound and
+positive convexity radius, hence a positive interval of reconstruction scales.
+The ordinary closed realization reconstructs throughout `(R/2, R]` under the same strict bounds
+on `R`. A single approximation threshold on that interval makes the canonical map
+from the ordinary closed realization to the closed metric thickening a homotopy
+equivalence at every scale. The maps induce a natural isomorphism in persistent homology.
+[`LatschevClosedComparison.lean`](MetricReconstruction/LatschevClosedComparison.lean).
+This reading is confirmed by the author.
 
 **Remark 4.3.** The remark concludes that the Karcher mean map `g : VR^m(X; r) → X` is a homotopy
 equivalence when every law has a unique Karcher mean, "by the same proof as that of Theorem 4.2".
@@ -317,8 +428,8 @@ applies"; `remark_6_5` assumes that the stars of the vertices are open, the case
 Corollary 4G.3 cited there. This reading is confirmed by the author.
 
 **Corollary 6.10.** The scales are `r > 0`, and `r ≥ 0` for `VR_≤`, where every point of `X` is a
-vertex; the statement holds for singular homology with coefficients in any object of a category
-with homology. This convention is confirmed by the author.
+vertex; the finite-space statement holds for singular homology with coefficients in any object
+of a category with homology. This convention is confirmed by the author.
 
 **Remark A.2.** `remark_A_2_le` and `remark_A_2_lt` assume `0 < ε < r`, as the paper implicitly
 does, so that `VR^m(X; r)` is `X` and `Y` has two points. This convention is confirmed by the
@@ -345,11 +456,330 @@ formal proof supplies the details of the choice of the support points `y_j`.
 
 ## Beyond the paper
 
-**Proper CAT(0) spaces.** Strong convexity of squared distance along geodesics gives the
-variance inequality `F_μ(y) + d(y, z)² ≤ F_μ(z)` at a mean `y`. A finite law has a mean by
-properness, and the inequality gives uniqueness and containment in every open or closed ball
-containing the support. Consequently the Dirac embedding and the mean give a homotopy
-equivalence for both Vietoris–Rips and Čech conventions at every positive scale.
+**Conjectures 6.12 and 6.14.** Conjecture 6.12 asks whether, for a Riemannian manifold `M`, the
+persistent homology of `VR^m(M; −)` and of `VR(M; −)` agree up to replacing closed interval
+endpoints by open ones or vice versa. Conjecture 6.14 asks whether Corollary 6.13 holds for
+infinite metric spaces. The formalization proves the following cases, for metric thickenings
+with the 1-Wasserstein metric.
+
+* Open Vietoris–Rips and open Čech, every metric space. At every positive scale the canonical
+  barycentric map from the ordinary open realization to the metric thickening is a homotopy
+  equivalence (`toThickening_openRips_homotopyEquiv`, `toThickening_openCech_homotopyEquiv`). The
+  induced isomorphisms in singular homology with module coefficients are natural in the scale
+  (`openRipsRealizationPersistentHomologyIso`, `openCechRealizationPersistentHomologyIso`), so in
+  the open convention the two persistence modules are isomorphic. The proof uses a basis in
+  countably many disjoint families to construct a good cover of the thickening. It applies to
+  complexes with uniformly bounded face diameters in which each face has an open enlargement whose
+  nonempty finite subsets are faces.
+  [`OpenGeneralHomotopyEquivalence.lean`](MetricReconstruction/OpenGeneralHomotopyEquivalence.lean),
+  [`OpenRipsWeakEquivalence.lean`](MetricReconstruction/OpenRipsWeakEquivalence.lean).
+* Closed Vietoris–Rips and closed Čech, every metric space, any coefficients. The ordinary and
+  metric closed filtrations have zero interleaving distance in every degree, for singular homology
+  with coefficients in any object of a category with homology
+  (`vietorisRipsLe_realization_thickening_interleavingDist_eq_zero`,
+  `cechLe_realization_thickening_interleavingDist_eq_zero`). The open and closed metric Rips
+  filtrations also have zero interleaving distance
+  (`vietorisRipsLtLe_thickening_interleavingDist_eq_zero`). For totally bounded spaces and field
+  coefficients, the ordinary and metric Čech diagrams are at bottleneck distance zero
+  (`cechLt_realization_thickening_bottleneckDistance_eq_zero`,
+  `cechLe_realization_thickening_bottleneckDistance_eq_zero`). Zero interleaving distance is the
+  form in which these statements express agreement up to endpoints; the endpoint statement of
+  Conjecture 6.12 itself is not formalized.
+  [`RipsRealizationInterleaving.lean`](MetricReconstruction/RipsRealizationInterleaving.lean),
+  [`CechWeakInterleaving.lean`](MetricReconstruction/CechWeakInterleaving.lean),
+  [`RipsOpenClosedInterleaving.lean`](MetricReconstruction/RipsOpenClosedInterleaving.lean).
+* The interleaving bound `d_I ≤ 2 d_GH` for arbitrary metric spaces, with any coefficients, for
+  the open and closed Rips thickenings and for both Čech conventions, ordinary and metric
+  (`vietorisRipsLe_thickening_interleavingDist_le_of_metricSpace`,
+  `vietorisRipsLt_thickening_interleavingDist_le_of_metricSpace`,
+  `cechLt_thickening_interleavingDist_le`, `cechLe_thickening_interleavingDist_le`,
+  `cechLt_realization_interleavingDist_le`, `cechLe_realization_interleavingDist_le`). No
+  tameness hypothesis is needed.
+* The bottleneck bound for totally bounded spaces. With coefficients in a field, the persistence
+  modules are q-tame, and the bottleneck distance of their full diagrams, essential bars
+  included, is at most `2 d_GH` in every degree (`corollary_6_13_closed_totallyBounded`,
+  `corollary_6_13_open_totallyBounded`, `cechLt_thickening_bottleneckDistance_le`,
+  `cechLe_thickening_bottleneckDistance_le`, `cechLt_realization_bottleneckDistance_le`,
+  `cechLe_realization_bottleneckDistance_le`). This is Conjecture 6.14 for totally bounded
+  spaces. For other spaces the modules need not be q-tame, and only the interleaving bound is
+  proved. [`RipsDiagramStability.lean`](MetricReconstruction/RipsDiagramStability.lean),
+  [`CechTamePersistence.lean`](MetricReconstruction/CechTamePersistence.lean).
+
+These questions have been studied in the literature. H. Adams, F. Mémoli, M. Moy and Q. Wang,
+*The persistent topology of optimal transport based metric thickenings*, Algebr. Geom. Topol. 24
+(2024) 393–447, [arXiv:2109.15061](https://arxiv.org/abs/2109.15061), prove the stability theorem
+for Vietoris–Rips and Čech metric thickenings of totally bounded spaces, for the `p`-Wasserstein
+thickenings with every `p`, which is Conjecture 6.14 for totally bounded spaces. They also show
+that the persistence diagrams of the thickening and of the complex agree up to endpoints for
+totally bounded spaces, which answers Conjecture 6.12 in that setting, as M. Moy, *Vietoris–Rips
+metric thickenings of the circle*, [arXiv:2206.03539](https://arxiv.org/abs/2206.03539),
+summarizes it. The formal bottleneck bound covers the totally bounded case for `p = 1`.
+H. Adams, F. Frick and Ž. Virk, *Vietoris thickenings and complexes have isomorphic homotopy
+groups*, [arXiv:2206.08812](https://arxiv.org/abs/2206.08812) (formalized in
+[`papers/2206.08812`](../2206.08812/README.md)), show that the open complex and the thickening
+have isomorphic homotopy groups. P. Gillespie, *Vietoris thickenings and complexes are weakly homotopy equivalent*,
+[arXiv:2303.01019](https://arxiv.org/abs/2303.01019), proves that the natural map from the open
+Vietoris–Rips complex to the thickening is a weak homotopy equivalence for every metric space.
+H. Adams, A. Karassev and Ž. Virk, *Vietoris thickenings and complexes of manifolds are homotopy
+equivalent*, [arXiv:2512.23108](https://arxiv.org/abs/2512.23108), prove the homotopy equivalence
+for finite-dimensional Polish metric spaces. `toThickening_openRips_homotopyEquiv` and
+`toThickening_openCech_homotopyEquiv` state the homotopy equivalence for every metric space; the
+literature found so far has it for finite-dimensional Polish spaces and the weak equivalence for
+all metric spaces.
+
+**Remark 5.6, further computations.** Remark 5.6 treats the vanishing through degree `n + 1`, the
+top degree and the case `n = 2`. The following computations of the homology of the rotation
+quotient `SO(n+1)/A_{n+2}` and of the critical thickenings go beyond it.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Rational homology comparison with `SO(n+1)` | `rotationQuotientRationalHomologyIso` | [`RotationQuotientHomology.lean`](MetricReconstruction/RotationQuotientHomology.lean) |
+| For `n ≥ 3`, vanishing of the quotient's `H₁` and the critical thickenings' `H_{n+2}` | `isZero_rotationQuotientFirstHomology`, `isZero_criticalGeodesicSphereHomology_shiftedFirst`, `isZero_criticalChordalSphereHomology_shiftedFirst` | [`RotationQuotientFirstHomology.lean`](MetricReconstruction/RotationQuotientFirstHomology.lean) |
+| For `n ≥ 2`, vanishing of the quotient's rational `H₂` and the critical thickenings' rational `H_{n+3}` | `isZero_rotationQuotientSecondRationalHomology`, `isZero_criticalGeodesicSphereRationalHomology_add_three`, `isZero_criticalChordalSphereRationalHomology_add_three` | [`RotationQuotientSecondHomology.lean`](MetricReconstruction/RotationQuotientSecondHomology.lean) |
+| For `n ≥ 2`, `(n+2)!` kills the corresponding integral groups | `factorial_nsmul_id_rotationQuotientSecondHomology_eq_zero`, `factorial_nsmul_id_criticalGeodesicSphereHomology_add_three_eq_zero`, `factorial_nsmul_id_criticalChordalSphereHomology_add_three_eq_zero` | [`RotationQuotientSecondHomology.lean`](MetricReconstruction/RotationQuotientSecondHomology.lean) |
+| Binary simplex group homology through degree two and stronger integral `H₂` annihilators | `rotationQuotientLowHomologyIsoBinaryGroup`, `finite_rotationQuotientSecondHomology`, `index_nsmul_id_rotationQuotientSecondHomology_eq_zero`, `div_prime_factorial_nsmul_id_rotationQuotientSecondHomology_eq_zero`, `nsmul24_id_rotationQuotientFourSecondHomology_eq_zero`, `nsmul24_id_rotationQuotientFiveSecondHomology_eq_zero` | [`RotationQuotientGroupHomology.lean`](MetricReconstruction/RotationQuotientGroupHomology.lean) |
+| Integral homology one degree below the top | `isZero_rotationQuotientCodimensionOneHomology`, `isZero_criticalGeodesicSphereCodimensionOneHomology`, `isZero_criticalChordalSphereCodimensionOneHomology` | [`RotationQuotientIntegralCodimensionOne.lean`](MetricReconstruction/RotationQuotientIntegralCodimensionOne.lean) |
+| Integral `H₂` is annihilated by `3` in dimensions four and five | `exists_quaternionGroupFour_embedding_binarySimplex`, `nsmul3_id_rotationQuotientFourSecondHomology_eq_zero`, `nsmul3_id_rotationQuotientFiveSecondHomology_eq_zero` | [`RotationQuotientBinarySylow.lean`](MetricReconstruction/RotationQuotientBinarySylow.lean), [`QuaternionSpaceFormSecondHomology.lean`](MetricReconstruction/QuaternionSpaceFormSecondHomology.lean) |
+| Integral `H₂ ≅ ℤ/3` in dimensions four and five | `rotationQuotientSecondHomology_cyclicThree`, `nontrivial_groupCohomology_alternating_six_or_seven` | [`RotationQuotientSecondExact.lean`](MetricReconstruction/RotationQuotientSecondExact.lean), [`RotationQuotientThreeSylowMackey.lean`](MetricReconstruction/RotationQuotientThreeSylowMackey.lean) |
+| Codimension-two rational vanishing and an integral annihilator for `n ≥ 3` | `isZero_rotationQuotientCodimensionTwoRationalHomology`, `factorial_nsmul_id_rotationQuotientCodimensionTwoHomology_eq_zero` and the shifted results | [`RotationQuotientCodimensionTwo.lean`](MetricReconstruction/RotationQuotientCodimensionTwo.lean) |
+| Integral homology two degrees below the top vanishes for `n ≥ 3` | `isZero_rotationQuotientCodimensionTwoHomology`, `isZero_criticalGeodesicSphereCodimensionTwoHomology`, `isZero_criticalChordalSphereCodimensionTwoHomology` | [`RotationQuotientCoverChains.lean`](MetricReconstruction/RotationQuotientCoverChains.lean) |
+| Reduction of integral codimension two to finite coefficients | `rotationQuotientCodimensionOneZModLinearEquivKerNsmul`, `rotationQuotientCodimensionOneFactorialZModLinearEquiv`, `isZero_rotationQuotientCodimensionTwoHomology_iff_forall_prime` | [`RotationQuotientDualityBockstein.lean`](MetricReconstruction/RotationQuotientDualityBockstein.lean) |
+| Rational homology support and rank relations at n = 4 | `isZero_spinFive_fieldHomology_of_notMem`, `isZero_rotationQuotientFourRationalHomology_of_notMem`, `isZero_criticalGeodesicFourSphereRationalHomology_of_notMem`, `isZero_criticalChordalFourSphereRationalHomology_of_notMem`, `finrank_rotationQuotientFourRationalHomology_three_eq`, `finrank_rotationQuotientFourRationalHomology_seven_eq` | [`RotationQuotientRationalFour.lean`](MetricReconstruction/RotationQuotientRationalFour.lean) |
+| Finite-field test for integral codimension-two vanishing | `isZero_rotationQuotientCodimensionTwoHomology_iff_forall_prime_field`, `isZero_rotationQuotientCodimensionOneZModHomology_of_coprime`, `isZero_rotationQuotientCodimensionOnePrimeFieldHomology_of_lt` | [`RotationQuotientFiniteCoefficients.lean`](MetricReconstruction/RotationQuotientFiniteCoefficients.lean) |
+| Equivariant chain criterion for the finite-field test | `isZero_topPred_coinvariantHomology` | [`RotationQuotientEquivariantHomology.lean`](MetricReconstruction/RotationQuotientEquivariantHomology.lean) |
+| Prime torsion in integral codimension three | `rotationQuotientCodimensionThreePrimeTorsionLinearEquivDual`, `factorial_nsmul_eq_zero_of_isOfFinAddOrder_rotationQuotientCodimensionThree`, `nsmul9_eq_zero_of_isOfFinAddOrder_rotationQuotientFourHomology_seven`, `nsmul9_eq_zero_of_isOfFinAddOrder_rotationQuotientFiveHomology_twelve` | [`RotationQuotientCodimensionThree.lean`](MetricReconstruction/RotationQuotientCodimensionThree.lean) |
+| Integral rank and cyclic torsion in codimension three | `finrank_rotationQuotientCodimensionThreeIntegralHomology`, `rotationQuotientCodimensionThree_torsion_has_generator`, `rotationQuotientCodimensionThreeNineTorsion_equiv_zmod` | [`RotationQuotientIntegralRank.lean`](MetricReconstruction/RotationQuotientIntegralRank.lean), [`RotationQuotientCodimensionThreeCyclic.lean`](MetricReconstruction/RotationQuotientCodimensionThreeCyclic.lean) |
+| Integral codimension-three homology `ℤ × ℤ/3` for `n = 4, 5`, with both thickening shifts | `rotationQuotientCodimensionThreeHomology_equiv_int_prod_zmodThree`, `criticalGeodesicSphereCodimensionThreeHomology_equiv_int_prod_zmodThree`, `criticalChordalSphereCodimensionThreeHomology_equiv_int_prod_zmodThree` | [`RotationQuotientCodimensionThreeExact.lean`](MetricReconstruction/RotationQuotientCodimensionThreeExact.lean) |
+| Integral homology `ℤ/3` in degree `n + 3` of both critical thickenings for `n = 4, 5` | `criticalGeodesicSphereHomology_add_three_equiv_zmodThree`, `criticalChordalSphereHomology_add_three_equiv_zmodThree` | [`RotationQuotientThirdTorsion.lean`](MetricReconstruction/RotationQuotientThirdTorsion.lean) |
+| Extension group description of integral codimension-three torsion for `n ≥ 3` | `rotationQuotientCodimensionThreeUniversalCoefficientEquiv`, `rotationQuotientCodimensionThreeTorsionEquivExt` | [`RotationQuotientCodimensionThreeUniversalCoefficient.lean`](MetricReconstruction/RotationQuotientCodimensionThreeUniversalCoefficient.lean) |
+| Exact rational Betti numbers for the four-sphere case | `finrank_rotationQuotientFourRationalHomology`, `finrank_criticalGeodesicFourSphereRationalHomology`, `finrank_criticalChordalFourSphereRationalHomology`, `finrank_rotationQuotientRationalHomology_three` | [`RotationQuotientRationalFour.lean`](MetricReconstruction/RotationQuotientRationalFour.lean) |
+| Exact rational Betti numbers for the five-sphere case and stable fourth rational vanishing | `finrank_rotationQuotientFiveRationalHomology`, `finrank_criticalGeodesicFiveSphereRationalHomology`, `finrank_criticalChordalFiveSphereRationalHomology`, `isZero_rotationQuotientFourthRationalHomology` | [`RotationQuotientRationalFive.lean`](MetricReconstruction/RotationQuotientRationalFive.lean) |
+| Exact rational Betti numbers for the six-sphere case and stable fifth and sixth rational vanishing | `finrank_rotationQuotientSixRationalHomology`, `finrank_criticalGeodesicSixSphereRationalHomology`, `finrank_criticalChordalSixSphereRationalHomology`, `isZero_rotationQuotientFifthRationalHomology`, `isZero_rotationQuotientSixthRationalHomology` | [`RotationQuotientRationalSix.lean`](MetricReconstruction/RotationQuotientRationalSix.lean) |
+| Exact rational Betti numbers for the seven-sphere case | `finrank_rotationQuotientSevenRationalHomology`, `finrank_criticalGeodesicSevenSphereRationalHomology`, `finrank_criticalChordalSevenSphereRationalHomology` | [`RotationQuotientRationalSeven.lean`](MetricReconstruction/RotationQuotientRationalSeven.lean) |
+| Rational homology in degrees seven through nine for `n ≥ 8`, with both thickening shifts | `finrank_rotationQuotientSeventhRationalHomology`, `isZero_rotationQuotientEighthRationalHomology`, `finrank_rotationQuotientNinthRationalHomology` | [`RotationQuotientRationalEight.lean`](MetricReconstruction/RotationQuotientRationalEight.lean) |
+| Exact rational Betti numbers for the eight-sphere case | `finrank_rotationQuotientEightRationalHomology`, `finrank_criticalGeodesicEightSphereRationalHomology`, `finrank_criticalChordalEightSphereRationalHomology` | [`RotationQuotientRationalNine.lean`](MetricReconstruction/RotationQuotientRationalNine.lean) |
+| Exact rational Betti numbers for the nine-sphere case | `finrank_rotationQuotientNineRationalHomology`, `finrank_criticalGeodesicNineSphereRationalHomology`, `finrank_criticalChordalNineSphereRationalHomology` | [`RotationQuotientRationalTen.lean`](MetricReconstruction/RotationQuotientRationalTen.lean) |
+| Rational homology in degrees ten and eleven for `n ≥ 8`, with both thickening shifts | `finrank_rotationQuotientTenthEleventhRationalHomology`, `finrank_criticalGeodesicSphereRationalHomology_tenth_eleventh`, `finrank_criticalChordalSphereRationalHomology_tenth_eleventh` | [`RotationQuotientRationalStableExact.lean`](MetricReconstruction/RotationQuotientRationalStableExact.lean) |
+| Vanishing twelfth rational homology for `n ≥ 10` and both shifts | `isZero_rotationQuotientTwelfthRationalHomology`, `isZero_criticalGeodesicSphereRationalHomology_twelfth`, `isZero_criticalChordalSphereRationalHomology_twelfth` | [`RotationQuotientRationalTwelve.lean`](MetricReconstruction/RotationQuotientRationalTwelve.lean) |
+| Thirteenth rational homology for `n ≥ 8` and both shifts | `finrank_rotationQuotientThirteenthRationalHomology`, `finrank_criticalGeodesicSphereRationalHomology_thirteenth`, `finrank_criticalChordalSphereRationalHomology_thirteenth` | [`RotationQuotientRationalThirteen.lean`](MetricReconstruction/RotationQuotientRationalThirteen.lean) |
+| Vanishing integral second homology for `n = 6` and ninth homology of both critical thickenings | `isZero_rotationQuotientSixSecondHomology`, `isZero_criticalGeodesicSixSphereHomology_nine`, `isZero_criticalChordalSixSphereHomology_nine` | [`RotationQuotientSecondSix.lean`](MetricReconstruction/RotationQuotientSecondSix.lean), [`RotationQuotientSixIntegralShifts.lean`](MetricReconstruction/RotationQuotientSixIntegralShifts.lean) |
+| Integral second homology vanishes for `n ≥ 6`, as does degree `n + 3` of both thickenings | `isZero_rotationQuotientSecondHomology_of_six_le`, `isZero_criticalGeodesicSphereHomology_add_three_of_six_le`, `isZero_criticalChordalSphereHomology_add_three_of_six_le` | [`RotationQuotientSecondAll.lean`](MetricReconstruction/RotationQuotientSecondAll.lean) |
+| Arbitrary abelian coefficients in degree two and codimension two | `isZero_rotationQuotientSecondHomology_coefficients`, `isZero_rotationQuotientCodimensionTwoHomology_coefficients`, `rotationQuotientCodimensionTwoHomology_equiv_threeTorsion` | [`RotationQuotientSecondCoefficients.lean`](MetricReconstruction/RotationQuotientSecondCoefficients.lean) |
+| Rank and binary-deck comparison in third integral homology | `finrank_rotationQuotientThirdIntegralHomology`, `exists_rotationQuotientThirdHomology_surjection_binaryGroup` | [`RotationQuotientThirdCore.lean`](MetricReconstruction/RotationQuotientThirdCore.lean) |
+| Torsion bound in third integral homology and annihilator in degree four for `n = 4` | `factorial_nsmul_eq_zero_of_isOfFinAddOrder_rotationQuotientThirdHomology`, `nsmul720_id_rotationQuotientFourFourthHomology_eq_zero` | [`RotationQuotientThirdIntegral.lean`](MetricReconstruction/RotationQuotientThirdIntegral.lean) |
+| Integral fourth homology and torsion in the shifted third homology for `n ≥ 4` | `finite_rotationQuotientFourthHomology`, `factorial_nsmul_id_rotationQuotientFourthHomology_eq_zero`, `factorial_nsmul_id_criticalGeodesicSphereHomology_add_five_eq_zero`, `factorial_nsmul_id_criticalChordalSphereHomology_add_five_eq_zero` | [`RotationQuotientIntegralStable.lean`](MetricReconstruction/RotationQuotientIntegralStable.lean) |
+| Integral homology four below the top for `n ≥ 4` | `rotationQuotientCodimensionFourHomologyEquivThirdTorsionExt`, `factorial_nsmul_id_rotationQuotientCodimensionFourHomology_eq_zero` | [`RotationQuotientIntegralStableDuality.lean`](MetricReconstruction/RotationQuotientIntegralStableDuality.lean) |
+| Finite CW type and finitely generated integral homology of the simplex rotation quotients | `finiteCWType_simplexRotationQuotient`, `finite_rotationQuotientIntegralHomology` | [`RotationQuotientFiniteCW.lean`](MetricReconstruction/RotationQuotientFiniteCW.lean) |
+| Free and torsion splitting in integral degree three and codimension three for `n ≥ 4` | `rotationQuotientThirdHomology_prod_torsion`, `rotationQuotientCodimensionThreeHomology_equiv_int_prod_ext` | [`RotationQuotientThirdSplit.lean`](MetricReconstruction/RotationQuotientThirdSplit.lean), [`RotationQuotientCodimensionThreeExtended.lean`](MetricReconstruction/RotationQuotientCodimensionThreeExtended.lean) |
+| Codimension-three integral homology `ℤ` for the six-sphere quotient and both critical thickenings | `rotationQuotientSixHomology_eighteen_equiv_int`, `criticalGeodesicSixSphereHomology_twentyFive_equiv_int`, `criticalChordalSixSphereHomology_twentyFive_equiv_int` | [`RotationQuotientSixCodimensionThreeExact.lean`](MetricReconstruction/RotationQuotientSixCodimensionThreeExact.lean) |
+| Codimension-three integral homology is infinite cyclic for `n ≥ 6` | `rotationQuotientCodimensionThreeHomology_equiv_int_of_six_le`, `criticalGeodesicSphereCodimensionThreeHomology_equiv_int_of_six_le`, `criticalChordalSphereCodimensionThreeHomology_equiv_int_of_six_le` | [`RotationQuotientSecondAll.lean`](MetricReconstruction/RotationQuotientSecondAll.lean) |
+| Degree-three stability and nonvanishing for the rotation quotients | `nonempty_rotationQuotientRationalHomology_threeIso`, `finrank_rotationQuotientRationalHomology_three_pos`, `finrank_criticalGeodesicSphereRationalHomology_add_four_pos`, `finrank_criticalChordalSphereRationalHomology_add_four_pos` | [`RotationQuotientRationalFour.lean`](MetricReconstruction/RotationQuotientRationalFour.lean) |
+| Rank two for rational `H₃` of the three-sphere rotation quotient and rational `H₇` of both critical thickenings | `finrank_rotationQuotientThreeRationalHomology_three`, `finrank_criticalGeodesicThreeSphereRationalHomology_seven`, `finrank_criticalChordalThreeSphereRationalHomology_seven` | [`RotationQuotientCodimensionTwo.lean`](MetricReconstruction/RotationQuotientCodimensionTwo.lean) |
+| Integral `H₂` vanishes for the three-sphere rotation quotient and integral `H₆` for both critical thickenings | `isZero_rotationQuotientThreeHomology_two`, `isZero_criticalGeodesicThreeSphereHomology_six`, `isZero_criticalChordalThreeSphereHomology_six` | [`RotationQuotientThreeIntegral.lean`](MetricReconstruction/RotationQuotientThreeIntegral.lean) |
+| Integral `H₀ ≅ ℤ` and `H₃ ≅ ℤ × ℤ` for the three-sphere rotation quotient, and the degree-seven groups of both critical thickenings | `rotationQuotientThreeZerothHomologyLinearEquiv`, `rotationQuotientThreeThirdHomologyLinearEquiv`, `criticalGeodesicThreeSphereSeventhHomologyLinearEquiv`, `criticalChordalThreeSphereSeventhHomologyLinearEquiv` | [`RotationQuotientThreeThirdHomology.lean`](MetricReconstruction/RotationQuotientThreeThirdHomology.lean) |
+| Integral `H₄` vanishes for the three-sphere rotation quotient and integral `H₈` for both critical thickenings | `isZero_rotationQuotientThreeHomology_four`, `isZero_rotationQuotientThreeHomology_of_ne`, `isZero_criticalGeodesicThreeSphereHomology_eight`, `isZero_criticalChordalThreeSphereHomology_eight` | [`RotationQuotientThreeCodimensionTwo.lean`](MetricReconstruction/RotationQuotientThreeCodimensionTwo.lean) |
+| Vanishing first and second integral cohomology of the rotation quotient for `n ≥ 3` | `isZero_rotationQuotientFirstCohomology`, `isZero_rotationQuotientSecondCohomology` | [`RotationQuotientIntegralCohomology.lean`](MetricReconstruction/RotationQuotientIntegralCohomology.lean) |
+| Remark 5.6, rational homology in the ten-sphere case | `finrank_rotationQuotientTenRationalHomology`, `finrank_criticalGeodesicTenSphereRationalHomology`, `finrank_criticalChordalTenSphereRationalHomology` | [`RotationQuotientRationalEleven.lean`](MetricReconstruction/RotationQuotientRationalEleven.lean) |
+| Remark 5.6, rational homology in the eleven-sphere case | `finrank_rotationQuotientElevenRationalHomology`, `finrank_criticalGeodesicElevenSphereRationalHomology`, `finrank_criticalChordalElevenSphereRationalHomology` | [`RotationQuotientRationalSpinTwelve.lean`](MetricReconstruction/RotationQuotientRationalSpinTwelve.lean) |
+| Remark 5.6, fourteenth rational homology for n at least eight | `finrank_rotationQuotientFourteenthRationalHomology`, `finrank_criticalGeodesicSphereRationalHomology_fourteenth`, `finrank_criticalChordalSphereRationalHomology_fourteenth` | [`RotationQuotientRationalFourteen.lean`](MetricReconstruction/RotationQuotientRationalFourteen.lean) |
+| Remark 5.6, positive-degree shifts with abelian coefficients | `criticalGeodesicSphereHomologySuccIsoCoefficients`, `criticalChordalSphereHomologySuccIsoCoefficients` | [`JoinSphereHomologyCoefficients.lean`](MetricReconstruction/JoinSphereHomologyCoefficients.lean) |
+| Remark 5.6, second homology with abelian coefficients in dimensions three through five | `isZero_rotationQuotientThreeSecondHomology_coefficients`, `isZero_rotationQuotientThreeFourthHomology_coefficients`, `rotationQuotientSecondHomology_equiv_quotSMulTopThree` | [`RotationQuotientSecondExceptional.lean`](MetricReconstruction/RotationQuotientSecondExceptional.lean) |
+| Remark 5.6, coefficient groups of the critical thickenings in dimensions four and five | `criticalGeodesicSphereHomology_add_three_equiv_quotSMulTopThree`, `criticalChordalSphereHomology_add_three_equiv_quotSMulTopThree`, `criticalGeodesicSphereCodimensionTwoHomology_equiv_threeTorsion`, `criticalChordalSphereCodimensionTwoHomology_equiv_threeTorsion` | [`RotationQuotientSecondExceptionalShifts.lean`](MetricReconstruction/RotationQuotientSecondExceptionalShifts.lean) |
+| Remark 5.6, codimension-four homology and third homology torsion | `rotationQuotientCodimensionFourHomologyEquivThirdTorsion`, `criticalGeodesicSphereCodimensionFourHomologyEquivThirdTorsion`, `criticalChordalSphereCodimensionFourHomologyEquivThirdTorsion` | [`RotationQuotientIntegralFourth.lean`](MetricReconstruction/RotationQuotientIntegralFourth.lean) |
+| Remark 5.6, fourth integral homology of the binary simplex group and quotient | `rotationQuotientFourthHomologyIsoBinaryGroup`, `div_prime_factorial_nsmul_id_rotationQuotientFourthHomology_eq_zero`, `injective_prime_nsmul_rotationQuotientFourthHomology_of_not_sq_dvd` | [`RotationQuotientIntegralPrimeFourth.lean`](MetricReconstruction/RotationQuotientIntegralPrimeFourth.lean) |
+| Remark 5.6, torsion in third homology and the deck group | `nsmul_eq_zero_of_isOfFinAddOrder_rotationQuotientThirdHomology_of_deckHomology` | [`RotationQuotientIntegralPrimeThird.lean`](MetricReconstruction/RotationQuotientIntegralPrimeThird.lean) |
+
+The three-sphere rotation quotient has integral homology `ℤ` in degrees zero and six,
+`ℤ × ℤ` in degree three, and zero in every other degree. By the homology shift, either
+critical three-sphere thickening has reduced integral homology `ℤ × ℤ` in degree seven
+and `ℤ` in degree ten, with zero groups in every other degree.
+The four- and five-sphere quotients have integral homology `ℤ × ℤ/3` in degrees seven
+and twelve respectively, and `ℤ/3` in degree two. Both critical thickenings inherit
+these groups after shifting degrees by `n + 1`.
+
+Write `d = n(n + 1)/2` for the dimension of the rotation quotient. For `n ≥ 6`
+its integral homology vanishes in degree two and is infinite cyclic in degree
+`d − 3`. The corresponding degrees for each critical thickening are `n + 3` and
+`d + n − 2`. For example, at `n = 7` the quotient has zero second homology and
+infinite cyclic homology in degree 25. Each critical thickening has zero tenth
+homology and infinite cyclic homology in degree 33.
+
+With any abelian coefficient group `M`, the quotient has zero homology in
+degrees two and `d − 2` for `n = 3` and `n ≥ 6`. For `n = 4, 5` these groups
+are `M/3M` and the subgroup of `M` killed by three, respectively. The shift
+by `n + 1` in positive degrees holds with arbitrary abelian coefficients for
+both metrics.
+
+For `n ≥ 4`, the third integral homology of the quotient splits as `ℤ × T`,
+where `T` is finite. Its fourth homology is finite, and its homology in degree
+`d − 4` is isomorphic to `Ext¹(T, ℤ)`, hence noncanonically to `T` by finite
+character duality. Multiplication by `(n + 2)!` kills
+`T`, the fourth homology and the group in degree `d − 4`. For either critical
+thickening this gives the same bound on torsion in degree `n + 4` and on the
+entire group in degree `n + 5`.
+
+For `n ≥ 4` the fourth integral homology is isomorphic to that of the binary
+simplex group. Transfer to a cyclic subgroup of order `m` gives the annihilator
+`(n + 2)! / m`. In particular, a prime that divides `(n + 2)!` only once
+cannot occur in fourth homology. At `n = 4, 5` multiplication by six kills
+the group. Every annihilator of third integral homology of the binary
+simplex group also kills `T`.
+
+The five-sphere rotation quotient has rational Betti numbers one in degrees `0, 3, 5, 7, 8,
+10, 12, 15` and zero elsewhere. The corresponding degrees for either critical thickening
+are `0, 9, 11, 13, 14, 16, 18, 21`.
+The six-sphere quotient has rational Betti numbers one in degrees `0, 3, 7, 10, 11, 14, 18, 21`
+and zero elsewhere. The corresponding degrees for either critical thickening are
+`0, 10, 14, 17, 18, 21, 25, 28`. The quotient has zero second integral homology and
+infinite cyclic integral homology in degree eighteen. In either critical thickening the
+corresponding degrees are nine and twenty-five. The fifth and sixth rational homology groups
+of the quotient vanish for all sphere dimensions at least six.
+For the seven-sphere quotient, the rational Betti number is two in degrees
+`7, 10, 14, 18, 21` and one in degrees `0, 3, 11, 17, 25, 28`. The corresponding
+sets for either critical thickening are `15, 18, 22, 26, 29` and
+`0, 11, 19, 25, 33, 36`. All other rational Betti numbers are zero.
+For `n ≥ 8` the seventh rational Betti number of the quotient is one and the eighth is
+zero. The ninth Betti number is one at `n = 9` and zero for all other `n ≥ 8`. The two
+critical thickenings have the corresponding groups in degrees `n + 8`, `n + 9` and `n + 10`.
+For `n = 8` the quotient has rational Betti number two in degree `18` and one in degrees
+`0, 3, 7, 10, 11, 14, 15, 21, 22, 25, 26, 29, 33, 36`. All other rational Betti numbers
+are zero. For either critical eight-sphere thickening the positive-degree groups are
+shifted by nine.
+For `n = 9` the quotient has rational Betti number two in degrees `18, 27` and
+one in degrees `0, 3, 7, 9, 10, 11, 12, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25,
+26, 29, 30, 31, 33, 34, 35, 36, 38, 42, 45`. It is zero elsewhere. Either
+critical thickening has the positive-degree groups shifted by ten.
+
+The following table lists all nonzero rational Betti numbers of the
+quotients for `n = 10, 11`. For either critical thickening, keep degree
+zero and add `n + 1` to every positive degree.
+
+| Sphere dimension | Betti number | Degrees in the rotation quotient |
+| --- | --- | --- |
+| 10 | 1 | 0, 3, 7, 10, 11, 14, 15, 19, 21, 25, 30, 34, 36, 40, 41, 44, 45, 48, 52, 55 |
+| 10 | 2 | 18, 22, 26, 29, 33, 37 |
+| 11 | 1 | 0, 3, 7, 10, 15, 19, 32, 34, 47, 51, 56, 59, 63, 66 |
+| 11 | 2 | 11, 14, 21, 25, 30, 36, 41, 45, 52, 55 |
+| 11 | 3 | 18, 22, 26, 40, 44, 48 |
+| 11 | 4 | 29, 33, 37 |
+
+For `n = 10` the quotient has Poincaré polynomial
+`(1 + t³)(1 + t⁷)(1 + t¹¹)(1 + t¹⁵)(1 + t¹⁹)`. In the rational cohomology
+of `Spin(11)`, multiplication by a nonzero primitive class of degree three,
+seven or eleven has equal kernel and image in each degree. The resulting
+rank identities, Poincaré duality and the orbit exact sequence determine
+all coefficients.
+
+For `n = 11` the polynomial acquires one more factor `1 + t¹¹`. Each
+degree-ten class of the fiber is a product of classes in degrees three
+and seven, so it pulls back to zero on the equator. This makes the two
+chart maps agree on homology in the Mayer–Vietoris calculation.
+
+For every `n ≥ 8` the tenth quotient Betti number is one and the eleventh is
+one except at `n = 11`, where it is two. The twelfth is one at `n = 9` and
+zero otherwise. The thirteenth is one at `n = 13` and zero otherwise. The
+fourteenth is two at `n = 11` and one otherwise. In the two thickenings
+these ranks occur in degrees `n + 11` through `n + 15`, respectively.
+
+**Binary simplex groups.** For `n ≥ 6`, every central extension of the inverse
+image of `A_{n+2}` in `Spin(n+1)` with kernel of prime exponent splits.
+The proof lifts the three-cycles through a fixed pair of vertices. At the prime
+two each generator has a unique cubic lift. At odd primes one can choose
+lifts that are inverted by swapping the two fixed vertices and a second pair
+of vertices outside the cycle. In both cases the products of distinct lifts
+have a common central square of order two. A normal form bounds the order of
+the generated subgroup by `(n+2)!`, so its surjection onto the binary simplex
+group is an isomorphism.
+[`RotationQuotientSecondSplitBasic.lean`](MetricReconstruction/RotationQuotientSecondSplitBasic.lean),
+[`RotationQuotientSecondSplit.lean`](MetricReconstruction/RotationQuotientSecondSplit.lean),
+[`RotationQuotientSecondSplitOdd.lean`](MetricReconstruction/RotationQuotientSecondSplitOdd.lean).
+
+**Spin orbit bundles.** For `n ≥ 3`, if `Spin(n)` has finite-dimensional
+rational homology in every degree and its rational homology vanishes in
+degree `n − 1`, the Poincaré polynomial of `Spin(n+1)` is that of `Spin(n)`
+multiplied by `1 + tⁿ`. The two punctured-sphere charts of the orbit bundle
+have an overlap homotopy equivalent to `S^{n−1} × Spin(n)`. The vanishing
+makes the transition function induce the same homology map as a constant
+map into the fiber group. The two inclusion maps therefore agree after
+identifying the homology of each chart with that of the fiber. The
+Mayer–Vietoris sequence gives the rank formula.
+[`RotationQuotientRationalTen.lean`](MetricReconstruction/RotationQuotientRationalTen.lean),
+[`RotationQuotientRationalTenMV.lean`](MetricReconstruction/RotationQuotientRationalTenMV.lean).
+
+The ordinary closed Rips and Čech realizations of a nonempty CAT(0) space are contractible
+at every positive scale. On each finite subcomplex, moving a farthest vertex a short distance
+toward a fixed point preserves its incident faces. On complete CAT(0) spaces the canonical
+closed comparison maps are homotopy equivalences. [`CATZeroClosedRealization.lean`](MetricReconstruction/CATZeroClosedRealization.lean).
+
+Capping with the homological orientation gives Poincaré duality with arbitrary integer-module
+coefficients on finite-dimensional oriented Hausdorff manifolds without boundary. Ordinary
+singular cohomology satisfies the same duality on compact manifolds. The proof starts on
+convex charts, glues over binary covers by Mayer–Vietoris, and passes to directed unions.
+[`PoincareDuality.lean`](../../lib/TopComb/Cohomology/PoincareDuality.lean),
+[`CapDualityConvexChart.lean`](../../lib/TopComb/Cohomology/CapDualityConvexChart.lean),
+[`CapDualityOpenCover.lean`](../../lib/TopComb/Cohomology/CapDualityOpenCover.lean),
+[`DualityOpenUnion.lean`](../../lib/TopComb/Cohomology/DualityOpenUnion.lean).
+For the simplex rotation quotient with `n ≥ 3`, the compact form identifies `H^p` with
+`H_q` in every pair of complementary degrees using the quotient orientation.
+[`RotationQuotientPoincareDuality.lean`](MetricReconstruction/RotationQuotientPoincareDuality.lean).
+The quotient's rational homology is finite-dimensional in every degree for `n ≥ 2`.
+For `n ≥ 3`, complementary rational homology groups are linearly isomorphic.
+[`RotationQuotientRationalDuality.lean`](MetricReconstruction/RotationQuotientRationalDuality.lean).
+
+The cohomology library gives chain and cochain representative formulas for the Mayer–Vietoris
+connecting maps and decomposes relative cycles on a finite open cover.
+[`DualityDirectedUnion.lean`](../../lib/TopComb/Cohomology/DualityDirectedUnion.lean),
+[`DualityMayerVietorisChains.lean`](../../lib/TopComb/Cohomology/DualityMayerVietorisChains.lean),
+[`DualityCochainSupports.lean`](../../lib/TopComb/Cohomology/DualityCochainSupports.lean),
+[`DualitySmallChains.lean`](../../lib/TopComb/Cohomology/DualitySmallChains.lean).
+
+The simplicial relative cap product agrees with the topological cap product under the small-chain
+excision comparison. Its chain boundary splits with the Mayer–Vietoris signs in an embedded
+simplicial subset. The compact-support duality map can therefore be evaluated on a fundamental
+cycle carried by a small pair.
+[`SimplicialRelativeCapExcision.lean`](../../lib/TopComb/Cohomology/SimplicialRelativeCapExcision.lean),
+[`CapBoundarySupports.lean`](../../lib/TopComb/Cohomology/CapBoundarySupports.lean),
+[`CapDualitySupports.lean`](../../lib/TopComb/Cohomology/CapDualitySupports.lean).
+
+Cap duality intertwines the cohomological and homological Mayer–Vietoris connecting maps
+on a binary open cover, with sign `−(−1)^p` in cohomological degree `p`.
+[`CapDualityMayerVietorisGlobal.lean`](../../lib/TopComb/Cohomology/CapDualityMayerVietorisGlobal.lean).
+
+For complementary simplicial supports, the relative Mayer–Vietoris boundary is represented
+by the coboundary of a split cochain. At the chain level, restriction to an ambient simplicial
+subcomplex gives a split inclusion on relative chains. The connecting map for the direct small
+pair agrees with the singular complementary-support connecting map under the excision comparisons.
+The descended coboundary of a split cochain therefore represents the singular boundary on the
+small pair.
+[`ComplementMayerVietorisCochains.lean`](../../lib/TopComb/Cohomology/ComplementMayerVietorisCochains.lean),
+[`RelativeChainRestriction.lean`](../../lib/TopComb/Cohomology/RelativeChainRestriction.lean),
+[`SingularComplementPairComparison.lean`](../../lib/TopComb/Cohomology/SingularComplementPairComparison.lean),
+[`SingularComplementSplit.lean`](../../lib/TopComb/Cohomology/SingularComplementSplit.lean).
+
+A split fundamental cycle also yields a representative of the induced fundamental class on
+the overlap. For a split cap chain, the left boundary gives the signed homological
+Mayer–Vietoris connecting class. A relative cap class can be computed by capping a chain
+lift and projecting to relative homology.
+[`DualityOverlapChains.lean`](../../lib/TopComb/Cohomology/DualityOverlapChains.lean),
+[`CapMayerVietorisChains.lean`](../../lib/TopComb/Cohomology/CapMayerVietorisChains.lean),
+[`CapOnChainLift.lean`](../../lib/TopComb/Cohomology/CapOnChainLift.lean).
+
+The singular Mayer–Vietoris boundary of a relative cap class has the signed overlap
+formula for coherent split representatives. For compactly supported cohomology classes,
+the connecting cocycle on a small pair represents the excision restriction of the relative
+boundary class.
+[`CapCoverComparison.lean`](../../lib/TopComb/Cohomology/CapCoverComparison.lean),
+[`SingularComplementRepresentative.lean`](../../lib/TopComb/Cohomology/SingularComplementRepresentative.lean),
+[`CompactSupportBoundaryExcision.lean`](../../lib/TopComb/Cohomology/CompactSupportBoundaryExcision.lean),
+[`CapDualityMayerVietoris.lean`](../../lib/TopComb/Cohomology/CapDualityMayerVietoris.lean).
+
+**Complete CAT(0) spaces.** Strong convexity of squared distance makes any minimizing sequence
+Cauchy and gives the variance inequality `F_μ(y) + d(y, z)² ≤ F_μ(z)` at its limit `y`. This gives
+uniqueness and containment in every open or closed ball containing the support. The Reshetnyak
+quadrilateral inequality gives the 1-Lipschitz bound in first-Wasserstein distance. The Dirac
+embedding and the mean are homotopy inverses for both Vietoris–Rips and Čech conventions at
+every positive scale. [`KarcherHadamard.lean`](MetricReconstruction/KarcherHadamard.lean),
+[`CATZero.lean`](../../lib/TopComb/Convex/CATZero.lean).
 
 **Covers by balls of varying radii.** The metric thickening uses finite subsets of one ball
 of the cover as faces. The sufficient curvature and convexity bounds may be imposed at a common
@@ -465,6 +895,11 @@ MetricReconstruction/KarcherRipsReconstruction.lean Strict Vietoris–Rips recon
 MetricReconstruction/KarcherPrintedRanges.lean  Riemannian scale bounds for closed Rips, Čech and ball covers
 MetricReconstruction/KarcherEndpointRanges.lean  Reconstruction at the endpoint scale bounds
 MetricReconstruction/KarcherSupportRange.lean  Čech and ball-cover reconstruction up to the π/3 curvature scale
+MetricReconstruction/KarcherRadialProjection.lean  Radial projection and the 5r/4 convexity-radius bound
+MetricReconstruction/KarcherSupportRangeFlatTorus.lean  Counterexample at the closed convexity-radius endpoint
+MetricReconstruction/CompactCurvature.lean  Uniform sectional-curvature upper bound on compact manifolds
+MetricReconstruction/CompactConvexityRadius.lean  Positive convexity radius on compact manifolds
+MetricReconstruction/LatschevCompact.lean  Compact-manifold reconstruction scales and uniform ball covers
 MetricReconstruction/Examples.lean          Remarks 3.8, 5.1
 MetricReconstruction/Euclidean.lean         Lemma 5.2 and Lipschitz maps to ℝⁿ
 MetricReconstruction/Spheres.lean           Proposition 5.3 for r ≤ π/2 and the Euclidean metric
@@ -495,8 +930,46 @@ MetricReconstruction/RotationQuotientHomology.lean  Dimension bounds and rationa
 MetricReconstruction/RotationQuotientFirstHomology.lean  First integral homology in dimensions n ≥ 3
 MetricReconstruction/RotationQuotientTopHomology.lean  Top integral homology and the shifts
 MetricReconstruction/RotationQuotientSecondHomology.lean  Second rational homology vanishing
+MetricReconstruction/RotationQuotientCubicRelabelling.lean  Ordered pairs of cubic generators
+MetricReconstruction/RotationQuotientCrossPair.lean  Double transpositions on a common set of four vertices
+MetricReconstruction/RotationQuotientCubicInversions.lean  Involutions in the pointwise stabilizer of three vertices
+MetricReconstruction/RotationQuotientCubicLifts.lean  Cubic lifts reversed by conjugation
+MetricReconstruction/RotationQuotientSecondSplitBasic.lean  Cubic normal form and splitting by counting
+MetricReconstruction/RotationQuotientSecondSplit.lean  Central extensions with kernel of exponent two
+MetricReconstruction/RotationQuotientSecondSplitOdd.lean  Central extensions with kernel of odd exponent
+MetricReconstruction/RotationQuotientSecondOdd.lean  Prime factors of second homology annihilators
+MetricReconstruction/RotationQuotientSecondOddConsequences.lean  Duality and shifts under the splitting criterion
+MetricReconstruction/RotationQuotientSecondAllPrimes.lean  Splitting at every prime for n ≥ 6
+MetricReconstruction/RotationQuotientSecondAll.lean  Integral second homology and codimension three for n ≥ 6
+MetricReconstruction/RotationQuotientSecondCoefficients.lean  Abelian coefficients in degree two and codimension two
+MetricReconstruction/RotationQuotientIntegralStable.lean  Integral fourth homology and shifted torsion bounds
+MetricReconstruction/RotationQuotientIntegralStableDuality.lean  Fourth cohomology and codimension-four homology
 MetricReconstruction/RotationQuotientIntegralCodimensionOne.lean  Integral and rational homology one degree below the top
 MetricReconstruction/RotationQuotientIntegralCohomology.lean  The first two integral cohomology groups
+MetricReconstruction/RotationQuotientCodimensionTwo.lean  Rational vanishing and integral torsion bound in codimension two
+MetricReconstruction/RotationQuotientDualityBockstein.lean  Finite-coefficient model for codimension-two torsion
+MetricReconstruction/RotationQuotientRationalFour.lean  Rational vanishing and Betti-number relations at n = 4
+MetricReconstruction/RotationQuotientRationalTenKunneth.lean  Equality of homology maps on products
+MetricReconstruction/RotationQuotientRationalTenMV.lean  Mayer–Vietoris ranks for matching surjections
+MetricReconstruction/RotationQuotientRationalTen.lean  Spin orbit rank formula and the Betti table at n = 9
+MetricReconstruction/RationalPrimitiveObstruction.lean  Pullbacks of primitive classes
+MetricReconstruction/RotationQuotientRationalTwelveInclusion.lean  Homology of the Spin subgroup inclusion
+MetricReconstruction/RotationQuotientRationalTwelve.lean  Twelfth rational homology for n ≥ 10
+MetricReconstruction/RotationQuotientRationalThirteen.lean  Thirteenth rational homology for n ≥ 8
+MetricReconstruction/JoinSphereHomologyCoefficients.lean  Join shifts with arbitrary abelian coefficients
+MetricReconstruction/RotationQuotientSecondExceptional.lean  Degree two and codimension two with abelian coefficients at n = 3, 4, 5
+MetricReconstruction/RotationQuotientSecondExceptionalShifts.lean  Critical thickening groups with abelian coefficients at n = 4, 5
+MetricReconstruction/RotationQuotientIntegralFourth.lean  Finite character duality and torsion in degree three
+MetricReconstruction/RotationQuotientIntegralPrimeChains.lean  Tate cohomology of cycles and fourth homology of coinvariants
+MetricReconstruction/RotationQuotientIntegralPrimeFourth.lean  Fourth homology of the binary simplex group and cyclic transfer
+MetricReconstruction/RotationQuotientIntegralPrimeThird.lean  Deck group annihilators for third homology torsion
+MetricReconstruction/RotationQuotientRationalFactorRank.lean  Rank identities for exact cup multiplication
+MetricReconstruction/RotationQuotientRationalFactorEleven.lean  Primitive classes and degree-ten products in Spin(11)
+MetricReconstruction/RotationQuotientRationalElevenNumerical.lean  Rank equations for the orbit over the ten-sphere
+MetricReconstruction/RotationQuotientRationalEleven.lean  Wang sequence and the full rational Betti table at n = 10
+MetricReconstruction/RotationQuotientRationalSpinTwelve.lean  The full rational Betti table at n = 11
+MetricReconstruction/RotationQuotientRationalFourteenSlant.lean  Slant products and surjectivity of pullbacks
+MetricReconstruction/RotationQuotientRationalFourteen.lean  Fourteenth rational homology for n ≥ 8
 MetricReconstruction/CriticalConnectivity.lean  Connectivity of the critical geodesic thickening
 MetricReconstruction/Realization.lean       Propositions 6.1, 6.2
 MetricReconstruction/LocallyFinite.lean     Proposition 6.3, Corollary 6.4, Main Theorem (2)
@@ -512,9 +985,45 @@ MetricReconstruction/LatschevGeneralSubdivision.lean  Subdivision homotopies on 
 MetricReconstruction/LatschevGeneral.lean  Closed ordinary Rips reconstruction
 MetricReconstruction/LatschevGeneralMetric.lean  Open and closed Rips thickening reconstruction for arbitrary approximants
 MetricReconstruction/Persistence.lean       Corollary 6.10
+MetricReconstruction/OpenRipsWeakEquivalence.lean  Canonical weak homotopy equivalence and open Rips persistence
+MetricReconstruction/RipsOpenBarcode.lean  Exact finite open Rips barcodes and stability in every degree
+MetricReconstruction/PersistenceEssentialFinite.lean  Finite interval sum matching with infinite deaths
+MetricReconstruction/RipsDiagramStability.lean  All-degree bottleneck stability of open and closed Rips thickenings
+MetricReconstruction/PersistenceTameDiagramStability.lean  Algebraic stability of full undecorated q-tame diagrams
+MetricReconstruction/PersistenceTameFullDiagram.lean  Full diagram and independent bottleneck bounds for its two parts
+MetricReconstruction/PersistenceTameTruncation.lean  Common upper truncation and preservation of bars before the cutoff
+MetricReconstruction/PersistenceTameFiniteDiagramStability.lean  Canonical diagram matching for eventually zero q-tame modules
+MetricReconstruction/PersistenceTameGridMatching.lean  Grid approximation by matching within separated cells
+MetricReconstruction/PersistenceTameGridCount.lean  Multiplicity of a grid barcode endpoint pair
+MetricReconstruction/PersistenceTameEssentialMatching.lean  Same-cost matching of the essential rank levels
+MetricReconstruction/PersistenceTameEssential.lean  Essential ranks, births, and multiplicities
+MetricReconstruction/PersistenceTameFiniteDiagram.lean  Finite-death diagram, with birth-zero multiplicities and exact clean rectangle counts
+MetricReconstruction/PersistenceTameDiagramPadding.lean  Zero padding and translation of persistence modules
+MetricReconstruction/LatschevOpenRealization.lean  Ordinary open Rips reconstruction and open barycentric homotopy equivalences
+MetricReconstruction/OpenCoverWeakEquivalence.lean  Local contractibility and weak homotopy comparison via open spanning sets
+MetricReconstruction/RotationQuotientFiniteCoefficients.lean  Prime-field comparison for codimension-two homology
+MetricReconstruction/KarcherHemisphereRips.lean  Open and closed Rips reconstruction through the hemisphere radius
+MetricReconstruction/KarcherHemisphere.lean  Karcher energy gap, uniqueness and Čech and ball-cover reconstruction
 MetricReconstruction/Stability.lean         Interleaving bound for Corollary 6.13
 MetricReconstruction/Bottleneck.lean        Degree-zero finite bottleneck stability for Corollary 6.13
 MetricReconstruction/ThickeningStability.lean  Interleaving stability and q-tameness on totally bounded spaces
+MetricReconstruction/RipsRealizationInterleaving.lean  Comparison of ordinary and metric Rips persistence
+MetricReconstruction/RipsOpenClosedInterleaving.lean  Open and closed Rips comparison and interleaving stability
+MetricReconstruction/CompactDegreeZeroBottleneck.lean  Degree-zero stability on totally bounded spaces
+MetricReconstruction/PersistenceTameDiagram.lean  Q-tame shifted images and rectangle counts
+MetricReconstruction/PersistenceTameDiagramBox.lean  The interleaving box inequality
+MetricReconstruction/PersistenceTameDiagramGrid.lean  Approximation by finite barcodes
+MetricReconstruction/PersistenceTameDiagramApproximation.lean  Bottleneck stability of finite approximations
+MetricReconstruction/PersistenceTameMatchingLimit.lean  Attainment at finite bottleneck distance
+MetricReconstruction/PersistenceTameMatching.lean  Infinite Hall and finite-restriction matching criteria
+MetricReconstruction/PersistenceTameDiagramMatching.lean  Local finiteness of the interior diagram bar family
+MetricReconstruction/PersistenceTameDiagramPointsExistence.lean  Existence of diagram points in positive-count rectangles
+MetricReconstruction/PersistenceTameMatchingComposition.lean  Composition and bounds under approximation
+MetricReconstruction/PersistenceTameDiagramPointsRecovery.lean  Exact counts of rectangles with zero boundary multiplicity
+MetricReconstruction/PersistenceTameDiagramPoints.lean  Canonical interior multiplicity and local finiteness
+MetricReconstruction/RipsOpenBottleneckInterval.lean  Open-birth, closed-death interval modules
+MetricReconstruction/RipsOpenBottleneck.lean  Exact open Rips barcodes and finite positive-degree stability
+MetricReconstruction/RipsTamePersistence.lean  Q-tame rectangle counts and approximations for Rips thickenings
 MetricReconstruction/PersistenceRank.lean  Rank inequalities and discrete rank inversion
 MetricReconstruction/PersistenceBarcode.lean  Interval-sum persistence modules
 MetricReconstruction/PersistenceDecomposition.lean  Barcode decomposition on a finite line

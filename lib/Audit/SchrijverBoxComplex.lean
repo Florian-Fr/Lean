@@ -153,3 +153,21 @@ Run with `lake env lean -DwarningAsError=true Audit/SchrijverBoxComplex.lean`. -
 /-- info: 'TopComb.Lovasz.le_chromaticNumber_kneserGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Lovasz.le_chromaticNumber_kneserGraph
+
+-- Further guards (2026-12-18).
+
+#check TopComb.Lovasz.coindexGE_boxComplex_kneserGraph
+/--
+info: 'TopComb.Lovasz.coindexGE_boxComplex_kneserGraph' depends on axioms: [propext,
+  Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Lovasz.coindexGE_boxComplex_kneserGraph
+
+#check SimpleGraph.chromaticNumber_kneserGraph_fin
+/--
+info: 'SimpleGraph.chromaticNumber_kneserGraph_fin' depends on axioms: [propext,
+  Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms SimpleGraph.chromaticNumber_kneserGraph_fin

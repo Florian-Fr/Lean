@@ -4,6 +4,7 @@ import TopComb.Unknot.BallComplement
 import TopComb.Unknot.Base
 import TopComb.Unknot.BaseStep
 import TopComb.Unknot.BlisterProof
+import TopComb.Unknot.CollarPush
 import TopComb.Unknot.Cells
 import TopComb.Unknot.CollapseImage
 import TopComb.Unknot.CollapseToPoint
@@ -958,3 +959,13 @@ info: 'TopComb.IsProperBallPair.eventually_isStdBallPair_of_expansionInv' depend
 /-- info: 'TopComb.pairNbhdStmt_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.pairNbhdStmt_all
+
+-- Further guards (2026-12-18).
+
+#check TopComb.UKCollar.exists_plEquiv_union_collar
+/--
+info: 'TopComb.UKCollar.exists_plEquiv_union_collar' depends on axioms: [propext,
+  Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.UKCollar.exists_plEquiv_union_collar

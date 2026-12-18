@@ -13,7 +13,7 @@ this library.
 * Lake package `topcomb` (this directory), library `TopComb`, namespace `TopComb`;
 * Lean `v4.36.0`, Mathlib `fc4f59e5`, [TauCeti](https://github.com/TauCetiProject/TauCeti)
   `d91980bd` (the revisions used by `google-deepmind/formal-papers`);
-* 2,126 modules, about 533,000 lines, plus 199 vendored PaperLib modules;
+* 2,374 modules, about 601,000 lines, plus 199 vendored PaperLib modules;
 * one vendored TopCombDG module (from DifferentialGeometry) for equivariant triangulations;
 * no `sorry`, no `axiom`: every result depends only on `propext`, `Classical.choice` and
   `Quot.sound` (the files `Audit/*.lean` check the main results; `scripts/verify.sh` replays every
@@ -311,9 +311,34 @@ permutation `HallZeroSum.exchPerm`, with the splitting of a cycle by a transposi
   (`Volovikov.exists_charFamily`), and Volovikov's lemma for linear representation spheres, every
   `G`-map from a `(dim V − 1)`-connected space to such a representation `V` has a zero
   (`exists_eq_zero_of_representation`; arXiv:1702.05466, Lemma 3.3);
+  [`Volovikov/CohomologySphere.lean`](TopComb/Volovikov/CohomologySphere.lean) and
+  [`Volovikov/FinitisticSphere.lean`](TopComb/Volovikov/FinitisticSphere.lean) give the
+  mod-`p` singular cohomology version of Volovikov's lemma (arXiv:1702.05466, Lemma 3.3,
+  and arXiv:1710.09434, Lemma 5.1). For a finite elementary abelian `p`-group, there is no
+  equivariant map from a nonempty space with vanishing reduced cohomology through degree `n`
+  to a finitistic paracompact Hausdorff cohomology `n`-sphere without a global fixed point.
+  This includes compact Hausdorff targets. In fact, only vanishing above degree `n` is
+  required on the target. [`InfiniteExample.lean`](TopComb/Volovikov/InfiniteExample.lean)
+  gives a counterexample for unrestricted targets, the inclusion of `EG` in `EG × Sⁿ`.
   `Volovikov/Ozaydin.lean`: Özaydin's theorem for prime powers `not_exists_srMap_of_isPrimePow`, and
   the connectivity lemmas `isConnBelow_succ_iff_isNConnected`, `isNConnected_of_homotopyEquiv`,
   `isNConnected_of_isShellable` (Kozlov).
+* [`Volovikov/SerreRows.lean`](TopComb/Volovikov/SerreRows.lean) treats homological Serre
+  sequences for arbitrary bases with fiber homology supported in degrees `0` and `n`.
+  Only the classical differential `d_{n+1}` can be nonzero from the second page on.
+  The next page computes the graded pieces of the abutment. `BorelSerre` specializes
+  this calculation to Borel projections. The skeletal comparison in `SerreEdge` and
+  `SerreEdgeBorel` yields the index bound `n+2 ≤ i_G(X)` for a mod-`p` acyclic source
+  through degree `n`. `AcyclicRepresentation` applies the bound to character families
+  and linear representations.
+* [`Volovikov/SphereIndex.lean`](TopComb/Volovikov/SphereIndex.lean) proves that for a
+  positive-dimensional mod-`p` cohomology sphere the only possible finite index is `n+1`.
+  The degree-`n+1` cocycle in `PrimaryObstruction` controls extension of an equivariant
+  chain comparison. If Borel pullback is injective in that degree, the comparison supplies
+  a homology section in every degree. For finitistic paracompact Hausdorff targets,
+  `CharacterRefinement` and `FinitisticSphere` show that the index is infinite exactly
+  when there is a global fixed point. For a cohomology sphere with no such point the
+  index is exactly `n+1`, including `n = 0` by [`ZeroSphere.lean`](TopComb/Volovikov/ZeroSphere.lean).
 * `AKS/`: Avvakumov–Karasev–Skopenkov, Theorem 2.2 (`r` not a prime power):
   `AKS.exists_srMap_offDiag_of_not_isPrimePow`.
 * `AKS/DeletedProduct.lean` (namespace `TopComb.AKS`): the Avvakumov–Karasev–Skopenkov theorem
@@ -1088,6 +1113,106 @@ checks their main results, `Audit/PolytopeSphere.lean` those of `Sphere.lean` an
   `surgeryCone` (`PLTop/Surgery/`) and the Whitney move `whitneyCone` (`PLTop/Whitney/`), which are
   Avvakumov–Mabillard–Skopenkov–Wagner, Lemma 2.1 (a), (b), in the forms Theorem 6.1 uses;
   `PLTop/PLKit/`: algebra of PL maps, frames, polygons.
+* `PLTop/Whitney/`, injective Whitney moves (for Theorem 1.7(b) of arXiv:2107.09816): the injective Whitney move `WhitneyConeInj` (statement,
+  `PLTop/Whitney/InjStatement.lean`, proved as `whitneyConeInj`; the box map of `whitneyCone` is not
+  injective) with the facts on sweeps it uses, `injOn_sweep` and `exists_isOpen_injOn_of_locally`
+  (`PLTop/Whitney/Sweep.lean`), and thin tubes over a core with point-dependent frames,
+  `exists_injOn_thin_tube` (`PLTop/Whitney/ThinTube.lean`); the Whitney move for two embedded cells
+  `WhitneyMoveCells`, proved from `WhitneyConeInj` (`whitneyMoveCells_of_whitneyConeInj`, with PL
+  sublevel neighbourhoods `exists_pl_sublevel_nbhd`, `PLTop/Whitney/Cells.lean`); building blocks
+  for its proof: generic parameters by a dimension count, `exists_mem_forall_notMem_image`
+  (`PLTop/Whitney/InjGeneric.lean`), and the box of `F` as a tube with linear slices,
+  `WallBox.exists_fbox` (`PLTop/Whitney/FBox.lean`: a generic two-segment path straightened by a
+  bend, `exists_straight_path`, and slices sheared parallel to the walls, `exists_wall_box`); secant
+  approximation of `C¹` sheets on cubes by Kuhn interpolation, `exists_pl_sheet`
+  (`PLTop/Whitney/SheetApprox.lean`; the `C¹` error estimate `norm_kuhnErr_sub_le`,
+  `PLTop/Whitney/KuhnLip.lean`); the Whitney moves of a map with Whitney pairs in chart form,
+  `exists_injective_of_whitneyChartPairs` (`PLTop/Whitney/GlobalMove.lean`), from the PL move for
+  cells `WhitneyMoveCellsIn` (a statement, `PLTop/Whitney/LocalMoveStatement.lean`). The
+  box of `F` from `WallBox.exists_fbox` comes with frames matching the push-off along `G` at its
+  affine ends, `InjMove.exists_fbox_ends` (`PLTop/Whitney/FBoxEnds.lean`, end frames
+  `exists_end_frame`, `PLTop/Whitney/EndFrame.lean`), and the slab along `G` with a frame linear in
+  the normal directions, `InjMove.exists_slab` (`PLTop/Whitney/Slab.lean`), and thin tubes over rail
+  surfaces with point-dependent frames, `InjMove.injOn_railTube` (`PLTop/Whitney/RailTube.lean`:
+  exact two-piece secants, uniform margins of compact families), with its pointwise condition at the
+  planar ends (`InjMove.planar_frameMap_eq_zero`, injectivity of the planar core `injOn_planarCore`)
+  and on the slab band (`InjMove.slab_frameMap_eq_zero`, margins at mixtures of one-sided slopes
+  `margin_of_mix`, `PLTop/Whitney/RailCore.lean`); the transversality of the core arc of the box of
+  `F` to its slices (in `exists_fbox` and `exists_fbox_ends`), generic injectivity of a
+  two-parameter family of surfaces, `InjMove.exists_bad_injOn` (`PLTop/Whitney/GenericCore.lean`),
+  and the `c`-rail leaving the plane of the slab, `InjMove.injOn_liftCore` and
+  `InjMove.lift_frameMap_eq_zero` (`PLTop/Whitney/RailLift.lean`); the generic segment rail in the
+  middle (`PLTop/Whitney/RailMid.lean`): the pointwise condition on the edges `σ = 0` and `σ = 2`
+  (`frameMap_eq_zero_of_notMem`, `frameMap_mix_eq_zero`, `mix_transverse`) outside a set of
+  parameters of small dimension (`InjMove.exists_bad_rail`, via `dimH_image_lin_le`), and at the
+  junctions with the lifted rail (`junction_frameMap_eq_zero`, `exists_bad_junction`); common
+  breakpoints of the rails, `InjMove.exists_common_pieces` and `slope_eq_of_local`
+  (`PLTop/Whitney/RailPieces.lean`); generic frames over the core
+  (`PLTop/Whitney/FrameGeneric.lean`): the frame map is injective when the columns avoid the earlier
+  spans (`frameMap_eq_zero_of_cols`), generic columns chosen one after the other
+  (`InjMove.exists_generic_cols`, via `dimH_image_inv_lin_le`), and independence of the two
+  directions of the core for generic segment parameters (`InjMove.exists_bad_indep`); avoidance by
+  the thin tube (`PLTop/Whitney/TubeAvoid.lean`): a thin tube misses the closed sets its core misses
+  and stays in open sublevel sets (`InjMove.exists_tube_avoid`, `exists_tube_neg`), a thinner tube
+  meets an injective tube of fixed radius only at matching points (`tube_eq_of_injOn`), and generic
+  segment points avoid a Lipschitz family (`InjMove.dimH_bad_point_le`); the core near the planar
+  ends (`PLTop/Whitney/PlanarAvoid.lean`): the plane of the slab meets the sheet of `F` in the
+  `n`-line and the sheet of `G` in the `g`-line (`InjMove.planeTube_eq_fsheet`,
+  `planeTube_eq_gsheet`, `planeLift_eq_gsheet`), so the lifted planar core meets them only on the
+  edge `σ = 0` and where the lift vanishes (`liftCore_eq_fsheet`, `liftCore_eq_gsheet`); continuity
+  of the moved sheet (`PLTop/Whitney/MoveCont.lean`): the sheet equal to `Φ ∘ χ⁻¹` on the image of a
+  compact box chart and to `F` off it is continuous where `F` is, if `Φ = F ∘ χ` near the boundary
+  of the box (`InjMove.continuousOn_moved`, by TauCeti's invariance of domain); the concrete rails
+  of the core (`PLTop/Whitney/CoreRails.lean`: the `F`-arc, the `c`-rail lifted near the ends and a
+  segment in the middle, the slab rails with their depth), affine on the pieces of one partition
+  through their corners (`InjMove.exists_core_pieces`, from functions affine off finitely many
+  points, `affOff_of_pl`, and partitions through given points, `exists_partition`,
+  `PLTop/Whitney/RailPieces.lean`); generic independence of the two directions of the core in the
+  middle (`InjMove.exists_bad_mid_indep`, `PLTop/Whitney/MidIndep.lean`: a dimension count on the
+  two-dimensional strata of the bands); generic choices for the middle
+  (`PLTop/Whitney/MidCols.lean`): columns of the frame correction on the same strata
+  (`InjMove.exists_strata_cols`), a point of a ball outside finitely many sets of small dimension
+  (`exists_mem_ball_notMem`), the junction at the far end of the segment rail
+  (`exists_bad_junction_shift`); the pointwise condition of the thin tube in the middle of the core,
+  on the edges `σ = 0` (the arc of `F`), `σ = 2` (the slab) and the open bands, for a generic
+  segment rail in a given ball and generic frame columns (`InjMove.exists_generic_mid`,
+  `PLTop/Whitney/MidGeneric.lean`); injectivity of the core for a generic segment rail
+  (`InjMove.exists_bad_core_inj`, `PLTop/Whitney/CoreInj.lean`: the `c`-rail is affine in the
+  parameter, `cRail_eq_lam`, and the separation of `exists_bad_injOn` reduces to the rigid part, the
+  two lift regions and `A₂ ≠ α` in the middle); the rigid part of the core in global coordinates
+  (`InjMove.injOn_globCore`) and the injectivity of the core from that of the arc of `F` and of the
+  thin slab (`InjMove.exists_bad_core_inj_slab`, `PLTop/Whitney/RigidCore.lean`); the thin slab is
+  injective (`InjMove.exists_thin_slab`), an injective map is on its affine sheet near a point
+  (`InjMove.exists_sheet`), and the arc of `F` meets the thin slab only at its planar ends
+  (`InjMove.slab_eq_arc`, `PLTop/Whitney/SlabArc.lean`); generic lift directions and the avoidance
+  of a Lipschitz image by the open bands of the core (`InjMove.exists_bad_lift`,
+  `InjMove.exists_bad_band`, `PLTop/Whitney/CoreBad.lean`); the sweep across the thin tube over the
+  core: the moved sheet is continuous and injective, equal to `F` off the box and on the box a point
+  of the thin tube (`InjMove.exists_sweep`, `PLTop/Whitney/SweepMove.lean`); avoidance by the
+  concrete core: for a generic segment rail the core meets a Lipschitz image only on its rigid part
+  (`InjMove.exists_bad_core_avoid`), the rigid part off the arc lies in the thin slab
+  (`InjMove.rigid_eq_slab`), which meets the points of `F` only at its ends
+  (`InjMove.slab_mem_fset`), a thin tube over a slab-exact core misses the points of `G` off the
+  core (`InjMove.exists_tube_avoid_slab`), and the core lies near the cone over the Whitney circle
+  (`InjMove.railW_near_cone`, `PLTop/Whitney/CoreAvoid.lean`); the pointwise condition at the ends
+  of the core, lifted planar rails with lift and segment pieces (`InjMove.end_frameMap_eq_zero`,
+  `PLTop/Whitney/CoreEnds.lean`); the data of the injective move and the scale of the core
+  (`InjMove.InjSetup`, `InjMove.InjParams`, `PLTop/Whitney/InjSetup.lean`), rails affine on pieces
+  are Lipschitz (`InjMove.exists_lip_rails`) and the frame of the core (`InjMove.InjParams.frame`,
+  `PLTop/Whitney/InjCore.lean`), and the pointwise condition of the thin tube over the whole core
+  (`InjMove.InjParams.pointwise`, `PLTop/Whitney/InjPoint.lean`); the generic core with its
+  injective thin tube (`InjMove.InjParams.exists_tube`, `PLTop/Whitney/InjTube.lean`) and the
+  injective move from the data: a continuous injection `F'` on `A`, equal to `F` where `h ∘ F = 0`,
+  with `h ∘ F' ≤ 0`, missing `G(K)` (`InjMove.InjParams.exists_move`,
+  `PLTop/Whitney/InjSweep.lean`), for every `InjSetup` (`InjMove.InjSetup.exists_params`,
+  `InjMove.InjSetup.exists_move`, `PLTop/Whitney/InjParamsExist.lean`); the `InjSetup` from the
+  hypotheses of `WhitneyConeInj`, which proves it, `whitneyConeInj`, and the Whitney move for two
+  embedded cells, `whitneyMoveCells : WhitneyMoveCells d` (`PLTop/Whitney/InjProof.lean`; the box
+  chart of `exists_fbox_ends` is continuous and its core arc piecewise affine); the PL move for
+  cells inside a neighbourhood of the cone, `whitneyMoveCellsIn : WhitneyMoveCellsIn d`
+  (`whitneyMoveCellsIn_of_whitneyConeInj`, `PLTop/Whitney/LocalMove.lean`), which with the chart
+  form `StrongWhitney.exists_whitneyChartPairs` gives the continuous injections of
+  `Manifold/StrongWhitney/Injection.lean`.
 * `Planar/SimplePolygon.lean`: closed polygons `polygon p` with edges `edge p i` and their
   piecewise linear parametrization `polygonPath`; simple polygons `IsSimplePolygon` (at least
   three distinct vertices, distinct edges meet only in common vertices). A simple polygon is an
@@ -2185,13 +2310,19 @@ Further general modules from 2609.10402 (129 modules). Paths are relative to `To
   cohomology of complex and real Grassmannians (presentations, Plücker powers, orientation
   covers), full flag manifolds (`Flags/FullFlags.lean`: a nonzero top product of degree-two
   classes).
-  The height of the orientation class `w₁(γ_k)` of `Gr_k(ℝⁿ)` (`Grassmann/ExactHeight.lean`,
-  `OrientedPlucker.lean`, `TwoInFour.lean`, `TwoInEight.lean`): at least
-  `max(k, n − k)` for `0 < k < n` (`grassmann_orientation_powers_max`), exactly `n − 1` for lines
-  and hyperplanes, `0` in full rank, `2` on `Gr₂(ℝ⁴)` and `6` on `Gr₂(ℝ⁸)` and `Gr₆(ℝ⁸)` (odd
-  maps from the oriented Grassmannian to spheres by the oriented Plücker map, self-dual bivectors
-  and octonion multiplication), and the rank-two mod-2 polynomial calculation. Used by the
-  catalogue entry `grassmannian.ht`; `Audit/GrassmannHeight.lean` guards these results.
+  The height of the orientation class `w₁(γ_k)` of `Gr_k(ℝⁿ)` is computed for every
+  `1 ≤ k ≤ n` in `Grassmann/Stong.lean` (`grassmann_orientation_ht_eq`,
+  `grassmann_orientation_mono_ne_zero_iff`). It is zero in full rank and `n − 1`
+  for lines and hyperplanes. Otherwise put `r = min(k, n − k)` and `2^s < n ≤ 2^(s+1)`.
+  The height is `2^(s+1) − 2` when `r = 2` or when `r = 3` and `n = 2^s + 1`,
+  and `2^(s+1) − 1` otherwise. The lower bound uses the mod-two Vandermonde
+  on a product of projective spaces (`InteriorLower.lean`, `ModTwoHeight.lean`).
+  The upper bounds use projective bundle injectivity and orthogonal flags
+  (`BundleInjective.lean`, `InteriorUpper.lean`, `ThreeUpper.lean`).
+  `WronskianBound.lean` also gives an odd map to the sphere of dimension `k(n − k)`.
+  The explicit sphere maps in `OrientedPlucker.lean`, `TwoInFour.lean` and
+  `TwoInEight.lean` remain available. See the catalogue entry `grassmannian.ht`
+  and the audits `Audit/GrassmannHeight.lean` and `Audit/GrassmannInterior.lean`.
 * `Cohomology/LieGroups/`, `Homotopy/UnitaryStability.lean`: cohomology of `U(n)`, `SU(n)`,
   `SO(n)` and `Spin(n)` (Bott classes, line rotations, cup-1 squares, the Spin class).
 * `Cohomology/{Configurations, ConfigurationQuotients, SphereProducts}.lean`,
@@ -3081,6 +3212,86 @@ Grünbaum–Hadwiger–Ramos hyperplane mass partition problem*).
 These are used by `papers/1502.02975` and `papers/1509.02959`. `Audit/MassPartitionScheme.lean`
 checks these results and guards their axioms.
 
+`MassPartition/CubeTriangulation.lean` (namespace `TopComb.MassPartition`) triangulates
+`Y_{d,k} = (S^d)^k` equivariantly with `Y_{d,k}^{>1}` a subcomplex (arXiv:1502.02975, Section 6).
+The poset `Vee = {0 < +, 0 < −}` has the segment `[−1, 1]` as order complex; by the product
+theorem for order complexes the order complex of `Q d = Vee^{d+1}` is the cube `[−1, 1]^{d+1}`
+(`blk`: the point `y` goes to `(y_j(+) − y_j(−))_j`, with `y_j` the marginals), and its chains
+avoiding the least element `qbot` triangulate the boundary of the cube (`qbot_notMem_supp_iff`).
+`V^{d+1} ∖ 0` is the face poset of the boundary of the cross-polytope. The complex `tri d k` (chains
+of `Cell d k = (Vee^{d+1})^k` with no block equal to `qbot`) is the order complex of the product of
+`k` copies of it, and
+
+* `triHomeo d k : Realization (tri d k) ≃ₜ (Fin k → Sphere d)` (`k ≥ 1`), blockwise the radial
+  projection of the cube coordinates (`xi`; injective by `eq_of_sph_eq` and the product theorem,
+  surjective by `xi_surj`, compact source);
+* `triHomeo_pAct`, `xi_pAct`: it is `W_k`-equivariant, for `W_k` acting on `Cell d k` by `wkAct`
+  (`instMulActionWkCell`; signs negate a block, permutations permute the blocks) and on vectors by
+  `AKS.pAct`; `pAct_mem_tri`: the action preserves `|T|`;
+* `mem_freeConfig_triHomeo_iff`, `xi_eq_or_iff`: `Z_{d,k}` is the complement of `|lcx d k|`, the
+  subcomplex of chains along which two blocks agree, or are opposite, at every element (an element
+  of `W_k` fixing the image fixes the point, and a chain invariant under an order automorphism is
+  fixed elementwise).
+
+`MassPartition/FreeComplex.lean` takes the faces of `T` outside `L` (`freeS d k`, invariant under
+`W_k`, `smul_mem_freeS`) and maps `Z_{d,k} = |T| ∖ |L|` to the order complex `N = Δ(T ∖ L)`
+(`Nerve/ComplementDual.chainCx`), the full subcomplex of the barycentric subdivision on the faces
+outside `L`: `freeMap d k x = dual (freeS d k) (triHomeo⁻¹ x)` with the weights
+`|σ| · max(0, min_σ p − max_{U ∖ σ} p)` of the barycentric subdivision restricted to the faces
+outside `L` (`Nerve/ComplementDual.lean`: `dual_mem_realization`, `continuousOn_dual`,
+`dual_pAct`). It is continuous and `W_k`-equivariant on `Z_{d,k}` (`freeMap_mem`,
+`continuousOn_freeMap`, `freeMap_wkAct`).
+
+`MassPartition/Spine.lean` (namespace `TopComb.MassPartition`) gives `N` a codimension-one
+equivariant spine: `exists_spine` (`d ≥ 1`, `k ≥ 2`) retracts `N` `W_k`-equivariantly onto an
+invariant subcomplex whose faces have at most `dk` vertices, by the flag collapse of
+`Nerve/Collapse.lean` (`Collapse.exists_retraction_flags`). `W_k` acts freely on the faces outside
+`L` (`eq_one_of_smul_eq`). A top face of `N` is a full flag of a maximal chain `c` of `T` starting
+outside `D` (`Spine.DD`, the vertices with two blocks equal or opposite); it has a free facet when
+its second entry lies in `D`. The measure `Spine.hsp` decreases along thin facets: exchange of
+consecutive entries brings an element of `D` forward; if `c` avoids `D`, flips of `c` at the last
+entry (`c` minus a non-least element lies in exactly two maximal chains, located by the rank
+`Spine.rk`, the number of nonzero coordinates) change the sign of the top element at a coordinate
+where its blocks `s₀`, `s₁` differ, until they agree.
+
+`MassPartition/FreeMaps.lean` (namespace `TopComb.MassPartition`): `exists_wkMap_of_le` gives a
+continuous `W_k`-map `Z_{d,k} → S(U_k^{⊕j})` for `d ≥ 1`, `k ≥ 2`, `j ≥ 1` and
+`dk ≤ (2^k − 1) j`: the spine, as a simplicial complex on its vertices (`Collapse.toCx`), has a
+regular action (the edge condition, `edgeCondition_toCx`: an element of `W_k` moving a face of `T`
+inside a chain fixes it), and its faces have at most `dk ≤ dim U` vertices, so
+`TopObstruction.exists_equivariant_ne_zero_of_subsingleton` applies with `H^{dim U}` of the orbit
+complex zero for dimension reasons. Used by `papers/1502.02975` (Theorem 6.1 for
+`dk ≤ (2^k − 1) j`).
+
+`Audit/MassPartitionCubeTriangulation.lean` checks these results and guards their axioms.
+
+`MassPartition/FreeHomology.lean` (namespace `TopComb.MassPartition`): `Y_{d,k}^{>1}` (the
+complement of `freeConfig d k`) is path-connected for `d ≥ 1`, `k ≥ 3`
+(`isPathConnected_compl_freeConfig`), and so are its `ε`-thickenings for `ε ≤ 1`
+(`isPathConnected_thickening`; normalized straight segments `segPath` do not increase distances);
+hence every compact subset of `Z_{d,k}` lies in a compact `K' ⊆ Z_{d,k}` with path-connected
+complement, and `H_{dk−1}(Z_{d,k}; F) = 0` for `d ≥ 2`, `k ≥ 3` and every abelian group `F`
+(`subsingleton_homology_freeOpens`, by `Cohomology/OpenCodimOne.lean`) and over every ring
+(`subsingleton_homology_freeOpens_ring`).
+
+`MassPartition/WkDeterminant.lean` (namespace `TopComb.MassPartition`): `det (wkTest j k g) = 1`
+for `k ≥ 3` (`det_wkTest`): the determinant of the coordinate permutation is the sign of the
+label permutation (`det_tgtLin`), the quotient by `U_k^{⊕j}` is fixed, and translations and
+coordinate transpositions of `(ℤ/2)^k` are involutions with `0` and `2^{k−1}` fixed points, hence
+even for `k ≥ 3` (`sign_addRight`, `sign_precomp`, `sign_labelPerm`).
+
+`MassPartition/SpineHomology.lean` (namespace `TopComb.MassPartition`): the realization of the
+spine `X` of `exists_spine` is a retract of `Z_{d,k}` (`spineIncl`, the subdivision map
+`ComplementDual.eval` followed by `triHomeo`; `spineRetr`, `freeMap` followed by the spine
+retraction; `spineRetr_spineIncl`), so its top homology vanishes for `d ≥ 2`, `k ≥ 3`
+(`subsingleton_spine_homology`, through `Smith.relHomologyBotEquivSingular`), and
+`exists_wkMap_of_le_succ` gives a continuous `W_k`-map `Z_{d,k} → S(U_k^{⊕j})` for `d ≥ 2`,
+`k ≥ 3`, `j ≥ 1` and `dk ≤ (2^k − 1) j + 1`: for `dk = dim U + 1` the obstruction in
+`H^{dim U}(X/W_k; ℤ)` vanishes by the mod `p` form of Lemma 6.4
+(`Smith.quotient_subsingleton_homology_ge`, `Smith.subsingleton_cohomology_int_of_modP`). Used by
+`papers/1502.02975` (Theorem 6.1 for `dk ≤ (2^k − 1) j + 1`, Corollary 6.2).
+`Audit/MassPartitionSpineHomology.lean` checks these results and guards their axioms.
+
 `MassPartition/Bisector.lean` treats bisecting hyperplanes of a mass in a given direction: the
 hyperplane `⟪y, u⟫ = a` bisects `μ` if its two closed half-spaces have the same mass
 (`IsBisector`, `halfDiff μ u a = 0`). For a mass and `u ≠ 0` a bisector exists
@@ -3266,6 +3477,8 @@ convenient.
 | Removing a piece: if `X = U ∪ V` with `U`, `V` open, and `X` and `U ∩ V` are `IsConnBelow m`, so is `U`; for polyhedra, `|A ⊔ B|` and `|A ⊓ B|` give `|A|`, and deleting a vertex whose link is `IsConnBelow m` | `isConnBelow_of_isOpen_cover_left`, `isConnBelow_poly_of_sup_left`, `isConnBelow_poly_deletion` | `Connectivity/GlueReverse.lean` |
 | Björner's connectivity nerve lemma (*Nerves, fibers and homotopy groups*, Theorem 6; Lemma 14 of arXiv:2604.01510): a finite cover of a finite complex by subcomplexes with `k`-connected nerve and `(k - s + 1)`-connected nonempty `s`-fold intersections; the complex is `k`-connected | `Nerve.connGE_realization_of_nerve`, `Nerve.isConnBelow_poly_of_nerve` | `Nerve/Connectivity.lean` |
 | Connectivity fiber lemma for finite posets (after Björner, Theorem 1); joins of order complexes; the boundary of a simplex on `J` is `(|J| - 3)`-connected | `Nerve.isConnBelow_orderComplex_of_fibers`, `Nerve.isConnBelow_orderComplex_union_of_lt`, `Nerve.isConnBelow_simplexBoundary` | `Nerve/Connectivity.lean` |
+| Equivariant collapse onto a codimension-one subcomplex: a finite group acting on a complex with faces of at most `n + 1` vertices, freely on the top faces; if every top face has a free facet or a thin common facet (in no third top face) with a top face of smaller measure, a continuous equivariant retraction onto an invariant subcomplex with faces of at most `n` vertices; the form for full flags in the order complex `Δ(S)` (exchange of consecutive entries, change of the last entry) | `Collapse.exists_retraction`, `Collapse.exists_retraction_flags` | `Nerve/Collapse.lean` |
+| Product theorem for order complexes: for a finite poset `P` and a finite nonempty `κ`, a point of `|Δ(P^κ)|` is determined by its marginals, and every family of points of `|Δ(P)|` is the family of marginals of a point of `|Δ(P^κ)|` | `ProductChains.eq_of_marg_eq`, `ProductChains.exists_marg_eq`, `ProductChains.marg_mem` | `Nerve/ProductChains.lean` |
 | Meshulam's theorem: if every `m` vertices of a graph have a common neighbour, its clique complex is `(⌊m/2⌋ - 1)`-connected | `isConnBelow_cliqueCx_meshulam` | `Connectivity/CliqueConn.lean` |
 | Kahle's Lemma 4.2, symmetric form (arXiv:2210.11316, Lemma 12): common neighbours of admissible sets of size `≤ 2k + 1` and path-connected common links of admissible sets of size `2k` give a `k`-connected clique complex | `isConnBelow_cliqueCx_of_commonNbhd` | `Connectivity/CliqueConn.lean` |
 | Induced subcomplexes of the boundary of a cross-polytope on `W` are `(⌊|W|/2⌋ - 2)`-connected (arXiv:2210.11316, Claim 14) | `isConnBelow_cliqueCx_of_adj_iff` | `Connectivity/CliqueConn.lean` |
@@ -3344,6 +3557,23 @@ convenient.
   with link the join `Δ(f⁻¹(Q_{≤y})) ∗ Δ(Q_{>y})`, which is highly connected, so
   `GlueReverse.lean` applies. For the nerve lemma, `f` is the map `σ ↦ {i | σ ∈ U i}` of
   `Nerve/NerveLemma.lean`, and `Q_{>τ}` is the face poset of the boundary of the simplex `τ`.
+* `Nerve/Collapse.lean` (namespace `TopComb.Collapse`): elementary collapses as maps of
+  barycentric coordinates (`p ↦ p − m·1_σ + |σ| m e_a`, `m = max(0, min_σ p)`, continuous on all of
+  `ℝ^U`), whole orbits at once (`opush`), and the collapse of all top faces, each time through a
+  top face of least measure among those left; for order complexes, the measure on full flags.
+  Used by `MassPartition/Spine.lean`; checked in `Audit/MassPartitionCubeTriangulation.lean`.
+* `Nerve/ComplementEval.lean` (namespace `TopComb.ComplementDual`): the subdivision map
+  `eval q = Σ_σ q_σ · b(σ)` from the order complex `|Δ(S)|` to the simplex; its support is the
+  largest face of the chain of `q` (`supp_eval`, `eval_mem_realization`) and `dual S` inverts it
+  (`dual_eval`: the faces of the chain are the upper level sets of `eval q`, with gaps
+  `q_σ / |σ|`, and other faces have gap `≤ 0`). Used by `MassPartition/SpineHomology.lean`;
+  checked in `Audit/MassPartitionSpineHomology.lean`.
+* `Nerve/ProductChains.lean` (namespace `TopComb.ProductChains`): the order complex of a product
+  `P^κ` of a finite poset; the marginals `marg z s` of a point of `|Δ(P^κ)|` are points of `|Δ(P)|`,
+  determine it (the cumulative sums `∑_{c' ≤ c} z c'` are minima of cumulative sums of marginals,
+  then well-founded induction), and every family of points of `|Δ(P)|` arises (subtract the largest
+  multiple of the point mass at the tuple of least elements and recurse). Used by
+  `MassPartition/CubeTriangulation.lean`; checked in `Audit/MassPartitionCubeTriangulation.lean`.
 
 The join results assume finite vertex types (`[Finite α]`); the gluing results need no
 finiteness. `Audit/Connectivity.lean` checks these results and guards their axioms.
@@ -4236,6 +4466,228 @@ Transformation Groups*. Namespace `TopComb`.
 
 The audit is `Audit/OneManifold.lean`.
 
+## Polygon models of closed surfaces (arXiv:2107.09816, Theorem 1.7(b), case `p = 2`)
+
+The interface for the continuous injection of closed surfaces into `ℝ⁴` used in the proof of
+Theorem 1.7(b) of arXiv:2107.09816 for `p = 2`. Namespace `TopComb.Surface`.
+
+* `Manifold/Surface/Model.lean`: the models `Polygon w`, the closed unit disc of `ℂ` with its
+  boundary circle divided into `2 n` arcs (`edgePoint`) identified in pairs by an edge pairing
+  `w : EdgePairing n` (a fixed-point-free involution of the edges and, for each pair, whether the
+  gluing reverses the counterclockwise direction), with the quotient topology; for example
+  `EdgePairing.sphere` (word `a a⁻¹`) and `EdgePairing.projectivePlane` (word `a a`). Two
+  propositions, both proved: `SurfaceNormalFormStatement` (every compact connected smooth surface
+  without boundary is homeomorphic to a model; half A3, `surfaceNormalFormStatement`) and `ModelInjectsStatement` (every model admits a continuous injection
+  into `ℝ⁴`; `BModelInjects.lean`). They imply `ClosedSurfaceInjectsStatement`, a
+  continuous injection into `ℝ⁴` of every compact smooth surface without boundary, with any number
+  of components (`closedSurfaceInjectsStatement_of_statements`), through the general
+  `exists_continuous_injective_of_forall_connectedComponent` (a compact, locally connected space
+  injects as soon as each of its connected components does).
+* `Manifold/Surface/BModelInjects.lean`: `ModelInjectsStatement` is proved
+  (`modelInjectsStatement`). In polar coordinates `r · exp (2 π i x / (6 n))` on the disc, the
+  boundary circle runs through a closed walk of `6 n` vertices on the quotient graph of the
+  boundary (vertex classes and two subdivision points per pair of edges), numbered by integers
+  (`ModelInjects.code`). The closed polygon `C_s` in `ℝ³` has its vertices at the parameters
+  `code k + s k / (6 n)` of the moment curve `t ↦ (t, t², t³)`; segments with endpoints on the
+  moment curve meet only in common endpoints or coincide (`segment_moment`), so `C_s` is
+  embedded for `0 < s ≤ 1` and `C_0` identifies exactly the points identified in the model. The
+  injection is `r · exp (2 π i x / (6 n)) ↦ (r · C_{1 - r} (x), r)`. With
+  `SurfaceNormalFormStatement` this gives `ClosedSurfaceInjectsStatement`
+  (`closedSurfaceInjectsStatement_of_surfaceNormalFormStatement`).
+
+| Result | Lean | File |
+| --- | --- | --- |
+| the polygon models | `EdgePairing`, `PolygonRel`, `Polygon`, `Polygon.mk_edgePointDisk` | `Manifold/Surface/Model.lean` |
+| injections from the components | `exists_continuous_injective_of_forall_connectedComponent` | `Manifold/Surface/Model.lean` |
+| the two halves imply the injection of closed surfaces | `closedSurfaceInjectsStatement_of_statements` | `Manifold/Surface/Model.lean` |
+| segments with endpoints on the moment curve in `ℝ³` | `segment_moment` | `Manifold/Surface/BModelInjects.lean` |
+| the closed polygons `C_s`: embedded for `s > 0`, the quotient graph for `s = 0` | `ModelInjects.eq_of_wcoord_eq`, `ModelInjects.mk_bpt_eq_of_wcoord_eq`, `ModelInjects.wcoord_pair` | `Manifold/Surface/BModelInjects.lean` |
+| every model injects into `ℝ⁴` | `modelInjectsStatement`, `ModelInjects.exists_continuous_injective` | `Manifold/Surface/BModelInjects.lean` |
+| the normal form gives the injection of closed surfaces | `closedSurfaceInjectsStatement_of_surfaceNormalFormStatement` | `Manifold/Surface/BModelInjects.lean` |
+
+The audits are `Audit/SurfaceModel.lean` and `Audit/SurfaceBModelInjects.lean`.
+
+Half A1 (the induction over the handles of a Morse function):
+
+* `Manifold/Surface/A1HandleInduction.lean`: `HandleClosed n P`, the closure of a property
+  `P X B` of spaces with a distinguished subset under empty spaces, homeomorphisms and the
+  attachment of finitely many handles `𝔻 k × 𝔻 (n - k)` along `B` in the pushout form of TauCeti's
+  `IsMorse.exists_isPushout_sublevel_handles`. For a Morse function `f` on a compact manifold,
+  `P {f ≤ a} f⁻¹(a)` holds for every regular value `a` (`HandleClosed.sublevel`, by induction over
+  the critical values with TauCeti's `exists_sublevelHomeomorph` across regular bands), hence
+  `P M ∅` (`HandleClosed.holds`). The interface `HandleModelStatement` for halves A2 and A3 gives
+  `SurfaceNormalFormStatement` (`surfaceNormalFormStatement_of_handleModelStatement`).
+* `Manifold/Surface/A1SingleHandle.lean`: `SingleHandleClosed n P`, the same with one handle at a
+  time, implies `HandleClosed n P` (`SingleHandleClosed.handleClosed`: the intermediate spaces are
+  closed subspaces of the family pushout, each a pushout by TauCeti's closed-cover criterion); the
+  interface `SingleHandleModelStatement` (`surfaceNormalFormStatement_of_singleHandleModelStatement`).
+
+| Result | Lean | File |
+| --- | --- | --- |
+| induction over handles | `HandleClosed`, `HandleClosed.sublevel`, `HandleClosed.holds` | `Manifold/Surface/A1HandleInduction.lean` |
+| one handle at a time | `SingleHandleClosed`, `SingleHandleClosed.handleClosed`, `SingleHandleClosed.holds` | `Manifold/Surface/A1SingleHandle.lean` |
+| interface for A2 and A3 | `SingleHandleModelStatement`, `surfaceNormalFormStatement_of_singleHandleModelStatement` | `Manifold/Surface/A1SingleHandle.lean` |
+
+The audit is `Audit/SurfaceA1.lean`.
+
+## Whitney's generic projection
+
+The strong Whitney embedding theorem up to smoothness, for Theorem 1.7(b) of arXiv:2107.09816
+(row 75): generic linear projections of a compact smooth manifold, the reduction to connected
+manifolds, the case of curves, Whitney's kinks with the pairing of the double points for the
+Whitney trick, the Whitney pairs in chart form, and a continuous injection of every compact smooth
+`p`-manifold, `p ≥ 1`, into `ℝ^{2p}`. Namespace `TopComb.StrongWhitney`; the
+paths are in `Manifold/StrongWhitney/`.
+
+* `DimLE.lean`: sets of dimension at most `a` (countably many `C¹` images of open subsets of
+  `ℝ^a`), regular level sets,
+  Haar-nullity in higher dimension, spheres, and the parameter count: the solutions `(q, A)` of an
+  equation `Ψ (q, A) = 0` that is linear and onto in `A` have dimension at most
+  `dim q + dim A - (number of equations)` (`smoothDimLE_solve_linear`, `smoothDimLE_bad_params`).
+* `Veronese.lean`: the cubic lift `z ↦ (z, ‖z‖², ‖z‖² z, z ⊗ z)`; its secants and tangent vectors
+  at two distinct points are linearly independent, and so are the two secants from a point to two
+  others (`veronese_secant_tangent_indep`, `veronese_secant_indep`).
+* `Generic.lean`: for a countable family of immersed pieces `φ i : ℝ^p → F` in general position
+  (`GeneralPosition`), almost every linear `A : F → ℝ^m` gives immersions, separates values for
+  `m = 2p + 1` (`GeneralPosition.exists_odd`), and for `m = 2p` has transverse double points and
+  no triple points (`GeneralPosition.exists_even`).
+* `Charts.lean`: injectivity and image of the derivative of a map on a manifold, read in a chart
+  (`fderiv_comp_extChartAt_symm`, through Mathlib's `mvfderiv`); local injectivity of maps with
+  injective derivative (`exists_mem_nhds_injOn_of_injective_fderiv`).
+* `Defs.lean`: `IsSelfTransverseImmersion p f`: `f : M → ℝ^d` is a smooth immersion with finitely
+  many double points, transverse branches at each, and no triple points. `IsWhitneyPaired p f`:
+  the double points of `f : M → ℝ^{2p}` are paired, in one chart `φ`, by disjoint Whitney arcs
+  (chart segments meeting the double points only at their ends) with opposite signs relative to
+  the arcs (the chart derivatives at the two double points differ by a map of negative
+  determinant).
+* `Projection.lean`: Mathlib's embedding `M → ℝ^N` lifted by `veronese` is in general position in
+  finitely many charts (`exists_generalPosition`); hence **the weak Whitney embedding theorem**
+  and self-transverse immersions into `ℝ^{2p}` for `1 ≤ p`.
+* `Components.lean`: a compact, locally connected space has a continuous injection into `ℝ^d`,
+  `d ≥ 1`, once each connected component has one (finitely many open components, shrunk into
+  disjoint balls); a compact Hausdorff manifold modelled on `ℝ¹` has a continuous injection into
+  `ℝ²` (each component is a circle, by lib's classification of one-manifolds).
+* `Kink.lean`: Whitney's kink `v ↦ (v - c s β(v) e, β(v) e + s β(v) (v - s e))` (`s = ⟪e, v⟫`,
+  `β` a bump of `‖v‖²`): the inclusion `v ↦ (v, 0)` off a ball, an immersion with exactly one
+  double point `±e`, at which the branches are transverse.
+* `KinkLocal.lean`: the kink glued into a chart expression `g` with injective derivative, in the
+  graph coordinates of `g` (inverse function theorem): one new transverse double point at two
+  prescribed nearby points, a sign chosen by a reflection (`exists_localKink`).
+* `KinkGlue.lean`: chart signs of double points (`chartPair`, `chartDet`) and kinks on a
+  self-transverse immersion of a compact manifold (`exists_kink`).
+* `Pairs.lean`: self-transverse immersions are invariant under diffeomorphisms; the double points
+  are carried onto a moment curve in one chart (TauCeti's homogeneity of finite configurations),
+  each is paired with a kink of opposite sign, and the Whitney arcs are chords of the moment curve
+  (`disjoint_segment_moment`, `moment_not_mem_segment`): `exists_isWhitneyPaired`.
+* `ChartForm.lean`: Whitney pairs in chart form (`WhitneyChartPair.IsFor`) from a Whitney pairing
+  (`exists_whitneyChartPairs`): thin affine boxes around the chords (`exists_box`), opposite
+  2-intersection signs from a relation `[A' | B'] = [A | B] ∘ T`, `det T < 0`
+  (`sign₂_eq_neg_of_coprod`), and generic apices of the cones over the Whitney circles, by a
+  dimension count (`smoothDimLE_badApex`, `exists_apices`; `p + 2 < 2p` and `2 + 2 < 2p`).
+* `Injection.lean`: the Whitney moves of a Whitney pairing
+  (`exists_continuous_injective_of_isWhitneyPaired`, from `exists_injective_of_whitneyChartPairs`
+  and the PL move `whitneyMoveCellsIn`) and **continuous injections of closed manifolds into
+  `ℝ^{2p}`** (`exists_continuous_injective_two_mul`; `p = 1` by the circles, `p = 2` by the normal
+  form of closed surfaces, `p ≥ 3` component by component by the Whitney trick).
+
+| Result | Lean | File |
+| --- | --- | --- |
+| weak Whitney embedding: a compact smooth `p`-manifold embeds smoothly in `ℝ^{2p+1}` | `exists_embedding_two_mul_add_one` | `Manifold/StrongWhitney/Projection.lean` |
+| a compact smooth `p`-manifold, `1 ≤ p`, has a self-transverse immersion into `ℝ^{2p}` | `exists_isSelfTransverseImmersion`, `IsSelfTransverseImmersion` | `Manifold/StrongWhitney/Projection.lean`, `Manifold/StrongWhitney/Defs.lean` |
+| generic linear projections of pieces in general position | `GeneralPosition.exists_odd`, `GeneralPosition.exists_even` | `Manifold/StrongWhitney/Generic.lean` |
+| the cubic lift is in general position | `veronese_secant_tangent_indep`, `veronese_secant_indep` | `Manifold/StrongWhitney/Veronese.lean` |
+| parameter counts | `smoothDimLE_solve_linear`, `smoothDimLE_bad_params` | `Manifold/StrongWhitney/DimLE.lean` |
+| continuous injections from the connected components | `exists_continuous_injective_of_components` | `Manifold/StrongWhitney/Components.lean` |
+| closed curves: a compact `1`-manifold has a continuous injection into `ℝ²` | `exists_continuous_injective_two_of_one` | `Manifold/StrongWhitney/Components.lean` |
+| a compact connected smooth `p`-manifold, `p ≥ 3`, has a self-transverse immersion into `ℝ^{2p}` with Whitney-paired double points | `exists_isWhitneyPaired`, `IsWhitneyPaired` | `Manifold/StrongWhitney/Pairs.lean`, `Manifold/StrongWhitney/Defs.lean` |
+| kinks: a new transverse double point of prescribed sign at two prescribed points | `exists_kink`, `exists_localKink` | `Manifold/StrongWhitney/KinkGlue.lean`, `Manifold/StrongWhitney/KinkLocal.lean` |
+| Whitney's kink: one double point, transverse | `Kink.model_eq_model_iff`, `Kink.injective_fderiv_model`, `Kink.bijective_coprod_fderiv_model` | `Manifold/StrongWhitney/Kink.lean` |
+| diffeomorphisms of the source preserve self-transverse immersions | `IsSelfTransverseImmersion.comp_diffeomorph_symm` | `Manifold/StrongWhitney/Pairs.lean` |
+| Whitney pairs in chart form from a Whitney pairing, with disjoint cubes and cones | `exists_whitneyChartPairs`, `exists_box`, `sign₂_eq_neg_of_coprod`, `exists_apices` | `Manifold/StrongWhitney/ChartForm.lean` |
+| a self-transverse immersion with a Whitney pairing, `p ≥ 3`, gives a continuous injection | `exists_continuous_injective_of_isWhitneyPaired` | `Manifold/StrongWhitney/Injection.lean` |
+| a compact smooth `p`-manifold, `p ≥ 1`, has a continuous injection into `ℝ^{2p}` | `exists_continuous_injective_two_mul`, `exists_continuous_injective_two_mul_of_three_le` | `Manifold/StrongWhitney/Injection.lean` |
+
+The audit is `Audit/StrongWhitney.lean`.
+
+### Half A2: polygon complexes and their homeomorphisms
+
+Models of compact surfaces with boundary for `SurfaceNormalFormStatement` (proved in half A3).
+
+* `Manifold/Surface/A2Quotient.lean`: homeomorphisms between quotient spaces from quotient maps
+  with the same fibres (`homeomorphOfFibers`) and from maps matching the relations
+  (`quotHomeomorphOfMap`).
+* `Manifold/Surface/A2Disk.lean`: polar coordinates in turns (`polarD`), angle maps (lifts of
+  orientation-preserving homeomorphisms of the circle) and the homeomorphisms of the disc they
+  induce (`AngleMap.diskHomeomorph`), piecewise linear angle maps (`AngleMap.pl`), and the squash
+  maps `squashUp`, `squashDown` of the disc onto its two halves, which glue two discs along a
+  boundary arc.
+* `Manifold/Surface/A2Complex.lean`: polygon complexes `PolyComplex` (finitely many discs, the
+  boundary circle of each divided into edges of equal length, the edges glued in pairs or free),
+  their spaces `PolyComplex.Space`, homeomorphisms from maps of the discs, rotations and
+  reflections of discs.
+* `Manifold/Surface/A2Merge.lean`: two discs glued along an edge form one disc
+  (`MergeData.mergeHomeomorph`); a connected polygon complex without free edges, with at least two
+  edges on each disc, is homeomorphic to a polygon model (`exists_homeomorph_polygon`).
+* `Manifold/Surface/A2Handle.lean`: the 0-, 1- and 2-handle operations as one operation, a new
+  disc glued along some of its edges to free edges of a complex (`GlueData.toComplex`); the
+  adjunction space, a quotient of `P.Space ⊕ Disk`, is homeomorphic to the space of the new
+  complex (`GlueData.glueHomeomorph`), and its free boundary is described by
+  `GlueData.freeBoundary_toComplex`.
+* `Manifold/Surface/A2Subdivide.lean`: a free edge divided at an interior parameter becomes two
+  free edges (`SubdivData.homeomorph`, with its values on the edges).
+
+| Result | Lean | File |
+| --- | --- | --- |
+| homeomorphisms of quotients | `homeomorphOfFibers`, `quotHomeomorphOfMap` | `Manifold/Surface/A2Quotient.lean` |
+| homeomorphisms of the disc | `AngleMap.diskHomeomorph`, `AngleMap.pl`, `squashUp_eq_squashDown_iff` | `Manifold/Surface/A2Disk.lean` |
+| polygon complexes | `PolyComplex`, `PolyComplex.Space`, `rotateHomeomorph`, `reflectHomeomorph` | `Manifold/Surface/A2Complex.lean` |
+| normal form of polygon complexes | `MergeData.mergeHomeomorph`, `exists_homeomorph_polygon` | `Manifold/Surface/A2Merge.lean` |
+| attaching a disc (handles) | `GlueData.toComplex`, `GlueData.glueHomeomorph`, `GlueData.freeBoundary_toComplex` | `Manifold/Surface/A2Handle.lean` |
+| subdividing a free edge | `SubdivData.toComplex`, `SubdivData.homeomorph` | `Manifold/Surface/A2Subdivide.lean` |
+
+The audits are `Audit/SurfaceA2Quotient.lean`, `Audit/SurfaceA2Disk.lean`,
+`Audit/SurfaceA2Complex.lean`, `Audit/SurfaceA2Merge.lean`, `Audit/SurfaceA2Handle.lean` and
+`Audit/SurfaceA2Subdivide.lean`.
+
+### Half A3: the handle steps and the normal form
+
+`SurfaceNormalFormStatement` is proved: the property "`(X, B)` has a polygon complex model with
+boundary cycles" (`HasModel`) is closed under attaching single handles (`SingleHandleClosed 2`),
+and at the top level a connected model without free edges is a polygon model.
+
+* `Manifold/Surface/A3Circle.lean`: continuous injections of the circle into itself are onto, an
+  embedded arc of the circle lifts to a strictly monotone angle (`exists_lift_arc`), embedded
+  circles and arcs in a periodic curve (`exists_homeomorph_of_range_subset`,
+  `exists_lift_of_range_subset`), the cone over a homeomorphism of the circle
+  (`coneHomeomorph`).
+* `Manifold/Surface/A3Boundary.lean`: boundary cycles of a polygon complex (`PolyComplex.Bdry`:
+  cycles of oriented free edges, every free edge once, starting points distinct), their curves
+  (`PolyComplex.curve`), injective with disjoint images (`Bdry.curve_inj`); interior points of
+  free edges are glued to nothing (`eq_point_of_proj_eq`).
+* `Manifold/Surface/A3Subdiv.lean`: boundary cycles after a subdivision; every point of the free
+  boundary becomes a vertex (`PolyComplex.exists_isStart`).
+* `Manifold/Surface/A3Glue.lean`: a TopCat pushout attaching a handle to a modelled space is the
+  space of a complex with a new disc (`exists_homeomorph_glue`).
+* `Manifold/Surface/A3Disks.lean`, `A3Square.lean`: the handles as closed discs; the `1`-handle
+  with prescribed boundary map (`SqData.exists_squareHomeomorph`).
+* `Manifold/Surface/A3Lift.lean`, `A3Parts.lean`, `A3OneBdry.lean`: boundary cycles after a `0`-,
+  `2`- and `1`-handle (`bdryZero`, `bdryTwo`, `bdryOfParts`, `bdryOfArcsA`, `…B`, `…C`).
+* `Manifold/Surface/A3Handles.lean`, `A3Arc.lean`, `A3OneGlue.lean`, `A3HandleOne.lean`: models
+  (`Model`) and the three handle steps (`exists_model_zero`, `exists_model_two`,
+  `exists_model_one`), with the normalization of the attaching arcs (`Bdry.normalize_arc`).
+* `Manifold/Surface/A3NormalForm.lean`: `singleHandleClosed_hasModel`,
+  `singleHandleModelStatement`, `surfaceNormalFormStatement`.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| embedded circles and arcs | `exists_homeomorph_of_range_subset`, `exists_lift_of_range_subset` | `Manifold/Surface/A3Circle.lean` |
+| boundary cycles | `PolyComplex.Bdry`, `Bdry.curve_inj`, `PolyComplex.exists_isStart` | `Manifold/Surface/A3Boundary.lean`, `A3Subdiv.lean` |
+| handle as a new disc | `exists_homeomorph_glue` | `Manifold/Surface/A3Glue.lean` |
+| handle steps | `exists_model_zero`, `exists_model_one`, `exists_model_two` | `Manifold/Surface/A3Handles.lean`, `A3HandleOne.lean` |
+| normal form of closed surfaces | `singleHandleModelStatement`, `surfaceNormalFormStatement` | `Manifold/Surface/A3NormalForm.lean` |
+
+The audit is `Audit/SurfaceA3.lean`.
+
 ## Locally smooth actions (G. E. Bredon, Chapter IV)
 
 The library results behind Sections IV.1, IV.3 and IV.4 (principal orbits, the dimensions of the
@@ -5075,8 +5527,8 @@ The audit is `Audit/CechToral.lean`.
 
 ## Orbit types of toral actions (G. E. Bredon, Theorem IV.1.3)
 
-Lemma IV.1.4, Theorem IV.1.3 and the mod `p` form of Corollary IV.1.5 of G. E. Bredon,
-*Introduction to Compact Transformation Groups*, for a compact commutative Lie group `G` acting
+Lemma IV.1.4, Theorem IV.1.3 and Corollary IV.1.5 of G. E. Bredon, *Introduction to Compact
+Transformation Groups*, for a compact commutative Lie group `G` acting
 locally smoothly on a paracompact manifold `M` modelled on `ℝⁿ`. A sequence of subgroups `P i`
 converges to `G` (`LowerConverges P univ`) when every nonempty open subset of `G` meets `P i` for
 all large `i`; for a compact metric group this is convergence in the Hausdorff distance. Fixed
@@ -5086,6 +5538,14 @@ clopen argument in linear charts. Lemma IV.1.4 is proved by induction on the dim
 subspace of a linear chart that represents `F(S, M)` for tori `S`, with a character `χ` of the
 identity component that detects the action on that subspace. A paracompact manifold modelled on
 `ℝⁿ` is finitistic, and a mod `p` acyclic space is connected.
+
+For Corollary IV.1.5 with integral coefficients, let `M` be mod `p` acyclic for every prime `p`.
+The action has only finitely many isotropy groups, and so has the action of every subgroup. For
+every closed subgroup `S`, the orbit space `M/S` is metrizable of covering dimension at most `n`
+(Exercise II.3), hence paracompact, Hausdorff and finitistic. All of this transfers along an
+isomorphism of topological groups `G ≅ Tᵏ`, so `M` is `Tᵏ`-finitistic. A space is acyclic over the
+integers exactly when it is an integral Čech cohomology `0`-disk relative to `∅`, and Corollary
+III.10.14 with `n = 0` and `A = ∅` gives Corollary IV.1.5.
 
 | Result | Lean | File |
 | --- | --- | --- |
@@ -5098,8 +5558,12 @@ identity component that detects the action on that subspace. A paracompact manif
 | IV.1.4: `M^{P i} = M^G` for large `i` | `eventually_fixedPoints_eq` | `TransformationGroups/ToralOrbitTypes.lean` |
 | IV.1.3 | `finite_image_orbitTypeOf_of_isModCohomologyDisk` | `TransformationGroups/ToralOrbitTypes.lean` |
 | IV.1.5, mod `p` | `isModCohomologyDisk_fixedPoints_of_connectedSpace` | `TransformationGroups/ToralOrbitTypes.lean` |
+| finitely many isotropy groups (IV.1.3, commutative form) | `finite_range_stabilizer_of_isModCohomologyDisk` | `TransformationGroups/ToralFinitistic.lean` |
+| `M/S` finitistic for closed `S`, transport to `Tᵏ` | `finitistic_orbitRel_quotient_of_isModCohomologyDisk`, `finitistic_orbitRel_quotient_of_mulEquiv` | `TransformationGroups/ToralFinitistic.lean` |
+| acyclic spaces are the integral `0`-disks | `Cech.isAcyclic_iff_isIntCohomologyDisk` | `TransformationGroups/ToralAcyclic.lean` |
+| IV.1.5 | `isAcyclic_fixedPoints_of_connectedSpace` | `TransformationGroups/ToralAcyclic.lean` |
 
-The audit is `Audit/ToralOrbitTypes.lean`.
+The audits are `Audit/ToralOrbitTypes.lean` and `Audit/ToralFinitistic.lean`.
 
 ## Homotopy invariance of Čech cohomology
 
@@ -5276,6 +5740,363 @@ product with the Euler class of the free part, after excision.
 | III.10.4, rational | `Cech.rationalThomIso`, `Cech.subsingleton_cohomology_orbitCylAug_rational` | `Cech/SmithGysinRational.lean` |
 
 The audit is `Audit/CechSmithGysin.lean`.
+
+## Reduction to semifree circle actions (G. E. Bredon, Section III.10)
+
+For a continuous action of the circle on `X` and a closed invariant `A ⊆ X`, the circle space
+`X/μ_N` (`Cech.RootsQuot`) has the same fixed set and the same orbit space as `X`, relative to
+`A/μ_N` and to `A*`, `A* ∪ X^T` (pp. 161–165). With coefficients in a `ℚ`-algebra, the quotient map
+`X → X/μ_N` induces isomorphisms in the Čech cohomology of `(X/μ_N, A/μ_N)` and `(X, A)`.
+Integrally, vanishing above a degree and finite generation in every degree pass from `(Y, B)` to
+`(Y/G, B/G)` for a finite commutative group `G` acting on a paracompact Hausdorff finitistic space
+`Y`: by induction over `G`, one subgroup of prime order at a time, with the coefficient sequences,
+Theorems III.7.9 and III.7.10, the triple `(Y/K, B/K ∪ Y^K/K, B/K)` and the transfer.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| `X^T ≃ₜ (X/μ_N)^T` | `Cech.rootsFixedHomeomorph`, `Cech.rootsFixedCohomologyIso` | `Cech/RootsQuotPair.lean` |
+| `(X/μ_N)* ≃ₜ X*` relative to `A*` and `A* ∪ X^T` | `Cech.rootsQuotOrbitCohomologyIso`, `Cech.rootsQuotOrbitFixedCohomologyIso` | `Cech/RootsQuotPair.lean` |
+| `Ȟ(X/μ_N, A/μ_N) ≅ Ȟ(X, A)` rationally | `Cech.bijective_rootsMkCohomologyMap`, `Cech.rootsMkCohomologyIso` | `Cech/RootsQuotPair.lean` |
+| prime order: vanishing and finite generation pass to `Y/K` | `Cech.subsingleton_quotient_intCohomology_of_card_eq_prime`, `Cech.finite_quotient_intCohomology_of_card_eq_prime` | `Cech/QuotientIntegral.lean` |
+| finite commutative groups | `Cech.quotient_induction`, `Cech.subsingleton_quotient_intCohomology_of_finitistic`, `Cech.finite_quotient_intCohomology_of_finitistic` | `Cech/QuotientIntegral.lean` |
+| `X/μ_N`, integral coefficients | `Cech.subsingleton_rootsQuot_intCohomology`, `Cech.finite_rootsQuot_intCohomology` | `Cech/RootsQuotIntegral.lean` |
+
+The audit is `Audit/CechRootsQuot.lean`.
+
+## Applications of the Smith–Gysin sequence (G. E. Bredon, Section III.10)
+
+Proposition III.10.7 and Theorem III.10.13 (pp. 162–166). `Cech/GradedFinite.lean` defines
+finitely generated graded modules (`Cech.GradedFG`: finitely generated terms, zero in large
+degrees) and finitely generated Čech cohomology `Cech.CohomologyFG X A M`, with transfer along
+isomorphisms and the two-out-of-three property for long exact sequences over Noetherian rings, in
+particular for the exact sequence of a triple. For a semifree circle action with finitistic orbit
+space, above the top degree of `Ȟ*(X, A)` the map `(a, h) ↦ μ^* a − δh` of the Smith–Gysin
+sequence (10.6) is injective. On the image of `Ȟ(X*, A* ∪ N*)`, `μ^*` is the cup product with the
+Euler class over `B_N`, whose powers kill every class by Lemma III.10.8. So `Ȟⁱ(X*, A* ∪ X^T) = 0`
+for `i ≥ n` and `Ȟⁱ(X^T, A^T) = 0` for `i > n`. Finite generation follows by descending
+induction and the triple `(X*, A* ∪ X^T, A*)`, with `Ȟ_{X*}(A* ∪ X^T, A*) ≅ Ȟ(X^T, A^T)`. For
+finitely many orbit types, as in the book, a cyclic subgroup `μ_N` of `T` contains the finite
+isotropy groups; `T` acts semifreely on `X/μ_N` with the same orbit space and fixed set, and
+vanishing above `n` and finite generation pass to `(X/μ_N, A/μ_N)`: rationally by
+`Ȟ(X/μ_N, A/μ_N) ≅ Ȟ(X, A)`, integrally through the transfer.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| finitely generated graded modules and Čech cohomology | `Cech.GradedFG`, `Cech.CohomologyFG` | `Cech/GradedFinite.lean` |
+| two out of three in long exact sequences | `Cech.GradedFG.of_longExact_middle`, `Cech.GradedFG.of_longExact_right`, `Cech.GradedFG.of_longExact_left`, `Cech.CohomologyFG.of_triple_middle`, `Cech.CohomologyFG.of_triple_right` | `Cech/GradedFinite.lean` |
+| `μ^*` injective above the top degree | `Cech.injective_smithGysinMap₃`, `Cech.injective_smithGysinEuler` | `Cech/SmithGysinVanishing.lean` |
+| descent along powers of the Euler class | `Cech.restrictMap_eq_zero_of_cup_eq_zero` | `Cech/SmithGysinVanishing.lean` |
+| III.10.7, semifree | `Cech.subsingleton_cohomology_orbit_of_vanishing`, `Cech.subsingleton_cohomology_fixed_of_vanishing` | `Cech/SmithGysinVanishing.lean` |
+| III.10.13, semifree | `Cech.cohomologyFG_fixed_of_semifree`, `Cech.cohomologyFG_orbit_union_of_semifree`, `Cech.cohomologyFG_orbit_of_semifree` | `Cech/SmithGysinVanishing.lean` |
+| `Ȟ_{X*}(A* ∪ X^T, A*) ≅ Ȟ(X^T, A^T)` | `Cech.orbitFixedTripleEquiv` | `Cech/SmithGysinVanishing.lean` |
+| from `X/μ_N` to `X^T` and `X*` | `Cech.subsingleton_of_rootsQuot`, `Cech.cohomologyFG_of_rootsQuot` | `Cech/SmithGysinGeneral.lean` |
+| III.10.7 | `Cech.subsingleton_fixed_orbit_of_vanishing_rational`, `Cech.subsingleton_fixed_orbit_of_vanishing_integral` | `Cech/SmithGysinGeneral.lean` |
+| III.10.13 | `Cech.cohomologyFG_fixed_orbit_of_intCohomologyFG` | `Cech/SmithGysinGeneral.lean` |
+
+The audit is `Audit/CechSmithGysinApplications.lean`.
+
+## Rational Floyd theorems and toral actions (G. E. Bredon, Section III.10)
+
+Theorem III.10.9 and Corollaries III.10.10, III.10.11 and III.10.14 (pp. 163–166). For a semifree
+circle action with finitistic orbit space, the Smith–Gysin sequence (10.6) gives Floyd's descending
+induction in steps of two degrees, the sums `∑ rk Ȟʲ(X^T, A^T) = ∑ rk Ȟʲ(X, A)` in `ℕ∞` from
+short exact sequences, using the vanishing of `Ȟ(X*, A* ∪ X^T)` in one parity (the powers of the
+Euler class vanish on `B_N`), and `χ(X, A) = χ(X^T, A^T)`. Rational Čech cohomology spheres and
+disks are defined by ranks with coefficients `Smith.fieldCoeff ℚ`. For finitely many orbit types,
+`Ȟ*(X/μ_N, A/μ_N; M) ≅ Ȟ*(X, A; M)` in characteristic `0` carries these results from the semifree
+case to the circle. A `Tᵏ`-finitistic space has finitistic orbit spaces for every subtorus. The
+fixed set of `Tᵏ` is reached by fixing the coordinate circles one at a time, each step a circle
+action on a closed invariant subspace with finitistic orbit space and finitely many orbit types;
+this gives Corollaries III.10.10 and III.10.11 for `Tᵏ`, and Corollary III.10.14, where Theorem
+III.10.13 at each step shows that `Ȟ*(X^{Tᵏ}; ℤ)` is finitely generated.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| III.10.9, semifree: inequalities | `Cech.shiftRank_add_tsum_fixed_le`, `Cech.tsum_fixed_even_le` | `Cech/SmithGysinRank.lean` |
+| III.10.9, semifree: Euler characteristics | `Cech.gradedEulerChar_eq_of_semifree` | `Cech/SmithGysinRank.lean` |
+| III.10.11, semifree | `Cech.fixed_odd_of_semifree`, `Cech.fixed_even_of_semifree` | `Cech/SmithGysinRank.lean` |
+| vanishing in one parity | `Cech.subsingleton_cohomology_orbit_of_parity` | `Cech/SmithGysinRank.lean` |
+| rational cohomology spheres and disks | `Cech.IsRatCohomologySphere`, `Cech.IsRatCohomologyDisk` | `Cech/RationalSpheres.lean` |
+| III.10.10 for a semifree circle | `Cech.circle_fixed_isRatCohomologySphere_of_semifree`, `Cech.circle_fixed_isRatCohomologyDisk_of_semifree` | `Cech/RationalSpheres.lean` |
+| `Tᵏ`-finitistic spaces (p. 164) | `Cech.TorusFinitistic` | `Cech/ToralIteration.lean` |
+| iteration over the coordinate circles | `Cech.torus_fixed_induction`, `Cech.torus_fixed_induction_of_torusFinitistic` | `Cech/ToralIteration.lean` |
+| III.10.9 | `Cech.shiftRank_add_tsum_fixed_le_of_finite`, `Cech.cohomologyFG_fixed_orbit_of_rational`, `Cech.gradedEulerChar_eq_of_finite` | `Cech/FloydCircle.lean` |
+| III.10.11 | `Cech.fixed_odd_of_finite`, `Cech.fixed_even_of_finite` | `Cech/FloydCircle.lean` |
+| III.10.10 for the circle | `Cech.circle_fixed_isRatCohomologySphere`, `Cech.circle_fixed_isRatCohomologyDisk` | `Cech/FloydCircle.lean` |
+| III.10.10 | `Cech.torus_fixed_isRatCohomologySphere`, `Cech.torus_fixed_isRatCohomologyDisk` | `Cech/FloydTorus.lean` |
+| III.10.11 for `Tᵏ` | `Cech.torus_fixed_odd`, `Cech.torus_fixed_even` | `Cech/FloydTorus.lean` |
+| III.10.13 for `Tᵏ` | `Cech.torus_cohomologyFG_fixed_int` | `Cech/FloydTorus.lean` |
+| III.10.14 | `Cech.torus_fixed_isIntCohomologySphere_of_torusFinitistic`, `Cech.torus_fixed_isIntCohomologyDisk_of_torusFinitistic` | `Cech/FloydTorus.lean` |
+
+The audit is `Audit/CechToralRational.lean`.
+
+## Borel's formula (G. E. Bredon, Theorem III.10.12)
+
+Theorem III.10.12 (pp. 164–165), in Čech cohomology. The torus `Tᵏ = Fin k → Circle` has the
+circle subgroups `Cech.torusCircle c` (`w ↦ (w^{c_j})`) and the characters `Cech.torusChar a`
+(`t ↦ ∏ t_j^{a_j}`); every continuous character is one of these, by TauCeti's classification of
+the continuous endomorphisms of the circle. The subtori of dimension `k − 1` are the kernels of the
+characters with primitive weights (`Cech.codimOneSubtori`). Without stationary points and with
+finitely many isotropy groups, some circle subgroup `S` has no fixed points. The fixed set of `Tᵏ`
+on `Z/S` is the finite disjoint union of the closed sets `π(Z^H) ≅ Z^H/S`, and ranks of Čech
+cohomology add over finite disjoint unions of closed sets. The rational Smith–Gysin sequence with
+empty fixed set computes the orbit space of a circle acting without fixed points on a rational
+cohomology `r`-sphere. For a primitive weight `a`, the kernel of `torusChar a` is the image of the
+continuous endomorphism `t ↦ t · (χ_a t)^{-x}` with `a · x = 1` (Bézout), so Corollary III.10.10
+applies to it and `Z^H` is a rational sphere or empty. `Tᵏ` acts on `Z/S` with isotropy groups
+`G_z S`, and `(Z/S)/K ≅ Z/(S K)` with `S K` a subtorus, so `Z/S` is `Tᵏ`-finitistic. Corollary
+III.10.11 for `Tᵏ` on `Z/S` then gives `n + 1 = ∑_H (r(H) + 1)`.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| ranks over finite disjoint unions of closed sets | `Cech.rankENat_cohomology_eq_sum` | `Cech/FiniteDisjointUnion.lean` |
+| `Ȟ(Y*; ℚ)` for a circle without fixed points on a rational `r`-sphere (`r` odd) | `Cech.odd_and_rankENat_orbit_of_sphere`, `Cech.odd_and_rankENat_orbit_of_sphere_range` | `Cech/CircleSphereOrbit.lean` |
+| continuous characters of `Tᵏ` | `Cech.torusChar`, `Cech.exists_eq_torusChar` | `Cech/TorusCharacters.lean` |
+| subtori of dimension `k − 1` | `Cech.codimOneSubtori` | `Cech/TorusCharacters.lean` |
+| a circle subgroup without fixed points | `Cech.exists_torusCircle_fixedPoints_eq_empty` | `Cech/TorusCharacters.lean` |
+| `S z` is fixed iff `z ∈ Z^H` for some `H` of dimension `k − 1` | `Cech.orbitMk_mem_fixedPoints_iff_exists_codimOneSubtori` | `Cech/TorusCircleQuotient.lean` |
+| the `Z^H` are disjoint, finitely many are nonempty | `Cech.eq_of_mem_fixedPoints_codimOneSubtori`, `Cech.finite_codimOneSubtori_nonempty` | `Cech/TorusCircleQuotient.lean` |
+| `(Z/S)^{Tᵏ}` as the union of the closed sets `π(Z^H) ≅ Z^H/S` | `Cech.fixedPoints_torus_quotient_eq_iUnion`, `Cech.pairwiseDisjoint_image_fixedPoints`, `Cech.fixedPointsOrbitHomeomorph` | `Cech/TorusCircleQuotient.lean` |
+| III.10.10 for the image of a torus, `Z^H` a rational sphere | `Cech.fixed_range_isRatCohomologySphere`, `Cech.fixedPoints_codimOneSubtori_isRatCohomologySphere` | `Cech/BorelFormula.lean` |
+| `Z/S` is `Tᵏ`-finitistic | `Cech.quotientSupHomeomorph`, `Cech.torusFinitistic_quotient` | `Cech/BorelFormula.lean` |
+| `rk Ȟ((Z/S)^{Tᵏ}) = ∑_H rk Ȟ(Z^H/S)` | `Cech.rankENat_fixedPoints_torus_quotient` | `Cech/BorelFormula.lean` |
+| III.10.12 | `Cech.borel_formula` | `Cech/BorelFormula.lean` |
+
+The audit is `Audit/CechBorel.lean`.
+
+## Čech cohomology of disks and spheres
+
+`Cech/EuclideanDisks.lean` and `Cech/EuclideanSpheres.lean`, for any coefficient module `M`. Let
+`V` be a real inner product space of finite dimension `n`, `Dⁿ` its closed unit ball and `Sⁿ⁻¹` the
+unit sphere; then `Ȟⁱ(Dⁿ, Sⁿ⁻¹; M)` is `M` for `i = n` and `0` otherwise. The proof is by induction
+on `n`: the halves `{±⟪x, e⟫ ≥ 0}` of the disk deform into the sphere along a unit vector `e`, so
+the Mayer–Vietoris connecting map is an isomorphism `Ȟⁱ(D(eᗮ), S(eᗮ)) ≅ Ȟⁱ⁺¹(D(V), S(V))`, the step
+of `Cech.diskSuspensionEquiv` in every dimension. On the one-point compactification `V⁺`, the
+blow-up of a closed ball `B` is a homotopy from the identity to a map sending `V⁺ − int B` to `∞`,
+so the restriction `Ȟⁱ(V⁺, V⁺ − int B) → Ȟⁱ(V⁺, {∞})` is bijective, and closed excision identifies
+`Ȟⁱ(V⁺, V⁺ − int B)` with `Ȟⁱ(Dⁿ, Sⁿ⁻¹)`. A finitely generated Čech group of a compact space comes
+from the nerve of a single finite covering.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| `Ȟⁿ(Dⁿ, Sⁿ⁻¹; M) ≅ M`, `0` in other degrees | `Cech.unitDiskTopEquiv`, `Cech.subsingleton_cohomology_unitDisk` | `Cech/EuclideanDisks.lean` |
+| suspension of the disk | `Cech.unitDiskSuspension` | `Cech/EuclideanDisks.lean` |
+| blow-up homotopy on `V⁺` | `Cech.continuous_blowUp`, `Cech.onePointBallIso` | `Cech/EuclideanSpheres.lean` |
+| `Ȟⁱ(V⁺, V⁺ − int B) → Ȟⁱ(V⁺, {∞})` bijective | `Cech.bijective_restrictMap_onePointBallCompl` | `Cech/EuclideanSpheres.lean` |
+| `Ȟⁱ(V⁺, V⁺ − int B) ≅ Ȟⁱ(Dⁿ, Sⁿ⁻¹)` | `Cech.onePointBallEquiv` | `Cech/EuclideanSpheres.lean` |
+| `Ȟⁿ(V⁺, {∞}; M) ≅ M`, `0` in other degrees | `Cech.onePointSphereEquiv`, `Cech.subsingleton_cohomology_onePoint` | `Cech/EuclideanSpheres.lean` |
+| nested balls | `Cech.bijective_restrictMap_onePointBallCompl_of_subset` | `Cech/EuclideanSpheres.lean` |
+| one finite covering | `Cech.exists_finite_surjective_toCohomology`, `Cech.exists_finite_surjective_toCohomology_onePoint` | `Cech/EuclideanSpheres.lean` |
+| the case `ℝⁿ = EuclideanSpace ℝ (Fin n)` | `Cech.euclideanDiskTopEquiv`, `Cech.euclideanSphereEquiv`, `Cech.euclideanBallTopEquiv` | `Cech/EuclideanSpheres.lean` |
+
+The audit is `Audit/CechEuclideanSpheres.lean`.
+
+## Top-degree Čech cohomology of open sets in `ℝⁿ`
+
+`Cech/TopDegreeBasic.lean`, `Cech/TopDegreeBalls.lean`, `Cech/TopDegree.lean` and
+`Cech/TopDegreeCollapse.lean`. Let `W ⊆ ℝⁿ` be open and connected, with one-point compactification
+`W⁺`. The groups `Ȟⁱ(W⁺, C; M)` vanish above `n` (nerves of refinements of order at most `n + 1`).
+For every closed ball `B ⊆ W` the restriction `Ȟⁿ(W⁺, W⁺ − int B; M) → Ȟⁿ(W⁺, ∞; M)` is bijective:
+injective through the map `ℝⁿ⁺ → W⁺` that collapses `ℝⁿ⁺ − W` to `∞` and excision, and surjective
+by tautness of `{∞}`, the relative Mayer–Vietoris sequence of two closed sets in degree `n` and the
+independence of the ball (nested and overlapping balls, `W` connected). So `Ȟⁿ(W⁺, ∞; M) ≅ M`, and
+for `n > 0` the restriction to a proper closed subset is zero. The collapse `W⁺ → ℝⁿ⁺` of the
+outside of a ball pulls back a finite covering whose nerve carries `Ȟⁿ(W⁺, ∞; M)`; refinements
+keep this property. These are the top-degree facts used for Newman's theorem (G. E. Bredon,
+Theorems III.9.4 and III.9.5).
+
+| Result | Lean | File |
+| --- | --- | --- |
+| vanishing above the covering dimension | `Cech.subsingleton_cohomology_of_coveringDimLE` | `Cech/TopDegreeBasic.lean` |
+| relative Mayer–Vietoris in degree `n` | `Cech.surjective_restrictMap_inter_add` | `Cech/TopDegreeBasic.lean` |
+| refinements of a covering carrying `Ȟⁿ` | `Cech.surjective_toCohomology_of_refines` | `Cech/TopDegreeBasic.lean` |
+| excision for the collapse `Z⁺ → W⁺` | `Cech.bijective_cohomologyMap_onePointRestrict` | `Cech/TopDegreeBalls.lean` |
+| `Ȟⁱ(W⁺, C) = 0` for `i > n` | `Cech.subsingleton_cohomology_onePoint_euclidean` | `Cech/TopDegree.lean` |
+| independence of the ball | `Cech.ballImage_eq` | `Cech/TopDegree.lean` |
+| `Ȟⁿ(W⁺, W⁺ − int B) → Ȟⁿ(W⁺, ∞)` bijective | `Cech.bijective_restrictMap_onePointTrace` | `Cech/TopDegree.lean` |
+| `Ȟⁿ(W⁺, ∞; M) ≅ M` | `Cech.onePointTopEquiv` | `Cech/TopDegree.lean` |
+| restriction to a proper closed subset is zero | `Cech.cohomologyMap_subtype_eq_zero`, `Cech.cohomologyMap_subtype_eq_zero_of_ne_univ` | `Cech/TopDegree.lean` |
+| the collapse onto a ball, bijective on `Ȟⁿ` | `Cech.bijective_cohomologyMap_onePointCollapse` | `Cech/TopDegreeCollapse.lean` |
+| a finite covering carrying `Ȟⁿ(W⁺, ∞)` | `Cech.exists_finite_covering_onePoint` | `Cech/TopDegreeCollapse.lean` |
+
+The audit is `Audit/CechTopDegree.lean`.
+
+## Newman's theorem (G. E. Bredon, Section III.9)
+
+Lemma III.9.1 to Corollary III.9.7 (pp. 154–158), in Čech cohomology. For a surjective map
+`π : X → Y`, the nerve of `π⁻¹𝒱` is that of `𝒱`, so `π^*` is onto when a nerve map onto
+`Ȟⁿ(X, A)` factors through a covering pulled back from `Y` (Lemma III.9.1). Theorem III.9.2 follows
+the book: saturated open sets give a covering of `X*`, Lemma III.9.1 makes `π^*` onto, Theorem 7.9
+and the Smith sequences give `Ȟⁿ(X^G, A^G) = 0` and make `σ^*` and `i^*` onto, and
+`σ^* i^* = ∑ g^* = 0` since `g^* = 1` on `Ȟⁿ(X, A) ≅ ℤ_p`. Theorem III.9.3 reduces the integral
+hypotheses mod `p` with the coefficient sequence and applies 9.2 to the subgroup generated by an
+element of prime order, which every nontrivial compact Lie group has
+(`TransformationGroups/PrimeOrder.lean`). On a connected Hausdorff space with charts to `ℝⁿ`, the
+top-degree facts are used only for connected open subsets of `ℝⁿ`, through one chart. Theorem
+III.9.5 (`int M^G = ∅` for a nontrivial compact Lie group acting effectively) is proved by a local
+argument at a boundary point of `int M^G`: its saturated chart neighbourhood carries an effective
+action of a cyclic group of prime order modulo the kernel, fixing a ball
+(`TransformationGroups/PrimeOrderKernel.lean`). Theorem III.9.4 follows from the book's disk
+construction for every connected `M`, and Corollaries III.9.6 and III.9.7 by the Lebesgue number
+argument and rescaling.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Lemma III.9.1 | `Cech.surjective_cohomologyMap_of_refines` | `Cech/NerveSurjective.lean` |
+| Theorem III.9.2 (`𝔽_p`-modules `M`) | `Cech.false_of_forall_orbit_subset` | `Cech/NewmanSmith.lean` |
+| restriction to `X^G` in (7.5) | `Cech.smithCohomologyFixedInclusion_snd` | `Cech/NewmanSmith.lean` |
+| reduction mod `p` of the hypotheses | `Cech.subsingleton_modCohomology`, `Cech.nonempty_linearEquiv_modCohomology`, `Cech.cohomologyMap_modCohomology_eq_zero`, `Cech.surjective_toCohomology_modCohomology` | `Cech/NewmanIntegral.lean` |
+| Theorem III.9.3 | `Cech.false_of_forall_orbit_subset_of_prime_orderOf`, `Cech.false_of_forall_orbit_subset_int` | `Cech/NewmanIntegral.lean` |
+| elements of prime order in compact Lie groups | `exists_prime_orderOf_of_isFiniteDimRealLieGroup` | `TransformationGroups/PrimeOrder.lean` |
+| an element of prime order modulo a closed proper subgroup | `exists_prime_pow_mem_of_isClosed` | `TransformationGroups/PrimeOrderKernel.lean` |
+| Newman's theorem in a chart | `Cech.forall_smul_eq_of_forall_blowUpFun_mem` | `Cech/NewmanManifold.lean` |
+| Theorem III.9.5 | `Cech.interior_fixedPoints_eq_empty` | `Cech/NewmanManifold.lean` |
+| Theorem III.9.4 | `Cech.exists_finite_covering_not_forall_orbit_subset` | `Cech/NewmanManifold.lean` |
+| Corollary III.9.6 | `Cech.exists_pos_forall_exists_lt_diam_orbit` | `Cech/NewmanDiameter.lean` |
+| Corollary III.9.7 | `Cech.not_exists_forall_diam_orbit_le` | `Cech/NewmanDiameter.lean` |
+
+The audits are `Audit/CechNewman.lean` and `Audit/CechNewmanManifold.lean`.
+
+## Orientation in Čech cohomology (G. E. Bredon, Sections IV.2 and IV.3)
+
+For a Hausdorff space `X` that is locally Euclidean of dimension `n` (`Cech.IsLocallyEuclidean`:
+every point lies in an open `n`-cell, an open set homeomorphic to `ℝⁿ`), the groups
+`Ȟⁱ(X⁺, X⁺ − U; M)` of the open `n`-cells `U` of the one-point compactification vanish outside
+degree `n` and are `M` in degree `n` (through the collapse `X⁺ → U⁺`). For second countable `X`,
+`Ȟⁱ(X⁺, C; M) = 0` above `n` (covering dimension), and for connected `X` every cell carries
+`Ȟⁿ(X⁺, ∞; M)` (tautness, finite coverings by cells and the relative Mayer–Vietoris sequence). An
+`R`-orientation is a choice of generators of the groups `Ȟⁿ(X⁺, X⁺ − U; R)` compatible with the maps
+for nested cells (`Cech.IsOrientation`, `Cech.IsOrientable`). Orientability is equivalent to the
+bijectivity of `Ȟⁿ(X⁺, X⁺ − U; R) → Ȟⁿ(X⁺, ∞; R)` for connected `X`, by gluing the coordinates of an
+orientation over finite unions of cells; then `Ȟⁿ(X⁺, ∞; R) ≅ R`. Every space is `𝔽₂`-orientable,
+and `ℤ`-orientability is equivalent to `Ȟⁿ(X⁺, ∞; 𝔽_p) ≠ 0` for an odd prime `p`. Orientability
+passes to open subspaces, homeomorphic spaces, disjoint unions, components and products with `ℝᵐ`
+(through the suspension); for compact `X` the top group is `Ȟⁿ(X; R)`. A homeomorphism exchanging
+two disjoint open sets and fixing their complement acts by `−1` on `Ȟⁿ(X⁺, ∞; M)` (reflections), a
+deck transformation of a local homeomorphism into an orientable space acts trivially, and a proper
+map that is a homeomorphism near a cell detects the top class.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| top group of a cell, `Ȟⁿ(X⁺, X⁺ − U; M) ≅ M` | `Cech.cellEquiv` | `Cech/ManifoldCells.lean` |
+| vanishing above the dimension | `Cech.subsingleton_cohomology_onePoint_of_isLocallyEuclidean` | `Cech/ManifoldTopDegree.lean` |
+| every cell carries `Ȟⁿ(X⁺, ∞)` | `Cech.surjective_toInftyMap` | `Cech/ManifoldTopDegree.lean` |
+| orientations; orientability and bijectivity | `Cech.IsOrientation`, `Cech.IsOrientable`, `Cech.IsOrientable.bijective_toInftyMap`, `Cech.isOrientable_of_injective_toInftyMap` | `Cech/Orientation.lean` |
+| `Ȟⁿ(X⁺, ∞; R) ≅ R`; uniqueness up to a unit | `Cech.IsOrientable.nonempty_linearEquiv`, `Cech.IsOrientation.exists_unit_smul` | `Cech/Orientation.lean` |
+| coefficients `𝔽₂`, `𝔽_p` and `ℤ` | `Cech.isOrientable_zmod_two`, `Cech.IsOrientable.zmod`, `Cech.isOrientable_int_iff_nontrivial` | `Cech/OrientationCoeff.lean` |
+| open subspaces, homeomorphisms, unions, components, compact spaces | `Cech.IsOrientable.subtype`, `Cech.IsOrientable.of_homeomorph`, `Cech.isOrientable_iff_connectedComponent`, `Cech.IsOrientable.nonempty_linearEquiv_of_compactSpace` | `Cech/OrientationSubspace.lean` |
+| reflections act by `−1` | `Cech.cohomologyMap_onePointCongr_eq_neg`, `Cech.cohomologyMap_coordReflection_eq_neg` | `Cech/OrientationReflection.lean` |
+| relative homeomorphisms of compact pairs | `Cech.bijective_cohomologyMap_of_relHomeomorph` | `Cech/StrongExcision.lean` |
+| products with `ℝᵐ` | `Cech.isOrientable_prod_iff` | `Cech/OrientationProduct.lean` |
+| deck transformations act trivially | `Cech.cohomologyMap_onePointCongr_eq_self_of_isOrientable` | `Cech/OrientationCovering.lean` |
+| top classes through proper maps | `Cech.nontrivial_cohomology_of_isProperMap`, `Cech.nontrivial_cohomology_zmod_two_of_isProperMap` | `Cech/OrientationProper.lean` |
+
+The audit is `Audit/CechOrientation.lean`.
+
+## Fixed sets of maps of prime period (G. E. Bredon, Section IV.2)
+
+Theorems IV.2.1 and IV.2.2 and Corollaries IV.2.3–IV.2.5 (pp. 175–178). A locally smooth action has
+invariant linear cells at its fixed points (`HasLinearFixedCells`), so the components of the fixed
+set are open in it and locally Euclidean. For `G = ℤ_p` acting on the one-point compactification, a
+chain of connecting maps of the Smith sequences III.(7.5) into the top Smith group `≅ ℤ_p` makes
+`Ȟʳ(X^G, B^G) → Ȟʳ(X^G, ∞)` injective for an invariant cell (the proof of IV.2.1); with the
+retraction of `(M^G)⁺` onto a component `F⁺`, `Ȟʳ(F⁺, ∞; ℤ_p) ≠ 0`, so `F` is orientable for odd
+`p`. Finite solvable groups of odd order are handled by induction through normal subgroups of prime
+index, and tori through the finite subgroups `T[3ᵏ]`, which have the same fixed components for large
+`k`. For a group of prime order on a compact connected `ℤ_p`-orientable manifold, the map `θ` and
+the diagram III.(7.8) show that `M^G` is homologous to zero mod `p` in `M*` (IV.2.2), with the
+corollaries on one fixed point, on isolated fixed points of involutions and on retractions.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| linear fixed cells of locally smooth actions | `IsLocallySmooth.hasLinearFixedCells`, `HasLinearFixedCells.exists_cell` | `TransformationGroups/FixedSetComponents.lean` |
+| components of `M^T` as components of `M^{T[pᵏ]}` | `exists_connectedComponentIn_fixedPoints_torsionByIn_eq` | `TransformationGroups/FixedSetComponents.lean` |
+| the Smith-sequence argument of the proof of IV.2.1 | `Cech.injective_fixedPointsCohomologyMap_of_smith` | `Cech/FixedSetSmith.lean` |
+| the fixed cell on `F⁺` | `Cech.injective_extendMap_fixedPoints` | `Cech/FixedSetCells.lean` |
+| IV.2.1 for `ℤ_p`, `p` odd | `Cech.exists_isOrientable_connectedComponent_fixedPoints` | `Cech/FixedSetOrientation.lean` |
+| IV.2.1 for solvable groups of odd order and for tori | `exists_isOrientable_connectedComponentIn_fixedPoints_of_odd`, `exists_isOrientable_connectedComponentIn_fixedPoints_torus` | `TransformationGroups/OddOrderFixed.lean` |
+| IV.2.2 | `Cech.exists_fixedPoints_homologous_zero` | `Cech/FixedSetHomologous.lean` |
+| IV.2.3, IV.2.4, IV.2.5 | `Cech.fixedPoints_ne_singleton`, `Cech.even_card_fixedPoints`, `Cech.not_exists_retraction_connectedComponent` | `Cech/FixedSetCorollaries.lean` |
+
+The audit is `Audit/FixedSetsPrimePeriod.lean`.
+
+## Orientability of orbits (G. E. Bredon, Section IV.3)
+
+Propositions IV.3.9 and IV.3.11 (pp. 184–186). The slice map `G/H × S → M`, `(gH, s) ↦ g s`, is an
+open embedding at a principal orbit, so a principal orbit `P` has an open neighborhood `P × ℝᵐ` and
+is orientable when `M` is. At a special exceptional orbit `G/K` the group `K/H ≅ ℤ₂` acts on the
+slice by a reflection; since the neighborhood `(G/H) ×_{K/H} ℝᵐ` is orientable and `G/H` is
+connected, the deck involution of `G/H → G/K` cannot act trivially on the top group, so `G/K` is not
+orientable. Orbits are locally Euclidean, `G(x) ≅ G/G_x`. The form for orthogonal actions on `ℝᵐ` is
+used for Theorem IV.5.2. For Proposition IV.3.9, the twisted product `W = G ×_{N(K)} F` over the
+part `F` of `M^K` of one local dimension is locally Euclidean, the action map `W → G(M^K)` is proper
+and a homeomorphism near a cell of `M_(K)`, and a proper map that is a homeomorphism near a cell
+detects `Ȟᵏ(G(M^K)⁺, ∞; 𝔽₂) ≠ 0`.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| orbits are locally Euclidean | `exists_isLocallyEuclidean_orbit` | `TransformationGroups/PrincipalOrbitOrientation.lean` |
+| IV.3.11, principal orbits | `IsPrincipalOrbit.isOrientable_orbit`, `isOrientable_orbit_of_isSlice` | `TransformationGroups/PrincipalOrbitOrientation.lean` |
+| IV.3.11, special exceptional orbits | `IsSpecialExceptionalOrbit.not_isOrientable_orbit`, `not_isOrientable_orbit_of_isSlice` | `TransformationGroups/PrincipalOrbitOrientation.lean` |
+| principal orbits of orthogonal actions | `isOrientable_orbit_orthogonal` | `TransformationGroups/PrincipalOrbitOrientation.lean` |
+| twisted products `G ×_N A` are locally Euclidean | `isLocallyEuclideanAt_twistedProduct` | `TransformationGroups/FixedStratumCohomology.lean` |
+| IV.3.9 | `nontrivial_cohomology_zmod_two_univ_smul_fixedPoints` | `TransformationGroups/FixedStratumCohomology.lean` |
+| the remark after IV.3.9, over `𝔽₂` | `nontrivial_cohomology_zmod_two_of_subset` | `TransformationGroups/FixedStratumCohomology.lean` |
+
+The audits are `Audit/PrincipalOrientation.lean` and `Audit/FixedStratumCohomology.lean`.
+
+## Reduction to finite principal isotropy groups (G. E. Bredon, Section IV.5)
+
+Theorems IV.5.2 and IV.5.3 and Corollary IV.5.4 (pp. 191–196). For a maximal torus `T` of the
+principal isotropy group `H` (`IsMaximalTorusOf H T`), `N(T)` is transitive on `(G/K)^T` when `T` is
+a maximal torus of `K`. The union `X₀^T` of the components of `X^T` meeting `X_(H)`
+(`principalFixedComponents`) and the set `D` of orbits of larger rank give the homeomorphism
+`X₀^T/N(T) ≅ X/G` (`fixedOrbitHomeomorph`); it takes the principal orbits of `N(T)` onto those of
+`G`, by Proposition IV.3.11 for the slice orbit `K/H` and Corollary IV.2.3 for an element of prime
+order of `T` (`forall_smul_eq_of_isTorus`). The rank `lieRank K` of a subgroup is the largest
+dimension of a torus in `K`. Theorem IV.5.3, `dim X^T + dim G/H + rank G ≤ n + rank H`, is proved by
+induction over orthogonal representations and reduced to linear slices; on rational cohomology
+spheres without torus fixed points, Borel's formula gives `dim G/H + rank G ≤ n + 1 + rank H`.
+Corollary IV.5.4 follows for the action of `T` on `G/H`.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| maximal tori of subgroups; `N(T)` transitive on `(G/K)^T` | `IsMaximalTorusOf`, `IsMaximalTorusOf.exists_normalizer_smul` | `TransformationGroups/MaximalRankOrbits.lean` |
+| IV.5.2, the homeomorphism | `fixedOrbitHomeomorph`, `isPrincipalIsotropy_principalFixedComponents` | `TransformationGroups/ReductionPrincipal.lean` |
+| IV.5.2, principal orbits | `image_fixedOrbitHomeomorph_principal`, `isPrincipalOrbit_normalizer_iff` | `TransformationGroups/FixedPrincipalOrbits.lean` |
+| rank of a subgroup | `lieRank`, `isMaximalTorusOf_iff_coveringDim_eq` | `TransformationGroups/LieRank.lean` |
+| reduction to linear slices | `add_le_of_isLinearSlice` | `TransformationGroups/FixedTorusLocal.lean` |
+| IV.5.3 and IV.5.4 | `coveringDim_fixedPoints_add_le`, `lieRank_add_lieRank_le_coveringDim_quotient` | `TransformationGroups/FixedTorusDimension.lean` |
+| IV.5.3 on rational cohomology spheres | `coveringDim_quotient_add_le_of_fixedPoints_eq_empty` | `TransformationGroups/FixedTorusSphere.lean` |
+
+The audits are `Audit/ReductionPrincipal.lean` and `Audit/FixedTorusDimension.lean`.
+
+## Actions on tori (G. E. Bredon, Section IV.9)
+
+Theorem IV.9.2, Lemma IV.9.4 and the first part of Theorem IV.9.3 (pp. 214–216). The torus
+`Tᵏ = ℝᵏ/ℤᵏ` is `Fin k → AddCircle (1 : ℝ)`, with universal covering `Torus.cover k : ℝᵏ → Tᵏ`,
+the quotient map by the discrete lattice `ℤᵏ`. An action of a compact Lie group fixing `x` lifts to
+`ℝᵏ` fixing a point over `x` (Theorem I.9.2). The elements whose lift commutes with the translations
+by `ℤᵏ` form a closed subgroup, which acts on `ℝᵏ` with orbits of bounded diameter (the cube
+`[0, 1]ᵏ` is a compact fundamental domain), so Corollary III.9.7 makes it trivial; elements acting
+trivially on `π₁(Tᵏ, x)` belong to it, by homotopy lifting (Theorem IV.9.2). A path from `1` to an
+element of an isotropy group lifts to a homotopy commuting with the translations, so compact
+connected Lie groups act freely. For the circle, the lift of `(s, y) ↦ e^{is} • p y` is an action of
+`ℝ` on `ℝᵏ`; it is not periodic, since a periodic lift would give an effective circle action on `ℝᵏ`
+with bounded orbits, so a loop in an orbit that is null-homotopic in `Tᵏ` lifts to a closed path in
+`ℝ` (Lemma IV.9.4).
+
+| Result | Lean | File |
+| --- | --- | --- |
+| `ℝᵏ → Tᵏ` is a covering map | `Torus.isCoveringMap_cover` | `TransformationGroups/TorusActions.lean` |
+| bounded orbits from a fundamental domain | `Torus.exists_forall_dist_le` | `TransformationGroups/TorusActions.lean` |
+| lifts commuting with `ℤᵏ` are trivial | `Torus.eq_one_of_mem_commSubgroup` | `TransformationGroups/TorusActions.lean` |
+| Theorem IV.9.2 | `Torus.injective_mapOfEq`, `Torus.eq_one_of_forall_mapOfEq_eq` | `TransformationGroups/TorusActions.lean` |
+| Theorem IV.9.3, first part (free actions) | `Torus.eq_one_of_smul_eq` | `TransformationGroups/TorusActions.lean` |
+| the covering action of `ℝ` for a circle action | `Torus.exists_circleLift`, `Torus.eq_zero_of_forall_circleLift_eq` | `TransformationGroups/TorusCircleActions.lean` |
+| Lemma IV.9.4 | `Torus.injective_fundamentalGroup_map_orbit` | `TransformationGroups/TorusCircleActions.lean` |
+
+The audit is `Audit/TorusActions.lean`.
 
 ## Hausdorff and Gromov–Hausdorff distances (arXiv:2309.16648)
 
@@ -6725,3 +7546,89 @@ These modules serve Theorem 1.1 of arXiv:2511.07636 (Adams, Frick, Harrison, Sad
   `w̄_{n−1}(ℝPⁿ) ≠ 0`).
 
 `Audit/ProjectiveConf.lean` checks these results and guards their axioms.
+
+## Cap products and Poincaré duality (from arXiv:1706.04876)
+
+These modules were written for the package `papers/1706.04876` (Adamaszek, Adams, Frick,
+*Metric reconstruction via optimal transport*). The cohomology, group-cohomology and fibration
+modules serve its Remark 5.6 computations, and the CAT(0) module serves Section 4. All are in
+namespace `TopComb`.
+
+**Cohomology: cap products and Poincaré duality.** Capping with the homological orientation
+identifies compactly supported cohomology with singular homology in complementary degrees, with
+arbitrary integer-module coefficients, on finite-dimensional oriented Hausdorff manifolds without
+boundary; on compact manifolds this is ordinary Poincaré duality.
+
+* `Cohomology/PoincareDuality.lean`: the duality property `HasCompactSupportDuality`, its
+  stability under binary and directed unions, `hasCompactSupportDuality`,
+  `bijective_dualityMap` and, for compact manifolds, `poincareDualityIso`.
+* Local and inductive steps: `Cohomology/CapDualityConvexChart.lean` (vanishing outside the
+  model dimension and the cap isomorphism on star-convex and convex chart domains),
+  `Cohomology/CapDualityOpenCover.lean` (the binary open-cover step,
+  `isIso_dualityMap_of_open_cover`),
+  `Cohomology/DualityDirectedUnion.lean` (`bijective_dualityMap_of_directed_open_cover`),
+  `Cohomology/DualityOpenUnion.lean` (transport along unions of open subspaces) and
+  `Cohomology/MayerVietorisDirected.lean` (Mayer–Vietoris induction over finite unions of an
+  intersection-closed basis, first inside a chart and then over chart domains).
+* Mayer–Vietoris compatibility: `Cohomology/CapDualityMayerVietoris.lean` and
+  `Cohomology/CapDualityMayerVietorisGlobal.lean` (`dualityMap_mayerVietorisδ_apply`: cap
+  duality intertwines the two connecting maps of a binary open cover, with sign `−(−1)^p` in
+  cohomological degree `p`), with `Cohomology/CompactSupportBoundaryExcision.lean`,
+  `Cohomology/CapCoverComparison.lean`, `Cohomology/CapSingularCover.lean` and
+  `Cohomology/CapSplitRepresentative.lean`.
+* Cap products on simplicial pairs: `Cohomology/SimplicialRelativeCap.lean` (the relative
+  Alexander–Whitney diagonal and `simplicialRelativeCap`),
+  `Cohomology/SimplicialRelativeCapExcision.lean` (compatibility with the small-pair
+  comparison), `Cohomology/CapDualitySupports.lean` (the duality map at a compact support
+  computed on a small pair), `Cohomology/CapBoundarySupports.lean`,
+  `Cohomology/CapMayerVietorisChains.lean` and `Cohomology/CapOnChainLift.lean`.
+* Chain and cochain representatives: `Cohomology/DualityMayerVietorisChains.lean` (the
+  Mayer–Vietoris boundary of a split cycle), `Cohomology/DualitySmallChains.lean` (relative
+  cycles subordinate to a finite open cover), `Cohomology/DualityCoverRepresentative.lean`,
+  `Cohomology/DualitySmallOverlap.lean`, `Cohomology/DualityOverlapChains.lean`,
+  `Cohomology/DualityCochainSupports.lean` (splitting a cochain along two support conditions),
+  `Cohomology/ComplementMayerVietorisCochains.lean`, `Cohomology/RelativeChainRestriction.lean`,
+  `Cohomology/RelativeExcisionChains.lean`, `Cohomology/SmallPairExcision.lean`,
+  `Cohomology/SingularComplementPairComparison.lean`,
+  `Cohomology/SingularComplementRepresentative.lean` and
+  `Cohomology/SingularComplementSplit.lean` (the singular complementary-support connecting map
+  on split cochains).
+
+`Cohomology/OpenCodimOne.lean` (namespace `TopComb.CodimOne`, written for arXiv:1502.02975): for
+an open subset `U` of a simply connected oriented `n`-manifold such that every compact subset of
+`U` lies in a compact `K' ⊆ U` with path-connected complement, `H_{n−1}(U; F) = 0`
+(`subsingleton_singularHomology_of_isOpen`: `H_{n−1}(U) ≅ H¹_c(U)` by `bijective_dualityMap`, and
+`H¹(M, M ∖ K') = 0` since the inclusion of `M ∖ K'` is `1`-connected,
+`isNConnected_one_subtypeVal`, `isZero_singularCohomology_ofSubset_one`); singular homology over
+a ring vanishes if it vanishes with the ring as coefficient group
+(`subsingleton_singularHomology_of_restrictScalars`). Checked in
+`Audit/MassPartitionSpineHomology.lean`.
+
+**Group cohomology.** `GroupTheory/CentralExtensionCohomology.lean`
+(`subsingleton_groupCohomologyTwo_trivial_zmod_of_split_central_extensions`: second cohomology
+with trivial `ZMod m` coefficients vanishes when every central extension with kernel of exponent
+dividing `m` splits); `GroupTheory/DeterminantCocycle.lean` (the determinant two-cocycle of
+`(ℤ/p)²`, nonzero in odd characteristic and vanishing on proper subgroups);
+`GroupTheory/InflationTwo.lean` (injectivity of inflation on second cohomology when the kernel
+has exponent prime to the coefficients).
+
+**Fibrations over spheres.** `Homotopy/SphereFibrationProjection.lean`
+(`isIso_singularHomologyMap_sphereFibrationProjection`: in the dimension of the base sphere, the
+projection from the total space modulo a path-connected fibre to the sphere modulo the pole is an
+isomorphism on relative homology).
+
+**CAT(0) spaces.** `Convex/CATZero.lean`: the quadrilateral inequality
+(`catZero_quadrilateral_inequality`), the distance bound between geodesics from a common point
+(`catZero_dist_geodesicSegments_le`) and contractibility (`contractibleSpace_of_catZero`), used
+for Karcher reconstruction on complete CAT(0) spaces.
+
+The audits are `Audit/PoincareDuality.lean`, `Audit/CapDualityConvexChart.lean`,
+`Audit/CapDualityOpenCover.lean`, `Audit/DualityOpenUnion.lean`,
+`Audit/DualityDirectedUnion.lean`, `Audit/CapDualityMayerVietoris.lean`,
+`Audit/CapCoverComparison.lean`, `Audit/CapDualitySupports.lean`, `Audit/CapOnChainLift.lean`,
+`Audit/SimplicialRelativeCap.lean`, `Audit/DualityMayerVietorisChains.lean`,
+`Audit/DualitySmallChains.lean`, `Audit/DualityOverlapChains.lean`,
+`Audit/DualityCochainSupports.lean`, `Audit/ComplementMayerVietorisCochains.lean`,
+`Audit/RelativeChainRestriction.lean`, `Audit/SingularComplementPairComparison.lean`,
+`Audit/SingularComplementRepresentative.lean`, `Audit/CentralExtensionCohomology.lean`,
+`Audit/DeterminantCocycle.lean` and `Audit/CATZero.lean`.

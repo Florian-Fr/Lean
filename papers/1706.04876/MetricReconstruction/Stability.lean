@@ -106,7 +106,7 @@ private theorem homologyComposite (δ : NNReal) (f : X → Y) (g : Y → X)
   exact singularHomologyMap_realizationMap_eq_of_areContiguous C R i hcont
 
 /-- Fixed selections with contiguous composites give an interleaving of persistent homology. -/
-private def interleavingOfVertexMaps (δ : NNReal) (f : X → Y) (g : Y → X)
+@[no_expose] def interleavingOfVertexMaps (δ : NNReal) (f : X → Y) (g : Y → X)
     (hf : ∀ r σ, σ ∈ K r → σ.image f ∈ L (r + δ))
     (hg : ∀ r σ, σ ∈ L r → σ.image g ∈ K (r + δ))
     (hgf : ∀ r σ, σ ∈ K r →

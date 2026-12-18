@@ -42,7 +42,8 @@ machine-readable form.
 | Remark after Corollary 2.13 (BFZ, cited) | `corollary_2_13_not_isPrimePow` | [`Remarks.lean`](AffineTverbergType/Remarks.lean) |
 | Theorem 3.1 (Jojić–Vrećica–Živaljević, cited) | `theorem_3_1`, `TopComb.isShellable_multiChessCx` | [`Chessboard.lean`](AffineTverbergType/Chessboard.lean), [`Chessboard/Shelling.lean`](../../lib/TopComb/Combinatorics/Chessboard/Shelling.lean) |
 | Theorem 3.2 (Jojić–Vrećica–Živaljević, cited) | `theorem_3_2`, `theorem_3_2_sigmaCx`, `TopComb.isShellable_symmetricMultiChessCx`, `TopComb.isShellable_sigmaCx` | [`SymmetricChessboard.lean`](AffineTverbergType/SymmetricChessboard.lean), [`Chessboard/SymmetricShelling.lean`](../../lib/TopComb/Combinatorics/Chessboard/SymmetricShelling.lean), [`Chessboard/SigmaBridge.lean`](../../lib/TopComb/Combinatorics/Chessboard/SigmaBridge.lean) |
-| Lemma 3.3 (Volovikov, cited) | `lemma_3_3`, `TopComb.exists_eq_zero_of_representation`, `TopComb.Volovikov.not_equivariant_of_isNConnected` | [`Remarks.lean`](AffineTverbergType/Remarks.lean), [`Volovikov/Representation.lean`](../../lib/TopComb/Volovikov/Representation.lean), [`Volovikov/Assembly.lean`](../../lib/TopComb/Volovikov/Assembly.lean) |
+| Lemma 3.3 (Volovikov, cited), finitistic cohomology spheres | `lemma_3_3_cohomologySphere` | [`Volovikov.lean`](AffineTverbergType/Volovikov.lean), [`FinitisticSphere.lean`](../../lib/TopComb/Volovikov/FinitisticSphere.lean) |
+| Lemma 3.3 (Volovikov, cited), linear representation spheres | `lemma_3_3`, `TopComb.exists_eq_zero_of_representation`, `TopComb.Volovikov.not_equivariant_of_isNConnected` | [`Remarks.lean`](AffineTverbergType/Remarks.lean), [`Volovikov/Representation.lean`](../../lib/TopComb/Volovikov/Representation.lean), [`Volovikov/Assembly.lean`](../../lib/TopComb/Volovikov/Assembly.lean) |
 | Theorem 3.4 | `theorem_3_4` | [`Section3.lean`](AffineTverbergType/Section3.lean) |
 | Theorem 4.1 (Soberón, cited) | `theorem_4_1` | [`Section4.lean`](AffineTverbergType/Section4.lean) |
 | Theorem 4.2 | `theorem_4_2` | [`Section4.lean`](AffineTverbergType/Section4.lean) |
@@ -53,8 +54,7 @@ machine-readable form.
 | Remark after Theorem 4.5, Basu–Ghosh (cited), `d ≥ 3` | `theorem_4_5_basuGhosh` | [`Remarks.lean`](AffineTverbergType/Remarks.lean) |
 
 **Not formalized:** Problem 2.6 in general (an open problem; it is a definition, see "Definitions");
-Lemma 3.3 for cohomology spheres and mod-`p` acyclicity, which needs the Serre spectral sequence and
-the localization theorem for the Borel construction; the remark before Problem 2.6 for balanced
+the remark before Problem 2.6 for balanced
 tuples with some `dᵢ = d`, which occur only for `d ≤ r` and which Sarkaria's configuration does not
 cover; the remarks after Theorem 4.5 for `d ≤ 2`, which the library's construction of `𝔖_r`-maps on
 deleted products does not reach, and, from §5 of arXiv:1510.07984, for composite prime powers `r`,
@@ -125,6 +125,14 @@ of the faces under the product-to-indexed-join vertex bijection.
 occur, for every continuous map `Δ_N → ℝ^d` with `N` large, along an order embedding of the index
 set into the vertices of `Δ_N`.
 
+**Cohomology spheres.** In [`TopComb.Volovikov`](../../lib/TopComb/Volovikov/CohomologySphere.lean),
+`AcyclicThrough k X n` means that ordinary singular cohomology over the field `k` has rank
+one in degree zero and vanishes in degrees `1` through `n`. This is equivalent to nonemptiness
+and vanishing reduced homology through `n`. The predicate `IsCohomologySphere k Y n` requires
+rank one in degrees zero and `n` and vanishing elsewhere for `n > 0`. For `n = 0` the rank in
+degree zero is two. A space is `TopComb.Cech.Finitistic` if every open cover has an open
+refinement with finite-dimensional nerve.
+
 ## Differences from the paper
 
 **Section 2, before Conjecture 2.1.** The paper shows with points on the moment curve that sets of
@@ -185,6 +193,15 @@ states the case `((r−1)k, …, (r−1)k)` in dimension `rk`, `k ≥ 2`, for ev
 prime power; it follows from Theorem 1.4 (b) of arXiv:2612.02152. This reading is confirmed by the
 author.
 
+**Lemma 3.3, cohomology spheres.** `lemma_3_3_cohomologySphere` uses mod-`p` singular
+cohomology, a nonempty source and a finitistic paracompact Hausdorff target. This includes
+compact Hausdorff targets and paracompact Hausdorff targets of finite covering dimension.
+Only the target must lack a global fixed point. The cohomology groups alone cannot suffice
+for arbitrary spaces. For nontrivial `G` and `n > 0`, the free space `EG × Sⁿ` has the
+cohomology of `Sⁿ` and receives an equivariant map from the contractible space `EG`
+([`cohomologySphere_counterexample`](../../lib/TopComb/Volovikov/InfiniteExample.lean)).
+This reading is confirmed by the author.
+
 **Lemmas 3.3 and 4.3.** Lemma 3.3 is formalized for linear representation spheres: `lemma_3_3`
 takes `Y = S(V)` for a real representation `V` of dimension `n + 1` without nonzero fixed vectors
 (equivalently, without fixed points on `S(V)`), and an `n`-connected space `X` in place of the
@@ -230,6 +247,11 @@ of `theorem_4_5`; the library's `𝔖_r`-maps on deleted products need the targe
 
 ## Dependencies
 
+The cohomology-sphere form of Lemma 3.3 uses
+[`TopComb.Volovikov.FinitisticSphere`](../../lib/TopComb/Volovikov/FinitisticSphere.lean).
+The proof compares equivariant singular chains with the resolution from `EG` and uses
+a finite family of character functions to detect the absence of global fixed points.
+
 This package requires [`lib/`](../../lib/README.md) and
 [`papers/2612.02152`](../2612.02152/README.md) by path, with Lean `v4.36.0`, Mathlib and
 [TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
@@ -271,7 +293,9 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also runs
 [`Chessboard.lean`](../../lib/Audit/Chessboard.lean) and replays the modules of
-`TopComb.Combinatorics.Chessboard`. [`verification.log`](verification.log) is the output of a run.
+`TopComb.Combinatorics.Chessboard`. The cohomology-sphere modules are checked by
+[`VolovikovSphere.lean`](../../lib/Audit/VolovikovSphere.lean) and replayed individually.
+[`verification.log`](verification.log) is the output of a run.
 The packages it requires have their own
 checks (`../../lib/scripts/verify.sh`, `../2612.02152/scripts/verify.sh`).
 
@@ -285,6 +309,7 @@ AffineTverbergType/Section2.lean   Theorems 2.5, 2.7, 2.8, Corollary 2.9, Lemmas
 AffineTverbergType/Chessboard.lean Theorem 3.1
 AffineTverbergType/SymmetricChessboard.lean
                                    Theorem 3.2 and the indexed-join model
+AffineTverbergType/Volovikov.lean  Lemma 3.3 for cohomology spheres
 AffineTverbergType/Section3.lean   Theorem 3.4
 AffineTverbergType/Section4.lean   Theorems 4.1, 4.2, 4.4, 4.5
 AffineTverbergType/Remarks.lean    Conjecture 2.3, Theorem 2.4, Problem 2.6, Lemmas 3.3, 4.3 and

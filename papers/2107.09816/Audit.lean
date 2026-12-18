@@ -22,6 +22,14 @@ with their lower-bound, coloring and coupled-embedding variants. Each depends on
 #guard_msgs (whitespace := lax) in
 #print axioms CoupledEmbeddability.theorem_1_7_a_decomposition
 
+/-! ## Theorem 1.7(b) -/
+
+#check CoupledEmbeddability.theorem_1_7_b
+
+/-- info: 'CoupledEmbeddability.theorem_1_7_b' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_7_b
+
 /-! ## Theorem 1.9 -/
 
 #check CoupledEmbeddability.theorem_1_9

@@ -4,6 +4,7 @@ public import TopBounds.Attr
 public import TopComb.Index.Relations
 public import TopComb.Cohomology.Grassmann.TwoInFour
 public import TopComb.Cohomology.Grassmann.TwoInEight
+public import TopComb.Cohomology.Grassmann.Stong
 
 @[expose] public section
 
@@ -141,5 +142,14 @@ theorem ht_six_eight :
     Z2.ht (finiteOrientedGrassmannian 6 8) = (6 : WithBot ℕ∞) :=
   (grassmann_orientation_ht_dual (r := 6) (s := 2) (n := 8) rfl).trans
     grassmann_orientation_ht_two_eight
+
+/-- Stong's exact height in every rank `1 ≤ k ≤ n` (`stongHeight`): `0` in full rank, `n - 1`
+for lines and hyperplanes, and otherwise, with `2^s < n ≤ 2^(s+1)` and `m = min(k, n - k)`,
+`2^(s+1) - 2` if `m = 2` or `m = 3` and `n = 2^s + 1`, and `2^(s+1) - 1` else. -/
+@[topbounds "grassmannian.ht"]
+theorem ht_eq_stongHeight {k : ℕ+} {n : ℕ} (hk : k.val ≤ n) :
+    letI := grassmannOrientationSigns k n
+    Z2.ht (finiteOrientedGrassmannian k n) = (stongHeight k.val n : WithBot ℕ∞) :=
+  grassmann_orientation_ht_eq hk
 
 end TopBounds.Grassmannian

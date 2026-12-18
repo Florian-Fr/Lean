@@ -8,8 +8,8 @@ This package formalizes the stable and `3`-stable Kneser chromatic-number theore
 stable-family colorability-defect bounds, their transversal and alternating-set consequences, and
 the box-complex and deleted-join results. It includes Hell's theorem for matchings, paths and
 cycles, Engström's criterion, the non-prime-power remarks after Theorems 4.6 and 4.7, the comparison
-of the two defects, and Lemma 5.1 for linear representation spheres. The remaining statements are
-listed under “Not formalized”.
+of the two defects, and Lemma 5.1 for linear representation spheres and finitistic mod-`p`
+cohomology spheres. The remaining statements are listed under “Not formalized”.
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -46,6 +46,7 @@ machine-readable form.
 | Theorem 4.8 (Engström, cited) | `theorem_4_8`, `TopComb.tverbergCx_engstrom` | [`GraphConstraints.lean`](StableKneser/GraphConstraints.lean), [`GraphTverberg.lean`](../../lib/TopComb/Tverberg/GraphTverberg.lean) |
 | Theorem 4.9 | `theorem_4_9`, `TopComb.not_familyColorable_stable_of_tcdWitness` | [`Main.lean`](StableKneser/Main.lean), [`StableDefect.lean`](../../lib/TopComb/Kneser/StableDefect.lean) |
 | Corollary 4.10 | `corollary_4_10`, `TopComb.familyChromatic_stable_kSets` | [`Main.lean`](StableKneser/Main.lean), [`StableDefect.lean`](../../lib/TopComb/Kneser/StableDefect.lean) |
+| Lemma 5.1 (Volovikov, cited), finitistic cohomology spheres | `lemma_5_1_cohomologySphere` | [`Volovikov.lean`](StableKneser/Volovikov.lean), [`SphereIndex.lean`](../../lib/TopComb/Volovikov/SphereIndex.lean) |
 | Lemma 5.1 (Volovikov, cited), linear representation spheres | `lemma_5_1`, `TopComb.exists_eq_zero_of_representation` | [`Box.lean`](StableKneser/Box.lean), [`Volovikov/Representation.lean`](../../lib/TopComb/Volovikov/Representation.lean) |
 | Theorem 5.2 | `theorem_5_2`, `theorem_5_2_not_colorable`, `theorem_5_2_chromatic` | [`Box.lean`](StableKneser/Box.lean) |
 | Example 5.3, chromatic and affine assertions | `example_5_3_chromatic`, `example_5_3_affine` | [`Box.lean`](StableKneser/Box.lean) |
@@ -53,8 +54,7 @@ machine-readable form.
 | Example 5.3, non-prime-power maps, `c ≥ 3` | `example_5_3_map`, `example_5_3_map_iff` | [`Box.lean`](StableKneser/Box.lean) |
 | Theorem 5.4 | `theorem_5_4` | [`DeletedJoin.lean`](StableKneser/DeletedJoin.lean) |
 
-**Not formalized:** Lemma 5.1 for cohomology spheres and mod-`p` acyclicity, which needs the Serre
-spectral sequence and the localization theorem for the Borel construction; Remarks 3.7 and 4.4,
+**Not formalized:** Remarks 3.7 and 4.4,
 which cite other results; and the existence of continuous maps in Example 5.3 for `r` with two
 distinct prime divisors and `c = 2`, which needs an equivariant map on the deleted join beyond
 Özaydin's existence theorem for free complexes (the library's maps from the deleted product,
@@ -114,6 +114,14 @@ paths is a graph of maximum degree at most two. In Theorem 4.8, `N²(v)` is the 
 **Connectivity.** `TopologicalSpace.IsConnBelow m X` expresses `(m - 1)`-connectivity,
 with `m = 0` meaning nonemptiness. This includes the degree `-1` case in Theorem 5.2.
 
+**Cohomology spheres.** In [`TopComb.Volovikov`](../../lib/TopComb/Volovikov/CohomologySphere.lean),
+`AcyclicThrough k X n` means that ordinary singular cohomology over the field `k` has rank
+one in degree zero and vanishes in degrees `1` through `n`. This is equivalent to nonemptiness
+and vanishing reduced homology through `n`. The predicate `IsCohomologySphere k Y n` requires
+rank one in degrees zero and `n` and vanishing elsewhere for `n > 0`. For `n = 0` the rank in
+degree zero is two. A space is `TopComb.Cech.Finitistic` if every open cover has an open
+refinement with finite-dimensional nerve.
+
 ## Differences from the paper
 
 **Theorem 2.1.** The printed vertex hypothesis reads “at most
@@ -153,6 +161,15 @@ triangulation of `Δ^{d-1} × [0, 3]` on `4d` vertices, whose realization is hom
 closed unit ball of the Euclidean space `ℝ^d` (`StairBall.nonempty_homeomorph_closedBall`). Its
 faces have at most `d + 1` vertices, two of its facets are disjoint, and it embeds in `ℝ^d` by a
 linear map, so again `tcd² ≥ 4d - (d + 1)` and `cd² = 4d - 2(d + 1)`.
+
+**Lemma 5.1, cohomology spheres.** `lemma_5_1_cohomologySphere` uses mod-`p` singular
+cohomology, a nonempty source and a finitistic paracompact Hausdorff target. This includes
+compact Hausdorff targets and paracompact Hausdorff targets of finite covering dimension.
+Only the target must lack a global fixed point. The cohomology groups alone cannot suffice
+for arbitrary spaces. For nontrivial `G` and `n > 0`, the free space `EG × Sⁿ` has the
+cohomology of `Sⁿ` and receives an equivariant map from the contractible space `EG`
+([`cohomologySphere_counterexample`](../../lib/TopComb/Volovikov/InfiniteExample.lean)).
+This reading is confirmed by the author.
 
 **Lemma 5.1.** Lemma 5.1 is formalized for linear representation spheres: `lemma_5_1` takes
 `Y = S(V)` for a real representation `V` of dimension `n + 1` without nonzero fixed vectors
@@ -195,6 +212,11 @@ existence is not settled here.
 | Vector-space extension for finite group representations | `TopComb.exists_deletedJoinMap` | [`DeletedJoinMap.lean`](../../lib/TopComb/Kneser/DeletedJoinMap.lean) |
 
 ## Dependencies
+
+The cohomology-sphere form of Lemma 5.1 uses
+[`TopComb.Volovikov.SphereIndex`](../../lib/TopComb/Volovikov/SphereIndex.lean).
+The Serre edge bound gives `i_G(X) ≥ n + 2` while `i_G(Y) = n + 1`. An equivariant
+map would imply `i_G(X) ≤ i_G(Y)`. The index calculation includes dimension zero.
 
 This package requires [`lib/`](../../lib/README.md) and
 [`papers/1607.01003`](../1607.01003/README.md) by path, with Lean `v4.36.0`, Mathlib and
@@ -247,7 +269,8 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also runs the library audits
-`Audit/Kneser.lean` and `Audit/HellCycles.lean` and replays the shared stable-family, matching,
+`Audit/Kneser.lean`, `Audit/HellCycles.lean` and `Audit/VolovikovSphere.lean`. It replays
+the cohomology-sphere modules, the shared stable-family, matching,
 graph-constraint, box-complex, and deleted-join modules and the vendored Schrijver closure.
 The replay uses [`KernelReplay.lean`](KernelReplay.lean), which calls the installed
 `leanchecker` implementation's `replayFromImports` directly for each module, avoiding repeated
@@ -264,7 +287,8 @@ StableKneser/Reduction.lean         the prime-factor reduction
 StableKneser/Alternating.lean       alternating unions of stable sets
 StableKneser/Main.lean              stable, transversal, and defect bounds
 StableKneser/Obstructions.lean      the non-prime-power remarks
-StableKneser/Box.lean               Volovikov's lemma and the box-complex theorem
+StableKneser/Volovikov.lean         Lemma 5.1 for cohomology spheres
+StableKneser/Box.lean               Representation spheres and the box-complex theorem
 StableKneser/DeletedJoin.lean       the free sphere map on a deleted join
 StableKneser/GraphConstraints.lean  Hell's and Engström's graph constraints
 StableKneser/Defects.lean           the comparison of the two defects

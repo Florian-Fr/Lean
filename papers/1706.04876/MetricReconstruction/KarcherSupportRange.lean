@@ -72,7 +72,8 @@ private theorem sin_mul_sub_sq_le_mul_cos {x : ℝ} (hx : 0 ≤ x) (hxπ : x ≤
       _ = x * (-(1 / 2 : ℝ)) := by ring
       _ ≤ x * cos x := mul_le_mul_of_nonneg_left hcos hx
 
-private theorem cos_sqrt_tangent {c u : ℝ} (hc : 0 < c) (hcπ : c ≤ π)
+/-- The tangent bound for the convex cosine of the square root on the angular interval. -/
+theorem cos_sqrt_tangent {c u : ℝ} (hc : 0 < c) (hcπ : c ≤ π)
     (hu : u ∈ Icc (0 : ℝ) (π ^ 2)) :
     cos c - sin c / (2 * c) * (u - c ^ 2) ≤ cos (sqrt u) := by
   have hc2 : c ^ 2 ∈ Icc (0 : ℝ) (π ^ 2) := ⟨sq_nonneg _, pow_le_pow_left₀ hc.le hcπ _⟩
@@ -325,7 +326,8 @@ theorem mem_closedBall_of_karcherMinimizer_of_mul_le_pi_div_three {κ r : ℝ}
   exact (hy _).not_gt (karcherFun_lt_of_forall_support_dist_lt ht)
 
 
-private theorem linearExt_const_mul {X : Type*} (a : ℝ) (f : X → ℝ)
+/-- A constant coefficient factors out of the finite weighted average. -/
+theorem linearExt_const_mul {X : Type*} (a : ℝ) (f : X → ℝ)
     (μ : FiniteProbability X) :
     μ.linearExt (fun x => a * f x) = a * μ.linearExt f := by
   unfold FiniteProbability.linearExt Finsupp.sum
@@ -334,16 +336,17 @@ private theorem linearExt_const_mul {X : Type*} (a : ℝ) (f : X → ℝ)
 
 variable [MeasurableSpace M] [BorelSpace M]
 
-/-- A finite law in a closed support ball has a unique Karcher mean when three halves of the
-radius is at most the convexity radius and `√κ * r ≤ π / 3`. -/
-theorem existsUnique_karcherMean_riemannian_closedBall_of_mul_le_pi_div_three
+/-- Strict weighted midpoint comparison gives uniqueness when all minimizers lie
+in the support ball. -/
+theorem existsUnique_karcherMean_riemannian_closedBall_of_localizedMinimizers
     {κ r : ℝ} (hκ : 0 < κ) (hr : 0 < r) (hK : SectionalCurvatureLE I M κ)
-    (hρ : ENNReal.ofReal (3 * r / 2) ≤ convexityRadius M) (hrκ : √κ * r ≤ π / 3)
+    (hρr : ENNReal.ofReal r < convexityRadius M) (hrκ : √κ * r ≤ π / 3)
+    (hlocal : ∀ {μ : FiniteProbability M} {y c : M},
+      (∀ x ∈ μ.weights.support, x ∈ closedBall c r) →
+      (∀ z, karcherFun μ y ≤ karcherFun μ z) → y ∈ closedBall c r)
     {μ : FiniteProbability M} {c : M} (hs : ∀ x ∈ μ.weights.support, x ∈ closedBall c r) :
     ∃! y, IsFrechetBarycenter 2 μ.toMeasure y := by
   have : ProperSpace M := properSpace_of_completeSpace I
-  have hρr : ENNReal.ofReal r < convexityRadius M :=
-    ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by linarith : r < 3 * r / 2)).trans_le hρ
   have hconv : GeodesicallyConvex (closedBall c r) :=
     geodesicallyConvex_closedBall_of_lt_convexityRadius hρr c
   have hk := sqrt_pos.mpr hκ
@@ -352,16 +355,14 @@ theorem existsUnique_karcherMean_riemannian_closedBall_of_mul_le_pi_div_three
     apply (le_div_iff₀ hk).mpr
     rw [mul_comm]
     linarith [pi_pos]
-  have hloc {y : M} (hy : ∀ z, karcherFun μ y ≤ karcherFun μ z) : y ∈ closedBall c r :=
-    mem_closedBall_of_karcherMinimizer_of_mul_le_pi_div_three hκ hr.le hK hρ hrκ hs hy
   obtain ⟨a, ha⟩ := exists_isFrechetBarycenter_two μ
   refine ⟨a, ha, fun b hb => ?_⟩
   by_contra hab
   have hab' : a ≠ b := Ne.symm hab
   have hamin := (isFrechetBarycenter_two_iff μ a).mp ha
   have hbmin := (isFrechetBarycenter_two_iff μ b).mp hb
-  have haC := hloc hamin
-  have hbC := hloc hbmin
+  have haC := hlocal hs hamin
+  have hbC := hlocal hs hbmin
   obtain ⟨γ, hγ, -⟩ := (hconv a haC b hbC).1
   let t : unitInterval := ⟨1 / 2, by constructor <;> norm_num⟩
   let m := γ t
@@ -478,11 +479,13 @@ theorem existsUnique_karcherMean_riemannian_closedBall_of_mul_le_pi_div_three
   have hpos := mul_pos hGainpos (sub_pos.mpr hsmall)
   nlinarith only [hW, hmono, hpos]
 
-/-- Closed Čech metric thickenings reconstruct under the weak bounds
-`3 * r / 2 ≤ ρ(M)` and `√κ * r ≤ π / 3`. -/
-theorem karcherHomotopyEquiv_riemannian_cechLe_of_mul_le_pi_div_three
+/-- Closed Čech reconstruction from localization of closed-ball minimizers. -/
+theorem karcherHomotopyEquiv_riemannian_cechLe_of_localizedMinimizers
     {κ r : ℝ} (hκ : 0 < κ) (hr : 0 < r) (hK : SectionalCurvatureLE I M κ)
-    (hρ : ENNReal.ofReal (3 * r / 2) ≤ convexityRadius M) (hrκ : √κ * r ≤ π / 3) :
+    (hρ : ENNReal.ofReal r < convexityRadius M) (hrκ : √κ * r ≤ π / 3)
+    (hlocal : ∀ {μ : FiniteProbability M} {y c : M},
+      (∀ x ∈ μ.weights.support, x ∈ closedBall c r) →
+      (∀ z, karcherFun μ y ≤ karcherFun μ z) → y ∈ closedBall c r) :
     ∃ e : ComplexThickening (cechLe M r) ≃ₕ M,
       (∀ μ, IsFrechetBarycenter 2 μ.1.toMeasure (e.toFun μ)) ∧
       ∀ x, e.invFun x = ComplexThickening.diracMap (singleton_mem_cechLe hr) x := by
@@ -496,39 +499,44 @@ theorem karcherHomotopyEquiv_riemannian_cechLe_of_mul_le_pi_div_three
       mem_closedBall.mp (closure_ball_subset_closedBall (hc x hx))
   refine karcherHomotopyEquiv_cechLe hr (fun μ => ?_) (fun μ y hy c hc => ?_)
   · obtain ⟨c, hc⟩ := (mem_cechLe.mp μ.2).2
-    exact existsUnique_karcherMean_riemannian_closedBall_of_mul_le_pi_div_three
-      hκ hr hK hρ hrκ (hs μ c hc)
+    exact existsUnique_karcherMean_riemannian_closedBall_of_localizedMinimizers
+      hκ hr hK hρ hrκ hlocal (hs μ c hc)
   · rw [closure_ball_eq_closedBall_of_isGeodesicSpace y hr, mem_closedBall, dist_comm]
-    exact mem_closedBall_of_karcherMinimizer_of_mul_le_pi_div_three
-      hκ hr.le hK hρ hrκ (hs μ c hc) ((isFrechetBarycenter_two_iff μ.1 y).mp hy)
+    exact hlocal (hs μ c hc) ((isFrechetBarycenter_two_iff μ.1 y).mp hy)
 
-
-private theorem unique_karcherMean_mem_openBall_of_mul_le_pi_div_three
+/-- An open support ball reduces to a strictly smaller closed support ball because the law has
+finite support. -/
+theorem unique_karcherMean_mem_openBall_of_smallerLocalizedMinimizers
     {κ r : ℝ} (hκ : 0 < κ) (hK : SectionalCurvatureLE I M κ)
-    (hρ : ENNReal.ofReal (3 * r / 2) ≤ convexityRadius M) (hrκ : √κ * r ≤ π / 3)
+    (hρ : ENNReal.ofReal r ≤ convexityRadius M) (hrκ : √κ * r ≤ π / 3)
+    (hlocal : ∀ {s : ℝ}, 0 < s → s < r → ∀ {μ : FiniteProbability M} {y c : M},
+      (∀ x ∈ μ.weights.support, x ∈ closedBall c s) →
+      (∀ z, karcherFun μ y ≤ karcherFun μ z) → y ∈ closedBall c s)
     {μ : FiniteProbability M} {c : M} (hs : ∀ x ∈ μ.weights.support, x ∈ ball c r) :
     (∃! y, IsFrechetBarycenter 2 μ.toMeasure y) ∧
       ∀ y, IsFrechetBarycenter 2 μ.toMeasure y → y ∈ ball c r := by
-  obtain ⟨p, hp, hmax⟩ := μ.weights.support.exists_max_image (fun x => dist x c) μ.support_nonempty
+  obtain ⟨p, hp, hmax⟩ :=
+    μ.weights.support.exists_max_image (fun x => dist x c) μ.support_nonempty
   obtain ⟨s, hps, hsr⟩ := exists_between (mem_ball.mp (hs p hp))
-  have hρs : ENNReal.ofReal (3 * s / 2) ≤ convexityRadius M :=
-    (ENNReal.ofReal_le_ofReal (by linarith)).trans hρ
+  have hs0 := dist_nonneg.trans_lt hps
+  have hρs : ENNReal.ofReal s < convexityRadius M :=
+    ((ENNReal.ofReal_lt_ofReal_iff (hs0.trans hsr)).mpr hsr).trans_le hρ
   have hsκ : √κ * s ≤ π / 3 :=
     (mul_le_mul_of_nonneg_left (by linarith) (sqrt_nonneg _)).trans hrκ
-  have hs0 := dist_nonneg.trans_lt hps
   have hcl (x : M) (hx : x ∈ μ.weights.support) : x ∈ closedBall c s :=
     mem_closedBall.mpr ((hmax x hx).trans hps.le)
-  refine ⟨existsUnique_karcherMean_riemannian_closedBall_of_mul_le_pi_div_three
-    hκ hs0 hK hρs hsκ hcl, fun y hy => ?_⟩
+  refine ⟨existsUnique_karcherMean_riemannian_closedBall_of_localizedMinimizers
+    hκ hs0 hK hρs hsκ (hlocal hs0 hsr) hcl, fun y hy => ?_⟩
   exact mem_ball.mpr ((mem_closedBall.mp
-    (mem_closedBall_of_karcherMinimizer_of_mul_le_pi_div_three hκ hs0.le hK hρs hsκ
-      hcl ((isFrechetBarycenter_two_iff μ y).mp hy))).trans_lt hsr)
+    (hlocal hs0 hsr hcl ((isFrechetBarycenter_two_iff μ y).mp hy))).trans_lt hsr)
 
-/-- Open Čech metric thickenings reconstruct under the weak bounds
-`3 * r / 2 ≤ ρ(M)` and `√κ * r ≤ π / 3`. -/
-theorem karcherHomotopyEquiv_riemannian_cechLt_of_mul_le_pi_div_three
+/-- Open Čech reconstruction from localization of minimizers in strictly smaller closed balls. -/
+theorem karcherHomotopyEquiv_riemannian_cechLt_of_smallerLocalizedMinimizers
     {κ r : ℝ} (hκ : 0 < κ) (hr : 0 < r) (hK : SectionalCurvatureLE I M κ)
-    (hρ : ENNReal.ofReal (3 * r / 2) ≤ convexityRadius M) (hrκ : √κ * r ≤ π / 3) :
+    (hρ : ENNReal.ofReal r ≤ convexityRadius M) (hrκ : √κ * r ≤ π / 3)
+    (hlocal : ∀ {s : ℝ}, 0 < s → s < r → ∀ {μ : FiniteProbability M} {y c : M},
+      (∀ x ∈ μ.weights.support, x ∈ closedBall c s) →
+      (∀ z, karcherFun μ y ≤ karcherFun μ z) → y ∈ closedBall c s) :
     ∃ e : ComplexThickening (cechLt M r) ≃ₕ M,
       (∀ μ, IsFrechetBarycenter 2 μ.1.toMeasure (e.toFun μ)) ∧
       ∀ x, e.invFun x = ComplexThickening.diracMap (singleton_mem_cechLt hr) x := by
@@ -540,9 +548,140 @@ theorem karcherHomotopyEquiv_riemannian_cechLt_of_mul_le_pi_div_three
     simpa only [mem_ball, dist_comm] using hc x hx
   refine karcherHomotopyEquiv_cechLt hr (fun μ => ?_) (fun μ y hy c hc => ?_)
   · obtain ⟨c, hc⟩ := (mem_cechLt.mp μ.2).2
-    exact (unique_karcherMean_mem_openBall_of_mul_le_pi_div_three hκ hK hρ hrκ (hs μ c hc)).1
+    exact (unique_karcherMean_mem_openBall_of_smallerLocalizedMinimizers hκ hK hρ hrκ
+      hlocal (hs μ c hc)).1
   · simpa only [mem_ball, dist_comm c y] using
-      (unique_karcherMean_mem_openBall_of_mul_le_pi_div_three hκ hK hρ hrκ (hs μ c hc)).2 y hy
+      (unique_karcherMean_mem_openBall_of_smallerLocalizedMinimizers hκ hK hρ hrκ
+        hlocal (hs μ c hc)).2 y hy
+
+/-- When every law supported in an open ball of a bounded-radius cover has a unique mean in that
+ball, the Karcher mean map reconstructs the ambient space. -/
+theorem karcherHomotopyEquiv_ballCover_of_uniqueMeans {X : Type*} [MetricSpace X]
+    [ProperSpace X] [MeasurableSpace X] [BorelSpace X] {ι : Type*}
+    (c : ι → X) (rad : ι → ℝ) {R : ℝ} (hrad : ∀ i, rad i ≤ R)
+    (hcover : ∀ x, ∃ i, x ∈ ball (c i) (rad i))
+    (hmean : ∀ {μ : FiniteProbability X} {i : ι},
+      (∀ x ∈ μ.weights.support, x ∈ ball (c i) (rad i)) →
+      (∃! y, IsFrechetBarycenter 2 μ.toMeasure y) ∧
+      ∀ y, IsFrechetBarycenter 2 μ.toMeasure y → y ∈ ball (c i) (rad i)) :
+    ∃ e : ComplexThickening (ballCoverComplex c rad) ≃ₕ X,
+      (∀ μ, IsFrechetBarycenter 2 μ.1.toMeasure (e.toFun μ)) ∧
+      ∀ x, (e.invFun x : FiniteProbability X) = FiniteProbability.dirac x := by
+  classical
+  have hsing (x : X) : {x} ∈ ballCoverComplex c rad := by
+    obtain ⟨i, hi⟩ := hcover x
+    exact ⟨Finset.singleton_nonempty x, i, fun z hz => (Finset.mem_singleton.mp hz).symm ▸ hi⟩
+  have hD (s : Finset X) (hs : s ∈ ballCoverComplex c rad) (x : X) (hx : x ∈ s)
+      (y : X) (hy : y ∈ s) : dist x y ≤ 2 * R := by
+    obtain ⟨-, i, hi⟩ := hs
+    have hx' := (mem_ball.mp (hi x hx)).le.trans (hrad i)
+    have hy' := (mem_ball.mp (hi y hy)).le.trans (hrad i)
+    linarith [dist_triangle x (c i) y, dist_comm (c i) y]
+  have hunique (μ : ComplexThickening (ballCoverComplex c rad)) :
+      ∃! y, IsFrechetBarycenter 2 μ.1.toMeasure y := by
+    obtain ⟨-, i, hi⟩ := μ.2
+    exact (hmean hi).1
+  have hface (μ : ComplexThickening (ballCoverComplex c rad)) (y : X)
+      (hy : IsFrechetBarycenter 2 μ.1.toMeasure y) :
+      μ.1.weights.support ∪ {y} ∈ ballCoverComplex c rad := by
+    obtain ⟨hn, i, hi⟩ := μ.2
+    refine ⟨hn.mono Finset.subset_union_left, i, fun x hx => ?_⟩
+    rcases Finset.mem_union.mp hx with hx | hx
+    · exact hi x hx
+    · rw [Finset.mem_singleton.mp hx]
+      exact (hmean hi).2 y hy
+  obtain ⟨e, he, hi⟩ := exists_karcher_homotopyEquiv_of_face _ hsing hD hunique hface
+  exact ⟨e, he, fun x => congrArg Subtype.val (hi x)⟩
+
+/-- Open-ball-cover reconstruction from localization of minimizers in strictly smaller
+closed balls. -/
+theorem karcherHomotopyEquiv_riemannian_ballCover_of_smallerLocalizedMinimizers
+    {ι : Type*} (c : ι → M) (rad : ι → ℝ) {κ R : ℝ} (hκ : 0 < κ)
+    (hK : SectionalCurvatureLE I M κ) (hρ : ENNReal.ofReal R ≤ convexityRadius M)
+    (hRκ : √κ * R ≤ π / 3) (hrad : ∀ i, rad i ≤ R)
+    (hlocal : ∀ {s : ℝ}, 0 < s → s < R → ∀ {μ : FiniteProbability M} {y c : M},
+      (∀ x ∈ μ.weights.support, x ∈ closedBall c s) →
+      (∀ z, karcherFun μ y ≤ karcherFun μ z) → y ∈ closedBall c s)
+    (hcover : ∀ x, ∃ i, x ∈ ball (c i) (rad i)) :
+    ∃ e : ComplexThickening (ballCoverComplex c rad) ≃ₕ M,
+      (∀ μ, IsFrechetBarycenter 2 μ.1.toMeasure (e.toFun μ)) ∧
+      ∀ x, (e.invFun x : FiniteProbability M) = FiniteProbability.dirac x := by
+  have : ProperSpace M := properSpace_of_completeSpace I
+  refine karcherHomotopyEquiv_ballCover_of_uniqueMeans c rad hrad hcover ?_
+  intro μ i hi
+  exact unique_karcherMean_mem_openBall_of_smallerLocalizedMinimizers hκ hK
+    ((ENNReal.ofReal_le_ofReal (hrad i)).trans hρ)
+    ((mul_le_mul_of_nonneg_left (hrad i) (sqrt_nonneg _)).trans hRκ)
+    (fun hs hslt => hlocal hs (hslt.trans_le (hrad i))) hi
+
+/-- Open Čech reconstruction from localization of closed-ball minimizers. -/
+theorem karcherHomotopyEquiv_riemannian_cechLt_of_localizedMinimizers
+    {κ r : ℝ} (hκ : 0 < κ) (hr : 0 < r) (hK : SectionalCurvatureLE I M κ)
+    (hρ : ENNReal.ofReal r ≤ convexityRadius M) (hrκ : √κ * r ≤ π / 3)
+    (hlocal : ∀ {s : ℝ}, 0 < s → s ≤ r → ∀ {μ : FiniteProbability M} {y c : M},
+      (∀ x ∈ μ.weights.support, x ∈ closedBall c s) →
+      (∀ z, karcherFun μ y ≤ karcherFun μ z) → y ∈ closedBall c s) :
+    ∃ e : ComplexThickening (cechLt M r) ≃ₕ M,
+      (∀ μ, IsFrechetBarycenter 2 μ.1.toMeasure (e.toFun μ)) ∧
+      ∀ x, e.invFun x = ComplexThickening.diracMap (singleton_mem_cechLt hr) x :=
+  karcherHomotopyEquiv_riemannian_cechLt_of_smallerLocalizedMinimizers hκ hr hK hρ hrκ
+    (fun hs hslt => hlocal hs hslt.le)
+
+/-- Open-ball-cover reconstruction from localization of closed-ball minimizers. -/
+theorem karcherHomotopyEquiv_riemannian_ballCover_of_localizedMinimizers
+    {ι : Type*} (c : ι → M) (rad : ι → ℝ) {κ R : ℝ} (hκ : 0 < κ)
+    (hK : SectionalCurvatureLE I M κ) (hρ : ENNReal.ofReal R ≤ convexityRadius M)
+    (hRκ : √κ * R ≤ π / 3) (hrad : ∀ i, rad i ≤ R)
+    (hlocal : ∀ {s : ℝ}, 0 < s → s ≤ R → ∀ {μ : FiniteProbability M} {y c : M},
+      (∀ x ∈ μ.weights.support, x ∈ closedBall c s) →
+      (∀ z, karcherFun μ y ≤ karcherFun μ z) → y ∈ closedBall c s)
+    (hcover : ∀ x, ∃ i, x ∈ ball (c i) (rad i)) :
+    ∃ e : ComplexThickening (ballCoverComplex c rad) ≃ₕ M,
+      (∀ μ, IsFrechetBarycenter 2 μ.1.toMeasure (e.toFun μ)) ∧
+      ∀ x, (e.invFun x : FiniteProbability M) = FiniteProbability.dirac x :=
+  karcherHomotopyEquiv_riemannian_ballCover_of_smallerLocalizedMinimizers c rad hκ hK hρ
+    hRκ hrad (fun hs hslt => hlocal hs hslt.le) hcover
+
+/-- A finite law in a closed support ball has a unique Karcher mean when three halves of the
+radius is at most the convexity radius and `√κ * r ≤ π / 3`. -/
+theorem existsUnique_karcherMean_riemannian_closedBall_of_mul_le_pi_div_three
+    {κ r : ℝ} (hκ : 0 < κ) (hr : 0 < r) (hK : SectionalCurvatureLE I M κ)
+    (hρ : ENNReal.ofReal (3 * r / 2) ≤ convexityRadius M) (hrκ : √κ * r ≤ π / 3)
+    {μ : FiniteProbability M} {c : M} (hs : ∀ x ∈ μ.weights.support, x ∈ closedBall c r) :
+    ∃! y, IsFrechetBarycenter 2 μ.toMeasure y := by
+  have hρr : ENNReal.ofReal r < convexityRadius M :=
+    ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
+      (show r < 3 * r / 2 by linarith)).trans_le hρ
+  exact existsUnique_karcherMean_riemannian_closedBall_of_localizedMinimizers hκ hr hK hρr hrκ
+    (mem_closedBall_of_karcherMinimizer_of_mul_le_pi_div_three hκ hr.le hK hρ hrκ) hs
+
+/-- Closed Čech metric thickenings reconstruct under the weak bounds
+`3 * r / 2 ≤ ρ(M)` and `√κ * r ≤ π / 3`. -/
+theorem karcherHomotopyEquiv_riemannian_cechLe_of_mul_le_pi_div_three
+    {κ r : ℝ} (hκ : 0 < κ) (hr : 0 < r) (hK : SectionalCurvatureLE I M κ)
+    (hρ : ENNReal.ofReal (3 * r / 2) ≤ convexityRadius M) (hrκ : √κ * r ≤ π / 3) :
+    ∃ e : ComplexThickening (cechLe M r) ≃ₕ M,
+      (∀ μ, IsFrechetBarycenter 2 μ.1.toMeasure (e.toFun μ)) ∧
+      ∀ x, e.invFun x = ComplexThickening.diracMap (singleton_mem_cechLe hr) x := by
+  have hρr : ENNReal.ofReal r < convexityRadius M :=
+    ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
+      (show r < 3 * r / 2 by linarith)).trans_le hρ
+  exact karcherHomotopyEquiv_riemannian_cechLe_of_localizedMinimizers hκ hr hK hρr hrκ
+    (mem_closedBall_of_karcherMinimizer_of_mul_le_pi_div_three hκ hr.le hK hρ hrκ)
+
+/-- Open Čech metric thickenings reconstruct under the weak bounds
+`3 * r / 2 ≤ ρ(M)` and `√κ * r ≤ π / 3`. -/
+theorem karcherHomotopyEquiv_riemannian_cechLt_of_mul_le_pi_div_three
+    {κ r : ℝ} (hκ : 0 < κ) (hr : 0 < r) (hK : SectionalCurvatureLE I M κ)
+    (hρ : ENNReal.ofReal (3 * r / 2) ≤ convexityRadius M) (hrκ : √κ * r ≤ π / 3) :
+    ∃ e : ComplexThickening (cechLt M r) ≃ₕ M,
+      (∀ μ, IsFrechetBarycenter 2 μ.1.toMeasure (e.toFun μ)) ∧
+      ∀ x, e.invFun x = ComplexThickening.diracMap (singleton_mem_cechLt hr) x := by
+  exact karcherHomotopyEquiv_riemannian_cechLt_of_localizedMinimizers hκ hr hK
+    ((ENNReal.ofReal_le_ofReal (show r ≤ 3 * r / 2 by linarith)).trans hρ) hrκ
+    (fun hs hsr => mem_closedBall_of_karcherMinimizer_of_mul_le_pi_div_three hκ hs.le hK
+      ((ENNReal.ofReal_le_ofReal (show 3 * _ / 2 ≤ 3 * r / 2 by linarith)).trans hρ)
+      ((mul_le_mul_of_nonneg_left hsr (sqrt_nonneg _)).trans hrκ))
 
 /-- A cover by open balls gives a Karcher mean reconstruction when three halves of its
 radius bound is at most the convexity radius and its radius is at most `π / (3 * √κ)`. -/
@@ -554,36 +693,13 @@ theorem karcherHomotopyEquiv_riemannian_ballCover_of_mul_le_pi_div_three
     ∃ e : ComplexThickening (ballCoverComplex c rad) ≃ₕ M,
       (∀ μ, IsFrechetBarycenter 2 μ.1.toMeasure (e.toFun μ)) ∧
       ∀ x, (e.invFun x : FiniteProbability M) = FiniteProbability.dirac x := by
-  classical
-  have : ProperSpace M := properSpace_of_completeSpace I
-  have hsing (x : M) : {x} ∈ ballCoverComplex c rad := by
-    obtain ⟨i, hi⟩ := hcover x
-    exact ⟨Finset.singleton_nonempty x, i, fun z hz => (Finset.mem_singleton.mp hz).symm ▸ hi⟩
-  have hD (s : Finset M) (hs : s ∈ ballCoverComplex c rad) (x : M) (hx : x ∈ s)
-      (y : M) (hy : y ∈ s) : dist x y ≤ 2 * R := by
-    obtain ⟨-, i, hi⟩ := hs
-    have hx' := (mem_ball.mp (hi x hx)).le.trans (hrad i)
-    have hy' := (mem_ball.mp (hi y hy)).le.trans (hrad i)
-    linarith [dist_triangle x (c i) y, dist_comm (c i) y]
-  have hmean {μ : FiniteProbability M} {i : ι}
-      (hi : ∀ x ∈ μ.weights.support, x ∈ ball (c i) (rad i)) :=
-    unique_karcherMean_mem_openBall_of_mul_le_pi_div_three hκ hK
-      ((ENNReal.ofReal_le_ofReal (by linarith [hrad i])).trans hρ)
-      ((mul_le_mul_of_nonneg_left (by linarith [hrad i]) (sqrt_nonneg _)).trans hRκ) hi
-  have hunique (μ : ComplexThickening (ballCoverComplex c rad)) :
-      ∃! y, IsFrechetBarycenter 2 μ.1.toMeasure y := by
-    obtain ⟨-, i, hi⟩ := μ.2
-    exact (hmean hi).1
-  have hface (μ : ComplexThickening (ballCoverComplex c rad)) (y : M)
-      (hy : IsFrechetBarycenter 2 μ.1.toMeasure y) :
-      μ.1.weights.support ∪ {y} ∈ ballCoverComplex c rad := by
-    obtain ⟨hn, i, hi⟩ := μ.2
-    refine ⟨hn.mono Finset.subset_union_left, i, fun x hx => ?_⟩
-    rcases Finset.mem_union.mp hx with hx | hx
-    · exact hi x hx
-    · rw [Finset.mem_singleton.mp hx]
-      exact (hmean hi).2 y hy
-  obtain ⟨e, he, hi⟩ := exists_karcher_homotopyEquiv_of_face _ hsing hD hunique hface
-  exact ⟨e, he, fun x => congrArg Subtype.val (hi x)⟩
+  have hρR : ENNReal.ofReal R ≤ convexityRadius M := by
+    by_cases hR : 0 ≤ R
+    · exact (ENNReal.ofReal_le_ofReal (show R ≤ 3 * R / 2 by linarith)).trans hρ
+    · simp [ENNReal.ofReal_eq_zero.mpr (le_of_not_ge hR)]
+  exact karcherHomotopyEquiv_riemannian_ballCover_of_localizedMinimizers c rad hκ hK hρR hRκ hrad
+    (fun hs hsR => mem_closedBall_of_karcherMinimizer_of_mul_le_pi_div_three hκ hs.le hK
+      ((ENNReal.ofReal_le_ofReal (show 3 * _ / 2 ≤ 3 * R / 2 by linarith)).trans hρ)
+      ((mul_le_mul_of_nonneg_left hsR (sqrt_nonneg _)).trans hRκ)) hcover
 
 end MetricReconstruction

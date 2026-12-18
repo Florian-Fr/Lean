@@ -1,10 +1,9 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [8474/8482] Built GeodesicComplexity.TetraGeodesics (2.1s)
-✔ [8476/8482] Built GeodesicComplexity.TetraConfiguration (4.6s)
-✔ [8478/8482] Built GeodesicComplexity.TetraBound (1.2s)
-✔ [8480/8482] Built GeodesicComplexity (1.5s)
-Build completed successfully (8482 jobs).
+✔ [8616/8622] Built GeodesicComplexity.OctaUpper (1.1s)
+✔ [8618/8622] Built GeodesicComplexity.OctaBound (880ms)
+✔ [8620/8622] Built GeodesicComplexity (1.0s)
+Build completed successfully (8622 jobs).
 Declarations and transitive axioms
 GeodesicComplexity.theorem_2_1_card.{u_1} {X : Type u_1} [MetricSpace X] {k₀ k : ℕ} (hk : k₀ < k)
   (𝓕 : (i : ℕ) → Set (GeodesicComplexity.EmbSimplex X i)) (ha : ∀ i ∈ Set.Icc k₀ k, (𝓕 i).Nonempty)
@@ -156,17 +155,263 @@ GeodesicComplexity.tetrahedron_planner_card {m : ℕ}
   (hE : GeodesicComplexity.IsPartition E)
   (σ : (j : Fin m) → GeodesicComplexity.GMPR GeodesicComplexity.Tetrahedron (E j)) : 4 ≤ m
 GeodesicComplexity.tetrahedron_GC : 3 ≤ GeodesicComplexity.GC GeodesicComplexity.Tetrahedron
+GeodesicComplexity.lemma_2_3 {S F : Set GeodesicComplexity.Octahedron.E} (hF : Convex ℝ F) (hFS : F ⊆ S)
+  (γ : ↑unitInterval → ↑S)
+  (hγ :
+    ∀ (s t u : ↑unitInterval),
+      s ≤ t →
+        t ≤ u →
+          TauCeti.intrinsicEDist (γ s) (γ t) + TauCeti.intrinsicEDist (γ t) (γ u) =
+            TauCeti.intrinsicEDist (γ s) (γ u)) :
+  {t | ↑(γ t) ∈ F}.OrdConnected
+GeodesicComplexity.Octahedron.intrinsicEDist_eq_of_lineMap {S : Set GeodesicComplexity.Octahedron.E} (x y : ↑S)
+  (hmem : ∀ t ∈ Set.Icc 0 1, (AffineMap.lineMap ↑x ↑y) t ∈ S) : TauCeti.intrinsicEDist x y = edist x y
+GeodesicComplexity.Octahedron.edist_surface (x y : GeodesicComplexity.Octahedron.Surface) :
+  edist x y = TauCeti.intrinsicEDist x y
+GeodesicComplexity.Octahedron.variation_ofChord (γ : ℝ → GeodesicComplexity.Octahedron.Chord)
+  (hγ : ContinuousOn γ (Set.Icc 0 1)) :
+  eVariationOn (GeodesicComplexity.Octahedron.ofChord ∘ γ) (Set.Icc 0 1) = eVariationOn γ (Set.Icc 0 1)
+GeodesicComplexity.Octahedron.isLengthSpace_surface : TauCeti.IsLengthSpace GeodesicComplexity.Octahedron.Surface
+GeodesicComplexity.Octahedron.dist_eq_of_same (x y : GeodesicComplexity.Octahedron.Surface)
+  (h : ∀ (i : Fin 3), 0 ≤ (GeodesicComplexity.Octahedron.pos x).ofLp i * (GeodesicComplexity.Octahedron.pos y).ofLp i) :
+  dist x y = dist (GeodesicComplexity.Octahedron.pos x) (GeodesicComplexity.Octahedron.pos y)
+GeodesicComplexity.Octahedron.exists_geodesic (x y : GeodesicComplexity.Octahedron.Surface) :
+  ∃ γ, GeodesicComplexity.π γ = (x, y)
+GeodesicComplexity.Octahedron.ordConnected_geodesic_face {F : Set GeodesicComplexity.Octahedron.E} (hF : Convex ℝ F)
+  (hFS : F ⊆ {x | ∑ i, |x.ofLp i| = √6}) (γ : GeodesicComplexity.GX GeodesicComplexity.Octahedron.Surface) :
+  {t | GeodesicComplexity.Octahedron.pos (↑γ t) ∈ F}.OrdConnected
+GeodesicComplexity.Octahedron.exists_family_geodesics.{u_1} {T : Type u_1} [TopologicalSpace T]
+  {x y : T → GeodesicComplexity.Octahedron.Surface} (hx : Continuous x) (hy : Continuous y)
+  (hs :
+    ∀ (t : T) (i : Fin 3),
+      0 ≤ (GeodesicComplexity.Octahedron.pos (x t)).ofLp i * (GeodesicComplexity.Octahedron.pos (y t)).ofLp i) :
+  ∃ f, Continuous f ∧ ∀ (t : T), GeodesicComplexity.π (f t) = (x t, y t)
+GeodesicComplexity.Octahedron.reflection_le {R : ℝ} {x u v w y : GeodesicComplexity.Octahedron.Vec}
+  {p : Equiv.Perm (Fin 3)} (hx : ∑ j, x.ofLp j = R) (hu : ∑ j, u.ofLp j = R) (hv : ∑ j, v.ofLp j = R)
+  (hw : ∑ j, w.ofLp j = R) (hy : ∑ j, y.ofLp j = R) (hu0 : u.ofLp (p 0) = 0) (hv0 : v.ofLp (p 1) = 0)
+  (hw0 : w.ofLp (p 2) = 0) :
+  dist x (GeodesicComplexity.Octahedron.imagePoint p y) ≤ dist x u + dist u v + dist v w + dist w y
+GeodesicComplexity.Octahedron.reflection_eq {R : ℝ} {x u v w y : GeodesicComplexity.Octahedron.Vec}
+  {p : Equiv.Perm (Fin 3)} (hx : ∑ j, x.ofLp j = R) (hu : ∑ j, u.ofLp j = R) (hv : ∑ j, v.ofLp j = R)
+  (hw : ∑ j, w.ofLp j = R) (hy : ∑ j, y.ofLp j = R) (hu0 : u.ofLp (p 0) = 0) (hv0 : v.ofLp (p 1) = 0)
+  (hw0 : w.ofLp (p 2) = 0) {a b c D : ℝ} (hD : D ≤ dist x (GeodesicComplexity.Octahedron.imagePoint p y))
+  (h₁ : dist x u ≤ a * D) (h₂ : dist u v ≤ (b - a) * D) (h₃ : dist v w ≤ (c - b) * D) (h₄ : dist w y ≤ (1 - c) * D) :
+  u = (AffineMap.lineMap x (GeodesicComplexity.Octahedron.imagePoint p y)) a ∧
+    GeodesicComplexity.Octahedron.bounce (p 0) v =
+        (AffineMap.lineMap x (GeodesicComplexity.Octahedron.imagePoint p y)) b ∧
+      GeodesicComplexity.Octahedron.bounce (p 0) (GeodesicComplexity.Octahedron.bounce (p 1) w) =
+        (AffineMap.lineMap x (GeodesicComplexity.Octahedron.imagePoint p y)) c
+GeodesicComplexity.Octahedron.realize (p : Equiv.Perm (Fin 3)) (x y : GeodesicComplexity.Octahedron.Vec)
+  (hx : ∀ (i : Fin 3), 0 ≤ x.ofLp i) (hy : ∀ (i : Fin 3), 0 ≤ y.ofLp i) (hs : ∑ i, x.ofLp i = ∑ i, y.ofLp i) :
+  ∃ u v w,
+    ∑ j, u.ofLp j = ∑ j, x.ofLp j ∧
+      ∑ j, v.ofLp j = ∑ j, x.ofLp j ∧
+        ∑ j, w.ofLp j = ∑ j, x.ofLp j ∧
+          (∀ (j : Fin 3), 0 ≤ u.ofLp j) ∧
+            (∀ (j : Fin 3), 0 ≤ v.ofLp j) ∧
+              (∀ (j : Fin 3), 0 ≤ w.ofLp j) ∧
+                u.ofLp (p 0) = 0 ∧
+                  v.ofLp (p 1) = 0 ∧
+                    w.ofLp (p 2) = 0 ∧
+                      dist x u + dist u v + dist v w + dist w y = dist x (GeodesicComplexity.Octahedron.imagePoint p y)
+GeodesicComplexity.Octahedron.exists_cost_chart :
+  ∃ U ends,
+    IsOpen U ∧
+      0 ∈ U ∧
+        ContinuousOn ends U ∧
+          ends 0 = (GeodesicComplexity.Octahedron.centre, GeodesicComplexity.Octahedron.centre) ∧
+            ∀ t ∈ U,
+              ∑ j, (ends t).1.ofLp j = √6 ∧
+                ∑ j, (ends t).2.ofLp j = √6 ∧
+                  (t 0 + t 1 + t 2 = t 3 + t 4 + t 5 →
+                    ∀ (i j : Fin 6),
+                      dist (ends t).1
+                              (GeodesicComplexity.Octahedron.imagePoint (GeodesicComplexity.Octahedron.orders i)
+                                (ends t).2) ^
+                            2 -
+                          dist (ends t).1
+                              (GeodesicComplexity.Octahedron.imagePoint (GeodesicComplexity.Octahedron.orders j)
+                                (ends t).2) ^
+                            2 =
+                        t i - t j)
+GeodesicComplexity.Octahedron.five_le_of_balanced_choices {m : ℕ} (U : Set (Fin 6 → ℝ)) (hU : IsOpen U) (h0 : 0 ∈ U)
+  (E : Fin m → Set (Fin 6 → ℝ)) (hE : ∀ x ∈ U, x 0 + x 1 + x 2 = x 3 + x 4 + x 5 → ∃ j, x ∈ E j)
+  (hmin :
+    ∀ x ∈ U,
+      x 0 + x 1 + x 2 = x 3 + x 4 + x 5 →
+        ∀ (j : Fin m),
+          x ∈ E j →
+            ∃ i W,
+              IsOpen W ∧
+                x ∈ W ∧ ∀ y ∈ W, y ∈ U → y 0 + y 1 + y 2 = y 3 + y 4 + y 5 → y ∈ E j → ∀ (k : Fin 6), y i ≤ y k) :
+  5 ≤ m
+GeodesicComplexity.Octahedron.five_le_of_timed_contacts.{u_1} {X : Type u_1} [MetricSpace X] {m : ℕ}
+  (U : Set (Fin 6 → ℝ)) (hU : IsOpen U) (h0 : 0 ∈ U) (ends : (Fin 6 → ℝ) → X × X) (he : ContinuousOn ends U)
+  (f : X → Fin 3 → ℝ) (hf : Continuous f) (orders : Fin 6 ≃ Equiv.Perm (Fin 3))
+  (hgeo :
+    ∀ x ∈ U,
+      ∀ (γ : GeodesicComplexity.GX X),
+        GeodesicComplexity.π γ = ends x →
+          GeodesicComplexity.Octahedron.Timed f ↑γ ∧
+            (∃ p, GeodesicComplexity.Octahedron.Contact f (↑γ) p) ∧
+              (x 0 + x 1 + x 2 = x 3 + x 4 + x 5 →
+                ∀ (i : Fin 6), GeodesicComplexity.Octahedron.Contact f (↑γ) (orders i) → ∀ (k : Fin 6), x i ≤ x k))
+  (E : Fin m → Set (X × X)) (hE : GeodesicComplexity.IsPartition E)
+  (σ : (j : Fin m) → GeodesicComplexity.GMPR X (E j)) : 5 ≤ m
+GeodesicComplexity.Octahedron.eventually_windows (p : Equiv.Perm (Fin 3)) :
+  ∀ᶠ (z : GeodesicComplexity.Octahedron.Vec × GeodesicComplexity.Octahedron.Vec) in
+    nhds (GeodesicComplexity.Octahedron.centre, GeodesicComplexity.Octahedron.centre),
+    ∀ (a b c : ↑unitInterval) (u v w : GeodesicComplexity.Octahedron.Vec),
+      u.ofLp (p 0) = 0 →
+        v.ofLp (p 1) = 0 →
+          w.ofLp (p 2) = 0 →
+            u = (AffineMap.lineMap z.1 (GeodesicComplexity.Octahedron.imagePoint p z.2)) ↑a →
+              GeodesicComplexity.Octahedron.bounce (p 0) v =
+                  (AffineMap.lineMap z.1 (GeodesicComplexity.Octahedron.imagePoint p z.2)) ↑b →
+                GeodesicComplexity.Octahedron.bounce (p 0) (GeodesicComplexity.Octahedron.bounce (p 1) w) =
+                    (AffineMap.lineMap z.1 (GeodesicComplexity.Octahedron.imagePoint p z.2)) ↑c →
+                  ↑a < 1 / 3 ∧ 1 / 3 < ↑b ∧ ↑b < 2 / 3 ∧ 2 / 3 < ↑c
+GeodesicComplexity.Octahedron.dist_le_image (x y : GeodesicComplexity.Octahedron.Surface)
+  (hx : ∀ (i : Fin 3), 0 ≤ (GeodesicComplexity.Octahedron.pos x).ofLp i)
+  (hy : ∀ (i : Fin 3), (GeodesicComplexity.Octahedron.pos y).ofLp i ≤ 0) (p : Equiv.Perm (Fin 3)) :
+  dist x y ≤
+    dist (GeodesicComplexity.Octahedron.fold x)
+      (GeodesicComplexity.Octahedron.imagePoint p (GeodesicComplexity.Octahedron.fold y))
+GeodesicComplexity.Octahedron.image_le_dist_of_contact (γ : GeodesicComplexity.GX GeodesicComplexity.Octahedron.Surface)
+  {p : Equiv.Perm (Fin 3)} (h : GeodesicComplexity.Octahedron.Contact GeodesicComplexity.Octahedron.coord (↑γ) p) :
+  dist (GeodesicComplexity.Octahedron.fold (↑γ 0))
+      (GeodesicComplexity.Octahedron.imagePoint p (GeodesicComplexity.Octahedron.fold (↑γ 1))) ≤
+    dist (↑γ 0) (↑γ 1)
+GeodesicComplexity.Octahedron.exists_short_order (x y : GeodesicComplexity.Octahedron.Surface) :
+  ∃ l,
+    l.Nodup ∧
+      (∀ (i : Fin 3), i ∈ l ↔ GeodesicComplexity.Octahedron.flips x y i) ∧
+        dist (GeodesicComplexity.Octahedron.fold x)
+            (GeodesicComplexity.Octahedron.unfoldList l (GeodesicComplexity.Octahedron.fold y)) ≤
+          dist x y
+GeodesicComplexity.Octahedron.exists_pattern_order
+  (x : GeodesicComplexity.Octahedron.Surface × GeodesicComplexity.Octahedron.Surface) :
+  ∃ l,
+    l.Nodup ∧
+      ∀ (y : GeodesicComplexity.Octahedron.Surface × GeodesicComplexity.Octahedron.Surface),
+        GeodesicComplexity.Octahedron.Pattern GeodesicComplexity.Octahedron.allOrders y x →
+          (∀ (i : Fin 3), i ∈ l ↔ GeodesicComplexity.Octahedron.flips y.1 y.2 i) ∧
+            GeodesicComplexity.Octahedron.cost l y ≤ dist y.1 y.2
+GeodesicComplexity.Octahedron.exists_sign_strata.{u_2} {ι : Type u_2} [Finite ι] (f : ι → MvPolynomial (Fin 4) ℝ) :
+  ∃ S,
+    GeodesicComplexity.IsPartition S ∧
+      (∀ (j : Fin 5), IsLocallyClosed (S j)) ∧
+        ∀ (j : Fin 5),
+          ∀ x ∈ S j,
+            ∀ᶠ (y : Fin 4 → ℝ) in nhdsWithin x (S j),
+              ∀ (i : ι),
+                ((MvPolynomial.eval y) (f i) = 0 ↔ (MvPolynomial.eval x) (f i) = 0) ∧
+                  ((MvPolynomial.eval y) (f i) ≤ 0 ↔ (MvPolynomial.eval x) (f i) ≤ 0)
+GeodesicComplexity.Octahedron.exists_cost_strata (L : Finset (List (Fin 3))) :
+  ∃ S,
+    GeodesicComplexity.IsPartition S ∧
+      (∀ (j : Fin 5), IsLocallyClosed (S j)) ∧
+        ∀ (j : Fin 5),
+          ∀ x ∈ S j,
+            ∀ᶠ (y : GeodesicComplexity.Octahedron.Surface × GeodesicComplexity.Octahedron.Surface) in
+              nhdsWithin x (S j),
+              (∀ (i : Fin 3),
+                  ((GeodesicComplexity.Octahedron.pos y.1).ofLp i < 0 ↔
+                      (GeodesicComplexity.Octahedron.pos x.1).ofLp i < 0) ∧
+                    ((GeodesicComplexity.Octahedron.pos y.1).ofLp i = 0 ↔
+                        (GeodesicComplexity.Octahedron.pos x.1).ofLp i = 0) ∧
+                      ((GeodesicComplexity.Octahedron.pos y.2).ofLp i < 0 ↔
+                          (GeodesicComplexity.Octahedron.pos x.2).ofLp i < 0) ∧
+                        ((GeodesicComplexity.Octahedron.pos y.2).ofLp i = 0 ↔
+                          (GeodesicComplexity.Octahedron.pos x.2).ofLp i = 0)) ∧
+                ∀ l ∈ L,
+                  ∀ k ∈ L,
+                    GeodesicComplexity.Octahedron.cost l y ≤ GeodesicComplexity.Octahedron.cost k y ↔
+                      GeodesicComplexity.Octahedron.cost l x ≤ GeodesicComplexity.Octahedron.cost k x
+GeodesicComplexity.Octahedron.firstCross_spec {i : Fin 3} {l : List (Fin 3)} {x y : GeodesicComplexity.Octahedron.Vec}
+  (hl : (i :: l).Nodup) (hx : ∀ (j : Fin 3), 0 ≤ x.ofLp j) (hy : ∀ (j : Fin 3), 0 ≤ y.ofLp j)
+  (hy' : ∀ j ∈ i :: l, 0 < y.ofLp j) (hs : ∑ j, x.ofLp j = ∑ j, y.ofLp j) :
+  (∀ (j : Fin 3), 0 ≤ (GeodesicComplexity.Octahedron.firstCross i l x y).ofLp j) ∧
+    ∑ j, (GeodesicComplexity.Octahedron.firstCross i l x y).ofLp j = ∑ j, x.ofLp j ∧
+      (GeodesicComplexity.Octahedron.firstCross i l x y).ofLp i = 0 ∧
+        dist x (GeodesicComplexity.Octahedron.firstCross i l x y) +
+            dist (GeodesicComplexity.Octahedron.firstCross i l x y) (GeodesicComplexity.Octahedron.unfoldList l y) =
+          dist x (GeodesicComplexity.Octahedron.unfoldList (i :: l) y)
+GeodesicComplexity.Octahedron.continuousAt_firstCross {i : Fin 3} {l : List (Fin 3)}
+  {x y : GeodesicComplexity.Octahedron.Vec} (hl : (i :: l).Nodup) (hx : ∀ (j : Fin 3), 0 ≤ x.ofLp j)
+  (hy : ∀ (j : Fin 3), 0 ≤ y.ofLp j) (hy' : ∀ j ∈ i :: l, 0 < y.ofLp j) :
+  ContinuousAt (fun z => GeodesicComplexity.Octahedron.firstCross i l z.1 z.2) (x, y)
+GeodesicComplexity.Octahedron.Chain.paths.{u_1} {T : Type u_1} [TopologicalSpace T]
+  {x y : T → GeodesicComplexity.Octahedron.Surface} {d : T → ℝ} (h : GeodesicComplexity.Octahedron.Chain y x d)
+  (hmin : ∀ (t : T), d t ≤ dist (x t) (y t)) : ∃ f, Continuous f ∧ ∀ (t : T), GeodesicComplexity.π (f t) = (x t, y t)
+GeodesicComplexity.Octahedron.dist_isLeast_cost (x y : GeodesicComplexity.Octahedron.Surface) :
+  IsLeast
+    {d |
+      ∃ l,
+        l.Nodup ∧
+          (∀ (i : Fin 3), i ∈ l ↔ GeodesicComplexity.Octahedron.flips x y i) ∧
+            d = GeodesicComplexity.Octahedron.cost l (x, y)}
+    (dist x y)
+GeodesicComplexity.Octahedron.pattern_planner
+  (z : GeodesicComplexity.Octahedron.Surface × GeodesicComplexity.Octahedron.Surface) :
+  Nonempty
+    (GeodesicComplexity.GMPR GeodesicComplexity.Octahedron.Surface
+      {q | GeodesicComplexity.Octahedron.Pattern GeodesicComplexity.Octahedron.allOrders q z})
+GeodesicComplexity.Octahedron.gc_le_of_patterns (L : Finset (List (Fin 3)))
+  (hs :
+    ∃ S,
+      GeodesicComplexity.IsPartition S ∧
+        (∀ (j : Fin 5), IsLocallyClosed (S j)) ∧
+          ∀ (j : Fin 5),
+            ∀ x ∈ S j,
+              ∀ᶠ (y : GeodesicComplexity.Octahedron.Surface × GeodesicComplexity.Octahedron.Surface) in
+                nhdsWithin x (S j), GeodesicComplexity.Octahedron.Pattern L y x)
+  (hg :
+    ∀ (x : GeodesicComplexity.Octahedron.Surface × GeodesicComplexity.Octahedron.Surface),
+      Nonempty
+        (GeodesicComplexity.GMPR GeodesicComplexity.Octahedron.Surface
+          {y | GeodesicComplexity.Octahedron.Pattern L y x})) :
+  GeodesicComplexity.GC GeodesicComplexity.Octahedron.Surface ≤ 4
+GeodesicComplexity.octahedron_planner_card {m : ℕ}
+  (E : Fin m → Set (GeodesicComplexity.Octahedron.Surface × GeodesicComplexity.Octahedron.Surface))
+  (hE : GeodesicComplexity.IsPartition E)
+  (σ : (j : Fin m) → GeodesicComplexity.GMPR GeodesicComplexity.Octahedron.Surface (E j)) : 5 ≤ m
+GeodesicComplexity.octahedron_GC_lower : 4 ≤ GeodesicComplexity.GC GeodesicComplexity.Octahedron.Surface
+GeodesicComplexity.octahedron_GC_upper : GeodesicComplexity.GC GeodesicComplexity.Octahedron.Surface ≤ 4
+GeodesicComplexity.theorem_1_1 : GeodesicComplexity.GC GeodesicComplexity.Octahedron.Surface = 4
 Replaying the paper's modules through Lean's kernel
-replaying GeodesicComplexity.Defs
-replaying GeodesicComplexity.FlatTorus
 replaying GeodesicComplexity.Lemma31
+replaying GeodesicComplexity.Defs
+replaying GeodesicComplexity.OctaBound
+replaying GeodesicComplexity.FlatTorus
+replaying GeodesicComplexity.OctaChart
+replaying GeodesicComplexity.OctaContacts
+replaying GeodesicComplexity.OctaConcat
+replaying GeodesicComplexity.OctaConvex
+replaying GeodesicComplexity.OctaFold
+replaying GeodesicComplexity.OctaGlue
+replaying GeodesicComplexity.OctaLower
+replaying GeodesicComplexity.OctaMin
+replaying GeodesicComplexity.OctaOpposite
+replaying GeodesicComplexity.OctaOptimal
+replaying GeodesicComplexity.OctaPlanner
+replaying GeodesicComplexity.OctaPolynomial
+replaying GeodesicComplexity.OctaPullback
+replaying GeodesicComplexity.OctaRealize
+replaying GeodesicComplexity.OctaReflection
+replaying GeodesicComplexity.OctaSegments
+replaying GeodesicComplexity.OctaStrata
+replaying GeodesicComplexity.OctaTimes
+replaying GeodesicComplexity.OctaSurface
+replaying GeodesicComplexity.OctaUpper
+replaying GeodesicComplexity.OctaWalk
 replaying GeodesicComplexity.Pruning
 replaying GeodesicComplexity.Relint
 replaying GeodesicComplexity.SimplexEmbedding
 replaying GeodesicComplexity.StarConvex
 replaying GeodesicComplexity.TetraBound
-replaying GeodesicComplexity.TetraConfiguration
 replaying GeodesicComplexity.TetraGeodesics
+replaying GeodesicComplexity.TetraConfiguration
 replaying GeodesicComplexity.TetraPlanner
 replaying GeodesicComplexity.Tetrahedron
 replaying GeodesicComplexity.Theorem21

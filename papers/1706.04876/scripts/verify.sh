@@ -32,6 +32,42 @@ lake env bash -eu -c '
 shared_modules=(
   TopComb.GromovHausdorff.Gluing
   TopComb.GromovHausdorff.RThickening
+  TopComb.Cohomology.DualityDirectedUnion
+  TopComb.Cohomology.DualityCochainSupports
+  TopComb.Cohomology.DualityMayerVietorisChains
+  TopComb.Cohomology.DualitySmallChains
+  TopComb.Cohomology.SimplicialRelativeCap
+  TopComb.Cohomology.SimplicialRelativeCapExcision
+  TopComb.Homotopy.SphereFibrationProjection
+  TopComb.Cohomology.CapBoundarySupports
+  TopComb.Cohomology.CapDualitySupports
+  TopComb.Cohomology.ComplementMayerVietorisCochains
+  TopComb.Cohomology.RelativeChainRestriction
+  TopComb.Cohomology.SingularComplementPairComparison
+  TopComb.Cohomology.SingularComplementSplit
+  TopComb.Cohomology.SingularComplementRepresentative
+  TopComb.Cohomology.RelativeExcisionChains
+  TopComb.Cohomology.CapMayerVietorisChains
+  TopComb.Cohomology.CapOnChainLift
+  TopComb.Cohomology.CapSplitRepresentative
+  TopComb.Cohomology.CapSingularCover
+  TopComb.Cohomology.DualityCoverRepresentative
+  TopComb.Cohomology.DualitySmallOverlap
+  TopComb.Cohomology.CapCoverComparison
+  TopComb.Cohomology.CapDualityMayerVietoris
+  TopComb.Cohomology.CapDualityMayerVietorisGlobal
+  TopComb.Cohomology.CapDualityConvexChart
+  TopComb.Cohomology.CapDualityOpenCover
+  TopComb.Cohomology.DualityOpenUnion
+  TopComb.Cohomology.MayerVietorisDirected
+  TopComb.Cohomology.PoincareDuality
+  TopComb.Cohomology.CompactSupportBoundaryExcision
+  TopComb.GroupTheory.DeterminantCocycle
+  TopComb.GroupTheory.InflationTwo
+  TopComb.GroupTheory.CentralExtensionCohomology
+  TopComb.Cohomology.DualityOverlapChains
+  TopComb.Cohomology.SmallPairExcision
+  TopComb.Convex.CATZero
   TopComb.MetricThickening.Complex
   TopComb.MetricThickening.Mass
   TopComb.MetricThickening.RealizationComplex
@@ -56,6 +92,48 @@ echo "Shared declarations and transitive axioms (SphereJoin audit)"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SphereJoin.lean
 echo "Shared declarations and transitive axioms (KarcherComparison audit)"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/KarcherComparison.lean
+echo "Shared declarations and transitive axioms (SimplicialRelativeCap audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SimplicialRelativeCap.lean
+echo "Shared declarations and transitive axioms (CapDualitySupports audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapDualitySupports.lean
+echo "Shared declarations and transitive axioms (ComplementMayerVietorisCochains audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/ComplementMayerVietorisCochains.lean
+echo "Shared declarations and transitive axioms (RelativeChainRestriction audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/RelativeChainRestriction.lean
+echo "Shared declarations and transitive axioms (SingularComplementPairComparison audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SingularComplementPairComparison.lean
+echo "Shared declarations and transitive axioms (DualityOverlapChains audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityOverlapChains.lean
+echo "Shared declarations and transitive axioms (CapOnChainLift audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapOnChainLift.lean
+echo "Shared declarations and transitive axioms (SingularComplementRepresentative audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SingularComplementRepresentative.lean
+echo "Shared declarations and transitive axioms (CapCoverComparison audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapCoverComparison.lean
+echo "Shared declarations and transitive axioms (DeterminantCocycle audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DeterminantCocycle.lean
+echo "Shared declarations and transitive axioms (CapDualityMayerVietoris audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapDualityMayerVietoris.lean
+echo "Shared declarations and transitive axioms (CapDualityConvexChart audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapDualityConvexChart.lean
+echo "Shared declarations and transitive axioms (CapDualityOpenCover audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CapDualityOpenCover.lean
+echo "Shared declarations and transitive axioms (DualityOpenUnion audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityOpenUnion.lean
+echo "Shared declarations and transitive axioms (PoincareDuality audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/PoincareDuality.lean
+echo "Shared declarations and transitive axioms (CentralExtensionCohomology audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CentralExtensionCohomology.lean
+echo "Shared declarations and transitive axioms (CATZero audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/CATZero.lean
+echo "Shared declarations and transitive axioms (DualityCochainSupports audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityCochainSupports.lean
+echo "Shared declarations and transitive axioms (DualityDirectedUnion audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityDirectedUnion.lean
+echo "Shared declarations and transitive axioms (DualityMayerVietorisChains audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualityMayerVietorisChains.lean
+echo "Shared declarations and transitive axioms (DualitySmallChains audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualitySmallChains.lean
 echo "Replaying the shared modules through Lean's kernel"
 printf '%s\n' "${shared_modules[@]}" |
   lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v

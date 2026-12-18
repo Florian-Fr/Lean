@@ -21,7 +21,43 @@ import TopComb.PLTop.FingerMove
 import TopComb.PLTop.Homotopy
 import TopComb.PLTop.Surgery.SAsm
 import TopComb.PLTop.Transfer
+import TopComb.PLTop.Whitney.Cells
+import TopComb.PLTop.Whitney.FBox
+import TopComb.PLTop.Whitney.FBoxEnds
+import TopComb.PLTop.Whitney.Slab
+import TopComb.PLTop.Whitney.RailTube
+import TopComb.PLTop.Whitney.RailCore
+import TopComb.PLTop.Whitney.RailLift
+import TopComb.PLTop.Whitney.RailMid
+import TopComb.PLTop.Whitney.FrameGeneric
+import TopComb.PLTop.Whitney.TubeAvoid
+import TopComb.PLTop.Whitney.PlanarAvoid
+import TopComb.PLTop.Whitney.MoveCont
+import TopComb.PLTop.Whitney.RailPieces
+import TopComb.PLTop.Whitney.CoreRails
+import TopComb.PLTop.Whitney.CoreInj
+import TopComb.PLTop.Whitney.RigidCore
+import TopComb.PLTop.Whitney.SlabArc
+import TopComb.PLTop.Whitney.CoreBad
+import TopComb.PLTop.Whitney.CoreAvoid
+import TopComb.PLTop.Whitney.CoreEnds
+import TopComb.PLTop.Whitney.InjPoint
+import TopComb.PLTop.Whitney.InjSweep
+import TopComb.PLTop.Whitney.InjParamsExist
+import TopComb.PLTop.Whitney.InjProof
+import TopComb.PLTop.Whitney.SweepMove
+import TopComb.PLTop.Whitney.MidIndep
+import TopComb.PLTop.Whitney.MidCols
+import TopComb.PLTop.Whitney.MidGeneric
+import TopComb.PLTop.Whitney.GenericCore
+import TopComb.PLTop.Whitney.InjGeneric
+import TopComb.PLTop.Whitney.InjStatement
 import TopComb.PLTop.Whitney.Proof
+import TopComb.PLTop.Whitney.SheetApprox
+import TopComb.PLTop.Whitney.GlobalMove
+import TopComb.PLTop.Whitney.Sweep
+import TopComb.PLTop.Whitney.ThinTube
+import TopComb.PLTop.Whitney.LocalMove
 import TopComb.RegNbhd.ArcBall
 import TopComb.RegNbhd.ConeNbhd
 import TopComb.RegNbhd.Input
@@ -425,6 +461,514 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 #guard_msgs in
 #print axioms TopComb.whitneyCone
 
+-- The injective Whitney move (statement) and the general facts on sweeps it uses.
+#check TopComb.WhitneyConeInj
+
+/-- info: 'TopComb.injOn_sweep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.injOn_sweep
+
+/--
+info: 'TopComb.exists_isOpen_injOn_of_locally' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.exists_isOpen_injOn_of_locally
+
+/-- info: 'TopComb.injOn_add_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.injOn_add_of_le
+
+/--
+info: 'TopComb.exists_injOn_thin_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.exists_injOn_thin_tube
+
+-- Building blocks of the injective Whitney move (track S3, milestones C1-C2): generic parameters
+-- by a dimension count, the box of `F` with wall-parallel linear slices.
+/--
+info: 'TopComb.exists_mem_forall_notMem_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.exists_mem_forall_notMem_image
+
+/--
+info: 'TopComb.WallBox.exists_wall_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.WallBox.exists_wall_box
+
+/--
+info: 'TopComb.WallBox.exists_straight_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.WallBox.exists_straight_path
+
+/-- info: 'TopComb.WallBox.exists_fbox' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.WallBox.exists_fbox
+
+-- Track S3, milestone C3: the end frames, the box of `F` with its affine ends, and the slab along
+-- `G` with a frame linear in the normal directions.
+/--
+info: 'TopComb.exists_end_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.exists_end_frame
+
+/--
+info: 'TopComb.InjMove.exists_fbox_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_fbox_ends
+
+/--
+info: 'TopComb.InjMove.exists_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_slab
+
+-- Track S3, milestone C4a: thin tubes over rail surfaces (exact secants, uniform margins).
+/--
+info: 'TopComb.InjMove.injOn_railTube' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.injOn_railTube
+
+-- Track S3, milestone C4b: the rails at the planar ends and on the slab band.
+/--
+info: 'TopComb.InjMove.planar_frameMap_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.planar_frameMap_eq_zero
+
+/--
+info: 'TopComb.InjMove.injOn_planarCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.injOn_planarCore
+
+/--
+info: 'TopComb.InjMove.slab_frameMap_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.slab_frameMap_eq_zero
+
+/--
+info: 'TopComb.InjMove.exists_secant_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_secant_of_mix
+
+/--
+info: 'TopComb.InjMove.margin_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.margin_of_mix
+
+-- Track S3, milestone C4c (first part): transversality of the core arc (in `exists_fbox`,
+-- `exists_fbox_ends`), generic injectivity of the core family, the `c`-rail leaving the plane.
+/--
+info: 'TopComb.InjMove.exists_bad_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_bad_injOn
+
+/--
+info: 'TopComb.InjMove.injOn_liftCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.injOn_liftCore
+
+/--
+info: 'TopComb.InjMove.lift_frameMap_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.lift_frameMap_eq_zero
+
+/--
+info: 'TopComb.InjMove.slab_rail_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.slab_rail_piece
+
+-- Track S3, milestone C4c (rest): the generic segment rail in the middle (the edges `σ = 0` and
+-- `σ = 2`, junctions with the lifted planar rail), common breakpoints of the rails.
+/--
+info: 'TopComb.InjMove.frameMap_eq_zero_of_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.frameMap_eq_zero_of_notMem
+
+/--
+info: 'TopComb.InjMove.frameMap_mix_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.frameMap_mix_eq_zero
+
+/--
+info: 'TopComb.InjMove.mix_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.mix_transverse
+
+/--
+info: 'TopComb.InjMove.dimH_image_lin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.dimH_image_lin_le
+
+/--
+info: 'TopComb.InjMove.exists_bad_rail' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_bad_rail
+
+/--
+info: 'TopComb.InjMove.junction_frameMap_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.junction_frameMap_eq_zero
+
+/--
+info: 'TopComb.InjMove.exists_bad_junction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_bad_junction
+
+/--
+info: 'TopComb.InjMove.exists_common_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_common_pieces
+
+/--
+info: 'TopComb.InjMove.slope_eq_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.slope_eq_of_local
+
+-- Track S3, milestone C5: generic frames over the core (column by column), independence of the
+-- two directions of the core for generic segment parameters.
+/--
+info: 'TopComb.InjMove.frameMap_eq_zero_of_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.frameMap_eq_zero_of_cols
+
+/--
+info: 'TopComb.InjMove.dimH_image_inv_lin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.dimH_image_inv_lin_le
+
+/--
+info: 'TopComb.InjMove.dimH_bad_col_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.dimH_bad_col_le
+
+/--
+info: 'TopComb.InjMove.exists_generic_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_generic_cols
+
+/--
+info: 'TopComb.InjMove.exists_bad_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_bad_indep
+
+-- Track S3, milestone C6 (general part): avoidance by the thin tube over the core, generic
+-- segment points off a Lipschitz family.
+/--
+info: 'TopComb.InjMove.exists_tube_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_tube_avoid
+
+/--
+info: 'TopComb.InjMove.exists_tube_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_tube_neg
+
+/--
+info: 'TopComb.InjMove.tube_eq_of_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.tube_eq_of_injOn
+
+/--
+info: 'TopComb.InjMove.dimH_bad_point_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.dimH_bad_point_le
+
+-- Track S3, milestone C6 (concrete part): the core near the planar ends meets the sheets only
+-- on the edge of `F` and on the `g`-line of the plane.
+/--
+info: 'TopComb.InjMove.planeTube_eq_fsheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.planeTube_eq_fsheet
+
+/--
+info: 'TopComb.InjMove.planeTube_eq_gsheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.planeTube_eq_gsheet
+
+/--
+info: 'TopComb.InjMove.planeLift_eq_gsheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.planeLift_eq_gsheet
+
+/--
+info: 'TopComb.InjMove.liftCore_eq_fsheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.liftCore_eq_fsheet
+
+/--
+info: 'TopComb.InjMove.liftCore_eq_gsheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.liftCore_eq_gsheet
+
+-- Track S3, milestone D: continuity of the moved sheet (invariance of domain).
+/--
+info: 'TopComb.InjMove.continuousOn_invFunOn_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.continuousOn_invFunOn_image
+
+/--
+info: 'TopComb.InjMove.continuousOn_moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.continuousOn_moved
+
+-- Track S3, milestone D: the concrete rails of the core with common breakpoints.
+/--
+info: 'TopComb.InjMove.exists_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_partition
+
+/--
+info: 'TopComb.InjMove.affOff_of_pl' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.affOff_of_pl
+
+/--
+info: 'TopComb.InjMove.exists_core_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_core_pieces
+
+-- Track S3, milestone D: generic independence of the two directions of the core in the middle.
+/--
+info: 'TopComb.InjMove.exists_bad_mid_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_bad_mid_indep
+
+-- Track S3, milestone D: generic columns on the strata of the core, generic points in a ball,
+-- the junction at the far end of the segment rail.
+/--
+info: 'TopComb.InjMove.exists_strata_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_strata_cols
+/--
+info: 'TopComb.InjMove.exists_mem_ball_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_mem_ball_notMem
+/--
+info: 'TopComb.InjMove.exists_bad_junction_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_bad_junction_shift
+
+-- Track S3, milestone D: the pointwise condition in the middle of the core, for generic segment
+-- parameters and frame columns.
+/--
+info: 'TopComb.InjMove.exists_generic_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_generic_mid
+
+-- Track S3, milestone D: injectivity of the core for a generic segment rail.
+/--
+info: 'TopComb.InjMove.exists_bad_core_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_bad_core_inj
+
+-- Track S3, milestone D: the rigid part of the core (global coordinates, slab and arc).
+/--
+info: 'TopComb.InjMove.injOn_globCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.injOn_globCore
+
+/--
+info: 'TopComb.InjMove.exists_bad_core_inj_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_bad_core_inj_slab
+
+-- Track S3, milestone D: the thin slab, the arc of `F`, bad parameters for the avoidance.
+/--
+info: 'TopComb.InjMove.exists_thin_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_thin_slab
+
+/--
+info: 'TopComb.InjMove.exists_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_sheet
+
+/--
+info: 'TopComb.InjMove.slab_eq_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.slab_eq_arc
+
+/--
+info: 'TopComb.InjMove.exists_bad_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_bad_lift
+
+/--
+info: 'TopComb.InjMove.exists_bad_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_bad_band
+
+-- Track S3, milestone D: the sweep (the moved sheet is continuous and injective).
+/--
+info: 'TopComb.InjMove.exists_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_sweep
+
+-- Track S3, milestone D: avoidance by the concrete core (generic segment rail, rigid part,
+-- thin tube off the points of `G`, the core near the cone).
+/--
+info: 'TopComb.InjMove.exists_bad_core_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_bad_core_avoid
+
+/--
+info: 'TopComb.InjMove.railW_near_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.railW_near_cone
+
+/--
+info: 'TopComb.InjMove.slab_mem_fset' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.slab_mem_fset
+
+/--
+info: 'TopComb.InjMove.exists_tube_avoid_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_tube_avoid_slab
+
+/--
+info: 'TopComb.InjMove.rigid_eq_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.rigid_eq_slab
+
+-- Track S3, milestone D: the pointwise condition of the thin tube over the whole core.
+/--
+info: 'TopComb.InjMove.end_frameMap_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.end_frameMap_eq_zero
+
+/--
+info: 'TopComb.InjMove.exists_lip_rails' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.exists_lip_rails
+
+/--
+info: 'TopComb.InjMove.InjParams.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.InjParams.pointwise
+
+-- Track S3, milestone D: the generic core with its injective thin tube, and the injective move
+-- from the data of the injective Whitney move.
+/--
+info: 'TopComb.InjMove.InjParams.exists_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.InjParams.exists_tube
+
+/--
+info: 'TopComb.InjMove.InjParams.near_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.InjParams.near_cone
+
+/--
+info: 'TopComb.InjMove.InjParams.exists_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.InjParams.exists_move
+
+/--
+info: 'TopComb.InjMove.InjSetup.exists_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.InjSetup.exists_params
+
+/--
+info: 'TopComb.InjMove.InjSetup.exists_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.InjMove.InjSetup.exists_move
+
+-- The Whitney move for two embedded cells (item 2 of 2107.09816 Thm 1.7(b), track S3), from the
+-- injective Whitney move; PL sublevel neighbourhoods.
+#check TopComb.WhitneyMoveCells
+
+/--
+info: 'TopComb.whitneyMoveCells_of_whitneyConeInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.whitneyMoveCells_of_whitneyConeInj
+
+/--
+info: 'TopComb.exists_pl_sublevel_nbhd' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.exists_pl_sublevel_nbhd
+
+-- The injective Whitney move and the Whitney move for two embedded cells, proved.
+/-- info: 'TopComb.whitneyConeInj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.whitneyConeInj
+
+/-- info: 'TopComb.whitneyMoveCells' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.whitneyMoveCells
+
 -- The surgery of a middle step of Thm. 6.1 from C1♭, and the use-site adapter (C5).
 #check TopComb.DisjData.StepPre.exists_surg
 #check TopComb.DisjData.StepPre.exists_adapt
@@ -450,3 +994,52 @@ arXiv:2612.02152, "[2609.10402, ...]"). -/
 /-- info: 'TopComb.exists_cells_of_chainOK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.exists_cells_of_chainOK
+
+-- Smooth to PL for the Whitney move of an immersion (2107.09816, Thm. 1.7(b), S3 item F).
+#check TopComb.norm_kuhnErr_sub_le
+#check TopComb.exists_pos_mul_le_norm_sub
+#check TopComb.exists_pl_sheet
+
+/-- info: 'TopComb.norm_kuhnErr_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.norm_kuhnErr_sub_le
+
+/-- info: 'TopComb.exists_pos_mul_le_norm_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_pos_mul_le_norm_sub
+
+/-- info: 'TopComb.exists_pl_sheet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_pl_sheet
+
+-- The Whitney moves of an immersion with Whitney pairs in chart form, from the PL move for
+-- cells `WhitneyMoveCellsIn` (a hypothesis).
+#check TopComb.exists_sep_perturbed
+#check TopComb.exists_move_of_whitneyChartPair
+#check TopComb.exists_injective_of_whitneyChartPairs
+
+/-- info: 'TopComb.exists_sep_perturbed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_sep_perturbed
+
+/-- info: 'TopComb.exists_move_of_whitneyChartPair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_move_of_whitneyChartPair
+
+/-- info: 'TopComb.exists_injective_of_whitneyChartPairs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_injective_of_whitneyChartPairs
+
+-- The PL move for cells inside a neighbourhood of the cone, proved.
+#check TopComb.whitneyMoveCellsIn
+
+/--
+info: 'TopComb.whitneyMoveCellsIn_of_whitneyConeInj' depends on axioms: [propext, Classical.choice,
+Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.whitneyMoveCellsIn_of_whitneyConeInj
+
+/-- info: 'TopComb.whitneyMoveCellsIn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.whitneyMoveCellsIn

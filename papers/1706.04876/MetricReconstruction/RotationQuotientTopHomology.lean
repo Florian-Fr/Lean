@@ -45,8 +45,8 @@ local instance (n : ℕ) : CompactSpace (SimplexRotationQuotient n) := by
 
 /-- For `n ≥ 3`, the integral orientation obtained by extending one local orientation by
 transport. The first homology vanishes, so transport around any loop is trivial. -/
-private def rotationQuotientOrientation (n : ℕ) (hn : 3 ≤ n) :
-    HomologicalOrientation (SimplexRotationQuotient n) (RotationModel n)
+def rotationQuotientOrientation (n : ℕ) (hn : 3 ≤ n) :
+    HomologicalOrientation (SimplexRotationQuotient n) (EuclideanSpace ℝ (Fin ((n + 1).choose 2)))
       ((n + 1).choose 2) := by
   let X := SimplexRotationQuotient n
   let E := RotationModel n
@@ -126,7 +126,7 @@ def rotationQuotientTopHomologyLinearEquiv (n : ℕ) :
     let H := (singularHomologyFunctor (ModuleCat.{0} ℤ) d) ⋙ (evaluation _ _).obj X
     let e := (H.mapIso (ULift.moduleEquiv (R := ℤ) (M := ℤ)).symm.toModuleIso).toLinearEquiv
     let o := rotationQuotientOrientation (n + 3) (by omega)
-    exact e.trans (o.fundamentalClassEquiv (by simp [RotationModel])).symm
+    exact e.trans (o.fundamentalClassEquiv (by simp)).symm
 
 /-- The top integral homology of the critical geodesic thickening is infinite cyclic
 for every `n ≥ 1`. -/

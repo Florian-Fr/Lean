@@ -62,13 +62,22 @@ private theorem perfect_of_kernel_pair {G H : Type*} [Group G] [Group H]
 
 private abbrev Q (n : ℕ) := realCliffordForm (n + 1) 0
 
-private def spinProjection (n : ℕ) [NeZero (n + 1)] :
+/-- The compact Spin covering written in matrix coordinates. -/
+def spinProjection (n : ℕ) [NeZero (n + 1)] :
     realCliffordSpinGroupZero (n + 1) →ₜ* Rotation n :=
   ((QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm (n + 1)).symm :
     QuadraticMap.specialOrthogonalGroup (Q n) →ₜ* Rotation n).comp
     (realCliffordSpinProjectionZero (n + 1))
 
-private abbrev SpinSimplexGroup (n : ℕ) [NeZero (n + 1)] :
+/-- Applying the matrix-to-quadratic-form equivalence recovers the Clifford vector action. -/
+theorem spinProjection_toSpecialOrthogonal (n : ℕ) [NeZero (n + 1)]
+    (s : realCliffordSpinGroupZero (n + 1)) :
+    QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm (n + 1)
+      (spinProjection n s) = spinToSpecialOrthogonal (realCliffordForm (n + 1) 0) s := by
+  simp [spinProjection]
+
+/-- The inverse image of the simplex rotation group under the Spin covering. -/
+abbrev SpinSimplexGroup (n : ℕ) [NeZero (n + 1)] :
     Subgroup (realCliffordSpinGroupZero (n + 1)) :=
   (simplexRotationGroup n).comap (spinProjection n).toMonoidHom
 
@@ -164,7 +173,9 @@ private theorem spinReflectionPair_sq_of_isOrtho {n : ℕ}
       simp only [mul_neg, neg_mul, mul_assoc]
     _ = _ := by rw [ι_sq_scalar, ι_sq_scalar, hv, hw, map_one, one_mul, spinGroup.coe_negOne]
 
-private def doubleSwap {n : ℕ} {a b c d : Vertices n} (hab : a ≠ b) (hcd : c ≠ d) :
+/-- An even permutation obtained by multiplying two transpositions. -/
+@[expose]
+def doubleSwap {n : ℕ} {a b c d : Vertices n} (hab : a ≠ b) (hcd : c ≠ d) :
     alternatingGroup (Vertices n) :=
   ⟨Equiv.swap a b * Equiv.swap c d, by
     rw [Equiv.Perm.mem_alternatingGroup, map_mul, Equiv.Perm.sign_swap hab,
@@ -210,13 +221,21 @@ private theorem spinProjection_edgePair {n : ℕ} [NeZero (n + 1)]
   rw [← toEuclideanLin_frameMatrix] at h
   exact h
 
-private def spinSimplexProjection (n : ℕ) [NeZero (n + 1)] :
+/-- The Spin covering restricted to the inverse image of the simplex rotation group. -/
+@[expose]
+def spinSimplexProjection (n : ℕ) [NeZero (n + 1)] :
     SpinSimplexGroup n →* simplexRotationGroup n where
   toFun x := ⟨spinProjection n x.val, x.property⟩
   map_one' := Subtype.ext (map_one (spinProjection n))
   map_mul' x y := Subtype.ext (map_mul (spinProjection n) x.val y.val)
 
-private theorem spinProjection_surjective (n : ℕ) [NeZero (n + 1)] :
+/-- The restricted Spin projection has the same underlying map as the full projection. -/
+theorem coe_spinSimplexProjection_apply (n : ℕ) [NeZero (n + 1)] (s : SpinSimplexGroup n) :
+    (spinSimplexProjection n s : Rotation n) = spinProjection n s.val :=
+  rfl
+
+/-- The compact Spin projection onto the rotation group is surjective. -/
+theorem spinProjection_surjective (n : ℕ) [NeZero (n + 1)] :
     Function.Surjective (spinProjection n) := by
   have hs : Function.Surjective (realCliffordSpinProjectionZero (n + 1)) := by
     rw [coe_realCliffordSpinProjectionZero]
@@ -224,19 +243,58 @@ private theorem spinProjection_surjective (n : ℕ) [NeZero (n + 1)] :
   exact
     (QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm (n + 1)).symm.surjective.comp hs
 
-private theorem spinSimplexProjection_surjective (n : ℕ) [NeZero (n + 1)] :
+/-- Every simplex rotation has a lift to the binary simplex group. -/
+theorem spinSimplexProjection_surjective (n : ℕ) [NeZero (n + 1)] :
     Function.Surjective (spinSimplexProjection n) := by
   intro y
   obtain ⟨x, hx⟩ := spinProjection_surjective n y.val
   exact ⟨⟨x, by change spinProjection n x ∈ simplexRotationGroup n; rw [hx]; exact y.property⟩,
     Subtype.ext hx⟩
 
-private def spinSimplexNegOne (n : ℕ) [NeZero (n + 1)] : SpinSimplexGroup n :=
+/-- The scalar `-1` in the binary simplex group. -/
+def spinSimplexNegOne (n : ℕ) [NeZero (n + 1)] : SpinSimplexGroup n :=
   ⟨spinGroup.negOne (Q n) (nondegenerate_realCliffordForm (n + 1) 0).ne_zero, by
     change spinProjection n (spinGroup.negOne (Q n) _) ∈ simplexRotationGroup n
     simp [spinProjection]⟩
 
-private theorem mem_ker_spinSimplexProjection {n : ℕ} [NeZero (n + 1)]
+/-- The scalar `-1` of the binary simplex group has square one. -/
+theorem spinSimplexNegOne_sq (n : ℕ) [NeZero (n + 1)] : spinSimplexNegOne n ^ 2 = 1 := by
+  apply Subtype.ext
+  exact (pow_two _).trans (spinGroup.negOne_mul_self _ _)
+
+/-- The scalar `-1` of the binary simplex group differs from the identity. -/
+theorem spinSimplexNegOne_ne_one (n : ℕ) [NeZero (n + 1)]
+    [Nontrivial (Fin (n + 1) → ℝ)] : spinSimplexNegOne n ≠ 1 :=
+  fun h => spinGroup.negOne_ne_one _ _ (congrArg Subtype.val h)
+
+/-- Every Spin lift of the product of two disjoint vertex transpositions squares to the
+nontrivial element of the Spin kernel. -/
+theorem spinSimplex_sq_of_projection_doubleSwap {n : ℕ} [NeZero (n + 1)]
+    [Nontrivial (Fin (n + 1) → ℝ)] {a b c d : Vertices n} (hab : a ≠ b) (hcd : c ≠ d)
+    (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (x : SpinSimplexGroup n)
+    (hx : spinProjection n x.val = alternatingRotation n (doubleSwap hab hcd)) :
+    x ^ 2 = spinSimplexNegOne n := by
+  let y := spinReflectionPair (Q n) (unitEdge a b) (unitEdge c d)
+    (spinForm_unitEdge a b hab) (spinForm_unitEdge c d hcd)
+  have hy : y ^ 2 = (spinSimplexNegOne n).val :=
+    spinReflectionPair_sq_of_isOrtho _ _ (unitEdge_disjoint_ortho hac had hbc hbd)
+  have hxy : spinProjection n x.val = spinProjection n y :=
+    hx.trans (spinProjection_edgePair hab hcd).symm
+  have hxy' : spinToSpecialOrthogonal (Q n) x.val = spinToSpecialOrthogonal (Q n) y := by
+    simpa only [spinProjection_toSpecialOrthogonal] using
+      congrArg (QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm (n + 1)) hxy
+  apply Subtype.ext
+  change x.val ^ 2 = (spinSimplexNegOne n).val
+  rcases eq_or_eq_negOne_mul_of_spinToSpecialOrthogonal_eq _ (nondegenerate_realCliffordForm _ 0)
+    x.val y hxy' with h | h
+  · exact (congrArg (· ^ 2) h).trans hy
+  · rw [h, ← hy]
+    apply Subtype.ext
+    simp only [pow_two, Submonoid.coe_mul, spinGroup.coe_negOne, neg_one_mul, neg_mul_neg]
+
+/-- The kernel of the binary simplex projection consists of the two central lifts
+of the identity rotation. -/
+theorem mem_ker_spinSimplexProjection {n : ℕ} [NeZero (n + 1)]
     [Nontrivial (Fin (n + 1) → ℝ)] (x : SpinSimplexGroup n)
     (hx : x ∈ (spinSimplexProjection n).ker) :
     x = 1 ∨ x = spinSimplexNegOne n := by
@@ -250,7 +308,8 @@ private theorem mem_ker_spinSimplexProjection {n : ℕ} [NeZero (n + 1)]
   · exact Or.inl (Subtype.ext hx)
   · exact Or.inr (Subtype.ext hx)
 
-private theorem commutator_spinSimplexGroup (n : ℕ) [NeZero (n + 1)]
+/-- The binary simplex group is perfect in sphere dimensions at least three. -/
+theorem commutator_spinSimplexGroup (n : ℕ) [NeZero (n + 1)]
     [Nontrivial (Fin (n + 1) → ℝ)] (hn : 3 ≤ n) :
     commutator (SpinSimplexGroup n) = ⊤ := by
   let a : Vertices n := ⟨0, by omega⟩
@@ -284,7 +343,8 @@ private theorem commutator_spinSimplexGroup (n : ℕ) [NeZero (n + 1)]
   · exact Subtype.ext (spinReflectionPair_sq_of_isOrtho _ _
       (unitEdge_disjoint_ortho hac had hbc hbd))
 
-private theorem finite_spinSimplexGroup (n : ℕ) [NeZero (n + 1)] :
+/-- The binary simplex subgroup of the compact Spin group is finite. -/
+theorem finite_spinSimplexGroup (n : ℕ) [NeZero (n + 1)] :
     (SpinSimplexGroup n : Set (realCliffordSpinGroupZero (n + 1))).Finite := by
   let d := realCliffordSpinDoubleCoverZero (n + 1)
   let : Finite d.rightHom.ker := Set.finite_coe_iff.mpr (by
@@ -305,7 +365,8 @@ private theorem finite_spinSimplexGroup (n : ℕ) [NeZero (n + 1)] :
   ext x
   simp [SpinSimplexGroup]
 
-private theorem spinSimplexQuotientCovering (n : ℕ) [NeZero (n + 1)] :
+/-- The Spin group covers the simplex rotation quotient with right deck action by the binary simplex group. -/
+theorem spinSimplexQuotientCovering (n : ℕ) [NeZero (n + 1)] :
     IsQuotientCoveringMap ((QuotientGroup.mk : Rotation n → SimplexRotationQuotient n) ∘
       spinProjection n) (SpinSimplexGroup n).op := by
   have hquot : Topology.IsQuotientMap (spinProjection n) :=
