@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Spaces.StaircaseAction · TopComb</title>
+<meta name="description" content="Lean module TopComb.Spaces.StaircaseAction of TopComb. The deleted staircase complex as a free simplicial complex. The vertices are the tuples of pairwise distinct vertices of the simplex.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Spaces.StaircaseAction/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Spaces.StaircaseAction">
+<meta property="og:description" content="Lean module TopComb.Spaces.StaircaseAction of TopComb. The deleted staircase complex as a free simplicial complex. The vertices are the tuples of pairwise distinct vertices of the simplex.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Spaces.StaircaseAction/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Spaces.StaircaseAction">
+<meta name="twitter:description" content="Lean module TopComb.Spaces.StaircaseAction of TopComb. The deleted staircase complex as a free simplicial complex. The vertices are the tuples of pairwise distinct vertices of the simplex.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">StaircaseAction</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The deleted staircase complex as a free simplicial complex</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>The vertices are the tuples of pairwise distinct vertices of the simplex. A face is a staircase chain with pairwise disjoint coordinate projections. Permutation of the rows acts freely on the geometric realization, and <code>Theta</code> gives an equivariant continuous map from the deleted product to this realization.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Spaces.StaircaseAction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Spaces/StaircaseAction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-4962fbc26c44ee42">
+<h3><a href="#d-4962fbc26c44ee42">TopComb.Staircase.Vertex</a></h3>
+<p>A vertex of the deleted staircase complex.</p><pre class="source" tabindex="0"><code>abbrev Vertex (r N : ℕ) := {w : Fin r → Fin (N + 1) // Function.Injective w}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Spaces/StaircaseAction.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1d54ff72af21ae3">
+<h3><a href="#d-a1d54ff72af21ae3">TopComb.Staircase.Vertex.toTuple</a></h3>
+<p>The inclusion of deleted staircase vertices into the set of all tuples.</p><pre class="source" tabindex="0"><code>abbrev Vertex.toTuple (r N : ℕ) : Vertex r N ↪ (Fin r → Fin (N + 1)) :=
+  Function.Embedding.subtype _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Spaces/StaircaseAction.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d10e6b9021c93699">
+<h3><a href="#d-d10e6b9021c93699">TopComb.Staircase.complex</a></h3>
+<p>The deletion condition ensures that the entire vertex set consists of valid singletons.</p><pre class="source" tabindex="0"><code>def complex (r N : ℕ) : AbstractSimplicialComplex (Vertex r N) where
+  faces := {σ | IsFace (σ.map (Vertex.toTuple r N))}
+  isRelLowerSet_faces := by
+    intro σ hσ
+    exact ⟨Finset.map_nonempty.mp hσ.1, fun _ hτ hne =&gt;
+      hσ.mono (Finset.map_subset_map.mpr hτ) hne.map⟩
+  singleton_mem w := by
+    change IsFace (({w} : Finset (Vertex r N)).map (Vertex.toTuple r N))
+    rw [Finset.map_singleton]
+    refine ⟨singleton_nonempty _, ?_, ?_⟩
+    · intro u hu v hv
+      rw [mem_singleton.mp hu, mem_singleton.mp hv]
+      exact Or.inl le_rfl
+    · intro i j hij
+      simp [proj, w.2.ne hij]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Spaces/StaircaseAction.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8275546740fef14">
+<h3><a href="#d-a8275546740fef14">TopComb.Staircase.isFreeAction_complex_realization</a></h3>
+<p>Permuting rows acts freely on the realization of the deleted staircase complex.</p><pre class="source" tabindex="0"><code>theorem isFreeAction_complex_realization (r N : ℕ) :
+    IsFreeAction (Equiv.Perm (Fin r)) (complex r N).Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Spaces/StaircaseAction.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/AKSDeletedProduct.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e9ff387120e884ae">
+<h3><a href="#d-e9ff387120e884ae">TopComb.Staircase.complex_dimension_le</a></h3>
+<p>The deleted staircase complex has dimension at most <code>N + 1 - r</code>.</p><pre class="source" tabindex="0"><code>theorem complex_dimension_le (r N : ℕ) :
+    (complex r N).dimension ≤ ((N + 1 - r : ℕ) : WithBot ℕ∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Spaces/StaircaseAction.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/AKSDeletedProduct.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fd2284fcc95363aa">
+<h3><a href="#d-fd2284fcc95363aa">TopComb.Staircase.thetaRealization</a></h3>
+<p>The point of the deleted staircase realization with barycentric coordinates <code>Theta</code>.</p><pre class="source" tabindex="0"><code>def thetaRealization (hr : 0 &lt; r) (x : X r N k) : (complex r N).Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Spaces/StaircaseAction.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd7bcbcd919e7c14">
+<h3><a href="#d-bd7bcbcd919e7c14">TopComb.Staircase.continuous_thetaRealization</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_thetaRealization (hr : 0 &lt; r) :
+    Continuous (thetaRealization (N := N) (k := k) hr)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Spaces/StaircaseAction.lean#L117">Source · L117 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/AKSDeletedProduct.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-41120fdf36323bd7">
+<h3><a href="#d-41120fdf36323bd7">TopComb.Staircase.thetaRealization_tupAct</a></h3>
+<pre class="source" tabindex="0"><code>theorem thetaRealization_tupAct (hr : 0 &lt; r) (π : Equiv.Perm (Fin r)) (x : X r N k) :
+    thetaRealization hr ⟨tupAct π x.1, tupAct_mem_X π x.2⟩ = π • thetaRealization hr x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Spaces/StaircaseAction.lean#L122">Source · L122 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/AKSDeletedProduct.lean#L101">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../papers/2511.07636/">Quantifying discontinuity</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Spaces.Basic/">TopComb.Spaces.Basic</a><a class="ref" href="../../modules/TopComb.Spaces.Staircase/">TopComb.Spaces.Staircase</a><a class="ref" href="../../modules/PaperLib.Topology.BorsukUlam.SimplicialDold/">PaperLib.Topology.BorsukUlam.SimplicialDold</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/QuantifyingDiscontinuity.ThickeningExtension/">QuantifyingDiscontinuity.ThickeningExtension</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

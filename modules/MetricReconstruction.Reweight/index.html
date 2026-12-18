@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.Reweight · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.Reweight of the formalization of Metric reconstruction (arXiv:1706.04876). Reweighting finite probability laws. Multiplying the masses by a nonnegative function and normalizing gives a law on a subset of the original support.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.Reweight/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.Reweight">
+<meta property="og:description" content="Lean module MetricReconstruction.Reweight of the formalization of Metric reconstruction (arXiv:1706.04876). Reweighting finite probability laws. Multiplying the masses by a nonnegative function and normalizing gives a law on a subset of the original support.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.Reweight/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.Reweight">
+<meta name="twitter:description" content="Lean module MetricReconstruction.Reweight of the formalization of Metric reconstruction (arXiv:1706.04876). Reweighting finite probability laws. Multiplying the masses by a nonnegative function and normalizing gives a law on a subset of the original support.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Reweight</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>Reweighting finite probability laws</h1>
+
+<p>Multiplying the masses by a nonnegative function and normalizing gives a law on a subset of the original support. To compare two reweightings, lift both to a coupling of the original laws and compare the lifted weights on their common finite support.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.Reweight</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/Reweight.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d776c3aa539e5e69">
+<h3><a href="#d-d776c3aa539e5e69">TopComb.FiniteProbability.reweight</a></h3>
+<p>Multiply the masses by a nonnegative weight function and normalize.</p><pre class="source" tabindex="0"><code>def reweight (μ : FiniteProbability X) (w : X → ℝ) (hw : ∀ x, 0 ≤ w x)
+    (hZ : 0 &lt; μ.linearExt w) : FiniteProbability X := by
+  classical
+  refine ⟨⟨Finsupp.onFinset μ.weights.support (fun x =&gt; μ.weights x * w x / μ.linearExt w)
+      (fun x hx =&gt; Finsupp.mem_support_iff.mpr (fun h =&gt; hx (by simp [h]))),
+    fun x =&gt; div_nonneg (mul_nonneg (μ.nonneg x) (hw x)) hZ.le, ?_⟩⟩
+  change (Finsupp.onFinset _ _ _).sum (fun (_ : X) t =&gt; t) = 1
+  rw [Finsupp.sum_onFinset _ _ _ _ (by simp), ← Finset.sum_div]
+  exact div_self hZ.ne&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/Reweight.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0cf639e40b0072cf">
+<h3><a href="#d-0cf639e40b0072cf">TopComb.FiniteProbability.weights_reweight</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem weights_reweight (μ : FiniteProbability X) (w : X → ℝ)
+    (hw : ∀ x, 0 ≤ w x) (hZ : 0 &lt; μ.linearExt w) (x : X) :
+    (μ.reweight w hw hZ).weights x = μ.weights x * w x / μ.linearExt w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/Reweight.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-28f5883e82fc0d49">
+<h3><a href="#d-28f5883e82fc0d49">TopComb.FiniteProbability.support_reweight_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem support_reweight_subset (μ : FiniteProbability X) (w : X → ℝ)
+    (hw : ∀ x, 0 ≤ w x) (hZ : 0 &lt; μ.linearExt w) :
+    (μ.reweight w hw hZ).weights.support ⊆ μ.weights.support</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/Reweight.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1872a7ec2a02647">
+<h3><a href="#d-b1872a7ec2a02647">TopComb.FiniteProbability.pos_of_mem_support_reweight</a></h3>
+<pre class="source" tabindex="0"><code>theorem pos_of_mem_support_reweight {μ : FiniteProbability X} {w : X → ℝ}
+    {hw : ∀ x, 0 ≤ w x} {hZ : 0 &lt; μ.linearExt w} {x : X}
+    (hx : x ∈ (μ.reweight w hw hZ).weights.support) : 0 &lt; w x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/Reweight.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb678454dd41c305">
+<h3><a href="#d-bb678454dd41c305">TopComb.FiniteProbability.linearExt_reweight</a></h3>
+<pre class="source" tabindex="0"><code>theorem linearExt_reweight (μ : FiniteProbability X) (w f : X → ℝ)
+    (hw : ∀ x, 0 ≤ w x) (hZ : 0 &lt; μ.linearExt w) :
+    (μ.reweight w hw hZ).linearExt f = μ.linearExt (fun x =&gt; w x * f x) / μ.linearExt w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/Reweight.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0005519e5a791ae4">
+<h3><a href="#d-0005519e5a791ae4">TopComb.FiniteProbability.map_reweight</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_reweight (f : X → Y) (μ : FiniteProbability X) (w : Y → ℝ)
+    (hw : ∀ y, 0 ≤ w y) (hZ : 0 &lt; (μ.map f).linearExt w) :
+    (μ.reweight (w ∘ f) (fun x =&gt; hw (f x)) (linearExt_map w f μ ▸ hZ)).map f =
+      (μ.map f).reweight w hw hZ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/Reweight.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab9daa74b8a75c13">
+<h3><a href="#d-ab9daa74b8a75c13">TopComb.FiniteProbability.dist_reweight_le_of_coupling_on_support</a></h3>
+<p>Comparison of normalized reweightings using only bounds on the two supports.</p><pre class="source" tabindex="0"><code>theorem dist_reweight_le_of_coupling_on_support {μ ν : FiniteProbability X} (π : Coupling μ ν)
+    {w v : X → ℝ} (hw : ∀ x, 0 ≤ w x) (hv : ∀ x, 0 ≤ v x)
+    (hμ : 0 &lt; μ.linearExt w) (hν : 0 &lt; ν.linearExt v)
+    {D M a L : ℝ} (hD0 : 0 ≤ D)
+    (hD : ∀ x ∈ μ.weights.support, ∀ y ∈ μ.weights.support, dist x y ≤ D)
+    (hD&#39; : ∀ x ∈ ν.weights.support, ∀ y ∈ ν.weights.support, dist x y ≤ D)
+    (hM : ∀ x ∈ μ.weights.support, w x ≤ M)
+    (h : ∀ x ∈ μ.weights.support, ∀ y ∈ ν.weights.support, |w x - v y| ≤ a + L * dist x y) :
+    dist (μ.reweight w hw hμ) (ν.reweight v hv hν) ≤
+      (M * π.cost + 2 * D * (a + L * π.cost)) / μ.linearExt w</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-ab9daa74b8a75c13/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/Reweight.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L2308">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-567ec859c4911adc">
+<h3><a href="#d-567ec859c4911adc">TopComb.FiniteProbability.dist_reweight_le_of_coupling</a></h3>
+<p>Comparison of two normalized reweightings using a coupling of the original laws.</p><pre class="source" tabindex="0"><code>theorem dist_reweight_le_of_coupling {μ ν : FiniteProbability X} (π : Coupling μ ν)
+    {w v : X → ℝ} (hw : ∀ x, 0 ≤ w x) (hv : ∀ x, 0 ≤ v x)
+    (hμ : 0 &lt; μ.linearExt w) (hν : 0 &lt; ν.linearExt v)
+    {D M a L : ℝ} (hD : ∀ x y : X, dist x y ≤ D) (hD0 : 0 ≤ D)
+    (hM : ∀ x, w x ≤ M)
+    (h : ∀ x y, |w x - v y| ≤ a + L * dist x y) :
+    dist (μ.reweight w hw hμ) (ν.reweight v hv hν) ≤
+      (M * π.cost + 2 * D * (a + L * π.cost)) / μ.linearExt w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/Reweight.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-959553d0a461ffaf">
+<h3><a href="#d-959553d0a461ffaf">TopComb.FiniteProbability.continuous_reweight_of_uniformVariation</a></h3>
+<p>Reweighting depends continuously on a law with bounded support diameter and on weights that vary locally uniformly, provided the normalizing integral is positive.</p><pre class="source" tabindex="0"><code>theorem continuous_reweight_of_uniformVariation {Z : Type*} [TopologicalSpace Z]
+    (μ : Z → FiniteProbability X) (hμ : Continuous μ)
+    {D M : ℝ} (hD : 0 ≤ D) (hM : 0 ≤ M)
+    (hdiam : ∀ z, ∀ a ∈ (μ z).weights.support, ∀ b ∈ (μ z).weights.support, dist a b ≤ D)
+    (w : Z → X → ℝ) (hw : ∀ z x, 0 ≤ w z x) (hwb : ∀ z x, w z x ≤ M)
+    (hc : ∀ z, Continuous (w z))
+    (hvariation : ∀ z η, 0 &lt; η → ∀ᶠ z&#39; in 𝓝 z, ∀ x, |w z x - w z&#39; x| ≤ η)
+    (hpos : ∀ z, 0 &lt; (μ z).linearExt (w z)) :
+    Continuous (fun z =&gt; (μ z).reweight (w z) (hw z) (hpos z))</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-959553d0a461ffaf/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/Reweight.lean#L218">Source · L218 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L2317">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MetricThickening.Complex/">TopComb.MetricThickening.Complex</a><a class="ref" href="../../modules/TopComb.MetricThickening.CommonSupport/">TopComb.MetricThickening.CommonSupport</a><a class="ref" href="../../modules/TopComb.MetricThickening.Continuity/">TopComb.MetricThickening.Continuity</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.LatschevGeneralMetric/">MetricReconstruction.LatschevGeneralMetric</a><a class="ref" href="../../modules/MetricReconstruction.SphereReweight/">MetricReconstruction.SphereReweight</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

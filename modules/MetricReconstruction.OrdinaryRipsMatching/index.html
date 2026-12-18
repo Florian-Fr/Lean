@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.OrdinaryRipsMatching · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.OrdinaryRipsMatching of the formalization of Metric reconstruction (arXiv:1706.04876). Homology of simplicial complexes joined by matching edges. When two layers with vanishing first homology are joined by matching …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.OrdinaryRipsMatching/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.OrdinaryRipsMatching">
+<meta property="og:description" content="Lean module MetricReconstruction.OrdinaryRipsMatching of the formalization of Metric reconstruction (arXiv:1706.04876). Homology of simplicial complexes joined by matching edges. When two layers with vanishing first homology are joined by matching …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.OrdinaryRipsMatching/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.OrdinaryRipsMatching">
+<meta name="twitter:description" content="Lean module MetricReconstruction.OrdinaryRipsMatching of the formalization of Metric reconstruction (arXiv:1706.04876). Homology of simplicial complexes joined by matching edges. When two layers with vanishing first homology are joined by matching …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">OrdinaryRipsMatching</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>Homology of simplicial complexes joined by matching edges</h1>
+
+<p>When two layers with vanishing first homology are joined by matching edges, a cycle is determined modulo boundaries by its coefficients on the matching edges. Their signed sum is zero. Fixing one edge gives a free basis indexed by the other edges.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.OrdinaryRipsMatching</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/OrdinaryRipsMatching.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-77e6fd9fa720a996">
+<h3><a href="#d-77e6fd9fa720a996">MetricReconstruction.ordinaryRipsSideFaces</a></h3>
+<p>Faces whose vertices all lie on one side of a vertex coloring.</p><pre class="source" tabindex="0"><code>def ordinaryRipsSideFaces (K : AbstractSimplicialComplex α) (side : α → Bool) (v : Bool) :
+    Set (Finset α) :=
+  cxFaces K ∩ {s | ∀ x ∈ s, side x = v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/OrdinaryRipsMatching.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c713f78c6107f01c">
+<h3><a href="#d-c713f78c6107f01c">MetricReconstruction.ordinaryRipsMatchingH1</a></h3>
+<p>The first integral homology of two layers joined by matching edges. Each layer has vanishing first homology, and each matching endpoint is joined to its layer's baseline endpoint. The resulting homology is free on the matching edges other than the baseline.</p><pre class="source" tabindex="0"><code>def ordinaryRipsMatchingH1 (K : AbstractSimplicialComplex α) (side : α → Bool)
+    (a b : ι → α) (i₀ : ι)
+    (ha : ∀ i, side (a i) = false) (hb : ∀ i, side (b i) = true)
+    (hinj : Function.Injective a)
+    (hedge : ∀ i, ({a i, b i} : Finset α) ∈ K)
+    (hleft : ∀ i, a i ≠ a i₀ → ({a i, a i₀} : Finset α) ∈ K)
+    (hright : ∀ i, b i ≠ b i₀ → ({b i, b i₀} : Finset α) ∈ K)
+    (hmixed : ∀ s ∈ K, (∃ x ∈ s, side x = false) → (∃ x ∈ s, side x = true) →
+      ∃ i, s = {a i, b i})
+    (hzero : ∀ v, HZero ℤ (ordinaryRipsSideFaces K side v) 1) :
+    ((TauCeti.singularChains ℤ).obj (TopCat.of K.Realization)).homology 1 ≃ₗ[ℤ]
+      ({i // i ≠ i₀} →₀ ℤ)</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-c713f78c6107f01c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/OrdinaryRipsMatching.lean#L189">Source · L189 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L1696">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4790400acc13238c">
+<h3><a href="#d-4790400acc13238c">MetricReconstruction.ordinaryRipsSideFaces_hZero_succ_of_contractible</a></h3>
+<p>Vanishing for a monochromatic layer follows from contractibility of its induced subcomplex. The two chain presentations differ only in the vertex type.</p><pre class="source" tabindex="0"><code>theorem ordinaryRipsSideFaces_hZero_succ_of_contractible (K : AbstractSimplicialComplex α)
+    (side : α → Bool) (v : Bool) (m : ℕ)
+    [ContractibleSpace (K.restrict {x | side x = v}).Realization] :
+    HZero ℤ (ordinaryRipsSideFaces K side v) (m + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/OrdinaryRipsMatching.lean#L333">Source · L333 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67f7135061b54b59">
+<h3><a href="#d-67f7135061b54b59">MetricReconstruction.ordinaryRipsSideFaces_hZero_of_contractible</a></h3>
+<p>The first simplicial homology of a monochromatic layer is zero when its induced subcomplex is contractible.</p><pre class="source" tabindex="0"><code>theorem ordinaryRipsSideFaces_hZero_of_contractible (K : AbstractSimplicialComplex α)
+    (side : α → Bool) (v : Bool) [ContractibleSpace (K.restrict {x | side x = v}).Realization] :
+    HZero ℤ (ordinaryRipsSideFaces K side v) 1</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-67f7135061b54b59/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/OrdinaryRipsMatching.lean#L418">Source · L418 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L1705">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0a1f3f5602561ed4">
+<h3><a href="#d-0a1f3f5602561ed4">MetricReconstruction.ordinaryRipsMatchingHigherHomology</a></h3>
+<p>In degrees at least two, if every simplex has only one color and each layer's homology vanishes in that degree, the singular homology of the entire complex vanishes there.</p><pre class="source" tabindex="0"><code>theorem ordinaryRipsMatchingHigherHomology (K : AbstractSimplicialComplex α) (side : α → Bool)
+    (n : ℕ)
+    (hpure : ∀ s ∈ K, s.card = n + 3 →
+      (∀ x ∈ s, side x = false) ∨ (∀ x ∈ s, side x = true))
+    (hzero : ∀ v, HZero ℤ (ordinaryRipsSideFaces K side v) (n + 2)) :
+    Limits.IsZero (((TauCeti.singularChains ℤ).obj (TopCat.of K.Realization)).homology (n + 2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/OrdinaryRipsMatching.lean#L425">Source · L425 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-356e49477b97edcc">
+<h3><a href="#d-356e49477b97edcc">MetricReconstruction.nonzeroIccEquivIoc</a></h3>
+<p>Removing zero from <code>[0, 1]</code> gives the half-open interval <code>(0, 1]</code>.</p><pre class="source" tabindex="0"><code>def nonzeroIccEquivIoc :
+    {i : Set.Icc (0 : ℝ) 1 // i ≠ (⟨0, le_rfl, zero_le_one⟩ : Set.Icc (0 : ℝ) 1)} ≃
+      Set.Ioc (0 : ℝ) 1 where
+  toFun i := ⟨i.1, lt_of_le_of_ne i.1.2.1 (fun h =&gt; i.2 (Subtype.ext h.symm)), i.1.2.2⟩
+  invFun i := ⟨⟨i.1, i.2.1.le, i.2.2⟩, fun h =&gt; i.2.1.ne&#39; (congrArg Subtype.val h)⟩
+  left_inv := fun _ =&gt; rfl
+  right_inv := fun _ =&gt; rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/OrdinaryRipsMatching.lean#L443">Source · L443 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Simplicial.OrientedChains/">TopComb.Simplicial.OrientedChains</a><a class="ref" href="../../modules/TopComb.Simplicial.Homology.Join/">TopComb.Simplicial.Homology.Join</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Restriction</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.Contractible</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.OrdinaryRipsC1/">MetricReconstruction.OrdinaryRipsC1</a><a class="ref" href="../../modules/MetricReconstruction.OrdinaryRipsC2/">MetricReconstruction.OrdinaryRipsC2</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

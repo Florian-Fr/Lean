@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Simplicial.EdgePathTree · TopComb</title>
+<meta name="description" content="Lean module TopComb.Simplicial.EdgePathTree of TopComb. Path systems along a tree, cocycles from potentials, propagation of loop identities. Tools for computing the edge-path group K.EdgePathGroup v₀ of an abstract simplicial complex from an …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Simplicial.EdgePathTree/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Simplicial.EdgePathTree">
+<meta property="og:description" content="Lean module TopComb.Simplicial.EdgePathTree of TopComb. Path systems along a tree, cocycles from potentials, propagation of loop identities. Tools for computing the edge-path group K.EdgePathGroup v₀ of an abstract simplicial complex from an …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Simplicial.EdgePathTree/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Simplicial.EdgePathTree">
+<meta name="twitter:description" content="Lean module TopComb.Simplicial.EdgePathTree of TopComb. Path systems along a tree, cocycles from potentials, propagation of loop identities. Tools for computing the edge-path group K.EdgePathGroup v₀ of an abstract simplicial complex from an …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">EdgePathTree</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Path systems along a tree, cocycles from potentials, propagation of loop identities</h1>
+<div class="chips"><a href="../../topics/pl-topology/" class="method">Combinatorial and PL topology</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>Tools for computing the edge-path group <code>K.EdgePathGroup v₀</code> of an abstract simplicial complex from an explicit spanning tree and explicit cocycles. The declarations are in the namespace <code>TopComb</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Simplicial.EdgePathTree</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9b17b7ccf6b53d6b">
+<h3><a href="#d-9b17b7ccf6b53d6b">TopComb.IsParentTree</a></h3>
+<p>A tree on the vertices given by a parent function <code>par</code> and a depth <code>d</code>: the parent of <code>a ≠ v₀</code> is a neighbour one level closer to <code>v₀</code>, and <code>v₀</code> is the only vertex of depth <code>0</code>.</p><pre class="source" tabindex="0"><code>structure IsParentTree (v₀ : ι) (par : ι → ι) (d : ι → ℕ) : Prop where
+   
+  isEdge : ∀ a, a ≠ v₀ → K.IsEdge (par a) a
+   
+  depth : ∀ a, a ≠ v₀ → d (par a) + 1 = d a
+   
+  depth_base : d v₀ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06547ba63ae3b14b">
+<h3><a href="#d-06547ba63ae3b14b">TopComb.parentPathAux</a></h3>
+<p>The tree path from <code>v₀</code> to <code>a</code>, by recursion on the depth <code>n = d a</code>.</p><pre class="source" tabindex="0"><code>noncomputable def parentPathAux (hT : IsParentTree K v₀ par d) :
+    ∀ (n : ℕ) (a : ι), d a = n → K.EdgePath v₀ a
+  | 0, a, hn =&gt; by
+    classical
+    exact if h : a = v₀ then h ▸ .nil else absurd (hT.depth a h) (by omega)
+  | n + 1, a, hn =&gt;
+    have hne : a ≠ v₀ := fun e =&gt; by rw [e, hT.depth_base] at hn; omega
+    (parentPathAux hT n (par a) (by have := hT.depth a hne; omega)).append
+      (.cons (hT.isEdge a hne) .nil)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e11791bf6cb58ba">
+<h3><a href="#d-8e11791bf6cb58ba">TopComb.parentPathAux_base</a></h3>
+<pre class="source" tabindex="0"><code>theorem parentPathAux_base (hT : IsParentTree K v₀ par d) (n : ℕ) (hn : d v₀ = n) :
+    parentPathAux hT n v₀ hn = .nil</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-70c3546fc17b6c5b">
+<h3><a href="#d-70c3546fc17b6c5b">TopComb.parentPathAux_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem parentPathAux_eq (hT : IsParentTree K v₀ par d) {a : ι} (hne : a ≠ v₀) (n : ℕ)
+    (hn : d a = n) :
+    parentPathAux hT n a hn = (parentPathAux hT (d (par a)) (par a) rfl).append
+      (.cons (hT.isEdge a hne) .nil)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4bcf7feec3562e63">
+<h3><a href="#d-4bcf7feec3562e63">TopComb.IsParentTree.reachable</a></h3>
+<p>Every vertex is reachable from <code>v₀</code> along the tree.</p><pre class="source" tabindex="0"><code>theorem IsParentTree.reachable (hT : IsParentTree K v₀ par d) (a : ι) : EdgeReachable K v₀ a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5712f6912e0d153">
+<h3><a href="#d-f5712f6912e0d153">TopComb.parentPathSystem</a></h3>
+<p>The path system of a tree given by a parent function.</p><pre class="source" tabindex="0"><code>noncomputable def parentPathSystem (hT : IsParentTree K v₀ par d) : EdgePathSystem K v₀ where
+  path a _ := parentPathAux hT _ a rfl
+  path_base := parentPathAux_base hT _ _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7675f076b5dc1e69">
+<h3><a href="#d-7675f076b5dc1e69">TopComb.parentPathSystem_path</a></h3>
+<pre class="source" tabindex="0"><code>theorem parentPathSystem_path (hT : IsParentTree K v₀ par d) {a : ι} (hne : a ≠ v₀)
+    (ha : EdgeReachable K v₀ a) :
+    (parentPathSystem hT).path a ha =
+      ((parentPathSystem hT).path (par a) (hT.reachable _)).append
+        (.cons (hT.isEdge a hne) .nil)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a2e7c79e7d9afc7a">
+<h3><a href="#d-a2e7c79e7d9afc7a">TopComb.parentPathSystem_elem_par</a></h3>
+<p>The loop of a tree edge <code>par a → a</code> is trivial.</p><pre class="source" tabindex="0"><code>theorem parentPathSystem_elem_par (hT : IsParentTree K v₀ par d) {a : ι} (hne : a ≠ v₀)
+    (ha : EdgeReachable K v₀ (par a)) (h : K.IsEdge (par a) a) :
+    (parentPathSystem hT).elem ha h = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/PresentationR4.lean#L80">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4d9955ffcf39c47b">
+<h3><a href="#d-4d9955ffcf39c47b">TopComb.edgeCocycleProd_parentPath</a></h3>
+<p>The product of a cocycle along a tree path is trivial if the cocycle is trivial on tree edges.</p><pre class="source" tabindex="0"><code>theorem edgeCocycleProd_parentPath {G : Type*} [Group G] (w : ι → ι → G)
+    (hT : IsParentTree K v₀ par d) (hw : ∀ b, b ≠ v₀ → w (par b) b = 1) (a : ι)
+    (ha : EdgeReachable K v₀ a) :
+    edgeCocycleProd w ((parentPathSystem hT).path a ha) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L103">Source · L103 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/PresentationR4.lean#L87">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5dd47018577a71f6">
+<h3><a href="#d-5dd47018577a71f6">TopComb.isEdgeCocycle_of_potential</a></h3>
+<p>A function <code>w</code> is a cocycle if every face lies in a face <code>σ</code> of a family <code>M</code> on which <code>w</code> is a coboundary: <code>w x y = (p x)⁻¹ * p y</code> for <code>x, y ∈ σ</code>.</p><pre class="source" tabindex="0"><code>theorem isEdgeCocycle_of_potential {G : Type*} [Group G] {w : ι → ι → G} (M : Set (Finset ι))
+    (hM : ∀ τ ∈ K, ∃ σ ∈ M, τ ⊆ σ)
+    (hpot : ∀ σ ∈ M, ∃ p : ι → G, ∀ x ∈ σ, ∀ y ∈ σ, w x y = (p x)⁻¹ * p y) :
+    IsEdgeCocycle K w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/PresentationR4.lean#L94">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-48d104dabd208e0f">
+<h3><a href="#d-48d104dabd208e0f">TopComb.EdgePathSystem.elem_eq_of_elem_eq</a></h3>
+<p>If <code>elem</code> agrees with <code>φ ∘ w</code> on the edges <code>ab</code> and <code>bc</code> of a triangle on which <code>w</code> is a cocycle, then it agrees on <code>ac</code>.</p><pre class="source" tabindex="0"><code>theorem elem_eq_of_elem_eq {G : Type*} [Group G] (φ : G →* K.EdgePathGroup v₀) (w : ι → ι → G)
+    {a b c : ι} (ht : K.IsTriangle a b c) (hw : w a b * w b c = w a c)
+    (ha : EdgeReachable K v₀ a) (hab : K.IsEdge a b) (hbc : K.IsEdge b c) (hac : K.IsEdge a c)
+    (h₁ : P.elem ha hab = φ (w a b)) (h₂ : P.elem (ha.of_isEdge hab) hbc = φ (w b c)) :
+    P.elem ha hac = φ (w a c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/PresentationR4.lean#L101">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c9619acb6b04eada">
+<h3><a href="#d-c9619acb6b04eada">TopComb.EdgePathSystem.elem_eq_symm</a></h3>
+<p>The reverse edge: if <code>elem</code> agrees with <code>φ ∘ w</code> on <code>ab</code> and <code>w b a = (w a b)⁻¹</code>, it agrees on <code>ba</code>.</p><pre class="source" tabindex="0"><code>theorem elem_eq_symm {G : Type*} [Group G] (φ : G →* K.EdgePathGroup v₀) (w : ι → ι → G)
+    {a b : ι} (ha : EdgeReachable K v₀ a) (hab : K.IsEdge a b) (hw : w b a = (w a b)⁻¹)
+    (h : P.elem ha hab = φ (w a b)) : P.elem (ha.of_isEdge hab) hab.symm = φ (w b a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59b7cb4644db7d81">
+<h3><a href="#d-59b7cb4644db7d81">TopComb.EdgePathSystem.elem_congr</a></h3>
+<p><code>elem</code> does not depend on the proofs of reachability and of the edge.</p><pre class="source" tabindex="0"><code>theorem elem_congr {a b : ι} (ha ha&#39; : EdgeReachable K v₀ a) (h h&#39; : K.IsEdge a b) :
+    P.elem ha h = P.elem ha&#39; h&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8719312a659fda62">
+<h3><a href="#d-8719312a659fda62">TopComb.map_edgeCocycleProd</a></h3>
+<p>Products of a cocycle commute with homomorphisms.</p><pre class="source" tabindex="0"><code>theorem map_edgeCocycleProd {G H : Type*} [Group G] [Group H] (φ : G →* H) (w : ι → ι → G)
+    {a b : ι} (p : K.EdgePath a b) :
+    φ (edgeCocycleProd w p) = edgeCocycleProd (fun x y =&gt; φ (w x y)) p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Simplicial/EdgePathTree.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../papers/1602.04131/">On homotopy types of Euclidean Rips complexes</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Simplicial.EdgePathCocycle/">TopComb.Simplicial.EdgePathCocycle</a><span class="ref muted">Mathlib.Tactic.Group</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Simplicial.PresentationComplex/">TopComb.Simplicial.PresentationComplex</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

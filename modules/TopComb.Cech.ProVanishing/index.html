@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cech.ProVanishing · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cech.ProVanishing of TopComb. Restrictions of simplicial pairs and eventual vanishing over coverings. Tools for the inductive step of Theorem III.7.13 (Bredon, *Introduction to Compact Transformation Groups*, p. 146): the proof …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cech.ProVanishing/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cech.ProVanishing">
+<meta property="og:description" content="Lean module TopComb.Cech.ProVanishing of TopComb. Restrictions of simplicial pairs and eventual vanishing over coverings. Tools for the inductive step of Theorem III.7.13 (Bredon, *Introduction to Compact Transformation Groups*, p. 146): the proof …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cech.ProVanishing/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cech.ProVanishing">
+<meta name="twitter:description" content="Lean module TopComb.Cech.ProVanishing of TopComb. Restrictions of simplicial pairs and eventual vanishing over coverings. Tools for the inductive step of Theorem III.7.13 (Bredon, *Introduction to Compact Transformation Groups*, p. 146): the proof …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ProVanishing</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Restrictions of simplicial pairs and eventual vanishing over coverings</h1>
+<div class="chips"><a href="../../topics/dold-volovikov-ozaydin/" class="method">Dold, Volovikov and Özaydin</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>Tools for the inductive step of Theorem III.7.13 (Bredon, *Introduction to Compact Transformation Groups*, p. 146): the proof of Theorem III.5.5 (p. 132) for <code>p</code>-groups uses unions of fixed point sets whose pairwise intersections are a single fixed point set.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cech.ProVanishing</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d69331762d4adce6">
+<h3><a href="#d-d69331762d4adce6">TopComb.Smith.restrictMap</a></h3>
+<p>The restriction of a simplicial map <code>K|S → K'|S'</code>, for a simplicial map <code>f</code> with <code>f(S) ⊆ S'</code>.</p><pre class="source" tabindex="0"><code>def restrictMap :
+    PreAbstractSimplicialComplex.SimplicialMap (K.restrict S).toPreAbstractSimplicialComplex
+      (K&#39;.restrict S&#39;).toPreAbstractSimplicialComplex where
+  toFun v := ⟨f v.1, hS v.1 v.2⟩
+  map_face&#39; s hs := by
+    rw [mem_toPreAbstractSimplicialComplex, mem_restrict_iff_image] at hs ⊢
+    have he : (s.image fun v : S =&gt; (⟨f v.1, hS v.1 v.2⟩ : S&#39;)).image Subtype.val =
+        (s.image Subtype.val).image f := by
+      rw [Finset.image_image, Finset.image_image]
+      rfl
+    rw [he]
+    exact f.map_face hs</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L18">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bdbe9061e7b8e76a">
+<h3><a href="#d-bdbe9061e7b8e76a">TopComb.Smith.restrictMap_apply_coe</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictMap_apply_coe (v : S) : (restrictMap f hS v : κ) = f v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9f17cd070eec7103">
+<h3><a href="#d-9f17cd070eec7103">TopComb.Smith.restrictMap_mapsTo</a></h3>
+<p>The restriction sends <code>L|S</code> into <code>L'|S'</code> when <code>f</code> sends <code>L</code> into <code>L'</code>.</p><pre class="source" tabindex="0"><code>theorem restrictMap_mapsTo {L : PreAbstractSimplicialComplex ι}
+    {L&#39; : PreAbstractSimplicialComplex κ} (hf : ∀ ⦃s : Finset ι⦄, s ∈ L → s.image f ∈ L&#39;) :
+    ∀ ⦃s : Finset S⦄, s ∈ L.restrict S → s.image (restrictMap f hS) ∈ L&#39;.restrict S&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L80">Source · L80 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L28">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-717d419f995b2ebe">
+<h3><a href="#d-717d419f995b2ebe">TopComb.Smith.RelChain.map_eq_of_forall_eq</a></h3>
+<p>Simplicial maps that agree on the vertices induce the same chain maps.</p><pre class="source" tabindex="0"><code>theorem RelChain.map_eq_of_forall_eq
+    (f g : PreAbstractSimplicialComplex.SimplicialMap K.toPreAbstractSimplicialComplex
+      K&#39;.toPreAbstractSimplicialComplex) (hfg : ∀ v, f v = g v)
+    (hf : ∀ ⦃s : Finset ι⦄, s ∈ L → s.image f ∈ L&#39;)
+    (hg : ∀ ⦃s : Finset ι⦄, s ∈ L → s.image g ∈ L&#39;) :
+    RelChain.map R f hf n = RelChain.map R g hg n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L33">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-101a989559003db5">
+<h3><a href="#d-101a989559003db5">TopComb.Smith.le_sup_restrictSubcomplex</a></h3>
+<p><code>L ≤ L ∪ K|S</code>.</p><pre class="source" tabindex="0"><code>theorem le_sup_restrictSubcomplex : L ≤ L ⊔ restrictSubcomplex K S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L118">Source · L118 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L38">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9fa58cab24f463ad">
+<h3><a href="#d-9fa58cab24f463ad">TopComb.Smith.restrictChainMap_mem_tripleChains</a></h3>
+<p>The chains of <code>(K|S, L|S)</code> lie on the cells of <code>L ∪ K|S</code>.</p><pre class="source" tabindex="0"><code>theorem restrictChainMap_mem_tripleChains (x : RelChain (K.restrict S) (L.restrict S) R n) :
+    restrictChainMap S R n x ∈ tripleChains (K := K) (L := L) R (L ⊔ restrictSubcomplex K S) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L124">Source · L124 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L43">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6384ab7be3c211ea">
+<h3><a href="#d-6384ab7be3c211ea">TopComb.Smith.suppIn_of_mem_tripleChains</a></h3>
+<p>The chains of <code>(K, L)</code> on the cells of <code>L ∪ K|S</code> are supported in <code>S</code>.</p><pre class="source" tabindex="0"><code>theorem suppIn_of_mem_tripleChains {y : RelChain K L R n}
+    (hy : y ∈ tripleChains (K := K) (L := L) R (L ⊔ restrictSubcomplex K S) n) : SuppIn S y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L132">Source · L132 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L48">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fd1df040f3398b42">
+<h3><a href="#d-fd1df040f3398b42">TopComb.Smith.restrictTripleMap</a></h3>
+<p>Excision for full subcomplexes: the chain map <code>C(K|S, L|S) → C(L ∪ K|S, L)</code>.</p><pre class="source" tabindex="0"><code>def restrictTripleMap :
+    relChainComplex (K.restrict S) (L.restrict S) R ⟶
+      tripleChainComplex K R (le_sup_restrictSubcomplex K L S) :=
+  ChainComplex.ofHom
+    (fun n =&gt; ModuleCat.ofHom ((restrictChainMap S R n).codRestrict _
+      restrictChainMap_mem_tripleChains))
+    fun n =&gt; by
+      rw [tripleChainComplex_d, relChainComplex_d]
+      apply ModuleCat.hom_ext
+      refine LinearMap.ext fun x =&gt; Subtype.ext ?_
+      exact boundary_restrictChainMap S x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L142">Source · L142 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4e8499b3ab068eb6">
+<h3><a href="#d-4e8499b3ab068eb6">TopComb.Smith.restrictTripleMap_comp_tripleInclusion</a></h3>
+<p>The excision map followed by the inclusion into <code>C(K, L)</code> is the map of the inclusion <code>K|S → K</code>.</p><pre class="source" tabindex="0"><code>theorem restrictTripleMap_comp_tripleInclusion :
+    restrictTripleMap K L S R ≫ tripleInclusion R (le_sup_restrictSubcomplex K L S) =
+      relChainComplexMap R (restrictIncl K S) (restrictIncl_mapsTo S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L58">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a8c521ee0ccfed6e">
+<h3><a href="#d-a8c521ee0ccfed6e">TopComb.Smith.sup_restrictSubcomplex_mapsTo</a></h3>
+<p><code>f</code> sends <code>L ∪ K|S</code> into <code>L₂ ∪ K₂|S₂</code>.</p><pre class="source" tabindex="0"><code>theorem sup_restrictSubcomplex_mapsTo :
+    ∀ ⦃s : Finset ι⦄, s ∈ L ⊔ restrictSubcomplex K S →
+      s.image f ∈ L₂ ⊔ restrictSubcomplex K₂ S₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L187">Source · L187 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L68">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fb3e7b1df9476a7a">
+<h3><a href="#d-fb3e7b1df9476a7a">TopComb.Smith.restrictTripleMap_naturality</a></h3>
+<p>Naturality of the excision map.</p><pre class="source" tabindex="0"><code>theorem restrictTripleMap_naturality :
+    restrictTripleMap K L S R ≫ tripleChainMap R hf (sup_restrictSubcomplex_mapsTo f hf hS)
+        (le_sup_restrictSubcomplex K L S) (le_sup_restrictSubcomplex K₂ L₂ S₂) =
+      relChainComplexMap R (restrictMap f hS) (restrictMap_mapsTo f hS hf) ≫
+        restrictTripleMap K₂ L₂ S₂ R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L198">Source · L198 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L73">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f4922434c92a4225">
+<h3><a href="#d-f4922434c92a4225">TopComb.Smith.restrictProj</a></h3>
+<p>The restriction of chains <code>C_n(K, L) → C_n(K|S, L|S)</code>: the part on the cells with vertices in <code>S</code>.</p><pre class="source" tabindex="0"><code>def restrictProj (S : Set ι) (n : ℕ) :
+    RelChain K L R n →ₗ[R] RelChain (K.restrict S) (L.restrict S) R n :=
+  Finsupp.lcomapDomain (restrictRelCell S) (restrictRelCell_injective S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L233">Source · L233 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L78">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e770be957cd43b54">
+<h3><a href="#d-e770be957cd43b54">TopComb.Smith.restrictProj_restrictChainMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictProj_restrictChainMap (S : Set ι)
+    (x : RelChain (K.restrict S) (L.restrict S) R n) :
+    restrictProj R S n (restrictChainMap S R n x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L237">Source · L237 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L83">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fe3c0328c9d087a0">
+<h3><a href="#d-fe3c0328c9d087a0">TopComb.Smith.restrictChainMap_restrictProj</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictChainMap_restrictProj {S : Set ι} {y : RelChain K L R n} (hy : SuppIn S y) :
+    restrictChainMap S R n (restrictProj R S n y) = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L245">Source · L245 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L88">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bf70d3e9c57703fc">
+<h3><a href="#d-bf70d3e9c57703fc">TopComb.Smith.restrictProj_eq_zero</a></h3>
+<p>The restriction to <code>S</code> of a chain with no cell inside <code>S</code> vanishes.</p><pre class="source" tabindex="0"><code>theorem restrictProj_eq_zero {S : Set ι} {y : RelChain K L R n}
+    (hy : ∀ c ∈ y.support, ¬ (↑c.cell.1.1 : Set ι) ⊆ S) : restrictProj R S n y = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L252">Source · L252 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5c55839e3514f6a3">
+<h3><a href="#d-5c55839e3514f6a3">TopComb.Smith.boundary_restrictProj</a></h3>
+<p>The restriction to <code>W j</code> commutes with the boundary.</p><pre class="source" tabindex="0"><code>theorem boundary_restrictProj (j : J) (x : RelChain K L R (n + 1)) :
+    RelChain.boundary R n (restrictProj R (W j) (n + 1) x) =
+      restrictProj R (W j) n (RelChain.boundary R n x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L268">Source · L268 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L98">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-84ca758895db85c2">
+<h3><a href="#d-84ca758895db85c2">TopComb.Smith.sum_restrictChainMap_restrictProj</a></h3>
+<p>Every chain of <code>(K, L)</code> is the sum of its parts on the <code>K|W j</code>.</p><pre class="source" tabindex="0"><code>theorem sum_restrictChainMap_restrictProj [Fintype J] (x : RelChain K L R n) :
+    ∑ j, restrictChainMap (W j) R n (restrictProj R (W j) n x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L300">Source · L300 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L103">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d05571973efd09b3">
+<h3><a href="#d-d05571973efd09b3">TopComb.Smith.restrictProjChainMap</a></h3>
+<p>The restriction to <code>W j</code> as a chain map <code>C(K, L) → C(K|W j, L|W j)</code>.</p><pre class="source" tabindex="0"><code>def restrictProjChainMap (j : J) :
+    relChainComplex K L R ⟶ relChainComplex (K.restrict (W j)) (L.restrict (W j)) R :=
+  ChainComplex.ofHom (fun n =&gt; ModuleCat.ofHom (restrictProj R (W j) n)) fun n =&gt; by
+    rw [relChainComplex_d, relChainComplex_d]
+    apply ModuleCat.hom_ext
+    exact LinearMap.ext fun x =&gt; boundary_restrictProj hW hWW j x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L323">Source · L323 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L108">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ecba6073c0a3440a">
+<h3><a href="#d-ecba6073c0a3440a">TopComb.Smith.sum_restrictProjChainMap_comp</a></h3>
+<p><code>C(K, L)</code> is the direct sum of the <code>C(K|W j, L|W j)</code>: the sum over <code>j</code> of the restriction to <code>W j</code> followed by the inclusion is the identity.</p><pre class="source" tabindex="0"><code>theorem sum_restrictProjChainMap_comp [Fintype J] :
+    ∑ j, restrictProjChainMap W hW hWW j ≫
+        relChainComplexMap R (restrictIncl K (W j)) (restrictIncl_mapsTo (W j)) = 𝟙 _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L333">Source · L333 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L113">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e3ecdd5e2f2f38c9">
+<h3><a href="#d-e3ecdd5e2f2f38c9">TopComb.Smith.eq_zero_of_forall_restrict</a></h3>
+<p>A class of <code>H(K, L)</code> vanishing on every <code>K|W j</code> vanishes.</p><pre class="source" tabindex="0"><code>theorem eq_zero_of_forall_restrict {R : Type v} [CommRing R] [Fintype J]
+    (M : ModuleCat.{max u v} R) (x : relCohomology K L R M n)
+    (h : ∀ j, (cohomologyMap (relChainComplexMap R (restrictIncl K (W j))
+      (restrictIncl_mapsTo (W j))) M n).hom x = 0) : x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L350">Source · L350 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L118">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-869c7b723e4800bb">
+<h3><a href="#d-869c7b723e4800bb">TopComb.Smith.relChainComplexMap_comm</a></h3>
+<p>Commuting squares of simplicial maps of pairs give commuting squares of chain maps.</p><pre class="source" tabindex="0"><code>theorem relChainComplexMap_comm (R : Type v) [Ring R] :
+    relChainComplexMap R f₁ hf₁ ≫ relChainComplexMap R g₁ hg₁ =
+      relChainComplexMap R f₂ hf₂ ≫ relChainComplexMap R g₂ hg₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L385">Source · L385 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L123">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f5eb1311d6150b32">
+<h3><a href="#d-f5eb1311d6150b32">TopComb.Smith.cohomologyMap_relChainComplexMap_comm_apply</a></h3>
+<p>Commuting squares of simplicial maps of pairs give commuting squares in cohomology, elementwise: <code>f₁^* g₁^* = f₂^* g₂^*</code>.</p><pre class="source" tabindex="0"><code>theorem cohomologyMap_relChainComplexMap_comm_apply {R : Type v} [CommRing R]
+    (M : ModuleCat.{max u v} R) (n : ℕ) (x : relCohomology K₄ L₄ R M n) :
+    (cohomologyMap (relChainComplexMap R f₁ hf₁) M n).hom
+        ((cohomologyMap (relChainComplexMap R g₁ hg₁) M n).hom x) =
+      (cohomologyMap (relChainComplexMap R f₂ hf₂) M n).hom
+        ((cohomologyMap (relChainComplexMap R g₂ hg₂) M n).hom x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L399">Source · L399 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L128">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c8daa4078a5340cc">
+<h3><a href="#d-c8daa4078a5340cc">TopComb.Smith.injective_cohomologyMap_of_isIso</a></h3>
+<p>An isomorphism of chain complexes is injective in cohomology.</p><pre class="source" tabindex="0"><code>theorem injective_cohomologyMap_of_isIso (φ : X ⟶ X&#39;) [IsIso φ] (M : ModuleCat.{max u v} R)
+    (n : ℕ) : Function.Injective (cohomologyMap φ M n).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L415">Source · L415 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L133">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7ce6e91def277158">
+<h3><a href="#d-7ce6e91def277158">TopComb.Smith.restrictPreimageMap</a></h3>
+<p>The full subcomplex of a full subcomplex: <code>(K|S)|S' → K|S'</code> for <code>S' ⊆ S</code>.</p><pre class="source" tabindex="0"><code>def restrictPreimageMap :
+    PreAbstractSimplicialComplex.SimplicialMap
+      ((K.restrict S).restrict (Subtype.val ⁻¹&#39; S&#39;)).toPreAbstractSimplicialComplex
+      (K.restrict S&#39;).toPreAbstractSimplicialComplex where
+  toFun v := ⟨v.1.1, v.2⟩
+  map_face&#39; s hs := by
+    rw [mem_toPreAbstractSimplicialComplex, mem_restrict_iff_image, mem_restrict_iff_image]
+      at hs
+    rw [mem_toPreAbstractSimplicialComplex, mem_restrict_iff_image, Finset.image_image]
+    rwa [Finset.image_image] at hs</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L429">Source · L429 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L138">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-04c37fc593af3f02">
+<h3><a href="#d-04c37fc593af3f02">TopComb.Smith.restrictPreimageInv</a></h3>
+<p><code>K|S' → (K|S)|S'</code> for <code>S' ⊆ S</code>.</p><pre class="source" tabindex="0"><code>def restrictPreimageInv :
+    PreAbstractSimplicialComplex.SimplicialMap (K.restrict S&#39;).toPreAbstractSimplicialComplex
+      ((K.restrict S).restrict (Subtype.val ⁻¹&#39; S&#39;)).toPreAbstractSimplicialComplex where
+  toFun v := ⟨⟨v.1, hS v.2⟩, v.2⟩
+  map_face&#39; s hs := by
+    rw [mem_toPreAbstractSimplicialComplex, mem_restrict_iff_image] at hs
+    rw [mem_toPreAbstractSimplicialComplex, mem_restrict_iff_image, mem_restrict_iff_image,
+      Finset.image_image, Finset.image_image]
+    exact hs</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L442">Source · L442 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L143">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-44bcb1911ec7e020">
+<h3><a href="#d-44bcb1911ec7e020">TopComb.Smith.restrictPreimageMap_mapsTo</a></h3>
+<p><code>(L|S)|S'</code> goes to <code>L|S'</code>.</p><pre class="source" tabindex="0"><code>theorem restrictPreimageMap_mapsTo :
+    ∀ ⦃s⦄, s ∈ (L.restrict S).restrict (Subtype.val ⁻¹&#39; S&#39;) →
+      s.image (restrictPreimageMap K) ∈ L.restrict S&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L455">Source · L455 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8c438617e685eab4">
+<h3><a href="#d-8c438617e685eab4">TopComb.Smith.restrictPreimageInv_mapsTo</a></h3>
+<p><code>L|S'</code> goes to <code>(L|S)|S'</code>.</p><pre class="source" tabindex="0"><code>theorem restrictPreimageInv_mapsTo :
+    ∀ ⦃s⦄, s ∈ L.restrict S&#39; →
+      s.image (restrictPreimageInv K hS) ∈ (L.restrict S).restrict (Subtype.val ⁻¹&#39; S&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L465">Source · L465 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L153">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ffa3d90f935a737c">
+<h3><a href="#d-ffa3d90f935a737c">TopComb.Smith.surjective_cohomologyMap_restrictPreimageMap</a></h3>
+<p><code>(K|S)|S'</code> and <code>K|S'</code> have the same cohomology: the map <code>(K|S)|S' → K|S'</code> is onto in cohomology.</p><pre class="source" tabindex="0"><code>theorem surjective_cohomologyMap_restrictPreimageMap {R : Type v} [CommRing R]
+    (M : ModuleCat.{max u v} R) (n : ℕ) :
+    Function.Surjective (cohomologyMap (relChainComplexMap R (restrictPreimageMap K (S := S)
+      (S&#39; := S&#39;)) (restrictPreimageMap_mapsTo (L := L))) M n).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L477">Source · L477 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L158">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2acf479396c21a6f">
+<h3><a href="#d-2acf479396c21a6f">TopComb.Smith.restrict_sup_restrictSubcomplex</a></h3>
+<p><code>(L ∪ K|S)|S' = L|S' ∪ (K|S')|S</code>.</p><pre class="source" tabindex="0"><code>theorem restrict_sup_restrictSubcomplex (K : AbstractSimplicialComplex ι)
+    (L : PreAbstractSimplicialComplex ι) (S S&#39; : Set ι) :
+    (L ⊔ restrictSubcomplex K S).restrict S&#39; =
+      L.restrict S&#39; ⊔ restrictSubcomplex (K.restrict S&#39;) (Subtype.val ⁻¹&#39; S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L491">Source · L491 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ddec76c4661dfbbe">
+<h3><a href="#d-ddec76c4661dfbbe">TopComb.Cech.exists_map_eq_zero_of_ι_eq_zero</a></h3>
+<p>A class vanishing in a filtered colimit of modules vanishes at some stage.</p><pre class="source" tabindex="0"><code>theorem exists_map_eq_zero_of_ι_eq_zero {J : Type u} [SmallCategory J] [IsFiltered J]
+    {R : Type v} [CommRing R] (F : J ⥤ ModuleCat.{max u v} R) {j : J} {x : F.obj j}
+    (h : (colimit.ι F j).hom x = 0) : ∃ k, ∃ f : j ⟶ k, (F.map f).hom x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L526">Source · L526 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L168">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-81468245eececce4">
+<h3><a href="#d-81468245eececce4">TopComb.Cech.GCovering.IsEquivProjection</a></h3>
+<p>Equivariant refinement projections <code>p : K(𝒱) → K(𝒰)</code> of <code>Q</code>-coverings.</p><pre class="source" tabindex="0"><code>def IsEquivProjection (𝒱 𝒰 : GCovering Q Y) (p : 𝒱.Vertex → 𝒰.Vertex) : Prop :=
+  IsProjection 𝒱 𝒰 p ∧ ∀ (g : Q) V, p (g • V) = g • p V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L552">Source · L552 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L173">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5ce37d7fa49d7997">
+<h3><a href="#d-5ce37d7fa49d7997">TopComb.Cech.GCovering.isEquivProjection_id</a></h3>
+<p>The identity is an equivariant refinement projection.</p><pre class="source" tabindex="0"><code>theorem isEquivProjection_id (𝒰 : GCovering Q Y) : IsEquivProjection 𝒰 𝒰 id</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L556">Source · L556 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L178">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8de36c001ff2cf56">
+<h3><a href="#d-8de36c001ff2cf56">TopComb.Cech.GCovering.IsEquivProjection.comp</a></h3>
+<p>Equivariant refinement projections compose.</p><pre class="source" tabindex="0"><code>theorem IsEquivProjection.comp {𝒲 𝒱 𝒰 : GCovering Q Y} {p : 𝒱.Vertex → 𝒰.Vertex}
+    {q : 𝒲.Vertex → 𝒱.Vertex} (hp : IsEquivProjection 𝒱 𝒰 p) (hq : IsEquivProjection 𝒲 𝒱 q) :
+    IsEquivProjection 𝒲 𝒰 (p ∘ q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L560">Source · L560 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L183">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6959582fd3c61461">
+<h3><a href="#d-6959582fd3c61461">TopComb.Cech.GCovering.Refines.isEquivProjection</a></h3>
+<p>The chosen refinement projection is an equivariant refinement projection.</p><pre class="source" tabindex="0"><code>theorem Refines.isEquivProjection {𝒱 𝒰 : GCovering Q Y} (h : 𝒱.Refines 𝒰) :
+    IsEquivProjection 𝒱 𝒰 h.projection</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L566">Source · L566 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L188">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9896eca2cdb9f3de">
+<h3><a href="#d-9896eca2cdb9f3de">TopComb.Cech.NerveSystem</a></h3>
+<p>Systems of simplicial pairs over the <code>Q</code>-coverings of <code>Y</code>: a simplicial pair <code>(K 𝒰, L 𝒰)</code> on an ordered vertex type for every <code>Q</code>-covering <code>𝒰</code>, and a simplicial map of pairs <code>(K 𝒱, L 𝒱) → (K 𝒰, L 𝒰)</code> for every equivariant refinement projection <code>K(𝒱) → K(𝒰)</code>, functorial on the vertices.</p><pre class="source" tabindex="0"><code>structure NerveSystem (Q : Type*) [Group Q] (Y : Type u) [TopologicalSpace Y]
+    [MulAction Q Y]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L578">Source · L578 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b2e99e27177a867">
+<h3><a href="#d-8b2e99e27177a867">TopComb.Cech.NerveSystem.cohMap</a></h3>
+<p>The cohomology map of an equivariant refinement projection <code>Hⁿ(K 𝒰, L 𝒰; M) → Hⁿ(K 𝒱, L 𝒱; M)</code>.</p><pre class="source" tabindex="0"><code>abbrev cohMap {𝒱 𝒰 : GCovering Q Y} {p : 𝒱.Vertex → 𝒰.Vertex} (hp : IsEquivProjection 𝒱 𝒰 p) :
+    relCohomology (S.K 𝒰) (S.L 𝒰) R M n ⟶ relCohomology (S.K 𝒱) (S.L 𝒱) R M n :=
+  Smith.cohomologyMap (relChainComplexMap R (S.map hp) (S.map_L hp)) M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L608">Source · L608 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L193">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cd2db8c0fe9580cc">
+<h3><a href="#d-cd2db8c0fe9580cc">TopComb.Cech.NerveSystem.cohMap_comp_apply</a></h3>
+<p>Functoriality of the cohomology maps.</p><pre class="source" tabindex="0"><code>theorem cohMap_comp_apply {𝒲 𝒱 𝒰 : GCovering Q Y} {p : 𝒱.Vertex → 𝒰.Vertex}
+    {q : 𝒲.Vertex → 𝒱.Vertex} (hp : IsEquivProjection 𝒱 𝒰 p) (hq : IsEquivProjection 𝒲 𝒱 q)
+    (x : relCohomology (S.K 𝒰) (S.L 𝒰) R M n) :
+    (S.cohMap M n (hp.comp hq)).hom x = (S.cohMap M n hq).hom ((S.cohMap M n hp).hom x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L613">Source · L613 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L198">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-30eab7391be7d473">
+<h3><a href="#d-30eab7391be7d473">TopComb.Cech.NerveSystem.ProZero</a></h3>
+<p>Eventual vanishing in degree <code>n</code>: every class of <code>Hⁿ(K 𝒰, L 𝒰; M)</code> is killed by some equivariant refinement projection.</p><pre class="source" tabindex="0"><code>def ProZero : Prop :=
+  ∀ (𝒰 : GCovering Q Y) (x : relCohomology (S.K 𝒰) (S.L 𝒰) R M n),
+    ∃ (𝒱 : GCovering Q Y) (p : 𝒱.Vertex → 𝒰.Vertex) (hp : IsEquivProjection 𝒱 𝒰 p),
+      (S.cohMap M n hp).hom x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L623">Source · L623 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L203">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6611394da21311c9">
+<h3><a href="#d-6611394da21311c9">TopComb.Cech.NerveSystem.ProZero.of_natural</a></h3>
+<p>Eventual vanishing passes along natural maps surjective in cohomology.</p><pre class="source" tabindex="0"><code>theorem ProZero.of_natural {S&#39; : NerveSystem Q Y}
+    (φ : ∀ 𝒰, SimplicialMap (S&#39;.K 𝒰).toPreAbstractSimplicialComplex
+      (S.K 𝒰).toPreAbstractSimplicialComplex)
+    (hφ : ∀ 𝒰 ⦃s : Finset (S&#39;.V 𝒰)⦄, s ∈ S&#39;.L 𝒰 → s.image (φ 𝒰) ∈ S.L 𝒰)
+    (hnat : ∀ {𝒱 𝒰 : GCovering Q Y} {p : 𝒱.Vertex → 𝒰.Vertex} (hp : IsEquivProjection 𝒱 𝒰 p)
+      (v : S&#39;.V 𝒱), S.map hp (φ 𝒱 v) = φ 𝒰 (S&#39;.map hp v))
+    (hsurj : ∀ 𝒰, Function.Surjective
+      (Smith.cohomologyMap (relChainComplexMap R (φ 𝒰) (hφ 𝒰)) M n).hom)
+    (h : S.ProZero M n) : S&#39;.ProZero M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L631">Source · L631 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L208">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dcf8051cf923279d">
+<h3><a href="#d-dcf8051cf923279d">TopComb.Cech.NerveSystem.withL</a></h3>
+<p>The same system with an equal family of subcomplexes.</p><pre class="source" tabindex="0"><code>def withL (S : NerveSystem Q Y) (L&#39; : ∀ 𝒰, PreAbstractSimplicialComplex (S.V 𝒰))
+    (hL : ∀ 𝒰, S.L 𝒰 = L&#39; 𝒰) : NerveSystem Q Y where
+  V := S.V
+  K := S.K
+  L := L&#39;
+  map := S.map
+  map_L hp _ hs := hL _ ▸ S.map_L hp ((hL _).symm ▸ hs)
+  map_comp := S.map_comp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L650">Source · L650 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L213">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0a03f4c35807e910">
+<h3><a href="#d-0a03f4c35807e910">TopComb.Cech.NerveSystem.proZero_withL_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem proZero_withL_iff {L&#39; : ∀ 𝒰, PreAbstractSimplicialComplex (S.V 𝒰)}
+    (hL : ∀ 𝒰, S.L 𝒰 = L&#39; 𝒰) : (S.withL L&#39; hL).ProZero M n ↔ S.ProZero M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L659">Source · L659 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L218">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4ee78bdb34d9be83">
+<h3><a href="#d-4ee78bdb34d9be83">TopComb.Cech.NerveSystem.IsStable</a></h3>
+<p>Families of vertex sets preserved by the maps.</p><pre class="source" tabindex="0"><code>def IsStable (W : ∀ 𝒰, Set (S.V 𝒰)) : Prop :=
+  ∀ ⦃𝒱 𝒰 : GCovering Q Y⦄ ⦃p : 𝒱.Vertex → 𝒰.Vertex⦄ (hp : IsEquivProjection 𝒱 𝒰 p),
+    ∀ v ∈ W 𝒱, S.map hp v ∈ W 𝒰</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L666">Source · L666 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L223">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f00b51439c06a200">
+<h3><a href="#d-f00b51439c06a200">TopComb.Cech.NerveSystem.restrict</a></h3>
+<p>The restriction to stable vertex sets: the pairs <code>(K 𝒰|W 𝒰, L 𝒰|W 𝒰)</code>.</p><pre class="source" tabindex="0"><code>def restrict (S : NerveSystem Q Y) (W : ∀ 𝒰, Set (S.V 𝒰)) (hW : S.IsStable W) :
+    NerveSystem Q Y where
+  V 𝒰 := W 𝒰
+  K 𝒰 := (S.K 𝒰).restrict (W 𝒰)
+  L 𝒰 := (S.L 𝒰).restrict (W 𝒰)
+  map hp := restrictMap (S.map hp) (hW hp)
+  map_L hp := restrictMap_mapsTo (S.map hp) (hW hp) (S.map_L hp)
+  map_comp hp hq v := Subtype.ext (S.map_comp hp hq v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L671">Source · L671 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L228">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-be5976d7a44ff9c7">
+<h3><a href="#d-be5976d7a44ff9c7">TopComb.Cech.NerveSystem.sup</a></h3>
+<p>The pairs <code>(K 𝒰, L 𝒰 ∪ K 𝒰|W 𝒰)</code> for stable vertex sets <code>W</code>.</p><pre class="source" tabindex="0"><code>def sup (S : NerveSystem Q Y) (W : ∀ 𝒰, Set (S.V 𝒰)) (hW : S.IsStable W) :
+    NerveSystem Q Y where
+  V := S.V
+  K := S.K
+  L 𝒰 := S.L 𝒰 ⊔ restrictSubcomplex (S.K 𝒰) (W 𝒰)
+  map := S.map
+  map_L hp := sup_restrictSubcomplex_mapsTo (S.map hp) (S.map_L hp) (hW hp)
+  map_comp := S.map_comp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L681">Source · L681 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L233">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-13f4f3c23b523546">
+<h3><a href="#d-13f4f3c23b523546">TopComb.Cech.NerveSystem.IsStable.preimage</a></h3>
+<p>The preimage of a stable family is stable in a restriction.</p><pre class="source" tabindex="0"><code>theorem IsStable.preimage {W W&#39; : ∀ 𝒰, Set (S.V 𝒰)} (hW : S.IsStable W) (hW&#39; : S.IsStable W&#39;) :
+    (S.restrict W hW).IsStable fun 𝒰 =&gt; Subtype.val ⁻¹&#39; W&#39; 𝒰</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L692">Source · L692 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L238">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1257dc8a0f92569f">
+<h3><a href="#d-1257dc8a0f92569f">TopComb.Cech.NerveSystem.cohMap_tripleProjection_apply</a></h3>
+<p>Naturality of the projection <code>Hⁿ(K, L ∪ K|W) → Hⁿ(K, L)</code>.</p><pre class="source" tabindex="0"><code>theorem cohMap_tripleProjection_apply {W : ∀ 𝒰, Set (S.V 𝒰)} (hW : S.IsStable W)
+    {𝒱 𝒰 : GCovering Q Y} {p : 𝒱.Vertex → 𝒰.Vertex} (hp : IsEquivProjection 𝒱 𝒰 p)
+    (a : relCohomology ((S.sup W hW).K 𝒰) ((S.sup W hW).L 𝒰) R M n) :
+    (Smith.cohomologyMap (tripleProjection (K := S.K 𝒱) R
+        (le_sup_restrictSubcomplex (S.K 𝒱) (S.L 𝒱) (W 𝒱))) M n).hom
+        (((S.sup W hW).cohMap M n hp).hom a) =
+      (S.cohMap M n hp).hom ((Smith.cohomologyMap (tripleProjection (K := S.K 𝒰) R
+        (le_sup_restrictSubcomplex (S.K 𝒰) (S.L 𝒰) (W 𝒰))) M n).hom a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L698">Source · L698 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L243">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8faff9dba9bda4ff">
+<h3><a href="#d-8faff9dba9bda4ff">TopComb.Cech.NerveSystem.ProZero.of_sup</a></h3>
+<p>Eventual vanishing from the triple <code>(K, L ∪ K|W, L)</code>: if <code>(K, L ∪ K|W)</code> and <code>(K|W, L|W)</code> vanish eventually in degree <code>n</code>, so does <code>(K, L)</code>.</p><pre class="source" tabindex="0"><code>theorem ProZero.of_sup {W : ∀ 𝒰, Set (S.V 𝒰)} {hW : S.IsStable W}
+    (h₁ : (S.sup W hW).ProZero M n) (h₂ : (S.restrict W hW).ProZero M n) : S.ProZero M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L715">Source · L715 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L248">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e2b7a230873c9b55">
+<h3><a href="#d-e2b7a230873c9b55">TopComb.Cech.NerveSystem.ProZero.sup_zero</a></h3>
+<p>Eventual vanishing of <code>(K, L ∪ K|W)</code> in degree <code>0</code> from that of <code>(K, L)</code>.</p><pre class="source" tabindex="0"><code>theorem ProZero.sup_zero {W : ∀ 𝒰, Set (S.V 𝒰)} (hW : S.IsStable W) (h : S.ProZero M 0) :
+    (S.sup W hW).ProZero M 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L740">Source · L740 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L253">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cde0b4cbcb6f3886">
+<h3><a href="#d-cde0b4cbcb6f3886">TopComb.Cech.NerveSystem.ProZero.sup_succ</a></h3>
+<p>Eventual vanishing of <code>(K, L ∪ K|W)</code> in degree <code>n + 1</code> from that of <code>(K, L)</code> in degree <code>n + 1</code> and that of <code>(K|W, L|W)</code> in degree <code>n</code>.</p><pre class="source" tabindex="0"><code>theorem ProZero.sup_succ {W : ∀ 𝒰, Set (S.V 𝒰)} (hW : S.IsStable W)
+    (h : S.ProZero M (n + 1)) (h&#39; : (S.restrict W hW).ProZero M n) :
+    (S.sup W hW).ProZero M (n + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L751">Source · L751 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L258">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f2803b0686b7b09f">
+<h3><a href="#d-f2803b0686b7b09f">TopComb.Cech.NerveSystem.ProZero.of_restrict</a></h3>
+<p>Eventual vanishing from a decomposition: if every face of <code>K 𝒰</code> not in <code>L 𝒰</code> lies in one of finitely many stable vertex sets <code>W j 𝒰</code>, and faces in two of them lie in <code>L 𝒰</code>, then <code>(K, L)</code> vanishes eventually in degree <code>n</code> when every <code>(K|W j, L|W j)</code> does.</p><pre class="source" tabindex="0"><code>theorem ProZero.of_restrict {J : Type*} [Fintype J] {W : J → ∀ 𝒰, Set (S.V 𝒰)}
+    {hW : ∀ j, S.IsStable (W j)}
+    (hcov : ∀ 𝒰, ∀ s ∈ S.K 𝒰, s ∉ S.L 𝒰 → ∃ j, (↑s : Set (S.V 𝒰)) ⊆ W j 𝒰)
+    (hint : ∀ 𝒰 j j&#39;, j ≠ j&#39; → ∀ s ∈ S.K 𝒰, (↑s : Set (S.V 𝒰)) ⊆ W j 𝒰 →
+      (↑s : Set (S.V 𝒰)) ⊆ W j&#39; 𝒰 → s ∈ S.L 𝒰)
+    (h : ∀ j, (S.restrict (W j) (hW j)).ProZero M n) : S.ProZero M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L783">Source · L783 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L263">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b378fd4ff8546b8b">
+<h3><a href="#d-b378fd4ff8546b8b">TopComb.Cech.NerveSystem.ProZero.restrict_restrict</a></h3>
+<p>Restriction in two steps: if <code>W' ⊆ W</code>, eventual vanishing of <code>(K|W', L|W')</code> gives that of <code>((K|W)|W', (L|W)|W')</code>.</p><pre class="source" tabindex="0"><code>theorem ProZero.restrict_restrict {W W&#39; : ∀ 𝒰, Set (S.V 𝒰)} {hW : S.IsStable W}
+    {hW&#39; : S.IsStable W&#39;} (hWW&#39; : ∀ 𝒰, W&#39; 𝒰 ⊆ W 𝒰) (h : (S.restrict W&#39; hW&#39;).ProZero M n) :
+    ((S.restrict W hW).restrict _ (IsStable.preimage S hW hW&#39;)).ProZero M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L819">Source · L819 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L268">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ffcdf2582bd7c154">
+<h3><a href="#d-ffcdf2582bd7c154">TopComb.Cech.NerveSystem.ProZero.sup_restrict</a></h3>
+<p>Restriction commutes with the enlargement of the subcomplexes: eventual vanishing of <code>(K|W', L|W' ∪ (K|W')|W)</code> gives that of <code>(K|W', (L ∪ K|W)|W')</code>.</p><pre class="source" tabindex="0"><code>theorem ProZero.sup_restrict {W W&#39; : ∀ 𝒰, Set (S.V 𝒰)} {hW : S.IsStable W}
+    {hW&#39; : S.IsStable W&#39;}
+    (h : ((S.restrict W&#39; hW&#39;).sup _ (IsStable.preimage S hW&#39; hW)).ProZero M n) :
+    ((S.sup W hW).restrict W&#39; hW&#39;).ProZero M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L830">Source · L830 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L273">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4a57c388f3e254bf">
+<h3><a href="#d-4a57c388f3e254bf">TopComb.Cech.NerveSystem.proZero_of_iUnion</a></h3>
+<p>Eventual vanishing for unions of stable vertex sets meeting in a common one (the simplicial form of the Mayer–Vietoris argument in the proof of Theorem III.5.5, Bredon, *Introduction to Compact Transformation Groups*, p. 132): let every face of <code>K 𝒰</code> lie in one of finitely many stable vertex sets <code>W j 𝒰</code>, all containing a stable vertex set <code>W₀ 𝒰</code> that contains the intersection of any two of them. If <code>(K|W j, L|W j)</code> and <code>(K|W₀, L|W₀)</code> vanish eventually in the degrees <code>≤ N</code>, so does <code>(K, L)</code>.</p><pre class="source" tabindex="0"><code>theorem proZero_of_iUnion {J : Type*} [Fintype J] {W₀ : ∀ 𝒰, Set (S.V 𝒰)}
+    (hW₀ : S.IsStable W₀) {W : J → ∀ 𝒰, Set (S.V 𝒰)} (hW : ∀ j, S.IsStable (W j))
+    (h₀W : ∀ j 𝒰, W₀ 𝒰 ⊆ W j 𝒰)
+    (hcov : ∀ 𝒰, ∀ s ∈ S.K 𝒰, ∃ j, (↑s : Set (S.V 𝒰)) ⊆ W j 𝒰)
+    (hint : ∀ 𝒰 j j&#39;, j ≠ j&#39; → W j 𝒰 ∩ W j&#39; 𝒰 ⊆ W₀ 𝒰) {N : ℕ}
+    (h₀ : ∀ k ≤ N, (S.restrict W₀ hW₀).ProZero M k)
+    (h : ∀ j, ∀ k ≤ N, (S.restrict (W j) (hW j)).ProZero M k) :
+    ∀ k ≤ N, S.ProZero M k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ProVanishing.lean#L845">Source · L845 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechQuotientVanishing.lean#L278">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cech.Cohomology/">TopComb.Cech.Cohomology</a><a class="ref" href="../../modules/TopComb.Cech.SmithTau/">TopComb.Cech.SmithTau</a><a class="ref" href="../../modules/TopComb.Smith.QuotientVanishing/">TopComb.Smith.QuotientVanishing</a><a class="ref" href="../../modules/TopComb.Smith.TripleContiguity/">TopComb.Smith.TripleContiguity</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cech.FixedUnion/">TopComb.Cech.FixedUnion</a><a class="ref" href="../../modules/TopComb.Cech.Tautness/">TopComb.Cech.Tautness</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

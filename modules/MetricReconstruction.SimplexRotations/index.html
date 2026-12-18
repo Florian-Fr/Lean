@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.SimplexRotations · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.SimplexRotations of the formalization of Metric reconstruction (arXiv:1706.04876). The special orthogonal group and the alternating permutations of a regular simplex">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.SimplexRotations/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.SimplexRotations">
+<meta property="og:description" content="Lean module MetricReconstruction.SimplexRotations of the formalization of Metric reconstruction (arXiv:1706.04876). The special orthogonal group and the alternating permutations of a regular simplex">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.SimplexRotations/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.SimplexRotations">
+<meta name="twitter:description" content="Lean module MetricReconstruction.SimplexRotations of the formalization of Metric reconstruction (arXiv:1706.04876). The special orthogonal group and the alternating permutations of a regular simplex">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SimplexRotations</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>The special orthogonal group and the alternating permutations of a regular simplex</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.SimplexRotations</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-50220656bbbd8b06">
+<h3><a href="#d-50220656bbbd8b06">MetricReconstruction.RegularFrame.frameMap_ext</a></h3>
+<pre class="source" tabindex="0"><code>theorem frameMap_ext (b : RegularFrame n) {L N : SphereAmbient n →ₗ[ℝ] SphereAmbient n}
+    (h : ∀ i, L (b.ambient i) = N (b.ambient i)) : L = N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L20">Source · L20 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-08ba628ba76519a6">
+<h3><a href="#d-08ba628ba76519a6">MetricReconstruction.RegularFrame.frameIsometry</a></h3>
+<p>The isometry that takes each labeled vertex to its prescribed partner.</p><pre class="source" tabindex="0"><code>def frameIsometry (b c : RegularFrame n) (σ : Equiv.Perm (Vertices n)) :
+    SphereAmbient n ≃ₗᵢ[ℝ] SphereAmbient n := by
+  let L := frameMap b c σ
+  have hnorm (x) : ‖L x‖ = ‖x‖ := by
+    have hh := inner_frameMap b c σ x x
+    rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at hh
+    exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hh
+  have hi : Function.Injective L := by
+    intro x y h
+    exact sub_eq_zero.mp (norm_eq_zero.mp (by rw [← hnorm, map_sub, h, sub_self, norm_zero]))
+  exact ⟨LinearEquiv.ofBijective L ⟨hi, LinearMap.injective_iff_surjective.mp hi⟩, hnorm⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba59e503c6e29048">
+<h3><a href="#d-ba59e503c6e29048">MetricReconstruction.RegularFrame.Rotation</a></h3>
+<pre class="source" tabindex="0"><code>abbrev Rotation (n : ℕ) := Matrix.specialOrthogonalGroup (Fin (n + 1)) ℝ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-79cb0259aaab403c">
+<h3><a href="#d-79cb0259aaab403c">MetricReconstruction.RegularFrame.frameMatrix</a></h3>
+<pre class="source" tabindex="0"><code>def frameMatrix (b c : RegularFrame n) (σ : Equiv.Perm (Vertices n)) :
+    Matrix (Fin (n+1)) (Fin (n+1)) ℝ :=
+  Matrix.toEuclideanLin.symm (frameMap b c σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ff482d2ad089a3d">
+<h3><a href="#d-5ff482d2ad089a3d">MetricReconstruction.RegularFrame.toEuclideanLin_frameMatrix</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem toEuclideanLin_frameMatrix (b c : RegularFrame n) (σ : Equiv.Perm (Vertices n)) :
+    Matrix.toEuclideanLin (frameMatrix b c σ) = frameMap b c σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd4b841301b539ba">
+<h3><a href="#d-dd4b841301b539ba">MetricReconstruction.RegularFrame.frameMatrix_mem_orthogonal</a></h3>
+<pre class="source" tabindex="0"><code>theorem frameMatrix_mem_orthogonal (b c : RegularFrame n) (σ : Equiv.Perm (Vertices n)) :
+    frameMatrix b c σ ∈ Matrix.orthogonalGroup (Fin (n+1)) ℝ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1011c5221db617ec">
+<h3><a href="#d-1011c5221db617ec">MetricReconstruction.RegularFrame.det_frameMatrix</a></h3>
+<pre class="source" tabindex="0"><code>theorem det_frameMatrix (b c : RegularFrame n) (σ : Equiv.Perm (Vertices n)) :
+    (frameMatrix b c σ).det = LinearMap.det (frameMap b c σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64ae1ff9e9800513">
+<h3><a href="#d-64ae1ff9e9800513">MetricReconstruction.RegularFrame.det_frameMatrix_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem det_frameMatrix_eq (b c : RegularFrame n) (σ : Equiv.Perm (Vertices n)) :
+    (frameMatrix b c σ).det = 1 ∨ (frameMatrix b c σ).det = -1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e669366e8f2a7ef">
+<h3><a href="#d-7e669366e8f2a7ef">MetricReconstruction.RegularFrame.toEuclideanLin_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem toEuclideanLin_mul (A B : Matrix (Fin (n+1)) (Fin (n+1)) ℝ) :
+    Matrix.toEuclideanLin (A * B) = (Matrix.toEuclideanLin A).comp (Matrix.toEuclideanLin B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7081988ecf9433df">
+<h3><a href="#d-7081988ecf9433df">MetricReconstruction.RegularFrame.frameMatrix_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem frameMatrix_mul (a b c : RegularFrame n) (σ τ : Equiv.Perm (Vertices n)) :
+    frameMatrix b c σ * frameMatrix a b τ = frameMatrix a c (σ * τ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a133445ce2a795c2">
+<h3><a href="#d-a133445ce2a795c2">MetricReconstruction.RegularFrame.frameMatrix_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem frameMatrix_one (b : RegularFrame n) : frameMatrix b b 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f9ae1f3ef9c7432">
+<h3><a href="#d-7f9ae1f3ef9c7432">MetricReconstruction.RegularFrame.alternatingRotation</a></h3>
+<p>The alternating group acts by rotations on the reference simplex.</p><pre class="source" tabindex="0"><code>def alternatingRotation (n : ℕ) : alternatingGroup (Vertices n) →* Rotation n where
+  toFun σ := ⟨frameMatrix (reference n) (reference n) σ, Matrix.mem_specialOrthogonalGroup_iff.mpr
+    ⟨frameMatrix_mem_orthogonal _ _ _, by
+      rw [det_frameMatrix, det_frameMap_perm, Equiv.Perm.mem_alternatingGroup.mp σ.2]
+      norm_num⟩⟩
+  map_one&#39; := Subtype.ext (frameMatrix_one _)
+  map_mul&#39; σ τ := Subtype.ext (frameMatrix_mul _ _ _ _ _).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1df6a3da409898c2">
+<h3><a href="#d-1df6a3da409898c2">MetricReconstruction.RegularFrame.simplexRotationGroup</a></h3>
+<p>The subgroup of rotations that permute the vertices of the reference simplex.</p><pre class="source" tabindex="0"><code>def simplexRotationGroup (n : ℕ) : Subgroup (Rotation n) := (alternatingRotation n).range</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbbc123a4fe5fb83">
+<h3><a href="#d-fbbc123a4fe5fb83">MetricReconstruction.RegularFrame.alternatingRotation_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem alternatingRotation_injective (n : ℕ) : Function.Injective (alternatingRotation n)</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-fbbc123a4fe5fb83/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexRotations.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L1147">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricReconstruction.SimplexFrames/">MetricReconstruction.SimplexFrames</a><span class="ref muted">Mathlib.GroupTheory.SpecificGroups.Alternating</span><a class="ref" href="../../modules/TopComb.TransformationGroups.OrthogonalAction/">TopComb.TransformationGroups.OrthogonalAction</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.SimplexModuli/">MetricReconstruction.SimplexModuli</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

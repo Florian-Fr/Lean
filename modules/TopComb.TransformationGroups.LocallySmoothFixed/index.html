@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.LocallySmoothFixed · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.LocallySmoothFixed of TopComb. Fixed sets of locally smooth actions. Lemma IV.5.1 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972): for a locally smooth action of a …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.LocallySmoothFixed/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.LocallySmoothFixed">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.LocallySmoothFixed of TopComb. Fixed sets of locally smooth actions. Lemma IV.5.1 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972): for a locally smooth action of a …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.LocallySmoothFixed/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.LocallySmoothFixed">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.LocallySmoothFixed of TopComb. Fixed sets of locally smooth actions. Lemma IV.5.1 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972): for a locally smooth action of a …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LocallySmoothFixed</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Fixed sets of locally smooth actions</h1>
+<div class="chips"><a href="../../topics/dold-volovikov-ozaydin/" class="method">Dold, Volovikov and Özaydin</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>Lemma IV.5.1 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972): for a locally smooth action of a compact Lie group <code>G</code> on <code>X</code> and a closed subgroup <code>K</code>, the normalizer <code>N(K)</code> acts locally smoothly on the fixed set <code>X^K</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.LocallySmoothFixed</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/TransformationGroups/LocallySmoothFixed.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-17c1898f880118f0">
+<h3><a href="#d-17c1898f880118f0">TopComb.normalFixedSubMulAction</a></h3>
+<p>The fixed set of a normal subgroup. For a normal subgroup <code>K</code> of <code>G</code>, the fixed set <code>X^K = {x | k x = x for all k ∈ K}</code>, a <code>G</code>-invariant set.</p><pre class="source" tabindex="0"><code>def normalFixedSubMulAction : SubMulAction G X where
+  carrier := {x | ∀ k ∈ K, k • x = x}
+  smul_mem&#39; g x hx k hk := by
+    have hk&#39; : g⁻¹ * k * g⁻¹⁻¹ ∈ K := ‹K.Normal›.conj_mem k hk g⁻¹
+    rw [inv_inv] at hk&#39;
+    change k • g • x = g • x
+    calc k • g • x = g • ((g⁻¹ * k * g) • x) := by
+          rw [smul_smul, smul_smul]
+          congr 1
+          group
+      _ = g • x := by rw [hx _ hk&#39;]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/TransformationGroups/LocallySmoothFixed.lean#L40">Source · L40 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/LocallySmooth.lean#L235">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8f22d597904a7641">
+<h3><a href="#d-8f22d597904a7641">TopComb.mem_normalFixedSubMulAction</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_normalFixedSubMulAction {x : X} :
+    x ∈ normalFixedSubMulAction X K ↔ ∀ k ∈ K, k • x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/TransformationGroups/LocallySmoothFixed.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/LocallySmooth.lean#L240">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e27a5eda48f9386f">
+<h3><a href="#d-e27a5eda48f9386f">TopComb.isLocallySmooth_normalFixedSubMulAction</a></h3>
+<p>Fixed sets of normal subgroups (Bredon, *Introduction to Compact Transformation Groups*, proof of Lemma IV.5.1 (p. 190)). If <code>X</code> is a locally smooth <code>G</code>-space for a compact group <code>G</code> and <code>K</code> is a normal subgroup of <code>G</code>, then the action of <code>G</code> on the fixed set <code>X^K</code> is locally smooth.</p><pre class="source" tabindex="0"><code>theorem isLocallySmooth_normalFixedSubMulAction (hX : IsLocallySmooth G X) (K : Subgroup G)
+    [K.Normal] : IsLocallySmooth G (normalFixedSubMulAction X K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/TransformationGroups/LocallySmoothFixed.lean#L71">Source · L71 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/LocallySmooth.lean#L245">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f13b1bdb04eda624">
+<h3><a href="#d-f13b1bdb04eda624">TopComb.isLocallySmooth_fixedSubMulAction</a></h3>
+<p>Lemma IV.5.1 (Bredon, *Introduction to Compact Transformation Groups*, p. 190). Let <code>X</code> be a locally smooth <code>G</code>-space, <code>G</code> a compact Lie group, and let <code>K ⊆ G</code> be a closed subgroup. Then the normalizer <code>N(K)</code> acts locally smoothly on the fixed set <code>X^K</code>.</p><pre class="source" tabindex="0"><code>theorem isLocallySmooth_fixedSubMulAction (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    (hX : IsLocallySmooth G X) (K : Subgroup G) (hK : IsClosed (K : Set G)) :
+    IsLocallySmooth (Subgroup.normalizer (K : Set G)) (fixedSubMulAction K X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/TransformationGroups/LocallySmoothFixed.lean#L157">Source · L157 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/LocallySmooth.lean#L250">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.LocallySmoothRestrict/">TopComb.TransformationGroups.LocallySmoothRestrict</a><a class="ref" href="../../modules/TopComb.TransformationGroups.OrthogonalOrbitTypes/">TopComb.TransformationGroups.OrthogonalOrbitTypes</a><a class="ref" href="../../modules/TopComb.TransformationGroups.OneOrbitType/">TopComb.TransformationGroups.OneOrbitType</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.ToralFixedSets/">TopComb.TransformationGroups.ToralFixedSets</a><a class="ref" href="../../modules/CompactTransformationGroups.ChapterIV.LocallySmooth/">CompactTransformationGroups.ChapterIV.LocallySmooth</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

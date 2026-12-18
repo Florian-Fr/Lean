@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.CircleAdjunction · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.CircleAdjunction of the formalization of Metric reconstruction (arXiv:1706.04876). The circle attachment in Remark 5.5. The projection of the boundary torus to its boundary-circle factor attaches a solid torus to a circle.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.CircleAdjunction/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.CircleAdjunction">
+<meta property="og:description" content="Lean module MetricReconstruction.CircleAdjunction of the formalization of Metric reconstruction (arXiv:1706.04876). The circle attachment in Remark 5.5. The projection of the boundary torus to its boundary-circle factor attaches a solid torus to a circle.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.CircleAdjunction/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.CircleAdjunction">
+<meta name="twitter:description" content="Lean module MetricReconstruction.CircleAdjunction of the formalization of Metric reconstruction (arXiv:1706.04876). The circle attachment in Remark 5.5. The projection of the boundary torus to its boundary-circle factor attaches a solid torus to a circle.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CircleAdjunction</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>The circle attachment in Remark 5.5</h1>
+
+<p>The projection of the boundary torus to its boundary-circle factor attaches a solid torus to a circle. The resulting pushout is homeomorphic to the join of two circles.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.CircleAdjunction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/CircleAdjunction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-03f05a2b70cd2e7d">
+<h3><a href="#d-03f05a2b70cd2e7d">MetricReconstruction.circleProjectionAttachment</a></h3>
+<p>The solid-torus attachment along the projection of its boundary onto the first circle.</p><pre class="source" tabindex="0"><code>def circleProjectionAttachment : TopCat :=
+  pushout
+    (TopCat.ofHom (sphereProdToBall
+      (E := EuclideanSpace ℝ (Fin 2)) (M := Examples.Sphere 1)))
+    (TopCat.ofHom
+      (ContinuousMap.fst : C(AngSphere (EuclideanSpace ℝ (Fin 2)) × Examples.Sphere 1,
+        AngSphere (EuclideanSpace ℝ (Fin 2)))))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/CircleAdjunction.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-873c841dc7bcf8cd">
+<h3><a href="#d-873c841dc7bcf8cd">MetricReconstruction.circleProjectionAttachmentHomeomorph</a></h3>
+<p>The projection attachment of Remark 5.5 is homeomorphic to the join of two circles.</p><pre class="source" tabindex="0"><code>def circleProjectionAttachmentHomeomorph :
+    circleProjectionAttachment ≃ₜ QuotientJoin (Examples.Sphere 1) (Examples.Sphere 1) := by
+  let E := EuclideanSpace ℝ (Fin 2)
+  have m₀ : Examples.Sphere 1 :=
+    ⟨EuclideanSpace.single 0 1, Metric.mem_sphere.mpr (by simp)⟩
+  have : Nonempty (Examples.Sphere 1) := ⟨m₀⟩
+  have : Nonempty (AngSphere E) := ⟨AngSphere.ofSphere m₀⟩
+  let e := TopCat.homeoOfIso ((isPushout_diskJoin (E := E) m₀).isoPushout)
+  exact e.symm.trans (QuotientJoin.congr (AngSphere.homeomorph (E := E)) (Homeomorph.refl _))</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-873c841dc7bcf8cd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/CircleAdjunction.lean#L33">Source · L33 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L1201">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-297913afd77f2e1f">
+<h3><a href="#d-297913afd77f2e1f">MetricReconstruction.remark_5_5_circleProjectionAttachment</a></h3>
+<p>The projection attachment of a solid torus in Remark 5.5 is a model for the critical geodesic Vietoris–Rips metric thickening of the circle.</p><pre class="source" tabindex="0"><code>theorem remark_5_5_circleProjectionAttachment :
+    Nonempty (ComplexThickening (vietorisRipsLe
+      (AngSphere (EuclideanSpace ℝ (Fin 2))) (2 * Real.pi / 3)) ≃ₕ
+      circleProjectionAttachment)</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-297913afd77f2e1f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/CircleAdjunction.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L1210">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricReconstruction.DiskJoin/">MetricReconstruction.DiskJoin</a><a class="ref" href="../../modules/MetricReconstruction.Theorem54/">MetricReconstruction.Theorem54</a><span class="ref muted">Mathlib.Topology.Category.TopCat.Limits.Basic</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

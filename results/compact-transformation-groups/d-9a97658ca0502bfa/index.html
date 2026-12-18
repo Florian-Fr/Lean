@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem IV.8.1 · Compact transformation groups · TopComb</title>
+<meta name="description" content="Suppose that M is noncompact and d = n - 1. If every orbit is principal, then M ≈ G/H × ℝ with trivial action on ℝ. Otherwise, M is equivalent to G ×_K V, where V is a euclidean space and K …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/results/compact-transformation-groups/d-9a97658ca0502bfa/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Theorem IV.8.1 · Compact transformation groups">
+<meta property="og:description" content="Suppose that M is noncompact and d = n - 1. If every orbit is principal, then M ≈ G/H × ℝ with trivial action on ℝ. Otherwise, M is equivalent to G ×_K V, where V is a euclidean space and K …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/results/compact-transformation-groups/d-9a97658ca0502bfa/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Theorem IV.8.1 · Compact transformation groups">
+<meta name="twitter:description" content="Suppose that M is noncompact and d = n - 1. If every orbit is principal, then M ≈ G/H × ℝ with trivial action on ℝ. Otherwise, M is equivalent to G ×_K V, where V is a euclidean space and K …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../books/compact-transformation-groups/">Compact transformation groups</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Theorem IV.8.1</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>Theorem IV.8.1</h1>
+<p class="subtitle"><a href="../../../books/compact-transformation-groups/#row-226">Introduction to Compact Transformation Groups · LCCN 75-180794</a></p><p class="lean-name"><code>CompactTransformationGroups.theorem_IV_8_1</code></p>
+<div class="chips"><a href="../../../topics/transformation-groups/" class="area">Transformation groups</a></div>
+<p class="intro">Suppose that <code>M</code> is noncompact and <code>d = n - 1</code>. If every orbit is principal, then <code>M ≈ G/H × ℝ</code> with trivial action on <code>ℝ</code>. Otherwise, <code>M</code> is equivalent to <code>G ×_K V</code>, where <code>V</code> is a euclidean space and <code>K</code> acts orthogonally on <code>V</code> and transitively on the unit sphere in <code>V</code> (here <code>K = G_{x₀}</code> for a nonprincipal orbit <code>G(x₀)</code>). If <code>M</code> is euclidean space, then <code>K = G</code> and <code>M ≈ V</code>.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CompactTransformationGroups.ChapterIV.CodimensionOne
+
+#check CompactTransformationGroups.theorem_IV_8_1</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the book package. Run the example from <code>books/compact-transformation-groups/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem theorem_IV_8_1 (hM : IsLocallySmooth G M) [ConnectedSpace (orbitRel.Quotient G M)]
+    {H : Subgroup G} (hH : IsPrincipalIsotropy G M H) {d : ℕ} (hd : coveringDim (G ⧸ H) = d)
+    (hn : n = d + 1) [NoncompactSpace M] :
+    ((∀ x : M, IsPrincipalOrbit G x) →
+      ∃ Φ : (G ⧸ H) × ℝ ≃ₜ M, ∀ (g : G) (q : G ⧸ H) (t : ℝ), Φ (g • q, t) = g • Φ (q, t)) ∧
+    ((∃ x : M, ¬IsPrincipalOrbit G x) →
+      ∃ (x₀ : M) (m : ℕ) (ρ : stabilizer G x₀ →* Matrix.orthogonalGroup (Fin m) ℝ),
+        Continuous ρ ∧
+        (∀ u w : EuclideanSpace ℝ (Fin m), ‖u‖ = 1 → ‖w‖ = 1 →
+          ∃ k : stabilizer G x₀, orthogonalOp ρ k u = w) ∧
+        letI := orthogonalMulAction ρ
+        Nonempty (EquivariantHomeomorph G
+          (TwistedProduct (stabilizer G x₀) (EuclideanSpace ℝ (Fin m))) M) ∧
+        (Nonempty (M ≃ₜ EuclideanSpace ℝ (Fin n)) →
+          stabilizer G x₀ = ⊤ ∧ ∃ Ψ : M ≃ₜ EuclideanSpace ℝ (Fin m),
+            ∀ (g : G) (hg : g ∈ stabilizer G x₀) (x : M),
+              Ψ (g • x) = orthogonalOp ρ ⟨g, hg⟩ (Ψ x)))</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><section class="diffbox calm" id="difference-compact-transformation-groups-25">
+<div class="dhead"><h3>Differs from the book · Section IV.8</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span><span class="kind kind-encoding" title="The objects of the book are represented by Lean definitions in a specific way.">Encoding</span><span class="confirmed">Confirmed by the maintainer</span></div>
+<p><code>M</code> is an <code>n</code>-manifold with a locally smooth action of a compact Lie group <code>G</code> whose principal orbits have dimension <code>d</code>, and <code>M*</code> is connected, as in Sections IV.3 and IV.4. * The discussion of pp. 204–205 for <code>n = d + 1</code> is stated as: <code>M*</code> is a <code>1</code>-manifold with boundary, and the complement of its boundary is the image of the principal orbits (<a class="lean" href="../../../results/compact-transformation-groups/d-40eef1aeeb7c41c6/"><code>remark_IV_8_boundary</code></a>); that <code>U*</code> is open, connected and dense is not part of the statement. This reading is confirmed by the maintainer. * Theorem IV.8.1 is stated for <code>G : Type</code>, since the mod 2 fundamental class used for its last assertion lives in the lowest universe. The trivial action of <code>G</code> on <code>ℝ</code> is written out as the formula <code>Φ (g q, t) = g Φ (q, t)</code>. The group <code>K</code> of the second case is the isotropy group <code>G_{x₀}</code> of a nonprincipal orbit, <code>V</code> is <code>ℝᵐ</code> with a continuous homomorphism <code>K → O(m)</code> that is transitive on the unit sphere, "<code>M</code> is euclidean space" is <code>Nonempty (M ≃ₜ ℝⁿ)</code>, and <code>M ≈ V</code> is a homeomorphism <code>Ψ : M ≃ₜ ℝᵐ</code> with <code>Ψ (g x) = g Ψ(x)</code> (<a class="lean" href="../../../results/compact-transformation-groups/d-9a97658ca0502bfa/"><code>theorem_IV_8_1</code></a>). The first case is proved with a cross section of <code>M^H → M*</code> (Lemma II.6.1 for <code>N(H)</code> acting on <code>M^H</code>), in place of the triviality of bundles over a line. These readings are confirmed by the maintainer. * The remark after Theorem IV.8.1 is stated on its own: <code>K</code> is a closed subgroup of <code>G</code> acting orthogonally on <code>ℝᵐ</code>, transitively on the unit sphere, <code>H = K_v</code> for a unit vector <code>v</code>, and <code>D</code> is the unit disk (<a class="lean" href="../../../results/compact-transformation-groups/d-192f9dec34b273a1/"><code>remark_IV_8_cylinder</code></a>). The mapping cylinder is <code>TauCeti.MappingCylinder</code>, in which the face <code>G/H</code> is <code>{0} × G/H</code> and <code>G/K</code> is glued at <code>t = 1</code>. That <code>G ×_K D</code> is a disk bundle over <code>G/K</code> with sphere bundle <code>G/H</code> is not part of the statement. This version is confirmed by the maintainer. * Theorem IV.8.2: in the first case the <code>G/H</code>-bundle with structure group <code>N(H)/H</code> is the conclusion of Theorem II.5.8. In the second case the two nonprincipal orbits are given by points <code>x₀</code>, <code>x₁</code> whose isotropy groups <code>K₀</code>, <code>K₁</code> contain <code>H</code>, and <code>M ≈ M_{f₀} ∪ M_{f₁}</code> is stated as <code>M = A₀ ∪ A₁</code> with <code>A₀</code>, <code>A₁</code> closed and invariant and meeting in one orbit, together with equivalences of the mapping cylinders of <code>fᵢ : G/H → G/Kᵢ</code> with <code>Aᵢ</code> that agree on the face <code>G/H</code> and send <code>gKᵢ</code> to <code>g xᵢ</code> (<a class="lean" href="../../../results/compact-transformation-groups/d-9899b6fe8df9fb8b/"><code>theorem_IV_8_2</code></a>). The proof builds a cross section over <code>M* ≅ [0, 1]</code> from rays in linear slices at the two ends and a cross section over the principal part. This reading is confirmed by the maintainer. * Proposition IV.8.3 includes the statement that <code>M*</code> is a <code>2</code>-manifold with boundary (Lemma IV.4.1), which the book presupposes (<a class="lean" href="../../../results/compact-transformation-groups/d-c1b3a71e03f43036/"><code>proposition_IV_8_3</code></a>). For exceptional orbits the proof shows that <code>S/K</code> is a circle exactly when every point of the slice circle <code>S</code> lies on a principal <code>K</code>-orbit, by the discussion of pp. 204–205 for <code>K</code> acting on <code>S</code>, in place of the finite subgroups of <code>O(2)</code>. This reading is confirmed by the maintainer. * In the sentence after Proposition IV.8.3 and in Lemma IV.8.4, <code>C*</code> is the set of points <code>x* ∈ ∂M*</code> such that every neighbourhood of <code>x*</code> contains a point of <code>∂M*</code> whose orbit type differs from that of <code>x*</code> (<a class="lean" href="../../../modules/TopComb.TransformationGroups.CodimensionTwoCorners/#d-20fc2ffa823cf3aa"><code>TopComb.orbitTypeCorners</code></a>); "discrete" is the discrete subspace topology (<a class="lean" href="../../../results/compact-transformation-groups/d-76068d6ad7d5927e/"><code>remark_IV_8_corners</code></a>; the library also shows that every point of <code>M*</code> has a neighbourhood meeting <code>C*</code> in at most that point). In Lemma IV.8.4 the dimension of an orbit <code>G(y)</code> is the covering dimension of <code>G(y) ⊆ M</code>, and the nearby orbits are those other than <code>x*</code> in some neighbourhood of <code>x*</code> in <code>M*</code> (<a class="lean" href="../../../results/compact-transformation-groups/d-e904958873bdcf3b/"><code>lemma_IV_8_4</code></a>). The proof uses, in place of the identity component <code>G₀</code> of the isotropy group, the isotropy group of a vector with finite orbit in the slice. These readings are confirmed by the maintainer. The trivial action on <code>ℝ</code> as a formula, the mapping cylinders with their <code>G</code>-action, the form <code>M = A₀ ∪ A₁</code> of Theorem IV.8.2 and the universe of Theorem IV.8.1 are encodings confirmed by the maintainer.</p>
+<p class="caption">From the package notes of the book Compact transformation groups, for the row Theorem IV.8.1. <a href="../../../books/compact-transformation-groups/#difference-25">All differences of this book →</a></p>
+</section>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/books/compact-transformation-groups/CompactTransformationGroups/ChapterIV/CodimensionOne.lean#L91">Lean source ↗</a>
+<a href="../../../modules/CompactTransformationGroups.ChapterIV.CodimensionOne/#d-9a97658ca0502bfa">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/books/compact-transformation-groups/AuditChapterIVCodimensionOne.lean#L17">Axiom audit ↗</a></div>
+<h2>In the literature</h2>
+<a class="row" href="../../../books/compact-transformation-groups/#row-226"><small>Theorem IV.8.1 · LCCN 75-180794</small><h3>Introduction to Compact Transformation Groups →</h3><p>Glen E. Bredon</p></a>
+</article>
+<aside>
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/books/compact-transformation-groups/CompactTransformationGroups/ChapterIV/CodimensionOne.lean#L91">CompactTransformationGroups.theorem_IV_8_1 ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The book package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+CompactTransformationGroups.theorem_IV_8_1+compact-transformation-groups&amp;body=Revision+52f9dd08ad2212624bc425fc6dcec5a0598154d2%0AReference%3A+CompactTransformationGroups.theorem_IV_8_1+compact-transformation-groups%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

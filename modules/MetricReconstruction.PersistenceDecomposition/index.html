@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.PersistenceDecomposition · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.PersistenceDecomposition of the formalization of Metric reconstruction (arXiv:1706.04876). Finite persistence interval decomposition. An interval generated at the first nonzero stage splits off using a linear …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.PersistenceDecomposition/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.PersistenceDecomposition">
+<meta property="og:description" content="Lean module MetricReconstruction.PersistenceDecomposition of the formalization of Metric reconstruction (arXiv:1706.04876). Finite persistence interval decomposition. An interval generated at the first nonzero stage splits off using a linear …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.PersistenceDecomposition/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.PersistenceDecomposition">
+<meta name="twitter:description" content="Lean module MetricReconstruction.PersistenceDecomposition of the formalization of Metric reconstruction (arXiv:1706.04876). Finite persistence interval decomposition. An interval generated at the first nonzero stage splits off using a linear …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PersistenceDecomposition</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>Finite persistence interval decomposition</h1>
+
+<p>An interval generated at the first nonzero stage splits off using a linear functional at the last stage where the generator survives.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.PersistenceDecomposition</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDecomposition.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-ac564dcf056d1f20">
+<h3><a href="#d-ac564dcf056d1f20">MetricReconstruction.finitePersistenceGrid</a></h3>
+<p>Regard the indices in a finite filtration as consecutive integer scales.</p><pre class="source" tabindex="0"><code>def finitePersistenceGrid (n : ℕ) : Fin n ⥤ ℝ≥0 :=
+  (show Monotone (fun i : Fin n =&gt; (i.val : ℝ≥0)) from
+    fun i j h =&gt; by
+      change (i.val : ℝ≥0) ≤ (j.val : ℝ≥0)
+      exact_mod_cast (show i.val ≤ j.val from h)).functor</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDecomposition.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a334c67da2e6a7b3">
+<h3><a href="#d-a334c67da2e6a7b3">MetricReconstruction.finitePersistenceBar</a></h3>
+<p>The interval on the integer grid with first index <code>a</code> and last index <code>b</code>.</p><pre class="source" tabindex="0"><code>def finitePersistenceBar {n : ℕ} (a b : Fin n) (hab : a ≤ b) : PersistenceBar where
+  birth := a.val
+  death := ((b.val + 1 : ℕ) : ℝ≥0)
+  birth_lt_death := ENNReal.coe_lt_coe.mpr (by exact_mod_cast (show a.val &lt; b.val + 1 by omega))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDecomposition.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dca1162a67c4a3a1">
+<h3><a href="#d-dca1162a67c4a3a1">MetricReconstruction.finitePersistenceBar_alive</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem finitePersistenceBar_alive {n : ℕ} (a b : Fin n) (hab : a ≤ b) (i : Fin n) :
+    (finitePersistenceBar a b hab).Alive ((finitePersistenceGrid n).obj i) ↔ a ≤ i ∧ i ≤ b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDecomposition.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4cb2bb1ed314859d">
+<h3><a href="#d-4cb2bb1ed314859d">MetricReconstruction.finitePersistence_splitInterval</a></h3>
+<p>Split off the interval generated by a vector at the first nonzero stage. The last stage of the interval is the last stage at which the vector survives.</p><pre class="source" tabindex="0"><code>theorem finitePersistence_splitInterval {k : Type*} [Field k] {n : ℕ} (V : Fin n ⥤ ModuleCat k)
+    {a b : Fin n} (hab : a ≤ b) (x : V.obj a)
+    (hfirst : ∀ i, i &lt; a → ∀ y : V.obj i, y = 0)
+    (hlast : ∀ j, b &lt; j → ∀ haj : a ≤ j, (V.map (homOfLE haj)).hom x = 0)
+    (hsurvive : (V.map (homOfLE hab)).hom x ≠ 0) :
+    let I</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-4cb2bb1ed314859d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDecomposition.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L2245">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8b4f39b4d2008d08">
+<h3><a href="#d-8b4f39b4d2008d08">MetricReconstruction.finitePersistence_existsBarcode</a></h3>
+<p>Every finite-dimensional persistence module on a finite linear order is isomorphic to the restriction of a finite sum of interval modules.</p><pre class="source" tabindex="0"><code>theorem finitePersistence_existsBarcode {k : Type v} [Field k] {n : ℕ}
+    (V : Fin n ⥤ ModuleCat.{v} k) [∀ i, Module.Finite k (V.obj i)] :
+    ∃ (ι : Type) (_ : Finite ι) (bars : ι → PersistenceBar),
+      (∀ j, ∃ a b : Fin n, ∃ hab : a ≤ b, bars j = finitePersistenceBar a b hab) ∧
+      Nonempty (finitePersistenceGrid n ⋙ barModule k bars ≅ V)</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-8b4f39b4d2008d08/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDecomposition.lean#L304">Source · L304 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L2254">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricReconstruction.PersistenceBarcode/">MetricReconstruction.PersistenceBarcode</a><span class="ref muted">Mathlib.LinearAlgebra.Dual.Lemmas</span><span class="ref muted">Mathlib.LinearAlgebra.Finsupp.SumProd</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.PersistenceImageBarcode/">MetricReconstruction.PersistenceImageBarcode</a><a class="ref" href="../../modules/MetricReconstruction.PersistenceRipsBarcode/">MetricReconstruction.PersistenceRipsBarcode</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

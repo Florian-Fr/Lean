@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.TetrahedralFirstHomology · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.TetrahedralFirstHomology of the formalization of Metric reconstruction (arXiv:1706.04876). The first homology of the binary tetrahedral spherical space form. The unit quaternions are simply connected, so the quotient …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.TetrahedralFirstHomology/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.TetrahedralFirstHomology">
+<meta property="og:description" content="Lean module MetricReconstruction.TetrahedralFirstHomology of the formalization of Metric reconstruction (arXiv:1706.04876). The first homology of the binary tetrahedral spherical space form. The unit quaternions are simply connected, so the quotient …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.TetrahedralFirstHomology/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.TetrahedralFirstHomology">
+<meta name="twitter:description" content="Lean module MetricReconstruction.TetrahedralFirstHomology of the formalization of Metric reconstruction (arXiv:1706.04876). The first homology of the binary tetrahedral spherical space form. The unit quaternions are simply connected, so the quotient …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TetrahedralFirstHomology</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>The first homology of the binary tetrahedral spherical space form</h1>
+
+<p>The unit quaternions are simply connected, so the quotient of <code>SU(2)</code> by the binary tetrahedral subgroup has that subgroup as its fundamental group. Its first integral homology is <code>ℤ/3</code> by the degree-one Hurewicz theorem.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.TetrahedralFirstHomology</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/TetrahedralFirstHomology.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5c79eb797d78e636">
+<h3><a href="#d-5c79eb797d78e636">MetricReconstruction.BinaryTetrahedralSpace</a></h3>
+<p>The spherical space form of the binary tetrahedral group.</p><pre class="source" tabindex="0"><code>abbrev BinaryTetrahedralSpace := SU2 ⧸ binaryTetrahedralSubgroup</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/TetrahedralFirstHomology.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26ae9da9561cecdc">
+<h3><a href="#d-26ae9da9561cecdc">MetricReconstruction.simplyConnectedSpace_specialUnitaryGroup_two</a></h3>
+<p>The special unitary group of degree two is simply connected.</p><pre class="source" tabindex="0"><code>theorem simplyConnectedSpace_specialUnitaryGroup_two : SimplyConnectedSpace SU2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/TetrahedralFirstHomology.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae6d99210e570b61">
+<h3><a href="#d-ae6d99210e570b61">MetricReconstruction.binaryTetrahedralFundamentalGroupMulEquiv</a></h3>
+<p>The fundamental group of the binary tetrahedral spherical space form.</p><pre class="source" tabindex="0"><code>def binaryTetrahedralFundamentalGroupMulEquiv (x : BinaryTetrahedralSpace) :
+    FundamentalGroup BinaryTetrahedralSpace x ≃* binaryTetrahedralSubgroup := by
+  letI := simplyConnectedSpace_specialUnitaryGroup_two
+  letI : Finite ↥(binaryTetrahedralSubgroup : Set SU2) :=
+    inferInstanceAs (Finite binaryTetrahedralSubgroup)
+  have hdiscrete : IsDiscrete (binaryTetrahedralSubgroup : Set SU2) :=
+    (Set.toFinite _).isDiscrete
+  let h := binaryTetrahedralSubgroup.isQuotientCoveringMap hdiscrete
+  exact (h.fundamentalGroupEquiv ⟨x.out, x.out_eq⟩).trans
+    binaryTetrahedralSubgroup.mulEquivOpMop.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/TetrahedralFirstHomology.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-68185ac94424c155">
+<h3><a href="#d-68185ac94424c155">MetricReconstruction.binaryTetrahedralFirstHomologyAddEquiv</a></h3>
+<p>First integral singular homology of the binary tetrahedral spherical space form.</p><pre class="source" tabindex="0"><code>def binaryTetrahedralFirstHomologyAddEquiv :
+    ((singularChains ℤ).obj (TopCat.of BinaryTetrahedralSpace)).homology 1 ≃+ ZMod 3 := by
+  letI := simplyConnectedSpace_specialUnitaryGroup_two
+  have : PathConnectedSpace BinaryTetrahedralSpace :=
+    inferInstanceAs (PathConnectedSpace (Quotient (QuotientGroup.leftRel binaryTetrahedralSubgroup)))
+  let x : BinaryTetrahedralSpace := QuotientGroup.mk (1 : SU2)
+  exact (HurewiczOne.hurewiczHomologyAddEquiv (X := TopCat.of BinaryTetrahedralSpace) x).symm.trans
+    (AddEquiv.toMultiplicativeRight.symm
+      ((binaryTetrahedralFundamentalGroupMulEquiv x).abelianizationCongr.trans
+        binaryTetrahedralAbelianizationMulEquiv))</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-68185ac94424c155/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/TetrahedralFirstHomology.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L1228">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricReconstruction.TetrahedralAbelianization/">MetricReconstruction.TetrahedralAbelianization</a><span class="ref muted">TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.Basic</span><span class="ref muted">TauCeti.Topology.Algebra.Quaternion.Unitary</span><span class="ref muted">Mathlib.Topology.Covering.Quotient</span><span class="ref muted">Mathlib.Topology.Homotopy.Lifting</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.TetrahedralQuotient/">MetricReconstruction.TetrahedralQuotient</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.SimplexModuli · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.SimplexModuli of the formalization of Metric reconstruction (arXiv:1706.04876). The simplex parameter space as a homogeneous space">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.SimplexModuli/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.SimplexModuli">
+<meta property="og:description" content="Lean module MetricReconstruction.SimplexModuli of the formalization of Metric reconstruction (arXiv:1706.04876). The simplex parameter space as a homogeneous space">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.SimplexModuli/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.SimplexModuli">
+<meta name="twitter:description" content="Lean module MetricReconstruction.SimplexModuli of the formalization of Metric reconstruction (arXiv:1706.04876). The simplex parameter space as a homogeneous space">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SimplexModuli</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>The simplex parameter space as a homogeneous space</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.SimplexModuli</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-52d5c4cd35d87730">
+<h3><a href="#d-52d5c4cd35d87730">MetricReconstruction.RegularFrame.rotationToOrthogonal</a></h3>
+<pre class="source" tabindex="0"><code>def rotationToOrthogonal (n : ℕ) : Rotation n →* Matrix.orthogonalGroup (Fin (n+1)) ℝ where
+  toFun g := ⟨g.1, (Matrix.mem_specialOrthogonalGroup_iff.mp g.2).1⟩
+  map_one&#39; := rfl
+  map_mul&#39; _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L20">Source · L20 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4fdbb5e949339990">
+<h3><a href="#d-4fdbb5e949339990">MetricReconstruction.RegularFrame.rotationIsometry</a></h3>
+<pre class="source" tabindex="0"><code>def rotationIsometry (g : Rotation n) : SphereAmbient n →ₗᵢ[ℝ] SphereAmbient n where
+  toLinearMap := Matrix.toEuclideanLin g.1
+  norm_map&#39; := fun x =&gt; ContinuousLinearMap.norm_map_of_mem_unitary
+    (orthogonalOp_mem_unitary (rotationToOrthogonal n) g) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c896d9928f8ac586">
+<h3><a href="#d-c896d9928f8ac586">MetricReconstruction.RegularFrame.rotatePoint</a></h3>
+<pre class="source" tabindex="0"><code>def rotatePoint (g : Rotation n) (x : AngSphere (SphereAmbient n)) :
+    AngSphere (SphereAmbient n) := AngSphere.map (rotationIsometry g) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1ed40832875abe1">
+<h3><a href="#d-a1ed40832875abe1">MetricReconstruction.RegularFrame.coe_rotatePoint</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem coe_rotatePoint (g : Rotation n) (x : AngSphere (SphereAmbient n)) :
+    (rotatePoint g x : SphereAmbient n) = Matrix.toEuclideanLin g.1 (x : SphereAmbient n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a57613a0d74d9bf">
+<h3><a href="#d-4a57613a0d74d9bf">MetricReconstruction.RegularFrame.rotatePoint_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem rotatePoint_mul (g h : Rotation n) (x : AngSphere (SphereAmbient n)) :
+    rotatePoint (g * h) x = rotatePoint g (rotatePoint h x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4c928572957caee">
+<h3><a href="#d-a4c928572957caee">MetricReconstruction.RegularFrame.rotatePoint_one</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem rotatePoint_one (x : AngSphere (SphereAmbient n)) : rotatePoint 1 x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0001575ee571f538">
+<h3><a href="#d-0001575ee571f538">MetricReconstruction.RegularFrame.continuous_rotatePoint_fixed</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_rotatePoint_fixed (x : AngSphere (SphereAmbient n)) :
+    Continuous (fun g : Rotation n =&gt; rotatePoint g x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ea679a7a9e06d98">
+<h3><a href="#d-1ea679a7a9e06d98">MetricReconstruction.RegularFrame.sphereMean_rotatePoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereMean_rotatePoint (g : Rotation n)
+    (μ : FiniteProbability (AngSphere (SphereAmbient n))) :
+    sphereMean (μ.map (rotatePoint g)) = Matrix.toEuclideanLin g.1 (sphereMean μ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bbaf159a2390128f">
+<h3><a href="#d-bbaf159a2390128f">MetricReconstruction.RegularFrame.rotateLaw</a></h3>
+<p>A rotation maps uniform regular simplex laws to uniform regular simplex laws.</p><pre class="source" tabindex="0"><code>def rotateLaw (g : Rotation n) (μ : zeroMeanLaws (SphereAmbient n)) :
+    zeroMeanLaws (SphereAmbient n) := by
+  have hg := AngSphere.isometry_map (rotationIsometry g)
+  refine ⟨⟨μ.1.1.map (rotatePoint g), ?_⟩, ?_⟩
+  · rw [FiniteProbability.support_map]
+    refine ⟨μ.1.2.1.image _, ?_⟩
+    intro x hx y hy
+    change x ∈ μ.1.1.weights.support.image (rotatePoint g) at hx
+    change y ∈ μ.1.1.weights.support.image (rotatePoint g) at hy
+    obtain ⟨u, hu, hux⟩ := Finset.mem_image.mp hx
+    obtain ⟨v, hv, hvy⟩ := Finset.mem_image.mp hy
+    rw [← hux, ← hvy]
+    exact (hg.dist_eq u v).trans_le (μ.1.2.2 u hu v hv)
+  · change sphereMean (μ.1.1.map (rotatePoint g)) = 0
+    rw [sphereMean_rotatePoint, show sphereMean μ.1.1 = 0 from μ.2, map_zero]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-feccce997523dbca">
+<h3><a href="#d-feccce997523dbca">MetricReconstruction.RegularFrame.rotateLaw_mul</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem rotateLaw_mul (g h : Rotation n) (μ : zeroMeanLaws (SphereAmbient n)) :
+    rotateLaw (g * h) μ = rotateLaw g (rotateLaw h μ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4866bd4a75efe411">
+<h3><a href="#d-4866bd4a75efe411">MetricReconstruction.RegularFrame.rotateLaw_one</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem rotateLaw_one (μ : zeroMeanLaws (SphereAmbient n)) : rotateLaw 1 μ = μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-794ee156b051b12b">
+<h3><a href="#d-794ee156b051b12b">MetricReconstruction.RegularFrame.continuous_rotateLaw_fixed</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_rotateLaw_fixed (μ : zeroMeanLaws (SphereAmbient n)) :
+    Continuous (fun g : Rotation n =&gt; rotateLaw g μ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23ee7ccc0ee859ec">
+<h3><a href="#d-23ee7ccc0ee859ec">MetricReconstruction.RegularFrame.zeroMean_eq_of_support_eq</a></h3>
+<p>A zero-mean law is determined by its simplex support.</p><pre class="source" tabindex="0"><code>theorem zeroMean_eq_of_support_eq {μ ν : zeroMeanLaws (SphereAmbient n)}
+    (h : μ.1.1.weights.support = ν.1.1.weights.support) : μ = ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8c9e02a6a4a01945">
+<h3><a href="#d-8c9e02a6a4a01945">MetricReconstruction.RegularFrame.support_rotateLaw</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem support_rotateLaw (g : Rotation n) (μ : zeroMeanLaws (SphereAmbient n)) :
+    (rotateLaw g μ).1.1.weights.support = μ.1.1.weights.support.image (rotatePoint g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a5d6e1351566d98">
+<h3><a href="#d-4a5d6e1351566d98">MetricReconstruction.RegularFrame.lawLabel</a></h3>
+<p>An enumeration of the support of a zero-mean law at the critical radius.</p><pre class="source" tabindex="0"><code>def lawLabel (μ : zeroMeanLaws (SphereAmbient n)) : Vertices n ≃ μ.1.1.weights.support := by
+  have hr := isRegularSphereSimplex_of_mem_zeroMeanLaws (by simp [SphereAmbient]) μ.2
+  have hc : μ.1.1.weights.support.card = n + 2 := by simpa [SphereAmbient, Nat.add_assoc] using hr.1
+  exact (finCongr hc.symm).trans (Finset.equivFin _).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04dc79adf8bb963f">
+<h3><a href="#d-04dc79adf8bb963f">MetricReconstruction.RegularFrame.image_lawLabel</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_lawLabel (μ : zeroMeanLaws (SphereAmbient n)) :
+    Finset.univ.image (fun i : Vertices n =&gt; (lawLabel μ i : AngSphere (SphereAmbient n))) =
+      μ.1.1.weights.support</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e54ffcecec2a7d1a">
+<h3><a href="#d-e54ffcecec2a7d1a">MetricReconstruction.RegularFrame.frameOfLaw</a></h3>
+<p>Label any regular simplex by enumerating the support of its uniform law.</p><pre class="source" tabindex="0"><code>def frameOfLaw (μ : zeroMeanLaws (SphereAmbient n)) : RegularFrame n :=
+  ⟨fun i =&gt; lawLabel μ i, fun i j h =&gt; (lawLabel μ).injective (Subtype.ext h),
+    (image_lawLabel μ).symm ▸
+      isRegularSphereSimplex_of_mem_zeroMeanLaws (by simp [SphereAmbient]) μ.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42283d09564c992a">
+<h3><a href="#d-42283d09564c992a">MetricReconstruction.RegularFrame.image_frameOfLaw</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem image_frameOfLaw (μ : zeroMeanLaws (SphereAmbient n)) :
+    Finset.univ.image (frameOfLaw μ).vertex = μ.1.1.weights.support</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c1aaa9fa84f876e">
+<h3><a href="#d-1c1aaa9fa84f876e">MetricReconstruction.RegularFrame.rotateLaw_reference_surjective</a></h3>
+<p>Every full regular simplex is the rotation of the reference simplex.</p><pre class="source" tabindex="0"><code>theorem rotateLaw_reference_surjective (n : ℕ) :
+    Function.Surjective (fun g : Rotation n =&gt; rotateLaw g (referenceUniformLaw n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-073c7eacde65f29c">
+<h3><a href="#d-073c7eacde65f29c">MetricReconstruction.RegularFrame.mem_simplexRotationGroup_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_simplexRotationGroup_iff (g : Rotation n) :
+    g ∈ simplexRotationGroup n ↔ rotateLaw g (referenceUniformLaw n) = referenceUniformLaw n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65ab6f1e3cca06e3">
+<h3><a href="#d-65ab6f1e3cca06e3">MetricReconstruction.RegularFrame.rotationOrbit_eq_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem rotationOrbit_eq_iff (g h : Rotation n) :
+    rotateLaw g (referenceUniformLaw n) = rotateLaw h (referenceUniformLaw n) ↔
+      g⁻¹ * h ∈ simplexRotationGroup n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L245">Source · L245 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4596c96beffc7a9">
+<h3><a href="#d-e4596c96beffc7a9">MetricReconstruction.RegularFrame.compactSpace_rotation</a></h3>
+<pre class="source" tabindex="0"><code>theorem compactSpace_rotation (n : ℕ) : CompactSpace (Rotation n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-631cee8eb3520ed8">
+<h3><a href="#d-631cee8eb3520ed8">MetricReconstruction.RegularFrame.SimplexRotationQuotient</a></h3>
+<p>(SO(n+1)/A_{n+2}), with the alternating group embedded by its action on the reference simplex.</p><pre class="source" tabindex="0"><code>abbrev SimplexRotationQuotient (n : ℕ) := Rotation n ⧸ simplexRotationGroup n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L280">Source · L280 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5adc5cea034f45d">
+<h3><a href="#d-b5adc5cea034f45d">MetricReconstruction.RegularFrame.simplexModuliHomeomorph</a></h3>
+<p>The rotation quotient parameterizes the uniform laws on inscribed regular simplices.</p><pre class="source" tabindex="0"><code>def simplexModuliHomeomorph (n : ℕ) :
+    SimplexRotationQuotient n ≃ₜ zeroMeanLaws (SphereAmbient n)</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-b5adc5cea034f45d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/SimplexModuli.lean#L283">Source · L283 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L1156">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricReconstruction.SimplexRotations/">MetricReconstruction.SimplexRotations</a><span class="ref muted">Mathlib.Topology.Algebra.Group.Quotient</span><span class="ref muted">Mathlib.Topology.Instances.Matrix</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.Theorem54General/">MetricReconstruction.Theorem54General</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

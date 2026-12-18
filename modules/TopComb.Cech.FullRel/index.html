@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cech.FullRel · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cech.FullRel of TopComb. K(𝒰|A) and K̄(𝒰|A) give the same Čech groups. Bredon, *Introduction to Compact Transformation Groups*, p. 139: by Lemmas III.6.3 and III.6.4, for a paracompact space X the inclusions of pairs …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cech.FullRel/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cech.FullRel">
+<meta property="og:description" content="Lean module TopComb.Cech.FullRel of TopComb. K(𝒰|A) and K̄(𝒰|A) give the same Čech groups. Bredon, *Introduction to Compact Transformation Groups*, p. 139: by Lemmas III.6.3 and III.6.4, for a paracompact space X the inclusions of pairs …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cech.FullRel/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cech.FullRel">
+<meta name="twitter:description" content="Lean module TopComb.Cech.FullRel of TopComb. K(𝒰|A) and K̄(𝒰|A) give the same Čech groups. Bredon, *Introduction to Compact Transformation Groups*, p. 139: by Lemmas III.6.3 and III.6.4, for a paracompact space X the inclusions of pairs …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FullRel</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1><code>K(𝒰|A)</code> and <code>K̄(𝒰|A)</code> give the same Čech groups</h1>
+<div class="chips"><a href="../../topics/dold-volovikov-ozaydin/" class="method">Dold, Volovikov and Özaydin</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>Bredon, *Introduction to Compact Transformation Groups*, p. 139: by Lemmas III.6.3 and III.6.4, for a paracompact space <code>X</code> the inclusions of pairs <code>(K(𝒰|A), K(𝒰|B)) → (K̄(𝒰|A), K̄(𝒰|B))</code> induce isomorphisms in the limit over the coverings of <code>X</code>. Here <code>G</code> is a finite group acting on a paracompact Hausdorff space by homeomorphisms, the limit is over the <code>G</code>-coverings, and <code>A</code>, <code>B</code> are arbitrary subsets. For each <code>G</code>-covering <code>𝒰</code>, a star refinement <code>𝒱</code> with a star projection <code>p : 𝒱 → 𝒰</code> gives…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cech.FullRel</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/FullRel.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-a037c69d913942eb">
+<h3><a href="#d-a037c69d913942eb">TopComb.Cech.cohomologyDiagramFullToRel</a></h3>
+<p>The maps <code>Hⁿ(K(𝒰), K̄(𝒰|A)) → Hⁿ(K(𝒰), K(𝒰|A))</code> of the inclusions of pairs, natural in <code>𝒰</code>.</p><pre class="source" tabindex="0"><code>def cohomologyDiagramFullToRel (A : Set X) (M : ModuleCat.{max u v} R) (n : ℕ) :
+    cohomologyDiagram G X .full A M n ⟶ cohomologyDiagram G X .rel A M n where
+  app 𝒰 := Smith.cohomologyMap (Smith.tripleProjection R (𝒰.nerveRel_le_nerveFull A)) M n
+  naturality 𝒰 𝒱 h := by
+    have hp : IsProjectionAlong id 𝒱 𝒰 _ := (leOfHom h).isProjection_projection
+    have hc := (Smith.tripleShortComplexMap R (f := hp.simplicialMap)
+      (fun _ hs =&gt; hp.image_mem_subnerve (k := .rel) (subset_rfl : A ⊆ A) hs)
+      (fun _ hs =&gt; hp.image_mem_subnerve (k := .full) (subset_rfl : A ⊆ A) hs)
+      (𝒱.nerveRel_le_nerveFull A) (𝒰.nerveRel_le_nerveFull A)).comm₂₃
+    exact Smith.cohomologyMap_comm hc.symm M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/FullRel.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechSequence.lean#L462">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2cbd00499fa86777">
+<h3><a href="#d-2cbd00499fa86777">TopComb.Cech.cohomologyInDiagramFullToRel</a></h3>
+<p>The maps <code>Hⁿ(K̄(𝒰|A), K̄(𝒰|B)) → Hⁿ(K(𝒰|A), K(𝒰|B))</code> of the inclusions of pairs, natural in <code>𝒰</code>.</p><pre class="source" tabindex="0"><code>def cohomologyInDiagramFullToRel {A B : Set X} (hBA : B ⊆ A) (M : ModuleCat.{max u v} R)
+    (n : ℕ) : cohomologyInDiagram G X .full hBA M n ⟶ cohomologyInDiagram G X .rel hBA M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/FullRel.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechSequence.lean#L470">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2357358aa3e9687e">
+<h3><a href="#d-2357358aa3e9687e">TopComb.Cech.isIso_colimMap_cohomologyDiagramFullToRel</a></h3>
+<p><code>K</code> and <code>K̄</code> give the same limit, for pairs (Bredon, p. 139, from Lemmas III.6.3 and III.6.4): for <code>G</code> finite and <code>X</code> paracompact Hausdorff, the inclusions <code>(K(𝒰), K(𝒰|A)) → (K(𝒰), K̄(𝒰|A))</code> induce an isomorphism <code>lim→ Hⁿ(K(𝒰), K̄(𝒰|A); M) → lim→ Hⁿ(K(𝒰), K(𝒰|A); M)</code>, for every subset <code>A</code>.</p><pre class="source" tabindex="0"><code>theorem isIso_colimMap_cohomologyDiagramFullToRel (A : Set X) (M : ModuleCat.{max u v} R)
+    (n : ℕ) :
+    IsIso (colimMap (cohomologyDiagramFullToRel G A M n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/FullRel.lean#L94">Source · L94 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechSequence.lean#L478">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-399cc3c352d58567">
+<h3><a href="#d-399cc3c352d58567">TopComb.Cech.cohomologyFullIsoRel</a></h3>
+<p><code>Ȟⁿ(X, A)</code> built on <code>K̄(𝒰|A)</code> is <code>Ȟⁿ(X, A)</code> built on <code>K(𝒰|A)</code> (Bredon, p. 139), for <code>G</code> finite and <code>X</code> paracompact Hausdorff.</p><pre class="source" tabindex="0"><code>def cohomologyFullIsoRel (A : Set X) (M : ModuleCat.{max u v} R) (n : ℕ) :
+    cohomology G X A M n .full ≅ cohomology G X A M n .rel :=
+  @asIso _ _ _ _ (colimMap (cohomologyDiagramFullToRel G A M n))
+    (isIso_colimMap_cohomologyDiagramFullToRel G A M n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/FullRel.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechSequence.lean#L486">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2132bf4a66038c67">
+<h3><a href="#d-2132bf4a66038c67">TopComb.Cech.toCohomology_cohomologyFullIsoRel_hom</a></h3>
+<p>The isomorphism <code>Cech.cohomologyFullIsoRel</code> on the cohomology of the nerve of <code>𝒰</code>.</p><pre class="source" tabindex="0"><code>theorem toCohomology_cohomologyFullIsoRel_hom (A : Set X) (M : ModuleCat.{max u v} R) (n : ℕ)
+    (𝒰 : GCovering G X) :
+    toCohomology .full A M n 𝒰 ≫ (cohomologyFullIsoRel G A M n).hom =
+      Smith.cohomologyMap (Smith.tripleProjection R (𝒰.nerveRel_le_nerveFull A)) M n ≫
+        toCohomology .rel A M n 𝒰</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/FullRel.lean#L119">Source · L119 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechSequence.lean#L494">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ffb33ae02cf89e93">
+<h3><a href="#d-ffb33ae02cf89e93">TopComb.Cech.isIso_colimMap_cohomologyInDiagramFullToRel</a></h3>
+<p><code>K</code> and <code>K̄</code> give the same limit, for pairs of subsets (Bredon, p. 139, from Lemmas III.6.3 and III.6.4): for <code>G</code> finite and <code>X</code> paracompact Hausdorff, the inclusions <code>(K(𝒰|A), K(𝒰|B)) → (K̄(𝒰|A), K̄(𝒰|B))</code> induce an isomorphism <code>lim→ Hⁿ(K̄(𝒰|A), K̄(𝒰|B); M) → lim→ Hⁿ(K(𝒰|A), K(𝒰|B); M)</code>, for all subsets <code>B ⊆ A</code>.</p><pre class="source" tabindex="0"><code>theorem isIso_colimMap_cohomologyInDiagramFullToRel :
+    IsIso (colimMap (cohomologyInDiagramFullToRel G hBA M n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/FullRel.lean#L132">Source · L132 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechSequence.lean#L502">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b85e8387b99329f5">
+<h3><a href="#d-b85e8387b99329f5">TopComb.Cech.cohomologyInFullIsoRel</a></h3>
+<p><code>Ȟⁿ_X(A, B)</code> built on <code>K̄</code> is <code>Ȟⁿ_X(A, B)</code> built on <code>K</code> (Bredon, p. 139), for <code>G</code> finite and <code>X</code> paracompact Hausdorff.</p><pre class="source" tabindex="0"><code>def cohomologyInFullIsoRel : cohomologyIn G X hBA M n .full ≅ cohomologyIn G X hBA M n .rel :=
+  @asIso _ _ _ _ (colimMap (cohomologyInDiagramFullToRel G hBA M n))
+    (isIso_colimMap_cohomologyInDiagramFullToRel G hBA M n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/FullRel.lean#L150">Source · L150 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechSequence.lean#L510">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-971f85d61524a285">
+<h3><a href="#d-971f85d61524a285">TopComb.Cech.toCohomologyIn_cohomologyInFullIsoRel_hom</a></h3>
+<p>The isomorphism <code>Cech.cohomologyInFullIsoRel</code> on the cohomology of the nerve of <code>𝒰</code>.</p><pre class="source" tabindex="0"><code>theorem toCohomologyIn_cohomologyInFullIsoRel_hom (𝒰 : GCovering G X) :
+    toCohomologyIn .full hBA M n 𝒰 ≫ (cohomologyInFullIsoRel G hBA M n).hom =
+      (cohomologyInDiagramFullToRel G hBA M n).app 𝒰 ≫ toCohomologyIn .rel hBA M n 𝒰</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/FullRel.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechSequence.lean#L518">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cech.Sequence/">TopComb.Cech.Sequence</a><a class="ref" href="../../modules/TopComb.Cech.LimitLemma/">TopComb.Cech.LimitLemma</a></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cech.ClosedSubspace/">TopComb.Cech.ClosedSubspace</a><a class="ref" href="../../modules/TopComb.Cech.MayerVietoris/">TopComb.Cech.MayerVietoris</a><a class="ref" href="../../modules/TopComb.Cech.Tautness/">TopComb.Cech.Tautness</a><a class="ref" href="../../modules/CompactTransformationGroups.ChapterIII.SubcomplexPairs/">CompactTransformationGroups.ChapterIII.SubcomplexPairs</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

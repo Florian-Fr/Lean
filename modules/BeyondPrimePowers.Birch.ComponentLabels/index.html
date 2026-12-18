@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeyondPrimePowers.Birch.ComponentLabels · TopComb</title>
+<meta name="description" content="Lean module BeyondPrimePowers.Birch.ComponentLabels of the formalization of Beyond prime powers (arXiv:2005.05251). Component labels from a matching bound. Tutte&#39;s theorem is applied after adjoining a clique of universal vertices.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/BeyondPrimePowers.Birch.ComponentLabels/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BeyondPrimePowers.Birch.ComponentLabels">
+<meta property="og:description" content="Lean module BeyondPrimePowers.Birch.ComponentLabels of the formalization of Beyond prime powers (arXiv:2005.05251). Component labels from a matching bound. Tutte&#39;s theorem is applied after adjoining a clique of universal vertices.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/BeyondPrimePowers.Birch.ComponentLabels/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BeyondPrimePowers.Birch.ComponentLabels">
+<meta name="twitter:description" content="Lean module BeyondPrimePowers.Birch.ComponentLabels of the formalization of Beyond prime powers (arXiv:2005.05251). Component labels from a matching bound. Tutte&#39;s theorem is applied after adjoining a clique of universal vertices.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/BeyondPrimePowers/">BeyondPrimePowers</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ComponentLabels</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2005.05251 &nbsp; / &nbsp; Module</span>
+<h1>Component labels from a matching bound</h1>
+
+<p>Tutte's theorem is applied after adjoining a clique of universal vertices.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import BeyondPrimePowers.Birch.ComponentLabels</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/2005.05251/BeyondPrimePowers/Birch/ComponentLabels.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-06258f1f2eeb7319">
+<h3><a href="#d-06258f1f2eeb7319">BeyondPrimePowers.Birch.ComponentLabels</a></h3>
+<p>Labels constant on the connected components after the deletion of a small vertex set.</p><pre class="source" tabindex="0"><code>structure ComponentLabels (g : EdgeLabel V) (q : ℕ) where
+  removed : Finset V
+  label : V → V
+  card_removed : removed.card ≤ q - 1
+  edge_compatible : ∀ a b, a ∉ removed → b ∉ removed → g.Adj a b → label a = label b
+  deficit : (univ \ removed).card ≤ ((univ \ removed).image label).card +
+    2 * (q - 1 - removed.card)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/2005.05251/BeyondPrimePowers/Birch/ComponentLabels.lean#L21">Source · L21 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-31d5b3b911485249">
+<h3><a href="#d-31d5b3b911485249">BeyondPrimePowers.Birch.EdgeLabel.exists_componentLabels</a></h3>
+<p>A matching bound gives a deletion set and enough distinct component labels.</p><pre class="source" tabindex="0"><code>theorem EdgeLabel.exists_componentLabels (g : EdgeLabel V) {q : ℕ}
+    (hV : Fintype.card V = 3 * q)
+    (hSmall : ∀ K, IsPacking 2 g.IsEdge K → K.card &lt; q) :
+    Nonempty (ComponentLabels g q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/2005.05251/BeyondPrimePowers/Birch/ComponentLabels.lean#L153">Source · L153 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/2005.05251/Audit.lean#L395">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fa042adee830a7cb">
+<h3><a href="#d-fa042adee830a7cb">BeyondPrimePowers.Birch.ComponentLabels.deficit_on</a></h3>
+<p>Restricting the label function to fewer surviving vertices cannot increase its deficit.</p><pre class="source" tabindex="0"><code>theorem ComponentLabels.deficit_on {g : EdgeLabel V} {q : ℕ} (C : ComponentLabels g q)
+    {U : Finset V} (hU : U ⊆ univ \ C.removed) :
+    U.card ≤ (U.image C.label).card + 2 * (q - 1 - C.removed.card)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/2005.05251/BeyondPrimePowers/Birch/ComponentLabels.lean#L240">Source · L240 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/2005.05251/Audit.lean#L403">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d0df634c87d79877">
+<h3><a href="#d-d0df634c87d79877">BeyondPrimePowers.Birch.ComponentLabels.card_fiber_le</a></h3>
+<p>Each fiber on a set of surviving vertices has size at most one plus the deficit bound.</p><pre class="source" tabindex="0"><code>theorem ComponentLabels.card_fiber_le {g : EdgeLabel V} {q : ℕ} (C : ComponentLabels g q)
+    {U : Finset V} (hU : U ⊆ univ \ C.removed) (l : V) :
+    (U.filter (fun x =&gt; C.label x = l)).card ≤ 2 * (q - 1 - C.removed.card) + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/2005.05251/BeyondPrimePowers/Birch/ComponentLabels.lean#L263">Source · L263 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/2005.05251/Audit.lean#L411">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/2005.05251/">The topological Tverberg problem beyond prime powers</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/BeyondPrimePowers.Birch.MatchingCompletion/">BeyondPrimePowers.Birch.MatchingCompletion</a><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Tutte</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/BeyondPrimePowers.Birch.LabelComparison/">BeyondPrimePowers.Birch.LabelComparison</a><a class="ref" href="../../modules/BeyondPrimePowers.Birch.WindingMatching/">BeyondPrimePowers.Birch.WindingMatching</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

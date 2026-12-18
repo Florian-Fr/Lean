@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.FinitePartitionIntegration · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.FinitePartitionIntegration of the formalization of Metric reconstruction (arXiv:1706.04876): its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.FinitePartitionIntegration/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.FinitePartitionIntegration">
+<meta property="og:description" content="Lean module MetricReconstruction.FinitePartitionIntegration of the formalization of Metric reconstruction (arXiv:1706.04876): its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.FinitePartitionIntegration/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.FinitePartitionIntegration">
+<meta name="twitter:description" content="Lean module MetricReconstruction.FinitePartitionIntegration of the formalization of Metric reconstruction (arXiv:1706.04876): its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FinitePartitionIntegration</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>FinitePartitionIntegration</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.FinitePartitionIntegration</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/FinitePartitionIntegration.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-b74c6361671be1ab">
+<h3><a href="#d-b74c6361671be1ab">TopComb.FiniteProbability.integratePartition</a></h3>
+<p>Integrate each coordinate of a finite partition of unity against a probability law.</p><pre class="source" tabindex="0"><code>def integratePartition {V : Type v} [Fintype V]
+    (ρ : PartitionOfUnity V X univ) (μ : FiniteProbability X) : FiniteProbability V :=
+  ⟨⟨Finsupp.equivFunOnFinite.symm (fun a =&gt; μ.linearExt (ρ a)),
+    fun a =&gt; Finset.sum_nonneg (fun x _ =&gt; mul_nonneg (μ.nonneg x) (ρ.nonneg a x)), by
+      rw [Finsupp.sum_fintype _ _ (fun _ =&gt; rfl)]
+      change ∑ a, μ.linearExt (ρ a) = 1
+      simp only [FiniteProbability.linearExt, Finsupp.sum]
+      rw [Finset.sum_comm]
+      simp_rw [← Finset.mul_sum, ρ.sum_finsupport&#39; (mem_univ _) (Finset.subset_univ _), mul_one]
+      exact μ.total⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/FinitePartitionIntegration.lean#L20">Source · L20 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddc112bdf89d0d58">
+<h3><a href="#d-ddc112bdf89d0d58">TopComb.FiniteProbability.integratePartition_weights</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem integratePartition_weights {V : Type v} [Fintype V]
+    (ρ : PartitionOfUnity V X univ) (μ : FiniteProbability X) (a : V) :
+    (integratePartition ρ μ).weights a = μ.linearExt (ρ a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/FinitePartitionIntegration.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0490a4481386dd1a">
+<h3><a href="#d-0490a4481386dd1a">TopComb.FiniteProbability.continuous_integratePartition</a></h3>
+<p>Boundedness of each coordinate gives continuity of partition integration in the Wasserstein metrics.</p><pre class="source" tabindex="0"><code>theorem continuous_integratePartition {V : Type v} [Fintype V] [MetricSpace V]
+    (ρ : PartitionOfUnity V X univ) : Continuous (integratePartition ρ)</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-0490a4481386dd1a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/FinitePartitionIntegration.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L2290">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-923877bee79137e1">
+<h3><a href="#d-923877bee79137e1">TopComb.FiniteProbability.mem_integratePartition_support_iff</a></h3>
+<p>An output coordinate is in the support exactly when it sees an input atom.</p><pre class="source" tabindex="0"><code>theorem mem_integratePartition_support_iff {V : Type v} [Fintype V]
+    {ρ : PartitionOfUnity V X univ} {μ : FiniteProbability X} {a : V} :
+    a ∈ (integratePartition ρ μ).weights.support ↔ ∃ x ∈ μ.weights.support, ρ a x ≠ 0</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-923877bee79137e1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/FinitePartitionIntegration.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L2299">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MetricThickening.Continuity/">TopComb.MetricThickening.Continuity</a><span class="ref muted">Mathlib.Topology.PartitionOfUnity</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.LatschevGeneralMetric/">MetricReconstruction.LatschevGeneralMetric</a><a class="ref" href="../../modules/MetricReconstruction.ThickeningStability/">MetricReconstruction.ThickeningStability</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

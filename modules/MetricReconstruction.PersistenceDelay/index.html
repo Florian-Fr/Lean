@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.PersistenceDelay · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.PersistenceDelay of the formalization of Metric reconstruction (arXiv:1706.04876). Translating the barcodes of an interleaving. Translating the source intervals to the right makes the forward map of an interleaving a …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.PersistenceDelay/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.PersistenceDelay">
+<meta property="og:description" content="Lean module MetricReconstruction.PersistenceDelay of the formalization of Metric reconstruction (arXiv:1706.04876). Translating the barcodes of an interleaving. Translating the source intervals to the right makes the forward map of an interleaving a …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.PersistenceDelay/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.PersistenceDelay">
+<meta name="twitter:description" content="Lean module MetricReconstruction.PersistenceDelay of the formalization of Metric reconstruction (arXiv:1706.04876). Translating the barcodes of an interleaving. Translating the source intervals to the right makes the forward map of an interleaving a …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PersistenceDelay</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>Translating the barcodes of an interleaving</h1>
+
+<p>Translating the source intervals to the right makes the forward map of an interleaving a map with no shift in its indices. Below the translation scale the translated source is zero. The two interleaving identities bound the lifetime of the kernel and the time until a target vector enters the image.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.PersistenceDelay</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDelay.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-3fabedd92d9f09c2">
+<h3><a href="#d-3fabedd92d9f09c2">MetricReconstruction.PersistenceBar.delay_alive_add</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem PersistenceBar.delay_alive_add (b : PersistenceBar) (δ t : ℝ≥0) :
+    (b.delay δ).Alive (t + δ) ↔ b.Alive t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDelay.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b61b091f2c546782">
+<h3><a href="#d-b61b091f2c546782">MetricReconstruction.barModuleDelayIso</a></h3>
+<p>A barcode translated by <code>δ</code>, observed at <code>t + δ</code>, identifies with the original barcode observed at <code>t</code>.</p><pre class="source" tabindex="0"><code>def barModuleDelayIso (k : Type*) [Field k] {A : Type u} (bars : A → PersistenceBar) (δ : ℝ≥0) :
+    Preorder.shiftFunctor δ ⋙ barModule k (fun j =&gt; (bars j).delay δ) ≅ barModule k bars :=
+  barModuleIso_of_alive_iff k (Preorder.shiftFunctor δ) (𝟭 ℝ≥0) _ _
+    (fun t j =&gt; (bars j).delay_alive_add δ t) ≪≫ Functor.leftUnitor _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDelay.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e55138a172586b63">
+<h3><a href="#d-e55138a172586b63">MetricReconstruction.delayBarModuleNatTrans</a></h3>
+<p>A map from a barcode to a shifted persistence module induces an unshifted map from the translated barcode to the original target.</p><pre class="source" tabindex="0"><code>def delayBarModuleNatTrans (f : barModule k bars ⟶ Preorder.shiftFunctor δ ⋙ W) :
+    barModule k (fun j =&gt; (bars j).delay δ) ⟶ W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDelay.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d66c4af43c75d9c">
+<h3><a href="#d-8d66c4af43c75d9c">MetricReconstruction.delayBarModuleNatTrans_app_add</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem delayBarModuleNatTrans_app_add
+    (f : barModule k bars ⟶ Preorder.shiftFunctor δ ⋙ W) (t : ℝ≥0) :
+    (delayBarModuleNatTrans f).app (t + δ) =
+      (barModuleDelayIso k bars δ).hom.app t ≫ f.app t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDelay.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6be5e6e576e88c08">
+<h3><a href="#d-6be5e6e576e88c08">MetricReconstruction.delayBarModuleNatTrans_interleaving_kernel</a></h3>
+<p>The kernel of the forward map on the translated barcode is killed by the structure maps of length <code>2δ</code>.</p><pre class="source" tabindex="0"><code>theorem delayBarModuleNatTrans_interleaving_kernel
+    (I : Interleaving M W (show 0 ≤ δ from zero_le)) (t : ℝ≥0) (x : (D).obj t)
+    (hx : ((delayBarModuleNatTrans I.φNatTrans).app t).hom x = 0) :
+    ((D).map (homOfLE (le_add_right le_rfl : t ≤ t + (δ + δ)))).hom x = 0</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-6be5e6e576e88c08/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDelay.lean#L119">Source · L119 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L2416">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c7fa0967e356df72">
+<h3><a href="#d-c7fa0967e356df72">MetricReconstruction.delayBarModuleNatTrans_interleaving_lift</a></h3>
+<p>Every target vector of the forward map on the translated barcode enters its image after a shift of length <code>2δ</code>.</p><pre class="source" tabindex="0"><code>theorem delayBarModuleNatTrans_interleaving_lift
+    (I : Interleaving M W (show 0 ≤ δ from zero_le)) (t : ℝ≥0) (y : W.obj t) :
+    ∃ z : (D).obj (t + (δ + δ)),
+      ((delayBarModuleNatTrans I.φNatTrans).app (t + (δ + δ))).hom z =
+        (W.map (homOfLE (le_add_right le_rfl : t ≤ t + (δ + δ)))).hom y</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-c7fa0967e356df72/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceDelay.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L2425">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricReconstruction.PersistenceStability/">MetricReconstruction.PersistenceStability</a><span class="ref muted">Mathlib.Algebra.Category.ModuleCat.EpiMono</span><span class="ref muted">Mathlib.Basic.ENNReal.Operations</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.PersistenceBottleneck/">MetricReconstruction.PersistenceBottleneck</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

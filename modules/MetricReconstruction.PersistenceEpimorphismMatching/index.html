@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.PersistenceEpimorphismMatching · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.PersistenceEpimorphismMatching of the formalization of Metric reconstruction (arXiv:1706.04876). Birth quotients for epimorphisms of persistence modules. The rank difference that counts classes of a given birth is …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.PersistenceEpimorphismMatching/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.PersistenceEpimorphismMatching">
+<meta property="og:description" content="Lean module MetricReconstruction.PersistenceEpimorphismMatching of the formalization of Metric reconstruction (arXiv:1706.04876). Birth quotients for epimorphisms of persistence modules. The rank difference that counts classes of a given birth is …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.PersistenceEpimorphismMatching/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.PersistenceEpimorphismMatching">
+<meta name="twitter:description" content="Lean module MetricReconstruction.PersistenceEpimorphismMatching of the formalization of Metric reconstruction (arXiv:1706.04876). Birth quotients for epimorphisms of persistence modules. The rank difference that counts classes of a given birth is …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PersistenceEpimorphismMatching</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>Birth quotients for epimorphisms of persistence modules</h1>
+
+<p>The rank difference that counts classes of a given birth is the dimension of a quotient of two image subspaces. An epimorphism acts surjectively on this quotient. If its kernel dies after a shift, a comparison in the other direction holds with the observation time shifted.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.PersistenceEpimorphismMatching</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceEpimorphismMatching.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f9427978ae8a80a5">
+<h3><a href="#d-f9427978ae8a80a5">MetricReconstruction.persistenceImageFrom</a></h3>
+<p>The image at time <code>t</code> of the classes at <code>a</code>.</p><pre class="source" tabindex="0"><code>abbrev persistenceImageFrom (M : P ⥤ ModuleCat k) {a t : P} (h : a ≤ t) :
+    Submodule k (M.obj t) :=
+  LinearMap.range (M.map (homOfLE h)).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceEpimorphismMatching.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f29ed7ee7379db3e">
+<h3><a href="#d-f29ed7ee7379db3e">MetricReconstruction.persistencePreviousImage</a></h3>
+<p>The earlier image, with the zero subspace used for an absent earlier cutoff.</p><pre class="source" tabindex="0"><code>@[expose] def persistencePreviousImage (M : P ⥤ ModuleCat k) (b : Option P) (t : P)
+    (h : ∀ r, b = some r → r ≤ t) : Submodule k (M.obj t) :=
+  match b with
+  | none =&gt; ⊥
+  | some r =&gt; persistenceImageFrom M (h r rfl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceEpimorphismMatching.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e2b6a71f6a2b24d">
+<h3><a href="#d-7e2b6a71f6a2b24d">MetricReconstruction.PersistenceBirthQuotient</a></h3>
+<p>The quotient of classes born by <code>a</code> and alive at <code>t</code> by those born by <code>b</code>. When <code>b = none</code>, the older subspace is zero.</p><pre class="source" tabindex="0"><code>abbrev PersistenceBirthQuotient (M : P ⥤ ModuleCat k) (b : Option P)
+    {a t : P} (hb : ∀ r, b = some r → r ≤ a) (hat : a ≤ t) : Type _ :=
+  persistenceImageFrom M hat ⧸
+    (persistencePreviousImage M b t (fun r h =&gt; (hb r h).trans hat)).comap (persistenceImageFrom M hat).subtype</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceEpimorphismMatching.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7896355142b1db4">
+<h3><a href="#d-b7896355142b1db4">MetricReconstruction.previousPersistenceRank</a></h3>
+<p>A rank at an optional earlier scale, or zero when that scale is absent.</p><pre class="source" tabindex="0"><code>def previousPersistenceRank (M : P ⥤ ModuleCat k) (b : Option P)
+    (t : P) (h : ∀ r, b = some r → r ≤ t) : ℕ :=
+  match b with
+  | none =&gt; 0
+  | some r =&gt; persistenceRank M (h r rfl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceEpimorphismMatching.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ffa1e435b42adcf5">
+<h3><a href="#d-ffa1e435b42adcf5">MetricReconstruction.finrank_persistenceBirthQuotient</a></h3>
+<pre class="source" tabindex="0"><code>theorem finrank_persistenceBirthQuotient (M : P ⥤ ModuleCat k)
+    (b : Option P) {a t : P} [Module.Finite k (M.obj t)]
+    (hb : ∀ r, b = some r → r ≤ a) (hat : a ≤ t) :
+    Module.finrank k (PersistenceBirthQuotient M b hb hat) =
+      persistenceRank M hat - previousPersistenceRank M b t
+        (fun r h =&gt; (hb r h).trans hat)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceEpimorphismMatching.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-672805bee8e32d72">
+<h3><a href="#d-672805bee8e32d72">MetricReconstruction.finrank_persistenceBirthQuotient_le_of_surjective</a></h3>
+<p>Pointwise surjectivity induces surjectivity on the birth quotients.</p><pre class="source" tabindex="0"><code>theorem finrank_persistenceBirthQuotient_le_of_surjective {M N : P ⥤ ModuleCat k}
+    (f : M ⟶ N) (hf : ∀ r, Function.Surjective (f.app r).hom) (b : Option P)
+    {a t : P} [Module.Finite k (M.obj t)] (hb : ∀ r, b = some r → r ≤ a) (hat : a ≤ t) :
+    Module.finrank k (PersistenceBirthQuotient N b hb hat) ≤
+      Module.finrank k (PersistenceBirthQuotient M b hb hat)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceEpimorphismMatching.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cdd359bd6fbace6">
+<h3><a href="#d-5cdd359bd6fbace6">MetricReconstruction.finrank_persistenceBirthQuotient_le_of_shifted_kernel</a></h3>
+<p>If the kernel of an epimorphism dies by a later observation time, the source birth quotient at that later time is no larger than the target birth quotient at the earlier time.</p><pre class="source" tabindex="0"><code>theorem finrank_persistenceBirthQuotient_le_of_shifted_kernel {M N : P ⥤ ModuleCat k}
+    (f : M ⟶ N) (hf : ∀ r, Function.Surjective (f.app r).hom) (b : Option P)
+    {a t u : P} [Module.Finite k (M.obj t)] (hb : ∀ r, b = some r → r ≤ a)
+    (hat : a ≤ t) (htu : t ≤ u)
+    (hker : ∀ x : M.obj t, (f.app t).hom x = 0 → (M.map (homOfLE htu)).hom x = 0) :
+    Module.finrank k (PersistenceBirthQuotient M b hb (hat.trans htu)) ≤
+      Module.finrank k (PersistenceBirthQuotient N b hb hat)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceEpimorphismMatching.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ecc7500f7a2400ac">
+<h3><a href="#d-ecc7500f7a2400ac">MetricReconstruction.survivingBirthCount</a></h3>
+<p>Number of intervals born at <code>a</code> and surviving at <code>t</code>.</p><pre class="source" tabindex="0"><code>noncomputable def survivingBirthCount (bars : T → PersistenceBar) (a t : ℝ≥0) : ℕ :=
+  ((Finset.univ : Finset T).filter
+    fun i =&gt; (bars i).birth = a ∧ (t : ℝ≥0∞) &lt; (bars i).death).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceEpimorphismMatching.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a72cbfde09358a5c">
+<h3><a href="#d-a72cbfde09358a5c">MetricReconstruction.finrank_persistenceBirthQuotient_barModule</a></h3>
+<p>The dimension of a birth quotient counts intervals with precisely the indicated birth when the earlier cutoff detects all strictly earlier births.</p><pre class="source" tabindex="0"><code>theorem finrank_persistenceBirthQuotient_barModule
+    (bars : T → PersistenceBar) (b : Option ℝ≥0) {a t : ℝ≥0}
+    (hb : ∀ r, b = some r → r ≤ a) (hat : a ≤ t)
+    (hprior : ∀ i, (bars i).birth &lt; a ↔ ∃ r, b = some r ∧ (bars i).birth ≤ r) :
+    Module.finrank k (PersistenceBirthQuotient (barModule k bars) b hb hat) =
+      survivingBirthCount bars a t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceEpimorphismMatching.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b6de47220d4c0e5">
+<h3><a href="#d-9b6de47220d4c0e5">MetricReconstruction.exists_inducedMatching_of_surjective_barModule</a></h3>
+<p>A pointwise surjection of finite barcode modules matches target intervals to source intervals with the same birth. If the kernel dies after <code>ε</code>, each matched source death lies at most <code>ε</code> after the target death, and each unmatched source interval has length at most <code>ε</code>.</p><pre class="source" tabindex="0"><code>theorem exists_inducedMatching_of_surjective_barModule
+    {barsA : A → PersistenceBar} {barsB : B → PersistenceBar}
+    (f : barModule k barsA ⟶ barModule k barsB)
+    (hf : ∀ t, Function.Surjective (f.app t).hom)
+    (hfinA : ∀ i, (barsA i).death ≠ ⊤) (hfinB : ∀ j, (barsB j).death ≠ ⊤) (ε : ℝ≥0)
+    (hkill : ∀ t (x : (barModule k barsA).obj t), (f.app t).hom x = 0 →
+      ((barModule k barsA).map (homOfLE (le_add_right le_rfl : t ≤ t + ε))).hom x = 0) :
+    ∃ e : B ↪ A,
+      (∀ j, (barsA (e j)).birth = (barsB j).birth ∧
+        (barsB j).death ≤ (barsA (e j)).death ∧
+        (barsA (e j)).death ≤ (barsB j).death + ε) ∧
+      (∀ i, i ∉ Set.range e → (barsA i).death ≤ ↑((barsA i).birth + ε))</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-9b6de47220d4c0e5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/MetricReconstruction/PersistenceEpimorphismMatching.lean#L366">Source · L366 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/papers/1706.04876/Audit.lean#L2380">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricReconstruction.PersistenceInterleavingMatching/">MetricReconstruction.PersistenceInterleavingMatching</a><span class="ref muted">Mathlib.LinearAlgebra.Quotient.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.PersistenceBottleneck/">MetricReconstruction.PersistenceBottleneck</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cech.ClosedSubspace · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cech.ClosedSubspace of TopComb. The Čech cohomology of a closed subspace and the exact sequence of a pair. Bredon, *Introduction to Compact Transformation Groups*, p. 139.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cech.ClosedSubspace/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cech.ClosedSubspace">
+<meta property="og:description" content="Lean module TopComb.Cech.ClosedSubspace of TopComb. The Čech cohomology of a closed subspace and the exact sequence of a pair. Bredon, *Introduction to Compact Transformation Groups*, p. 139.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cech.ClosedSubspace/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cech.ClosedSubspace">
+<meta name="twitter:description" content="Lean module TopComb.Cech.ClosedSubspace of TopComb. The Čech cohomology of a closed subspace and the exact sequence of a pair. Bredon, *Introduction to Compact Transformation Groups*, p. 139.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ClosedSubspace</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The Čech cohomology of a closed subspace and the exact sequence of a pair</h1>
+<div class="chips"><a href="../../topics/dold-volovikov-ozaydin/" class="method">Dold, Volovikov and Özaydin</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>Bredon, *Introduction to Compact Transformation Groups*, p. 139. For a subset <code>S</code> of a space <code>X</code>, the exact sequence of the pair <code>(X, S)</code> of <code>Cech.exact_pair₁</code>, … has as its third terms the groups <code>Ȟⁿ_X(S) = lim→ Hⁿ(K(𝒰|S))</code>, the colimit over the open coverings <code>𝒰</code> of <code>X</code> of the cohomology of the subcomplexes <code>K(𝒰|S)</code> of the nerves. For a closed subspace <code>S</code> of a Hausdorff space these are the Čech groups <code>Ȟⁿ(S)</code> of the subspace, and the map <code>Ȟⁿ(X) → Ȟⁿ_X(S)</code> of the sequence is the map of the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cech.ClosedSubspace</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c43e7dfbaeba9078">
+<h3><a href="#d-c43e7dfbaeba9078">TopComb.Cech.GCovering.MeetVertex</a></h3>
+<p>The vertices of the nerve of <code>𝒰</code> meeting <code>S</code>.</p><pre class="source" tabindex="0"><code>abbrev MeetVertex : Type u :=
+  {V : 𝒰.Vertex // (V.val ∩ S).Nonempty}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3da6f55eeefa38e">
+<h3><a href="#d-b3da6f55eeefa38e">TopComb.Cech.GCovering.meetNerve</a></h3>
+<p>The nerve <code>K_S(𝒰)</code> of the indexed trace <code>(V ∩ S)</code>, <code>V</code> running over the members of <code>𝒰</code> meeting <code>S</code>. Unlike the nerve of the trace <code>𝒰 ∩ S</code>, two members with the same trace are distinct vertices.</p><pre class="source" tabindex="0"><code>def meetNerve : AbstractSimplicialComplex (𝒰.MeetVertex S) :=
+  AbstractSimplicialComplex.nerve (fun V : 𝒰.MeetVertex S =&gt; V.1.val ∩ S) fun V =&gt; V.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L83">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c946fea5b0858f37">
+<h3><a href="#d-c946fea5b0858f37">TopComb.Cech.GCovering.mem_meetNerve</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_meetNerve {t : Finset (𝒰.MeetVertex S)} :
+    t ∈ 𝒰.meetNerve S ↔ t.Nonempty ∧ (⋂ V ∈ t, V.1.val ∩ S).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L88">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bd2248543a68fde1">
+<h3><a href="#d-bd2248543a68fde1">TopComb.Cech.GCovering.meetInclusion</a></h3>
+<p>The inclusion <code>K_S(𝒰) → K(𝒰)</code>.</p><pre class="source" tabindex="0"><code>def meetInclusion : SimplicialMap (𝒰.meetNerve S).toPreAbstractSimplicialComplex
+    𝒰.nerve.toPreAbstractSimplicialComplex :=
+  ⟨Subtype.val, fun t ht =&gt; by
+    obtain ⟨hne, x, hx⟩ := mem_meetNerve.1 ht
+    refine mem_nerve.2 ⟨hne.image _, x, mem_iInter₂.2 fun V hV =&gt; ?_⟩
+    obtain ⟨W, hW, rfl⟩ := Finset.mem_image.1 hV
+    exact (mem_iInter₂.1 hx W hW).1⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b3531fac9d143ce7">
+<h3><a href="#d-b3531fac9d143ce7">TopComb.Cech.GCovering.meetInclusion_mem_nerveRel</a></h3>
+<pre class="source" tabindex="0"><code>theorem meetInclusion_mem_nerveRel {t : Finset (𝒰.MeetVertex S)} (ht : t ∈ 𝒰.meetNerve S) :
+    t.image (𝒰.meetInclusion S) ∈ 𝒰.subnerve .rel S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L98">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4867f1391ceeb086">
+<h3><a href="#d-4867f1391ceeb086">TopComb.Cech.GCovering.traceProjection_meets</a></h3>
+<p>The projection from the trace lands in the vertices meeting <code>S</code>.</p><pre class="source" tabindex="0"><code>theorem traceProjection_meets (W : (𝒰.trace S).Vertex) :
+    ((𝒰.traceProjection S W).val ∩ S).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L94">Source · L94 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L103">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b19d334214f5dac1">
+<h3><a href="#d-b19d334214f5dac1">TopComb.Cech.GCovering.traceToMeet</a></h3>
+<p>The projection from the nerve of the trace <code>𝒰 ∩ S</code> to <code>K_S(𝒰)</code>.</p><pre class="source" tabindex="0"><code>def traceToMeet : SimplicialMap (𝒰.trace S).nerve.toPreAbstractSimplicialComplex
+    (𝒰.meetNerve S).toPreAbstractSimplicialComplex :=
+  ⟨fun W =&gt; ⟨𝒰.traceProjection S W, traceProjection_meets W⟩, fun t ht =&gt; by
+    obtain ⟨hne, y, hy⟩ := mem_nerve.1 ht
+    refine mem_meetNerve.2 ⟨hne.image _, y.1, mem_iInter₂.2 fun V hV =&gt; ?_⟩
+    obtain ⟨W, hW, rfl⟩ := Finset.mem_image.1 hV
+    have h := mem_iInter₂.1 hy W hW
+    rw [← preimage_traceProjection 𝒰 W] at h
+    exact ⟨h, y.2⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L108">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-17aedf61b9140263">
+<h3><a href="#d-17aedf61b9140263">TopComb.Cech.GCovering.meetTrace</a></h3>
+<p>The trace of a vertex meeting <code>S</code>, as a vertex of the trace <code>𝒰 ∩ S</code>.</p><pre class="source" tabindex="0"><code>def meetTrace (V : 𝒰.MeetVertex S) : (𝒰.trace S).Vertex :=
+  ⟨Subtype.val ⁻¹&#39; V.1.val, mem_trace_sets.2 ⟨⟨V.1.val, V.1.mem, rfl⟩,
+    let ⟨x, hx, hxS⟩ := V.2; ⟨⟨x, hxS⟩, hx⟩⟩, let ⟨x, hx, hxS⟩ := V.2; ⟨⟨x, hxS⟩, hx⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L113">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ead65005d76c3579">
+<h3><a href="#d-ead65005d76c3579">TopComb.Cech.GCovering.meetToTrace</a></h3>
+<p>The map <code>V ↦ V ∩ S</code> from <code>K_S(𝒰)</code> to the nerve of the trace.</p><pre class="source" tabindex="0"><code>def meetToTrace : SimplicialMap (𝒰.meetNerve S).toPreAbstractSimplicialComplex
+    (𝒰.trace S).nerve.toPreAbstractSimplicialComplex :=
+  ⟨𝒰.meetTrace S, fun t ht =&gt; by
+    obtain ⟨hne, x, hx⟩ := mem_meetNerve.1 ht
+    obtain ⟨V₀, hV₀⟩ := hne
+    refine mem_nerve.2 ⟨⟨_, Finset.mem_image_of_mem _ hV₀⟩, ⟨x, (mem_iInter₂.1 hx V₀ hV₀).2⟩,
+      mem_iInter₂.2 fun W hW =&gt; ?_⟩
+    obtain ⟨V, hV, rfl⟩ := Finset.mem_image.1 hW
+    exact (mem_iInter₂.1 hx V hV).1⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L117">Source · L117 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L118">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-53096e01fed2d0b8">
+<h3><a href="#d-53096e01fed2d0b8">TopComb.Cech.GCovering.meetTrace_traceToMeet</a></h3>
+<pre class="source" tabindex="0"><code>theorem meetTrace_traceToMeet (W : (𝒰.trace S).Vertex) :
+    𝒰.meetTrace S (𝒰.traceToMeet S W) = W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L127">Source · L127 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L123">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-46eb81911e45528d">
+<h3><a href="#d-46eb81911e45528d">TopComb.Cech.GCovering.union_image_traceToMeet_mem</a></h3>
+<p><code>V ↦ V ∩ S</code> followed by the projection from the trace is contiguous to the identity of <code>K_S(𝒰)</code>: the two vertices have the same trace.</p><pre class="source" tabindex="0"><code>theorem union_image_traceToMeet_mem {t : Finset (𝒰.MeetVertex S)} (ht : t ∈ 𝒰.meetNerve S) :
+    t.image ((𝒰.traceToMeet S).comp (𝒰.meetToTrace S)) ∪
+      t.image (SimplicialMap.id (𝒰.meetNerve S).toPreAbstractSimplicialComplex) ∈
+        𝒰.meetNerve S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L133">Source · L133 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L128">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-91932dffbd2fb811">
+<h3><a href="#d-91932dffbd2fb811">TopComb.Cech.GCovering.notMem_bot</a></h3>
+<p>No face in the empty pre-complex.</p><pre class="source" tabindex="0"><code>theorem notMem_bot {ι : Type*} {s : Finset ι} : s ∉ (⊥ : PreAbstractSimplicialComplex ι)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L133">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b803d5e6086f5daa">
+<h3><a href="#d-b803d5e6086f5daa">TopComb.Cech.GCovering.notMem_subnerve_empty</a></h3>
+<p>No face of <code>K(𝒰|∅)</code>.</p><pre class="source" tabindex="0"><code>theorem notMem_subnerve_empty {G : Type*} [Group G] [MulAction G X] {𝒱 : GCovering G X}
+    {s : Finset 𝒱.Vertex} : s ∉ 𝒱.subnerve .rel ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L164">Source · L164 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L138">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eeefe33f187a03ef">
+<h3><a href="#d-eeefe33f187a03ef">TopComb.Cech.GCovering.meetInclusionChainMap</a></h3>
+<p>The chain map <code>C(K_S(𝒰)) → C(K(𝒰|S))</code> of the inclusion.</p><pre class="source" tabindex="0"><code>def meetInclusionChainMap :
+    Smith.tripleChainComplex (𝒰.meetNerve S) R
+        (bot_le : ⊥ ≤ (𝒰.meetNerve S).toPreAbstractSimplicialComplex) ⟶
+      Smith.tripleChainComplex 𝒰.nerve R (𝒰.subnerve_mono (k := .rel) (empty_subset S)) :=
+  Smith.tripleChainMap R (f := 𝒰.meetInclusion S) (fun _ hs =&gt; (notMem_bot hs).elim)
+    (fun _ hs =&gt; 𝒰.meetInclusion_mem_nerveRel S hs) _ _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L143">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-deb2b778dc69129a">
+<h3><a href="#d-deb2b778dc69129a">TopComb.Cech.GCovering.meetCell</a></h3>
+<p>The cell of <code>K(𝒰)</code> of a cell of <code>K_S(𝒰)</code>.</p><pre class="source" tabindex="0"><code>def meetCell {n : ℕ} (c : Smith.RelCell (𝒰.meetNerve S) ⊥ n) :
+    Smith.RelCell 𝒰.nerve (𝒰.subnerve .rel ∅) n :=
+  ⟨c.cell.map (𝒰.meetInclusion S) (fun _ _ _ _ h =&gt; Subtype.val_injective h),
+    notMem_subnerve_empty⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L180">Source · L180 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5aafd8711dd95faa">
+<h3><a href="#d-5aafd8711dd95faa">TopComb.Cech.GCovering.meetCell_vertices</a></h3>
+<pre class="source" tabindex="0"><code>theorem meetCell_vertices {n : ℕ} (c : Smith.RelCell (𝒰.meetNerve S) ⊥ n) :
+    (meetCell c).cell.1.1 = c.cell.1.1.map (Function.Embedding.subtype _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L185">Source · L185 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L153">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8652400a77cb96f7">
+<h3><a href="#d-8652400a77cb96f7">TopComb.Cech.GCovering.meetCell_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem meetCell_injective {n : ℕ} :
+    Function.Injective (meetCell (𝒰 := 𝒰) (S := S) (n := n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L158">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2dd7de4b4b42dc54">
+<h3><a href="#d-2dd7de4b4b42dc54">TopComb.Cech.GCovering.exists_meetCell</a></h3>
+<p>Every cell of <code>K(𝒰|S)</code> is the cell of a cell of <code>K_S(𝒰)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_meetCell {n : ℕ} (d : Smith.RelCell 𝒰.nerve (𝒰.subnerve .rel ∅) n)
+    (hd : d.cell.1.1 ∈ 𝒰.subnerve .rel S) :
+    ∃ c : Smith.RelCell (𝒰.meetNerve S) ⊥ n, meetCell c = d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L203">Source · L203 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4bb6f0937c604719">
+<h3><a href="#d-4bb6f0937c604719">TopComb.Cech.GCovering.relChainMap_meetInclusion</a></h3>
+<p>The chain map of the inclusion is the map of chains induced by the map of cells.</p><pre class="source" tabindex="0"><code>theorem relChainMap_meetInclusion (n : ℕ) :
+    Smith.RelChain.map R (𝒰.meetInclusion S)
+        (L := ⊥) (L&#39; := 𝒰.subnerve .rel ∅) (fun _ hs =&gt; (notMem_bot hs).elim) n =
+      Finsupp.lmapDomain R R meetCell</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L168">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-23475532a6e9660d">
+<h3><a href="#d-23475532a6e9660d">TopComb.Cech.GCovering.isIso_meetInclusionChainMap</a></h3>
+<p>The chains of <code>K_S(𝒰)</code> are the chains of <code>K(𝒰|S)</code>.</p><pre class="source" tabindex="0"><code>theorem isIso_meetInclusionChainMap : IsIso (𝒰.meetInclusionChainMap S R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L240">Source · L240 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L173">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5cfdb35e114e92a1">
+<h3><a href="#d-5cfdb35e114e92a1">TopComb.Cech.GCovering.traceToMeet_image_mem_bot</a></h3>
+<pre class="source" tabindex="0"><code>theorem traceToMeet_image_mem_bot {s : Finset (𝒰.trace S).Vertex}
+    (hs : s ∈ (𝒰.trace S).subnerve .rel ∅) :
+    s.image (𝒰.traceToMeet S) ∈ (⊥ : PreAbstractSimplicialComplex (𝒰.MeetVertex S))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L258">Source · L258 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L178">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e684c26d7b8349d8">
+<h3><a href="#d-e684c26d7b8349d8">TopComb.Cech.GCovering.traceToMeet_image_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem traceToMeet_image_mem {s : Finset (𝒰.trace S).Vertex}
+    (hs : s ∈ (𝒰.trace S).subnerve .rel univ) :
+    s.image (𝒰.traceToMeet S) ∈ (𝒰.meetNerve S).toPreAbstractSimplicialComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L263">Source · L263 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L183">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a367e35be54ed74a">
+<h3><a href="#d-a367e35be54ed74a">TopComb.Cech.GCovering.traceToMeetChainMap</a></h3>
+<p>The chain map <code>C(K(𝒰 ∩ S)) → C(K_S(𝒰))</code> of the projection from the trace.</p><pre class="source" tabindex="0"><code>def traceToMeetChainMap :
+    Smith.tripleChainComplex (𝒰.trace S).nerve R
+        ((𝒰.trace S).subnerve_mono (k := .rel) (empty_subset univ)) ⟶
+      Smith.tripleChainComplex (𝒰.meetNerve S) R
+        (bot_le : ⊥ ≤ (𝒰.meetNerve S).toPreAbstractSimplicialComplex) :=
+  Smith.tripleChainMap R (f := 𝒰.traceToMeet S) (L := (𝒰.trace S).subnerve .rel ∅)
+    (L&#39; := (𝒰.trace S).subnerve .rel univ) (L₂ := ⊥)
+    (L₂&#39; := (𝒰.meetNerve S).toPreAbstractSimplicialComplex)
+    (fun _ hs =&gt; 𝒰.traceToMeet_image_mem_bot S hs) (fun _ hs =&gt; 𝒰.traceToMeet_image_mem S hs)
+    ((𝒰.trace S).subnerve_mono (k := .rel) (empty_subset univ)) bot_le</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L270">Source · L270 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L188">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-18d3970b33008ee1">
+<h3><a href="#d-18d3970b33008ee1">TopComb.Cech.GCovering.meetToTraceChainMap</a></h3>
+<p>The chain map <code>C(K_S(𝒰)) → C(K(𝒰 ∩ S))</code> of <code>V ↦ V ∩ S</code>.</p><pre class="source" tabindex="0"><code>def meetToTraceChainMap :
+    Smith.tripleChainComplex (𝒰.meetNerve S) R
+        (bot_le : ⊥ ≤ (𝒰.meetNerve S).toPreAbstractSimplicialComplex) ⟶
+      Smith.tripleChainComplex (𝒰.trace S).nerve R
+        ((𝒰.trace S).subnerve_mono (k := .rel) (empty_subset univ)) :=
+  Smith.tripleChainMap R (f := 𝒰.meetToTrace S) (L := ⊥)
+    (L&#39; := (𝒰.meetNerve S).toPreAbstractSimplicialComplex) (L₂ := (𝒰.trace S).subnerve .rel ∅)
+    (L₂&#39; := (𝒰.trace S).subnerve .rel univ) (fun _ hs =&gt; (notMem_bot hs).elim)
+    (fun _ hs =&gt; (𝒰.trace S).mem_subnerve_univ .rel ((𝒰.meetToTrace S).map_face hs)) _ _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L282">Source · L282 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L193">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7fe6a1a35fe2b7cd">
+<h3><a href="#d-7fe6a1a35fe2b7cd">TopComb.Cech.GCovering.traceTripleCohomologyMap</a></h3>
+<p>The map <code>Hⁿ(K(𝒰|S)) → Hⁿ(K(𝒰 ∩ S))</code> of the projection from the trace (along the inclusion <code>S → X</code>).</p><pre class="source" tabindex="0"><code>abbrev traceTripleCohomologyMap :
+    𝒰.tripleCohomology .rel (empty_subset S) M n ⟶
+      (𝒰.trace S).tripleCohomology .rel (empty_subset univ) M n :=
+  (isProjectionAlong_traceProjection 𝒰 S).tripleCohomologyMap .rel (empty_subset univ)
+    (empty_subset S) (fun x _ =&gt; x.2) (empty_subset _) M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L301">Source · L301 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L198">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8d82acbf3d846840">
+<h3><a href="#d-8d82acbf3d846840">TopComb.Cech.GCovering.traceTripleCohomologyMap_eq</a></h3>
+<p>The map of the projection from the trace factors through the chains of <code>K_S(𝒰)</code>.</p><pre class="source" tabindex="0"><code>theorem traceTripleCohomologyMap_eq :
+    𝒰.traceTripleCohomologyMap S M n =
+      Smith.cohomologyMap (𝒰.meetInclusionChainMap S R) M n ≫
+        Smith.cohomologyMap (𝒰.traceToMeetChainMap S R) M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L308">Source · L308 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L203">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4f7886156b50ec64">
+<h3><a href="#d-4f7886156b50ec64">TopComb.Cech.GCovering.isIso_cohomologyMap_of_isIso</a></h3>
+<p>An isomorphism of chain complexes induces isomorphisms in cohomology.</p><pre class="source" tabindex="0"><code>theorem isIso_cohomologyMap_of_isIso {C D : ChainComplex (ModuleCat.{max u v} R) ℕ} (φ : C ⟶ D)
+    [IsIso φ] : IsIso (Smith.cohomologyMap φ M n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L322">Source · L322 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L208">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a248505a7e20c7d6">
+<h3><a href="#d-a248505a7e20c7d6">TopComb.Cech.GCovering.isIso_cohomologyMap_traceToMeetChainMap</a></h3>
+<p><code>Hⁿ(K_S(𝒰)) ≅ Hⁿ(K(𝒰 ∩ S))</code>: <code>V ↦ V ∩ S</code> and the projection from the trace are inverse up to contiguity.</p><pre class="source" tabindex="0"><code>theorem isIso_cohomologyMap_traceToMeetChainMap :
+    IsIso (Smith.cohomologyMap (𝒰.traceToMeetChainMap S R) M n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L330">Source · L330 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L213">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-95953898221fc5b1">
+<h3><a href="#d-95953898221fc5b1">TopComb.Cech.GCovering.isIso_traceTripleCohomologyMap</a></h3>
+<p><code>Hⁿ(K(𝒰|S)) ≅ Hⁿ(K(𝒰 ∩ S))</code>: the projection from the trace induces isomorphisms.</p><pre class="source" tabindex="0"><code>theorem isIso_traceTripleCohomologyMap : IsIso (𝒰.traceTripleCohomologyMap S M n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L355">Source · L355 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L218">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7d881776a16d1758">
+<h3><a href="#d-7d881776a16d1758">TopComb.Cech.traceComparison</a></h3>
+<p>The comparison of <code>Hⁿ(K(𝒰|S))</code> with the cohomology of the nerve of the trace, natural in the open covering <code>𝒰</code> of <code>X</code>.</p><pre class="source" tabindex="0"><code>def traceComparison :
+    cohomologyInDiagram PUnit.{1} X .rel (empty_subset S) M n ⟶
+      traceFunctor PUnit.{1} X S ⋙
+        cohomologyInDiagram PUnit.{1} ↥S .rel (empty_subset (univ : Set S)) M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L375">Source · L375 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L223">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-99031d794daf1c8e">
+<h3><a href="#d-99031d794daf1c8e">TopComb.Cech.cohomologyRestriction</a></h3>
+<p>The restriction <code>Ȟⁿ(X; M) → Ȟⁿ(S; M)</code> to a subspace: the map of the inclusion.</p><pre class="source" tabindex="0"><code>abbrev cohomologyRestriction : cohomology PUnit.{1} X ∅ M n ⟶ cohomology PUnit.{1} ↥S ∅ M n :=
+  cohomologyMap (G := PUnit.{1}) .rel M n (continuous_subtype_val (p := (· ∈ S)))
+    (fun _ _ =&gt; rfl) (empty_subset _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L398">Source · L398 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L228">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d2933dcfeb5fc606">
+<h3><a href="#d-d2933dcfeb5fc606">TopComb.Cech.isIso_cohomologyInMap_subtypeVal</a></h3>
+<p>The Čech groups <code>Ȟⁿ_X(S)</code> of a closed subspace are those of the subspace: the inclusion <code>S → X</code> induces an isomorphism <code>Ȟⁿ_X(S) → Ȟⁿ_S(S)</code>.</p><pre class="source" tabindex="0"><code>theorem isIso_cohomologyInMap_subtypeVal (hS : IsClosed S) :
+    IsIso (cohomologyInMap (G := PUnit.{1}) .rel M n continuous_subtype_val (fun _ _ =&gt; rfl)
+      (empty_subset (univ : Set S)) (empty_subset S) (fun x _ =&gt; x.2) (empty_subset _))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L406">Source · L406 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L233">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-da69ea7613a5b027">
+<h3><a href="#d-da69ea7613a5b027">TopComb.Cech.cohomologyInIsoOfClosed</a></h3>
+<p><code>Ȟⁿ_X(S) ≅ Ȟⁿ(S)</code> for a closed subspace <code>S</code> of a Hausdorff space <code>X</code>.</p><pre class="source" tabindex="0"><code>def cohomologyInIsoOfClosed (hS : IsClosed S) :
+    cohomologyIn PUnit.{1} X (empty_subset S) M n ≅ cohomology PUnit.{1} ↥S ∅ M n :=
+  haveI := isIso_cohomologyInMap_subtypeVal S M n hS
+  haveI := isIso_cohomologyToIn_univ PUnit.{1} .rel M n (∅ : Set S)
+  asIso (cohomologyInMap (G := PUnit.{1}) .rel M n continuous_subtype_val (fun _ _ =&gt; rfl)
+      (empty_subset (univ : Set S)) (empty_subset S) (fun x _ =&gt; x.2) (empty_subset _)) ≪≫
+    (asIso (cohomologyToIn PUnit.{1} .rel (subset_univ (∅ : Set S)) M n)).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L431">Source · L431 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L238">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-652505da17a19ffa">
+<h3><a href="#d-652505da17a19ffa">TopComb.Cech.cohomologyToIn_comp_cohomologyInIsoOfClosed_hom</a></h3>
+<p>The map <code>Ȟⁿ(X) → Ȟⁿ_X(S)</code> of the sequence of the pair is the map of the inclusion <code>S → X</code>, through <code>Ȟⁿ_X(S) ≅ Ȟⁿ(S)</code>.</p><pre class="source" tabindex="0"><code>theorem cohomologyToIn_comp_cohomologyInIsoOfClosed_hom (hS : IsClosed S) :
+    cohomologyToIn PUnit.{1} .rel (empty_subset S) M n ≫ (cohomologyInIsoOfClosed S M n hS).hom =
+      cohomologyRestriction S M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L442">Source · L442 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L243">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4d80349e72f41701">
+<h3><a href="#d-4d80349e72f41701">TopComb.Cech.closedConnecting</a></h3>
+<p>The connecting map <code>δ : Ȟⁿ(S) → Ȟⁿ⁺¹(X, S)</code> of a closed pair.</p><pre class="source" tabindex="0"><code>def closedConnecting (hS : IsClosed S) :
+    cohomology PUnit.{1} ↥S ∅ M n ⟶ cohomology PUnit.{1} X S M (n + 1) :=
+  (cohomologyInIsoOfClosed S M n hS).inv ≫
+    cohomologyInConnecting PUnit.{1} .rel (empty_subset S) M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L453">Source · L453 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L248">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-394852b0ec42e641">
+<h3><a href="#d-394852b0ec42e641">TopComb.Cech.exact_closedPair₁</a></h3>
+<p>The exact sequence of a closed pair, exactness at <code>Ȟⁿ(X)</code>: <code>Ȟⁿ(X, S) → Ȟⁿ(X) → Ȟⁿ(S)</code> is exact, for a closed subspace <code>S</code> of a Hausdorff space <code>X</code>.</p><pre class="source" tabindex="0"><code>theorem exact_closedPair₁ (hS : IsClosed S) :
+    Function.Exact (cohomologyMapOfSubset PUnit.{1} .rel (empty_subset S) M n).hom
+      (cohomologyRestriction S M n).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L460">Source · L460 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L253">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7a38e71b13ecce8d">
+<h3><a href="#d-7a38e71b13ecce8d">TopComb.Cech.exact_closedPair₂</a></h3>
+<p>The exact sequence of a closed pair, exactness at <code>Ȟⁿ(S)</code>: <code>Ȟⁿ(X) → Ȟⁿ(S) → Ȟⁿ⁺¹(X, S)</code> is exact.</p><pre class="source" tabindex="0"><code>theorem exact_closedPair₂ (hS : IsClosed S) :
+    Function.Exact (cohomologyRestriction S M n).hom (closedConnecting S M n hS).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L472">Source · L472 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L258">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-613f8ba5bc3db41d">
+<h3><a href="#d-613f8ba5bc3db41d">TopComb.Cech.exact_closedPair₃</a></h3>
+<p>The exact sequence of a closed pair, exactness at <code>Ȟⁿ⁺¹(X, S)</code>: <code>Ȟⁿ(S) → Ȟⁿ⁺¹(X, S) → Ȟⁿ⁺¹(X)</code> is exact.</p><pre class="source" tabindex="0"><code>theorem exact_closedPair₃ (hS : IsClosed S) :
+    Function.Exact (closedConnecting S M n hS).hom
+      (cohomologyMapOfSubset PUnit.{1} .rel (empty_subset S) M (n + 1)).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L490">Source · L490 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L263">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-708cf3c406ebda69">
+<h3><a href="#d-708cf3c406ebda69">TopComb.Smith.mono_cohomologyMap_tripleProjection_zero</a></h3>
+<p>On the nerves, <code>H⁰(K, L') → H⁰(K, L)</code> is injective for <code>L ≤ L'</code>: no cochains of negative degree.</p><pre class="source" tabindex="0"><code>theorem _root_.TopComb.Smith.mono_cohomologyMap_tripleProjection_zero {ι : Type u}
+    [LinearOrder ι] {K : AbstractSimplicialComplex ι} {L L&#39; : PreAbstractSimplicialComplex ι}
+    (hLL&#39; : L ≤ L&#39;) (A : ModuleCat.{max u v} R) :
+    Mono (Smith.cohomologyMap (Smith.tripleProjection (K := K) R hLL&#39;) A 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L512">Source · L512 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L308">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-750937d2ea470f7e">
+<h3><a href="#d-750937d2ea470f7e">TopComb.Cech.injective_cohomologyMapOfSubset_zero</a></h3>
+<p><code>Ȟ⁰(X, A) → Ȟ⁰(X, B)</code> is injective for <code>B ⊆ A</code>: the exact sequence of the triple <code>(X, A, B)</code> starts with <code>0 → Ȟ⁰(X, A)</code>.</p><pre class="source" tabindex="0"><code>theorem injective_cohomologyMapOfSubset_zero (k : NerveKind) {A B : Set X} (hBA : B ⊆ A)
+    (M : ModuleCat.{max u v} R) :
+    Function.Injective (cohomologyMapOfSubset G k hBA M 0).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/TopComb/Cech/ClosedSubspace.lean#L523">Source · L523 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/lib/Audit/CechMappingCylinder.lean#L268">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cech.FullRel/">TopComb.Cech.FullRel</a><a class="ref" href="../../modules/TopComb.Cech.Trace/">TopComb.Cech.Trace</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cech.CupConnecting/">TopComb.Cech.CupConnecting</a><a class="ref" href="../../modules/TopComb.Cech.MappingCylinderSequence/">TopComb.Cech.MappingCylinderSequence</a><a class="ref" href="../../modules/TopComb.Cech.SubspacePair/">TopComb.Cech.SubspacePair</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/52f9dd08ad2212624bc425fc6dcec5a0598154d2">52f9dd0</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/52f9dd08ad2212624bc425fc6dcec5a0598154d2/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
