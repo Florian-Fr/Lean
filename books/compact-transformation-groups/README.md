@@ -695,7 +695,8 @@ and (3.9) is stated for every `ρ = τ^i`, `1 ≤ i ≤ p − 1` (`equation_III_
 **The composition of transfers (p. 121).** `μ_H μ_{G/H} = μ_G` is stated with a vertex order of
 `K` adapted to the subgroup `H` (`TopComb.Smith.towerLinearOrder`), so that the orbit maps
 `K → K/H → K/G` send oriented cells to oriented cells (`transfer_tower`). The library form
-`TopComb.Smith.subgroupTransfer_comp_transfer` holds for any vertex orders with this property.
+`TopComb.Smith.subgroupTransfer_comp_transfer` holds for any vertex orders with this property. This
+version is confirmed by the maintainer.
 
 **(5.3).** The display is stated for every `ρ = τ^i`, `1 ≤ i ≤ p − 1`, as a list of isomorphisms:
 `r ≤ n`; if `r = n`, the inclusion `H_n(K^G, L^G) → H_n(K, L)` is an isomorphism; if `r < n`,
@@ -850,7 +851,7 @@ and the Künneth formula; for even `n` it uses Euler characteristics (III.7.10).
 p. 148 is stated for finite groups acting freely on finitistic Čech cohomology spheres of even
 dimension, mod `p` for every prime `p` dividing `|G|` and integral, and is proved with Euler
 characteristics (III.7.10) in place of the Lefschetz fixed point theorem; compact Lie groups are
-not covered (`remark_III_8_even_cech`).
+not covered (`remark_III_8_even_cech`). These readings are confirmed by the maintainer.
 
 **Section III.10.** `Tᵏ` is `Fin k → Circle`, acting continuously (`ContinuousSMul`) on a
 paracompact Hausdorff finitistic space; "finitely many orbit types" is the finiteness of the set
@@ -864,6 +865,7 @@ coefficient sequence, and `p`-torsion in degree `1` of a mod `p` cohomology `1`-
 by the rank of `Ȟ⁰(X^G; 𝔽_p)` (`lemma_III_10_1`, `theorem_III_10_2`, `theorem_III_10_3`). The mod
 `p` forms, without the finite type hypothesis, are in the library
 (`TopComb.Cech.torus_fixed_isModCohomologySphere`, `TopComb.Cech.torus_fixed_isModCohomologyDisk`).
+These readings are confirmed by the maintainer.
 
 **Section III.10 from (10.4) on.** The circle `T` acts continuously on a paracompact Hausdorff
 space `X`, and the orbit space `X*` is assumed finitistic: under this hypothesis the relative Thom
@@ -917,7 +919,8 @@ readings are confirmed by the maintainer.
 (`TopComb.IsLinearSlice`): a slice `S` with a homeomorphism `S ≅ ℝᵐ` carrying the action of `G_x`
 to a continuous orthogonal representation. The book's definition through linear tubes
 `G ×_H ℝᵐ → M` (p. 170) is equivalent (`remark_IV_1_linearTube`). A compact Lie group is a compact
-group with `LieGroup I ∞ G`, and subgroups are closed subgroups.
+group with `LieGroup I ∞ G`, and subgroups are closed subgroups. These definitions are confirmed by
+the maintainer.
 
 **Section IV.1, Lemma IV.5.1 and Proposition IV.9.1.** The book's `M` is a manifold; the results
 are stated for a `T1` space `X` with a continuous action. "Locally smooth spaces are manifolds"
@@ -944,8 +947,9 @@ subgroups are taken in the Vietoris sense, and "`ord H_i → ∞`" is replaced b
 agree near a point are equal by a clopen argument in linear charts, in place of invariance of
 domain. Theorem IV.1.3 holds for every compact commutative Lie group; the connectedness of the
 toral group is kept as printed. Corollary IV.1.5 is formalized mod `p` for a single prime: if `M`
-is acyclic mod `p`, then so is `M^T` (`corollary_IV_1_5_mod`); "finitistic" is derived from the
-connectedness of `M`.
+is acyclic mod `p`, then so is `M^T` (`corollary_IV_1_5_mod`); that `M` is finitistic is
+proved, since a mod `p` acyclic paracompact manifold is connected
+(`TopComb.finitistic_of_isModCohomologyDisk`). These readings are confirmed by the maintainer.
 
 **Section IV.3.** `M` is an `n`-manifold: a Hausdorff, second countable space with charts to `ℝⁿ`.
 The maximum orbit type `G/H` of Theorem IV.3.1 is stated as a principal isotropy group `H`, of
@@ -976,7 +980,8 @@ values in `WithBot ℕ∞`, and the book's `dim A ≤ dim B − k` and `dim A < 
   of singular and exceptional orbits (`theorem_IV_3_8`).
 * (3.10): a special exceptional orbit is an exceptional orbit with a linear slice in which the
   fixed set of the isotropy group has codimension `1` (`TopComb.IsSpecialExceptionalOrbit`), and
-  `E* − SE*` is the image of `E − SE` in `M/G` (`equation_IV_3_10`).
+  `E* − SE*` is the image of `E − SE` in `M/G` (`equation_IV_3_10`). These readings are confirmed
+  by the maintainer.
 
 The proofs combine local bounds at linear slices by the sum theorem for countably many locally
 closed sets, in place of the book's induction on orbit types in Lemma IV.3.5 and the use of Lemma
@@ -1084,7 +1089,8 @@ stated as well (`proposition_0_6_3_torus`, `proposition_0_6_3_normalizer`). The 
 of charts, and no statement depends on that choice. This reading is confirmed by the maintainer.
 
 **Effective actions (Section II.1).** The action of the structure group on the fiber is not assumed
-effective (`theorem_II_1_1`, `theorem_II_2_4`, `lemma_II_9_2`), a more general form.
+effective (`theorem_II_1_1`, `theorem_II_2_4`, `lemma_II_9_2`), a more general form. This form is
+confirmed by the maintainer.
 
 **Theorem II.5.8.** The formalization states the first part: `X/G` is covered by open sets `A`
 with `G`-equivariant homeomorphisms `(G/H) × A ≅ π⁻¹(A)` over `A`, and any two of them differ over
@@ -1153,7 +1159,8 @@ principal `K`-bundle is a compact Hausdorff space with a free continuous action 
 
 **Theorem II.9.5.** The conclusion is that the Palais join is `n`-universal for `G`-structures of
 type `Σ` (Definition II.9.6, `TopComb.IsNUniversal`), which contains the printed extension property
-and states in addition that the Palais join has type `Σ` (`theorem_II_9_5`).
+and states in addition that the Palais join has type `Σ` (`theorem_II_9_5`). This form is confirmed
+by the maintainer.
 
 **Theorem II.9.7(ii).** The `G`-space `Y` is metrizable: the proof applies universality to the
 pull-back of `Y` over `W × I`, which must be metrizable. The space `Y` of Theorem II.9.5, a Palais
@@ -1171,13 +1178,14 @@ homomorphism onto `G` that is a covering map; "the action of `G` on `[S¹, X]` p
 `[S¹, X'] → [S¹, X]`" is read as: each `g` maps the image into itself (`theorem_I_9_3`); the exact
 sequence `1 → Δ' → G' → G → 1` is stated for the group of all lifts of the elements of `G`, as an
 isomorphism of the kernel of `G' → G` with `deck p` compatible with the actions
-(`theorem_I_9_3_exact`).
+(`theorem_I_9_3_exact`). These readings are confirmed by the maintainer.
 
 **Corollary I.9.4.** The corollary is stated for topological manifolds without boundary, with no
 countability condition, in `Type`. The existence of the covering action asserts that each `g`
 preserves every orientation of the orientable double covering (`corollary_I_9_4`); the uniqueness
 holds for any one orientation and any family of open embeddings covering `x ↦ g x`, with no
 continuity in `g` (`corollary_I_9_4_unique`). The action of `G` on `M` is not assumed effective.
+These readings are confirmed by the maintainer.
 
 **Exercise II.3.** The exercise is stated for `G`-spaces with finitely many orbit types, the case
 used in the proof of Theorem II.10.1 (`exercise_II_3`), with PaperLib's `coveringDim`. The library
@@ -1187,7 +1195,7 @@ metrizable `X`. This reading is confirmed by the maintainer.
 **The remark after Corollary II.10.2.** "Depends only on `dim X/G` and on the orbit types" is read
 as: for `n : ℕ` and a type `Σ = (H₁, …, H_k)` of closed, mutually nonconjugate subgroups there is
 one continuous `ρ : G →* O(m)` in which every separable metric `G`-space of type `Σ` with
-`dim X/G ≤ n` embeds equivariantly (`remark_II_10_2`).
+`dim X/G ≤ n` embeds equivariantly (`remark_II_10_2`). This reading is confirmed by the maintainer.
 
 ## Beyond the numbered results
 
