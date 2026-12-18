@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Note on a conjecture of Sierksma in Lean
+  description: 'A topological lower bound on the number of Tverberg partitions, and an analogous bound
+    for generic necklaces. Theorem 1: the stated quantitative lower bound for every prime and continuous
+    map.'
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: Note on a conjecture of Sierksma
+  authors:
+  - A. Vučić
+  - R. T. Živaljević
+  id: doi:10.1007/BF02189327
+  type: article
+  year: 1993
+  venue: Discrete & Computational Geometry 9, 339–349
+  url: https://doi.org/10.1007/BF02189327
+  location: 'Theorem 1: the stated quantitative lower bound for every prime and continuous map.'
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Formalized in this collection; the authors of the paper were not involved.
+status:
+  scope: 'Theorem 1: the stated quantitative lower bound for every prime and continuous map.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TopComb.ManyTverberg.many_tverberg_partitions
+    file: ../../lib/TopComb/Tverberg/ManyPartitions.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: UsingBorsukUlam.theorem_6_5_1
+    file: ../../books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean
+    sorry_count: 0
+    axioms: *id001
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build,
+      an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: The printed theorem assumes an odd prime and general position of the continuous map; Lean
+    covers all primes and every continuous map on the simplex. Use the formula in the text of Theorem
+    1, not the unreliable OCR of the abstract. The simplex σ^N, N = (d+1)(p−1), is the standard simplex
+    in ℝ^{N+1} and the map f is continuous on it; d = 0 is allowed. Faces are nonempty vertex sets, the
+    count is of sets {F₁, …, F_p} of pairwise disjoint nonempty faces with f(F₁) ∩ ⋯ ∩ f(F_p) ≠ ∅, and
+    the exponent N/2 is real. For p = 2 the bound is 1, which is the topological Radon theorem.
+review:
+  status: agent-reviewed
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
+alignment:
+  result_map: README.md
+  statements:
+  - source: Theorem 1
+    lean: TopComb.ManyTverberg.many_tverberg_partitions
+    module: ../../lib/TopComb/Tverberg/ManyPartitions.lean
+    status: proved
+    note: Writing Λ=(p−1)(d+1), the theorem gives at least (p/2)^(Λ/2)/(p−1)! unordered collections of
+      disjoint simplex faces with intersecting images. Lean proves exactly this bound, without assuming
+      general position, also when p=2.
+  - source: Theorem 1 (as Theorem 6.5.1 of Matoušek, Using the Borsuk–Ulam theorem)
+    lean: UsingBorsukUlam.theorem_6_5_1
+    module: ../../books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean
+    status: proved
+    note: The book package's statement of the same bound, (1/(p−1)!)·(p/2)^{N/2} with N = (d+1)(p−1),
+      for every prime p and every map continuous on the simplex; proved by TopComb.ManyTverberg.many_tverberg_partitions.
+literature:
+  survey_row: 31
+  coverage: mostly
+  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  publication_approved: true
+  source_basis: primary
+  topics:
+  - tverberg
+  source_evidence:
+  - https://link.springer.com/content/pdf/10.1007/BF02189327.pdf (Theorem 1, pp. 340–341; Theorem 2, p.
+    348)
+  - J. Matoušek, Using the Borsuk–Ulam theorem, Theorem 6.5.1, p. 165 (restatement attributed to the paper)
+  formalization_credit: TopComb library
+  audit_files:
+  - books/using-borsuk-ulam/AuditChapter6.lean
+  - lib/Audit/PFoldIndex.lean

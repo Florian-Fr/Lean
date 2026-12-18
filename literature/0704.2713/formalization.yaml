@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Tverberg's theorem with constraints in Lean
+  description: Establishes families of constraint graphs that can be avoided in topological Tverberg partitions,
+    then applies them to counting Tverberg partitions. Matching constraints (Theorem 2), plus path and
+    cycle cases of Theorem 3, including disjoint unions of paths or cycles.
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: Tverberg's theorem with constraints
+  authors:
+  - Stephan Hell
+  id: arXiv:0704.2713
+  type: article
+  year: 2008
+  venue: Journal of Combinatorial Theory, Series A 115(8), 1402–1416; DOI 10.1016/j.jcta.2008.02.007
+  url: https://arxiv.org/abs/0704.2713
+  location: Matching constraints (Theorem 2), plus path and cycle cases of Theorem 3, including disjoint
+    unions of paths or cycles.
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Formalized in this collection; the authors of the paper were not involved.
+status:
+  scope: Matching constraints (Theorem 2), plus path and cycle cases of Theorem 3, including disjoint
+    unions of paths or cycles.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TopComb.tverbergCx_avoidMatching
+    file: ../../lib/TopComb/Tverberg/HellMatching.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.tverbergCx_avoidPaths
+    file: ../../lib/TopComb/Tverberg/GraphTverberg.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.tverbergCx_avoidDegreeTwo
+    file: ../../lib/TopComb/Tverberg/HellCycles.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.tverbergCx_engstrom
+    file: ../../lib/TopComb/Tverberg/GraphTverberg.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.tverbergCx_avoidLinearForest
+    file: ../../lib/TopComb/Tverberg/GraphTverberg.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.tverbergCx_avoidMaxDegTwo_of_five_le
+    file: ../../lib/TopComb/Tverberg/HellCycles.lean
+    sorry_count: 0
+    axioms: *id001
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build,
+      an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: 'Lean uses the complex of independent vertex subsets and allows dimension at least (q−1)(d+1),
+    not just equality. Printed (iii–iv) give paths and cycles individually before disjoint unions in (v).
+    All statements are about TverbergCx r d L for a complex L of faces of Δ_N: every map (Fin (N+1) →
+    ℝ) → ℝ^d continuous on |L| has r nonempty pairwise disjoint faces of L with a common image point.
+    Each is a stronger form of the printed one: N ≥ (r−1)(d+1), d = 0 allowed, and continuity is needed
+    only on the complex of faces without an edge of the graph. The paper’s q is r. The library uses the
+    equivariant reduction of the paper (configuration space without partitions using an edge, and Volovikov’s
+    lemma), with the configuration space taken as the independence complex of G □ K_q as in Engström’s
+    arXiv:1002.3447. Lemmas 13 and 14 are proved for that independence complex by the level step of Engström’s
+    induction rather than for the paper’s complexes D_{l,q} and E_{l,q}.'
+review:
+  status: agent-reviewed
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
+alignment:
+  result_map: README.md
+  statements:
+  - source: Theorem 2
+    lean: TopComb.tverbergCx_avoidMatching
+    module: ../../lib/TopComb/Tverberg/HellMatching.lean
+    status: proved
+    note: For prime-power r≥3 and N≥(r−1)(d+1), any set of pairwise-disjoint edges (2-element vertex subsets)
+      can be avoided in a Tverberg partition; as in the printed matching-constraint theorem.
+  - source: Theorem 3(iii), and disjoint union of paths in (v)
+    lean: TopComb.tverbergCx_avoidPaths
+    module: ../../lib/TopComb/Tverberg/GraphTverberg.lean
+    status: proved
+    note: For prime power q≥4, every induced nonempty subgraph has a degree≤1 vertex and all induced subgraphs
+      have max degree≤2. This is the linear-forest case.
+  - source: Theorem 3(iv), and disjoint union of paths and cycles in (v)
+    lean: TopComb.tverbergCx_avoidDegreeTwo
+    module: ../../lib/TopComb/Tverberg/HellCycles.lean
+    status: proved
+    note: For prime power q≥5, max degree≤2 suffices (any union of paths and cycles).
+  - source: Theorem 3(i), and (v) for unions of complete graphs (via Engström’s criterion)
+    lean: TopComb.tverbergCx_engstrom
+    module: ../../lib/TopComb/Tverberg/GraphTverberg.lean
+    status: proved
+    note: 'Engström’s local criterion: for prime-power r and a graph G on the vertices of Δ_N, N ≥ (r−1)(d+1),
+      with 2|N(v)|+|N²(v)| < r for every v, avoiding the edges of G keeps the Tverberg property. A disjoint
+      union of complete graphs K_l with 2l < q+2 has 2(l−1) < q and no vertices at distance two, so Theorem
+      3(i) and its disjoint unions are special cases; there is no separate wrapper for them.'
+  - source: Theorem 3(iii), and disjoint union of paths in (v) (forest form)
+    lean: TopComb.tverbergCx_avoidLinearForest
+    module: ../../lib/TopComb/Tverberg/GraphTverberg.lean
+    status: proved
+    note: For prime-power r ≥ 4 (the paper’s q > 3) and an acyclic graph of maximum degree ≤ 2 (a disjoint
+      union of paths), avoiding its edges keeps the Tverberg property.
+  - source: Theorem 3(iv), and disjoint union of paths and cycles in (v) (neighbourhood form)
+    lean: TopComb.tverbergCx_avoidMaxDegTwo_of_five_le
+    module: ../../lib/TopComb/Tverberg/HellCycles.lean
+    status: proved
+    note: 'The same as tverbergCx_avoidDegreeTwo with the degree bound written through neighbourhoods:
+      prime-power r ≥ 5 and every vertex with at most two neighbours.'
+literature:
+  survey_row: 74
+  coverage: mostly
+  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  publication_approved: true
+  source_basis: primary
+  topics:
+  - tverberg
+  source_evidence:
+  - https://arxiv.org/pdf/0704.2713 (Theorems 2, 3, 5, 6)
+  - https://www.sciencedirect.com/science/article/pii/S0097316508000411
+  - https://arxiv.org/abs/0704.2713v2 (statements compared; comment says accepted by JCTA)
+  formalization_credit: TopComb library
+  audit_files:
+  - lib/Audit/HellCycles.lean
+  - lib/Audit/Kneser.lean

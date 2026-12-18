@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Local chromatic number, Ky Fan's theorem, and circular colorings in Lean
+  description: Topological lower bounds for local and circular chromatic numbers and alternating-color
+    complete bipartite subgraphs. The local bound, the zig-zag theorem for Kneser graphs of set systems
+    with known colorability defect, and the even circular chromatic bound.
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: Local chromatic number, Ky Fan's theorem, and circular colorings
+  authors:
+  - Gábor Simonyi
+  - Gábor Tardos
+  id: arXiv:math/0407075
+  type: article
+  year: 2006
+  venue: Combinatorica 26(5), 587–626; DOI 10.1007/s00493-006-0034-x
+  url: https://arxiv.org/abs/math/0407075
+  location: The local bound, the zig-zag theorem for Kneser graphs of set systems with known colorability
+    defect, and the even circular chromatic bound.
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Formalized in this collection; the authors of the paper were not involved.
+status:
+  scope: The local bound, the zig-zag theorem for Kneser graphs of set systems with known colorability
+    defect, and the even circular chromatic bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: FanCovering.theorem_4_3
+    file: ../../papers/2509.07247/FanCovering/Cyclic.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: FanCovering.theorem_4_2
+    file: ../../papers/2509.07247/FanCovering/Zigzag.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: ProjectiveCodes.theorem_7
+    file: ../../papers/2106.14677/ProjectiveCodes/Circular.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: FanCovering.theorem_4_3_coloring
+    file: ../../papers/2509.07247/FanCovering/Cyclic.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.le_circularChromaticNumber_of_coindexGE
+    file: ../../lib/TopComb/Index/SimonyiTardos.lean
+    sorry_count: 0
+    axioms: *id001
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build,
+      an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: Zig-zag mapping uses Kneser graphs and colorability defect instead of arbitrary topologically
+    t-chromatic graphs. B₀(G) is the flag complex on two copies of V(G) whose edges join vertices on the
+    same side and adjacent vertices on opposite sides (both shores may be empty); ψ(G) is the minimum
+    over proper colorings with colors in ℕ of the largest number of colors in a neighbourhood, plus one
+    (Definition 1). The proof of Theorem 1 uses the topological Radon theorem for the box complex with
+    colors on the moment curve, not Ky Fan’s theorem.
+review:
+  status: agent-reviewed
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
+alignment:
+  result_map: README.md
+  statements:
+  - source: Theorem 1
+    lean: FanCovering.theorem_4_3
+    module: ../../papers/2509.07247/FanCovering/Cyclic.lean
+    status: proved
+    note: The paper assumes topologically t-chromatic, t≥2, i.e. coind B₀(G)≥t−1. Lean e+1 is the coindex
+      bound, t=e+2; (e+3)/2+1 is ceil(t/2)+1.
+  - source: Zig-zag Theorem (§3.3) and Theorem 2
+    lean: FanCovering.theorem_4_2
+    module: ../../papers/2509.07247/FanCovering/Zigzag.lean
+    status: proved-weaker
+    note: For a finite set family with no empty member and cd(F)=c, a proper coloring has c strictly color-ordered
+      vertices with all opposite-parity pairs adjacent. The general graph result is specialized to Kneser
+      graphs.
+  - source: Theorem 6
+    lean: ProjectiveCodes.theorem_7
+    module: ../../papers/2106.14677/ProjectiveCodes/Circular.lean
+    status: proved
+    note: When coind B₀(G)≥2k−1, χ_c(G)≥2k, i.e. the source result for even t=2k.
+  - source: Theorem 1 (single-coloring form)
+    lean: FanCovering.theorem_4_3_coloring
+    module: ../../papers/2509.07247/FanCovering/Cyclic.lean
+    status: proved
+    note: If there is an equivariant map S^(e+1) → B₀(G), every proper coloring of G with colors in ℕ
+      has a vertex whose neighbourhood carries at least (e+3)/2 = ⌈t/2⌉ colors (t = e+2).
+  - source: Theorem 6 (library form)
+    lean: TopComb.le_circularChromaticNumber_of_coindexGE
+    module: ../../lib/TopComb/Index/SimonyiTardos.lean
+    status: proved
+    note: For a finite graph G, an equivariant map S^(2k−1) → B₀(G) gives χ_c(G) ≥ 2k; the circular chromatic
+      number is the infimum of r > 0 for which vertices map to ℝ/πℤ with adjacent vertices at distance
+      ≥ π/r (the arcs-on-a-circle description after Definition 7).
+literature:
+  survey_row: 87
+  coverage: mostly
+  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  publication_approved: true
+  source_basis: primary
+  topics:
+  - colorings
+  source_evidence:
+  - https://www.renyi.hu/~tardos/simonyi.pdf (Theorems 1, 2, 6 and Zig-zag Theorem, §3.3)
+  - https://arxiv.org/abs/math/0407075
+  - https://arxiv.org/abs/math/0407075v3 (numbers used for the comparison)
+  formalization_credit: TopComb library; paper packages 2509.07247 and 2106.14677
+  audit_files:
+  - lib/Audit/CircularColoring.lean
+  - papers/2106.14677/Audit.lean
+  - papers/2509.07247/Audit.lean

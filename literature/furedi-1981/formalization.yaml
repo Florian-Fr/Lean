@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Maximum degree and fractional matchings in uniform hypergraphs in Lean
+  description: Bounds the fractional transversal and matching number in terms of the integral matching
+    number and the number of disjoint projective planes. The general rank bound and the partite bound.
+    The survey FULL designation needs qualification.
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: Maximum degree and fractional matchings in uniform hypergraphs
+  authors:
+  - Z. Füredi
+  id: doi:10.1007/BF02579271
+  type: article
+  year: 1981
+  venue: Combinatorica 1(2), 155–162
+  url: https://doi.org/10.1007/BF02579271
+  location: The general rank bound and the partite bound. The survey FULL designation needs qualification.
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Formalized in this collection; the authors of the paper were not involved.
+status:
+  scope: The general rank bound and the partite bound. The survey FULL designation needs qualification.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TopComb.fracMatchingWeight_le_of_rank_le
+    file: ../../lib/TopComb/Combinatorics/Furedi.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_isFracVertexCover_cost_le_of_rank_le
+    file: ../../lib/TopComb/Combinatorics/Furedi.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: ColorfulKomiya.theorem_4_1_partite
+    file: ../../papers/1710.07722/ColorfulKomiya/Matchings.lean
+    sorry_count: 0
+    axioms: *id001
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build,
+      an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: 'The principal theorem depends on q, not just the rank. The Lean general bound discards
+    the number of disjoint projective planes. The partite bound is the dual form and uses a vendored proof.
+    A hypergraph is Mathlib’s Hypergraph V on a finite vertex type, with no empty hyperedge (HasNonemptyEdges)
+    and all hyperedges of at most r vertices. ν* is read through fractional matchings: every nonnegative
+    edge weighting with load ≤1 at each vertex has total weight ≤ (r−1+1/r)ν(H). The weaker bound is proved
+    for every r ≥ 1, also beyond the d ≥ 2 of the form quoted in arXiv:1710.07722, Theorem 4.1. In the
+    partite bound H is d-partite for d ≥ 2 when its vertex set is the union of d pairwise disjoint parts
+    and every hyperedge has exactly one vertex in each part (Hypergraph.IsPartite); every fractional matching
+    w satisfies weight(w)/(d−1) ≤ ν(H). Its proof is the vendored PaperLib lemma Hypergraph.IsPartite.fracMatchingWeight_le_of_matchingNum_le.'
+review:
+  status: agent-reviewed
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
+alignment:
+  result_map: README.md
+  statements:
+  - source: Theorem (p. 157), weaker general rank bound
+    lean: TopComb.fracMatchingWeight_le_of_rank_le
+    module: ../../lib/TopComb/Combinatorics/Furedi.lean
+    status: proved-weaker
+    note: The printed main theorem has τ* ≤ (r−1)ν+q/r when at most q disjoint r-uniform projective planes
+      occur (r≥3); Lean proves the weaker unrestricted bound (r−1+1/r)ν for rank ≤r and r≥1.
+  - source: Theorem (p. 157), weaker covering form
+    lean: TopComb.exists_isFracVertexCover_cost_le_of_rank_le
+    module: ../../lib/TopComb/Combinatorics/Furedi.lean
+    status: proved-weaker
+    note: The bound is also stated as existence of a fractional cover, so duality need not be inferred
+      from a fractional matching result.
+  - source: Corollary 5 (p. 158), partite bound
+    lean: ColorfulKomiya.theorem_4_1_partite
+    module: ../../papers/1710.07722/ColorfulKomiya/Matchings.lean
+    status: proved
+    note: The printed fractional cover bound equals the bound on fractional matchings by LP duality; the
+      wrapper states the matching form for d≥2. Its proof uses the vendored result.
+literature:
+  survey_row: 59
+  coverage: mostly
+  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  publication_approved: true
+  source_basis: primary
+  topics:
+  - convex-geometry
+  source_evidence:
+  - https://link.springer.com/article/10.1007/BF02579271
+  - https://www.renyi.hu/~furedi/PUBS3/furedi_007_cca1981_fractional_matchings.pdf (Theorem p.157 and
+    Corollary 5 p.158)
+  - arXiv:1710.07722, Theorem 4.1 (secondary quotation of the rank and partite bounds)
+  formalization_credit: TopComb; papers/1710.07722 (partite bound uses vendored PaperLib)
+  audit_files:
+  - lib/Audit/Furedi.lean
+  - papers/1710.07722/Audit.lean

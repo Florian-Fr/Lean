@@ -115,6 +115,16 @@ equivariant maps), one YAML file per entry with its sources and status, Lean sta
 with the entry labels and checked against the library, and a static website. Its data and text
 are licensed under CC BY 4.0, its code under the Apache License 2.0.
 
+## Results from the literature
+
+[`literature/`](literature/) has one folder per paper by other authors whose main results are
+formalized in this collection (66 papers); the authors of these papers were not involved. Each
+`README.md` maps the paper's numbered results to the Lean declarations that state them (in the
+library, a paper package or a book package), lists the differences from the printed statements
+and what is not formalized, and names the sources consulted; `formalization.yaml` records the
+same in machine-readable form, and `literature/index.json` lists the folders. These folders
+contain no Lean code.
+
 ## Layout
 
 ```
@@ -125,6 +135,7 @@ lib/             the library TopComb (Lake package `topcomb`); lib/scripts/verif
 papers/<id>/     one Lake package per paper; papers/<id>/scripts/verify.sh
 books/<name>/    one Lake package per book; books/<name>/scripts/verify.sh
 catalogue/       the Catalogue of Topological Bounds (Lake package `topBounds`)
+literature/<key>/  results from papers by other authors: README.md, formalization.yaml
 .github/         the continuous-integration workflow (build, audits)
 ```
 
