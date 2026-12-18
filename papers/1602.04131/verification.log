@@ -1,12 +1,30 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [9276/9286] Built EuclideanRips.Sampling (1.6s)
-✔ [9278/9286] Built EuclideanRips.NerveModel (1.7s)
-✔ [9280/9286] Built EuclideanRips.Main (1.6s)
-✔ [9282/9286] Built EuclideanRips.Infinite (3.9s)
-✔ [9284/9286] Built EuclideanRips (2.2s)
-Build completed successfully (9286 jobs).
+✔ [9320/9324] Built EuclideanRips.TheoremIII (1.2s)
+✔ [9322/9324] Built EuclideanRips (1.0s)
+Build completed successfully (9324 jobs).
 Declarations and transitive axioms
+EuclideanRips.theorem_III.{u_1} (G : Type u_1) [Group G] [Group.IsFinitelyPresented G] :
+  ∃ X,
+    PathConnectedSpace (TopComb.Nerve.Poly (EuclideanRips.Rips X 1)) ∧
+      ∀ (x : TopComb.Nerve.Poly (EuclideanRips.Rips X 1)),
+        Nonempty (FundamentalGroup (TopComb.Nerve.Poly (EuclideanRips.Rips X 1)) x ≃* G)
+EuclideanRips.dranishnikov_repovs.{u_1} (G : Type u_1) [Group G] [Group.IsFinitelyPresented G] :
+  ∃ L,
+    L.faces.Finite ∧
+      (∀ σ ∈ L.faces, σ.card ≤ 3) ∧
+        PathConnectedSpace ↑L.space ∧ ∀ (x : ↑L.space), Nonempty (FundamentalGroup (↑L.space) x ≃* G)
+TopComb.PresentationComplex.exists_geomComplex_of_isFinitelyPresented.{u_1} (G : Type u_1) [Group G]
+  [Group.IsFinitelyPresented G] :
+  ∃ L,
+    L.faces.Finite ∧
+      (∀ σ ∈ L.faces, σ.card ≤ 3) ∧
+        PathConnectedSpace (TopComb.Nerve.Poly (TopComb.vertexComplex L)) ∧
+          ∀ (y : TopComb.Nerve.Poly (TopComb.vertexComplex L)),
+            Nonempty (FundamentalGroup (TopComb.Nerve.Poly (TopComb.vertexComplex L)) y ≃* G)
+TopComb.PresentationComplex.edgePathGroupEquiv {n : ℕ} (rels : List (FreeGroup (Fin n))) :
+  PresentedGroup {r | r ∈ rels} ≃*
+    (TopComb.PresentationComplex.complex rels).EdgePathGroup (TopComb.PresentationComplex.base rels)
 EuclideanRips.remark_1_4_strict.{u_1} {E : Type u_1} [PseudoMetricSpace E] (X : Finset E) {r : ℝ} (hr : 0 < r) :
   ∃ s, 0 < s ∧ s < r ∧ EuclideanRips.Rips X r = EuclideanRips.RipsLE X s
 EuclideanRips.remark_1_4_closed.{u_1} {E : Type u_1} [PseudoMetricSpace E] (X : Finset E) (r : ℝ) :
@@ -177,6 +195,33 @@ EuclideanRips.remark_4_2 (X : Finset (EuclideanSpace ℝ (Fin 2))) (v x : Euclid
 EuclideanRips.remark_4_3.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [DecidableEq E] {X : Finset E}
   {v : E} (h : EuclideanRips.linkPts X v = ∅) :
   EuclideanRips.shadow (EuclideanRips.starPts X v) 1 ∩ EuclideanRips.shadow (X.erase v) 1 = ∅
+EuclideanRips.remark_4_4 {c ε : ℝ} (hc : 1 / 2 < c) (hε : 0 < ε) (hcε : c ^ 2 + ε ^ 2 < 1 / 3) :
+  ¬Function.Surjective
+      (EuclideanRips.linkInclusionZerothHomotopy (EuclideanRips.remarkSet c ε) (EuclideanRips.remarkPt c ε 0))
+EuclideanRips.remark_4_4_exists :
+  Module.finrank ℝ EuclideanRips.C2 = 4 ∧ ∃ X v, ¬Function.Surjective (EuclideanRips.linkInclusionZerothHomotopy X v)
+EuclideanRips.remark_4_4_dist {c ε : ℝ} (hc : 1 / 2 < c) (hcε : c ^ 2 + ε ^ 2 < 1 / 3) (i j : Fin 6) :
+  (EuclideanRips.IsOpp i j → 1 < dist (EuclideanRips.remarkPt c ε i) (EuclideanRips.remarkPt c ε j)) ∧
+    (¬EuclideanRips.IsOpp i j → dist (EuclideanRips.remarkPt c ε i) (EuclideanRips.remarkPt c ε j) < 1)
+EuclideanRips.remark_4_4_link {c ε : ℝ} (hc : 1 / 2 < c) (hcε : c ^ 2 + ε ^ 2 < 1 / 3) (s : Finset EuclideanRips.C2) :
+  s ∈ EuclideanRips.Rips (EuclideanRips.linkPts (EuclideanRips.remarkSet c ε) (EuclideanRips.remarkPt c ε 0)) 1 ↔
+    ∃ S ∈ EuclideanRips.cycleFaces, s = Finset.image (EuclideanRips.remarkPt c ε) S
+EuclideanRips.remark_4_4_inter {c ε : ℝ} (hc : 1 / 2 < c) (hε : 0 < ε) (hcε : c ^ 2 + ε ^ 2 < 1 / 3) :
+  have X := EuclideanRips.remarkSet c ε;
+  have v₀ := EuclideanRips.remarkPt c ε 0;
+  EuclideanRips.shadow (EuclideanRips.starPts X v₀) 1 ∩ EuclideanRips.shadow (X.erase v₀) 1 =
+      EuclideanRips.shadow (EuclideanRips.linkPts X v₀) 1 ∪ {0} ∧
+    0 ∉ EuclideanRips.shadow (EuclideanRips.linkPts X v₀) 1 ∧
+      IsPathConnected (EuclideanRips.shadow (EuclideanRips.linkPts X v₀) 1) ∧
+        0 ∈
+          (convexHull ℝ) {EuclideanRips.remarkPt c ε 0, EuclideanRips.remarkPt c ε 2, EuclideanRips.remarkPt c ε 4} ∩
+            (convexHull ℝ) {EuclideanRips.remarkPt c ε 1, EuclideanRips.remarkPt c ε 3, EuclideanRips.remarkPt c ε 5}
+EuclideanRips.remark_4_4_not_joined {c ε : ℝ} (hc : 1 / 2 < c) (hε : 0 < ε) (hcε : c ^ 2 + ε ^ 2 < 1 / 3) :
+  have X := EuclideanRips.remarkSet c ε;
+  have v₀ := EuclideanRips.remarkPt c ε 0;
+  0 ∈ EuclideanRips.shadow (EuclideanRips.starPts X v₀) 1 ∩ EuclideanRips.shadow (X.erase v₀) 1 ∧
+    ∀ y ∈ EuclideanRips.shadow (EuclideanRips.linkPts X v₀) 1,
+      ¬JoinedIn (EuclideanRips.shadow (EuclideanRips.starPts X v₀) 1 ∩ EuclideanRips.shadow (X.erase v₀) 1) 0 y
 EuclideanRips.shadow_linkPts_subset.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [DecidableEq E]
   (X : Finset E) (v : E) :
   EuclideanRips.shadow (EuclideanRips.linkPts X v) 1 ⊆
@@ -289,6 +334,7 @@ replaying EuclideanRips.Basic
 replaying EuclideanRips.Crossing
 replaying EuclideanRips.Crosspolytope
 replaying EuclideanRips.Defs
+replaying EuclideanRips.Dimension4
 replaying EuclideanRips.Infinite
 replaying EuclideanRips.LinkCycle
 replaying EuclideanRips.LinkParity
@@ -304,10 +350,11 @@ replaying EuclideanRips.Shadow
 replaying EuclideanRips.StarConvex
 replaying EuclideanRips.Tetrahedra
 replaying EuclideanRips.TheoremI
+replaying EuclideanRips.TheoremIII
 replaying EuclideanRips.TheoremIV
 replaying EuclideanRips.Triad
 replaying EuclideanRips.Visibility
-Build completed successfully (8892 jobs).
+Build completed successfully (9114 jobs).
 Shared declarations and transitive axioms (Hausmann audit)
 TopComb.contractibleSpace_of_isCompact_subset_nullhomotopic.{u_1} {X : Type u_1} [TopologicalSpace X] [TauCeti.CWType X]
   [Nonempty X]
@@ -320,9 +367,74 @@ TopComb.contractibleSpace_realization_of_nullhomotopic.{u_1} {ι : Type u_1} [No
 TopComb.Rips.contractibleSpace_vietorisRipsComplex_of_isCrushing.{u_1} {X : Type u_1} [PseudoMetricSpace X]
   {H : C(X × ↑unitInterval, X)} {o : X} (hH : TopComb.Rips.IsCrushing H o) (r : ℝ) (hr : 0 < r) :
   ContractibleSpace (AbstractSimplicialComplex.vietorisRipsComplex X r hr).Realization
+Shared declarations and transitive axioms (Dranishnikov–Repovš audit)
+TopComb.PresentationComplex.exists_geomComplex_of_isFinitelyPresented.{u_1} (G : Type u_1) [Group G]
+  [Group.IsFinitelyPresented G] :
+  ∃ L,
+    L.faces.Finite ∧
+      (∀ σ ∈ L.faces, σ.card ≤ 3) ∧
+        PathConnectedSpace (TopComb.Nerve.Poly (TopComb.vertexComplex L)) ∧
+          ∀ (y : TopComb.Nerve.Poly (TopComb.vertexComplex L)),
+            Nonempty (FundamentalGroup (TopComb.Nerve.Poly (TopComb.vertexComplex L)) y ≃* G)
+TopComb.PresentationComplex.exists_geomComplex_fundamentalGroup {n : ℕ} (rels : List (FreeGroup (Fin n))) :
+  ∃ L,
+    L.faces.Finite ∧
+      (∀ σ ∈ L.faces, σ.card ≤ 3) ∧
+        PathConnectedSpace (TopComb.Nerve.Poly (TopComb.vertexComplex L)) ∧
+          ∀ (y : TopComb.Nerve.Poly (TopComb.vertexComplex L)),
+            Nonempty
+              (FundamentalGroup (TopComb.Nerve.Poly (TopComb.vertexComplex L)) y ≃* PresentedGroup {r | r ∈ rels})
+TopComb.PresentationComplex.polyHomeomorph {n : ℕ} (rels : List (FreeGroup (Fin n))) :
+  TopComb.Nerve.Poly (TopComb.vertexComplex (TopComb.PresentationComplex.geomComplex rels)) ≃ₜ
+    (TopComb.PresentationComplex.complex rels).Realization
+TopComb.PresentationComplex.finite_faces_geomComplex {n : ℕ} (rels : List (FreeGroup (Fin n))) :
+  (TopComb.PresentationComplex.geomComplex rels).faces.Finite
+TopComb.PresentationComplex.card_le_three {n : ℕ} (rels : List (FreeGroup (Fin n)))
+  {σ : Finset TopComb.PresentationComplex.E4} (hσ : σ ∈ (TopComb.PresentationComplex.geomComplex rels).faces) :
+  σ.card ≤ 3
+TopComb.Simplicial.graphComplex.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [DecidableEq E] {Ed : Set (E × E)}
+  (hG : TopComb.Simplicial.IsStraightGraph Ed) : Geometry.SimplicialComplex ℝ E
+TopComb.Simplicial.coneGlue.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {J : Type u_2} [DecidableEq E]
+  {L₀ : Geometry.SimplicialComplex ℝ E} {C : J → Set (Finset E)} {a : J → E} {f g : E →ₗ[ℝ] ℝ} {h : J → ℝ}
+  (hD : TopComb.Simplicial.ConeGlueData L₀ C a f g h) : Geometry.SimplicialComplex ℝ E
+TopComb.PresentationComplex.edgePathGroupEquiv {n : ℕ} (rels : List (FreeGroup (Fin n))) :
+  PresentedGroup {r | r ∈ rels} ≃*
+    (TopComb.PresentationComplex.complex rels).EdgePathGroup (TopComb.PresentationComplex.base rels)
+TopComb.PresentationComplex.isEdgeCocycle_genComplex.{u_1, u_2} {U : Type u_1} {M : Set (Finset U)} {G : Type u_2}
+  [Group G] {w : U → U → G} (hpot : ∀ m ∈ M, ∃ p, ∀ x ∈ m, ∀ y ∈ m, w x y = (p x)⁻¹ * p y) :
+  TopComb.IsEdgeCocycle (TopComb.PresentationComplex.genComplex M) fun a b => w ↑a ↑b
+TopComb.parentPathSystem_elem_par.{u} {ι : Type u} {K : AbstractSimplicialComplex ι} {v₀ : ι} {par : ι → ι} {d : ι → ℕ}
+  (hT : TopComb.IsParentTree K v₀ par d) {a : ι} (hne : a ≠ v₀) (ha : TopComb.EdgeReachable K v₀ (par a))
+  (h : K.IsEdge (par a) a) : (TopComb.parentPathSystem hT).elem ha h = 1
+TopComb.edgeCocycleProd_parentPath.{u, u_1} {ι : Type u} {K : AbstractSimplicialComplex ι} {v₀ : ι} {par : ι → ι}
+  {d : ι → ℕ} {G : Type u_1} [Group G] (w : ι → ι → G) (hT : TopComb.IsParentTree K v₀ par d)
+  (hw : ∀ (b : ι), b ≠ v₀ → w (par b) b = 1) (a : ι) (ha : TopComb.EdgeReachable K v₀ a) :
+  TopComb.edgeCocycleProd w ((TopComb.parentPathSystem hT).path a ha) = 1
+TopComb.isEdgeCocycle_of_potential.{u, u_1} {ι : Type u} {K : AbstractSimplicialComplex ι} {G : Type u_1} [Group G]
+  {w : ι → ι → G} (M : Set (Finset ι)) (hM : ∀ τ ∈ K, ∃ σ ∈ M, τ ⊆ σ)
+  (hpot : ∀ σ ∈ M, ∃ p, ∀ x ∈ σ, ∀ y ∈ σ, w x y = (p x)⁻¹ * p y) : TopComb.IsEdgeCocycle K w
+TopComb.EdgePathSystem.elem_eq_of_elem_eq.{u, u_1} {ι : Type u} {K : AbstractSimplicialComplex ι} {v₀ : ι}
+  (P : TopComb.EdgePathSystem K v₀) {G : Type u_1} [Group G] (φ : G →* K.EdgePathGroup v₀) (w : ι → ι → G) {a b c : ι}
+  (ht : K.IsTriangle a b c) (hw : w a b * w b c = w a c) (ha : TopComb.EdgeReachable K v₀ a) (hab : K.IsEdge a b)
+  (hbc : K.IsEdge b c) (hac : K.IsEdge a c) (h₁ : P.elem ha hab = φ (w a b)) (h₂ : P.elem ⋯ hbc = φ (w b c)) :
+  P.elem ha hac = φ (w a c)
+TopComb.GridCycles.isGridCycle_blockCycle {N a d : ℕ} (hd : 1 ≤ d) (hN : a + d ≤ N) :
+  TopComb.GridCycles.IsGridCycle N (TopComb.GridCycles.blockCycle a d) (TopComb.GridCycles.blockLen d)
+TopComb.GridCycles.isGridCycle_fingerCycle {N k e : ℕ} (he : 2 ≤ e) (hN : k + e + 1 ≤ N) :
+  TopComb.GridCycles.IsGridCycle N (TopComb.GridCycles.fingerCycle k e) (TopComb.GridCycles.fingerLen e)
+TopComb.GridCycles.pathProd_blockCycle_len.{u_1} {G : Type u_1} [Group G] (y : ℕ → G) (a d : ℕ) :
+  TopComb.GridCycles.pathProd y (TopComb.GridCycles.blockCycle a d) (TopComb.GridCycles.blockLen d) =
+    TopComb.GridCycles.segProd y a d
+TopComb.GridCycles.pathProd_fingerCycle_len.{u_1} {G : Type u_1} [Group G] (y : ℕ → G) (k e : ℕ) (he : 2 ≤ e) :
+  TopComb.GridCycles.pathProd y (TopComb.GridCycles.fingerCycle k e) (TopComb.GridCycles.fingerLen e) = y (k + e) * y k
 Replaying the shared modules through Lean's kernel
 replaying TopComb.Nerve.FiberLemma
 replaying TopComb.Nerve.NerveLemma
 replaying TopComb.Connectivity.CompactSubsets
 replaying TopComb.Rips.Hausmann
+replaying TopComb.Simplicial.EdgePathTree
+replaying TopComb.Simplicial.GridCycles
+replaying TopComb.Simplicial.ConeGluing
+replaying TopComb.Simplicial.PresentationComplex
+replaying TopComb.Simplicial.PresentationR4
 Paper verification passed.

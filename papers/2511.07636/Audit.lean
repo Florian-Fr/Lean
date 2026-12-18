@@ -130,6 +130,22 @@ info: 'QuantifyingDiscontinuity.lemma_4_8_one' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms QuantifyingDiscontinuity.lemma_4_8_one
 
+#check QuantifyingDiscontinuity.tverbergAngle_mem_equivariantScales
+/--
+info: 'QuantifyingDiscontinuity.tverbergAngle_mem_equivariantScales' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.tverbergAngle_mem_equivariantScales
+
+#check QuantifyingDiscontinuity.lemma_4_8
+/--
+info: 'QuantifyingDiscontinuity.lemma_4_8' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.lemma_4_8
+
 #check QuantifyingDiscontinuity.lemma_4_8_not_isPrimePow
 /--
 info: 'QuantifyingDiscontinuity.lemma_4_8_not_isPrimePow' depends on axioms:
@@ -337,3 +353,27 @@ info: 'QuantifyingDiscontinuity.remark_4_6' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms QuantifyingDiscontinuity.remark_4_6
+
+#check QuantifyingDiscontinuity.theorem_3_1_easy
+/--
+info: 'QuantifyingDiscontinuity.theorem_3_1_easy' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.theorem_3_1_easy
+
+#check QuantifyingDiscontinuity.theorem_3_1_of_weber
+/--
+info: 'QuantifyingDiscontinuity.theorem_3_1_of_weber' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.theorem_3_1_of_weber
+
+#check QuantifyingDiscontinuity.corollary_3_4_of_weber
+/--
+info: 'QuantifyingDiscontinuity.corollary_3_4_of_weber' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.corollary_3_4_of_weber

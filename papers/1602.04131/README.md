@@ -4,11 +4,12 @@
 > Discrete & Computational Geometry 58(3) (2017), 526–542,
 > [arXiv:1602.04131](https://arxiv.org/abs/1602.04131).
 
-Theorems I, II and IV are formalized: Theorem I with Proposition 2.3 for `k = 1`, Theorem II with
-its finite geometric form Theorem 5.4, Lemma 5.3 and the scale conventions of Remark 1.4, and
-Theorem IV with Proposition 6.2 and Theorem 6.3. The package also covers Definitions 1.1 and 1.2,
+Theorems I–IV are formalized: Theorem I with Proposition 2.3 for `k = 1`, Theorem II with its
+finite geometric form Theorem 5.4, Lemma 5.3 and the scale conventions of Remark 1.4, Theorem III
+with the cited theorem of Dranishnikov and Repovš, which the library proves, and Theorem IV with
+Proposition 6.2 and Theorem 6.3. The package also covers Definitions 1.1 and 1.2,
 the Euclidean geometry of Sections 2–4 (Lemma 2.2, Propositions 3.1, 3.2, 3.6 and 4.1 and Remarks
-3.4, 3.5, 4.2 and 4.3), Lemma 5.1 and Theorem 5.2 on Rips complexes with infinite vertex sets,
+3.4, 3.5, 4.2, 4.3 and 4.4), Lemma 5.1 and Theorem 5.2 on Rips complexes with infinite vertex sets,
 Lemma 6.1 on simple polygons, Example 6.4, and Conjectures 7.1 and 7.2 as definitions. Other
 results are listed under "Not formalized".
 
@@ -25,6 +26,8 @@ machine-readable form.
 | Remark 1.4 | `remark_1_4_strict`, `remark_1_4_closed` | [`Scale.lean`](EuclideanRips/Scale.lean) |
 | Theorem I | `theorem_I`, `isOneConnected_projShadow` | [`TheoremI.lean`](EuclideanRips/TheoremI.lean) |
 | Theorem II | `theorem_II` | [`Main.lean`](EuclideanRips/Main.lean) |
+| Theorem III | `theorem_III` | [`TheoremIII.lean`](EuclideanRips/TheoremIII.lean) |
+| Theorem III, Dranishnikov–Repovš (cited) | `dranishnikov_repovs`, `TopComb.PresentationComplex.exists_geomComplex_of_isFinitelyPresented` | [`TheoremIII.lean`](EuclideanRips/TheoremIII.lean), [`Simplicial/PresentationR4.lean`](../../lib/TopComb/Simplicial/PresentationR4.lean) |
 | Theorem IV | `theorem_IV` | [`TheoremIV.lean`](EuclideanRips/TheoremIV.lean) |
 | Lemma 2.2 | `lemma_2_2` | [`Shadow.lean`](EuclideanRips/Shadow.lean) |
 | Proposition 2.3 (tom Dieck, cited) | `proposition_2_3`, `TopComb.isOneConnected_of_triad_convexCover` | [`Triad.lean`](EuclideanRips/Triad.lean), [`Homotopy/Triad.lean`](../../lib/TopComb/Homotopy/Triad.lean) |
@@ -36,6 +39,7 @@ machine-readable form.
 | Proposition 4.1 | `proposition_4_1`, `proposition_4_1_zerothHomotopy` | [`Local.lean`](EuclideanRips/Local.lean) |
 | Remark 4.2 | `remark_4_2` | [`Local.lean`](EuclideanRips/Local.lean) |
 | Remark 4.3 | `remark_4_3` | [`Local.lean`](EuclideanRips/Local.lean) |
+| Remark 4.4 | `remark_4_4`, `remark_4_4_exists`, `remark_4_4_dist`, `remark_4_4_link`, `remark_4_4_inter`, `remark_4_4_not_joined` | [`Dimension4.lean`](EuclideanRips/Dimension4.lean) |
 | Lemma 5.1 | `lemma_5_1`, `isCrushing_starCrushing` | [`Infinite.lean`](EuclideanRips/Infinite.lean) |
 | Lemma 5.1, Hausmann (cited) | `TopComb.Rips.contractibleSpace_vietorisRipsComplex_of_isCrushing` | [`Rips/Hausmann.lean`](../../lib/TopComb/Rips/Hausmann.lean) |
 | Theorem 5.2 | `theorem_5_2`, `rips_space_model_of_stars` | [`Infinite.lean`](EuclideanRips/Infinite.lean) |
@@ -52,10 +56,8 @@ machine-readable form.
 | Example 6.4 | `example_6_4`, `example_6_4_homeomorph` | [`Polygon.lean`](EuclideanRips/Polygon.lean) |
 
 **Not formalized:** Proposition 2.3 for `k ≥ 2` and for cellular triads, the cited theorem of tom
-Dieck, of which Theorem I uses only the case `k = 1`; Remark 4.4, a configuration in `ℂ² = ℝ⁴` on
-which no other result depends; Theorem 1.3, the cited theorem of Chambers, de Silva, Erickson and
-Ghrist, which no formalized result uses; Theorem III, which requires the cited Dranishnikov–Repovš
-realization theorem for finitely presented groups; Problem 7.3, an open question.
+Dieck, of which Theorem I uses only the case `k = 1`; Theorem 1.3, the cited theorem of Chambers,
+de Silva, Erickson and Ghrist, which no formalized result uses; Problem 7.3, an open question.
 
 ## Definitions
 
@@ -72,6 +74,8 @@ realization theorem for finitely presented groups; Problem 7.3, an open question
 | Section 2, `0`- and `1`-connected maps | `TopComb.IsZeroConnected`, `TopComb.IsOneConnected` | [`Homotopy/Triad.lean`](../../lib/TopComb/Homotopy/Triad.lean) |
 | Definition 3.3, apex | `IsApex` | [`Apex.lean`](EuclideanRips/Apex.lean) |
 | Remark 3.5, the metric on `ℝ × ℝ²` | `L1Space` | [`Apex.lean`](EuclideanRips/Apex.lean) |
+| Remark 4.4, `ξ`, the points `v₀, …, v₅` of `ℂ²` and their set | `remarkXi`, `remarkPt`, `remarkSet` | [`Dimension4.lean`](EuclideanRips/Dimension4.lean) |
+| Theorem III, the `2`-complex of a presentation and its realization in `ℝ⁴` | `TopComb.PresentationComplex.complex`, `TopComb.PresentationComplex.geomComplex` | [`Simplicial/PresentationComplex.lean`](../../lib/TopComb/Simplicial/PresentationComplex.lean), [`Simplicial/PresentationR4.lean`](../../lib/TopComb/Simplicial/PresentationR4.lean) |
 | Section 5, open star | `openStar`, `coordStar` | [`OpenStars.lean`](EuclideanRips/OpenStars.lean) |
 | Section 5, barycenter of a face | `faceBarycenter`, `coordBarycenter` | [`OpenStars.lean`](EuclideanRips/OpenStars.lean) |
 | Theorem 5.4, abstract complex of a geometric complex | `TopComb.vertexComplex` | [`PLMfd/Geometric.lean`](../../lib/TopComb/PLMfd/Geometric.lean) |
@@ -107,6 +111,16 @@ to `∑ x_v • v`; it is continuous (`continuous_proj`), and its image is the s
 on path components (`Joined`) and surjective on fundamental groups (`FundamentalGroup.map`) at
 every basepoint; `IsZeroConnected f` is surjectivity on path components. These are the paper's
 `k`-connected maps for `k = 1` and `k = 0`. `projShadow X` is `proj X 1` with codomain `S(X)`.
+
+**Finitely presented groups.** `Group.IsFinitelyPresented G` (Mathlib) gives a surjection onto
+`G` from the free group on finitely many generators whose kernel is the normal closure of finitely
+many elements. `π₁(R(X)) = G` is stated as: the polyhedron of `R(X)` is path-connected and its
+fundamental group at every point is isomorphic to `G`. A `2`-dimensional polyhedron in `ℝ⁴` is
+the space `L.space` of a geometric simplicial complex `L` in `ℝ⁴` with finitely many faces, each
+with at most three vertices. For a list of relators, `TopComb.PresentationComplex.complex` is a
+`2`-complex on the grid points `{0, …, N} × {0, 1, 2}` and one apex per `2`-cell, every
+`2`-simplex a cone over an edge of a simple cycle of the grid; `geomComplex` places the grid point
+`(c, r)` at `(c, r, 0, 0)` and the apexes at `(0, 0, 1, h)` with distinct `h`.
 
 **Normal pseudomanifolds.** `IsNormalPseudomanifold K d` (in the library) is the vendored
 `IsClosedWeakPseudomanifold K d` (pure of dimension `d`, every face with `d` vertices in exactly
@@ -144,6 +158,15 @@ isomorphism `O_d ≅ R(X_{2(d+1)})` of Example 6.4 is stated as an injection `f`
 and `PLHomeomorphic` between the underlying precomplex of `K` and `vertexComplex L`.
 This convention is confirmed by the author.
 
+**Theorem III.** The paper writes `π₁(R(X)) = G`; `theorem_III` states that the polyhedron of
+`R(X)` is path-connected and that its fundamental group at every point is isomorphic to `G`. The
+cited theorem of Dranishnikov and Repovš is stated by `dranishnikov_repovs` for the space of a
+finite geometric simplicial complex in `ℝ⁴` whose faces have at most three vertices, which is how
+"`2`-dimensional polyhedron" is read; the paper then triangulates the polyhedron, which this
+form makes unnecessary. The library proves the cited theorem by an explicit construction, not by
+the argument of Dranishnikov and Repovš (see the library's
+[README](../../lib/README.md)). These readings and the route are confirmed by the author.
+
 **Theorem IV.** "`R(X)` contains `K` as an induced subcomplex" is stated as `K ≤ R(X)` together
 with: every face of `R(X)` whose vertices are vertices of `K` is a face of `K`. An isomorphism
 with `O_d` is an injection `f` of the vertices of `O_d` with `K = (crossBoundary (d + 1)).map f`.
@@ -170,6 +193,14 @@ the induced map on path components (`ZerothHomotopy`) is surjective; `propositio
 pointwise form used in the proof: every point of `S(X^v) ∩ S(X − v)` is joined by a path in this
 set to a point of `S(X_v)` (the inclusion is `shadow_linkPts_subset`). Both hold in every
 finite-dimensional real inner product space of dimension at most `3` and for every point `v`.
+
+**Remark 4.4.** The paper takes `c` slightly less than `1/√3` and `ε` sufficiently small. The
+Lean statements assume `1/2 < c`, `ε > 0` and `c² + ε² < 1/3`, a range that contains these
+choices. `ℂ²` is `EuclideanSpace ℂ (Fin 2)`, a real inner product space of dimension `4`. That
+`S(X^{v₀}) ∩ S(X − v₀)` has two connected components is stated as: the set is the union of
+`S(X_{v₀})`, which is path-connected, and the point `0 ∉ S(X_{v₀})` (`remark_4_4_inter`); and the
+failure of Proposition 4.1 as non-surjectivity on path components (`remark_4_4`). This reading
+is confirmed by the author.
 
 **Lemma 5.1.** The paper states the lemma for a bounded star-shaped set in `ℝⁿ`. `lemma_5_1`
 holds in every real normed space and does not assume `F` bounded. As `lemma_5_3_of_nonempty`, it
@@ -214,6 +245,13 @@ version is confirmed by the author.
 This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
 [TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
 
+* `TopComb.Simplicial.PresentationR4`, especially
+  `PresentationComplex.exists_geomComplex_of_isFinitelyPresented`, built on
+  `TopComb.Simplicial.PresentationComplex` (`PresentationComplex.edgePathGroupEquiv`),
+  `TopComb.Simplicial.ConeGluing`, `TopComb.Simplicial.GridCycles` and
+  `TopComb.Simplicial.EdgePathTree`, with Mathlib's finitely presented groups, PaperLib's
+  edge-path groups and their realizations, and TauCeti's fundamental groups of homotopy
+  equivalences;
 * `TopComb.Homotopy.Triad`, especially `IsOneConnected` and `isOneConnected_of_triad_convexCover`;
 * `TopComb.Planar.SimplePolygon`, especially `IsSimplePolygon`, `IsSimplePolygon.isOArc` and
   `IsSimplePolygon.exists_isBounded_connectedComponentIn`;
@@ -251,9 +289,13 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
-of this package through Lean's kernel with `leanchecker`. It also runs the library audit
-[`Audit/Hausmann.lean`](../../lib/Audit/Hausmann.lean) and replays `TopComb.Nerve.FiberLemma`,
-`TopComb.Nerve.NerveLemma`, `TopComb.Connectivity.CompactSubsets` and `TopComb.Rips.Hausmann`.
+of this package through Lean's kernel with `leanchecker`. It also runs the library audits
+[`Audit/Hausmann.lean`](../../lib/Audit/Hausmann.lean) and
+[`Audit/PresentationR4.lean`](../../lib/Audit/PresentationR4.lean) and replays
+`TopComb.Nerve.FiberLemma`, `TopComb.Nerve.NerveLemma`, `TopComb.Connectivity.CompactSubsets`,
+`TopComb.Rips.Hausmann` and the library modules of Theorem III, `TopComb.Simplicial.EdgePathTree`,
+`TopComb.Simplicial.GridCycles`, `TopComb.Simplicial.ConeGluing`,
+`TopComb.Simplicial.PresentationComplex` and `TopComb.Simplicial.PresentationR4`.
 [`verification.log`](verification.log) is the output of a run.
 
 ## Layout
@@ -266,11 +308,13 @@ EuclideanRips/OpenStars.lean      coordinate stars and their geometry
 EuclideanRips/Sampling.lean       finite samples and Lebesgue numbers
 EuclideanRips/NerveModel.lean     Rips complexes of arbitrary sets; the nerve of vertex stars
 EuclideanRips/Main.lean           Theorem 5.4 and Theorem II
+EuclideanRips/TheoremIII.lean     Theorem III and the theorem of Dranishnikov and Repovš
 EuclideanRips/Infinite.lean       infinite vertex sets: Lemma 5.1 and Theorem 5.2
 EuclideanRips/Shadow.lean         shadows, the projection and Lemma 2.2
 EuclideanRips/Apex.lean           apexes: Propositions 3.1 and 3.2, Remarks 3.4 and 3.5
 EuclideanRips/Tetrahedra.lean     intersecting tetrahedra: Proposition 3.6
 EuclideanRips/Local.lean          local shadows: Proposition 4.1, Remarks 4.2 and 4.3
+EuclideanRips/Dimension4.lean     the configuration in ℂ² of Remark 4.4
 EuclideanRips/Polygon.lean        regular polygons: Example 6.4
 EuclideanRips/Defs.lean           the projection onto the shadow, Conjectures 7.1, 7.2
 EuclideanRips/Triad.lean          Proposition 2.3 for k = 1, from the library

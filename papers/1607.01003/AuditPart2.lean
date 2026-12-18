@@ -1,4 +1,5 @@
 import IntersectionPatterns.CyclicIntervals
+import IntersectionPatterns.CyclicIntervalsTorus
 import IntersectionPatterns.SchrijverCritical
 import IntersectionPatterns.Spheres
 import IntersectionPatterns.CyclicPolytopes
@@ -425,3 +426,99 @@ info: 'IntersectionPatterns.example_4_9_kriz' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms IntersectionPatterns.example_4_9_kriz
+
+#check IntersectionPatterns.Screw.WinSupp
+
+#check IntersectionPatterns.SolidTorus.vtxPt
+
+#check IntersectionPatterns.SolidTorus.psi
+
+#check IntersectionPatterns.Screw.eq_of_winSupp
+
+/--
+info: 'IntersectionPatterns.Screw.eq_of_winSupp' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.Screw.eq_of_winSupp
+
+#check IntersectionPatterns.Screw.exists_winSupp
+
+/--
+info: 'IntersectionPatterns.Screw.exists_winSupp' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.Screw.exists_winSupp
+
+#check IntersectionPatterns.SolidTorus.affineIndependent_bv
+
+/--
+info: 'IntersectionPatterns.SolidTorus.affineIndependent_bv' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.SolidTorus.affineIndependent_bv
+
+#check IntersectionPatterns.SolidTorus.nonempty_homeomorph_fib
+
+/--
+info: 'IntersectionPatterns.SolidTorus.nonempty_homeomorph_fib' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.SolidTorus.nonempty_homeomorph_fib
+
+#check IntersectionPatterns.nonempty_homeomorph_closedBall
+
+/--
+info: 'IntersectionPatterns.nonempty_homeomorph_closedBall' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.nonempty_homeomorph_closedBall
+
+#check IntersectionPatterns.exists_embedding_solidTorus
+
+/--
+info: 'IntersectionPatterns.exists_embedding_solidTorus' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.exists_embedding_solidTorus
+
+#check IntersectionPatterns.example_4_9_homeomorph
+
+/--
+info: 'IntersectionPatterns.example_4_9_homeomorph' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.example_4_9_homeomorph
+
+#check IntersectionPatterns.example_4_9_embedding
+
+/--
+info: 'IntersectionPatterns.example_4_9_embedding' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.example_4_9_embedding
+
+#check IntersectionPatterns.example_4_9_ge_of_odd
+
+/--
+info: 'IntersectionPatterns.example_4_9_ge_of_odd' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.example_4_9_ge_of_odd
+
+#check IntersectionPatterns.example_4_9_of_odd
+
+/--
+info: 'IntersectionPatterns.example_4_9_of_odd' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms IntersectionPatterns.example_4_9_of_odd

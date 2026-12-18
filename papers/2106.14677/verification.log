@@ -1,8 +1,7 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [12806/12810] Built ProjectiveCodes.BukhCox (2.0s)
-✔ [12808/12810] Built ProjectiveCodes (2.0s)
-Build completed successfully (12810 jobs).
+✔ [12808/12812] Built ProjectiveCodes.AffineLogBundle (1.6s)
+Build completed successfully (12812 jobs).
 Declarations and transitive axioms
 ProjectiveCodes.exists_balanced_evaluations.{u_1} {d n : ℕ} (hn : 1 ≤ n) {V : Type u_1} [AddCommGroup V] [Module ℝ V]
   [Module.Finite ℝ V] (hdim : Module.finrank ℝ V ≤ n) (e : V →ₗ[ℝ] TopComb.Rips.S d → ℝ)
@@ -379,6 +378,75 @@ ProjectiveCodes.remark_6_2_theorem_12 {d n : ℕ} {δ : ℝ}
         ∀ (i : Fin n),
           (∃ a ∈ A, (μ i) Set.univ ≤ 2 * (μ i) (ProjectiveCodes.negHemisphere a)) ∧
             ∃ b ∈ A, (μ i) Set.univ ≤ 2 * (μ i) (ProjectiveCodes.posHemisphere b)
+ProjectiveCodes.remark_6_1 {d n : ℕ} (hd : 1 ≤ d) (hn : 1 ≤ n) (A : Fin (n + 1) → Set (ProjectiveCodes.E d))
+  (_hA : ∀ (j : Fin (n + 1)), MeasurableSet (A j)) (hb : ∀ (j : Fin (n + 1)), A j ⊆ Metric.closedBall 0 1) :
+  ∃ t,
+    Monotone t ∧
+      t 0 = 0 ∧
+        t (Fin.last (n + 1)) = 1 ∧
+          ∃ p c,
+            (∀ (i j : Fin (n + 1)), TopComb.Rips.θ (p i) (p j) ≤ Real.pi - TopComb.OddMaps.projCode d (n + 1)) ∧
+              (∀ (i j : Fin (n + 1)), p i ≠ -p j) ∧
+                ∀ (j : Fin (n + 1)),
+                  ∑ i,
+                      MeasureTheory.volume
+                        ((A j ∩ ProjectiveCodes.posHalfAff (p i) (c i)) ×ˢ Set.Icc (t i.castSucc) (t i.succ)) =
+                    ∑ i,
+                      MeasureTheory.volume
+                        ((A j ∩ ProjectiveCodes.negHalfAff (p i) (c i)) ×ˢ Set.Icc (t i.castSucc) (t i.succ))
+ProjectiveCodes.remark_6_1_bisecting {d n : ℕ} (hd : 1 ≤ d) (hn : 1 ≤ n) (A : Fin (n + 1) → Set (ProjectiveCodes.E d))
+  (hb : ∀ (j : Fin (n + 1)), A j ⊆ Metric.closedBall 0 1) :
+  ∃ t,
+    Monotone t ∧
+      t 0 = 0 ∧
+        t (Fin.last (n + 1)) = 1 ∧
+          ∃ p c,
+            (∀ (i j : Fin (n + 1)), TopComb.Rips.θ (p i) (p j) ≤ Real.pi - TopComb.OddMaps.projCode d (n + 1)) ∧
+              (∀ (i j : Fin (n + 1)), p i ≠ -p j) ∧
+                (∀ (i : Fin (n + 1)),
+                    MeasureTheory.volume (A (Fin.last n) ∩ ProjectiveCodes.posHalfAff (p i) (c i)) =
+                      MeasureTheory.volume (A (Fin.last n) ∩ ProjectiveCodes.negHalfAff (p i) (c i))) ∧
+                  ∀ (j : Fin (n + 1)),
+                    ∑ i,
+                        MeasureTheory.volume
+                          ((A j ∩ ProjectiveCodes.posHalfAff (p i) (c i)) ×ˢ Set.Icc (t i.castSucc) (t i.succ)) =
+                      ∑ i,
+                        MeasureTheory.volume
+                          ((A j ∩ ProjectiveCodes.negHalfAff (p i) (c i)) ×ˢ Set.Icc (t i.castSucc) (t i.succ))
+ProjectiveCodes.affine_log_bundle_of_code {d n : ℕ} {α : ℝ} (hα : α ≤ Real.pi / 2) (x : Fin (n + 1) → TopComb.Rips.S d)
+  (hx : ∀ (i j : Fin (n + 1)), i ≠ j → α ≤ TopComb.Rips.sep (x i) (x j)) (A : Fin (n + 1) → Set (ProjectiveCodes.E d))
+  (hb : ∀ (j : Fin (n + 1)), A j ⊆ Metric.closedBall 0 1) :
+  ∃ t,
+    Monotone t ∧
+      t 0 = 0 ∧
+        t (Fin.last (n + 1)) = 1 ∧
+          ∃ p c,
+            (∀ (i j : Fin (n + 1)), TopComb.Rips.θ (p i) (p j) ≤ Real.pi - α) ∧
+              (∀ (i : Fin (n + 1)), c i ∈ Set.Icc (-1) 1) ∧
+                (∀ (i : Fin (n + 1)),
+                    MeasureTheory.volume (A (Fin.last n) ∩ ProjectiveCodes.posHalfAff (p i) (c i)) =
+                      MeasureTheory.volume (A (Fin.last n) ∩ ProjectiveCodes.negHalfAff (p i) (c i))) ∧
+                  ∀ (j : Fin (n + 1)),
+                    ∑ i,
+                        MeasureTheory.volume
+                          ((A j ∩ ProjectiveCodes.posHalfAff (p i) (c i)) ×ˢ Set.Icc (t i.castSucc) (t i.succ)) =
+                      ∑ i,
+                        MeasureTheory.volume
+                          ((A j ∩ ProjectiveCodes.negHalfAff (p i) (c i)) ×ˢ Set.Icc (t i.castSucc) (t i.succ))
+ProjectiveCodes.exists_odd_median {d : ℕ} (μ : MeasureTheory.Measure (ProjectiveCodes.E d))
+  [MeasureTheory.IsFiniteMeasure μ] (hμ : μ (Metric.closedBall 0 1)ᶜ = 0)
+  (hnull : ∀ (q : TopComb.Rips.S d) (c : ℝ), μ {y | inner ℝ y ↑q = c} = 0) :
+  ∃ m,
+    (∀ (p : TopComb.Rips.S d), m (-p) = -m p) ∧
+      (∀ (p : TopComb.Rips.S d), m p ∈ Set.Icc (-1) 1) ∧ ∀ (p : TopComb.Rips.S d), ProjectiveCodes.bal μ p (m p) = 0
+ProjectiveCodes.volume_hyperplane {d : ℕ} (p : TopComb.Rips.S d) (c : ℝ) :
+  MeasureTheory.volume {y | inner ℝ y ↑p = c} = 0
+ProjectiveCodes.remark_6_2_remark_6_1 {d : ℕ} (A : Fin (d + 1) → Set (ProjectiveCodes.E d))
+  (_hA : ∀ (j : Fin (d + 1)), MeasurableSet (A j)) (hb : ∀ (j : Fin (d + 1)), A j ⊆ Metric.closedBall 0 1) :
+  ∃ p c,
+    ∀ (j : Fin (d + 1)),
+      MeasureTheory.volume ((A j ∩ ProjectiveCodes.posHalfAff p c) ×ˢ Set.Icc 0 1) =
+        MeasureTheory.volume ((A j ∩ ProjectiveCodes.negHalfAff p c) ×ˢ Set.Icc 0 1)
 ProjectiveCodes.remark_4_2_circle (k : ℕ) : TopComb.OddMaps.caraNum 1 (2 * k + 1) = 2 * Real.pi * ↑k / (2 * ↑k + 1)
 ProjectiveCodes.remark_4_2_odd_sphere (k : ℕ) {d : ℕ} (hd : 1 ≤ d) :
   TopComb.OddMaps.caraNum (2 * d - 1) (2 * k * d + 2 * d - 1) ≤ 2 * Real.pi * ↑k / (2 * ↑k + 1)
@@ -1350,16 +1418,18 @@ TopComb.OddMaps.BukhCox.exists_projective_bound {k : ℕ} (hk : 1 ≤ k) :
     Filter.Tendsto ε Filter.atTop (nhds 0) ∧
       ∀ (d : ℕ), 1 ≤ d → Real.arccos ((1 + ε d) * (2 * √(↑k + 1)) / ↑d) ≤ TopComb.OddMaps.projCode (d - 1) (d - 1 + k)
 Replaying the paper's modules through Lean's kernel
-replaying ProjectiveCodes.BukhCox
-passed ProjectiveCodes.BukhCox
 replaying ProjectiveCodes.CaratheodoryResults
 passed ProjectiveCodes.CaratheodoryResults
-replaying ProjectiveCodes.Circular
-passed ProjectiveCodes.Circular
+replaying ProjectiveCodes.BukhCox
+passed ProjectiveCodes.BukhCox
+replaying ProjectiveCodes.AffineLogBundle
+passed ProjectiveCodes.AffineLogBundle
 replaying ProjectiveCodes.Classical
 passed ProjectiveCodes.Classical
 replaying ProjectiveCodes.Covering
 passed ProjectiveCodes.Covering
+replaying ProjectiveCodes.Circular
+passed ProjectiveCodes.Circular
 replaying ProjectiveCodes.HamSandwich
 passed ProjectiveCodes.HamSandwich
 replaying ProjectiveCodes.HighCoindex
@@ -1368,16 +1438,16 @@ replaying ProjectiveCodes.Homotopy
 passed ProjectiveCodes.Homotopy
 replaying ProjectiveCodes.Icosahedron
 passed ProjectiveCodes.Icosahedron
-replaying ProjectiveCodes.LogBundle
-passed ProjectiveCodes.LogBundle
 replaying ProjectiveCodes.Main
 passed ProjectiveCodes.Main
+replaying ProjectiveCodes.LogBundle
+passed ProjectiveCodes.LogBundle
 replaying ProjectiveCodes.Moments
 passed ProjectiveCodes.Moments
-replaying ProjectiveCodes.Remark42
-passed ProjectiveCodes.Remark42
 replaying ProjectiveCodes.Rips
 passed ProjectiveCodes.Rips
+replaying ProjectiveCodes.Remark42
+passed ProjectiveCodes.Remark42
 replaying ProjectiveCodes.RipsUpper
 passed ProjectiveCodes.RipsUpper
 replaying ProjectiveCodes.Thickening
@@ -1393,18 +1463,18 @@ passed ProjectiveCodes.ThickeningPositive
 replaying ProjectiveCodes.Thresholds
 passed ProjectiveCodes.Thresholds
 Replaying the metric-thickening, Bukh–Cox and supporting library modules
+replaying TopComb.Index.OddSphereMap
+passed TopComb.Index.OddSphereMap
 replaying TopComb.Index.BoxComplexRadon
 passed TopComb.Index.BoxComplexRadon
 replaying TopComb.Index.Cohomological
 passed TopComb.Index.Cohomological
-replaying TopComb.Index.OddSphereMap
-passed TopComb.Index.OddSphereMap
-replaying TopComb.Index.SimonyiTardos
-passed TopComb.Index.SimonyiTardos
 replaying TopComb.MetricThickening.Barycenter
 passed TopComb.MetricThickening.Barycenter
 replaying TopComb.MetricThickening.Basic
 passed TopComb.MetricThickening.Basic
+replaying TopComb.Index.SimonyiTardos
+passed TopComb.Index.SimonyiTardos
 replaying TopComb.MetricThickening.Circle.Arc
 passed TopComb.MetricThickening.Circle.Arc
 replaying TopComb.MetricThickening.Circle.BoundaryRep
@@ -1443,12 +1513,10 @@ replaying TopComb.MetricThickening.Circle.Orbitope
 passed TopComb.MetricThickening.Circle.Orbitope
 replaying TopComb.MetricThickening.Circle.SignPattern
 passed TopComb.MetricThickening.Circle.SignPattern
-replaying TopComb.MetricThickening.Circle.SphereRetract
-passed TopComb.MetricThickening.Circle.SphereRetract
-replaying TopComb.MetricThickening.CircleThickening
-passed TopComb.MetricThickening.CircleThickening
 replaying TopComb.MetricThickening.CommonSupport
 passed TopComb.MetricThickening.CommonSupport
+replaying TopComb.MetricThickening.CircleThickening
+passed TopComb.MetricThickening.CircleThickening
 replaying TopComb.MetricThickening.Complex
 passed TopComb.MetricThickening.Complex
 replaying TopComb.MetricThickening.Continuity
@@ -1465,14 +1533,16 @@ replaying TopComb.MetricThickening.FiniteProbability
 passed TopComb.MetricThickening.FiniteProbability
 replaying TopComb.MetricThickening.Gluing
 passed TopComb.MetricThickening.Gluing
+replaying TopComb.MetricThickening.Circle.SphereRetract
+passed TopComb.MetricThickening.Circle.SphereRetract
 replaying TopComb.MetricThickening.GluingCost
 passed TopComb.MetricThickening.GluingCost
 replaying TopComb.MetricThickening.Isometry
 passed TopComb.MetricThickening.Isometry
-replaying TopComb.MetricThickening.LinearHomotopy
-passed TopComb.MetricThickening.LinearHomotopy
 replaying TopComb.MetricThickening.Mass
 passed TopComb.MetricThickening.Mass
+replaying TopComb.MetricThickening.LinearHomotopy
+passed TopComb.MetricThickening.LinearHomotopy
 replaying TopComb.MetricThickening.Measure
 passed TopComb.MetricThickening.Measure
 replaying TopComb.MetricThickening.Metric
@@ -1491,18 +1561,18 @@ replaying TopComb.MetricThickening.SphereCover
 passed TopComb.MetricThickening.SphereCover
 replaying TopComb.MetricThickening.SphereMean
 passed TopComb.MetricThickening.SphereMean
-replaying TopComb.MetricThickening.SphereSmall
-passed TopComb.MetricThickening.SphereSmall
 replaying TopComb.MetricThickening.Support
 passed TopComb.MetricThickening.Support
+replaying TopComb.MetricThickening.SphereSmall
+passed TopComb.MetricThickening.SphereSmall
 replaying TopComb.MetricThickening.Transport
 passed TopComb.MetricThickening.Transport
 replaying TopComb.MetricThickening.Wasserstein
 passed TopComb.MetricThickening.Wasserstein
-replaying TopComb.MetricThickening.WassersteinMeasure
-passed TopComb.MetricThickening.WassersteinMeasure
 replaying TopComb.MetricThickening.WeightMoves
 passed TopComb.MetricThickening.WeightMoves
+replaying TopComb.MetricThickening.WassersteinMeasure
+passed TopComb.MetricThickening.WassersteinMeasure
 replaying TopComb.OddMaps.BlockSimplex
 passed TopComb.OddMaps.BlockSimplex
 replaying TopComb.OddMaps.BukhCox.Asymptotic

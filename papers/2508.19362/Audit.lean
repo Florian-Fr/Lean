@@ -194,3 +194,13 @@ each. -/
 /-- info: 'GeodesicComplexity.torus_GC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GeodesicComplexity.torus_GC
+
+#check GeodesicComplexity.tetrahedron_planner_card
+/-- info: 'GeodesicComplexity.tetrahedron_planner_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.tetrahedron_planner_card
+
+#check GeodesicComplexity.tetrahedron_GC
+/-- info: 'GeodesicComplexity.tetrahedron_GC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.tetrahedron_GC

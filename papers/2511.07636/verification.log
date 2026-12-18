@@ -1,8 +1,8 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [11704/11708] Built QuantifyingDiscontinuity.TverbergExistence (2.5s)
-✔ [11706/11708] Built QuantifyingDiscontinuity (1.5s)
-Build completed successfully (11708 jobs).
+✔ [11949/11953] Built QuantifyingDiscontinuity.HaefligerWeber (1.8s)
+✔ [11951/11953] Built QuantifyingDiscontinuity (2.3s)
+Build completed successfully (11953 jobs).
 Paper declarations and transitive axioms
 QuantifyingDiscontinuity.theorem_1_1 (k : ℕ)
   (f : TopComb.Examples.RP (2 ^ k) → EuclideanSpace ℝ (Fin (2 ^ (k + 1) - 1))) (hf : Function.Injective f) :
@@ -60,6 +60,10 @@ QuantifyingDiscontinuity.lemma_4_8_one {r : ℕ} (hpp : IsPrimePow r) :
             ∀ (π : Equiv.Perm (Fin r)) (x : ↑(TopComb.X r ((r - 1) * 2) ((r - 1) * 2))),
               g (QuantifyingDiscontinuity.deletedPerm π x) = QuantifyingDiscontinuity.thickeningPerm π (g x)} =
     Real.arccos (-1 / (↑r - 1))
+QuantifyingDiscontinuity.tverbergAngle_mem_equivariantScales {r d : ℕ} (hr : 2 ≤ r) (hd : 1 ≤ d) :
+  QuantifyingDiscontinuity.tverbergAngle r d ∈ QuantifyingDiscontinuity.equivariantScales r ((r - 1) * (d + 1)) d
+QuantifyingDiscontinuity.lemma_4_8 {r d : ℕ} (hpp : IsPrimePow r) (hd : 1 ≤ d) :
+  sInf (QuantifyingDiscontinuity.equivariantScales r ((r - 1) * (d + 1)) d) = QuantifyingDiscontinuity.tverbergAngle r d
 QuantifyingDiscontinuity.lemma_4_8_not_isPrimePow {r d : ℕ} (hr : 2 ≤ r) (hd : 1 ≤ d) (hnp : ¬IsPrimePow r) :
   IsLeast
     {ρ |
@@ -158,6 +162,15 @@ QuantifyingDiscontinuity.lemma_4_8_le {r d : ℕ} (hpp : IsPrimePow r) (hd : 1 �
         g (QuantifyingDiscontinuity.deletedPerm π x) = QuantifyingDiscontinuity.thickeningPerm π (g x)
 QuantifyingDiscontinuity.remark_4_6 {r N d : ℕ} (f : ↑(TopComb.Simplex N) → EuclideanSpace ℝ (Fin d))
   (hf : QuantifyingDiscontinuity.AlmostRInjective r f) (hc : Continuous f) : QuantifyingDiscontinuity.alphaR f hf = 0
+QuantifyingDiscontinuity.theorem_3_1_easy {N d : ℕ} (K : TopComb.Cx N) (h : TopComb.HW.PLEmbeds K d) :
+  TopComb.HW.OddSphereMap (↑K.space) d
+QuantifyingDiscontinuity.theorem_3_1_of_weber (hW : TopComb.HW.WeberStmt) {N n d : ℕ} (K : TopComb.Cx N)
+  (hK : ∀ τ ∈ K.faces, τ.card ≤ n + 1) (hd : 3 * (n + 1) < 2 * d) :
+  TopComb.HW.PLEmbeds K d ↔ TopComb.HW.OddSphereMap (↑K.space) d
+QuantifyingDiscontinuity.corollary_3_4_of_weber (hW : TopComb.HW.WeberStmt) {N n d : ℕ} (K : TopComb.Cx N)
+  (hK : ∀ τ ∈ K.faces, τ.card ≤ n + 1) (hd : 3 * (n + 1) < 2 * d) (hne : ¬TopComb.HW.PLEmbeds K d)
+  (f : ↑K.space → EuclideanSpace ℝ (Fin d)) (hf : Function.Injective f) :
+  ENNReal.ofReal (Real.arccos (-1 / ↑d)) ≤ QuantifyingDiscontinuity.alpha f hf
 Shared declarations and transitive axioms
 TopComb.Discontinuity.AngSphere.chord_eq_two_mul_sin.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (x y : ↑(Metric.sphere 0 1)) : dist x y = 2 * Real.sin (InnerProductGeometry.angle ↑x ↑y / 2)
@@ -345,6 +358,13 @@ TopComb.Staircase.IsFace.eq_one_of_map_eq {r N : ℕ} {c : Finset (Fin r → Fin
 TopComb.Staircase.Theta_mem_realization {r N : ℕ} (hr : 0 < r) {k : ℕ} {x : Fin r → Fin (N + 1) → ℝ}
   (hx : x ∈ TopComb.X r N k) :
   (fun w => TopComb.Staircase.Theta x w) ∈ TopComb.Realization (TopComb.Staircase.faces r N)
+TopComb.Staircase.complex_dimension_le (r N : ℕ) : (TopComb.Staircase.complex r N).dimension ≤ ↑(N + 1 - r)
+TopComb.Staircase.isFreeAction_complex_realization (r N : ℕ) :
+  IsFreeAction (Equiv.Perm (Fin r)) (TopComb.Staircase.complex r N).Realization
+TopComb.Staircase.continuous_thetaRealization {r N k : ℕ} (hr : 0 < r) :
+  Continuous (TopComb.Staircase.thetaRealization hr)
+TopComb.Staircase.thetaRealization_tupAct {r N k : ℕ} (hr : 0 < r) (π : Equiv.Perm (Fin r)) (x : ↑(TopComb.X r N k)) :
+  TopComb.Staircase.thetaRealization hr ⟨TopComb.tupAct π ↑x, ⋯⟩ = π • TopComb.Staircase.thetaRealization hr x
 TopComb.AKS.exists_srMap_X_of_staircase {r n N : ℕ} (hr : 0 < r) (k : ℕ) {Y : Set (Fin r → Fin n → ℝ)}
   {a : ((Fin r → Fin (N + 1)) → ℝ) → Fin r → Fin n → ℝ}
   (hac : ContinuousOn a (TopComb.Realization (TopComb.Staircase.faces r N)))
@@ -710,6 +730,34 @@ TopComb.TopObstruction.exists_equivariant_ne_zero_of_sylow_fixed.{u_1, u_2} {G :
     ContinuousOn f (TopComb.Realization K) ∧
       (∀ p ∈ TopComb.Realization K, f p ≠ 0) ∧
         ∀ (g : G), ∀ p ∈ TopComb.Realization K, f (TopComb.AKS.pAct g p) = (ρ g) (f p)
+TopComb.HW.OddSphereMap.{u_1} (X : Type u_1) [TopologicalSpace X] (d : ℕ) : Prop
+TopComb.HW.PLEmbeds {N : ℕ} (K : TopComb.Cx N) (d : ℕ) : Prop
+TopComb.HW.WeberStmt : Prop
+TopComb.HW.NondegAEStmt (n d : ℕ) : Prop
+TopComb.HW.FKTStmt (n d : ℕ) : Prop
+TopComb.HW.pairOf {N : ℕ} {K : TopComb.Cx N} {e : Fin 2 → ℕ} {x : Fin 2 → Fin (N + 1) → ℝ} (hx : x ∈ TopComb.PiK K e) :
+  TopComb.Conf₂ ↑K.space
+TopComb.HW.sw2 {d : ℕ} (v : Fin d → ℝ) : Fin 2 → Fin d → ℝ
+TopComb.HW.vertexLinear {N d : ℕ} (p : Fin (N + 1) → Fin d → ℝ) : (Fin (N + 1) → ℝ) →ₗ[ℝ] Fin d → ℝ
+TopComb.HW.oddSphereMap_of_continuous_injective.{u_1} {X : Type u_1} [TopologicalSpace X] {d : ℕ}
+  (f : X → EuclideanSpace ℝ (Fin d)) (hc : Continuous f) (hf : Function.Injective f) : TopComb.HW.OddSphereMap X d
+TopComb.HW.oddSphereMap_of_plEmbeds {N d : ℕ} {K : TopComb.Cx N} (h : TopComb.HW.PLEmbeds K d) :
+  TopComb.HW.OddSphereMap (↑K.space) d
+TopComb.HW.tupAct_mem_PiK {N : ℕ} {K : TopComb.Cx N} {e : Fin 2 → ℕ} {x : Fin 2 → Fin (N + 1) → ℝ}
+  (hx : x ∈ TopComb.PiK K e) (π : Equiv.Perm (Fin 2)) : TopComb.tupAct π x ∈ TopComb.PiK K e
+TopComb.HW.continuous_sw2 {d : ℕ} : Continuous TopComb.HW.sw2
+TopComb.HW.sw2_mem_SW {d : ℕ} (v : EuclideanSpace ℝ (Fin d)) (hv : ‖v‖ = 1) : TopComb.HW.sw2 v.ofLp ∈ TopComb.SW 2 d
+TopComb.HW.sw2_neg {d : ℕ} (v : Fin d → ℝ) : TopComb.HW.sw2 (-v) = TopComb.tupAct (Equiv.swap 0 1) (TopComb.HW.sw2 v)
+TopComb.HW.exists_srMap_PiK_of_oddSphereMap {N d : ℕ} {K : TopComb.Cx N} (e : Fin 2 → ℕ)
+  (h : TopComb.HW.OddSphereMap (↑K.space) d) :
+  ∃ G, TopComb.IsSrMap TopComb.tupAct TopComb.tupAct (TopComb.PiK K e) (TopComb.SW 2 d) G
+TopComb.HW.plEmbeds_of_two_mul_add_one_le {N n d : ℕ} (K : TopComb.Cx N) (hK : ∀ τ ∈ K.faces, τ.card ≤ n + 1)
+  (hd : 2 * n + 1 ≤ d) : TopComb.HW.PLEmbeds K d
+TopComb.HW.weber_of (hND : ∀ (n d : ℕ), 3 ≤ n → 3 * n + 3 ≤ 2 * d → TopComb.HW.NondegAEStmt n d)
+  (hFKT : ∀ (n d : ℕ), 3 ≤ n → 3 * n + 3 ≤ 2 * d → TopComb.HW.FKTStmt n d) : TopComb.HW.WeberStmt
+TopComb.HW.plEmbeds_iff_oddSphereMap_of_weber (hW : TopComb.HW.WeberStmt) {N n d : ℕ} (K : TopComb.Cx N)
+  (hK : ∀ τ ∈ K.faces, τ.card ≤ n + 1) (hd : 3 * n + 3 ≤ 2 * d) :
+  TopComb.HW.PLEmbeds K d ↔ TopComb.HW.OddSphereMap (↑K.space) d
 Replaying the paper and shared modules through Lean's kernel
 replaying TopComb.Discontinuity.AngularSphere
 passed TopComb.Discontinuity.AngularSphere
@@ -727,6 +775,8 @@ replaying TopComb.MetricThickening.Barycenter
 passed TopComb.MetricThickening.Barycenter
 replaying TopComb.Spaces.Staircase
 passed TopComb.Spaces.Staircase
+replaying TopComb.Spaces.StaircaseAction
+passed TopComb.Spaces.StaircaseAction
 replaying TopComb.AKS.DeletedProduct
 passed TopComb.AKS.DeletedProduct
 replaying TopComb.Basic.PGroupFixed
@@ -775,6 +825,12 @@ replaying TopComb.ProjectiveConf.CircleBundle
 passed TopComb.ProjectiveConf.CircleBundle
 replaying TopComb.ProjectiveConf.Height
 passed TopComb.ProjectiveConf.Height
+replaying MetricReconstruction.Theorem54General
+passed MetricReconstruction.Theorem54General
+replaying MetricReconstruction.CriticalConnectivity
+passed MetricReconstruction.CriticalConnectivity
+replaying TopComb.HW.Statement
+passed TopComb.HW.Statement
 replaying QuantifyingDiscontinuity.Background
 passed QuantifyingDiscontinuity.Background
 replaying QuantifyingDiscontinuity.Coindex
@@ -783,6 +839,10 @@ replaying QuantifyingDiscontinuity.Configuration
 passed QuantifyingDiscontinuity.Configuration
 replaying QuantifyingDiscontinuity.CriticalScale
 passed QuantifyingDiscontinuity.CriticalScale
+replaying QuantifyingDiscontinuity.CriticalScaleGeneral
+passed QuantifyingDiscontinuity.CriticalScaleGeneral
+replaying QuantifyingDiscontinuity.CriticalSphereTransport
+passed QuantifyingDiscontinuity.CriticalSphereTransport
 replaying QuantifyingDiscontinuity.Defs
 passed QuantifyingDiscontinuity.Defs
 replaying QuantifyingDiscontinuity.DeletedPair
@@ -791,6 +851,8 @@ replaying QuantifyingDiscontinuity.Detection
 passed QuantifyingDiscontinuity.Detection
 replaying QuantifyingDiscontinuity.Embedding
 passed QuantifyingDiscontinuity.Embedding
+replaying QuantifyingDiscontinuity.HaefligerWeber
+passed QuantifyingDiscontinuity.HaefligerWeber
 replaying QuantifyingDiscontinuity.Normalization
 passed QuantifyingDiscontinuity.Normalization
 replaying QuantifyingDiscontinuity.ProjectiveSpace
@@ -803,6 +865,8 @@ replaying QuantifyingDiscontinuity.RepresentationTwo
 passed QuantifyingDiscontinuity.RepresentationTwo
 replaying QuantifyingDiscontinuity.ThickeningAction
 passed QuantifyingDiscontinuity.ThickeningAction
+replaying QuantifyingDiscontinuity.ThickeningExtension
+passed QuantifyingDiscontinuity.ThickeningExtension
 replaying QuantifyingDiscontinuity.Thickness
 passed QuantifyingDiscontinuity.Thickness
 replaying QuantifyingDiscontinuity.ThicknessLemmas

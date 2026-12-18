@@ -8,8 +8,8 @@ universality of sign complexes (Lemmas 10, 15, Claim 24), Definition 25, Theorem
 and the chain (3), with Fact 16, the background results Proposition 11, Corollary 12 and Lemmas 13
 and 14, the lower bound for Gap Hamming Distance of Section 4 (Theorems 3, 4, Lemma 5 and the remark
 after it, Theorem 17, Lemma 18, Definition 19, Lemma 20, Theorem 21, Lemma 22, Claim 23), and from
-Sections 6 and 7 Theorem 27, Lemma 28, Theorem 29, Lemmas 30, 31, Theorem 32, Lemma 35, the index
-half of Proposition 34, Proposition 8, Questions 7, 9, 37, Conjecture 39, the implication from
+Sections 6 and 7 Theorem 27, Lemma 28, Theorem 29, Lemmas 30, 31, Theorem 32, Theorem 33 (Warren),
+Proposition 34, Lemma 35, Proposition 8, Questions 7, 9, 37, Conjecture 39, the implication from
 Question 9 to Conjecture 39 and Theorem 38. The other results are listed under "Not formalized". The
 first inequality of Theorem 26 is stated in a corrected form; see "Differences from the paper".
 
@@ -56,7 +56,10 @@ machine-readable form.
 | Lemma 30 | `lemma_30` | [`Random.lean`](SignRank/Random.lean) |
 | Lemma 31 | `lemma_31` | [`Hadamard.lean`](SignRank/Hadamard.lean) |
 | Theorem 32 | `theorem_32`, `theorem_32_lower`, `vc_hadamard` | [`IndexBounds.lean`](SignRank/IndexBounds.lean), [`Hadamard.lean`](SignRank/Hadamard.lean) |
+| Theorem 33 (Warren, cited) | `theorem_33`, `theorem_33_explicit` | [`Warren.lean`](SignRank/Warren.lean) |
+| Proposition 34 | `proposition_34` | [`PlaneSignRank.lean`](SignRank/PlaneSignRank.lean) |
 | Proposition 34, index half | `proposition_34_index`, `proposition_34_index_le` | [`ProjectivePlane.lean`](SignRank/ProjectivePlane.lean) |
+| Proposition 34, sign rank half | `proposition_34_signRank_le`, `card_signRankLE_le` | [`PlaneSignRank.lean`](SignRank/PlaneSignRank.lean) |
 | Lemma 35 | `lemma_35` | [`ProjectivePlane.lean`](SignRank/ProjectivePlane.lean) |
 | Question 37 and its positive answer | `question_37`, `question_37_answer` | [`Questions.lean`](SignRank/Questions.lean) |
 | Consequence of Question 37 for `S(A)` | `question_37_sign` | [`Questions.lean`](SignRank/Questions.lean) |
@@ -64,8 +67,7 @@ machine-readable form.
 | Conjecture 39, as a definition | `conjecture_39` | [`Questions.lean`](SignRank/Questions.lean) |
 | Question 9 implies Conjecture 39 (Section 7) | `question_9_imp_conjecture_39` | [`Questions.lean`](SignRank/Questions.lean) |
 
-**Not formalized:** Theorem 33 (Warren, cited) and the sign rank half of Proposition 34, which need
-real algebraic geometry; Theorem 36 (Adiprasito–Avvakumov–Karasev, cited), which the proof of
+**Not formalized:** Theorem 36 (Adiprasito–Avvakumov–Karasev, cited), which the proof of
 Proposition 8 does not use; the cited sign rank lower bounds of Forster and of Alon–Frankl–Rödl;
 Section 6.3 (Stolz, Singh, Matsushita, cited); and the remarks of the introduction and of Section 7
 on parameter regimes and computational complexity.
@@ -105,6 +107,8 @@ on parameter regimes and computational complexity.
 | Hadamard matrix | `dot`, `hadamard` | [`Hadamard.lean`](SignRank/Hadamard.lean) |
 | projective plane | `Configuration.ProjectivePlane` | Mathlib `Combinatorics/Configuration.lean` |
 | signed incidence matrix of a projective plane | `signedIncidence` | [`ProjectivePlane.lean`](SignRank/ProjectivePlane.lean) |
+| sign vectors `(sign f_1(x), …, sign f_t(x))` (Theorem 33) | `signPatterns` | [`Warren.lean`](SignRank/Warren.lean) |
+| incidences, the polynomials `⟨u_ℓ, v_p⟩` (proof of Proposition 34) | `Inc`, `bilinear` | [`PlaneSignRank.lean`](SignRank/PlaneSignRank.lean) |
 | vertex–facet incidence graph `G` | `Incidence` | [`ProjectivePlane.lean`](SignRank/ProjectivePlane.lean) |
 | total sign matrix | `IsTotal` | [`Questions.lean`](SignRank/Questions.lean) |
 | vertices and facets of a polytope | `TopologicalFLM.vertices`, `TopologicalFLM.Radial.Face` | [`Polytopes.lean`](../2609.10402/TopologicalFLM/Polytopes.lean), [`RadialPolytope.lean`](../2609.10402/TopologicalFLM/RadialPolytope.lean) |
@@ -209,11 +213,19 @@ author.
 **Lemma 30.** The paper prints `|T| ≥ (1 + ε) log N` and `|C(T, s)| ≤ C₁ log N`; `lemma_30` reads
 `log` as `log₂`, as in its proof. This reading is confirmed by the author.
 
+**Theorem 33.** The statement assumes `k ≥ 1`: for `k = 0` (constant polynomials, `m ≥ 1`) there
+is one sign vector while `(ckt/m)^m = 0`. The constant is `c = 32e` (`theorem_33_explicit`); for
+`m = 0` the bound is `1`, with `x/0 = 0`. This reading is confirmed by the author.
+
 **Proposition 34.** The paper states that for the random signing `A` of the incidences of
 `PG(2, q)`, with probability `1 − o(1)`, `ind(S(A)) ≤ 1` and `rank^±(A) ≥ Ω(√N)`. The index half
 `proposition_34_index` holds for every signing of the incidences of every finite projective plane
-(Mathlib's `Configuration.ProjectivePlane` with finitely many points), so with probability `1`;
-the sign rank half is listed under "Not formalized". This version is confirmed by the author.
+(Mathlib's `Configuration.ProjectivePlane` with finitely many points), so with probability `1`.
+This version is confirmed by the author. The sign rank half is proved for every finite projective
+plane with `N` points, with the signings `σ : L → P → Bool` uniformly distributed (the values off
+the incidences do not enter `A`), `Ω(√N)` as `γ √N` with `γ = 2^{−18}` and `o(1)` as `N / 2^N`
+(`proposition_34_signRank_le`); `proposition_34` combines both halves. This reading of the sign
+rank half is confirmed by the author.
 
 **Theorem 38.** The polytope is assumed to have the origin in its interior, so to be
 `d`-dimensional, as the paper implicitly does; the constant is `c = 8`. This convention is confirmed
@@ -243,6 +255,10 @@ This package requires [`lib/`](../../lib/README.md) and
   and the binomial tail bound `sum_choose_Ioc_le`, and for Theorem 27, Lemmas 28 and 35 the index
   bounds through barycentric subdivisions and order complexes `indexLE_orderComplex_of_monotone` and
   `indexLE_realizationMap_of_faceMonotone`, with Lemma 28 as `orderComplexMap_comp_eq_of_commute`;
+* for Theorem 33, the library's count of strict sign patterns `RealAlg.card_le_of_strictSigns`
+  (Warren's argument, with a Bézout bound for triangular systems, corner charts, Lagrange
+  multipliers and TauCeti's Morse–Sard theorem; `lib/TopComb/RealAlg/`), and from 2609.10402 the
+  binomial bound `sum_choose_le_exp_mul_div_pow`;
 * from the vendored PaperLib: the nerve of a cover `AbstractSimplicialComplex.nerve`, with
   provenance in [`NOTICE`](../../lib/Vendor/PaperLib/NOTICE).
 
@@ -279,6 +295,8 @@ SignRank/SignComplex.lean      S(A) as an abstract simplicial complex with its f
 SignRank/ChainHeight.lean      Lemma 28, Theorem 27
 SignRank/IndexBounds.lean      Theorems 29 and 32
 SignRank/ProjectivePlane.lean  Lemma 35, the index half of Proposition 34
+SignRank/Warren.lean           Theorem 33 (Warren)
+SignRank/PlaneSignRank.lean    the sign rank half of Proposition 34, Proposition 34
 SignRank/VCvsCoindex.lean      Proposition 8
 SignRank/Questions.lean        Questions 7, 9, 37, Conjecture 39, Question 9 implies Conjecture 39
 SignRank/FLM.lean              Theorem 38

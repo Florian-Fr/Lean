@@ -4,8 +4,9 @@ project:
   name: Borsuk-Ulam theorems for products of spheres and Stiefel manifolds revisited in
     Lean
   description: The degree parity invariant and its Euler polynomial coefficient formula,
-    Ramos's recursion, sphere-product zero theorems, and the Stiefel and restricted-frame
-    consequences of arXiv:1902.00935.
+    Ramos's recursion, sphere-product zero theorems, the boundary degree on compact oriented
+    manifolds with boundary, and the Stiefel and restricted-frame consequences of
+    arXiv:1902.00935.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -20,9 +21,9 @@ sources:
   - J. T. Hull
   id: arXiv:1902.00935
   type: article
-  location: Version 2. Theorem 1.1, Lemmas 2.3–2.4, Theorem 2.5, Remarks 2.6–2.9, Theorems
-    3.1 and 3.3, Lemma 3.2, Example 3.4 and Corollary 3.5; Lemma 2.1 for balls and products
-    of upper hemispheres.
+  location: Version 2. Theorem 1.1, Lemmas 2.1, 2.3 and 2.4, Theorem 2.5, Remarks 2.6–2.9,
+    Theorems 3.1 and 3.3, Lemma 3.2, Example 3.4, the assertion before Corollary 3.5 and
+    Corollary 3.5.
   relationship: formalizes
   author_endorsement: participated
 related_formalizations:
@@ -46,13 +47,14 @@ automation:
     Frick.
 status:
   scope: Theorem 1.1, Lemmas 2.3–2.4, Theorem 2.5, Remarks 2.6–2.9, Theorems 3.1 and 3.3,
-    Lemma 3.2, Example 3.4 and Corollary 3.5. Lemma 2.1 is formalized for balls and the
-    product of upper hemispheres, including the boundary degree as a sum of local indices.
-    The degree invariant is independent of the admissible map and equals the top Euler
-    polynomial coefficient; the recursion and subsequent invariant values have both coefficient
-    and degree forms. The form for general compact oriented manifolds with boundary of
-    Lemma 2.1 and the smooth submanifold and codimension assertions before Corollary 3.5
-    are not formalized. The cited Theorem 2.2 is not formalized or used.
+    Lemma 3.2, Example 3.4 and Corollary 3.5. Lemma 2.1 is formalized for compact oriented
+    manifolds with boundary, with the boundary orientations, and for balls and the product
+    of upper hemispheres, including the boundary degree as a sum of local indices. The
+    assertion before Corollary 3.5 is formalized for the regular level set structures, as
+    the restricted frame space being a submanifold of the Stiefel manifold of codimension
+    k.choose 2. The degree invariant is independent of the admissible map and equals the top
+    Euler polynomial coefficient; the recursion and subsequent invariant values have both
+    coefficient and degree forms. The cited Theorem 2.2 is not formalized or used.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -186,12 +188,40 @@ status:
   - declaration: StiefelBU.lemma_2_1_B_localDegrees
     file: StiefelBU/Degree.lean
     sorry_count: 0
+  - declaration: StiefelBU.lemma_2_1_manifold
+    file: StiefelBU/Manifold.lean
+    sorry_count: 0
+  - declaration: StiefelBU.lemma_2_1_boundaryClass
+    file: StiefelBU/Manifold.lean
+    sorry_count: 0
+  - declaration: StiefelBU.lemma_2_1_boundaryOrientation
+    file: StiefelBU/Manifold.lean
+    sorry_count: 0
+  - declaration: StiefelBU.lemma_2_1_sphereOrientation
+    file: StiefelBU/Manifold.lean
+    sorry_count: 0
+  - declaration: StiefelBU.restricted_submanifold_codimension
+    file: StiefelBU/Codimension.lean
+    sorry_count: 0
+  - declaration: StiefelBU.isRegularLevel_gramMap
+    file: StiefelBU/Codimension.lean
+    sorry_count: 0
+  - declaration: StiefelBU.isRegularLevel_restrictedMap
+    file: StiefelBU/Codimension.lean
+    sorry_count: 0
+  - declaration: StiefelBU.restrictedHomeomorph
+    file: StiefelBU/Codimension.lean
+    sorry_count: 0
 fidelity:
-  divergences: Lemma 2.1 treats balls of positive radius in finite-dimensional real
-    normed spaces and the product of upper hemispheres, including the local-index sum
-    identities; its form for general compact oriented manifolds with boundary is outside
-    the formalized scope. The restriction to balls and the hemisphere product is
-    confirmed by the author. Lemma 2.3 applies to every admissible map without an
+  divergences: Lemma 2.1 for compact oriented manifolds with boundary assumes n ≥ 1 and
+    models the manifold by its oriented interior, an open subset with collared complement
+    that is a manifold. The boundary orientation of X and the orientation of Sⁿ as the
+    boundary of the ball are hypotheses; their existence is proved for X and, for n ≥ 2,
+    for Sⁿ; for n = 1 the identity is stated in homology. The target is a real inner
+    product space of dimension n + 1. The assertion before Corollary 3.5 assumes k ≤ n and
+    uses the manifold structures of M and of the Stiefel manifold as regular level sets in
+    (ℝⁿ)ᵏ; the inclusion is a topological embedding and a smooth immersion, and the
+    dimensions differ by k.choose 2. Lemma 2.3 applies to every admissible map without an
     isolated-zeros condition. This stronger form is confirmed by the author. The degree
     invariant is expressed by Brouwer degree in hemisphere coordinates with an explicit
     linear target identification; its value is independent of that identification and
@@ -208,7 +238,8 @@ fidelity:
 review:
   status: agent-reviewed
   notes: The statements were compared with arXiv:1902.00935 version 2. Audit.lean,
-    lib/Audit/Ramos.lean and lib/Audit/RamosDegree.lean check transitive axioms, and
+    lib/Audit/BoundaryDegree.lean, lib/Audit/Ramos.lean, lib/Audit/RamosDegree.lean and
+    lib/Audit/RegularLevel.lean check transitive axioms, and
     scripts/verify.sh replays each paper module and the library modules of the main
     results through the kernel with leanchecker.
 alignment:
@@ -222,11 +253,13 @@ alignment:
     lean: lemma_2_1, lemma_2_1_B, lemma_2_1_localDegrees, lemma_2_1_B_localDegrees
     module: StiefelBU/Degree.lean
     status: proved
-    note: The boundary degree and its expression as a sum of local indices. The
-      restriction to balls and the hemisphere product is confirmed by the author.
+    note: The boundary degree and its expression as a sum of local indices.
   - source: Lemma 2.1 (Outerelo–Ruiz, cited), compact oriented manifolds with boundary
-    status: not-formalized
-    note: Not needed for the other results.
+    lean: lemma_2_1_manifold, lemma_2_1_boundaryClass, lemma_2_1_boundaryOrientation,
+      lemma_2_1_sphereOrientation
+    module: StiefelBU/Manifold.lean
+    status: proved
+    note: For n ≥ 1, with the boundary orientations of X and Sⁿ; X may be disconnected.
   - source: Theorem 2.2 (Kushkuley–Balanov, cited)
     status: not-formalized
     note: Not used; Lemma 2.3 is proved by equivariant avoidance and a radial collar.
@@ -285,7 +318,11 @@ alignment:
     lean: corollary_3_5
     module: StiefelBU/Restricted.lean
     status: proved
-  - source: The assertion before Corollary 3.5 that M has codimension C(k, 2)
-    status: not-formalized
-    note: Requires differential geometry; M is formalized as a closed, sign-invariant
-      subspace of the Stiefel manifold.
+  - source: The assertion before Corollary 3.5 that M is a (ℤ/2)^k-invariant submanifold
+      of the Stiefel manifold of codimension C(k, 2)
+    lean: restricted_submanifold_codimension, isRegularLevel_gramMap,
+      isRegularLevel_restrictedMap, stiefelHomeomorph, restrictedHomeomorph,
+      restrictedFrameSet_negAt
+    module: StiefelBU/Codimension.lean, StiefelBU/Restricted.lean
+    status: proved
+    note: For k ≤ n, with the regular level set structures in (ℝⁿ)ᵏ.

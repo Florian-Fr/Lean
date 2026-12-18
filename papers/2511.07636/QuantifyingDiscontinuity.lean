@@ -4,10 +4,12 @@ public import QuantifyingDiscontinuity.Background
 public import QuantifyingDiscontinuity.Coindex
 public import QuantifyingDiscontinuity.Configuration
 public import QuantifyingDiscontinuity.CriticalScale
+public import QuantifyingDiscontinuity.CriticalScaleGeneral
 public import QuantifyingDiscontinuity.Defs
 public import QuantifyingDiscontinuity.DeletedPair
 public import QuantifyingDiscontinuity.Detection
 public import QuantifyingDiscontinuity.Embedding
+public import QuantifyingDiscontinuity.HaefligerWeber
 public import QuantifyingDiscontinuity.Normalization
 public import QuantifyingDiscontinuity.ProjectiveSpace
 public import QuantifyingDiscontinuity.RegularSimplex

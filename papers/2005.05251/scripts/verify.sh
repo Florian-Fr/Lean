@@ -15,11 +15,35 @@ echo "Declarations and transitive axioms"
 lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
 echo "Shared declarations and transitive axioms (join test map audit)"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/JoinTestMap.lean
+echo "Shared declarations and transitive axioms (planar winding audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/PlanarWinding.lean
 echo "Replaying the paper's modules and the join test map through Lean's kernel"
 modules=(
   TopComb.Tverberg.JoinTestMap
   TopComb.Connectivity.IJoin
+  TopComb.Planar.Angle
+  TopComb.Planar.Winding
+  TopComb.Planar.SimpleLoop
+  TopComb.Planar.JordanIndex
   BeyondPrimePowers.Basic
+  BeyondPrimePowers.Birch.Drawing
+  BeyondPrimePowers.Birch.EdgeLabels
+  BeyondPrimePowers.Birch.FinitePacking
+  BeyondPrimePowers.Birch.SixVertices
+  BeyondPrimePowers.Birch.Normalization
+  BeyondPrimePowers.Birch.SelectedMatching
+  BeyondPrimePowers.Birch.MatchingExchange
+  BeyondPrimePowers.Birch.MatchingCompletion
+  BeyondPrimePowers.Birch.ComponentLabels
+  BeyondPrimePowers.Birch.WindingMatching
+  BeyondPrimePowers.Birch.LabelComparison
+  BeyondPrimePowers.Birch.LocalDrawing
+  BeyondPrimePowers.Birch.LocalTransport
+  BeyondPrimePowers.Birch.LocalParity
+  BeyondPrimePowers.Birch.GridParity
+  BeyondPrimePowers.Birch.DiskMesh
+  BeyondPrimePowers.Birch.Exterior
+  BeyondPrimePowers.Birch.Corollary12
   BeyondPrimePowers.JoinConnectivity
   BeyondPrimePowers.Section3
   BeyondPrimePowers.Section4

@@ -1,29 +1,7 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [10344/10373] Built ThickeningsOrbitopes.Arc (854ms)
-✔ [10349/10379] Built ThickeningsOrbitopes.Defs (1.5s)
-✔ [10356/10379] Built ThickeningsOrbitopes.SignPattern (861ms)
-✔ [10360/10379] Built ThickeningsOrbitopes.CubicMax (1.3s)
-✔ [10366/10383] Built ThickeningsOrbitopes.Determinant (1.5s)
-✔ [10370/10383] Built ThickeningsOrbitopes.Cones (1.3s)
-✔ [10371/10383] Built ThickeningsOrbitopes.Orbitope (1.5s)
-✔ [10372/10423] Built ThickeningsOrbitopes.Nullspace (1.8s)
-✔ [10406/10431] Built ThickeningsOrbitopes.BorsukUlam (1.5s)
-✔ [10410/10431] Built ThickeningsOrbitopes.Faces (1.2s)
-✔ [10411/10431] Built ThickeningsOrbitopes.Inclusion (1.4s)
-✔ [10416/10431] Built ThickeningsOrbitopes.Corollary12 (1.3s)
-✔ [10417/10433] Built ThickeningsOrbitopes.TrigPolynomials (2.6s)
-✔ [10423/10453] Built ThickeningsOrbitopes.Conjectures (1.2s)
-✔ [10489/10514] Built ThickeningsOrbitopes.BoundaryRep (1.2s)
-✔ [10493/10514] Built ThickeningsOrbitopes.Proposition28 (1.2s)
-✔ [10494/10514] Built ThickeningsOrbitopes.SphereRetract (1.1s)
-✔ [10502/10514] Built ThickeningsOrbitopes.CircleCase (1.4s)
-✔ [10504/10514] Built ThickeningsOrbitopes.CircleConjecture (1.4s)
-✔ [10506/10514] Built ThickeningsOrbitopes.HomotopyType (1.4s)
-✔ [10508/10514] Built ThickeningsOrbitopes.CaseTwo (1.3s)
-✔ [10510/10514] Built ThickeningsOrbitopes.Proposition30 (1.4s)
-✔ [10512/10514] Built ThickeningsOrbitopes (1.3s)
-Build completed successfully (10514 jobs).
+✔ [10484/10520] Built TopComb.MetricThickening.Circle.FaceStructure (1.9s)
+Build completed successfully (10520 jobs).
 Declarations and transitive axioms
 ThickeningsOrbitopes.theorem_1 (k : ℕ) (f : C(TopComb.Rips.GeoSphere 1, EuclideanSpace ℝ (Fin (2 * k + 1))))
   (hf : ∀ (x : TopComb.Rips.GeoSphere 1), f (-x) = -f x) :
@@ -188,21 +166,45 @@ ThickeningsOrbitopes.corollary_12_le_two {k : ℕ} (hk : k ≤ 2) {F : Set (Eucl
     F = (convexHull ℝ) (TopComb.Circle.symTrigMoment k '' ↑Z) ∧
       AffineIndepOn ℝ (TopComb.Circle.symTrigMoment k) ↑Z ∧
         Metric.diam (TopComb.Rips.circlePoint '' ↑Z) ≤ 2 * Real.pi * (↑k - 1) / (2 * ↑k - 1)
+ThickeningsOrbitopes.isCircleForm_rakedPoly {k : ℕ} (z : EuclideanSpace ℝ (Fin (2 * k))) :
+  TopComb.CircleThickening.IsCircleForm (2 * k - 1) (TopComb.CircleThickening.rakedPoly k z)
+ThickeningsOrbitopes.dist_le_of_rakedPoly_max {k : ℕ} (hk : 1 ≤ k) {z : EuclideanSpace ℝ (Fin (2 * k))} {M : ℝ}
+  (hM : 0 < M) (hle : ∀ (t : ℝ), TopComb.CircleThickening.rakedPoly k z t ≤ M) {s t : ℝ}
+  (hs : TopComb.CircleThickening.rakedPoly k z s = M) (ht : TopComb.CircleThickening.rakedPoly k z t = M) :
+  dist (TopComb.Rips.GeoSphere.ofSphere (TopComb.Rips.circlePoint s))
+      (TopComb.Rips.GeoSphere.ofSphere (TopComb.Rips.circlePoint t)) ≤
+    2 * Real.pi * (↑k - 1) / (2 * ↑k - 1)
+ThickeningsOrbitopes.card_le_of_rakedPoly_max {k : ℕ} (hk : 1 ≤ k) {z : EuclideanSpace ℝ (Fin (2 * k))} {M : ℝ}
+  (hM : 0 < M) (hle : ∀ (t : ℝ), TopComb.CircleThickening.rakedPoly k z t ≤ M) (S : Finset ℝ)
+  (hS : ∀ s ∈ S, TopComb.CircleThickening.rakedPoly k z s = M) (hinj : Set.InjOn (fun s => ↑s) ↑S) : S.card ≤ 2 * k - 1
+ThickeningsOrbitopes.affineIndepOn_symTrigMoment {k : ℕ} (S : Finset ℝ) (hcard : S.card ≤ 2 * k)
+  (hS : ∀ s ∈ S, ∀ s' ∈ S, s ≠ s' → Real.sin (s - s') ≠ 0) : AffineIndepOn ℝ (TopComb.Circle.symTrigMoment k) ↑S
+ThickeningsOrbitopes.exists_finset_rakedPoly_max {k : ℕ} (hk : 1 ≤ k) {z : EuclideanSpace ℝ (Fin (2 * k))} {M : ℝ}
+  (hM : 0 < M) (hle : ∀ (t : ℝ), TopComb.CircleThickening.rakedPoly k z t ≤ M) :
+  ∃ S,
+    (∀ s ∈ S, TopComb.CircleThickening.rakedPoly k z s = M) ∧
+      Set.InjOn (fun s => ↑s) ↑S ∧ ∀ (t : ℝ), TopComb.CircleThickening.rakedPoly k z t = M → ∃ s ∈ S, ↑t = ↑s
+ThickeningsOrbitopes.corollary_12 {k : ℕ} {F : Set (EuclideanSpace ℝ (Fin (2 * k)))}
+  (hF : TopComb.CircleThickening.IsProperFace (TopComb.CircleThickening.orbitope k) F) :
+  ∃ Z,
+    F = (convexHull ℝ) (TopComb.Circle.symTrigMoment k '' ↑Z) ∧
+      AffineIndepOn ℝ (TopComb.Circle.symTrigMoment k) ↑Z ∧
+        Metric.diam (TopComb.Rips.circlePoint '' ↑Z) ≤ 2 * Real.pi * (↑k - 1) / (2 * ↑k - 1)
 ThickeningsOrbitopes.mem_frontier_orbitope_iff {k : ℕ} {x : EuclideanSpace ℝ (Fin (2 * k))} :
   x ∈ frontier (TopComb.CircleThickening.orbitope k) ↔
     ∃ F, TopComb.CircleThickening.IsProperFace (TopComb.CircleThickening.orbitope k) F ∧ x ∈ F
-ThickeningsOrbitopes.exists_face_vertices_of_mem_frontier {k : ℕ} (hk : k = 1 ∨ k = 2)
-  {x : EuclideanSpace ℝ (Fin (2 * k))} (hx : x ∈ frontier (TopComb.CircleThickening.orbitope k)) :
+ThickeningsOrbitopes.exists_face_vertices_of_mem_frontier {k : ℕ} (hk : 1 ≤ k) {x : EuclideanSpace ℝ (Fin (2 * k))}
+  (hx : x ∈ frontier (TopComb.CircleThickening.orbitope k)) :
   ∃ V,
     AffineIndepOn ℝ ⇑(TopComb.CircleThickening.symMomentGeo k) ↑V ∧
       (∀ y ∈ V, ∀ y' ∈ V, dist y y' ≤ 2 * Real.pi * (↑k - 1) / (2 * ↑k - 1)) ∧
         x ∈ (convexHull ℝ) (⇑(TopComb.CircleThickening.symMomentGeo k) '' ↑V) ∧
           ∀ (μ : TopComb.FiniteProbability (TopComb.Rips.GeoSphere 1)),
             (μ.weights.sum fun y a => a • (TopComb.CircleThickening.symMomentGeo k) y) = x → μ.weights.support ⊆ V
-ThickeningsOrbitopes.exists_unique_rep_of_mem_frontier {k : ℕ} (hk : k = 1 ∨ k = 2) {x : EuclideanSpace ℝ (Fin (2 * k))}
+ThickeningsOrbitopes.exists_unique_rep_of_mem_frontier {k : ℕ} (hk : 1 ≤ k) {x : EuclideanSpace ℝ (Fin (2 * k))}
   (hx : x ∈ frontier (TopComb.CircleThickening.orbitope k)) :
   ∃! μ, (μ.weights.sum fun y a => a • (TopComb.CircleThickening.symMomentGeo k) y) = x
-ThickeningsOrbitopes.dist_le_of_mem_support_rep {k : ℕ} (hk : k = 1 ∨ k = 2) {x : EuclideanSpace ℝ (Fin (2 * k))}
+ThickeningsOrbitopes.dist_le_of_mem_support_rep {k : ℕ} (hk : 1 ≤ k) {x : EuclideanSpace ℝ (Fin (2 * k))}
   (hx : x ∈ frontier (TopComb.CircleThickening.orbitope k)) {μ : TopComb.FiniteProbability (TopComb.Rips.GeoSphere 1)}
   (hμ : (μ.weights.sum fun y a => a • (TopComb.CircleThickening.symMomentGeo k) y) = x)
   {y y' : TopComb.Rips.GeoSphere 1} (hy : y ∈ μ.weights.support) (hy' : y' ∈ μ.weights.support) :
@@ -315,6 +317,32 @@ ThickeningsOrbitopes.corollary_21_two {r : ℝ} (h0 : 2 * Real.pi / 3 ≤ r) (hr
         Nontrivial (HomotopyGroup (Fin 3) (TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) r) μ)
 ThickeningsOrbitopes.theorem_23_two (h : TopComb.CircleThickening.DiameterCondition 2) :
   TopComb.CircleThickening.SphereHomotopyType 2
+ThickeningsOrbitopes.smExt_iota_of_mem_frontier {k : ℕ} (hk : 1 ≤ k) {x : EuclideanSpace ℝ (Fin (2 * k))}
+  (hx : x ∈ frontier (TopComb.CircleThickening.orbitope k)) :
+  TopComb.CircleThickening.smExt k (TopComb.CircleThickening.iota k x) = x
+ThickeningsOrbitopes.iota_smExt_of_mem_frontier {k : ℕ} (hk : 1 ≤ k)
+  {μ : TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) (TopComb.CircleThickening.faceScale k)}
+  (hμ : TopComb.CircleThickening.smExt k μ ∈ frontier (TopComb.CircleThickening.orbitope k)) :
+  TopComb.CircleThickening.iota k (TopComb.CircleThickening.smExt k μ) = μ
+ThickeningsOrbitopes.card_support_le_of_mem_frontier {k : ℕ} (hk : 1 ≤ k) {r : ℝ}
+  (μ : TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) r)
+  (hμ : TopComb.CircleThickening.smExt k μ ∈ frontier (TopComb.CircleThickening.orbitope k)) :
+  μ.weights.support.card ≤ 2 * k + 1
+ThickeningsOrbitopes.isCompact_boundaryLaws {k : ℕ} (hk : 1 ≤ k) : IsCompact (TopComb.CircleThickening.boundaryLaws k)
+ThickeningsOrbitopes.continuousOn_iota (k : ℕ) :
+  ContinuousOn (TopComb.CircleThickening.iota k) (frontier (TopComb.CircleThickening.orbitope k))
+ThickeningsOrbitopes.lemma_20 (k : ℕ) {r : ℝ} (hr : TopComb.CircleThickening.faceScale k ≤ r) :
+  Continuous fun x => TopComb.CircleThickening.iotaAt k hr ↑x
+ThickeningsOrbitopes.corollary_21 {k : ℕ} {r : ℝ} (h0 : 2 * Real.pi * (↑k - 1) / (2 * ↑k - 1) ≤ r)
+  (hr : r < 2 * Real.pi * ↑k / (2 * ↑k + 1)) :
+  ¬CategoryTheory.Limits.IsZero
+        (TopComb.CircleThickening.intHomology (2 * k - 1) (TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) r)) ∧
+    ¬CategoryTheory.Limits.IsZero
+          (TopComb.CircleThickening.intCohomology (2 * k - 1) (TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) r)) ∧
+      ∀ (μ : TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) r),
+        Nontrivial (HomotopyGroup (Fin (2 * k - 1)) (TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) r) μ)
+ThickeningsOrbitopes.theorem_23 (k : ℕ) (h : TopComb.CircleThickening.DiameterCondition k) :
+  TopComb.CircleThickening.SphereHomotopyType k
 ThickeningsOrbitopes.proposition_28 {n m : ℕ} (t : Fin n → ℝ) (harc : ∀ (i j : Fin n), t j - t i ≤ 2 * Real.pi / 3)
   (s : Fin m → ℝ)
   (hface :
@@ -363,6 +391,7 @@ replaying ThickeningsOrbitopes.CubicMax
 replaying ThickeningsOrbitopes.Defs
 replaying ThickeningsOrbitopes.Determinant
 replaying ThickeningsOrbitopes.Faces
+replaying ThickeningsOrbitopes.GeneralCase
 replaying ThickeningsOrbitopes.HomotopyType
 replaying ThickeningsOrbitopes.Inclusion
 replaying ThickeningsOrbitopes.Nullspace
@@ -474,9 +503,9 @@ TopComb.MetricThickening.isCompact_of_isClosed_of_card_support_le.{u_1} {X : Typ
   {δ : ℝ} {S : Set (TopComb.MetricThickening X δ)} (hS : IsClosed S) (N : ℕ)
   (hN : ∀ μ ∈ S, μ.weights.support.card ≤ N) : IsCompact S
 Replaying the library modules of Section 5 through Lean's kernel
-replaying TopComb.MetricThickening.LinearHomotopy
 replaying TopComb.MetricThickening.FewAtoms
-Build completed successfully (10468 jobs).
+replaying TopComb.MetricThickening.LinearHomotopy
+Build completed successfully (10472 jobs).
 Library declarations and transitive axioms (circle thickenings and orbitopes)
 TopComb.CircleThickening.exists_small_zero_hull_circle (k : ℕ)
   (f : C(TopComb.Rips.GeoSphere 1, EuclideanSpace ℝ (Fin (2 * k + 1))))
@@ -602,21 +631,59 @@ TopComb.CircleThickening.exists_vertices_properFace_le_two {k : ℕ} (hk : k ≤
     F = (convexHull ℝ) (TopComb.Circle.symTrigMoment k '' ↑Z) ∧
       AffineIndepOn ℝ (TopComb.Circle.symTrigMoment k) ↑Z ∧
         Metric.diam (TopComb.Rips.circlePoint '' ↑Z) ≤ 2 * Real.pi * (↑k - 1) / (2 * ↑k - 1)
+TopComb.CircleThickening.isCircleForm_rakedPoly {k : ℕ} (z : EuclideanSpace ℝ (Fin (2 * k))) :
+  TopComb.CircleThickening.IsCircleForm (2 * k - 1) (TopComb.CircleThickening.rakedPoly k z)
+TopComb.CircleThickening.isCircleForm_rakedPolyDeriv {k : ℕ} (z : EuclideanSpace ℝ (Fin (2 * k))) :
+  TopComb.CircleThickening.IsCircleForm (2 * k - 1) (TopComb.CircleThickening.rakedPolyDeriv k z)
+TopComb.CircleThickening.hasDerivAt_rakedPoly (k : ℕ) (z : EuclideanSpace ℝ (Fin (2 * k))) (t : ℝ) :
+  HasDerivAt (TopComb.CircleThickening.rakedPoly k z) (TopComb.CircleThickening.rakedPolyDeriv k z t) t
+TopComb.CircleThickening.dist_le_of_rakedPoly_max {k : ℕ} (hk : 1 ≤ k) {z : EuclideanSpace ℝ (Fin (2 * k))} {M : ℝ}
+  (hM : 0 < M) (hle : ∀ (t : ℝ), TopComb.CircleThickening.rakedPoly k z t ≤ M) {s t : ℝ}
+  (hs : TopComb.CircleThickening.rakedPoly k z s = M) (ht : TopComb.CircleThickening.rakedPoly k z t = M) :
+  dist (TopComb.Rips.GeoSphere.ofSphere (TopComb.Rips.circlePoint s))
+      (TopComb.Rips.GeoSphere.ofSphere (TopComb.Rips.circlePoint t)) ≤
+    2 * Real.pi * (↑k - 1) / (2 * ↑k - 1)
+TopComb.CircleThickening.card_le_of_rakedPoly_max {k : ℕ} (hk : 1 ≤ k) {z : EuclideanSpace ℝ (Fin (2 * k))} {M : ℝ}
+  (hM : 0 < M) (hle : ∀ (t : ℝ), TopComb.CircleThickening.rakedPoly k z t ≤ M) (S : Finset ℝ)
+  (hS : ∀ s ∈ S, TopComb.CircleThickening.rakedPoly k z s = M) (hinj : Set.InjOn (fun s => ↑s) ↑S) : S.card ≤ 2 * k - 1
+TopComb.CircleThickening.affineIndepOn_symTrigMoment {k : ℕ} (S : Finset ℝ) (hcard : S.card ≤ 2 * k)
+  (hS : ∀ s ∈ S, ∀ s' ∈ S, s ≠ s' → Real.sin (s - s') ≠ 0) : AffineIndepOn ℝ (TopComb.Circle.symTrigMoment k) ↑S
+TopComb.CircleThickening.affineIndepOn_of_rakedPoly_max {k : ℕ} (hk : 1 ≤ k) {z : EuclideanSpace ℝ (Fin (2 * k))}
+  {M : ℝ} (hM : 0 < M) (hle : ∀ (t : ℝ), TopComb.CircleThickening.rakedPoly k z t ≤ M) (S : Finset ℝ)
+  (hS : ∀ s ∈ S, TopComb.CircleThickening.rakedPoly k z s = M) (hinj : Set.InjOn (fun s => ↑s) ↑S) :
+  AffineIndepOn ℝ (TopComb.Circle.symTrigMoment k) ↑S
+TopComb.CircleThickening.exists_finset_rakedPoly_max {k : ℕ} (hk : 1 ≤ k) {z : EuclideanSpace ℝ (Fin (2 * k))} {M : ℝ}
+  (hM : 0 < M) (hle : ∀ (t : ℝ), TopComb.CircleThickening.rakedPoly k z t ≤ M) :
+  ∃ S,
+    (∀ s ∈ S, TopComb.CircleThickening.rakedPoly k z s = M) ∧
+      Set.InjOn (fun s => ↑s) ↑S ∧ ∀ (t : ℝ), TopComb.CircleThickening.rakedPoly k z t = M → ∃ s ∈ S, ↑t = ↑s
+TopComb.CircleThickening.IsProperFace.exists_rakedPoly_max_finset {k : ℕ} {F : Set (EuclideanSpace ℝ (Fin (2 * k)))}
+  (hF : TopComb.CircleThickening.IsProperFace (TopComb.CircleThickening.orbitope k) F) (S : Finset ℝ) (hS : S.Nonempty)
+  (hSF : ∀ s ∈ S, TopComb.Circle.symTrigMoment k s ∈ F) :
+  ∃ z M,
+    0 < M ∧
+      (∀ (t : ℝ), TopComb.CircleThickening.rakedPoly k z t ≤ M) ∧ ∀ s ∈ S, TopComb.CircleThickening.rakedPoly k z s = M
+TopComb.CircleThickening.exists_vertices_properFace {k : ℕ} {F : Set (EuclideanSpace ℝ (Fin (2 * k)))}
+  (hF : TopComb.CircleThickening.IsProperFace (TopComb.CircleThickening.orbitope k) F) :
+  ∃ Z,
+    F = (convexHull ℝ) (TopComb.Circle.symTrigMoment k '' ↑Z) ∧
+      AffineIndepOn ℝ (TopComb.Circle.symTrigMoment k) ↑Z ∧
+        Metric.diam (TopComb.Rips.circlePoint '' ↑Z) ≤ 2 * Real.pi * (↑k - 1) / (2 * ↑k - 1)
 TopComb.CircleThickening.mem_frontier_orbitope_iff {k : ℕ} {x : EuclideanSpace ℝ (Fin (2 * k))} :
   x ∈ frontier (TopComb.CircleThickening.orbitope k) ↔
     ∃ F, TopComb.CircleThickening.IsProperFace (TopComb.CircleThickening.orbitope k) F ∧ x ∈ F
-TopComb.CircleThickening.exists_face_vertices_of_mem_frontier {k : ℕ} (hk : k = 1 ∨ k = 2)
-  {x : EuclideanSpace ℝ (Fin (2 * k))} (hx : x ∈ frontier (TopComb.CircleThickening.orbitope k)) :
+TopComb.CircleThickening.exists_face_vertices_of_mem_frontier {k : ℕ} (hk : 1 ≤ k) {x : EuclideanSpace ℝ (Fin (2 * k))}
+  (hx : x ∈ frontier (TopComb.CircleThickening.orbitope k)) :
   ∃ V,
     AffineIndepOn ℝ ⇑(TopComb.CircleThickening.symMomentGeo k) ↑V ∧
       (∀ y ∈ V, ∀ y' ∈ V, dist y y' ≤ 2 * Real.pi * (↑k - 1) / (2 * ↑k - 1)) ∧
         x ∈ (convexHull ℝ) (⇑(TopComb.CircleThickening.symMomentGeo k) '' ↑V) ∧
           ∀ (μ : TopComb.FiniteProbability (TopComb.Rips.GeoSphere 1)),
             (μ.weights.sum fun y a => a • (TopComb.CircleThickening.symMomentGeo k) y) = x → μ.weights.support ⊆ V
-TopComb.CircleThickening.exists_unique_rep_of_mem_frontier {k : ℕ} (hk : k = 1 ∨ k = 2)
-  {x : EuclideanSpace ℝ (Fin (2 * k))} (hx : x ∈ frontier (TopComb.CircleThickening.orbitope k)) :
+TopComb.CircleThickening.exists_unique_rep_of_mem_frontier {k : ℕ} (hk : 1 ≤ k) {x : EuclideanSpace ℝ (Fin (2 * k))}
+  (hx : x ∈ frontier (TopComb.CircleThickening.orbitope k)) :
   ∃! μ, (μ.weights.sum fun y a => a • (TopComb.CircleThickening.symMomentGeo k) y) = x
-TopComb.CircleThickening.dist_le_of_mem_support_rep {k : ℕ} (hk : k = 1 ∨ k = 2) {x : EuclideanSpace ℝ (Fin (2 * k))}
+TopComb.CircleThickening.dist_le_of_mem_support_rep {k : ℕ} (hk : 1 ≤ k) {x : EuclideanSpace ℝ (Fin (2 * k))}
   (hx : x ∈ frontier (TopComb.CircleThickening.orbitope k)) {μ : TopComb.FiniteProbability (TopComb.Rips.GeoSphere 1)}
   (hμ : (μ.weights.sum fun y a => a • (TopComb.CircleThickening.symMomentGeo k) y) = x)
   {y y' : TopComb.Rips.GeoSphere 1} (hy : y ∈ μ.weights.support) (hy' : y' ∈ μ.weights.support) :
@@ -718,6 +785,40 @@ TopComb.CircleThickening.iota_smExt_two
   TopComb.CircleThickening.iota 2 (TopComb.CircleThickening.smExt 2 μ) = μ
 TopComb.CircleThickening.continuousOn_iota_two :
   ContinuousOn (TopComb.CircleThickening.iota 2) (frontier (TopComb.CircleThickening.orbitope 2))
+TopComb.CircleThickening.frontier_orbitope_zero : frontier (TopComb.CircleThickening.orbitope 0) = ∅
+TopComb.CircleThickening.eq_of_smExt_eq_of_mem_frontier {k : ℕ} (hk : 1 ≤ k) {r : ℝ}
+  {μ ν : TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) r}
+  (hμ : TopComb.CircleThickening.smExt k μ ∈ frontier (TopComb.CircleThickening.orbitope k))
+  (h : TopComb.CircleThickening.smExt k ν = TopComb.CircleThickening.smExt k μ) : ν = μ
+TopComb.CircleThickening.exists_smExt_eq_of_mem_frontier {k : ℕ} (hk : 1 ≤ k) {x : EuclideanSpace ℝ (Fin (2 * k))}
+  (hx : x ∈ frontier (TopComb.CircleThickening.orbitope k)) : ∃ μ, TopComb.CircleThickening.smExt k μ = x
+TopComb.CircleThickening.smExt_iota_of_mem_frontier {k : ℕ} (hk : 1 ≤ k) {x : EuclideanSpace ℝ (Fin (2 * k))}
+  (hx : x ∈ frontier (TopComb.CircleThickening.orbitope k)) :
+  TopComb.CircleThickening.smExt k (TopComb.CircleThickening.iota k x) = x
+TopComb.CircleThickening.iota_smExt_of_mem_frontier {k : ℕ} (hk : 1 ≤ k)
+  {μ : TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) (TopComb.CircleThickening.faceScale k)}
+  (hμ : TopComb.CircleThickening.smExt k μ ∈ frontier (TopComb.CircleThickening.orbitope k)) :
+  TopComb.CircleThickening.iota k (TopComb.CircleThickening.smExt k μ) = μ
+TopComb.CircleThickening.card_support_le_of_mem_frontier {k : ℕ} (hk : 1 ≤ k) {r : ℝ}
+  (μ : TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) r)
+  (hμ : TopComb.CircleThickening.smExt k μ ∈ frontier (TopComb.CircleThickening.orbitope k)) :
+  μ.weights.support.card ≤ 2 * k + 1
+TopComb.CircleThickening.isCompact_boundaryLaws {k : ℕ} (hk : 1 ≤ k) :
+  IsCompact (TopComb.CircleThickening.boundaryLaws k)
+TopComb.CircleThickening.continuousOn_iota (k : ℕ) :
+  ContinuousOn (TopComb.CircleThickening.iota k) (frontier (TopComb.CircleThickening.orbitope k))
+TopComb.CircleThickening.continuous_iotaAt (k : ℕ) {r : ℝ} (hr : TopComb.CircleThickening.faceScale k ≤ r) :
+  Continuous fun x => TopComb.CircleThickening.iotaAt k hr ↑x
+TopComb.CircleThickening.nontrivial_groups_circle {k : ℕ} {r : ℝ} (h0 : 2 * Real.pi * (↑k - 1) / (2 * ↑k - 1) ≤ r)
+  (hr : r < 2 * Real.pi * ↑k / (2 * ↑k + 1)) :
+  ¬CategoryTheory.Limits.IsZero
+        (TopComb.CircleThickening.intHomology (2 * k - 1) (TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) r)) ∧
+    ¬CategoryTheory.Limits.IsZero
+          (TopComb.CircleThickening.intCohomology (2 * k - 1) (TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) r)) ∧
+      ∀ (μ : TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) r),
+        Nontrivial (HomotopyGroup (Fin (2 * k - 1)) (TopComb.MetricThickening (TopComb.Rips.GeoSphere 1) r) μ)
+TopComb.CircleThickening.diameterCondition_imp_sphereHomotopyType (k : ℕ)
+  (h : TopComb.CircleThickening.DiameterCondition k) : TopComb.CircleThickening.SphereHomotopyType k
 TopComb.CircleThickening.continuous_iotaAt_two {r : ℝ} (hr : TopComb.CircleThickening.faceScale 2 ≤ r) :
   Continuous fun x => TopComb.CircleThickening.iotaAt 2 hr ↑x
 TopComb.CircleThickening.nontrivial_groups_circle_below_four_pi_div_five {r : ℝ} (h0 : 2 * Real.pi / 3 ≤ r)
@@ -776,6 +877,7 @@ TopComb.MetricThickening.nonempty_circleCriticalHomotopyEquiv :
 Replaying the circle-thickening and orbitope library modules through Lean's kernel
 replaying TopComb.MetricThickening.Circle.Arc
 replaying TopComb.MetricThickening.Circle.BoundaryRep
+replaying TopComb.MetricThickening.Circle.CaseGeneral
 replaying TopComb.MetricThickening.Circle.CaseTwo
 replaying TopComb.MetricThickening.Circle.CircleCase
 replaying TopComb.MetricThickening.Circle.CircleDiameter
@@ -787,12 +889,13 @@ replaying TopComb.MetricThickening.Circle.Determinant
 replaying TopComb.MetricThickening.Circle.DiameterCondition
 replaying TopComb.MetricThickening.Circle.FaceCone
 replaying TopComb.MetricThickening.Circle.FaceDiameter
+replaying TopComb.MetricThickening.Circle.FaceStructure
 replaying TopComb.MetricThickening.Circle.Faces
 replaying TopComb.MetricThickening.Circle.HomotopyType
 replaying TopComb.MetricThickening.Circle.Inclusion
 replaying TopComb.MetricThickening.Circle.OddMaps
 replaying TopComb.MetricThickening.Circle.Orbitope
 replaying TopComb.MetricThickening.Circle.SignPattern
-replaying TopComb.MetricThickening.Circle.SphereRetract
 replaying TopComb.MetricThickening.CircleThickening
+replaying TopComb.MetricThickening.Circle.SphereRetract
 Paper verification passed.

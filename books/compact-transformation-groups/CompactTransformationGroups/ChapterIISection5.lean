@@ -1,6 +1,7 @@
 module
 
 public import TopComb.TransformationGroups.SliceTheorem
+public import TopComb.TransformationGroups.SectionNaturality
 
 /-!
 # Chapter II, Section 5: the existence of tubes
@@ -45,6 +46,14 @@ II.2–II.4. `N = N(H)` is `Subgroup.normalizer (H : Set G)` and `K = N(H)/H` is
 `TauCeti.BalancedProduct K (G ⧸ H) X^H` with classes `BalancedProduct.mk K q x = [q, x]` and the
 action `g • [q, x] = [g q, x]` of `G` (`TopComb.balancedProductSMulLeft`). Orbit spaces are
 `MulAction.orbitRel.Quotient` and `π : X → X/G` is `Quotient.mk (orbitRel G X)`.
+
+Naturality in Theorem II.5.13: the correspondence `f ↦ f̄` is any bijection `e` with `(e f)(K(x)) =
+[f(x), x]` for `x ∈ X^H` (this characterization determines `e`, `TopComb.section_eq_of_mk_eq`). For
+an equivariant map `φ : Y → Y'`, `φ^H : Y^H → Y'^H` is `TopComb.fixedMap H φ`; for `K`-equivariant
+maps `u` and `v`, `u ×_K v : [y, x] ↦ [u(y), v(x)]` is `TopComb.balancedProductMap u v`; and for an
+equivariant map `ψ : X' → X`, the induced map `ψ̄ : X'^H / K → X^H / K` is
+`TopComb.orbitRelQuotientMap (TopComb.fixedMap H ψ)`. The composite of an equivariant map with `f`
+is `ContinuousMap.comp` with its equivariance.
 -/
 
 @[expose] public section
@@ -164,8 +173,10 @@ compact Lie, and that all orbits have type `G/H`. Then the orbit map `π : X →
 projection of a fiber bundle with fiber `G/H` and structure group `N(H)/H` (acting by right
 translation on `G/H`): `X/G` is covered by open sets `A` with `G`-equivariant homeomorphisms
 `φ_A : (G/H) × A ≅ π⁻¹(A)` over `A`, and two of them differ over `A ∩ B` by right translation by a
-map `θ : A ∩ B → N(H)/H`, `φ_A(gH, b) = φ_B(gH θ(b), b)`. The converse (every such bundle comes
-from such an action) is not formalized. -/
+map `θ : A ∩ B → N(H)/H`, `φ_A(gH, b) = φ_B(gH θ(b), b)`. The bundle form of this statement and its
+converse (every such bundle comes from such an action) are
+`CompactTransformationGroups.theorem_II_5_8_structureBundle` and
+`CompactTransformationGroups.theorem_II_5_8_converse`. -/
 theorem theorem_II_5_8 [CompactSpace G] {X : Type*} [TopologicalSpace X]
     [CompletelyRegularSpace X] [T2Space X] [MulAction G X] [ContinuousSMul G X] {H : Subgroup G}
     (hX : ∀ x : X, IsOrbitOfType (orbit G x) H) :
@@ -263,5 +274,64 @@ theorem theorem_II_5_13 [CompactSpace G] {X : Type*} [TopologicalSpace X]
   exists_equivariantMap_equiv_section_of_lieGroup I Y hX
 
 end Lie
+
+section Naturality
+
+/-- **Theorem II.5.13, naturality in `Y`** (p. 90). Let `X`, `Y` and `Y'` be `G`-spaces and let
+`f ↦ f̄` be correspondences between the equivariant maps `X → Y` (resp. `X → Y'`) and the cross
+sections of `Y^H ×_K X^H → X^H / K` (resp. `Y'^H ×_K X^H → X^H / K`) characterized by
+`f̄(K(x)) = [f(x), x]` for `x ∈ X^H`, as in `theorem_II_5_13`. Then for every equivariant map
+`φ : Y → Y'`, the section corresponding to `φ ∘ f` is `(φ^H ×_K id) ∘ f̄`. -/
+theorem theorem_II_5_13_natural_Y {G : Type*} [Group G] {H : Subgroup G} {X : Type*}
+    [TopologicalSpace X] [MulAction G X] {Y Y' : Type*} [TopologicalSpace Y] [MulAction G Y]
+    [TopologicalSpace Y'] [MulAction G Y']
+    (eY : {f : C(X, Y) // ∀ (g : G) (x : X), f (g • x) = g • f x} ≃
+      {s : C(orbitRel.Quotient (NormalizerQuotient H) (fixedSubMulAction H X),
+        BalancedProduct (NormalizerQuotient H) (fixedSubMulAction H Y) (fixedSubMulAction H X)) //
+        ∀ q, balancedFixedProj Y (s q) = q})
+    (heY : ∀ f (x : fixedSubMulAction H X) (y : fixedSubMulAction H Y), (y : Y) = f.1 x →
+      (eY f).1 (Quotient.mk _ x) = BalancedProduct.mk _ y x)
+    (eY' : {f : C(X, Y') // ∀ (g : G) (x : X), f (g • x) = g • f x} ≃
+      {s : C(orbitRel.Quotient (NormalizerQuotient H) (fixedSubMulAction H X),
+        BalancedProduct (NormalizerQuotient H) (fixedSubMulAction H Y') (fixedSubMulAction H X)) //
+        ∀ q, balancedFixedProj Y' (s q) = q})
+    (heY' : ∀ f (x : fixedSubMulAction H X) (y : fixedSubMulAction H Y'), (y : Y') = f.1 x →
+      (eY' f).1 (Quotient.mk _ x) = BalancedProduct.mk _ y x)
+    (φ : C(Y, Y')) (hφ : ∀ (g : G) (y : Y), φ (g • y) = g • φ y)
+    (f : {f : C(X, Y) // ∀ (g : G) (x : X), f (g • x) = g • f x}) :
+    ⇑(eY' ⟨φ.comp f.1, fun g x => by rw [ContinuousMap.comp_apply, f.2, hφ]; rfl⟩).1 =
+      balancedProductMap (fixedMap H φ hφ) (fixedMap_smul H φ hφ) id (fun _ _ => rfl) ∘
+        (eY f).1 :=
+  section_comp_left (fun f => (eY f).1) heY (fun f => (eY' f).1) heY' φ hφ f
+
+/-- **Theorem II.5.13, naturality in `X`** (p. 90). Let `X`, `X'` and `Y` be `G`-spaces and let
+`f ↦ f̄` be correspondences between the equivariant maps `X → Y` (resp. `X' → Y`) and the cross
+sections of `Y^H ×_K X^H → X^H / K` (resp. `Y^H ×_K X'^H → X'^H / K`) characterized by
+`f̄(K(x)) = [f(x), x]` for `x` in the fixed set, as in `theorem_II_5_13`. Then for every
+equivariant map `ψ : X' → X`, with `s` the section corresponding to `f ∘ ψ`,
+`(id ×_K ψ^H) ∘ s = f̄ ∘ ψ̄`, where `ψ̄ : X'^H / K → X^H / K` is induced by `ψ`. -/
+theorem theorem_II_5_13_natural_X {G : Type*} [Group G] {H : Subgroup G} {X X' : Type*}
+    [TopologicalSpace X] [MulAction G X] [TopologicalSpace X'] [MulAction G X'] {Y : Type*}
+    [TopologicalSpace Y] [MulAction G Y]
+    (eX : {f : C(X, Y) // ∀ (g : G) (x : X), f (g • x) = g • f x} ≃
+      {s : C(orbitRel.Quotient (NormalizerQuotient H) (fixedSubMulAction H X),
+        BalancedProduct (NormalizerQuotient H) (fixedSubMulAction H Y) (fixedSubMulAction H X)) //
+        ∀ q, balancedFixedProj Y (s q) = q})
+    (heX : ∀ f (x : fixedSubMulAction H X) (y : fixedSubMulAction H Y), (y : Y) = f.1 x →
+      (eX f).1 (Quotient.mk _ x) = BalancedProduct.mk _ y x)
+    (eX' : {f : C(X', Y) // ∀ (g : G) (x : X'), f (g • x) = g • f x} ≃
+      {s : C(orbitRel.Quotient (NormalizerQuotient H) (fixedSubMulAction H X'),
+        BalancedProduct (NormalizerQuotient H) (fixedSubMulAction H Y) (fixedSubMulAction H X')) //
+        ∀ q, balancedFixedProj Y (s q) = q})
+    (heX' : ∀ f (x : fixedSubMulAction H X') (y : fixedSubMulAction H Y), (y : Y) = f.1 x →
+      (eX' f).1 (Quotient.mk _ x) = BalancedProduct.mk _ y x)
+    (ψ : C(X', X)) (hψ : ∀ (g : G) (x : X'), ψ (g • x) = g • ψ x)
+    (f : {f : C(X, Y) // ∀ (g : G) (x : X), f (g • x) = g • f x}) :
+    balancedProductMap id (fun _ _ => rfl) (fixedMap H ψ hψ) (fixedMap_smul H ψ hψ) ∘
+        (eX' ⟨f.1.comp ψ, fun g x => by rw [ContinuousMap.comp_apply, hψ, f.2]; rfl⟩).1 =
+      (eX f).1 ∘ orbitRelQuotientMap (fixedMap H ψ hψ) (fixedMap_smul H ψ hψ) :=
+  section_comp_right (fun f => (eX f).1) heX (fun f => (eX' f).1) heX' ψ hψ f
+
+end Naturality
 
 end CompactTransformationGroups

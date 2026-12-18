@@ -4,11 +4,12 @@
 > Z. Wellner, *Topological methods in zero-sum Ramsey theory*, Forum Math. Sigma 13 (2025), e192,
 > [arXiv:2310.17065](https://arxiv.org/abs/2310.17065).
 
-This package formalizes every numbered result except Remarks 3.4 and 3.6 and the first sentence
-of Remark 3.5, together with the unnumbered consequences: the Erdős–Ginzburg–Ziv theorem for
-primes after Theorems 1.1, 1.3 and 1.5, before Corollary 1.6 and by the second proof in Section 5,
-the zero-sum matchings after Theorem 1.3 and the extension to `(ℤ/p)^k` at the end of Section 5;
-Theorem 1.4 is proved for every `n`. The rest is listed under "Not formalized".
+This package formalizes every numbered result, with Remark 3.4 for the groups whose order is not
+a prime power, together with the unnumbered consequences: Kříž's inequality before Theorem 1.3,
+the Erdős–Ginzburg–Ziv theorem for primes after Theorems 1.1, 1.3 and 1.5, before Corollary 1.6
+and by the second proof in Section 5, the zero-sum matchings after Theorem 1.3, the homeomorphism
+`|Δ_{2,3}| ≅ S¹` of Example 5.2 and the extension to `(ℤ/p)^k` at the end of Section 5; Theorem
+1.4 is proved for every `n`. The rest is listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -22,6 +23,7 @@ machine-readable form.
 | Theorem 1.1 | `theorem_1_1` | [`BoxSphere.lean`](ZeroSumRamsey/BoxSphere.lean) |
 | After Theorem 1.1, EGZ for primes | `egz_prime` | [`BoxSphere.lean`](ZeroSumRamsey/BoxSphere.lean) |
 | Theorem 1.2 (Olson) | `theorem_1_2` | [`LinearBox.lean`](ZeroSumRamsey/LinearBox.lean) |
+| Before Theorem 1.3, Kříž's inequality | `kriz_inequality`, `TopComb.krizWidth_le_familyChromatic` | [`Kriz.lean`](ZeroSumRamsey/Kriz.lean), [`KrizWidth.lean`](../../lib/TopComb/Kneser/KrizWidth.lean) |
 | Theorem 1.3 | `theorem_1_3`, `theorem_1_3_prime`, `exists_disjoint_dvd_sum` | [`Defect.lean`](ZeroSumRamsey/Defect.lean) |
 | After Theorem 1.3, zero-sum matchings | `theorem_1_3_matching`, `theorem_1_3_egz` | [`Defect.lean`](ZeroSumRamsey/Defect.lean) |
 | Theorem 1.4 (M. Hall) | `theorem_1_4`, `theorem_1_4_prime` | [`Hall.lean`](ZeroSumRamsey/Hall.lean), [`HallZeroSum.lean`](../../lib/TopComb/Combinatorics/HallZeroSum.lean) |
@@ -35,9 +37,14 @@ machine-readable form.
 | Theorem 3.1 | `theorem_3_1` | [`LinearBox.lean`](ZeroSumRamsey/LinearBox.lean) |
 | Lemma 3.2 | `lemma_3_2` | [`Stochastic.lean`](ZeroSumRamsey/Stochastic.lean) |
 | Proposition 3.3 | `proposition_3_3` | [`Stochastic.lean`](ZeroSumRamsey/Stochastic.lean) |
+| Remark 3.4, groups whose order is not a prime power | `remark_3_4` | [`Remark34.lean`](ZeroSumRamsey/Remark34.lean), [`Ozaydin.lean`](../../lib/TopComb/TopObstruction/Ozaydin.lean) |
+| Remark 3.5, Kříž's bound `χ(H) ≥ (d + 1)/(p − 1)` | `remark_3_5_kriz` | [`Kriz.lean`](ZeroSumRamsey/Kriz.lean) |
+| Remark 3.5, `d ≥ 2p − 2` gives `χ(H) ≥ 3` | `remark_3_5_three_le` | [`Kriz.lean`](ZeroSumRamsey/Kriz.lean) |
 | Remark 3.5, example | `remark_3_5` | [`Remark35.lean`](ZeroSumRamsey/Remark35.lean) |
+| Remark 3.6, `R(G, 2) ≤ R(G, ℤ/k) ≤ R(G, k)` | `remark_3_6`, `mem_ramseySet_iff`, `ramseySet_nonempty`, `exists_not_zeroSum_of_colorable_two`, `exists_zeroSum_of_not_colorable` | [`Remark36.lean`](ZeroSumRamsey/Remark36.lean) |
 | Lemma 4.1 | `lemma_4_1` | [`Defect.lean`](ZeroSumRamsey/Defect.lean) |
 | Example 5.2, faces and `6`-cycle | `example_5_2`, `example_5_2_cycle` | [`Chessboard.lean`](ZeroSumRamsey/Chessboard.lean) |
+| Example 5.2, `\|Δ_{2,3}\| ≅ S¹` | `example_5_2_circle` | [`Example52.lean`](ZeroSumRamsey/Example52.lean), [`BierBistellar.lean`](../../lib/TopComb/Simplicial/BierBistellar.lean) |
 | Lemma 5.3 | `lemma_5_3` | [`Lemma53.lean`](ZeroSumRamsey/Lemma53.lean) |
 | Theorem 5.4, partial transversals | `theorem_5_4` | [`Hall.lean`](ZeroSumRamsey/Hall.lean) |
 | Lemma 5.5 | `lemma_5_5` | [`Barycenter.lean`](ZeroSumRamsey/Barycenter.lean) |
@@ -45,20 +52,21 @@ machine-readable form.
 | Theorem 5.6 | `theorem_5_6`, `theorem_5_6_prime` | [`Simplicial.lean`](ZeroSumRamsey/Simplicial.lean) |
 | End of Section 5, elementary abelian groups | `lemma_5_5_elementary`, `theorem_1_5_elementary`, `corollary_1_6_elementary`, `exists_eq_barycenter_of_elementary`, `exists_shiftCombination_eq_barycenter`, `exists_isBalanced_of_elementary` | [`Barycenter.lean`](ZeroSumRamsey/Barycenter.lean) |
 
-**Not formalized:** Kříž's inequality `(n − 1) χ(KG^n(F)) ≥ cd^n(F)` before Theorem 1.3 (cited
-and not used); the remark after Theorem 2.3 that it is equivalent to the colorful Carathéodory
-theorem (informal); the remark after Theorem 2.4 that its `ℤ/2` case is the Borsuk–Ulam theorem
-(informal); Remark 3.4 (the existence of nonvanishing continuous equivariant maps for groups that
-are neither elementary abelian nor `ℤ/4`, cited from Sarkaria; its second sentence is Theorem
-2.3); the first sentence of Remark 3.5 (Kříž's bound `χ(H) ≥ (d + 1)/(p − 1)`, cited and not
-used); Remark 3.6 (informal); the comparison with Kříž's chain complex at the start of Section 4
-(informal); the remark after Definition 5.1 that `Δ_{m,n} ≅ [m]^{*n}_Δ` and the homeomorphism
-`|Δ_{2,3}| ≅ S¹` of Example 5.2 (the proofs use the library's chessboard complexes and deleted
-joins directly); the remarks before Lemma 5.3 on chessboard complexes as orientable
-pseudomanifolds and degree theory (background for the printed proof of Lemma 5.3, for which the
-formal proof uses another argument); the remark before Theorem 5.6 that the surjectivity of the
-equivariant simplicial maps `Δ_{n,2n−1} → Δ_{n−1}` would imply the Erdős–Ginzburg–Ziv theorem
-for `n` (informal; for primes this is the second proof, `egz_of_chessboard`).
+**Not formalized:** the remark after Theorem 2.3 that it is equivalent to the colorful
+Carathéodory theorem (informal); the remark after Theorem 2.4 that its `ℤ/2` case is the
+Borsuk–Ulam theorem (informal); Remark 3.4 for the groups of prime-power order that are neither
+elementary abelian nor `ℤ/4` (cited from Sarkaria, equivariant obstruction theory beyond Özaydin's
+theorem); the statement of Remark 3.5 that the condition of Theorem 1.1 coincides with Kříž's
+criterion, beyond the implication `remark_3_5_three_le` (informal); the sentences of Remark 3.6
+that the first inequality is often strict, that the asymptotics are open, and on the topological
+lower bounds (informal); the comparison with Kříž's chain complex at the start of Section 4
+(informal); the remark after Definition 5.1 that `Δ_{m,n} ≅ [m]^{*n}_Δ` (the proofs use the
+library's chessboard complexes and deleted joins directly); the remarks before Lemma 5.3 on
+chessboard complexes as orientable pseudomanifolds and degree theory (background for the printed
+proof of Lemma 5.3, for which the formal proof uses another argument); the remark before Theorem
+5.6 that the surjectivity of the equivariant simplicial maps `Δ_{n,2n−1} → Δ_{n−1}` would imply the
+Erdős–Ginzburg–Ziv theorem for `n` (informal; for primes this is the second proof,
+`egz_of_chessboard`).
 
 ## Definitions
 
@@ -73,7 +81,12 @@ for `n` (informal; for primes this is the second proof, `egz_of_chessboard`).
 | Kneser hypergraph `KG^n(F)` | `kgHyperedges` | [`Defs.lean`](ZeroSumRamsey/Defs.lean) |
 | Colorability defect `cd^n(F)` | `TopComb.colorabilityDefect` | [`ColorabilityDefect.lean`](../../lib/TopComb/Kneser/ColorabilityDefect.lean) |
 | Chromatic number `χ(H)` | `TopComb.hypergraphChromatic` | [`Box.lean`](../../lib/TopComb/Kneser/Box.lean) |
+| Spheres with a free `ℤ/p`-action receiving a map from `B(H)` (Remark 3.5) | `boxSphereDims` | [`Kriz.lean`](ZeroSumRamsey/Kriz.lean) |
+| `{y : G → ℝ^c \| ∑ y = 0}` and its representation | `colorPerp`, `colorRep` | [`Kriz.lean`](ZeroSumRamsey/Kriz.lean) |
 | Hypergraph and coloring of Remark 3.5 | `remarkH`, `remarkColoring` | [`Remark35.lean`](ZeroSumRamsey/Remark35.lean) |
+| Vertices and faces of `(Δ_{N−1})^{*G}_Δ`, `ℂ^⊥[G]` by continuous maps (Remark 3.4) | `DJVertex`, `djFaces`, `cPerpCLE` | [`Remark34.lean`](ZeroSumRamsey/Remark34.lean) |
+| Edges of `K_n`, the hypergraph `H_n` (Remark 3.6) | `KEdge`, `copyHypergraph` | [`Remark36.lean`](ZeroSumRamsey/Remark36.lean) |
+| `R(G, r)` and `R(G, ℤ/k)` (Remark 3.6) | `ramseyNumber`, `zeroSumRamseyNumber` | [`Remark36.lean`](ZeroSumRamsey/Remark36.lean) |
 | Definition 5.1, chessboard complex `Δ_{m,n}` | `chessboard` | [`Chessboard.lean`](ZeroSumRamsey/Chessboard.lean) |
 | Geometric realization `\|Δ_{m,n}\|` | `chessboardSpace`, `TopComb.Realization` | [`Chessboard.lean`](ZeroSumRamsey/Chessboard.lean), [`Defs.lean`](../../lib/TopComb/Basic/Defs.lean) |
 | `1`-skeleton of a chessboard complex | `chessboardGraph` | [`Chessboard.lean`](ZeroSumRamsey/Chessboard.lean) |
@@ -120,6 +133,22 @@ zero-sum matchings, a zero-sum hyperedge is given as `n` distinct pairwise disjo
 **Remark 3.5.** The vertex `v_i` is `i : Fin 7`, `A = {1, 2, 3}` and `B = {4, 5, 6}`; the
 hyperedges are read as the `3`-element sets `e` with `|e ∩ A| = 2` or `|e ∩ B| = 2`. This reading
 is confirmed by the author.
+
+**Remark 3.5, first sentence.** A sphere `S^d` with a free `ℤ/p`-action is, as in Lemma 4.1, the
+unit sphere of a real representation `U` of `ℤ/p` of dimension `d + 1` that is free away from `0`,
+and a map to `S(U)` is recorded as a map to `U ∖ 0` (`boxSphereDims p H`). `remark_3_5_kriz` shows
+that the least such `d` exists and that `χ(H) ≥ (d + 1)/(p − 1)`: a proper `c`-coloring gives the
+linear equivariant map `colorBoxMap` from `B(H)` to the sphere of `colorPerp (ℤ/p) c`, of dimension
+`(p − 1) c − 1`. This reading is confirmed by the author.
+
+**Remark 3.6.** For a graph `G` on a finite vertex type `W` with `k = |E(G)|` edges, the edges of
+`K_n` are the unordered pairs of distinct elements of `Fin n` (`KEdge n`), and the hyperedges of
+`H_n` are the images of `E(G)` under the injective maps `W → Fin n` (`copyHypergraph G n`).
+`ramseyNumber G r` is the least `n` such that every `r`-coloring of the edges of `K_n` has a
+monochromatic copy of `G`; by `mem_ramseySet_iff` these are the `n` for which `H_n` has no proper
+`r`-coloring, which is how `χ(H_n) ≥ 3` (`r = 2`) and `χ(H_n) > k` (`r = k`) are read.
+`zeroSumRamseyNumber G` is the least `n` such that every `ℤ/k`-coloring of `H_n` has a hyperedge
+with color sum `0`. All three numbers exist by the finite Ramsey theorem (`ramseySet_nonempty`).
 
 **Chessboard complexes.** `chessboard R C` is the set of faces on the board `R × C`: the sets of
 squares any two of which lie in different rows and different columns, the empty face included
@@ -191,6 +220,22 @@ definition: any two distinct elements `(i₁, j₁), (i₂, j₂)` of a face `σ
 `j₁ ≠ j₂`, so that the faces are the matchings of `K_{m,n}` (`chessboard`). This reading is
 confirmed by the author.
 
+**Kříž's inequality.** `kriz_inequality` assumes `∅ ∉ F`, as the paper implicitly does; for `F =
+{∅}` the defect is `m` and `KG^n(F)` has one vertex and no hyperedge. This reading is confirmed by
+the author.
+
+**Remark 3.4.** The remark identifies `B(H)` for the complete `n`-uniform hypergraph on `[2n − 1]`
+with the deleted join `(Δ_{2n−2})^{*n}_Δ`; `remark_3_4` is stated for the deleted join
+(`TopComb.groupDeletedJoin`). The printed `B(H)` (`boxCx`) contains it and is larger for `n ≥ 3`, as
+described under "Box complex". This reading is confirmed by the author.
+
+**Remark 3.5, first sentence.** `remark_3_5_kriz` assumes that the vertex set of `H` is nonempty:
+for the empty vertex set, `B(H)` is empty and `χ(H) = 0`, while `(d + 1)/(p − 1) > 0`. This reading
+is confirmed by the author.
+
+**Remark 3.6.** `remark_3_6` assumes that `G` has at least one edge (`k ≥ 1`), so that `ℤ/k` is a
+finite cyclic group. This reading is confirmed by the author.
+
 ## Beyond the paper
 
 | Result | Lean | File |
@@ -219,7 +264,13 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb.Kneser.DeletedJoinMap`, `TopComb.Kneser.CyclicSphere`, `TopComb.Spaces.JoinLift` and
   `TopComb.Prescribable.Complex` for the test map, its equivariant extension, the pairing with a
   constraint and the cyclic action on `W_p^{⊕c}`;
-* `TopComb.Kneser.Box` for the chromatic number of hypergraphs;
+* `TopComb.Kneser.Box` for the chromatic number of hypergraphs, and `TopComb.Kneser.KrizWidth`
+  for Kříž's theorem `TopComb.krizWidth_le_familyChromatic` (Kříž's inequality);
+* `TopComb.TopObstruction.Ozaydin` for Özaydin's existence theorem
+  `TopComb.TopObstruction.exists_equivariant_ne_zero_of_sylow_fixed` (Remark 3.4);
+* `TopComb.Por.Ramsey` for the finite Ramsey theorem `TopComb.ramsey_fin` (Remark 3.6);
+* `TopComb.Simplicial.BierBistellar` for Bier spheres,
+  `TopComb.Bier.nonempty_homeomorph_realization_bierComplex` (Example 5.2);
 * `TopComb.Spaces.Chessboard` and `TopComb.Combinatorics.Chessboard.SigmaBridge` for the
   chessboard complexes `sigmaCx` and their shellability `isShellable_sigmaCx`, with
   `TopComb.isNConnected_of_isShellable` (Lemma 5.5);
@@ -252,8 +303,11 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 of this package through Lean's kernel with `leanchecker`. [`verification.log`](verification.log)
 is the output of a run. The library statements used here are checked in
 [`Kneser.lean`](../../lib/Audit/Kneser.lean),
-[`Equivariant.lean`](../../lib/Audit/Equivariant.lean) and
-[`ZeroSum.lean`](../../lib/Audit/ZeroSum.lean).
+[`Equivariant.lean`](../../lib/Audit/Equivariant.lean),
+[`ZeroSum.lean`](../../lib/Audit/ZeroSum.lean),
+[`TopObstruction.lean`](../../lib/Audit/TopObstruction.lean),
+[`Convex.lean`](../../lib/Audit/Convex.lean) and
+[`BierBistellar.lean`](../../lib/Audit/BierBistellar.lean).
 
 ## Layout
 
@@ -264,8 +318,12 @@ ZeroSumRamsey/Stochastic.lean   Lemma 3.2 and Proposition 3.3
 ZeroSumRamsey/LinearBox.lean    Theorems 3.1, 2.3 and 1.2
 ZeroSumRamsey/BoxSphere.lean    Theorems 1.1 and 2.4, the Erdős–Ginzburg–Ziv theorem for primes
 ZeroSumRamsey/Remark35.lean     the example of Remark 3.5
+ZeroSumRamsey/Remark34.lean     Remark 3.4 for groups whose order is not a prime power
+ZeroSumRamsey/Remark36.lean     Remark 3.6, Ramsey and zero-sum Ramsey numbers of graphs
+ZeroSumRamsey/Kriz.lean         Kříž's inequality, Remark 3.5 (Kříž's bound for box complexes)
 ZeroSumRamsey/Defect.lean       Lemma 4.1, Theorem 1.3 and the zero-sum matchings
 ZeroSumRamsey/Chessboard.lean   Definition 5.1, Example 5.2, realizations, simplices, actions
+ZeroSumRamsey/Example52.lean    Example 5.2, |Δ_{2,3}| ≅ S¹ through Bier spheres
 ZeroSumRamsey/Lemma53.lean      Lemma 5.3
 ZeroSumRamsey/Hall.lean         Theorem 5.4, Theorem 1.4 (for primes also with the paper's proof)
 ZeroSumRamsey/Barycenter.lean   Lemma 5.5, Theorem 1.5, Corollary 1.6, EGZ from them and chessboards

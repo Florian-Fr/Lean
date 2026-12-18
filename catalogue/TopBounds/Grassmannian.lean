@@ -2,7 +2,8 @@ module
 
 public import TopBounds.Attr
 public import TopComb.Index.Relations
-public import TopComb.Cohomology.Grassmann.Height
+public import TopComb.Cohomology.Grassmann.TwoInFour
+public import TopComb.Cohomology.Grassmann.TwoInEight
 
 @[expose] public section
 
@@ -21,7 +22,9 @@ bundle (`TopComb.Geometry.grassmannOrientationClass`).
   `S^{n-k}` that rotates the last vector of a frame.
 * `grassmannian.ht`: `ht G̃r_k(ℝ^n) ≥ n - k`, that is, `w₁(γ_k)^{n-k} ≠ 0` in
   `H^{n-k}(Gr_k(ℝ^n); 𝔽₂)`; and some class in `H¹(Gr_k(ℝ^n); 𝔽₂)` has nonzero powers up to the
-  larger of `k` and `n - k`. The exact heights (R. E. Stong, 1982) are not formalized.
+  larger of `k` and `n - k`. Orthogonal complementation preserves the class, which therefore
+  has these same nonvanishing powers. The exact heights for lines, hyperplanes and the
+  full-rank case are computed below, along with the heights of `Gr₂(ℝ⁴)` and `Gr₂(ℝ⁸)`.
 
 The statements fix the rank `k = a + 1` and the dimension `n = a + (d + 1)`, so that `n - k = d`.
 -/
@@ -87,5 +90,56 @@ duality `Gr_k(ℝ^n) ≅ Gr_{n-k}(ℝ^n)`). -/
 theorem exists_power_ne_zero (k n : ℕ) (hk : 0 < k) (hn : k < n) :
     ∃ w : Height.H (RGr k n) 1, ∀ j, j < max k (n - k) → Height.power w j ≠ 0 :=
   real_grassmannian_degree_one_powers k n hk hn
+
+/-- The tautological orientation class itself has nonzero powers through the larger of
+the rank and corank. -/
+@[topbounds "grassmannian.ht"]
+theorem power_ne_zero_max {r : ℕ+} {n j : ℕ} (hr : r.val < n)
+    (hj : j < max r.val (n - r.val)) :
+    Height.power (grassmannOrientationClass r n) j ≠ 0 :=
+  grassmann_orientation_powers_max hr hj
+
+/-- The height of the tautological line class in ambient dimension `d + 1` is `d`. -/
+@[topbounds "grassmannian.ht"]
+theorem ht_lines (d : ℕ) :
+    letI := grassmannOrientationSigns 1 (d + 1)
+    Z2.ht (finiteOrientedGrassmannian 1 (d + 1)) = (d : WithBot ℕ∞) :=
+  grassmann_orientation_ht_lines d
+
+/-- The height of the tautological hyperplane class in ambient dimension `r + 1` is `r`. -/
+@[topbounds "grassmannian.ht"]
+theorem ht_hyperplanes (r : ℕ+) :
+    letI := grassmannOrientationSigns r (r.val + 1)
+    Z2.ht (finiteOrientedGrassmannian r (r.val + 1)) = (r.val : WithBot ℕ∞) :=
+  grassmann_orientation_ht_hyperplanes r
+
+/-- In full rank the orientation class has height zero. -/
+@[topbounds "grassmannian.ht"]
+theorem ht_fullRank (r : ℕ+) :
+    letI := grassmannOrientationSigns r r
+    Z2.ht (finiteOrientedGrassmannian r r) = 0 :=
+  grassmann_orientation_ht_fullRank r
+
+/-- The height of the tautological two-plane class in ambient dimension four is two. -/
+@[topbounds "grassmannian.ht"]
+theorem ht_two_four :
+    letI := grassmannOrientationSigns 2 4
+    Z2.ht (finiteOrientedGrassmannian 2 4) = (2 : WithBot ℕ∞) :=
+  grassmann_orientation_ht_two_four
+
+/-- The height of the tautological two-plane class in ambient dimension eight is six. -/
+@[topbounds "grassmannian.ht"]
+theorem ht_two_eight :
+    letI := grassmannOrientationSigns 2 8
+    Z2.ht (finiteOrientedGrassmannian 2 8) = (6 : WithBot ℕ∞) :=
+  grassmann_orientation_ht_two_eight
+
+/-- The height of the tautological six-plane class in ambient dimension eight is six. -/
+@[topbounds "grassmannian.ht"]
+theorem ht_six_eight :
+    letI := grassmannOrientationSigns 6 8
+    Z2.ht (finiteOrientedGrassmannian 6 8) = (6 : WithBot ℕ∞) :=
+  (grassmann_orientation_ht_dual (r := 6) (s := 2) (n := 8) rfl).trans
+    grassmann_orientation_ht_two_eight
 
 end TopBounds.Grassmannian

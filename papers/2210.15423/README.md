@@ -9,9 +9,9 @@ Propositions 2.1, 2.2, 4.2 and 7.1, Lemma 3.1, Theorems 3.3, 4.1, 5.1 and 6.1, R
 3.4, the lower bound of Avis and Ramos and the passage from measures to finite point sets recalled
 in Section 1.1, the extension of Theorems 1.2, 1.5 and 1.6 to convex sets, Propositions 5.3
 and 6.2(b) with Remarks 5.4 and 6.3 for maps on the whole product, Propositions 5.3 and 6.2(a)
-with Remarks 5.4 and 6.3 for maps on the non-free part, and Proposition 6.5, in the range
-described under "Differences from the paper". The other intermediate steps of Sections 5 and 6
-are listed under "Not formalized"; result numbers refer to arXiv v3.
+with Remarks 5.4 and 6.3 for maps on the non-free part, and Propositions 6.5–6.7, in the ranges
+described under "Differences from the paper". It also formalizes Lemma 5.2 and the three degree
+computations in Section 5. Result numbers refer to arXiv v3.
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -56,6 +56,11 @@ in machine-readable form.
 | Remark 5.4, maps on the whole product | `remark_5_4` | [`NonfreeHomotopy.lean`](TransversalEquipartitions/NonfreeHomotopy.lean) |
 | Proposition 5.3, maps on the non-free part | `proposition_5_3_a`, `exists_nonfree_homotopy_on` | [`NonfreeHomotopy.lean`](TransversalEquipartitions/NonfreeHomotopy.lean) |
 | Remark 5.4, maps on the non-free part | `remark_5_4_a` | [`NonfreeHomotopy.lean`](TransversalEquipartitions/NonfreeHomotopy.lean) |
+| Lemma 5.2, the moment-curve reference and its degree | `exists_lemma_5_2_map`, `lemma_5_2` | [`DegreeReference.lean`](TransversalEquipartitions/DegreeReference.lean) |
+| Equation (5.1), degree congruence modulo eight | `equation_5_1` | [`DegreeCongruence.lean`](TransversalEquipartitions/DegreeCongruence.lean) |
+| Equation (5.2), degree of the product lift | `equation_5_2` | [`DegreeLiftDegree.lean`](TransversalEquipartitions/DegreeLiftDegree.lean) |
+| Equation (5.3), vanishing of the equatorial degree | `equation_5_3` | [`DegreeCongruence.lean`](TransversalEquipartitions/DegreeCongruence.lean) |
+| Degree contradiction in the proof of Theorem 5.1 | `exists_zero_of_degree_computations` | [`DegreeComputations.lean`](TransversalEquipartitions/DegreeComputations.lean) |
 | Theorem 5.1 | `theorem_5_1` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
 | Proposition 6.2(b) | `proposition_6_2_b`, `TopComb.Dihedral.exists_joinHomotopy_unshielded` | [`NonfreeHomotopy.lean`](TransversalEquipartitions/NonfreeHomotopy.lean) |
 | Proposition 6.2(a) | `proposition_6_2_a`, `TopComb.Dihedral.exists_joinHomotopy_nonFreePart` | [`NonfreeHomotopy.lean`](TransversalEquipartitions/NonfreeHomotopy.lean) |
@@ -63,19 +68,19 @@ in machine-readable form.
 | Remark 6.3 | `remark_6_3`, `remark_6_3_a` | [`NonfreeHomotopy.lean`](TransversalEquipartitions/NonfreeHomotopy.lean) |
 | Proposition 6.5 | `proposition_6_5` | [`Proposition65.lean`](TransversalEquipartitions/Proposition65.lean) |
 | Proposition 6.5, shielded maps | `proposition_6_5_shielded` | [`Proposition65.lean`](TransversalEquipartitions/Proposition65.lean) |
+| Proposition 6.6 and the zero count following it | `proposition_6_6` | [`Proposition66.lean`](TransversalEquipartitions/Proposition66.lean) |
+| Proposition 6.7, exact initial join map | `proposition_6_7`, `proposition_6_7_shielded` | [`TransverseHomotopy.lean`](TransversalEquipartitions/TransverseHomotopy.lean) |
+| Proposition 6.7, globally smooth homotopy | `proposition_6_7_smooth` | [`TransverseHomotopyCutoff.lean`](TransversalEquipartitions/TransverseHomotopyCutoff.lean) |
+| Proposition 6.7 starting with the extension of Proposition 6.6 | `proposition_6_7_of_proposition_6_6` | [`Proposition67.lean`](TransversalEquipartitions/Proposition67.lean) |
+| Zero manifold in the proof of Theorem 6.1 | `IsTransverseJoinHomotopy.isCompact_zeroBand`, `IsTransverseJoinHomotopy.exists_zeroManifold` | [`TransverseHomotopy.lean`](TransversalEquipartitions/TransverseHomotopy.lean) |
 | Theorem 6.1 | `theorem_6_1` | [`TwoRadonPairs.lean`](TransversalEquipartitions/TwoRadonPairs.lean) |
 | Proposition 7.1 | `proposition_7_1`, `proposition_7_1_of_le` | [`TopReduction.lean`](TransversalEquipartitions/TopReduction.lean) |
 
-**Not formalized:** Lemma 5.2 (cited), Theorem 5.5 (Kushkuley and Balanov, cited), the degree
-computations (5.1)–(5.3), Theorem 6.4 (cited) and Propositions 6.6 and 6.7, the intermediate
-results of the proofs of Theorems 5.1 and 6.1, because the formal proofs of these theorems use a
-different argument: the `D_4`-equivariant degree computation of the library on two cells of the
-join (`TopComb.Dihedral.exists_zero` in
-[`Index/Dihedral/`](../../lib/TopComb/Index/Dihedral/ExistsZero.lean)); the cases of
-Propositions 5.3, 6.2 and 6.5 and Remarks 5.4, 6.3 outside the range described under "Differences
-from the paper", which the dimension count of the formal proofs does not reach; the direction from
-finite point sets to measures of the approximation remark of Section 1.1 (only the other direction
-is used).
+**Not formalized.** The general manifold form of Theorem 5.5 needs a version of the equivariant
+degree congruence for general actions. The cited Theorem 6.4 needs the full `D₄`-equivariant CW
+structure of the join. The remaining cases of Propositions 5.3, 6.2 and 6.5 and Remarks 5.4 and 6.3
+need the connectivity and parity arguments described under "Differences from the paper". The
+approximation from finite point sets to measures in Section 1.1 is unused by the formal proofs.
 
 ## Definitions
 
@@ -230,6 +235,14 @@ printed. This reading is confirmed by the author.
 states the conclusion `c ≥ ⌈(2^k − 1)m/k⌉` as `(2^k − 1)m ≤ kc`. The tightness of Theorems 1.6
 and 1.9 is its case `k = 2`. This reading is confirmed by the author.
 
+**Equations (5.1)–(5.3).** The targets use the Euclidean norm on the orthant coordinates of
+`U₂ᵐ` and the two normal blocks. The equivariant homotopy from Proposition 5.3 gives the
+Kushkuley–Balanov congruence in (5.1). For (5.2), the degree of the lift equals the degree of the
+reference up to the sign from independent orientations. The proof uses excision around the
+equatorial fibre and the degree of the product with the identity on the normal factor. Both
+signs give residue `4` modulo `8` for the moment-curve reference of Lemma 5.2. For (5.3),
+the inclusion of the product of equators is nullhomotopic.
+
 **Propositions 5.3 and 6.2(b), Remarks 5.4 and 6.3.** The paper states Proposition 5.3 for
 `m ≥ 1`, and Remark 5.4, Proposition 6.2 and Remark 6.3 for `m ≥ 2`, with `c = ⌈3m/2⌉`; the
 homotopy is built cell by cell, using that `U^± ∖ {0}` is highly connected. In
@@ -265,6 +278,24 @@ test map in the proofs of Theorems 5.1 and 6.1 satisfies (`TopComb.walsh11_famil
 under this condition the formal proof joins `J(G)` to the reference map without the dimension
 count. Proposition 6.5 for `s = 1` without the sign condition is not formalized. This range is
 confirmed by the author.
+
+**Proposition 6.6.** Smoothness of the product map is witnessed by an ambient Walsh-coordinate
+extension. The join has surjective derivative on its zero set, expressed by adjoining the scalar
+equation `jn = 1`. The approximating map keeps the sign condition on the diagonal, which gives
+the odd orbit count for every `s ≥ 1`, including `m = 2`.
+
+**Proposition 6.7.** `proposition_6_7` uses the non-free-locus homotopy for `m ≥ 4`.
+`proposition_6_7_shielded` uses the shielded homotopy, including `m = 2` as needed for the paper's
+test maps. Both keep the exact joined map at time zero and are smooth wherever the two join
+factors are nonzero. This region contains the entire zero set. The radial formula in (6.2)
+contains the factor `‖z₀‖ ‖z₁‖`, which can fail to be differentiable on a join axis.
+`proposition_6_7_smooth` gives an everywhere-smooth homotopy starting at a cutoff of the joined
+map. The cutoff keeps the norm-difference coordinate and agrees with the joined map in a
+neighborhood of every zero. The zero set in the closed time interval is a compact smooth
+one-manifold whose boundary is precisely its intersection with time zero.
+`proposition_6_7_of_proposition_6_6` uses a smooth representative of (6.3) obtained by cutting
+off the normalized projection near the axes. It agrees with (6.3) near the zeros and preserves
+the shielding sign and transversality of the joined map.
 
 **Theorem 6.1.** The printed hypothesis reads `n ≥ d + 3·2^{t−1} + 1`; the formalization uses the
 intended `n ≥ d + 3·2^{s−1} + 1` (`theorem_6_1`), the bound of Theorem 1.9 for `t = 0`. This
@@ -310,12 +341,21 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   extension to the whole product and the homotopy of their joins
   (`TopComb.Dihedral.exists_joinHomotopy_nonFreePart`), for Propositions 5.3 and 6.2(a) and
   Remarks 5.4 and 6.3 for maps on the non-free part;
+* `TopComb.Index.EquivHopf.Spheres` for the Kushkuley–Balanov congruence on products of spheres,
+  `TopComb.Index.DegreeExcision` and `TopComb.Index.ProductDegree` for the product lift, and
+  `TopComb.Index.SphereDegree` for the equatorial restriction;
+* `TopComb.MassPartition.MomentCurve.StandardDegree` for the degree of the reference map in
+  Lemma 5.2;
 * `TopComb.Index.Dihedral.OddOrbits` for Proposition 6.5
   (`TopComb.Dihedral.exists_odd_ncard_joinZeros`,
   `TopComb.Dihedral.exists_odd_ncard_joinZeros_of_isShielded`), which rests on the relative
   degree argument on the top cell `θ₀` (`TopComb.Index.Dihedral.Theta0`), the count of zeros
   over the eight top cells (`TopComb.Index.Dihedral.JoinCount`) and the reference map of
   `TopComb.MassPartition.MomentCurve.Reference`;
+* `TopComb.Index.Dihedral.SmoothApprox` and `TopComb.Index.Dihedral.TransversePerturb` for smooth
+  equivariant approximation and parametric transversality in Propositions 6.6 and 6.7, and
+  `TopComb.Manifold.RegularFiber` and `TopComb.Manifold.RegularZeroCobordism` for the isolated zeros
+  and the one-dimensional zero manifold;
 * `TopComb.MassPartition.MomentCurve.Curve` and `TopComb.MassPartition.MomentCurve.AvisRamos` for
   the moment curve, the roots of hyperplanes along it and the hyperplanes as points of `ℝ^{c+1}`
   (`momentCurve`, `curveRoots`, `exists_root_between`, `hypPoint`), and the limit of
@@ -342,7 +382,9 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 of this package through Lean's kernel with `leanchecker`. It also replays the library modules
 behind Theorems 4.1, 5.1 and 6.1, Proposition 6.5 and the moment curve:
 `TopComb.Tverberg.MultiRadon`, `TopComb.Tverberg.MultiRadonDihedral`,
-`TopComb.Obstruction.DegreeCalculus` and the modules of `TopComb/Index/Dihedral/` and
+`TopComb.Obstruction.DegreeCalculus`, `TopComb.Index.EquivHopf.{Cylinder,Spheres}`,
+`TopComb.Index.{DegreeExcision,ProductDegree}`, `TopComb.MassPartition.WkDegree`,
+and the modules of `TopComb/Index/Dihedral/` and
 `TopComb/MassPartition/MomentCurve/`, and the library modules behind Theorem 1.4(v)–(vi):
 `TopComb.MassPartition.{Masses,TestMap,OddEquiparting}`,
 `TopComb/Combinatorics/GrayCode{,Count,Enum,Table,Values}.lean` and
@@ -351,6 +393,9 @@ behind Theorems 4.1, 5.1 and 6.1, Proposition 6.5 and the moment curve:
 checked in [`Gale.lean`](../../lib/Audit/Gale.lean), [`Kneser.lean`](../../lib/Audit/Kneser.lean),
 [`Tverberg.lean`](../../lib/Audit/Tverberg.lean), [`Dihedral.lean`](../../lib/Audit/Dihedral.lean),
 [`DihedralNonfreePart.lean`](../../lib/Audit/DihedralNonfreePart.lean),
+[`EquivHopf.lean`](../../lib/Audit/EquivHopf.lean),
+[`ProductDegree.lean`](../../lib/Audit/ProductDegree.lean),
+[`StandardDegree.lean`](../../lib/Audit/StandardDegree.lean),
 [`MomentCurve.lean`](../../lib/Audit/MomentCurve.lean) and
 [`ReferenceK.lean`](../../lib/Audit/ReferenceK.lean).
 
@@ -373,7 +418,20 @@ TransversalEquipartitions/Convex.lean         Theorems 1.2, 1.5 and 1.6 for conv
 TransversalEquipartitions/TwoRadonPairs.lean  Theorems 5.1, 6.1, 1.6, 1.7, 1.9, 1.4(ii)–(iv)
 TransversalEquipartitions/Measures.lean       measures to point sets, Theorem 1.4(v)–(vi)
 TransversalEquipartitions/NonfreeHomotopy.lean Propositions 5.3, 6.2, Remarks 5.4, 6.3
+TransversalEquipartitions/DegreeReference.lean moment-curve reference and Lemma 5.2
+TransversalEquipartitions/DegreeCoordinates.lean Euclidean targets and dihedral equivariance
+TransversalEquipartitions/DegreeCongruence.lean equations (5.1) and (5.3)
+TransversalEquipartitions/DegreeProduct.lean product lift and normal coordinates
+TransversalEquipartitions/DegreeLiftChart.lean chart formulas near the reference fibre
+TransversalEquipartitions/DegreeLiftDegree.lean equation (5.2)
+TransversalEquipartitions/DegreeLiftEquivariance.lean equivariance of the product lift
+TransversalEquipartitions/DegreeComputations.lean degree contradiction in Theorem 5.1
 TransversalEquipartitions/Proposition65.lean  Proposition 6.5
+TransversalEquipartitions/Proposition66.lean  Proposition 6.6 and the odd zero count
+TransversalEquipartitions/TransverseMap*.lean smooth equivariant maps, skeleton avoidance and zero count
+TransversalEquipartitions/TransverseHomotopy*.lean Proposition 6.7 and the zero manifold
+TransversalEquipartitions/TransverseJoinCutoff.lean smooth representative of the join map
+TransversalEquipartitions/Proposition67.lean  transverse homotopy from the extended map of Proposition 6.6
 Audit.lean                                    statements and axiom checks
 scripts/verify.sh                             verification of this package
 verification.log                              output of a run of scripts/verify.sh

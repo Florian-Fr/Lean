@@ -6,6 +6,7 @@ import StableKneser.Box
 import StableKneser.DeletedJoin
 import StableKneser.GraphConstraints
 import StableKneser.Defects
+import StableKneser.DefectBall
 
 /-!
 # Chromatic numbers of stable Kneser hypergraphs

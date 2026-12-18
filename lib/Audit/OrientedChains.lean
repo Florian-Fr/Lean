@@ -54,6 +54,36 @@ The file imports only the module of the results it checks, not the root `TopComb
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.SetChain.bd_cone
 
+#check @TopComb.SetChain.cone_cone_self
+/-- info: 'TopComb.SetChain.cone_cone_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SetChain.cone_cone_self
+
+#check @TopComb.SetChain.cone_bdFace_of_mem
+/-- info: 'TopComb.SetChain.cone_bdFace_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SetChain.cone_bdFace_of_mem
+
+#check @TopComb.SetChain.bd_cone_eq
+/-- info: 'TopComb.SetChain.bd_cone_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SetChain.bd_cone_eq
+
+#check @TopComb.SetChain.cone_apply_insert
+/-- info: 'TopComb.SetChain.cone_apply_insert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SetChain.cone_apply_insert
+
+#check @TopComb.SetChain.exists_of_cone_apply_ne_zero
+/-- info: 'TopComb.SetChain.exists_of_cone_apply_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SetChain.exists_of_cone_apply_ne_zero
+
+#check @TopComb.SetChain.oriented_apply_toFinset_eq_or
+/-- info: 'TopComb.SetChain.oriented_apply_toFinset_eq_or' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SetChain.oriented_apply_toFinset_eq_or
+
 #check @TopComb.SetChain.bd_oriented
 /-- info: 'TopComb.SetChain.bd_oriented' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

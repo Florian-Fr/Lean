@@ -8,12 +8,12 @@ public import Batteries.Tactic.Alias
 @[expose] public section
 
 /-!
-# Boundary points of `B_2` and `B_4` as laws on the circle
+# Boundary points of `B_{2k}` as laws on the circle
 
 Section 5 of arXiv:1907.06276 defines the map `ι : ∂B_{2k} → VR^m(S¹; r)` by
 `ι(Σ λ_i sm_{2k}(t_i)) = Σ λ_i δ_{t_i}` for a convex combination with all `λ_i > 0` over the
-vertices of a face; it is well defined by Corollary 12. For `k ∈ {1, 2}` this file proves the facts
-behind that definition, for finitely supported probability laws `μ` on the geodesic circle
+vertices of a face; it is well defined by Corollary 12. For every `k ≥ 1` this file proves the
+facts behind that definition, for finitely supported probability laws `μ` on the geodesic circle
 (`TopComb.FiniteProbability (GeoSphere 1)`) and the point `Σ_y μ(y) sm_{2k}(y)` of `B_{2k}`:
 
 * every boundary point `x` of `B_{2k}` is `Σ_y μ(y) sm_{2k}(y)` for exactly one law `μ`

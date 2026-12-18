@@ -22,8 +22,10 @@ lake env bash -eu -c '
 '
 # Library modules for the paper's results: the Ramos parity, the equivariant extension on Stiefel
 # manifolds, hemisphere coordinates and the degree parity, local indices, equivariant avoidance,
-# the radial collar, the reference map and the degree/coefficient comparison.
+# the radial collar, the reference map and the degree/coefficient comparison, the boundary degree
+# on compact manifolds with boundary, sphere orientations and regular level sets.
 lib_modules=(
+  TopComb.Index.BoundaryDegree
   TopComb.Index.Hyperoctahedral.Avoid
   TopComb.Index.Hyperoctahedral.Collar
   TopComb.Index.Products.Ramos
@@ -38,12 +40,14 @@ lib_modules=(
   TopComb.Index.Products.RamosReferenceRegular
   TopComb.Index.Products.SphereStrata
   TopComb.Index.Products.StiefelExtension
+  TopComb.Index.SphereDegree
+  TopComb.Manifold.RegularLevel
   TopComb.Obstruction.LocalIndex
   TopComb.Obstruction.RadialCollar
 )
 lake --wfail build "${lib_modules[@]/#/+}"
 echo "Library declarations and transitive axioms"
-for audit in Ramos RamosDegree; do
+for audit in BoundaryDegree Ramos RamosDegree RegularLevel; do
   lake env lean -DwarningAsError=true "../../lib/Audit/$audit.lean"
 done
 echo "Replaying the library modules through Lean's kernel"

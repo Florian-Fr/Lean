@@ -44,7 +44,7 @@ lake env bash -eu -c '
    { find PaperLib/Combinatorics/Hypergraph PaperLib/Optimization/IntegerProgramming \
        CslibFrontier Cslib -name "*.lean"; }) |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    bash -eu ../../lib/scripts/replay-modules.sh
 '
 echo "Library module for Füredi's rank bound: build, axioms and kernel replay"
 lake --wfail build TopComb.Combinatorics.Furedi

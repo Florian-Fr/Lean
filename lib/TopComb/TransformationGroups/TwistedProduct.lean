@@ -85,6 +85,18 @@ abbrev balancedProductSMulLeft (K : Type*) [Group K] [MulAction K X] [SMulCommCl
   mul_smul k k' z := Quotient.inductionOn z fun ⟨x, y⟩ =>
     congrArg (BalancedProduct.mk G · y) (mul_smul k k' x)
 
+section SMulLeft
+
+variable {K : Type*} [Group K] [MulAction K X] [SMulCommClass K G X]
+
+attribute [local instance] balancedProductSMulLeft
+
+theorem smul_balancedProduct_mk (k : K) (x : X) (y : Y) :
+    k • BalancedProduct.mk G x y = BalancedProduct.mk G (k • x) y :=
+  rfl
+
+end SMulLeft
+
 section Assoc
 
 variable {H K X Y Z : Type*} [Group H] [Group K] [MulAction H X] [MulAction H Y] [MulAction K Y]

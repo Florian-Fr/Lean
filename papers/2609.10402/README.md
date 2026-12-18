@@ -13,11 +13,11 @@ Section 5. The results of the paper that are proved in the shared library `TopCo
 `TopComb.index_sphere`, Lemma 20 `TopComb.Truncated.precomposition`, the box-complex
 inequalities, the Adams–Bush–Frick bounds, the Steenrod squares, de Rham's theorem, and the
 Delsarte and Kabatiansky–Levenshtein bounds) have rows in the result map under their library
-names, written in full. The complexity-theoretic remarks of the introduction are listed under
-"Not formalized".
+names, written in full. The introduction's transfer from the clique gap to the box-complex
+index and coindex is formalized as a polynomial-time reduction of promise problems.
 
-Every result is proved without `sorry` and without literature hypotheses, and depends only on the
-axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
+Every result is proved without `sorry` and depends only on the axioms `propext`,
+`Classical.choice` and `Quot.sound`. Names without a namespace are in
 `TopologicalFLM`. [`formalization.yaml`](formalization.yaml) records the same information in
 machine-readable form.
 
@@ -42,17 +42,15 @@ main results.
 | Theorem 29, algorithms | `Algorithms.TapeMachine.FaceWords.theorem29_height_verified`, `Algorithms.TapeMachine.OrderedFaces.theorem29_algebra_verified` | [`VerifiedHeightMachine.lean`](TopologicalFLM/VerifiedHeightMachine.lean), [`VerifiedSingularAlgebra.lean`](TopologicalFLM/VerifiedSingularAlgebra.lean) |
 | Theorem 30 | `Sign.shattering_bound` | [`PairShattering.lean`](TopologicalFLM/PairShattering.lean) |
 | Corollary 32 | `Box.chromatic_bound` | [`Graphs.lean`](TopologicalFLM/Graphs.lean) |
+| Introduction, clique-hardness transfer | `Box.polyTimeReducible_powerCliqueGap_box`, `Box.npHard_powerBoxGaps_of_powerCliqueGap` | [`CliqueHardness.lean`](TopologicalFLM/CliqueHardness.lean) |
 | Theorem 36 | `Ball.equilateral_and_lone` | [`Equilateral.lean`](TopologicalFLM/Equilateral.lean) |
 | Corollary 37, Vietoris–Rips complexes of spheres | `Rips.whole_sphere` | [`Rips.lean`](TopologicalFLM/Rips.lean) |
 | Kabatiansky–Levenshtein bound [44] (cited) | `TopComb.Rips.kabatiansky_levenshtein` | [`SphericalCodes/KabatianskyLevenshtein.lean`](../../lib/TopComb/SphericalCodes/KabatianskyLevenshtein.lean) |
 
-**Not formalized:** the complexity-theoretic remarks of the introduction. Zuckerman's NP-hardness
-of approximating the clique number within `n^{1−ε}` is cited; it rests on the PCP theorem, and
-stating it needs a model of polynomial-time reductions. Its transfer to the index and coindex of
-`|B₀(G)|` is a statement about algorithms; the inequality that carries it is formalized
-(`Box.clique_approximation`). The running times of earlier algorithms are cited, and the remark
-that a complex with few maximal simplices can have exponentially many simplices is elementary
-and not stated.
+**Not formalized.** Zuckerman's NP-hardness theorem for approximating the clique number within
+`n^{1−ε}` is the source hardness used in the introduction. The transfer theorem takes the
+corresponding clique-gap hardness as a hypothesis. The running times of earlier algorithms
+are cited, and the elementary remark on the number of simplices is left unstated.
 
 ## Definitions
 
@@ -82,6 +80,13 @@ universes and indexing.
 `Ball.equilateral_set` are stated for a space of dimension `d + 1`, so that, for example, the
 printed bound `(d−1)/(4 log²(2N))` reads `d/(4 log²(2N))`.
 
+**The hardness remark.** The Lean statements use promise problems on encoded graphs with an
+integer threshold. The input clique threshold is `k ≥ 2` and the output threshold is
+`k − 1`. For every `0 ≤ γ < β`, the transfer gives the `n^γ` gap for both box-complex
+invariants from the `n^β` clique gap on graphs of sufficiently large order. Graph order
+counts distinct declared vertices. The certified machine copies the graph and subtracts one
+from the binary threshold.
+
 ## Beyond the paper
 
 | Result | Lean | File |
@@ -107,7 +112,10 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   covering spaces and Dold's theorem for finite groups, Morse theory and spherical codes;
 * two PaperLib files vendored in the library under `lib/Vendor/PaperLib`, one theorem extracted
   from PaperLib's Sauer–Shelah file (`TopologicalFLM/SauerShelah.lean`), and library modules that
-  adapt Tau Ceti proofs; see [NOTICE](NOTICE).
+  adapt Tau Ceti proofs; see [NOTICE](NOTICE);
+* the vendored [CSLib](../../lib/Vendor/Cslib/NOTICE) and
+  [CSLib Frontier](../../lib/Vendor/CslibFrontier/NOTICE) modules for the graph encoding,
+  polynomial-time computations, and promise problems.
 
 An earlier release of this formalization that does not use the library is commit `0a85d7b` of
 [Florian-Fr/Lean](https://github.com/Florian-Fr/Lean).

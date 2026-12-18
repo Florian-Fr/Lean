@@ -1,42 +1,6 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [9606/9767] Built RandomInvolution.Defs (2.2s)
-✔ [9737/9767] Built RandomInvolution.Collapse (2.0s)
-✔ [9739/9923] Built RandomInvolution.Connectivity (2.1s)
-✔ [10477/10535] Built RandomInvolution.Quotient (1.0s)
-✔ [10483/10541] Built RandomInvolution.AuxModel (1.4s)
-✔ [10486/10555] Built RandomInvolution.Cover (1.6s)
-✔ [10490/10555] Built RandomInvolution.FaceCount (2.7s)
-✔ [10491/10555] Built RandomInvolution.PiComplex (3.1s)
-✔ [10493/10555] Built RandomInvolution.Lemma16 (4.1s)
-✔ [10497/10555] Built RandomInvolution.LinkLaw (2.6s)
-✔ [10498/10555] Built RandomInvolution.BorsukUlam (1.9s)
-✔ [10500/10555] Built RandomInvolution.Homotopy (983ms)
-✔ [10507/10555] Built RandomInvolution.Examples (2.9s)
-✔ [10510/10555] Built RandomInvolution.Lemma16Asymptotic (4.0s)
-✔ [10512/10555] Built RandomInvolution.Consequences (1.3s)
-✔ [10520/10555] Built RandomInvolution.Theorem28 (8.3s)
-✔ [10523/10561] Built RandomInvolution.ZtildeHomology (1.2s)
-✔ [10525/10561] Built RandomInvolution.CommonLink (1.7s)
-✔ [10527/10561] Built RandomInvolution.TwoParameter (5.0s)
-✔ [10530/10561] Built RandomInvolution.ZHomology (2.1s)
-✔ [10535/10561] Built RandomInvolution.Theorem9 (1.4s)
-✔ [10536/10561] Built RandomInvolution.Bipartite (14s)
-✔ [10538/10607] Built RandomInvolution.ZSingularHomology (1.4s)
-✔ [11343/11395] Built RandomInvolution.Expansion (4.7s)
-✔ [11353/11412] Built RandomInvolution.RationalHomotopy (1.6s)
-✔ [11390/11412] Built RandomInvolution.LinkGap (15s)
-✔ [11392/11412] Built RandomInvolution.Triangulations (2.0s)
-✔ [11394/11412] Built RandomInvolution.Theorem17 (1.7s)
-✔ [11396/11412] Built RandomInvolution.Theorem17Singular (1.4s)
-✔ [11398/11412] Built RandomInvolution.Theorem9Rational (1.6s)
-✔ [11399/11412] Built RandomInvolution.Theorem26Weak (1.9s)
-✔ [11401/11412] Built RandomInvolution.OpenProblems (1.3s)
-✔ [11404/11412] Built RandomInvolution.LinkedCones (5.5s)
-✔ [11406/11412] Built RandomInvolution.LinkedConesRandom (4.8s)
-✔ [11408/11412] Built RandomInvolution.ZSingularConsequences (1.3s)
-✔ [11410/11412] Built RandomInvolution (1.3s)
-Build completed successfully (11412 jobs).
+Build completed successfully (11418 jobs).
 Declarations and transitive axioms
 RandomInvolution.faces_sepData {V : Type} (G : SimpleGraph V) :
   (TopComb.FlagComplex.complex (RandomInvolution.sepData G) ⋯).faces =
@@ -185,6 +149,48 @@ RandomInvolution.lemma_18_connected {c : ℝ} (hc : 0 < c) {p₀ p₁ : ℕ → 
       (∏ w, RandomInvolution.keepWeight (p₀ n) (τ w)) *
         (SimpleGraph.binomialRandom (Fin n) (p₁ n)).real
           {G | ¬(SimpleGraph.induce (↑(RandomInvolution.kept τ)) G).Connected}
+RandomInvolution.commonLinkIn {V : Type} (G : SimpleGraph V) (A T : Finset V) : Finset V
+RandomInvolution.corollary_19 {d : ℕ} {c : ℝ} (hc : 0 < c) {p₀ p₁ : ℕ → ↑unitInterval}
+  (hp : ∀ᶠ (n : ℕ) in Filter.atTop, ↑n ^ c ≤ ↑n * (↑(p₀ n) * ↑(p₁ n)) ^ d) :
+  TopComb.RandomGraph.SuperPolySmall fun n =>
+    ∑ τ,
+      (∏ w, RandomInvolution.keepWeight (p₀ n) (τ w)) *
+        (SimpleGraph.binomialRandom (Fin n) (p₁ n)).real
+          {G | ¬∀ k < d, TopComb.SetChain.HZero ℚ (TopComb.SetChain.cliqueFaces G (RandomInvolution.kept τ)) k}
+RandomInvolution.hZero_cliqueFaces_of_links {V : Type} [LinearOrder V] [Fintype V] {G : SimpleGraph V} {W : Finset V}
+  {d : ℕ} {ε : ℝ} (hε0 : 0 ≤ ε) (hεd : ε * ↑d < 1)
+  (hne : ∀ (A : Finset V), A.card ≤ d → (RandomInvolution.commonLinkIn G A (W \ A)).Nonempty)
+  (hgap :
+    ∀ (A : Finset V),
+      A.card < d →
+        TopComb.Spectral.HasGap (SimpleGraph.induce (↑(RandomInvolution.commonLinkIn G A (W \ A))) G) (1 - ε))
+  (k : ℕ) : k < d → TopComb.SetChain.HZero ℚ (TopComb.SetChain.cliqueFaces G W) k
+RandomInvolution.real_commonLinkIn_eq {n : ℕ} (p : ↑unitInterval) {A T N : Finset (Fin n)} (hAT : Disjoint A T)
+  (hN : N ⊆ T) :
+  (SimpleGraph.binomialRandom (Fin n) p).real {G | RandomInvolution.commonLinkIn G A T = N} =
+    (↑p ^ A.card) ^ N.card * (1 - ↑p ^ A.card) ^ (T.card - N.card)
+RandomInvolution.real_mem_commonLinkIn_eq {n : ℕ} (p : ↑unitInterval) {A T : Finset (Fin n)} (hAT : Disjoint A T)
+  (E : Finset (Fin n) → Set (SimpleGraph (Fin n)))
+  (hE :
+    ∀ (N : Finset (Fin n)) (G G' : SimpleGraph (Fin n)),
+      G.edgeSet ∩ ↑(TopComb.RandomGraph.pairsIn N) = G'.edgeSet ∩ ↑(TopComb.RandomGraph.pairsIn N) →
+        G ∈ E N → G' ∈ E N) :
+  (SimpleGraph.binomialRandom (Fin n) p).real {G | G ∈ E (RandomInvolution.commonLinkIn G A T)} =
+    ∑ N ∈ T.powerset,
+      (SimpleGraph.binomialRandom (Fin n) p).real {G | RandomInvolution.commonLinkIn G A T = N} *
+        (SimpleGraph.binomialRandom (Fin n) p).real (E N)
+RandomInvolution.real_commonLinkIn_eq_empty_le {n : ℕ} (p : ↑unitInterval) {A T : Finset (Fin n)} (hAT : Disjoint A T) :
+  (SimpleGraph.binomialRandom (Fin n) p).real {G | RandomInvolution.commonLinkIn G A T = ∅} ≤
+    Real.exp (-(↑T.card * ↑p ^ A.card))
+RandomInvolution.real_not_hasGap_commonLinkIn_le {n : ℕ} (p : ↑unitInterval) {A T : Finset (Fin n)} (hAT : Disjoint A T)
+  {μ a B : ℝ} (hB0 : 0 ≤ B)
+  (hB :
+    ∀ (N : Finset (Fin n)),
+      a < ↑N.card →
+        (SimpleGraph.binomialRandom (Fin n) p).real {G | ¬TopComb.Spectral.HasGap (SimpleGraph.induce (↑N) G) μ} ≤ B) :
+  (SimpleGraph.binomialRandom (Fin n) p).real
+      {G | ¬TopComb.Spectral.HasGap (SimpleGraph.induce (↑(RandomInvolution.commonLinkIn G A T)) G) μ} ≤
+    Real.exp (a - ↑T.card * ↑p ^ A.card / 2) + B
 RandomInvolution.twoParam_real (n : ℕ) (p₀ p₁ : ↑unitInterval) (E : Set (SimpleGraph (Fin n))) :
   (RandomInvolution.twoParam n p₀ p₁).real E =
     ∑ τ,
@@ -365,6 +371,31 @@ RandomInvolution.theorem_28_upper_Z {α : ℝ} {i : ℕ} (hα0 : 0 < α) (hi : 1
   {γ : ℝ} (hγ : γ < α * ↑(i / 2) - 1) :
   TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
     ↑n ^ γ * RandomInvolution.zFaceCount (i + 1) G ≤ RandomInvolution.zFaceCount i G
+RandomInvolution.unsepCount {V : Type} [Fintype V] (k : ℕ) (G : SimpleGraph V) : ℝ
+RandomInvolution.theorem_28_upper_all {α : ℝ} (hα0 : 0 < α) {i : ℕ} (hi : 1 ≤ i) {γ : ℝ} (hγ : γ < α * ↑(i / 2) - 1) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    ↑n ^ γ * RandomInvolution.faceCount (i + 1) G ≤ RandomInvolution.faceCount i G
+RandomInvolution.theorem_28_upper_printed {α : ℝ} {d : ℕ} (hα1 : 1 < α * (↑d + 1)) {i : ℕ} (hi : 2 * d + 2 ≤ i) :
+  0 < α * ↑(i / 2) - 1 ∧
+    ∀ γ < α * ↑(i / 2) - 1,
+      TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+        ↑n ^ γ * RandomInvolution.faceCount (i + 1) G ≤ RandomInvolution.faceCount i G
+RandomInvolution.theorem_28_upper_boundary {α : ℝ} (hα0 : 0 < α) {k : ℕ} (hk : 1 ≤ k) (hαk : α * ↑k = 2) {γ : ℝ}
+  (hγ : γ < 1) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    ↑n ^ γ * RandomInvolution.faceCount (2 * k + 2) G ≤ RandomInvolution.faceCount (2 * k + 1) G
+RandomInvolution.whp_faceCount_eq_zero {α : ℝ} (hα0 : 0 < α) {m : ℕ} (hm : ↑m < α * ↑(RandomInvolution.bal m)) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G => RandomInvolution.faceCount m G = 0
+RandomInvolution.splitCount_le_add_unsepCount {V : Type} [Fintype V] (k : ℕ) {G : SimpleGraph V} {Q : Finset V}
+  (hQ : Q.card = k + 1) (hcl : G.IsClique ↑Q) :
+  RandomInvolution.splitCount k 0 G ≤ RandomInvolution.splitCount (k + 1) k G + RandomInvolution.unsepCount k G
+RandomInvolution.integral_unsepCount_le_rpow {α : ℝ} (hα0 : 0 < α) {k : ℕ} (hαk : α * ↑k = 2) {n : ℕ} (hn : 1 ≤ n) :
+  ∫ (G : SimpleGraph (Fin n)),
+      RandomInvolution.unsepCount k G ∂SimpleGraph.binomialRandom (Fin n) (TopComb.RandomGraph.pw α n) ≤
+    (↑k + 1) * 8 ^ (k + 1) * ((↑k + 1) * (↑k + 1)) * ↑n ^ (1 - α / 2)
+RandomInvolution.theorem_28_upper_Z_all {α : ℝ} (hα0 : 0 < α) {i : ℕ} (hi : 1 ≤ i) {γ : ℝ} (hγ : γ < α * ↑(i / 2) - 1) :
+  TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun n G =>
+    ↑n ^ γ * RandomInvolution.zFaceCount (i + 1) G ≤ RandomInvolution.zFaceCount i G
 RandomInvolution.faceCount_middle_dominates {α : ℝ} {d : ℕ} (hα0 : 0 < α) (hα : α * ↑d < 1) (hα1 : 1 < α * (↑d + 1)) :
   TopComb.RandomGraph.WHP (TopComb.RandomGraph.pw α) fun x G =>
     RandomInvolution.faceCount (2 * d + 1) G + RandomInvolution.faceCount (2 * d + 3) G <
@@ -396,6 +427,20 @@ RandomInvolution.zfaces_k6MinusC5 :
   RandomInvolution.Zfaces RandomInvolution.k6MinusC5 = RandomInvolution.generated RandomInvolution.rp2Facets
 RandomInvolution.zpoints_k6MinusC5_homeomorph :
   Nonempty (↑(RandomInvolution.Zpoints RandomInvolution.k6MinusC5) ≃ₜ TauCeti.RealProjectiveSpace 2)
+RandomInvolution.MobiusStrip : Type
+RandomInvolution.mobiusSetoid : Setoid (↑unitInterval × ↑unitInterval)
+RandomInvolution.mobF (s t : ℝ) : Fin 5 → ℝ
+RandomInvolution.zpoints_cycleGraph_five_homeomorph :
+  Nonempty (↑(RandomInvolution.Zpoints (SimpleGraph.cycleGraph 5)) ≃ₜ RandomInvolution.MobiusStrip)
+RandomInvolution.mobF_mem {s t : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+  RandomInvolution.mobF s t ∈ RandomInvolution.Zpoints (SimpleGraph.cycleGraph 5)
+RandomInvolution.exists_mobF_eq {y : Fin 5 → ℝ} (hy : y ∈ RandomInvolution.Zpoints (SimpleGraph.cycleGraph 5)) :
+  ∃ s t, 0 ≤ s ∧ s ≤ 1 ∧ 0 ≤ t ∧ t ≤ 1 ∧ RandomInvolution.mobF s t = y
+RandomInvolution.mobF_eq_iff {s t s' t' : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (hs0' : 0 ≤ s')
+  (hs1' : s' ≤ 1) (ht0' : 0 ≤ t') (ht1' : t' ≤ 1) (h : RandomInvolution.mobF s t = RandomInvolution.mobF s' t') :
+  s = s' ∧ t = t' ∨ s = 0 ∧ s' = 1 ∧ t' = 1 - t ∨ s = 1 ∧ s' = 0 ∧ t' = 1 - t
+RandomInvolution.mobSq_eq_iff (x y : ↑unitInterval × ↑unitInterval) :
+  RandomInvolution.mobSq x = RandomInvolution.mobSq y ↔ RandomInvolution.MobRel x y
 RandomInvolution.real_cross_eq_zero {n m : ℕ} (p : ↑unitInterval) (U : Finset (Fin n)) (W : Finset (Fin m)) :
   (SimpleGraph.binomialRandom (Fin (n + m)) p).real {G | RandomInvolution.cross G U W = 0} =
     (1 - ↑p) ^ (U.card * W.card)
@@ -895,33 +940,36 @@ RandomInvolution.theorem_26_large_singular {d : ℕ} (hd : 1 ≤ d) {α : ℝ} (
         Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℤ).obj ↧↑(RandomInvolution.Ztilde G)) k) ∧
           Subsingleton ↑(HomologicalComplex.homology ((TauCeti.singularChains ℤ).obj ↧↑(RandomInvolution.Zpoints G)) k)
 Replaying the paper's modules through Lean's kernel
+replaying RandomInvolution.BorsukUlam
 replaying RandomInvolution.AuxModel
 replaying RandomInvolution.Bipartite
-replaying RandomInvolution.BorsukUlam
 replaying RandomInvolution.Collapse
 replaying RandomInvolution.CommonLink
 replaying RandomInvolution.Connectivity
 replaying RandomInvolution.Consequences
+replaying RandomInvolution.Corollary19
 replaying RandomInvolution.Cover
 replaying RandomInvolution.Defs
-replaying RandomInvolution.Examples
 replaying RandomInvolution.Expansion
+replaying RandomInvolution.Examples
 replaying RandomInvolution.FaceCount
 replaying RandomInvolution.Homotopy
 replaying RandomInvolution.Lemma16
 replaying RandomInvolution.Lemma16Asymptotic
+replaying RandomInvolution.LinkedConesRandom
+replaying RandomInvolution.LinkedCones
 replaying RandomInvolution.LinkGap
 replaying RandomInvolution.LinkLaw
-replaying RandomInvolution.LinkedCones
-replaying RandomInvolution.LinkedConesRandom
+replaying RandomInvolution.MobiusStrip
 replaying RandomInvolution.OpenProblems
-replaying RandomInvolution.PiComplex
 replaying RandomInvolution.Quotient
+replaying RandomInvolution.PiComplex
 replaying RandomInvolution.RationalHomotopy
 replaying RandomInvolution.Theorem17
 replaying RandomInvolution.Theorem17Singular
 replaying RandomInvolution.Theorem26Weak
 replaying RandomInvolution.Theorem28
+replaying RandomInvolution.Theorem28Upper
 replaying RandomInvolution.Theorem9
 replaying RandomInvolution.Theorem9Rational
 replaying RandomInvolution.Triangulations

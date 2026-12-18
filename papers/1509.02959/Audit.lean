@@ -189,6 +189,21 @@ each. -/
 #guard_msgs (whitespace := lax) in
 #print axioms HyperplaneEOT.theorem_3_11_nonFree
 
+#check HyperplaneEOT.proposition_3_7
+/-- info: 'HyperplaneEOT.proposition_3_7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.proposition_3_7
+
+#check HyperplaneEOT.theorem_3_11_cw
+/-- info: 'HyperplaneEOT.theorem_3_11_cw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.theorem_3_11_cw
+
+#check HyperplaneEOT.theorem_3_11_subcomplex
+/-- info: 'HyperplaneEOT.theorem_3_11_subcomplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.theorem_3_11_subcomplex
+
 #check HyperplaneEOT.example_3_12_theta
 /-- info: 'HyperplaneEOT.example_3_12_theta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -213,6 +228,81 @@ each. -/
 /-- info: 'HyperplaneEOT.example_3_12_gamma_33' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms HyperplaneEOT.example_3_12_gamma_33
+
+#check HyperplaneEOT.example_3_12_boundary
+/-- info: 'HyperplaneEOT.example_3_12_boundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.example_3_12_boundary
+
+#check HyperplaneEOT.example_3_12_rel_1
+/-- info: 'HyperplaneEOT.example_3_12_rel_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.example_3_12_rel_1
+
+#check HyperplaneEOT.example_3_12_rel_2
+/-- info: 'HyperplaneEOT.example_3_12_rel_2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.example_3_12_rel_2
+
+#check HyperplaneEOT.example_3_12_rel_3
+/-- info: 'HyperplaneEOT.example_3_12_rel_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.example_3_12_rel_3
+
+#check HyperplaneEOT.section_2_6_N1_gt_N2_iff
+/-- info: 'HyperplaneEOT.section_2_6_N1_gt_N2_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_N1_gt_N2_iff
+
+#check HyperplaneEOT.section_2_6_twisted
+/-- info: 'HyperplaneEOT.section_2_6_twisted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_twisted
+
+#check HyperplaneEOT.section_2_6_coefficients
+/-- info: 'HyperplaneEOT.section_2_6_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_coefficients
+
+#check HyperplaneEOT.section_2_6_coefficients_two
+/-- info: 'HyperplaneEOT.section_2_6_coefficients_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_coefficients_two
+
+#check HyperplaneEOT.section_2_6_zeros
+/-- info: 'HyperplaneEOT.section_2_6_zeros' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_zeros
+
+#check HyperplaneEOT.section_2_6_value
+/-- info: 'HyperplaneEOT.section_2_6_value' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_value
+
+#check HyperplaneEOT.section_2_6_odd
+/-- info: 'HyperplaneEOT.section_2_6_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_odd
+
+#check HyperplaneEOT.section_2_6_extends
+/-- info: 'HyperplaneEOT.section_2_6_extends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_extends
+
+#check HyperplaneEOT.section_2_6_coboundary_even
+/-- info: 'HyperplaneEOT.section_2_6_coboundary_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_coboundary_even
+
+#check HyperplaneEOT.section_2_6_not_coboundary
+/-- info: 'HyperplaneEOT.section_2_6_not_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_not_coboundary
+
+#check HyperplaneEOT.section_2_6_obstruction_not_coboundary
+/-- info: 'HyperplaneEOT.section_2_6_obstruction_not_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_obstruction_not_coboundary
 
 #check HyperplaneEOT.lemma_3_13
 /-- info: 'HyperplaneEOT.lemma_3_13' depends on axioms: [propext, Classical.choice, Quot.sound] -/

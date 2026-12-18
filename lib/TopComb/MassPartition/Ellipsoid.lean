@@ -5,6 +5,7 @@ public import TopComb.MassPartition.GaussCriterion
 public import TopComb.MassPartition.Density
 public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 public import Mathlib.Probability.ConditionalProbability
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 
 /-!
 # Equipartitions of uniform measures on ellipsoids
@@ -25,6 +26,12 @@ Both measures are images of a rotation-invariant measure (the uniform measure on
   cone the mass of its trace on the unit sphere times a constant (`lintegral_cone_radial`), and the
   constant is fixed by the total mass. The four regions of two hyperplanes through the origin are
   cones.
+
+The uniform measure on the ellipsoid has center `c` (`integral_id_uniformEllipsoid`) and covariance
+matrix `Σ/(d+2)` (`covarianceBilin_uniformEllipsoid`), as stated at the end of Section 4. For the
+ball, the center is `0` by the symmetry `x ↦ -x`; the covariance form is invariant under the
+reflections that exchange two unit vectors, hence a multiple of the inner product, and the multiple
+is fixed by the trace `∫ ‖x‖² = d/(d+2)`, a radial integral (`integral_norm_sq_uniformBall`).
 -/
 
 @[expose] public section
@@ -439,5 +446,169 @@ theorem commonEquipartition_uniformEllipsoid_iff {m : ℕ} {c : Fin m → E d}
       CommonEquipartition (fun i => multivariateGaussian (c i) (S i)) := by
   unfold CommonEquipartition
   simp only [isEquipartition_uniformEllipsoid_iff_gaussian (hS _)]
+
+/-! ### Center and covariance -/
+
+section Moments
+
+open scoped RealInnerProductSpace
+
+/-- The uniform measure on the ball is invariant under linear isometries. -/
+theorem uniformBall_map_linearIsometryEquiv (T : E d ≃ₗᵢ[ℝ] E d) :
+    (uniformBall d).map T = uniformBall d := by
+  have hT : MeasurePreserving T volume volume := T.measurePreserving
+  have hB : T ⁻¹' closedBall (0 : E d) 1 = closedBall 0 1 := by
+    ext x; simp
+  ext s hs
+  rw [Measure.map_apply T.continuous.measurable hs, uniformBall, cond_apply' hs,
+    cond_apply' (T.continuous.measurable hs), ← hB, ← preimage_inter,
+    hT.measure_preimage (measurableSet_closedBall.inter hs).nullMeasurableSet, hB]
+
+/-- Integrals against the uniform measure on the ball are invariant under linear isometries. -/
+theorem integral_comp_uniformBall {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (T : E d ≃ₗᵢ[ℝ] E d) (f : E d → F) :
+    ∫ z, f (T z) ∂uniformBall d = ∫ z, f z ∂uniformBall d := by
+  conv_rhs => rw [← uniformBall_map_linearIsometryEquiv T]
+  exact (integral_map_equiv T.toHomeomorph.toMeasurableEquiv f).symm
+
+/-- The uniform measure on the ball is concentrated on the ball. -/
+theorem ae_uniformBall_norm_le : ∀ᵐ z ∂uniformBall d, ‖z‖ ≤ 1 := by
+  filter_upwards [ae_cond_mem (μ := volume) (measurableSet_closedBall (x := (0 : E d)) (ε := 1))]
+    with z hz
+  simpa using hz
+
+/-- The uniform measure on the ball has moments of every order. -/
+theorem memLp_id_uniformBall (p : ℝ≥0∞) : MemLp id p (uniformBall d) :=
+  MemLp.of_bound aestronglyMeasurable_id 1 ae_uniformBall_norm_le
+
+/-- The uniform measure on the ball has center `0`. -/
+theorem integral_id_uniformBall : ∫ z, z ∂uniformBall d = 0 := by
+  have h : ∫ z, -z ∂uniformBall d = ∫ z, z ∂uniformBall d :=
+    integral_comp_uniformBall (LinearIsometryEquiv.neg ℝ) (fun z : E d => z)
+  rw [integral_neg] at h
+  have h2 : (2 : ℝ) • ∫ z, z ∂uniformBall d = 0 := by
+    rw [two_smul]; nth_rewrite 1 [← h]; exact neg_add_cancel _
+  exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
+
+/-- The radial integral `∫₀¹ r^{d-1} r² dr = 1/(d+2)`. -/
+theorem integral_Ioi_pow_indicator_sq (d : ℕ) (hd : 0 < d) :
+    ∫ y in Ioi (0 : ℝ), y ^ (d - 1) • (Iic (1 : ℝ)).indicator (fun r => r ^ 2) y =
+      1 / ((d : ℝ) + 2) := by
+  have h : EqOn (fun y : ℝ => y ^ (d - 1) • (Iic (1 : ℝ)).indicator (fun r => r ^ 2) y)
+      ((Iic (1 : ℝ)).indicator fun y => y ^ (d + 1)) (Ioi 0) := by
+    intro y _
+    by_cases h1 : y ≤ 1
+    · simp only [indicator_of_mem (show y ∈ Iic (1 : ℝ) from h1), smul_eq_mul, ← pow_add]
+      congr 1; omega
+    · simp [indicator_of_notMem (show y ∉ Iic (1 : ℝ) from h1)]
+  rw [setIntegral_congr_fun measurableSet_Ioi h, setIntegral_indicator measurableSet_Iic,
+    Ioi_inter_Iic, ← intervalIntegral.integral_of_le zero_le_one, integral_pow]
+  push_cast
+  ring
+
+/-- The mean of `‖z‖²` for the uniform measure on the unit ball of `ℝ^d` is `d/(d+2)`. -/
+theorem integral_norm_sq_uniformBall : ∫ z, ‖z‖ ^ 2 ∂uniformBall d = d / (d + 2) := by
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · simp [Subsingleton.elim _ (0 : E 0)]
+  have : Nontrivial (E d) := Module.nontrivial_of_finrank_pos (R := ℝ)
+    (by rw [finrank_euclideanSpace_fin]; exact hd)
+  have hball : volume (closedBall (0 : E d) 1) = volume (ball (0 : E d) 1) :=
+    Measure.addHaar_closedBall_eq_addHaar_ball _ _ _
+  have hind : (closedBall (0 : E d) 1).indicator (fun z => ‖z‖ ^ 2) =
+      fun z => (Iic (1 : ℝ)).indicator (fun r => r ^ 2) ‖z‖ := by
+    funext z
+    by_cases hz : ‖z‖ ≤ 1
+    · rw [indicator_of_mem (by simpa using hz), indicator_of_mem (show ‖z‖ ∈ Iic (1 : ℝ) from hz)]
+    · rw [indicator_of_notMem (by simpa using hz),
+        indicator_of_notMem (show ‖z‖ ∉ Iic (1 : ℝ) from hz)]
+  rw [uniformBall, ProbabilityTheory.cond, integral_smul_measure,
+    ← integral_indicator measurableSet_closedBall, hind, integral_fun_norm_addHaar,
+    finrank_euclideanSpace_fin, integral_Ioi_pow_indicator_sq d hd]
+  have hV : (volume (closedBall (0 : E d) 1)).toReal ≠ 0 :=
+    (ENNReal.toReal_pos volume_closedBall_ne_zero volume_closedBall_ne_top).ne'
+  rw [measureReal_def, ← hball, ENNReal.toReal_inv, nsmul_eq_mul, smul_eq_mul, smul_eq_mul]
+  field_simp
+
+/-- The covariance of the uniform measure on the unit ball of `ℝ^d` is `I/(d+2)`. -/
+theorem covarianceBilin_uniformBall (x y : E d) :
+    covarianceBilin (uniformBall d) x y = ⟪x, y⟫ / (d + 2) := by
+  set B := covarianceBilin (uniformBall d)
+  have hL := memLp_id_uniformBall (d := d) 2
+  have hQ : ∀ u, B u u = ∫ z, ⟪u, z⟫ ^ 2 ∂uniformBall d := by
+    intro u
+    rw [covarianceBilin_apply hL]
+    simp [integral_id_uniformBall, pow_two]
+  have hinv : ∀ (T : E d ≃ₗᵢ[ℝ] E d) u, B (T u) (T u) = B u u := by
+    intro T u
+    rw [hQ, hQ, ← integral_comp_uniformBall T]
+    simp_rw [T.inner_map_map]
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · simp [Subsingleton.elim x 0]
+  set e : E d := EuclideanSpace.single ⟨0, hd⟩ 1
+  have he : ‖e‖ = 1 := by simp [e]
+  have hunit : ∀ u : E d, ‖u‖ = 1 → B u u = B e e := by
+    intro u hu
+    have := hinv (Submodule.reflection (ℝ ∙ (u - e))ᗮ) u
+    rw [Submodule.reflection_sub (hu.trans he.symm)] at this
+    exact this.symm
+  have hsq : ∀ u : E d, B u u = ‖u‖ ^ 2 * B e e := by
+    intro u
+    by_cases hu : u = 0
+    · simp [hu]
+    have hn : ‖u‖ ≠ 0 := norm_ne_zero_iff.mpr hu
+    have h1 : ‖(‖u‖⁻¹ • u)‖ = 1 := by rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hn]
+    rw [← hunit _ h1]
+    simp only [map_smul, smul_apply, smul_eq_mul]
+    field_simp
+  let b := EuclideanSpace.basisFun (Fin d) ℝ
+  have htr : ∑ i, B (b i) (b i) = d / (d + 2) := by
+    simp_rw [hQ]
+    rw [← integral_finsetSum _ fun i _ =>
+      (hL.const_inner (b i)).integrable_sq (f := fun z => ⟪b i, z⟫),
+      ← integral_norm_sq_uniformBall]
+    congr 1
+    funext z
+    rw [← real_inner_self_eq_norm_sq, ← b.sum_inner_mul_inner z z]
+    simp_rw [real_inner_comm (b _) z, pow_two]
+  have hBe : B e e = 1 / (d + 2) := by
+    have hb : ∀ i, B (b i) (b i) = B e e := fun i => hunit _ (b.orthonormal.1 i)
+    simp_rw [hb, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at htr
+    have hd' : (d : ℝ) ≠ 0 := by exact_mod_cast hd.ne'
+    field_simp at htr ⊢
+    linarith
+  have hp : B x y = (B (x + y) (x + y) - B (x - y) (x - y)) / 4 := by
+    simp only [map_add, map_sub, add_apply, sub_apply]
+    rw [covarianceBilin_comm y x]
+    ring
+  rw [hp, hsq (x + y), hsq (x - y), norm_add_sq_real, norm_sub_sq_real, hBe]
+  ring
+
+/-- **Center of an ellipsoid** (arXiv:2609.26723, end of Section 4): the uniform measure on
+`c + Σ^{1/2} B^d` has center (mean) `c`. -/
+theorem integral_id_uniformEllipsoid {S : Matrix (Fin d) (Fin d) ℝ} (hS : S.PosDef) (c : E d) :
+    ∫ x, x ∂uniformEllipsoid c S = c := by
+  have hI : Integrable (fun x : E d => x) (uniformBall d) :=
+    (memLp_id_uniformBall 1).integrable le_rfl
+  rw [uniformEllipsoid_eq_map hS, integral_map (by fun_prop) (by fun_prop),
+    integral_add (integrable_const _) ((sqrtCovariance S).integrable_comp hI), integral_const,
+    ContinuousLinearMap.integral_comp_comm _ hI, integral_id_uniformBall]
+  simp
+
+open Matrix in
+open scoped MatrixOrder in
+/-- **Covariance of an ellipsoid** (arXiv:2609.26723, end of Section 4): the uniform measure on
+`c + Σ^{1/2} B^d` has covariance matrix `Σ/(d+2)`. -/
+theorem covarianceBilin_uniformEllipsoid {S : Matrix (Fin d) (Fin d) ℝ} (hS : S.PosDef) (c : E d)
+    (x y : E d) :
+    covarianceBilin (uniformEllipsoid c S) x y = x.ofLp ⬝ᵥ S *ᵥ y.ofLp / (d + 2) := by
+  have h : (fun x ↦ c + x) ∘ sqrtCovariance S = fun x ↦ c + sqrtCovariance S x := rfl
+  have hadj : (sqrtCovariance S).adjoint = sqrtCovariance S := by
+    unfold sqrtCovariance
+    exact IsSelfAdjoint.adjoint_eq ((CFC.sqrt_nonneg S).isSelfAdjoint.map _)
+  rw [uniformEllipsoid_eq_map hS, ← h, ← Measure.map_map (measurable_const_add c) (by fun_prop),
+    covarianceBilin_map_const_add, covarianceBilin_map (memLp_id_uniformBall 2), hadj,
+    covarianceBilin_uniformBall, inner_sqrtCovariance hS.posSemidef]
+
+end Moments
 
 end TopComb.MassPartition

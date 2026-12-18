@@ -169,6 +169,59 @@ info: 'ZeroSumRamsey.remark_3_5' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms ZeroSumRamsey.remark_3_5
 
+#check ZeroSumRamsey.boxSphereDims
+
+#check ZeroSumRamsey.copyHypergraph
+
+#check ZeroSumRamsey.ramseyNumber
+
+#check ZeroSumRamsey.zeroSumRamseyNumber
+
+#check ZeroSumRamsey.remark_3_4
+
+/--
+info: 'ZeroSumRamsey.remark_3_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.remark_3_4
+
+#check ZeroSumRamsey.remark_3_5_kriz
+
+/--
+info: 'ZeroSumRamsey.remark_3_5_kriz' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.remark_3_5_kriz
+
+#check ZeroSumRamsey.remark_3_5_three_le
+
+/--
+info: 'ZeroSumRamsey.remark_3_5_three_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.remark_3_5_three_le
+
+#check ZeroSumRamsey.remark_3_6
+
+/--
+info: 'ZeroSumRamsey.remark_3_6' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.remark_3_6
+
+#check ZeroSumRamsey.kriz_inequality
+
+/--
+info: 'ZeroSumRamsey.kriz_inequality' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.kriz_inequality
+
 #check ZeroSumRamsey.lemma_4_1
 
 /--
@@ -228,6 +281,15 @@ info: 'ZeroSumRamsey.example_5_2_cycle' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms ZeroSumRamsey.example_5_2_cycle
+
+#check ZeroSumRamsey.example_5_2_circle
+
+/--
+info: 'ZeroSumRamsey.example_5_2_circle' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.example_5_2_circle
 
 #check ZeroSumRamsey.lemma_5_3
 

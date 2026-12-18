@@ -149,6 +149,38 @@ Prints the statement of every result of the package and checks that each depends
 #guard_msgs (whitespace := lax) in
 #print axioms RandomInvolution.lemma_18_connected
 
+#check RandomInvolution.commonLinkIn
+
+#check RandomInvolution.corollary_19
+/-- info: 'RandomInvolution.corollary_19' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.corollary_19
+
+#check RandomInvolution.hZero_cliqueFaces_of_links
+/-- info: 'RandomInvolution.hZero_cliqueFaces_of_links' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.hZero_cliqueFaces_of_links
+
+#check RandomInvolution.real_commonLinkIn_eq
+/-- info: 'RandomInvolution.real_commonLinkIn_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.real_commonLinkIn_eq
+
+#check RandomInvolution.real_mem_commonLinkIn_eq
+/-- info: 'RandomInvolution.real_mem_commonLinkIn_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.real_mem_commonLinkIn_eq
+
+#check RandomInvolution.real_commonLinkIn_eq_empty_le
+/-- info: 'RandomInvolution.real_commonLinkIn_eq_empty_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.real_commonLinkIn_eq_empty_le
+
+#check RandomInvolution.real_not_hasGap_commonLinkIn_le
+/-- info: 'RandomInvolution.real_not_hasGap_commonLinkIn_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.real_not_hasGap_commonLinkIn_le
+
 #check RandomInvolution.twoParam_real
 /-- info: 'RandomInvolution.twoParam_real' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -331,6 +363,43 @@ Prints the statement of every result of the package and checks that each depends
 #guard_msgs (whitespace := lax) in
 #print axioms RandomInvolution.theorem_28_upper_Z
 
+#check RandomInvolution.unsepCount
+
+#check RandomInvolution.theorem_28_upper_all
+/-- info: 'RandomInvolution.theorem_28_upper_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_28_upper_all
+
+#check RandomInvolution.theorem_28_upper_printed
+/-- info: 'RandomInvolution.theorem_28_upper_printed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_28_upper_printed
+
+#check RandomInvolution.theorem_28_upper_boundary
+/-- info: 'RandomInvolution.theorem_28_upper_boundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_28_upper_boundary
+
+#check RandomInvolution.whp_faceCount_eq_zero
+/-- info: 'RandomInvolution.whp_faceCount_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.whp_faceCount_eq_zero
+
+#check RandomInvolution.splitCount_le_add_unsepCount
+/-- info: 'RandomInvolution.splitCount_le_add_unsepCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.splitCount_le_add_unsepCount
+
+#check RandomInvolution.integral_unsepCount_le_rpow
+/-- info: 'RandomInvolution.integral_unsepCount_le_rpow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.integral_unsepCount_le_rpow
+
+#check RandomInvolution.theorem_28_upper_Z_all
+/-- info: 'RandomInvolution.theorem_28_upper_Z_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_28_upper_Z_all
+
 #check RandomInvolution.faceCount_middle_dominates
 /-- info: 'RandomInvolution.faceCount_middle_dominates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -380,6 +449,37 @@ Prints the statement of every result of the package and checks that each depends
 /-- info: 'RandomInvolution.zpoints_k6MinusC5_homeomorph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms RandomInvolution.zpoints_k6MinusC5_homeomorph
+
+#check RandomInvolution.MobiusStrip
+
+#check RandomInvolution.mobiusSetoid
+
+#check RandomInvolution.mobF
+
+#check RandomInvolution.zpoints_cycleGraph_five_homeomorph
+/-- info: 'RandomInvolution.zpoints_cycleGraph_five_homeomorph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.zpoints_cycleGraph_five_homeomorph
+
+#check RandomInvolution.mobF_mem
+/-- info: 'RandomInvolution.mobF_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.mobF_mem
+
+#check RandomInvolution.exists_mobF_eq
+/-- info: 'RandomInvolution.exists_mobF_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.exists_mobF_eq
+
+#check RandomInvolution.mobF_eq_iff
+/-- info: 'RandomInvolution.mobF_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.mobF_eq_iff
+
+#check RandomInvolution.mobSq_eq_iff
+/-- info: 'RandomInvolution.mobSq_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.mobSq_eq_iff
 
 #check RandomInvolution.real_cross_eq_zero
 /-- info: 'RandomInvolution.real_cross_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/

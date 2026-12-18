@@ -48,4 +48,23 @@ lake env lean -DwarningAsError=true ../../lib/Audit/StandardDegree.lean
 for module in "${degree_modules[@]}"; do
   lake env leanchecker -v "$module"
 done
+# Library modules for Theorem 5.3 and Corollary 5.4: build, audit and replay.
+echo "Library modules for this package (Kushkuley-Balanov for products of spheres, W_k degrees)"
+kb_modules=(TopComb.Homotopy.Backport.Cylinder TopComb.Index.EquivHopf.Orbits
+  TopComb.Index.EquivHopf.Cylinder TopComb.Index.EquivHopf.Regular TopComb.Index.EquivHopf.Perturb
+  TopComb.Index.EquivHopf.Spheres TopComb.MassPartition.WkDegree)
+lake build "${kb_modules[@]}"
+lake env lean -DwarningAsError=true ../../lib/Audit/EquivHopf.lean
+for module in "${kb_modules[@]}"; do
+  lake env leanchecker -v "$module"
+done
+# Library modules for Lemma 6.4 and Theorem 6.3: build, audit and replay.
+echo "Library modules for this package (vanishing on orbit complexes, top-dimensional obstruction)"
+sec6_modules=(TopComb.Smith.TopVanishing TopComb.TopObstruction.Cohomological)
+lake build "${sec6_modules[@]}"
+lake env lean -DwarningAsError=true ../../lib/Audit/SmithTopVanishing.lean
+lake env lean -DwarningAsError=true ../../lib/Audit/TopObstructionCohomological.lean
+for module in "${sec6_modules[@]}"; do
+  lake env leanchecker -v "$module"
+done
 echo "Paper verification passed."

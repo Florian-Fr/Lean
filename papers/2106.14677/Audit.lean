@@ -499,6 +499,42 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ProjectiveCodes.remark_6_2_theorem_12
 
+#check ProjectiveCodes.remark_6_1
+/-- info: 'ProjectiveCodes.remark_6_1'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.remark_6_1
+
+#check ProjectiveCodes.remark_6_1_bisecting
+/-- info: 'ProjectiveCodes.remark_6_1_bisecting'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.remark_6_1_bisecting
+
+#check ProjectiveCodes.affine_log_bundle_of_code
+/-- info: 'ProjectiveCodes.affine_log_bundle_of_code'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.affine_log_bundle_of_code
+
+#check ProjectiveCodes.exists_odd_median
+/-- info: 'ProjectiveCodes.exists_odd_median'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.exists_odd_median
+
+#check ProjectiveCodes.volume_hyperplane
+/-- info: 'ProjectiveCodes.volume_hyperplane'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.volume_hyperplane
+
+#check ProjectiveCodes.remark_6_2_remark_6_1
+/-- info: 'ProjectiveCodes.remark_6_2_remark_6_1'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.remark_6_2_remark_6_1
+
 #check ProjectiveCodes.remark_4_2_circle
 /-- info: 'ProjectiveCodes.remark_4_2_circle' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/

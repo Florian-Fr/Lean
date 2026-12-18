@@ -445,6 +445,48 @@ a guard that it depends only on the axioms `propext`, `Classical.choice` and
 #guard_msgs (whitespace := lax) in
 #print axioms TopBounds.Grassmannian.exists_power_ne_zero
 
+#check @TopBounds.Grassmannian.power_ne_zero_max
+/-- info: 'TopBounds.Grassmannian.power_ne_zero_max' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.Grassmannian.power_ne_zero_max
+
+#check @TopBounds.Grassmannian.ht_lines
+/-- info: 'TopBounds.Grassmannian.ht_lines' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.Grassmannian.ht_lines
+
+#check @TopBounds.Grassmannian.ht_hyperplanes
+/-- info: 'TopBounds.Grassmannian.ht_hyperplanes' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.Grassmannian.ht_hyperplanes
+
+#check @TopBounds.Grassmannian.ht_fullRank
+/-- info: 'TopBounds.Grassmannian.ht_fullRank' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.Grassmannian.ht_fullRank
+
+#check @TopBounds.Grassmannian.ht_two_four
+/-- info: 'TopBounds.Grassmannian.ht_two_four' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.Grassmannian.ht_two_four
+
+#check @TopBounds.Grassmannian.ht_two_eight
+/-- info: 'TopBounds.Grassmannian.ht_two_eight' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.Grassmannian.ht_two_eight
+
+#check @TopBounds.Grassmannian.ht_six_eight
+/-- info: 'TopBounds.Grassmannian.ht_six_eight' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.Grassmannian.ht_six_eight
+
 -- hom-complex.chromatic (partial)
 
 #check @TopBounds.HomComplex.le_chromaticNumber_of_heightGE

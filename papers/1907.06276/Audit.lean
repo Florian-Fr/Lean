@@ -180,6 +180,36 @@ each. -/
 #guard_msgs (whitespace := lax) in
 #print axioms ThickeningsOrbitopes.corollary_12_le_two
 
+#check ThickeningsOrbitopes.isCircleForm_rakedPoly
+/-- info: 'ThickeningsOrbitopes.isCircleForm_rakedPoly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.isCircleForm_rakedPoly
+
+#check ThickeningsOrbitopes.dist_le_of_rakedPoly_max
+/-- info: 'ThickeningsOrbitopes.dist_le_of_rakedPoly_max' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.dist_le_of_rakedPoly_max
+
+#check ThickeningsOrbitopes.card_le_of_rakedPoly_max
+/-- info: 'ThickeningsOrbitopes.card_le_of_rakedPoly_max' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.card_le_of_rakedPoly_max
+
+#check ThickeningsOrbitopes.affineIndepOn_symTrigMoment
+/-- info: 'ThickeningsOrbitopes.affineIndepOn_symTrigMoment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.affineIndepOn_symTrigMoment
+
+#check ThickeningsOrbitopes.exists_finset_rakedPoly_max
+/-- info: 'ThickeningsOrbitopes.exists_finset_rakedPoly_max' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.exists_finset_rakedPoly_max
+
+#check ThickeningsOrbitopes.corollary_12
+/-- info: 'ThickeningsOrbitopes.corollary_12' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.corollary_12
+
 #check ThickeningsOrbitopes.mem_frontier_orbitope_iff
 /-- info: 'ThickeningsOrbitopes.mem_frontier_orbitope_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -353,6 +383,46 @@ each. -/
 /-- info: 'ThickeningsOrbitopes.theorem_23_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ThickeningsOrbitopes.theorem_23_two
+
+#check ThickeningsOrbitopes.smExt_iota_of_mem_frontier
+/-- info: 'ThickeningsOrbitopes.smExt_iota_of_mem_frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.smExt_iota_of_mem_frontier
+
+#check ThickeningsOrbitopes.iota_smExt_of_mem_frontier
+/-- info: 'ThickeningsOrbitopes.iota_smExt_of_mem_frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.iota_smExt_of_mem_frontier
+
+#check ThickeningsOrbitopes.card_support_le_of_mem_frontier
+/-- info: 'ThickeningsOrbitopes.card_support_le_of_mem_frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.card_support_le_of_mem_frontier
+
+#check ThickeningsOrbitopes.isCompact_boundaryLaws
+/-- info: 'ThickeningsOrbitopes.isCompact_boundaryLaws' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.isCompact_boundaryLaws
+
+#check ThickeningsOrbitopes.continuousOn_iota
+/-- info: 'ThickeningsOrbitopes.continuousOn_iota' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.continuousOn_iota
+
+#check ThickeningsOrbitopes.lemma_20
+/-- info: 'ThickeningsOrbitopes.lemma_20' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.lemma_20
+
+#check ThickeningsOrbitopes.corollary_21
+/-- info: 'ThickeningsOrbitopes.corollary_21' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.corollary_21
+
+#check ThickeningsOrbitopes.theorem_23
+/-- info: 'ThickeningsOrbitopes.theorem_23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ThickeningsOrbitopes.theorem_23
 
 #check ThickeningsOrbitopes.proposition_28
 /-- info: 'ThickeningsOrbitopes.proposition_28' depends on axioms: [propext, Classical.choice, Quot.sound] -/

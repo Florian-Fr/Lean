@@ -19,9 +19,10 @@ permutation `σ` of `Fin k` (the position `t` holds the column `σ t`), indices 
 `wkAct` (`ε_r = Wk.flip r` negates the column `r`, `π = Wk.perm π` moves the column `r` to `π r`).
 The join `X_{d,k}` is the unit sphere `joinSphere d k`, with `λ_i = |x_i|²`.
 
-The regular CW structure (Proposition 3.7 and the CW part of Theorem 3.11) and the cellular
-boundary formulas of Example 3.12 are not formalized; the dimension of a stratum `D^S_I(σ)` is
-`cellDim σ I S = dim C^S_I(σ) − 1`, with `dim` the dimension of the linear span.
+The regular CW structure (Proposition 3.7 and the CW part of Theorem 3.11) is in
+`HyperplaneEOT.StrataCW`; the cellular boundary formulas of Example 3.12 are not formalized. The
+dimension of a stratum `D^S_I(σ)` is `cellDim σ I S = dim C^S_I(σ) − 1`, with `dim` the dimension
+of the linear span.
 -/
 
 noncomputable section

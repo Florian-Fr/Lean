@@ -483,3 +483,51 @@ info: 'FairSplittings.theorem_6_5_restrict' depends on axioms:
 -/
 #guard_msgs in
 #print axioms FairSplittings.theorem_6_5_restrict
+
+#check FairSplittings.theorem_5_2
+/--
+info: 'FairSplittings.theorem_5_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_5_2
+
+#check FairSplittings.theorem_5_4
+/--
+info: 'FairSplittings.theorem_5_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.theorem_5_4
+
+#check FairSplittings.amConjectureExact_two
+/--
+info: 'FairSplittings.amConjectureExact_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.amConjectureExact_two
+
+#check FairSplittings.amConjectureExact_mul
+/--
+info: 'FairSplittings.amConjectureExact_mul' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.amConjectureExact_mul
+
+#check FairSplittings.amConjectureExact_two_pow
+/--
+info: 'FairSplittings.amConjectureExact_two_pow' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.amConjectureExact_two_pow
+
+#check FairSplittings.amConjecture_two_pow
+/--
+info: 'FairSplittings.amConjecture_two_pow' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FairSplittings.amConjecture_two_pow

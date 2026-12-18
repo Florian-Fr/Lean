@@ -6,15 +6,21 @@
 The formalization covers Section 3 (Lemmas 3.6, 3.7, 3.9, Remark 3.8, the thickening properties of
 Vietoris–Rips and Čech thickenings and the conventions for scale `0`), Remark 4.3 (with an
 additional hypothesis for the homotopy equivalence, see "Differences from the paper"), Remark 5.1,
-Lemma 5.2, Proposition 5.3 for scales `0 < r ≤ π/2` (geodesic metric) and `0 < r ≤ √2` (Euclidean
-metric), and for the circle `S¹` in all three clauses, Theorem 5.4 for `n = 1` (see "Differences
-from the paper") with Remark 5.5, Section 6 apart from the corollaries that rest on cited theorems
-(Propositions 6.1–6.3, 6.6, Corollaries 6.4, 6.10, Remarks 6.5, 6.7), Main Theorem (1)–(3), Lemma
-A.1, Remark A.2, the inequality `≤` of Lemma A.3, Lemma B.1, Examples C.1, C.2, the thickening half
-of Example C.3 and Theorems D.1, D.2; for Lemma A.3 an example shows that the two sides can differ
+Lemma 5.2, Proposition 5.3 and Theorem 5.4 for every `n` in both metrics (with a different proof
+of Proposition 5.3, see "Differences from the paper"), Remark 5.5, the reduced homology shift
+and several rotation-quotient homology computations in Remark 5.6, Section 6 apart from the
+corollaries that rest on cited theorems (Propositions 6.1–6.3, 6.6, Corollaries 6.4, 6.10, Remarks
+6.5, 6.7), reconstruction from approximating spaces for Corollary 6.8, the interleaving bound
+on totally bounded spaces and bottleneck bound in every degree on finite nonempty spaces for Corollary 6.13, Main Theorem (1)–(3),
+Lemma A.1, Remark A.2, the inequality
+`≤` of Lemma A.3, Lemma B.1, Examples C.1 and C.2 at the critical scale, both
+Rips results in Example C.3, and Theorems D.1 and D.2. For Lemma A.3 an example
+shows that the two sides can differ
 (see "Differences from the paper"). Proposition 6.3 and Corollary 6.4 are stated for complexes
 containing all short edges, which covers the Vietoris–Rips and Čech complexes (see "Differences
-from the paper"). The remaining results are listed under "Not formalized".
+from the paper"). Section 4 also includes Karcher reconstruction for proper CAT(0) spaces and for complete
+Riemannian manifolds under explicit sufficient scale bounds. The remaining results are listed
+under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -38,19 +44,48 @@ machine-readable form.
 | Lemma 3.9 | `lemma_3_9`, `lemma_3_9_dist_le` | [`Basic.lean`](MetricReconstruction/Basic.lean) |
 | Remark 4.3, continuity of the Karcher mean map | `remark_4_3_continuous` | [`Frechet.lean`](MetricReconstruction/Frechet.lean) |
 | Remark 4.3, homotopy equivalence | `remark_4_3_le`, `remark_4_3_lt` | [`Frechet.lean`](MetricReconstruction/Frechet.lean) |
+| Section 4, existence of Karcher means on proper metric spaces | `exists_karcherMinimizer` | [`KarcherEnergy.lean`](MetricReconstruction/KarcherEnergy.lean) |
+| Section 4, continuity and mean retraction on proper spaces | `continuous_karcherMean_of_proper`, `exists_karcher_homotopyEquiv_of_face` | [`KarcherReconstruction.lean`](MetricReconstruction/KarcherReconstruction.lean) |
+| Section 4, proper CAT(0) spaces, uniqueness and reconstruction | `existsUnique_karcherMean_of_catZero`, `vietorisRipsLt_karcher_of_catZero`, `vietorisRipsLe_karcher_of_catZero`, `cechLt_karcher_of_catZero`, `cechLe_karcher_of_catZero` | [`KarcherCATZero.lean`](MetricReconstruction/KarcherCATZero.lean) |
+| Section 4, radial localization on Riemannian manifolds | `mem_ball_of_karcherMinimizer_of_sectionalCurvatureLE` | [`KarcherRadial.lean`](MetricReconstruction/KarcherRadial.lean) |
+| Section 4, Riemannian reconstruction under sufficient scale bounds | `existsUnique_karcherMean_riemannian`, `karcherHomotopyEquiv_riemannian_vietorisRipsLt`, `karcherHomotopyEquiv_riemannian_vietorisRipsLe`, `karcherHomotopyEquiv_riemannian_cechLt`, `karcherHomotopyEquiv_riemannian_cechLe`, `karcherHomotopyEquiv_riemannian_ballCover`, `exists_karcherReconstruction_scale` | [`KarcherRiemannian.lean`](MetricReconstruction/KarcherRiemannian.lean) |
+| Section 4, strict Vietoris–Rips reconstruction below the convexity radius | `karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_support_diam_lt` | [`KarcherRipsReconstruction.lean`](MetricReconstruction/KarcherRipsReconstruction.lean) |
+| Section 4, closed Vietoris–Rips reconstruction below the convexity radius | `karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_lt_convexityRadius` | [`KarcherPrintedRanges.lean`](MetricReconstruction/KarcherPrintedRanges.lean) |
+| Section 4, Čech and ball-cover reconstruction when `3r/2 < ρ(M)` | `karcherHomotopyEquiv_riemannian_cechLt_of_half_triple_lt_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLe_of_half_triple_lt_convexityRadius`, `karcherHomotopyEquiv_riemannian_ballCover_of_half_triple_lt_convexityRadius` | [`KarcherPrintedRanges.lean`](MetricReconstruction/KarcherPrintedRanges.lean) |
+| Section 4, simultaneous endpoints of the Riemannian scale bounds for Vietoris–Rips, Čech and ball covers | `karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLt_of_half_triple_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLe_of_half_triple_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_ballCover_of_half_triple_le_convexityRadius` | [`KarcherEndpointRanges.lean`](MetricReconstruction/KarcherEndpointRanges.lean) |
+| Section 4, support-ball localization and uniqueness and Čech and ball-cover reconstruction when `r√κ ≤ π/3` and `3r/2 ≤ ρ(M)` | `mem_closedBall_of_karcherMinimizer_of_mul_le_pi_div_three`, `existsUnique_karcherMean_riemannian_closedBall_of_mul_le_pi_div_three`, `karcherHomotopyEquiv_riemannian_cechLt_of_mul_le_pi_div_three`, `karcherHomotopyEquiv_riemannian_cechLe_of_mul_le_pi_div_three`, `karcherHomotopyEquiv_riemannian_ballCover_of_mul_le_pi_div_three` | [`KarcherSupportRange.lean`](MetricReconstruction/KarcherSupportRange.lean) |
 | Remark 5.1 | `remark_5_1` | [`Examples.lean`](MetricReconstruction/Examples.lean) |
 | Lemma 5.2 | `lemma_5_2` | [`Euclidean.lean`](MetricReconstruction/Euclidean.lean) |
 | Section 5, Lipschitz maps to `ℝⁿ` | `lemma_5_2_lipschitzWith` | [`Euclidean.lean`](MetricReconstruction/Euclidean.lean) |
+| Proposition 5.3, geodesic metric, below the critical radius and open at the critical radius | `proposition_5_3_subcritical_le`, `proposition_5_3_through_critical_lt` | [`SphereReweight.lean`](MetricReconstruction/SphereReweight.lean) |
+| Proposition 5.3, geodesic metric, closed at the critical radius with `W` removed | `proposition_5_3_critical` | [`SphereCritical.lean`](MetricReconstruction/SphereCritical.lean) |
+| Proposition 5.3, chordal metric, all three clauses | `proposition_5_3_subcritical_chordal_le`, `proposition_5_3_through_critical_chordal_lt`, `proposition_5_3_critical_chordal` | [`SphereChordal.lean`](MetricReconstruction/SphereChordal.lean) |
 | Proposition 5.3, `0 < r ≤ π/2` | `proposition_5_3_le`, `proposition_5_3_lt` | [`Spheres.lean`](MetricReconstruction/Spheres.lean) |
 | Proposition 5.3, Euclidean metric, `0 < r ≤ √2` | `proposition_5_3_chordal_le`, `proposition_5_3_chordal_lt` | [`Spheres.lean`](MetricReconstruction/Spheres.lean) |
 | Proposition 5.3 for `S¹`, first two clauses | `proposition_5_3_circle_le`, `proposition_5_3_circle_lt` | [`Circle.lean`](MetricReconstruction/Circle.lean) |
 | Proposition 5.3 for `S¹`, third clause | `proposition_5_3_circle_critical` | [`Circle.lean`](MetricReconstruction/Circle.lean) |
 | Proposition 5.3 for `S¹`, Euclidean metric | `proposition_5_3_circle_chordal_le`, `proposition_5_3_circle_chordal_lt`, `proposition_5_3_circle_chordal_critical` | [`Circle.lean`](MetricReconstruction/Circle.lean) |
+| Theorem 5.4, `VR^m_≤(S^n; r_n) ≃ Σ^{n+1}(SO(n+1)/A_{n+2})`, both metrics | `theorem_5_4_geodesic`, `theorem_5_4_chordal` | [`Theorem54General.lean`](MetricReconstruction/Theorem54General.lean) |
 | Theorem 5.4 for `n = 1`, `VR^m_≤(S¹; r_1) ≃ S³` | `theorem_5_4_circle`, `theorem_5_4_circle_chordal` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean) |
 | Theorem 5.4 for `n = 1`, `VR^m_≤(S¹; r_1) ≃ Σ² SO(2)/A_3` | `theorem_5_4_circle_join`, `theorem_5_4_circle_chordal_join` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean) |
 | Remark 5.5, `SO(2)/A_3 ≅ S¹` | `orbitSpaceHomeomorph`, `remark_5_5_orbitSpace` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean) |
 | Remark 5.5, `S¹ ∗ S¹ ≅ S³` | `remark_5_5_join`, `TopComb.QuotientJoin.sphereHomeomorph` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean), [`SphereJoin.lean`](../../lib/TopComb/Spaces/SphereJoin.lean) |
 | Remark 5.5, `VR^m_≤(S¹; r_1) ≃ S³` | `theorem_5_4_circle`, `theorem_5_4_circle_chordal` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean) |
+| Remark 5.5, the adjunction model `S¹ ∪_h (D² × S¹)` with `h(x,y) = x` | `circleProjectionAttachmentHomeomorph`, `remark_5_5_circleProjectionAttachment` | [`CircleAdjunction.lean`](MetricReconstruction/CircleAdjunction.lean) |
+| Remark 5.6, `H₁(SU(2)/2T; ℤ) ≅ ℤ/3` for the binary tetrahedral subgroup `2T` | `commutator_binaryTetrahedralSubgroup`, `binaryTetrahedralFirstHomologyAddEquiv` | [`TetrahedralAbelianization.lean`](MetricReconstruction/TetrahedralAbelianization.lean), [`TetrahedralFirstHomology.lean`](MetricReconstruction/TetrahedralFirstHomology.lean) |
+| Remark 5.6, `SO(3)/A₄ ≅ SU(2)/2T` as spaces and `H₁(SO(3)/A₄; ℤ) ≅ ℤ/3` | `tetrahedralSpaceHomeomorph`, `tetrahedralRotationQuotientFirstHomologyAddEquiv` | [`TetrahedralQuotient.lean`](MetricReconstruction/TetrahedralQuotient.lean) |
+| Remark 5.6, reduced homology shift by `n + 1` in both metrics | `criticalGeodesicSphereReducedHomologyShiftIso`, `criticalChordalSphereReducedHomologyShiftIso` | [`JoinSphereHomology.lean`](MetricReconstruction/JoinSphereHomology.lean) |
+| Remark 5.6, `H₄ ≅ ℤ/3` for the critical two-sphere thickening in both metrics | `criticalGeodesicTwoSphereFourthHomologyAddEquiv`, `criticalChordalTwoSphereFourthHomologyAddEquiv` | [`JoinSphereHomology.lean`](MetricReconstruction/JoinSphereHomology.lean) |
+| Remark 5.6, `H₆ ≅ ℤ` for the critical two-sphere thickening in both metrics | `criticalGeodesicTwoSphereSixthHomologyLinearEquiv`, `criticalChordalTwoSphereSixthHomologyLinearEquiv` | [`TetrahedralHomology.lean`](MetricReconstruction/TetrahedralHomology.lean) |
+| Remark 5.6, vanishing in degree five and above degree six for the critical two-sphere thickening | `isZero_criticalGeodesicTwoSphereFifthHomology`, `isZero_criticalChordalTwoSphereFifthHomology`, `isZero_criticalGeodesicTwoSphereHomology_of_six_lt`, `isZero_criticalChordalTwoSphereHomology_of_six_lt` | [`TetrahedralHomology.lean`](MetricReconstruction/TetrahedralHomology.lean) |
+| Remark 5.6, integral homology vanishing above the dimension bound for every `n` | `isZero_rotationQuotientHomology_of_dim_lt`, `isZero_criticalGeodesicSphereHomology_of_dim_lt`, `isZero_criticalChordalSphereHomology_of_dim_lt` | [`RotationQuotientHomology.lean`](MetricReconstruction/RotationQuotientHomology.lean) |
+| Remark 5.6, rational homology comparison with `SO(n+1)` | `rotationQuotientRationalHomologyIso` | [`RotationQuotientHomology.lean`](MetricReconstruction/RotationQuotientHomology.lean) |
+| Remark 5.6 for `n ≥ 3`, vanishing of the quotient's `H₁` and the critical thickenings' `H_{n+2}` | `isZero_rotationQuotientFirstHomology`, `isZero_criticalGeodesicSphereHomology_shiftedFirst`, `isZero_criticalChordalSphereHomology_shiftedFirst` | [`RotationQuotientFirstHomology.lean`](MetricReconstruction/RotationQuotientFirstHomology.lean) |
+| Remark 5.6, the top integral homology of the quotient and its shift for `n ≥ 1` are `ℤ` | `rotationQuotientTopHomologyLinearEquiv`, `criticalGeodesicSphereTopHomologyLinearEquiv`, `criticalChordalSphereTopHomologyLinearEquiv` | [`RotationQuotientTopHomology.lean`](MetricReconstruction/RotationQuotientTopHomology.lean) |
+| Remark 5.6 for `n ≥ 2`, vanishing of the quotient's rational `H₂` and the critical thickenings' rational `H_{n+3}` | `isZero_rotationQuotientSecondRationalHomology`, `isZero_criticalGeodesicSphereRationalHomology_add_three`, `isZero_criticalChordalSphereRationalHomology_add_three` | [`RotationQuotientSecondHomology.lean`](MetricReconstruction/RotationQuotientSecondHomology.lean) |
+| Remark 5.6 for `n ≥ 2`, `(n+2)!` kills the corresponding integral groups | `factorial_nsmul_id_rotationQuotientSecondHomology_eq_zero`, `factorial_nsmul_id_criticalGeodesicSphereHomology_add_three_eq_zero`, `factorial_nsmul_id_criticalChordalSphereHomology_add_three_eq_zero` | [`RotationQuotientSecondHomology.lean`](MetricReconstruction/RotationQuotientSecondHomology.lean) |
+| Remark 5.6, integral homology one degree below the top | `isZero_rotationQuotientCodimensionOneHomology`, `isZero_criticalGeodesicSphereCodimensionOneHomology`, `isZero_criticalChordalSphereCodimensionOneHomology` | [`RotationQuotientIntegralCodimensionOne.lean`](MetricReconstruction/RotationQuotientIntegralCodimensionOne.lean) |
+| Remark 5.6, vanishing first and second integral cohomology of the rotation quotient for `n ≥ 3` | `isZero_rotationQuotientFirstCohomology`, `isZero_rotationQuotientSecondCohomology` | [`RotationQuotientIntegralCohomology.lean`](MetricReconstruction/RotationQuotientIntegralCohomology.lean) |
 | Section 6, the bijection `K → K^m` | `realization_bijective` | [`Realization.lean`](MetricReconstruction/Realization.lean) |
 | Proposition 6.1 | `proposition_6_1` | [`Realization.lean`](MetricReconstruction/Realization.lean) |
 | Proposition 6.2 | `proposition_6_2` | [`Realization.lean`](MetricReconstruction/Realization.lean) |
@@ -59,33 +94,50 @@ machine-readable form.
 | Remark 6.5, stars and their nerve | `iInter_vertexStar`, `vertexStar_nonempty_iff`, `nerve_vertexStar`, `contractibleSpace_vertexStar`, `remark_6_5` | [`Nerve.lean`](MetricReconstruction/Nerve.lean) |
 | Proposition 6.6 | `proposition_6_6` | [`Nerve.lean`](MetricReconstruction/Nerve.lean) |
 | Remark 6.7 | `remark_6_7` | [`Nerve.lean`](MetricReconstruction/Nerve.lean) |
+| Corollary 6.8, finite target, open and closed Rips thickenings | `finiteTarget_vietorisRips_thickening_reconstruction` | [`DiscreteReconstruction.lean`](MetricReconstruction/DiscreteReconstruction.lean) |
+| Corollary 6.8, an enclosing-radius estimate and a common neighbor for Rips faces under small distortion | `exists_small_circumcenter`, `exists_common_rips_neighbor_of_small_distortion` | [`LatschevSpecialCase.lean`](MetricReconstruction/LatschevSpecialCase.lean) |
+| Corollary 6.8, nested face centers and subdivision homotopy | `exists_nested_rips_face_centers`, `ripsSubdivision_centerMap_homotopic` | [`LatschevGeometry.lean`](MetricReconstruction/LatschevGeometry.lean), [`LatschevSubdivision.lean`](MetricReconstruction/LatschevSubdivision.lean) |
+| Corollary 6.8, sufficiently close finite approximants of a compact Riemannian manifold, both Rips conventions | `corollary_6_8_finiteApprox_of_ghDist`, `exists_finiteApprox_openClosedRips_reconstruction_scale` | [`LatschevFiniteScale.lean`](MetricReconstruction/LatschevFiniteScale.lean) |
+| Corollary 6.8, closed ordinary Rips reconstruction with arbitrary approximants and closed metric Rips reconstruction with discrete approximants | `closedRips_realization_reconstruction`, `discreteApprox_closedRips_thickening_reconstruction` | [`LatschevGeneral.lean`](MetricReconstruction/LatschevGeneral.lean) |
+| Corollary 6.8, open and closed Rips thickening reconstruction with arbitrary metric approximants | `metricApprox_openClosedRips_thickening_reconstruction`, `corollary_6_8_of_correspondenceEGHDist`, `corollary_6_8_of_ghDist`, `exists_openClosedRips_reconstruction_scale` | [`LatschevGeneralMetric.lean`](MetricReconstruction/LatschevGeneralMetric.lean) |
 | Corollary 6.10 | `corollary_6_10_vietorisRipsLt`, `corollary_6_10_vietorisRipsLe`, `corollary_6_10_cechLt`, `corollary_6_10_cechLe` | [`Persistence.lean`](MetricReconstruction/Persistence.lean) |
+| Interleaving bound for Corollary 6.13, `d_I ≤ 2 d_GH` for finite spaces, closed Rips thickenings | `vietorisRipsLe_thickening_interleavingDist_le` | [`Stability.lean`](MetricReconstruction/Stability.lean) |
+| Corollary 6.13, interleaving bound and q-tameness for closed Rips thickenings of totally bounded spaces | `vietorisRipsLe_thickening_interleavingDist_le_of_totallyBounded`, `vietorisRipsLe_thickening_interleavingDist_le_ghDist`, `finiteDimensional_range_vietorisRipsLe_thickening_map` | [`ThickeningStability.lean`](MetricReconstruction/ThickeningStability.lean) |
+| Corollary 6.13, finite critical-scale indexing and interval decomposition | `vietorisRipsLe_persistentHomologyIso_finiteIndex`, `finitePersistence_existsBarcode` | [`PersistenceFiniteFiltration.lean`](MetricReconstruction/PersistenceFiniteFiltration.lean), [`PersistenceDecomposition.lean`](MetricReconstruction/PersistenceDecomposition.lean) |
+| Corollary 6.13, induced matching for injective barcode morphisms with shifted image containment | `exists_inducedMatching_of_injective_barModule` | [`PersistenceInterleavingMatching.lean`](MetricReconstruction/PersistenceInterleavingMatching.lean) |
+| Corollary 6.13, finite barcode of closed Rips thickening homology, with finite deaths in positive degrees | `vietorisRipsLe_thickening_existsBarcode`, `vietorisRipsLe_thickening_existsBarcode_finiteDeaths` | [`PersistenceRipsBarcode.lean`](MetricReconstruction/PersistenceRipsBarcode.lean) |
+| Corollary 6.13, interleaving-to-bottleneck bound for finite barcodes with finite deaths | `persistenceBottleneckDistance_le_interleavingDist` | [`PersistenceBottleneck.lean`](MetricReconstruction/PersistenceBottleneck.lean) |
+| Corollary 6.13 in positive degrees for finite nonempty spaces and closed Rips thickenings | `corollary_6_13_finite_positiveDegree`, `vietorisRipsLe_thickening_bottleneckDistance_le` | [`RipsBottleneck.lean`](MetricReconstruction/RipsBottleneck.lean) |
+| Corollary 6.13 in degree zero for finite nonempty spaces and closed Rips thickenings | `corollary_6_13_degreeZero`, `ripsDegreeZero_alive_card`, `epi_ripsDegreeZero_map` | [`Bottleneck.lean`](MetricReconstruction/Bottleneck.lean) |
 | Lemma A.1 | `lemma_A_1_vietorisRipsLe`, `lemma_A_1_vietorisRipsLt`, `lemma_A_1_cechLe`, `lemma_A_1_cechLt` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
 | Remark A.2 | `remark_A_2_le`, `remark_A_2_lt` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
 | Lemma A.3, the inequality `≤` | `lemma_A_3_le` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
 | Lemma B.1 | `lemma_B_1_vietorisRipsLt`, `lemma_B_1_vietorisRipsLe`, `lemma_B_1_cechLt`, `lemma_B_1_cechLe` | [`Crushing.lean`](MetricReconstruction/Crushing.lean) |
 | Example C.1 | `exampleC1Crushing_boundedSpeed`, `example_C_1` | [`CrushingExamples.lean`](MetricReconstruction/CrushingExamples.lean) |
 | Example C.2 | `exampleC2Crushing_boundedSpeed`, `example_C_2` | [`CrushingExamples.lean`](MetricReconstruction/CrushingExamples.lean) |
+| Examples C.1 and C.2, ordinary closed Rips `H₁` is free abelian of continuum rank at scale `1` | `exampleC1OrdinaryRipsFirstHomology`, `exampleC2OrdinaryRipsFirstHomology`, `exampleC1OrdinaryRipsFirstHomology_rank`, `exampleC2OrdinaryRipsFirstHomology_rank` | [`OrdinaryRipsC1.lean`](MetricReconstruction/OrdinaryRipsC1.lean), [`OrdinaryRipsC2.lean`](MetricReconstruction/OrdinaryRipsC2.lean) |
+| Examples C.1 and C.2, ordinary closed Rips homology vanishes above degree one at scale `1` | `isZero_exampleC1OrdinaryRipsHigherHomology`, `isZero_exampleC2OrdinaryRipsHigherHomology` | [`OrdinaryRipsC1.lean`](MetricReconstruction/OrdinaryRipsC1.lean), [`OrdinaryRipsC2.lean`](MetricReconstruction/OrdinaryRipsC2.lean) |
 | Example C.3, `VR^m_≤(S¹; 1/3) ≃ S³` (see "Definitions") | `theorem_5_4_circle` | [`Theorem54.lean`](MetricReconstruction/Theorem54.lean) |
+| Example C.3, finite orbit sample wedges and vanishing outside degree two in positive degrees for the whole circle | `ordinaryRips_circleOrbitSample_homotopyEquiv`, `simplyConnectedSpace_criticalCircleRips`, `isZero_criticalCircleRipsHomology` | [`OrdinaryRipsC3.lean`](MetricReconstruction/OrdinaryRipsC3.lean) |
+| Example C.3, ordinary closed Rips complex at the critical scale has the homotopy type of a wedge of continuum many two-spheres | `criticalCircleRipsSecondHomologyLinearEquiv`, `criticalCircleRipsSecondHomology_rank`, `exampleC3OrdinaryRipsHomotopyEquiv` | [`OrdinaryRipsCircleHomology.lean`](MetricReconstruction/OrdinaryRipsCircleHomology.lean), [`OrdinaryRipsCircleWedge.lean`](MetricReconstruction/OrdinaryRipsCircleWedge.lean) |
+| Example C.3, the ordinary realization and metric thickening have distinct homotopy types | `exampleC3_not_homotopyEquiv_thickening` | [`OrdinaryRipsCircleWedge.lean`](MetricReconstruction/OrdinaryRipsCircleWedge.lean) |
 | Examples C.1, C.2, the thickenings of two points at distance `1` | `twoPoint_homeomorph`, `twoPoint_contractibleSpace` | [`CrushingExamples.lean`](MetricReconstruction/CrushingExamples.lean) |
 | Section D, the skeleta `S_n(K^m)` are closed | `isClosed_skeleton` | [`Completeness.lean`](MetricReconstruction/Completeness.lean) |
 | Theorem D.1 | `theorem_D_1` | [`Completeness.lean`](MetricReconstruction/Completeness.lean) |
 | Theorem D.2 | `theorem_D_2` | [`Completeness.lean`](MetricReconstruction/Completeness.lean) |
 
-**Not formalized:** Proposition 5.3 for `n ≥ 2`, `π/2 < r < r_n` and in the two clauses at `r_n`
-(and the corresponding Euclidean scales), where the straight-line homotopy from `μ` to `δ_{πf(μ)}`
-can leave `VR^m(S^n; r)` (three points on `S²` at mutual angle 109° with masses 0.49, 0.49, 0.02),
-so that the cited step from [AM] needs additional details there; Lemma 4.1, Theorems 4.2 and 4.4 and
-Main Theorem (4), which need Karcher means on Riemannian manifolds with sectional curvature bounds;
-Theorem 5.4 for `n ≥ 2`, whose proof rests on the third clause of Proposition 5.3 at `r_n` for
-`n ≥ 2` (`πf : VR^m_≤(S^n; r_n) ∖ W → S^n` is a homotopy equivalence), which is not formalized;
-Remark 5.6, which computes the homology of `VR^m_≤(S^n; r_n)` from Theorem 5.4 for all `n` and the
-homology of `SO(n+1)/A_{n+2}`; the adjunction-space description `S¹ ∪_h (D² × S¹)` in Remark
-5.5, which belongs to the printed proof of Theorem 5.4; Corollaries 6.8 and 6.13, which rest on the
-cited theorems of Latschev and of Chazal, de Silva and Oudot; Remarks 3.2–3.4 and 6.11 and the
-paragraph on configuration spaces in Section 3, which quote results from the literature, as do the
-statements on the homology of `VR_≤(X; r)` in Examples C.1 and C.2 and the statement
-`VR_≤(S¹; 1/3) ≃ ⋁^𝔠 S²` in Example C.3; Conjectures 5.7, 6.9, 6.12 and 6.14, which are open.
+The reduced integral homology of the critical two-sphere thickening is `ℤ/3` in degree
+four and `ℤ` in degree six. It vanishes in all other degrees.
+
+**Not formalized**
+
+The full Karcher mean scale ranges of Lemma 4.1, Theorems 4.2 and 4.4, and Main Theorem (4)
+remain open. For Remark 5.6 the remaining integral rotation-quotient groups have degrees
+`2 ≤ j < (n+1).choose 2 - 1` for `n ≥ 3`. Corollary 6.8 uses geometric hypotheses on the
+compact manifold, and the extension of the bottleneck bound of Corollary 6.13 to general
+q-tame diagrams remains open. Remarks 3.2–3.4 and 6.11 and the paragraph on configuration
+spaces in Section 3 quote results from the literature. Conjectures 5.7, 6.9, 6.12 and 6.14
+remain open.
 
 ## Definitions
 
@@ -112,7 +164,7 @@ statements on the homology of `VR_≤(X; r)` in Examples C.1 and C.2 and the sta
 | filtrations `K(−)` and `K^m(−)` | `realizationFunctor`, `thickeningFunctor` | [`Persistence.lean`](MetricReconstruction/Persistence.lean) |
 | Vietoris–Rips and Čech filtrations | `vietorisRipsLtFiltration`, `vietorisRipsLeFiltration`, `cechLtFiltration`, `cechLeFiltration` | [`Persistence.lean`](MetricReconstruction/Persistence.lean) |
 | Karcher mean of a law | `TauCeti.IsFrechetBarycenter 2` | [`Basic.lean`](https://github.com/TauCetiProject/TauCeti/blob/d91980bd/TauCeti/MeasureTheory/Measure/FrechetMean/Basic.lean) |
-| the function `y ↦ ∫ d(y, x)² dμ(x)` | `karcherFun` | [`Frechet.lean`](MetricReconstruction/Frechet.lean) |
+| the function `y ↦ ∫ d(y, x)² dμ(x)` | `karcherFun` | [`KarcherEnergy.lean`](MetricReconstruction/KarcherEnergy.lean) |
 | `S^n` with the geodesic metric | `TopComb.Discontinuity.AngSphere` | [`AngularSphere.lean`](../../lib/TopComb/Discontinuity/AngularSphere.lean) |
 | `S^n` with the Euclidean metric | `Metric.sphere (0 : E) 1` | Mathlib |
 | the map `f : VR^m(S^n; r) → ℝ^{n+1}` | `sphereMean` | [`Spheres.lean`](MetricReconstruction/Spheres.lean) |
@@ -173,6 +225,18 @@ of any category with homology. A crushing (Hausmann) is a continuous map `F : X 
 the properties (i), (ii) of Section B. In Examples C.1 and C.2, `S^0` is `Bool` with the discrete
 topology, `ℝ²` is `EuclideanSpace ℝ (Fin 2)` and `ℝ³` with the `ℓ¹` metric is
 `PiLp 1 (fun _ : Fin 3 => ℝ)`. "Without isolated points" is `(𝓝[≠] x).NeBot` for every `x`.
+
+For Theorem 5.4, the iterated suspension is the join with `S^n`. The subgroup
+`RegularFrame.simplexRotationGroup` is the image of Mathlib's alternating group under
+`RegularFrame.alternatingRotation`, its action by rotations on the reference regular simplex.
+The representation is injective. The space `RegularFrame.SimplexRotationQuotient` uses
+right multiplication on `SO(n+1)` for the equivalence relation. Group inversion identifies
+this quotient with the left-multiplication convention. The homeomorphism
+`RegularFrame.simplexModuliHomeomorph` identifies the quotient with the uniform regular
+simplex laws. The disk attachment uses disks of half the simplex inradius. Their boundaries
+attach to the superlevel set of the barycenter norm, which is homotopy equivalent to the sphere
+via the normalized barycenter.
+
 For the circle, `E` is two-dimensional and `r_1 = 2π/3` (Euclidean metric: `√3`). A regular
 triangle is a set of three points at mutual distance `r_1`, and `W` is the set of laws of
 `VR^m_≤(S¹; r_1)` whose support is a regular triangle; `VR^m_≤(S¹; r_1) ∖ W` is the subtype of the
@@ -201,6 +265,18 @@ says that `H(μ, t) = (1 − t)μ + t f(μ)` lies in `K^m`. The estimate of its 
 `d((1 − t)μ + tν, (1 − t')μ' + t'ν') ≤ max {d(μ, μ'), d(ν, ν')} + |t' − t| d(μ', ν')`, is
 `lemma_3_9_dist_le` for all finitely supported laws. This version is confirmed by the author.
 
+**Small Riemannian scales.** The reconstruction results for complete Riemannian manifolds use
+a positive upper sectional-curvature bound `κ`. For Vietoris–Rips thickenings they assume
+`r ≤ ρ(M)` and `r√κ ≤ π/4`, where `ρ(M)` is the convexity radius. The Čech and ball-cover results
+assume `3r/2 ≤ ρ(M)` and `r√κ ≤ π/3`, with `r` the upper bound on the radii for ball covers.
+
+**Approximation in Corollary 6.8.** For a compact Riemannian manifold with positive upper
+sectional-curvature bound `κ`, the scale-specific statement uses `0 < r`, `3r < ρ(M)`, and
+`2r√κ ≤ 1/2`. At each such scale one threshold in the extended correspondence
+Gromov–Hausdorff distance works for both open and closed Rips thickenings of arbitrary
+metric approximants. The ordinary Gromov–Hausdorff distance statement covers nonempty
+compact spaces.
+
 **Remark 4.3.** The remark concludes that the Karcher mean map `g : VR^m(X; r) → X` is a homotopy
 equivalence when every law has a unique Karcher mean, "by the same proof as that of Theorem 4.2".
 `remark_4_3_le` and `remark_4_3_lt` assume in addition that the Karcher mean of each law lies
@@ -208,23 +284,23 @@ within distance `r` (respectively `< r`) of every point of its support. This is 
 the proof of Theorem 4.2 uses, where it holds under the hypotheses (i) and (ii) of Section 4. This
 version is confirmed by the author.
 
-**Proposition 5.3.** The paper states the proposition for `0 < r < r_n`, for `VR^m_<(S^n; r_n)` and
-for `VR^m_≤(S^n; r_n) ∖ W`, with the Euclidean or the geodesic metric. For all `n`,
-`proposition_5_3_le` and `proposition_5_3_lt` give the homotopy equivalence `πf`, with homotopy
-inverse the Dirac embedding, for the geodesic metric and `0 < r ≤ π/2`, for both conventions;
-`proposition_5_3_chordal_le` and `proposition_5_3_chordal_lt` give it for the Euclidean metric and
-`0 < r ≤ √2`, the same range of angles. For `n = 1` the statements `proposition_5_3_circle_le`,
-`proposition_5_3_circle_lt` and `proposition_5_3_circle_critical`, and their Euclidean versions,
-give all three clauses. The remaining cases, for `n ≥ 2`, are listed under "Not formalized". For
-`n ≥ 2` this restriction is confirmed by the author. The statements are for the unit sphere of any
-finite-dimensional real inner product space of positive dimension, of dimension two for the
-circle.
+**Proposition 5.3.** The theorems use the unit sphere in a finite-dimensional real inner product
+space of positive dimension. At the critical radius, `regularSimplexLaws` is the set `W` of laws
+whose support is the full vertex set of an inscribed regular simplex. The proof differs from the
+printed one. The paper deforms `μ` to `δ_{πf(μ)}` along the straight line, citing Adams and Mirth;
+for `n ≥ 2` and scales above `π/2` the segment can leave `VR^m(S^n; r)` (three points on `S²` with
+pairwise inner products `−1/4` and masses `12/25, 12/25, 1/25`), so the proof here first
+multiplies each mass by the positive part of the inner product of its point with the mean,
+renormalizes, and then moves to `δ_{πf(μ)}`. The deformation commutes with all orthogonal maps.
+This route is confirmed by the author.
 
-**Theorem 5.4.** The paper states the theorem for all `n ≥ 1`. `theorem_5_4_circle` and
-`theorem_5_4_circle_chordal` give it for `n = 1` with the target `S³`, as Remark 5.5 evaluates it,
-and `theorem_5_4_circle_join` and `theorem_5_4_circle_chordal_join` with the printed target
-`Σ² SO(2)/A_3`, for the geodesic and the Euclidean metric. The cases `n ≥ 2` are listed under "Not
-formalized". This restriction is confirmed by the author.
+**Theorem 5.4.** The `(n + 1)`-fold suspension `Σ^{n+1}(SO(n+1)/A_{n+2})` is the join
+`S^n ∗ SO(n+1)/A_{n+2}` (`QuotientJoin`), as for `n = 1`. The quotient
+`RegularFrame.SimplexRotationQuotient n` is taken for right multiplication by the alternating
+group acting on the vertices of a reference regular simplex; inversion identifies it with the
+quotient for left multiplication. The proof attaches disks of half the inradius of each regular
+simplex in place of the whole simplices, which keeps the attached disks disjoint. These
+conventions are confirmed by the author.
 
 **Proposition 6.3 and Corollary 6.4.** The paper assumes that `K^m` is a metric `r`-thickening.
 `proposition_6_3` and `corollary_6_4` assume in addition that, for some `ε > 0`, every two points
@@ -269,8 +345,20 @@ formal proof supplies the details of the choice of the support points `y_j`.
 
 ## Beyond the paper
 
+**Proper CAT(0) spaces.** Strong convexity of squared distance along geodesics gives the
+variance inequality `F_μ(y) + d(y, z)² ≤ F_μ(z)` at a mean `y`. A finite law has a mean by
+properness, and the inequality gives uniqueness and containment in every open or closed ball
+containing the support. Consequently the Dirac embedding and the mean give a homotopy
+equivalence for both Vietoris–Rips and Čech conventions at every positive scale.
+
+**Covers by balls of varying radii.** The metric thickening uses finite subsets of one ball
+of the cover as faces. The sufficient curvature and convexity bounds may be imposed at a common
+upper bound on all the radii. Under those hypotheses the mean and the Dirac embedding are
+homotopy inverses.
+
 | Result | Lean | File |
 | --- | --- | --- |
+| The critical geodesic Vietoris–Rips metric thickening of `S^n` is `(n + 1)`-connected | `isConnBelow_criticalGeodesicThickening` | [`CriticalConnectivity.lean`](MetricReconstruction/CriticalConnectivity.lean) |
 | Lemma A.1 for any complexes whose laws are within `r` of a Dirac mass | `correspondenceEGHDist_complexThickening_le` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
 | `d_GH` of two points and a shorter interval | `correspondenceEGHDist_twoPoint_interval` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
 | Lemma A.3: `d_GH(X, Y) = 1/3` and `d_GH(VR^m(X; ∞), VR^m(Y; ∞)) ≤ 1/4` for `X = {0, 1}`, `Y = {0, 1/3, 2/3, 1}` | `lemma_A_3_example`, `lemma_A_3_example_lt`, `not_forall_correspondenceEGHDist_le_finiteProbability` | [`LemmaA3Example.lean`](MetricReconstruction/LemmaA3Example.lean) |
@@ -366,15 +454,88 @@ and replays the library modules written for this paper, `MetricThickening/Mass.l
 MetricReconstruction.lean                   root module; imports the files below
 MetricReconstruction/Basic.lean             Lemmas 3.6, 3.7, 3.9, thickenings, Main Theorem (1)
 MetricReconstruction/Frechet.lean           Remark 4.3
+MetricReconstruction/KarcherEnergy.lean     Finite-law energy, existence, and localization
+MetricReconstruction/KarcherLocalization.lean Measure-theoretic Karcher mean wrappers
+MetricReconstruction/KarcherReconstruction.lean Continuity and reconstruction on proper spaces
+MetricReconstruction/KarcherCATZero.lean    Reconstruction on proper CAT(0) spaces
+MetricReconstruction/KarcherRadial.lean     Riemannian localization by radial descent
+MetricReconstruction/KarcherRiemannian.lean Riemannian reconstruction and ball covers
+MetricReconstruction/KarcherRipsRadial.lean  Localization using the support diameter
+MetricReconstruction/KarcherRipsReconstruction.lean Strict Vietoris–Rips reconstruction
+MetricReconstruction/KarcherPrintedRanges.lean  Riemannian scale bounds for closed Rips, Čech and ball covers
+MetricReconstruction/KarcherEndpointRanges.lean  Reconstruction at the endpoint scale bounds
+MetricReconstruction/KarcherSupportRange.lean  Čech and ball-cover reconstruction up to the π/3 curvature scale
 MetricReconstruction/Examples.lean          Remarks 3.8, 5.1
 MetricReconstruction/Euclidean.lean         Lemma 5.2 and Lipschitz maps to ℝⁿ
 MetricReconstruction/Spheres.lean           Proposition 5.3 for r ≤ π/2 and the Euclidean metric
 MetricReconstruction/Circle.lean            Proposition 5.3 for the circle
+MetricReconstruction/Reweight.lean          Normalized reweighting of finite laws
+MetricReconstruction/FinitePartitionIntegration.lean  Integration of finite partitions of unity
+MetricReconstruction/ThickeningHomotopy.lean  Homotopies obtained by mixing laws with a common face
+MetricReconstruction/SphereReweight.lean    Proposition 5.3 below the critical radius and open at it
+MetricReconstruction/SphereCritical.lean    Proposition 5.3 on the geodesic critical complement
+MetricReconstruction/SphereChordal.lean     Proposition 5.3 for the chordal metric
+MetricReconstruction/CriticalMean.lean      Inradius and mean estimates at the critical radius
+MetricReconstruction/CriticalDisks.lean     The disk family over the simplex parameter space
+MetricReconstruction/CriticalOuter.lean     Retraction of the barycenter superlevel set
+MetricReconstruction/DiskJoin.lean          The join as a pushout along a sphere projection
+MetricReconstruction/CriticalJoin.lean      The critical thickening as a join
+MetricReconstruction/SimplexFrames.lean     Linear isometries between labeled regular simplices
+MetricReconstruction/SimplexRotations.lean  The alternating subgroup of the rotation group
+MetricReconstruction/SimplexModuli.lean     The homeomorphism from the rotation quotient
+MetricReconstruction/Theorem54General.lean  Theorem 5.4 for both metrics
 MetricReconstruction/Theorem54.lean         Theorem 5.4 for the circle, Remark 5.5
+MetricReconstruction/CircleAdjunction.lean  Solid-torus attachment in Remark 5.5
+MetricReconstruction/TetrahedralAbelianization.lean  Abelianization of the binary tetrahedral group
+MetricReconstruction/TetrahedralFirstHomology.lean  H₁ of the binary tetrahedral spherical space form
+MetricReconstruction/TetrahedralQuotient.lean  Identification of the tetrahedral rotation quotient
+MetricReconstruction/JoinSphereHomology.lean  Reduced homology shift and H₄ at the critical two-sphere scale
+MetricReconstruction/TetrahedralHomology.lean  Remaining integral homology groups at the critical two-sphere scale
+MetricReconstruction/RotationQuotientHomology.lean  Dimension bounds and rational homology of rotation quotients
+MetricReconstruction/RotationQuotientFirstHomology.lean  First integral homology in dimensions n ≥ 3
+MetricReconstruction/RotationQuotientTopHomology.lean  Top integral homology and the shifts
+MetricReconstruction/RotationQuotientSecondHomology.lean  Second rational homology vanishing
+MetricReconstruction/RotationQuotientIntegralCodimensionOne.lean  Integral and rational homology one degree below the top
+MetricReconstruction/RotationQuotientIntegralCohomology.lean  The first two integral cohomology groups
+MetricReconstruction/CriticalConnectivity.lean  Connectivity of the critical geodesic thickening
 MetricReconstruction/Realization.lean       Propositions 6.1, 6.2
 MetricReconstruction/LocallyFinite.lean     Proposition 6.3, Corollary 6.4, Main Theorem (2)
 MetricReconstruction/Nerve.lean             Remarks 6.5, 6.7, Proposition 6.6, Main Theorem (3)
+MetricReconstruction/DiscreteReconstruction.lean  Corollary 6.8 for finite targets
+MetricReconstruction/LatschevSpecialCase.lean  Enclosing radius and common Rips neighbors
+MetricReconstruction/LatschevGeometry.lean  Circumcenters and nested Rips faces
+MetricReconstruction/LatschevSubdivision.lean  Subdivision homotopy from nested centers
+MetricReconstruction/LatschevFinite.lean    Reconstruction for finite closed Rips approximants
+MetricReconstruction/LatschevFiniteScale.lean  Finite approximation in both conventions using Gromov–Hausdorff distance
+MetricReconstruction/LatschevGeneralRealization.lean  Homotopies on weak realizations and comparison on discrete metric spaces
+MetricReconstruction/LatschevGeneralSubdivision.lean  Subdivision homotopies on arbitrary vertex sets
+MetricReconstruction/LatschevGeneral.lean  Closed ordinary Rips reconstruction
+MetricReconstruction/LatschevGeneralMetric.lean  Open and closed Rips thickening reconstruction for arbitrary approximants
 MetricReconstruction/Persistence.lean       Corollary 6.10
+MetricReconstruction/Stability.lean         Interleaving bound for Corollary 6.13
+MetricReconstruction/Bottleneck.lean        Degree-zero finite bottleneck stability for Corollary 6.13
+MetricReconstruction/ThickeningStability.lean  Interleaving stability and q-tameness on totally bounded spaces
+MetricReconstruction/PersistenceRank.lean  Rank inequalities and discrete rank inversion
+MetricReconstruction/PersistenceBarcode.lean  Interval-sum persistence modules
+MetricReconstruction/PersistenceDecomposition.lean  Barcode decomposition on a finite line
+MetricReconstruction/PersistenceFiniteFiltration.lean  Pullback to the critical scales of a finite metric space
+MetricReconstruction/PersistenceRipsBarcode.lean  Rips barcode endpoints in metric scale
+MetricReconstruction/PersistenceMatching.lean  Matching ordered finite bar families
+MetricReconstruction/PersistenceInterleavingMatching.lean  Induced matching for injective barcode morphisms
+MetricReconstruction/PersistenceEpimorphismMatching.lean  Induced matching for surjective barcode morphisms
+MetricReconstruction/PersistenceStability.lean  Persistence images and composition of induced matchings
+MetricReconstruction/PersistenceImageBarcode.lean  Barcode decomposition of pointwise images
+MetricReconstruction/PersistenceDelay.lean  Translation of a barcode and the interleaving morphism
+MetricReconstruction/PersistenceBottleneck.lean  Algebraic bottleneck bound for finite bars
+MetricReconstruction/RipsBottleneck.lean  Finite Rips bottleneck stability in positive degree
+MetricReconstruction/OrdinaryRipsMatching.lean   Homology of two contractible layers joined by matching edges
+MetricReconstruction/OrdinaryRipsC1.lean    Ordinary Rips homology for Example C.1
+MetricReconstruction/OrdinaryRipsC2.lean    Ordinary Rips homology for Example C.2
+MetricReconstruction/OrdinaryRipsC3.lean    Finite orbit sample wedges and homology vanishing for Example C.3
+MetricReconstruction/OrdinaryRipsCircleRetraction.lean  Threshold maps and two-orbit inclusions
+MetricReconstruction/OrdinaryRipsTriangularBasis.lean   Triangular spanning criterion over ℤ
+MetricReconstruction/OrdinaryRipsCircleHomology.lean   Integral second homology of the critical circle Rips complex
+MetricReconstruction/OrdinaryRipsCircleWedge.lean      Wedge equivalence for Example C.3
 MetricReconstruction/GromovHausdorff.lean   Lemma A.1, Remark A.2, Lemma A.3 (≤)
 MetricReconstruction/LemmaA3Example.lean    the example for Lemma A.3
 MetricReconstruction/CommonSpace.lean       thickenings inside the thickening of a common space

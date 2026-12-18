@@ -5,8 +5,12 @@ public import ZeroSumRamsey.Stochastic
 public import ZeroSumRamsey.LinearBox
 public import ZeroSumRamsey.BoxSphere
 public import ZeroSumRamsey.Remark35
+public import ZeroSumRamsey.Remark34
+public import ZeroSumRamsey.Remark36
+public import ZeroSumRamsey.Kriz
 public import ZeroSumRamsey.Defect
 public import ZeroSumRamsey.Chessboard
+public import ZeroSumRamsey.Example52
 public import ZeroSumRamsey.Lemma53
 public import ZeroSumRamsey.Hall
 public import ZeroSumRamsey.Barycenter

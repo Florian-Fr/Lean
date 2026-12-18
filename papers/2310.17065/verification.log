@@ -1,8 +1,7 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [11532/11536] Built ZeroSumRamsey.Defect (3.9s)
-✔ [11534/11536] Built ZeroSumRamsey (1.7s)
-Build completed successfully (11536 jobs).
+✔ [11758/11762] Built ZeroSumRamsey.Kriz (1.5s)
+Build completed successfully (11762 jobs).
 Declarations and transitive axioms
 ZeroSumRamsey.IsZeroSum.{u_1, u_2} {G : Type u_1} {V : Type u_2} [Monoid G] (c : V → G) (e : Finset V) : Prop
 ZeroSumRamsey.boxCx.{u_2, u_3} {V : Type u_2} (ι : Type u_3) [Fintype ι] [Fintype V] [DecidableEq V]
@@ -90,6 +89,29 @@ ZeroSumRamsey.remark_3_5 :
   (∀ e ∈ ZeroSumRamsey.remarkH, e.card = 3) ∧
     TopComb.hypergraphChromatic ZeroSumRamsey.remarkH = 3 ∧
       ∀ e ∈ ZeroSumRamsey.remarkH, ∑ v ∈ e, ZeroSumRamsey.remarkColoring v ≠ 0
+ZeroSumRamsey.boxSphereDims (p : ℕ) [Fact (Nat.Prime p)] {V : Type} [Fintype V] [DecidableEq V] (H : Set (Finset V)) :
+  Set ℕ
+ZeroSumRamsey.copyHypergraph {W : Type} (G : SimpleGraph W) (n : ℕ) : Set (Finset (ZeroSumRamsey.KEdge n))
+ZeroSumRamsey.ramseyNumber {W : Type} (G : SimpleGraph W) (r : ℕ) : ℕ
+ZeroSumRamsey.zeroSumRamseyNumber {W : Type} [Fintype W] (G : SimpleGraph W) [DecidableRel G.Adj] : ℕ
+ZeroSumRamsey.remark_3_4 {G : Type} [Group G] [Fintype G] [Nontrivial G] (hG : ¬IsPrimePow (Fintype.card G)) :
+  ∃ f,
+    ContinuousOn f (TopComb.groupDeletedJoin G (Fin (2 * Fintype.card G - 1))) ∧
+      (∀ x ∈ TopComb.groupDeletedJoin G (Fin (2 * Fintype.card G - 1)), f x ≠ 0) ∧
+        ∀ (g : G),
+          ∀ x ∈ TopComb.groupDeletedJoin G (Fin (2 * Fintype.card G - 1)),
+            f (TopComb.partShift g x) = ((ZeroSumRamsey.cPerpRep G) g) (f x)
+ZeroSumRamsey.remark_3_5_kriz {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
+  (H : Set (Finset V)) (hH : ∀ e ∈ H, e.card = p) :
+  ∃ d, IsLeast (ZeroSumRamsey.boxSphereDims p H) d ∧ (↑d + 1) / (↑p - 1) ≤ ↑(TopComb.hypergraphChromatic H)
+ZeroSumRamsey.remark_3_5_three_le {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
+  (H : Set (Finset V)) (hH : ∀ e ∈ H, e.card = p) (hd : ∀ d ∈ ZeroSumRamsey.boxSphereDims p H, 2 * p - 2 ≤ d) :
+  3 ≤ TopComb.hypergraphChromatic H
+ZeroSumRamsey.remark_3_6 {W : Type} [Fintype W] (G : SimpleGraph W) [DecidableRel G.Adj] (hk : 1 ≤ G.edgeFinset.card) :
+  ZeroSumRamsey.ramseyNumber G 2 ≤ ZeroSumRamsey.zeroSumRamseyNumber G ∧
+    ZeroSumRamsey.zeroSumRamseyNumber G ≤ ZeroSumRamsey.ramseyNumber G G.edgeFinset.card
+ZeroSumRamsey.kriz_inequality {n m : ℕ} (hn : 2 ≤ n) (F : Set (Finset (Fin m))) [Fintype ↑F] (hF : ∅ ∉ F) :
+  TopComb.colorabilityDefect n F ≤ (n - 1) * TopComb.hypergraphChromatic (ZeroSumRamsey.kgHyperedges n F)
 ZeroSumRamsey.lemma_4_1 {p : ℕ} [hp : Fact (Nat.Prime p)] {m n : ℕ} (hm : 2 ≤ m) (F : Set (Finset (Fin n))) [Fintype ↑F]
   (hF : ∅ ∉ F) (_hup : ∀ A ∈ F, ∀ (B : Finset (Fin n)), A ⊆ B → B ∈ F) {U : Type} [NormedAddCommGroup U]
   [NormedSpace ℝ U] [FiniteDimensional ℝ U] (ρ : Representation ℝ (Multiplicative (ZMod p)) U)
@@ -128,6 +150,7 @@ ZeroSumRamsey.example_5_2 :
     {{(0, 0)}, {(0, 1)}, {(0, 2)}, {(1, 0)}, {(1, 1)}, {(1, 2)}, {(0, 0), (1, 1)}, {(0, 0), (1, 2)}, {(0, 1), (1, 0)},
       {(0, 1), (1, 2)}, {(0, 2), (1, 0)}, {(0, 2), (1, 1)}}
 ZeroSumRamsey.example_5_2_cycle : Nonempty (SimpleGraph.cycleGraph 6 ≃g ZeroSumRamsey.chessboardGraph (Fin 2) (Fin 3))
+ZeroSumRamsey.example_5_2_circle : Nonempty (↑(ZeroSumRamsey.chessboardSpace (Fin 2) (Fin 3)) ≃ₜ ↑(Metric.sphere 0 1))
 ZeroSumRamsey.lemma_5_3 {p : ℕ} [hp : Fact (Nat.Prime p)] (f : (Fin (p - 1) × ZMod p → ℝ) → ZMod p → ℝ)
   (hf : ContinuousOn f (ZeroSumRamsey.chessboardSpace (Fin (p - 1)) (ZMod p)))
   (hmaps : Set.MapsTo f (ZeroSumRamsey.chessboardSpace (Fin (p - 1)) (ZMod p)) (ZeroSumRamsey.simplexBoundary (ZMod p)))
@@ -229,10 +252,14 @@ replaying ZeroSumRamsey.Chessboard
 replaying ZeroSumRamsey.Constraints
 replaying ZeroSumRamsey.Defect
 replaying ZeroSumRamsey.Defs
+replaying ZeroSumRamsey.Example52
 replaying ZeroSumRamsey.Hall
+replaying ZeroSumRamsey.Kriz
 replaying ZeroSumRamsey.Lemma53
 replaying ZeroSumRamsey.LinearBox
+replaying ZeroSumRamsey.Remark34
 replaying ZeroSumRamsey.Remark35
+replaying ZeroSumRamsey.Remark36
 replaying ZeroSumRamsey.Simplicial
 replaying ZeroSumRamsey.Stochastic
 Paper verification passed.

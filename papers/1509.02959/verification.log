@@ -1,18 +1,11 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [10141/10179] Built HyperplaneEOT.Intro (1.7s)
-✔ [10151/10179] Built HyperplaneEOT.StrataBasic (3.0s)
-✔ [10155/10189] Built HyperplaneEOT.Scheme (1.8s)
-✔ [10160/10201] Built HyperplaneEOT.Theorem13 (1.7s)
-✔ [10177/10214] Built HyperplaneEOT.StrataCones (4.3s)
-✔ [10181/10214] Built HyperplaneEOT.StrataModel (3.4s)
-✔ [10187/10214] Built HyperplaneEOT.StrataExamples (25s)
-✔ [10193/10214] Built HyperplaneEOT.Reference (1.8s)
-✔ [10194/10214] Built HyperplaneEOT.StrataStatements (2.1s)
-✔ [10208/10214] Built HyperplaneEOT.Theorem14 (1.6s)
-✔ [10210/10214] Built HyperplaneEOT.GrayCodes (40s)
-✔ [10212/10214] Built HyperplaneEOT (1.5s)
-Build completed successfully (10214 jobs).
+✔ [10256/10270] Built TopComb.CW.ConeChains (2.4s)
+✔ [10258/10270] Built TopComb.CW.ConeObstruction (2.1s)
+✔ [10260/10270] Built HyperplaneEOT.BoundaryCells (3.4s)
+✔ [10262/10270] Built HyperplaneEOT.BoundarySigns (2.2s)
+✔ [10264/10270] Built HyperplaneEOT.Boundary (4.6s)
+Build completed successfully (10270 jobs).
 Declarations and transitive axioms
 HyperplaneEOT.theorem_1_4 {j k : ℕ} (hk : 3 ≤ k) (hj : 1 ≤ j)
   (hodd :
@@ -221,6 +214,59 @@ HyperplaneEOT.theorem_3_11_codim_one_orbits {d k : ℕ} (hd : 1 ≤ d) :
 HyperplaneEOT.theorem_3_11_nonFree (d k : ℕ) :
   ⋃₀ {c | ∃ σ I S, HyperplaneEOT.Strata.IsSymbol d I ∧ (∃ t, I t = d + 2) ∧ c = HyperplaneEOT.Strata.cell σ I S} =
     {z | z ∈ TopComb.Hyperoctahedral.joinSphere d k ∧ ∃ g, g ≠ 1 ∧ TopComb.MassPartition.wkAct g z = z}
+HyperplaneEOT.proposition_3_7.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  {A : Set (Submodule ℝ V)} {C : Set (Set V)} (hC : HyperplaneEOT.Strata.IsConeStratification A C)
+  (hA : ∀ (x : V), (∀ L ∈ A, x ∈ L) → x = 0) :
+  ∃ cw,
+    Topology.RelCWComplex.Finite Set.univ ∧
+      (∀ (n : ℕ) (i : Topology.RelCWComplex.cell Set.univ n), Topology.IsEmbedding (TopComb.CW.characteristic i)) ∧
+        (∀ (n : ℕ) (i : Topology.RelCWComplex.cell Set.univ n),
+            ∃ c ∈ C,
+              Subtype.val '' Topology.RelCWComplex.openCell n i = c ∩ Metric.sphere 0 1 ∧
+                HyperplaneEOT.Strata.coneDim c = n + 1) ∧
+          ∀ c ∈ C, c ≠ {0} → ∃ n i, Subtype.val '' Topology.RelCWComplex.openCell n i = c ∩ Metric.sphere 0 1
+HyperplaneEOT.theorem_3_11_cw (d k : ℕ) :
+  Topology.RelCWComplex.Finite Set.univ ∧
+    (∀ (n : ℕ) (i : Topology.RelCWComplex.cell Set.univ n), Topology.IsEmbedding (TopComb.CW.characteristic i)) ∧
+      (∀ (n : ℕ) (i : Topology.RelCWComplex.cell Set.univ n),
+          ∃ σ I S,
+            HyperplaneEOT.Strata.IsSymbol d I ∧
+              (∃ t, I t ≠ d + 2) ∧
+                Subtype.val '' Topology.RelCWComplex.openCell n i = HyperplaneEOT.Strata.cell σ I S ∧
+                  HyperplaneEOT.Strata.cellDim σ I S = ↑n) ∧
+        (∀ (σ : Equiv.Perm (Fin k)) (I : Fin k → ℕ) (S : Fin k → ZMod 2),
+            HyperplaneEOT.Strata.IsSymbol d I →
+              (∃ t, I t ≠ d + 2) →
+                ∃ n i, Subtype.val '' Topology.RelCWComplex.openCell n i = HyperplaneEOT.Strata.cell σ I S) ∧
+          (1 ≤ k →
+              Nonempty (Topology.RelCWComplex.cell Set.univ ((d + 1) * k - 1)) ∧
+                ∀ (n : ℕ), (d + 1) * k - 1 < n → IsEmpty (Topology.RelCWComplex.cell Set.univ n)) ∧
+            (∀ (g : TopComb.MassPartition.Wk k),
+                Continuous (TopComb.MassPartition.wkAct g) ∧
+                  TopComb.MassPartition.wkAct g '' TopComb.Hyperoctahedral.joinSphere d k =
+                    TopComb.Hyperoctahedral.joinSphere d k) ∧
+              (∀ (g : TopComb.MassPartition.Wk k) (n : ℕ) (i : Topology.RelCWComplex.cell Set.univ n),
+                  ∃ i',
+                    TopComb.MassPartition.wkAct g '' Subtype.val '' Topology.RelCWComplex.openCell n i =
+                      Subtype.val '' Topology.RelCWComplex.openCell n i') ∧
+                ∀ (g : TopComb.MassPartition.Wk k) (n : ℕ) (i : Topology.RelCWComplex.cell Set.univ n),
+                  TopComb.MassPartition.wkAct g '' Subtype.val '' Topology.RelCWComplex.openCell n i =
+                      Subtype.val '' Topology.RelCWComplex.openCell n i →
+                    ∀ z ∈ Subtype.val '' Topology.RelCWComplex.closedCell n i, TopComb.MassPartition.wkAct g z = z
+HyperplaneEOT.theorem_3_11_subcomplex (d k : ℕ) :
+  Subtype.val '' ↑(HyperplaneEOT.Strata.joinSubcomplex d k) =
+      TopComb.Hyperoctahedral.joinNonFree d k ∩ TopComb.Hyperoctahedral.joinSphere d k ∧
+    (∀ (n : ℕ) (i : Topology.RelCWComplex.cell Set.univ n),
+        i ∈ (HyperplaneEOT.Strata.joinSubcomplex d k).I n ↔
+          ∃ σ I S,
+            HyperplaneEOT.Strata.IsSymbol d I ∧
+              (∃ t, I t = d + 2) ∧
+                Subtype.val '' Topology.RelCWComplex.openCell n i = HyperplaneEOT.Strata.cell σ I S) ∧
+      ∀ (g : TopComb.MassPartition.Wk k) (n : ℕ),
+        ∀ i ∉ (HyperplaneEOT.Strata.joinSubcomplex d k).I n,
+          TopComb.MassPartition.wkAct g '' Subtype.val '' Topology.RelCWComplex.openCell n i =
+              Subtype.val '' Topology.RelCWComplex.openCell n i →
+            g = 1
 HyperplaneEOT.example_3_12_theta {d k ℓ : ℕ} [NeZero k] (hℓ : ℓ ≤ d + 1) :
   HyperplaneEOT.Strata.cone 1 (HyperplaneEOT.Strata.ex312ThetaIdx ℓ) 0 =
       {x |
@@ -256,6 +302,192 @@ HyperplaneEOT.example_3_12_gamma_33 (d k : ℕ) [NeZero k] {r : Fin k} (hr : ↑
           HyperplaneEOT.Strata.ex312γ₃₃ d 1 r ∧
         HyperplaneEOT.Strata.ex312γEven d 1 r ⊆ ↑(HyperplaneEOT.Strata.ex312V d k 1 r) ∧
           HyperplaneEOT.Strata.ex312γ₃₃ d 1 r ⊆ ↑(HyperplaneEOT.Strata.ex312V d k 1 r)
+HyperplaneEOT.example_3_12_boundary {d k ℓ : ℕ} [NeZero k] {n : ℕ} (hℓ : ℓ < d) (hn : n + 2 + ℓ = (d + 1) * k)
+  (o : Orientation ℝ (↥(HyperplaneEOT.Strata.sliceS d k ℓ)) (Fin (n + 2))) :
+  (HyperplaneEOT.Strata.bd d k n) (HyperplaneEOT.Strata.eθ hℓ hn o) =
+    ∑ r,
+      ∑ᶠ (c : HyperplaneEOT.Strata.FCell d k n) (hc : c ∈ HyperplaneEOT.Strata.wallCells hℓ hn r),
+        TopComb.CW.ConeChains.cellChain c ⋯ (HyperplaneEOT.Strata.wallOr hℓ hn o r)
+HyperplaneEOT.example_3_12_rel_1 {d k ℓ : ℕ} [NeZero k] {n : ℕ} (hℓ : ℓ < d) (hℓ0 : ℓ = 0)
+  (hn : n + 2 + ℓ = (d + 1) * k) (o : Orientation ℝ (↥(HyperplaneEOT.Strata.sliceS d k ℓ)) (Fin (n + 2))) :
+  (HyperplaneEOT.Strata.bd d k n) (HyperplaneEOT.Strata.eθ hℓ hn o) =
+    TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γ₁F hℓ hn) ⋯ (HyperplaneEOT.Strata.wallOr hℓ hn o 0) +
+        (-1) ^ d •
+          (HyperplaneEOT.Strata.act d k n (TopComb.MassPartition.Wk.flip 0))
+            (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γ₁F hℓ hn) ⋯
+              (HyperplaneEOT.Strata.wallOr hℓ hn o 0)) +
+      ∑ᶠ (r : Fin k) (hr : 1 ≤ ↑r),
+        (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γOddF hℓ hn r ⋯) ⋯
+            (HyperplaneEOT.Strata.wallOr hℓ hn o r) +
+          (-1) ^ d •
+            (HyperplaneEOT.Strata.act d k n
+                (TopComb.MassPartition.Wk.perm (Equiv.swap (HyperplaneEOT.Strata.prevCol r) r)))
+              (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γOddF hℓ hn r ⋯) ⋯
+                (HyperplaneEOT.Strata.wallOr hℓ hn o r)))
+HyperplaneEOT.example_3_12_rel_2 {d k ℓ : ℕ} [NeZero k] {n : ℕ} (hℓ : ℓ < d) (hℓ1 : ℓ = 1) (hk : 2 ≤ k)
+  (hn : n + 2 + ℓ = (d + 1) * k) (o : Orientation ℝ (↥(HyperplaneEOT.Strata.sliceS d k ℓ)) (Fin (n + 2))) :
+  (HyperplaneEOT.Strata.bd d k n) (HyperplaneEOT.Strata.eθ hℓ hn o) =
+    TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γ₁F hℓ hn) ⋯ (HyperplaneEOT.Strata.wallOr hℓ hn o 0) +
+          (-1) ^ (d - 1) •
+            (HyperplaneEOT.Strata.act d k n (TopComb.MassPartition.Wk.flip 0))
+              (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γ₁F hℓ hn) ⋯
+                (HyperplaneEOT.Strata.wallOr hℓ hn o 0)) +
+        (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γOddF hℓ hn ⟨1, hk⟩ ⋯) ⋯
+                (HyperplaneEOT.Strata.wallOr hℓ hn o ⟨1, hk⟩) +
+              (-1) ^ d •
+                (HyperplaneEOT.Strata.act d k n (TopComb.MassPartition.Wk.flip ⟨1, hk⟩))
+                  (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γOddF hℓ hn ⟨1, hk⟩ ⋯) ⋯
+                    (HyperplaneEOT.Strata.wallOr hℓ hn o ⟨1, hk⟩)) +
+            (-1) ^ d •
+              (HyperplaneEOT.Strata.act d k n (TopComb.MassPartition.Wk.perm (Equiv.swap 0 ⟨1, hk⟩)))
+                (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γOddF hℓ hn ⟨1, hk⟩ ⋯) ⋯
+                  (HyperplaneEOT.Strata.wallOr hℓ hn o ⟨1, hk⟩)) +
+          (-1) ^ (d + d) •
+            (HyperplaneEOT.Strata.act d k n
+                (TopComb.MassPartition.Wk.perm (Equiv.swap 0 ⟨1, hk⟩) * TopComb.MassPartition.Wk.flip 0))
+              (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γOddF hℓ hn ⟨1, hk⟩ ⋯) ⋯
+                (HyperplaneEOT.Strata.wallOr hℓ hn o ⟨1, hk⟩))) +
+      ∑ᶠ (r : Fin k) (hr : 2 ≤ ↑r),
+        (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γOddF hℓ hn r ⋯) ⋯
+            (HyperplaneEOT.Strata.wallOr hℓ hn o r) +
+          (-1) ^ d •
+            (HyperplaneEOT.Strata.act d k n
+                (TopComb.MassPartition.Wk.perm (Equiv.swap (HyperplaneEOT.Strata.prevCol r) r)))
+              (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γOddF hℓ hn r ⋯) ⋯
+                (HyperplaneEOT.Strata.wallOr hℓ hn o r)))
+HyperplaneEOT.example_3_12_rel_3 {d k ℓ : ℕ} [NeZero k] {n : ℕ} (hℓ : ℓ < d) (hℓ2 : 2 ≤ ℓ) (hk : 2 ≤ k)
+  (hn : n + 2 + ℓ = (d + 1) * k) (o : Orientation ℝ (↥(HyperplaneEOT.Strata.sliceS d k ℓ)) (Fin (n + 2))) :
+  (HyperplaneEOT.Strata.bd d k n) (HyperplaneEOT.Strata.eθ hℓ hn o) =
+    TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γ₁F hℓ hn) ⋯ (HyperplaneEOT.Strata.wallOr hℓ hn o 0) +
+          (-1) ^ (d - ℓ) •
+            (HyperplaneEOT.Strata.act d k n (TopComb.MassPartition.Wk.flip 0))
+              (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γ₁F hℓ hn) ⋯
+                (HyperplaneEOT.Strata.wallOr hℓ hn o 0)) +
+        (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γOddF hℓ hn ⟨1, hk⟩ ⋯) ⋯
+            (HyperplaneEOT.Strata.wallOr hℓ hn o ⟨1, hk⟩) +
+          (-1) ^ d •
+            (HyperplaneEOT.Strata.act d k n (TopComb.MassPartition.Wk.flip ⟨1, hk⟩))
+              (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γOddF hℓ hn ⟨1, hk⟩ ⋯) ⋯
+                (HyperplaneEOT.Strata.wallOr hℓ hn o ⟨1, hk⟩))) +
+      ∑ᶠ (r : Fin k) (hr : 2 ≤ ↑r),
+        (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γOddF hℓ hn r ⋯) ⋯
+            (HyperplaneEOT.Strata.wallOr hℓ hn o r) +
+          (-1) ^ d •
+            (HyperplaneEOT.Strata.act d k n
+                (TopComb.MassPartition.Wk.perm (Equiv.swap (HyperplaneEOT.Strata.prevCol r) r)))
+              (TopComb.CW.ConeChains.cellChain (HyperplaneEOT.Strata.γOddF hℓ hn r ⋯) ⋯
+                (HyperplaneEOT.Strata.wallOr hℓ hn o r)))
+HyperplaneEOT.section_2_6_N1_gt_N2_iff {d j k : ℕ} :
+  (2 ^ k - 1) * ↑j + ↑k - 2 < (↑d + 1) * ↑k - 1 ↔ (2 ^ k - 1) * ↑j ≤ ↑d * ↑k
+HyperplaneEOT.section_2_6_twisted {d j k m : ℕ}
+  {F : (Fin k → TopComb.Examples.Sphere d) → TopComb.MassPartition.WkTarget j k}
+  (hF : TopComb.MassPartition.IsWkMapOn Set.univ F) (bV : Module.Basis (Fin m) ℝ ↥(HyperplaneEOT.Strata.JV j k)) :
+  TopComb.CW.ConeChains.IsTwisted ⋯ (TopComb.TopObstruction.chiDet (HyperplaneEOT.Strata.τJ j k))
+    (HyperplaneEOT.Strata.obstr F bV)
+HyperplaneEOT.section_2_6_coefficients {j k : ℕ} :
+  (2 ≤ k →
+      ∀ (i : Fin k),
+        ↑((TopComb.TopObstruction.chiDet (HyperplaneEOT.Strata.τJ j k)) (TopComb.MassPartition.Wk.flip i)) = 1) ∧
+    (3 ≤ k →
+      ∀ (i t : Fin k),
+        i ≠ t →
+          ↑((TopComb.TopObstruction.chiDet (HyperplaneEOT.Strata.τJ j k))
+                (TopComb.MassPartition.Wk.perm (Equiv.swap i t))) =
+            -1)
+HyperplaneEOT.section_2_6_coefficients_two {j : ℕ} {i t : Fin 2} (hit : i ≠ t) :
+  ↑((TopComb.TopObstruction.chiDet (HyperplaneEOT.Strata.τJ j 2)) (TopComb.MassPartition.Wk.perm (Equiv.swap i t))) =
+    (-1) ^ (j + 1)
+HyperplaneEOT.section_2_6_zeros {d j k ℓ n : ℕ} [NeZero k]
+  {F : (Fin k → TopComb.Examples.Sphere d) → TopComb.MassPartition.WkTarget j k}
+  (hF : TopComb.MassPartition.IsWkMapOn Set.univ F) (bV : Module.Basis (Fin (n + 1)) ℝ ↥(HyperplaneEOT.Strata.JV j k))
+  (b : Module.Basis (Fin (n + 2)) ℝ ↥(HyperplaneEOT.Strata.sliceS d k ℓ)) (u : Fin (n + 2) → ℝ) :
+  TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u ∈ HyperplaneEOT.Strata.θC d k ℓ ∧
+      TopComb.CW.ConeChains.coneMap HyperplaneEOT.Strata.joinNorm (HyperplaneEOT.Strata.ψV F) bV (fun i => ↑(b i)) u =
+        0 ↔
+    TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u ∈ HyperplaneEOT.Strata.θC d k ℓ ∧
+      HyperplaneEOT.Strata.joinNorm (TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u) = 1 ∧
+        TopComb.Hyperoctahedral.joinMapK F (TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u) = 0
+HyperplaneEOT.section_2_6_value {d j k ℓ n : ℕ} [NeZero k]
+  {F : (Fin k → TopComb.Examples.Sphere d) → TopComb.MassPartition.WkTarget j k}
+  (hF : TopComb.MassPartition.IsWkMapOn Set.univ F) (hℓ : ℓ < d) (hn : n + 2 + ℓ = (d + 1) * k)
+  (bV : Module.Basis (Fin (n + 1)) ℝ ↥(HyperplaneEOT.Strata.JV j k))
+  (b : Module.Basis (Fin (n + 2)) ℝ ↥(HyperplaneEOT.Strata.sliceS d k ℓ))
+  (hfin :
+    {u |
+        u ∈ {u | TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u ∈ HyperplaneEOT.Strata.θC d k ℓ} ∧
+          TopComb.CW.ConeChains.coneMap HyperplaneEOT.Strata.joinNorm (HyperplaneEOT.Strata.ψV F) bV (fun i => ↑(b i))
+              u =
+            0}.Finite) :
+  ∃ (hΩ : IsOpen {u | TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u ∈ HyperplaneEOT.Strata.θC d k ℓ}) (hc :
+    ContinuousOn
+      (TopComb.CW.ConeChains.coneMap HyperplaneEOT.Strata.joinNorm (HyperplaneEOT.Strata.ψV F) bV fun i => ↑(b i))
+      {u | TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u ∈ HyperplaneEOT.Strata.θC d k ℓ}),
+    (HyperplaneEOT.Strata.obstr F bV) (HyperplaneEOT.Strata.eθ hℓ hn b.orientation) =
+      ∑ u ∈ hfin.toFinset, TopComb.brouwerLocalIndex hΩ hc u
+HyperplaneEOT.section_2_6_odd {d j k ℓ n : ℕ} [NeZero k]
+  {F : (Fin k → TopComb.Examples.Sphere d) → TopComb.MassPartition.WkTarget j k}
+  (hF : TopComb.MassPartition.IsWkMapOn Set.univ F) (hℓ : ℓ < d) (hn : n + 2 + ℓ = (d + 1) * k)
+  (bV : Module.Basis (Fin (n + 1)) ℝ ↥(HyperplaneEOT.Strata.JV j k))
+  (b : Module.Basis (Fin (n + 2)) ℝ ↥(HyperplaneEOT.Strata.sliceS d k ℓ))
+  (hfin :
+    {u |
+        u ∈ {u | TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u ∈ HyperplaneEOT.Strata.θC d k ℓ} ∧
+          TopComb.CW.ConeChains.coneMap HyperplaneEOT.Strata.joinNorm (HyperplaneEOT.Strata.ψV F) bV (fun i => ↑(b i))
+              u =
+            0}.Finite)
+  (hloc :
+    ∀ (hΩ : IsOpen {u | TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u ∈ HyperplaneEOT.Strata.θC d k ℓ})
+      (hc :
+        ContinuousOn
+          (TopComb.CW.ConeChains.coneMap HyperplaneEOT.Strata.joinNorm (HyperplaneEOT.Strata.ψV F) bV fun i => ↑(b i))
+          {u | TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u ∈ HyperplaneEOT.Strata.θC d k ℓ}),
+      ∀ u ∈ hfin.toFinset, TopComb.brouwerLocalIndex hΩ hc u = 1 ∨ TopComb.brouwerLocalIndex hΩ hc u = -1)
+  (hodd : Odd hfin.toFinset.card) :
+  Odd ((HyperplaneEOT.Strata.obstr F bV) (HyperplaneEOT.Strata.eθ hℓ hn b.orientation))
+HyperplaneEOT.section_2_6_extends {d j k ℓ n : ℕ} [NeZero k]
+  {F : (Fin k → TopComb.Examples.Sphere d) → TopComb.MassPartition.WkTarget j k} (hℓ : ℓ < d)
+  (hn : n + 2 + ℓ = (d + 1) * k) (bV : Module.Basis (Fin (n + 1)) ℝ ↥(HyperplaneEOT.Strata.JV j k))
+  (o : Orientation ℝ (↥(HyperplaneEOT.Strata.sliceS d k ℓ)) (Fin (n + 2)))
+  (h : ∀ x ∈ HyperplaneEOT.Strata.θC d k ℓ, HyperplaneEOT.Strata.joinNorm x = 1 → HyperplaneEOT.Strata.ψV F x ≠ 0) :
+  (HyperplaneEOT.Strata.obstr F bV) (HyperplaneEOT.Strata.eθ hℓ hn o) = 0
+HyperplaneEOT.section_2_6_coboundary_even {d k ℓ n : ℕ} [NeZero k] (hk : 2 ≤ k) (hℓ : ℓ < d)
+  (hn : n + 2 + ℓ = (d + 1) * k) (χ : TopComb.MassPartition.Wk k →* ℤˣ) (b : HyperplaneEOT.Strata.Ch d k n →ₗ[ℤ] ℤ)
+  (hb : TopComb.CW.ConeChains.IsTwisted ⋯ χ b)
+  (o : Orientation ℝ (↥(HyperplaneEOT.Strata.sliceS d k ℓ)) (Fin (n + 2))) :
+  Even
+    ((TopComb.CW.ConeChains.cobdry (HyperplaneEOT.Strata.coneFamily d k) (HyperplaneEOT.Strata.nonFreeCones d k) b)
+      (HyperplaneEOT.Strata.eθ hℓ hn o))
+HyperplaneEOT.section_2_6_not_coboundary {d k ℓ n : ℕ} [NeZero k] (hk : 2 ≤ k) (hℓ : ℓ < d)
+  (hn : n + 2 + ℓ = (d + 1) * k) (χ : TopComb.MassPartition.Wk k →* ℤˣ)
+  (c : HyperplaneEOT.Strata.Ch d k (n + 1) →ₗ[ℤ] ℤ)
+  (o : Orientation ℝ (↥(HyperplaneEOT.Strata.sliceS d k ℓ)) (Fin (n + 2)))
+  (hodd : Odd (c (HyperplaneEOT.Strata.eθ hℓ hn o))) :
+  ¬∃ b,
+      TopComb.CW.ConeChains.IsTwisted ⋯ χ b ∧
+        c = TopComb.CW.ConeChains.cobdry (HyperplaneEOT.Strata.coneFamily d k) (HyperplaneEOT.Strata.nonFreeCones d k) b
+HyperplaneEOT.section_2_6_obstruction_not_coboundary {d j k ℓ n : ℕ} [NeZero k] (hk : 2 ≤ k)
+  {F : (Fin k → TopComb.Examples.Sphere d) → TopComb.MassPartition.WkTarget j k}
+  (hF : TopComb.MassPartition.IsWkMapOn Set.univ F) (hℓ : ℓ < d) (hn : n + 2 + ℓ = (d + 1) * k)
+  (bV : Module.Basis (Fin (n + 1)) ℝ ↥(HyperplaneEOT.Strata.JV j k))
+  (b : Module.Basis (Fin (n + 2)) ℝ ↥(HyperplaneEOT.Strata.sliceS d k ℓ))
+  (hfin :
+    {u |
+        u ∈ {u | TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u ∈ HyperplaneEOT.Strata.θC d k ℓ} ∧
+          TopComb.CW.ConeChains.coneMap HyperplaneEOT.Strata.joinNorm (HyperplaneEOT.Strata.ψV F) bV (fun i => ↑(b i))
+              u =
+            0}.Finite)
+  (hloc :
+    ∀ (hΩ : IsOpen {u | TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u ∈ HyperplaneEOT.Strata.θC d k ℓ})
+      (hc :
+        ContinuousOn
+          (TopComb.CW.ConeChains.coneMap HyperplaneEOT.Strata.joinNorm (HyperplaneEOT.Strata.ψV F) bV fun i => ↑(b i))
+          {u | TopComb.CW.ConeChains.frameMap (fun i => ↑(b i)) u ∈ HyperplaneEOT.Strata.θC d k ℓ}),
+      ∀ u ∈ hfin.toFinset, TopComb.brouwerLocalIndex hΩ hc u = 1 ∨ TopComb.brouwerLocalIndex hΩ hc u = -1)
+  (hodd : Odd hfin.toFinset.card) :
+  ¬∃ c,
+      TopComb.CW.ConeChains.IsTwisted ⋯ (TopComb.TopObstruction.chiDet (HyperplaneEOT.Strata.τJ j k)) c ∧
+        HyperplaneEOT.Strata.obstr F bV =
+          TopComb.CW.ConeChains.cobdry (HyperplaneEOT.Strata.coneFamily d k) (HyperplaneEOT.Strata.nonFreeCones d k) c
 HyperplaneEOT.lemma_3_13 {d k : ℕ} {ℓ : Fin d} (x : Fin (k + 1) → TopComb.Examples.Sphere d) :
   x ∈ TopComb.Hyperoctahedral.thetaK ℓ ↔
     (∀ n < ↑ℓ,
@@ -330,19 +562,184 @@ HyperplaneEOT.remark_4_10 :
 HyperplaneEOT.remark_4_10_four :
   TopComb.GrayCode.numEquiparting 1 4 4 1 = 16 ∧ TopComb.GrayCode.numEquiparting 2 4 8 2 = 37964
 Replaying the paper's modules through Lean's kernel
+replaying HyperplaneEOT.Boundary
+replaying HyperplaneEOT.BoundaryCells
+replaying HyperplaneEOT.BoundarySigns
 replaying HyperplaneEOT.GrayCodes
 replaying HyperplaneEOT.Intro
+replaying HyperplaneEOT.Obstruction
 replaying HyperplaneEOT.Reference
 replaying HyperplaneEOT.Scheme
 replaying HyperplaneEOT.StrataBasic
 replaying HyperplaneEOT.StrataCones
+replaying HyperplaneEOT.StrataCW
 replaying HyperplaneEOT.StrataExamples
 replaying HyperplaneEOT.StrataModel
 replaying HyperplaneEOT.StrataStatements
 replaying HyperplaneEOT.Theorem13
 replaying HyperplaneEOT.Theorem14
-Build completed successfully (10188 jobs).
+Build completed successfully (10234 jobs).
 Library declarations and transitive axioms
+@TopComb.CW.ConeChains.orientation_consBasis_eq_iff_inducedOrM : ∀ {M : Type u_1} [inst : AddCommGroup M]
+  [inst_1 : Module ℝ M] [inst_2 : FiniteDimensional ℝ M] {m : ℕ} (o : Orientation ℝ M (Fin (m + 1))) {p : M}
+  {N : Submodule ℝ M} (hp : p ∉ N) (hM : Module.finrank ℝ M = m + 1) (hN : Module.finrank ℝ ↥N = m)
+  (b : Module.Basis (Fin m) ℝ ↥N),
+  (TopComb.CW.ConeChains.consBasis b hp hM).orientation = o ↔ b.orientation = TopComb.CW.ConeChains.inducedOrM o p N hN
+@TopComb.CW.ConeChains.notMem_span_of_subset_closure : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set (Set E)},
+  TopComb.CW.ConeComplex.IsConePartition C →
+    ∀ {c c' : Set E}, c ∈ C → c' ∈ C → c ≠ c' → c' ⊆ closure c → ∀ {x : E}, x ∈ c → x ∉ Submodule.span ℝ c'
+@TopComb.CW.ConeChains.bdry_cellChain : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {C A : Set (Set E)},
+  TopComb.CW.ConeComplex.IsConePartition C →
+    ∀ {n : ℕ} (c : TopComb.CW.ConeChains.FreeCell C A (n + 1)) {W : Submodule ℝ E} (hW : Submodule.span ℝ ↑↑c = W)
+      (o : Orientation ℝ (↥W) (Fin (n + 1 + 1))),
+      (TopComb.CW.ConeChains.bdry C A n) (TopComb.CW.ConeChains.cellChain c hW o) =
+        ∑ᶠ (c' : TopComb.CW.ConeChains.FreeCell C A n) (_ : TopComb.CW.ConeChains.IsFacet ↑c ↑c'),
+          TopComb.CW.ConeChains.cellChain c' ⋯
+            (TopComb.CW.ConeChains.inducedOr o (TopComb.CW.ConeChains.pt ↑↑c) (Submodule.span ℝ ↑↑c') ⋯)
+@TopComb.CW.ConeChains.chainAct_cellChain : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {C A : Set (Set E)} {G : Type u_2} [inst_3 : Group G] {ρ : G →* E ≃ₗ[ℝ] E}
+  (hρ : TopComb.CW.ConeChains.IsCellAction ρ C A) (g : G) {n : ℕ} (c : TopComb.CW.ConeChains.FreeCell C A n)
+  {W : Submodule ℝ E} (hW : Submodule.span ℝ ↑↑c = W) (o : Orientation ℝ (↥W) (Fin (n + 1))),
+  (TopComb.CW.ConeChains.chainAct hρ g n) (TopComb.CW.ConeChains.cellChain c hW o) =
+    TopComb.CW.ConeChains.cellChain (TopComb.CW.ConeChains.cellAct hρ g c) ⋯
+      ((Orientation.map (Fin (n + 1)) ((ρ g).submoduleMap W)) o)
+@TopComb.CW.ConeChains.chainAct_cellChain_of_det : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] {C A : Set (Set E)} {G : Type u_2} [inst_3 : Group G]
+  {ρ : G →* E ≃ₗ[ℝ] E} (hρ : TopComb.CW.ConeChains.IsCellAction ρ C A) (g : G) {n : ℕ}
+  (c c' : TopComb.CW.ConeChains.FreeCell C A n),
+  TopComb.CW.ConeChains.cellAct hρ g c = c' →
+    ∀ {W : Submodule ℝ E} (hW : Submodule.span ℝ ↑↑c = W) (hW' : Submodule.span ℝ ↑↑c' = W)
+      (hmaps : ∀ x ∈ W, (ρ g) x ∈ W) (o : Orientation ℝ (↥W) (Fin (n + 1))),
+      (0 < LinearMap.det ((↑(ρ g)).restrict hmaps) →
+          (TopComb.CW.ConeChains.chainAct hρ g n) (TopComb.CW.ConeChains.cellChain c hW o) =
+            TopComb.CW.ConeChains.cellChain c' hW' o) ∧
+        (LinearMap.det ((↑(ρ g)).restrict hmaps) < 0 →
+          (TopComb.CW.ConeChains.chainAct hρ g n) (TopComb.CW.ConeChains.cellChain c hW o) =
+            -TopComb.CW.ConeChains.cellChain c' hW' o)
+@TopComb.CW.ConeChains.exists_mem_forall_notMem : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {C : Set (Set E)},
+  TopComb.CW.ConeComplex.IsConePartition C →
+    ∀ {c : Set E},
+      c ∈ C →
+        ∀ {ι : Type u_2} [Finite ι] (B : ι → Submodule ℝ E),
+          (∀ (i : ι), ¬Submodule.span ℝ c ≤ B i) → ∃ x ∈ c, ∀ (i : ι), x ∉ B i
+@TopComb.CW.ConeChains.det_restrict_eq_mul : ∀ {M : Type u_1} [inst : AddCommGroup M] [inst_1 : Module ℝ M]
+  [FiniteDimensional ℝ M] (U W : Submodule ℝ M) (φ : M →ₗ[ℝ] ℝ),
+  (∀ (x : M), x ∈ W ↔ x ∈ U ∧ φ x = 0) →
+    (∃ x ∈ U, φ x ≠ 0) →
+      ∀ (f : M →ₗ[ℝ] M) (hU : ∀ x ∈ U, f x ∈ U) (hfW : ∀ x ∈ W, f x ∈ W) (a : ℝ),
+        (∀ x ∈ U, φ (f x) = a * φ x) → LinearMap.det (f.restrict hU) = LinearMap.det (f.restrict hfW) * a
+@TopComb.CW.ConeChains.obsValF_basis : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {V : Type u_2} [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] {m : ℕ} (ν : E → ℝ) (f : E → V)
+  (bV : Module.Basis (Fin m) ℝ V) (c : Set E) {W : Submodule ℝ E} (b₁ b₂ : Module.Basis (Fin (m + 1)) ℝ ↥W),
+  (TopComb.CW.ConeChains.obsValF ν f bV c fun i => ↑(b₂ i)) =
+    ↑(SignType.sign (b₁.det ⇑b₂)) * TopComb.CW.ConeChains.obsValF ν f bV c fun i => ↑(b₁ i)
+@TopComb.CW.ConeChains.obsVal_neg : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {V : Type u_2} [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] {m : ℕ} [inst_4 : FiniteDimensional ℝ E]
+  (ν : E → ℝ) (f : E → V) (bV : Module.Basis (Fin m) ℝ V) (c : Set E) {W : Submodule ℝ E},
+  Module.finrank ℝ ↥W = m + 1 →
+    ∀ (o : Orientation ℝ (↥W) (Fin (m + 1))),
+      TopComb.CW.ConeChains.obsVal ν f bV c (-o) = -TopComb.CW.ConeChains.obsVal ν f bV c o
+@TopComb.CW.ConeChains.obsVal_eq_zero : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {V : Type u_2} [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] {m : ℕ} [inst_4 : FiniteDimensional ℝ E]
+  {ν : E → ℝ} (f : E → V) (bV : Module.Basis (Fin m) ℝ V) (c : Set E) {W : Submodule ℝ E}
+  (o : Orientation ℝ (↥W) (Fin (m + 1))), (∀ x ∈ c, ν x = 1 → f x ≠ 0) → TopComb.CW.ConeChains.obsVal ν f bV c o = 0
+@TopComb.CW.ConeChains.obsValF_eq_sum_localIndex : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {V : Type u_2} [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] {m : ℕ}
+  {ν : E → ℝ} (f : E → V) (bV : Module.Basis (Fin m) ℝ V) (c : Set E) (v : Fin (m + 1) → E)
+  (hΩ : IsOpen {u | TopComb.CW.ConeChains.frameMap v u ∈ c})
+  (hF : ContinuousOn (TopComb.CW.ConeChains.coneMap ν f bV v) {u | TopComb.CW.ConeChains.frameMap v u ∈ c})
+  (hfin : {u | u ∈ {u | TopComb.CW.ConeChains.frameMap v u ∈ c} ∧ TopComb.CW.ConeChains.coneMap ν f bV v u = 0}.Finite),
+  TopComb.CW.ConeChains.obsValF ν f bV c v = ∑ u ∈ hfin.toFinset, TopComb.brouwerLocalIndex hΩ hF u
+@TopComb.CW.ConeChains.odd_obsValF : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {V : Type u_2} [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] {m : ℕ} {ν : E → ℝ} (f : E → V)
+  (bV : Module.Basis (Fin m) ℝ V) (c : Set E) (v : Fin (m + 1) → E)
+  (hΩ : IsOpen {u | TopComb.CW.ConeChains.frameMap v u ∈ c})
+  (hF : ContinuousOn (TopComb.CW.ConeChains.coneMap ν f bV v) {u | TopComb.CW.ConeChains.frameMap v u ∈ c})
+  (hfin : {u | u ∈ {u | TopComb.CW.ConeChains.frameMap v u ∈ c} ∧ TopComb.CW.ConeChains.coneMap ν f bV v u = 0}.Finite),
+  (∀ u ∈ hfin.toFinset, TopComb.brouwerLocalIndex hΩ hF u = 1 ∨ TopComb.brouwerLocalIndex hΩ hF u = -1) →
+    Odd hfin.toFinset.card → Odd (TopComb.CW.ConeChains.obsValF ν f bV c v)
+@TopComb.CW.ConeChains.obsVal_map : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {V : Type u_2} [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] {m : ℕ} [inst_4 : FiniteDimensional ℝ E]
+  {ν : E → ℝ} (f : E → V) (bV : Module.Basis (Fin m) ℝ V) (c : Set E) {W : Submodule ℝ E},
+  Module.finrank ℝ ↥W = m + 1 →
+    ∀ (o : Orientation ℝ (↥W) (Fin (m + 1))) (e : E ≃ₗ[ℝ] E) (T : V ≃ₗ[ℝ] V),
+      (∀ (x : E), ν (e x) = ν x) →
+        (∀ (x : E), f (e x) = T (f x)) →
+          TopComb.CW.ConeChains.obsVal ν f bV (⇑e '' c) ((Orientation.map (Fin (m + 1)) (e.submoduleMap W)) o) =
+            ↑(SignType.sign (LinearMap.det ↑T)) * TopComb.CW.ConeChains.obsVal ν f bV c o
+@TopComb.CW.ConeChains.isTwisted_obsCochain : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {V : Type u_2} [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] {m : ℕ} [inst_4 : FiniteDimensional ℝ E]
+  {C A : Set (Set E)} {G : Type u_3} [inst_5 : Group G] {ρ : G →* E ≃ₗ[ℝ] E} [inst_6 : FiniteDimensional ℝ V]
+  (hρ : TopComb.CW.ConeChains.IsCellAction ρ C A) {ν : E → ℝ} (f : E → V) (bV : Module.Basis (Fin m) ℝ V)
+  (τ : G →* V ≃L[ℝ] V),
+  (∀ (g : G) (x : E), ν ((ρ g) x) = ν x) →
+    (∀ (g : G) (x : E), f ((ρ g) x) = (τ g) (f x)) →
+      TopComb.CW.ConeChains.IsTwisted hρ (TopComb.TopObstruction.chiDet τ) (TopComb.CW.ConeChains.obsCochain ν f bV)
+@TopComb.CW.ConeCell.Chart.image_closedBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : ℕ} (A : TopComb.CW.ConeCell.Chart E m) {ν : E → ℝ},
+  TopComb.CW.ConeCell.IsRadial ν → A.chart ν '' Metric.closedBall 0 1 = A.closedCone ∩ {x | ν x = 1}
+@TopComb.CW.ConeCell.Chart.image_ball : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : ℕ} (A : TopComb.CW.ConeCell.Chart E m) {ν : E → ℝ},
+  TopComb.CW.ConeCell.IsRadial ν → A.chart ν '' Metric.ball 0 1 = A.cone ∩ {x | ν x = 1}
+@TopComb.CW.ConeCell.Chart.chartInv_chart : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : ℕ} (A : TopComb.CW.ConeCell.Chart E m) {ν : E → ℝ},
+  TopComb.CW.ConeCell.IsRadial ν → ∀ {v : Fin m → ℝ}, v ∈ Metric.closedBall 0 1 → A.chartInv (A.chart ν v) = v
+@TopComb.CW.ConeCell.Chart.chart_chartInv : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {m : ℕ} (A : TopComb.CW.ConeCell.Chart E m) {ν : E → ℝ},
+  TopComb.CW.ConeCell.IsRadial ν → ∀ {x : E}, x ∈ A.closedCone → ν x = 1 → A.chart ν (A.chartInv x) = x
+@TopComb.CW.ConeCell.Chart.closure_cone_inter : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {m : ℕ} (A : TopComb.CW.ConeCell.Chart E m) {ν : E → ℝ},
+  TopComb.CW.ConeCell.IsRadial ν → closure (A.cone ∩ {x | ν x = 1}) = A.closedCone ∩ {x | ν x = 1}
+@TopComb.CW.ConeCell.exists_chart : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {F G : Set (E →L[ℝ] ℝ)},
+  G.Finite →
+    (TopComb.CW.ConeCell.polyCone F G).Nonempty →
+      0 ∉ TopComb.CW.ConeCell.polyCone F G →
+        ∀ {m : ℕ},
+          Module.finrank ℝ ↥(Submodule.span ℝ (TopComb.CW.ConeCell.polyCone F G)) = m + 1 →
+            ∃ A, A.cone = TopComb.CW.ConeCell.polyCone F G ∧ A.closedCone = TopComb.CW.ConeCell.polyClosedCone F G
+@TopComb.CW.ConeCell.finrank_span_lt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {F G F' G' : Set (E →L[ℝ] ℝ)},
+  G.Finite →
+    G'.Finite →
+      (TopComb.CW.ConeCell.polyCone F G).Nonempty →
+        (TopComb.CW.ConeCell.polyCone F' G').Nonempty →
+          TopComb.CW.ConeCell.polyCone F' G' ⊆ closure (TopComb.CW.ConeCell.polyCone F G) →
+            Disjoint (TopComb.CW.ConeCell.polyCone F G) (TopComb.CW.ConeCell.polyCone F' G') →
+              Module.finrank ℝ ↥(Submodule.span ℝ (TopComb.CW.ConeCell.polyCone F' G')) <
+                Module.finrank ℝ ↥(Submodule.span ℝ (TopComb.CW.ConeCell.polyCone F G))
+@TopComb.CW.ConeComplex.cw : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {C : Set (Set E)} →
+        [FiniteDimensional ℝ E] →
+          TopComb.CW.ConeComplex.IsConePartition C →
+            {ν : E → ℝ} →
+              TopComb.CW.ConeCell.IsRadial ν → {T : Set E} → (∀ (x : E), x ∈ T ↔ ν x = 1) → Topology.CWComplex Set.univ
+@TopComb.CW.ConeComplex.finite : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {C : Set (Set E)} (hC : TopComb.CW.ConeComplex.IsConePartition C) {ν : E → ℝ}
+  (hν : TopComb.CW.ConeCell.IsRadial ν) {T : Set E} (hT : ∀ (x : E), x ∈ T ↔ ν x = 1),
+  Topology.RelCWComplex.Finite Set.univ
+@TopComb.CW.ConeComplex.val_image_openCell : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {C : Set (Set E)} (hC : TopComb.CW.ConeComplex.IsConePartition C) {ν : E → ℝ}
+  (hν : TopComb.CW.ConeCell.IsRadial ν) {T : Set E} (hT : ∀ (x : E), x ∈ T ↔ ν x = 1) (n : ℕ)
+  (i : TopComb.CW.ConeComplex.Cell C n), Subtype.val '' Topology.RelCWComplex.openCell n i = ↑i ∩ T
+@TopComb.CW.ConeComplex.val_image_closedCell : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {C : Set (Set E)} (hC : TopComb.CW.ConeComplex.IsConePartition C) {ν : E → ℝ}
+  (hν : TopComb.CW.ConeCell.IsRadial ν) {T : Set E} (hT : ∀ (x : E), x ∈ T ↔ ν x = 1) (n : ℕ)
+  (i : TopComb.CW.ConeComplex.Cell C n), Subtype.val '' Topology.RelCWComplex.closedCell n i = closure (↑i ∩ T)
+@TopComb.CW.ConeComplex.isEmbedding_characteristic : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] {C : Set (Set E)}
+  (hC : TopComb.CW.ConeComplex.IsConePartition C) {ν : E → ℝ} (hν : TopComb.CW.ConeCell.IsRadial ν) {T : Set E}
+  (hT : ∀ (x : E), x ∈ T ↔ ν x = 1) (n : ℕ) (i : TopComb.CW.ConeComplex.Cell C n),
+  Topology.IsEmbedding (TopComb.CW.characteristic i)
+@TopComb.CW.ConeComplex.openCells_eq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {C : Set (Set E)} (hC : TopComb.CW.ConeComplex.IsConePartition C) {ν : E → ℝ}
+  (hν : TopComb.CW.ConeCell.IsRadial ν) {T : Set E} (hT : ∀ (x : E), x ∈ T ↔ ν x = 1),
+  {s | ∃ n i, s = Subtype.val '' Topology.RelCWComplex.openCell n i} = {s | ∃ c ∈ C, c ≠ {0} ∧ s = c ∩ T}
 TopComb.GrayCode.transitionCount_smul {j k : ℕ} (g : TopComb.MassPartition.Wk k)
   (A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2) (r : Fin k) :
   TopComb.GrayCode.transitionCount (g • A) r = TopComb.GrayCode.transitionCount A ((Equiv.symm g.right) r)
@@ -880,6 +1277,10 @@ TopComb.Hyperoctahedral.det_jtActSub_swap {j k : ℕ} (hk : 3 ≤ k) {i t : Fin 
 TopComb.Hyperoctahedral.det_jtActSub_swap_two {j : ℕ} {i t : Fin 2} (hit : i ≠ t) :
   LinearMap.det (TopComb.Hyperoctahedral.jtActSub (TopComb.MassPartition.Wk.perm (Equiv.swap i t))) = (-1) ^ (j + 1)
 Replaying the library modules through Lean's kernel
+replaying TopComb.CW.ConeCell
+replaying TopComb.CW.ConeChains
+replaying TopComb.CW.ConeComplex
+replaying TopComb.CW.ConeObstruction
 replaying TopComb.Combinatorics.GrayCode
 replaying TopComb.Combinatorics.GrayCodeCanonical
 replaying TopComb.Combinatorics.GrayCodeCount

@@ -11,6 +11,10 @@ lake env lean --version
 lake --wfail build TransversalEquipartitions
 echo "Declarations and transitive axioms"
 lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
+echo "Shared degree declarations and transitive axioms"
+lake env lean -DwarningAsError=true ../../lib/Audit/EquivHopf.lean
+lake env lean -DwarningAsError=true ../../lib/Audit/ProductDegree.lean
+lake env lean -DwarningAsError=true ../../lib/Audit/StandardDegree.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # The root module only re-exports imports and has no declarations of its own.
 lake env bash -eu -c '
@@ -18,21 +22,33 @@ lake env bash -eu -c '
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
     xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 '
-echo "Replaying the library modules of Theorems 4.1, 5.1, 6.1 and Proposition 6.5"
+echo "Replaying the library modules of Theorems 4.1, 5.1, 6.1 and Propositions 6.5–6.7"
 # Theorem 4.1 (Tverberg/MultiRadon), Theorems 5.1 and 6.1 (Tverberg/MultiRadonDihedral, the D4
 # theorem of Index/Dihedral and the reference maps of MassPartition/MomentCurve), Proposition 6.5
 # (the relative degree argument and the count over the top cells in Index/Dihedral: Theta0,
 # JoinCount, OddOrbits), and the moment curve used for the bound of Avis and Ramos
-# (MassPartition/MomentCurve).
-lake env bash -eu -c '
+# (MassPartition/MomentCurve). Propositions 6.6 and 6.7 also use equivariant smoothing and
+# perturbation (Index/Dihedral) and the regular fiber and cobordism lemmas below.
+mapfile -t replay_library_modules < <(
   {
     echo TopComb.Tverberg.MultiRadon
     echo TopComb.Tverberg.MultiRadonDihedral
     echo TopComb.Obstruction.DegreeCalculus
+    echo TopComb.Index.EquivHopf.Cylinder
+    echo TopComb.Index.EquivHopf.Spheres
+    echo TopComb.Index.ProductDegree
+    echo TopComb.Index.DegreeExcision
+    echo TopComb.MassPartition.WkDegree
+    echo TopComb.Manifold.RegularFiber
+    echo TopComb.Manifold.RegularZeroCobordism
     (cd ../../lib && find TopComb/Index/Dihedral TopComb/MassPartition/MomentCurve -name "*.lean" |
       sed -e "s/\.lean$//" -e "s|/|.|g" | sort)
-  } | xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
-'
+  }
+)
+# Some of these library modules sit outside the paper's import closure.
+lake --wfail build "${replay_library_modules[@]/#/+}"
+printf '%s\n' "${replay_library_modules[@]}" |
+  lake env bash -eu -c 'xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v'
 echo "Replaying the library modules of Theorem 1.4(v)-(vi) through Lean's kernel"
 # The values Δ(2, 3) = 5 and Δ(4, 3) = 10 for masses of arXiv:1509.02959
 # (MassPartition/OddEquiparting, with Masses and TestMap): the counts of equiparting matrices

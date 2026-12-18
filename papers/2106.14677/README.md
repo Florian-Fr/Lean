@@ -6,11 +6,12 @@
 The package formalizes Theorems 1–6 (Theorems 2–4 for metric thickenings, with their coindex and
 cohomological-index clauses), Lemmas 2.1 and 2.2 with the latter's optimality, Remark 3.1,
 Corollaries 3.2, 4.1 and 4.4, Remark 4.2 for explicit codes, odd spheres and the circle,
-Example 4.5, Section 5, Theorems 9–15, and Remark 6.2 except its specialization of Remark 6.1,
-together with the homotopy types `S^d_δ ≃ S^d` for `δ ≤ π/2` (Section 3), `S¹_δ ≃ S¹` for `δ < 2π/3`
-(the `k = 0` member of the circle family of Section 2.1) and `S¹_{2π/3} ≃ S³` (Section 8). Theorem 4
-uses an isometric action, and Lemma 5.3 is formalized in a corrected form, described under
-"Differences from the paper". The remaining results are listed under "Not formalized".
+Example 4.5, Section 5, Theorems 9–15, and Remarks 6.1 and 6.2, together with the homotopy types
+`S^d_δ ≃ S^d` for `δ ≤ π/2` (Section 3), `S¹_δ ≃ S¹` for `δ < 2π/3` (the `k = 0` member of the
+circle family of Section 2.1) and `S¹_{2π/3} ≃ S³` (Section 8). Theorem 4 uses an isometric action,
+and Lemma 5.3 is formalized in a corrected form, described under "Differences from the paper".
+Remark 6.1 is stated in the paper without proof; its Lean proof is an argument supplied by the
+formalization, also described there. The remaining results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -60,12 +61,14 @@ machine-readable form.
 | Lemma 5.4 | `lemma_5_4` | [`Circular.lean`](ProjectiveCodes/Circular.lean) |
 | Theorem 9, Ham Sandwich (cited) | `theorem_9` | [`Classical.lean`](ProjectiveCodes/Classical.lean) |
 | Theorem 10, log bundle | `theorem_10` | [`LogBundle.lean`](ProjectiveCodes/LogBundle.lean) |
+| Remark 6.1, log bundle with affine cuts | `remark_6_1` | [`AffineLogBundle.lean`](ProjectiveCodes/AffineLogBundle.lean) |
 | Theorem 11, Ham Sandwich, restated | `theorem_11` | [`Classical.lean`](ProjectiveCodes/Classical.lean) |
 | Theorem 12, spherical ham sandwich | `theorem_12_sphere` | [`HamSandwich.lean`](ProjectiveCodes/HamSandwich.lean) |
 | Remark 6.2, Theorem 10 | `remark_6_2_theorem_10` | [`Thresholds.lean`](ProjectiveCodes/Thresholds.lean) |
 | Remark 6.2, Theorem 12 | `remark_6_2_theorem_12` | [`Thresholds.lean`](ProjectiveCodes/Thresholds.lean) |
 | Remark 6.2, least scale `0` for `n = d` | `remark_3_1_isLeast` | [`Thresholds.lean`](ProjectiveCodes/Thresholds.lean) |
 | Remark 6.2, Theorem 12 gives Theorem 11 | `remark_6_2_theorem_11` | [`Thresholds.lean`](ProjectiveCodes/Thresholds.lean) |
+| Remark 6.2, Remark 6.1 at `n = d`, `δ = 0` is Theorem 9 | `remark_6_2_remark_6_1` | [`AffineLogBundle.lean`](ProjectiveCodes/AffineLogBundle.lean) |
 | Theorem 13 (Lyusternik–Shnirel'man–Borsuk, cited) | `theorem_13` | [`Classical.lean`](ProjectiveCodes/Classical.lean) |
 | Theorem 14 (cited) | `theorem_14` | [`Classical.lean`](ProjectiveCodes/Classical.lean) |
 | Theorem 15 | `theorem_15`, `theorem_15_code` | [`Covering.lean`](ProjectiveCodes/Covering.lean) |
@@ -76,8 +79,7 @@ machine-readable form.
 `δ = 2π/3`, and their `Z/2`-equivariance, whose proofs need the homotopy types of Vietoris–Rips
 thickenings of the circle at all scales; the qualitative and `Ω(1/n^{d−2})` comparisons in
 Remark 4.2, which concern the relative strength of the estimates; Remark 4.3, which raises an open
-problem; Remark 6.1, which is stated without proof, and with it the specialization in Remark 6.2
-of Remark 6.1's form of Theorem 10 to Theorem 9; and the questions of Section 8.
+problem; and the questions of Section 8.
 
 ## Definitions
 
@@ -100,6 +102,7 @@ of Remark 6.1's form of Theorem 10 to Theorem 9; and the questions of Section 8.
 | cone `CG` | `TopComb.coneGraph` | [`BoxCone.lean`](../../lib/TopComb/Index/BoxCone.lean) |
 | box complex `B₀(G)` with its involution | `TopComb.BoxComplex.graph`, `TopComb.BoxComplex.involution` | [`BoxComplex.lean`](../../lib/TopComb/Index/BoxComplex.lean) |
 | closed half-spaces `H^±(p)` | `posHalf`, `negHalf`, `posHemisphere`, `negHemisphere` | [`HamSandwich.lean`](ProjectiveCodes/HamSandwich.lean) |
+| closed half-spaces `{⟪x, p⟫ ≥ c}`, `{⟪x, p⟫ ≤ c}` (Remark 6.1) | `posHalfAff`, `negHalfAff` | [`AffineLogBundle.lean`](ProjectiveCodes/AffineLogBundle.lean) |
 | the point `(x, 1)` of `ℝ^{d+1}` for `x ∈ ℝ^d` | `lift`, `initPart` | [`Classical.lean`](ProjectiveCodes/Classical.lean) |
 
 **Sphere and diameters.** `TopComb.Rips.S d` is the unit sphere of `ℝ^{d+1}`, and diameters are
@@ -261,6 +264,31 @@ hypothesis on hyperplanes, and bounds the angle `θ` between the oriented unit n
 least the angle in `ℝP^d`. With closed half-spaces, `μ_i(H⁺) + μ_i(H⁻) ≥ μ_i(S^d)` holds for every
 finite measure, and this is all the proof uses.
 
+**Remark 6.1.** The paper states the remark without proof. The Lean proof is an argument supplied by
+the formalization. For a unit normal `p`, call `c` a median of the last set `A_{n+1}` in the
+direction `p` if the closed half-spaces `{⟪x, p⟫ ≥ c}` and `{⟪x, p⟫ ≤ c}` meet `A_{n+1}` in equal
+volume. These medians form a closed interval that meets `[−1, 1]`, and the medians in the direction
+`−p` are their negatives, so the midpoint of a median in the direction `p` and the negative of a
+median in the direction `−p` is a median `m(p)` with `m(−p) = −m(p)` (`exists_odd_median`). The map
+sending `p` to the balances of `A_1, …, A_n` across the hyperplane `{⟪x, p⟫ = m(p)}` is odd, though
+possibly discontinuous, and Theorem 1 for arbitrary odd functions
+(`TopComb.OddMaps.exists_indexed_balanced_of_code`, which also gives Theorem 10) balances it with
+weights on `n + 1` normals at pairwise angle at most `π − p_{n+1}(ℝP^d)`. Every one of these
+hyperplanes bisects `A_{n+1}`, so the slabs of Theorem 10 equipartition all `n + 1` logs. The
+statement uses the setting of `theorem_10` (sets in the closed unit ball of `ℝ^{d+1}`, `d, n ≥ 1`)
+with the hyperplanes `{⟪x, p_i⟫ = c_i}`, `p_i ∈ S^d`, and their closed half-spaces `posHalfAff` and
+`negHalfAff`. It has exactly `n + 1` slabs, some of which may be empty, and includes the clause of
+Theorem 10 that no two normals are antipodal. This reading is confirmed by the author.
+
+**Remark 6.2 for Remark 6.1.** The paper says that at `n = d` and `δ = 0` the form of Remark 6.1
+specializes to Theorem 9. At `δ = 0` the metric thickening `S^d_0` is `S^d`, so the normals reduce
+to one and the equipartition is a single hyperplane. `remark_6_2_remark_6_1` states this form: a
+hyperplane `{⟪x, p⟫ = c}` that bisects each of `d + 1` bounded measurable logs `A_j × [0, 1]`. It is
+Theorem 9 in `ℝ^{d+1}` for these sets, and it is derived from `theorem_9`. The form of Remark 6.1 at
+other scales `δ` with `ind(S^d_δ) ≥ n` is not formalized: the median argument above gives an odd
+function on `S^d` that need not be continuous, and the route of `remark_6_2_theorem_10` needs a
+continuous one. This reading is confirmed by the author.
+
 **Remark 6.2.** As in Remark 3.1, `remark_6_2_theorem_10` and `remark_6_2_theorem_12` hold for
 every `δ` with `ind(S^d_δ) ≥ n`. This reading is confirmed by the author. Like
 `theorem_12_sphere`, `remark_6_2_theorem_12` bounds the angle `θ` between the oriented unit
@@ -280,6 +308,8 @@ that no two normals are antipodal. This convention is confirmed by the author.
 | Common zero of `≤ d` odd functions on `S^d` | `exists_common_zero` | [`Thresholds.lean`](ProjectiveCodes/Thresholds.lean) |
 | Corollary 4.4 at `δ ≥ π − p_{n+1}(ℝP^d)` for arbitrary functions | `corollary_4_4`, `corollary_4_4_hulls` | [`Main.lean`](ProjectiveCodes/Main.lean) |
 | Theorem 12 for finite measures on `ℝ^{d+1}` | `theorem_12` | [`HamSandwich.lean`](ProjectiveCodes/HamSandwich.lean) |
+| Remark 6.1 with every hyperplane bisecting the last set | `remark_6_1_bisecting`, `affine_log_bundle_of_code` | [`AffineLogBundle.lean`](ProjectiveCodes/AffineLogBundle.lean) |
+| Odd choice of medians in all directions | `exists_odd_median` | [`AffineLogBundle.lean`](ProjectiveCodes/AffineLogBundle.lean) |
 | Theorem 15 without the dimension and cover hypotheses | `antipodal_pair_of_small_cover`, `antipodal_pair_of_small_cover_code` | [`Covering.lean`](ProjectiveCodes/Covering.lean) |
 | Theorem 2 for Vietoris–Rips complexes | `theorem_2_vr` | [`Rips.lean`](ProjectiveCodes/Rips.lean) |
 | Theorem 3 for Vietoris–Rips complexes | `theorem_3_vr` | [`Rips.lean`](ProjectiveCodes/Rips.lean) |
@@ -373,6 +403,7 @@ ProjectiveCodes/Main.lean                   Theorem 1, Corollary 4.4 (projective
 ProjectiveCodes/CaratheodoryResults.lean    Corollaries 4.1 and 4.4 (Carathéodory number)
 ProjectiveCodes/Icosahedron.lean            Example 4.5
 ProjectiveCodes/LogBundle.lean              Theorem 10
+ProjectiveCodes/AffineLogBundle.lean        Remark 6.1 and its specialization in Remark 6.2
 ProjectiveCodes/HamSandwich.lean            Theorem 12
 ProjectiveCodes/Covering.lean               Theorem 15
 ProjectiveCodes/Rips.lean                   Theorems 2 and 3 for Vietoris–Rips complexes

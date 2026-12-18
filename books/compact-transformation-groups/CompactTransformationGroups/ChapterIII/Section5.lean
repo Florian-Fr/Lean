@@ -2,6 +2,7 @@ module
 
 public import TopComb.Smith.Spheres
 public import TopComb.Smith.QuotientVanishing
+public import TopComb.Smith.Explicit
 
 /-!
 # Chapter III, Section 5: Smith theorems and acyclic orbit spaces
@@ -27,6 +28,9 @@ boundaries (so `K` is nonempty and `H_0(K; R) ≅ R`). For an invariant subcompl
 
 * Theorem III.5.1: `theorem_III_5_1`.
 * Theorem III.5.2: `theorem_III_5_2`.
+* (5.3) (the explicit isomorphism `H_n(K, L) ≅ H_r(K^G, L^G)` for a regular action of a group of
+  prime order `p` with generator `g`): `equation_III_5_3`; the composite isomorphism is
+  `TopComb.Smith.smithDiskEquiv`.
 * Theorem III.5.4: `theorem_III_5_4`.
 * Theorem III.5.5: `theorem_III_5_5`.
 -/
@@ -119,5 +123,51 @@ theorem theorem_III_5_5 {V : Type u} (K : AbstractSimplicialComplex V) (G : Type
   ⟨fun p hp hyp => haveI : Fact p.Prime := ⟨hp⟩
       quotient_subsingleton_homology_of_pSubgroups hLK p n hyp,
     fun hyp hint => quotient_subsingleton_homology_int_of_pSubgroups hLK n hyp hint⟩
+
+section ExplicitIsomorphism
+
+open CategoryTheory HomologicalComplex
+
+variable {V : Type u} (K : AbstractSimplicialComplex V) (L : PreAbstractSimplicialComplex V)
+  (G : Type*) [Group G] [MulAction G V] [IsRegularAction K G] [IsInvariant L G]
+  {p : ℕ} [Fact p.Prime] (hG : Nat.card G = p) (g : G) (hg : ∀ h : G, h ∈ Subgroup.zpowers g)
+
+/-- **(5.3)** (p. 130). Let `K` be finite-dimensional, `(K, L)` a mod `p` homology `n`-disk and
+`(K^G, L^G)` a mod `p` homology `r`-disk (Theorem III.5.2). Then `r ≤ n`; if `r = n`, the
+inclusion `H_n(K^G, L^G) → H_n(K, L)` is an isomorphism; and if `r < n`, then for `ρ = τ^i`
+(`1 ≤ i ≤ p − 1`) the maps
+`H_n(K, L) ← H^ρ_n(K, L) → H^ρ̄_{n−1}(K, L) → ⋯ → H^η_{r+1}(K, L) → H_r(K^G, L^G)`
+(`i_*`, then the components of the connecting maps `δ_*` of the Smith sequences) are
+isomorphisms. The composite isomorphism is `TopComb.Smith.smithDiskEquiv`. -/
+theorem equation_III_5_3 (hK : K.dimension < ⊤) {n r : ℕ}
+    (hdisk : letI := orbitLinearOrder G V; IsModHomologyDisk p K L n)
+    (hfix : letI := orbitLinearOrder G V;
+      IsModHomologyDisk p (fixedComplex G K) (preFixedComplex G L) r) :
+    letI := orbitLinearOrder G V
+    letI := orbitQuotientLinearOrder G V
+    haveI := isOrbitOrder_orbitLinearOrder G V
+    r ≤ n ∧
+      (r = n → Function.Bijective
+        (homologyMap (fixedChainComplexMap (K := K) (L := L) G (ZMod p)) n).hom) ∧
+      (r < n → ∀ {i : ℕ} (_ : 1 ≤ i) (_ : i ≤ p - 1),
+        Function.Bijective (homologyMap (smithInclusion (K := K) (L := L) (p := p) g i) n).hom) ∧
+      (∀ {i : ℕ} (hi : 1 ≤ i) (hip : i ≤ p - 1) {m : ℕ}, r < m → m < n →
+        Function.Bijective (LinearMap.fst (ZMod p) _ _ ∘ₗ smithConnecting (L := L)
+          (SmithHypotheses.of_isRegularAction (K := K) hG hg) hi hip m)) ∧
+      (r < n → ∀ {i : ℕ} (hi : 1 ≤ i) (hip : i ≤ p - 1),
+        Function.Bijective (LinearMap.snd (ZMod p) _ _ ∘ₗ smithConnecting (L := L)
+          (SmithHypotheses.of_isRegularAction (K := K) hG hg) hi hip r)) := by
+  let _ := orbitLinearOrder G V
+  let _ := orbitQuotientLinearOrder G V
+  have := isOrbitOrder_orbitLinearOrder G V
+  have hS := SmithHypotheses.of_isRegularAction (K := K) hG hg
+  have hK' := AbstractSimplicialComplex.dimension_lt_top_iff.mp hK
+  exact ⟨le_of_isModHomologyDisk_fixed hS hK' hdisk hfix,
+    fun hrn => bijective_fixedInclusion_top hS hK' hdisk hfix hrn,
+    fun hrn _ hi hip => bijective_smithInclusion_top hS hK' hdisk hfix hrn hi hip,
+    fun hi hip _ hrm hmn => bijective_fst_smithConnecting_disk hS hK' hdisk hfix hi hip hrm hmn,
+    fun hrn _ hi hip => bijective_snd_smithConnecting_disk hS hK' hdisk hfix hrn hi hip⟩
+
+end ExplicitIsomorphism
 
 end CompactTransformationGroups

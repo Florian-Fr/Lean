@@ -21,3 +21,4 @@ public import FanCovering.ColorfulMasses
 public import FanCovering.ColorfulProduct
 public import FanCovering.ColorfulProductMasses
 public import FanCovering.OddLabeling
+public import FanCovering.LocalChromatic

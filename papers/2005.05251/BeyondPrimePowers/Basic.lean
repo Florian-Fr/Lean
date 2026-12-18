@@ -18,7 +18,9 @@ public import TopComb.Tverberg.NumberBasic
 * the action of `ℤ/p` on the realization of `Σ^{*(n+1)}` (`iJoinSmul`), the coordinate map
   `iJoinCoords` to `joinCoords S n`, and `diagonalProperty_of_isConnBelow`: property (iii) holds
   when `|Σ^{*(n+1)}|` is `((p−1)(d+1) − 1)`-connected (Corollary 2.4);
-* `Theorem11 q d`: the statement of Theorem 1.1 for `q` and `d`; `Conjecture_6_3`: Conjecture 6.3.
+* `Theorem11 q d`: the statement of Theorem 1.1 for `q` and `d`; `Corollary12 q`: the statement
+  of Corollary 1.2 for `q`, on drawings of `K_{3q}` (`graphSkeleton`, `threeCycle`, `Surrounds`);
+  `Conjecture_6_3`: Conjecture 6.3.
 -/
 
 noncomputable section
@@ -226,11 +228,35 @@ theorem diagonalProperty_of_isConnBelow (hp : p.Prime) (hS : IsShiftInvariant S)
 
 end Action
 
-/-! ### The statements of Theorem 1.1 and Conjecture 6.3 -/
+/-! ### The statements of Theorem 1.1, Corollary 1.2 and Conjecture 6.3 -/
 
 /-- The statement of **Theorem 1.1** of arXiv:2005.05251 for `q` and `d`: every continuous map
 `Δ_{q(d+1)−1} → ℝ^d` maps some `q` pairwise disjoint faces to sets with a common point. -/
 def Theorem11 (q d : ℕ) : Prop := TverbergAt q d (q * (d + 1) - 1)
+
+/-- The complete graph `K_{N+1}` as the `1`-skeleton of `Δ_N`: the points of `Δ_N` with at most
+two nonzero coordinates. A drawing of `K_{N+1}` in the plane is a map on this set. -/
+def graphSkeleton (N : ℕ) : Set (Fin (N + 1) → ℝ) := {x | x ∈ Simplex N ∧ #(supp x) ≤ 2}
+
+/-- The `3`-cycle of `K_{N+1}` on a set `T` of three vertices: the three edges of the face `T`
+of `Δ_N`. -/
+def threeCycle {N : ℕ} (T : Finset (Fin (N + 1))) : Set (Fin (N + 1) → ℝ) :=
+  {x | x ∈ face T ∧ #(supp x) ≤ 2}
+
+/-- A set `C` of the plane surrounds the point `y` if `y` lies on `C` or in a bounded component of
+the complement of `C`. For a Jordan curve `C` this is the closed region bounded by `C`. -/
+def Surrounds (C : Set (Fin 2 → ℝ)) (y : Fin 2 → ℝ) : Prop :=
+  y ∈ C ∨ Bornology.IsBounded (connectedComponentIn Cᶜ y)
+
+/-- The statement of **Corollary 1.2** of arXiv:2005.05251 for `q`: for every drawing of `K_{3q}`
+in the plane in which every `3`-cycle is embedded, there are `q` vertex-disjoint `3`-cycles that
+surround a common point. A drawing is a map on the `1`-skeleton of `Δ_{3q−1}`; a `3`-cycle is
+embedded if the map is injective on it. This definition records the statement, not a theorem. -/
+def Corollary12 (q : ℕ) : Prop :=
+  ∀ f : (Fin (3 * q - 1 + 1) → ℝ) → Fin 2 → ℝ, ContinuousOn f (graphSkeleton (3 * q - 1)) →
+    (∀ T : Finset (Fin (3 * q - 1 + 1)), #T = 3 → Set.InjOn f (threeCycle T)) →
+    ∃ σ : Fin q → Finset (Fin (3 * q - 1 + 1)), (∀ i, #(σ i) = 3) ∧
+      (∀ i j, i ≠ j → Disjoint (σ i) (σ j)) ∧ ∃ y, ∀ i, Surrounds (f '' threeCycle (σ i)) y
 
 /-- **Conjecture 6.3** of arXiv:2005.05251 (Bárány–Larman, in topological form): for `q ≥ 2`,
 `d ≥ 1`, pairwise disjoint sets `C₁, …, C_{d+1}` of `q` vertices each of `Δ_{q(d+1)−1}` and every

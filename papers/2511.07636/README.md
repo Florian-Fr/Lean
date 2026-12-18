@@ -6,14 +6,14 @@
 The formalization follows version 3 of the paper and covers Theorems 1.1–1.5, the supporting
 embedding and continuity results of Section 3, the equivariant obstructions, existence results
 and thickness bounds of Section 4, and the critical-scale results of Section 2 listed below.
-Lemma 4.8 is formalized as a lower bound for every prime power, an equality for two factors and
-for `d = 1`, and, for every `d ≥ 1`, a zero infimum, attained at scale `0`, when `r` is not a
-prime power; Proposition 4.7 is formalized in both directions for every `d ≥ 1`. Theorem 3.3 is
-proved for metrizable rather than compact spaces; the other results are listed under "Not
-formalized".
+For prime powers, Lemma 4.8 identifies the infimum with the regular-simplex angle. For other
+`r ≥ 2`, it proves that the infimum is zero and attained. Both conclusions hold for every
+`d ≥ 1`, as do both directions of Proposition 4.7. Theorem 3.3 is proved for metrizable spaces.
 
-Every result is proved without `sorry` and without literature hypotheses, and depends only on the
-axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
+Every result is proved without `sorry` and depends only on the axioms `propext`,
+`Classical.choice` and `Quot.sound`. No result uses a literature hypothesis, except the two
+statements under "Beyond the paper" that derive Theorem 3.1 and Corollary 3.4 from Weber's
+theorem. Names without a namespace are in
 `QuantifyingDiscontinuity`. [`formalization.yaml`](formalization.yaml) records the same information
 in machine-readable form.
 
@@ -53,6 +53,8 @@ in machine-readable form.
 | Lemma 4.8, lower bound | `lemma_4_8_le` | [`Tverberg.lean`](QuantifyingDiscontinuity/Tverberg.lean) |
 | Lemma 4.8, exact value for two factors | `lemma_4_8_two` | [`CriticalScale.lean`](QuantifyingDiscontinuity/CriticalScale.lean) |
 | Lemma 4.8, exact value for `d = 1` | `lemma_4_8_one` | [`CriticalScale.lean`](QuantifyingDiscontinuity/CriticalScale.lean) |
+| Lemma 4.8, exact value for all prime powers and `d ≥ 1` | `lemma_4_8` | [`CriticalScaleGeneral.lean`](QuantifyingDiscontinuity/CriticalScaleGeneral.lean) |
+| Lemma 4.8, existence of a map at the regular-simplex angle | `tverbergAngle_mem_equivariantScales` | [`CriticalScaleGeneral.lean`](QuantifyingDiscontinuity/CriticalScaleGeneral.lean) |
 | Lemma 4.8, zero infimum attained at `0` for `r` not a prime power | `lemma_4_8_not_isPrimePow`, `lemma_4_8_not_isPrimePow_sInf` | [`TverbergExistence.lean`](QuantifyingDiscontinuity/TverbergExistence.lean) |
 | Lemma 4.10, radial normalization estimate | `lemma_4_10` | [`Normalization.lean`](QuantifyingDiscontinuity/Normalization.lean) |
 | Lemma 4.11, modulus under radial normalization | `lemma_4_11` | [`Normalization.lean`](QuantifyingDiscontinuity/Normalization.lean) |
@@ -61,12 +63,14 @@ in machine-readable form.
 | Proposition 4.14, angular modulus and thickness | `proposition_4_14` | [`Thickness.lean`](QuantifyingDiscontinuity/Thickness.lean) |
 | Theorem 4.15, thickness lower bound | `theorem_4_15` | [`Thickness.lean`](QuantifyingDiscontinuity/Thickness.lean) |
 
-**Not formalized:** Theorem 3.1 and Corollary 3.4, which need the Haefliger–Weber embedding
-theorem; the equality in Lemma 4.8 for `r ≥ 3` and `d ≥ 2`, which needs the homotopy type of the
-thickening at the critical scale; the other cited background in Section 2, including Gillespie's
-weak equivalence, the homotopy types of spherical thickenings, the equality between the two
-critical scale definitions, and the covering bound, which need the corresponding comparison and
-classification results.
+**Not formalized.** Theorem 3.1 and Corollary 3.4 need the Haefliger–Weber embedding theorem (for
+simplicial complexes, Weber's theorem in the PL category, stated in the library as
+`TopComb.HW.WeberStmt` and not proved there; for smooth manifolds, Haefliger's theorem). The
+direction of Theorem 3.1 from embeddings to odd maps, and the derivation of Theorem 3.1 and
+Corollary 3.4 from `TopComb.HW.WeberStmt`, are listed under "Beyond the paper". Other cited
+background in Section 2, including Gillespie's weak equivalence, the general homotopy types of
+spherical thickenings, the equality between the two critical scale definitions, and the covering
+bound, needs the corresponding comparison and classification results.
 
 ## Definitions
 
@@ -77,6 +81,9 @@ classification results.
 | unit sphere with geodesic distance | `TopComb.Discontinuity.AngSphere` | [`Discontinuity/AngularSphere.lean`](../../lib/TopComb/Discontinuity/AngularSphere.lean) |
 | modulus of discontinuity `δ` | `TopComb.Rips.modDisc` | [`Rips/Critical/Modulus.lean`](../../lib/TopComb/Rips/Critical/Modulus.lean) |
 | critical scale `cₙ,ₖ` | `TopComb.Rips.cnk` | [`Rips/Critical/CriticalScale.lean`](../../lib/TopComb/Rips/Critical/CriticalScale.lean) |
+| Section 3.1, simplicial complexes and their realizations | `TopComb.Cx`, `TopComb.Cx.space` | [`Prescribable/Defs.lean`](../../lib/TopComb/Prescribable/Defs.lean) |
+| Theorem 3.1, odd maps `Conf₂(X) → S^{d−1}` | `TopComb.HW.OddSphereMap` | [`HW/Statement.lean`](../../lib/TopComb/HW/Statement.lean) |
+| Theorem 3.1, PL embeddings of a complex in `ℝᵈ` | `TopComb.HW.PLEmbeds` | [`HW/Statement.lean`](../../lib/TopComb/HW/Statement.lean) |
 | Definition 3.2, normalized difference and `α` | `normalizedDiff`, `alpha` | [`Defs.lean`](QuantifyingDiscontinuity/Defs.lean) |
 | Section 3.3, deleted-pair map and `α⁽²⁾` | `deletedPairPhi`, `alpha2` | [`DeletedPair.lean`](QuantifyingDiscontinuity/DeletedPair.lean) |
 | Definition 4.1, almost `r`-injectivity | `AlmostRInjective` | [`TverbergDefs.lean`](QuantifyingDiscontinuity/TverbergDefs.lean) |
@@ -125,6 +132,15 @@ statements use nonempty deleted products. The definition is available for every 
 
 ## Differences from the paper
 
+**Theorem 3.1 and Corollary 3.4, simplicial complexes.** The paper speaks of linear embeddings of
+a simplicial complex of dimension `n`. `theorem_3_1_easy`, `theorem_3_1_of_weber` and
+`corollary_3_4_of_weber` use PL embeddings (`TopComb.HW.PLEmbeds`: a map that is affine on the
+simplices of a subdivision and injective on `|K|`), the embeddings of Weber's theorem; for a fixed
+triangulation, linear embeddability is a stronger condition. A complex is `K : TopComb.Cx N` on
+the vertices of `Δ_N`, and dimension `n` is written as "every face has at most `n + 1`
+vertices". The range `d > 3(n + 1)/2` is written `3 * (n + 1) < 2 * d`. The smooth case is not
+formalized. These readings, and leaving out the smooth case, are confirmed by the author.
+
 **Theorem 3.3.** The paper assumes a compact topological space. `theorem_3_3` assumes a
 metrizable space and does not assume compactness. It covers noncompact metrizable spaces;
 compact spaces that are not metrizable are outside this statement. This version is confirmed
@@ -167,6 +183,10 @@ as in the subsequent thickness estimates. This reading is confirmed by the autho
 | Stiefel–Whitney height of `Conf₂(ℝP^{2ᵏ})` | `TopComb.ProjectiveConf.heightGE_conf₂_rp` | [`ProjectiveConf/Height.lean`](../../lib/TopComb/ProjectiveConf/Height.lean) |
 | No odd map `Conf₂(ℝP^{2ᵏ}) → S^{2^{k+1}−2}` | `TopComb.ProjectiveConf.not_exists_odd_conf₂_rp` | [`ProjectiveConf/Height.lean`](../../lib/TopComb/ProjectiveConf/Height.lean) |
 | `(x₁ + x₂)^{2n−2} ≠ 0` on orthogonal line pairs, `n = 2ᵏ` | `TopComb.ProjectiveConf.power_ne_zero_fl` | [`ProjectiveConf/Flag.lean`](../../lib/TopComb/ProjectiveConf/Flag.lean) |
+| Theorem 3.1 for complexes, PL embeddings give odd maps `Conf₂ → S^{d−1}` (every `n`, `d`) | `theorem_3_1_easy` | [`HaefligerWeber.lean`](QuantifyingDiscontinuity/HaefligerWeber.lean) |
+| Theorem 3.1 and Corollary 3.4 for complexes, with Weber's theorem `TopComb.HW.WeberStmt` (not proved) as a hypothesis | `theorem_3_1_of_weber`, `corollary_3_4_of_weber` | [`HaefligerWeber.lean`](QuantifyingDiscontinuity/HaefligerWeber.lean) |
+| Weber's theorem from its two steps (nondegenerate almost embedding, then embedding; both stated, not proved) and for `2n + 1 ≤ d` | `TopComb.HW.weber_of`, `TopComb.HW.plEmbeds_of_two_mul_add_one_le` | [`HW/Statement.lean`](../../lib/TopComb/HW/Statement.lean) |
+| Odd maps on the configuration space of a complex restrict to `𝔖₂`-maps on the simplicial deleted product | `TopComb.HW.exists_srMap_PiK_of_oddSphereMap` | [`HW/Statement.lean`](../../lib/TopComb/HW/Statement.lean) |
 | Thom isomorphism for real line bundles | `TopComb.ThomLine.bijective_thomMap` | [`Cohomology/ThomLine.lean`](../../lib/TopComb/Cohomology/ThomLine.lean) |
 | Özaydin's existence theorem in the top dimension (Theorem 3.3 of arXiv:1605.05141) | `TopComb.TopObstruction.exists_equivariant_ne_zero_of_sylow_fixed` | [`TopObstruction/Ozaydin.lean`](../../lib/TopComb/TopObstruction/Ozaydin.lean) |
 | Özaydin's existence theorem for `𝔖_r` and for deleted products, every `d ≥ 1` | `TopComb.AKS.exists_srMap_Wne_of_card_le`, `TopComb.AKS.exists_srMap_X_Wne_of_not_isPrimePow_of_one_le`, `TopComb.AKS.exists_srMap_X_SW_of_not_isPrimePow_of_one_le` | [`AKS/Ozaydin.lean`](../../lib/TopComb/AKS/Ozaydin.lean) |
@@ -174,8 +194,10 @@ as in the subsequent thickness estimates. This reading is confirmed by the autho
 
 ## Dependencies
 
-This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
-[TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned there. It uses:
+This package has path dependencies on [`lib/`](../../lib/README.md) and
+[`MetricReconstruction`](../1706.04876/README.md), with Lean `v4.36.0`, Mathlib and
+[TauCeti](https://github.com/TauCetiProject/TauCeti) at the revisions pinned by `lib/`. It uses
+the following results and supporting definitions.
 
 * `TopComb/Rips/Critical`: `modDisc`, `cnk`, the odd-function modulus bound, the simplex and
   circle critical scales, the exact-scale map `coindex_simplexAngle`, and the sharpness of the
@@ -201,7 +223,15 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   Proposition 4.7;
 * `TopComb/MetricThickening`: finite probability laws, their Wasserstein metric, isometric
   pushforward, the realization transfer `coindexGE_thickening` and normalized barycenters;
+* `MetricReconstruction/CriticalConnectivity.lean` and `TopComb/Index/GIndexExtension.lean`
+  give the map at the critical scale in Lemma 4.8. Theorem 5.4 of arXiv:1706.04876 gives the
+  connectivity of the closed geodesic sphere thickening through its join model. Matoušek’s
+  Lemma 6.2.2 extends equivariant maps over the free staircase realization of the deleted
+  product;
 * `TopComb/Embedding/Complexes.lean`: embeddings of finite skeleta into Euclidean space;
+* `TopComb/HW/Statement.lean`: odd maps, PL embeddings and the statement of Weber's theorem, with
+  the stretched moment curve of `TopComb/Embedding/MomentCurve.lean` and the PL maps of
+  `TopComb/PLTop/PolyBasic.lean`;
 * `TopComb/Convex/WeightedVariance.lean`: the pairwise squared-distance identity;
 * Mathlib's convex local selection, inner product geometry and finite-dimensional linear algebra;
 * the vendored PaperLib topology used by the equivariant obstructions, under its
@@ -220,15 +250,17 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 of this package through Lean's kernel with `leanchecker`. It also runs
 [`../../lib/Audit/Discontinuity.lean`](../../lib/Audit/Discontinuity.lean),
 [`../../lib/Audit/AKSDeletedProduct.lean`](../../lib/Audit/AKSDeletedProduct.lean),
-[`../../lib/Audit/ProjectiveConf.lean`](../../lib/Audit/ProjectiveConf.lean) and
-[`../../lib/Audit/TopObstruction.lean`](../../lib/Audit/TopObstruction.lean), and replays the
-thirty-two shared modules in `TopComb/Discontinuity`, `TopComb/Tverberg/DeletedProduct.lean`,
-`TopComb/MetricThickening/Barycenter.lean`, `TopComb/Spaces/Staircase.lean`,
+[`../../lib/Audit/ProjectiveConf.lean`](../../lib/Audit/ProjectiveConf.lean),
+[`../../lib/Audit/TopObstruction.lean`](../../lib/Audit/TopObstruction.lean) and
+[`../../lib/Audit/HWM0.lean`](../../lib/Audit/HWM0.lean), and replays shared
+modules in `TopComb/Discontinuity`, `TopComb/Tverberg/DeletedProduct.lean`,
+`TopComb/MetricThickening/Barycenter.lean`, `TopComb/Spaces/{Staircase,StaircaseAction}.lean`,
 `TopComb/Basic/PGroupFixed.lean`, `TopComb/TopObstruction`,
 `TopComb/AKS/{DeletedProduct,Ozaydin}.lean`,
 `TopComb/Rips/Critical/{OddSelector,ModulusSharp}.lean`,
-`TopComb/Cohomology/Flags/RealCut.lean`, `TopComb/Cohomology/ThomLine.lean` and
-`TopComb/ProjectiveConf/{Flag,CircleBundle,Height}.lean`. The replay uses
+`TopComb/Cohomology/Flags/RealCut.lean`, `TopComb/Cohomology/ThomLine.lean`,
+`TopComb/ProjectiveConf/{Flag,CircleBundle,Height}.lean` and `TopComb/HW/Statement.lean`. It also
+replays `MetricReconstruction/{Theorem54General,CriticalConnectivity}.lean`. The replay uses
 [`KernelReplay.lean`](KernelReplay.lean), which calls the installed `leanchecker` routine
 `replayFromImports` directly, one module per process; it is not imported by any mathematical
 module. [`verification.log`](verification.log) is the output of a run.
@@ -240,6 +272,7 @@ QuantifyingDiscontinuity/Configuration.lean     configuration spaces and Euclide
 QuantifyingDiscontinuity/Defs.lean              normalized differences and the modulus α
 QuantifyingDiscontinuity/Background.lean        critical-scale results of Section 2
 QuantifyingDiscontinuity/Embedding.lean         Theorem 3.3
+QuantifyingDiscontinuity/HaefligerWeber.lean    Theorem 3.1 for complexes, from Weber's theorem
 QuantifyingDiscontinuity/ProjectiveSpace.lean   Theorem 1.1
 QuantifyingDiscontinuity/Coindex.lean           Theorems 1.2 and 3.5, Corollary 3.6
 QuantifyingDiscontinuity/Detection.lean         Theorem 3.7, Corollary 3.8 and Lemma 3.9
@@ -252,6 +285,9 @@ QuantifyingDiscontinuity/TverbergExistence.lean equivariant maps for r not a pri
 QuantifyingDiscontinuity/RepresentationTwo.lean exact-scale equivariant maps for two factors
 QuantifyingDiscontinuity/RegularSimplex.lean    the invariant regular simplex for d = 1
 QuantifyingDiscontinuity/CriticalScale.lean     Lemma 4.8 for two factors and for d = 1
+QuantifyingDiscontinuity/CriticalSphereTransport.lean  critical connectivity of the sum-zero sphere thickening
+QuantifyingDiscontinuity/ThickeningExtension.lean      equivariant extension from the deleted product
+QuantifyingDiscontinuity/CriticalScaleGeneral.lean     Lemma 4.8 for all prime powers
 QuantifyingDiscontinuity/Normalization.lean     Lemmas 4.10 and 4.11
 QuantifyingDiscontinuity/ThicknessLemmas.lean   Lemmas 4.12 and 4.13
 QuantifyingDiscontinuity/Thickness.lean         Proposition 4.14, Theorems 1.5 and 4.15

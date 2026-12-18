@@ -72,3 +72,12 @@ of the results it checks, not the root `TopComb`. -/
 /-- info: 'TopComb.MassPartition.degree_restrictedTestMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.MassPartition.degree_restrictedTestMap
+
+#check TopComb.MassPartition.degree_restrictedTestMap_two_pow_add_one
+
+/--
+info: 'TopComb.MassPartition.degree_restrictedTestMap_two_pow_add_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MassPartition.degree_restrictedTestMap_two_pow_add_one

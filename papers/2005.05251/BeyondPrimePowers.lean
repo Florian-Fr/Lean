@@ -1,6 +1,7 @@
 module
 
 public import BeyondPrimePowers.Basic
+public import BeyondPrimePowers.Birch.Corollary12
 public import BeyondPrimePowers.JoinConnectivity
 public import BeyondPrimePowers.Section3
 public import BeyondPrimePowers.Section4

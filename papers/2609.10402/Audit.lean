@@ -581,6 +581,24 @@ their axiom guards are in `../../lib/Audit/` (`Index.lean`, `Cohomology.lean`,
 #guard_msgs (whitespace := lax) in
 #print axioms TopologicalFLM.Box.clique_approximation_coindex
 
+#check TopologicalFLM.Box.computableInPolyTime_cliqueToBoxThreshold
+
+/-- info: 'TopologicalFLM.Box.computableInPolyTime_cliqueToBoxThreshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Box.computableInPolyTime_cliqueToBoxThreshold
+
+#check TopologicalFLM.Box.polyTimeReducible_powerCliqueGap_box
+
+/-- info: 'TopologicalFLM.Box.polyTimeReducible_powerCliqueGap_box' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Box.polyTimeReducible_powerCliqueGap_box
+
+#check TopologicalFLM.Box.npHard_powerBoxGaps_of_powerCliqueGap
+
+/-- info: 'TopologicalFLM.Box.npHard_powerBoxGaps_of_powerCliqueGap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologicalFLM.Box.npHard_powerBoxGaps_of_powerCliqueGap
+
 /-! ### Corollary 33 -/
 
 #check TopologicalFLM.antipodal_vertices

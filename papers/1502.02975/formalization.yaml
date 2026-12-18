@@ -21,7 +21,8 @@ sources:
       - "Günter M. Ziegler"
     id: "arXiv:1502.02975"
     type: "article"
-    location: "v2, Sections 2–5 and 7."
+    location: >-
+      v2, Sections 2–5 and 7, and Lemma 6.4 and Theorem 6.3 (case dim X <= dim W) of Section 6.
     relationship: "formalizes"
     author_endorsement: "participated"
 
@@ -41,7 +42,10 @@ classification:
 
 status:
   scope: >-
-    Results of Sections 2–5 and 7; Section 6 and the discussion of Section 8 are not formalized.
+    Results of Sections 2–5 and 7, including Theorem 5.3 (Kushkuley–Balanov) for products of
+    spheres and linear actions and Corollary 5.4; from Section 6, Lemma 6.4 and Theorem 6.3 in the
+    case dim X <= dim W. Theorems 6.1, Corollary 6.2, the claim on cohdim Z_{d,k}, Theorem 6.3 for
+    dim X > dim W and the discussion of Section 8 are not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -58,9 +62,21 @@ status:
     - {declaration: GHRTopology.corollary_4_5, file: GHRTopology/TwoTwo.lean, sorry_count: 0}
     - {declaration: GHRTopology.theorem_5_1, file: GHRTopology/TwoPowPlusOne.lean, sorry_count: 0}
     - {declaration: GHRTopology.lemma_5_2, file: GHRTopology/EquatorDegree.lean, sorry_count: 0}
+    - declaration: GHRTopology.theorem_5_3
+      file: GHRTopology/KushkuleyBalanov.lean
+      sorry_count: 0
+    - declaration: GHRTopology.corollary_5_4
+      file: GHRTopology/KushkuleyBalanov.lean
+      sorry_count: 0
     - {declaration: GHRTopology.lemma_5_5, file: GHRTopology/TwoPowPlusOne.lean, sorry_count: 0}
     - {declaration: GHRTopology.lemma_5_6, file: GHRTopology/StandardDegree.lean, sorry_count: 0}
     - {declaration: GHRTopology.lemma_5_7, file: GHRTopology/TwoPowPlusOne.lean, sorry_count: 0}
+    - declaration: GHRTopology.lemma_6_4
+      file: GHRTopology/EquivariantMaps.lean
+      sorry_count: 0
+    - declaration: GHRTopology.theorem_6_3
+      file: GHRTopology/EquivariantMaps.lean
+      sorry_count: 0
     - declaration: GHRTopology.proposition_7_1
       file: GHRTopology/RamosTestMap.lean
       sorry_count: 0
@@ -105,7 +121,14 @@ fidelity:
     listed in the README. The remark k <= Delta(j, k) of Section 1.2 assumes j >= 1 and the
     reduction (3.1) assumes k >= 2, as the paper implicitly does; these conventions are confirmed by
     the author. The masses of Lemma 5.5 are uniform in the curve parameter on the printed intervals,
-    and parallel hyperplanes are not excluded; this reading is confirmed by the author.
+    and parallel hyperplanes are not excluded; this reading is confirmed by the author. Theorem 5.3
+    is proved for products of spheres and linear actions, with the equivariant homotopy on the
+    singular set given by the normalized straight-line homotopy; Corollary 5.4 reads "cannot be
+    equiparted by k linear hyperplanes" as the absence of an equipartition by hyperplanes through
+    the origin. In Section 6, compact G-CW complexes are finite simplicial complexes with a regular
+    simplicial action, orbit spaces are orbit complexes and cohomology is simplicial cohomology;
+    Theorem 6.3 is stated for dim X <= dim W, with hypothesis (ii) read as positive determinants;
+    these readings are confirmed by the author.
 
 alignment:
   namespace: "GHRTopology"
@@ -203,13 +226,24 @@ alignment:
         Derived from the exact value Δ(2^t, 2) = 3·2^{t−1} (remark_5_1_exact). This version is
         confirmed by the author.
     - source: "Theorem 5.3 (Kushkuley and Balanov, cited)"
-      status: "not-formalized"
-      note: "Not needed, since Theorem 5.1 is proved from the library's D4 theorem."
-    - source: "Corollary 5.4"
-      status: "not-formalized"
+      lean: "theorem_5_3"
+      module: "GHRTopology/KushkuleyBalanov.lean"
+      status: "proved"
       note: >-
-        Rests on Theorem 5.3; for k = 2 its conclusion for the standard configuration is Theorem
-        5.1.
+        For M = Y_{d-1,k} = (S^n)^k, n ≥ 2, and G = W_k acting on S(U_k^{⊕j}), the case of
+        Corollary 5.4; TopComb.EquivHopf.card_dvd_degree_sub proves it for (S^m)^k, m ≥ 2, and
+        linear isometric actions. The equivariant homotopy on N is taken in the form φ(x) ≠ −ψ(x)
+        on N (the normalized straight-line homotopy). The statement for general compact manifolds
+        and actions is not formalized.
+    - source: "Corollary 5.4"
+      lean: "corollary_5_4"
+      module: "GHRTopology/KushkuleyBalanov.lean"
+      status: "proved"
+      note: >-
+        Written with d = n + 1; "cannot be equiparted by k linear hyperplanes" is read as the
+        absence of a common equipartition by hyperplanes through the origin, and the degree of φ̃
+        is taken for given orientations. The map ψ of the proof is the normalized test map of
+        masses without an equipartition.
     - source: "Lemma 5.2"
       lean: "lemma_5_2"
       module: "GHRTopology/EquatorDegree.lean"
@@ -258,13 +292,31 @@ alignment:
       lean: "not_eight_dvd_two_mul_choose"
       module: "GHRTopology/TwoPowPlusOne.lean"
       status: "proved"
+    - source: "Lemma 6.4 (Bredon, Exercise III.9)"
+      lean: "lemma_6_4"
+      module: "GHRTopology/EquivariantMaps.lean"
+      status: "proved"
+      note: >-
+        For a finite simplicial complex with a regular action of a finite group, in simplicial
+        cohomology of the complex and of its orbit complex. This reading is confirmed by the author.
+    - source: "Theorem 6.3, case dim X <= dim W"
+      lean: "theorem_6_3"
+      module: "GHRTopology/EquivariantMaps.lean"
+      status: "proved"
+      note: >-
+        For finite free regular simplicial complexes with dim X <= dim W (I contained in
+        {dim W - 1}), with hypothesis (ii) read as positive determinants. These readings are
+        confirmed by the author.
     - source: >-
-        Theorems 6.1 and 6.3, Corollary 6.2, Lemma 6.4, the claim on the cohomological dimension of
-        Z_{d,k}
+        Theorem 6.1, Corollary 6.2, the claim on the cohomological dimension of Z_{d,k}, Theorem 6.3
+        for dim X > dim W
       status: "not-formalized"
       note: >-
-        Need Bredon-type equivariant cohomology, Smith theory, Poincaré–Lefschetz duality and a
-        nerve lemma for the type-B partition lattice. This version is confirmed by the author.
+        Theorem 6.3 for dim X > dim W needs obstructions with coefficients pi_{dim W}(S(W)) and
+        pi_{dim W + 1}(S(W)). The others need Poincaré–Lefschetz duality for the complement of
+        Y_{d,k}^{>1} in (S^d)^k, a nerve lemma for the type-B intersection poset, a finite free
+        W_k-complex onto which Z_{d,k} retracts equivariantly, and (for Corollary 6.2) Theorem 6.3
+        for dim X > dim W.
     - source: "Section 7, the configuration space and the test map of Ramos"
       lean: "ramosTestMap"
       module: "GHRTopology/RamosTestMap.lean"

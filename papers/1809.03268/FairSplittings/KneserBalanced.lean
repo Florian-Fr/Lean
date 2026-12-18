@@ -64,7 +64,8 @@ theorem card_pathStable_two {n : ℕ} {S : Finset (Fin n)} (hS : IsPathStable 2 
   rw [card_image_of_injOn hf, Fintype.card_fin] at hc
   omega
 
-private theorem paddingLabel_injective {m : ℕ} (t : Fin m → ℕ) (ht : ∀ j, t j ≤ 1) :
+/-- Blocks of at most one vertex: the appended tail vertices have distinct labels. -/
+theorem paddingLabel_injective {m : ℕ} (t : Fin m → ℕ) (ht : ∀ j, t j ≤ 1) :
     Function.Injective (fun v : Fin (∑ j, t j) => (finSigmaFinEquiv.symm v).1) := by
   intro x y hxy
   obtain ⟨⟨j, u⟩, rfl⟩ := finSigmaFinEquiv.surjective x
@@ -75,7 +76,8 @@ private theorem paddingLabel_injective {m : ℕ} (t : Fin m → ℕ) (ht : ∀ j
   subst v
   rfl
 
-private theorem paddingBlock_eq_singleton {n m : ℕ} (t : Fin m → ℕ)
+/-- Blocks of at most one vertex: the block of a tail vertex's label is that vertex. -/
+theorem paddingBlock_eq_singleton {n m : ℕ} (t : Fin m → ℕ)
     (ht : ∀ j, t j ≤ 1) (v : Fin (∑ j, t j)) :
     paddingBlock n t (finSigmaFinEquiv.symm v).1 = {Fin.natAdd n v} := by
   obtain ⟨⟨j, u⟩, rfl⟩ := finSigmaFinEquiv.surjective v
@@ -89,7 +91,8 @@ private theorem paddingBlock_eq_singleton {n m : ℕ} (t : Fin m → ℕ)
   subst w
   rfl
 
-private theorem card_inter_sdiff_add {V : Type*} [DecidableEq V]
+/-- Counting the intersections with a part after removing a subset. -/
+theorem card_inter_sdiff_add {V : Type*} [DecidableEq V]
     (A R P : Finset V) (hR : R ⊆ A) :
     ((A \ R) ∩ P).card + (R ∩ P).card = (A ∩ P).card := by
   have he : (A \ R) ∩ P = (A ∩ P) \ (R ∩ P) := by
@@ -153,7 +156,9 @@ private theorem trim_fair_two {n m : ℕ} (c : Fin n → Fin m)
       have hr := hRone j
       omega
 
-private theorem exists_vertices_with_labels {n m : ℕ} (c : Fin n → Fin m)
+/-- A set meeting every part with a label in `J` contains `d ≤ |J|` vertices with distinct labels
+in `J`. -/
+theorem exists_vertices_with_labels {n m : ℕ} (c : Fin n → Fin m)
     (A : Finset (Fin n)) (J : Finset (Fin m)) (hJ : ∀ j ∈ J, (A ∩ part c j).Nonempty)
     {d : ℕ} (hd : d ≤ J.card) :
     ∃ R ⊆ A, R.card = d ∧ Set.InjOn c (R : Set (Fin n)) ∧ ∀ v ∈ R, c v ∈ J := by

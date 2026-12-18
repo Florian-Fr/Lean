@@ -9,11 +9,13 @@ For closed sets `A₁, …, A_m ⊆ Sᵈ` with `Aᵢ ∩ (−Aᵢ) = ∅` whose 
 ([arXiv:2509.07247v1](https://arxiv.org/abs/2509.07247v1)) and covers Theorems 1.1 and 1.2,
 Lemmas 2.1 and 2.4, Theorem 2.2, Remark 2.3, Theorems 2.5 and 2.6, Remark 2.7(2),
 Corollaries 3.1–3.3, Examples 3.4–3.6, Corollary 3.7, Theorem 3.8, Corollary 3.9, Remark 3.10,
-Theorems 4.2–4.4, Example 4.5, Corollary 4.6, Remark 4.7, Lemma 4.9,
-Theorem 4.10, Lemma 4.11, Corollary 4.12, Corollary 5.1, Example 5.2 for `d` and for `d + 1`
+the consequence stated in Remark 4.1, Theorems 4.2–4.4, Example 4.5, Corollary 4.6, Remark 4.7,
+Theorem 4.8, Lemma 4.9,
+Theorem 4.10, Lemma 4.11, Corollary 4.12, Corollary 5.1, Example 5.2 for `d`, `d + 1` and `d + 2`
 masses, Corollary 5.3, Theorems 6.1–6.5 with the consequence of Theorem 6.3 for `m = 2d − 1`,
 Theorems 7.1–7.3 and the statement on tidy spaces in Section 7. Corollary 5.3 and Theorem 6.5
-are proved in corrected forms, and the count of Remark 2.3 with an added hypothesis (see
+are proved in corrected forms, the count of Remark 2.3 with an added hypothesis, and the statement
+of Example 5.2 on `d + 2` masses in the form that its argument proves (see
 "Differences from the paper"). The other results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
@@ -45,6 +47,7 @@ machine-readable form.
 | Theorem 3.8 (Komiya, cited) | `theorem_3_8` | [`Komiya.lean`](FanCovering/Komiya.lean) |
 | Corollary 3.9, equivariant KKM | `corollary_3_9` | [`Corollaries.lean`](FanCovering/Corollaries.lean) |
 | Remark 3.10, every sign pattern for `m = d + 1` | `remark_3_10` | [`Corollaries.lean`](FanCovering/Corollaries.lean) |
+| Remark 4.1, the consequence: a `ℤ/2`-map `Sᵈ → B(G)` gives a `ℤ/2`-map `S^{d+1} → B₀(G)` | `remark_4_1` | [`LocalChromatic.lean`](FanCovering/LocalChromatic.lean) |
 | Theorem 4.2 (Simonyi–Tardos, cited), derived in Remark 4.7: `c` alternating colors on a complete bipartite subgraph of `KG(F)` | `theorem_4_2` | [`Zigzag.lean`](FanCovering/Zigzag.lean) |
 | Theorem 4.3 (Simonyi–Tardos, cited), derived in Remark 4.7: the local chromatic number | `theorem_4_3`, `theorem_4_3_coloring` | [`Cyclic.lean`](FanCovering/Cyclic.lean) |
 | Theorem 4.4 (topological Hall theorem; Aharoni–Haxell, Meshulam, cited), derived from Lemma 4.9 and Corollary 4.6(iii) | `theorem_4_4` | [`TopologicalHall.lean`](FanCovering/TopologicalHall.lean) |
@@ -53,6 +56,7 @@ machine-readable form.
 | Corollary 4.6(ii), colorings and the box complex `B₀(G)` | `corollary_4_6_ii`, `corollary_4_6_ii_of_map` | [`Labeling.lean`](FanCovering/Labeling.lean) |
 | Corollary 4.6(iii), a face with all labels | `corollary_4_6_iii` | [`TopologicalHall.lean`](FanCovering/TopologicalHall.lean) |
 | Remark 4.7, a `ℤ/2`-map `S^{c−1} → B₀(KG(F))` for `cd(F) = c` | `TopComb.BoxComplex.coindexGE_kneserGraph` | [`Index/KneserBoxComplex.lean`](../../lib/TopComb/Index/KneserBoxComplex.lean) |
+| Theorem 4.8 (Simonyi–Tardos–Vrećica, cited): `ψ(G) ≥ ⌊d/2⌋ + 3` for a `ℤ/2`-map `Sᵈ → B(G)`, `d ≥ 1`; for each coloring; the case `d = 0` | `theorem_4_8`, `theorem_4_8_coloring`, `theorem_4_8_zero` | [`LocalChromatic.lean`](FanCovering/LocalChromatic.lean) |
 | Lemma 4.9, equivariant maps into `Λ(Σ, f)` from connectivity | `lemma_4_9` | [`TopologicalHall.lean`](FanCovering/TopologicalHall.lean) |
 | Theorem 4.10 (Aharoni–Haxell, cited), derived from Theorem 4.4 and Lemma 4.11 | `theorem_4_10` | [`TopologicalHall.lean`](FanCovering/TopologicalHall.lean) |
 | Lemma 4.11, flag complexes and matching complexes of families of large width | `lemma_4_11`, `lemma_4_11_matching` | [`TopologicalHall.lean`](FanCovering/TopologicalHall.lean) |
@@ -60,6 +64,7 @@ machine-readable form.
 | Corollary 5.1, halfspace partitions of masses | `corollary_5_1` | [`Masses.lean`](FanCovering/Masses.lean) |
 | Example 5.2, the ham sandwich theorem | `example_5_2` | [`Masses.lean`](FanCovering/Masses.lean) |
 | Example 5.2, `d + 1` masses are well separated | `example_5_2_separated` | [`Masses.lean`](FanCovering/Masses.lean) |
+| Example 5.2, `d + 2` masses: `d + 1` of them, in any order, alternate across a hyperplane | `example_5_2_fan` | [`Masses.lean`](FanCovering/Masses.lean) |
 | Corollary 5.3, colorful ham sandwich; the printed hypothesis | `corollary_5_3`, `corollary_5_3_hypothesis_empty` | [`ColorfulMasses.lean`](FanCovering/ColorfulMasses.lean) |
 | Theorem 6.1 (Ramos, cited) | `theorem_6_1`, `theorem_6_1_zero` | [`Product.lean`](FanCovering/Product.lean) |
 | Theorem 6.2, coverings of `Sᵈ × S^{d−1}` | `theorem_6_2` | [`Product.lean`](FanCovering/Product.lean) |
@@ -72,11 +77,9 @@ machine-readable form.
 | Theorem 7.3, all Radon pairs but one minimal pair are not Fan | `theorem_7_3` | [`Fan.lean`](FanCovering/Fan.lean) |
 | Section 7, Fan families for tidy `K^c` | `isFan_iff_of_isTidy` | [`Fan.lean`](FanCovering/Fan.lean) |
 
-**Not formalized:** Remark 2.7(1), which states no result; Remark 4.1 (Csorba, cited), the
-equivariant homotopy equivalence of `B₀(G)` with the suspension of `B(G)`, which no proof uses;
-Theorem 4.8 (Simonyi–Tardos–Vrećica, cited), which the paper does not derive; the statement of
-Example 5.2 on `d + 2` masses not pierced by a hyperplane, which needs point sets with
-prescribed Radon pairs.
+**Not formalized:** Remark 2.7(1), which states no result; in Remark 4.1 (Csorba, Živaljević,
+cited), the equivariant homotopy equivalence of `B₀(G)` with the suspension of `B(G)`, which no
+proof uses (its consequence for `ℤ/2`-maps from spheres is `remark_4_1`).
 
 ## Definitions
 
@@ -141,13 +144,14 @@ group element is an involution.
 `threeJoin k` has the `k + 1` blocks `{3a, 3a + 1, 3a + 2}` of vertices of `Δ_{3k+2}`.
 
 **Complexes on `V × {±1}`.** The vertex `(v, +1)` is `Sum.inl v` and `(v, −1)` is `Sum.inr v`. In
-Lemma 2.4, Corollaries 4.6(i) and 4.12 (maps from `S^{e+1}`), Corollary 4.6(iii) (from `Sᵉ`) and
-Lemma 4.9 (from `Sᵈ`), the map `g` into the TauCeti realization is equivariant in barycentric
-coordinates, `g(−x)(v, ±1) = g(x)(v, ∓1)`.
+Lemma 2.4, Corollaries 4.6(i) and 4.12 (maps from `S^{e+1}`), Corollary 4.6(iii) (from `Sᵉ`),
+Lemma 4.9 (from `Sᵈ`), Remark 4.1 (from `Sⁿ`) and Theorem 4.8 (from `S^{e+1}`), the map `g` into
+the TauCeti realization is equivariant in barycentric coordinates, `g(−x)(v, ±1) = g(x)(v, ∓1)`.
 `CoindexGE (BoxComplex.involution G) d` says that there is a `ℤ/2`-map from `Sᵈ` to the
 realization of `B₀(G)`, the flag complex of the signed vertices `V ⊕ V`
 (`Index/BoxComplex.lean`), whose faces are the sets `σ × {+1} ∪ τ × {−1}` with `σ` and `τ`
-completely joined in `G`.
+completely joined in `G`. In Remark 4.1 and Theorem 4.8 a `ℤ/2`-map `Sᵈ → B(G)` is such a map `g`
+into the realization of `boxComplex G hG`.
 
 **Labeling complexes.** For a complex `Σ` on `V` and a labeling `f`, `labelingComplex Σ f`
 (the library's `TopComb.LabelingComplex.labelingComplex`) has signed faces whose two parts are
@@ -284,6 +288,13 @@ by the author.
 `y₀, …, y_{2d+1}, −∑ⱼ yⱼ` on `S^{2d+1}` has the largest absolute value, in place of the balls of
 the paper.
 
+**Remark 4.1.** `remark_4_1` assumes, as Example 4.5, that `G` has no isolated vertex (`hG`). The
+paper obtains the map `S^{d+1} → B₀(G)` by suspending, through the cited equivariant homotopy
+equivalence of `B₀(G)` with the suspension of `B(G)`. The formal proof first maps `Sᵈ` into the part
+of `B₀(G)` where each half carries the weight `1/2` (`BoxB.exists_balanced_map`), using that each
+nonempty half of a face of `B(G)` has a common neighbor, and suspends that map. This reading is
+confirmed by the author.
+
 **Theorem 4.3.** `theorem_4_3` assumes `d ≥ 1` (an equivariant map from `S^{e+1}`, `d = e + 1`),
 as the paper implicitly does: Remark 4.7 places the colors in `ℝ^{d−1}`. This convention is
 confirmed by the author.
@@ -314,6 +325,16 @@ in place of the cone over `Σ` and part (i). This correction is confirmed by the
 Theorem 4.4, `corollary_4_6_iii` takes `d = e + 1 ≥ 1` labels. This convention is confirmed by the
 author.
 
+**Theorem 4.8.** `theorem_4_8` assumes `d ≥ 1` (a `ℤ/2`-map from `S^{e+1}`, `d = e + 1`): for `d =
+0` the printed bound does not hold (`theorem_4_8_zero`: the graph `K₂` has a `ℤ/2`-map `S⁰ → B(K₂)`,
+and `ψ(K₂) = 2 < 3`). It assumes, as Example 4.5, that `G` has no isolated vertex. The paper cites
+the theorem and notes that its proof relies on the uncolored form of Corollary 3.3. The formal proof
+takes the map of `BoxB.exists_balanced_map` and the closed sets of points where a color carries the
+weight at least `1/(2|V|)` on the `+1` half; they cover `Sᵈ` and contain no pair of antipodes, so
+`⌊d/2⌋ + 2` of them meet by the theorem of Chase, Chornomaz, Moran and Yehudayoff
+(`TopComb.AntipodalCoincidence.exists_common_point_of_antipodeFree_cover`), and a vertex of the `−1`
+half at the common point sees all these colors. This reading is confirmed by the author.
+
 **Lemma 4.9.** In the formal proof the subcomplex of `Λ(Σ, f)` induced on `f̃⁻¹(Ã)` is the join
 `Σ[f⁻¹(A₊)] ∗ Σ[f⁻¹(A₋)]` of the subcomplexes induced on the labels of `Ã` with sign `+1` and
 with sign `−1` (`TopologicalHall.carrier_eq_poly`); it is `(|A| − 2)`-connected by the
@@ -334,6 +355,21 @@ the flag complex of a graph on a finite vertex set. This reading is confirmed by
 `μᵢ`, and uses that then for every hyperplane some `μᵢ` lies entirely on one side.
 `example_5_2_separated` assumes the latter: for every hyperplane `H` some `i` has `μᵢ(H⁺) = 1` or
 `μᵢ(H⁻) = 1`.
+
+For `d + 2` masses with the same hypothesis, the paper states that there is "a hyperplane that
+leaves any `⌈(d + 2)/2⌉` masses to the positive side". `example_5_2_fan` formalizes this in the
+form that the argument proves, Theorem 1.1 for the sets of Corollary 5.1 with `c = 1` and the
+points on the moment curve: for every ordering of the masses there are indices
+`i₁ < ⋯ < i_{d+1}` and a hyperplane `H` with `μ_{i_k}` entirely on the `(−1)ᵏ` side of `H`, so
+`⌈(d + 1)/2⌉` masses on one side and `⌊(d + 1)/2⌋` on the other, alternating. The ordering is a
+permutation `σ` of the indices, and in Lean the indices are `i 0 < ⋯ < i d`, with `μ_{σ (i k)}`
+on the negative side for even `k`. Two examples for `d = 1`, with the uniform measures on
+intervals of the line, show why the literal readings need this form. Read for every set of
+`⌈(d + 2)/2⌉ = 2` masses, the statement does not hold for `[0, 1]`, `[2, 3]`, `[4, 5]`: no point
+separates the first and third interval from the second. Read for some set, it does not hold for
+`[0, 2]`, `[1, 3]`, `[2.5, 4]`: every point of `(0, 4)` lies inside one of the intervals, so no
+point leaves two intervals to one side and the third interval to the other. This reading is
+confirmed by the author.
 
 **Corollary 5.3.** As printed, the hypothesis asks, for every hyperplane `H` and every color `j`,
 for an `ℓ` with `μ_ℓ^{(j)}(H⁺) − μ_ℓ^{(j)}(H⁻) ≥ c` or a `k` with
@@ -387,6 +423,7 @@ author.
 | The antipodal coincidence theorem for maps of spheres into complexes | `TopComb.AntipodalCoincidence.exists_antipodal_coincidence` | [`AntipodalCoincidence/Theorem.lean`](../../lib/TopComb/AntipodalCoincidence/Theorem.lean) |
 | The staircase triangulation of a product of two order complexes | `TopComb.Staircase.stair_isChainWeight`, `continuous_stair`, `stair_map` | [`Simplicial/Staircase.lean`](../../lib/TopComb/Simplicial/Staircase.lean) |
 | Continuity of masses of halfspaces and quadrants | `continuous_measureReal_setOf_forall_nonneg` | [`Masses.lean`](FanCovering/Masses.lean), [`MassPartition/HalfSpace.lean`](../../lib/TopComb/MassPartition/HalfSpace.lean) |
+| A `ℤ/2`-map `Sⁿ → B(G)` gives one into the part of `B₀(G)` where each half has weight `1/2` | `BoxB.exists_balanced_map` | [`LocalChromatic.lean`](FanCovering/LocalChromatic.lean) |
 
 ## Dependencies
 
@@ -405,7 +442,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb/Index/Products/Hopf.lean`: Hopf's theorem for two spheres with disjoint binary digits
   (`TopComb.hopf`);
 * `TopComb/Index/BoxComplex.lean` and `Index/Sphere.lean`: the box complex `B₀(G)` and
-  `TopComb.CoindexGE`;
+  `TopComb.CoindexGE`; `Index/BoxCone.lean`: the radial part `‖y‖ f(y/‖y‖)` of a map into
+  `B₀(G)` (`TopComb.BoxComplex.radialPart`, `headPart`), for Remark 4.1;
 * `TopComb/Index/BoxComplexRadon.lean`: the topological Radon theorem behind Lemma 2.4 and
   Corollary 4.6(ii) (`TopComb.exists_convexHull_meet_of_odd`) and for the box complex
   (`TopComb.BoxComplex.exists_complete_convexHull_meet`), for Corollary 4.6(ii) and Theorems 4.2
@@ -451,6 +489,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb/AntipodalCoincidence/`: the antipodal coincidence theorem for maps of spheres into
   complexes (`TopComb.AntipodalCoincidence.exists_antipodal_coincidence`) and rainbow points of
   cross-disjoint coverings (`TopComb.AntipodalCoincidence.exists_rainbow`), for Corollary 3.3;
+  the theorem of Chase, Chornomaz, Moran and Yehudayoff on antipode-free closed covers
+  (`TopComb.AntipodalCoincidence.exists_common_point_of_antipodeFree_cover`), for Theorem 4.8;
 * `TopComb/Coupled/Coindex.lean`: antipodal points of a sphere are distinct
   (`TopComb.Coupled.sphere_ne_neg`), for Theorem 2.6 and Corollary 3.3;
 * `TopComb/Tverberg/LinearRadon.lean`: affine dependences (`TopComb.IsAffRel`), for Theorem 7.3;
@@ -511,6 +551,7 @@ FanCovering/TopologicalHall.lean        Corollary 4.6(iii), Lemmas 4.9, 4.11, Th
 FanCovering/Komiya.lean                 Theorem 3.8
 FanCovering/Triangulation.lean          Remark 2.3, existence part
 FanCovering/OddLabeling.lean            Theorem 2.2, the count of Remark 2.3
+FanCovering/LocalChromatic.lean         the box complex B(G): Remark 4.1, Theorem 4.8
 FanCovering/Colorful.lean               Theorem 2.6, Remark 2.7(2)
 FanCovering/ColorfulCorollaries.lean    Corollaries 3.1–3.3
 FanCovering/ColorfulMasses.lean         Corollary 5.3

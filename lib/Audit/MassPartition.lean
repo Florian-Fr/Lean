@@ -17,7 +17,7 @@ From the formalization of arXiv:2609.26723 (`papers/2609.26723`), the Gaussian c
 and the parts of Proposition 3.1 and Theorem 3.3 that are not specific to the paper; the test map
 for equipartitions of measures and the bound of Mani-Levitska, Vrećica and Živaljević behind the
 upper bound of Corollary 1.2; smooth Gaussian densities; and the equipartition criterion for
-uniform measures on ellipsoids (end of Section 4). -/
+uniform measures on ellipsoids with their center and covariance (end of Section 4). -/
 
 #check TopComb.MassPartition.isEquipartition_stdGaussian_iff
 /-- info: 'TopComb.MassPartition.isEquipartition_stdGaussian_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -198,3 +198,33 @@ uniform measures on ellipsoids (end of Section 4). -/
 /-- info: 'TopComb.MassPartition.commonEquipartition_uniformEllipsoid_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.MassPartition.commonEquipartition_uniformEllipsoid_iff
+
+#check TopComb.MassPartition.uniformBall_map_linearIsometryEquiv
+/-- info: 'TopComb.MassPartition.uniformBall_map_linearIsometryEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MassPartition.uniformBall_map_linearIsometryEquiv
+
+#check TopComb.MassPartition.integral_id_uniformBall
+/-- info: 'TopComb.MassPartition.integral_id_uniformBall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MassPartition.integral_id_uniformBall
+
+#check TopComb.MassPartition.integral_norm_sq_uniformBall
+/-- info: 'TopComb.MassPartition.integral_norm_sq_uniformBall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MassPartition.integral_norm_sq_uniformBall
+
+#check TopComb.MassPartition.covarianceBilin_uniformBall
+/-- info: 'TopComb.MassPartition.covarianceBilin_uniformBall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MassPartition.covarianceBilin_uniformBall
+
+#check TopComb.MassPartition.integral_id_uniformEllipsoid
+/-- info: 'TopComb.MassPartition.integral_id_uniformEllipsoid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MassPartition.integral_id_uniformEllipsoid
+
+#check TopComb.MassPartition.covarianceBilin_uniformEllipsoid
+/-- info: 'TopComb.MassPartition.covarianceBilin_uniformEllipsoid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MassPartition.covarianceBilin_uniformEllipsoid

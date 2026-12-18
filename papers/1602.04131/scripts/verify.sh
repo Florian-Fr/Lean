@@ -19,16 +19,24 @@ lake env bash -eu -c '
     xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 '
 # Library modules of Section 5: the fiber and nerve lemmas, contractibility from compact subsets
-# and Hausmann's theorem. The fiber and nerve lemmas are guarded in Audit.lean.
+# and Hausmann's theorem, and the Dranishnikov–Repovš theorem for Theorem III. The fiber and nerve
+# lemmas are guarded in Audit.lean.
 shared_modules=(
   TopComb.Nerve.FiberLemma
   TopComb.Nerve.NerveLemma
   TopComb.Connectivity.CompactSubsets
   TopComb.Rips.Hausmann
+  TopComb.Simplicial.EdgePathTree
+  TopComb.Simplicial.GridCycles
+  TopComb.Simplicial.ConeGluing
+  TopComb.Simplicial.PresentationComplex
+  TopComb.Simplicial.PresentationR4
 )
 lake --wfail build "${shared_modules[@]/#/+}"
 echo "Shared declarations and transitive axioms (Hausmann audit)"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Hausmann.lean
+echo "Shared declarations and transitive axioms (Dranishnikov–Repovš audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/PresentationR4.lean
 echo "Replaying the shared modules through Lean's kernel"
 printf '%s\n' "${shared_modules[@]}" |
   lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v

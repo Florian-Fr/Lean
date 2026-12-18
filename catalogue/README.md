@@ -49,7 +49,7 @@ with `status: withdrawn` and the label of its replacement.
 | `products.z2.diagonal` | `ind = coind = ht = min(m, n)` for `S^m × S^n`, diagonal action | `TopBounds.SphereProduct.ind_prod`, `coind_prod`, `ht_prod` | [`SphereProduct.lean`](TopBounds/SphereProduct.lean) |
 | `products.z2k.fh` | `Index(∏ S^{nᵢ}) = ⟨xᵢ^{nᵢ+1}⟩`; the Fadell–Husseini criterion in ideal form, also for `U_k^{⊕j}` (partial: `Index(S(U_k^{⊕j})) = ⟨P_k^j⟩` is not formalized) | `TopBounds.SphereProduct.index_spheres`, `exists_zero_of_not_mem_span`, `exists_zero_regular`, `exists_zero_regular_of_admissibleOdd` | [`SphereProduct.lean`](TopBounds/SphereProduct.lean) |
 | `oriented-grassmannian.z2.coind` | `coind G̃r_k(ℝⁿ) ≥ n - k` | `TopBounds.Grassmannian.le_coind`, `coindexGE` | [`Grassmannian.lean`](TopBounds/Grassmannian.lean) |
-| `grassmannian.ht` | `ht G̃r_k(ℝⁿ) ≥ n - k` (the exact heights are not formalized) | `TopBounds.Grassmannian.le_ht`, `heightGE`, `power_ne_zero`, `exists_power_ne_zero` | [`Grassmannian.lean`](TopBounds/Grassmannian.lean) |
+| `grassmannian.ht` | `ht G̃r_k(ℝⁿ) ≥ max(k, n - k)` for `0 < k < n`; exact for lines, hyperplanes, full rank, `Gr₂(ℝ⁴)`, `Gr₂(ℝ⁸)` and `Gr₆(ℝ⁸)` | `TopBounds.Grassmannian.le_ht`, `power_ne_zero_max`, `ht_lines`, `ht_hyperplanes`, `ht_fullRank`, `ht_two_four`, `ht_two_eight`, `ht_six_eight` | [`Grassmannian.lean`](TopBounds/Grassmannian.lean) |
 | `spin.z2.coind` | `coind Spin(n) ≥ n - 1`, `ht Spin(n) ≥ 2^{⌈log₂ n⌉} - 1` | `TopBounds.Spin.le_coind`, `coindexGE`, `le_ht`, `heightGE`, `power_ne_zero` | [`Spin.lean`](TopBounds/Spin.lean) |
 | `stiefel.z2` | `n - k ≤ coind V_k(ℝⁿ) ≤ ind V_k(ℝⁿ) ≤ n - 1` | `TopBounds.Stiefel.coindexGE`, `le_coind`, `connGE`, `indexLE`, `ind_le` | [`Stiefel.lean`](TopBounds/Stiefel.lean) |
 | `stiefel.z2k` | zeros of `(ℤ/2)^k`-maps `V_k(ℝⁿ) → ℝ^{n-1} ⊕ ⋯ ⊕ ℝ^{n-k}` (Chan–Chen–Frick–Hull) and `V_k(ℝⁿ) → (V_{ε₁} ⊕ ⋯ ⊕ V_{ε_k})^{⊕(n-k)}` (Fadell–Husseini) | `TopBounds.Stiefel.exists_zero`, `exists_zero_fadellHusseini`, `exists_zero_le`, `exists_zero_of_not_mem_span` | [`Stiefel.lean`](TopBounds/Stiefel.lean) |
@@ -128,7 +128,7 @@ schema/                    JSON Schemas of the six kinds of data files
 scripts/check.py           the checks of the data, alone and against the Lean export
 scripts/site.py            the static website
 scripts/verify.sh          build, audit, kernel replay and the checks
-scripts/catalogue-ci.yml   the continuous-integration workflow (checks, website, GitHub Pages)
+scripts/catalogue-ci.yml   the continuous-integration workflow (checks, website build)
 site-assets/               the style and scripts of the website, and the bundled KaTeX
 ```
 
@@ -207,9 +207,11 @@ used. The site has no server: it is static HTML with a little JavaScript, light 
 the system setting. Formulas are typeset by [KaTeX](https://katex.org) 0.16.11 in the browser,
 bundled in `site-assets/katex/` (MIT License, see [`NOTICE`](NOTICE)), so the site needs no
 content delivery network; the site's own style and scripts are `site-assets/site.css` and
-`site-assets/*.js`, copied to `assets/`. `--site-url` sets the address used in citations
-(default `https://florian-fr.github.io/Lean/`). The workflow `scripts/catalogue-ci.yml` builds the
-website on every push and publishes it with GitHub Pages from the default branch.
+`site-assets/*.js`, copied to `assets/`. `--site-url` sets the address used in citations and
+canonical links (default `https://florian-fr.github.io/Lean/catalogue/`). The website is published
+as the section `catalogue/` of the project's website (`https://florian-fr.github.io/Lean/`), which
+builds it from the release with this script; the workflow `scripts/catalogue-ci.yml` builds it on
+every push as a check.
 
 ## Contributing
 

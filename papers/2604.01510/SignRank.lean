@@ -16,6 +16,8 @@ public import SignRank.SignComplex
 public import SignRank.ChainHeight
 public import SignRank.IndexBounds
 public import SignRank.ProjectivePlane
+public import SignRank.Warren
+public import SignRank.PlaneSignRank
 public import SignRank.VCvsCoindex
 public import SignRank.Questions
 public import SignRank.FLM

@@ -5,12 +5,37 @@ import EuclideanRips
 /-!
 # Statements and transitive axioms
 
-The results of arXiv:1602.04131 formalized by this package, the structural steps
+The results of arXiv:1602.04131 formalized by this package, Theorem III with the cited theorem of
+Dranishnikov and Repovš from the library, the structural steps
 in the realization theorems for infinite and finite vertex sets, Hausmann's theorem and the fiber
 and nerve lemmas for infinite complexes from the library, the geometric lemmas behind
 Proposition 3.6, the triad proposition and the planar lemmas behind Theorems I and IV,
 the visibility lemma for simple polygons, and the statements of Conjectures 7.1 and 7.2.
 -/
+
+#check EuclideanRips.theorem_III
+/-- info: 'EuclideanRips.theorem_III' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.theorem_III
+
+#check EuclideanRips.dranishnikov_repovs
+/-- info: 'EuclideanRips.dranishnikov_repovs' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.dranishnikov_repovs
+
+#check TopComb.PresentationComplex.exists_geomComplex_of_isFinitelyPresented
+/-- info: 'TopComb.PresentationComplex.exists_geomComplex_of_isFinitelyPresented' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PresentationComplex.exists_geomComplex_of_isFinitelyPresented
+
+#check TopComb.PresentationComplex.edgePathGroupEquiv
+/-- info: 'TopComb.PresentationComplex.edgePathGroupEquiv' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.PresentationComplex.edgePathGroupEquiv
 
 #check EuclideanRips.remark_1_4_strict
 /-- info: 'EuclideanRips.remark_1_4_strict' depends on axioms:
@@ -221,6 +246,42 @@ the visibility lemma for simple polygons, and the statements of Conjectures 7.1 
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms EuclideanRips.remark_4_3
+
+#check EuclideanRips.remark_4_4
+/-- info: 'EuclideanRips.remark_4_4' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.remark_4_4
+
+#check EuclideanRips.remark_4_4_exists
+/-- info: 'EuclideanRips.remark_4_4_exists' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.remark_4_4_exists
+
+#check EuclideanRips.remark_4_4_dist
+/-- info: 'EuclideanRips.remark_4_4_dist' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.remark_4_4_dist
+
+#check EuclideanRips.remark_4_4_link
+/-- info: 'EuclideanRips.remark_4_4_link' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.remark_4_4_link
+
+#check EuclideanRips.remark_4_4_inter
+/-- info: 'EuclideanRips.remark_4_4_inter' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.remark_4_4_inter
+
+#check EuclideanRips.remark_4_4_not_joined
+/-- info: 'EuclideanRips.remark_4_4_not_joined' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EuclideanRips.remark_4_4_not_joined
 
 #check EuclideanRips.shadow_linkPts_subset
 /-- info: 'EuclideanRips.shadow_linkPts_subset' depends on axioms:

@@ -40,6 +40,7 @@ machine-readable form.
 | Theorem 4.6 | `theorem_4_6`, `theorem_4_6_chromatic` | [`Main.lean`](StableKneser/Main.lean) |
 | Remark after Theorem 4.6 | `remark_after_4_6`, `remark_after_4_6_not_bound` | [`Obstructions.lean`](StableKneser/Obstructions.lean) |
 | Remark after Theorem 4.6, `tcd² − cd²` unbounded | `tcd_two_sub_cd_two`, `exists_tcd_two_sub_cd_two` | [`Defects.lean`](StableKneser/Defects.lean) |
+| Remark after Theorem 4.6, a triangulated `d`-ball | `exists_ball_tcd_two_sub_cd_two` | [`DefectBall.lean`](StableKneser/DefectBall.lean) |
 | Theorem 4.7 | `theorem_4_7`, `theorem_4_7_chromatic` | [`Main.lean`](StableKneser/Main.lean) |
 | Remark after Theorem 4.7 | `remark_after_4_7` | [`Obstructions.lean`](StableKneser/Obstructions.lean) |
 | Theorem 4.8 (Engström, cited) | `theorem_4_8`, `TopComb.tverbergCx_engstrom` | [`GraphConstraints.lean`](StableKneser/GraphConstraints.lean), [`GraphTverberg.lean`](../../lib/TopComb/Tverberg/GraphTverberg.lean) |
@@ -54,13 +55,12 @@ machine-readable form.
 
 **Not formalized:** Lemma 5.1 for cohomology spheres and mod-`p` acyclicity, which needs the Serre
 spectral sequence and the localization theorem for the Borel construction; Remarks 3.7 and 4.4,
-which cite other results; a triangulated `d`-ball for every `d` in the comparison of the two
-defects, which needs an explicit triangulation with an embedding in `ℝ^d`; and the existence of
-continuous maps in Example 5.3 for `r` with two distinct prime divisors and `c = 2`, which needs
-an equivariant map on the deleted join beyond Özaydin's existence theorem for free complexes (the
-library's maps from the deleted product, through that theorem, need a target `W_r^{⊕d}` with
-`d ≥ 1`, and the lift to the deleted join adds one dimension, so they give `c ≥ 3`). Conjecture
-3.9 is a proposition only. Conjecture 4.11 is not stated, following the counterexamples of
+which cite other results; and the existence of continuous maps in Example 5.3 for `r` with two
+distinct prime divisors and `c = 2`, which needs an equivariant map on the deleted join beyond
+Özaydin's existence theorem for free complexes (the library's maps from the deleted product,
+through that theorem, need a target `W_r^{⊕d}` with `d ≥ 1`, and the lift to the deleted join adds
+one dimension, so they give `c ≥ 3`; see “Example 5.3 for `c = 2`” below). Conjecture 3.9 is a
+proposition only. Conjecture 4.11 is not stated, following the counterexamples of
 H. R. Daneshpajouh in [arXiv:2203.03019](https://arxiv.org/abs/2203.03019).
 
 ## Definitions
@@ -148,6 +148,11 @@ of dimension at most `d` with two disjoint faces of size `d + 1` and a continuou
 that maps disjoint faces to disjoint sets, which covers every triangulated ball with two disjoint
 facets. `exists_tcd_two_sub_cd_two` gives, for every `d ≥ 1`, two disjoint `d`-simplices placed
 apart in `ℝ^d`, where the difference is `d + 1`. This reading is confirmed by the author.
+`exists_ball_tcd_two_sub_cd_two` gives a triangulated `d`-ball for every `d ≥ 1`: the staircase
+triangulation of `Δ^{d-1} × [0, 3]` on `4d` vertices, whose realization is homeomorphic to the
+closed unit ball of the Euclidean space `ℝ^d` (`StairBall.nonempty_homeomorph_closedBall`). Its
+faces have at most `d + 1` vertices, two of its facets are disjoint, and it embeds in `ℝ^d` by a
+linear map, so again `tcd² ≥ 4d - (d + 1)` and `cd² = 4d - 2(d + 1)`.
 
 **Lemma 5.1.** Lemma 5.1 is formalized for linear representation spheres: `lemma_5_1` takes
 `Y = S(V)` for a real representation `V` of dimension `n + 1` without nonzero fixed vectors
@@ -163,6 +168,17 @@ This reading is confirmed by the author. The statements assume `r ≥ 2` (for
 `example_5_3_no_map` through `IsPrimePow r`); for `r = 1` the singleton edges admit no proper
 coloring. The two map obstructions also assume `c ≥ 2`; for `c = 1` the box complex is empty.
 This convention is confirmed by the author.
+
+**Example 5.3 for `c = 2`.** For `c = 2` the box complex is the deleted join `[r]^{*r}` and the
+target is `W_r ∖ {0} ≃ S^{r-2}`. Its free cells are the top cells with at most one empty part and
+the `(r - 2)`-cells with exactly one empty part; the latter form `r` orbits, indexed by the missing
+vertex `v`, and their boundaries lie in the singular part. Take the affine map `(tᵢ − 1/r)ᵢ` on
+the singular part. An equivariant extension changes it on the free `(r - 2)`-cells by one degree
+`a_v` for each orbit. A top cell with one empty part has exactly two free facets, in orbits
+`v ≠ w`, so `|a_v| = |a_w|`; a top cell whose parts are all singletons then has degree
+`±1 + ∑_v ±a_v`, which is odd for even `r`, so it does not extend. For even `r` with two distinct
+prime divisors, a map therefore has to differ from the affine map on the singular part, and its
+existence is not settled here.
 
 ## Beyond the paper
 
@@ -252,6 +268,7 @@ StableKneser/Box.lean               Volovikov's lemma and the box-complex theore
 StableKneser/DeletedJoin.lean       the free sphere map on a deleted join
 StableKneser/GraphConstraints.lean  Hell's and Engström's graph constraints
 StableKneser/Defects.lean           the comparison of the two defects
+StableKneser/DefectBall.lean        a triangulated ball for the comparison of the two defects
 Audit.lean                          statements and axiom checks
 KernelReplay.lean                   kernel replay of one module, run by scripts/verify.sh
 scripts/verify.sh                   verification of this package

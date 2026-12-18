@@ -69,26 +69,7 @@ theorem lemma_5_6_two_pow_add_one {t n : ℕ} (ht : 2 ≤ t)
       (2 * n))
     (o' : HomologicalOrientation (testSphere (2 ^ t + 1) 2)
       (EuclideanSpace ℝ (Fin ((2 ^ 2 - 1) * (2 ^ t + 1) - 1))) (2 * n)) :
-    o.degree o' (finrank_spherePowModel 2 n) (restrictedTestMap hdim) ≡ 4 [ZMOD 8] := by
-  obtain ⟨a, ha⟩ : ∃ a, 2 ^ t = 4 * a ∧ 2 ^ (t - 1) = 2 * a := by
-    refine ⟨2 ^ (t - 2), ?_, ?_⟩
-    · rw [show t = t - 2 + 2 by omega, pow_add]
-      norm_num [mul_comm]
-    · rw [show t - 1 = t - 2 + 1 by omega, pow_succ, mul_comm]
-  have ha1 : 1 ≤ a := by
-    have := Nat.one_le_two_pow (n := t)
-    omega
-  obtain ⟨κ, hκ, h⟩ :=
-    degree_restrictedTestMap hdim (by omega) o (finrank_spherePowModel 2 n) o'
-  have hn : Odd n := ⟨3 * a, by omega⟩
-  have hsc : signedCount (2 ^ t + 1) ((2 ^ t + 1 + 1) / 2) ≡ 2 [ZMOD 4] := by
-    rw [show (2 ^ t + 1 + 1) / 2 = 2 ^ (t - 1) + 1 by omega]
-    exact signedCount_two_pow_add_one ht
-  obtain ⟨m, hm⟩ := Int.modEq_iff_dvd.1 hsc.symm
-  rw [h, hn.neg_one_pow, show signedCount (2 ^ t + 1) ((2 ^ t + 1 + 1) / 2) = 2 + 4 * m by omega]
-  refine Int.modEq_iff_dvd.2 ?_
-  rcases hκ with rfl | rfl
-  · exact ⟨-m, by ring⟩
-  · exact ⟨1 + m, by ring⟩
+    o.degree o' (finrank_spherePowModel 2 n) (restrictedTestMap hdim) ≡ 4 [ZMOD 8] :=
+  degree_restrictedTestMap_two_pow_add_one ht hdim o o'
 
 end GHRTopology

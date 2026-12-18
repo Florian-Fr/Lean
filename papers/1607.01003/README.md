@@ -5,8 +5,8 @@
 
 This package formalizes the constraint theorem and its graph, hypergraph, colored, and
 equivariant consequences in Sections 3–4, together with Theorems 2.3 and 2.4, Kříž's
-Theorem 4.3 with Dol'nikov's theorem, the remarks after Corollaries 4.6 and 4.7, Example 4.8 and
-Example 4.9 for even `t`; Section 5 (Theorem 5.1, Lemma 5.2, Theorem 5.3, Corollary 5.4, and the
+Theorem 4.3 with Dol'nikov's theorem, the remarks after Corollaries 4.6 and 4.7, Examples 4.8 and
+4.9; Section 5 (Theorem 5.1, Lemma 5.2, Theorem 5.3, Corollary 5.4, and the
 facts on cyclic and neighborly polytopes they use); and Section 6 (the statements on stable
 Kneser hypergraphs, Theorem 6.2, Lemma 6.3, Lemma 6.4 on part of its range and Theorem 6.5).
 Theorem 2.4 uses the total-vertex hypothesis described under "Differences from the paper".
@@ -37,7 +37,10 @@ machine-readable form.
 | Corollary 4.7 | `corollary_4_7` | [`Core.lean`](IntersectionPatterns/Core.lean) |
 | Remark after Corollary 4.7, Kříž's bound | `kriz_le_corollary_4_7`, `sum_card_le_of_faces`, `krizWidth_minNonfaces_le` | [`Kriz.lean`](IntersectionPatterns/Kriz.lean), [`StrongGenPosFaces.lean`](../../lib/TopComb/LinAlg/StrongGenPosFaces.lean) |
 | Example 4.8 | `example_4_8`, `example_4_8_corollary_4_7` | [`Kriz.lean`](IntersectionPatterns/Kriz.lean) |
-| Example 4.9 | `example_4_9`, `example_4_9_le`, `example_4_9_ge`, `example_4_9_kriz`, `cycIntervals_subset_cyclicPolytope` | [`CyclicIntervals.lean`](IntersectionPatterns/CyclicIntervals.lean) |
+| Example 4.9, `K ≅ B^{t−2} × S¹` | `example_4_9_homeomorph`, `SolidTorus.nonempty_homeomorph_fib` | [`CyclicIntervalsTorus.lean`](IntersectionPatterns/CyclicIntervalsTorus.lean), [`SolidTorus.lean`](IntersectionPatterns/SolidTorus.lean) |
+| Example 4.9, `K` embeds into `ℝ^{t−1}` | `example_4_9_embedding`, `exists_embedding_solidTorus` | [`CyclicIntervalsTorus.lean`](IntersectionPatterns/CyclicIntervalsTorus.lean) |
+| Example 4.9, `χ(KG²(K,Δ_N)) = N − t + 1` | `example_4_9_of_odd`, `example_4_9_ge_of_odd`, `example_4_9`, `example_4_9_le`, `example_4_9_ge`, `cycIntervals_subset_cyclicPolytope` | [`CyclicIntervalsTorus.lean`](IntersectionPatterns/CyclicIntervalsTorus.lean), [`CyclicIntervals.lean`](IntersectionPatterns/CyclicIntervals.lean) |
+| Example 4.9, Kříž's bound | `example_4_9_kriz` | [`CyclicIntervals.lean`](IntersectionPatterns/CyclicIntervals.lean) |
 | Remark 4.10, greedy coloring | `remark_4_10`, `remark_4_10_labeled` | [`Core.lean`](IntersectionPatterns/Core.lean) |
 | Example 4.11 | `example_4_11`, `counterexampleComplex_colorable`, `counterexampleComplex_chromatic`, `not_corollary_4_7`, `not_corollary_4_7_colorability` | [`Obstructions.lean`](IntersectionPatterns/Obstructions.lean) |
 | Conjecture 4.12, prime powers | `conjecture_4_12_of_isPrimePow` | [`Kriz.lean`](IntersectionPatterns/Kriz.lean) |
@@ -61,9 +64,8 @@ machine-readable form.
 | Lemma 6.4 | `lemma_6_4`, `lemma_6_4_stretched` | [`Cyclic.lean`](IntersectionPatterns/Cyclic.lean) |
 | Theorem 6.5 | `theorem_6_5` | [`Cyclic.lean`](IntersectionPatterns/Cyclic.lean) |
 
-**Not formalized:** Example 4.9 for odd `t` (it needs an embedding of `K` in `ℝ^{t−1}`) and the
-homeomorphism type `K ≅ B^{t−2} × S¹` (PL topology); the remarks after Corollary 5.4 on Padrol's
-neighborly polytopes and on equal numbers of `d`-faces (cited background); Lemma 6.4 for
+**Not formalized:** the remarks after Corollary 5.4 on Padrol's neighborly polytopes and on equal
+numbers of `d`-faces (cited background); Lemma 6.4 for
 `r(k − 3)/(2(k − 1)) + 1 < t < (r − 1)⌊d/2⌋/(k − 1) + 1` (the formal proof covers the smaller
 range described under "Differences from the paper"); the approach to Conjecture 6.1 at the end of
 Section 6 (informal). Conjecture 4.12 is stated and proved only for prime powers `r`, and
@@ -88,6 +90,8 @@ this package (cited).
 | Strong general position | `TopComb.StrongGenPos` | [`Inputs.lean`](../../lib/TopComb/Prescribable/Inputs.lean) |
 | Example 4.11 skeleton | `counterexampleComplex` | [`Obstructions.lean`](IntersectionPatterns/Obstructions.lean) |
 | Complex of cyclic intervals (Example 4.9) | `cycIntervals`, `cycInterval` | [`CyclicIntervals.lean`](IntersectionPatterns/CyclicIntervals.lean) |
+| Weights on windows of consecutive integers (Example 4.9) | `Screw.WinSupp`, `Screw.clsSum`, `Screw.mean` | [`ScrewWindows.lean`](IntersectionPatterns/ScrewWindows.lean) |
+| Fibre simplex and the map `K → B × ℝ/(N+1)ℤ` (Example 4.9) | `SolidTorus.vtxPt`, `SolidTorus.B`, `SolidTorus.fibHomeo`, `SolidTorus.psi` | [`FiberSimplex.lean`](IntersectionPatterns/FiberSimplex.lean), [`SolidTorus.lean`](IntersectionPatterns/SolidTorus.lean) |
 | Conjecture 4.12 | `Conjecture_4_12` | [`Core.lean`](IntersectionPatterns/Core.lean) |
 | Stable set (Schrijver) | `TopComb.IsStable 2` | [`Stable.lean`](../../lib/TopComb/Kneser/Stable.lean) |
 | Polytope `P = conv p` and its boundary complex `∂P` | `TopComb.Polytope.hull`, `TopComb.Polytope.boundaryCx` | [`BoundaryCx.lean`](../../lib/TopComb/Polytope/BoundaryCx.lean) |
@@ -107,6 +111,12 @@ A map on its realization is an ambient function with `ContinuousOn f K.space`. E
 coordinates are functions `Fin d → ℝ`. Pairwise disjoint supports express points in pairwise
 disjoint faces. In Lemma 3.1, the condition `card (supp x) < n` describes the `(n - 2)`-skeleton,
 including the empty `(-1)`-skeleton when `n = 1`.
+
+**Solid tori and embeddings.** `B^{t−2} × S¹` is the product of the closed unit ball of
+`ℝ^{t−2}` (`EuclideanSpace ℝ (Fin (t - 2))`) and Mathlib's unit circle `Circle`; `K ≅ B^{t−2} × S¹`
+is a homeomorphism from `K.space`. An embedding of `K` into `ℝ^{t−1}` is a map that is continuous
+and injective on `K.space`; since `K.space` is compact, it is a topological embedding. This
+convention is confirmed by the author.
 
 **Hypergraphs and chromatic numbers.** A hypergraph is represented by its vertex family of
 finite sets; a hyperedge is an `r`-tuple of pairwise disjoint members. Colorings take values in
@@ -180,12 +190,13 @@ Kříž's: `ω(K, r) ≤ (r - 1)(N / (r - 1) - d₀)`. This reading is confirmed
 also exhibits the map to `ℝ^1` for which Corollary 4.7 gives `χ ≥ 1`.
 
 **Example 4.9.** The faces of `cycIntervals N t` are all nonempty subsets of the cyclic intervals
-of `t` vertices. The paper states the example for `N ≥ 2t + 1` odd and obtains the lower bound
-from an embedding of `K` into `ℝ^{t−1}`. `example_4_9` covers every even `t = 2m` with `t ≤ N`,
-without a parity condition on `N`; the lower bound comes from `K ⊆ ∂C_t(N + 1)` and Theorem 5.3
-instead of an embedding. Odd `t` is not covered. This restriction is confirmed by the author.
-Kříž's bound `N − 2t + 1` is stated as `ω(K, 2) = N + 1 − 2t` for `2t ≤ N + 1`
-(`example_4_9_kriz`).
+of `t` vertices. The homeomorphism `K ≅ B^{t−2} × S¹` (`example_4_9_homeomorph`) and the chromatic
+number (`example_4_9_of_odd`) are stated for odd `N ≥ 2t + 1`, as printed, and `t ≥ 2`, which the
+paper leaves implicit (`B^{t−2}` needs `t ≥ 2`). The embedding into `ℝ^{t−1}`
+(`example_4_9_embedding`) is stated for `t ≥ 3`: for `t = 2`, `K` is a cycle, which does not embed
+into `ℝ¹`. These readings are confirmed by the author. For even `t = 2m ≤ N`, `example_4_9` also gives the chromatic number without a parity
+condition on `N`, from `K ⊆ ∂C_t(N + 1)` and Theorem 5.3. Kříž's bound `N − 2t + 1` is stated as
+`ω(K, 2) = N + 1 − 2t` for `2t ≤ N + 1` (`example_4_9_kriz`).
 
 **Theorem 4.14.** The printed conclusion reads `f(σ₁) ∩ ⋯ ∩ f(σ_r) ≠ ∅`; the formalization
 uses the intended `= ∅`, expressed in `theorem_4_14` by `¬ ImagesMeet f σ`. This reading is
@@ -305,7 +316,7 @@ This package requires [`lib/`](../../lib/README.md) and
   tuples and the Alon–Frankl–Lovász coloring in Lemma 6.4 and Theorem 6.5;
 * `TopComb.Polytope.BoundaryCx`, `TopComb.Polytope.Cyclic` and `TopComb.Polytope.Neighborly` for
   boundary complexes of polytopes, cyclic polytopes and Shemer's theorem, and
-  `TopComb.Kneser.SphereKneser` for Theorem 5.3;
+  `TopComb.Kneser.SphereKneser` for Theorem 5.3 and for injective maps in Example 4.9;
 * `AdmissiblePrescribable.MWPos.LMLFinal` for `AdmissiblePrescribable.Final.mwInput`, through
   [`papers/2612.02152`](../2612.02152/README.md);
 * `TverbergCounterexamples.Counterexample` for `amsw_almost_embedding` and
@@ -338,7 +349,11 @@ IntersectionPatterns/Kneser.lean             Kneser graphs and hypergraph lower 
 IntersectionPatterns/Kriz.lean               Theorem 4.3, Dol'nikov, remarks, Example 4.8
 IntersectionPatterns/Obstructions.lean       deleted-product criterion and counterexamples
 IntersectionPatterns/Equivariant.lean        Corollary 4.15 for all multiplicities
-IntersectionPatterns/CyclicIntervals.lean    Example 4.9 for even t
+IntersectionPatterns/CyclicIntervals.lean    Example 4.9 for even t, Kříž's bound
+IntersectionPatterns/ScrewWindows.lean       weights on windows of consecutive integers
+IntersectionPatterns/FiberSimplex.lean       the fibre simplex and its rotations
+IntersectionPatterns/SolidTorus.lean         the homeomorphism from K onto B × ℝ/(N+1)ℤ
+IntersectionPatterns/CyclicIntervalsTorus.lean  Example 4.9: K ≅ B^{t−2} × S¹, embedding, χ
 IntersectionPatterns/SchrijverCritical.lean  vertex-criticality in Theorem 5.1
 IntersectionPatterns/Spheres.lean            Theorem 5.3, boundaries of simplicial polytopes
 IntersectionPatterns/CyclicPolytopes.lean    cyclic and neighborly polytopes, 5.1, 5.2, 5.4

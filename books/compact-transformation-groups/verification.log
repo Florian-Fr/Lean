@@ -1,12 +1,11 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [11791/11805] Built CompactTransformationGroups.ChapterI (2.6s)
-✔ [11795/11809] Built CompactTransformationGroups.ChapterIISection7 (2.4s)
-✔ [11803/11857] Built CompactTransformationGroups.ChapterIISection6 (2.1s)
-✔ [11853/11909] Built CompactTransformationGroups.ChapterIISection8 (2.6s)
-✔ [12414/12418] Built CompactTransformationGroups.ChapterIISection9 (2.1s)
-✔ [12416/12418] Built CompactTransformationGroups (2.3s)
-Build completed successfully (12418 jobs).
+✔ [12905/12993] Built CompactTransformationGroups.Chapter0Section4 (1.0s)
+✔ [13964/13972] Built CompactTransformationGroups.Chapter0Section6 (2.1s)
+✔ [13966/13972] Built CompactTransformationGroups.ChapterISection9 (2.6s)
+✔ [13968/13972] Built CompactTransformationGroups.ChapterIISection5 (3.7s)
+✔ [13970/13972] Built CompactTransformationGroups (1.8s)
+Build completed successfully (13972 jobs).
 Declarations and transitive axioms
 CompactTransformationGroups.lemma_0_1_1.{u_1} {G : Type u_1} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [T2Space G] (g : G) (U : Set G) (hU : U ∈ nhds g) : ∃ V ∈ nhds 1, ∀ a ∈ V, ∀ b ∈ V, a * g * b ∈ U
@@ -70,6 +69,123 @@ CompactTransformationGroups.proposition_0_3_6.{u_1, u_2} {G : Type u_1} [Group G
   [IsTopologicalGroup G] [T2Space G] [CompactSpace G] {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [FiniteDimensional ℝ V] (π : ContRepresentation ℝ G V) (hπ : Continuous ⇑π) :
   ∃ s, sSupIndep s ∧ sSup s = ⊤ ∧ ∀ W ∈ s, IsSimpleModule (MonoidAlgebra ℝ G) ↥W
+CompactTransformationGroups.lemma_0_2_1.{u_1} {𝕂 : Type u_1} [RCLike 𝕂] {n : ℕ} (A B : Matrix (Fin n) (Fin n) 𝕂)
+  (h : Commute A B) : NormedSpace.exp (A + B) = NormedSpace.exp A * NormedSpace.exp B
+CompactTransformationGroups.proposition_0_2_2.{u_1} {𝕂 : Type u_1} [RCLike 𝕂] {n : ℕ} (v : Fin n → 𝕂)
+  (A : Matrix (Fin n) (Fin n) 𝕂) :
+  deriv (fun t => (NormedSpace.exp (t • A)).mulVec v) 0 = 0 ↔ ∀ (t : ℝ), (NormedSpace.exp (t • A)).mulVec v = v
+CompactTransformationGroups.theorem_0_2_3 (n : ℕ) :
+  (∀ (A : Matrix (Fin n) (Fin n) ℂ),
+      (∀ (i j : Fin n), (A i j).im = 0) → ∀ (i j : Fin n), (NormedSpace.exp A i j).im = 0) ∧
+    (∀ (A : Matrix (Fin n) (Fin n) ℂ), A.transpose = -A → NormedSpace.exp A ∈ TopComb.complexOrthogonalGroup (Fin n)) ∧
+      (∀ (A : Matrix (Fin n) (Fin n) ℂ), A.conjTranspose = -A → NormedSpace.exp A ∈ Matrix.unitaryGroup (Fin n) ℂ) ∧
+        (∀ (A : Matrix (Fin n) (Fin n) ℂ), A.trace = 0 → (NormedSpace.exp A).det = 1) ∧
+          ∃ W ∈ nhds 0,
+            ∀ A ∈ W,
+              ((∀ (i j : Fin n), (A i j).im = 0) ↔ ∀ (i j : Fin n), (NormedSpace.exp A i j).im = 0) ∧
+                (A.transpose = -A ↔ NormedSpace.exp A ∈ TopComb.complexOrthogonalGroup (Fin n)) ∧
+                  (A.conjTranspose = -A ↔ NormedSpace.exp A ∈ Matrix.unitaryGroup (Fin n) ℂ) ∧
+                    (A.trace = 0 ↔ (NormedSpace.exp A).det = 1)
+CompactTransformationGroups.corollary_0_2_4_generalLinear_complex (n : ℕ) :
+  have G := {A | IsUnit A};
+  ∃ T,
+    Module.finrank ℝ ↥T = 2 * n ^ 2 ∧
+      ∃ U V,
+        U ⊆ ↑T ∧
+          V ⊆ G ∧
+            0 ∈ U ∧
+              1 ∈ V ∧
+                IsOpen (Subtype.val ⁻¹' U) ∧ IsOpen (Subtype.val ⁻¹' V) ∧ ∃ e, ∀ (A : ↑U), ↑(e A) = NormedSpace.exp ↑A
+CompactTransformationGroups.corollary_0_2_4_generalLinear_real (n : ℕ) :
+  have G := (fun B => B.map ⇑(algebraMap ℝ ℂ)) '' {B | IsUnit B};
+  ∃ T,
+    Module.finrank ℝ ↥T = n ^ 2 ∧
+      ∃ U V,
+        U ⊆ ↑T ∧
+          V ⊆ G ∧
+            0 ∈ U ∧
+              1 ∈ V ∧
+                IsOpen (Subtype.val ⁻¹' U) ∧ IsOpen (Subtype.val ⁻¹' V) ∧ ∃ e, ∀ (A : ↑U), ↑(e A) = NormedSpace.exp ↑A
+CompactTransformationGroups.corollary_0_2_4_specialLinear_complex (n : ℕ) :
+  have G := {A | A.det = 1};
+  ∃ T,
+    Module.finrank ℝ ↥T = 2 * n ^ 2 - 2 ∧
+      ∃ U V,
+        U ⊆ ↑T ∧
+          V ⊆ G ∧
+            0 ∈ U ∧
+              1 ∈ V ∧
+                IsOpen (Subtype.val ⁻¹' U) ∧ IsOpen (Subtype.val ⁻¹' V) ∧ ∃ e, ∀ (A : ↑U), ↑(e A) = NormedSpace.exp ↑A
+CompactTransformationGroups.corollary_0_2_4_specialLinear_real (n : ℕ) :
+  have G := (fun B => B.map ⇑(algebraMap ℝ ℂ)) '' {B | B.det = 1};
+  ∃ T,
+    Module.finrank ℝ ↥T = n ^ 2 - 1 ∧
+      ∃ U V,
+        U ⊆ ↑T ∧
+          V ⊆ G ∧
+            0 ∈ U ∧
+              1 ∈ V ∧
+                IsOpen (Subtype.val ⁻¹' U) ∧ IsOpen (Subtype.val ⁻¹' V) ∧ ∃ e, ∀ (A : ↑U), ↑(e A) = NormedSpace.exp ↑A
+CompactTransformationGroups.corollary_0_2_4_unitary (n : ℕ) :
+  have G := ↑(Matrix.unitaryGroup (Fin n) ℂ);
+  ∃ T,
+    Module.finrank ℝ ↥T = n ^ 2 ∧
+      ∃ U V,
+        U ⊆ ↑T ∧
+          V ⊆ G ∧
+            0 ∈ U ∧
+              1 ∈ V ∧
+                IsOpen (Subtype.val ⁻¹' U) ∧ IsOpen (Subtype.val ⁻¹' V) ∧ ∃ e, ∀ (A : ↑U), ↑(e A) = NormedSpace.exp ↑A
+CompactTransformationGroups.corollary_0_2_4_specialUnitary (n : ℕ) :
+  have G := ↑(Matrix.specialUnitaryGroup (Fin n) ℂ);
+  ∃ T,
+    Module.finrank ℝ ↥T = n ^ 2 - 1 ∧
+      ∃ U V,
+        U ⊆ ↑T ∧
+          V ⊆ G ∧
+            0 ∈ U ∧
+              1 ∈ V ∧
+                IsOpen (Subtype.val ⁻¹' U) ∧ IsOpen (Subtype.val ⁻¹' V) ∧ ∃ e, ∀ (A : ↑U), ↑(e A) = NormedSpace.exp ↑A
+CompactTransformationGroups.corollary_0_2_4_orthogonal_complex (n : ℕ) :
+  have G := ↑(TopComb.complexOrthogonalGroup (Fin n));
+  ∃ T,
+    Module.finrank ℝ ↥T = n * (n - 1) ∧
+      ∃ U V,
+        U ⊆ ↑T ∧
+          V ⊆ G ∧
+            0 ∈ U ∧
+              1 ∈ V ∧
+                IsOpen (Subtype.val ⁻¹' U) ∧ IsOpen (Subtype.val ⁻¹' V) ∧ ∃ e, ∀ (A : ↑U), ↑(e A) = NormedSpace.exp ↑A
+CompactTransformationGroups.corollary_0_2_4_specialOrthogonal_complex (n : ℕ) :
+  have G := ↑(TopComb.complexSpecialOrthogonalGroup (Fin n));
+  ∃ T,
+    Module.finrank ℝ ↥T = n * (n - 1) ∧
+      ∃ U V,
+        U ⊆ ↑T ∧
+          V ⊆ G ∧
+            0 ∈ U ∧
+              1 ∈ V ∧
+                IsOpen (Subtype.val ⁻¹' U) ∧ IsOpen (Subtype.val ⁻¹' V) ∧ ∃ e, ∀ (A : ↑U), ↑(e A) = NormedSpace.exp ↑A
+CompactTransformationGroups.corollary_0_2_4_orthogonal_real (n : ℕ) :
+  have G := (fun B => B.map ⇑(algebraMap ℝ ℂ)) '' ↑(Matrix.orthogonalGroup (Fin n) ℝ);
+  ∃ T,
+    Module.finrank ℝ ↥T = n * (n - 1) / 2 ∧
+      ∃ U V,
+        U ⊆ ↑T ∧
+          V ⊆ G ∧
+            0 ∈ U ∧
+              1 ∈ V ∧
+                IsOpen (Subtype.val ⁻¹' U) ∧ IsOpen (Subtype.val ⁻¹' V) ∧ ∃ e, ∀ (A : ↑U), ↑(e A) = NormedSpace.exp ↑A
+CompactTransformationGroups.corollary_0_2_4_specialOrthogonal_real (n : ℕ) :
+  have G := (fun B => B.map ⇑(algebraMap ℝ ℂ)) '' ↑(Matrix.specialOrthogonalGroup (Fin n) ℝ);
+  ∃ T,
+    Module.finrank ℝ ↥T = n * (n - 1) / 2 ∧
+      ∃ U V,
+        U ⊆ ↑T ∧
+          V ⊆ G ∧
+            0 ∈ U ∧
+              1 ∈ V ∧
+                IsOpen (Subtype.val ⁻¹' U) ∧ IsOpen (Subtype.val ⁻¹' V) ∧ ∃ e, ∀ (A : ↑U), ↑(e A) = NormedSpace.exp ↑A
 CompactTransformationGroups.lemma_0_4_1.{u_1} {G : Type u_1} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [MeasurableSpace G] [BorelSpace G] {n : ℕ} (h : C(G, ℝ)) :
   (∀ (y : G) (f : C(G, Fin n → ℝ)),
@@ -98,6 +214,32 @@ CompactTransformationGroups.corollary_0_4_4.{u_1} {G : Type u_1} [Group G] [Topo
 CompactTransformationGroups.corollary_0_4_5.{u_1} {G : Type u_1} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [T2Space G] [CompactSpace G] :
   (∃ U ∈ nhds 1, ∀ (H : Subgroup G), ↑H ⊆ U → H = ⊥) ↔ ∃ n K, IsClosed ↑K ∧ Nonempty (G ≃ₜ* ↥K)
+CompactTransformationGroups.fact_0_4_a.{u_1} {G : Type u_1} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [MeasurableSpace G] [BorelSpace G] {n : ℕ} (k : C(G × G, ℝ)) (hk : ∀ (x y : G), k (x, y) = k (y, x))
+  {c : ℝ} (hc : 0 < c) : {t | c < |t| ∧ ∃ φ, φ ≠ 0 ∧ (TopComb.kernelIntegralOperator k) φ = t • φ}.Finite
+CompactTransformationGroups.fact_0_4_b.{u_1} {G : Type u_1} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [MeasurableSpace G] [BorelSpace G] {n : ℕ} (k : C(G × G, ℝ)) {t : ℝ} (ht : t ≠ 0) :
+  FiniteDimensional ℝ ↥(Module.End.eigenspace (↑(TopComb.kernelIntegralOperator k)) t)
+CompactTransformationGroups.fact_0_4_c.{u_1} {G : Type u_1} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [MeasurableSpace G] [BorelSpace G] {n : ℕ} (k : C(G × G, ℝ))
+  (hk : ∀ (x y : G), k (x, y) = k (y, x)) :
+  ∃ ι,
+    ∃ (_ : Countable ι),
+      ∃ φ c,
+        (∀ (i : ι), c i ≠ 0 ∧ φ i ≠ 0 ∧ (TopComb.kernelIntegralOperator k) (φ i) = c i • φ i) ∧
+          (∀ (i : ι), ∫ (x : G), inner ℝ ((φ i) x) ((φ i) x) ∂TauCeti.haarProb G = 1) ∧
+            (∀ (i j : ι), i ≠ j → ∫ (x : G), inner ℝ ((φ i) x) ((φ j) x) ∂TauCeti.haarProb G = 0) ∧
+              Filter.Tendsto c Filter.cofinite (nhds 0) ∧
+                (∀ (t : ℝ),
+                    t ≠ 0 →
+                      ∀ (ψ : C(G, EuclideanSpace ℝ (Fin n))),
+                        (TopComb.kernelIntegralOperator k) ψ = t • ψ → ψ ∈ Submodule.span ℝ (φ '' {i | c i = t})) ∧
+                  ∀ (f : C(G, EuclideanSpace ℝ (Fin n))),
+                    HasSum
+                      (fun i =>
+                        (∫ (x : G), inner ℝ (((TopComb.kernelIntegralOperator k) f) x) ((φ i) x) ∂TauCeti.haarProb G) •
+                          φ i)
+                      ((TopComb.kernelIntegralOperator k) f)
 CompactTransformationGroups.theorem_0_5_1.{u_1} {G : Type u_1} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [T2Space G] [CompactSpace G] : TopologicalGroup.IsFiniteDimRealLieGroup G ↔ ∃ n K, IsClosed ↑K ∧ Nonempty (G ≃ₜ* ↥K)
 CompactTransformationGroups.theorem_0_5_2.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -125,6 +267,42 @@ CompactTransformationGroups.corollary_0_6_2.{u_1, u_2, u_3} {E : Type u_1} [Norm
   [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {G : Type u_3}
   [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {T : Subgroup G}
   (hT : TauCeti.Lie.IsMaximalTorus T) : Finite (↥(Subgroup.normalizer ↑T) ⧸ T.subgroupOf (Subgroup.normalizer ↑T))
+CompactTransformationGroups.proposition_0_6_3_torus.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {G : Type}
+  [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {T : Subgroup G}
+  (hT : TauCeti.Lie.IsMaximalTorus T) :
+  (∀ (i : ℕ), Module.Finite ℚ ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℚ) i).obj ↧ℚ).obj ↧(G ⧸ T))) ∧
+    ∑ᶠ (i : ℕ),
+        (-1) ^ i *
+          ↑(Module.finrank ℚ ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℚ) i).obj ↧ℚ).obj ↧(G ⧸ T))) =
+      ↑(Nat.card (↥(Subgroup.normalizer ↑T) ⧸ T.subgroupOf (Subgroup.normalizer ↑T)))
+CompactTransformationGroups.proposition_0_6_3_normalizer.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {G : Type}
+  [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {T : Subgroup G}
+  (hT : TauCeti.Lie.IsMaximalTorus T) :
+  (∀ (i : ℕ),
+      Module.Finite ℚ
+        ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℚ) i).obj ↧ℚ).obj ↧(G ⧸ Subgroup.normalizer ↑T))) ∧
+    ∑ᶠ (i : ℕ),
+        (-1) ^ i *
+          ↑(Module.finrank ℚ
+              ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℚ) i).obj ↧ℚ).obj
+                  ↧(G ⧸ Subgroup.normalizer ↑T))) =
+      1
+CompactTransformationGroups.proposition_0_6_3.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {G : Type}
+  [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {T : Subgroup G}
+  (hT : TauCeti.Lie.IsMaximalTorus T) :
+  ∑ᶠ (i : ℕ),
+        (-1) ^ i *
+          ↑(Module.finrank ℚ
+              ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℚ) i).obj ↧ℚ).obj
+                  ↧(G ⧸ Subgroup.normalizer ↑T))) =
+      1 ∧
+    ∑ᶠ (i : ℕ),
+        (-1) ^ i *
+          ↑(Module.finrank ℚ ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℚ) i).obj ↧ℚ).obj ↧(G ⧸ T))) =
+      ↑(Nat.card (↥(Subgroup.normalizer ↑T) ⧸ T.subgroupOf (Subgroup.normalizer ↑T)))
 CompactTransformationGroups.theorem_0_6_4.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {G : Type u_3}
   [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] [ConnectedSpace G]
@@ -144,6 +322,12 @@ CompactTransformationGroups.corollary_0_6_7.{u_1, u_2, u_3} {E : Type u_1} [Norm
   [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] [ConnectedSpace G]
   {T : Subgroup G} (hT : TauCeti.Lie.IsTorus T) (g : G) (hg : ∀ t ∈ T, g * t = t * g) :
   ∃ T', TauCeti.Lie.IsMaximalTorus T' ∧ g ∈ T' ∧ T ≤ T'
+CompactTransformationGroups.corollary_0_6_8.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {G : Type u_3}
+  [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] [ConnectedSpace G]
+  {T : Subgroup G} (hT : TauCeti.Lie.IsTorus T) :
+  IsConnected ↑(Subgroup.centralizer ↑T) ∧
+    ↑(Subgroup.centralizer ↑T) = connectedComponentIn (↑(Subgroup.normalizer ↑T)) 1
 CompactTransformationGroups.proposition_I_1_1.{u_1, u_2} {G : Type u_1} {X : Type u_2} [Group G] [TopologicalSpace G]
   [TopologicalSpace X] [MulAction G X] [IsTopologicalGroup G] [T2Space G] [T2Space X] [ContinuousSMul G X] :
   IsClosed ↑(TopComb.actionKernel G X) ∧
@@ -346,6 +530,133 @@ CompactTransformationGroups.proposition_II_4_7.{u_1, u_2} {G : Type u_1} [Group 
   Topology.IsOpenEmbedding (TopComb.orbitQuotientMap (MulAction.stabilizer G x) S) ∧
     Set.range (TopComb.orbitQuotientMap (MulAction.stabilizer G x) S) =
       Quotient.mk (MulAction.orbitRel G X) '' (Set.univ • ↑S)
+CompactTransformationGroups.theorem_II_1_1.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {F : Type u_2} {X : Type u_3}
+  {B : Type u_4} {G : Type u_5} [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [TopologicalSpace F]
+  [T2Space F] [MulAction K F] [ContinuousSMul K F] [TopologicalSpace X] [T2Space X] [TopologicalSpace B] [T2Space B]
+  {p : X → B} {Φ : Set (TopComb.BundleChart F p)} (hΦ : TopComb.IsStructureBundle (fun f k => k⁻¹ • f) p Φ) [Group G]
+  [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] [MulAction G F] [ContinuousSMul G F] [SMulCommClass G K F] :
+  ∃ a,
+    (∀ (x : X), a 1 x = x) ∧
+      (∀ (g h : G) (x : X), a (g * h) x = a g (a h x)) ∧
+        (Continuous fun q => a q.1 q.2) ∧
+          (∀ (g : G) (x : X), p (a g x) = p x) ∧
+            (∀ φ ∈ Φ, ∀ (g : G) (f : F) (u : ↑φ.base), a g (↑φ (f, u)) = ↑φ (g • f, u)) ∧
+              ∀ (a' : G → X → X), (∀ φ ∈ Φ, ∀ (g : G) (f : F) (u : ↑φ.base), a' g (↑φ (f, u)) = ↑φ (g • f, u)) → a' = a
+CompactTransformationGroups.corollary_II_1_2.{u_1, u_2, u_3} {K : Type u_1} {X : Type u_2} {B : Type u_3} [Group K]
+  [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [TopologicalSpace X] [T2Space X] [TopologicalSpace B]
+  [T2Space B] {p : X → B} {Φ : Set (TopComb.BundleChart K p)} (hΦ : TopComb.IsPrincipalBundle p Φ) :
+  ∃ x,
+    ContinuousSMul K X ∧
+      (∀ φ ∈ Φ, φ.IsEquivariant) ∧
+        (∀ (g : K) (x_1 : X), p (g • x_1) = p x_1) ∧
+          (∀ (g : K) (x_1 : X), g • x_1 = x_1 → g = 1) ∧ ∃ e, ∀ (x_1 : X), e ⟦x_1⟧ = p x_1
+CompactTransformationGroups.remark_II_1_2.{u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M) {K : Type u_3}
+  [TopologicalSpace K] [ChartedSpace M K] [Group K] [LieGroup I (↑⊤) K] [CompactSpace K] {X : Type u_4}
+  [TopologicalSpace X] [CompletelyRegularSpace X] [T2Space X] [MulAction K X] [ContinuousSMul K X]
+  (hfree : ∀ (g : K) (x : X), g • x = x → g = 1) :
+  ∃ Φ, TopComb.IsPrincipalBundle (Quotient.mk (MulAction.orbitRel K X)) Φ ∧ ∀ φ ∈ Φ, φ.IsEquivariant
+CompactTransformationGroups.theorem_II_2_4.{u_1, u_2, u_3, u_4} {K : Type u_1} {F : Type u_2} {X : Type u_3}
+  {B : Type u_4} [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [TopologicalSpace F] [T2Space F]
+  [MulAction K F] [ContinuousSMul K F] [TopologicalSpace X] [T2Space X] [MulAction K X] [TopologicalSpace B] [T2Space B]
+  {p : X → B} (h : TopComb.HasEquivariantCharts K p) :
+  ∃ Ψ,
+    TopComb.IsStructureBundle (fun f k => k⁻¹ • f) (TopComb.balancedProj K F p) Ψ ∧
+      ∀ (φ : TopComb.BundleChart K p),
+        φ.IsEquivariant →
+          ∃ ψ ∈ Ψ,
+            ∃ (hb : ψ.base = φ.base),
+              ∀ (f : F) (u : ↑ψ.base), ↑ψ (f, u) = TauCeti.BalancedProduct.mk K f (↑φ (1, Set.inclusion ⋯ u))
+CompactTransformationGroups.lemma_II_2_5.{u_1, u_2, u_3, u_4} {K : Type u_1} {F : Type u_2} {X : Type u_3}
+  {B : Type u_4} [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [TopologicalSpace F] [T2Space F]
+  [MulAction K F] [ContinuousSMul K F] [TopologicalSpace X] [T2Space X] [MulAction K X] [TopologicalSpace B] [T2Space B]
+  {p : X → B} (h : TopComb.HasEquivariantCharts K p) :
+  ∃ e, ∀ (f : F) (x : X), ↑(e (f, x)) = (x, TauCeti.BalancedProduct.mk K f x)
+CompactTransformationGroups.theorem_II_2_6.{u_1, u_2, u_3, u_4} {K : Type u_1} {X : Type u_2} {B : Type u_3} [Group K]
+  [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [TopologicalSpace X] [T2Space X] [MulAction K X]
+  [TopologicalSpace B] [T2Space B] {p : X → B} (h : TopComb.HasEquivariantCharts K p) (Y : Type u_4)
+  [TopologicalSpace Y] [T2Space Y] [MulAction K Y] [ContinuousSMul K Y] :
+  ∃ e,
+    ∀ (f : { f // ∀ (g : K) (x : X), f (g • x) = g • f x }) (x : X),
+      ↑(e f) (p x) = TauCeti.BalancedProduct.mk K (↑f x) x
+CompactTransformationGroups.theorem_II_2_7.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {S : Type u_1} {T : Type u_2}
+  {A : Type u_3} {A' : Type u_4} {X : Type u_5} {Y : Type u_6} {B : Type u_7} [Group S] [TopologicalSpace S]
+  [IsTopologicalGroup S] [T2Space S] [Group T] [TopologicalSpace T] [IsTopologicalGroup T] [T2Space T]
+  [TopologicalSpace A] [T2Space A] [LocallyCompactSpace A] [MulAction S A] [ContinuousSMul S A] [TopologicalSpace A']
+  [T2Space A'] [MulAction T A'] [ContinuousSMul T A'] [TopologicalSpace X] [T2Space X] [MulAction S X]
+  [TopologicalSpace Y] [T2Space Y] [MulAction T Y] [TopologicalSpace B] [T2Space B] {pX : X → B} {pY : Y → B}
+  (hX : TopComb.HasEquivariantCharts S pX) (hY : TopComb.HasEquivariantCharts T pY) :
+  ∃ e,
+    (∀
+        (φ :
+          { φ //
+            ∀ (z : TauCeti.BalancedProduct S A X), TopComb.balancedProj T A' pY (φ z) = TopComb.balancedProj S A pX z })
+        (δ : TopComb.FiberProd hX hY) (a : A),
+        ↑φ (TauCeti.BalancedProduct.mk S a δ.fst) = TauCeti.BalancedProduct.mk T ((↑(e φ) δ).toMap a) δ.snd) ∧
+      ∃ e',
+        ∀
+          (φ :
+            { φ //
+              ∀ (z : TauCeti.BalancedProduct S A X),
+                TopComb.balancedProj T A' pY (φ z) = TopComb.balancedProj S A pX z })
+          (δ : TopComb.FiberProd hX hY), ↑(e' φ) δ.proj = TauCeti.BalancedProduct.mk (S × T) (↑(e φ) δ) δ
+CompactTransformationGroups.corollary_II_2_8.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {S : Type u_1} {T : Type u_2}
+  {A : Type u_3} {A' : Type u_4} {X : Type u_5} {Y : Type u_6} {B : Type u_7} [Group S] [TopologicalSpace S]
+  [IsTopologicalGroup S] [T2Space S] [Group T] [TopologicalSpace T] [IsTopologicalGroup T] [T2Space T]
+  [TopologicalSpace A] [T2Space A] [LocallyCompactSpace A] [MulAction S A] [ContinuousSMul S A] [TopologicalSpace A']
+  [T2Space A'] [MulAction T A'] [ContinuousSMul T A'] [TopologicalSpace X] [T2Space X] [MulAction S X]
+  [TopologicalSpace Y] [T2Space Y] [MulAction T Y] [TopologicalSpace B] [T2Space B] {pX : X → B} {pY : Y → B}
+  (hX : TopComb.HasEquivariantCharts S pX) (hY : TopComb.HasEquivariantCharts T pY) (G : Type u_8) [Group G]
+  [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] [MulAction G A] [ContinuousSMul G A] [MulAction G A']
+  [ContinuousSMul G A'] [SMulCommClass G S A] [SMulCommClass G T A'] :
+  ∃ e,
+    ∀
+      (φ :
+        { φ //
+          (∀ (z : TauCeti.BalancedProduct S A X), TopComb.balancedProj T A' pY (φ z) = TopComb.balancedProj S A pX z) ∧
+            ∀ (g : G) (z : TauCeti.BalancedProduct S A X), φ (g • z) = g • φ z })
+      (δ : TopComb.FiberProd hX hY),
+      ∃ f,
+        ↑(e φ) δ.proj = TauCeti.BalancedProduct.mk (S × T) f δ ∧
+          ∀ (a : A), ↑φ (TauCeti.BalancedProduct.mk S a δ.fst) = TauCeti.BalancedProduct.mk T ((↑f).toMap a) δ.snd
+CompactTransformationGroups.theorem_II_5_8_structureBundle.{u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M)
+  {G : Type u_3} [TopologicalSpace G] [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {X : Type u_4}
+  [TopologicalSpace X] [CompletelyRegularSpace X] [T2Space X] [MulAction G X] [ContinuousSMul G X] {H : Subgroup G}
+  (hX : ∀ (x : X), TopComb.IsOrbitOfType (MulAction.orbit G x) H) :
+  ∃ Φ,
+    TopComb.IsStructureBundle (fun q k => TopComb.rightTranslate k q) (Quotient.mk (MulAction.orbitRel G X)) Φ ∧
+      ∀ φ ∈ Φ, ∀ (g : G) (q : G ⧸ H) (u : ↑φ.base), ↑φ (g • q, u) = g • ↑φ (q, u)
+CompactTransformationGroups.theorem_II_5_8_converse.{u_1, u_2, u_3, u_4, u_5} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M) {G : Type u_3} [TopologicalSpace G]
+  [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {H : Subgroup G} {X : Type u_4} {B : Type u_5}
+  [TopologicalSpace X] [T2Space X] [TopologicalSpace B] [T2Space B] {p : X → B}
+  {Φ : Set (TopComb.BundleChart (G ⧸ H) p)}
+  (hΦ : TopComb.IsStructureBundle (fun q k => TopComb.rightTranslate k q) p Φ) :
+  ∃ x,
+    ContinuousSMul G X ∧
+      (∀ (x_1 : X), TopComb.IsOrbitOfType (MulAction.orbit G x_1) H) ∧
+        (∀ φ ∈ Φ, ∀ (g : G) (q : G ⧸ H) (u : ↑φ.base), ↑φ (g • q, u) = g • ↑φ (q, u)) ∧
+          ∃ e, ∀ (x_1 : X), e ⟦x_1⟧ = p x_1
+CompactTransformationGroups.theorem_II_5_9_associatedBundle.{u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M)
+  {G : Type u_3} [TopologicalSpace G] [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {H : Subgroup G}
+  (hH : IsClosed ↑H) {X : Type u_4} [TopologicalSpace X] [T2Space X] [MulAction G X] [ContinuousSMul G X]
+  (hX : ∀ (x : X), TopComb.IsOrbitOfType (MulAction.orbit G x) H) :
+  TopComb.IsPrincipalBundle QuotientGroup.mk (TopComb.cosetCharts (Subgroup.normalizer ↑H)) ∧
+    TopComb.IsStructureBundle (fun x n => n⁻¹ • x)
+        (TopComb.twistedProj (Subgroup.normalizer ↑H) ↥(TopComb.fixedSubMulAction H X))
+        (TopComb.twistedCharts (Subgroup.normalizer ↑H) ↥(TopComb.fixedSubMulAction H X)) ∧
+      ∃ e,
+        (∀ (g : G) (z : TopComb.TwistedProduct (Subgroup.normalizer ↑H) ↥(TopComb.fixedSubMulAction H X)),
+            e (g • z) = g • e z) ∧
+          ∀ (g : G) (x : ↥(TopComb.fixedSubMulAction H X)), e (TopComb.TwistedProduct.mk g x) = g • ↑x
+CompactTransformationGroups.exercise_II_3.{u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M) {G : Type u_3}
+  [TopologicalSpace G] [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {X : Type u_4}
+  [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] [MulAction G X]
+  [ContinuousSMul G X] (hfin : (Set.range (TopComb.orbitTypeOf G)).Finite) :
+  coveringDim (MulAction.orbitRel.Quotient G X) ≤ coveringDim X
 CompactTransformationGroups.proposition_III_1_1.{u_1, u_2} {V : Type u_1} (K : AbstractSimplicialComplex V)
   (G : Type u_2) [Group G] [MulAction G V] [K.IsSimplicialAction G] :
   TopComb.Smith.ConditionA K.barycentricSubdivision G ∧
@@ -695,6 +1006,32 @@ CompactTransformationGroups.exists_fixedPoint_of_isPGroup.{u_1} {V : Type} (K : 
   (G : Type u_1) [Group G] [MulAction G V] [K.IsSimplicialAction G] {p : ℕ} [Fact (Nat.Prime p)] [Finite G]
   (hG : IsPGroup p G) (hK : K.dimension < ⊤) (hac : TopComb.Smith.IsSingularModAcyclic p K.Realization) :
   ∃ x, ∀ (g : G), g • x = x
+CompactTransformationGroups.theorem_II_10_1.{u, u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M) {G : Type u_3}
+  [TopologicalSpace G] [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {X : Type u}
+  [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] [MulAction G X]
+  [ContinuousSMul G X] {d : ℕ} (hdim : HasCoveringDimLE X d) (hfin : (Set.range (TopComb.orbitTypeOf G)).Finite) :
+  ∃ m ρ f, Continuous ⇑ρ ∧ Topology.IsEmbedding f ∧ ∀ (g : G) (x : X), f (g • x) = (TopComb.orthogonalOp ρ g) (f x)
+CompactTransformationGroups.corollary_II_10_2.{u, u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M) {G : Type u_3}
+  [TopologicalSpace G] [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {X : Type u}
+  [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] [LocallyCompactSpace X]
+  [MulAction G X] [ContinuousSMul G X] {d : ℕ} (hdim : HasCoveringDimLE X d)
+  (hfin : (Set.range (TopComb.orbitTypeOf G)).Finite) :
+  ∃ m ρ f,
+    Continuous ⇑ρ ∧ Topology.IsClosedEmbedding f ∧ ∀ (g : G) (x : X), f (g • x) = (TopComb.orthogonalOp ρ g) (f x)
+CompactTransformationGroups.remark_II_10_2.{u, u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M) {G : Type u_3}
+  [TopologicalSpace G] [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {k : ℕ}
+  (Hs : Fin k → Subgroup G) (hHs : ∀ (i : Fin k), IsClosed ↑(Hs i))
+  (hHs' : Pairwise fun i j => OrbitType.mk (Hs i) ≠ OrbitType.mk (Hs j)) (n : ℕ) :
+  ∃ m ρ,
+    Continuous ⇑ρ ∧
+      ∀ (X : Type u) [inst : TopologicalSpace X] [TopologicalSpace.MetrizableSpace X]
+        [TopologicalSpace.SeparableSpace X] [inst_3 : MulAction G X] [ContinuousSMul G X],
+        TopComb.HasOrbitTypesIn G (Set.range fun i => OrbitType.mk (Hs i)) X →
+          HasCoveringDimLE (MulAction.orbitRel.Quotient G X) n →
+            ∃ f, Topology.IsEmbedding f ∧ ∀ (g : G) (x : X), f (g • x) = (TopComb.orthogonalOp ρ g) (f x)
 CompactTransformationGroups.lemma_II_5_1.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M) {G : Type u_3}
   [TopologicalSpace G] [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] {n : ℕ} [CompactSpace G]
@@ -827,6 +1164,53 @@ CompactTransformationGroups.theorem_II_5_13.{u_1, u_2, u_3, u_4, u_5} {E : Type 
     ∀ (f : { f // ∀ (g : G) (x : X), f (g • x) = g • f x }) (x : ↥(TopComb.fixedSubMulAction H X))
       (y : ↥(TopComb.fixedSubMulAction H Y)),
       ↑y = ↑f ↑x → ↑(e f) ⟦x⟧ = TauCeti.BalancedProduct.mk (TopComb.NormalizerQuotient H) y x
+CompactTransformationGroups.theorem_II_5_13_natural_Y.{u_1, u_2, u_3, u_4} {G : Type u_1} [Group G] {H : Subgroup G}
+  {X : Type u_2} [TopologicalSpace X] [MulAction G X] {Y : Type u_3} {Y' : Type u_4} [TopologicalSpace Y]
+  [MulAction G Y] [TopologicalSpace Y'] [MulAction G Y']
+  (eY :
+    { f // ∀ (g : G) (x : X), f (g • x) = g • f x } ≃
+      { s //
+        ∀ (q : MulAction.orbitRel.Quotient (TopComb.NormalizerQuotient H) ↥(TopComb.fixedSubMulAction H X)),
+          TopComb.balancedFixedProj Y (s q) = q })
+  (heY :
+    ∀ (f : { f // ∀ (g : G) (x : X), f (g • x) = g • f x }) (x : ↥(TopComb.fixedSubMulAction H X))
+      (y : ↥(TopComb.fixedSubMulAction H Y)),
+      ↑y = ↑f ↑x → ↑(eY f) ⟦x⟧ = TauCeti.BalancedProduct.mk (TopComb.NormalizerQuotient H) y x)
+  (eY' :
+    { f // ∀ (g : G) (x : X), f (g • x) = g • f x } ≃
+      { s //
+        ∀ (q : MulAction.orbitRel.Quotient (TopComb.NormalizerQuotient H) ↥(TopComb.fixedSubMulAction H X)),
+          TopComb.balancedFixedProj Y' (s q) = q })
+  (heY' :
+    ∀ (f : { f // ∀ (g : G) (x : X), f (g • x) = g • f x }) (x : ↥(TopComb.fixedSubMulAction H X))
+      (y : ↥(TopComb.fixedSubMulAction H Y')),
+      ↑y = ↑f ↑x → ↑(eY' f) ⟦x⟧ = TauCeti.BalancedProduct.mk (TopComb.NormalizerQuotient H) y x)
+  (φ : C(Y, Y')) (hφ : ∀ (g : G) (y : Y), φ (g • y) = g • φ y) (f : { f // ∀ (g : G) (x : X), f (g • x) = g • f x }) :
+  ⇑↑(eY' ⟨φ.comp ↑f, ⋯⟩) = TopComb.balancedProductMap (TopComb.fixedMap H (⇑φ) hφ) ⋯ id ⋯ ∘ ⇑↑(eY f)
+CompactTransformationGroups.theorem_II_5_13_natural_X.{u_1, u_2, u_3, u_4} {G : Type u_1} [Group G] {H : Subgroup G}
+  {X : Type u_2} {X' : Type u_3} [TopologicalSpace X] [MulAction G X] [TopologicalSpace X'] [MulAction G X']
+  {Y : Type u_4} [TopologicalSpace Y] [MulAction G Y]
+  (eX :
+    { f // ∀ (g : G) (x : X), f (g • x) = g • f x } ≃
+      { s //
+        ∀ (q : MulAction.orbitRel.Quotient (TopComb.NormalizerQuotient H) ↥(TopComb.fixedSubMulAction H X)),
+          TopComb.balancedFixedProj Y (s q) = q })
+  (heX :
+    ∀ (f : { f // ∀ (g : G) (x : X), f (g • x) = g • f x }) (x : ↥(TopComb.fixedSubMulAction H X))
+      (y : ↥(TopComb.fixedSubMulAction H Y)),
+      ↑y = ↑f ↑x → ↑(eX f) ⟦x⟧ = TauCeti.BalancedProduct.mk (TopComb.NormalizerQuotient H) y x)
+  (eX' :
+    { f // ∀ (g : G) (x : X'), f (g • x) = g • f x } ≃
+      { s //
+        ∀ (q : MulAction.orbitRel.Quotient (TopComb.NormalizerQuotient H) ↥(TopComb.fixedSubMulAction H X')),
+          TopComb.balancedFixedProj Y (s q) = q })
+  (heX' :
+    ∀ (f : { f // ∀ (g : G) (x : X'), f (g • x) = g • f x }) (x : ↥(TopComb.fixedSubMulAction H X'))
+      (y : ↥(TopComb.fixedSubMulAction H Y)),
+      ↑y = ↑f ↑x → ↑(eX' f) ⟦x⟧ = TauCeti.BalancedProduct.mk (TopComb.NormalizerQuotient H) y x)
+  (ψ : C(X', X)) (hψ : ∀ (g : G) (x : X'), ψ (g • x) = g • ψ x) (f : { f // ∀ (g : G) (x : X), f (g • x) = g • f x }) :
+  TopComb.balancedProductMap id ⋯ (TopComb.fixedMap H (⇑ψ) hψ) ⋯ ∘ ⇑↑(eX' ⟨(↑f).comp ψ, ⋯⟩) =
+    ⇑↑(eX f) ∘ TopComb.orbitRelQuotientMap (TopComb.fixedMap H (⇑ψ) hψ) ⋯
 CompactTransformationGroups.lemma_II_6_1.{u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M) {G : Type u_3}
   [TopologicalSpace G] [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {X : Type u_4}
@@ -1019,6 +1403,66 @@ CompactTransformationGroups.isNUniversal_iff.{u, u_1, u_2} {G : Type u_1} [Group
                       TopComb.PreservesOrbitStructure G (TopComb.orbitStructure G) (TopComb.orbitStructure G)
                           (TopComb.orbitSpaceMap ⇑ψ ⋯) ∧
                         ∀ (a : ↥A), ψ ↑a = φ a
+CompactTransformationGroups.lemma_II_9_1.{u_1, u_2, u_3} {X : Type u_1} [TopologicalSpace X] [ParacompactSpace X]
+  [T2Space X] {n : ℕ} (hdim : HasCoveringDimLE X n) {V : Type u_2} [Finite V] (L : AbstractSimplicialComplex V)
+  {P : Type u_3} [TopologicalSpace P] (e : L.Realization ≃ₜ P) (hP : TopologicalSpace.IsConnBelow n P) {A : Set X}
+  (hA : IsClosed A) (φ : C(↑A, P)) : ∃ F, ∀ (a : ↑A), F ↑a = φ a
+CompactTransformationGroups.lemma_II_9_2.{u_1, u_2, u_3, u_4, u_5} {B : Type u_1} [TopologicalSpace B]
+  [ParacompactSpace B] [T2Space B] {n : ℕ} (hdim : HasCoveringDimLE B n) {K : Type u_2} {F : Type u_3} {X : Type u_4}
+  [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [TopologicalSpace F] [T2Space F] [MulAction K F]
+  [ContinuousSMul K F] [TopologicalSpace X] [T2Space X] {p : X → B} {Φ : Set (TopComb.BundleChart F p)}
+  (hΦ : TopComb.IsStructureBundle (fun f k => k⁻¹ • f) p Φ) {V : Type u_5} [Finite V] (L : AbstractSimplicialComplex V)
+  (e : L.Realization ≃ₜ F) (hF : TopologicalSpace.IsConnBelow n F) {A : Set B} (hA : IsClosed A) (σ : C(↑A, X))
+  (hσ : ∀ (a : ↑A), p (σ a) = ↑a) : ∃ τ, (∀ (b : B), p (τ b) = b) ∧ ∀ (a : ↑A), τ ↑a = σ a
+CompactTransformationGroups.theorem_II_9_3.{u_1, u_2, u_3, u_4, u_5, u_6} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M)
+  {G : Type u_3} [TopologicalSpace G] [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {H : Subgroup G}
+  (hH : IsClosed ↑H) {n : ℕ} {P : Type u_4} [TopologicalSpace P] [CompactSpace P] [T2Space P]
+  [MulAction (TopComb.NormalizerQuotient H) P] [ContinuousSMul (TopComb.NormalizerQuotient H) P]
+  (hfree : ∀ (k : TopComb.NormalizerQuotient H) (p : P), k • p = p → k = 1) {V : Type u_5} [Finite V]
+  (L : AbstractSimplicialComplex V) (e : L.Realization ≃ₜ P) (hP : TopologicalSpace.IsConnBelow n P) (X : Type u_6)
+  [TopologicalSpace X] [ParacompactSpace X] [T2Space X] [MulAction G X] [ContinuousSMul G X] :
+  (∀ (x : X), TopComb.IsOrbitOfType (MulAction.orbit G x) H) →
+    HasCoveringDimLE (MulAction.orbitRel.Quotient G X) n →
+      ∀ (A : SubMulAction G X),
+        IsClosed ↑A →
+          ∀ (φ : EquivariantMap G (↥A) (TauCeti.BalancedProduct (TopComb.NormalizerQuotient H) (G ⧸ H) P)),
+            ∃ ψ, ∀ (a : ↥A), ψ ↑a = φ a
+CompactTransformationGroups.lemma_II_9_4.{u, u_1, u_2, u_3, u_4, u_5} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M)
+  {G : Type u_3} [TopologicalSpace G] [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {H : Subgroup G}
+  (hH : IsClosed ↑H) {n : ℕ} {P : Type u_4} [TopologicalSpace P] [CompactSpace P] [T2Space P]
+  [MulAction (TopComb.NormalizerQuotient H) P] [ContinuousSMul (TopComb.NormalizerQuotient H) P]
+  (hfree : ∀ (k : TopComb.NormalizerQuotient H) (p : P), k • p = p → k = 1) {V : Type u_5} [Finite V]
+  (L : AbstractSimplicialComplex V) (e : L.Realization ≃ₜ P) (hP : TopologicalSpace.IsConnBelow n P) :
+  TopComb.IsOrthogonalNeighborhoodRetract G (TauCeti.BalancedProduct (TopComb.NormalizerQuotient H) (G ⧸ H) P) →
+    ∀ (X : Type u) [inst : TopologicalSpace X] [T2Space X] [inst✝ : MulAction G X] [ContinuousSMul G X]
+      [TopologicalSpace.MetrizableSpace (MulAction.orbitRel.Quotient G X)],
+      HasCoveringDimLE (MulAction.orbitRel.Quotient G X) n →
+        ∀ (A : SubMulAction G X),
+          IsClosed ↑A →
+            ∀
+              (φ :
+                EquivariantMap G (↥A)
+                  (TopComb.ClosedCone (TauCeti.BalancedProduct (TopComb.NormalizerQuotient H) (G ⧸ H) P))),
+              (∀ (a : ↥A), ↑a ∈ TopComb.pointsOfType G H → (φ a).coord ≠ 0) →
+                ∃ ψ, (∀ (a : ↥A), ψ ↑a = φ a) ∧ ∀ x ∈ TopComb.pointsOfType G H, (ψ x).coord ≠ 0
+CompactTransformationGroups.theorem_II_9_5.{u, w, u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M)
+  {G : Type u_3} [TopologicalSpace G] [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {n k : ℕ}
+  (Hs : Fin k → Subgroup G) (hHs : ∀ (i : Fin k), IsClosed ↑(Hs i))
+  (hHs' : Pairwise fun i j => OrbitType.mk (Hs i) ≠ OrbitType.mk (Hs j)) (P : Fin k → Type w)
+  [(i : Fin k) → TopologicalSpace (P i)] [∀ (i : Fin k), CompactSpace (P i)] [∀ (i : Fin k), T2Space (P i)]
+  [(i : Fin k) → MulAction (TopComb.NormalizerQuotient (Hs i)) (P i)]
+  [∀ (i : Fin k), ContinuousSMul (TopComb.NormalizerQuotient (Hs i)) (P i)]
+  (hfree : ∀ (i : Fin k) (k : TopComb.NormalizerQuotient (Hs i)) (p : P i), k • p = p → k = 1) {V : Fin k → Type u_4}
+  [∀ (i : Fin k), Finite (V i)] (L : (i : Fin k) → AbstractSimplicialComplex (V i))
+  (e : (i : Fin k) → (L i).Realization ≃ₜ P i) (hP : ∀ (i : Fin k), TopologicalSpace.IsConnBelow n (P i)) :
+  (∀ (i : Fin k),
+      TopComb.IsOrthogonalNeighborhoodRetract G
+        (TauCeti.BalancedProduct (TopComb.NormalizerQuotient (Hs i)) (G ⧸ Hs i) (P i))) →
+    TopComb.IsNUniversal G n (Set.range fun i => OrbitType.mk (Hs i))
+      ↥(TopComb.palaisJoin G fun i => TauCeti.BalancedProduct (TopComb.NormalizerQuotient (Hs i)) (G ⧸ Hs i) (P i))
 CompactTransformationGroups.theorem_II_9_7_part1.{u, u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [FiniteDimensional ℝ E] {M : Type u_2} [TopologicalSpace M] (I : ModelWithCorners ℝ E M)
   {G : Type u_3} [TopologicalSpace G] [ChartedSpace M G] [Group G] [LieGroup I (↑⊤) G] [CompactSpace G] {n k : ℕ}
@@ -1043,23 +1487,167 @@ CompactTransformationGroups.theorem_II_9_7_part2.{v, w, u_1, u_2, u_3} {E : Type
   (hf : ∀ (w : W), TopComb.orbitStructure G (f₀ w) = TopComb.orbitStructure G (f₁ w)) :
   (∃ Θ, ∀ (p : TopComb.Pullback f₀), (TopComb.Pullback.fst f₁) (Θ p) = (TopComb.Pullback.fst f₀) p) ↔
     ∃ H, ∀ (t : ↑unitInterval) (w : W), TopComb.orbitStructure G (H (t, w)) = TopComb.orbitStructure G (f₀ w)
+CompactTransformationGroups.theorem_I_9_1.{u, u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  {G : Type u} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] {X : Type u_3} [TopologicalSpace X]
+  [ConnectedSpace X] [LocallyPathConnectedSpace X] [MulAction G X] [ContinuousSMul G X] {X' : Type u_4}
+  [TopologicalSpace X'] [ConnectedSpace X'] {p : X' → X} [ConnectedSpace G] [FaithfulSMul G X] (hp : IsCoveringMap p) :
+  ∃ G' x x_1,
+    ∃ (_ : IsTopologicalGroup G') (_ : ConnectedSpace G'),
+      ∃ π x_4,
+        IsCoveringMap ⇑π ∧ ContinuousSMul G' X' ∧ FaithfulSMul G' X' ∧ ∀ (g' : G') (x' : X'), p (g' • x') = π g' • p x'
+CompactTransformationGroups.theorem_I_9_1_unique.{u, u_1, u_2, u_3, u_4, u_5, u_6} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  {G : Type u} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] {X : Type u_3} [TopologicalSpace X]
+  [ConnectedSpace X] [LocallyPathConnectedSpace X] [MulAction G X] [ContinuousSMul G X] {X' : Type u_4}
+  [TopologicalSpace X'] [ConnectedSpace X'] {p : X' → X} [ConnectedSpace G] [FaithfulSMul G X] (hp : IsCoveringMap p)
+  {G₁ : Type u_5} [Group G₁] [TopologicalSpace G₁] [IsTopologicalGroup G₁] [ConnectedSpace G₁] [MulAction G₁ X']
+  [ContinuousSMul G₁ X'] [FaithfulSMul G₁ X'] (π₁ : G₁ →* G) (hπ₁ : IsCoveringMap ⇑π₁)
+  (h₁ : ∀ (g : G₁) (x' : X'), p (g • x') = π₁ g • p x') {G₂ : Type u_6} [Group G₂] [TopologicalSpace G₂]
+  [IsTopologicalGroup G₂] [ConnectedSpace G₂] [MulAction G₂ X'] [ContinuousSMul G₂ X'] [FaithfulSMul G₂ X']
+  (π₂ : G₂ →* G) (hπ₂ : IsCoveringMap ⇑π₂) (h₂ : ∀ (g : G₂) (x' : X'), p (g • x') = π₂ g • p x') :
+  ∃ φ, (∀ (g : G₁), π₂ (φ g) = π₁ g) ∧ ∀ (g : G₁) (x' : X'), φ g • x' = g • x'
+CompactTransformationGroups.theorem_I_9_1_kernel.{u, u_1, u_2, u_3, u_4, u_5} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  {G : Type u} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] {X : Type u_3} [TopologicalSpace X]
+  [ConnectedSpace X] [LocallyPathConnectedSpace X] [MulAction G X] [ContinuousSMul G X] {X' : Type u_4}
+  [TopologicalSpace X'] [ConnectedSpace X'] {p : X' → X} [ConnectedSpace G] [FaithfulSMul G X] (_hp : IsCoveringMap p)
+  {G' : Type u_5} [Group G'] [TopologicalSpace G'] [IsTopologicalGroup G'] [ConnectedSpace G'] [MulAction G' X']
+  [ContinuousSMul G' X'] [FaithfulSMul G' X'] (π : G' →* G) (_hπ : IsCoveringMap ⇑π)
+  (hcov : ∀ (g' : G') (x' : X'), p (g' • x') = π g' • p x') :
+  ∃ ι, Function.Injective ⇑ι ∧ ∀ (k : ↥π.ker) (x' : X'), ↑(ι k) x' = ↑k • x'
+CompactTransformationGroups.theorem_I_9_1_finite.{u, u_1, u_2, u_3, u_4, u_5} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  {G : Type u} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] {X : Type u_3} [TopologicalSpace X]
+  [ConnectedSpace X] [LocallyPathConnectedSpace X] [MulAction G X] [ContinuousSMul G X] {X' : Type u_4}
+  [TopologicalSpace X'] [ConnectedSpace X'] {p : X' → X} [ConnectedSpace G] [FaithfulSMul G X] (hp : IsCoveringMap p)
+  {G' : Type u_5} [Group G'] [TopologicalSpace G'] [IsTopologicalGroup G'] [ConnectedSpace G'] [MulAction G' X']
+  [ContinuousSMul G' X'] [FaithfulSMul G' X'] (π : G' →* G) (_hπ : IsCoveringMap ⇑π)
+  (hcov : ∀ (g' : G') (x' : X'), p (g' • x') = π g' • p x') (hfin : ∀ (x : X), (p ⁻¹' {x}).Finite) (g : G) :
+  (⇑π ⁻¹' {g}).Finite
+CompactTransformationGroups.theorem_I_9_1_stationary.{u, u_1, u_2, u_3, u_4, u_5} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  {G : Type u} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] {X : Type u_3} [TopologicalSpace X]
+  [ConnectedSpace X] [LocallyPathConnectedSpace X] [MulAction G X] [ContinuousSMul G X] {X' : Type u_4}
+  [TopologicalSpace X'] [ConnectedSpace X'] {p : X' → X} [ConnectedSpace G] [FaithfulSMul G X] (hp : IsCoveringMap p)
+  {G' : Type u_5} [Group G'] [TopologicalSpace G'] [IsTopologicalGroup G'] [ConnectedSpace G'] [MulAction G' X']
+  [ContinuousSMul G' X'] [FaithfulSMul G' X'] (π : G' →* G) (hπ : IsCoveringMap ⇑π)
+  (hcov : ∀ (g' : G') (x' : X'), p (g' • x') = π g' • p x') {x : X} (hx : x ∈ MulAction.fixedPoints G X) :
+  (∃ e, ⇑e = ⇑π) ∧ MulAction.fixedPoints G' X' = p ⁻¹' MulAction.fixedPoints G X
+CompactTransformationGroups.theorem_I_9_2.{u, u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  {G : Type u} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] {X : Type u_3} [TopologicalSpace X]
+  [ConnectedSpace X] [LocallyPathConnectedSpace X] [MulAction G X] [ContinuousSMul G X] {X' : Type u_4}
+  [TopologicalSpace X'] [ConnectedSpace X'] {p : X' → X} (hp : IsCoveringMap p) (x₀' : X') (x₀ : X) (hx₀ : p x₀' = x₀)
+  (hfix : ∀ (g : G), g • x₀ = x₀) :
+  (∃ x, ContinuousSMul G X' ∧ (∀ (g : G), g • x₀' = x₀') ∧ ∀ (g : G) (x' : X'), p (g • x') = g • p x') ↔
+    ∀ (g : G),
+      Subgroup.map (FundamentalGroup.mapOfEq { toFun := fun x => g • x, continuous_toFun := ⋯ } ⋯)
+          (FundamentalGroup.mapOfEq { toFun := p, continuous_toFun := ⋯ } hx₀).range ≤
+        (FundamentalGroup.mapOfEq { toFun := p, continuous_toFun := ⋯ } hx₀).range
+CompactTransformationGroups.theorem_I_9_2_unique.{u, u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  {G : Type u} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] {X : Type u_3} [TopologicalSpace X]
+  [ConnectedSpace X] [LocallyPathConnectedSpace X] [MulAction G X] [ContinuousSMul G X] {X' : Type u_4}
+  [TopologicalSpace X'] [ConnectedSpace X'] {p : X' → X} (hp : IsCoveringMap p) (x₀' : X') (x₀ : X) (_hx₀ : p x₀' = x₀)
+  (_hfix : ∀ (g : G), g • x₀ = x₀) {Φ₁ Φ₂ : G → X' → X'} (h₁ : ∀ (g : G), Continuous (Φ₁ g))
+  (h₂ : ∀ (g : G), Continuous (Φ₂ g)) (hΦ₁ : ∀ (g : G) (x' : X'), p (Φ₁ g x') = g • p x')
+  (hΦ₂ : ∀ (g : G) (x' : X'), p (Φ₂ g x') = g • p x') (hx₁ : ∀ (g : G), Φ₁ g x₀' = x₀')
+  (hx₂ : ∀ (g : G), Φ₂ g x₀' = x₀') : Φ₁ = Φ₂
+CompactTransformationGroups.theorem_I_9_3.{u, v, u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {G : Type u}
+  [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] {X : Type u_3} [TopologicalSpace X]
+  [ConnectedSpace X] [LocallyPathConnectedSpace X] [TauCeti.SemilocallySimplyConnectedSpace X] [MulAction G X]
+  [ContinuousSMul G X] [FaithfulSMul G X] {X' : Type v} [TopologicalSpace X'] [ConnectedSpace X'] {p : X' → X}
+  (hp : IsCoveringMap p) (hreg : TauCeti.Deck.IsRegular p) :
+  (∃ G' x x_1,
+      ∃ (_ : IsTopologicalGroup G'),
+        ∃ π x_3,
+          IsCoveringMap ⇑π ∧
+            Function.Surjective ⇑π ∧
+              ContinuousSMul G' X' ∧ FaithfulSMul G' X' ∧ ∀ (g' : G') (x' : X'), p (g' • x') = π g' • p x') ↔
+    ∀ (g : G) (γ' : C(Circle, X')),
+      ∃ δ',
+        Joined ({ toFun := fun x => g • x, continuous_toFun := ⋯ }.comp ({ toFun := p, continuous_toFun := ⋯ }.comp γ'))
+          ({ toFun := p, continuous_toFun := ⋯ }.comp δ')
+CompactTransformationGroups.theorem_I_9_3_exact.{u, v, u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  {G : Type u} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] {X : Type u_3} [TopologicalSpace X]
+  [ConnectedSpace X] [LocallyPathConnectedSpace X] [TauCeti.SemilocallySimplyConnectedSpace X] [MulAction G X]
+  [ContinuousSMul G X] [FaithfulSMul G X] {X' : Type v} [TopologicalSpace X'] [ConnectedSpace X'] {p : X' → X}
+  (hp : IsCoveringMap p) (hreg : TauCeti.Deck.IsRegular p)
+  (hG :
+    ∀ (g : G) (γ' : C(Circle, X')),
+      ∃ δ',
+        Joined ({ toFun := fun x => g • x, continuous_toFun := ⋯ }.comp ({ toFun := p, continuous_toFun := ⋯ }.comp γ'))
+          ({ toFun := p, continuous_toFun := ⋯ }.comp δ')) :
+  ∃ G' x x_1,
+    ∃ (_ : IsTopologicalGroup G'),
+      ∃ π x_3,
+        IsCoveringMap ⇑π ∧
+          Function.Surjective ⇑π ∧
+            ContinuousSMul G' X' ∧
+              FaithfulSMul G' X' ∧
+                (∀ (g' : G') (x' : X'), p (g' • x') = π g' • p x') ∧ ∃ e, ∀ (k : ↥π.ker) (x' : X'), ↑(e k) x' = ↑k • x'
+CompactTransformationGroups.corollary_I_9_4_cover {n : ℕ} {M : Type} [TopologicalSpace M] [T2Space M]
+  [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [ConnectedSpace M]
+  (hM : IsEmpty (TauCeti.HomologicalOrientation M (EuclideanSpace ℝ (Fin n)) n)) :
+  IsCoveringMap TopComb.OrientationCover.proj ∧
+    (∀ (x : M), Nat.card ↑(TopComb.OrientationCover.proj ⁻¹' {x}) = 2) ∧
+      ConnectedSpace (TopComb.OrientationCover M (EuclideanSpace ℝ (Fin n)) n) ∧
+        Nonempty
+          (TauCeti.HomologicalOrientation (TopComb.OrientationCover M (EuclideanSpace ℝ (Fin n)) n)
+            (EuclideanSpace ℝ (Fin n)) n)
+CompactTransformationGroups.corollary_I_9_4.{u, u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {G : Type u}
+  [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] {n : ℕ} {M : Type} [TopologicalSpace M]
+  [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [ConnectedSpace M] [MulAction G M] [ContinuousSMul G M]
+  (hM : IsEmpty (TauCeti.HomologicalOrientation M (EuclideanSpace ℝ (Fin n)) n)) :
+  ∃ x,
+    ContinuousSMul G (TopComb.OrientationCover M (EuclideanSpace ℝ (Fin n)) n) ∧
+      (∀ (g : G) (p : TopComb.OrientationCover M (EuclideanSpace ℝ (Fin n)) n), (g • p).proj = g • p.proj) ∧
+        ∀
+          (o :
+            TauCeti.HomologicalOrientation (TopComb.OrientationCover M (EuclideanSpace ℝ (Fin n)) n)
+              (EuclideanSpace ℝ (Fin n)) n)
+          (g : G), ∃ (h : Topology.IsOpenEmbedding fun p => g • p), o.comap h = o
+CompactTransformationGroups.corollary_I_9_4_unique.{u, u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {G : Type u}
+  [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I (↑⊤) G] {n : ℕ} {M : Type} [TopologicalSpace M]
+  [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [ConnectedSpace M] [MulAction G M] [ContinuousSMul G M]
+  (hM : IsEmpty (TauCeti.HomologicalOrientation M (EuclideanSpace ℝ (Fin n)) n))
+  (o :
+    TauCeti.HomologicalOrientation (TopComb.OrientationCover M (EuclideanSpace ℝ (Fin n)) n) (EuclideanSpace ℝ (Fin n))
+      n)
+  {Φ₁ Φ₂ :
+    G →
+      TopComb.OrientationCover M (EuclideanSpace ℝ (Fin n)) n → TopComb.OrientationCover M (EuclideanSpace ℝ (Fin n)) n}
+  (h₁ : ∀ (g : G), Topology.IsOpenEmbedding (Φ₁ g)) (h₂ : ∀ (g : G), Topology.IsOpenEmbedding (Φ₂ g))
+  (hΦ₁ : ∀ (g : G) (p : TopComb.OrientationCover M (EuclideanSpace ℝ (Fin n)) n), (Φ₁ g p).proj = g • p.proj)
+  (hΦ₂ : ∀ (g : G) (p : TopComb.OrientationCover M (EuclideanSpace ℝ (Fin n)) n), (Φ₂ g p).proj = g • p.proj)
+  (ho₁ : ∀ (g : G), o.comap ⋯ = o) (ho₂ : ∀ (g : G), o.comap ⋯ = o) : Φ₁ = Φ₂
 Replaying the package's modules through Lean's kernel
 replaying CompactTransformationGroups.Basic
+replaying CompactTransformationGroups.Chapter0Section2
 replaying CompactTransformationGroups.Chapter0
 replaying CompactTransformationGroups.Chapter0Section4
-replaying CompactTransformationGroups.Chapter0Section5
-replaying CompactTransformationGroups.Chapter0Section6
 replaying CompactTransformationGroups.ChapterI
 replaying CompactTransformationGroups.ChapterII
+replaying CompactTransformationGroups.Chapter0Section6
+replaying CompactTransformationGroups.Chapter0Section5
+replaying CompactTransformationGroups.ChapterIIBundles
 replaying CompactTransformationGroups.ChapterIII.Section1
+replaying CompactTransformationGroups.ChapterIIExercises
 replaying CompactTransformationGroups.ChapterIII.Section2
 replaying CompactTransformationGroups.ChapterIII.Section3
 replaying CompactTransformationGroups.ChapterIII.Section4
 replaying CompactTransformationGroups.ChapterIII.Section5
 replaying CompactTransformationGroups.ChapterIII.TopologicalForms
 replaying CompactTransformationGroups.ChapterIISection5
+replaying CompactTransformationGroups.ChapterIISection10
 replaying CompactTransformationGroups.ChapterIISection6
 replaying CompactTransformationGroups.ChapterIISection7
 replaying CompactTransformationGroups.ChapterIISection8
+replaying CompactTransformationGroups.ChapterISection9
 replaying CompactTransformationGroups.ChapterIISection9
 Package verification passed.

@@ -45,3 +45,27 @@ info: 'CompactTransformationGroups.corollary_0_4_5' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms CompactTransformationGroups.corollary_0_4_5
+
+#check CompactTransformationGroups.fact_0_4_a
+/--
+info: 'CompactTransformationGroups.fact_0_4_a' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.fact_0_4_a
+
+#check CompactTransformationGroups.fact_0_4_b
+/--
+info: 'CompactTransformationGroups.fact_0_4_b' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.fact_0_4_b
+
+#check CompactTransformationGroups.fact_0_4_c
+/--
+info: 'CompactTransformationGroups.fact_0_4_c' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.fact_0_4_c

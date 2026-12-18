@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the package with warnings as errors, audit the transitive axioms of the paper's results
 # and of the library modules written for it, and replay through Lean's kernel the modules of this
-# paper (twenty-one in the package, twenty-four in the library). Writes no tracked file.
+# paper (twenty-two in the package, twenty-four in the library). Writes no tracked file.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -69,6 +69,7 @@ modules=(
   FanCovering.ColorfulProduct
   FanCovering.ColorfulProductMasses
   FanCovering.OddLabeling
+  FanCovering.LocalChromatic
 )
 for module in "${modules[@]}"; do
   FAN_REPLAY_MODULE="$module" lake env lean KernelReplay.lean

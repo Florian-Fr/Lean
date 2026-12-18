@@ -6,13 +6,12 @@
 This package formalizes the Borsuk–Ulam theorems for odd maps from spheres with zeros in convex
 hulls of small sets (Theorems 1–3), raked trigonometric polynomials and the symmetric moment curve
 (Theorems 4, 5, Corollaries 13–15, Lemmas 16–19), the cone lemmas of Section 5 (Lemmas 24, 25,
-Theorem 26, Remark 27, Corollary 29), the faces of the Barvinok–Novik orbitope `B_4` (Theorem 11)
-with Corollary 12 for `k ≤ 2`, Proposition 28 on cones over faces of `B_4`, the maps of Section 5
-between `VR^m(S¹; r)` and `∂B_{2k}`, the case `k = 1` of Section 5 (Lemma 20, Corollary 21,
-Theorem 23 and `VR^m(S¹; r) ≃ S¹` for `r < 2π/3`), the case `k = 2` of Lemma 20, Corollary 21 and
-Theorem 23, Proposition 30 and `VR^m(S¹; 2π/3) ≃ S³`, and Conjectures 6 and 22 as definitions,
-with Conjecture 22 proved for `k = 1` and, at `r = 2π/3`, for `k = 2`. The results not formalized
-are listed under "Not formalized".
+Theorem 26, Remark 27, Corollary 29), the faces of the Barvinok–Novik orbitopes `B_4` (Theorem 11)
+and `B_{2k}` (Corollary 12), Proposition 28 on cones over faces of `B_4`, the maps of Section 5
+between `VR^m(S¹; r)` and `∂B_{2k}` with Lemma 20, Corollary 21 and Theorem 23 for every `k`,
+`VR^m(S¹; r) ≃ S¹` for `r < 2π/3`, Proposition 30 and `VR^m(S¹; 2π/3) ≃ S³`, and Conjectures 6
+and 22 as definitions, with Conjecture 22 proved for `k = 1` and, at `r = 2π/3`, for `k = 2`. The
+results not formalized are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -35,7 +34,8 @@ machine-readable form.
 | Theorem 5 and its sharpness | `theorem_5`, `theorem_5_sharp` | [`TrigPolynomials.lean`](ThickeningsOrbitopes/TrigPolynomials.lean) |
 | Conjecture 6, as a definition | `Conjecture6` | [`Conjectures.lean`](ThickeningsOrbitopes/Conjectures.lean) |
 | Theorem 11 (Barvinok–Novik, Smilansky, cited) | `theorem_11` | [`Faces.lean`](ThickeningsOrbitopes/Faces.lean) |
-| Corollary 12 for `k ≤ 2` | `corollary_12_one`, `corollary_12_two`, `corollary_12_le_two` | [`Corollary12.lean`](ThickeningsOrbitopes/Corollary12.lean) |
+| Corollary 12 (Sinn, Vinzant, cited) | `corollary_12` | [`Corollary12.lean`](ThickeningsOrbitopes/Corollary12.lean) |
+| Corollary 12 for `k ≤ 2`, from Theorem 11 | `corollary_12_one`, `corollary_12_two`, `corollary_12_le_two` | [`Corollary12.lean`](ThickeningsOrbitopes/Corollary12.lean) |
 | Corollary 13 | `corollary_13` | [`TrigPolynomials.lean`](ThickeningsOrbitopes/TrigPolynomials.lean) |
 | Corollary 14 | `corollary_14` | [`TrigPolynomials.lean`](ThickeningsOrbitopes/TrigPolynomials.lean) |
 | Corollary 15 | `corollary_15` | [`TrigPolynomials.lean`](ThickeningsOrbitopes/TrigPolynomials.lean) |
@@ -43,6 +43,9 @@ machine-readable form.
 | Corollary 17 | `corollary_17` | [`Determinant.lean`](ThickeningsOrbitopes/Determinant.lean) |
 | Lemma 18 | `lemma_18` | [`Nullspace.lean`](ThickeningsOrbitopes/Nullspace.lean) |
 | Lemma 19 | `lemma_19` | [`SignPattern.lean`](ThickeningsOrbitopes/SignPattern.lean) |
+| Lemma 20 | `lemma_20`, `continuousOn_iota` | [`GeneralCase.lean`](ThickeningsOrbitopes/GeneralCase.lean) |
+| Corollary 21 | `corollary_21` | [`GeneralCase.lean`](ThickeningsOrbitopes/GeneralCase.lean) |
+| Theorem 23 | `theorem_23` | [`GeneralCase.lean`](ThickeningsOrbitopes/GeneralCase.lean) |
 | Lemma 20 for `k = 1` | `lemma_20_one` | [`CircleCase.lean`](ThickeningsOrbitopes/CircleCase.lean) |
 | Corollary 21 for `k = 1` | `corollary_21_one` | [`HomotopyType.lean`](ThickeningsOrbitopes/HomotopyType.lean) |
 | Lemma 20 for `k = 2` | `lemma_20_two`, `continuousOn_iota_two` | [`CaseTwo.lean`](ThickeningsOrbitopes/CaseTwo.lean) |
@@ -62,10 +65,9 @@ machine-readable form.
 | §5, `VR^m(S¹; 2π/3) ≃ S³` | `vrm_two_pi_div_three` | [`Proposition30.lean`](ThickeningsOrbitopes/Proposition30.lean) |
 
 **Not formalized:** Theorem 8 (Adamaszek–Adams, cited), the homotopy types of `VR(S¹; r)`, which
-the proofs of Theorems 1 and 2 here do not use; Corollary 12 for `k ≥ 3` (Sinn, Vinzant, cited;
-real algebraic geometry); Lemma 20, Corollary 21 and Theorem 23 for `k ≥ 3`, which rest on the
-facial structure of `B_{2k}` given by Corollary 12; Conjecture 22 for `k ≥ 2` (open), except for
-`k = 2` at `r = 2π/3` (Proposition 30); it is stated as a definition.
+the proofs of Theorems 1 and 2 here do not use; Conjecture 6 (open), stated as a definition;
+Conjecture 22 for `k ≥ 2` (open), except for `k = 2` at `r = 2π/3` (Proposition 30); it is stated
+as a definition.
 
 ## Definitions
 
@@ -168,6 +170,14 @@ with `0 < d ≤ 2π/3` (the endpoints of an arc of length at most `2π/3`), or
 independent), and the diameter of `Z` in `S¹` is `Metric.diam (circlePoint '' Z)` in
 `GeoSphere 1`.
 
+**Proof of Corollary 12.** The paper derives Corollary 12 from the cited theorems of Sinn (the
+orbitopes `B_{2k}` are simplicial) and Vinzant (the edges of `B_{2k}`). `corollary_12` is proved
+directly, with only the parts of these results that it needs. A proper face lies in a face where
+a raked polynomial `q` attains its maximum `M > 0`; `q` attains it at no more than `2k − 1` points
+of `S¹` (`card_le_of_rakedPoly_max`), two of which are at distance at most `2π(k−1)/(2k−1)`
+(`dist_le_of_rakedPoly_max`), and their moment points are affinely independent
+(`affineIndepOn_symTrigMoment`).
+
 **Proposition 28.** The points `t_1, …, t_n` are real representatives `t : Fin n → ℝ` with
 `t_j − t_i ≤ 2π/3` for all `i`, `j`, and the arc `[t_1, t_n]_{S¹}` is the set of points with a
 representative between the least and the largest `t_i`: "`{s_1, …, s_m} ⊄ [t_1, t_n]_{S¹}`" says
@@ -188,11 +198,11 @@ on the ray through `x`. The map `ι` is defined for every `k` and every `x ∈ �
 `iota k x` is a law `μ ∈ VR^m(S¹; 2π(k−1)/(2k−1))` with `sm_{2k}(μ) = x`, chosen with
 `Classical.choice`, and a Dirac mass when there is none; `iotaAt k h x` is the same law in
 `VR^m(S¹; r)` for `r ≥ 2π(k−1)/(2k−1)`. The support of every such `μ` lies in each face of `B_{2k}`
-containing `x` (`symMomentGeo_mem_of_isExtreme`). When the law is unique, as for `k ≤ 2` and
+containing `x` (`symMomentGeo_mem_of_isExtreme`). When the law is unique, as for `k ≥ 1` and
 `x ∈ ∂B_{2k}` (`exists_unique_rep_of_mem_frontier`), `iota k x` is that law (`iota_eq_of_unique`);
 for `k = 1` it is the Dirac mass at `x` (`iota_one`), so that `ι` is the Dirac embedding of `S¹`
-on `∂B_2`. Lemma 20 is stated for `iotaAt` on the subtype `∂B_{2k}` (`lemma_20_one`,
-`lemma_20_two`); `continuousOn_iota_two` is the form with `iota 2`.
+on `∂B_2`. Lemma 20 is stated for `iotaAt` on the subtype `∂B_{2k}` (`lemma_20`, `lemma_20_one`,
+`lemma_20_two`); `continuousOn_iota` and `continuousOn_iota_two` are the forms with `iota k`.
 
 **Conjecture 22.** `Conjecture22At k r` states the conjecture at one scale `r` without `ι`: every
 `ν ∈ VR^m(S¹; 2π(k−1)/(2k−1))` with `sm_{2k}(ν) = p(sm_{2k}(μ))` satisfies
@@ -218,21 +228,8 @@ read as degree exactly `2k − 1`: `theorem_4_pos`, `theorem_4_zero` and `coroll
 coefficient vectors `z` with `RakedDegreeEq k z`. `theorem_4_zero_of_le` is the stronger variant of
 the second part of Theorem 4 for degree at most `2k − 1`. This reading is confirmed by the author.
 
-**Corollary 12.** The paper states Corollary 12 for every `k`, citing Sinn and Vinzant;
-`corollary_12_one`, `corollary_12_two` and `corollary_12_le_two` prove it for `k ≤ 2`, from
-Theorem 11. This restriction is confirmed by the author. "Every face" is read as every nonempty
-proper face, as the paper implicitly does; `B_{2k}` itself is not a simplex for `k ≥ 1`.
-This reading is confirmed by the author.
-
-**Corollary 21 and Theorem 23.** The paper states them for every `k ≥ 1`: for
-`2π(k−1)/(2k−1) ≤ r < 2πk/(2k+1)` the `(2k−1)`-dimensional homology, cohomology and homotopy groups
-of `VR^m(S¹; r)` are nontrivial (Corollary 21), and Conjecture 22 implies Conjecture 6 (Theorem 23);
-both use the map `ι` of Lemma 20, which rests on Corollary 12. They are proved for `k ≤ 2`, the
-range of Corollary 12 above (`corollary_21_one`, `corollary_21_two`, `theorem_23_one`,
-`theorem_23_two`), from general forms that assume that `ι` is continuous on `∂B_{2k}` and that
-`sm_{2k}(ι(x)) = x` there (`nontrivial_groups_of_iota`, `conjecture6_of_conjecture22`). Homology and
-cohomology have coefficients in `ℤ`, and `π_{2k−1}` is nontrivial at every base point. This
-restriction is confirmed by the author.
+**Corollary 12.** "Every face" is read as every nonempty proper face, as the paper implicitly
+does; `B_{2k}` itself is not a simplex for `k ≥ 1`. This reading is confirmed by the author.
 
 **Theorem 26 and Remark 27.** The paper labels the points so that `u_1 = v_1`; `theorem_26` and
 `remark_27` have no hypothesis on the first label and hold for every counterclockwise labeling.
@@ -261,8 +258,12 @@ includes the printed case.
 | Linear homotopies in `VR^m(X; r)` are continuous | `TopComb.MetricThickening.continuous_mix`, `TopComb.MetricThickening.linearHomotopy` | [`MetricThickening/LinearHomotopy.lean`](../../lib/TopComb/MetricThickening/LinearHomotopy.lean) |
 | `VR^m(X; r)` is path-connected when `X` is and `r ≥ 0` | `TopComb.MetricThickening.pathConnectedSpace`, `pathConnectedSpace_vrm` | [`MetricThickening/LinearHomotopy.lean`](../../lib/TopComb/MetricThickening/LinearHomotopy.lean), [`HomotopyType.lean`](ThickeningsOrbitopes/HomotopyType.lean) |
 | Closed sets of laws with at most `N` atoms are compact | `TopComb.MetricThickening.isCompact_of_isClosed_of_card_support_le` | [`MetricThickening/FewAtoms.lean`](../../lib/TopComb/MetricThickening/FewAtoms.lean) |
+| Raked polynomials of degree at most `2k − 1` are binary forms of degree `2k − 1` on the circle | `isCircleForm_rakedPoly` | [`Corollary12.lean`](ThickeningsOrbitopes/Corollary12.lean) |
+| A raked polynomial of degree at most `2k − 1` with positive maximum attains it at no more than `2k − 1` points, pairwise at distance at most `2π(k−1)/(2k−1)` | `card_le_of_rakedPoly_max`, `dist_le_of_rakedPoly_max`, `exists_finset_rakedPoly_max` | [`Corollary12.lean`](ThickeningsOrbitopes/Corollary12.lean) |
+| At most `2k` points of `S¹`, no two equal or antipodal, have affinely independent moment points | `affineIndepOn_symTrigMoment` | [`Corollary12.lean`](ThickeningsOrbitopes/Corollary12.lean) |
+| `sm_{2k}(ι(x)) = x` for `x ∈ ∂B_{2k}`, and `ι(sm_{2k}(μ)) = μ` when `sm_{2k}(μ) ∈ ∂B_{2k}` | `smExt_iota_of_mem_frontier`, `iota_smExt_of_mem_frontier` | [`GeneralCase.lean`](ThickeningsOrbitopes/GeneralCase.lean) |
 | `sm_4(ι(x)) = x` for `x ∈ ∂B_4`, and `ι(sm_4(μ)) = μ` when `sm_4(μ) ∈ ∂B_4` | `smExt_iota_two`, `iota_smExt_two` | [`CaseTwo.lean`](ThickeningsOrbitopes/CaseTwo.lean) |
-| Unique representation of points of `∂B_{2k}` by laws, `k ≤ 2` | `exists_unique_rep_of_mem_frontier`, `dist_le_of_mem_support_rep`, `exists_unique_rep_of_mem_frontier_two`, `dist_le_of_mem_support_rep_two`, `exists_unique_rep_of_mem_frontier_one`, `rep_eq_dirac_of_mem_frontier_one` | [`BoundaryRep.lean`](ThickeningsOrbitopes/BoundaryRep.lean) |
+| Unique representation of points of `∂B_{2k}` by laws, `k ≥ 1` | `exists_unique_rep_of_mem_frontier`, `dist_le_of_mem_support_rep`, `exists_unique_rep_of_mem_frontier_two`, `dist_le_of_mem_support_rep_two`, `exists_unique_rep_of_mem_frontier_one`, `rep_eq_dirac_of_mem_frontier_one` | [`BoundaryRep.lean`](ThickeningsOrbitopes/BoundaryRep.lean) |
 
 `TopComb.Rips.cnk_sphere_odd_le` is the bound on the critical coindex scale that the proof of
 Theorem 2 gives (cited in Remark 4.2 of arXiv:2106.14677); `cnk_sphere_odd_le'` is the same bound
@@ -275,7 +276,7 @@ for `S^{2n+1}`, for every `n`. The proof in the paper computes the constant of L
 metric space, and `nontrivial_of_sphere_retract` assumes `n ≥ 1` and uses coefficients in `ℤ`.
 
 The unique representation of boundary points is what the map `ι` of Section 5 needs for
-`k ∈ {1, 2}`: every point of `∂B_{2k}` is `Σ_y μ(y) sm_{2k}(y)` for exactly one finitely supported
+every `k ≥ 1`: every point of `∂B_{2k}` is `Σ_y μ(y) sm_{2k}(y)` for exactly one finitely supported
 probability measure `μ` on `S¹`, and its support has diameter at most `2π(k − 1)/(2k − 1)`. The
 paper asserts it as a consequence of Corollary 12. Uniqueness holds among all finitely supported
 probability measures on `S¹`, not only among those supported on the vertices of one face.
@@ -345,14 +346,15 @@ ThickeningsOrbitopes/Conjectures.lean        Conjectures 6 and 22
 ThickeningsOrbitopes/CubicMax.lean           maxima of raked polynomials of degree at most 3
 ThickeningsOrbitopes/Orbitope.lean           faces of convex hulls; B_{2k} as a convex body
 ThickeningsOrbitopes/Faces.lean              Theorem 11; the faces of B_2
-ThickeningsOrbitopes/Corollary12.lean        Corollary 12 for k ≤ 2; ∂B_{2k} as a union of faces
-ThickeningsOrbitopes/BoundaryRep.lean        boundary points of B_2, B_4 as measures on the circle
+ThickeningsOrbitopes/Corollary12.lean        Corollary 12; ∂B_{2k} as a union of faces
+ThickeningsOrbitopes/BoundaryRep.lean        boundary points of B_{2k} as measures on the circle
 ThickeningsOrbitopes/Inclusion.lean          sm on thickenings, the radial projection p, the map ι
 ThickeningsOrbitopes/CircleCase.lean         B_2 is the unit disk; Lemma 20 for k = 1
 ThickeningsOrbitopes/CircleConjecture.lean   Conjecture 22 for k = 1
 ThickeningsOrbitopes/SphereRetract.lean      spaces that retract onto a sphere
 ThickeningsOrbitopes/HomotopyType.lean       Corollary 21, Theorem 23 for k = 1; VR^m(S¹; r) ≃ S¹
 ThickeningsOrbitopes/CaseTwo.lean            Lemma 20, Corollary 21, Theorem 23 for k = 2
+ThickeningsOrbitopes/GeneralCase.lean        Lemma 20, Corollary 21, Theorem 23
 ThickeningsOrbitopes/Proposition28.lean      Proposition 28
 ThickeningsOrbitopes/Proposition30.lean      Proposition 30; VR^m(S¹; 2π/3) ≃ S³
 Audit.lean                                   statements and axiom checks

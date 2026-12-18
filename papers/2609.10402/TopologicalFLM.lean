@@ -181,6 +181,7 @@ public import TopComb.Cohomology.Steenrod.Diagonals
 public import TopComb.Cohomology.Steenrod.Cochains
 public import TopologicalFLM.SteenrodSquares
 public import TopologicalFLM.CliqueApproximation
+public import TopologicalFLM.CliqueHardness
 -- Modules that the imports above do not reach (the general part is in the library, ../../lib),
 -- imported here so that `import TopologicalFLM` provides every result.
 public import TopologicalFLM.ProjectiveGenerators

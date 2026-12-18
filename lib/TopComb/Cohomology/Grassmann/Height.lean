@@ -29,7 +29,7 @@ namespace TopComb.Geometry
 open TauCeti Height.DoubleCover Postnikov
 
 /-- The orientation class of the tautological real plane bundle. -/
-def grassmannOrientationClass (r : ℕ+) (n : ℕ) : Height.H (RGr r n) 1 :=
+@[expose] def grassmannOrientationClass (r : ℕ+) (n : ℕ) : Height.H (RGr r n) 1 :=
   letI := grassmannOrientationSigns r n
   w₁ (grassmann_orientation_principal r n)
 

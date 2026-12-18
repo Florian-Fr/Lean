@@ -47,15 +47,16 @@ status:
     Corollary 4.13, Theorem 4.14, and Corollary 4.15. Theorem 2.4 uses the total-vertex
     hypothesis described in README.md. Conjecture 4.12 is a proposition, proved for prime
     powers. Theorem 4.3 with Dol'nikov's theorem, the remark after Corollary 4.6, the comparison
-    with Kříž's bound after Corollary 4.7, Example 4.8, and Example 4.9 for even t with Kříž's
-    bound are included.
-    Of Section 5, Theorem 5.1 (both halves), Lemma 5.2, Theorem 5.3, Corollary 5.4, Gale's
-    evenness criterion and the missing faces of cyclic polytopes are included; the open problem after
-    Corollary 5.4 is a proposition only. Of Section 6, the statements on stable Kneser
+    with Kříž's bound after Corollary 4.7, Example 4.8, and Example 4.9 (the homeomorphism
+    K ≅ B^{t−2} × S¹ and the chromatic number for t ≥ 2 and odd N ≥ 2t + 1, the embedding into
+    ℝ^{t−1} for t ≥ 3, the chromatic number for every even t ≤ N, and Kříž's bound) are
+    included. Of Section 5, Theorem 5.1 (both halves), Lemma 5.2, Theorem 5.3, Corollary 5.4,
+    Gale's evenness criterion and the missing faces of cyclic polytopes are included; the open
+    problem after Corollary 5.4 is a proposition only. Of Section 6, the statements on stable Kneser
     hypergraphs (Conjecture 6.1 as a proposition, its cases r = 2, products and powers of two,
     the reduction to primes, Meunier's theorem and Theorem 6.2), Lemma 6.3, Lemma 6.4 (for
-    t ≤ r(k − 3)/(2(k − 1)) + 1) and Theorem 6.5 (for r k ≤ n + 1) are included. Example 4.9
-    for odd t and the printed range of Lemma 6.4 are not formalized.
+    t ≤ r(k − 3)/(2(k − 1)) + 1) and Theorem 6.5 (for r k ≤ n + 1) are included. The printed
+    range of Lemma 6.4 is not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -255,6 +256,15 @@ status:
   - declaration: IntersectionPatterns.example_4_9_kriz
     file: IntersectionPatterns/CyclicIntervals.lean
     sorry_count: 0
+  - declaration: IntersectionPatterns.example_4_9_homeomorph
+    file: IntersectionPatterns/CyclicIntervalsTorus.lean
+    sorry_count: 0
+  - declaration: IntersectionPatterns.example_4_9_embedding
+    file: IntersectionPatterns/CyclicIntervalsTorus.lean
+    sorry_count: 0
+  - declaration: IntersectionPatterns.example_4_9_of_odd
+    file: IntersectionPatterns/CyclicIntervalsTorus.lean
+    sorry_count: 0
 automation:
   methods:
   - method: agent
@@ -273,9 +283,10 @@ fidelity:
     the end of Section 3, is stated in its usual form. The remark after Corollary 4.7 chooses the
     dimension from the largest number of vertices of r pairwise disjoint faces instead of from
     dim K, and assumes that K has a vertex and that Corollary 4.7 applies. This reading is
-    confirmed by the author. Example 4.9 is proved for every even `t ≤ N` (no parity condition
-    on `N`) through the boundary of the cyclic `t`-polytope instead of an embedding; odd `t` is
-    not covered. This restriction is confirmed by the author. Theorem 4.14 uses the intended
+    confirmed by the author. Example 4.9 is stated for `t ≥ 2` and odd `N ≥ 2t + 1`, with the
+    embedding into `ℝ^{t−1}` for `t ≥ 3`; for even `t` the chromatic number is also proved for
+    every `t ≤ N` without a parity condition on `N`. These readings are confirmed by the author.
+    Theorem 4.14 uses the intended
     empty-intersection conclusion, where the printed conclusion has a nonempty intersection.
     This reading is confirmed by the author. The dimension bounds in Theorem 4.14 and
     Corollary 4.15 use a natural-number bound `m`; the negative-dimensional boundary cases
@@ -430,13 +441,24 @@ alignment:
     lean: kneserHypergraph_lower_bound, kneserHypergraph_chromatic_lower_bound
     module: IntersectionPatterns/Kneser.lean
     status: proved
-  - source: Example 4.9
-    lean: example_4_9, example_4_9_le, example_4_9_ge, example_4_9_kriz,
+  - source: Example 4.9, homeomorphism type `K ≅ B^{t−2} × S¹` and embedding into `ℝ^{t−1}`
+    lean: example_4_9_homeomorph, example_4_9_embedding, SolidTorus.nonempty_homeomorph_fib,
+      exists_embedding_solidTorus
+    module: IntersectionPatterns/CyclicIntervalsTorus.lean
+    status: proved
+    note: For `t ≥ 2` and odd `N ≥ 2t + 1`; the embedding for `t ≥ 3`.
+  - source: Example 4.9, chromatic number
+    lean: example_4_9_of_odd, example_4_9_ge_of_odd, example_4_9, example_4_9_le, example_4_9_ge,
       cycIntervals_subset_cyclicPolytope
+    module: IntersectionPatterns/CyclicIntervalsTorus.lean
+    status: proved
+    note: For `t ≥ 2` and odd `N ≥ 2t + 1`, and for every even `t ≤ N` (`example_4_9`, in
+      `IntersectionPatterns/CyclicIntervals.lean`).
+  - source: Example 4.9, Kříž's bound
+    lean: example_4_9_kriz
     module: IntersectionPatterns/CyclicIntervals.lean
     status: proved
-    note: For every even `t ≤ N`; Kříž's bound for `2t ≤ N + 1`. This restriction is confirmed
-      by the author.
+    note: For `2t ≤ N + 1`.
   - source: Theorem 5.1 (Schrijver, chromatic part)
     lean: theorem_5_1, theorem_5_1_graph, theorem_5_1_of_theorem_5_3
     module: IntersectionPatterns/CyclicPolytopes.lean
@@ -508,10 +530,6 @@ alignment:
   omissions:
   - source: Lemma 6.4 for r(k − 3)/(2(k − 1)) + 1 < t < (r − 1)⌊d/2⌋/(k − 1) + 1
     reason: The formal proof covers t ≤ r(k − 3)/(2(k − 1)) + 1.
-  - source: Example 4.9 for odd `t`
-    reason: Needs an embedding of `K` in `ℝ^{t−1}`.
-  - source: Example 4.9, the homeomorphism type `K ≅ B^{t−2} × S¹`
-    reason: PL topology.
   - source: Section 5, remarks after Corollary 5.4
     reason: Padrol's neighborly polytopes and equal numbers of `d`-faces are cited background.
   - source: Theorems 2.1, 2.2, and 2.5

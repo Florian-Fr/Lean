@@ -4,6 +4,7 @@ public import ProjectiveCodes.Main
 public import ProjectiveCodes.CaratheodoryResults
 public import ProjectiveCodes.HamSandwich
 public import ProjectiveCodes.LogBundle
+public import ProjectiveCodes.AffineLogBundle
 public import ProjectiveCodes.Covering
 public import ProjectiveCodes.Rips
 public import ProjectiveCodes.Icosahedron

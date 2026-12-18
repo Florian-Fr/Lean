@@ -8,6 +8,20 @@ with their lower-bound, coloring and coupled-embedding variants. Each depends on
 `propext`, `Classical.choice` and `Quot.sound`.
 -/
 
+/-! ## Theorem 1.7(a) -/
+
+#check CoupledEmbeddability.theorem_1_7_a
+
+/-- info: 'CoupledEmbeddability.theorem_1_7_a' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_7_a
+
+#check CoupledEmbeddability.theorem_1_7_a_decomposition
+
+/-- info: 'CoupledEmbeddability.theorem_1_7_a_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_7_a_decomposition
+
 /-! ## Theorem 1.9 -/
 
 #check CoupledEmbeddability.theorem_1_9

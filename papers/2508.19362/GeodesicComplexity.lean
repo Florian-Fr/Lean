@@ -10,6 +10,7 @@ public import GeodesicComplexity.Lemma31
 public import GeodesicComplexity.SimplexEmbedding
 public import GeodesicComplexity.FlatTorus
 public import GeodesicComplexity.TorusBound
+public import GeodesicComplexity.TetraBound
 public import GeodesicComplexity.Unfolding
 public import GeodesicComplexity.StarConvex
 

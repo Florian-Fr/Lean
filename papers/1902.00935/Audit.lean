@@ -345,4 +345,138 @@ info: 'StiefelBU.lemma_2_1_B_localDegrees' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms StiefelBU.lemma_2_1_B_localDegrees
 
+#check StiefelBU.lemma_2_1_boundaryClass
+/--
+info: 'StiefelBU.lemma_2_1_boundaryClass' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.lemma_2_1_boundaryClass
 
+#check StiefelBU.lemma_2_1_manifold
+/--
+info: 'StiefelBU.lemma_2_1_manifold' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.lemma_2_1_manifold
+
+#check StiefelBU.lemma_2_1_boundaryOrientation
+/--
+info: 'StiefelBU.lemma_2_1_boundaryOrientation' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.lemma_2_1_boundaryOrientation
+
+#check StiefelBU.lemma_2_1_sphereOrientation
+/--
+info: 'StiefelBU.lemma_2_1_sphereOrientation' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.lemma_2_1_sphereOrientation
+
+#check StiefelBU.isRegularLevel_gramMap
+/--
+info: 'StiefelBU.isRegularLevel_gramMap' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.isRegularLevel_gramMap
+
+#check StiefelBU.isRegularLevel_restrictedMap
+/--
+info: 'StiefelBU.isRegularLevel_restrictedMap' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.isRegularLevel_restrictedMap
+
+#check StiefelBU.finrank_sub_gramIndex
+/--
+info: 'StiefelBU.finrank_sub_gramIndex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.finrank_sub_gramIndex
+
+#check StiefelBU.finrank_sub_restrictedIndex
+/--
+info: 'StiefelBU.finrank_sub_restrictedIndex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.finrank_sub_restrictedIndex
+
+#check StiefelBU.restricted_dim_add_choose
+/--
+info: 'StiefelBU.restricted_dim_add_choose' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.restricted_dim_add_choose
+
+#check StiefelBU.contMDiff_restrictedInclusion
+/--
+info: 'StiefelBU.contMDiff_restrictedInclusion' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.contMDiff_restrictedInclusion
+
+#check StiefelBU.injective_mfderiv_restrictedInclusion
+/--
+info: 'StiefelBU.injective_mfderiv_restrictedInclusion' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.injective_mfderiv_restrictedInclusion
+
+#check StiefelBU.isEmbedding_restrictedInclusion
+/--
+info: 'StiefelBU.isEmbedding_restrictedInclusion' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.isEmbedding_restrictedInclusion
+
+#check StiefelBU.stiefelHomeomorph
+/--
+info: 'StiefelBU.stiefelHomeomorph' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.stiefelHomeomorph
+
+#check StiefelBU.restrictedHomeomorph
+/--
+info: 'StiefelBU.restrictedHomeomorph' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.restrictedHomeomorph
+
+#check StiefelBU.mem_restrictedFrameSet_iff
+/--
+info: 'StiefelBU.mem_restrictedFrameSet_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.mem_restrictedFrameSet_iff
+
+#check StiefelBU.restrictedInclusion_restrictedHomeomorph
+/--
+info: 'StiefelBU.restrictedInclusion_restrictedHomeomorph' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.restrictedInclusion_restrictedHomeomorph
+
+#check StiefelBU.restricted_submanifold_codimension
+/--
+info: 'StiefelBU.restricted_submanifold_codimension' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StiefelBU.restricted_submanifold_codimension

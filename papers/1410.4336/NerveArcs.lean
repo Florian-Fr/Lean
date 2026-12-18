@@ -13,6 +13,9 @@ public import NerveArcs.PolytopeEquivalence
 public import NerveArcs.EvenGenerators
 public import NerveArcs.HomologyAction
 public import NerveArcs.EvenBoundary
+public import NerveArcs.FundamentalCycle
+public import NerveArcs.OddDual
+public import NerveArcs.EvenIntersection
 
 /-!
 # Nerve complexes of circular arcs

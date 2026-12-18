@@ -300,6 +300,99 @@ theorem bd_cone {v : α} {c : Finset α →₀ R} (h : Avoids R v c) :
     rw [ih hc, bd_cone_single R hvt]
     abel
 
+/-- `v * (v * c) = 0`. -/
+theorem cone_cone_self (v : α) (c : Finset α →₀ R) : cone R v (cone R v c) = 0 := by
+  classical
+  induction c using Finsupp.induction_linear with
+  | zero => simp
+  | add c d hc hd => simp only [map_add, hc, hd, add_zero]
+  | single t r =>
+    rw [cone_single, map_smul]
+    by_cases hv : v ∈ t
+    · rw [coneFace_of_mem R hv, map_zero, smul_zero]
+    · rw [coneFace_of_notMem R hv, map_smul, cone_single, coneFace_of_mem R (mem_insert_self v t)]
+      simp
+
+/-- `v * ∂t = t` for a face `t` containing `v`. -/
+theorem cone_bdFace_of_mem {v : α} {t : Finset α} (hv : v ∈ t) :
+    cone R v (bdFace R t) = single t 1 := by
+  classical
+  rw [bdFace, map_sum, Finset.sum_eq_single v]
+  · rw [map_smul, cone_single, one_smul, coneFace_of_notMem R (notMem_erase v t),
+      insert_erase hv, smul_smul, sgn_sq, one_smul]
+  · intro w _ hwv
+    rw [map_smul, cone_single, coneFace_of_mem R (mem_erase.2 ⟨Ne.symm hwv, hv⟩), smul_zero,
+      smul_zero]
+  · intro h
+    exact absurd hv h
+
+/-- `∂(v * c) = c - v * ∂c` for every chain `c`: on faces containing `v` both sides vanish. -/
+theorem bd_cone_eq (v : α) (c : Finset α →₀ R) :
+    bd R (cone R v c) = c - cone R v (bd R c) := by
+  classical
+  induction c using Finsupp.induction_linear with
+  | zero => simp
+  | add c d hc hd => simp only [map_add, hc, hd]; abel
+  | single t r =>
+    by_cases hv : v ∈ t
+    · rw [cone_single, coneFace_of_mem R hv, smul_zero, map_zero, bd_single, map_smul,
+        cone_bdFace_of_mem R hv, smul_single_one, sub_self]
+    · exact bd_cone_single R hv r
+
+/-- The coefficient of `v * c` on `insert v t`, for `v ∉ t`, is `±` the coefficient of `c` on
+`t`. -/
+theorem cone_apply_insert {v : α} {t : Finset α} (hv : v ∉ t) (c : Finset α →₀ R) :
+    cone R v c (insert v t) = sgn R (insert v t) v * c t := by
+  classical
+  induction c using Finsupp.induction_linear with
+  | zero => simp
+  | add c d hc hd => simp only [map_add, Finsupp.add_apply, hc, hd, mul_add]
+  | single u r =>
+    rw [cone_single, Finsupp.smul_apply, smul_eq_mul]
+    by_cases hu : u = t
+    · subst hu
+      rw [coneFace_of_notMem R hv, Finsupp.smul_apply, single_eq_same, single_eq_same,
+        smul_eq_mul, mul_one, mul_comm]
+    · rw [single_eq_of_ne' hu, mul_zero]
+      by_cases hvu : v ∈ u
+      · rw [coneFace_of_mem R hvu, Finsupp.zero_apply, mul_zero]
+      · rw [coneFace_of_notMem R hvu, Finsupp.smul_apply, single_eq_of_ne', smul_zero, mul_zero]
+        intro h
+        apply hu
+        rw [← erase_insert hvu, h, erase_insert hv]
+
+/-- A face in the support of `v * c` is `insert v t` for a face `t ∌ v` in the support of `c`. -/
+theorem exists_of_cone_apply_ne_zero {v : α} {c : Finset α →₀ R} {s : Finset α}
+    (h : cone R v c s ≠ 0) : ∃ t, c t ≠ 0 ∧ v ∉ t ∧ s = insert v t := by
+  classical
+  rw [cone, linearCombination_apply, Finsupp.sum, Finsupp.finsetSum_apply] at h
+  obtain ⟨t, ht, hts⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
+  rw [Finsupp.smul_apply] at hts
+  have hface := right_ne_zero_of_smul hts
+  by_cases hv : v ∈ t
+  · rw [coneFace_of_mem R hv] at hface
+    exact absurd rfl hface
+  · rw [coneFace_of_notMem R hv, Finsupp.smul_apply] at hface
+    have hs : insert v t = s := by
+      by_contra hne
+      rw [single_eq_of_ne' hne, smul_zero] at hface
+      exact hface rfl
+    exact ⟨t, Finsupp.mem_support_iff.1 ht, hv, hs.symm⟩
+
+/-- The oriented simplex of a list without repetitions is `±` its face. -/
+theorem oriented_apply_toFinset_eq_or {l : List α} (hl : l.Nodup) :
+    oriented R l l.toFinset = 1 ∨ oriented R l l.toFinset = -1 := by
+  classical
+  induction l with
+  | nil => simp
+  | cons v l ih =>
+    rw [List.nodup_cons] at hl
+    have hv : v ∉ l.toFinset := fun h => hl.1 (List.mem_toFinset.1 h)
+    rw [oriented_cons, List.toFinset_cons, oriented_eq_smul R l, map_smul,
+      Finsupp.smul_apply, cone_apply_insert R hv, single_eq_same, mul_one, smul_eq_mul]
+    rcases ih hl.2 with h | h <;> rcases neg_one_pow_eq_or R (pos (insert v l.toFinset) v) with
+      h' | h' <;> simp [sgn, h, h']
+
 /-- **The boundary of an oriented simplex**, for a list without repetitions in any order:
 `∂[v₀, …, vₘ] = ∑ⱼ (-1)^j [v₀, …, v̂ⱼ, …, vₘ]`. -/
 theorem bd_oriented {l : List α} (hl : l.Nodup) :

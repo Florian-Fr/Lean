@@ -1,21 +1,6 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [10709/10827] Built ZeroMeanRoots.Defs (1.4s)
-✔ [10804/10869] Built ZeroMeanRoots.TorusGrid (2.6s)
-✔ [10868/10895] Built ZeroMeanRoots.Theorem13 (3.8s)
-✔ [10875/10923] Built ZeroMeanRoots.SignChange (2.5s)
-✔ [10902/10923] Built ZeroMeanRoots.Theorem52 (3.5s)
-✔ [10909/10961] Built ZeroMeanRoots.Scheme (3.1s)
-✔ [10941/10961] Built ZeroMeanRoots.Multivariate (2.9s)
-✔ [10945/10965] Built ZeroMeanRoots.Theorem11 (3.7s)
-✔ [10949/10965] Built ZeroMeanRoots.Remark53 (2.9s)
-✔ [10955/10977] Built ZeroMeanRoots.Babenko (2.4s)
-✔ [10962/10991] Built ZeroMeanRoots.Remark43 (3.3s)
-✔ [10986/11004] Built ZeroMeanRoots.Remark53Thickening (5.4s)
-✔ [10998/11004] Built ZeroMeanRoots.Cited (2.2s)
-✔ [11000/11004] Built ZeroMeanRoots.Cubature (4.3s)
-✔ [11002/11004] Built ZeroMeanRoots (2.2s)
-Build completed successfully (11004 jobs).
+Build completed successfully (11010 jobs).
 Declarations and transitive axioms
 ZeroMeanRoots.theorem_1_1 {p d : ℕ} [Fact (Nat.Prime p)] (T : ZeroMeanRoots.V (2 * d) →L[ℝ] ZeroMeanRoots.V (2 * d))
   (hT : T ^ p = 1) (hfix : ∀ (v : ZeroMeanRoots.V (2 * d)), T v = v → v = 0)
@@ -307,10 +292,48 @@ ZeroMeanRoots.remark_5_3_not_isNConnected {n : ℕ} {r : ℝ} {S : Finset (Fin n
   {f : ZeroMeanRoots.Torus n → ℝ} (hf : ZeroMeanRoots.IsMultiTrigPoly S f) {x : ZeroMeanRoots.Torus n}
   (hpos : ∀ t ∈ Metric.closedBall x r, 0 < f t) :
   ¬TopologicalSpace.IsNConnected (2 * S.card - 1) ↑(ZeroMeanRoots.thickening (ZeroMeanRoots.ballSets n r))
+ZeroMeanRoots.theorem_2_8 {d : ℕ} (γ : C(ZeroMeanRoots.S1, ZeroMeanRoots.V (2 * d)))
+  (hγ : ZeroMeanRoots.IsConvexCurve (2 * d + 1) ⇑γ) {y : ZeroMeanRoots.V (2 * d)}
+  (hy : y ∈ (convexHull ℝ) (Set.range ⇑γ)) : ∃ x, y ∈ (convexHull ℝ) (Set.range (⇑γ ∘ x))
+ZeroMeanRoots.theorem_4_2 {d : ℕ} (γ : C(ZeroMeanRoots.S1, ZeroMeanRoots.V (2 * d)))
+  (hγ : ZeroMeanRoots.IsConvexCurve (2 * d) ⇑γ) (h0 : 0 ∈ interior ((convexHull ℝ) (Set.range ⇑γ))) :
+  ∃ x, 0 ∈ (convexHull ℝ) (Set.range (⇑γ ∘ x))
+ZeroMeanRoots.babenko_chebyshev {d : ℕ} (μ : MeasureTheory.Measure ZeroMeanRoots.S1)
+  [MeasureTheory.IsProbabilityMeasure μ] (W : Submodule ℝ C(ZeroMeanRoots.S1, ℝ)) (hW : Module.finrank ℝ ↥W = 2 * d + 1)
+  (hconst : ∀ (c : ℝ), ContinuousMap.const ZeroMeanRoots.S1 c ∈ W)
+  (hcheb : ∀ f ∈ W, (∃ s t, f s ≠ f t) → ∀ (b : ℝ), {t | f t = b}.Finite ∧ {t | f t = b}.ncard ≤ 2 * d) :
+  ∃ a₀, ∀ f ∈ W, ∫ (t : ZeroMeanRoots.S1), f t ∂μ = 0 → ∃ t ∈ ZeroMeanRoots.arc a₀ (↑d / (↑d + 1)), f t = 0
+ZeroMeanRoots.babenko_chebyshev_volume {d : ℕ} (W : Submodule ℝ C(ZeroMeanRoots.S1, ℝ))
+  (hW : Module.finrank ℝ ↥W = 2 * d + 1) (hconst : ∀ (c : ℝ), ContinuousMap.const ZeroMeanRoots.S1 c ∈ W)
+  (hcheb : ∀ f ∈ W, (∃ s t, f s ≠ f t) → ∀ (b : ℝ), {t | f t = b}.Finite ∧ {t | f t = b}.ncard ≤ 2 * d) :
+  ∃ a₀, ∀ f ∈ W, ∫ (t : ZeroMeanRoots.S1), f t = 0 → ∃ t ∈ ZeroMeanRoots.arc a₀ (↑d / (↑d + 1)), f t = 0
+ZeroMeanRoots.IsCyclicConfig.exists_homeomorph {p n : ℕ} [NeZero p] {v : ZMod p → ZeroMeanRoots.V n}
+  (hc : ZeroMeanRoots.IsCyclicConfig n v) (hn : 0 < n) (hnp : n < p) :
+  ∃ T,
+    (∀ (t : ℝ), 0 ≤ t → ∀ (x : ZeroMeanRoots.V n), T (t • x) = t • T x) ∧
+      (⇑T)^[p] = id ∧ (∀ (x : ZeroMeanRoots.V n), T x = x → x = 0) ∧ ∀ (k : ZMod p), T (v k) = v (k + 1)
+ZeroMeanRoots.lemma_4_1 {d : ℕ} (γ : C(ZeroMeanRoots.S1, ZeroMeanRoots.V (2 * d)))
+  (hγ : ZeroMeanRoots.IsConvexCurve (2 * d) ⇑γ) (h0 : 0 ∈ interior ((convexHull ℝ) (Set.range ⇑γ))) {ε : ℝ} (hε : 0 < ε)
+  (N : ℕ) :
+  ∃ p,
+    Nat.Prime p ∧
+      N < p ∧
+        ∃ u,
+          (∀ (k : ZMod p), u k ∈ Set.Ico 0 1) ∧
+            (∀ (j k : ZMod p), j.val < k.val → u j < u k) ∧
+              (∀ (t : ZeroMeanRoots.S1), ∃ k, dist t ↑(u k) < ε) ∧
+                ∃ T,
+                  (∀ (c : ℝ), 0 ≤ c → ∀ (v : ZeroMeanRoots.V (2 * d)), T (c • v) = c • T v) ∧
+                    (⇑T)^[p] = id ∧
+                      (∀ (j : ℕ), 0 < j → j < p → ∀ (v : ZeroMeanRoots.V (2 * d)), (⇑T)^[j] v = v → v = 0) ∧
+                        ∀ (k : ZMod p), T (γ ↑(u k)) = γ ↑(u (k + 1))
 Replaying the paper's modules through Lean's kernel
 replaying ZeroMeanRoots.Babenko
+replaying ZeroMeanRoots.Chebyshev
 replaying ZeroMeanRoots.Cited
+replaying ZeroMeanRoots.ConvexCurve
 replaying ZeroMeanRoots.Cubature
+replaying ZeroMeanRoots.CyclicAction
 replaying ZeroMeanRoots.Defs
 replaying ZeroMeanRoots.Multivariate
 replaying ZeroMeanRoots.Remark43

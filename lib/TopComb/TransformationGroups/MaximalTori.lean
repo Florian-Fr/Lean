@@ -23,7 +23,12 @@ tori (`TauCeti.Lie.IsTorus`, `TauCeti.Lie.IsMaximalTorus`):
   maximal torus `T` into `T` is realized on that subset by an element of the normalizer of `T`
   (Corollary 0.6.6);
 * `IsTorus.exists_isMaximalTorus_le_mem_of_commute`: in a compact connected Lie group, a torus and
-  an element commuting with it lie in a common maximal torus (Corollary 0.6.7).
+  an element commuting with it lie in a common maximal torus (Corollary 0.6.7);
+* `IsTorus.centralizer_eq_iUnion`, `IsTorus.isConnected_centralizer`,
+  `IsTorus.connectedComponentIn_normalizer_subset_centralizer`,
+  `IsTorus.centralizer_eq_connectedComponentIn`: in a compact connected Lie group, the centralizer
+  of a torus `T` is the union of the maximal tori containing `T`, is connected, and is the identity
+  component of the normalizer of `T` (Corollary 0.6.8).
 -/
 
 @[expose] public section
@@ -227,6 +232,100 @@ theorem IsTorus.exists_isMaximalTorus_le_mem_of_commute [ConnectedSpace G] {T : 
     simp only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
     rw [hcg]
     group
+
+/-! ### The centralizer of a torus -/
+
+/-- **The centralizer of a torus as a union of maximal tori.** In a compact connected Lie group,
+the centralizer of a torus `T` is the union of the maximal tori containing `T`. -/
+theorem IsTorus.centralizer_eq_iUnion [ConnectedSpace G] {T : Subgroup G} (hT : IsTorus T) :
+    (Subgroup.centralizer (T : Set G) : Set G) =
+      ⋃ T' : {T' : Subgroup G // IsMaximalTorus T' ∧ T ≤ T'}, (T'.1 : Set G) := by
+  ext g
+  simp only [SetLike.mem_coe, mem_iUnion, Subtype.exists, exists_prop]
+  constructor
+  · intro hg
+    obtain ⟨T', hT', hTT', hgT'⟩ := IsTorus.exists_isMaximalTorus_le_mem_of_commute I hT
+      (g := g) fun t ht => ((Subgroup.mem_centralizer_iff.1 hg) t ht).symm
+    exact ⟨T', ⟨hT', hTT'⟩, hgT'⟩
+  · rintro ⟨T', ⟨hT', hTT'⟩, hgT'⟩
+    rw [Subgroup.mem_centralizer_iff]
+    intro t ht
+    have hcomm := hT'.isTorus.isMulCommutative
+    exact congrArg Subtype.val (hcomm.is_comm.comm (⟨t, hTT' ht⟩ : T') ⟨g, hgT'⟩)
+
+/-- **The centralizer of a torus is connected.** In a compact connected Lie group, the centralizer
+of a torus is connected: it is a union of maximal tori, each connected and containing `1`. -/
+theorem IsTorus.isConnected_centralizer [ConnectedSpace G] {T : Subgroup G} (hT : IsTorus T) :
+    IsConnected (Subgroup.centralizer (T : Set G) : Set G) := by
+  refine ⟨⟨1, Subgroup.one_mem _⟩, ?_⟩
+  rw [IsTorus.centralizer_eq_iUnion I hT]
+  exact isPreconnected_iUnion ⟨1, mem_iInter.2 fun T' => T'.1.one_mem⟩
+    fun T' => T'.2.1.isTorus.isConnected.isPreconnected
+
+omit [CompactSpace G] in
+/-- **The identity component of the normalizer centralizes a torus.** For a torus `T` of a compact
+Lie group, the identity component of the normalizer `N(T)` lies in the centralizer of `T`:
+conjugation `N(T) → C(T, T)` is continuous with values in the endomorphisms of `T`, a discrete
+subspace (the argument of Lemma 0.6.1). -/
+theorem IsTorus.connectedComponentIn_normalizer_subset_centralizer {T : Subgroup G}
+    (hT : IsTorus T) :
+    connectedComponentIn (Subgroup.normalizer (T : Set G) : Set G) 1 ⊆
+      Subgroup.centralizer (T : Set G) := by
+  let _ : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
+  let _ : FiniteDimensional ℝ (LeftInvariantDerivation I G) :=
+    finiteDimensional_leftInvariantDerivation
+      (ContMDiffMul.isInteriorPoint (I := I) (n := ∞) (by simp) (1 : G))
+  -- `T` is a compact connected commutative Lie group, so it has no small subgroups.
+  let L := (lieSubalgebraOfSubgroup (I := I) T).toSubmodule
+  obtain ⟨d⟩ := nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed
+    (I := I) (K := T) hT.isClosed
+  let _ : ChartedSpace L T := d.chartedSpace
+  let _ : LieGroup 𝓘(ℝ, L) ∞ T := d.lieGroup
+  let _ : CompactSpace T := isCompact_iff_compactSpace.mp hT.isCompact
+  let _ : ConnectedSpace T := isConnected_iff_connectedSpace.mp hT.isConnected
+  let _ : IsMulCommutative T := hT.isMulCommutative
+  have hsmall := exists_nhds_one_forall_eq_bot_of_lieGroup 𝓘(ℝ, L) (T := T)
+  let _ : CommGroup T :=
+    { (inferInstance : Group T) with mul_comm := fun a b => hT.isMulCommutative.is_comm.comm a b }
+  have hdisc := discreteTopology_setOf_map_mul hsmall
+  -- Conjugation `N(T) → C(T, T)`.
+  let N := Subgroup.normalizer (T : Set G)
+  have hconj : ∀ (n : N) (t : T), (n : G) * t * (n : G)⁻¹ ∈ T := fun n t =>
+    (Subgroup.mem_set_normalizer_iff.1 n.2 t).1 t.2
+  let F : C(N × T, T) := ⟨fun p => ⟨p.1 * p.2 * (p.1 : G)⁻¹, hconj p.1 p.2⟩,
+    (((continuous_subtype_val.comp continuous_fst).mul
+      (continuous_subtype_val.comp continuous_snd)).mul
+        (continuous_subtype_val.comp continuous_fst).inv).subtype_mk _⟩
+  let Φ : N → {f : C(T, T) | ∀ x y, f (x * y) = f x * f y} := fun n =>
+    ⟨F.curry n, fun x y => Subtype.ext (by
+      change (n : G) * ((x : G) * y) * (n : G)⁻¹ =
+        (n : G) * x * (n : G)⁻¹ * ((n : G) * y * (n : G)⁻¹)
+      group)⟩
+  have hΦ : Continuous Φ := F.curry.continuous.subtype_mk _
+  intro g hg
+  rw [connectedComponentIn_eq_image (Subgroup.one_mem N)] at hg
+  obtain ⟨m, hm, rfl⟩ := hg
+  have hmΦ : Φ m = Φ 1 :=
+    isPreconnected_connectedComponent.constant hΦ.continuousOn hm mem_connectedComponent
+  rw [SetLike.mem_coe, Subgroup.mem_centralizer_iff]
+  intro t ht
+  have h := congrArg (fun f => ((f.1 ⟨t, ht⟩ : T) : G)) hmΦ
+  change (m : G) * t * (m : G)⁻¹ = 1 * t * 1⁻¹ at h
+  rw [one_mul, inv_one, mul_one, mul_inv_eq_iff_eq_mul] at h
+  exact h.symm
+
+/-- **The centralizer of a torus is the identity component of its normalizer** (Bredon,
+*Introduction to Compact Transformation Groups*, Corollary 0.6.8 (p. 29)). In a compact connected
+Lie group, the centralizer `Z(T)` of a torus `T` is the identity component of the normalizer
+`N(T)`. -/
+theorem IsTorus.centralizer_eq_connectedComponentIn [ConnectedSpace G] {T : Subgroup G}
+    (hT : IsTorus T) :
+    (Subgroup.centralizer (T : Set G) : Set G) =
+      connectedComponentIn (Subgroup.normalizer (T : Set G) : Set G) 1 :=
+  Subset.antisymm
+    ((IsTorus.isConnected_centralizer I hT).isPreconnected.subset_connectedComponentIn
+      (Subgroup.one_mem _) (Subgroup.centralizer_le_normalizer _))
+    (IsTorus.connectedComponentIn_normalizer_subset_centralizer I hT)
 
 end Lie
 

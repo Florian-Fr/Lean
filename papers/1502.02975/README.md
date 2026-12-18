@@ -4,8 +4,9 @@
 > hyperplane mass partition problem*, Trans. Amer. Math. Soc. 370 (2018),
 > [arXiv:1502.02975](https://arxiv.org/abs/1502.02975).
 
-This package formalizes results of Sections 2–5 and 7 of the paper. The results not formalized are
-listed under "Not formalized". Lemma 5.6 is stated with the computed value of the degree (see
+This package formalizes results of Sections 2–5 and 7 of the paper, and Lemma 6.4 and the case
+`dim X ≤ dim W` of Theorem 6.3 from Section 6. The results not formalized are listed under "Not
+formalized". Lemma 5.6 is stated with the computed value of the degree (see
 "Differences from the paper").
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
@@ -34,9 +35,19 @@ machine-readable form.
 | Theorem 5.1, `Δ(2^t + 1, 2) = 3·2^{t−1} + 2` | `theorem_5_1` | [`TwoPowPlusOne.lean`](GHRTopology/TwoPowPlusOne.lean) |
 | remark after Theorem 5.1, `Δ(2^t, 2) ≤ 3·2^{t−1} + 1` | `remark_5_1`, `remark_5_1_exact` | [`TwoPowPlusOne.lean`](GHRTopology/TwoPowPlusOne.lean) |
 | Lemma 5.2 | `lemma_5_2` | [`EquatorDegree.lean`](GHRTopology/EquatorDegree.lean) |
+| Theorem 5.3 (Kushkuley and Balanov), for `Y_{d−1,k}` and `W_k` | `theorem_5_3` | [`KushkuleyBalanov.lean`](GHRTopology/KushkuleyBalanov.lean) |
+| Theorem 5.3, for `(S^m)^k`, `m ≥ 2`, and linear actions | `TopComb.EquivHopf.card_dvd_degree_sub` | [`Index/EquivHopf/Spheres.lean`](../../lib/TopComb/Index/EquivHopf/Spheres.lean) |
+| Corollary 5.4 | `corollary_5_4` | [`KushkuleyBalanov.lean`](GHRTopology/KushkuleyBalanov.lean) |
+| proof of Corollary 5.4, `|W_k| = 2^k k!` | `TopComb.MassPartition.card_wk` | [`MassPartition/WkDegree.lean`](../../lib/TopComb/MassPartition/WkDegree.lean) |
+| proof of Corollary 5.4, the points of `Y_{d−1,k}` with nontrivial stabilizers have `x_r = ±x_s` | `TopComb.MassPartition.not_mem_freeConfig_of_wkAct_eq` | [`MassPartition/WkDegree.lean`](../../lib/TopComb/MassPartition/WkDegree.lean) |
+| proof of Corollary 5.4, the `V_α`-coordinates of test maps on `x_r = ±x_s` | `walsh_testMap_of_not_mem_freeConfig`, `restrictedTest_ne_neg` | [`KushkuleyBalanov.lean`](GHRTopology/KushkuleyBalanov.lean) |
 | Lemma 5.5 | `lemma_5_5` | [`TwoPowPlusOne.lean`](GHRTopology/TwoPowPlusOne.lean) |
 | Lemma 5.6 | `lemma_5_6` | [`StandardDegree.lean`](GHRTopology/StandardDegree.lean) |
 | Lemma 5.6 for `j = 2^t + 1`, `t ≥ 2` (`deg φ̃ ≡ 4 mod 8`) | `lemma_5_6_two_pow_add_one` | [`StandardDegree.lean`](GHRTopology/StandardDegree.lean) |
+| Lemma 6.4 (Bredon, Exercise III.9) | `lemma_6_4` | [`EquivariantMaps.lean`](GHRTopology/EquivariantMaps.lean) |
+| Lemma 6.4, for pairs `(X, A)` | `TopComb.Smith.quotient_subsingleton_cohomology_int_gt` | [`Smith/TopVanishing.lean`](../../lib/TopComb/Smith/TopVanishing.lean) |
+| Theorem 6.3, for `dim X ≤ dim W` | `theorem_6_3` | [`EquivariantMaps.lean`](GHRTopology/EquivariantMaps.lean) |
+| proof of Theorem 6.3, the obstruction in `H^{dim W}(X/G; ℤ)` | `TopComb.TopObstruction.exists_equivariant_ne_zero_of_subsingleton` | [`TopObstruction/Cohomological.lean`](../../lib/TopComb/TopObstruction/Cohomological.lean) |
 | Lemma 5.7 (Kummer) | `lemma_5_7` | [`TwoPowPlusOne.lean`](GHRTopology/TwoPowPlusOne.lean) |
 | proof of Theorem 5.1, `2·C(2^t + 1, 2^{t−1})` is not divisible by `8` | `not_eight_dvd_two_mul_choose` | [`TwoPowPlusOne.lean`](GHRTopology/TwoPowPlusOne.lean) |
 | Proposition 7.1 (Ramos), zeros of `Φ` are equipartitions | `proposition_7_1` | [`RamosTestMap.lean`](GHRTopology/RamosTestMap.lean) |
@@ -48,13 +59,21 @@ machine-readable form.
 **Not formalized:** Theorem 4.4 and Theorem 5.1 are proved from the library's `D₄` theorem, a
 different argument (see "Differences"), so the printed intermediate steps are not formalized: the
 equivariant Hopf theorem (Lemma 4.2, cited from tom Dieck), the circle of common bisectors (Lemma
-4.3), the printed `ℤ/4`-degree proof of Theorem 4.4, the theorem of Kushkuley and Balanov (Theorem
-5.3, cited) and Corollary 5.4, which rests on it. Matschke's reduction (3.2) (cited) is not
+4.3) and the printed `ℤ/4`-degree proof of Theorem 4.4. The theorem of Kushkuley and Balanov
+(Theorem 5.3, cited) is formalized for products of spheres and linear actions, which is the case
+that Corollary 5.4 uses (see "Differences"); for general compact manifolds and actions it is not
+formalized. Matschke's reduction (3.2) (cited) is not
 formalized; the only result that uses it, the remark after Theorem 5.1, follows from the exact value
-`Δ(2^t, 2) = 3·2^{t−1}` of the library. Section 6 (Theorems 6.1 and 6.3, Corollary 6.2, Lemma 6.4
-and the claim on the cohomological dimension of `Z_{d,k}`) needs Bredon-type equivariant cohomology,
-Smith theory, Poincaré–Lefschetz duality and a nerve lemma for the type-`B` partition lattice, none
-of which is available in Mathlib or the library. Lemma 7.6 does not hold in general (Example 7.7);
+`Δ(2^t, 2) = 3·2^{t−1}` of the library. In Section 6, Theorem 6.3 is formalized in the case
+`dim X ≤ dim W`, where the only obstruction lies in `H^{dim W}(X/G; ℤ)`; for `dim X > dim W` its
+proof uses the obstructions with coefficients `π_{dim W}(S(W)) ≅ π_{dim W + 1}(S(W)) ≅ ℤ/2`, and
+obstruction theory with these coefficients is not available in the library. Theorem 6.1,
+Corollary 6.2 and the claim `cohdim Z_{d,k} = (d − 1)k + 1` are not formalized: they need
+Poincaré–Lefschetz duality for the complement of `Y_{d,k}^{>1}` in `(S^d)^k`, the nerve lemma for
+the cover by the `L^±_{s,r}` with the homotopy type of the type-`B` intersection poset, a finite
+free `W_k`-complex onto which `Z_{d,k}` retracts equivariantly, and, for Corollary 6.2
+(`dim Z_{4,4} = 16 = dim U_4 + 1`), Theorem 6.3 beyond the case above. Lemma 7.6 does not hold
+in general (Example 7.7);
 it is stated as a definition. Section 8 discusses other papers and has no numbered results.
 
 ## Definitions
@@ -76,6 +95,9 @@ it is stated as a definition. Section 8 discusses other papers and has no number
 | `Y_{d−1,k}` as a manifold | `TopComb.SphereDegree.instChartedSpaceSpherePow` | [`Index/SphereDegree.lean`](../../lib/TopComb/Index/SphereDegree.lean) |
 | standard configuration of `j` masses along the moment curve in `ℝ^d` | `TopComb.MassPartition.stdMass` | [`MassPartition/MomentCurve/Standard.lean`](../../lib/TopComb/MassPartition/MomentCurve/Standard.lean) |
 | normalized restriction `φ̃ : Y_{d−1,2} → S(U_2^{⊕j})` of its test map, `2d = 3j + 1` | `TopComb.MassPartition.restrictedTestMap` | [`MassPartition/MomentCurve/StandardDegree.lean`](../../lib/TopComb/MassPartition/MomentCurve/StandardDegree.lean) |
+| test map `φ_M` on linear hyperplanes, its normalization `φ̃ : Y_{d−1,k} → S(U_k^{⊕j})` (Corollary 5.4) | `linTest`, `restrictedTest`, `toTest` | [`KushkuleyBalanov.lean`](GHRTopology/KushkuleyBalanov.lean) |
+| `W_k` acting on `(ℝ^d)^k` and on `U_k^{⊕j}` | `TopComb.MassPartition.wkAmb`, `TopComb.MassPartition.wkTest`, `TopComb.MassPartition.wkSphAct` | [`MassPartition/WkDegree.lean`](../../lib/TopComb/MassPartition/WkDegree.lean) |
+| the actions of Theorem 5.3 on `(S^m)^k` and `S(V)` | `TopComb.EquivHopf.SphAct` | [`Index/EquivHopf/Perturb.lean`](../../lib/TopComb/Index/EquivHopf/Perturb.lean) |
 | `(B^p)^q_≤` | `ballLe`, `Pt` | [`RamosLemma.lean`](GHRTopology/RamosLemma.lean) |
 | `C_{m,n}`, the lid `C_{q,q+1}` and its halves | `cSet`, `lid`, `topLid`, `botLid` | [`RamosLemma.lean`](GHRTopology/RamosLemma.lean) |
 | `β_{mn}` | `beta` | [`RamosLemma.lean`](GHRTopology/RamosLemma.lean) |
@@ -223,6 +245,33 @@ orientations; the hypothesis `Δ(j, k) > d`, which serves to produce `ψ`, is no
 inclusion of the equators `Y_{d−1,k} ⊂ Y_{d,k}` is homotopic to a constant map. This version is
 confirmed by the author.
 
+**Theorem 5.3.** The theorem of Kushkuley and Balanov is cited for a compact oriented manifold
+`M` with an action of a finite group `G` and two equivariant maps `M → S^n` that are
+equivariantly homotopic on a closed invariant set `N` containing the points with nontrivial
+stabilizers. The formalization proves it for `M = (S^m)^k`, `m ≥ 2`, with `G` acting through linear
+isometries of `(ℝ^{m+1})^k` that commute with the factorwise normalization, and `S^n` the unit
+sphere of a real inner product space `V`, `dim V = km + 1`, on which `G` acts through linear
+isometries (`TopComb.EquivHopf.card_dvd_degree_sub`); `theorem_5_3` is the case `M = Y_{d−1,k}`,
+`G = W_k`, `S^n = S(U_k^{⊕j})` of Corollary 5.4. The equivariant homotopy on `N` is taken in the
+form in which the proof of Corollary 5.4 produces it: `φ(x) ≠ −ψ(x)` for every `x ∈ N`, so that the
+normalized straight-line homotopy is defined. For `W_k`, `N` is the set of points with `x_r = ±x_s`
+for some `r ≠ s` (the complement of `Z_{d−1,k}`), which contains the points with nontrivial
+stabilizers (`TopComb.MassPartition.not_mem_freeConfig_of_wkAct_eq`). The congruence holds for all
+orientations.
+
+**Corollary 5.4.** The Lean statement writes the paper's `d` as `n + 1`. The masses "cannot be
+equiparted by `k` linear hyperplanes" is read as: there are no `u₁, …, u_k ≠ 0` such that the
+hyperplanes `⟪uᵢ, y⟫ = 0` equipartition every `μ_l`. The degree of `φ̃` is taken for given
+orientations of `Y_{d−1,k}` and of `S(U_k^{⊕j})`. The hypothesis `d ∤ k(d − 1)` is kept, as
+printed; for `d ≥ 3` the proof does not use it, since the degree of `ψ̃` vanishes without it
+(`lemma_5_2'`), and for `d ≤ 2` it leaves only `(j, k, d) = (2, 1, 2)`, where `Δ(2, 1) = 2`. The
+map `ψ` of the printed proof, which Lemma 5.2 produces from `Δ(j, k) > d`, is taken to be the
+normalized test map of masses without an equipartition by `k` hyperplanes in `ℝ^d`; for test maps
+the printed computation of the `V_α`-coordinates on `N` applies
+(`walsh_testMap_of_not_mem_freeConfig`): the coordinate of block `l` is `±μ_l(ℝ^d)`, with the same
+sign for both maps, so `φ̃(z) ≠ −ψ̃(z)` (`restrictedTest_ne_neg`). Theorem 5.3 is applied for
+`d ≥ 3`, where `Y_{d−1,k}` is simply connected.
+
 **Lemma 5.5.** The paper's masses are "concentrated on" the intervals `γ([2, 3]), …,
 γ([2j, 2j + 1])`, and its proof uses midpoints; `stdMass d j` takes the uniform distribution in the
 curve parameter on these intervals. The paper counts pairs of unoriented, non-parallel hyperplanes;
@@ -281,6 +330,20 @@ nonnegative last coordinate; for `p = 1` it is `x_q = 1`. The two zero sets are 
 that their numbers of elements are defined; this hypothesis weakens `Lemma_7_6`, and the map of
 Example 7.7 satisfies it.
 
+**Section 6, Lemma 6.4 and Theorem 6.3.** A compact `G`-CW complex with a cellular action is
+read as a finite simplicial complex `K` with a regular simplicial action of `G` (Bredon's condition
+(B); every simplicial action is regular on the second barycentric subdivision), `X/G` as the orbit
+complex `K/G`, and `H^i(−; ℤ)` and `cohdim` as simplicial cohomology with integer coefficients
+(`cohomInt`). In Theorem 6.3 the free `G`-CW complex `X` is a finite simplicial complex with a
+regular action that is free on the vertices (the proof applies Lemma 6.4 to `X`, which needs `X`
+compact), the orthogonal representation is a homomorphism `ρ : G →* (W ≃ₗᵢ[ℝ] W)`, and the map
+`X → S(W)` is a continuous equivariant map on the realization `|K| ⊂ ℝ^ι`. Theorem 6.3 is stated
+for `dim X ≤ dim W`, so that `I ⊆ {dim W − 1}`; hypothesis (i) is
+`(∃ i ≥ 2, H^i(X; ℤ) ≠ 0) ∧ ∀ i ≥ dim W, H^i(X; ℤ) = 0`, and hypothesis (ii) for
+`i = dim W − 1` (required only when `dim X = dim W`) is read as "every element of `G` acts on `W`
+with positive determinant", which is how the proof of Theorem 6.1 (ii) verifies it. These readings
+are confirmed by the author.
+
 **Example 7.7.** The paper specifies the map `r` by two rotations and a translation of
 `(B¹)³_≤` and a figure. `example_7_7` proves `¬ Lemma_7_6 1 3` with the explicit affine map
 `r(x, y, z) = (z - 1/2, x/3 + y - 8/15, x - 1/5)` (`exampleMap`) and the triangulation of
@@ -319,6 +382,15 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   constant (`TopComb.SphereDegree.degree_comp_equatorPow_eq_zero`), on TauCeti's homological
   degree (`TauCeti.HomologicalOrientation.degree`, `degree_eq_of_homotopy`,
   `surjective_of_degree_ne_zero`, `nonempty_of_simplyConnectedSpace`);
+* `TopComb/Index/EquivHopf/` (`Orbits.lean`, `Cylinder.lean`, `Regular.lean`, `Perturb.lean`,
+  `Spheres.lean`) and `TopComb/MassPartition/WkDegree.lean`: the theorem of Kushkuley and Balanov
+  for products of spheres (`TopComb.EquivHopf.card_dvd_degree_sub`) and its `W_k` case
+  (`TopComb.MassPartition.card_wk_dvd_degree_sub`), from the local degree of
+  `(1 − t) φ + t ψ` on `M × (0, 1)` (`TopComb.EquivHopf.localDegree_cylMap_eq`, with Tau Ceti's
+  cylinder pair in `TopComb/Homotopy/Backport/Cylinder.lean`), an equivariant regular
+  approximation (`TopComb.EquivHopf.SphAct.exists_regular_approx`, with TauCeti's Morse–Sard
+  theorem) and the count of local indices along free orbits
+  (`TopComb.EquivHopf.card_dvd_localDegree`), for Theorem 5.3 and Corollary 5.4;
 * `TopComb/Index/BoundaryDegree.lean`, `TopComb/Index/BallSphereDegree.lean`: the degree of
   `φ/|φ|` on the boundary `(S^{d−1})²` of `W ≅ B^d × S^{d−1}` is `±` the local degree of `φ` on the
   interior (`TopComb.BallSphereDegree.degree_ballSphere_eq`);
@@ -336,6 +408,16 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   and the reduction to masses with unique bisectors
   (`TopComb.MassPartition.massEquipartPropK_of_hasUniqueBisectors`), with the continuity of
   half-space masses of `MassPartition/HalfSpace.lean`, for Propositions 7.1 and 7.3;
+* `TopComb/Smith/TopVanishing.lean`: vanishing of mod `p` homology above a degree passes to orbit
+  complexes (`TopComb.Smith.quotient_subsingleton_homology_ge`, from Floyd's inequality, (3.4) and
+  (2.6) of the library's Smith theory), and the integral form
+  (`TopComb.Smith.quotient_subsingleton_cohomology_int_gt`), for Lemma 6.4;
+* `TopComb/TopObstruction/Cohomological.lean`: the invariant alternating cochains of a free regular
+  complex are the cochains of the orbit complex
+  (`TopComb.TopObstruction.exists_cobdry_eq_of_subsingleton`), and with the top-dimensional
+  obstruction theory of `TopObstruction/` (generic vertex values, bubbles, extension over the top
+  faces) the case `dim X ≤ dim W` of Theorem 6.3
+  (`TopComb.TopObstruction.exists_equivariant_ne_zero_of_subsingleton`);
 * Mathlib's convex hulls, affine independence and Euclidean spaces for Section 7
   ([`RamosLemma.lean`](GHRTopology/RamosLemma.lean)).
 
@@ -365,6 +447,7 @@ GHRTopology/
   EquatorDegree.lean     Section 5: Lemma 5.2
   StandardDegree.lean    Section 5: Lemma 5.6
   TwoPowPlusOne.lean     Section 5: Theorem 5.1, Lemmas 5.5, 5.7
+  EquivariantMaps.lean   Section 6: Lemma 6.4, Theorem 6.3 for dim X ≤ dim W
   RamosLemma.lean        Section 7: (B^p)^q_≤, Definitions 7.4, 7.5, Lemma 7.6 as a definition
   RamosTestMap.lean      Section 7: Propositions 7.1, 7.3, Definition 7.2
   RamosExample.lean      Section 7: Example 7.7

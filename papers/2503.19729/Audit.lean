@@ -254,3 +254,33 @@ each. -/
 /-- info: 'ZeroMeanRoots.remark_5_3_not_isNConnected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ZeroMeanRoots.remark_5_3_not_isNConnected
+
+#check ZeroMeanRoots.theorem_2_8
+/-- info: 'ZeroMeanRoots.theorem_2_8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.theorem_2_8
+
+#check ZeroMeanRoots.theorem_4_2
+/-- info: 'ZeroMeanRoots.theorem_4_2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.theorem_4_2
+
+#check ZeroMeanRoots.babenko_chebyshev
+/-- info: 'ZeroMeanRoots.babenko_chebyshev' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.babenko_chebyshev
+
+#check ZeroMeanRoots.babenko_chebyshev_volume
+/-- info: 'ZeroMeanRoots.babenko_chebyshev_volume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.babenko_chebyshev_volume
+
+#check ZeroMeanRoots.IsCyclicConfig.exists_homeomorph
+/-- info: 'ZeroMeanRoots.IsCyclicConfig.exists_homeomorph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.IsCyclicConfig.exists_homeomorph
+
+#check ZeroMeanRoots.lemma_4_1
+/-- info: 'ZeroMeanRoots.lemma_4_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.lemma_4_1

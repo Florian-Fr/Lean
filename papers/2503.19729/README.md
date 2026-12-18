@@ -5,7 +5,8 @@
 
 This package formalizes zeros of compositions of linear functionals with equivariant maps from
 the circle (Theorems 1.1, 1.3, 2.1) and from the torus (Lemma 5.1, Theorems 5.2, 1.2), the
-configuration space / test map scheme of Sections 2 and 3, and the cubature Theorem 1.4. The
+configuration space / test map scheme of Sections 2 and 3, the cubature Theorem 1.4, and convex
+curves (Theorem 2.8, Lemma 4.1, Theorem 4.2 and Babenko's theorem for Chebyshev spaces). The
 results not formalized are listed under "Not formalized". The refined form of Remark 4.3 is stated
 for some interval, not every interval, and Proposition 2.12 for compact sets; see "Differences
 from the paper".
@@ -31,6 +32,7 @@ machine-readable form.
 | Theorem 2.4 (Dold, cited) | `theorem_2_4` | [`Cited.lean`](ZeroMeanRoots/Cited.lean) |
 | Theorem 2.5 (Volovikov, cited) | `theorem_2_5` | [`Cited.lean`](ZeroMeanRoots/Cited.lean) |
 | Theorem 2.6 (Carathéodory, cited) | `theorem_2_6` | [`Cited.lean`](ZeroMeanRoots/Cited.lean) |
+| Theorem 2.8 (Carathéodory for convex curves, cited) | `theorem_2_8` | [`ConvexCurve.lean`](ZeroMeanRoots/ConvexCurve.lean) |
 | Lemma 2.9 | `lemma_2_9` | [`SignChange.lean`](ZeroMeanRoots/SignChange.lean) |
 | Proposition 2.12 | `proposition_2_12`, `proposition_2_12_of_compactSpace` | [`SignChange.lean`](ZeroMeanRoots/SignChange.lean) |
 | Lemma 2.15 (Matoušek, cited) | `lemma_2_15`, `lemma_2_15_isConnBelow` | [`Cited.lean`](ZeroMeanRoots/Cited.lean) |
@@ -43,17 +45,21 @@ machine-readable form.
 | Remark 4.3, some interval of length `r/(r+1)` | `remark_4_3_some_arc`, `remark_4_3_some_arc_trigPoly`, `remark_4_3_some_arc_limit` | [`Remark43.lean`](ZeroMeanRoots/Remark43.lean) |
 | Remark 4.3, every interval, distinct residues | `remark_4_3_every_arc` | [`Remark43.lean`](ZeroMeanRoots/Remark43.lean) |
 | Remark 4.3, the example for `p = 3` | `remark_4_3_example` | [`Remark43.lean`](ZeroMeanRoots/Remark43.lean) |
+| Lemma 4.1 | `lemma_4_1` | [`CyclicAction.lean`](ZeroMeanRoots/CyclicAction.lean) |
+| Theorem 4.2 | `theorem_4_2` | [`ConvexCurve.lean`](ZeroMeanRoots/ConvexCurve.lean) |
+| Section 4, Babenko's theorem for Chebyshev spaces (Theorem 1.1 of v1) | `babenko_chebyshev`, `babenko_chebyshev_volume` | [`Chebyshev.lean`](ZeroMeanRoots/Chebyshev.lean) |
 | Lemma 5.1 | `lemma_5_1` | [`TorusGrid.lean`](ZeroMeanRoots/TorusGrid.lean) |
 | Theorem 5.2 | `theorem_5_2` | [`Theorem52.lean`](ZeroMeanRoots/Theorem52.lean) |
 | Remark 5.3, first part, Čech complex | `remark_5_3` | [`Remark53.lean`](ZeroMeanRoots/Remark53.lean) |
 | Remark 5.3, first part, metric thickening | `remark_5_3_equivariantMap`, `remark_5_3_not_isNConnected`, `remark_5_3_thickening` | [`Remark53Thickening.lean`](ZeroMeanRoots/Remark53Thickening.lean) |
 
-**Not formalized:** Theorem 2.8 (Carathéodory's theorem for convex curves), Lemma 4.1 and
-Theorem 4.2 (Babenko's theorem for Chebyshev spaces), since the topological proof needs the cyclic
-structure of points on a convex curve and an equivariant replacement for `F` under a
-piecewise-linear action, and Theorem 4.2 rests on Theorem 2.8; the sentence after Theorem 1.3 on
-Chebyshev spaces, which needs Theorem 2.8 or Lemma 4.1; the cited Theorems 2.2, 2.3
-(Kozma–Oravecz, Steinerberger), 2.7 (Steinitz, used only in Lemma 4.1), 2.10, 2.11
+**Not formalized:** the sentence after Theorem 1.3 that any `(2d+1)`-dimensional Chebyshev space
+has a set `A` of diameter at most `d/(2d+1)` on which every zero-mean function changes sign, since
+its approximation argument applies Theorem 1.3 to the piecewise-linear action of Lemma 4.1, and
+Theorem 1.3 is proved here for linear actions (the test map commutes with linear actions only; leaving this sentence out is confirmed by the
+author);
+the cited Theorems 2.2, 2.3 (Kozma–Oravecz, Steinerberger), 2.7 (Steinitz, which the proof here
+of Lemma 4.1 does not use), 2.10, 2.11
 (Richter–Tchakaloff, Gauss–Legendre), 2.13 and 2.14 (Adams–Frick–Virk, Adamaszek–Adams), which no
 proof here uses (Theorem 1.3 uses finite samples of the circle instead); the remark after
 Theorem 1.3 on the regular `(2d+1)`-gon, which no result here uses, and the optimality remark
@@ -67,6 +73,9 @@ conjecture.
 | the circle `S¹ = [0, 1]/(0 ∼ 1)` of circumference one | `S1` (`AddCircle 1`) | [`Defs.lean`](ZeroMeanRoots/Defs.lean) |
 | a closed interval of `S¹` of length `ℓ` | `arc a ℓ` (the image of `[a, a + ℓ]`) | [`Defs.lean`](ZeroMeanRoots/Defs.lean) |
 | `f` changes sign on `A` | `ChangesSign f A` | [`Defs.lean`](ZeroMeanRoots/Defs.lean) |
+| a convex closed curve in `ℝ^n` (every affine hyperplane meets it at most `m` times) | `IsConvexCurve m γ` | [`ConvexCurve.lean`](ZeroMeanRoots/ConvexCurve.lean) |
+| points `x_1, …, x_p` of a convex curve in cyclic order, as used in Lemma 4.1 | `IsCyclicConfig n v` (`v : ZMod p → V n`) | [`CyclicAction.lean`](ZeroMeanRoots/CyclicAction.lean) |
+| a facet of `P = conv{x_1, …, x_p}` | `IsFacet v F` | [`CyclicAction.lean`](ZeroMeanRoots/CyclicAction.lean) |
 | the torus `(S¹)^n` with the `ℓ²` metric | `Torus n` (`PiLp 2` of circles), `toTorus` | [`Defs.lean`](ZeroMeanRoots/Defs.lean) |
 | `r = √((n − 1)/4 + ((p − 2)/(2p))²)` | `radius n p` | [`Defs.lean`](ZeroMeanRoots/Defs.lean) |
 | trigonometric polynomials with spectrum contained in `S` (univariate, multivariate) | `IsTrigPoly S f`, `IsMultiTrigPoly S f` | [`Defs.lean`](ZeroMeanRoots/Defs.lean) |
@@ -163,6 +172,16 @@ uniform measure on `(±1, 0), (0, ±1)`, every zero-mean `f ∈ V` changes sign 
 `A = {(x, y) : x > 0, xy ≥ 1} ∪ {(0, −1)}`, but `0 ∉ conv A`, so no weights integrate `V`
 exactly. This correction is confirmed by the author.
 
+**Theorem 2.8.** The paper cites Carathéodory's theorem for convex curves from Barvinok's book
+and calls a closed curve in `ℝ^{2d}` convex if it meets every affine hyperplane in at most
+`2d + 1` points (the definition in Section 4 has `2d`). `theorem_2_8` assumes the weaker condition,
+at most `2d + 1` parameters on every affine hyperplane (`IsConvexCurve (2 * d + 1) γ`), and gives
+`d + 1` points of the curve, not necessarily distinct. The proof is direct: a supporting
+hyperplane at a boundary point `z` of `conv γ(S¹)` meets the curve in a set `Z` with
+`z ∈ conv γ(Z)`, and moving the hyperplane inwards gives `2|Z|` intersection points, so
+`|Z| ≤ d`; every point of the hull lies on a segment from a curve point to such a `z`. This
+reading is confirmed by the author.
+
 **Lemma 2.15.** The paper states Lemma 2.15 for simplicial complexes; `lemma_2_15` and
 `lemma_2_15_isConnBelow` are for finite simplicial complexes, the case Theorem 1.4 uses. This
 version is confirmed by the author.
@@ -186,6 +205,27 @@ Lemma 3.4, "no `G`-map `Y → S^{n−1}`" reads "no `G`-equivariant map `Y → �
 is confirmed by the author. `lemma_3_4` does not assume that `G` is finite and nontrivial, that
 the action on `ℝ^n ∖ {0}` is free and that `𝓕` is invariant, since its proof does not use these
 hypotheses.
+
+**Lemma 4.1.** The paper gives a `ℤ/p`-action on `ℝ^{2d}` that preserves rays, is free on
+`ℝ^{2d} ∖ {0}` and moves `γ(x_k)` to `γ(x_{k+1})`, for points `x_1, …, x_p` that are `ε`-dense in
+`S¹`. `lemma_4_1` gives the action by one homeomorphism `T` with `T^p = id` (the generator of
+`ℤ/p`), with `T(c v) = c T(v)` for `c ≥ 0`, with no fixed point but `0` for `T^j`, `0 < j < p`,
+and with `T(γ(x_k)) = γ(x_{k+1})` for indices `k ∈ ℤ/p`. The points are given by parameters
+`0 ≤ u_0 < ⋯ < u_{p−1} < 1`, and every point of `S¹` is within `ε` of one of them. The prime `p`
+can be taken larger than any given `N`. The proof follows the paper with two changes: finitely
+many curve points with `0` in the interior of their hull come from the compactness of the unit
+sphere (no Steinitz), and the facets of `P` are found by counting the sign changes of an affine
+function along the cyclic sequence of vertices: they are the sets of `2d` vertices satisfying
+Gale's evenness condition, so the cyclic shift permutes them, and `T` is linear on the cone over
+each facet. This reading is confirmed by the author.
+
+**Theorem 4.2 and Babenko's theorem for Chebyshev spaces.** `theorem_4_2` is the case `y = 0` of
+`theorem_2_8`. Babenko's theorem for Chebyshev spaces is Theorem 1.1 of the first arXiv version,
+which Section 4 proves from Theorem 4.2. `babenko_chebyshev` takes a `(2d+1)`-dimensional space
+`W` of continuous functions on `S¹` that contains the constants and in which every nonconstant
+function takes each value at most `2d` times, and any probability measure `μ` on `S¹`; it gives
+one closed interval of length `d/(d+1)` on which every `f ∈ W` with `∫ f dμ = 0` has a zero.
+`babenko_chebyshev_volume` is the form for the normalized arc length.
 
 **Remark 4.3.** The first statement, a zero on every closed interval of length `(p − 1)/p` when
 `f̂(pk) = 0` for all `k`, is `remark_4_3_a`; "the Fourier expansion converges uniformly to `f`" is
@@ -313,6 +353,9 @@ ZeroMeanRoots/SignChange.lean          Lemma 2.9 and Proposition 2.12
 ZeroMeanRoots/Scheme.lean              metric thickenings and the test map; Lemmas 3.1, 3.3, 3.4
 ZeroMeanRoots/Cited.lean               Theorems 2.4, 2.5, 2.6 and Lemma 2.15 from the libraries
 ZeroMeanRoots/Cubature.lean            Theorem 1.4
+ZeroMeanRoots/ConvexCurve.lean         convex curves; Theorems 2.8 and 4.2
+ZeroMeanRoots/Chebyshev.lean           Babenko's theorem for Chebyshev spaces
+ZeroMeanRoots/CyclicAction.lean        cyclic configurations, facets, Lemma 4.1
 Audit.lean                             statements and axiom checks
 scripts/verify.sh                      verification of this package
 ```

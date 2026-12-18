@@ -1,4 +1,5 @@
 import TopComb.Dimension.Dold
+import TopComb.Dimension.PaperLib
 
 /-! # Axiom audit of the library: covering dimension and free actions
 
@@ -6,7 +7,8 @@ Prints the Čech–Lebesgue covering dimension `TopComb.CoveringDimLE`, the shri
 the bound `g_G(Y) ≤ dim Y + 1` for the genus of a free action of a finite group on a paracompact
 Hausdorff space and its consequences `ind_G Y ≤ dim Y`, `ind Y ≤ dim Y` and Dold's theorem for
 paracompact spaces (J. Matoušek, *Using the Borsuk–Ulam Theorem*, Theorem 6.2.6 and the footnotes on
-pp. 96 and 151), and checks that each depends on no axioms beyond
+pp. 96 and 151), with the equivalence of `TopComb.CoveringDimLE` and the vendored PaperLib
+`HasCoveringDimLE` (`Dimension/PaperLib.lean`), and checks that each depends on no axioms beyond
 `propext`, `Classical.choice` and `Quot.sound` (in particular on no `sorryAx`). Run with
 `lake env lean -DwarningAsError=true Audit/Dimension.lean`. The file imports only the modules of
 the results it checks, not the root `TopComb`. -/
@@ -89,3 +91,11 @@ the results it checks, not the root `TopComb`. -/
 /-- info: 'TopComb.GIndex.isEmpty_equivariantMap_of_coveringDimLE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.GIndex.isEmpty_equivariantMap_of_coveringDimLE
+
+-- The library form and the vendored PaperLib form of covering dimension agree
+-- (Dimension/PaperLib.lean).
+#check TopComb.coveringDimLE_iff_hasCoveringDimLE
+
+/-- info: 'TopComb.coveringDimLE_iff_hasCoveringDimLE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.coveringDimLE_iff_hasCoveringDimLE

@@ -9,6 +9,7 @@ public import RandomInvolution.Collapse
 public import RandomInvolution.Connectivity
 public import RandomInvolution.Consequences
 public import RandomInvolution.TwoParameter
+public import RandomInvolution.Corollary19
 public import RandomInvolution.AuxModel
 public import RandomInvolution.LinkLaw
 public import RandomInvolution.Lemma16
@@ -17,6 +18,7 @@ public import RandomInvolution.CommonLink
 public import RandomInvolution.Theorem9
 public import RandomInvolution.FaceCount
 public import RandomInvolution.Theorem28
+public import RandomInvolution.Theorem28Upper
 public import RandomInvolution.ZtildeHomology
 public import RandomInvolution.ZHomology
 public import RandomInvolution.ZSingularHomology
@@ -35,6 +37,7 @@ public import RandomInvolution.LinkedCones
 public import RandomInvolution.LinkedConesRandom
 public import RandomInvolution.Theorem26Weak
 public import RandomInvolution.Triangulations
+public import RandomInvolution.MobiusStrip
 
 /-!
 # Random complexes with free involution
@@ -44,8 +47,9 @@ The formalization of F. Frick, A. Newman, *Random complexes with free involution
 `|Z̃(G)| → |Z(G)|`, the deduction of Theorem 1 (1)–(3) from Theorem 9 (1)–(2), the
 deterministic halves of Theorem 3 and Corollary 5, and Lemma 27; Lemma 12 and Claim 14, and the
 deterministic part of Theorem 9 (1) with its consequences, and Theorem 9 (1), Theorem 1 (1)–(2),
-Theorem 3 and Corollary 5 with high probability; Theorem 6, Lemma 18 and Theorem 28, with
-Theorems 9 (4) and 1 (4); the examples of §1, Claim 30 and Question 29; the deterministic steps of
+Theorem 3 and Corollary 5 with high probability; Theorem 6, Lemma 18, Corollary 19 and
+Theorem 28, with Theorems 9 (4) and 1 (4); the examples of §1, with `|Z(C₅)|` homeomorphic to the
+Möbius strip and `|Z(K₆ ∖ C₅)|` to `ℝP²`, Claim 30 and Question 29; the deterministic steps of
 Theorem 9 (2) and Theorem 1 (3), and Theorems 22 and 23; Definition 20, Lemmas 21, 24 and 25 and
 Theorem 17, and with them Theorem 9 (2)–(3) and Theorem 1 (3) with high probability; the graph
 `P_d` of two cones over cross-polytope boundaries with adjacent apexes, the nonvanishing of the

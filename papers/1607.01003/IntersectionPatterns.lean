@@ -14,6 +14,10 @@ public import IntersectionPatterns.SchrijverCritical
 public import IntersectionPatterns.Spheres
 public import IntersectionPatterns.CyclicPolytopes
 public import IntersectionPatterns.CyclicIntervals
+public import IntersectionPatterns.ScrewWindows
+public import IntersectionPatterns.FiberSimplex
+public import IntersectionPatterns.SolidTorus
+public import IntersectionPatterns.CyclicIntervalsTorus
 
 /-!
 # Intersection patterns of finite sets and of convex sets

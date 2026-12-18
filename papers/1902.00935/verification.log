@@ -1,12 +1,8 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [9141/9413] Built StiefelBU.ZeroSphere (1.6s)
-✔ [9919/10527] Built StiefelBU.Products (1.8s)
-✔ [12201/12469] Built StiefelBU.Restricted (2.1s)
-✔ [12494/12500] Built StiefelBU.Stiefel (2.3s)
-✔ [12496/12500] Built StiefelBU.Degree (2.9s)
-✔ [12498/12500] Built StiefelBU (1.9s)
-Build completed successfully (12500 jobs).
+✔ [12554/12558] Built StiefelBU.Codimension (2.4s)
+✔ [12556/12558] Built StiefelBU (1.1s)
+Build completed successfully (12558 jobs).
 Declarations and transitive axioms
 StiefelBU.lemma_2_4.{u_1} {k : ℕ} {ι : Type u_1} [Fintype ι] (n : Fin k → ℕ) (χ : ι → Finset (Fin k))
   (_hdim : Fintype.card ι = ∑ i, n i) (h : TopComb.Products.ramosParity n χ = 1)
@@ -241,14 +237,222 @@ StiefelBU.lemma_2_1_B_localDegrees {k N : ℕ} (n : Fin k → ℕ) [Nontrivial (
   (hfin : {x | x ∈ TopComb.Products.closedBset n ∧ F x = 0}.Finite) :
   (TopComb.Products.boundaryDegreeMap n L F hF hne).sphereDegree =
     ∑ x ∈ hfin.toFinset, TopComb.brouwerLocalIndex ⋯ ⋯ (TopComb.Products.projectionB n x)
+StiefelBU.lemma_2_1_boundaryClass {W M E V : Type} [TopologicalSpace W] [T2Space W] [CompactSpace W]
+  [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {m : ℕ} [Fact (Module.finrank ℝ V = m + 1 + 1)]
+  {ι : M → W} (o : TauCeti.HomologicalOrientation M E (m + 1 + 1)) (hE : Module.finrank ℝ E = m + 1 + 1)
+  (hι : Topology.IsOpenEmbedding ι) (hcol : TauCeti.IsCollared Subtype.val)
+  (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1)) (f : C(W, V)) (hf : ∀ z ∈ (Set.range ι)ᶜ, f z ≠ 0)
+  (hfin : (⇑f ⁻¹' {0}).Finite) :
+  (CategoryTheory.ConcreteCategory.hom
+        (((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) (m + 1)).obj TopComb.BoundaryDegree.Rℤ).map
+          (TopCat.ofHom (TopComb.BoundaryDegree.boundaryMap ι f hf))))
+      (TopComb.BoundaryDegree.boundaryClass o hE hι hcol) =
+    (∑ x ∈ ⋯.toFinset, o.localIndex oV (f.comp { toFun := ι, continuous_toFun := ⋯ }) x) •
+      TopComb.BoundaryDegree.sphereClass oV
+StiefelBU.lemma_2_1_manifold {W M E G V : Type} [TopologicalSpace W] [T2Space W] [CompactSpace W] [TopologicalSpace M]
+  [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] [NormedAddCommGroup G]
+  [NormedSpace ℝ G] [FiniteDimensional ℝ G] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  {m : ℕ} [Fact (Module.finrank ℝ V = m + 1 + 1)] {ι : M → W} (o : TauCeti.HomologicalOrientation M E (m + 1 + 1))
+  (hE : Module.finrank ℝ E = m + 1 + 1) (hι : Topology.IsOpenEmbedding ι) (hcol : TauCeti.IsCollared Subtype.val)
+  [ChartedSpace G ↑(Set.range ι)ᶜ] (oB : TauCeti.HomologicalOrientation (↑(Set.range ι)ᶜ) G (m + 1))
+  (hG : Module.finrank ℝ G = m + 1)
+  (hB :
+    ∀ (z : ↑(Set.range ι)ᶜ),
+      ↑(oB z) =
+        (TauCeti.singularHomologyToLocalHomology TopComb.BoundaryDegree.Rℤ z (m + 1))
+          (TopComb.BoundaryDegree.boundaryClass o hE hι hcol))
+  (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1))
+  (oS : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1))
+  (hS : oS.fundamentalClass ⋯ = TopComb.BoundaryDegree.sphereClass oV) (f : C(W, V))
+  (hf : ∀ z ∈ (Set.range ι)ᶜ, f z ≠ 0) (hfin : (⇑f ⁻¹' {0}).Finite) :
+  oB.degree oS hG (TopComb.BoundaryDegree.boundaryMap ι f hf) =
+    ∑ x ∈ ⋯.toFinset, o.localIndex oV (f.comp { toFun := ι, continuous_toFun := ⋯ }) x
+StiefelBU.lemma_2_1_boundaryOrientation {W M E G : Type} [TopologicalSpace W] [T2Space W] [CompactSpace W]
+  [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] {m : ℕ} {ι : M → W}
+  (o : TauCeti.HomologicalOrientation M E (m + 1 + 1)) (hE : Module.finrank ℝ E = m + 1 + 1)
+  (hι : Topology.IsOpenEmbedding ι) (hcol : TauCeti.IsCollared Subtype.val) [ChartedSpace G ↑(Set.range ι)ᶜ] :
+  ∃ oB,
+    ∀ (z : ↑(Set.range ι)ᶜ),
+      ↑(oB z) =
+        (TauCeti.singularHomologyToLocalHomology TopComb.BoundaryDegree.Rℤ z (m + 1))
+          (TopComb.BoundaryDegree.boundaryClass o hE hι hcol)
+StiefelBU.lemma_2_1_sphereOrientation {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  {m : ℕ} [Fact (Module.finrank ℝ V = m + 1 + 1)] (hm : 1 ≤ m) (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1)) :
+  ∃ oS, oS.fundamentalClass ⋯ = TopComb.BoundaryDegree.sphereClass oV
+StiefelBU.isRegularLevel_gramMap (k n : ℕ) :
+  TopComb.Manifold.IsRegularLevel (StiefelBU.gramMap k n) (StiefelBU.gramTarget k)
+StiefelBU.isRegularLevel_restrictedMap (k n : ℕ) :
+  TopComb.Manifold.IsRegularLevel (StiefelBU.restrictedMap k n) (StiefelBU.restrictedTarget k n)
+StiefelBU.finrank_sub_gramIndex (k n : ℕ) :
+  Module.finrank ℝ (StiefelBU.FrameSpace k n) - Module.finrank ℝ (EuclideanSpace ℝ (StiefelBU.GramIndex k)) =
+    k * n - (k + 1).choose 2
+StiefelBU.finrank_sub_restrictedIndex {k n : ℕ} (hk : k ≤ n) :
+  Module.finrank ℝ (StiefelBU.FrameSpace k n) -
+      Module.finrank ℝ (EuclideanSpace ℝ (StiefelBU.GramIndex k ⊕ StiefelBU.VanishIndex k n)) =
+    k * (n - k)
+StiefelBU.restricted_dim_add_choose {k n : ℕ} (hk : k ≤ n) : k * (n - k) + k.choose 2 = k * n - (k + 1).choose 2
+StiefelBU.contMDiff_restrictedInclusion (k n : ℕ) {dV dM : ℕ}
+  (hdV : Module.finrank ℝ (StiefelBU.FrameSpace k n) - Module.finrank ℝ (EuclideanSpace ℝ (StiefelBU.GramIndex k)) = dV)
+  (hdM :
+    Module.finrank ℝ (StiefelBU.FrameSpace k n) -
+        Module.finrank ℝ (EuclideanSpace ℝ (StiefelBU.GramIndex k ⊕ StiefelBU.VanishIndex k n)) =
+      dM) :
+  ContMDiff (modelWithCornersSelf ℝ (Fin dM → ℝ)) (modelWithCornersSelf ℝ (Fin dV → ℝ)) (↑⊤)
+    (StiefelBU.restrictedInclusion k n)
+StiefelBU.injective_mfderiv_restrictedInclusion (k n : ℕ) {dV dM : ℕ}
+  (hdV : Module.finrank ℝ (StiefelBU.FrameSpace k n) - Module.finrank ℝ (EuclideanSpace ℝ (StiefelBU.GramIndex k)) = dV)
+  (hdM :
+    Module.finrank ℝ (StiefelBU.FrameSpace k n) -
+        Module.finrank ℝ (EuclideanSpace ℝ (StiefelBU.GramIndex k ⊕ StiefelBU.VanishIndex k n)) =
+      dM)
+  (z : ↑{x | StiefelBU.restrictedMap k n x = StiefelBU.restrictedTarget k n}) :
+  Function.Injective ⇑(mfderiv% (StiefelBU.restrictedInclusion k n) z)
+StiefelBU.isEmbedding_restrictedInclusion (k n : ℕ) : Topology.IsEmbedding (StiefelBU.restrictedInclusion k n)
+StiefelBU.stiefelHomeomorph (k n : ℕ) :
+  TopComb.Z2.Stiefel k n ≃ₜ ↑{x | StiefelBU.gramMap k n x = StiefelBU.gramTarget k}
+StiefelBU.restrictedHomeomorph (k n : ℕ) :
+  StiefelBU.RestrictedFrame k n ≃ₜ ↑{x | StiefelBU.restrictedMap k n x = StiefelBU.restrictedTarget k n}
+StiefelBU.mem_restrictedFrameSet_iff {k n : ℕ} (f : TopComb.Z2.Stiefel k n) :
+  f ∈ StiefelBU.restrictedFrameSet k n ↔
+    StiefelBU.restrictedMap k n ↑((StiefelBU.stiefelHomeomorph k n) f) = StiefelBU.restrictedTarget k n
+StiefelBU.restrictedInclusion_restrictedHomeomorph {k n : ℕ} (f : StiefelBU.RestrictedFrame k n) :
+  StiefelBU.restrictedInclusion k n ((StiefelBU.restrictedHomeomorph k n) f) = (StiefelBU.stiefelHomeomorph k n) ↑f
+StiefelBU.restricted_submanifold_codimension {k n : ℕ} (hk : k ≤ n) :
+  k * (n - k) + k.choose 2 = k * n - (k + 1).choose 2 ∧
+    Topology.IsEmbedding (StiefelBU.restrictedInclusion k n) ∧
+      ContMDiff (modelWithCornersSelf ℝ (Fin (k * (n - k)) → ℝ))
+          (modelWithCornersSelf ℝ (Fin (k * n - (k + 1).choose 2) → ℝ)) (↑⊤) (StiefelBU.restrictedInclusion k n) ∧
+        ∀ (z : ↑{x | StiefelBU.restrictedMap k n x = StiefelBU.restrictedTarget k n}),
+          Function.Injective ⇑(mfderiv% (StiefelBU.restrictedInclusion k n) z)
 Replaying the paper's modules through Lean's kernel
+replaying StiefelBU.Codimension
 replaying StiefelBU.Degree
+replaying StiefelBU.Manifold
 replaying StiefelBU.Products
 replaying StiefelBU.Restricted
 replaying StiefelBU.Stiefel
 replaying StiefelBU.ZeroSphere
-Build completed successfully (12484 jobs).
+Build completed successfully (12536 jobs).
 Library declarations and transitive axioms
+TopComb.BoundaryDegree.eq_zsmul_fundamentalClass_of_isFundamentalClass {B G : Type} [TopologicalSpace B] [T2Space B]
+  [CompactSpace B] [ConnectedSpace B] [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
+  [ChartedSpace G B] {n : ℕ} (oB : TauCeti.HomologicalOrientation B G n) (hB : Module.finrank ℝ G = n)
+  {μ : ↑((TopCat.toSSet.obj ↧B).homology TopComb.BoundaryDegree.Rℤ n)} (hμ : TauCeti.IsFundamentalClass μ) :
+  ∃ u, (u = 1 ∨ u = -1) ∧ μ = u • oB.fundamentalClass hB
+TopComb.BoundaryDegree.radialδ_localOrientation {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] {m : ℕ} [Fact (Module.finrank ℝ V = m + 1 + 1)]
+  (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1))
+  (oS : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1)) :
+  ∃ w,
+    (w = 1 ∨ w = -1) ∧
+      (CategoryTheory.ConcreteCategory.hom (TopComb.BoundaryDegree.radialδ V m)) ↑(oV 0) = w • oS.fundamentalClass ⋯
+TopComb.BoundaryDegree.degree_boundary_eq {X M E G V : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+  [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] {m : ℕ} [Fact (Module.finrank ℝ V = m + 1 + 1)] {ι : M → X}
+  (o : TauCeti.HomologicalOrientation M E (m + 1 + 1)) (hE : Module.finrank ℝ E = m + 1 + 1)
+  (hι : Topology.IsOpenEmbedding ι) [ChartedSpace G ↑(Set.range ι)ᶜ] [ConnectedSpace ↑(Set.range ι)ᶜ]
+  (hf : TauCeti.IsCollared Subtype.val) (oB : TauCeti.HomologicalOrientation (↑(Set.range ι)ᶜ) G (m + 1))
+  (hG : Module.finrank ℝ G = m + 1) (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1))
+  (oS : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1)) :
+  ∃ ε,
+    (ε = 1 ∨ ε = -1) ∧
+      ∀ (φ : C(X, V)) (hφ : ∀ z ∈ (Set.range ι)ᶜ, φ z ≠ 0),
+        oB.degree oS hG (TopComb.BoundaryDegree.boundaryMap ι φ hφ) =
+          ε * o.localDegree oV hE (φ.comp { toFun := ι, continuous_toFun := ⋯ }) 0
+TopComb.BoundaryDegree.exists_orientation_of_isFundamentalClass {B G : Type} [TopologicalSpace B] [T2Space B]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [ChartedSpace G B] {n : ℕ}
+  {μ : ↑((TopCat.toSSet.obj ↧B).homology TopComb.BoundaryDegree.Rℤ n)} (hμ : TauCeti.IsFundamentalClass μ) :
+  ∃ oB, ∀ (x : B), ↑(oB x) = (TauCeti.singularHomologyToLocalHomology TopComb.BoundaryDegree.Rℤ x n) μ
+TopComb.BoundaryDegree.exists_orientation_fundamentalClass_eq {B G : Type} [TopologicalSpace B] [T2Space B]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [ChartedSpace G B] {n : ℕ} [CompactSpace B]
+  (hG : Module.finrank ℝ G = n) {μ : ↑((TopCat.toSSet.obj ↧B).homology TopComb.BoundaryDegree.Rℤ n)}
+  (hμ : TauCeti.IsFundamentalClass μ) : ∃ oB, oB.fundamentalClass hG = μ
+TopComb.BoundaryDegree.isFundamentalClass_boundaryClass {X M E : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+  [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
+  {m : ℕ} {ι : M → X} (o : TauCeti.HomologicalOrientation M E (m + 1 + 1)) (hE : Module.finrank ℝ E = m + 1 + 1)
+  (hι : Topology.IsOpenEmbedding ι) (hf : TauCeti.IsCollared Subtype.val) :
+  TauCeti.IsFundamentalClass (TopComb.BoundaryDegree.boundaryClass o hE hι hf)
+TopComb.BoundaryDegree.map_boundaryClass_eq {X M E V : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+  [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {m : ℕ} {ι : M → X}
+  (o : TauCeti.HomologicalOrientation M E (m + 1 + 1)) (hE : Module.finrank ℝ E = m + 1 + 1)
+  (hι : Topology.IsOpenEmbedding ι) (hf : TauCeti.IsCollared Subtype.val)
+  (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1)) (φ : C(X, V)) (hφ : ∀ z ∈ (Set.range ι)ᶜ, φ z ≠ 0) :
+  (CategoryTheory.ConcreteCategory.hom
+        (((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) (m + 1)).obj TopComb.BoundaryDegree.Rℤ).map
+          (TopCat.ofHom (TopComb.BoundaryDegree.boundaryMap ι φ hφ))))
+      (TopComb.BoundaryDegree.boundaryClass o hE hι hf) =
+    o.localDegree oV hE (φ.comp { toFun := ι, continuous_toFun := ⋯ }) 0 • TopComb.BoundaryDegree.sphereClass oV
+TopComb.BoundaryDegree.map_boundaryClass_eq_sum_localIndex {X M E V : Type} [TopologicalSpace X] [T2Space X]
+  [CompactSpace X] [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [ChartedSpace E M] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {m : ℕ}
+  [Fact (Module.finrank ℝ V = m + 1 + 1)] {ι : M → X} (o : TauCeti.HomologicalOrientation M E (m + 1 + 1))
+  (hE : Module.finrank ℝ E = m + 1 + 1) (hι : Topology.IsOpenEmbedding ι) (hf : TauCeti.IsCollared Subtype.val)
+  (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1)) (φ : C(X, V)) (hφ : ∀ z ∈ (Set.range ι)ᶜ, φ z ≠ 0)
+  (hfin : (⇑(φ.comp { toFun := ι, continuous_toFun := ⋯ }) ⁻¹' {0}).Finite) :
+  (CategoryTheory.ConcreteCategory.hom
+        (((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) (m + 1)).obj TopComb.BoundaryDegree.Rℤ).map
+          (TopCat.ofHom (TopComb.BoundaryDegree.boundaryMap ι φ hφ))))
+      (TopComb.BoundaryDegree.boundaryClass o hE hι hf) =
+    (∑ x ∈ hfin.toFinset, o.localIndex oV (φ.comp { toFun := ι, continuous_toFun := ⋯ }) x) •
+      TopComb.BoundaryDegree.sphereClass oV
+TopComb.BoundaryDegree.exists_orientation_fundamentalClass_eq_sphereClass {V : Type} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {m : ℕ} [Fact (Module.finrank ℝ V = m + 1 + 1)]
+  (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1))
+  (oS : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1)) :
+  ∃ oS', oS'.fundamentalClass ⋯ = TopComb.BoundaryDegree.sphereClass oV
+TopComb.BoundaryDegree.exists_boundaryOrientation {X M E G : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+  [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] {m : ℕ} {ι : M → X}
+  (o : TauCeti.HomologicalOrientation M E (m + 1 + 1)) (hE : Module.finrank ℝ E = m + 1 + 1)
+  (hι : Topology.IsOpenEmbedding ι) (hf : TauCeti.IsCollared Subtype.val) [ChartedSpace G ↑(Set.range ι)ᶜ] :
+  ∃ oB,
+    ∀ (z : ↑(Set.range ι)ᶜ),
+      ↑(oB z) =
+        (TauCeti.singularHomologyToLocalHomology TopComb.BoundaryDegree.Rℤ z (m + 1))
+          (TopComb.BoundaryDegree.boundaryClass o hE hι hf)
+TopComb.BoundaryDegree.degree_boundary_eq_sum_localIndex {X M E G V : Type} [TopologicalSpace X] [T2Space X]
+  [CompactSpace X] [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [ChartedSpace E M] [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {m : ℕ} [Fact (Module.finrank ℝ V = m + 1 + 1)] {ι : M → X}
+  (o : TauCeti.HomologicalOrientation M E (m + 1 + 1)) (hE : Module.finrank ℝ E = m + 1 + 1)
+  (hι : Topology.IsOpenEmbedding ι) (hf : TauCeti.IsCollared Subtype.val) [ChartedSpace G ↑(Set.range ι)ᶜ]
+  (oB : TauCeti.HomologicalOrientation (↑(Set.range ι)ᶜ) G (m + 1)) (hG : Module.finrank ℝ G = m + 1)
+  (hB :
+    ∀ (z : ↑(Set.range ι)ᶜ),
+      ↑(oB z) =
+        (TauCeti.singularHomologyToLocalHomology TopComb.BoundaryDegree.Rℤ z (m + 1))
+          (TopComb.BoundaryDegree.boundaryClass o hE hι hf))
+  (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1))
+  (oS : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1))
+  (hS : oS.fundamentalClass ⋯ = TopComb.BoundaryDegree.sphereClass oV) (φ : C(X, V))
+  (hφ : ∀ z ∈ (Set.range ι)ᶜ, φ z ≠ 0) (hfin : (⇑(φ.comp { toFun := ι, continuous_toFun := ⋯ }) ⁻¹' {0}).Finite) :
+  oB.degree oS hG (TopComb.BoundaryDegree.boundaryMap ι φ hφ) =
+    ∑ x ∈ hfin.toFinset, o.localIndex oV (φ.comp { toFun := ι, continuous_toFun := ⋯ }) x
+TopComb.BallSphereDegree.nonempty_orientation_ballSphereInt {n : ℕ} (hn : 2 ≤ n) :
+  Nonempty
+    (TauCeti.HomologicalOrientation (TopComb.BallSphereDegree.BallSphereInt n)
+      (TopComb.BallSphereDegree.BallSphereModel n) (n + 1 + n))
+TopComb.BallSphereDegree.isCollared_ballSphere (n : ℕ) : TauCeti.IsCollared Subtype.val
+TopComb.BallSphereDegree.degree_ballSphere_eq {n : ℕ} {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] {m : ℕ} [Fact (Module.finrank ℝ V = m + 1 + 1)]
+  (o :
+    TauCeti.HomologicalOrientation (TopComb.BallSphereDegree.BallSphereInt n)
+      (TopComb.BallSphereDegree.BallSphereModel n) (m + 1 + 1))
+  (hE : Module.finrank ℝ (TopComb.BallSphereDegree.BallSphereModel n) = m + 1 + 1)
+  (oY : TauCeti.HomologicalOrientation (Fin 2 → TopComb.Examples.Sphere n) (Fin 2 → EuclideanSpace ℝ (Fin n)) (m + 1))
+  (hY : Module.finrank ℝ (Fin 2 → EuclideanSpace ℝ (Fin n)) = m + 1)
+  (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1))
+  (oS : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1)) :
+  ∃ ε,
+    (ε = 1 ∨ ε = -1) ∧
+      ∀ (φ : C(TopComb.BallSphereDegree.BallSphere n, V))
+        (hφ : ∀ (x : TopComb.BallSphereDegree.BallSphere n), ‖↑x.1‖ = 1 → φ x ≠ 0),
+        oY.degree oS hY (TopComb.BallSphereDegree.bdryMap φ hφ) =
+          ε * o.localDegree oV hE (φ.comp { toFun := TopComb.BallSphereDegree.ballSphereι n, continuous_toFun := ⋯ }) 0
 TopComb.Products.ramosParity_reindex.{u_1, u_2} {k : ℕ} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
   (n : Fin k → ℕ) (χ : ι → Finset (Fin k)) (e : κ ≃ ι) :
   TopComb.Products.ramosParity n (χ ∘ ⇑e) = TopComb.Products.ramosParity n χ
@@ -474,7 +678,35 @@ TopComb.Products.zeros_closedBset_eq_Bset {k N : ℕ} (n : Fin k → ℕ)
   (F : TopComb.Products.SphereProduct n → EuclideanSpace ℝ (Fin N))
   (hne : ∀ x ∈ TopComb.Products.boundaryBset n, F x ≠ 0) :
   {x | x ∈ TopComb.Products.closedBset n ∧ F x = 0} = {x | x ∈ TopComb.Products.Bset n ∧ F x = 0}
+TopComb.Manifold.IsRegularLevel.hasStrictFDerivAt.{u_1, u_2} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] {Φ : V → F} {c : F} (h : TopComb.Manifold.IsRegularLevel Φ c)
+  (x : V) : HasStrictFDerivAt Φ (fderiv ℝ Φ x) x
+TopComb.Manifold.IsRegularLevel.index_eq.{u_1, u_2} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] {Φ : V → F} {c : F}
+  (h : TopComb.Manifold.IsRegularLevel Φ c) {n : ℕ} (hn : Module.finrank ℝ V - Module.finrank ℝ F = n) {x : V}
+  (hx : Φ x = c) : (fderiv ℝ Φ x).index = ↑n
+TopComb.Manifold.IsRegularLevel.isManifold.{u_1, u_2} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {Φ : V → F}
+  {c : F} (h : TopComb.Manifold.IsRegularLevel Φ c) (n : ℕ) (hn : Module.finrank ℝ V - Module.finrank ℝ F = n) :
+  IsManifold (modelWithCornersSelf ℝ (Fin n → ℝ)) ↑⊤ ↑{x | Φ x = c}
+TopComb.Manifold.IsRegularLevel.contMDiff_coe.{u_1, u_2} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {Φ : V → F}
+  {c : F} (h : TopComb.Manifold.IsRegularLevel Φ c) (n : ℕ) (hn : Module.finrank ℝ V - Module.finrank ℝ F = n) :
+  ContMDiff (modelWithCornersSelf ℝ (Fin n → ℝ)) (modelWithCornersSelf ℝ V) (↑⊤) Subtype.val
+TopComb.Manifold.IsRegularLevel.contMDiff_codRestrict.{u_1, u_2, u_3, u_4, u_5} {V : Type u_1} [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [FiniteDimensional ℝ V] {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] {Φ : V → F} {c : F} (h : TopComb.Manifold.IsRegularLevel Φ c) (n : ℕ)
+  (hn : Module.finrank ℝ V - Module.finrank ℝ F = n) {E' : Type u_3} {H : Type u_4} {M : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H] {I : ModelWithCorners ℝ E' H} [TopologicalSpace M]
+  [ChartedSpace H M] {m : WithTop ℕ∞} {g : M → V} (hg : ContMDiff I (modelWithCornersSelf ℝ V) m g)
+  (hgc : ∀ (y : M), Φ (g y) = c) : ContMDiff I (modelWithCornersSelf ℝ (Fin n → ℝ)) m fun y => ⟨g y, ⋯⟩
+TopComb.Manifold.IsRegularLevel.injective_tangentMap_and_range.{u_1, u_2} {V : Type u_1} [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [FiniteDimensional ℝ V] {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] {Φ : V → F} {c : F} (h : TopComb.Manifold.IsRegularLevel Φ c) (n : ℕ)
+  (hn : Module.finrank ℝ V - Module.finrank ℝ F = n) (z : ↑{x | Φ x = c}) :
+  Function.Injective ⇑(h.tangentMap n hn z) ∧ (↑(h.tangentMap n hn z)).range = (↑(fderiv ℝ Φ ↑z)).ker
 Replaying the library modules through Lean's kernel
+replaying TopComb.Index.BoundaryDegree
 replaying TopComb.Index.Hyperoctahedral.Avoid
 replaying TopComb.Index.Hyperoctahedral.Collar
 replaying TopComb.Index.Products.Ramos
@@ -489,6 +721,8 @@ replaying TopComb.Index.Products.RamosReferenceDegree
 replaying TopComb.Index.Products.RamosReferenceRegular
 replaying TopComb.Index.Products.SphereStrata
 replaying TopComb.Index.Products.StiefelExtension
+replaying TopComb.Index.SphereDegree
+replaying TopComb.Manifold.RegularLevel
 replaying TopComb.Obstruction.LocalIndex
 replaying TopComb.Obstruction.RadialCollar
 Paper verification passed.

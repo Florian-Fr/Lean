@@ -18,6 +18,14 @@ info: 'TopComb.isOpenQuotientMap_balancedProduct_mk' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.isOpenQuotientMap_balancedProduct_mk
 
+#check TopComb.smul_balancedProduct_mk
+/--
+info: 'TopComb.smul_balancedProduct_mk' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.smul_balancedProduct_mk
+
 #check TopComb.balancedProductAssocHomeomorph
 /--
 info: 'TopComb.balancedProductAssocHomeomorph' depends on axioms:

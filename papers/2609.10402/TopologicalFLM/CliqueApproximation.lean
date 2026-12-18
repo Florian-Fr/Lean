@@ -24,7 +24,8 @@ the coindex (`Box.clique_approximation_coindex`), or of any quantity between the
 The reduction keeps the graph and computes `b` from `a`. So an efficient
 `n^{1-ε}`-approximation of `coind |B₀(G)|` or `ind |B₀(G)|` would give an efficient
 `n^{1-ε/2}`-approximation of `ω`, which Zuckerman's theorem rules out unless P = NP.
-Running time and NP-hardness are not formalized.
+The separate `CliqueHardness` module formalizes a polynomial-time promise-gap transfer
+using binary integer thresholds.
 -/
 
 @[expose] public section

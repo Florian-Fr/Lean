@@ -1,6 +1,7 @@
 module
 
 public import TopComb.TransformationGroups.MaximalTori
+public import TopComb.CompactLie.WeylEuler
 public import TauCeti.Geometry.Lie.Subgroup.Weyl.Finite
 
 /-!
@@ -18,7 +19,22 @@ A torus of `G` is TauCeti's `TauCeti.Lie.IsTorus`, a compact connected commutati
 maximal torus is `TauCeti.Lie.IsMaximalTorus`, a torus not properly contained in another torus
 (p. 26). A closed subgroup of a Lie group is a Lie group (p. 23), so these are the toral subgroups
 of the book. The normalizer `N(T)` is `Subgroup.normalizer (T : Set G)`, and "conjugate" means
-`x ↦ g x g⁻¹`, written `MulAut.conj g`.
+`x ↦ g x g⁻¹`, written `MulAut.conj g`. The centralizer `Z(T)` is
+`Subgroup.centralizer (T : Set G)`, and the identity component `N₀(T)` of `N(T)` is
+`connectedComponentIn (N(T) : Set G) 1`.
+
+Proposition 0.6.3 is stated for `G` in `Type`. The Euler characteristic `χ(M) = Σ (-1)ⁱ rank Hᵢ(M)`
+(p. 27) is written as the alternating sum of the dimensions of the singular homology groups with
+rational coefficients, which are finite-dimensional, Mathlib's
+`AlgebraicTopology.singularHomologyFunctor`; the rank of `Hᵢ(M)` is the dimension of `Hᵢ(M; ℚ)` by
+the universal coefficient theorem. The singular homology functor and its coefficients live in the
+universe of the space. `N(T)/T` is the quotient
+`Subgroup.normalizer (T : Set G) ⧸ T.subgroupOf (Subgroup.normalizer (T : Set G))`, of order
+`Nat.card`, and the coset spaces `G ⧸ T` and `G ⧸ N(T)` carry the quotient topology. The proof is
+not the one of the book: `χ(G/T) = ord(N(T)/T)` comes from the Morse function `gT ↦ B(Ad g X, X)`
+on `G/T` (`TopComb.isMorse_weylHeight`), whose critical points are the elements of `N(T)/T`, all of
+even index, and `χ(G/N(T)) = 1` from the `ord(N(T)/T)`-sheeted covering `G/T → G/N(T)`
+(`TopComb.isCoveringMap_quotientMapOfLE_normalizer`).
 -/
 
 @[expose] public section
@@ -46,9 +62,12 @@ theorem lemma_0_6_1 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fini
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
-  {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
 
 include I
+
+section Weyl
+
+variable {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
 
 /-- **Corollary 0.6.2** (p. 26). If `T` is a maximal torus of the compact Lie group `G`, then
 `N(T)/T` (the Weyl group) is finite. -/
@@ -56,6 +75,65 @@ theorem corollary_0_6_2 [CompactSpace G] {T : Subgroup G} (hT : IsMaximalTorus T
     Finite (Subgroup.normalizer (T : Set G) ⧸ T.subgroupOf (Subgroup.normalizer (T : Set G))) :=
   let _ : T2Space G := I.t2Space_of_lieGroup ∞
   hT.finite_normalizerQuotient I
+
+end Weyl
+
+section Euler
+
+open TauCeti Module
+
+variable {G : Type} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
+
+/-- **Proposition 0.6.3, the torus** (p. 27). If `T` is a maximal torus of the compact Lie group
+`G` and `N = N(T)`, then `χ(G/T) = ord(N/T)`: the rational singular homology of `G/T` is
+finite-dimensional in each degree and `Σ (-1)ⁱ dim Hᵢ(G/T; ℚ) = ord(N/T)`. -/
+theorem proposition_0_6_3_torus [CompactSpace G] {T : Subgroup G} (hT : IsMaximalTorus T) :
+    (∀ i : ℕ, Module.Finite ℚ (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℚ) i).obj
+      (ModuleCat.of ℚ ℚ)).obj (TopCat.of (G ⧸ T)))) ∧
+    ∑ᶠ i : ℕ, (-1 : ℤ) ^ i * finrank ℚ (((AlgebraicTopology.singularHomologyFunctor
+      (ModuleCat.{0} ℚ) i).obj (ModuleCat.of ℚ ℚ)).obj (TopCat.of (G ⧸ T))) =
+      Nat.card (Subgroup.normalizer (T : Set G) ⧸
+        T.subgroupOf (Subgroup.normalizer (T : Set G))) := by
+  have := TopComb.finiteCWType_quotient I (TopComb.isClosed_of_isMaximalTorus I hT)
+  refine ⟨fun i ↦ finite_singularHomology_of_finiteCWType (G ⧸ T) (ModuleCat.of ℚ ℚ) i, ?_⟩
+  rw [← eulerChar_eq_finsum_finrank_singularHomology (G ⧸ T) ℚ]
+  exact TopComb.eulerChar_quotient_maximalTorus I hT
+
+/-- **Proposition 0.6.3, the normalizer** (p. 27). If `T` is a maximal torus of the compact Lie
+group `G` and `N = N(T)`, then `χ(G/N) = 1`: the rational singular homology of `G/N` is
+finite-dimensional in each degree and `Σ (-1)ⁱ dim Hᵢ(G/N; ℚ) = 1`. -/
+theorem proposition_0_6_3_normalizer [CompactSpace G] {T : Subgroup G} (hT : IsMaximalTorus T) :
+    (∀ i : ℕ, Module.Finite ℚ (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℚ) i).obj
+      (ModuleCat.of ℚ ℚ)).obj (TopCat.of (G ⧸ Subgroup.normalizer (T : Set G))))) ∧
+    ∑ᶠ i : ℕ, (-1 : ℤ) ^ i * finrank ℚ (((AlgebraicTopology.singularHomologyFunctor
+      (ModuleCat.{0} ℚ) i).obj (ModuleCat.of ℚ ℚ)).obj
+        (TopCat.of (G ⧸ Subgroup.normalizer (T : Set G)))) = 1 := by
+  have := TopComb.finiteCWType_quotient I (TopComb.isClosed_normalizer_of_isMaximalTorus I hT)
+  refine ⟨fun i ↦ finite_singularHomology_of_finiteCWType (G ⧸ Subgroup.normalizer (T : Set G))
+    (ModuleCat.of ℚ ℚ) i, ?_⟩
+  rw [← eulerChar_eq_finsum_finrank_singularHomology (G ⧸ Subgroup.normalizer (T : Set G)) ℚ]
+  exact TopComb.eulerChar_quotient_normalizer I hT
+
+/-- **Proposition 0.6.3** (p. 27). If `T` is a maximal torus of the compact Lie group `G` and
+`N = N(T)`, then `χ(G/N) = 1` and `χ(G/T) = ord(N/T)`. Here `χ(M) = Σ (-1)ⁱ dim Hᵢ(M; ℚ)`, the
+rational singular homology groups being finite-dimensional
+(`CompactTransformationGroups.proposition_0_6_3_normalizer`,
+`CompactTransformationGroups.proposition_0_6_3_torus`). -/
+theorem proposition_0_6_3 [CompactSpace G] {T : Subgroup G} (hT : IsMaximalTorus T) :
+    ∑ᶠ i : ℕ, (-1 : ℤ) ^ i * finrank ℚ (((AlgebraicTopology.singularHomologyFunctor
+      (ModuleCat.{0} ℚ) i).obj (ModuleCat.of ℚ ℚ)).obj
+        (TopCat.of (G ⧸ Subgroup.normalizer (T : Set G)))) = 1 ∧
+    ∑ᶠ i : ℕ, (-1 : ℤ) ^ i * finrank ℚ (((AlgebraicTopology.singularHomologyFunctor
+      (ModuleCat.{0} ℚ) i).obj (ModuleCat.of ℚ ℚ)).obj (TopCat.of (G ⧸ T))) =
+      Nat.card (Subgroup.normalizer (T : Set G) ⧸
+        T.subgroupOf (Subgroup.normalizer (T : Set G))) :=
+  ⟨(proposition_0_6_3_normalizer I hT).2, (proposition_0_6_3_torus I hT).2⟩
+
+end Euler
+
+section Conjugacy
+
+variable {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
 
 /-- **Theorem 0.6.4** (p. 28). Let `T` be a maximal torus of the compact connected Lie group `G` and
 let `g ∈ G`. Then `k⁻¹ g k ∈ T` for some `k ∈ G`. -/
@@ -96,5 +174,18 @@ theorem corollary_0_6_7 [CompactSpace G] [ConnectedSpace G] {T : Subgroup G} (hT
   obtain ⟨T', hT', hTT', hg'⟩ :=
     TopComb.Lie.IsTorus.exists_isMaximalTorus_le_mem_of_commute I hT hg
   exact ⟨T', hT', hg', hTT'⟩
+
+/-- **Corollary 0.6.8** (p. 29). Let `T` be an arbitrary torus in the compact connected Lie group
+`G`. Then the centralizer `Z(T)` of `T` in `G` is connected and is precisely the identity
+component of `N(T)`. -/
+theorem corollary_0_6_8 [CompactSpace G] [ConnectedSpace G] {T : Subgroup G} (hT : IsTorus T) :
+    IsConnected (Subgroup.centralizer (T : Set G) : Set G) ∧
+      (Subgroup.centralizer (T : Set G) : Set G) =
+        connectedComponentIn (Subgroup.normalizer (T : Set G) : Set G) 1 :=
+  let _ : T2Space G := I.t2Space_of_lieGroup ∞
+  ⟨TopComb.Lie.IsTorus.isConnected_centralizer I hT,
+    TopComb.Lie.IsTorus.centralizer_eq_connectedComponentIn I hT⟩
+
+end Conjugacy
 
 end CompactTransformationGroups

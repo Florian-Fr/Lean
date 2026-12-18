@@ -1,6 +1,7 @@
 module
 
 public import MetricReconstruction.Basic
+public import MetricReconstruction.KarcherEnergy
 public import TopComb.MetricThickening.FiniteMeasure
 public import TopComb.MetricThickening.Continuity
 public import TauCeti.MeasureTheory.Measure.FrechetMean.Basic
@@ -40,14 +41,6 @@ open scoped ContinuousMap
 namespace MetricReconstruction
 
 variable {X : Type*} [MetricSpace X]
-
-/-- The Karcher function `F_μ(y) = Σ λᵢ d(y, xᵢ)²` of a finite law `μ = Σ λᵢ δ_{xᵢ}`. -/
-def karcherFun (μ : FiniteProbability X) (y : X) : ℝ :=
-  μ.linearExt fun x => dist y x ^ 2
-
-theorem karcherFun_nonneg (μ : FiniteProbability X) (y : X) : 0 ≤ karcherFun μ y := by
-  rw [karcherFun, ← FiniteProbability.linearExt_const 0 μ]
-  exact FiniteProbability.linearExt_mono _ fun x _ => sq_nonneg _
 
 section Measure
 

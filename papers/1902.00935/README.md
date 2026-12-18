@@ -5,10 +5,11 @@
 > [arXiv:1902.00935](https://arxiv.org/abs/1902.00935).
 
 Theorem 1.1 and the numbered results of Sections 2–3 are formalized, apart from the cited
-Theorem 2.2 and the general manifold form of Lemma 2.1. Lemma 2.1 is formalized for balls and
-the product of upper hemispheres, and the paper's degree invariant is identified with the
-coefficient of the top monomial in the Euler polynomial over `ZMod 2`. The remaining scope
-is listed under "Not formalized".
+Theorem 2.2. The cited Lemma 2.1 is formalized for compact oriented manifolds with boundary, and
+separately for balls and the product of upper hemispheres. The assertion before Corollary 3.5
+that the restricted frame space is a submanifold of codimension `k.choose 2` of the Stiefel
+manifold is formalized. The paper's degree invariant is identified with the coefficient of the
+top monomial in the Euler polynomial over `ZMod 2`.
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -22,6 +23,8 @@ machine-readable form.
 | Theorem 1.1 | `theorem_1_1`, `theorem_1_1_via_3_3` | [`Stiefel.lean`](StiefelBU/Stiefel.lean) |
 | Lemma 2.1 (Outerelo–Ruiz, cited), balls and hemisphere products | `lemma_2_1`, `lemma_2_1_B` | [`Degree.lean`](StiefelBU/Degree.lean) |
 | Lemma 2.1 (Outerelo–Ruiz, cited), sum of local degrees | `lemma_2_1_localDegrees`, `lemma_2_1_B_localDegrees` | [`Degree.lean`](StiefelBU/Degree.lean) |
+| Lemma 2.1 (Outerelo–Ruiz, cited), compact oriented manifolds with boundary | `lemma_2_1_manifold`, `lemma_2_1_boundaryClass` | [`Manifold.lean`](StiefelBU/Manifold.lean) |
+| Lemma 2.1, boundary and sphere orientations | `lemma_2_1_boundaryOrientation`, `lemma_2_1_sphereOrientation` | [`Manifold.lean`](StiefelBU/Manifold.lean) |
 | Lemma 2.3 | `lemma_2_3` | [`Degree.lean`](StiefelBU/Degree.lean) |
 | Lemma 2.4, zero count | `lemma_2_4_odd_iff` | [`Degree.lean`](StiefelBU/Degree.lean) |
 | Lemma 2.4, zero obstruction | `lemma_2_4` | [`Products.lean`](StiefelBU/Products.lean) |
@@ -38,13 +41,12 @@ machine-readable form.
 | Lemma 3.2 | `lemma_3_2`, `lemma_3_2_degree` | [`Stiefel.lean`](StiefelBU/Stiefel.lean), [`Degree.lean`](StiefelBU/Degree.lean) |
 | Theorem 3.3 | `theorem_3_3`, `theorem_3_3_degree` | [`Stiefel.lean`](StiefelBU/Stiefel.lean), [`Degree.lean`](StiefelBU/Degree.lean) |
 | Example 3.4 | `example_3_4` | [`Stiefel.lean`](StiefelBU/Stiefel.lean) |
+| Assertion before Corollary 3.5: `M ⊆ V_{n,k}` is a submanifold of codimension `k.choose 2` | `restricted_submanifold_codimension`, `isRegularLevel_gramMap`, `isRegularLevel_restrictedMap`, `restrictedHomeomorph`, `stiefelHomeomorph` | [`Codimension.lean`](StiefelBU/Codimension.lean) |
+| Assertion before Corollary 3.5: `M` is `(ℤ/2)^k`-invariant | `restrictedFrameSet_negAt` | [`Restricted.lean`](StiefelBU/Restricted.lean) |
 | Corollary 3.5 | `corollary_3_5` | [`Restricted.lean`](StiefelBU/Restricted.lean) |
 
 **Not formalized:** Theorem 2.2 (Kushkuley–Balanov) is cited background and is not used by these
-proofs. Lemma 2.1 for general compact oriented manifolds with boundary is beyond the ball
-and hemisphere-product scope used here. The assertion before Corollary 3.5 that `M` is a
-submanifold of codimension `k.choose 2` requires differential
-geometry; its carrier, subspace topology, closedness and sign invariance are formalized.
+proofs.
 
 ## Definitions
 
@@ -61,6 +63,13 @@ geometry; its carrier, subspace topology, closedness and sign invariance are for
 | generator acting on a frame | `TopComb.Z2.Stiefel.negAt` | [`Stiefel.lean`](../../lib/TopComb/Index/Products/Stiefel.lean) |
 | characters with two nonzero coordinates | `PairIndex`, `pairChars` | [`Stiefel.lean`](StiefelBU/Stiefel.lean) |
 | restricted frame space `M` | `restrictedFrameSet`, `RestrictedFrame`, `restrictedNegAt` | [`Restricted.lean`](StiefelBU/Restricted.lean) |
+| `k`-tuples of vectors `(ℝⁿ)ᵏ`, Gram map | `FrameSpace`, `gramMap`, `gramTarget` | [`Codimension.lean`](StiefelBU/Codimension.lean) |
+| Gram map with the map `h` of Corollary 3.5 | `restrictedMap`, `restrictedTarget`, `VanishIndex` | [`Codimension.lean`](StiefelBU/Codimension.lean) |
+| inclusion `M → V_{n,k}` of level sets | `restrictedInclusion` | [`Codimension.lean`](StiefelBU/Codimension.lean) |
+| normalized map `f/|f|` on the boundary | `TopComb.BoundaryDegree.boundaryMap` | [`BoundaryDegree.lean`](../../lib/TopComb/Index/BoundaryDegree.lean) |
+| boundary orientation class `∂[W, ∂W]` | `TopComb.BoundaryDegree.boundaryClass` | [`BoundaryDegree.lean`](../../lib/TopComb/Index/BoundaryDegree.lean) |
+| orientation class of the sphere | `TopComb.BoundaryDegree.sphereClass` | [`BoundaryDegree.lean`](../../lib/TopComb/Index/BoundaryDegree.lean) |
+| regular level set | `TopComb.Manifold.IsRegularLevel` | [`RegularLevel.lean`](../../lib/TopComb/Manifold/RegularLevel.lean) |
 
 **Characters and parity.** A character is a finite set of generator indices: membership records
 where that generator acts by `-1`. For `χ : ι → Finset (Fin k)`, `ramosParity` is the coefficient
@@ -92,15 +101,42 @@ target-dimension condition is `N + k.choose 2 = k * m`, the paper's equality wit
 `j` is supported on the first `n - k + j + 1` coordinates. This is the carrier of the paper's
 `M ⊆ S^(n-k) × S^(n-k+1) × ⋯ × S^(n-1)` with its subspace topology.
 
+**Manifolds with boundary.** In `lemma_2_1_manifold` the compact manifold `W` is a compact
+Hausdorff space containing its interior, an oriented `(m + 2)`-manifold `M`, as an open subset
+`ι(M)` whose complement `∂W` is collared and is a manifold of dimension `m + 1`. The relative
+fundamental class `[W, ∂W]` goes to the boundary orientation class `∂[W, ∂W]` under the connecting
+morphism; the hypothesis `hB` says that the orientation of `∂W` is the one it induces, and
+`lemma_2_1_boundaryOrientation` provides it. The sphere `S(V)`, `dim V = m + 2`, is oriented as
+the boundary of the unit ball by `sphereClass`, the radial image of the local orientation of `V`
+at `0`; `lemma_2_1_sphereOrientation` provides this orientation for `m ≥ 1`. Local degrees are
+the local homological indices of `f ∘ ι` at its zeros. `lemma_2_1_boundaryClass` states the same
+identity in homology, `f̂_*∂[W, ∂W] = (∑ local degrees) • sphereClass`, without orientations of
+`∂W` or `S(V)` as manifolds. The boundary may be disconnected.
+
+**Regular level sets.** `FrameSpace k n` is `(ℝⁿ)ᵏ` with its Euclidean inner product. The Stiefel
+manifold is the level set of the Gram map `x ↦ (⟪x_i, x_j⟫)_{i ≤ j}` at the identity matrix, and
+`M` is the level set of the Gram map together with the coordinates `t ≥ n - k + j + 1` of vector
+`j` (the paper's map `h`). Both are regular level sets, so they are `C^∞` manifolds of dimensions
+`k * n - (k + 1).choose 2` and `k * (n - k)`; `stiefelHomeomorph` and `restrictedHomeomorph`
+identify them with `Z2.Stiefel k n` and `RestrictedFrame k n`.
+
 ## Differences from the paper
 
-**Lemma 2.1.** The paper states, for a compact oriented `(n+1)`-manifold `W` with boundary `X`
-and a continuous `f : W → ℝ^{n+1}` with finitely many zeros, none on `X`, that the degree of
-`x ↦ f(x)/|f(x)|` on `X` is the sum of the local degrees of `f` at its zeros. `lemma_2_1` states
-this for `W` a ball of positive radius in a finite-dimensional real normed space (the Brouwer
-degree on the ball equals the degree of the normalized boundary map), and `lemma_2_1_B` for the
-product `B` of upper hemispheres in its ball coordinates. The restriction to balls and the
-hemisphere product is confirmed by the author.
+**Lemma 2.1.** The paper states, for a compact oriented `(n+1)`-manifold `W` with boundary `X` and a
+continuous `f : W → ℝ^{n+1}` with finitely many zeros, none on `X`, that the degree of `x ↦
+f(x)/|f(x)|` on `X` is the sum of the local degrees of `f` at its zeros. `lemma_2_1_manifold`
+assumes `n ≥ 1`. A compact manifold with boundary is given by its oriented interior, an open subset
+whose complement is collared and is a manifold (for topological manifolds with boundary the collar
+exists by Brown's theorem). The orientations of `X` and `Sⁿ` are the boundary orientations, stated
+as hypotheses whose existence is proved for `X` and, for `n ≥ 2`, for `Sⁿ`; for `n = 1`,
+`lemma_2_1_boundaryClass` states the identity in homology. The target is a real inner product space
+`V` of dimension `n + 1`. These readings are confirmed by the author.
+
+**Codimension of `M`.** The paper asserts that `M` is a submanifold of `V_{n,k}` of codimension
+`k.choose 2`. `restricted_submanifold_codimension` assumes `k ≤ n` and states this for the manifold
+structures of `M` and `V_{n,k}` as regular level sets in `(ℝⁿ)ᵏ`: their dimensions differ by
+`k.choose 2`, and the inclusion is a topological embedding and a `C^∞` immersion. These readings are
+confirmed by the author.
 
 **Lemma 2.3.** The paper states that the degree modulo `2` of `f̂ : ∂B → S(V)` is the same for
 all `(ℤ/2)^k`-equivariant maps `f` that have no zero on `∂B` and only isolated zeros. `lemma_2_3`
@@ -147,6 +183,9 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   `RamosDegreeComparison` for hemisphere coordinates, boundary degree, parity independence
   and the degree/coefficient identification;
 * `TopComb.Obstruction.LocalIndex` for the sum of local homological indices;
+* `TopComb.Index.BoundaryDegree` and `TopComb.Index.SphereDegree` for the boundary degree of
+  compact manifolds with boundary, the boundary orientations and sphere orientations;
+* `TopComb.Manifold.RegularLevel` for regular level sets and maps into them;
 * `TopComb.Index.Hyperoctahedral.Avoid`, `Collar`, `TopComb.Obstruction.RadialCollar`,
   `TopComb.Index.Products.SphereStrata`, `RamosDegree.Avoid` and `RamosInvariance` for finite-group
   approximation, small coordinate strata and the pairing of collar pieces;
@@ -158,7 +197,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb.Index.Products.Count`, `Hopf` and `TopComb.Combinatorics.Binary` for choice counts,
   the Borsuk–Ulam theorem and Lucas's parity criterion;
 * Mathlib's polynomial, linear-algebra, Tietze, smooth approximation, Hausdorff-dimension and
-  inverse-function APIs, and TauCeti's degree theory and Stiefel manifold;
+  inverse-function APIs, and TauCeti's degree theory, local and relative fundamental classes,
+  level-set charts and Stiefel manifold;
 * the transitive vendored topology used by the shared library, with attribution in
   [`lib/Vendor/PaperLib/NOTICE`](../../lib/Vendor/PaperLib/NOTICE).
 
@@ -173,6 +213,8 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also runs
+[`lib/Audit/BoundaryDegree.lean`](../../lib/Audit/BoundaryDegree.lean),
+[`lib/Audit/RegularLevel.lean`](../../lib/Audit/RegularLevel.lean),
 [`lib/Audit/Ramos.lean`](../../lib/Audit/Ramos.lean) and
 [`lib/Audit/RamosDegree.lean`](../../lib/Audit/RamosDegree.lean) and replays the shared library
 modules it uses. [`verification.log`](verification.log) is the output of a run.
@@ -181,13 +223,15 @@ modules it uses. [`verification.log`](verification.log) is the output of a run.
 
 ```
 StiefelBU/Products.lean    parity recursion and sphere-product consequences
-StiefelBU/ZeroSphere.lean maps with a zero-dimensional sphere factor
-StiefelBU/Stiefel.lean    Stiefel zero theorems and the power-of-two example
-StiefelBU/Restricted.lean restricted frames and Corollary 3.5
-StiefelBU/Degree.lean     boundary degree, invariant comparison and degree consequences
-Audit.lean               statements and axiom checks
-scripts/verify.sh        verification of this package
-verification.log         output of a run of scripts/verify.sh
+StiefelBU/ZeroSphere.lean  maps with a zero-dimensional sphere factor
+StiefelBU/Stiefel.lean     Stiefel zero theorems and the power-of-two example
+StiefelBU/Restricted.lean  restricted frames and Corollary 3.5
+StiefelBU/Degree.lean      boundary degree, invariant comparison and degree consequences
+StiefelBU/Manifold.lean    Lemma 2.1 for compact oriented manifolds with boundary
+StiefelBU/Codimension.lean the restricted frames as a submanifold of codimension k.choose 2
+Audit.lean                 statements and axiom checks
+scripts/verify.sh          verification of this package
+verification.log           output of a run of scripts/verify.sh
 ```
 
 ## License and authorship

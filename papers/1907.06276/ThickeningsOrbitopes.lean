@@ -20,6 +20,7 @@ public import ThickeningsOrbitopes.CircleConjecture
 public import ThickeningsOrbitopes.SphereRetract
 public import ThickeningsOrbitopes.HomotopyType
 public import ThickeningsOrbitopes.CaseTwo
+public import ThickeningsOrbitopes.GeneralCase
 public import ThickeningsOrbitopes.Proposition28
 public import ThickeningsOrbitopes.Proposition30
 

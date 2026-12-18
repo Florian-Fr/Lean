@@ -13,6 +13,9 @@ lake env lean --version
 lake --wfail build MetricReconstruction
 echo "Declarations and transitive axioms"
 lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true AuditKarcherEnergy.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true AuditKarcher.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true AuditKarcherRiemannian.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `MetricReconstruction` only re-exports imports and has no declarations of its own, so it is
@@ -35,6 +38,8 @@ shared_modules=(
   TopComb.MetricThickening.WeightMoves
   TopComb.MetricThickening.SphereMean
   TopComb.MetricThickening.SphereSmall
+  TopComb.Riemannian.KarcherMidpoint
+  TopComb.Riemannian.KarcherComparison
   TopComb.Spaces.QuotientJoinTopology
   TopComb.Spaces.SphereJoin
 )
@@ -49,6 +54,8 @@ echo "Shared declarations and transitive axioms (SphereSmall audit)"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SphereSmall.lean
 echo "Shared declarations and transitive axioms (SphereJoin audit)"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/SphereJoin.lean
+echo "Shared declarations and transitive axioms (KarcherComparison audit)"
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/KarcherComparison.lean
 echo "Replaying the shared modules through Lean's kernel"
 printf '%s\n' "${shared_modules[@]}" |
   lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v

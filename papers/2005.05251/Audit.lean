@@ -13,6 +13,10 @@ The definitions of the package, its results, and the library results it cites fo
 #check BeyondPrimePowers.joinCoords
 #check BeyondPrimePowers.DiagonalProperty
 #check BeyondPrimePowers.Theorem11
+#check BeyondPrimePowers.graphSkeleton
+#check BeyondPrimePowers.threeCycle
+#check BeyondPrimePowers.Surrounds
+#check BeyondPrimePowers.Corollary12
 #check BeyondPrimePowers.Conjecture_6_3
 #check BeyondPrimePowers.IsKnownCase
 #check BeyondPrimePowers.linStablePre
@@ -257,3 +261,271 @@ info: 'TopComb.exists_imagesMeet_of_cyclic' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.exists_imagesMeet_of_cyclic
+
+/-! ## Winding numbers for the planar drawing -/
+
+#check BeyondPrimePowers.Birch.Drawing.isSimpleLoop_triangle
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.isSimpleLoop_triangle' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.isSimpleLoop_triangle
+
+#check BeyondPrimePowers.Birch.Drawing.dense_compl_trace
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.dense_compl_trace' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.dense_compl_trace
+
+#check BeyondPrimePowers.Birch.Drawing.triangleIndex_eq_winding
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.triangleIndex_eq_winding' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.triangleIndex_eq_winding
+
+#check BeyondPrimePowers.Birch.Drawing.triangleIndex_bound
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.triangleIndex_bound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.triangleIndex_bound
+
+#check BeyondPrimePowers.Birch.Drawing.triangleIndex_odd_iff
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.triangleIndex_odd_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.triangleIndex_odd_iff
+
+#check BeyondPrimePowers.Birch.Drawing.vertexTransport_square
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.vertexTransport_square' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.vertexTransport_square
+
+#check BeyondPrimePowers.Birch.Drawing.no_link_fiveCycle
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.no_link_fiveCycle' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.no_link_fiveCycle
+
+/-! ## Triangle packings and component labels -/
+
+#check BeyondPrimePowers.Birch.TriangleConfig.hasChoice
+/--
+info: 'BeyondPrimePowers.Birch.TriangleConfig.hasChoice' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.TriangleConfig.hasChoice
+
+#check BeyondPrimePowers.Birch.EdgeLabel.choose_triangle_edge
+/--
+info: 'BeyondPrimePowers.Birch.EdgeLabel.choose_triangle_edge' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.EdgeLabel.choose_triangle_edge
+
+#check BeyondPrimePowers.Birch.EdgeLabel.exists_matchingFrame
+/--
+info: 'BeyondPrimePowers.Birch.EdgeLabel.exists_matchingFrame' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.EdgeLabel.exists_matchingFrame
+
+#check BeyondPrimePowers.Birch.Optimal.covered_subset
+/--
+info: 'BeyondPrimePowers.Birch.Optimal.covered_subset' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Optimal.covered_subset
+
+#check BeyondPrimePowers.Birch.Optimal.internal_label_zero
+/--
+info: 'BeyondPrimePowers.Birch.Optimal.internal_label_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Optimal.internal_label_zero
+
+#check BeyondPrimePowers.Birch.Optimal.end_tip_zero
+/--
+info: 'BeyondPrimePowers.Birch.Optimal.end_tip_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Optimal.end_tip_zero
+
+#check BeyondPrimePowers.Birch.MatchingFrame.exists_larger_oddPacking
+/--
+info: 'BeyondPrimePowers.Birch.MatchingFrame.exists_larger_oddPacking' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.MatchingFrame.exists_larger_oddPacking
+
+#check BeyondPrimePowers.Birch.EdgeLabel.exists_switch_no_matching
+/--
+info: 'BeyondPrimePowers.Birch.EdgeLabel.exists_switch_no_matching' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.EdgeLabel.exists_switch_no_matching
+
+#check BeyondPrimePowers.Birch.EdgeLabel.exists_componentLabels
+/--
+info: 'BeyondPrimePowers.Birch.EdgeLabel.exists_componentLabels' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.EdgeLabel.exists_componentLabels
+
+#check BeyondPrimePowers.Birch.ComponentLabels.deficit_on
+/--
+info: 'BeyondPrimePowers.Birch.ComponentLabels.deficit_on' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.ComponentLabels.deficit_on
+
+#check BeyondPrimePowers.Birch.ComponentLabels.card_fiber_le
+/--
+info: 'BeyondPrimePowers.Birch.ComponentLabels.card_fiber_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.ComponentLabels.card_fiber_le
+
+#check BeyondPrimePowers.Birch.Drawing.exists_viewpoint_labels
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.exists_viewpoint_labels' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.exists_viewpoint_labels
+
+#check BeyondPrimePowers.Birch.exists_majority_color
+/--
+info: 'BeyondPrimePowers.Birch.exists_majority_color' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.exists_majority_color
+
+#check BeyondPrimePowers.Birch.Drawing.exists_localRegion_ball
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.exists_localRegion_ball' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.exists_localRegion_ball
+
+#check BeyondPrimePowers.Birch.Drawing.Viewpoint.exists_pathBit_majority
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.Viewpoint.exists_pathBit_majority' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.Viewpoint.exists_pathBit_majority
+
+#check BeyondPrimePowers.Birch.Drawing.Viewpoint.majorityBit_cycle
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.Viewpoint.majorityBit_cycle' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.Viewpoint.majorityBit_cycle
+
+#check BeyondPrimePowers.Birch.Drawing.Viewpoint.majorityBit_eq_of_convex
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.Viewpoint.majorityBit_eq_of_convex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.Viewpoint.majorityBit_eq_of_convex
+
+#check BeyondPrimePowers.Birch.Drawing.Viewpoint.chordBit_cell
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.Viewpoint.chordBit_cell' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.Viewpoint.chordBit_cell
+
+#check BeyondPrimePowers.Birch.grid_boundary_sum_eq_zero
+/--
+info: 'BeyondPrimePowers.Birch.grid_boundary_sum_eq_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.grid_boundary_sum_eq_zero
+
+#check BeyondPrimePowers.Birch.Drawing.exists_diskMesh
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.exists_diskMesh' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.exists_diskMesh
+
+#check BeyondPrimePowers.Birch.Drawing.exists_mesh_boundary_sum_eq_zero
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.exists_mesh_boundary_sum_eq_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.exists_mesh_boundary_sum_eq_zero
+
+#check BeyondPrimePowers.Birch.angleChange_movingDirection_polarBoundary
+/--
+info: 'BeyondPrimePowers.Birch.angleChange_movingDirection_polarBoundary' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.angleChange_movingDirection_polarBoundary
+
+#check BeyondPrimePowers.Birch.Drawing.polar_boundary_transport_sum
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.polar_boundary_transport_sum' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.polar_boundary_transport_sum
+
+#check BeyondPrimePowers.Birch.Drawing.exists_inside_packing
+/--
+info: 'BeyondPrimePowers.Birch.Drawing.exists_inside_packing' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.Birch.Drawing.exists_inside_packing
+
+#check BeyondPrimePowers.corollary_1_2_strict
+/--
+info: 'BeyondPrimePowers.corollary_1_2_strict' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.corollary_1_2_strict
+
+#check BeyondPrimePowers.corollary_1_2
+/--
+info: 'BeyondPrimePowers.corollary_1_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.corollary_1_2

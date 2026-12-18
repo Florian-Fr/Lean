@@ -38,16 +38,18 @@ modules=$(
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort)
 # `leanchecker A` replays every module whose name has `A` as a prefix, so a module `A` next to a
 # directory `A/` of modules `A.B` makes the replay of `A` replay `A.B` too (leanchecker crashed on
-# `TopComb.BorsukUlam` this way). Such a directory's modules need names of their own.
+# `TopComb.BorsukUlam` this way). Such a directory's modules need names of their own in TopComb;
+# vendored code keeps the upstream names and `scripts/replay-modules.sh` replays such `A` alone.
 collisions=$(awk '{ m[$0] = 1; p[NR] = $0 }
   END { for (i = 1; i <= NR; i++) { s = p[i]
     while ((j = match(s, /\.[^.]*$/)) > 0) {
-      s = substr(s, 1, j - 1); if (s in m) print "  " s " and " p[i] } } }' <<<"$modules")
+      s = substr(s, 1, j - 1); if (s in m) print "  " s " and " p[i] } } }' <<<"$modules" |
+  grep '^  TopComb[. ]' || true)
 if [[ -n "$collisions" ]]; then
   echo "Module name collision: a module is a name prefix of another module, so leanchecker" >&2
   echo "would replay both; rename the longer modules (e.g. A.B to AB):" >&2
   echo "$collisions" >&2
   exit 1
 fi
-lake env bash -eu -c 'xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v' <<<"$modules"
+lake env bash -eu scripts/replay-modules.sh <<<"$modules"
 echo "Library verification passed."

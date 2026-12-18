@@ -9,7 +9,7 @@ export LAKE_CONFIG="$PWD/../../scripts/lake-cache.toml"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 echo "Toolchain"
 lake env lean --version
-lake build CoupledEmbeddability
+lake --wfail build CoupledEmbeddability
 echo "Paper declarations and transitive axioms"
 lake env lean -DwarningAsError=true Audit.lean
 echo "Shared coupled-embedding declarations and transitive axioms"

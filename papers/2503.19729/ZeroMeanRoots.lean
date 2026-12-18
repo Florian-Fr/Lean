@@ -14,6 +14,9 @@ public import ZeroMeanRoots.SignChange
 public import ZeroMeanRoots.Scheme
 public import ZeroMeanRoots.Cited
 public import ZeroMeanRoots.Cubature
+public import ZeroMeanRoots.ConvexCurve
+public import ZeroMeanRoots.Chebyshev
+public import ZeroMeanRoots.CyclicAction
 
 /-!
 # Roots of real-valued zero mean maps

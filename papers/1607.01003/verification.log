@@ -1,20 +1,6 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [20957/22184] Built IntersectionPatterns.SchrijverCritical (1.4s)
-✔ [21043/22184] Built IntersectionPatterns.Colored (5.8s)
-✔ [21110/22184] Built IntersectionPatterns.Spheres (6.2s)
-✔ [21218/22184] Built IntersectionPatterns.Core (7.6s)
-✔ [21314/22184] Built IntersectionPatterns.CyclicGaps (22s)
-✔ [21315/22184] Built IntersectionPatterns.Kriz (7.0s)
-✔ [21316/22184] Built IntersectionPatterns.Kneser (10s)
-✔ [21381/22184] Built IntersectionPatterns.CyclicPolytopes (6.1s)
-✔ [21383/22184] Built IntersectionPatterns.StableKneser (5.4s)
-✔ [21384/22184] Built IntersectionPatterns.StableAverage (3.4s)
-✔ [21385/22184] Built IntersectionPatterns.Cyclic (5.9s)
-✔ [22178/22184] Built IntersectionPatterns.CyclicIntervals (3.3s)
-✔ [22180/22184] Built IntersectionPatterns.Equivariant (2.8s)
-✔ [22182/22184] Built IntersectionPatterns (3.3s)
-Build completed successfully (22184 jobs).
+Build completed successfully (13414 jobs).
 Declarations and transitive axioms
 IntersectionPatterns.Conjecture_4_12 (r : ℕ) : Prop
 IntersectionPatterns.counterexampleComplex (r k : ℕ) : TopComb.Cx ((r - 1) * (r * k + 2))
@@ -317,23 +303,60 @@ IntersectionPatterns.example_4_9 {N m : ℕ} (hm : 1 ≤ m) (ht : 2 * m ≤ N) :
     N + 1 - 2 * m
 IntersectionPatterns.example_4_9_kriz {N t : ℕ} (ht : 2 * t ≤ N + 1) :
   TopComb.krizWidth 2 ((IntersectionPatterns.cycIntervals N t).minNonfaces (TopComb.Cx.full N)) = N + 1 - 2 * t
+IntersectionPatterns.Screw.WinSupp (M : ℕ) (X : ℤ → ℝ) (A : ℤ) : Prop
+IntersectionPatterns.SolidTorus.vtxPt (p e : ℕ) (j : ℤ) : IntersectionPatterns.SolidTorus.Fib p e
+IntersectionPatterns.SolidTorus.psi (N p e : ℕ) [Fact (e ≤ 1)] (x : Fin (N + 1) → ℝ) :
+  IntersectionPatterns.SolidTorus.Fib p e × AddCircle ↑(N + 1)
+IntersectionPatterns.Screw.eq_of_winSupp {M : ℕ} [NeZero M] {X X' : ℤ → ℝ} {A A' : ℤ}
+  (hX : IntersectionPatterns.Screw.WinSupp M X A) (hX' : IntersectionPatterns.Screw.WinSupp M X' A')
+  (hc : IntersectionPatterns.Screw.clsSum M X A = IntersectionPatterns.Screw.clsSum M X' A')
+  (hm : IntersectionPatterns.Screw.mean M X A = IntersectionPatterns.Screw.mean M X' A') : X = X'
+IntersectionPatterns.Screw.exists_winSupp {M : ℕ} [NeZero M] (c : ZMod M → ℝ) (hc0 : ∀ (i : ZMod M), 0 ≤ c i)
+  (hc1 : ∑ i, c i = 1) (s : ℝ) :
+  ∃ A X,
+    IntersectionPatterns.Screw.WinSupp M X A ∧
+      IntersectionPatterns.Screw.clsSum M X A = c ∧ IntersectionPatterns.Screw.mean M X A = s
+IntersectionPatterns.SolidTorus.affineIndependent_bv {p e : ℕ} [Fact (e ≤ 1)] :
+  AffineIndependent ℝ (IntersectionPatterns.SolidTorus.bv p e)
+IntersectionPatterns.SolidTorus.nonempty_homeomorph_fib {N p e : ℕ} [Fact (e ≤ 1)] (hn : e = 0 ∨ Even (N + 1))
+  (hpN : 2 * (2 * p + e + 1) < N + 1) :
+  Nonempty
+    (↑(IntersectionPatterns.cycIntervals N (2 * p + e + 2)).space ≃ₜ ↑(Metric.closedBall 0 1) × AddCircle ↑(N + 1))
+IntersectionPatterns.nonempty_homeomorph_closedBall.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  (h : Module.finrank ℝ E = Module.finrank ℝ F) : Nonempty (↑(Metric.closedBall 0 1) ≃ₜ ↑(Metric.closedBall 0 1))
+IntersectionPatterns.exists_embedding_solidTorus {d : ℕ} (hd : 1 ≤ d) : ∃ g, Continuous g ∧ Function.Injective g
+IntersectionPatterns.example_4_9_homeomorph {N t : ℕ} (ht : 2 ≤ t) (hN : 2 * t + 1 ≤ N) (hNodd : Odd N) :
+  Nonempty (↑(IntersectionPatterns.cycIntervals N t).space ≃ₜ ↑(Metric.closedBall 0 1) × Circle)
+IntersectionPatterns.example_4_9_embedding {N t : ℕ} (ht : 3 ≤ t) (hN : 2 * t + 1 ≤ N) (hNodd : Odd N) :
+  ∃ f,
+    ContinuousOn f (IntersectionPatterns.cycIntervals N t).space ∧
+      Set.InjOn f (IntersectionPatterns.cycIntervals N t).space
+IntersectionPatterns.example_4_9_ge_of_odd {N t : ℕ} (ht : 3 ≤ t) (hN : 2 * t + 1 ≤ N) (hNodd : Odd N) :
+  N + 1 - t ≤ TopComb.familyChromatic 2 ((IntersectionPatterns.cycIntervals N t).minNonfaces (TopComb.Cx.full N))
+IntersectionPatterns.example_4_9_of_odd {N t : ℕ} (ht : 2 ≤ t) (hN : 2 * t + 1 ≤ N) (hNodd : Odd N) :
+  TopComb.familyChromatic 2 ((IntersectionPatterns.cycIntervals N t).minNonfaces (TopComb.Cx.full N)) = N + 1 - t
 Replaying the paper's modules through Lean's kernel
 replaying IntersectionPatterns.Colored
 replaying IntersectionPatterns.Core
 replaying IntersectionPatterns.Cyclic
 replaying IntersectionPatterns.CyclicGaps
 replaying IntersectionPatterns.CyclicIntervals
+replaying IntersectionPatterns.CyclicIntervalsTorus
 replaying IntersectionPatterns.CyclicPolytopes
 replaying IntersectionPatterns.Equivariant
+replaying IntersectionPatterns.FiberSimplex
 replaying IntersectionPatterns.Kneser
 replaying IntersectionPatterns.Kriz
 replaying IntersectionPatterns.Obstructions
 replaying IntersectionPatterns.SchrijverCritical
+replaying IntersectionPatterns.ScrewWindows
+replaying IntersectionPatterns.SolidTorus
 replaying IntersectionPatterns.Spheres
 replaying IntersectionPatterns.StableAverage
 replaying IntersectionPatterns.StableKneser
-Build completed successfully (20104 jobs).
-Build completed successfully (20502 jobs).
+Build completed successfully (10662 jobs).
+Build completed successfully (11670 jobs).
 Shared declarations and transitive axioms (Kneser, Polytope and Convex audits)
 TopComb.NoDisjointFamily.{u_1} {α : Type u_1} (r : ℕ) (F : Set (Finset α)) : Prop
 TopComb.FamilyColorable.{u_1} {α : Type u_1} (r k : ℕ) (F : Set (Finset α)) : Prop
@@ -1262,6 +1285,30 @@ TopComb.MomentCurve.exists_alternating {d : ℕ} {A B : Finset ℝ} (hAB : Disjo
               (convexHull ℝ) (TopComb.MomentCurve.point d '' ↑B')).Nonempty ∧
           (∀ a₁ ∈ A', ∀ a₂ ∈ A', a₁ < a₂ → ∃ b ∈ B', a₁ < b ∧ b < a₂) ∧
             ∀ b₁ ∈ B', ∀ b₂ ∈ B', b₁ < b₂ → ∃ a ∈ A', b₁ < a ∧ a < b₂
+TopComb.StrongGeneralPosition (d : ℕ) (P : Finset (Fin d → ℝ)) : Prop
+TopComb.FullyIndependent (d : ℕ) (P : Finset (Fin d → ℝ)) : Prop
+TopComb.LinearFullyIndependent.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (Z : Finset V) : Prop
+TopComb.LinearFullyIndependent.insert.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+  [DecidableEq V] {Z : Finset V} (hZ : TopComb.LinearFullyIndependent Z) {p : V}
+  (hp :
+    ∀ (ι : Type) [Fintype ι] (Y : ι → Finset V) (j : ι),
+      (∀ (i : ι), Y i ⊆ Z) →
+        Pairwise (Function.onFun Disjoint Y) →
+          Submodule.span ℝ ↑(Y j) ⊔ ⨅ i, ⨅ (_ : i ≠ j), Submodule.span ℝ ↑(Y i) ≠ ⊤ →
+            p ∉ Submodule.span ℝ ↑(Y j) ⊔ ⨅ i, ⨅ (_ : i ≠ j), Submodule.span ℝ ↑(Y i)) :
+  TopComb.LinearFullyIndependent (insert p Z)
+TopComb.strongGeneralPosition_of_linear {d : ℕ} {P : Finset (Fin d → ℝ)}
+  (hP : TopComb.LinearFullyIndependent (Finset.image TopComb.homLift P ∪ TopComb.infPts d)) :
+  TopComb.StrongGeneralPosition d P
+TopComb.fullyIndependent_of_linear {d : ℕ} {P : Finset (Fin d → ℝ)}
+  (hP : TopComb.LinearFullyIndependent (Finset.image TopComb.homLift P ∪ TopComb.infPts d)) :
+  TopComb.FullyIndependent d P
+TopComb.exists_subset_strongGeneralPosition_fullyIndependent (d n : ℕ) :
+  ∃ N ≥ 1,
+    ∀ (X : Finset (Fin d → ℝ)),
+      X.card = N →
+        (∀ T ⊆ X, T.card ≤ d + 1 → AffineIndependent ℝ Subtype.val) →
+          ∃ P ⊆ X, P.card = n ∧ TopComb.StrongGeneralPosition d P ∧ TopComb.FullyIndependent d P
 Replaying the shared modules through Lean's kernel
 replaying TopComb.Kneser.KrizWidth
 replaying TopComb.LinAlg.StrongGenPosFaces

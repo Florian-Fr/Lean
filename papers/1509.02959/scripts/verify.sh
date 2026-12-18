@@ -20,10 +20,15 @@ lake env bash -eu -c '
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
     xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 '
-# Library modules for the paper's results: Gray codes and their counts, the sign regions and zero
+# Library modules for the paper's results: the CW complexes of partitions into cones with their
+# oriented chains and obstruction cochains, Gray codes and their counts, the sign regions and zero
 # counts of the moment curve, the reference maps, and the degree argument for maps of joins
 # equivariant under the hyperoctahedral group.
 lib_modules=(
+  TopComb.CW.ConeCell
+  TopComb.CW.ConeChains
+  TopComb.CW.ConeComplex
+  TopComb.CW.ConeObstruction
   TopComb.Combinatorics.GrayCode
   TopComb.Combinatorics.GrayCodeCanonical
   TopComb.Combinatorics.GrayCodeCount
@@ -53,7 +58,7 @@ lib_modules=(
 )
 lake --wfail build "${lib_modules[@]/#/+}"
 echo "Library declarations and transitive axioms"
-for audit in GrayCode GrayCount Hyperoctahedral ReferenceK; do
+for audit in ConeChains ConeComplex GrayCode GrayCount Hyperoctahedral ReferenceK; do
   lake env lean -DwarningAsError=true "../../lib/Audit/$audit.lean"
 done
 echo "Replaying the library modules through Lean's kernel"

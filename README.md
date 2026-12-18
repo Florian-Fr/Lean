@@ -62,7 +62,7 @@ Lean declarations and explains where the formal statements differ from the print
 | [`papers/2503.19729`](papers/2503.19729/) | Cantor, D'Amico, Frick, Myzelev, *Roots of real-valued zero mean maps: Compositions of linear functionals and equivariant maps*, [arXiv:2503.19729](https://arxiv.org/abs/2503.19729) | `zeroMeanRoots` | `lib/` |
 | [`papers/2508.19362`](papers/2508.19362/) | Frick, Rajbhandari, *Geodesic complexity of the octahedron, and an algorithm for cut loci on convex polyhedra*, [arXiv:2508.19362](https://arxiv.org/abs/2508.19362) | `geodesicComplexity` | `lib/` |
 | [`papers/2509.07247`](papers/2509.07247/) | Frick, Wellner, *Covering and labeling generalizations of the Borsuk-Ulam theorem*, [arXiv:2509.07247](https://arxiv.org/abs/2509.07247) | `fanCovering` | `lib/` |
-| [`papers/2511.07636`](papers/2511.07636/) | Adams et al., *Quantifying discontinuity*, [arXiv:2511.07636](https://arxiv.org/abs/2511.07636) | `quantifyingDiscontinuity` | `lib/` |
+| [`papers/2511.07636`](papers/2511.07636/) | Adams et al., *Quantifying discontinuity*, [arXiv:2511.07636](https://arxiv.org/abs/2511.07636) | `quantifyingDiscontinuity` | `lib/`, `papers/1706.04876/` |
 | [`papers/2512.14934`](papers/2512.14934/) | Adams, Frick, *An optimal Brouwer's fixed point theorem for discontinuous functions*, [arXiv:2512.14934](https://arxiv.org/abs/2512.14934) | `optimalBrouwer` | `lib/` |
 | [`papers/2604.01510`](papers/2604.01510/) | Frick, Hosseini, Vasileuski, *A Z2-Topological Framework for Sign-rank Lower Bounds*, [arXiv:2604.01510](https://arxiv.org/abs/2604.01510) | `signRank` | `papers/2609.10402/`, `lib/` |
 | [`papers/2607.18447`](papers/2607.18447/) | Adams et al., *Gromov–Hausdorff distance and Jung constant of finite-dimensional normed spaces*, [arXiv:2607.18447](https://arxiv.org/abs/2607.18447) | `normedGH` | `lib/` |
@@ -89,16 +89,19 @@ everything that is not specific to one package, such as equivariant topology and
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
 intersections. This release contains the part of the library that the papers and books above and the
-catalogue use, and a few further modules: 1,906 modules, about 451,000 lines, plus 193 modules
+catalogue use, and a few further modules: 2,126 modules, about 533,000 lines, plus 199 modules
 vendored from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
-(`lib/Vendor/PaperLib`), 7 modules vendored from
+(`lib/Vendor/PaperLib`), 291 modules vendored from
 [leanprover/cslib](https://github.com/leanprover/cslib) and
 [cslib-community/cslib-frontier](https://github.com/cslib-community/cslib-frontier)
 (`lib/Vendor/Cslib`, `lib/Vendor/CslibFrontier`), and one module adapted from
 [qinz1yang/differential-geometry](https://github.com/qinz1yang/differential-geometry)
 (`lib/Vendor/TopCombDG`). The further modules, each with its imports, are `TopComb.ColoredTverberg`
-(with the modules under it), `TopComb.MetricThickening.Measure`,
+(with the modules under it), `TopComb.MetricThickening.Measure`, `TopComb.Cech.Cohomology`,
+`TopComb.Cech.Finitistic`, `TopComb.Cech.FinitisticOrbit`, `TopComb.Cech.Pullback`,
+`TopComb.Smith.TripleSequence`, `TopComb.Smith.SigmaNaturality`,
+`TopComb.Smith.QuotientTripleCohomology`, `TopComb.Cech.SmithSequence`,
 `TopComb.MetricThickening.Isometry`, `TopComb.Index.Dihedral.Unshielded`,
 `TopComb.KTheory.BottTensor`, `TopComb.KTheory.BundleSum`, `TopComb.KTheory.BundleRange`,
 `TopComb.PLMfd.CrossSphereMesh` and `TopComb.Index.FadellHusseini.VolovikovIndex`. The library's

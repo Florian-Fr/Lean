@@ -11,7 +11,8 @@ positive densities (after Theorem 1.1), and the Gaussians may be replaced by the
 on the ellipsoids `E_i = c_i + Σ_i^{1/2} B^d` (end of Section 4). The latter rests on the
 equipartition criterion for ellipsoids,
 `TopComb.MassPartition.isEquipartition_uniformEllipsoid_iff`: two hyperplanes equipartition the
-uniform measure on `E_i` exactly when they equipartition `N(c_i, Σ_i)`.
+uniform measure on `E_i` exactly when they equipartition `N(c_i, Σ_i)`. The uniform measure on
+`E_i` has center `c_i` and covariance matrix `Σ_i/(d+2)` (`ellipsoid_center_covariance`).
 -/
 
 @[expose] public section
@@ -57,5 +58,17 @@ theorem theorem_1_1_ellipsoids {n : ℕ} (hn : 2 ≤ n) :
   obtain ⟨c, S, hS, h⟩ := theorem_1_1 hn
   exact ⟨c, S, hS, fun i => isCompact_ellipsoid _ _,
     by rwa [commonEquipartition_uniformEllipsoid_iff hS]⟩
+
+open Matrix in
+/-- End of Section 4 of arXiv:2609.26723: for positive definite `Σ`, the uniform probability
+measure on the ellipsoid `c + Σ^{1/2} B^d` has center `c` and covariance matrix `Σ/(d+2)`. The
+center is the mean, and the covariance is Mathlib's covariance form `covarianceBilin`, whose value
+at `(x, y)` is the covariance of `⟪x, ·⟫` and `⟪y, ·⟫`. -/
+theorem ellipsoid_center_covariance {d : ℕ} {S : Matrix (Fin d) (Fin d) ℝ} (hS : S.PosDef)
+    (c : E d) :
+    IsProbabilityMeasure (uniformEllipsoid c S) ∧ ∫ x, x ∂uniformEllipsoid c S = c ∧
+      ∀ x y : E d, covarianceBilin (uniformEllipsoid c S) x y = x.ofLp ⬝ᵥ S *ᵥ y.ofLp / (d + 2) :=
+  ⟨isProbabilityMeasure_uniformEllipsoid hS c, integral_id_uniformEllipsoid hS c,
+    covarianceBilin_uniformEllipsoid hS c⟩
 
 end RamosCounterexamples

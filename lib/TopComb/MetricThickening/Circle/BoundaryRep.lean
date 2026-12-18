@@ -1,18 +1,18 @@
 module
 
-public import TopComb.MetricThickening.Circle.FaceDiameter
+public import TopComb.MetricThickening.Circle.FaceStructure
 public import TopComb.MetricThickening.Circle.OddMaps
 public import TopComb.MetricThickening.FiniteProbability
 
 @[expose] public section
 
 /-!
-# Boundary points of `B_2` and `B_4` as laws on the circle
+# Boundary points of `B_{2k}` as laws on the circle
 
 Section 5 of arXiv:1907.06276 defines the map `ι : ∂B_{2k} → VR^m(S¹; r)` by
 `ι(Σ λ_i sm_{2k}(t_i)) = Σ λ_i δ_{t_i}` for a convex combination with all `λ_i > 0` over the
-vertices of a face; it is well defined by Corollary 12. For `k ∈ {1, 2}` this file proves the facts
-behind that definition, for finitely supported probability laws `μ` on the geodesic circle
+vertices of a face; it is well defined by Corollary 12. For every `k ≥ 1` this file proves the
+facts behind that definition, for finitely supported probability laws `μ` on the geodesic circle
 (`TopComb.FiniteProbability (GeoSphere 1)`) and the point `Σ_y μ(y) sm_{2k}(y)` of `B_{2k}`:
 
 * every boundary point `x` of `B_{2k}` is `Σ_y μ(y) sm_{2k}(y)` for exactly one law `μ`
@@ -73,10 +73,10 @@ theorem AffineIndepOn.eq_zero_of_finset_sum {ι P : Type*} [AddCommGroup P] [Mod
     (by rw [← hwp]; exact Finset.sum_coe_sort V (fun j => w j • p j))
   exact h' ⟨i, hi⟩ (Finset.mem_univ _)
 
-/-- A boundary point `x` of `B_{2k}`, `k ∈ {1, 2}`, lies in the convex hull of the moment points of
-a finite set `V` of points of the circle, affinely independent and of diameter at most
+/-- A boundary point `x` of `B_{2k}`, `k ≥ 1`, lies in the convex hull of the moment points of a
+finite set `V` of points of the circle, affinely independent and of diameter at most
 `2π(k − 1)/(2k − 1)`, which contains the support of every law representing `x`. -/
-theorem exists_face_vertices_of_mem_frontier {k : ℕ} (hk : k = 1 ∨ k = 2)
+theorem exists_face_vertices_of_mem_frontier {k : ℕ} (hk : 1 ≤ k)
     {x : EuclideanSpace ℝ (Fin (2 * k))} (hx : x ∈ frontier (orbitope k)) :
     ∃ V : Finset (GeoSphere 1), AffineIndepOn ℝ (symMomentGeo k) (V : Set (GeoSphere 1)) ∧
       (∀ y ∈ V, ∀ y' ∈ V, dist y y' ≤ 2 * π * ((k : ℝ) - 1) / (2 * k - 1)) ∧
@@ -84,45 +84,31 @@ theorem exists_face_vertices_of_mem_frontier {k : ℕ} (hk : k = 1 ∨ k = 2)
       ∀ μ : FiniteProbability (GeoSphere 1),
         (μ.weights.sum fun y a => a • symMomentGeo k y) = x → μ.weights.support ⊆ V := by
   classical
-  have hk1 : 1 ≤ k := by omega
-  have hk2 : k ≤ 2 := by omega
   rw [frontier_orbitope] at hx
   obtain ⟨hxB, hxi⟩ := hx
   obtain ⟨z, hz0, hz⟩ := exists_support_orbitope hxi
   set M := inner ℝ z x
   have hle : ∀ t, rakedPoly k z t ≤ M := fun t => hz _ (symTrigMoment_mem_orbitope k t)
   have hmem := mem_convexHull_rakedPoly_max hle hxB rfl
-  have hne : ∃ t, rakedPoly k z t = M := by
-    obtain ⟨_, ⟨t, ht, -⟩⟩ := (convexHull_nonempty_iff.1 ⟨x, hmem⟩)
-    exact ⟨t, ht⟩
-  set F := convexHull ℝ (symTrigMoment k '' {t | rakedPoly k z t = M})
-  have hF := (isProperFace_of_rakedPoly_max hz0 hle hne).1
-  obtain ⟨Z, hFZ, hind, hdiam⟩ := exists_vertices_properFace_le_two hk2 hF
+  obtain ⟨Z, hZ, hinj, hkey⟩ := exists_finset_rakedPoly_max hk hz0 hle
   set g : ℝ → GeoSphere 1 := fun t => GeoSphere.ofSphere (circlePoint t)
   have hg : ∀ t, symMomentGeo k (g t) = symTrigMoment k t := symMomentGeo_circlePoint k
   have hgc : symMomentGeo k ∘ g = symTrigMoment k := funext hg
-  have hkey : ∀ t, rakedPoly k z t = M → ∃ t' ∈ Z, (t : Real.Angle) = t' := by
-    intro t ht
-    have hmF : symTrigMoment k t ∈ F := subset_convexHull ℝ _ ⟨t, ht, rfl⟩
-    have hext := inter_extremePoints_subset_extremePoints_of_subset hF.2.2.1.subset
-      ⟨hmF, symTrigMoment_mem_extremePoints hk t⟩
-    rw [hFZ] at hext
-    obtain ⟨t', ht', he⟩ := extremePoints_convexHull_subset hext
-    exact ⟨t', ht', (angle_eq_of_symTrigMoment_eq hk1 he).symm⟩
   refine ⟨Z.image g, ?_, ?_, ?_, ?_⟩
   · rw [Finset.coe_image]
     refine AffineIndepOn.image_of_comp g (symMomentGeo k) ?_
-    rwa [hgc]
+    rw [hgc]
+    exact affineIndepOn_of_rakedPoly_max hk hz0 hle Z hZ hinj
   · intro y hy y' hy'
     obtain ⟨s, hs, rfl⟩ := Finset.mem_image.1 hy
     obtain ⟨u, hu, rfl⟩ := Finset.mem_image.1 hy'
-    refine le_trans ?_ hdiam
-    exact Metric.dist_le_diam_of_mem ((Z.finite_toSet.image _).isBounded)
-      ⟨s, hs, rfl⟩ ⟨u, hu, rfl⟩
+    exact dist_le_of_rakedPoly_max hk hz0 hle (hZ s hs) (hZ u hu)
   · rw [Finset.coe_image, image_image]
     simp only [g, hg]
-    rw [← hFZ]
-    exact hmem
+    refine convexHull_mono ?_ hmem
+    rintro _ ⟨t, ht, rfl⟩
+    obtain ⟨s, hs, hts⟩ := hkey t ht
+    exact ⟨s, hs, (symTrigMoment_congr hts).symm⟩
   · intro μ hμ y hy
     have hlegeo : ∀ y, inner ℝ z (symMomentGeo k y) ≤ M := by
       intro y
@@ -139,9 +125,9 @@ theorem exists_face_vertices_of_mem_frontier {k : ℕ} (hk : k = 1 ∨ k = 2)
     rw [hyt]
     exact Finset.mem_image.2 ⟨t', ht', by simp only [g, circlePoint_congr_angle he]⟩
 
-/-- Every boundary point `x` of `B_{2k}`, `k ∈ {1, 2}`, is `Σ_y μ(y) sm_{2k}(y)` for exactly one
+/-- Every boundary point `x` of `B_{2k}`, `k ≥ 1`, is `Σ_y μ(y) sm_{2k}(y)` for exactly one
 finitely supported probability law `μ` on the circle. -/
-theorem exists_unique_rep_of_mem_frontier {k : ℕ} (hk : k = 1 ∨ k = 2)
+theorem exists_unique_rep_of_mem_frontier {k : ℕ} (hk : 1 ≤ k)
     {x : EuclideanSpace ℝ (Fin (2 * k))} (hx : x ∈ frontier (orbitope k)) :
     ∃! μ : FiniteProbability (GeoSphere 1),
       (μ.weights.sum fun y a => a • symMomentGeo k y) = x := by
@@ -192,9 +178,9 @@ theorem exists_unique_rep_of_mem_frontier {k : ℕ} (hk : k = 1 ∨ k = 2)
     · rw [Finsupp.notMem_support_iff.1 fun h => hy (hsupp μ hμ h),
         Finsupp.notMem_support_iff.1 fun h => hy (hsupp ν hν h)]
 
-/-- The support of a law representing a boundary point of `B_{2k}`, `k ∈ {1, 2}`, has diameter at
+/-- The support of a law representing a boundary point of `B_{2k}`, `k ≥ 1`, has diameter at
 most `2π(k − 1)/(2k − 1)` on the circle. -/
-theorem dist_le_of_mem_support_rep {k : ℕ} (hk : k = 1 ∨ k = 2)
+theorem dist_le_of_mem_support_rep {k : ℕ} (hk : 1 ≤ k)
     {x : EuclideanSpace ℝ (Fin (2 * k))} (hx : x ∈ frontier (orbitope k))
     {μ : FiniteProbability (GeoSphere 1)} (hμ : (μ.weights.sum fun y a => a • symMomentGeo k y) = x)
     {y y' : GeoSphere 1} (hy : y ∈ μ.weights.support) (hy' : y' ∈ μ.weights.support) :
@@ -208,14 +194,14 @@ theorem exists_unique_rep_of_mem_frontier_two {x : EuclideanSpace ℝ (Fin (2 * 
     (hx : x ∈ frontier (orbitope 2)) :
     ∃! μ : FiniteProbability (GeoSphere 1),
       (μ.weights.sum fun y a => a • symMomentGeo 2 y) = x :=
-  exists_unique_rep_of_mem_frontier (Or.inr rfl) hx
+  exists_unique_rep_of_mem_frontier (by norm_num) hx
 
 /-- The support of the law representing a boundary point of `B_4` has diameter at most `2π/3`. -/
 theorem dist_le_of_mem_support_rep_two {x : EuclideanSpace ℝ (Fin (2 * 2))}
     (hx : x ∈ frontier (orbitope 2)) {μ : FiniteProbability (GeoSphere 1)}
     (hμ : (μ.weights.sum fun y a => a • symMomentGeo 2 y) = x) {y y' : GeoSphere 1}
     (hy : y ∈ μ.weights.support) (hy' : y' ∈ μ.weights.support) : dist y y' ≤ 2 * π / 3 := by
-  have := dist_le_of_mem_support_rep (Or.inr rfl) hx hμ hy hy'
+  have := dist_le_of_mem_support_rep (by norm_num) hx hμ hy hy'
   norm_num at this
   linarith
 
@@ -225,7 +211,7 @@ theorem exists_unique_rep_of_mem_frontier_one {x : EuclideanSpace ℝ (Fin (2 * 
     (hx : x ∈ frontier (orbitope 1)) :
     ∃! μ : FiniteProbability (GeoSphere 1),
       (μ.weights.sum fun y a => a • symMomentGeo 1 y) = x :=
-  exists_unique_rep_of_mem_frontier (Or.inl rfl) hx
+  exists_unique_rep_of_mem_frontier le_rfl hx
 
 /-- The law representing a boundary point of `B_2` is a Dirac mass. -/
 theorem rep_eq_dirac_of_mem_frontier_one {x : EuclideanSpace ℝ (Fin (2 * 1))}
@@ -236,7 +222,7 @@ theorem rep_eq_dirac_of_mem_frontier_one {x : EuclideanSpace ℝ (Fin (2 * 1))}
   obtain ⟨y, hy⟩ := μ.support_nonempty
   have hsingle : μ.weights.support = {y} := by
     refine Finset.eq_singleton_iff_unique_mem.2 ⟨hy, fun y' hy' => ?_⟩
-    have := dist_le_of_mem_support_rep (Or.inl rfl) hx hμ hy' hy
+    have := dist_le_of_mem_support_rep le_rfl hx hμ hy' hy
     norm_num at this
     exact this
   refine ⟨y, FiniteProbability.ext ?_⟩

@@ -377,6 +377,24 @@ info: 'StableKneser.exists_tcd_two_sub_cd_two' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms StableKneser.exists_tcd_two_sub_cd_two
 
+#check StableKneser.exists_ball_tcd_two_sub_cd_two
+
+/--
+info: 'StableKneser.exists_ball_tcd_two_sub_cd_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.exists_ball_tcd_two_sub_cd_two
+
+#check StableKneser.StairBall.nonempty_homeomorph_closedBall
+
+/--
+info: 'StableKneser.StairBall.nonempty_homeomorph_closedBall' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms StableKneser.StairBall.nonempty_homeomorph_closedBall
+
 #check StableKneser.lemma_5_1
 
 /--

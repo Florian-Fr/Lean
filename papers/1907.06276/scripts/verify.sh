@@ -51,6 +51,7 @@ printf '%s\n' "${thickening_maps_modules[@]}" |
 circle_modules=(
   TopComb.MetricThickening.Circle.Arc
   TopComb.MetricThickening.Circle.BoundaryRep
+  TopComb.MetricThickening.Circle.CaseGeneral
   TopComb.MetricThickening.Circle.CaseTwo
   TopComb.MetricThickening.Circle.CircleCase
   TopComb.MetricThickening.Circle.CircleDiameter
@@ -62,6 +63,7 @@ circle_modules=(
   TopComb.MetricThickening.Circle.DiameterCondition
   TopComb.MetricThickening.Circle.FaceCone
   TopComb.MetricThickening.Circle.FaceDiameter
+  TopComb.MetricThickening.Circle.FaceStructure
   TopComb.MetricThickening.Circle.Faces
   TopComb.MetricThickening.Circle.HomotopyType
   TopComb.MetricThickening.Circle.Inclusion

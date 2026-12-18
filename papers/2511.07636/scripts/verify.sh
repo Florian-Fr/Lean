@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the package with warnings as errors, audit the transitive axioms of the paper's results
 # and of the library modules written for it, and replay through Lean's kernel every module of
-# the package and the thirty-two library modules written for it. Writes no tracked file.
+# the package and its listed dependencies. Writes no tracked file.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -17,6 +17,7 @@ lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Discont
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/AKSDeletedProduct.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/ProjectiveConf.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/TopObstruction.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/HWM0.lean
 echo "Replaying the paper and shared modules through Lean's kernel"
 # One process per module. The root `QuantifyingDiscontinuity` contains imports only and is
 # skipped; every declaration-bearing module of the package is found below.
@@ -30,6 +31,7 @@ echo "Replaying the paper and shared modules through Lean's kernel"
     TopComb.Tverberg.DeletedProduct \
     TopComb.MetricThickening.Barycenter \
     TopComb.Spaces.Staircase \
+    TopComb.Spaces.StaircaseAction \
     TopComb.AKS.DeletedProduct \
     TopComb.Basic.PGroupFixed \
     TopComb.TopObstruction.Defs \
@@ -53,7 +55,10 @@ echo "Replaying the paper and shared modules through Lean's kernel"
     TopComb.Cohomology.ThomLine \
     TopComb.ProjectiveConf.Flag \
     TopComb.ProjectiveConf.CircleBundle \
-    TopComb.ProjectiveConf.Height
+    TopComb.ProjectiveConf.Height \
+    MetricReconstruction.Theorem54General \
+    MetricReconstruction.CriticalConnectivity \
+    TopComb.HW.Statement
   find QuantifyingDiscontinuity -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort
 } |

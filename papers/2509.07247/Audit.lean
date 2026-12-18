@@ -186,6 +186,14 @@ info: 'FanCovering.example_5_2_separated' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms FanCovering.example_5_2_separated
 
+#check FanCovering.example_5_2_fan
+/--
+info: 'FanCovering.example_5_2_fan' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.example_5_2_fan
+
 #check FanCovering.theorem_6_1
 /--
 info: 'FanCovering.theorem_6_1' depends on axioms:
@@ -305,6 +313,46 @@ info: 'FanCovering.theorem_4_3' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms FanCovering.theorem_4_3
+
+#check FanCovering.BoxB.exists_balanced_map
+/--
+info: 'FanCovering.BoxB.exists_balanced_map' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.BoxB.exists_balanced_map
+
+#check FanCovering.remark_4_1
+/--
+info: 'FanCovering.remark_4_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.remark_4_1
+
+#check FanCovering.theorem_4_8_coloring
+/--
+info: 'FanCovering.theorem_4_8_coloring' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.theorem_4_8_coloring
+
+#check FanCovering.theorem_4_8
+/--
+info: 'FanCovering.theorem_4_8' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.theorem_4_8
+
+#check FanCovering.theorem_4_8_zero
+/--
+info: 'FanCovering.theorem_4_8_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.theorem_4_8_zero
 
 #check FanCovering.corollary_4_6_iii
 /--

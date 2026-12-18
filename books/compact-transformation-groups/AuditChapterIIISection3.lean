@@ -69,3 +69,19 @@ info: 'CompactTransformationGroups.equation_III_3_8' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms CompactTransformationGroups.equation_III_3_8
+
+#check CompactTransformationGroups.equation_III_3_9
+/--
+info: 'CompactTransformationGroups.equation_III_3_9' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.equation_III_3_9
+
+#check CompactTransformationGroups.equation_III_3_10
+/--
+info: 'CompactTransformationGroups.equation_III_3_10' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.equation_III_3_10

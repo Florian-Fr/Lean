@@ -11,6 +11,9 @@ import NerveArcs.PolytopeEquivalence
 import NerveArcs.EvenGenerators
 import NerveArcs.HomologyAction
 import NerveArcs.EvenBoundary
+import NerveArcs.FundamentalCycle
+import NerveArcs.OddDual
+import NerveArcs.EvenIntersection
 
 /-! Public statements and exact transitive axiom guards. -/
 
@@ -1143,3 +1146,203 @@ info: 'NerveArcs.remark_6_2' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms NerveArcs.remark_6_2
+
+#check NerveArcs.blockSet
+#check NerveArcs.fundCycle
+#check NerveArcs.IsAdmissibleSeq
+#check NerveArcs.IsAdmissible
+#check NerveArcs.oddBeta
+#check NerveArcs.oddDeltaSet
+#check NerveArcs.fundClass
+#check NerveArcs.boundaryComplex
+#check NerveArcs.interComplex
+#check NerveArcs.unionComplex
+
+#check NerveArcs.blockSet_injective
+
+/--
+info: 'NerveArcs.blockSet_injective' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.blockSet_injective
+
+#check NerveArcs.bd_fundCycle
+
+/--
+info: 'NerveArcs.bd_fundCycle' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.bd_fundCycle
+
+#check NerveArcs.fundCycle_apply_of_isEvenBlockSet
+
+/--
+info: 'NerveArcs.fundCycle_apply_of_isEvenBlockSet' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.fundCycle_apply_of_isEvenBlockSet
+
+#check NerveArcs.fundCycle_apply_of_not
+
+/--
+info: 'NerveArcs.fundCycle_apply_of_not' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.fundCycle_apply_of_not
+
+#check NerveArcs.fundCycle_mem_cycles
+
+/--
+info: 'NerveArcs.fundCycle_mem_cycles' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.fundCycle_mem_cycles
+
+#check NerveArcs.sum_skip_eq_zero
+
+/--
+info: 'NerveArcs.sum_skip_eq_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.sum_skip_eq_zero
+
+#check NerveArcs.isCocycle_oddBeta
+
+/--
+info: 'NerveArcs.isCocycle_oddBeta' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.isCocycle_oddBeta
+
+#check NerveArcs.isAdmissible_oddDeltaSet
+
+/--
+info: 'NerveArcs.isAdmissible_oddDeltaSet' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.isAdmissible_oddDeltaSet
+
+#check NerveArcs.isEvenBlockSet_oddDeltaSet
+
+/--
+info: 'NerveArcs.isEvenBlockSet_oddDeltaSet' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.isEvenBlockSet_oddDeltaSet
+
+#check NerveArcs.eq_oddDeltaSet_of_isAdmissible
+
+/--
+info: 'NerveArcs.eq_oddDeltaSet_of_isAdmissible' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.eq_oddDeltaSet_of_isAdmissible
+
+#check NerveArcs.remark_5_10_facet
+
+/--
+info: 'NerveArcs.remark_5_10_facet' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.remark_5_10_facet
+
+#check NerveArcs.pair_oddBeta_fundCycle
+
+/--
+info: 'NerveArcs.pair_oddBeta_fundCycle' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.pair_oddBeta_fundCycle
+
+#check NerveArcs.remark_5_10
+
+/--
+info: 'NerveArcs.remark_5_10' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.remark_5_10
+
+#check NerveArcs.subsingleton_redHom_inter_lt
+
+/--
+info: 'NerveArcs.subsingleton_redHom_inter_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.subsingleton_redHom_inter_lt
+
+#check NerveArcs.subsingleton_redHom_inter_top
+
+/--
+info: 'NerveArcs.subsingleton_redHom_inter_top' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.subsingleton_redHom_inter_top
+
+#check NerveArcs.subsingleton_redHom_inter_ge
+
+/--
+info: 'NerveArcs.subsingleton_redHom_inter_ge' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.subsingleton_redHom_inter_ge
+
+#check NerveArcs.bijective_redHomInclusion_two_mul
+
+/--
+info: 'NerveArcs.bijective_redHomInclusion_two_mul' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.bijective_redHomInclusion_two_mul
+
+#check NerveArcs.bijective_redHomInclusion
+
+/--
+info: 'NerveArcs.bijective_redHomInclusion' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.bijective_redHomInclusion
+
+#check NerveArcs.inclusionHomotopyEquiv_inter
+
+/--
+info: 'NerveArcs.inclusionHomotopyEquiv_inter' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.inclusionHomotopyEquiv_inter
+
+#check NerveArcs.remark_6_2_mayerVietoris
+
+/--
+info: 'NerveArcs.remark_6_2_mayerVietoris' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.remark_6_2_mayerVietoris
+
+#check NerveArcs.remark_6_2_homotopy
+
+/--
+info: 'NerveArcs.remark_6_2_homotopy' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.remark_6_2_homotopy

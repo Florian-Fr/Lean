@@ -1,4 +1,4 @@
-import TopComb.Spaces.Staircase
+import TopComb.Spaces.StaircaseAction
 import TopComb.AKS.DeletedProduct
 import TopComb.AKS.Ozaydin
 
@@ -67,6 +67,38 @@ info: 'TopComb.Staircase.Theta_mem_realization' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Staircase.Theta_mem_realization
+
+#check TopComb.Staircase.complex_dimension_le
+/--
+info: 'TopComb.Staircase.complex_dimension_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Staircase.complex_dimension_le
+
+#check TopComb.Staircase.isFreeAction_complex_realization
+/--
+info: 'TopComb.Staircase.isFreeAction_complex_realization' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Staircase.isFreeAction_complex_realization
+
+#check TopComb.Staircase.continuous_thetaRealization
+/--
+info: 'TopComb.Staircase.continuous_thetaRealization' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Staircase.continuous_thetaRealization
+
+#check TopComb.Staircase.thetaRealization_tupAct
+/--
+info: 'TopComb.Staircase.thetaRealization_tupAct' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Staircase.thetaRealization_tupAct
 
 #check TopComb.AKS.exists_srMap_X_of_staircase
 /--

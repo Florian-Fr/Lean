@@ -9,8 +9,8 @@ Corollary 4.2 on circular complete graphs, Gale's evenness condition (Theorem 5.
 trigonometric cyclic polytope (Proposition 5.4), the theorem of Gilbert and Smyth on positive
 homogeneous trigonometric polynomials (Theorem 5.6) with Corollary 5.7 and Theorem 5.12, the
 embedded boundary of the cyclic polytope in the odd-sphere regime (Lemma 5.8 and Theorem 5.9),
-Conjecture 5.11 as a proposition, the minimal generators of the even-dimensional homology
-(Proposition 6.1) with the first claim of Remark 6.2, the automorphism group of the circular
+the dual generator of Remark 5.10, Conjecture 5.11 as a proposition, the minimal generators of the
+even-dimensional homology (Proposition 6.1) with Remark 6.2, the automorphism group of the circular
 nerves and its action on homology (Lemma 7.1, Propositions 7.2 and 7.3), and the classification
 of arbitrary finite circular-arc families in Section 9. It includes the finite nerve theorem, the
 metric identifications and examples, the endpoint domination criteria, and the existence
@@ -47,6 +47,9 @@ machine-readable form.
 | Lemma 5.8 | `lemma_5_8` | [`CyclicBoundary.lean`](NerveArcs/CyclicBoundary.lean) |
 | Theorem 5.9 | `theorem_5_9` | [`PolytopeEquivalence.lean`](NerveArcs/PolytopeEquivalence.lean) |
 | Theorem 5.9, the map `f` avoids the origin | `polytopeMap_ne_zero` | [`PolytopeEquivalence.lean`](NerveArcs/PolytopeEquivalence.lean) |
+| Remark 5.10, `β̃` is a cocycle | `isCocycle_oddBeta` | [`OddDual.lean`](NerveArcs/OddDual.lean) |
+| Remark 5.10, the only common facet of the support of `β̃` and `∂C_{2l+2}(n)` | `remark_5_10_facet` | [`OddDual.lean`](NerveArcs/OddDual.lean) |
+| Remark 5.10, `⟨[β̃], [∂C_{2l+2}(n)]⟩ = ±1` and the generators | `pair_oddBeta_fundCycle`, `remark_5_10` | [`OddDual.lean`](NerveArcs/OddDual.lean) |
 | Conjecture 5.11 (open), as a proposition | `Conjecture_5_11` | [`CyclicBoundary.lean`](NerveArcs/CyclicBoundary.lean) |
 | Theorem 5.12 | `theorem_5_12` | [`TrigPolynomials.lean`](NerveArcs/TrigPolynomials.lean) |
 | Section 6, `Δ` is a minimal non-face | `erase_deltaSet_mem`, `deltaSet_notMem` | [`EvenGenerators.lean`](NerveArcs/EvenGenerators.lean) |
@@ -54,6 +57,8 @@ machine-readable form.
 | Proof of Proposition 6.1, `⟨β̃, gⁱ ∂Δ⟩` | `betaPair_eq`, `betaPair_zero`, `betaPair_neg_one`, `alphaCycle_add` | [`EvenGenerators.lean`](NerveArcs/EvenGenerators.lean) |
 | Proposition 6.1 | `proposition_6_1` | [`EvenGenerators.lean`](NerveArcs/EvenGenerators.lean) |
 | Remark 6.2, first claim | `remark_6_2`, `isEvenBlockSet_rot_delta` | [`EvenBoundary.lean`](NerveArcs/EvenBoundary.lean) |
+| Remark 6.2, the cycles `gⁱ ∂Δ` bound in `∂C_{2l+2}(n)`, `ι_* = 0`, the first arrow is surjective | `remark_6_2_mayerVietoris` | [`EvenIntersection.lean`](NerveArcs/EvenIntersection.lean) |
+| Remark 6.2, `N(n,k) ∩ ∂C_{2l+2}(n) ↪ N(n,k)` is a homotopy equivalence, `N(n,k) ∩ ∂C_{2l+2}(n) ≃ ⋁^{n-k-1} S^{2l}` | `remark_6_2_homotopy` | [`EvenIntersection.lean`](NerveArcs/EvenIntersection.lean) |
 | Lemma 7.1 | `lemma_7_1`, `lemma_7_1_eq` | [`Automorphisms.lean`](NerveArcs/Automorphisms.lean) |
 | Proof of Proposition 7.2, `εΔ = (-1)^{l+1} g⁻¹Δ` | `chainMap_neg_delta` | [`HomologyAction.lean`](NerveArcs/HomologyAction.lean) |
 | Proposition 7.2 | `proposition_7_2` | [`HomologyAction.lean`](NerveArcs/HomologyAction.lean) |
@@ -76,18 +81,13 @@ machine-readable form.
 * Remark 3.7 describes the boundary manifolds by PL manifold recognition, which the library does
   not contain.
 * Theorem 4.1 (Lovász, cited) is not needed: Corollary 4.2 is proved by a direct calculation.
-* Remark 5.10 (a dual cocycle for the fundamental class of the embedded sphere) needs a
-  fundamental cycle of `∂C_{2l+2}(n)` and the cocycle property of the cochain of admissible sets,
-  which are not formalized; its first sentence is the homology form of Theorem 5.9.
 * Conjecture 5.11 is open; it is stated as the proposition `Conjecture_5_11`, with no proof
   asserted.
-* Remark 6.2 beyond its first claim needs the homotopy type of `N(n,k) ∩ ∂C_{2l+2}(n)`, a sphere
-  with `n − k` facets removed, and a Mayer–Vietoris sequence, which the library does not
-  contain.
 * Remark 8.4 and the gluing description in Example 8.3 are informal and not used by the
   classifications.
-* Remarks 9.5 and 9.8, the running time in Theorem 9.7 and Corollary 9.9 need a model of
-  computational cost.
+* Remark 9.5 attributes the reductions to Golumbic and Hammer. The running times in Theorem 9.7,
+  Remark 9.8 and Corollary 9.9 are not precise mathematical statements: the paper fixes no model
+  of computation, so they are not formalized.
 
 ## Definitions
 
@@ -105,11 +105,15 @@ machine-readable form.
 | Section 5, points of `C_{2d}(n)` on `γ̃_{2d}` | `TopComb.Polytope.trigCyclicPts` | [`TrigCyclic.lean`](../../lib/TopComb/Polytope/TrigCyclic.lean) |
 | Section 5, `∂C_{2d}(n)` | `cyclicBoundary`, `TopComb.Polytope.IsEvenBlockSet` | [`CyclicBoundary.lean`](NerveArcs/CyclicBoundary.lean), [`EvenBlocks.lean`](../../lib/TopComb/Polytope/EvenBlocks.lean) |
 | Proof of Theorem 5.9, the map `f` | `polytopeMap` | [`PolytopeEquivalence.lean`](NerveArcs/PolytopeEquivalence.lean) |
+| Remark 5.10, `(n,k)`-admissible sets and the cochain `β̃` | `IsAdmissible`, `IsAdmissibleSeq`, `oddBeta` | [`OddDual.lean`](NerveArcs/OddDual.lean) |
+| Remark 5.10, the facet `⋃ᵢ {i(n-k) - 1, i(n-k)}` | `oddDeltaSet` | [`OddDual.lean`](NerveArcs/OddDual.lean) |
+| Remark 5.10, the fundamental cycle of `∂C_{2d}(n)` and its class in `H̃_{2l+1}(N(n,k))` | `fundCycle`, `fundClass` | [`FundamentalCycle.lean`](NerveArcs/FundamentalCycle.lean), [`OddDual.lean`](NerveArcs/OddDual.lean) |
 | Definition 5.5, homogeneous trigonometric polynomial `p_z` | `TopComb.Circle.homTrigPoly` | [`TrigPoly.lean`](../../lib/TopComb/Circle/TrigPoly.lean) |
 | Conjecture 5.11, simplicial collapse | `PreAbstractSimplicialComplex.CollapsesTo` (TauCeti) | [`Collapse/Basic.lean`](https://github.com/TauCetiProject/TauCeti/blob/d91980bd/TauCeti/AlgebraicTopology/SimplicialComplex/Collapse/Basic.lean) |
 | Section 6, simplex `Δ`, cycles `gⁱ ∂Δ`, classes `αᵢ` | `deltaList`, `delta`, `alphaCycle`, `alphaClass` | [`EvenGenerators.lean`](NerveArcs/EvenGenerators.lean) |
 | Section 6, cochain `β̃` and its support `𝔅` | `betaCochain`, `IsBetaFace` | [`EvenGenerators.lean`](NerveArcs/EvenGenerators.lean) |
 | Section 6, reduced homology `H̃_d(N(n,k); ℤ)` | `TopComb.SetChain.RedHom ℤ (nerveFaces n k) d` | [`OrientedChains.lean`](../../lib/TopComb/Simplicial/OrientedChains.lean) |
+| Remark 6.2, `N(n,k) ∩ ∂C_{2l+2}(n)` and `N(n,k) ∪ ∂C_{2l+2}(n)` | `interComplex`, `unionComplex` | [`EvenIntersection.lean`](NerveArcs/EvenIntersection.lean) |
 | Section 7, dihedral group `D_{2n}` | `DihedralGroup n` (Mathlib), `dihedralAut` | [`Automorphisms.lean`](NerveArcs/Automorphisms.lean) |
 | Section 7, the action on homology | `dihedralRedHom`, `dihedralRealization`, `singularH` | [`HomologyAction.lean`](NerveArcs/HomologyAction.lean) |
 | Proof of Proposition 7.3, rotation `R` and reflection `E` | `blockRot`, `blockRefl` | [`HomologyAction.lean`](NerveArcs/HomologyAction.lean) |
@@ -119,10 +123,11 @@ machine-readable form.
 | Theorem 9.4, homotopy types | `HasArcHomotopyType` | [`HomotopyTypes.lean`](NerveArcs/HomotopyTypes.lean) |
 
 **Circular models.** The ratio conditions of `theorem_3_6_odd`, `theorem_3_6_even`,
-`lemma_5_8`, `polytopeMap_ne_zero`, `theorem_5_9`, `Conjecture_5_11`, `proposition_6_1`,
-`remark_6_2`, `proposition_7_2`, `proposition_7_3`, `theorem_8_2_odd` and `theorem_8_2_even` are
-written with the positive denominators cleared, as equalities and inequalities of natural
-numbers.
+`lemma_5_8`, `polytopeMap_ne_zero`, `theorem_5_9`, `isCocycle_oddBeta`, `remark_5_10_facet`,
+`pair_oddBeta_fundCycle`, `remark_5_10`, `Conjecture_5_11`, `proposition_6_1`, `remark_6_2`,
+`remark_6_2_mayerVietoris`, `remark_6_2_homotopy`, `proposition_7_2`, `proposition_7_3`,
+`theorem_8_2_odd` and `theorem_8_2_even` are written with the positive denominators cleared, as
+equalities and inequalities of natural numbers.
 
 **Clique complexes.** `cliqueOfNerve U hU` (Definition 2.3) is `(nerve U hU).flagClosure` by
 definition, and `K.flagClosure` is the clique complex `K.oneSkeleton.cliqueComplex` of the
@@ -176,6 +181,21 @@ homology `singularH m` of the realization, where `h ∈ D_{2n}` acts by
 `dihedralRealization n k h`, the realization of the simplicial automorphism. In `remark_6_2` the
 maximal faces of `∂C_{2l+2}(n)` are the even block sets with `l + 1` blocks, and `gⁱΔ` is the
 image of the vertex set of `Δ` under `rot n i`.
+
+**Remark 5.10.** An `(n,k)`-admissible set is a set of vertices `a₁ < ⋯ < a_{2l+2}` of `ℤ/n`
+(represented by `0, …, n - 1`) with the printed conditions for `a₀ = 0` (`IsAdmissibleSeq`), and
+`oddBeta n k l` is the cochain with value `1` on admissible sets, each listed in increasing order,
+and `0` elsewhere. The fundamental cycle `fundCycle n d` of `∂C_{2d}(n)` is the elementary
+symmetric polynomial `e_d(E₀, …, E_{n-1})` in the oriented edges `E_j = [j, j + 1]`; its
+coefficient is `±1` on every facet and `0` elsewhere (`fundCycle_apply_of_isEvenBlockSet`,
+`fundCycle_apply_of_not`), and `fundClass` is its class in `H̃_{2l+1}(N(n,k); ℤ)` (Lemma 5.8).
+
+**Remark 6.2.** `N(n,k) ∩ ∂C_{2l+2}(n)` is `nervePre n k ⊓ cyclicBoundary n (l + 1)` in
+`remark_6_2_homotopy`, with polyhedra in the full simplex as in `theorem_5_9`, and
+`interComplex` as an abstract simplicial complex; `N(n,k) ∪ ∂C_{2l+2}(n)` is `unionComplex`. The
+maps on `H̃_{2l}` are `TopComb.SetChain.redHomInclusion`. For `n - k = 2` (so `n = 2l + 2`) the
+cyclic polytope `C_{2l+2}(n)` is not defined; `cyclicBoundary n (l + 1)` is then the full simplex,
+and the statements hold because every face of `N(n,k)` lies in it.
 
 **Circular arcs.** The circle is Mathlib's `UnitAddCircle`, that is `AddCircle (1 : ℝ)`, with
 circumference one. `IsArc U` means that `U` is the nonempty image of an order-connected interval
@@ -236,6 +256,20 @@ assumes in addition `k ≤ n − 2`, as Theorem 3.6 and the paper implicitly do;
 simplex `Δ` has repeated vertices and `H̃_{2l}(N(n, n−1)) = 0`. This convention is confirmed by
 the author.
 
+**Remark 5.10.** The paper concludes that `[β̃]` and `[∂C_{2l+2}(n)]` are the generators of
+`H^{2l+1}(N(n,k)) = ℤ` and `H_{2l+1}(N(n,k)) = ℤ`. `remark_5_10` states that the fundamental class
+spans `H̃_{2l+1}(N(n,k); ℤ)` and that the Kronecker pairing with `β̃` is an isomorphism
+`H̃_{2l+1}(N(n,k); ℤ) → ℤ`, in place of a statement in cohomology. This reading is confirmed by
+the author.
+
+**Remark 6.2.** The paper assumes `k/n = l/(l+1)`; `remark_6_2_mayerVietoris` and
+`remark_6_2_homotopy` assume in addition `k ≤ n - 2`, as `proposition_6_1`. The paper's
+Mayer–Vietoris argument states that the first arrow
+`H̃_{2l}(N(n,k) ∩ ∂C_{2l+2}(n)) → H̃_{2l}(N(n,k)) ⊕ H̃_{2l}(∂C_{2l+2}(n))` is a surjection
+`ℤ^{n-k-1} → ℤ^{n-k-1}`. `remark_6_2_mayerVietoris` states that its first component is surjective
+(the second summand is zero), together with the vanishing of the last arrow on `H̃_{2l}(N(n,k))`;
+the Mayer–Vietoris sequence itself is not stated. This version is confirmed by the author.
+
 **Section 9.** The paper works with circular arcs `[a, b]` in `S¹`, and in the proof of
 Proposition 9.2 allows open, half-open or closed arcs. In `lemma_9_1`, `proposition_9_2` and
 `theorem_9_4` an arc is the image in `ℝ/ℤ` of a nonempty interval of `ℝ` (closed, open or
@@ -255,6 +289,8 @@ not assert the running-time bound. This version is confirmed by the author.
 | Circle metric classification at every nonnegative scale | `circle_metric_classification` | [`Main.lean`](NerveArcs/Main.lean) |
 | Simultaneous inclusion equivalences for arbitrary finite complexes | `exists_minimal_restriction` | [`Reduction.lean`](NerveArcs/Reduction.lean) |
 | Exact connectivity of spheres and finite bouquets | `conn_sphere`, `conn_sphereBouquet` | [`Connectivity.lean`](NerveArcs/Connectivity.lean) |
+| `N(n,k) ∩ ∂C_{2l+2}(n) ↪ N(n,k)` induces isomorphisms on all reduced homology groups `H̃_d`, `d ≥ 1`, for `k/n = l/(l+1)`, `l ≥ 1`, `n - k ≥ 3` | `bijective_redHomInclusion` | [`EvenIntersection.lean`](NerveArcs/EvenIntersection.lean) |
+| An even block set with fewer than `n` vertices determines its blocks | `blockSet_injective` | [`FundamentalCycle.lean`](NerveArcs/FundamentalCycle.lean) |
 
 ## Dependencies
 
@@ -279,9 +315,12 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb.Circle.TrigPoly` for homogeneous trigonometric polynomials and the theorem of Gilbert
   and Smyth (Theorem 5.6, Corollary 5.7 and Theorem 5.12);
 * `TopComb.Simplicial.OrientedChains` for oriented simplices, signed chain maps, reduced
-  simplicial homology and its comparison with singular homology (Propositions 6.1 and 7.2), and
-  TauCeti's action of linear isometries on the homology of spheres by the sign of the
-  determinant (Proposition 7.3);
+  simplicial homology and its comparison with singular homology (Propositions 6.1 and 7.2,
+  Remarks 5.10 and 6.2), and TauCeti's action of linear isometries on the homology of spheres by
+  the sign of the determinant (Proposition 7.3);
+* `TopComb.Simplicial.SubcomplexHomology` (the homology of the inclusion of a subcomplex, from
+  simplicial to singular homology), `TopComb.Connectivity.Skeleton` (connectivity is detected by a
+  skeleton) and the vendored homological Whitehead theorem for Remark 6.2;
 * the metric, clique, simplicial-map, and homology code in the vendored PaperLib modules,
   described in [`lib/Vendor/PaperLib/NOTICE`](../../lib/Vendor/PaperLib/NOTICE).
 
@@ -326,6 +365,9 @@ NerveArcs/Automorphisms.lean      automorphisms of the circular nerves (Lemma 7.
 NerveArcs/EvenGenerators.lean     minimal generators of the even homology (Proposition 6.1)
 NerveArcs/EvenBoundary.lean       facets of the cyclic polytope in N(n,k) (Remark 6.2, first claim)
 NerveArcs/HomologyAction.lean     the dihedral action on homology (Propositions 7.2, 7.3)
+NerveArcs/FundamentalCycle.lean   the fundamental cycle of the boundary of C_{2d}(n)
+NerveArcs/OddDual.lean            the dual generator of the odd homology (Remark 5.10)
+NerveArcs/EvenIntersection.lean   N(n,k) ∩ ∂C_{2l+2}(n) (Remark 6.2)
 Audit.lean                        statements and axiom checks
 scripts/verify.sh                 verification of this package
 ```

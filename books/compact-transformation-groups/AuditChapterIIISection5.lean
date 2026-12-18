@@ -37,3 +37,11 @@ info: 'CompactTransformationGroups.theorem_III_5_5' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms CompactTransformationGroups.theorem_III_5_5
+
+#check CompactTransformationGroups.equation_III_5_3
+/--
+info: 'CompactTransformationGroups.equation_III_5_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.equation_III_5_3

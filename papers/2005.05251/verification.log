@@ -1,6 +1,20 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-Build completed successfully (10906 jobs).
+✔ [12156/12184] Built BeyondPrimePowers.Basic (2.7s)
+✔ [12158/12184] Built BeyondPrimePowers.Section4 (1.9s)
+✔ [12160/12184] Built BeyondPrimePowers.Section3 (2.5s)
+✔ [12162/12184] Built BeyondPrimePowers.Birch.Drawing (2.4s)
+✔ [12164/12184] Built BeyondPrimePowers.Section6 (1.9s)
+✔ [12165/12184] Built BeyondPrimePowers.Birch.EdgeLabels (2.3s)
+✔ [12168/12184] Built BeyondPrimePowers.Birch.LocalDrawing (2.5s)
+✔ [12170/12184] Built BeyondPrimePowers.Birch.WindingMatching (1.6s)
+✔ [12172/12184] Built BeyondPrimePowers.Birch.LocalTransport (1.6s)
+✔ [12174/12184] Built BeyondPrimePowers.Birch.LocalParity (1.7s)
+✔ [12176/12184] Built BeyondPrimePowers.Birch.DiskMesh (1.6s)
+✔ [12178/12184] Built BeyondPrimePowers.Birch.Exterior (1.7s)
+✔ [12180/12184] Built BeyondPrimePowers.Birch.Corollary12 (1.4s)
+✔ [12182/12184] Built BeyondPrimePowers (1.4s)
+Build completed successfully (12184 jobs).
 Build completed successfully (10368 jobs).
 Declarations and transitive axioms
 BeyondPrimePowers.IsShiftInvariant {p : ℕ} (S : AbstractSimplicialComplex (Fin p)) : Prop
@@ -8,6 +22,10 @@ BeyondPrimePowers.IsIndependent {p : ℕ} (S : AbstractSimplicialComplex (Fin p)
 BeyondPrimePowers.joinCoords {p : ℕ} (S : AbstractSimplicialComplex (Fin p)) (n : ℕ) : Set (Fin p → Fin (n + 1) → ℝ)
 BeyondPrimePowers.DiagonalProperty {p : ℕ} (S : AbstractSimplicialComplex (Fin p)) (n d : ℕ) : Prop
 BeyondPrimePowers.Theorem11 (q d : ℕ) : Prop
+BeyondPrimePowers.graphSkeleton (N : ℕ) : Set (Fin (N + 1) → ℝ)
+BeyondPrimePowers.threeCycle {N : ℕ} (T : Finset (Fin (N + 1))) : Set (Fin (N + 1) → ℝ)
+BeyondPrimePowers.Surrounds (C : Set (Fin 2 → ℝ)) (y : Fin 2 → ℝ) : Prop
+BeyondPrimePowers.Corollary12 (q : ℕ) : Prop
 BeyondPrimePowers.Conjecture_6_3 : Prop
 BeyondPrimePowers.IsKnownCase (q : ℕ) : Prop
 BeyondPrimePowers.linStablePre (q a lo hi : ℕ) : PreAbstractSimplicialComplex ℕ
@@ -148,6 +166,178 @@ TopComb.exists_imagesMeet_of_cyclic {p n d : ℕ} (hp : Nat.Prime p) {X : Type} 
   (hιe : ∀ (h : ↥(Subgroup.zpowers (finRotate p))) (x : X), ι (h • x) = TopComb.tupAct (↑h) (ι x))
   {f : (Fin (n + 1) → ℝ) → Fin d → ℝ} (hf : ContinuousOn f (TopComb.Simplex n)) :
   ∃ x, (∀ (i : Fin p), (TopComb.supp (ι x i)).Nonempty) ∧ TopComb.ImagesMeet f fun i => TopComb.supp (ι x i)
+BeyondPrimePowers.Birch.Drawing.isSimpleLoop_triangle {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N)
+  {i j k : Fin (N + 1)} (hij : i ≠ j) (hjk : j ≠ k) (hki : k ≠ i) : TopComb.Planar.IsSimpleLoop (D.triangle i j k)
+BeyondPrimePowers.Birch.Drawing.dense_compl_trace {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N) (hN : 3 ≤ N + 1) :
+  Dense D.traceᶜ
+BeyondPrimePowers.Birch.Drawing.triangleIndex_eq_winding {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N) {p : ℂ}
+  (hp : p ∉ D.trace) (lifts : D.VertexLifts hp) (i j k : Fin (N + 1)) :
+  D.triangleIndex hp lifts i j k = TopComb.Planar.winding (D.triangle i j k) p ⋯
+BeyondPrimePowers.Birch.Drawing.triangleIndex_bound {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N) {p : ℂ}
+  (hp : p ∉ D.trace) (lifts : D.VertexLifts hp) (i j k : Fin (N + 1)) :
+  -1 ≤ D.triangleIndex hp lifts i j k ∧ D.triangleIndex hp lifts i j k ≤ 1
+BeyondPrimePowers.Birch.Drawing.triangleIndex_odd_iff {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N) {p : ℂ}
+  (hp : p ∉ D.trace) (lifts : D.VertexLifts hp) {i j k : Fin (N + 1)} (hij : i ≠ j) (hjk : j ≠ k) (hki : k ≠ i) :
+  Odd (D.triangleIndex hp lifts i j k) ↔
+    Bornology.IsBounded (connectedComponentIn (D.toFun '' BeyondPrimePowers.threeCycle {i, j, k})ᶜ p)
+BeyondPrimePowers.Birch.Drawing.vertexTransport_square {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N) {p : ℂ}
+  (hp : p ∉ D.trace) {q : ℂ} (hq : q ∉ D.trace) (η : Path p q) (lp : D.VertexLifts hp) (lq : D.VertexLifts hq)
+  (i j : Fin (N + 1)) (h : ∀ (s t : ↑unitInterval), (D.edge i j) s ≠ η t) :
+  ↑(D.vertexTransport hp hq η lp lq i ⋯) + ↑(D.vertexTransport hp hq η lp lq j ⋯) =
+    ↑(D.edgeIncrement hp lp i j) + ↑(D.edgeIncrement hq lq i j)
+BeyondPrimePowers.Birch.Drawing.no_link_fiveCycle {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N) {p : ℂ}
+  (hp : p ∉ D.trace) (lifts : D.VertexLifts hp) (u : Fin (N + 1)) (v : Fin 5 → Fin (N + 1))
+  (hside : ∀ (r : Fin 5), D.triangleIndex hp lifts u (v r) (v (r + 1)) ≠ 0)
+  (hchord : ∀ (r : Fin 5), D.triangleIndex hp lifts u (v r) (v (r + 2)) = 0) : False
+BeyondPrimePowers.Birch.TriangleConfig.hasChoice (C : BeyondPrimePowers.Birch.TriangleConfig)
+  (hodd : C.edge 0 + C.edge 1 + C.edge 2 = 1) (hex : ∀ (a s : Fin 3), C.exchange a s ≠ (1, 1)) (hcycle : ¬C.forbidden) :
+  C.HasChoice
+BeyondPrimePowers.Birch.EdgeLabel.choose_triangle_edge.{u_1} {V : Type u_1} (g : BeyondPrimePowers.Birch.EdgeLabel V)
+  (hlink : g.NoLinkFiveCycle) (t s : Fin 3 → V) (hodd : g.triple (t 0) (t 1) (t 2) = 1)
+  (hspare : ∀ (i j : Fin 3), g.label (s i) (s j) = 0)
+  (hrow : ∀ (i j k : Fin 3), g.Adj (t i) (s j) → g.Adj (t i) (s k) → j = k)
+  (hex : ∀ (i j : Fin 3), ¬(g.triple (t (i + 1)) (t (i + 2)) (s j) = 1 ∧ g.triple (t i) (s (j + 1)) (s (j + 2)) = 1)) :
+  ∃ i r,
+    g.Adj (t (i + 1)) (t (i + 2)) ∧
+      (∀ (j : Fin 3), g.label (t i) (s j) = 0) ∧
+        (∀ (a j : Fin 3), j ≠ r → g.label (t a) (s j) = 0) ∧
+          (g.Adj (t i) (t (i + 1)) → ∀ (a j : Fin 3), g.label (t a) (s j) = 0)
+BeyondPrimePowers.Birch.EdgeLabel.exists_matchingFrame.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  (g : BeyondPrimePowers.Birch.EdgeLabel V) {P : Finset (Finset V)}
+  (hP : BeyondPrimePowers.Birch.IsPacking 3 g.IsOddTriple P)
+  (hMax : ∀ (Q : Finset (Finset V)), BeyondPrimePowers.Birch.IsPacking 3 g.IsOddTriple Q → Q.card ≤ P.card)
+  (hlink : g.NoLinkFiveCycle) (hUnused : 3 ≤ (BeyondPrimePowers.Birch.unused P).card) :
+  ∃ s M S, M.card = P.card ∧ Nonempty (BeyondPrimePowers.Birch.MatchingFrame (g.switch s) M S)
+BeyondPrimePowers.Birch.Optimal.covered_subset.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  {g : BeyondPrimePowers.Birch.EdgeLabel V} {M : Finset (Finset V)} {S : Finset V}
+  {F : BeyondPrimePowers.Birch.MatchingFrame g M S} {L : Finset (Finset V)} (H : BeyondPrimePowers.Birch.Optimal F L) :
+  BeyondPrimePowers.Birch.covered M ⊆ BeyondPrimePowers.Birch.covered L
+BeyondPrimePowers.Birch.Optimal.internal_label_zero.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  {g : BeyondPrimePowers.Birch.EdgeLabel V} {M : Finset (Finset V)} {S : Finset V}
+  {F : BeyondPrimePowers.Birch.MatchingFrame g M S} {L : Finset (Finset V)} (H : BeyondPrimePowers.Birch.Optimal F L)
+  {a b x : V} (he : {a, b} ∈ L) (hNot : {a, b} ∉ M) (hb : b ∈ BeyondPrimePowers.Birch.covered M)
+  (hx : x ∈ BeyondPrimePowers.Birch.unused L) : g.label a x = 0
+BeyondPrimePowers.Birch.Optimal.end_tip_zero.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  {g : BeyondPrimePowers.Birch.EdgeLabel V} {M : Finset (Finset V)} {S : Finset V}
+  {F : BeyondPrimePowers.Birch.MatchingFrame g M S} {L : Finset (Finset V)} (H : BeyondPrimePowers.Birch.Optimal F L)
+  {a y : V} (m : ↥M) (ha : a ∈ ↑m) (he : {a, y} ∈ L) (hy : y ∈ BeyondPrimePowers.Birch.unused M)
+  (hfree : F.tip m ∈ BeyondPrimePowers.Birch.unused L) : g.label a (F.tip m) = 0
+BeyondPrimePowers.Birch.MatchingFrame.exists_larger_oddPacking.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  {g : BeyondPrimePowers.Birch.EdgeLabel V} {M : Finset (Finset V)} {S : Finset V}
+  (F : BeyondPrimePowers.Birch.MatchingFrame g M S) (hSpace : 3 * M.card + 3 ≤ Fintype.card V) {K : Finset (Finset V)}
+  (hK : BeyondPrimePowers.Birch.IsPacking 2 g.IsEdge K) (hKc : M.card < K.card) :
+  ∃ Q, BeyondPrimePowers.Birch.IsPacking 3 g.IsOddTriple Q ∧ Q.card = M.card + 1
+BeyondPrimePowers.Birch.EdgeLabel.exists_switch_no_matching.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  (g : BeyondPrimePowers.Birch.EdgeLabel V) {q : ℕ} (hV : Fintype.card V = 3 * q) (hLink : g.NoLinkFiveCycle)
+  (hNo : ¬∃ P, BeyondPrimePowers.Birch.IsPacking 3 g.IsOddTriple P ∧ P.card = q) :
+  ∃ s, ∀ (K : Finset (Finset V)), BeyondPrimePowers.Birch.IsPacking 2 (g.switch s).IsEdge K → K.card < q
+BeyondPrimePowers.Birch.EdgeLabel.exists_componentLabels.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  (g : BeyondPrimePowers.Birch.EdgeLabel V) {q : ℕ} (hV : Fintype.card V = 3 * q)
+  (hSmall : ∀ (K : Finset (Finset V)), BeyondPrimePowers.Birch.IsPacking 2 g.IsEdge K → K.card < q) :
+  Nonempty (BeyondPrimePowers.Birch.ComponentLabels g q)
+BeyondPrimePowers.Birch.ComponentLabels.deficit_on.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  {g : BeyondPrimePowers.Birch.EdgeLabel V} {q : ℕ} (C : BeyondPrimePowers.Birch.ComponentLabels g q) {U : Finset V}
+  (hU : U ⊆ Finset.univ \ C.removed) : U.card ≤ (Finset.image C.label U).card + 2 * (q - 1 - C.removed.card)
+BeyondPrimePowers.Birch.ComponentLabels.card_fiber_le.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  {g : BeyondPrimePowers.Birch.EdgeLabel V} {q : ℕ} (C : BeyondPrimePowers.Birch.ComponentLabels g q) {U : Finset V}
+  (hU : U ⊆ Finset.univ \ C.removed) (l : V) : {x ∈ U | C.label x = l}.card ≤ 2 * (q - 1 - C.removed.card) + 1
+BeyondPrimePowers.Birch.Drawing.exists_viewpoint_labels {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N) {p : ℂ}
+  (hp : p ∉ D.trace) {q : ℕ} (hN : N + 1 = 3 * q)
+  (hNo :
+    ¬∃ P,
+        BeyondPrimePowers.Birch.IsPacking 3
+            (fun T => Bornology.IsBounded (connectedComponentIn (D.toFun '' BeyondPrimePowers.threeCycle T)ᶜ p)) P ∧
+          P.card = q) :
+  ∃ l, Nonempty (BeyondPrimePowers.Birch.ComponentLabels (D.edgeLabel hp l) q)
+BeyondPrimePowers.Birch.exists_majority_color.{u_1, u_2, u_3} {V : Type u_1} {P : Type u_2} {Q : Type u_3}
+  [DecidableEq V] [DecidableEq P] [DecidableEq Q] (f : V → P) (g : V → Q) (color : V → Bool) (W : Finset V)
+  {q b c lim : ℕ} (hq : 2 ≤ q) (hb : b ≤ q - 1) (hc : c ≤ q - 1) (hl : lim ≤ 1) (hsize : q + 1 + lim + b + c ≤ W.card)
+  (hmax : W.card ≤ 3 * q) (hf : W.card ≤ (Finset.image f W).card + 2 * b)
+  (hg : W.card ≤ (Finset.image g W).card + 2 * c) (hfib : ∀ (p : P), {x ∈ W | f x = p}.card ≤ 2 * b + 1)
+  (hgib : ∀ (p : Q), {x ∈ W | g x = p}.card ≤ 2 * c + 1)
+  (hm : ∀ x ∈ W, {y ∈ W | color y ≠ color x ∧ f y ≠ f x ∧ g y ≠ g x}.card ≤ lim) :
+  ∃ k, 2 * {x ∈ W | color x ≠ k}.card ≤ b + c
+BeyondPrimePowers.Birch.Drawing.exists_localRegion_ball {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N) (hN : 3 ≤ N + 1)
+  (z : ℂ) : ∃ r, 0 < r ∧ Nonempty (D.LocalRegion (Metric.ball z r))
+BeyondPrimePowers.Birch.Drawing.Viewpoint.exists_pathBit_majority {N q : ℕ} {D : BeyondPrimePowers.Birch.Drawing N}
+  {x y : ℂ} (X : D.Viewpoint q x) (Y : D.Viewpoint q y) (hN : N + 1 = 3 * q) (hq : 2 ≤ q) {U : Set ℂ}
+  (L : D.LocalRegion U) (η : Path x y) (hη : ∀ (t : ↑unitInterval), η t ∈ U) :
+  ∃ k, 2 * {i ∈ X.commonIndices Y L.omitted | X.pathBit Y η i ≠ k}.card ≤ X.budget + Y.budget
+BeyondPrimePowers.Birch.Drawing.Viewpoint.majorityBit_cycle {N q : ℕ} {D : BeyondPrimePowers.Birch.Drawing N}
+  {x y z : ℂ} (X : D.Viewpoint q x) (Y : D.Viewpoint q y) (Z : D.Viewpoint q z) (hN : N + 1 = 3 * q) (hq : 2 ≤ q)
+  {U : Set ℂ} (L : D.LocalRegion U) (hU : Convex ℝ U) (η : Path x y) (θ : Path y z) (ζ : Path z x)
+  (hη : ∀ (t : ↑unitInterval), η t ∈ U) (hθ : ∀ (t : ↑unitInterval), θ t ∈ U) (hζ : ∀ (t : ↑unitInterval), ζ t ∈ U) :
+  X.majorityBit Y η + Y.majorityBit Z θ + Z.majorityBit X ζ = 0
+BeyondPrimePowers.Birch.Drawing.Viewpoint.majorityBit_eq_of_convex {N q : ℕ} {D : BeyondPrimePowers.Birch.Drawing N}
+  {x y : ℂ} (X : D.Viewpoint q x) (Y : D.Viewpoint q y) (hN : N + 1 = 3 * q) (hq : 2 ≤ q) {U : Set ℂ}
+  (L : D.LocalRegion U) (hU : Convex ℝ U) (η θ : Path x y) (hη : ∀ (t : ↑unitInterval), η t ∈ U)
+  (hθ : ∀ (t : ↑unitInterval), θ t ∈ U) : X.majorityBit Y η = X.majorityBit Y θ
+BeyondPrimePowers.Birch.Drawing.Viewpoint.chordBit_cell {N q : ℕ} {D : BeyondPrimePowers.Birch.Drawing N} {x y z w : ℂ}
+  (A : D.Viewpoint q w) (B : D.Viewpoint q x) (C : D.Viewpoint q y) (E : D.Viewpoint q z) (hN : N + 1 = 3 * q)
+  (hq : 2 ≤ q) {U : Set ℂ} (L : D.LocalRegion U) (hU : Convex ℝ U) (hw : w ∈ U) (hx : x ∈ U) (hy : y ∈ U) (hz : z ∈ U) :
+  A.chordBit B + B.chordBit E = A.chordBit C + C.chordBit E
+BeyondPrimePowers.Birch.grid_boundary_sum_eq_zero.{u_1} {X : Type u_1} (a : ℕ → ℕ → X) (d : X → X → ZMod 2) (m n : ℕ)
+  (hd : ∀ (x : X), d x x = 0)
+  (hcell :
+    ∀ i < m,
+      ∀ j < n,
+        d (a i j) (a i (j + 1)) + d (a i (j + 1)) (a (i + 1) (j + 1)) =
+          d (a i j) (a (i + 1) j) + d (a (i + 1) j) (a (i + 1) (j + 1)))
+  (hseam : ∀ i ≤ m, a i n = a i 0) (hcenter : ∀ j ≤ n, a 0 j = a 0 0) :
+  ∑ j ∈ Finset.range n, d (a m j) (a m (j + 1)) = 0
+BeyondPrimePowers.Birch.Drawing.exists_diskMesh {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N) (hN : 3 ≤ N + 1)
+  (F : C(↑unitInterval × ↑unitInterval, ℂ)) :
+  ∃ n,
+    0 < n ∧
+      ∃ sample,
+        (∀ z ∉ D.trace, ↑(sample z) = z) ∧
+          ∀ i < n,
+            ∀ j < n,
+              ∃ c r,
+                Nonempty (D.LocalRegion (Metric.ball c r)) ∧
+                  ∀ (s t : ↑unitInterval),
+                    F (BeyondPrimePowers.Birch.meshArc n i s, BeyondPrimePowers.Birch.meshArc n j t) ∈ Metric.ball c r ∧
+                      ↑(sample (F (BeyondPrimePowers.Birch.meshArc n i s, BeyondPrimePowers.Birch.meshArc n j t))) ∈
+                        Metric.ball c r
+BeyondPrimePowers.Birch.Drawing.exists_mesh_boundary_sum_eq_zero {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N) {q : ℕ}
+  (hN : N + 1 = 3 * q) (hq : 2 ≤ q) (F : C(↑unitInterval × ↑unitInterval, ℂ))
+  (hseam : ∀ (s : ↑unitInterval), F (s, 1) = F (s, 0)) (hcenter : ∀ (t : ↑unitInterval), F (0, t) = F (0, 0))
+  (hboundary : ∀ (t : ↑unitInterval), F (1, t) ∉ D.trace) (V : (u : ↑D.traceᶜ) → D.Viewpoint q ↑u)
+  (hEmpty : ∀ (t : ↑unitInterval) (i j : Fin (N + 1)), (D.edgeLabel ⋯ (V ⟨F (1, t), ⋯⟩).lifts).label i j = 0) :
+  ∃ n,
+    0 < n ∧
+      ∀ (i : Fin (N + 1)),
+        ∑ j ∈ Finset.range n,
+            (V ⟨F (1, BeyondPrimePowers.Birch.meshPoint n j), ⋯⟩).pathBit
+              (V ⟨F (1, BeyondPrimePowers.Birch.meshPoint n (j + 1)), ⋯⟩)
+              (BeyondPrimePowers.Birch.meshBoundaryArc F n j) i =
+          0
+BeyondPrimePowers.Birch.angleChange_movingDirection_polarBoundary (R : ℝ) (p : ℂ) (hp : ‖p‖ < R) :
+  Circle.angleChange (TopComb.Planar.movingDirectionPath (BeyondPrimePowers.Birch.polarBoundary R) p ⋯) = 2 * Real.pi
+BeyondPrimePowers.Birch.Drawing.polar_boundary_transport_sum {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N) {q : ℕ}
+  (R : ℝ) (hboundary : ∀ (t : ↑unitInterval), (BeyondPrimePowers.Birch.polarFill R) (1, t) ∉ D.trace)
+  (V : (u : ↑D.traceᶜ) → D.Viewpoint q ↑u) (n : ℕ) (hn : 0 < n) (i : Fin (N + 1)) (hi : ‖D.vertex i‖ < R) :
+  ∑ j ∈ Finset.range n,
+      (V ⟨(BeyondPrimePowers.Birch.polarFill R) (1, BeyondPrimePowers.Birch.meshPoint n j), ⋯⟩).pathBit
+        (V ⟨(BeyondPrimePowers.Birch.polarFill R) (1, BeyondPrimePowers.Birch.meshPoint n (j + 1)), ⋯⟩)
+        (BeyondPrimePowers.Birch.meshBoundaryArc (BeyondPrimePowers.Birch.polarFill R) n j) i =
+    1
+BeyondPrimePowers.Birch.Drawing.exists_inside_packing {N : ℕ} (D : BeyondPrimePowers.Birch.Drawing N) {q : ℕ}
+  (hN : N + 1 = 3 * q) (hq : 2 ≤ q) :
+  ∃ p ∉ D.trace,
+    ∃ P,
+      BeyondPrimePowers.Birch.IsPacking 3
+          (fun T => Bornology.IsBounded (connectedComponentIn (D.toFun '' BeyondPrimePowers.threeCycle T)ᶜ p)) P ∧
+        P.card = q
+BeyondPrimePowers.corollary_1_2_strict {q : ℕ} (hq : 2 ≤ q) (f : (Fin (3 * q - 1 + 1) → ℝ) → Fin 2 → ℝ)
+  (hf : ContinuousOn f (BeyondPrimePowers.graphSkeleton (3 * q - 1)))
+  (hinj : ∀ (T : Finset (Fin (3 * q - 1 + 1))), T.card = 3 → Set.InjOn f (BeyondPrimePowers.threeCycle T)) :
+  ∃ σ,
+    (∀ (i : Fin q), (σ i).card = 3) ∧
+      (∀ (i j : Fin q), i ≠ j → Disjoint (σ i) (σ j)) ∧
+        ∃ y ∉ f '' BeyondPrimePowers.graphSkeleton (3 * q - 1),
+          ∀ (i : Fin q), Bornology.IsBounded (connectedComponentIn (f '' BeyondPrimePowers.threeCycle (σ i))ᶜ y)
+BeyondPrimePowers.corollary_1_2 {q : ℕ} (hq : 2 ≤ q) : BeyondPrimePowers.Corollary12 q
 Shared declarations and transitive axioms (join test map audit)
 TopComb.continuousOn_simplexJoinTestMap {p n d : ℕ} {f : (Fin (n + 1) → ℝ) → Fin d → ℝ}
   (hf : ContinuousOn f (TopComb.Simplex n)) : ContinuousOn (TopComb.simplexJoinTestMap f) (TopComb.SimplexJoin p n)
@@ -165,13 +355,84 @@ TopComb.exists_imagesMeet_of_cyclic {p n d : ℕ} (hp : Nat.Prime p) {X : Type} 
   (hιe : ∀ (h : ↥(Subgroup.zpowers (finRotate p))) (x : X), ι (h • x) = TopComb.tupAct (↑h) (ι x))
   {f : (Fin (n + 1) → ℝ) → Fin d → ℝ} (hf : ContinuousOn f (TopComb.Simplex n)) :
   ∃ x, (∀ (i : Fin p), (TopComb.supp (ι x i)).Nonempty) ∧ TopComb.ImagesMeet f fun i => TopComb.supp (ι x i)
+Shared declarations and transitive axioms (planar winding audit)
+TopComb.Planar.angleIncrement_square (F : C(↑unitInterval × ↑unitInterval, Circle))
+  (a : TopComb.Planar.AngleLift (F (0, 0))) (b : TopComb.Planar.AngleLift (F (1, 0)))
+  (c : TopComb.Planar.AngleLift (F (0, 1))) (d : TopComb.Planar.AngleLift (F (1, 1))) :
+  TopComb.Planar.angleIncrement (TopComb.Planar.horizontal F 0) a b +
+      TopComb.Planar.angleIncrement (TopComb.Planar.vertical F 1) b d =
+    TopComb.Planar.angleIncrement (TopComb.Planar.vertical F 0) a c +
+      TopComb.Planar.angleIncrement (TopComb.Planar.horizontal F 1) c d
+TopComb.Planar.angleIncrement_of_disjoint_paths {x y p q : ℂ} (γ : Path x y) (η : Path p q)
+  (h : ∀ (s t : ↑unitInterval), γ s ≠ η t) (a : TopComb.Planar.AngleLift (TopComb.Planar.direction (x - p) ⋯))
+  (b : TopComb.Planar.AngleLift (TopComb.Planar.direction (y - p) ⋯))
+  (c : TopComb.Planar.AngleLift (TopComb.Planar.direction (x - q) ⋯))
+  (d : TopComb.Planar.AngleLift (TopComb.Planar.direction (y - q) ⋯)) :
+  TopComb.Planar.angleIncrement (TopComb.Planar.directionPath γ p ⋯) a b +
+      TopComb.Planar.angleIncrement (TopComb.Planar.movingDirectionPath η y ⋯) b d =
+    TopComb.Planar.angleIncrement (TopComb.Planar.movingDirectionPath η x ⋯) a c +
+      TopComb.Planar.angleIncrement (TopComb.Planar.directionPath γ q ⋯) c d
+TopComb.Planar.IsSimpleLoop.isJordanCurve.{u_1} {X : Type u_1} [TopologicalSpace X] [T2Space X] {x : X} {γ : Path x x}
+  (hγ : TopComb.Planar.IsSimpleLoop γ) : TauCeti.IsJordanCurve (Set.range ⇑γ)
+TopComb.Planar.IsSimpleLoop.isUnit_winding_of_mem_filledHull {x p : ℂ} {γ : Path x x}
+  (hγ : TopComb.Planar.IsSimpleLoop γ) (hp : ∀ (t : ↑unitInterval), γ t ≠ p)
+  (hin : p ∈ TauCeti.filledHull (Set.range ⇑γ)) : IsUnit (TopComb.Planar.winding γ p hp)
+TopComb.Planar.IsSimpleLoop.winding_eq_zero_of_notMem_filledHull {x p : ℂ} {γ : Path x x}
+  (hγ : TopComb.Planar.IsSimpleLoop γ) (hp : ∀ (t : ↑unitInterval), γ t ≠ p)
+  (hout : p ∉ TauCeti.filledHull (Set.range ⇑γ)) : TopComb.Planar.winding γ p hp = 0
+TopComb.Planar.IsSimpleLoop.winding_odd_iff {x p : ℂ} {γ : Path x x} (hγ : TopComb.Planar.IsSimpleLoop γ)
+  (hp : ∀ (t : ↑unitInterval), γ t ≠ p) : Odd (TopComb.Planar.winding γ p hp) ↔ p ∈ TauCeti.filledHull (Set.range ⇑γ)
 Replaying the paper's modules and the join test map through Lean's kernel
-replaying TopComb.Tverberg.JoinTestMap
-passed TopComb.Tverberg.JoinTestMap
+replaying TopComb.Planar.Angle
+passed TopComb.Planar.Angle
 replaying TopComb.Connectivity.IJoin
 passed TopComb.Connectivity.IJoin
+replaying TopComb.Tverberg.JoinTestMap
+passed TopComb.Tverberg.JoinTestMap
+replaying TopComb.Planar.Winding
+passed TopComb.Planar.Winding
+replaying TopComb.Planar.SimpleLoop
+passed TopComb.Planar.SimpleLoop
+replaying TopComb.Planar.JordanIndex
+passed TopComb.Planar.JordanIndex
 replaying BeyondPrimePowers.Basic
 passed BeyondPrimePowers.Basic
+replaying BeyondPrimePowers.Birch.Drawing
+passed BeyondPrimePowers.Birch.Drawing
+replaying BeyondPrimePowers.Birch.EdgeLabels
+passed BeyondPrimePowers.Birch.EdgeLabels
+replaying BeyondPrimePowers.Birch.FinitePacking
+passed BeyondPrimePowers.Birch.FinitePacking
+replaying BeyondPrimePowers.Birch.SixVertices
+passed BeyondPrimePowers.Birch.SixVertices
+replaying BeyondPrimePowers.Birch.Normalization
+passed BeyondPrimePowers.Birch.Normalization
+replaying BeyondPrimePowers.Birch.SelectedMatching
+passed BeyondPrimePowers.Birch.SelectedMatching
+replaying BeyondPrimePowers.Birch.MatchingExchange
+passed BeyondPrimePowers.Birch.MatchingExchange
+replaying BeyondPrimePowers.Birch.MatchingCompletion
+passed BeyondPrimePowers.Birch.MatchingCompletion
+replaying BeyondPrimePowers.Birch.ComponentLabels
+passed BeyondPrimePowers.Birch.ComponentLabels
+replaying BeyondPrimePowers.Birch.LabelComparison
+passed BeyondPrimePowers.Birch.LabelComparison
+replaying BeyondPrimePowers.Birch.WindingMatching
+passed BeyondPrimePowers.Birch.WindingMatching
+replaying BeyondPrimePowers.Birch.LocalDrawing
+passed BeyondPrimePowers.Birch.LocalDrawing
+replaying BeyondPrimePowers.Birch.LocalTransport
+passed BeyondPrimePowers.Birch.LocalTransport
+replaying BeyondPrimePowers.Birch.GridParity
+passed BeyondPrimePowers.Birch.GridParity
+replaying BeyondPrimePowers.Birch.LocalParity
+passed BeyondPrimePowers.Birch.LocalParity
+replaying BeyondPrimePowers.Birch.DiskMesh
+passed BeyondPrimePowers.Birch.DiskMesh
+replaying BeyondPrimePowers.Birch.Exterior
+passed BeyondPrimePowers.Birch.Exterior
+replaying BeyondPrimePowers.Birch.Corollary12
+passed BeyondPrimePowers.Birch.Corollary12
 replaying BeyondPrimePowers.JoinConnectivity
 passed BeyondPrimePowers.JoinConnectivity
 replaying BeyondPrimePowers.Section3

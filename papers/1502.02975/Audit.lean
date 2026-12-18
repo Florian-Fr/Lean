@@ -258,3 +258,48 @@ each. -/
 /-- info: 'GHRTopology.continuous_hemi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GHRTopology.continuous_hemi
+
+#check GHRTopology.theorem_5_3
+/-- info: 'GHRTopology.theorem_5_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.theorem_5_3
+
+#check GHRTopology.corollary_5_4
+/-- info: 'GHRTopology.corollary_5_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.corollary_5_4
+
+#check GHRTopology.linTest_ne_zero
+/-- info: 'GHRTopology.linTest_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.linTest_ne_zero
+
+#check GHRTopology.restrictedTest_wkAct
+/-- info: 'GHRTopology.restrictedTest_wkAct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.restrictedTest_wkAct
+
+#check GHRTopology.walsh_testMap_of_not_mem_freeConfig
+/-- info: 'GHRTopology.walsh_testMap_of_not_mem_freeConfig' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.walsh_testMap_of_not_mem_freeConfig
+
+#check GHRTopology.restrictedTest_ne_neg
+/-- info: 'GHRTopology.restrictedTest_ne_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.restrictedTest_ne_neg
+
+#check GHRTopology.le_ramosBound_of_dim
+/-- info: 'GHRTopology.le_ramosBound_of_dim' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.le_ramosBound_of_dim
+
+#check GHRTopology.lemma_6_4
+/-- info: 'GHRTopology.lemma_6_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.lemma_6_4
+
+#check GHRTopology.theorem_6_3
+/-- info: 'GHRTopology.theorem_6_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.theorem_6_3

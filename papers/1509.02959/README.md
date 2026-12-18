@@ -8,10 +8,11 @@ This package formalizes the main results of the paper on the Grünbaum–Hadwige
 the count of equipartitions of intervals on a moment curve by equiparting matrices
 (Theorem 1.3), the criterion of an odd number of equiparting matrices (Theorem 1.4), the values
 of `Δ(j, 2)` (Theorem 1.5) and of `Δ(2, 3)`, `Δ(4, 3)` (Theorem 1.6), Corollary 1.7, the product
-and join schemes of Section 2, the stratifications of Section 3 without CW structures, and the
-Gray-code counts of Section 4, Table 1 included, by kernel computation. The results not
-formalized are listed under "Not formalized", and the readings of the statements under
-"Differences from the paper".
+and join schemes of Section 2 with the obstruction cocycle of Section 2.6, the stratifications of
+Section 3 with the regular `W_k`-CW model of the join (Proposition 3.7 and Theorem 3.11) and the
+boundary formulas of Example 3.12, and the Gray-code counts of Section 4, Table 1 included, by
+kernel computation. The results not formalized are listed under "Not formalized",
+and the readings of the statements under "Differences from the paper".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -32,12 +33,17 @@ axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace
 | Proposition 2.1 | `proposition_2_1_i`, `proposition_2_1_ii` | [`Scheme.lean`](HyperplaneEOT/Scheme.lean) |
 | Proposition 2.2 | `proposition_2_2_i`, `proposition_2_2_ii`, `proposition_2_2_iii` | [`Scheme.lean`](HyperplaneEOT/Scheme.lean) |
 | Theorem 2.3 | `theorem_2_3_i`, `theorem_2_3_ii` | [`Scheme.lean`](HyperplaneEOT/Scheme.lean) |
+| Section 2.6, `N₁ > N₂` iff `(2^k − 1) j ≤ dk` | `section_2_6_N1_gt_N2_iff` | [`Obstruction.lean`](HyperplaneEOT/Obstruction.lean) |
+| Section 2.6, the obstruction cocycle `𝔬(g)` with twisted coefficients | `section_2_6_twisted`, `section_2_6_coefficients`, `section_2_6_coefficients_two` | [`Obstruction.lean`](HyperplaneEOT/Obstruction.lean) |
+| Section 2.6, `𝔬(g)(e_θ)` as the sum of the local degrees | `section_2_6_value`, `section_2_6_zeros`, `section_2_6_odd`, `section_2_6_extends` | [`Obstruction.lean`](HyperplaneEOT/Obstruction.lean) |
+| Section 2.6 and Section 4, the coboundary argument | `section_2_6_coboundary_even`, `section_2_6_not_coboundary`, `section_2_6_obstruction_not_coboundary` | [`Obstruction.lean`](HyperplaneEOT/Obstruction.lean) |
 | Definition 3.1 | `definition_3_1` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
 | Example 3.2 | `example_3_2` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
 | Definition 3.3 | `definition_3_3` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
 | Lemma 3.4 | `lemma_3_4` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
 | Proposition 3.5 | `proposition_3_5` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
 | Example 3.6 | `example_3_6` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Proposition 3.7 | `proposition_3_7` | [`StrataCW.lean`](HyperplaneEOT/StrataCW.lean) |
 | Section 3.2, `𝒞` and `𝒞 = 𝒞'` | `section_3_2_coneStrat_eq_coneFamily` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
 | Section 3.2, the dimension of `C^S_I(σ)` | `section_3_2_cone_dim` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
 | Section 3.2, meeting cones are equal | `section_3_2_cone_eq_of_mem` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
@@ -48,8 +54,12 @@ axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace
 | Theorem 3.11, formulas (3.3) and (3.4) | `theorem_3_11_action_perm`, `theorem_3_11_action_flip` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
 | Theorem 3.11, top and codimension-one strata | `theorem_3_11_top_orbit`, `theorem_3_11_codim_one_orbits` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
 | Theorem 3.11, the strata of `X^{>1}_{d,k}` | `theorem_3_11_nonFree` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Theorem 3.11, the regular `W_k`-CW structure | `theorem_3_11_cw` | [`StrataCW.lean`](HyperplaneEOT/StrataCW.lean) |
+| Theorem 3.11, the subcomplex `X^{>1}_{d,k}` | `theorem_3_11_subcomplex` | [`StrataCW.lean`](HyperplaneEOT/StrataCW.lean) |
 | Example 3.12, the cell `θ` | `example_3_12_theta` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
 | Example 3.12, the boundary cells `γ_i` | `example_3_12_gamma_1_2`, `example_3_12_gamma_wall`, `example_3_12_gamma_sign`, `example_3_12_gamma_33` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
+| Example 3.12, `∂e_θ` with the cells oriented by the walls `V_i` | `example_3_12_boundary` | [`Boundary.lean`](HyperplaneEOT/Boundary.lean) |
+| Example 3.12, relations (3.5), (3.6), (3.7) | `example_3_12_rel_1`, `example_3_12_rel_2`, `example_3_12_rel_3` | [`Boundary.lean`](HyperplaneEOT/Boundary.lean) |
 | Lemma 3.13 | `lemma_3_13` | [`Reference.lean`](HyperplaneEOT/Reference.lean) |
 | Lemma 4.1 | `lemma_4_1` | [`Theorem13.lean`](HyperplaneEOT/Theorem13.lean) |
 | Lemma 4.2 | `lemma_4_2` | [`Theorem13.lean`](HyperplaneEOT/Theorem13.lean) |
@@ -63,13 +73,15 @@ axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace
 | Remark 4.10 (Table 1), `k = 3` | `remark_4_10` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
 | Remark 4.10 (Table 1), `k = 4` | `remark_4_10_four` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
 
-**Not formalized:** Proposition 3.7 and the statement of Theorem 3.11 that the strata are the
-open cells of a regular `W_k`-CW structure on `X_{d,k}`, the three formulas for the cellular
-boundary `∂e_θ` in Example 3.12, and the statements of Section 2.6 on obstruction cocycles and
-equivariant cohomology (the cocycle `𝔬(g)`, its value on `e_θ` and the coboundary argument), since
-regular CW complexes and cellular chains with twisted coefficients are not available in the
-libraries; the proofs of Theorems 1.4 and 1.6 use a degree argument instead (see "Differences from
-the paper"). The results cited in the introduction (the bounds of Avis, Ramos and
+**Not formalized:** the statements of Section 2.6 that rest on relative equivariant obstruction
+theory (tom Dieck, *Transformation groups*, II.3, cited): the existence of the map for `N₁ ≤ N₂`,
+the cocycle property of `𝔬(g)`, that `g` extends over the `(N₂ + 1)`-skeleton iff `𝔬(g) = 0` (the
+formalized half: no zeros on `θ` gives `𝔬(g)(e_θ) = 0`), the class `[𝔬(g)]` and its independence of
+the extension, and the `N₂`-simplicity of the sphere; the identification of the oriented boundary
+of Example 3.12 with the boundary of the cellular chain complex of the CW complex (degrees of
+attaching maps), which needs cellular homology; and the evaluation of `𝔬(g)(e_θ)` for the masses
+of Section 4, which the proofs of Theorems 1.4–1.6 replace by a degree argument (see "Differences
+from the paper"). The results cited in the introduction (the bounds of Avis, Ramos and
 Mani-Levitska–Vrećica–Živaljević, and the reduction `Δ(j, k) ≤ Δ(2j, k − 1)` of Hadwiger and
 Ramos) are used through the library and not restated.
 
@@ -103,6 +115,15 @@ Ramos) are used through the library and not restated.
 | the flag stratification of Example 3.2 | `Strata.flagStrata φ`, `Strata.flagSubspace φ` | [`StrataBasic.lean`](HyperplaneEOT/StrataBasic.lean) |
 | `C^S_I(σ)` and the families `𝒞`, `𝒞'` | `Strata.cone σ I S`, `Strata.coneStrat d k`, `Strata.coneFamily d k` | [`StrataCones.lean`](HyperplaneEOT/StrataCones.lean) |
 | `D^S_I(σ)` and its dimension | `Strata.cell σ I S`, `Strata.cellDim σ I S` | [`StrataModel.lean`](HyperplaneEOT/StrataModel.lean) |
+| a CW complex, its cells, open and closed cells, characteristic maps | Mathlib's `CWComplex`, `RelCWComplex.cell`, `openCell`, `closedCell`, `TopComb.CW.characteristic` | [`Cells.lean`](../../lib/TopComb/CW/Cells.lean) |
+| a subcomplex | Mathlib's `RelCWComplex.Subcomplex` | Mathlib |
+| the regular CW complex of a partition into cones | `TopComb.CW.ConeComplex.cw` | [`ConeComplex.lean`](../../lib/TopComb/CW/ConeComplex.lean) |
+| the `W_k`-CW model of `X_{d,k}` and its subcomplex `X^{>1}_{d,k}` | `Strata.joinCW d k`, `Strata.joinSubcomplex d k` | [`StrataCW.lean`](HyperplaneEOT/StrataCW.lean) |
+| the cellular chains `C_n(X_{d,k}, X^{>1}_{d,k})`, the boundary `∂`, the action of `W_k` | `Strata.Ch d k n`, `Strata.bd d k n`, `Strata.act d k n g` (`TopComb.CW.ConeChains.Chains`, `bdry`, `chainAct`) | [`ConeChains.lean`](../../lib/TopComb/CW/ConeChains.lean), [`Boundary.lean`](HyperplaneEOT/Boundary.lean) |
+| the basis element `e_c` of an oriented cell, the facet orientation | `TopComb.CW.ConeChains.cellChain`, `inducedOr` | [`ConeChains.lean`](../../lib/TopComb/CW/ConeChains.lean) |
+| `e_θ`, the walls `V_i` and their orientations, the cells `γ` on `V_i` | `Strata.eθ`, `Strata.wallV`, `Strata.wallOr`, `Strata.wallCells` | [`BoundaryCells.lean`](HyperplaneEOT/BoundaryCells.lean), [`Boundary.lean`](HyperplaneEOT/Boundary.lean) |
+| equivariant cochains with twisted coefficients, the coboundary `δ` | `TopComb.CW.ConeChains.IsTwisted`, `cobdry` | [`ConeChains.lean`](../../lib/TopComb/CW/ConeChains.lean) |
+| the obstruction cocycle `𝔬(g)` of the join map of `F` | `Strata.obstr F bV` (`TopComb.CW.ConeChains.obsCochain`, `obsVal`) | [`Obstruction.lean`](HyperplaneEOT/Obstruction.lean), [`ConeObstruction.lean`](../../lib/TopComb/CW/ConeObstruction.lean) |
 | the cell `θ` of Example 3.12 | `Strata.ex312Theta d ℓ` | [`StrataExamples.lean`](HyperplaneEOT/StrataExamples.lean) |
 | the set `θ` of Lemma 3.13 | `TopComb.Hyperoctahedral.thetaK ℓ` | [`Reference.lean`](../../lib/TopComb/Index/Hyperoctahedral/Reference.lean) |
 | the linear action of `W_k` on `W_k ⊕ U_k^{⊕j}` | `TopComb.Hyperoctahedral.jtActSub` | [`TargetSigns.lean`](../../lib/TopComb/Index/Hyperoctahedral/TargetSigns.lean) |
@@ -201,7 +222,26 @@ are named by their sign vectors.
 disjoint. `section_3_2_cone_eq_of_mem` states that any two cones `C^S_I(σ)` and `C^{S′}_{I′}(σ′)`
 that meet are equal, also for `σ ≠ σ′`, which includes the printed case.
 
-**Theorem 3.11.** The CW part is listed under "Not formalized". The dimension of the stratum
+**Proposition 3.7.** The space is a finite-dimensional real normed space `V` and `S(V)` its unit
+sphere. "Essential" reads: every point that lies in all subspaces of the arrangement is `0`. "Gives
+a regular CW complex" reads: there is a CW structure on `S(V)` (Mathlib's `CWComplex`) whose open
+cells are the sets `c ∩ S(V)` for the strata `c ≠ {0}`, a cell of level `n` coming from a cone of
+dimension `n + 1`, which is finite and whose characteristic maps are embeddings of the closed cube
+`[−1, 1]^n` (Mathlib's model of the closed `n`-ball), so that every closed cell is a ball with the
+open cell as its interior. These readings are confirmed by the author.
+
+**Theorem 3.11, the CW structure.** "A finite regular `N₁`-dimensional `W_k`-CW complex" reads:
+the CW structure `joinCW d k` on `X_{d,k}` given by Proposition 3.7 (for the Euclidean norm of
+`ℝ^{(d+1)×k}`) is finite and regular, its open cells are the strata `D^S_I(σ)` with
+`I ≠ (d + 2, …, d + 2)`, a cell of level `n` being a stratum of dimension `n`, and for `k ≥ 1` it
+has a cell of level `N₁` and none above; `W_k` acts by homeomorphisms of `X_{d,k}` that permute the
+open cells of each level, and an element mapping a cell onto itself fixes its closed cell
+pointwise. "Is a `W_k`-CW subcomplex and models `X^{>1}_{d,k}`" reads: the cells with some
+`i_s = d + 2` form a Mathlib `Subcomplex` whose underlying set is `X^{>1}_{d,k}`; on the other cells
+`W_k` acts freely. The hypotheses `d ≥ 1` and `k ≥ 1` are not used, except `k ≥ 1` for the
+dimension. These readings are confirmed by the author.
+
+**Theorem 3.11, the strata.** The dimension of the stratum
 `D^S_I(σ)` is the dimension of the cone `C^S_I(σ)` minus one (`cellDim`). "The strata of
 dimension `N₁` form one free orbit" is stated as: every such stratum is `g · D_top` for a unique
 `g ∈ W_k`, for `k ≥ 1`; "the strata of dimension `N₁ − 1` form `k` free orbits" as: every such
@@ -217,7 +257,7 @@ the column `σ_t`, so the antipodal map `ε_r` of the column `r` changes the sig
 `ε_t · D^{…,s_t,…}_I(σ) = D^{…,−s_t,…}_I(σ)`, which `theorem_3_11_action_flip` also states. This
 reading is confirmed by the author.
 
-**Example 3.12.** The statements are the set identities and inclusions of the example: the
+**Example 3.12.** The set-theoretic statements are the identities and inclusions of the example: the
 description of `θ` and its dimension `N₁ − ℓ` and the inclusion of its boundary in
 `V_1 ∪ ⋯ ∪ V_k` (for `ℓ ≤ d + 1`), and the identities `γ_2 = ε_1 · γ_1`,
 `γ_{2i} = τ_{i−1,i} · γ_{2i−1}` (for `i ≥ 3`, or `ℓ ≤ 1`) and `γ_4 = ε_2 · γ_3` (for `ℓ ≥ 1`)
@@ -227,6 +267,35 @@ with the inclusions of the cells `γ` in the walls `V`, for every `k ≥ 1`. The
 `ε_1 τ_{1,2} · γ_3`, which with this convention is a different cell, and which agrees with
 `ε_2 τ_{1,2} · γ_3` when `ε_1` is read as the change of the first sign of the symbol, as in
 formula (3.4). This reading is confirmed by the author.
+
+**Example 3.12, the boundary formulas.** The cellular chains of `(X_{d,k}, X^{>1}_{d,k})` are the
+oriented chains of the cone complex: the chain group of level `n` is the free `ℤ`-module on the
+cells of level `n` not in `X^{>1}_{d,k}`; an orientation of a cell is an orientation of the span of
+its cone, read as the radial direction followed by an orientation of the open cell; `∂` sends an
+oriented cell to the sum of its facets (the cells of one dimension less in its closure, not in
+`X^{>1}_{d,k}`), each with the boundary orientation `o'` given by `o = p ∧ o'` for a point `p` of
+the cell; and `g ∈ W_k` sends an oriented cell `(c, o)` to `(g c, g_* o)`. That this boundary is
+the boundary of the cellular chain complex of `joinCW d k` (degrees of attaching maps) is not
+proved. An orientation of `θ` is an orientation of the slice `S = {x_{1,1} = ⋯ = x_{ℓ,1} = 0}`, and
+"the cells oriented consistently with the orientation of `V_i`" are the cells on `V_i` with the
+orientation of `V_i` induced by it (`wallOr`). `(1 + s g) · e` is `e + s (g · e)`. The formulas are
+stated for the cell `θ` of level `n + 1` with `n + 2 + ℓ = (d + 1) k`, for `ℓ < d`, and for `k ≥ 2`
+when `ℓ ≥ 1`; the relation `dk = (2^k − 1) j + ℓ` is not used. In (3.6) the coefficient of
+`γ_{33}` is that of `τ_{1,2} ε_1`, by the reading of `γ_{33}` above.
+
+**Section 2.6.** The join map `ψ` is formed for every `W_k`-map `F : Y_{d,k} → U_k^{⊕j}`, for
+instance `φ_M` (`ψV F`, with the value `0` off the join, where it does not lie in
+`V = W_k ⊕ U_k^{⊕j}`), and `V` is oriented by a basis `bV`. The obstruction cocycle `𝔬(g)` is the
+integer cochain `obstr F bV`: its value on an oriented cell is the Brouwer degree at `0` of
+`x ↦ (|x| − 1, ψ(x/|x|))` on the open cone of the cell, in coordinates oriented by the cell and by
+`ℝ ⊕ V`; its zeros are the zeros of `ψ` on the open cell. The paper defines `𝔬(g)(e)` as the class
+of `ν ∘ ψ ∘ f|∂θ` in `π_{N₂}(S(V)) ≅ ℤ`, its degree, and uses that this degree is the sum of the
+local degrees at the zeros (Outerelo–Ruiz, Prop. IV.4.5); `section_2_6_value` states the sum, and
+the identification of the degree on `∂θ` with the degree on the cell is not formalized.
+"Equivariant with coefficients in `π_{N₂}(S(V))`" reads: `𝔬(g · x) = χ(g) 𝔬(x)` with
+`χ(g) = sign det (g|V)`, as in Remark 4.3. The coboundary argument is stated for every cochain with
+coefficients twisted by a sign character, and the oddness of `𝔬(g)(e_θ)` under the hypotheses of
+Section 2.6: finitely many zeros of `ψ` on `θ`, of local degree `±1` and odd in number.
 
 **Lemma 3.13.** The hyperplanes are numbered from `0` and there are `k + 1` of them, and `ℓ < d`.
 A hyperplane is given by its unit normal vector `x_r ∈ S^d` in the paper's coordinates, and
@@ -285,7 +354,13 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   `TopComb/MassPartition/MomentCurve/ReferenceKBasic.lean`, `ReferenceKCount.lean`,
   `ReferenceKLocal.lean`, `ReferenceKGeneric.lean`, `ReferenceK.lean` and
   `TopComb/MassPartition/OddEquiparting.lean`, with the audit
-  [`Audit/ReferenceK.lean`](../../lib/Audit/ReferenceK.lean).
+  [`Audit/ReferenceK.lean`](../../lib/Audit/ReferenceK.lean);
+* the regular CW complexes of partitions into cones (closed cells of cones are balls), in
+  `TopComb/CW/ConeCell.lean` and `ConeComplex.lean`, with the audit
+  [`Audit/ConeComplex.lean`](../../lib/Audit/ConeComplex.lean).
+* the oriented cellular chains of complexes of cones, their boundary, the action of a group, twisted
+  cochains and the obstruction cochain of a map, in `TopComb/CW/ConeChains.lean` and
+  `ConeObstruction.lean`, with the audit [`Audit/ConeChains.lean`](../../lib/Audit/ConeChains.lean).
 
 ## Building and checking
 
@@ -298,9 +373,10 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also builds, audits and replays the
-library modules on Gray codes, equipartitions of intervals, the degree argument for `W_k`-maps and
-the reference maps listed under "Dependencies". [`verification.log`](verification.log) is the
-output of a run.
+library modules on Gray codes, equipartitions of intervals, the degree argument for `W_k`-maps,
+the reference maps, and the CW complexes, chains and obstruction cochains of cones listed under
+"Dependencies".
+[`verification.log`](verification.log) is the output of a run.
 
 ## Layout
 
@@ -311,8 +387,13 @@ HyperplaneEOT/Scheme.lean             Propositions 2.1, 2.2 and Theorem 2.3
 HyperplaneEOT/StrataBasic.lean        stratifications by cones (Section 3.1)
 HyperplaneEOT/StrataCones.lean        the cones C^S_I(σ) and the stratifications 𝒞, 𝒞'
 HyperplaneEOT/StrataModel.lean        the strata D^S_I(σ), Theorem 3.11 without CW structures
+HyperplaneEOT/StrataCW.lean           Proposition 3.7, the W_k-CW structure of Theorem 3.11
 HyperplaneEOT/StrataExamples.lean     Examples 3.9, 3.10 and 3.12
 HyperplaneEOT/StrataStatements.lean   the results of Section 3 under the paper's numbering
+HyperplaneEOT/BoundaryCells.lean      the facets of the cell θ of Example 3.12
+HyperplaneEOT/BoundarySigns.lean      the action of W_k on the walls of θ, determinants
+HyperplaneEOT/Boundary.lean           the boundary formulas (3.5)–(3.7) of Example 3.12
+HyperplaneEOT/Obstruction.lean        the obstruction cocycle of Section 2.6
 HyperplaneEOT/Reference.lean          Lemma 3.13 and Remark 4.3
 HyperplaneEOT/Theorem13.lean          Theorem 1.3 and Lemmas 4.1, 4.2
 HyperplaneEOT/Theorem14.lean          Theorems 1.4, 1.6 and Corollary 1.7

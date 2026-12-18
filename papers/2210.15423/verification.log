@@ -1,24 +1,86 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [9459/9833] Built TransversalEquipartitions.Defs (1.1s)
-✔ [10440/10481] Built TransversalEquipartitions.GaleDuality (1.6s)
-✔ [10461/10481] Built TransversalEquipartitions.Lifting (1.4s)
-✔ [10469/10481] Built TransversalEquipartitions.Piercing (1.4s)
-✔ [10470/10813] Built TransversalEquipartitions.Sarkaria (1.8s)
-✔ [10472/10813] Built TransversalEquipartitions.Finite (3.2s)
-✔ [11821/11874] Built TransversalEquipartitions.Polytopes (1.9s)
-✔ [11829/11874] Built TransversalEquipartitions.Proposition65 (1.6s)
-✔ [11856/11874] Built TransversalEquipartitions.NonfreeHomotopy (2.7s)
-✔ [11858/11874] Built TransversalEquipartitions.Reductions (3.5s)
-✔ [11860/11874] Built TransversalEquipartitions.RadonPairs (2.6s)
-✔ [11862/11874] Built TransversalEquipartitions.Convex (1.9s)
-✔ [11864/11874] Built TransversalEquipartitions.AvisRamos (2.8s)
-✔ [11866/11874] Built TransversalEquipartitions.TopReduction (2.2s)
-✔ [11868/11874] Built TransversalEquipartitions.Measures (2.4s)
-✔ [11870/11874] Built TransversalEquipartitions.TwoRadonPairs (2.2s)
-✔ [11872/11874] Built TransversalEquipartitions (1.8s)
-Build completed successfully (11874 jobs).
+✔ [12304/12308] Built TransversalEquipartitions.DegreeComputations (5.1s)
+✔ [12306/12308] Built TransversalEquipartitions (1.9s)
+Build completed successfully (12308 jobs).
 Declarations and transitive axioms
+TransversalEquipartitions.lemma_5_2 {s n : ℕ} (hs : 2 ≤ s) (hdim : 2 * (n + 1) = 3 * (2 ^ s + 1) + 1)
+  (o : TauCeti.HomologicalOrientation (Fin 2 → TopComb.Examples.Sphere n) (Fin 2 → EuclideanSpace ℝ (Fin n)) (2 * n))
+  (o' :
+    TauCeti.HomologicalOrientation (↑(TopComb.SphereDegree.testSphere (2 ^ s + 1) 2))
+      (EuclideanSpace ℝ (Fin ((2 ^ 2 - 1) * (2 ^ s + 1) - 1))) (2 * n)) :
+  o.degree o' ⋯ (TopComb.MassPartition.restrictedTestMap hdim) ≡ 4 [ZMOD 8]
+TransversalEquipartitions.exists_lemma_5_2_map {s n : ℕ} (hs : 2 ≤ s) (hdim : 2 * (n + 1) = 3 * (2 ^ s + 1) + 1)
+  (o : TauCeti.HomologicalOrientation (Fin 2 → TopComb.Examples.Sphere n) (Fin 2 → EuclideanSpace ℝ (Fin n)) (2 * n))
+  (o' :
+    TauCeti.HomologicalOrientation (↑(TopComb.SphereDegree.testSphere (2 ^ s + 1) 2))
+      (EuclideanSpace ℝ (Fin ((2 ^ 2 - 1) * (2 ^ s + 1) - 1))) (2 * n)) :
+  ∃ G,
+    ∃ (hne : ∀ (x : Fin 2 → TopComb.Examples.Sphere n), G x ≠ 0),
+      (∀ (g : TopComb.MassPartition.Wk 2) (x : Fin 2 → TopComb.Examples.Sphere n),
+          G (TopComb.MassPartition.wkAct g x) = ((TopComb.MassPartition.wkTest (2 ^ s + 1) 2) g) (G x)) ∧
+        ¬8 ∣
+            o.degree o' ⋯
+              ((TopComb.BoundaryDegree.radial ↥(TopComb.SphereDegree.testSpace (2 ^ s + 1) 2)).comp
+                { toFun := fun x => ⟨G x, ⋯⟩, continuous_toFun := ⋯ })
+TransversalEquipartitions.equation_5_1 {n m e : ℕ} (hm : 2 ≤ m) (hn : n + 1 = (3 * m + 1) / 2 + e)
+  [Fact (Module.finrank ℝ (TransversalEquipartitions.DegreeTarget m e) = 2 * n + 1)]
+  (o : TauCeti.HomologicalOrientation (TopComb.Dihedral.Pt n) (Fin 2 → EuclideanSpace ℝ (Fin n)) (2 * n))
+  (oS : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (2 * n))) (2 * n))
+  (φ ψ : C(TopComb.Dihedral.Pt n, ↑(Metric.sphere 0 1)))
+  (hφ :
+    ∀ (g : TopComb.MassPartition.Wk 2) (x : Fin 2 → TopComb.Examples.Sphere n),
+      ↑(φ (TopComb.MassPartition.wkAct g x)) = ((TransversalEquipartitions.degreeRep m e) g) ↑(φ x))
+  (hψ :
+    ∀ (g : TopComb.MassPartition.Wk 2) (x : Fin 2 → TopComb.Examples.Sphere n),
+      ↑(ψ (TopComb.MassPartition.wkAct g x)) = ((TransversalEquipartitions.degreeRep m e) g) ↑(ψ x)) :
+  o.degree oS ⋯ φ ≡ o.degree oS ⋯ ψ [ZMOD 8]
+TransversalEquipartitions.equation_5_2 {a e : ℕ} {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ha : 2 ≤ a)
+  (he : 1 ≤ e) [Fact (Module.finrank ℝ V = 2 * a + 1)]
+  [Fact (Module.finrank ℝ (WithLp 2 (V × TransversalEquipartitions.DegreeNormal e)) = 2 * (a + e) + 1)]
+  (o₀ :
+    TauCeti.HomologicalOrientation (Fin 2 → TopComb.Examples.Sphere a)
+      (Fin 2 → TransversalEquipartitions.DegreeEuclidean a) (2 * a))
+  (p₀ :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (TransversalEquipartitions.DegreeEuclidean (2 * a)) (2 * a))
+  (o₁ :
+    TauCeti.HomologicalOrientation (Fin 2 → TopComb.Examples.Sphere (a + e))
+      (Fin 2 → TransversalEquipartitions.DegreeEuclidean (a + e)) (2 * (a + e)))
+  (p₁ :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (TransversalEquipartitions.DegreeEuclidean (2 * (a + e)))
+      (2 * (a + e)))
+  (f : C(Fin 2 → TopComb.Examples.Sphere a, V)) (hf : ∀ (x : Fin 2 → TopComb.Examples.Sphere a), f x ≠ 0) :
+  ∃ ε,
+    (ε = 1 ∨ ε = -1) ∧
+      o₁.degree p₁ ⋯ (TransversalEquipartitions.degreeNormalize (TransversalEquipartitions.degreeLift f) ⋯) =
+        ε * o₀.degree p₀ ⋯ (TransversalEquipartitions.degreeNormalize f hf)
+TransversalEquipartitions.equation_5_3 {n : ℕ} {Y V : Type} [TopologicalSpace Y] [T2Space Y] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [FiniteDimensional ℝ V] [ChartedSpace V Y] [PreconnectedSpace Y] [Nontrivial Y]
+  (o : TauCeti.HomologicalOrientation (Fin 2 → TopComb.Examples.Sphere n) (Fin 2 → EuclideanSpace ℝ (Fin n)) (2 * n))
+  (oY : TauCeti.HomologicalOrientation Y V (2 * n)) (hE : Module.finrank ℝ V = 2 * n)
+  (F : C(Fin 2 → TopComb.Examples.Sphere (n + 1), Y)) : o.degree oY ⋯ (F.comp (TopComb.SphereDegree.equatorPow 2 n)) = 0
+TransversalEquipartitions.degree_lifted_reference_modEq_four {s a e : ℕ} (hs : 2 ≤ s) (he : 1 ≤ e)
+  (hdim : 2 * (a + 1) = 3 * (2 ^ s + 1) + 1)
+  [Fact (Module.finrank ℝ ↥(TopComb.SphereDegree.testSpace (2 ^ s + 1) 2) = 2 * a + 1)]
+  [Fact (Module.finrank ℝ (TransversalEquipartitions.DegreeTarget (2 ^ s + 1) e) = 2 * (a + e) + 1)]
+  (o : TauCeti.HomologicalOrientation (TopComb.Dihedral.Pt a) (Fin 2 → EuclideanSpace ℝ (Fin a)) (2 * a))
+  (p :
+    TauCeti.HomologicalOrientation (↑(TopComb.SphereDegree.testSphere (2 ^ s + 1) 2)) (EuclideanSpace ℝ (Fin (2 * a)))
+      (2 * a))
+  (o' :
+    TauCeti.HomologicalOrientation (TopComb.Dihedral.Pt (a + e)) (Fin 2 → EuclideanSpace ℝ (Fin (a + e))) (2 * (a + e)))
+  (p' : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (2 * (a + e)))) (2 * (a + e))) :
+  o'.degree p' ⋯
+      (TransversalEquipartitions.degreeNormalize
+        (TransversalEquipartitions.degreeLift (TransversalEquipartitions.degreeReference hdim)) ⋯) ≡
+    4 [ZMOD 8]
+TransversalEquipartitions.exists_zero_of_degree_computations {s a e : ℕ} (hs : 2 ≤ s) (he : 1 ≤ e)
+  (hdim : 2 * (a + 1) = 3 * (2 ^ s + 1) + 1)
+  (F : C(TopComb.Dihedral.Pt (a + e + 1), TransversalEquipartitions.DegreeTarget (2 ^ s + 1) e))
+  (hF :
+    ∀ (g : TopComb.MassPartition.Wk 2) (x : Fin 2 → TopComb.Examples.Sphere (a + e + 1)),
+      F (TopComb.MassPartition.wkAct g x) = ((TransversalEquipartitions.degreeRep (2 ^ s + 1) e) g) (F x)) :
+  ∃ x, F x = 0
 TransversalEquipartitions.IsRadonPair {n d : ℕ} (a : Fin n → TransversalEquipartitions.Pt d) (I J : Finset (Fin n)) :
   Prop
 TransversalEquipartitions.IsMinRadonPair {n d : ℕ} (a : Fin n → TransversalEquipartitions.Pt d) (I J : Finset (Fin n)) :
@@ -443,10 +505,337 @@ TopComb.Dihedral.exists_odd_ncard_joinZeros_of_isShielded {s m c e : ℕ} (hs : 
   (hfin : (TopComb.Dihedral.joinZeros F G).Finite)
   (hloc : IsLocalHomeomorphOn (fun z => TopComb.Dihedral.joinMap F G ↑z) {z | TopComb.Dihedral.joinMap F G ↑z = 0}) :
   ∃ k, Odd k ∧ (TopComb.Dihedral.joinZeros F G).ncard = 8 * k
+TransversalEquipartitions.proposition_6_6 {m s c : ℕ} (hs : 1 ≤ s) (hm : m = 2 ^ s) (hc : c = 3 * 2 ^ (s - 1)) :
+  ∃ f,
+    ContDiff ℝ (↑⊤) f ∧
+      ((TransversalEquipartitions.dihedralCrdAct c m 0).Equivariant fun q => f q.2) ∧
+        TopComb.Dihedral.IsD4Map (TransversalEquipartitions.productMapF f) (TransversalEquipartitions.productMapG f) ∧
+          TopComb.Dihedral.IsShielded (TransversalEquipartitions.productMapF f) ∧
+            (∀ z ∈ TopComb.Dihedral.joinSkeleton c,
+                TopComb.Dihedral.joinMap (TransversalEquipartitions.productMapF f)
+                    (TransversalEquipartitions.productMapG f) z ≠
+                  0) ∧
+              (∀ (z : TopComb.Dihedral.Amb c),
+                  TransversalEquipartitions.sphereConstraints c z = 0 →
+                    f z = 0 →
+                      Function.Surjective
+                        ⇑(fderiv ℝ (fun w => (TransversalEquipartitions.sphereConstraints c w, f w)) z)) ∧
+                (∀
+                    z ∈
+                      TopComb.Dihedral.joinZeros (TransversalEquipartitions.productMapF f)
+                        (TransversalEquipartitions.productMapG f),
+                    Function.Surjective
+                      ⇑(fderiv ℝ
+                          (fun w =>
+                            (TopComb.Dihedral.jn w,
+                              TopComb.Dihedral.joinMap (TransversalEquipartitions.productMapF f)
+                                (TransversalEquipartitions.productMapG f) w))
+                          z)) ∧
+                  (TopComb.Dihedral.joinZeros (TransversalEquipartitions.productMapF f)
+                        (TransversalEquipartitions.productMapG f)).Finite ∧
+                    ∃ k,
+                      Odd k ∧
+                        (TopComb.Dihedral.joinZeros (TransversalEquipartitions.productMapF f)
+                              (TransversalEquipartitions.productMapG f)).ncard =
+                          8 * k
+TransversalEquipartitions.contDiff_cutoffJoinMap_productMaps {n m e : ℕ}
+  {f : TopComb.Dihedral.Amb n → TopComb.Dihedral.Crd m e} (hf : ContDiff ℝ (↑⊤) f) :
+  ContDiff ℝ (↑⊤)
+    (TransversalEquipartitions.cutoffJoinMap
+      (TopComb.Dihedral.joinMap (TransversalEquipartitions.productMapF f) (TransversalEquipartitions.productMapG f)))
+TransversalEquipartitions.proposition_6_7 {n m e : ℕ} (hm : 4 ≤ m) (hn : n = (3 * m + 1) / 2 + e)
+  {f₁ f₂ : TopComb.Dihedral.Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ} {g₁ g₂ : TopComb.Dihedral.Pt n → Fin 2 → Fin e → ℝ}
+  (h₁ : TopComb.Dihedral.IsD4Map f₁ g₁) (h₂ : TopComb.Dihedral.IsD4Map f₂ g₂)
+  (h₁nz : ∀ (x : TopComb.Dihedral.Pt n), TransversalEquipartitions.NonFree x → x ∉ TopComb.Dihedral.zeroSet f₁ g₁)
+  (h₂nz : ∀ (x : TopComb.Dihedral.Pt n), x ∉ TopComb.Dihedral.zeroSet f₂ g₂)
+  (hsm : ∀ z ∈ TransversalEquipartitions.joinFactorDomain n, ContDiffAt ℝ (↑⊤) (TopComb.Dihedral.joinMap f₁ g₁) z)
+  (hreg :
+    ∀ (z : TopComb.Dihedral.Amb n),
+      TopComb.Dihedral.jn z = 1 →
+        TopComb.Dihedral.joinMap f₁ g₁ z = 0 →
+          Function.Surjective ⇑(fderiv ℝ (fun x => (TopComb.Dihedral.jn x - 1, TopComb.Dihedral.joinMap f₁ g₁ x)) z)) :
+  ∃ H, TransversalEquipartitions.IsTransverseJoinHomotopy (TopComb.Dihedral.joinMap f₁ g₁) H
+TransversalEquipartitions.proposition_6_7_shielded {n m e : ℕ} (hm : 0 < m)
+  {f₁ f₂ : TopComb.Dihedral.Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ} {g₁ g₂ : TopComb.Dihedral.Pt n → Fin 2 → Fin e → ℝ}
+  (h₁ : TopComb.Dihedral.IsD4Map f₁ g₁) (h₂ : TopComb.Dihedral.IsD4Map f₂ g₂) (h₁s : TopComb.Dihedral.IsShielded f₁)
+  (h₂s : TopComb.Dihedral.IsShielded f₂)
+  (h₁nz : ∀ (x : TopComb.Dihedral.Pt n), x 1 = x 0 → x ∉ TopComb.Dihedral.zeroSet f₁ g₁)
+  (h₂nz : ∀ (x : TopComb.Dihedral.Pt n), x ∉ TopComb.Dihedral.zeroSet f₂ g₂)
+  (hsm : ∀ z ∈ TransversalEquipartitions.joinFactorDomain n, ContDiffAt ℝ (↑⊤) (TopComb.Dihedral.joinMap f₁ g₁) z)
+  (hreg :
+    ∀ (z : TopComb.Dihedral.Amb n),
+      TopComb.Dihedral.jn z = 1 →
+        TopComb.Dihedral.joinMap f₁ g₁ z = 0 →
+          Function.Surjective ⇑(fderiv ℝ (fun x => (TopComb.Dihedral.jn x - 1, TopComb.Dihedral.joinMap f₁ g₁ x)) z)) :
+  ∃ H, TransversalEquipartitions.IsTransverseJoinHomotopy (TopComb.Dihedral.joinMap f₁ g₁) H
+TransversalEquipartitions.proposition_6_7_smooth {n m e : ℕ} (hm : 0 < m)
+  {f₁ f₂ : TopComb.Dihedral.Pt n → Fin m → (Fin 2 → ZMod 2) → ℝ} {g₁ g₂ : TopComb.Dihedral.Pt n → Fin 2 → Fin e → ℝ}
+  (h₁ : TopComb.Dihedral.IsD4Map f₁ g₁) (h₂ : TopComb.Dihedral.IsD4Map f₂ g₂)
+  (hcase : n + 1 < 2 * m + e ∨ TopComb.Dihedral.IsShielded f₁ ∧ TopComb.Dihedral.IsShielded f₂)
+  (h₁nz : ∀ (x : TopComb.Dihedral.Pt n), x 1 = x 0 → x ∉ TopComb.Dihedral.zeroSet f₁ g₁)
+  (h₂nz : ∀ (x : TopComb.Dihedral.Pt n), x ∉ TopComb.Dihedral.zeroSet f₂ g₂)
+  (hsm : ∀ z ∈ TransversalEquipartitions.joinFactorDomain n, ContDiffAt ℝ (↑⊤) (TopComb.Dihedral.joinMap f₁ g₁) z)
+  (hreg :
+    ∀ (z : TopComb.Dihedral.Amb n),
+      TopComb.Dihedral.jn z = 1 →
+        TopComb.Dihedral.joinMap f₁ g₁ z = 0 →
+          Function.Surjective ⇑(fderiv ℝ (fun x => (TopComb.Dihedral.jn x - 1, TopComb.Dihedral.joinMap f₁ g₁ x)) z)) :
+  ∃ H,
+    TransversalEquipartitions.IsTransverseJoinHomotopy
+        (TransversalEquipartitions.cutoffJoinMap (TopComb.Dihedral.joinMap f₁ g₁)) H ∧
+      ContDiff ℝ (↑⊤) H
+TransversalEquipartitions.IsTransverseJoinHomotopy.isCompact_zeroBand {n m e : ℕ}
+  {A : TopComb.Dihedral.Amb n → TopComb.Dihedral.Tgt m e} {H : ℝ × TopComb.Dihedral.Amb n → TopComb.Dihedral.Tgt m e}
+  (h : TransversalEquipartitions.IsTransverseJoinHomotopy A H) :
+  IsCompact {p | p.1 ∈ Set.Icc 0 1 ∧ TransversalEquipartitions.transverseJoinLevel H p = 0}
+TransversalEquipartitions.IsTransverseJoinHomotopy.exists_zeroManifold {n m e : ℕ}
+  {A : TopComb.Dihedral.Amb n → TopComb.Dihedral.Tgt m e} {H : ℝ × TopComb.Dihedral.Amb n → TopComb.Dihedral.Tgt m e}
+  (h : TransversalEquipartitions.IsTransverseJoinHomotopy A H) (hdim : 2 * n = 3 * m + 2 * e) :
+  have Z := {p | p.1 ∈ Set.Icc 0 1 ∧ TransversalEquipartitions.transverseJoinLevel H p = 0};
+  ∃ atlas,
+    IsManifold (modelWithCornersEuclideanHalfSpace 1) ↑⊤ ↑Z ∧
+      ContMDiff (modelWithCornersEuclideanHalfSpace 1) (modelWithCornersSelf ℝ (ℝ × TopComb.Dihedral.Amb n)) (↑⊤)
+          Subtype.val ∧
+        ModelWithCorners.boundary ↑Z = {p | (↑p).1 = 0}
+TransversalEquipartitions.proposition_6_7_of_proposition_6_6 {s m c e : ℕ} (hs : 1 ≤ s) (hm : m = 2 ^ s)
+  (hc : c = 3 * 2 ^ (s - 1)) {F : TopComb.Dihedral.Pt (c + e) → Fin m → (Fin 2 → ZMod 2) → ℝ}
+  {G : TopComb.Dihedral.Pt (c + e) → Fin 2 → Fin e → ℝ} (hFG : TopComb.Dihedral.IsD4Map F G)
+  (hF : c + e + 1 < 2 * m + e ∨ TopComb.Dihedral.IsShielded F)
+  (hnz : ∀ (x : TopComb.Dihedral.Pt (c + e)), x ∉ TopComb.Dihedral.zeroSet F G) :
+  ∃ f H,
+    ContDiff ℝ (↑⊤) f ∧
+      TransversalEquipartitions.IsTransverseJoinHomotopy
+          (TransversalEquipartitions.cutoffJoinMap
+            (TopComb.Dihedral.joinMap
+              (TransversalEquipartitions.productMapF (TransversalEquipartitions.smoothExtendedMap f))
+              (TransversalEquipartitions.productMapG (TransversalEquipartitions.smoothExtendedMap f))))
+          H ∧
+        ContDiff ℝ (↑⊤) H
+Shared degree declarations and transitive axioms
+TopComb.CylinderPair.singularHomologyδ_cylinderBoundaryPair.{w, v, u} (X : TopCat) {A : Type u}
+  [CategoryTheory.Category.{v, u} A] [CategoryTheory.Limits.HasCoproducts A] [CategoryTheory.Abelian A] (R : A)
+  (n : ℕ) :
+  (TopComb.CylinderPair.cylinderBoundaryPair X).singularHomologyδ R (n + 1) n ⋯ =
+    CategoryTheory.CategoryStruct.comp (TopComb.CylinderPair.singularHomologyCylinderBoundaryPairIso X R n).hom
+      (((AlgebraicTopology.singularHomologyFunctor A n).obj R).map (TopComb.CylinderPair.cylinderBoundaryι₁ X) -
+        ((AlgebraicTopology.singularHomologyFunctor A n).obj R).map (TopComb.CylinderPair.cylinderBoundaryι₀ X))
+TopComb.EquivHopf.card_dvd_localDegree.{u_1} {P E V : Type} [TopologicalSpace P] [T2Space P] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E P] [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {n : ℕ} (o : TauCeti.HomologicalOrientation P E n) (oV : TauCeti.HomologicalOrientation V V n)
+  (hE : Module.finrank ℝ E = n) (hV : Module.finrank ℝ V = n) {G : Type u_1} [Group G] [Fintype G] [ConnectedSpace P]
+  (τ : G →* Equiv.Perm P) (hτ : ∀ (g : G), Continuous ⇑(τ g)) (σ : G → V ≃L[ℝ] V) (F : C(P, V))
+  (hF : ∀ (g : G) (x : P), F ((τ g) x) = (σ g) (F x)) (hfin : (⇑F ⁻¹' {0}).Finite)
+  (hfree : ∀ (x : P), F x = 0 → ∀ (g : G), (τ g) x = x → g = 1) : ↑(Fintype.card G) ∣ o.localDegree oV hE F 0
+TopComb.EquivHopf.localDegree_cylMap_eq {M E V : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ConnectedSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {m : ℕ} [Fact (Module.finrank ℝ V = m + 1 + 1)]
+  (o : TauCeti.HomologicalOrientation M E (m + 1)) (hE : Module.finrank ℝ E = m + 1)
+  (oP : TauCeti.HomologicalOrientation (M × ↥TopComb.EquivHopf.ioo) (E × ℝ) (m + 1 + 1))
+  (hP : Module.finrank ℝ (E × ℝ) = m + 1 + 1) (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1))
+  (oS : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1)) :
+  ∃ ε,
+    (ε = 1 ∨ ε = -1) ∧
+      ∀ (φ ψ : C(M, ↑(Metric.sphere 0 1))),
+        oP.localDegree oV hP (TopComb.EquivHopf.cylMap φ ψ) 0 = ε * (o.degree oS hE ψ - o.degree oS hE φ)
+TopComb.EquivHopf.localDegree_cylinder_eq {M E V : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ConnectedSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {m : ℕ} [Fact (Module.finrank ℝ V = m + 1 + 1)]
+  (o : TauCeti.HomologicalOrientation M E (m + 1)) (hE : Module.finrank ℝ E = m + 1)
+  (oP : TauCeti.HomologicalOrientation (M × ↥TopComb.EquivHopf.ioo) (E × ℝ) (m + 1 + 1))
+  (hP : Module.finrank ℝ (E × ℝ) = m + 1 + 1) (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1))
+  (oS : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1)) :
+  ∃ ε,
+    (ε = 1 ∨ ε = -1) ∧
+      ∀ (φ ψ : C(M, ↑(Metric.sphere 0 1))) (F : C(M × ↑unitInterval, V)),
+        (∀ (x : M), F (x, 0) = ↑(φ x)) →
+          (∀ (x : M), F (x, 1) = ↑(ψ x)) →
+            oP.localDegree oV hP (F.comp { toFun := TopComb.EquivHopf.cylι M, continuous_toFun := ⋯ }) 0 =
+              ε * (o.degree oS hE ψ - o.degree oS hE φ)
+TopComb.EquivHopf.isRegZ_of_isRegPt.{u_1} {k m : ℕ} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {H : TopComb.EquivHopf.AmbY k m → V} (hH : ContDiff ℝ (↑⊤) H)
+  (hV : Module.finrank ℝ V = k * m + 1) {z : TopComb.EquivHopf.AmbY k m} (hz : z.1 ∈ TopComb.EquivHopf.Sph k m)
+  (hreg : TopComb.EquivHopf.IsRegPt H z) : TopComb.EquivHopf.IsRegZ H z
+TopComb.EquivHopf.eventually_ne_of_isRegZ.{u_1} {k m : ℕ} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {H : TopComb.EquivHopf.AmbY k m → V} (hH : ContDiff ℝ (↑⊤) H) {z : TopComb.EquivHopf.AmbY k m}
+  (hz : z.1 ∈ TopComb.EquivHopf.Sph k m) (hreg : TopComb.EquivHopf.IsRegZ H z) :
+  ∀ᶠ (y : TopComb.EquivHopf.AmbY k m) in nhdsWithin z {z}ᶜ, y.1 ∈ TopComb.EquivHopf.Sph k m → H y ≠ H z
+TopComb.EquivHopf.SphAct.exists_step.{u_1, u_2} {k m : ℕ} {G : Type u_1} [Group G] {V : Type u_2} [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (A : TopComb.EquivHopf.SphAct G k m V) [Fintype G] [FiniteDimensional ℝ V]
+  (hV : Module.finrank ℝ V = k * m + 1) {H : TopComb.EquivHopf.AmbY k m → V} (hH : ContDiff ℝ (↑⊤) H) (he : A.Equi H)
+  {Q : Set (TopComb.EquivHopf.AmbY k m)} (hQ : IsCompact Q) (hQS : ∀ z ∈ Q, z.1 ∈ TopComb.EquivHopf.Sph k m)
+  (hQreg : ∀ z ∈ Q, H z = 0 → TopComb.EquivHopf.IsRegZ H z) {z₀ : TopComb.EquivHopf.AmbY k m} {r : ℝ} (hr : 0 < r)
+  (hB : A.FreeBall z₀ r) {η : ℝ} (hη : 0 < η) :
+  ∃ H',
+    ContDiff ℝ (↑⊤) H' ∧
+      A.Equi H' ∧
+        (∀ (y : TopComb.EquivHopf.AmbY k m), ‖H' y - H y‖ < η) ∧
+          (∀ z ∈ Q, H' z = 0 → TopComb.EquivHopf.IsRegZ H' z) ∧
+            ∀ (z : TopComb.EquivHopf.AmbY k m),
+              z.1 ∈ TopComb.EquivHopf.Sph k m →
+                z ∈ Metric.closedBall z₀ (r / 2) → H' z = 0 → TopComb.EquivHopf.IsRegZ H' z
+TopComb.EquivHopf.SphAct.exists_regular_approx.{u_1, u_2} {k m : ℕ} {G : Type u_1} [Group G] {V : Type u_2}
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (A : TopComb.EquivHopf.SphAct G k m V) [Fintype G] [FiniteDimensional ℝ V]
+  (hV : Module.finrank ℝ V = k * m + 1) {F : TopComb.EquivHopf.AmbY k m → V} (hF : Continuous F) (he : A.Equi F)
+  {C : Set (TopComb.EquivHopf.AmbY k m)} (hC : IsCompact C) (hCS : ∀ w ∈ C, w.1 ∈ TopComb.EquivHopf.Sph k m)
+  (hfree : ∀ w ∈ C, ∀ (g : G), A.actY g w = w → g = 1) {η : ℝ} (hη : 0 < η) :
+  ∃ H,
+    ContDiff ℝ (↑⊤) H ∧
+      A.Equi H ∧ (∀ (y : TopComb.EquivHopf.AmbY k m), ‖H y - F y‖ < η) ∧ ∀ w ∈ C, H w = 0 → TopComb.EquivHopf.IsRegZ H w
+TopComb.EquivHopf.card_dvd_degree_sub.{u_1} {k m : ℕ} {G : Type u_1} [Group G] [Fintype G] {V : Type}
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (A : TopComb.EquivHopf.SphAct G k m V)
+  (hm : 2 ≤ m) {n : ℕ} (hn : k * m = n + 1) [Fact (Module.finrank ℝ V = n + 1 + 1)]
+  (o : TauCeti.HomologicalOrientation (Fin k → TopComb.Examples.Sphere m) (Fin k → EuclideanSpace ℝ (Fin m)) (n + 1))
+  (hE : Module.finrank ℝ (Fin k → EuclideanSpace ℝ (Fin m)) = n + 1)
+  (oS : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (n + 1))) (n + 1))
+  (φ ψ : C(Fin k → TopComb.Examples.Sphere m, ↑(Metric.sphere 0 1)))
+  (hφ : ∀ (g : G) (x : Fin k → TopComb.Examples.Sphere m), ↑(φ (A.actM g x)) = (A.rep g) ↑(φ x))
+  (hψ : ∀ (g : G) (x : Fin k → TopComb.Examples.Sphere m), ↑(ψ (A.actM g x)) = (A.rep g) ↑(ψ x))
+  (hN : ∀ (x : Fin k → TopComb.Examples.Sphere m), (∃ g, g ≠ 1 ∧ A.actM g x = x) → ↑(φ x) ≠ -↑(ψ x)) :
+  ↑(Fintype.card G) ∣ o.degree oS hE φ - o.degree oS hE ψ
+TopComb.EquivHopf.card_dvd_degree_sub_of_homotopy.{u_1} {k m : ℕ} {G : Type u_1} [Group G] [Fintype G] {V : Type}
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (A : TopComb.EquivHopf.SphAct G k m V)
+  (hm : 2 ≤ m) {n : ℕ} (hn : k * m = n + 1) [Fact (Module.finrank ℝ V = n + 1 + 1)]
+  (o : TauCeti.HomologicalOrientation (Fin k → TopComb.Examples.Sphere m) (Fin k → EuclideanSpace ℝ (Fin m)) (n + 1))
+  (hE : Module.finrank ℝ (Fin k → EuclideanSpace ℝ (Fin m)) = n + 1)
+  (oS : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (n + 1))) (n + 1))
+  (φ ψ : C(Fin k → TopComb.Examples.Sphere m, ↑(Metric.sphere 0 1))) (K : C(ℝ × (Fin k → TopComb.Examples.Sphere m), V))
+  (h₀ : ∀ (x : Fin k → TopComb.Examples.Sphere m), K (0, x) = ↑(φ x))
+  (h₁ : ∀ (x : Fin k → TopComb.Examples.Sphere m), K (1, x) = ↑(ψ x))
+  (hK : ∀ (g : G) (t : ℝ) (x : Fin k → TopComb.Examples.Sphere m), K (t, A.actM g x) = (A.rep g) (K (t, x)))
+  (hN : ∀ t ∈ Set.Icc 0 1, ∀ (x : Fin k → TopComb.Examples.Sphere m), (∃ g, g ≠ 1 ∧ A.actM g x = x) → K (t, x) ≠ 0) :
+  ↑(Fintype.card G) ∣ o.degree oS hE φ - o.degree oS hE ψ
+TopComb.MassPartition.card_wk (k : ℕ) : Fintype.card (TopComb.MassPartition.Wk k) = 2 ^ k * k.factorial
+TopComb.MassPartition.not_mem_freeConfig_of_wkAct_eq {k n : ℕ} {g : TopComb.MassPartition.Wk k} (hg : g ≠ 1)
+  {x : Fin k → TopComb.Examples.Sphere n} (hx : TopComb.MassPartition.wkAct g x = x) :
+  x ∉ TopComb.MassPartition.freeConfig n k
+TopComb.MassPartition.card_wk_dvd_degree_sub {j k n : ℕ} (hn : 2 ≤ n) {D D' : ℕ} (hDD : D' = D) (hD : k * n = D)
+  [Fact (Module.finrank ℝ ↥(TopComb.SphereDegree.testSpace j k) = D' + 1)]
+  (o : TauCeti.HomologicalOrientation (Fin k → TopComb.Examples.Sphere n) (Fin k → EuclideanSpace ℝ (Fin n)) D)
+  (hE : Module.finrank ℝ (Fin k → EuclideanSpace ℝ (Fin n)) = D)
+  (oS : TauCeti.HomologicalOrientation (↑(TopComb.SphereDegree.testSphere j k)) (EuclideanSpace ℝ (Fin D')) D)
+  (φ ψ : C(Fin k → TopComb.Examples.Sphere n, ↑(TopComb.SphereDegree.testSphere j k)))
+  (hφ :
+    ∀ (g : TopComb.MassPartition.Wk k) (x : Fin k → TopComb.Examples.Sphere n),
+      ↑(φ (TopComb.MassPartition.wkAct g x)) = ((TopComb.MassPartition.wkTest j k) g) ↑(φ x))
+  (hψ :
+    ∀ (g : TopComb.MassPartition.Wk k) (x : Fin k → TopComb.Examples.Sphere n),
+      ↑(ψ (TopComb.MassPartition.wkAct g x)) = ((TopComb.MassPartition.wkTest j k) g) ↑(ψ x))
+  (hN : ∀ x ∉ TopComb.MassPartition.freeConfig n k, ↑(φ x) ≠ -↑(ψ x)) :
+  ↑(2 ^ k * k.factorial) ∣ o.degree oS hE φ - o.degree oS hE ψ
+TopComb.SphereDegree.degree_prodMap_id {M N Z E F G P Q : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ConnectedSpace M] [TopologicalSpace N] [T2Space N] [CompactSpace N] [ConnectedSpace N] [TopologicalSpace Z]
+  [T2Space Z] [CompactSpace Z] [ConnectedSpace Z] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [ChartedSpace E M] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [ChartedSpace G Z] [NormedAddCommGroup P]
+  [NormedSpace ℝ P] [FiniteDimensional ℝ P] [ChartedSpace P (M × Z)] [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+  [FiniteDimensional ℝ Q] [ChartedSpace Q (N × Z)] {n p : ℕ} (hE : Module.finrank ℝ E = n) (hF : Module.finrank ℝ F = n)
+  (hG : Module.finrank ℝ G = p) (hP : Module.finrank ℝ P = n + p) (hQ : Module.finrank ℝ Q = n + p)
+  (oM : TauCeti.HomologicalOrientation M E n) (oN : TauCeti.HomologicalOrientation N F n)
+  (oZ : TauCeti.HomologicalOrientation Z G p) (oP : TauCeti.HomologicalOrientation (M × Z) P (n + p))
+  (oQ : TauCeti.HomologicalOrientation (N × Z) Q (n + p)) (f : C(M, N)) :
+  ∃ ε, (ε = 1 ∨ ε = -1) ∧ oP.degree oQ hP (f.prodMap (ContinuousMap.id Z)) = ε * oM.degree oN hE f
+TopComb.SphereDegree.localDegree_openEmbedding {N W : Type} [TopologicalSpace N] [TopologicalSpace W] [T2Space N]
+  [T2Space W] {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N]
+  [ChartedSpace F W] {n : ℕ} {k : C(W, N)} (hk : Topology.IsOpenEmbedding ⇑k)
+  (oN : TauCeti.HomologicalOrientation N F n) (hF : Module.finrank ℝ F = n) (y : W) :
+  (oN.comap hk).localDegree oN hF k (k y) = 1
+TopComb.SphereDegree.degree_via_openEmbeddings {M U : Type} [TopologicalSpace M] [TopologicalSpace U] [T2Space M]
+  [T2Space U] {N W : Type} [TopologicalSpace N] [TopologicalSpace W] [T2Space N] [T2Space W] {E F : Type}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] [ChartedSpace E M] [ChartedSpace E U] [ChartedSpace F N] [ChartedSpace F W] {n : ℕ}
+  [CompactSpace M] [PreconnectedSpace N] (oM : TauCeti.HomologicalOrientation M E n)
+  (oN : TauCeti.HomologicalOrientation N F n) (hE : Module.finrank ℝ E = n) (hF : Module.finrank ℝ F = n) {j : C(U, M)}
+  {k : C(W, N)} (hj : Topology.IsOpenEmbedding ⇑j) (hk : Topology.IsOpenEmbedding ⇑k) (f : C(M, N)) (g : C(U, W))
+  (y : W) (hs : ⇑f ⁻¹' {k y} ⊆ Set.range ⇑j) (hcomm : f.comp j = k.comp g) :
+  oM.degree oN hE f = (oM.comap hj).localDegree (oN.comap hk) hE g y
+TopComb.SphereDegree.localDegree_eq_sign_of_orientations {U : Type} [TopologicalSpace U] [T2Space U] {W : Type}
+  [TopologicalSpace W] [T2Space W] {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace E U] [ChartedSpace F W] {n : ℕ}
+  [ConnectedSpace U] [ConnectedSpace W] (o₀ o₁ : TauCeti.HomologicalOrientation U E n)
+  (p₀ p₁ : TauCeti.HomologicalOrientation W F n) (hE : Module.finrank ℝ E = n) (hF : Module.finrank ℝ F = n)
+  (f : C(U, W)) (y : W) : ∃ ε, (ε = 1 ∨ ε = -1) ∧ o₀.localDegree p₀ hE f y = ε * o₁.localDegree p₁ hE f y
+TopComb.OrientationCalculus.localDegree_comp_homeomorph {M N P E F G : Type} [TopologicalSpace M] [T2Space M]
+  [TopologicalSpace N] [T2Space N] [TopologicalSpace P] [T2Space P] [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [ChartedSpace E M] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [ChartedSpace F N] [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [ChartedSpace G P] {n : ℕ}
+  (o : TauCeti.HomologicalOrientation M E n) (o' : TauCeti.HomologicalOrientation N F n)
+  (o'' : TauCeti.HomologicalOrientation P G n) (hE : Module.finrank ℝ E = n) (hF : Module.finrank ℝ F = n)
+  (hG : Module.finrank ℝ G = n) (f : C(M, N)) (T : N ≃ₜ P) (y : N) :
+  o.localDegree o'' hE ((↑T).comp f) (T y) = o.localDegree o' hE f y * o'.localDegree o'' hF (↑T) (T y)
+TopComb.OrientationCalculus.localDegree_homeomorph_eq_one_or {N P F G : Type} [TopologicalSpace N] [T2Space N]
+  [TopologicalSpace P] [T2Space P] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [ChartedSpace G P] {n : ℕ}
+  (o' : TauCeti.HomologicalOrientation N F n) (o'' : TauCeti.HomologicalOrientation P G n) (hF : Module.finrank ℝ F = n)
+  (hG : Module.finrank ℝ G = n) (T : N ≃ₜ P) (y : N) :
+  o'.localDegree o'' hF (↑T) (T y) = 1 ∨ o'.localDegree o'' hF (↑T) (T y) = -1
+TopComb.OrientationCalculus.comap_continuousLinearEquiv_of_det_neg {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {n : ℕ} (O : TauCeti.HomologicalOrientation E E n) (hE : Module.finrank ℝ E = n)
+  (L : E ≃L[ℝ] E) (hL : (↑L).det < 0) : O.comap ⋯ = -O
+TopComb.BallSphereDegree.comap_reflBS {n N : ℕ} (hn : 1 ≤ n)
+  (o :
+    TauCeti.HomologicalOrientation (TopComb.BallSphereDegree.BallSphereInt n)
+      (TopComb.BallSphereDegree.BallSphereModel n) N)
+  (hN : Module.finrank ℝ (TopComb.BallSphereDegree.BallSphereModel n) = N) : o.comap ⋯ = -o
+TopComb.BallSphereDegree.comap_hemi_neg {n N : ℕ} (hn : 1 ≤ n)
+  (o :
+    TauCeti.HomologicalOrientation (TopComb.BallSphereDegree.BallSphereInt n)
+      (TopComb.BallSphereDegree.BallSphereModel n) N)
+  (hN : Module.finrank ℝ (TopComb.BallSphereDegree.BallSphereModel n) = N)
+  {s :
+    TauCeti.HomologicalOrientation (TopComb.BallSphereDegree.BallSphereModel n)
+      (TopComb.BallSphereDegree.BallSphereModel n) N}
+  (hplus : o.comap ⋯ = s.comap ⋯) : o.comap ⋯ = -s.comap ⋯
+TopComb.MassPartition.testMap_stdMass {d j : ℕ} (y : Fin 2 → TopComb.Examples.Sphere d) (l : Fin j)
+  (β : Fin 2 → ZMod 2) :
+  TopComb.MassPartition.testMap (TopComb.MassPartition.stdMass d j) y l β =
+    TopComb.MassPartition.refF d 0 (TopComb.MassPartition.stdLo j) (TopComb.MassPartition.stdHi j)
+      (TopComb.MassPartition.libPair d y) l (TopComb.MassPartition.swapLabel β)
+TopComb.MassPartition.stdVal_ne_zero {j n : ℕ} (hdim : 2 * (n + 1) = 3 * j + 1)
+  (p : TopComb.BallSphereDegree.BallSphere n) (h : ‖↑p.1‖ = 1 ∨ (↑p.2).ofLp 0 = 0) :
+  TopComb.MassPartition.stdVal j p ≠ 0
+TopComb.MassPartition.localDegree_stdMapModel {n j : ℕ} (hdim : 2 * (n + 1) = 3 * j + 1) [NeZero j] {N : ℕ}
+  (O :
+    TauCeti.HomologicalOrientation (TopComb.BallSphereDegree.BallSphereModel n)
+      (TopComb.BallSphereDegree.BallSphereModel n) N)
+  (hN : Module.finrank ℝ (TopComb.BallSphereDegree.BallSphereModel n) = N) (hn : 1 ≤ n)
+  (o :
+    TauCeti.HomologicalOrientation (TopComb.BallSphereDegree.BallSphereInt n)
+      (TopComb.BallSphereDegree.BallSphereModel n) N) :
+  ∃ ρ,
+    (ρ = 1 ∨ ρ = -1) ∧
+      o.localDegree O hN (TopComb.MassPartition.stdMapModel hdim) 0 =
+        ρ * TauCeti.brouwerDegree (TopComb.MassPartition.stdRef hdim) (TopComb.Dihedral.sliceDom₁ (n + 0)) 0 -
+          ρ * (-1) ^ n *
+            TauCeti.brouwerDegree (TopComb.MassPartition.stdRef hdim) (TopComb.Dihedral.sliceDom₁ (n + 0)) 0
+TopComb.MassPartition.degree_restrictedTestMap {n j : ℕ} (hdim : 2 * (n + 1) = 3 * j + 1) (hn : 2 ≤ n) [NeZero j]
+  {M N : ℕ} [Fact (Module.finrank ℝ ↥(TopComb.SphereDegree.testSpace j 2) = M + 1)]
+  (oY : TauCeti.HomologicalOrientation (Fin 2 → TopComb.Examples.Sphere n) (Fin 2 → EuclideanSpace ℝ (Fin n)) N)
+  (hY : Module.finrank ℝ (Fin 2 → EuclideanSpace ℝ (Fin n)) = N)
+  (o' : TauCeti.HomologicalOrientation (↑(TopComb.SphereDegree.testSphere j 2)) (EuclideanSpace ℝ (Fin M)) N) :
+  ∃ κ,
+    (κ = 1 ∨ κ = -1) ∧
+      oY.degree o' hY (TopComb.MassPartition.restrictedTestMap hdim) =
+        κ * (1 - (-1) ^ n) * TopComb.MassPartition.signedCount j ((j + 1) / 2)
+TopComb.MassPartition.degree_restrictedTestMap_two_pow_add_one {t n : ℕ} (ht : 2 ≤ t)
+  (hdim : 2 * (n + 1) = 3 * (2 ^ t + 1) + 1) {M : ℕ}
+  [Fact (Module.finrank ℝ ↥(TopComb.SphereDegree.testSpace (2 ^ t + 1) 2) = M + 1)]
+  (o : TauCeti.HomologicalOrientation (Fin 2 → TopComb.Examples.Sphere n) (Fin 2 → EuclideanSpace ℝ (Fin n)) (2 * n))
+  (o' :
+    TauCeti.HomologicalOrientation (↑(TopComb.SphereDegree.testSphere (2 ^ t + 1) 2)) (EuclideanSpace ℝ (Fin M))
+      (2 * n)) :
+  o.degree o' ⋯ (TopComb.MassPartition.restrictedTestMap hdim) ≡ 4 [ZMOD 8]
 Replaying the paper's modules through Lean's kernel
-replaying TransversalEquipartitions.AvisRamos
 replaying TransversalEquipartitions.Convex
+replaying TransversalEquipartitions.AvisRamos
 replaying TransversalEquipartitions.Defs
+replaying TransversalEquipartitions.DegreeComputations
+replaying TransversalEquipartitions.DegreeCongruence
+replaying TransversalEquipartitions.DegreeCoordinates
+replaying TransversalEquipartitions.DegreeLiftChart
+replaying TransversalEquipartitions.DegreeLiftDegree
+replaying TransversalEquipartitions.DegreeLiftEquivariance
+replaying TransversalEquipartitions.DegreeProduct
+replaying TransversalEquipartitions.DegreeReference
 replaying TransversalEquipartitions.Finite
 replaying TransversalEquipartitions.GaleDuality
 replaying TransversalEquipartitions.Lifting
@@ -455,15 +844,35 @@ replaying TransversalEquipartitions.NonfreeHomotopy
 replaying TransversalEquipartitions.Piercing
 replaying TransversalEquipartitions.Polytopes
 replaying TransversalEquipartitions.Proposition65
+replaying TransversalEquipartitions.Proposition66
+replaying TransversalEquipartitions.Proposition67
 replaying TransversalEquipartitions.RadonPairs
 replaying TransversalEquipartitions.Reductions
 replaying TransversalEquipartitions.Sarkaria
 replaying TransversalEquipartitions.TopReduction
+replaying TransversalEquipartitions.TransverseHomotopy
+replaying TransversalEquipartitions.TransverseHomotopyCutoff
+replaying TransversalEquipartitions.TransverseHomotopySmoothing
+replaying TransversalEquipartitions.TransverseJoinCutoff
+replaying TransversalEquipartitions.TransverseMap
+replaying TransversalEquipartitions.TransverseMapBase
+replaying TransversalEquipartitions.TransverseMapCount
+replaying TransversalEquipartitions.TransverseMapExtension
+replaying TransversalEquipartitions.TransverseMapSkeleton
+replaying TransversalEquipartitions.TransverseMapWalsh
 replaying TransversalEquipartitions.TwoRadonPairs
-Replaying the library modules of Theorems 4.1, 5.1, 6.1 and Proposition 6.5
-replaying TopComb.Tverberg.MultiRadon
+Replaying the library modules of Theorems 4.1, 5.1, 6.1 and Propositions 6.5–6.7
+Build completed successfully (11326 jobs).
 replaying TopComb.Tverberg.MultiRadonDihedral
+replaying TopComb.Tverberg.MultiRadon
 replaying TopComb.Obstruction.DegreeCalculus
+replaying TopComb.Index.EquivHopf.Cylinder
+replaying TopComb.Index.EquivHopf.Spheres
+replaying TopComb.Index.ProductDegree
+replaying TopComb.Index.DegreeExcision
+replaying TopComb.MassPartition.WkDegree
+replaying TopComb.Manifold.RegularFiber
+replaying TopComb.Manifold.RegularZeroCobordism
 replaying TopComb.Index.Dihedral.Action
 replaying TopComb.Index.Dihedral.Avoid
 replaying TopComb.Index.Dihedral.Basic
@@ -478,22 +887,24 @@ replaying TopComb.Index.Dihedral.FixedTarget
 replaying TopComb.Index.Dihedral.Homotopy
 replaying TopComb.Index.Dihedral.HomotopyData
 replaying TopComb.Index.Dihedral.Join
-replaying TopComb.Index.Dihedral.JoinCount
 replaying TopComb.Index.Dihedral.NonfreeHomotopy
+replaying TopComb.Index.Dihedral.JoinCount
 replaying TopComb.Index.Dihedral.NonfreePart
 replaying TopComb.Index.Dihedral.OddOrbits
 replaying TopComb.Index.Dihedral.Signs
 replaying TopComb.Index.Dihedral.Slice
+replaying TopComb.Index.Dihedral.SmoothApprox
 replaying TopComb.Index.Dihedral.Strata
 replaying TopComb.Index.Dihedral.Theta0
 replaying TopComb.Index.Dihedral.Theta1
+replaying TopComb.Index.Dihedral.TransversePerturb
 replaying TopComb.Index.Dihedral.Transfer
 replaying TopComb.Index.Dihedral.Unshielded
 replaying TopComb.Index.Dihedral.UnshieldedHomotopy
 replaying TopComb.MassPartition.MomentCurve.AvisRamos
 replaying TopComb.MassPartition.MomentCurve.Chart
-replaying TopComb.MassPartition.MomentCurve.Classify
 replaying TopComb.MassPartition.MomentCurve.Crossing
+replaying TopComb.MassPartition.MomentCurve.Classify
 replaying TopComb.MassPartition.MomentCurve.Curve
 replaying TopComb.MassPartition.MomentCurve.GrayCount
 replaying TopComb.MassPartition.MomentCurve.GrayZeros
@@ -504,8 +915,8 @@ replaying TopComb.MassPartition.MomentCurve.ReferenceK
 replaying TopComb.MassPartition.MomentCurve.ReferenceKBasic
 replaying TopComb.MassPartition.MomentCurve.ReferenceKCount
 replaying TopComb.MassPartition.MomentCurve.ReferenceKGeneric
-replaying TopComb.MassPartition.MomentCurve.ReferenceKLocal
 replaying TopComb.MassPartition.MomentCurve.RootJacobian
+replaying TopComb.MassPartition.MomentCurve.ReferenceKLocal
 replaying TopComb.MassPartition.MomentCurve.RootLinear
 replaying TopComb.MassPartition.MomentCurve.Shuffle
 replaying TopComb.MassPartition.MomentCurve.SignRegions
@@ -520,12 +931,12 @@ replaying TopComb.MassPartition.MomentCurve.Walls
 replaying TopComb.MassPartition.MomentCurve.Windows
 replaying TopComb.MassPartition.MomentCurve.Zeros
 Replaying the library modules of Theorem 1.4(v)-(vi) through Lean's kernel
-replaying TopComb.MassPartition.Masses
 replaying TopComb.MassPartition.TestMap
+replaying TopComb.MassPartition.Masses
 replaying TopComb.MassPartition.OddEquiparting
 replaying TopComb.Index.Hyperoctahedral.Avoid
-replaying TopComb.Index.Hyperoctahedral.Cell
 replaying TopComb.Index.Hyperoctahedral.Collar
+replaying TopComb.Index.Hyperoctahedral.Cell
 replaying TopComb.Index.Hyperoctahedral.Count
 replaying TopComb.Index.Hyperoctahedral.ExistsZero
 replaying TopComb.Index.Hyperoctahedral.Homotopy

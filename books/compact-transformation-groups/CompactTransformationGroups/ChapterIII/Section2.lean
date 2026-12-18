@@ -1,6 +1,9 @@
 module
 
 public import TopComb.Smith.Transfer
+public import TopComb.Smith.Cochains
+public import TopComb.Smith.TransferTower
+public import TopComb.Smith.VertexOrder
 
 /-!
 # Chapter III, Section 2: The transfer
@@ -31,18 +34,26 @@ the book chooses on p. 118. Homology with coefficients in a commutative ring `R`
   `TopComb.Smith.subgroupTransfer`), with `π_{G/H} : K/H → K/G`
   (`TopComb.Smith.subgroupQuotientChainComplexMap`); its description on elements:
   `equation_III_2_5`. (2.6): `equation_III_2_6`.
-* p. 121: naturality of the transfer, `transfer_naturality`.
+* p. 121: naturality of the transfer, `transfer_naturality`; the composition
+  `μ_H μ_{G/H} = μ_G` for a subgroup `H`, with a vertex order adapted to `G ⊇ H`
+  (`TopComb.Smith.towerLinearOrder`): `transfer_tower`.
+* Theorem III.2.4 in cohomology (p. 121), for the cochains `Hom(C(K, L), A)`
+  (`TopComb.Smith.relCohomology`) with the maps `π^*`, `μ^*`, `σ^*` induced by `π`, `μ`, `σ`:
+  `theorem_III_2_4_cohomology`.
+
+Beyond the numbered results: the homology of a pair does not depend on the vertex order used to
+orient simplices (`homology_vertexOrder_independent`).
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory TauCeti AbstractSimplicialComplex TopComb.Smith
+open CategoryTheory TauCeti AbstractSimplicialComplex TopComb TopComb.Smith HomologicalComplex
 
 namespace CompactTransformationGroups
 
-universe u
+universe u v
 
 variable {V : Type u} (K : AbstractSimplicialComplex V) (L : PreAbstractSimplicialComplex V)
   (G : Type*) [Group G] [Fintype G] [MulAction G V] [IsRegularAction K G] [IsInvariant L G]
@@ -206,5 +217,63 @@ theorem transfer_naturality {W : Type u} (K' : AbstractSimplicialComplex W)
     haveI := isOrbitOrder_orbitLinearOrder G V
     haveI := isOrbitOrder_orbitLinearOrder G W
     TopComb.Smith.transfer_naturality f hfG R hf hLK hLK' n
+
+/-- **Theorem III.2.4 in cohomology** (p. 121). Let `k` be a field in which `|G|` is invertible
+and `A` a `k`-module. Then `π^* : H^n(K/G, L/G; A) → H^n(K, L; A)` maps isomorphically onto the
+invariants `H^n(K, L; A)^G`, the transfer `μ^* : H^n(K, L; A) → H^n(K/G, L/G; A)` restricted to
+the invariants is an isomorphism, and `ker μ^* = ker σ^*`. -/
+theorem theorem_III_2_4_cohomology (hLK : L ≤ K.toPreAbstractSimplicialComplex)
+    (k : Type v) [Field k] (hk : (Fintype.card G : k) ≠ 0) (A : ModuleCat.{max u v} k)
+    (n : ℕ) :
+    letI := orbitLinearOrder G V
+    letI := orbitQuotientLinearOrder G V
+    haveI := isOrbitOrder_orbitLinearOrder G V
+    Function.Bijective
+        ((cohomologyMap (quotientChainComplexMap (K := K) (L := L) (G := G) k) A n).hom.codRestrict
+          (cohomologyRep (K := K) (L := L) (G := G) k A n).invariants
+          (quotientCohomologyMap_mem_invariants k A n)) ∧
+      Function.Bijective ((transferCohomology G A hLK n).hom ∘ₗ
+        (cohomologyRep (K := K) (L := L) (G := G) k A n).invariants.subtype) ∧
+      LinearMap.ker (transferCohomology G A hLK n).hom =
+        LinearMap.ker (cohomologyMap (normChainComplexMap (K := K) (L := L) (G := G) k) A n).hom :=
+  letI := orbitLinearOrder G V
+  letI := orbitQuotientLinearOrder G V
+  haveI := isOrbitOrder_orbitLinearOrder G V
+  ⟨bijective_quotientCohomologyMap_invariants A hLK hk.isUnit n,
+    bijective_transferCohomology_invariants A hLK hk.isUnit n,
+    ker_transferCohomology_eq_ker_normCohomologyMap A hLK hk.isUnit n⟩
+
+/-- **Composition of transfers** (p. 121). For a subgroup `H` of `G`,
+`μ_H μ_{G/H} = μ_G : H(K/G, L/G) → H(K, L)`, for any coefficients. The vertex order of `K` is
+adapted to the tower `G ⊇ H` (`TopComb.Smith.towerLinearOrder`), so that it is compatible with
+both the `G`-orbits and the `H`-orbits; `K/H` and `K/G` carry the induced orders. -/
+theorem transfer_tower (hLK : L ≤ K.toPreAbstractSimplicialComplex) (H : Subgroup G)
+    [Fintype H] (R : Type*) [CommRing R] (n : ℕ) :
+    letI := towerLinearOrder G V H
+    letI := orbitQuotientLinearOrder G V
+    letI := towerQuotientLinearOrder G V H
+    haveI := isOrbitOrder_towerLinearOrder G V H
+    haveI := isOrbitOrder_towerLinearOrder_subgroup G V H
+    subgroupTransfer hLK H R n ≫ transfer H hLK R n = transfer G hLK R n :=
+  letI := towerLinearOrder G V H
+  letI := orbitQuotientLinearOrder G V
+  letI := towerQuotientLinearOrder G V H
+  haveI := isOrbitOrder_towerLinearOrder G V H
+  haveI := isOrbitOrder_towerLinearOrder_subgroup G V H
+  subgroupTransfer_comp_transfer hLK H R n
+
+
+section VertexOrder
+
+/-- **Independence of the vertex order** (beyond the numbered results). For any two linear
+orders of the vertices, the homology groups `H_n(K, L; R)` of the ordered chain complexes are
+isomorphic. -/
+theorem homology_vertexOrder_independent {V : Type u} (K : AbstractSimplicialComplex V)
+    (L : PreAbstractSimplicialComplex V) (R : Type v) [Ring R] (o₁ o₂ : LinearOrder V) (n : ℕ) :
+    Nonempty ((@relChainComplex V K L o₁ R _).homology n ≃ₗ[R]
+      (@relChainComplex V K L o₂ R _).homology n) :=
+  nonempty_relHomology_linearEquiv_of_order R K L o₁ o₂ n
+
+end VertexOrder
 
 end CompactTransformationGroups

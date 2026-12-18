@@ -2,6 +2,8 @@ module
 
 public import GHRTopology.Bounds
 public import GHRTopology.EquatorDegree
+public import GHRTopology.EquivariantMaps
+public import GHRTopology.KushkuleyBalanov
 public import GHRTopology.RamosExample
 public import GHRTopology.RamosLemma
 public import GHRTopology.RamosTestMap

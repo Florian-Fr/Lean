@@ -4,11 +4,13 @@
 > [arXiv:2210.11316](https://arxiv.org/abs/2210.11316).
 
 This package formalizes, for the complexes `Z(G)` and `Z̃(G)` of a finite graph and for
-`G ∼ G(n, n^{-α})`, Theorems 1 (1)–(4), 2 (5), 3, 6, 9 (1)–(4), 11, 17, 22, 23 and 28, Corollary 5,
-Lemmas 10, 12, 16, 18, 21, 24, 25 and 27, Claims 14 and 30, the case of Theorem 13 that the paper
-uses and the examples of §1; Theorems 7 and 8 are taken from TauCeti, and Conjecture 4 and the
-questions of §8 are stated. The remaining statements are listed under "Not formalized". Lemmas 12
-and 27 are stated with an additional hypothesis each, described under "Differences from the paper".
+`G ∼ G(n, n^{-α})`, Theorems 1 (1)–(4), 2 (5), 3, 6, 9 (1)–(4), 11, 17, 22, 23 and 28,
+Corollaries 5 and 19, Lemmas 10, 12, 16, 18, 21, 24, 25 and 27, Claims 14 and 30, the case of
+Theorem 13 that the paper uses and the examples of §1, with `|Z(C₅)|` homeomorphic to the Möbius
+strip and `|Z(K₆ ∖ C₅)|` to `ℝP²`; Theorems 7 and 8 are taken from TauCeti, and Conjecture 4 and
+the questions of §8 are stated. The remaining statements are listed under "Not formalized".
+Lemmas 12 and 27 are stated with an additional hypothesis each, described under "Differences from
+the paper".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -34,6 +36,8 @@ machine-readable form.
 | Corollary 5, deterministic half | `corollary_5_of_isNConnected` | [`BorsukUlam.lean`](RandomInvolution/BorsukUlam.lean) |
 | Corollary 5, from `CommonNbhdConn G d` | `corollary_5_of_commonNbhdConn` | [`Consequences.lean`](RandomInvolution/Consequences.lean) |
 | §1, `Z(C₅)` and `Z(K₆ ∖ C₅)` | `zfaces_cycleGraph_five`, `zfaces_k6MinusC5` | [`Examples.lean`](RandomInvolution/Examples.lean) |
+| §1, `Z(C₅)` triangulates the Möbius strip | `zpoints_cycleGraph_five_homeomorph` | [`MobiusStrip.lean`](RandomInvolution/MobiusStrip.lean) |
+| Proof of §1, the map from the square onto `|Z(C₅)|` and its fibers | `mobF_mem`, `exists_mobF_eq`, `mobF_eq_iff`, `mobSq_eq_iff` | [`MobiusStrip.lean`](RandomInvolution/MobiusStrip.lean) |
 | §1, `Z(K₆ ∖ C₅)` triangulates `ℝP²` | `zpoints_k6MinusC5_homeomorph`, `TopComb.Embedding.hemiIcosahedronHomeomorph` | [`Triangulations.lean`](RandomInvolution/Triangulations.lean), [`HemiIcosahedron.lean`](../../lib/TopComb/Embedding/HemiIcosahedron.lean) |
 | Theorem 6 (Garland, Ballmann–Świątkowski) | `TopComb.SetChain.garland_gap`, `TopComb.SetChain.garland` | [`Garland.lean`](../../lib/TopComb/Simplicial/Garland.lean) |
 | Theorem 7 (Hurewicz) | `HomotopyGroup.hurewiczAddEquiv`, `TauCeti.HurewiczOne.hurewiczAddEquiv` | [`Absolute.lean`](https://github.com/TauCetiProject/TauCeti/blob/d91980bd/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/Absolute.lean), [`One/Basic.lean`](https://github.com/TauCetiProject/TauCeti/blob/d91980bd/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/One/Basic.lean) |
@@ -61,6 +65,10 @@ machine-readable form.
 | Proof of Theorem 17, singular and simplicial homology | `subsingleton_homology_iff_hZero`, `zt_eq_ztFaces` | [`Theorem17Singular.lean`](RandomInvolution/Theorem17Singular.lean) |
 | Lemma 18 (Dochtermann–Newman, Hoffman–Kahle–Paquette) | `lemma_18`, `lemma_18_connected` | [`TwoParameter.lean`](RandomInvolution/TwoParameter.lean) |
 | Lemma 18 for `G(n, p)` | `TopComb.RandomGraph.wop_hasGap` | [`Spectral.lean`](../../lib/TopComb/Probability/RandomGraph/Spectral.lean) |
+| Corollary 19 | `corollary_19` | [`Corollary19.lean`](RandomInvolution/Corollary19.lean) |
+| Proof of Corollary 19, Garland's method on the flag complex | `hZero_cliqueFaces_of_links` | [`Corollary19.lean`](RandomInvolution/Corollary19.lean) |
+| Proof of Corollary 19, the law of a common neighbourhood and the graph inside it | `real_commonLinkIn_eq`, `real_mem_commonLinkIn_eq` | [`Corollary19.lean`](RandomInvolution/Corollary19.lean) |
+| Proof of Corollary 19, the failure probabilities for one face | `real_commonLinkIn_eq_empty_le`, `real_not_hasGap_commonLinkIn_le` | [`Corollary19.lean`](RandomInvolution/Corollary19.lean) |
 | Proof of Lemma 21, Garland's method on `Π_{k,ℓ}` | `hZero_piCx`, `acyc_piCx` | [`PiComplex.lean`](RandomInvolution/PiComplex.lean) |
 | Lemma 21 | `lemma_21` | [`Theorem17.lean`](RandomInvolution/Theorem17.lean) |
 | Lemma 21, deterministic form | `lemma_21_det`, `lemma_21_even_det`, `lemma_21_odd_det` | [`PiComplex.lean`](RandomInvolution/PiComplex.lean) |
@@ -69,19 +77,19 @@ machine-readable form.
 | Lemma 24 | `lemma_24` | [`Theorem17.lean`](RandomInvolution/Theorem17.lean) |
 | Lemma 25 | `lemma_25` | [`Theorem17.lean`](RandomInvolution/Theorem17.lean) |
 | Lemma 27 | `lemma_27`, `lemma_27_example` | [`Collapse.lean`](RandomInvolution/Collapse.lean) |
-| Theorem 28 | `theorem_28_lower`, `theorem_28_upper`, `theorem_28_upper_two_d_two` | [`Theorem28.lean`](RandomInvolution/Theorem28.lean) |
-| Theorem 28 for `Z` | `theorem_28_lower_Z`, `theorem_28_upper_Z` | [`ZHomology.lean`](RandomInvolution/ZHomology.lean) |
+| Theorem 28 | `theorem_28_lower`, `theorem_28_upper_printed`, `theorem_28_upper_all` | [`Theorem28.lean`](RandomInvolution/Theorem28.lean), [`Theorem28Upper.lean`](RandomInvolution/Theorem28Upper.lean) |
+| Theorem 28, second part where the face numbers concentrate | `theorem_28_upper`, `theorem_28_upper_two_d_two` | [`Theorem28.lean`](RandomInvolution/Theorem28.lean) |
+| Proof of Theorem 28, second part: no faces where their expected number tends to `0`; the case `α (⌈i/2⌉ − 1) = 2`, `i` odd | `whp_faceCount_eq_zero`, `theorem_28_upper_boundary`, `splitCount_le_add_unsepCount`, `integral_unsepCount_le_rpow` | [`Theorem28Upper.lean`](RandomInvolution/Theorem28Upper.lean) |
+| Theorem 28 for `Z` | `theorem_28_lower_Z`, `theorem_28_upper_Z_all`, `theorem_28_upper_Z` | [`ZHomology.lean`](RandomInvolution/ZHomology.lean), [`Theorem28Upper.lean`](RandomInvolution/Theorem28Upper.lean) |
 | §8, positive answer to Question 29 | `question_29` | [`Bipartite.lean`](RandomInvolution/Bipartite.lean) |
 | Claim 30 | `claim_30`, `real_cross_eq_zero` | [`Bipartite.lean`](RandomInvolution/Bipartite.lean) |
 
 **Not formalized:** Theorem 1 (5) and Theorem 9 (5), which rest on Theorem 26; Theorem 2 (1)–(4)
 (Kahle), cited for comparison and not used; Theorem 13 in its general form, of which only the case
-used is formalized; Corollary 19, whose argument the proof of Lemma 21 applies directly to the links
-that occur; Theorem 26, whose proof lifts the cited collapsibility of `X(n, n^{-α})` (Malen) through
-Lemma 27, which holds only with the additional hypothesis described under "Differences from the
-paper"; that the first complex of §1 triangulates the Möbius strip, since only its face family is
-compared; and Conjecture 4 and the first question of §8, which are open and stated as `Conjecture4`
-and `QuestionIntegerVanishing`.
+used is formalized; Theorem 26, whose proof lifts the cited collapsibility of `X(n, n^{-α})`
+(Malen) through Lemma 27, which holds only with the additional hypothesis described under
+"Differences from the paper"; and Conjecture 4 and the first question of §8, which are open and
+stated as `Conjecture4` and `QuestionIntegerVanishing`.
 
 ## Definitions
 
@@ -108,6 +116,7 @@ and `QuestionIntegerVanishing`.
 | spectral gap `λ₂` of a finite graph (variational) | `TopComb.Spectral.gap`, `TopComb.Spectral.HasGap` | [`Garland.lean`](../../lib/TopComb/Simplicial/Garland.lean) |
 | graph of the link `lk(σ)` | `TopComb.SetChain.linkGraph` | [`Garland.lean`](../../lib/TopComb/Simplicial/Garland.lean) |
 | two-parameter random graph `G(n; p₀, p₁)` | `twoParam` | [`TwoParameter.lean`](RandomInvolution/TwoParameter.lean) |
+| the vertices of `T` adjacent to every vertex of `A` (for `T = S ∖ A`, the vertices of the link of `A` in `Ḡ[S]`) | `commonLinkIn` | [`Corollary19.lean`](RandomInvolution/Corollary19.lean) |
 | `H̃_k(X; R) = 0` for a complex given by its faces | `TopComb.SetChain.HZero` | [`SetChains.lean`](../../lib/TopComb/Simplicial/Homology/SetChains.lean) |
 | `n^{-α}`, "with high probability", "with overwhelming probability" | `TopComb.RandomGraph.pw`, `TopComb.RandomGraph.WHP`, `TopComb.RandomGraph.WOP`, `TopComb.RandomGraph.SuperPolySmall` | [`Basic.lean`](../../lib/TopComb/Probability/RandomGraph/Basic.lean) |
 | Definition 15, `H(n, p_A, p_B, p_eA, p_eB, p_eAB)` | `Slot`, `auxMeasure`, `AuxNonempty`, `AuxConnected` | [`AuxModel.lean`](RandomInvolution/AuxModel.lean) |
@@ -118,8 +127,11 @@ and `QuestionIntegerVanishing`.
 | number of faces of `Z̃(G)` with `k` plus and `ℓ` minus vertices | `splitCount` | [`FaceCount.lean`](RandomInvolution/FaceCount.lean) |
 | `f_{m−1}(Z̃(G))`, the number of faces with `m` vertices | `faceCount` | [`Theorem28.lean`](RandomInvolution/Theorem28.lean) |
 | the number of faces of `Z(G)` with `m` vertices | `zFaceCount` | [`ZHomology.lean`](RandomInvolution/ZHomology.lean) |
+| the number of pairs of a `(k + 1)`-clique and a `k`-clique that meet or are joined by an edge | `unsepCount` | [`Theorem28Upper.lean`](RandomInvolution/Theorem28Upper.lean) |
 | `Z̃(G)` and `Z(G)` as families of faces with `∅`, for simplicial homology | `ztFaces`, `zFaces` | [`ZtildeHomology.lean`](RandomInvolution/ZtildeHomology.lean), [`ZHomology.lean`](RandomInvolution/ZHomology.lean) |
 | complex with given facets; facets of the 5-vertex Möbius strip and of `ℝP²₆`; `K₆ ∖ C₅` | `generated`, `mobiusFacets`, `rp2Facets`, `k6MinusC5` | [`Examples.lean`](RandomInvolution/Examples.lean) |
+| the Möbius strip: the unit square with `(0, t)` glued to `(1, 1 − t)` | `MobiusStrip`, `mobiusSetoid`, `MobRel` | [`MobiusStrip.lean`](RandomInvolution/MobiusStrip.lean) |
+| the piecewise affine map from the square to `|Z(C₅)|` and the induced map | `mobF`, `mobSq`, `mobToZ` | [`MobiusStrip.lean`](RandomInvolution/MobiusStrip.lean) |
 | random bipartite graph of §8: `|B| = ⌊n^{1−ε}⌋`, `p = 1 − n^{-ε}`, `e(U, V)` | `bSize`, `qProb`, `cross` | [`Bipartite.lean`](RandomInvolution/Bipartite.lean) |
 | Question 29 | `Question29` | [`Bipartite.lean`](RandomInvolution/Bipartite.lean) |
 | Conjecture 4; the two questions of §8 | `Conjecture4`; `QuestionIntegerVanishing`, `QuestionMissingGroup` | [`OpenProblems.lean`](RandomInvolution/OpenProblems.lean) |
@@ -229,7 +241,11 @@ of `Z̃(G)` induced on the common neighbours is `nonempty_commonNbr_of_auxNonemp
 **Examples of §1.** "`Z(C₅)` is the minimal triangulation of a Möbius strip" and "`Z(K₆ ∖ C₅)` is
 the minimal triangulation of `ℝP²`" are stated as equalities of face families: `Zfaces` of the
 5-cycle and of `K₆ ∖ C₅` are the complexes generated by the standard facet lists of the 5-vertex
-Möbius strip and of the 6-vertex `ℝP²` (`mobiusFacets`, `rp2Facets`).
+Möbius strip and of the 6-vertex `ℝP²` (`mobiusFacets`, `rp2Facets`). The realizations are
+homeomorphic to the Möbius strip, the unit square with `(0, t)` glued to `(1, 1 − t)`
+(`zpoints_cycleGraph_five_homeomorph`), and to `ℝP²` (`zpoints_k6MinusC5_homeomorph`). That no
+triangulation of the Möbius strip or of `ℝP²` has fewer vertices is not formalized. This reading is
+confirmed by the author.
 
 **Theorem 1.** The printed statement assumes `d ≥ 1` and `1/(d + 1) < α < 1/d`.
 `theorem_1_1`, `theorem_1_2` and `theorem_1_3` assume `d ≥ 1` and `0 < α < 1/d`: the lower bound
@@ -333,12 +349,22 @@ that the graph `G(S, p₁)` on the random vertex set `S` is connected with proba
 `1 − n^{-ω(1)}`, averaged over `S` as in the definition of `twoParam` (the vertices outside `S` are
 isolated vertices of the graph on `[n]`). This reading is confirmed by the author.
 
+**Corollary 19.** The printed statement assumes `p₀ n → ∞` and `p₀ p₁ = ω((log n / n)^{1/d})` and
+concludes that with overwhelming probability the flag complex of `G(n; p₀, p₁)` is `(d −
+1)`-rationally homologically connected. `corollary_19` assumes `n (p₀ p₁)^d ≥ n^c` for some `c > 0`
+and all large `n`, the regime of `lemma_18`, which implies both printed hypotheses for `d ≥ 1`. It
+concludes that `H̃_k(Ḡ[S]; ℚ) = 0` for every `k < d` (`TopComb.SetChain.HZero`) with failure
+probability `n^{-ω(1)}`, where `Ḡ[S] = TopComb.SetChain.cliqueFaces G S` is the flag complex of `G`
+on its random vertex set `S`. As in `lemma_18_connected`, the failure probability is averaged over
+the choice of `S`: the flag complex of the graph on `Fin n` given by `twoParam` would also contain
+the vertices outside `S`, as isolated vertices. This reading is confirmed by the author.
+
 **Lemma 21.** `lemma_21` is stated for rational simplicial chains of `zt G`: every `2d`-cycle `z`
 (chains with `2d + 1` vertices) has a `w` with `z − ∂w` supported in `Π_{d+1,d+1}`, and every
 `(2d − 1)`-cycle one with `z − ∂w` supported in `Π_{d+1,d} ∪ Π_{d,d+1}`, both for `0 < α < 1/d`
-(the printed second part assumes `α < 1/(d + 1)`). Corollary 19 is not stated: the acyclicity of
-the links of large plus or minus parts is proved by its argument for these links (`acyc_link`).
-This version is confirmed by the author.
+(the printed second part assumes `α < 1/(d + 1)`). The proof does not use Corollary 19
+(`corollary_19`): the acyclicity of the links of large plus or minus parts is proved by its
+argument for these links (`acyc_link`). This version is confirmed by the author.
 
 **Theorem 22.** The `O(·)` statement is made explicit: for a real symmetric matrix with row
 `ℓ₁`-norms at most `K`, diagonal entries at most `β` in absolute value and
@@ -390,10 +416,15 @@ high probability `n^γ f_{i−1} ≤ f_i` (`theorem_28_lower`, gap `1 − α ⌊
 `i ≤ 2d + 1`); "`f_i ≪ f_{i−1}`" is read as: with high probability `n^γ f_i ≤ f_{i−1}`
 (`theorem_28_upper`, gap `α ⌊i/2⌋ − 1`). In this reading the form "with overwhelming probability"
 does not hold where the expected face numbers tend to `0`. This reading is confirmed by the
-author. `theorem_28_upper` assumes in addition `α (⌈i/2⌉ − 1) < 2`, which holds for `i = 2d + 2`
-when `α < 1/d` (`theorem_28_upper_two_d_two`), the case used for Theorem 9 (4); the second part
-is not formalized for the other `i ≥ 2d + 2`. The forms for `Z(G)`, `theorem_28_lower_Z` and
-`theorem_28_upper_Z`, assume `i ≥ 1`.
+author. `theorem_28_upper_all` holds for every `i ≥ 1` and `α > 0`; `theorem_28_upper_printed` has
+the printed hypotheses `1/(d + 1) < α` and `i ≥ 2d + 2`, under which the gap is positive.
+`theorem_28_upper` assumes in addition `α (⌈i/2⌉ − 1) < 2`, where both face numbers concentrate;
+this holds for `i = 2d + 2` when `α < 1/d` (`theorem_28_upper_two_d_two`), the case used for
+Theorem 9 (4). Where `α (⌈i/2⌉ − 1) ≥ 2`, the face numbers do not concentrate: with high
+probability `f_i = 0`, except when `i` is odd and `α (⌈i/2⌉ − 1) = 2`, where the expected value of
+`f_i` is bounded and `f_{i−1}` is of order `n` as soon as `f_i > 0` (`theorem_28_upper_boundary`).
+The forms for `Z(G)`, `theorem_28_lower_Z`, `theorem_28_upper_Z` and `theorem_28_upper_Z_all`,
+assume `i ≥ 1`.
 
 **Question 29 and Claim 30.** The random bipartite graph with sides `A`, `B` is the bipartite part
 of `G(A ⊔ B, p)` on `Fin (n + m)` (the edges between `A` and `B` are independent with probability
@@ -508,16 +539,17 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   case used, Meshulam's theorem, Kahle's Lemma 4.2 and the connectivity of clique complexes, on
   top of the gluing lemma `TopComb.isConnBelow_poly_sup`;
 * `TopComb.Simplicial.Homology.SetChains`, `TopComb.Simplicial.Homology.Bridge` and
-  `TopComb.Simplicial.Garland` for simplicial homology, its comparison with singular homology and
-  Theorem 6, and `TopComb.SetChain.isZero_singularHomology_iff_hZero` (in `Bridge`) for the
-  singular forms of Theorems 9 (4), 17 and 1 (4) (`theorem_1_4_singular`);
+  `TopComb.Simplicial.Garland` for simplicial homology, its comparison with singular homology,
+  Theorem 6 and Corollary 19, and `TopComb.SetChain.isZero_singularHomology_iff_hZero` (in
+  `Bridge`) for the singular forms of Theorems 9 (4), 17 and 1 (4) (`theorem_1_4_singular`);
 * TauCeti's `AbstractSimplicialComplex.realizationHomeomorphRange` and
   `mem_range_realization_coe_iff` (the realization in barycentric coordinates) and
   `TauCeti.singularChains` for `zpointsHomeomorphRealization` and the singular forms of
   Theorem 1 (4);
 * `TopComb.Probability.RandomGraph` (`G(n, p)`, `pw`, `WOP`, `WHP`, union bounds, restriction and
   independence of the independent-edge random graph, tails, spectral gaps of random graphs),
-  built on Mathlib's `SimpleGraph.binomialRandom`, for Definition 15, Lemma 16 and Lemma 18;
+  built on Mathlib's `SimpleGraph.binomialRandom`, for Definition 15, Lemma 16, Lemma 18 and
+  Corollary 19;
 * `TopComb.Homotopy.RationalHurewicz` (the rational Hurewicz theorem in a range) for Theorem 9 (2)
   and Theorem 1 (3); its proof uses TauCeti's Hurewicz isomorphism (Theorem 7,
   `HomotopyGroup.cubicalHurewiczSingularHomologyAddEquiv`) and builds on its mod-two vanishing
@@ -531,12 +563,14 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   of TauCeti's `collapsesTo_deletion_vertex_of_dominated`) for `theorem_26_example`;
 * `TopComb.Embedding.HemiIcosahedron` (the six-vertex real projective plane `rp2Six` is
   homeomorphic to `ℝP²`, by the radial projection of a perturbed icosahedron) for
-  `zpoints_k6MinusC5_homeomorph`;
+  `zpoints_k6MinusC5_homeomorph`, and Mathlib's quotient topology and
+  `Continuous.homeoOfEquivCompactToT2` for `zpoints_cycleGraph_five_homeomorph`;
 * `TopComb.Simplicial.Homology.FlagVanishing` (cones, the star of a vertex, homology of flag
   complexes on few vertices, on degenerate vertex sets and through strong classes of cliques,
   separated joins of induced subcomplexes) and `TopComb.Probability.RandomGraph.SmallSubgraphs`
   (dense small sets of vertices, the clique number and the homology of induced subcomplexes of
-  `X(n, n^{-α})`) for Theorem 2 (5), `theorem_26_weak` and `theorem_26_large`;
+  `X(n, n^{-α})`) for Theorem 2 (5), `theorem_26_weak` and `theorem_26_large`, and `cliqueFaces`
+  for Corollary 19;
 * `TopComb.Simplicial.Homology.Join`, `TopComb.Simplicial.GapCriterion` and
   `TopComb.Probability.RandomGraph.Bipartite` (the boundary of a join, tails of slot sizes, gaps of
   induced and bipartite random graphs) for Lemmas 21, 24 and 25 and Theorem 17;
@@ -589,8 +623,10 @@ RandomInvolution/Connectivity.lean       Lemma 12, Claim 14 and the graph of Z̃
 RandomInvolution/Consequences.lean       consequences of the common neighbourhood property
 RandomInvolution/Theorem9.lean           Theorems 9 (1), 1 (1)–(2), 3 and Corollary 5 w.h.p.
 RandomInvolution/TwoParameter.lean       the two-parameter random graph and Lemma 18
+RandomInvolution/Corollary19.lean        Corollary 19; the law of a common neighbourhood
 RandomInvolution/FaceCount.lean          faces of Z̃(G) by sign type: probabilities and moments
 RandomInvolution/Theorem28.lean          Theorem 28 (face numbers of Z̃(G))
+RandomInvolution/Theorem28Upper.lean     Theorem 28, second part, for every i
 RandomInvolution/ZtildeHomology.lean     Theorem 9 (4)
 RandomInvolution/ZHomology.lean          f_i(Z̃) = 2 f_i(Z), Theorem 1 (4), Theorem 28 for Z
 RandomInvolution/ZSingularHomology.lean  Z(G) realization; Theorem 1 (4) in singular homology
@@ -610,6 +646,7 @@ RandomInvolution/LinkedCones.lean        the graph P_d, its cycle in Z̃(G) and 
 RandomInvolution/LinkedConesRandom.lean  balance of P_d, good copies of P_d in G(n, n^{-α})
 RandomInvolution/Theorem26Weak.lean      Theorem 2 (5); vanishing of H_k(Z̃), H_k(Z) in high degrees
 RandomInvolution/Triangulations.lean     |Z(K₆ ∖ C₅)| is homeomorphic to ℝP²
+RandomInvolution/MobiusStrip.lean        the Möbius strip; |Z(C₅)| is homeomorphic to it
 Audit.lean                               statements and axiom checks
 scripts/verify.sh                        verification of this package
 ```

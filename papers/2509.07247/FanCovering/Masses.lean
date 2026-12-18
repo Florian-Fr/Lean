@@ -3,6 +3,7 @@ module
 public import TopComb.MassPartition.HalfSpace
 public import FanCovering.Product
 public import FanCovering.Examples
+public import FanCovering.Cyclic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 @[expose] public section
@@ -16,9 +17,10 @@ chessboard defect `ρ_μ(H₁, H₂)`. Their continuity in the parameters follow
 convergence (`continuous_measureReal_setOf_forall_nonneg`). Corollary 5.1 of arXiv:2509.07247
 follows from Theorem 1.2, the ham sandwich theorem (Example 5.2) from Corollary 5.1 applied to `d`
 points of `ℝ^{d−1}` without a Radon partition, the statement of Example 5.2 on `d + 1` masses from
-Remark 3.10, and Theorem 6.3 from Theorem 6.2. Since masses have compact support, a degenerate
-partition `(ℝᵈ, ∅)` or `(∅, ℝᵈ)` agrees up to null sets with the partition of a hyperplane far
-away (`exists_far_hyperplane`), so the statements use genuine hyperplanes.
+Remark 3.10, the one on `d + 2` masses from Theorem 1.1, and Theorem 6.3 from Theorem 6.2. Since
+masses have compact support, a degenerate partition `(ℝᵈ, ∅)` or `(∅, ℝᵈ)` agrees up to null sets
+with the partition of a hyperplane far away (`exists_far_hyperplane`), so the statements use
+genuine hyperplanes.
 -/
 
 noncomputable section
@@ -409,6 +411,65 @@ theorem example_5_2 {e : ℕ} (μ : Fin (e + 1) → Measure (EuclideanSpace ℝ 
       exact Real.sqrt_le_sqrt hi)
   exact not_radon_simplexPoints S T hST hmeet
 
+/-- The cover of `Sᵈ` used for Example 5.2 on masses `μ₀, …, μ_M` that are not pierced by a single
+hyperplane: `Aᵢ` is the set of parameters `(z, b)` with `μᵢ(H⁺) − μᵢ(H⁻) ≥ 1`, that is, with `μᵢ`
+entirely on the positive side up to a null set. The hypothesis `hside` says that for every
+hyperplane `H` some `μᵢ` lies entirely on one side of it. -/
+def sideCover {e M : ℕ} (μ : Fin (M + 1) → Measure (EuclideanSpace ℝ (Fin (e + 1))))
+    (hμ : ∀ i, IsMass (μ i))
+    (hside : ∀ z : EuclideanSpace ℝ (Fin (e + 1)), z ≠ 0 → ∀ b : ℝ, ∃ ℓ,
+      (μ ℓ).real (upperHalf z b) = 1 ∨ (μ ℓ).real (lowerHalf z b) = 1) :
+    AntipodalCover (e + 1) M where
+  A i := {zb | 1 ≤ halfDiff (μ i) (zvec zb) (bval zb)}
+  closed i := isClosed_le continuous_const (continuous_halfDiff (hμ i))
+  disj i zb h h' := by
+    simp only [mem_ofPred_eq, zvec_neg, bval_neg, halfDiff_neg] at h h'
+    linarith
+  cover zb := by
+    by_cases hz : zvec zb = 0
+    · refine ⟨0, ?_⟩
+      rcases (bval_ne_zero_of_zvec_eq_zero hz).lt_or_gt with hb | hb
+      · left
+        simp only [mem_ofPred_eq, hz, halfDiff_zero_of_neg (hμ 0) hb, le_refl]
+      · right
+        simp only [mem_ofPred_eq, zvec_neg, bval_neg, hz, neg_zero,
+          halfDiff_zero_of_neg (hμ 0) (neg_lt_zero.2 hb), le_refl]
+    · obtain ⟨ℓ, hℓ⟩ := hside _ hz (bval zb)
+      refine ⟨ℓ, ?_⟩
+      rcases hℓ with h | h
+      · exact Or.inl (halfDiff_eq_one (hμ ℓ) hz h).ge
+      · right
+        simp only [mem_ofPred_eq, zvec_neg, bval_neg]
+        exact (halfDiff_eq_one (hμ ℓ) (neg_ne_zero.2 hz) (by rwa [upperHalf_neg])).ge
+
+/-- A point `y` of `Sᵈ` gives a hyperplane `H` with `μᵢ(H⁺) = 1` whenever `y ∈ Aᵢ` and
+`μᵢ(H⁻) = 1` whenever `−y ∈ Aᵢ`, for the sets `Aᵢ` of `sideCover`. -/
+theorem exists_hyperplane_of_sideCover {e M : ℕ}
+    {μ : Fin (M + 1) → Measure (EuclideanSpace ℝ (Fin (e + 1)))} (hμ : ∀ i, IsMass (μ i))
+    (hside : ∀ z : EuclideanSpace ℝ (Fin (e + 1)), z ≠ 0 → ∀ b : ℝ, ∃ ℓ,
+      (μ ℓ).real (upperHalf z b) = 1 ∨ (μ ℓ).real (lowerHalf z b) = 1)
+    (y : Sphere (e + 1)) :
+    ∃ z : EuclideanSpace ℝ (Fin (e + 1)), z ≠ 0 ∧ ∃ b : ℝ, ∀ i,
+      (y ∈ (sideCover μ hμ hside).A i → (μ i).real (upperHalf z b) = 1) ∧
+        (-y ∈ (sideCover μ hμ hside).A i → (μ i).real (lowerHalf z b) = 1) := by
+  obtain ⟨z, hz, b, hzb⟩ := exists_hyperplane_ae_eq (Nat.succ_pos e) hμ y
+  have hU : ∀ i, (μ i).real (upperHalf z b) = (μ i).real (upperHalf (zvec y) (bval y)) :=
+    fun i => measureReal_congr (hzb i).1
+  have hL : ∀ i, (μ i).real (lowerHalf z b) = (μ i).real (lowerHalf (zvec y) (bval y)) :=
+    fun i => measureReal_congr (hzb i).2
+  have hle : ∀ i (s : Set (EuclideanSpace ℝ (Fin (e + 1)))), (μ i).real s ≤ 1 := fun i s => by
+    have := (hμ i).prob; exact measureReal_le_one
+  refine ⟨z, hz, b, fun i => ⟨fun h => ?_, fun h => ?_⟩⟩
+  · simp only [sideCover, mem_ofPred_eq, halfDiff_def] at h
+    have := hle i (upperHalf (zvec y) (bval y))
+    have : 0 ≤ (μ i).real (lowerHalf (zvec y) (bval y)) := measureReal_nonneg
+    rw [hU]; linarith
+  · simp only [sideCover, mem_ofPred_eq, zvec_neg, bval_neg, halfDiff_def, upperHalf_neg,
+      lowerHalf_neg] at h
+    have := hle i (lowerHalf (zvec y) (bval y))
+    have : 0 ≤ (μ i).real (upperHalf (zvec y) (bval y)) := measureReal_nonneg
+    rw [hL]; linarith
+
 /-- **Example 5.2**, `d + 1` masses: let `μ₀, …, μ_d` be masses on `ℝᵈ` such that for every
 hyperplane `H` some `μᵢ` lies entirely on one side of it (`μᵢ(H⁺) = 1` or `μᵢ(H⁻) = 1`). Then for
 every `I ⊆ {0, …, d}` some hyperplane `H` has `μᵢ(H⁺) = 1` for `i ∈ I` and `μᵢ(H⁻) = 1` for
@@ -421,47 +482,37 @@ theorem example_5_2_separated {e : ℕ}
     (I : Finset (Fin (e + 2))) :
     ∃ z : EuclideanSpace ℝ (Fin (e + 1)), z ≠ 0 ∧ ∃ b : ℝ,
       (∀ i ∈ I, (μ i).real (upperHalf z b) = 1) ∧ ∀ i ∉ I, (μ i).real (lowerHalf z b) = 1 := by
-  let C : AntipodalCover (e + 1) (e + 1) :=
-    { A := fun i => {zb | 1 ≤ halfDiff (μ i) (zvec zb) (bval zb)}
-      closed := fun i => isClosed_le continuous_const (continuous_halfDiff (hμ i))
-      disj := fun i zb h h' => by
-        simp only [mem_ofPred_eq, zvec_neg, bval_neg, halfDiff_neg] at h h'
-        linarith
-      cover := fun zb => by
-        by_cases hz : zvec zb = 0
-        · refine ⟨0, ?_⟩
-          rcases (bval_ne_zero_of_zvec_eq_zero hz).lt_or_gt with hb | hb
-          · left
-            simp only [mem_ofPred_eq, hz, halfDiff_zero_of_neg (hμ 0) hb, le_refl]
-          · right
-            simp only [mem_ofPred_eq, zvec_neg, bval_neg, hz, neg_zero,
-              halfDiff_zero_of_neg (hμ 0) (neg_lt_zero.2 hb), le_refl]
-        · obtain ⟨ℓ, hℓ⟩ := hside _ hz (bval zb)
-          refine ⟨ℓ, ?_⟩
-          rcases hℓ with h | h
-          · exact Or.inl (halfDiff_eq_one (hμ ℓ) hz h).ge
-          · right
-            simp only [mem_ofPred_eq, zvec_neg, bval_neg]
-            exact (halfDiff_eq_one (hμ ℓ) (neg_ne_zero.2 hz) (by rwa [upperHalf_neg])).ge }
-  obtain ⟨y, hyI, hyI'⟩ := remark_3_10 C I
-  obtain ⟨z, hz, b, hzb⟩ := exists_hyperplane_ae_eq (Nat.succ_pos e) hμ y
-  have hU : ∀ i, (μ i).real (upperHalf z b) = (μ i).real (upperHalf (zvec y) (bval y)) :=
-    fun i => measureReal_congr (hzb i).1
-  have hL : ∀ i, (μ i).real (lowerHalf z b) = (μ i).real (lowerHalf (zvec y) (bval y)) :=
-    fun i => measureReal_congr (hzb i).2
-  have hle : ∀ i (s : Set (EuclideanSpace ℝ (Fin (e + 1)))), (μ i).real s ≤ 1 := fun i s => by
-    have := (hμ i).prob; exact measureReal_le_one
-  refine ⟨z, hz, b, fun i hi => ?_, fun i hi => ?_⟩
-  · have h := hyI i hi
-    simp only [C, mem_ofPred_eq, halfDiff_def] at h
-    have := hle i (upperHalf (zvec y) (bval y))
-    have : 0 ≤ (μ i).real (lowerHalf (zvec y) (bval y)) := measureReal_nonneg
-    rw [hU]; linarith
-  · have h := hyI' i hi
-    simp only [C, mem_ofPred_eq, zvec_neg, bval_neg, halfDiff_def, upperHalf_neg, lowerHalf_neg] at h
-    have := hle i (lowerHalf (zvec y) (bval y))
-    have : 0 ≤ (μ i).real (upperHalf (zvec y) (bval y)) := measureReal_nonneg
-    rw [hL]; linarith
+  obtain ⟨y, hyI, hyI'⟩ := remark_3_10 (sideCover μ hμ hside) I
+  obtain ⟨z, hz, b, h⟩ := exists_hyperplane_of_sideCover hμ hside y
+  exact ⟨z, hz, b, fun i hi => (h i).1 (hyI i hi), fun i hi => (h i).2 (hyI' i hi)⟩
+
+/-- **Example 5.2**, `d + 2` masses, in the form that the argument of the paper proves: let
+`μ₀, …, μ_{d+1}` be masses on `ℝᵈ` such that for every hyperplane `H` some `μᵢ` lies entirely on
+one side of it, and let `σ` order the masses as `μ_{σ 0}, …, μ_{σ (d+1)}`. Then there are indices
+`i 0 < ⋯ < i d` and a hyperplane `H` with `μ_{σ (i k)}(H⁻) = 1` for even `k` and
+`μ_{σ (i k)}(H⁺) = 1` for odd `k`: the masses `μ_{σ (i k)}` lie alternately on the two sides of
+`H`, `⌈(d + 1)/2⌉` of them on one side and `⌊(d + 1)/2⌋` on the other. From Theorem 1.1 (Theorem 1.2
+with the points on the moment curve) for the sets of Corollary 5.1 with `c = 1`. Example 5.2 of
+arXiv:2509.07247. -/
+theorem example_5_2_fan {e : ℕ}
+    (μ : Fin (e + 3) → Measure (EuclideanSpace ℝ (Fin (e + 1)))) (hμ : ∀ i, IsMass (μ i))
+    (hside : ∀ z : EuclideanSpace ℝ (Fin (e + 1)), z ≠ 0 → ∀ b : ℝ, ∃ ℓ,
+      (μ ℓ).real (upperHalf z b) = 1 ∨ (μ ℓ).real (lowerHalf z b) = 1)
+    (σ : Equiv.Perm (Fin (e + 3))) :
+    ∃ i : Fin (e + 2) → Fin (e + 3), StrictMono i ∧
+      ∃ z : EuclideanSpace ℝ (Fin (e + 1)), z ≠ 0 ∧ ∃ b : ℝ,
+        (∀ k : Fin (e + 2), Even (k : ℕ) → (μ (σ (i k))).real (lowerHalf z b) = 1) ∧
+          ∀ k : Fin (e + 2), ¬ Even (k : ℕ) → (μ (σ (i k))).real (upperHalf z b) = 1 := by
+  have hside' : ∀ z : EuclideanSpace ℝ (Fin (e + 1)), z ≠ 0 → ∀ b : ℝ, ∃ ℓ,
+      (μ (σ ℓ)).real (upperHalf z b) = 1 ∨ (μ (σ ℓ)).real (lowerHalf z b) = 1 := fun z hz b => by
+    obtain ⟨ℓ, hℓ⟩ := hside z hz b
+    exact ⟨σ.symm ℓ, by simpa using hℓ⟩
+  obtain ⟨i, hi, y, hy⟩ := theorem_1_1 (sideCover (fun j => μ (σ j)) (fun j => hμ (σ j)) hside')
+  obtain ⟨z, hz, b, h⟩ :=
+    exists_hyperplane_of_sideCover (μ := fun j => μ (σ j)) (fun j => hμ (σ j)) hside' y
+  refine ⟨i, hi, z, hz, b, fun k hk => (h (i k)).2 ?_, fun k hk => (h (i k)).1 ?_⟩
+  · simpa [hk] using hy k
+  · simpa [hk] using hy k
 
 /-! ### Theorem 6.3 -/
 

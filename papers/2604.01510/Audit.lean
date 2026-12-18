@@ -72,6 +72,14 @@ axioms are exactly `propext`, `Classical.choice` and `Quot.sound`.
 #check SignRank.signedIncidence
 #check SignRank.proposition_34_index
 #check SignRank.proposition_34_index_le
+#check SignRank.signPatterns
+#check SignRank.Inc
+#check SignRank.bilinear
+#check SignRank.theorem_33
+#check SignRank.theorem_33_explicit
+#check SignRank.card_signRankLE_le
+#check SignRank.proposition_34_signRank_le
+#check SignRank.proposition_34
 #check SignRank.proposition_8
 #check SignRank.proposition_8_explicit
 #check SignRank.IsTotal
@@ -420,6 +428,26 @@ axioms are exactly `propext`, `Classical.choice` and `Quot.sound`.
 /-- info: 'SignRank.proposition_34_index_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms SignRank.proposition_34_index_le
+
+/-- info: 'SignRank.theorem_33' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.theorem_33
+
+/-- info: 'SignRank.theorem_33_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.theorem_33_explicit
+
+/-- info: 'SignRank.card_signRankLE_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.card_signRankLE_le
+
+/-- info: 'SignRank.proposition_34_signRank_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.proposition_34_signRank_le
+
+/-- info: 'SignRank.proposition_34' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.proposition_34
 
 /-- info: 'SignRank.two_le_ncard_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

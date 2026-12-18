@@ -110,3 +110,19 @@ info: 'CompactTransformationGroups.theorem_II_5_13' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms CompactTransformationGroups.theorem_II_5_13
+
+#check CompactTransformationGroups.theorem_II_5_13_natural_Y
+/--
+info: 'CompactTransformationGroups.theorem_II_5_13_natural_Y' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.theorem_II_5_13_natural_Y
+
+#check CompactTransformationGroups.theorem_II_5_13_natural_X
+/--
+info: 'CompactTransformationGroups.theorem_II_5_13_natural_X' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.theorem_II_5_13_natural_X

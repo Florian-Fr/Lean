@@ -1,8 +1,9 @@
 # Continuous integration of the Catalogue of Topological Bounds (catalogue/README.md): checks the
 # data, builds the catalogue with warnings as errors, runs its audit and the check of the data
-# against the Lean export in both directions, builds the website with a link check, and on the
-# default branch publishes the website on GitHub Pages. The kernel replay of the catalogue's
-# modules is optional (run the workflow by hand with "replay" checked).
+# against the Lean export in both directions, and builds the website with a link check. The
+# website is published as the section catalogue/ of the project's website (site/README.md), not
+# by this workflow. The kernel replay of the catalogue's modules is optional (run the workflow by
+# hand with "replay" checked).
 name: catalogue
 
 on:
@@ -115,24 +116,3 @@ jobs:
           path: |
             catalogue/build/entries.json
             catalogue/_site/catalogue.json
-
-      - name: Prepare the website for GitHub Pages
-        if: ${{ github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: catalogue/_site
-
-  pages:
-    needs: check
-    if: ${{ github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - name: Publish the website
-        id: deploy
-        uses: actions/deploy-pages@v4

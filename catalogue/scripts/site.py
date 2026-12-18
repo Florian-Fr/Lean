@@ -22,7 +22,8 @@ copied to `assets/`.
 
 `--source-url` is the prefix of links to source files in the public repository (default
 https://github.com/Florian-Fr/Lean/blob/main/); `--site-url` the address of the published site,
-for citations (default https://florian-fr.github.io/Lean/). `--check-links` checks that every
+for citations and canonical links (default https://florian-fr.github.io/Lean/catalogue/, the
+catalogue's section of the project's website). `--check-links` checks that every
 relative link of the generated pages resolves, and fails otherwise.
 """
 
@@ -47,7 +48,7 @@ from catdata import (ALLOWED_AXIOMS, FAMILIES, RELATION_SYMBOLS, ROOT, STATUSES,
                      Catalogue, entry_bounds, entry_invariants)
 
 DEFAULT_SOURCE_URL = "https://github.com/Florian-Fr/Lean/blob/main/"
-DEFAULT_SITE_URL = "https://florian-fr.github.io/Lean/"
+DEFAULT_SITE_URL = "https://florian-fr.github.io/Lean/catalogue/"
 TITLE = "Catalogue of Topological Bounds"
 ASSETS = ROOT / "site-assets"
 
@@ -283,6 +284,7 @@ class Site:
 <meta name="color-scheme" content="light dark">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{esc(self.site_url + ("" if path == "index.html" else path))}">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}assets/katex/katex.min.css">
 <link rel="stylesheet" href="{up}assets/site.css">

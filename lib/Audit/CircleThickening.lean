@@ -1,6 +1,7 @@
 module
 
 import TopComb.MetricThickening.CircleThickening
+import TopComb.MetricThickening.Circle.CaseGeneral
 
 /-! Axiom audits for the shared circle metric-thickening and orbitope results of
 arXiv:1907.06276 and the homotopy types cited in arXiv:2106.14677. -/
@@ -157,6 +158,66 @@ depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.CircleThickening.exists_vertices_properFace_le_two
+
+#check TopComb.CircleThickening.isCircleForm_rakedPoly
+/-- info: 'TopComb.CircleThickening.isCircleForm_rakedPoly' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.isCircleForm_rakedPoly
+
+#check TopComb.CircleThickening.isCircleForm_rakedPolyDeriv
+/-- info: 'TopComb.CircleThickening.isCircleForm_rakedPolyDeriv' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.isCircleForm_rakedPolyDeriv
+
+#check TopComb.CircleThickening.hasDerivAt_rakedPoly
+/-- info: 'TopComb.CircleThickening.hasDerivAt_rakedPoly' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.hasDerivAt_rakedPoly
+
+#check TopComb.CircleThickening.dist_le_of_rakedPoly_max
+/-- info: 'TopComb.CircleThickening.dist_le_of_rakedPoly_max' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.dist_le_of_rakedPoly_max
+
+#check TopComb.CircleThickening.card_le_of_rakedPoly_max
+/-- info: 'TopComb.CircleThickening.card_le_of_rakedPoly_max' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.card_le_of_rakedPoly_max
+
+#check TopComb.CircleThickening.affineIndepOn_symTrigMoment
+/-- info: 'TopComb.CircleThickening.affineIndepOn_symTrigMoment' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.affineIndepOn_symTrigMoment
+
+#check TopComb.CircleThickening.affineIndepOn_of_rakedPoly_max
+/-- info: 'TopComb.CircleThickening.affineIndepOn_of_rakedPoly_max' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.affineIndepOn_of_rakedPoly_max
+
+#check TopComb.CircleThickening.exists_finset_rakedPoly_max
+/-- info: 'TopComb.CircleThickening.exists_finset_rakedPoly_max' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.exists_finset_rakedPoly_max
+
+#check TopComb.CircleThickening.IsProperFace.exists_rakedPoly_max_finset
+/-- info: 'TopComb.CircleThickening.IsProperFace.exists_rakedPoly_max_finset' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.IsProperFace.exists_rakedPoly_max_finset
+
+#check TopComb.CircleThickening.exists_vertices_properFace
+/-- info: 'TopComb.CircleThickening.exists_vertices_properFace' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.exists_vertices_properFace
 
 #check TopComb.CircleThickening.mem_frontier_orbitope_iff
 /-- info: 'TopComb.CircleThickening.mem_frontier_orbitope_iff' depends on axioms:
@@ -344,6 +405,72 @@ depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.CircleThickening.continuousOn_iota_two
+
+#check TopComb.CircleThickening.frontier_orbitope_zero
+/-- info: 'TopComb.CircleThickening.frontier_orbitope_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.frontier_orbitope_zero
+
+#check TopComb.CircleThickening.eq_of_smExt_eq_of_mem_frontier
+/-- info: 'TopComb.CircleThickening.eq_of_smExt_eq_of_mem_frontier' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.eq_of_smExt_eq_of_mem_frontier
+
+#check TopComb.CircleThickening.exists_smExt_eq_of_mem_frontier
+/-- info: 'TopComb.CircleThickening.exists_smExt_eq_of_mem_frontier' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.exists_smExt_eq_of_mem_frontier
+
+#check TopComb.CircleThickening.smExt_iota_of_mem_frontier
+/-- info: 'TopComb.CircleThickening.smExt_iota_of_mem_frontier' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.smExt_iota_of_mem_frontier
+
+#check TopComb.CircleThickening.iota_smExt_of_mem_frontier
+/-- info: 'TopComb.CircleThickening.iota_smExt_of_mem_frontier' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.iota_smExt_of_mem_frontier
+
+#check TopComb.CircleThickening.card_support_le_of_mem_frontier
+/-- info: 'TopComb.CircleThickening.card_support_le_of_mem_frontier' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.card_support_le_of_mem_frontier
+
+#check TopComb.CircleThickening.isCompact_boundaryLaws
+/-- info: 'TopComb.CircleThickening.isCompact_boundaryLaws' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.isCompact_boundaryLaws
+
+#check TopComb.CircleThickening.continuousOn_iota
+/-- info: 'TopComb.CircleThickening.continuousOn_iota' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.continuousOn_iota
+
+#check TopComb.CircleThickening.continuous_iotaAt
+/-- info: 'TopComb.CircleThickening.continuous_iotaAt' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.continuous_iotaAt
+
+#check TopComb.CircleThickening.nontrivial_groups_circle
+/-- info: 'TopComb.CircleThickening.nontrivial_groups_circle' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.nontrivial_groups_circle
+
+#check TopComb.CircleThickening.diameterCondition_imp_sphereHomotopyType
+/-- info: 'TopComb.CircleThickening.diameterCondition_imp_sphereHomotopyType' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CircleThickening.diameterCondition_imp_sphereHomotopyType
 
 #check TopComb.CircleThickening.continuous_iotaAt_two
 /-- info: 'TopComb.CircleThickening.continuous_iotaAt_two' depends on axioms:

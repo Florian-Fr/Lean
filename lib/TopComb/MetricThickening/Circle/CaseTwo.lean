@@ -66,7 +66,7 @@ theorem iota_smExt_two {μ : MetricThickening (GeoSphere 1) (faceScale 2)}
 theorem card_support_le_of_mem_frontier_two {r : ℝ} (μ : MetricThickening (GeoSphere 1) r)
     (hμ : smExt 2 μ ∈ frontier (orbitope 2)) : μ.weights.support.card ≤ 5 := by
   classical
-  obtain ⟨V, hind, -, -, hsupp⟩ := exists_face_vertices_of_mem_frontier (Or.inr rfl) hμ
+  obtain ⟨V, hind, -, -, hsupp⟩ := exists_face_vertices_of_mem_frontier (by norm_num) hμ
   have hV : V.card ≤ 5 := by
     have h := (AffineIndependent.card_le_finrank_succ (k := ℝ) hind).trans
       (Nat.add_le_add_right (Submodule.finrank_le _) 1)

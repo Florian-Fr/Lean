@@ -21,7 +21,7 @@ public import HyperplaneEOT.StrataModel
   for `ℓ = 1`, `γ_{33} = τ_{1,2} ε_1 · γ_3 = ε_2 τ_{1,2} · γ_3`, and lie in the subspaces `V_i`.
   Under the action of Theorem 3.11 the element `ε_1 τ_{1,2}` (first `τ_{1,2}`, then `ε_1`) maps
   `γ_3` to `D^{+,−,+,…,+}_{ℓ+1,2,1,…,1}(2,1,3,…,k)` (`ex312_flip_perm_image`), not to `γ_{33}`. The
-  boundary formulas for the cellular chains are not formalized.
+  boundary formulas for the cellular chains are in `Boundary.lean`.
 
 Columns and coordinates are numbered from `0` in Lean: the paper's `x_{t,r}` is `x (r − 1) (t − 1)`,
 the permutation `(σ_1 … σ_k)` is `t ↦ σ_{t+1} − 1`, and the signs `+`, `−` are `0`, `1 : ℤ/2`.

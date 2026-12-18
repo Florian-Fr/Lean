@@ -1,6 +1,7 @@
 module
 
 public import TopComb.Smith.SpecialHomology
+public import TopComb.Smith.Cochains
 
 /-!
 # Chapter III, Section 3: Transformations of prime period
@@ -25,6 +26,9 @@ image `preQuotient G (fixedSupSubcomplex G K L)` of the subcomplex `K^G ∪ L` o
 * Theorem III.3.3 (the Smith sequence): `theorem_III_3_3`.
 * (3.4): `equation_III_3_4`; (3.5): `equation_III_3_5`; (3.6): `equation_III_3_6`;
   (3.7): `equation_III_3_7`; (3.8): `equation_III_3_8`.
+* Cohomology with coefficients in a module `A` over `𝔽_p` is the homology of the cochains
+  `Hom(C, A)` (`TopComb.Smith.relCohomology`, `TopComb.Smith.smithCohomology`,
+  `TopComb.Smith.fixedCohomology`). (3.9): `equation_III_3_9`; (3.10): `equation_III_3_10`.
 -/
 
 @[expose] public section
@@ -192,5 +196,45 @@ theorem equation_III_3_8 {j : ℕ} (hj : 1 ≤ j) (hjp : j ≤ p - 1) :
     (SmithHypotheses.of_isRegularAction (K := K) hG hg) hj hjp
   exact ⟨hS, fun n => ⟨shortExact_exact_homologyMap₂ hS n, shortExact_exact_homologyMap₃ hS n,
     shortExact_exact_homologyMap₁ hS n⟩⟩
+
+/-- **(3.9)** (p. 125). For `ρ = τ^i`, `1 ≤ i ≤ p − 1`, the Smith sequence dualizes to an exact
+triangle `H^*(K, L) → H^*_ρ̄(K, L) ⊕ H^*(K^G, L^G) → H^*_ρ(K, L) → H^*(K, L)` of cohomology
+groups, where `i^*` and `ρ^*` have degree `0` and `δ^*` has degree `+1`; the coefficients are any
+module `A` over `𝔽_p`. -/
+theorem equation_III_3_9 (A : ModuleCat.{u} (ZMod p)) {i : ℕ} (hi : 1 ≤ i) (hip : i ≤ p - 1)
+    (n : ℕ) :
+    letI := orbitLinearOrder G V
+    letI := orbitQuotientLinearOrder G V
+    haveI := isOrbitOrder_orbitLinearOrder G V
+    Function.Exact (smithCohomologyProjection (K := K) (L := L) A g i n)
+        (smithCohomologyInclusion A g (p - i) n) ∧
+      Function.Exact (smithCohomologyInclusion (K := K) (L := L) A g (p - i) n)
+        (smithCohomologyConnecting A (SmithHypotheses.of_isRegularAction (K := K) hG hg) hi hip
+          n) ∧
+      Function.Exact
+        (smithCohomologyConnecting (L := L) A (SmithHypotheses.of_isRegularAction (K := K) hG hg)
+          hi hip n)
+        (smithCohomologyProjection A g i (n + 1)) := by
+  let _ := orbitLinearOrder G V
+  let _ := orbitQuotientLinearOrder G V
+  have := isOrbitOrder_orbitLinearOrder G V
+  have hS := SmithHypotheses.of_isRegularAction (K := K) hG hg
+  exact ⟨exact_smithCohomologyProjection_inclusion A hS hi hip n,
+    exact_smithCohomologyInclusion_connecting A hS hi hip n,
+    exact_smithCohomologyConnecting_projection A hS hi hip n⟩
+
+include hG hg in
+/-- **(3.10)** (p. 125). `H^*_σ(K, L) ≅ H^*(K*, K^G ∪ L*)`, dual to (3.4), for cohomology with
+coefficients in any module `A` over `𝔽_p`. -/
+theorem equation_III_3_10 (hLK : L ≤ K.toPreAbstractSimplicialComplex)
+    (A : ModuleCat.{u} (ZMod p)) (n : ℕ) :
+    letI := orbitLinearOrder G V
+    letI := orbitQuotientLinearOrder G V
+    Nonempty (smithCohomology K L p g (p - 1) A n ≅
+      relCohomology (K.quotient G) (preQuotient G (fixedSupSubcomplex G K L)) (ZMod p) A n) :=
+  letI := orbitLinearOrder G V
+  letI := orbitQuotientLinearOrder G V
+  haveI := isOrbitOrder_orbitLinearOrder G V
+  ⟨smithCohomologySigmaIso hLK (SmithHypotheses.of_isRegularAction (K := K) hG hg) A n⟩
 
 end CompactTransformationGroups

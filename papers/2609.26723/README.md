@@ -4,9 +4,10 @@
 > [arXiv:2609.26723](https://arxiv.org/abs/2609.26723).
 
 The package formalizes Theorem 1.1 with the remarks after it (smooth densities, the variant with
-uniform measures on ellipsoids), Corollary 1.2 with `Δ(6,2) = 10`, the negation of Ramos'
-conjecture for two hyperplanes, Propositions 2.1 and 3.1, Lemmas 3.2 and 4.1, Theorem 3.3 with its
-consequences (4) and (5), equations (2) and (3), and Corollary 5.1 with `p₊(4) = 6`. The upper
+uniform measures on ellipsoids, with their centers and covariances), Corollary 1.2 with
+`Δ(6,2) = 10`, the negation of Ramos' conjecture for two hyperplanes, Propositions 2.1 and 3.1,
+Lemmas 3.2 and 4.1, Theorem 3.3 with its consequences (4) and (5), equations (2) and (3), and
+Corollary 5.1 with `p₊(4) = 6`. The upper
 bound of Corollary 1.2 rests on the bound of Mani-Levitska, Vrećica and Živaljević, the lower
 bounds of Corollary 5.1 on the sharp values of Blagojević, Frick, Haase and Ziegler, and its odd
 upper bound on the bound of Balan, Casazza and Edidin; all three are proved in the library. The
@@ -41,6 +42,7 @@ machine-readable form.
 | Theorem 3.3 with (4) and (5) | `theorem_3_3`, `equation_4`, `equation_5` | [`Results.lean`](RamosCounterexamples/Results.lean) |
 | Lemma 4.1 | `lemma_4_1` | [`Results.lean`](RamosCounterexamples/Results.lean) |
 | Uniform measures on ellipsoids (end of Section 4): bisecting hyperplanes, the criterion `uᵀΣᵢv = 0`, the counterexamples | `TopComb.MassPartition.uniformEllipsoid_halfspace_eq_half_iff`, `TopComb.MassPartition.isEquipartition_uniformEllipsoid_iff`, `lemma_3_2_ellipsoids`, `theorem_1_1_ellipsoids` | [`Ellipsoid.lean`](../../lib/TopComb/MassPartition/Ellipsoid.lean), [`Variants.lean`](RamosCounterexamples/Variants.lean) |
+| Uniform measures on ellipsoids (end of Section 4): center `cᵢ` and covariance matrix `Σᵢ/(d+2)` | `ellipsoid_center_covariance`, `TopComb.MassPartition.integral_id_uniformEllipsoid`, `TopComb.MassPartition.covarianceBilin_uniformEllipsoid` | [`Variants.lean`](RamosCounterexamples/Variants.lean), [`Ellipsoid.lean`](../../lib/TopComb/MassPartition/Ellipsoid.lean) |
 | Corollary 5.1 | `corollary_5_1`, `corollary_5_1_odd`, `corollary_5_1_even` | [`SharpCounts.lean`](RamosCounterexamples/SharpCounts.lean) |
 | Corollary 5.1, lower bounds | `corollary_5_1_odd_lower`, `corollary_5_1_even_lower` | [`SharpCounts.lean`](RamosCounterexamples/SharpCounts.lean) |
 | Corollary 5.1, upper bounds, positive definite | `corollary_5_1_even_upper`, `corollary_5_1_even_posDef`, `corollary_5_1_odd_upper`, `corollary_5_1_odd_posDef` | [`Corollaries.lean`](RamosCounterexamples/Corollaries.lean) |
@@ -49,11 +51,10 @@ machine-readable form.
 | `p₊(r) ≤ 2r − 1` (Balan–Casazza–Edidin, cited) | `TopComb.PhaseRetrieval.pPlus_le_two_mul_sub_one`, `TopComb.PhaseRetrieval.nonsingular_momentVector` | [`General.lean`](../../lib/TopComb/PhaseRetrieval/General.lean) |
 | Proof of Corollary 5.1, genericity | `corollary_5_1_generic`, `TopComb.PhaseRetrieval.isOpen_dense_doesPR_rankOne` | [`Genericity.lean`](RamosCounterexamples/Genericity.lean), [`GenericTopology.lean`](../../lib/TopComb/PhaseRetrieval/GenericTopology.lean) |
 
-**Not formalized:** the center `c_i` and the covariance `Σ_i/(d+2)` of the uniform measure on an
-ellipsoid, which the argument does not use; the remark after Lemma 3.2 on six orthogonal
-projections on `ℝ⁴`, which relies on cited constructions; and the cited results of Sections 1 and
-5 that the paper does not use (Ramos' conjecture for `k` hyperplanes, Soberón's `Δ(1,4) = 5`,
-Simon's perpendicular version, the counts of Wang and Xu).
+**Not formalized:** the remark after Lemma 3.2 on six orthogonal projections on `ℝ⁴`, which relies
+on cited constructions; and the cited results of Sections 1 and 5 that the paper does not use
+(Ramos' conjecture for `k` hyperplanes, Soberón's `Δ(1,4) = 5`, Simon's perpendicular version, the
+counts of Wang and Xu).
 
 ## Definitions
 
@@ -135,6 +136,12 @@ the basis. This version is confirmed by the author.
 family does phase retrieval on `ℝ⁰`, while an empty family of measures has a common equipartition.
 This convention is confirmed by the author.
 
+**Center and covariance of an ellipsoid.** The center of the uniform measure on `E_i` is read as its
+mean `∫ x`, and its covariance matrix as Mathlib's covariance form `covarianceBilin`, whose value at
+`(x, y)` is the covariance of `⟪x, ·⟫` and `⟪y, ·⟫`; Mathlib states the covariance `Σ` of
+`multivariateGaussian c Σ` in the same way. `ellipsoid_center_covariance` states that the form is
+`(x, y) ↦ xᵀ Σ y/(d+2)`. This reading is confirmed by the author.
+
 ## Beyond the paper
 
 | Result | Lean | File |
@@ -209,7 +216,8 @@ RamosCounterexamples/Corollaries.lean         Corollary 5.1, upper bounds
 RamosCounterexamples/SharpCounts.lean         Corollary 5.1, lower bounds and equalities; p₊(4) = 6
 RamosCounterexamples/ExactValues.lean         Δ(m,2) as a number, Corollary 1.2, Δ(2,2) = 3,
                                               Ramos' conjecture
-RamosCounterexamples/Variants.lean            smooth densities, the ellipsoid variant
+RamosCounterexamples/Variants.lean            smooth densities, the ellipsoid variant with the
+                                              center and covariance of the ellipsoid measures
 RamosCounterexamples/Genericity.lean          generic rank-one phase retrieval
 Audit.lean                                    statements and axiom checks
 scripts/verify.sh                             verification of this package

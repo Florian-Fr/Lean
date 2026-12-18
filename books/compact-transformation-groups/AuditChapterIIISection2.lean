@@ -70,3 +70,27 @@ info: 'CompactTransformationGroups.transfer_naturality' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms CompactTransformationGroups.transfer_naturality
+
+#check CompactTransformationGroups.theorem_III_2_4_cohomology
+/--
+info: 'CompactTransformationGroups.theorem_III_2_4_cohomology' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.theorem_III_2_4_cohomology
+
+#check CompactTransformationGroups.transfer_tower
+/--
+info: 'CompactTransformationGroups.transfer_tower' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.transfer_tower
+
+#check CompactTransformationGroups.homology_vertexOrder_independent
+/--
+info: 'CompactTransformationGroups.homology_vertexOrder_independent' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactTransformationGroups.homology_vertexOrder_independent
