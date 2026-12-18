@@ -57,7 +57,7 @@
 
   function rank(item, q, words, citation) {
     if (kind && item.type !== kind) return 0;
-    if (!q) return item.type === "Topic" ? 8 : item.type === "Paper" ? 6 : 2;
+    if (!q) return item.type === "Topic" ? 8 : item.type === "Paper" ? 6 : item.type === "Literature" ? 4 : 2;
     if (item.keys.includes(q)) return 120;
     if (citation) return item.cites.includes(q) ? 108 : 0;
     if (item.identifier === q) return 115;
@@ -69,6 +69,7 @@
     // Topics and papers first when the query names them, then lemma names.
     if (item.type === "Topic" && words.every(w => item.name.includes(w))) return 97;
     if (item.type === "Paper" && words.every(w => item.name.includes(w))) return 96;
+    if (item.type === "Literature" && words.every(w => item.name.includes(w))) return 95;
     if (item.authors && words.every(w => item.authors.includes(w))) return 94;
     if (item.name.startsWith(q)) return 92;
     if (item.name.includes(q)) return 87;
@@ -122,7 +123,7 @@
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
     // Citation mappings all live in the small index. Leave their links in place
     // while the user tabs through them, even on a slow connection.
-    if (!citation && !["Paper", "Topic"].includes(kind) && (q || kind)) loadMoreIndexes();
+    if (!citation && !["Paper", "Topic", "Literature"].includes(kind) && (q || kind)) loadMoreIndexes();
     results = [];
     for (const item of index) {
       const score = rank(item, q, words, citation);
