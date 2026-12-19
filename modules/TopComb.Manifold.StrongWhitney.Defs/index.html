@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Manifold.StrongWhitney.Defs · TopComb</title>
+<meta name="description" content="Lean module TopComb.Manifold.StrongWhitney.Defs of TopComb. Self-transverse immersions. IsSelfTransverseImmersion p f, for a map f : M → ℝ^d on a manifold modelled on ℝ^p, is the output of Whitney&#39;s generic projection into ℝ^{2p} (and the input of …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Manifold.StrongWhitney.Defs/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Manifold.StrongWhitney.Defs">
+<meta property="og:description" content="Lean module TopComb.Manifold.StrongWhitney.Defs of TopComb. Self-transverse immersions. IsSelfTransverseImmersion p f, for a map f : M → ℝ^d on a manifold modelled on ℝ^p, is the output of Whitney&#39;s generic projection into ℝ^{2p} (and the input of …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Manifold.StrongWhitney.Defs/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Manifold.StrongWhitney.Defs">
+<meta name="twitter:description" content="Lean module TopComb.Manifold.StrongWhitney.Defs of TopComb. Self-transverse immersions. IsSelfTransverseImmersion p f, for a map f : M → ℝ^d on a manifold modelled on ℝ^p, is the output of Whitney&#39;s generic projection into ℝ^{2p} (and the input of …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Defs</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Self-transverse immersions</h1>
+<div class="chips"><a href="../../topics/pl-topology/" class="method">Combinatorial and PL topology</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p><code>IsSelfTransverseImmersion p f</code>, for a map <code>f : M → ℝ^d</code> on a manifold modelled on <code>ℝ^p</code>, is the output of Whitney's generic projection into <code>ℝ^{2p}</code> (and the input of the Whitney trick): <code>f</code> is a smooth immersion, it has finitely many double points, the two branches at each double point are transverse (their tangent images span <code>ℝ^d</code>), and there are no triple points. Everything is stated with Mathlib's <code>ContMDiff</code>, <code>mfderiv</code> and the vector-valued derivative <code>mvfderiv</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Manifold.StrongWhitney.Defs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Manifold/StrongWhitney/Defs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-163c252c5bbd8371">
+<h3><a href="#d-163c252c5bbd8371">TopComb.StrongWhitney.IsSelfTransverseImmersion</a></h3>
+<p>Self-transverse immersions. <code>f : M → ℝ^d</code> is a smooth immersion with finitely many double points <code>f x = f y</code>, <code>x ≠ y</code>, at each of which the two branches are transverse (<code>df_x(T_xM) + df_y(T_yM) = ℝ^d</code>), and without triple points.</p><pre class="source" tabindex="0"><code>structure IsSelfTransverseImmersion (p : ℕ) {d : ℕ} {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (E p) M] (f : M → E d) : Prop where
+  contMDiff : ContMDiff 𝓘(ℝ, E p) 𝓘(ℝ, E d) ∞ f
+  injective_mfderiv : ∀ x, Injective (mfderiv 𝓘(ℝ, E p) 𝓘(ℝ, E d) f x)
+  finite_doublePoints : {q : M × M | q.1 ≠ q.2 ∧ f q.1 = f q.2}.Finite
+  transverse : ∀ x y, x ≠ y → f x = f y → ∀ v : E d, ∃ (a : TangentSpace 𝓘(ℝ, E p) x)
+    (b : TangentSpace 𝓘(ℝ, E p) y), mvfderiv 𝓘(ℝ, E p) f x a + mvfderiv 𝓘(ℝ, E p) f y b = v
+  no_triplePoints : ∀ x y z, x ≠ y → x ≠ z → y ≠ z → f x = f y → f x ≠ f z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Manifold/StrongWhitney/Defs.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/Audit/StrongWhitney.lean#L54">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e68c645ba513cac1">
+<h3><a href="#d-e68c645ba513cac1">TopComb.StrongWhitney.IsWhitneyPaired</a></h3>
+<p>Whitney pairs. The double points of <code>f : M → ℝ^{2p}</code> are paired for the Whitney trick, in the chart <code>φ = extChartAt x₀</code>: there are chart points <code>a i, b i, c i, d i</code> (<code>i &lt; n</code>) with * the double points of <code>f</code> exactly the pairs <code>(φ⁻¹ (a i), φ⁻¹ (b i))</code>, <code>(φ⁻¹ (c i), φ⁻¹ (d i))</code> and their swaps; * Whitney arcs <code>φ⁻¹ [a i, c i]</code> and <code>φ⁻¹ [b i, d i]</code> (segments in the chart target, with distinct endpoints) that are pairwise disjoint and meet the preimages of double points only at their endpoints; * opposite signs relative to the arcs: the maps <code>(s, t) ↦ D(f ∘ φ⁻¹)(c i) s + D(f ∘ φ⁻¹)(d i) t</code> and <code>(s, t) ↦ D(f ∘ φ⁻¹)(a i) s + D(f ∘ φ⁻¹)(b i) t</code> differ by an automorphism <code>S</code> of <code>ℝ^p × ℝ^p</code> of negative determinant.</p><pre class="source" tabindex="0"><code>def IsWhitneyPaired (p : ℕ) {M : Type*} [TopologicalSpace M] [ChartedSpace (E p) M]
+    (f : M → E (2 * p)) : Prop</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Manifold/StrongWhitney/Defs.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/Audit/StrongWhitney.lean#L206">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../papers/2107.09816/">Coupled embeddability</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Geometry.Manifold.MFDeriv.NormedSpace</span><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span><span class="ref muted">Mathlib.Analysis.Convex.Segment</span><span class="ref muted">Mathlib.LinearAlgebra.Determinant</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Manifold.StrongWhitney.KinkGlue/">TopComb.Manifold.StrongWhitney.KinkGlue</a><a class="ref" href="../../modules/TopComb.Manifold.StrongWhitney.Projection/">TopComb.Manifold.StrongWhitney.Projection</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/c965f9fa1b8d49fa6717c28efc6c755ab67903ed">c965f9f</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompactTransformationGroups.ChapterIII.Newman · TopComb</title>
+<meta name="description" content="Lean module CompactTransformationGroups.ChapterIII.Newman of the formalization of Compact transformation groups. Chapter III, Section 9: Newman&#39;s theorem. Bredon, *Introduction to Compact Transformation Groups*, Lemma III.9.1, Theorems …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterIII.Newman/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompactTransformationGroups.ChapterIII.Newman">
+<meta property="og:description" content="Lean module CompactTransformationGroups.ChapterIII.Newman of the formalization of Compact transformation groups. Chapter III, Section 9: Newman&#39;s theorem. Bredon, *Introduction to Compact Transformation Groups*, Lemma III.9.1, Theorems …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterIII.Newman/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CompactTransformationGroups.ChapterIII.Newman">
+<meta name="twitter:description" content="Lean module CompactTransformationGroups.ChapterIII.Newman of the formalization of Compact transformation groups. Chapter III, Section 9: Newman&#39;s theorem. Bredon, *Introduction to Compact Transformation Groups*, Lemma III.9.1, Theorems …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/CompactTransformationGroups/">CompactTransformationGroups</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Newman</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Compact transformation groups &nbsp; / &nbsp; Module</span>
+<h1>Chapter III, Section 9: Newman's theorem</h1>
+
+<p>Bredon, *Introduction to Compact Transformation Groups*, Lemma III.9.1, Theorems III.9.2–III.9.5 and Corollaries III.9.6 and III.9.7 (pp. 154–158), in Čech cohomology. A paracompact space is a paracompact Hausdorff space (<code>ParacompactSpace X</code>, <code>T2Space X</code>), "finitistic" is <code>TopComb.Cech.Finitistic X</code>, and <code>Ȟⁿ(X, A; M)</code> is <code>TopComb.Cech.cohomology PUnit.{1} X A M n</code>, the colimit of the cohomology of the nerves <code>Hⁿ(K(𝒰), K(𝒰|A); M)</code> of the open coverings <code>𝒰</code> of <code>X</code> (<code>TopComb.Cech.Covering X</code>);…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CompactTransformationGroups.ChapterIII.Newman</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/CompactTransformationGroups/ChapterIII/Newman.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-37faa75ade99d63e">
+<h3><a href="#d-37faa75ade99d63e">CompactTransformationGroups.lemma_III_9_1</a></h3>
+<p>Lemma III.9.1 (p. 154). Let <code>π : X → Y</code> be a surjective map, <code>B ⊆ Y</code> closed and <code>A = π⁻¹(B)</code>. Let <code>𝒰</code> be a covering of <code>X</code> such that the canonical homomorphism <code>Hⁿ(K(𝒰), K(𝒰|A)) → Ȟⁿ(X, A)</code> is onto. If there exists a covering <code>𝒱</code> of <code>Y</code> such that <code>π⁻¹𝒱</code> refines <code>𝒰</code>, then <code>π^* : Ȟⁿ(Y, B) → Ȟⁿ(X, A)</code> is onto.</p><pre class="source" tabindex="0"><code>theorem lemma_III_9_1 {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {π : X → Y}
+    (hπ : Continuous π) (hsurj : Function.Surjective π) {B : Set Y} (_hB : IsClosed B)
+    {A : Set X} (hAB : A = π ⁻¹&#39; B) {R : Type v} [CommRing R] (M : ModuleCat.{max u v} R)
+    (n : ℕ) (𝒰 : Covering X) (h𝒰 : Function.Surjective (toCohomology .rel A M n 𝒰).hom)
+    (h𝒱 : ∃ 𝒱 : Covering Y, (𝒱.comap π hπ fun _ _ =&gt; rfl).Refines 𝒰) :
+    Function.Surjective
+      (cohomologyMap (G := PUnit.{1}) .rel M n hπ (fun _ _ =&gt; rfl) hAB.le).hom</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-37faa75ade99d63e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/CompactTransformationGroups/ChapterIII/Newman.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/AuditChapterIIINewman.lean#L15">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a8a6e2c7b068d757">
+<h3><a href="#d-a8a6e2c7b068d757">CompactTransformationGroups.theorem_III_9_2</a></h3>
+<p>Theorem III.9.2 (p. 154). Let <code>X</code> be a finitistic space and <code>A ⊆ X</code> a closed subspace. Let <code>p</code> be a prime and suppose that <code>Ȟⁱ(X, A; ℤ_p) = 0</code> for <code>i &gt; n</code> and that <code>Ȟⁿ(X, A; ℤ_p) ≅ ℤ_p</code>. Also assume that if <code>C ⊆ X</code> is any proper closed subspace, then the restriction <code>Ȟⁿ(X, A; ℤ_p) → Ȟⁿ(C, C ∩ A; ℤ_p)</code> is <code>0</code>. Let <code>𝒰</code> be any covering of <code>X</code> such that <code>Hⁿ(K(𝒰), K(𝒰|A); ℤ_p) → Ȟⁿ(X, A; ℤ_p)</code> is onto. Then there does not exist an effective action of <code>ℤ_p</code> on <code>X</code> leaving <code>A</code> invariant and such that each orbit is contained in some member of <code>𝒰</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_III_9_2 {X : Type u} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    (hX : Finitistic X) {A : Set X} (hAc : IsClosed A) {p : ℕ} [Fact p.Prime] {n : ℕ}
+    (hvan : ∀ i, n &lt; i →
+      Subsingleton (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} (ZMod p)) i))
+    (htop : Nonempty
+      (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} (ZMod p)) n ≃ₗ[ZMod p] ZMod p))
+    (hres : ∀ C : Set X, IsClosed C → C ≠ univ →
+      cohomologyMap (G := PUnit.{1}) .rel (Smith.fieldCoeff.{0, u} (ZMod p)) n
+        (continuous_subtype_val : Continuous (Subtype.val : C → X)) (fun _ _ =&gt; rfl)
+        (subset_rfl : (Subtype.val ⁻¹&#39; A : Set C) ⊆ _) = 0)
+    (𝒰 : Covering X)
+    (h𝒰 : Function.Surjective
+      (toCohomology .rel A (Smith.fieldCoeff.{0, u} (ZMod p)) n 𝒰).hom)
+    (G : Type*) [Group G] (hG : Nat.card G = p) [MulAction G X] [ContinuousConstSMul G X]
+    [FaithfulSMul G X] (hA : ∀ g : G, g • A ⊆ A) :
+    ¬ ∀ x : X, ∃ U ∈ 𝒰.sets, orbit G x ⊆ U</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-a8a6e2c7b068d757/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/CompactTransformationGroups/ChapterIII/Newman.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/AuditChapterIIINewman.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6810d95209f02ef0">
+<h3><a href="#d-6810d95209f02ef0">CompactTransformationGroups.theorem_III_9_3</a></h3>
+<p>Theorem III.9.3 (p. 155). Let <code>X</code> be a finitistic space and <code>A ⊆ X</code> a closed subspace. Suppose that <code>Ȟⁱ(X, A; ℤ) = 0</code> for <code>i &gt; n</code> and that <code>Ȟⁿ(X, A; ℤ) ≅ ℤ</code>. Also assume that if <code>C</code> is any proper closed subspace of <code>X</code>, then <code>Ȟⁿ(X, A; ℤ) → Ȟⁿ(C, C ∩ A; ℤ)</code> is trivial. Let <code>𝒰</code> be any covering of <code>X</code> such that <code>Hⁿ(K(𝒰), K(𝒰|A); ℤ) → Ȟⁿ(X, A; ℤ)</code> is onto. Then there does not exist an effective action of any (nontrivial) compact Lie group on <code>X</code> leaving <code>A</code> invariant and such that each orbit is contained in some member of <code>𝒰</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_III_9_3 {X : Type u} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    (hX : Finitistic X) {A : Set X} (hAc : IsClosed A) {n : ℕ}
+    (hvan : ∀ i, n &lt; i → Subsingleton (cohomology PUnit.{1} X A intCoeff.{u} i))
+    (htop : Nonempty (cohomology PUnit.{1} X A intCoeff.{u} n ≃ₗ[ℤ] ℤ))
+    (hres : ∀ C : Set X, IsClosed C → C ≠ univ →
+      cohomologyMap (G := PUnit.{1}) .rel intCoeff.{u} n
+        (continuous_subtype_val : Continuous (Subtype.val : C → X)) (fun _ _ =&gt; rfl)
+        (subset_rfl : (Subtype.val ⁻¹&#39; A : Set C) ⊆ _) = 0)
+    (𝒰 : Covering X) (h𝒰 : Function.Surjective (toCohomology .rel A intCoeff.{u} n 𝒰).hom)
+    (G : Type) [Group G] [TopologicalSpace G] [CompactSpace G] [Nontrivial G]
+    (hG : TopologicalGroup.IsFiniteDimRealLieGroup G) [MulAction G X] [ContinuousSMul G X]
+    [FaithfulSMul G X] (hA : ∀ g : G, g • A ⊆ A) :
+    ¬ ∀ x : X, ∃ U ∈ 𝒰.sets, orbit G x ⊆ U</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-6810d95209f02ef0/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/CompactTransformationGroups/ChapterIII/Newman.lean#L106">Source · L106 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/AuditChapterIIINewman.lean#L31">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-886856c58ff9280a">
+<h3><a href="#d-886856c58ff9280a">CompactTransformationGroups.theorem_III_9_4</a></h3>
+<p>Theorem III.9.4 (p. 156). Let <code>M</code> be a connected topological <code>n</code>-manifold. Then there is a finite open covering <code>𝒰</code> of the 1-point compactification of <code>M</code> such that there is no effective action of a (nontrivial) compact Lie group on <code>M</code> with each orbit contained in some member of <code>𝒰</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_III_9_4 {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] :
+    ∃ (ι : Type) (_ : Finite ι) (U : ι → Set (OnePoint M)), (∀ i, IsOpen (U i)) ∧
+      (⋃ i, U i) = univ ∧
+      ∀ (G : Type) [Group G] [TopologicalSpace G] [CompactSpace G] [Nontrivial G],
+        TopologicalGroup.IsFiniteDimRealLieGroup G →
+        ∀ [MulAction G M] [ContinuousSMul G M] [FaithfulSMul G M],
+          ¬ ∀ x : M, ∃ i, ((↑) : M → OnePoint M) &#39;&#39; orbit G x ⊆ U i</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-886856c58ff9280a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/CompactTransformationGroups/ChapterIII/Newman.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/AuditChapterIIINewman.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-34e36e588a1e068c">
+<h3><a href="#d-34e36e588a1e068c">CompactTransformationGroups.theorem_III_9_5</a></h3>
+<p>Theorem III.9.5 (p. 157). If <code>G</code> is a (nontrivial) compact Lie group acting effectively on a connected topological <code>n</code>-manifold <code>M</code>, then <code>M^G</code> is nowhere dense.</p><pre class="source" tabindex="0"><code>theorem theorem_III_9_5 {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] (G : Type*) [Group G] [TopologicalSpace G]
+    [CompactSpace G] [Nontrivial G] (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    [MulAction G M] [ContinuousSMul G M] [FaithfulSMul G M] :
+    IsNowhereDense (fixedPoints G M)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-34e36e588a1e068c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/CompactTransformationGroups/ChapterIII/Newman.lean#L137">Source · L137 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/AuditChapterIIINewman.lean#L47">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-91c319cce5cdab45">
+<h3><a href="#d-91c319cce5cdab45">CompactTransformationGroups.corollary_III_9_6</a></h3>
+<p>Corollary III.9.6 (p. 158). Let <code>M</code> be a connected manifold and suppose we are given a metric on <code>M</code>. Then there is an <code>ε &gt; 0</code> such that, for every (effective) action of a (nontrivial) compact Lie group <code>G</code> on <code>M</code>, there exists an orbit of diameter larger than <code>ε</code>.</p><pre class="source" tabindex="0"><code>theorem corollary_III_9_6 {n : ℕ} {M : Type u} [MetricSpace M] [ConnectedSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] :
+    ∃ ε &gt; 0, ∀ (G : Type) [Group G] [TopologicalSpace G] [CompactSpace G] [Nontrivial G],
+      TopologicalGroup.IsFiniteDimRealLieGroup G →
+      ∀ [MulAction G M] [ContinuousSMul G M] [FaithfulSMul G M],
+        ∃ y : M, ε &lt; diam (orbit G y)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-91c319cce5cdab45/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/CompactTransformationGroups/ChapterIII/Newman.lean#L148">Source · L148 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/AuditChapterIIINewman.lean#L55">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bc1cd21a0dd64f47">
+<h3><a href="#d-bc1cd21a0dd64f47">CompactTransformationGroups.corollary_III_9_7</a></h3>
+<p>Corollary III.9.7 (p. 158). Let <code>ℝⁿ</code> have the usual euclidean metric. Then an (effective) action of a (nontrivial) compact Lie group <code>G</code> on <code>ℝⁿ</code> cannot have orbits of uniformly bounded diameter.</p><pre class="source" tabindex="0"><code>theorem corollary_III_9_7 {n : ℕ} (G : Type) [Group G] [TopologicalSpace G] [CompactSpace G]
+    [Nontrivial G] (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    [MulAction G (EuclideanSpace ℝ (Fin n))] [ContinuousSMul G (EuclideanSpace ℝ (Fin n))]
+    [FaithfulSMul G (EuclideanSpace ℝ (Fin n))] :
+    ¬ ∃ C : ℝ, ∀ y : EuclideanSpace ℝ (Fin n), diam (orbit G y) ≤ C</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-bc1cd21a0dd64f47/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/CompactTransformationGroups/ChapterIII/Newman.lean#L159">Source · L159 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/books/compact-transformation-groups/AuditChapterIIINewman.lean#L63">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cech.NewmanDiameter/">TopComb.Cech.NewmanDiameter</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/c965f9fa1b8d49fa6717c28efc6c755ab67903ed">c965f9f</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

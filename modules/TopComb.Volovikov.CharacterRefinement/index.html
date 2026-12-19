@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Volovikov.CharacterRefinement · TopComb</title>
+<meta name="description" content="Lean module TopComb.Volovikov.CharacterRefinement of TopComb. Finite character covers of finitistic spaces. On the orbit space, Ostrand&#39;s refinement gives finitely many closed sets in open sets assembled from disjoint families.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Volovikov.CharacterRefinement/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Volovikov.CharacterRefinement">
+<meta property="og:description" content="Lean module TopComb.Volovikov.CharacterRefinement of TopComb. Finite character covers of finitistic spaces. On the orbit space, Ostrand&#39;s refinement gives finitely many closed sets in open sets assembled from disjoint families.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Volovikov.CharacterRefinement/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Volovikov.CharacterRefinement">
+<meta name="twitter:description" content="Lean module TopComb.Volovikov.CharacterRefinement of TopComb. Finite character covers of finitistic spaces. On the orbit space, Ostrand&#39;s refinement gives finitely many closed sets in open sets assembled from disjoint families.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CharacterRefinement</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Finite character covers of finitistic spaces</h1>
+<div class="chips"><a href="../../topics/dold-volovikov-ozaydin/" class="method">Dold, Volovikov and Özaydin</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 2 papers ↓</a></p><p>On the orbit space, Ostrand's refinement gives finitely many closed sets in open sets assembled from disjoint families. The local character functions glue on those disjoint families, one coordinate per nontrivial character. Cutoff functions on the orbit space extend the resulting coordinates to the whole space while preserving equivariance.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Volovikov.CharacterRefinement</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Volovikov/CharacterRefinement.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-6110902b6752b58b">
+<h3><a href="#d-6110902b6752b58b">TopComb.Volovikov.HasFiniteCharacterCover</a></h3>
+<p>A finite family of continuous functions transforming by nontrivial characters, real for <code>p = 2</code>, whose nonvanishing loci cover the space.</p><pre class="source" tabindex="0"><code>abbrev HasFiniteCharacterCover (G : Type) [Group G] (p : ℕ) (Y : Type)
+    [TopologicalSpace Y] [MulAction G Y] : Prop :=
+  ∃ (m : ℕ) (χ : Fin m → (G →* Multiplicative (ZMod p))) (φ : Fin m → Y → ℂ),
+    (∀ j, χ j ≠ 1) ∧ (∀ j, Continuous (φ j)) ∧
+    (∀ j (g : G) y, φ j (g • y) = ζ p ^ (toAdd (χ j g)).val * φ j y) ∧
+    (p = 2 → ∀ j y, (φ j y).im = 0) ∧ (∀ y, ∃ j, φ j y ≠ 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Volovikov/CharacterRefinement.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a9235b026cc4e58">
+<h3><a href="#d-0a9235b026cc4e58">TopComb.Volovikov.exists_character_cover_of_finitistic_orbits</a></h3>
+<p>A finite elementary abelian group action on a paracompact Hausdorff space with a finitistic orbit space and without global fixed points admits a finite character cover.</p><pre class="source" tabindex="0"><code>theorem exists_character_cover_of_finitistic_orbits
+    (hcomm : ∀ g h : G, g * h = h * g) (hexp : ∀ g : G, g ^ p = 1)
+    (hfree : ∀ y : Y, ∃ g : G, g • y ≠ y) (hB : Cech.Finitistic (orbitRel.Quotient G Y)) :
+    HasFiniteCharacterCover G p Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Volovikov/CharacterRefinement.lean#L213">Source · L213 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/Audit/VolovikovSphere.lean#L161">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1e6b9382bad82c8f">
+<h3><a href="#d-1e6b9382bad82c8f">TopComb.Volovikov.exists_character_cover_of_finitistic</a></h3>
+<p>A finite character cover exists on a finitistic paracompact Hausdorff space with an elementary abelian group action without global fixed points.</p><pre class="source" tabindex="0"><code>theorem exists_character_cover_of_finitistic
+    (hcomm : ∀ g h : G, g * h = h * g) (hexp : ∀ g : G, g ^ p = 1)
+    (hfree : ∀ y : Y, ∃ g : G, g • y ≠ y) (hY : Cech.Finitistic Y) :
+    HasFiniteCharacterCover G p Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Volovikov/CharacterRefinement.lean#L245">Source · L245 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/Audit/VolovikovSphere.lean#L169">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1a7bca9706ac711a">
+<h3><a href="#d-1a7bca9706ac711a">TopComb.Volovikov.exists_character_cover_of_coveringDimLE</a></h3>
+<p>A finite covering-dimension bound on the original space suffices for a finite character cover.</p><pre class="source" tabindex="0"><code>theorem exists_character_cover_of_coveringDimLE
+    (hcomm : ∀ g h : G, g * h = h * g) (hexp : ∀ g : G, g ^ p = 1)
+    (hfree : ∀ y : Y, ∃ g : G, g • y ≠ y) {n : ℕ} (hY : CoveringDimLE Y n) :
+    HasFiniteCharacterCover G p Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Volovikov/CharacterRefinement.lean#L253">Source · L253 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/Audit/VolovikovSphere.lean#L177">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4af367eb1ba93aff">
+<h3><a href="#d-4af367eb1ba93aff">TopComb.Volovikov.exists_character_cover_of_coveringDimLE_orbits</a></h3>
+<p>A finite covering-dimension bound on the orbit space suffices for a finite character cover.</p><pre class="source" tabindex="0"><code>theorem exists_character_cover_of_coveringDimLE_orbits
+    (hcomm : ∀ g h : G, g * h = h * g) (hexp : ∀ g : G, g ^ p = 1)
+    (hfree : ∀ y : Y, ∃ g : G, g • y ≠ y) {n : ℕ}
+    (hB : CoveringDimLE (orbitRel.Quotient G Y) n) : HasFiniteCharacterCover G p Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Volovikov/CharacterRefinement.lean#L261">Source · L261 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/Audit/VolovikovSphere.lean#L185">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../papers/1702.05466/">On affine Tverberg-type results without continuous generalization</a>
+<a href="../../papers/1710.09434/">Chromatic numbers of stable Kneser hypergraphs via topological Tverberg-type theorems</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Volovikov.CharacterCover/">TopComb.Volovikov.CharacterCover</a><a class="ref" href="../../modules/TopComb.Cech.Finitistic/">TopComb.Cech.Finitistic</a><a class="ref" href="../../modules/TopComb.Cech.FinitisticCover/">TopComb.Cech.FinitisticCover</a><a class="ref" href="../../modules/TopComb.Cech.FinitisticOrbit/">TopComb.Cech.FinitisticOrbit</a><a class="ref" href="../../modules/TopComb.TransformationGroups.OrbitSpace/">TopComb.TransformationGroups.OrbitSpace</a><span class="ref muted">Mathlib.Topology.UrysohnsLemma</span><span class="ref muted">TauCeti.Topology.LocallyFinite.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Volovikov.FinitisticSphere/">TopComb.Volovikov.FinitisticSphere</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/c965f9fa1b8d49fa6717c28efc6c755ab67903ed">c965f9f</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

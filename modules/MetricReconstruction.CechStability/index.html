@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.CechStability · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.CechStability of the formalization of Metric reconstruction (arXiv:1706.04876). Interleaving stability of Čech persistence. The complex whose faces admit a common center in closed balls is an auxiliary filtration on …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.CechStability/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.CechStability">
+<meta property="og:description" content="Lean module MetricReconstruction.CechStability of the formalization of Metric reconstruction (arXiv:1706.04876). Interleaving stability of Čech persistence. The complex whose faces admit a common center in closed balls is an auxiliary filtration on …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.CechStability/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.CechStability">
+<meta name="twitter:description" content="Lean module MetricReconstruction.CechStability of the formalization of Metric reconstruction (arXiv:1706.04876). Interleaving stability of Čech persistence. The complex whose faces admit a common center in closed balls is an auxiliary filtration on …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CechStability</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>Interleaving stability of Čech persistence</h1>
+
+<p>The complex whose faces admit a common center in closed balls is an auxiliary filtration on the nonnegative scales. Witnesses for its faces transfer along a correspondence. The weak realization and metric thickening comparisons use the same center after moving the vertices and increasing the ball radius.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.CechStability</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/CechStability.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-927f60e70e92d3fc">
+<h3><a href="#d-927f60e70e92d3fc">MetricReconstruction.cechClosedBallFiltration</a></h3>
+<p>The auxiliary Čech filtration defined using closed balls instead of closures of open balls. It contains every vertex at scale zero.</p><pre class="source" tabindex="0"><code>def cechClosedBallFiltration (X : Type u) [MetricSpace X] (r : ℝ≥0) :
+    AbstractSimplicialComplex X where
+  faces := {σ | σ.Nonempty ∧ ∃ z : X, ∀ x ∈ σ, dist z x ≤ r}
+  isRelLowerSet_faces := fun _ ⟨hσ, z, hz⟩ =&gt;
+    ⟨hσ, fun _ hτσ hτ =&gt; ⟨hτ, z, fun x hx =&gt; hz x (hτσ hx)⟩⟩
+  singleton_mem x := ⟨Finset.singleton_nonempty x, x, by simp⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/CechStability.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5714cbeb75199a8f">
+<h3><a href="#d-5714cbeb75199a8f">MetricReconstruction.mem_cechClosedBallFiltration</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_cechClosedBallFiltration {X : Type u} [MetricSpace X]
+    {r : ℝ≥0} {σ : Finset X} :
+    σ ∈ cechClosedBallFiltration X r ↔ σ.Nonempty ∧ ∃ z : X, ∀ x ∈ σ, dist z x ≤ r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/CechStability.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72887f4c51e2d15e">
+<h3><a href="#d-72887f4c51e2d15e">MetricReconstruction.monotone_cechClosedBallFiltration</a></h3>
+<pre class="source" tabindex="0"><code>theorem monotone_cechClosedBallFiltration (X : Type u) [MetricSpace X] :
+    Monotone (cechClosedBallFiltration X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/CechStability.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37c0c258bc913263">
+<h3><a href="#d-37c0c258bc913263">MetricReconstruction.cechClosedBall_union_mem_of_near</a></h3>
+<p>A common Čech center remains a center when nearby vertices are adjoined and the scale is increased by their maximum displacement.</p><pre class="source" tabindex="0"><code>theorem cechClosedBall_union_mem_of_near {X : Type u} [MetricSpace X] [DecidableEq X]
+    {σ τ : Finset X} {r ε : ℝ≥0} (hσ : σ ∈ cechClosedBallFiltration X r)
+    (hnear : ∀ a ∈ τ, ∃ x ∈ σ, dist a x ≤ ε) :
+    τ ∪ σ ∈ cechClosedBallFiltration X (r + ε)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/CechStability.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d992e6cd86df1a3">
+<h3><a href="#d-7d992e6cd86df1a3">MetricReconstruction.cechClosedBall_interleaving_of_edistortion_le</a></h3>
+<p>Distortion at most <code>δ</code> produces a <code>δ</code>-interleaving of ordinary closed-ball Čech homology.</p><pre class="source" tabindex="0"><code>theorem cechClosedBall_interleaving_of_edistortion_le {X Y : Type u} [MetricSpace X] [MetricSpace Y]
+    {S : Set (X × Y)} (hS : IsCorrespondence S) {δ : ℝ≥0}
+    (hδ : edistortion S ≤ (δ : ℝ≥0∞)) :
+    Nonempty (PaperLib.CategoryTheory.Interleaving
+      (realizationFunctor _ (monotone_cechClosedBallFiltration X) ⋙
+        (singularHomologyFunctor C i).obj R)
+      (realizationFunctor _ (monotone_cechClosedBallFiltration Y) ⋙
+        (singularHomologyFunctor C i).obj R) (show 0 ≤ δ from zero_le))</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-7d992e6cd86df1a3/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/CechStability.lean#L92">Source · L92 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/Audit.lean#L5204">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-673bb0cc8b293053">
+<h3><a href="#d-673bb0cc8b293053">MetricReconstruction.cechClosedBall_realization_interleavingDist_le</a></h3>
+<p>Ordinary closed-ball Čech persistence is interleaving-stable on arbitrary metric spaces.</p><pre class="source" tabindex="0"><code>theorem cechClosedBall_realization_interleavingDist_le
+    (X Y : Type u) [MetricSpace X] [MetricSpace Y] :
+    PaperLib.CategoryTheory.interleavingDist (AddMonoidHom.id NNReal) monotone_id
+      (realizationFunctor _ (monotone_cechClosedBallFiltration X) ⋙
+        (singularHomologyFunctor C i).obj R)
+      (realizationFunctor _ (monotone_cechClosedBallFiltration Y) ⋙
+        (singularHomologyFunctor C i).obj R) ≤ 2 * correspondenceEGHDist X Y</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-673bb0cc8b293053/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/CechStability.lean#L124">Source · L124 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/Audit.lean#L5213">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ed336be98ae6485f">
+<h3><a href="#d-ed336be98ae6485f">MetricReconstruction.cechClosedBall_realization_thickening_interleavingDist_eq_zero</a></h3>
+<p>Ordinary and metric closed-ball Čech homology have zero interleaving distance.</p><pre class="source" tabindex="0"><code>theorem cechClosedBall_realization_thickening_interleavingDist_eq_zero
+    (X : Type u) [MetricSpace X] :
+    PaperLib.CategoryTheory.interleavingDist (AddMonoidHom.id NNReal) monotone_id
+      (realizationFunctor _ (monotone_cechClosedBallFiltration X) ⋙
+        (singularHomologyFunctor C i).obj R)
+      (thickeningFunctor _ (monotone_cechClosedBallFiltration X) ⋙
+        (singularHomologyFunctor C i).obj R) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/CechStability.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c475f4309abcc46">
+<h3><a href="#d-1c475f4309abcc46">MetricReconstruction.cechClosedBall_thickening_interleavingDist_le</a></h3>
+<p>Closed-ball Čech metric thickenings satisfy the correspondence Gromov–Hausdorff interleaving bound on arbitrary metric spaces.</p><pre class="source" tabindex="0"><code>theorem cechClosedBall_thickening_interleavingDist_le
+    (X Y : Type u) [MetricSpace X] [MetricSpace Y] :
+    PaperLib.CategoryTheory.interleavingDist (AddMonoidHom.id NNReal) monotone_id
+      (thickeningFunctor _ (monotone_cechClosedBallFiltration X) ⋙
+        (singularHomologyFunctor C i).obj R)
+      (thickeningFunctor _ (monotone_cechClosedBallFiltration Y) ⋙
+        (singularHomologyFunctor C i).obj R) ≤ 2 * correspondenceEGHDist X Y</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-1c475f4309abcc46/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/CechStability.lean#L162">Source · L162 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/Audit.lean#L5222">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricReconstruction.RipsRealizationInterleaving/">MetricReconstruction.RipsRealizationInterleaving</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.CechBallInterleaving/">MetricReconstruction.CechBallInterleaving</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/c965f9fa1b8d49fa6717c28efc6c755ab67903ed">c965f9f</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

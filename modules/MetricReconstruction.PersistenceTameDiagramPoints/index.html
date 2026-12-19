@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.PersistenceTameDiagramPoints · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.PersistenceTameDiagramPoints of the formalization of Metric reconstruction (arXiv:1706.04876). Interior point multiplicities of q-tame persistence. At a point with positive birth and finite death, the multiplicity is …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.PersistenceTameDiagramPoints/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.PersistenceTameDiagramPoints">
+<meta property="og:description" content="Lean module MetricReconstruction.PersistenceTameDiagramPoints of the formalization of Metric reconstruction (arXiv:1706.04876). Interior point multiplicities of q-tame persistence. At a point with positive birth and finite death, the multiplicity is …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.PersistenceTameDiagramPoints/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.PersistenceTameDiagramPoints">
+<meta name="twitter:description" content="Lean module MetricReconstruction.PersistenceTameDiagramPoints of the formalization of Metric reconstruction (arXiv:1706.04876). Interior point multiplicities of q-tame persistence. At a point with positive birth and finite death, the multiplicity is …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PersistenceTameDiagramPoints</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>Interior point multiplicities of q-tame persistence</h1>
+
+<p>At a point with positive birth and finite death, the multiplicity is the least count of a separated rectangle whose interior contains that point. Separating finitely many such points by cuts bounds the total multiplicity by the rectangle count.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.PersistenceTameDiagramPoints</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-48825ccb787148eb">
+<h3><a href="#d-48825ccb787148eb">MetricReconstruction.PersistenceDiagramRectangle</a></h3>
+<p>A rectangle with finite endpoints and with birth range strictly below death range.</p><pre class="source" tabindex="0"><code>structure PersistenceDiagramRectangle where
+  left : ℝ≥0
+  right : ℝ≥0
+  bottom : ℝ≥0
+  top : ℝ≥0
+  left_le_right : left ≤ right
+  right_lt_bottom : right &lt; bottom
+  bottom_le_top : bottom ≤ top</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f45dfc3f8f80d935">
+<h3><a href="#d-f45dfc3f8f80d935">MetricReconstruction.PersistenceDiagramRectangle.Contains</a></h3>
+<p>Membership in the open interior of a rectangle.</p><pre class="source" tabindex="0"><code>def Contains (R : PersistenceDiagramRectangle) (p : ℝ≥0 × ℝ≥0) : Prop :=
+  R.left &lt; p.1 ∧ p.1 &lt; R.right ∧ R.bottom &lt; p.2 ∧ p.2 &lt; R.top</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5596502130c1b732">
+<h3><a href="#d-5596502130c1b732">MetricReconstruction.PersistenceDiagramRectangle.count</a></h3>
+<p>The count of the associated half-open rectangle.</p><pre class="source" tabindex="0"><code>def count (R : PersistenceDiagramRectangle) (V : ℝ≥0 ⥤ ModuleCat k) : ℕ :=
+  persistenceRectangleCount V R.left_le_right R.right_lt_bottom R.bottom_le_top</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ff3594104597ac8">
+<h3><a href="#d-3ff3594104597ac8">MetricReconstruction.PersistenceDiagramRectangle.splitBirthLower</a></h3>
+<p>The part of a rectangle whose birth coordinate is below the cut.</p><pre class="source" tabindex="0"><code>def splitBirthLower (R : PersistenceDiagramRectangle) (t : ℝ≥0)
+    (ht₁ : R.left ≤ t) (ht₂ : t ≤ R.right) : PersistenceDiagramRectangle :=
+  ⟨R.left, t, R.bottom, R.top, ht₁, ht₂.trans_lt R.right_lt_bottom, R.bottom_le_top⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab62d8211f70f5b3">
+<h3><a href="#d-ab62d8211f70f5b3">MetricReconstruction.PersistenceDiagramRectangle.splitBirthUpper</a></h3>
+<p>The part of a rectangle whose birth coordinate is above the cut.</p><pre class="source" tabindex="0"><code>def splitBirthUpper (R : PersistenceDiagramRectangle) (t : ℝ≥0)
+    (ht : t ≤ R.right) : PersistenceDiagramRectangle :=
+  ⟨t, R.right, R.bottom, R.top, ht, R.right_lt_bottom, R.bottom_le_top⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0227cab4ee7e56b0">
+<h3><a href="#d-0227cab4ee7e56b0">MetricReconstruction.PersistenceDiagramRectangle.splitDeathLower</a></h3>
+<p>The part of a rectangle whose death coordinate is below the cut.</p><pre class="source" tabindex="0"><code>def splitDeathLower (R : PersistenceDiagramRectangle) (t : ℝ≥0)
+    (ht : R.bottom ≤ t) : PersistenceDiagramRectangle :=
+  ⟨R.left, R.right, R.bottom, t, R.left_le_right, R.right_lt_bottom, ht⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bff230241c9a1dc">
+<h3><a href="#d-5bff230241c9a1dc">MetricReconstruction.PersistenceDiagramRectangle.splitDeathUpper</a></h3>
+<p>The part of a rectangle whose death coordinate is above the cut.</p><pre class="source" tabindex="0"><code>def splitDeathUpper (R : PersistenceDiagramRectangle) (t : ℝ≥0)
+    (ht₁ : R.bottom ≤ t) (ht₂ : t ≤ R.top) : PersistenceDiagramRectangle :=
+  ⟨R.left, R.right, t, R.top, R.left_le_right, R.right_lt_bottom.trans_le ht₁, ht₂⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad522bbab4aaa7ba">
+<h3><a href="#d-ad522bbab4aaa7ba">MetricReconstruction.PersistenceDiagramRectangle.count_splitBirth</a></h3>
+<p>Rectangle counts are additive across a split of the birth range.</p><pre class="source" tabindex="0"><code>theorem count_splitBirth {V : ℝ≥0 ⥤ ModuleCat k} (hV : IsQTamePersistenceModule V)
+    (R : PersistenceDiagramRectangle) {t : ℝ≥0} (h₁ : R.left ≤ t) (h₂ : t ≤ R.right) :
+    R.count V = (R.splitBirthLower t h₁ h₂).count V + (R.splitBirthUpper t h₂).count V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-205b3bd4c5a692d1">
+<h3><a href="#d-205b3bd4c5a692d1">MetricReconstruction.PersistenceDiagramRectangle.count_splitDeath</a></h3>
+<p>Rectangle counts are additive across a split of the death range.</p><pre class="source" tabindex="0"><code>theorem count_splitDeath {V : ℝ≥0 ⥤ ModuleCat k} (hV : IsQTamePersistenceModule V)
+    (R : PersistenceDiagramRectangle) {t : ℝ≥0} (h₁ : R.bottom ≤ t) (h₂ : t ≤ R.top) :
+    R.count V = (R.splitDeathLower t h₁).count V + (R.splitDeathUpper t h₁ h₂).count V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33f6cf4e79562f01">
+<h3><a href="#d-33f6cf4e79562f01">MetricReconstruction.PersistenceDiagramRectangle.count_mono</a></h3>
+<p>Rectangle counts are monotone under nesting.</p><pre class="source" tabindex="0"><code>theorem count_mono {V : ℝ≥0 ⥤ ModuleCat k} (hV : IsQTamePersistenceModule V)
+    {R S : PersistenceDiagramRectangle}
+    (ha : S.left ≤ R.left) (hb : R.right ≤ S.right)
+    (hc : S.bottom ≤ R.bottom) (hd : R.top ≤ S.top) :
+    R.count V ≤ S.count V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4cabe8e176af158">
+<h3><a href="#d-e4cabe8e176af158">MetricReconstruction.PersistenceDiagramRectangle.exists_nested_of_contains</a></h3>
+<p>Two interiors containing the same point admit a common smaller rectangle around it.</p><pre class="source" tabindex="0"><code>theorem exists_nested_of_contains {R S : PersistenceDiagramRectangle} {p : ℝ≥0 × ℝ≥0}
+    (hR : R.Contains p) (hS : S.Contains p) :
+    ∃ T : PersistenceDiagramRectangle, T.Contains p ∧
+      R.left ≤ T.left ∧ T.right ≤ R.right ∧ R.bottom ≤ T.bottom ∧ T.top ≤ R.top ∧
+      S.left ≤ T.left ∧ T.right ≤ S.right ∧ S.bottom ≤ T.bottom ∧ T.top ≤ S.top</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef19c1963ba919d2">
+<h3><a href="#d-ef19c1963ba919d2">MetricReconstruction.persistencePointMultiplicity</a></h3>
+<p>The multiplicity of a finite diagram point, obtained by shrinking separated rectangles around its undecorated coordinates. The multiplicity is zero if no such interior exists.</p><pre class="source" tabindex="0"><code>def persistencePointMultiplicity (p : ℝ≥0 × ℝ≥0) : ℕ :=
+  sInf {n | ∃ R : PersistenceDiagramRectangle, R.Contains p ∧ R.count V = n}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc470678ed7e21ca">
+<h3><a href="#d-cc470678ed7e21ca">MetricReconstruction.persistencePointMultiplicity_le_count</a></h3>
+<pre class="source" tabindex="0"><code>theorem persistencePointMultiplicity_le_count {R : PersistenceDiagramRectangle}
+    {p : ℝ≥0 × ℝ≥0} (hp : R.Contains p) :
+    persistencePointMultiplicity V p ≤ R.count V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-012987511e048965">
+<h3><a href="#d-012987511e048965">MetricReconstruction.exists_count_eq_persistencePointMultiplicity</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_count_eq_persistencePointMultiplicity {p : ℝ≥0 × ℝ≥0}
+    (hp : ∃ R : PersistenceDiagramRectangle, R.Contains p) :
+    ∃ R : PersistenceDiagramRectangle, R.Contains p ∧
+      R.count V = persistencePointMultiplicity V p</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-012987511e048965/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/Audit.lean#L3260">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-88225adcd0c50a46">
+<h3><a href="#d-88225adcd0c50a46">MetricReconstruction.exists_nested_count_eq_persistencePointMultiplicity</a></h3>
+<p>A count realizing the multiplicity can be attained inside any containing rectangle.</p><pre class="source" tabindex="0"><code>theorem exists_nested_count_eq_persistencePointMultiplicity
+    (hV : IsQTamePersistenceModule V) {R : PersistenceDiagramRectangle}
+    {p : ℝ≥0 × ℝ≥0} (hp : R.Contains p) :
+    ∃ S : PersistenceDiagramRectangle, S.Contains p ∧
+      S.count V = persistencePointMultiplicity V p ∧
+      R.left ≤ S.left ∧ S.right ≤ R.right ∧ R.bottom ≤ S.bottom ∧ S.top ≤ R.top</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fcbd79d3e4b94d69">
+<h3><a href="#d-fcbd79d3e4b94d69">MetricReconstruction.sum_persistencePointMultiplicity_le_count</a></h3>
+<p>The total multiplicity of a finite collection of interior points is bounded by the count of its containing rectangle.</p><pre class="source" tabindex="0"><code>theorem sum_persistencePointMultiplicity_le_count (hV : IsQTamePersistenceModule V)
+    (s : Finset (ℝ≥0 × ℝ≥0)) (R : PersistenceDiagramRectangle)
+    (hs : ∀ p ∈ s, R.Contains p) :
+    ∑ p ∈ s, persistencePointMultiplicity V p ≤ R.count V</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-fcbd79d3e4b94d69/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L212">Source · L212 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/Audit.lean#L3269">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c8e14481c725fbde">
+<h3><a href="#d-c8e14481c725fbde">MetricReconstruction.finite_positive_persistencePointMultiplicity_in_rectangle</a></h3>
+<p>Positive-multiplicity points are finite in every separated open rectangle.</p><pre class="source" tabindex="0"><code>theorem finite_positive_persistencePointMultiplicity_in_rectangle
+    (hV : IsQTamePersistenceModule V) (R : PersistenceDiagramRectangle) :
+    {p | R.Contains p ∧ 0 &lt; persistencePointMultiplicity V p}.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L259">Source · L259 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-637f3b8d55da494d">
+<h3><a href="#d-637f3b8d55da494d">MetricReconstruction.persistencePointMultiplicity_pos_imp</a></h3>
+<pre class="source" tabindex="0"><code>theorem persistencePointMultiplicity_pos_imp {p : ℝ≥0 × ℝ≥0}
+    (hp : 0 &lt; persistencePointMultiplicity V p) : 0 &lt; p.1 ∧ p.1 &lt; p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L275">Source · L275 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d9ab1222cb03ae5">
+<h3><a href="#d-9d9ab1222cb03ae5">MetricReconstruction.finite_positive_persistencePointMultiplicity_in_window</a></h3>
+<p>A bounded window contains finitely many positive-multiplicity points whose distance in scale from birth to death is bounded below by a positive constant.</p><pre class="source" tabindex="0"><code>theorem finite_positive_persistencePointMultiplicity_in_window
+    (hV : IsQTamePersistenceModule V) (B D : ℝ≥0) {η : ℝ≥0} (hη : 0 &lt; η) :
+    {p : ℝ≥0 × ℝ≥0 | p.1 ≤ B ∧ p.2 ≤ D ∧ p.1 + η ≤ p.2 ∧
+      0 &lt; persistencePointMultiplicity V p}.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L289">Source · L289 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1bc045579eda4ebb">
+<h3><a href="#d-1bc045579eda4ebb">MetricReconstruction.PersistenceInteriorDiagramLabel</a></h3>
+<p>Labels for the positive-birth finite-death part of the diagram, with one label for each unit of point multiplicity.</p><pre class="source" tabindex="0"><code>abbrev PersistenceInteriorDiagramLabel :=
+  Σ p : {p : ℝ≥0 × ℝ≥0 // 0 &lt; persistencePointMultiplicity V p},
+    Fin (persistencePointMultiplicity V p.val)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L338">Source · L338 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6fc147bd34aaf3a">
+<h3><a href="#d-b6fc147bd34aaf3a">MetricReconstruction.persistenceInteriorDiagramBar</a></h3>
+<p>The bar represented by a label in the interior diagram.</p><pre class="source" tabindex="0"><code>def persistenceInteriorDiagramBar (j : PersistenceInteriorDiagramLabel V) : PersistenceBar :=
+  ⟨j.1.val.1, j.1.val.2,
+    ENNReal.coe_lt_coe.mpr (persistencePointMultiplicity_pos_imp V j.1.property).2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L343">Source · L343 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c7ad4316f934aff">
+<h3><a href="#d-3c7ad4316f934aff">MetricReconstruction.finite_persistenceInteriorDiagramLabels_in_window</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_persistenceInteriorDiagramLabels_in_window
+    (hV : IsQTamePersistenceModule V) (B D : ℝ≥0) {η : ℝ≥0} (hη : 0 &lt; η) :
+    {j : PersistenceInteriorDiagramLabel V |
+      (persistenceInteriorDiagramBar V j).birth ≤ B ∧
+      (persistenceInteriorDiagramBar V j).death ≤ (D : ℝ≥0∞) ∧
+      ((persistenceInteriorDiagramBar V j).birth + η : ℝ≥0) ≤
+        (persistenceInteriorDiagramBar V j).death}.Finite</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-3c7ad4316f934aff/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramPoints.lean#L347">Source · L347 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/Audit.lean#L3278">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricReconstruction.PersistenceTameDiagramBox/">MetricReconstruction.PersistenceTameDiagramBox</a><span class="ref muted">Mathlib.Order.Interval.Set.Infinite</span><span class="ref muted">Mathlib.Data.Fintype.Sigma</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.PersistenceTameDiagramMatching/">MetricReconstruction.PersistenceTameDiagramMatching</a><a class="ref" href="../../modules/MetricReconstruction.PersistenceTameDiagramPointsExistence/">MetricReconstruction.PersistenceTameDiagramPointsExistence</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/c965f9fa1b8d49fa6717c28efc6c755ab67903ed">c965f9f</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

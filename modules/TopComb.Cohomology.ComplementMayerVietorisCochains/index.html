@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cohomology.ComplementMayerVietorisCochains · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cohomology.ComplementMayerVietorisCochains of TopComb. The complement Mayer–Vietoris boundary on simplicial cochains. For two subcomplexes of the same ambient simplicial set, a relative cocycle for their intersection can be split …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cohomology.ComplementMayerVietorisCochains/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cohomology.ComplementMayerVietorisCochains">
+<meta property="og:description" content="Lean module TopComb.Cohomology.ComplementMayerVietorisCochains of TopComb. The complement Mayer–Vietoris boundary on simplicial cochains. For two subcomplexes of the same ambient simplicial set, a relative cocycle for their intersection can be split …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cohomology.ComplementMayerVietorisCochains/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cohomology.ComplementMayerVietorisCochains">
+<meta name="twitter:description" content="Lean module TopComb.Cohomology.ComplementMayerVietorisCochains of TopComb. The complement Mayer–Vietoris boundary on simplicial cochains. For two subcomplexes of the same ambient simplicial set, a relative cocycle for their intersection can be split …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ComplementMayerVietorisCochains</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The complement Mayer–Vietoris boundary on simplicial cochains</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Cohomological index and obstruction theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 2 papers ↓</a></p><p>For two subcomplexes of the same ambient simplicial set, a relative cocycle for their intersection can be split into cochains vanishing on each subcomplex separately. The relative Mayer–Vietoris boundary is represented by the coboundary of the first summand, descended to the chains relative to the union.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cohomology.ComplementMayerVietorisCochains</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Cohomology/ComplementMayerVietorisCochains.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-475c672fa8b5aea4">
+<h3><a href="#d-475c672fa8b5aea4">TopComb.simplicialSubcomplexPairInclusion</a></h3>
+<p>Enlarging a subcomplex induces a map of pairs that fixes the ambient simplicial set.</p><pre class="source" tabindex="0"><code>abbrev simplicialSubcomplexPairInclusion {X : SSet.{w}} {A B : X.Subcomplex} (h : A ≤ B) :
+    A.pair ⟶ B.pair :=
+  SSetPair.homMk (SSet.Subcomplex.homOfLE h) (𝟙 X)
+    ((SSet.Subcomplex.homOfLE_ι h).trans (Category.comp_id _).symm)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Cohomology/ComplementMayerVietorisCochains.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c63f9621daef55d9">
+<h3><a href="#d-c63f9621daef55d9">TopComb.simplicialComplementMayerVietorisδ</a></h3>
+<p>The relative cochain connecting morphism of the intersection and the union of two subcomplexes with a common ambient simplicial set.</p><pre class="source" tabindex="0"><code>def simplicialComplementMayerVietorisδ {X : SSet.{w}} (A B : X.Subcomplex)
+    (R M : ModuleCat.{max w v} k) (n : ℕ) :
+    (((A ⊓ B).pair.chainComplex R).linearYonedaObj k M).homology n ⟶
+      (((A ⊔ B).pair.chainComplex R).linearYonedaObj k M).homology (n + 1) :=
+  SSetPair.mayerVietorisCochainδ R k M
+    (t := simplicialSubcomplexPairInclusion (inf_le_left : A ⊓ B ≤ A))
+    (l := simplicialSubcomplexPairInclusion (inf_le_right : A ⊓ B ≤ B))
+    (r := simplicialSubcomplexPairInclusion (le_sup_left : A ≤ A ⊔ B))
+    (b := simplicialSubcomplexPairInclusion (le_sup_right : B ≤ A ⊔ B))
+    (SSet.Subcomplex.BicartSq.isPushout (show SSet.Subcomplex.BicartSq (A ⊓ B) A B (A ⊔ B) from
+      ⟨rfl, rfl⟩)) (IsPushout.of_id_fst (f := 𝟙 X)) n (n + 1) rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Cohomology/ComplementMayerVietorisCochains.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/Audit/ComplementMayerVietorisCochains.lean#L10">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-19747a631ec32940">
+<h3><a href="#d-19747a631ec32940">TopComb.mayerVietorisCochainδ_homologyπ_of_same_ambient_split</a></h3>
+<p>In a square of simplicial pairs over a fixed ambient simplicial set, the Mayer–Vietoris boundary of a split cocycle is represented by the coboundary of its first summand. The four maps of the square are the identity on the ambient simplicial set.</p><pre class="source" tabindex="0"><code>theorem mayerVietorisCochainδ_homologyπ_of_same_ambient_split
+    {X I A B U : SSet.{w}} {i : I ⟶ X} {a : A ⟶ X} {b : B ⟶ X} {u : U ⟶ X}
+    [Mono i] [Mono a] [Mono b] [Mono u]
+    {top : SSetPair.of i ⟶ SSetPair.of a} {left : SSetPair.of i ⟶ SSetPair.of b}
+    {right : SSetPair.of a ⟶ SSetPair.of u} {bottom : SSetPair.of b ⟶ SSetPair.of u}
+    (sqL : IsPushout top.left left.left right.left bottom.left) [Mono top.left]
+    (sqR : IsPushout top.right left.right right.right bottom.right) [Mono top.right]
+    (ht : top.right = 𝟙 X) (hl : left.right = 𝟙 X)
+    (hr : right.right = 𝟙 X) (hbSub : bottom.right = 𝟙 X)
+    (R M : ModuleCat.{max w v} k) (n : ℕ)
+    (z : (((SSetPair.of i).chainComplex R).linearYonedaObj k M).cycles n)
+    (α β : (X.chainComplex R).X n ⟶ M)
+    (hab : α + β = ((SSetPair.of i).chainComplexπ R).f n ≫
+      ((((SSetPair.of i).chainComplex R).linearYonedaObj k M).iCycles n).hom z)
+    (ha : (SSet.chainComplexMap a R).f n ≫ α = 0)
+    (hb : (SSet.chainComplexMap b R).f n ≫ β = 0)
+    (hda : (SSet.chainComplexMap u R).f (n + 1) ≫ (X.chainComplex R).d (n + 1) n ≫ α = 0) :
+    ∃ z&#39; : (((SSetPair.of u).chainComplex R).linearYonedaObj k M).cycles (n + 1),
+      ((SSetPair.of u).chainComplexπ R).f (n + 1) ≫
+        ((((SSetPair.of u).chainComplex R).linearYonedaObj k M).iCycles (n + 1)).hom z&#39; =
+        (X.chainComplex R).d (n + 1) n ≫ α ∧
+      (SSetPair.mayerVietorisCochainδ R k M sqL sqR n (n + 1) rfl).hom
+        (((((SSetPair.of i).chainComplex R).linearYonedaObj k M).homologyπ n).hom z) =
+        ((((SSetPair.of u).chainComplex R).linearYonedaObj k M).homologyπ (n + 1)).hom z&#39;</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-19747a631ec32940/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Cohomology/ComplementMayerVietorisCochains.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/Audit/SingularComplementPairComparison.lean#L25">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-12264567ef32a7b3">
+<h3><a href="#d-12264567ef32a7b3">TopComb.simplicialComplementMayerVietorisδ_homologyπ_of_split</a></h3>
+<p>The Mayer–Vietoris boundary of a relative cocycle is represented by the coboundary of its first summand under a split with the two relative support conditions.</p><pre class="source" tabindex="0"><code>theorem simplicialComplementMayerVietorisδ_homologyπ_of_split {X : SSet.{w}} (A B : X.Subcomplex)
+    (R M : ModuleCat.{max w v} k) (n : ℕ)
+    (z : (((A ⊓ B).pair.chainComplex R).linearYonedaObj k M).cycles n)
+    (α β : (X.chainComplex R).X n ⟶ M)
+    (hab : α + β = ((A ⊓ B).pair.chainComplexπ R).f n ≫
+      ((((A ⊓ B).pair.chainComplex R).linearYonedaObj k M).iCycles n).hom z)
+    (ha : (SSet.chainComplexMap A.ι R).f n ≫ α = 0)
+    (hb : (SSet.chainComplexMap B.ι R).f n ≫ β = 0)
+    (hda : (SSet.chainComplexMap (A ⊔ B).ι R).f (n + 1) ≫ (X.chainComplex R).d (n + 1) n ≫ α = 0) :
+    ∃ z&#39; : (((A ⊔ B).pair.chainComplex R).linearYonedaObj k M).cycles (n + 1),
+      ((A ⊔ B).pair.chainComplexπ R).f (n + 1) ≫
+        ((((A ⊔ B).pair.chainComplex R).linearYonedaObj k M).iCycles (n + 1)).hom z&#39; =
+        (X.chainComplex R).d (n + 1) n ≫ α ∧
+      (simplicialComplementMayerVietorisδ A B R M n).hom
+        (((((A ⊓ B).pair.chainComplex R).linearYonedaObj k M).homologyπ n).hom z) =
+        ((((A ⊔ B).pair.chainComplex R).linearYonedaObj k M).homologyπ (n + 1)).hom z&#39;</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-12264567ef32a7b3/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/TopComb/Cohomology/ComplementMayerVietorisCochains.lean#L184">Source · L184 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/lib/Audit/ComplementMayerVietorisCochains.lean#L14">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../papers/1502.02975/">Topology of the Grünbaum–Hadwiger–Ramos hyperplane mass partition problem</a>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.DualityCochainSupports/">TopComb.Cohomology.DualityCochainSupports</a><a class="ref" href="../../modules/TopComb.Cohomology.DualityMayerVietorisChains/">TopComb.Cohomology.DualityMayerVietorisChains</a><span class="ref muted">Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.SingularComplementSplit/">TopComb.Cohomology.SingularComplementSplit</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/c965f9fa1b8d49fa6717c28efc6c755ab67903ed">c965f9f</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

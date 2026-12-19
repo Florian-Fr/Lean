@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.PersistenceTameDiagramGrid · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.PersistenceTameDiagramGrid of the formalization of Metric reconstruction (arXiv:1706.04876). Finite barcode approximations of q-tame persistence. Sampling a persistence module on a uniform grid and keeping each …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.PersistenceTameDiagramGrid/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.PersistenceTameDiagramGrid">
+<meta property="og:description" content="Lean module MetricReconstruction.PersistenceTameDiagramGrid of the formalization of Metric reconstruction (arXiv:1706.04876). Finite barcode approximations of q-tame persistence. Sampling a persistence module on a uniform grid and keeping each …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.PersistenceTameDiagramGrid/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.PersistenceTameDiagramGrid">
+<meta name="twitter:description" content="Lean module MetricReconstruction.PersistenceTameDiagramGrid of the formalization of Metric reconstruction (arXiv:1706.04876). Finite barcode approximations of q-tame persistence. Sampling a persistence module on a uniform grid and keeping each …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PersistenceTameDiagramGrid</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>Finite barcode approximations of q-tame persistence</h1>
+
+<p>Sampling a persistence module on a uniform grid and keeping each sampled value until the next grid point gives an interleaved module. If the module vanishes from some scale onward, the grid can be capped at a zero stage. Sampling the image of a positive shift of a q-tame module then gives a finite barcode approximation.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.PersistenceTameDiagramGrid</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramGrid.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8576ba6516e1b6a4">
+<h3><a href="#d-8576ba6516e1b6a4">MetricReconstruction.persistenceUniformGridFloor</a></h3>
+<p>Round a nonnegative parameter down to a multiple of the grid spacing.</p><pre class="source" tabindex="0"><code>def persistenceUniformGridFloor (δ : ℝ≥0) : ℝ≥0 ⥤ ℝ≥0 :=
+  (show Monotone (fun t =&gt; (gridFloorIndex δ t : ℝ≥0) * δ) from fun _ _ h =&gt;
+    mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (gridFloorIndex_mono δ h)) zero_le).functor</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramGrid.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a33541b9e2528b2e">
+<h3><a href="#d-a33541b9e2528b2e">MetricReconstruction.persistenceUniformGridFloor_obj_mul</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem persistenceUniformGridFloor_obj_mul {δ : ℝ≥0} (hδ : 0 &lt; δ) (n : ℕ) :
+    (persistenceUniformGridFloor δ).obj ((n : ℝ≥0) * δ) = (n : ℝ≥0) * δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramGrid.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e52f1edad0810932">
+<h3><a href="#d-e52f1edad0810932">MetricReconstruction.persistenceUniformGridInterleaving</a></h3>
+<p>The left-constant interpolation on a uniform grid is interleaved with the original module at the grid spacing.</p><pre class="source" tabindex="0"><code>def persistenceUniformGridInterleaving (V : ℝ≥0 ⥤ ModuleCat k)
+    {δ : ℝ≥0} (hδ : 0 &lt; δ) :
+    Interleaving V (persistenceUniformGridFloor δ ⋙ V) (zero_le : 0 ≤ δ) where
+  φ t := V.map (homOfLE (le_gridFloor_add hδ t))
+  ψ t := V.map (homOfLE ((gridFloor_le hδ t).trans (le_add_of_nonneg_right zero_le)))
+  naturality_φ _ := by simp only [Functor.comp_map, ← V.map_comp]; rfl
+  naturality_ψ _ := by simp only [Functor.comp_map, ← V.map_comp]; rfl
+  φ_ψ _ := by simp only [← V.map_comp]; rfl
+  ψ_φ _ := by simp only [Functor.comp_map, ← V.map_comp]; rfl</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-e52f1edad0810932/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramGrid.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/Audit.lean#L2945">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5fa016d99450c6c5">
+<h3><a href="#d-5fa016d99450c6c5">MetricReconstruction.IsQTamePersistenceModule.exists_shiftImage_gridBarcode</a></h3>
+<p>The grid sampling of the positive shift image of an eventually zero q-tame module has a finite barcode with endpoints on the sampling grid.</p><pre class="source" tabindex="0"><code>theorem IsQTamePersistenceModule.exists_shiftImage_gridBarcode
+    {V : ℝ≥0 ⥤ ModuleCat k} (hV : IsQTamePersistenceModule V)
+    {L : ℝ≥0} (hz : ∀ t : ℝ≥0, L ≤ t → IsZero (V.obj t))
+    {δ : ℝ≥0} (hδ : 0 &lt; δ) :
+    ∃ (J : Type) (_ : Finite J) (bars : J → PersistenceBar),
+      (∀ j, ∃ i e : ℕ, i &lt; e ∧ (bars j).birth = i * δ ∧
+        (bars j).death = ((e * δ : ℝ≥0) : ℝ≥0∞)) ∧
+      Nonempty (barModule k bars ≅ persistenceUniformGridFloor δ ⋙ persistenceShiftImage V δ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramGrid.lean#L178">Source · L178 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-742b7e06d714015a">
+<h3><a href="#d-742b7e06d714015a">MetricReconstruction.IsQTamePersistenceModule.exists_interleaving_finiteBarcode</a></h3>
+<p>A q-tame module which vanishes past a finite scale can be interleaved with a finite barcode of finite deaths at any prescribed positive shift.</p><pre class="source" tabindex="0"><code>theorem IsQTamePersistenceModule.exists_interleaving_finiteBarcode
+    {V : ℝ≥0 ⥤ ModuleCat k} (hV : IsQTamePersistenceModule V)
+    {L : ℝ≥0} (hz : ∀ t : ℝ≥0, L ≤ t → IsZero (V.obj t))
+    {ε : ℝ≥0} (hε : 0 &lt; ε) :
+    ∃ (J : Type) (_ : Finite J) (bars : J → PersistenceBar),
+      (∀ j, (bars j).death ≠ ⊤) ∧
+      Nonempty (Interleaving V (barModule k bars) (zero_le : 0 ≤ ε))</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-742b7e06d714015a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/MetricReconstruction/PersistenceTameDiagramGrid.lean#L199">Source · L199 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/papers/1706.04876/Audit.lean#L2954">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricReconstruction.PersistenceTameDiagram/">MetricReconstruction.PersistenceTameDiagram</a><a class="ref" href="../../modules/MetricReconstruction.PersistenceDecomposition/">MetricReconstruction.PersistenceDecomposition</a><span class="ref muted">Mathlib.Algebra.Order.Floor.Semiring</span><span class="ref muted">Mathlib.Basic.NNReal.Basic</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/MetricReconstruction.PersistenceTameDiagramApproximation/">MetricReconstruction.PersistenceTameDiagramApproximation</a><a class="ref" href="../../modules/MetricReconstruction.PersistenceTameGridCount/">MetricReconstruction.PersistenceTameGridCount</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/c965f9fa1b8d49fa6717c28efc6c755ab67903ed">c965f9f</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/c965f9fa1b8d49fa6717c28efc6c755ab67903ed/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
