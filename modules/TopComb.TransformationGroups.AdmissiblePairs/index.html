@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.AdmissiblePairs · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.AdmissiblePairs of TopComb. Equivariant maps as sections. The description of equivariant maps by sections in T. tom Dieck, *Transformation Groups* (de Gruyter, 1987), Section I.7 (pp. 50–53), after G. Segal.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.AdmissiblePairs/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.AdmissiblePairs">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.AdmissiblePairs of TopComb. Equivariant maps as sections. The description of equivariant maps by sections in T. tom Dieck, *Transformation Groups* (de Gruyter, 1987), Section I.7 (pp. 50–53), after G. Segal.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.AdmissiblePairs/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.AdmissiblePairs">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.AdmissiblePairs of TopComb. Equivariant maps as sections. The description of equivariant maps by sections in T. tom Dieck, *Transformation Groups* (de Gruyter, 1987), Section I.7 (pp. 50–53), after G. Segal.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">AdmissiblePairs</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Equivariant maps as sections</h1>
+<div class="chips"><a href="../../topics/dold-volovikov-ozaydin/" class="method">Dold, Volovikov and Özaydin</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>The description of equivariant maps by sections in T. tom Dieck, *Transformation Groups* (de Gruyter, 1987), Section I.7 (pp. 50–53), after G. Segal. For <code>G</code>-spaces <code>X</code> and <code>Y</code>:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.AdmissiblePairs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0a5bc056d3815058">
+<h3><a href="#d-0a5bc056d3815058">TopComb.isotropyPairs</a></h3>
+<p>The <code>G</code>-subspace <code>I(X, Y) = {(x, y) | G_x ⊆ G_y}</code> of <code>X × Y</code> with the diagonal action (tom Dieck, *Transformation Groups*, p. 50).</p><pre class="source" tabindex="0"><code>def isotropyPairs : SubMulAction G (X × Y) where
+  carrier := {z | stabilizer G z.1 ≤ stabilizer G z.2}
+  smul_mem&#39; g z hz k hk := by
+    rw [mem_stabilizer_iff] at hk ⊢
+    have hx : (g⁻¹ * k * g) • z.1 = z.1 := by
+      rw [mul_smul, mul_smul, ← Prod.smul_fst, hk, Prod.smul_fst, inv_smul_smul]
+    have hy : (g⁻¹ * k * g) • z.2 = z.2 := hz hx
+    rw [Prod.smul_snd]
+    calc k • g • z.2 = g • (g⁻¹ * k * g) • z.2 := by rw [mul_smul, mul_smul, smul_inv_smul]
+      _ = g • z.2 := by rw [hy]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-08c1c4477aac7b27">
+<h3><a href="#d-08c1c4477aac7b27">TopComb.mem_isotropyPairs</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_isotropyPairs {z : X × Y} :
+    z ∈ isotropyPairs G X Y ↔ stabilizer G z.1 ≤ stabilizer G z.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71749a2d3d93711d">
+<h3><a href="#d-71749a2d3d93711d">TopComb.stabilizer_isotropyPairs</a></h3>
+<p>The isotropy group of a point <code>(x, y)</code> of <code>I(X, Y)</code> is <code>G_x</code>.</p><pre class="source" tabindex="0"><code>theorem stabilizer_isotropyPairs (w : isotropyPairs G X Y) :
+    stabilizer G w = stabilizer G (w : X × Y).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-393d03af5e18f57a">
+<h3><a href="#d-393d03af5e18f57a">TopComb.stabilizer_le_isotropyPairs_of_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem stabilizer_le_isotropyPairs_of_map (f : X → Y)
+    (hf : ∀ (g : G) (x : X), f (g • x) = g • f x) (x : X) :
+    (x, f x) ∈ isotropyPairs G X Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d69cacb9e6c663f0">
+<h3><a href="#d-d69cacb9e6c663f0">TopComb.isotropyPairsProj</a></h3>
+<p>The map <code>q : M(X, Y) → X / G</code> of orbit spaces induced by the projection <code>I(X, Y) → X</code>, where <code>M(X, Y) = I(X, Y) / G</code> (tom Dieck, *Transformation Groups*, p. 51).</p><pre class="source" tabindex="0"><code>def isotropyPairsProj :
+    C(orbitRel.Quotient G (isotropyPairs G X Y), orbitRel.Quotient G X) :=
+  ⟨orbitSpaceMap (fun w : isotropyPairs G X Y =&gt; (w : X × Y).1) fun _ _ =&gt; rfl,
+    continuous_orbitSpaceMap (continuous_fst.comp continuous_subtype_val) _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a26e840349e72c2">
+<h3><a href="#d-8a26e840349e72c2">TopComb.isotropyPairsProj_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem isotropyPairsProj_mk (w : isotropyPairs G X Y) :
+    isotropyPairsProj G X Y (Quotient.mk _ w) = Quotient.mk _ (w : X × Y).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26a727fa701f6e89">
+<h3><a href="#d-26a727fa701f6e89">TopComb.isotropyPairsSection</a></h3>
+<p>The section <code>s_f : X / G → M(X, Y)</code>, <code>G x ↦ G (x, f x)</code>, of <code>q</code> defined by an equivariant map <code>f</code> (tom Dieck, *Transformation Groups*, p. 51).</p><pre class="source" tabindex="0"><code>def isotropyPairsSection (f : EquivariantMap G X Y) :
+    C(orbitRel.Quotient G X, orbitRel.Quotient G (isotropyPairs G X Y)) :=
+  ⟨orbitSpaceMap (fun x =&gt; (⟨(x, f x), stabilizer_le_isotropyPairs_of_map f f.map_smul x⟩ :
+      isotropyPairs G X Y)) fun g x =&gt; Subtype.ext (Prod.ext rfl (f.map_smul g x)),
+    continuous_orbitSpaceMap (Continuous.subtype_mk (continuous_id.prodMk f.continuous) _) _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0b7005a6f6622ef">
+<h3><a href="#d-c0b7005a6f6622ef">TopComb.isotropyPairsSection_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem isotropyPairsSection_mk (f : EquivariantMap G X Y) (x : X) :
+    isotropyPairsSection f (Quotient.mk _ x) =
+      Quotient.mk _ (⟨(x, f x), stabilizer_le_isotropyPairs_of_map f f.map_smul x⟩ :
+        isotropyPairs G X Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5332ecbc2a6d8f65">
+<h3><a href="#d-5332ecbc2a6d8f65">TopComb.isotropyPairsProj_isotropyPairsSection</a></h3>
+<pre class="source" tabindex="0"><code>theorem isotropyPairsProj_isotropyPairsSection (f : EquivariantMap G X Y)
+    (b : orbitRel.Quotient G X) : isotropyPairsProj G X Y (isotropyPairsSection f b) = b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb992bb75237c444">
+<h3><a href="#d-bb992bb75237c444">TopComb.isotropyPairsToPullback</a></h3>
+<p>The canonical map <code>I(X, Y) → M(X, Y) ×_{X/G} X</code>, <code>w ↦ (G w, x)</code>, into the pull-back of the orbit map of <code>X</code> along <code>q</code>.</p><pre class="source" tabindex="0"><code>def isotropyPairsToPullback :
+    EquivariantMap G (isotropyPairs G X Y) (Pullback (isotropyPairsProj G X Y)) :=
+  ⟨⟨fun w =&gt; Pullback.mk (Quotient.mk _ w) (w : X × Y).1 rfl,
+    Continuous.subtype_mk (continuous_quotient_mk&#39;.prodMk
+      (continuous_fst.comp continuous_subtype_val)) _⟩,
+    fun g w =&gt; Pullback.ext (quotient_mk_orbitRel_smul g w) rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc84ca2b7f9b1943">
+<h3><a href="#d-dc84ca2b7f9b1943">TopComb.fst_isotropyPairsToPullback</a></h3>
+<pre class="source" tabindex="0"><code>theorem fst_isotropyPairsToPullback (w : isotropyPairs G X Y) :
+    Pullback.fst _ (isotropyPairsToPullback G X Y w) = Quotient.mk _ w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce0e965f4683fc66">
+<h3><a href="#d-ce0e965f4683fc66">TopComb.snd_isotropyPairsToPullback</a></h3>
+<pre class="source" tabindex="0"><code>theorem snd_isotropyPairsToPullback (w : isotropyPairs G X Y) :
+    Pullback.snd _ (isotropyPairsToPullback G X Y w) = (w : X × Y).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e81ee616c530e71">
+<h3><a href="#d-7e81ee616c530e71">TopComb.IsAdmissible</a></h3>
+<p>Admissible pairs (tom Dieck, *Transformation Groups*, display I.(7.1)). The pair <code>(X, Y)</code> is admissible when the square of <code>I(X, Y) → X</code>, <code>I(X, Y) → M(X, Y)</code>, <code>q : M(X, Y) → X / G</code> and <code>X → X / G</code> is a pull-back: the canonical map <code>I(X, Y) → M(X, Y) ×_{X/G} X</code> is a homeomorphism.</p><pre class="source" tabindex="0"><code>def IsAdmissible : Prop :=
+  IsHomeomorph (isotropyPairsToPullback G X Y)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-7e81ee616c530e71/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L140">Source · L140 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterI.lean#L554">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cbe4da849535dcc8">
+<h3><a href="#d-cbe4da849535dcc8">TopComb.IsAdmissible.homeomorph</a></h3>
+<p>The homeomorphism <code>I(X, Y) ≅ M(X, Y) ×_{X/G} X</code> of an admissible pair.</p><pre class="source" tabindex="0"><code>def homeomorph : isotropyPairs G X Y ≃ₜ Pullback (isotropyPairsProj G X Y) :=
+  IsHomeomorph.homeomorph _ h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-205f8a7fef53ad5a">
+<h3><a href="#d-205f8a7fef53ad5a">TopComb.IsAdmissible.homeomorph_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem homeomorph_apply (w : isotropyPairs G X Y) :
+    h.homeomorph w = isotropyPairsToPullback G X Y w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d184fe88c358bee">
+<h3><a href="#d-6d184fe88c358bee">TopComb.IsAdmissible.homeomorph_symm_toPullback</a></h3>
+<pre class="source" tabindex="0"><code>theorem homeomorph_symm_toPullback (w : isotropyPairs G X Y) :
+    h.homeomorph.symm (isotropyPairsToPullback G X Y w) = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa860ba3c90d9a39">
+<h3><a href="#d-fa860ba3c90d9a39">TopComb.IsAdmissible.fst_homeomorph_symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem fst_homeomorph_symm (P : Pullback (isotropyPairsProj G X Y)) :
+    ((h.homeomorph.symm P : isotropyPairs G X Y) : X × Y).1 = Pullback.snd _ P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98d3c53dd32b342d">
+<h3><a href="#d-98d3c53dd32b342d">TopComb.IsAdmissible.mk_homeomorph_symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk_homeomorph_symm (P : Pullback (isotropyPairsProj G X Y)) :
+    Quotient.mk _ (h.homeomorph.symm P) = Pullback.fst _ P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a3c5f0ad003b1e49">
+<h3><a href="#d-a3c5f0ad003b1e49">TopComb.IsAdmissible.homeomorph_symm_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem homeomorph_symm_smul (g : G) (P : Pullback (isotropyPairsProj G X Y)) :
+    h.homeomorph.symm (g • P) = g • h.homeomorph.symm P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-958ebb8d6b17b093">
+<h3><a href="#d-958ebb8d6b17b093">TopComb.IsAdmissible.lift</a></h3>
+<p>The map <code>Z → Y</code> lifted from maps <code>σ : Z → M(X, Y)</code> and <code>α : Z → X</code> over <code>X / G</code>.</p><pre class="source" tabindex="0"><code>def lift {Z : Type*} [TopologicalSpace Z] (σ : C(Z, orbitRel.Quotient G (isotropyPairs G X Y)))
+    (α : C(Z, X)) (hσα : ∀ z, isotropyPairsProj G X Y (σ z) = Quotient.mk _ (α z)) : C(Z, Y) :=
+  ⟨fun z =&gt; ((h.homeomorph.symm (Pullback.mk (σ z) (α z) (hσα z)) : isotropyPairs G X Y) :
+      X × Y).2,
+    continuous_snd.comp (continuous_subtype_val.comp (h.homeomorph.symm.continuous.comp
+      (Continuous.subtype_mk (σ.continuous.prodMk α.continuous) _)))⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8f616c4bcdf1681">
+<h3><a href="#d-f8f616c4bcdf1681">TopComb.IsAdmissible.lift_apply_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem lift_apply_eq {Z Z&#39; : Type*} [TopologicalSpace Z] [TopologicalSpace Z&#39;]
+    (σ : C(Z, orbitRel.Quotient G (isotropyPairs G X Y))) (α : C(Z, X))
+    (hσα : ∀ z, isotropyPairsProj G X Y (σ z) = Quotient.mk _ (α z))
+    (σ&#39; : C(Z&#39;, orbitRel.Quotient G (isotropyPairs G X Y))) (α&#39; : C(Z&#39;, X))
+    (hσα&#39; : ∀ z, isotropyPairsProj G X Y (σ&#39; z) = Quotient.mk _ (α&#39; z)) {z : Z} {z&#39; : Z&#39;}
+    (h₁ : σ z = σ&#39; z&#39;) (h₂ : α z = α&#39; z&#39;) : h.lift σ α hσα z = h.lift σ&#39; α&#39; hσα&#39; z&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9cec2a81f5ceb8d6">
+<h3><a href="#d-9cec2a81f5ceb8d6">TopComb.IsAdmissible.lift_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem lift_smul {Z : Type*} [TopologicalSpace Z] [MulAction G Z]
+    (σ : C(Z, orbitRel.Quotient G (isotropyPairs G X Y))) (α : C(Z, X))
+    (hσα : ∀ z, isotropyPairsProj G X Y (σ z) = Quotient.mk _ (α z))
+    (hσ : ∀ (g : G) z, σ (g • z) = σ z) (hα : ∀ (g : G) z, α (g • z) = g • α z) (g : G) (z : Z) :
+    h.lift σ α hσα (g • z) = g • h.lift σ α hσα z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L197">Source · L197 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a3aa1a2a26749196">
+<h3><a href="#d-a3aa1a2a26749196">TopComb.IsAdmissible.lift_isotropyPairsSection</a></h3>
+<p>The lift of <code>(s_f, id)</code> is <code>f</code>.</p><pre class="source" tabindex="0"><code>theorem lift_isotropyPairsSection (f : EquivariantMap G X Y) (x : X) :
+    h.lift ((isotropyPairsSection f).comp ⟨_, continuous_quotient_mk&#39;⟩) (ContinuousMap.id X)
+      (fun _ =&gt; rfl) x = f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-345034c91b69da22">
+<h3><a href="#d-345034c91b69da22">TopComb.IsAdmissible.coe_homeomorph_symm_mk</a></h3>
+<p>The lifted point of <code>I(X, Y)</code> is <code>(α z, lift z)</code>.</p><pre class="source" tabindex="0"><code>theorem coe_homeomorph_symm_mk {Z : Type*} [TopologicalSpace Z]
+    (σ : C(Z, orbitRel.Quotient G (isotropyPairs G X Y))) (α : C(Z, X))
+    (hσα : ∀ z, isotropyPairsProj G X Y (σ z) = Quotient.mk _ (α z)) (z : Z) :
+    ((h.homeomorph.symm (Pullback.mk (σ z) (α z) (hσα z)) : isotropyPairs G X Y) : X × Y) =
+      (α z, h.lift σ α hσα z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6890914159ef6fbe">
+<h3><a href="#d-6890914159ef6fbe">TopComb.IsAdmissible.mapOfSection</a></h3>
+<p>The equivariant map <code>X → Y</code> defined by a section <code>s</code> of <code>q</code>.</p><pre class="source" tabindex="0"><code>def mapOfSection (s : C(orbitRel.Quotient G X, orbitRel.Quotient G (isotropyPairs G X Y)))
+    (hs : ∀ b, isotropyPairsProj G X Y (s b) = b) : EquivariantMap G X Y :=
+  ⟨h.lift (s.comp ⟨_, continuous_quotient_mk&#39;⟩) (ContinuousMap.id X) (fun _ =&gt; hs _),
+    h.lift_smul _ _ _ (fun g x =&gt; congrArg s (quotient_mk_orbitRel_smul g x)) fun _ _ =&gt; rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L226">Source · L226 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e3e6cbb04d27451">
+<h3><a href="#d-2e3e6cbb04d27451">TopComb.IsAdmissible.isotropyPairsSection_mapOfSection</a></h3>
+<pre class="source" tabindex="0"><code>theorem isotropyPairsSection_mapOfSection
+    (s : C(orbitRel.Quotient G X, orbitRel.Quotient G (isotropyPairs G X Y)))
+    (hs : ∀ b, isotropyPairsProj G X Y (s b) = b) :
+    isotropyPairsSection (h.mapOfSection s hs) = s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L231">Source · L231 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eba2079153837165">
+<h3><a href="#d-eba2079153837165">TopComb.IsAdmissible.mapOfSection_isotropyPairsSection</a></h3>
+<pre class="source" tabindex="0"><code>theorem mapOfSection_isotropyPairsSection (f : EquivariantMap G X Y) :
+    h.mapOfSection (isotropyPairsSection f) (isotropyPairsProj_isotropyPairsSection f) = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L245">Source · L245 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94f29ea4f65bedbd">
+<h3><a href="#d-94f29ea4f65bedbd">TopComb.IsAdmissible.bijective_isotropyPairsSection</a></h3>
+<p>Equivariant maps are sections (tom Dieck, *Transformation Groups*, Proposition I.(7.2), first part). For an admissible pair <code>(X, Y)</code>, <code>f ↦ s_f</code> is a bijection from the equivariant maps <code>X → Y</code> onto the sections of <code>q : M(X, Y) → X / G</code>.</p><pre class="source" tabindex="0"><code>theorem bijective_isotropyPairsSection :
+    Bijective fun f : EquivariantMap G X Y =&gt;
+      (⟨isotropyPairsSection f, isotropyPairsProj_isotropyPairsSection f⟩ :
+        {s : C(orbitRel.Quotient G X, orbitRel.Quotient G (isotropyPairs G X Y)) //
+          ∀ b, isotropyPairsProj G X Y (s b) = b})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L252">Source · L252 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/TransformationGroupsTomDieck.lean#L370">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e4f7568965122463">
+<h3><a href="#d-e4f7568965122463">TopComb.IsAdmissible.equivariantHomotopic_iff</a></h3>
+<p>Equivariant homotopies are homotopies of sections (tom Dieck, *Transformation Groups*, Proposition I.(7.2), second part). For an admissible pair <code>(X, Y)</code>, two equivariant maps <code>f₀, f₁ : X → Y</code> are equivariantly homotopic exactly when the sections <code>s_{f₀}</code> and <code>s_{f₁}</code> of <code>q</code> are homotopic through sections of <code>q</code>.</p><pre class="source" tabindex="0"><code>theorem equivariantHomotopic_iff [TopologicalSpace G] [ContinuousConstSMul G X]
+    (f₀ f₁ : EquivariantMap G X Y) :
+    EquivariantHomotopic f₀ f₁ ↔
+      ContinuousMap.HomotopicWith (isotropyPairsSection f₀) (isotropyPairsSection f₁)
+        fun s =&gt; ∀ b, isotropyPairsProj G X Y (s b) = b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L268">Source · L268 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/TransformationGroupsTomDieck.lean#L378">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3384fcdb33e21a67">
+<h3><a href="#d-3384fcdb33e21a67">TopComb.isAdmissible_of_compactSpace</a></h3>
+<p>Compact groups give admissible pairs (tom Dieck, *Transformation Groups*, Proposition I.(7.3)). For a compact group <code>G</code> and Hausdorff <code>G</code>-spaces <code>X</code> and <code>Y</code>, the pair <code>(X, Y)</code> is admissible.</p><pre class="source" tabindex="0"><code>theorem isAdmissible_of_compactSpace [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+    [ContinuousSMul G X] [ContinuousSMul G Y] [T2Space X] [T2Space Y] : IsAdmissible G X Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L335">Source · L335 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/TransformationGroupsTomDieck.lean#L386">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-428176e02fe14dbb">
+<h3><a href="#d-428176e02fe14dbb">TopComb.mem_isotropyPairs_of_free</a></h3>
+<p>For a free action on <code>X</code>, <code>I(X, Y) = X × Y</code>.</p><pre class="source" tabindex="0"><code>theorem mem_isotropyPairs_of_free (hX : ∀ (g : G) (x : X), g • x = x → g = 1) (z : X × Y) :
+    z ∈ isotropyPairs G X Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L349">Source · L349 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3abab8cb4dcb1e43">
+<h3><a href="#d-3abab8cb4dcb1e43">TopComb.HasEquivariantCharts.isAdmissible</a></h3>
+<p>Principal bundles give admissible pairs (tom Dieck, *Transformation Groups*, Exercise I.(7.5).3, first part). If <code>X</code> is the total space of a principal <code>G</code>-bundle, every pair <code>(X, Y)</code> is admissible, and <code>I(X, Y) = X × Y</code>, so that <code>M(X, Y) = (X × Y) / G</code>.</p><pre class="source" tabindex="0"><code>theorem HasEquivariantCharts.isAdmissible [TopologicalSpace G] [IsTopologicalGroup G]
+    [ContinuousSMul G Y] {B : Type*} [TopologicalSpace B] {p : X → B}
+    (hp : HasEquivariantCharts G p) :
+    IsAdmissible G X Y ∧ ∀ z : X × Y, z ∈ isotropyPairs G X Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L357">Source · L357 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/TransformationGroupsTomDieck.lean#L394">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-47178563bb92ed50">
+<h3><a href="#d-47178563bb92ed50">TopComb.stabilizer_prod_of_trivial</a></h3>
+<pre class="source" tabindex="0"><code>theorem stabilizer_prod_of_trivial (hT : ∀ (g : G) (t : T), g • t = t) (x : X) (t : T) :
+    stabilizer G (x, t) = stabilizer G x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L396">Source · L396 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b737d4b73b9d4294">
+<h3><a href="#d-b737d4b73b9d4294">TopComb.isotropyPairsProdHomeomorph</a></h3>
+<p><code>I(X × T, Y) ≅ I(X, Y) × T</code> for a space <code>T</code> with trivial action.</p><pre class="source" tabindex="0"><code>def isotropyPairsProdHomeomorph (hT : ∀ (g : G) (t : T), g • t = t) :
+    isotropyPairs G (X × T) Y ≃ₜ isotropyPairs G X Y × T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L402">Source · L402 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b2b45ad29422086a">
+<h3><a href="#d-b2b45ad29422086a">TopComb.orbitSnd</a></h3>
+<p>The <code>T</code>-coordinate <code>(X × T) / G → T</code>.</p><pre class="source" tabindex="0"><code>def orbitSnd (hT : ∀ (g : G) (t : T), g • t = t) : C(orbitRel.Quotient G (X × T), T) :=
+  ⟨Quotient.lift (fun z : X × T =&gt; z.2) fun z z&#39; hzz&#39; =&gt; by
+      obtain ⟨g, rfl⟩ := mem_orbit_iff.1 (orbitRel_apply.1 hzz&#39;)
+      exact hT g z&#39;.2,
+    continuous_snd.quotient_lift _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L419">Source · L419 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3af8119bbc3719b">
+<h3><a href="#d-e3af8119bbc3719b">TopComb.orbitFst</a></h3>
+<p>The <code>X</code>-coordinate <code>(X × T) / G → X / G</code>.</p><pre class="source" tabindex="0"><code>def orbitFst : C(orbitRel.Quotient G (X × T), orbitRel.Quotient G X) :=
+  ⟨orbitSpaceMap Prod.fst fun _ _ =&gt; rfl, continuous_orbitSpaceMap continuous_fst _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L426">Source · L426 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eae68666f9cf27e8">
+<h3><a href="#d-eae68666f9cf27e8">TopComb.isotropyPairsQuotientProdHomeomorph</a></h3>
+<p>The space <code>M(X × T, Y)</code> (tom Dieck, *Transformation Groups*, Exercise I.(7.5).1, first part). For a space <code>T</code> with trivial action, <code>M(X × T, Y) ≅ M(X, Y) × T</code>; under this homeomorphism, <code>q : M(X × T, Y) → (X × T) / G</code> becomes <code>q × id</code> (<code>isotropyPairsProj_prod</code>).</p><pre class="source" tabindex="0"><code>def isotropyPairsQuotientProdHomeomorph (hT : ∀ (g : G) (t : T), g • t = t) :
+    orbitRel.Quotient G (isotropyPairs G (X × T) Y) ≃ₜ
+      orbitRel.Quotient G (isotropyPairs G X Y) × T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L432">Source · L432 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96fafde9d6982ff1">
+<h3><a href="#d-96fafde9d6982ff1">TopComb.isotropyPairsQuotientProdHomeomorph_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem isotropyPairsQuotientProdHomeomorph_mk (hT : ∀ (g : G) (t : T), g • t = t)
+    (w : isotropyPairs G (X × T) Y) :
+    isotropyPairsQuotientProdHomeomorph hT (Quotient.mk _ w) =
+      (Quotient.mk _ (isotropyPairsProdHomeomorph hT w).1, (w : (X × T) × Y).1.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L461">Source · L461 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-959899fa1cf98afc">
+<h3><a href="#d-959899fa1cf98afc">TopComb.isotropyPairsProj_prod</a></h3>
+<p>The map <code>q</code> of <code>(X × T, Y)</code> (tom Dieck, *Transformation Groups*, Exercise I.(7.5).1): under <code>M(X × T, Y) ≅ M(X, Y) × T</code> and <code>(X × T) / G → X / G × T</code>, the map <code>q</code> of <code>(X × T, Y)</code> is <code>q × id</code>.</p><pre class="source" tabindex="0"><code>theorem isotropyPairsProj_prod (hT : ∀ (g : G) (t : T), g • t = t)
+    (m : orbitRel.Quotient G (isotropyPairs G (X × T) Y)) :
+    orbitFst (isotropyPairsProj G (X × T) Y m) =
+        isotropyPairsProj G X Y (isotropyPairsQuotientProdHomeomorph hT m).1 ∧
+      orbitSnd hT (isotropyPairsProj G (X × T) Y m) =
+        (isotropyPairsQuotientProdHomeomorph hT m).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L470">Source · L470 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/TransformationGroupsTomDieck.lean#L408">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-131b110b65236d27">
+<h3><a href="#d-131b110b65236d27">TopComb.IsAdmissible.prod_trivial</a></h3>
+<p>Products with trivial <code>T</code> are admissible (tom Dieck, *Transformation Groups*, Exercise I.(7.5).1, second part). For a space <code>T</code> with trivial action, if <code>(X, Y)</code> is admissible, then so is <code>(X × T, Y)</code>.</p><pre class="source" tabindex="0"><code>theorem IsAdmissible.prod_trivial (h : IsAdmissible G X Y) (hT : ∀ (g : G) (t : T), g • t = t) :
+    IsAdmissible G (X × T) Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/TransformationGroups/AdmissiblePairs.lean#L482">Source · L482 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/TransformationGroupsTomDieck.lean#L401">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.Pullback/">TopComb.TransformationGroups.Pullback</a><a class="ref" href="../../modules/TopComb.TransformationGroups.PrincipalBundleMaps/">TopComb.TransformationGroups.PrincipalBundleMaps</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TomDieck.ChapterI.Section7/">TomDieck.ChapterI.Section7</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/91cffc8e465f71c598e307ce73aff00cf086fde5">91cffc8</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

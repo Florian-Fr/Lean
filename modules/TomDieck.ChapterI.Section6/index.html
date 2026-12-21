@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomDieck.ChapterI.Section6 · TopComb</title>
+<meta name="description" content="Lean module TomDieck.ChapterI.Section6 of the formalization of Transformation groups (tom Dieck). Chapter I, Section 6: families of subgroups. Definitions and the first statements of Section 6 of Chapter I of T. tom Dieck, *Transformation Groups* (pp. 46–47).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterI.Section6/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TomDieck.ChapterI.Section6">
+<meta property="og:description" content="Lean module TomDieck.ChapterI.Section6 of the formalization of Transformation groups (tom Dieck). Chapter I, Section 6: families of subgroups. Definitions and the first statements of Section 6 of Chapter I of T. tom Dieck, *Transformation Groups* (pp. 46–47).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterI.Section6/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TomDieck.ChapterI.Section6">
+<meta name="twitter:description" content="Lean module TomDieck.ChapterI.Section6 of the formalization of Transformation groups (tom Dieck). Chapter I, Section 6: families of subgroups. Definitions and the first statements of Section 6 of Chapter I of T. tom Dieck, *Transformation Groups* (pp. 46–47).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TomDieck/">TomDieck</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section6</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Transformation groups (tom Dieck) &nbsp; / &nbsp; Module</span>
+<h1>Chapter I, Section 6: families of subgroups</h1>
+
+<p>Definitions and the first statements of Section 6 of Chapter I of T. tom Dieck, *Transformation Groups* (pp. 46–47). A family <code>𝔉</code> is a set of closed subgroups of <code>G</code> closed under conjugation (<code>IsIsotropyFamily</code>); it is closed if it contains every closed subgroup containing one of its members, and open if it contains every closed subgroup of one of its members. For a <code>G</code>-space <code>X</code>, <code>X(𝔉) = {x | G_x ∈ 𝔉}</code> (6.1) is <code>familyPart 𝔉 X</code>. A tube about <code>x</code> (p. 46) is an open invariant <code>U ∋ x</code> with a <code>G</code>…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterI.Section6</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-7d957f0d025da167">
+<h3><a href="#d-7d957f0d025da167">TomDieck.IsIsotropyFamily</a></h3>
+<p>An isotropy family (p. 46): a set <code>𝔉</code> of closed subgroups of <code>G</code> with <code>K ∈ 𝔉</code> whenever <code>K</code> is conjugate to a member <code>H</code> of <code>𝔉</code> (<code>K = g⁻¹ H g</code>).</p><pre class="source" tabindex="0"><code>def IsIsotropyFamily (F : Set (Subgroup G)) : Prop :=
+  (∀ H ∈ F, IsClosed (H : Set G)) ∧
+    ∀ H ∈ F, ∀ (K : Subgroup G) (g : G), (∀ k, k ∈ K ↔ g * k * g⁻¹ ∈ H) → K ∈ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e791fb5156148cf">
+<h3><a href="#d-1e791fb5156148cf">TomDieck.IsClosedFamily</a></h3>
+<p>A closed family (p. 46): <code>H ∈ 𝔉</code> and <code>H ⊆ K</code> (closed) imply <code>K ∈ 𝔉</code>.</p><pre class="source" tabindex="0"><code>def IsClosedFamily (F : Set (Subgroup G)) : Prop :=
+  ∀ H ∈ F, ∀ K : Subgroup G, H ≤ K → IsClosed (K : Set G) → K ∈ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-263c3b178b783bad">
+<h3><a href="#d-263c3b178b783bad">TomDieck.IsOpenFamily</a></h3>
+<p>An open family (p. 46): <code>H ∈ 𝔉</code> and <code>K ⊆ H</code> (closed) imply <code>K ∈ 𝔉</code>.</p><pre class="source" tabindex="0"><code>def IsOpenFamily (F : Set (Subgroup G)) : Prop :=
+  ∀ H ∈ F, ∀ K : Subgroup G, K ≤ H → IsClosed (K : Set G) → K ∈ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ec7ad7d53a6d2e7">
+<h3><a href="#d-1ec7ad7d53a6d2e7">TomDieck.familyPart</a></h3>
+<p>Definition I.(6.1) (p. 46). <code>X(𝔉) = {x ∈ X | G_x ∈ 𝔉}</code>.</p><pre class="source" tabindex="0"><code>def familyPart (F : Set (Subgroup G)) : Set X :=
+  {x | stabilizer G x ∈ F}</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-1ec7ad7d53a6d2e7/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterI.lean#L507">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9b1cc1c261465de8">
+<h3><a href="#d-9b1cc1c261465de8">TomDieck.IsStronglyLocallyTrivial</a></h3>
+<p>A <code>G</code>-space is strongly locally trivial (p. 46) if every point <code>x</code> has a tube: an open invariant neighbourhood <code>U</code> with a <code>G</code>-map <code>U → G/G_x</code>.</p><pre class="source" tabindex="0"><code>def IsStronglyLocallyTrivial : Prop :=
+  ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ ∃ hU : ∀ (g : G), ∀ y ∈ U, g • y ∈ U,
+    ∃ f : U → G ⧸ stabilizer G x, Continuous f ∧
+      ∀ (g : G) (y : U), f ⟨g • (y : X), hU g y y.2⟩ = g • f y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2b4eaf0d5569acc">
+<h3><a href="#d-d2b4eaf0d5569acc">TomDieck.smul_mem_familyPart</a></h3>
+<p><code>X(𝔉)</code> is a <code>G</code>-subspace (p. 46).</p><pre class="source" tabindex="0"><code>theorem smul_mem_familyPart {F : Set (Subgroup G)} (hF : IsIsotropyFamily F) (g : G) {x : X}
+    (hx : x ∈ familyPart X F) : g • x ∈ familyPart X F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterI.lean#L514">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-12b9bac87a1e312b">
+<h3><a href="#d-12b9bac87a1e312b">TomDieck.isClosed_stabilizer_of_t2</a></h3>
+<pre class="source" tabindex="0"><code>theorem isClosed_stabilizer_of_t2 [IsTopologicalGroup G] [ContinuousSMul G X] [T2Space X]
+    (x : X) : IsClosed (stabilizer G x : Set G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterI.lean#L522">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-58761340435b9bfb">
+<h3><a href="#d-58761340435b9bfb">TomDieck.isOpen_familyPart</a></h3>
+<p>The open case of Proposition I.(6.2).</p><pre class="source" tabindex="0"><code>theorem isOpen_familyPart [IsTopologicalGroup G] [ContinuousSMul G X] [T2Space X]
+    (hX : IsStronglyLocallyTrivial G X) {F : Set (Subgroup G)}
+    (hconj : ∀ H ∈ F, ∀ (K : Subgroup G) (g : G), (∀ k, k ∈ K ↔ g * k * g⁻¹ ∈ H) → K ∈ F)
+    (hF : IsOpenFamily F) : IsOpen (familyPart X F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterI.lean#L530">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e0f26cce95302510">
+<h3><a href="#d-e0f26cce95302510">TomDieck.proposition_I_6_2</a></h3>
+<p>Proposition I.(6.2) (p. 46). Let <code>X</code> be a strongly locally trivial Hausdorff <code>G</code>-space and <code>𝔉</code> a family. If <code>𝔉</code> is closed, then <code>X(𝔉)</code> is closed; if <code>𝔉</code> is open, then <code>X(𝔉)</code> is open.</p><pre class="source" tabindex="0"><code>theorem proposition_I_6_2 [IsTopologicalGroup G] [ContinuousSMul G X] [T2Space X]
+    (hX : IsStronglyLocallyTrivial G X) {F : Set (Subgroup G)} (hF : IsIsotropyFamily F) :
+    (IsClosedFamily F → IsClosed (familyPart X F)) ∧
+      (IsOpenFamily F → IsOpen (familyPart X F))</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-e0f26cce95302510/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterI.lean#L538">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9096404b4b5fc14d">
+<h3><a href="#d-9096404b4b5fc14d">TomDieck.display_I_6_3</a></h3>
+<p>Display I.(6.3) (p. 46). A <code>G</code>-map <code>f : X → Y</code> between Hausdorff <code>G</code>-spaces maps <code>X(𝔉)</code> into <code>Y(𝔉)</code> for a closed family <code>𝔉</code>, and so induces a <code>G</code>-map <code>X(𝔉) → Y(𝔉)</code>.</p><pre class="source" tabindex="0"><code>theorem display_I_6_3 {Y : Type*} [TopologicalSpace Y] [MulAction G Y]
+    [IsTopologicalGroup G] [ContinuousSMul G Y] [T2Space Y] {F : Set (Subgroup G)}
+    (hF : IsClosedFamily F) (f : EquivariantMap G X Y) :
+    MapsTo f (familyPart X F) (familyPart Y F)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-9096404b4b5fc14d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterI.lean#L546">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0cfbd4ccc13f0f1b">
+<h3><a href="#d-0cfbd4ccc13f0f1b">TomDieck.lemma_I_6_12</a></h3>
+<p>Lemma I.(6.12) (pp. 48–49). Let <code>(t_b)</code> be a (locally finite) partition of unity on <code>Z</code> and, for a finite set <code>S</code> of indices, <code>U(S)</code> the set of points at which <code>t_i &gt; t_j</code> for all <code>i ∈ S</code> and <code>j ∉ S</code> (<code>TopComb.rankSet</code>). Then <code>U(S) ∩ U(T) = ∅</code> for <code>S ≠ T</code> with <code>|S| = |T|</code>, and the sets <code>U_n = ⋃_{|S| = n} U(S)</code>, <code>n = 1, 2, …</code>, form a numerable cover: there is a partition of unity <code>(v_n)</code> with <code>v_n⁻¹(]0, 1]) ⊆ U_n</code> and <code>v_0 = 0</code>. The <code>v_n</code> at a point depend only on the values of the <code>t_b</code> there (so they are <code>G</code>-functions when the <code>t_b</code> are).</p><pre class="source" tabindex="0"><code>theorem lemma_I_6_12 {B Z : Type*} [TopologicalSpace Z] (t : PartitionOfUnity B Z) :
+    (∀ S T : Finset B, S.card = T.card →
+        (TopComb.rankSet t S ∩ TopComb.rankSet t T).Nonempty → S = T) ∧
+      ∃ v : PartitionOfUnity ℕ Z,
+        (∀ n, Function.support (v n) ⊆ ⋃ (S : Finset B) (_ : S.card = n), TopComb.rankSet t S) ∧
+        (∀ z, v 0 z = 0) ∧ ∀ z z&#39; : Z, (∀ b, t b z = t b z&#39;) → ∀ n, v n z = v n z&#39;</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-0cfbd4ccc13f0f1b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterI.lean#L938">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f4e8396eec92027c">
+<h3><a href="#d-f4e8396eec92027c">TomDieck.definition_I_6_5</a></h3>
+<p>Definition I.(6.4), (6.5), the statement after them (p. 47). If <code>f : X → Y</code> is a <code>G</code>-map and <code>Y</code> is <code>𝔉</code>-numerable, then <code>X</code> is <code>𝔉</code>-numerable.</p><pre class="source" tabindex="0"><code>theorem definition_I_6_5 {𝔉 : Set (Subgroup G)} {X Y : Type u} [TopologicalSpace X] [MulAction G X]
+    [TopologicalSpace Y] [MulAction G Y] (hY : TopComb.IsFamilyNumerable 𝔉 Y) {f : X → Y}
+    (hfc : Continuous f) (hf : ∀ (g : G) (x : X), f (g • x) = g • f x) :
+    TopComb.IsFamilyNumerable 𝔉 X</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-f4e8396eec92027c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterI.lean#L954">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ce435c010376dd97">
+<h3><a href="#d-ce435c010376dd97">TomDieck.lemma_I_6_9</a></h3>
+<p>Lemma I.(6.9) (Dold, p. 48). Let <code>(π_j)</code> be a partition of unity on <code>X</code>, not necessarily point-finite: continuous <code>π_j ≥ 0</code> with <code>Σ_j π_j(x) = 1</code> for every <code>x</code>. There is a locally finite partition of unity <code>(ρ_j)</code> with <code>ρ_j⁻¹ ]0, 1] ⊆ π_j⁻¹ ]0, 1]</code> for all <code>j</code>; if the <code>π_j</code> are <code>G</code>-invariant, the <code>ρ_j</code> can be chosen <code>G</code>-invariant (the same <code>ρ</code> serves).</p><pre class="source" tabindex="0"><code>theorem lemma_I_6_9 {X J : Type*} [TopologicalSpace X] (π : J → C(X, ℝ)) (hπ0 : ∀ j x, 0 ≤ π j x)
+    (hπ1 : ∀ x, HasSum (fun j =&gt; π j x) 1) :
+    ∃ ρ : PartitionOfUnity J X, (∀ j x, ρ j x ≠ 0 → π j x ≠ 0) ∧
+      ∀ (H : Type*) [SMul H X], (∀ (j : J) (h : H) x, π j (h • x) = π j x) →
+        ∀ (j : J) (h : H) x, ρ j (h • x) = ρ j x</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-ce435c010376dd97/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterI/Section6.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterI.lean#L962">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Topology.Algebra.Group.Quotient</span><a class="ref" href="../../modules/PaperLib.Topology.BorsukUlam.EquivariantHomotopy/">PaperLib.Topology.BorsukUlam.EquivariantHomotopy</a><a class="ref" href="../../modules/TopComb.TransformationGroups.RankCovers/">TopComb.TransformationGroups.RankCovers</a><a class="ref" href="../../modules/TopComb.TransformationGroups.NumerableFamilies/">TopComb.TransformationGroups.NumerableFamilies</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TomDieck.ChapterI.Section7/">TomDieck.ChapterI.Section7</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/91cffc8e465f71c598e307ce73aff00cf086fde5">91cffc8</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

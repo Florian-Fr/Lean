@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomDieck.ChapterIII.Section6 · TopComb</title>
+<meta name="description" content="Lean module TomDieck.ChapterIII.Section6 of the formalization of Transformation groups (tom Dieck). Chapter III, Section 6: Euler characteristics, acyclic orbit spaces, path lifting. tom Dieck, *Transformation Groups*, III.6 (pp. 218–223).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterIII.Section6/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TomDieck.ChapterIII.Section6">
+<meta property="og:description" content="Lean module TomDieck.ChapterIII.Section6 of the formalization of Transformation groups (tom Dieck). Chapter III, Section 6: Euler characteristics, acyclic orbit spaces, path lifting. tom Dieck, *Transformation Groups*, III.6 (pp. 218–223).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterIII.Section6/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TomDieck.ChapterIII.Section6">
+<meta name="twitter:description" content="Lean module TomDieck.ChapterIII.Section6 of the formalization of Transformation groups (tom Dieck). Chapter III, Section 6: Euler characteristics, acyclic orbit spaces, path lifting. tom Dieck, *Transformation Groups*, III.6 (pp. 218–223).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TomDieck/">TomDieck</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section6</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Transformation groups (tom Dieck) &nbsp; / &nbsp; Module</span>
+<h1>Chapter III, Section 6: Euler characteristics, acyclic orbit spaces, path lifting</h1>
+
+<p>tom Dieck, *Transformation Groups*, III.6 (pp. 218–223): Theorem (6.7), the display (6.10), Lemma (6.11), Theorem (6.12), Theorem (6.13) and Corollary (6.14).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterIII.Section6</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterIII/Section6.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-880004e713337887">
+<h3><a href="#d-880004e713337887">TomDieck.theorem_III_6_7_i</a></h3>
+<p>Theorem (6.7)(i) (p. 220), <code>p ≠ 0</code>: for <code>G = ℤ/p</code> and <code>K = 𝔽_p</code>, if <code>dim_K ⊕ Hⁱ(X, A)</code> is finite, then the Euler characteristics of <code>(X^G, A^G)</code> and <code>(X/G, A/G)</code> are defined and <code>χ(X, A) + (p − 1) χ(X^G, A^G) = p χ(X/G, A/G)</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_III_6_7_i
+    (hfin : ∑&#39; j, rankENat (ZMod p)
+      (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} (ZMod p)) j) &lt; ⊤) :
+    ∑&#39; j, rankENat (ZMod p) (cohomology PUnit.{1} (fixedPoints G X) (Subtype.val ⁻¹&#39; A)
+        (Smith.fieldCoeff.{0, u} (ZMod p)) j) &lt; ⊤ ∧
+      ∑&#39; j, rankENat (ZMod p) (cohomology PUnit.{1} (orbitRel.Quotient G X)
+        (Quotient.mk (orbitRel G X) &#39;&#39; A) (Smith.fieldCoeff.{0, u} (ZMod p)) j) &lt; ⊤ ∧
+      gradedEulerChar (ZMod p)
+          (fun j =&gt; (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} (ZMod p)) j : Type u)) +
+          ((p : ℤ) - 1) * gradedEulerChar (ZMod p) (fun j =&gt;
+            (cohomology PUnit.{1} (fixedPoints G X) (Subtype.val ⁻¹&#39; A)
+              (Smith.fieldCoeff.{0, u} (ZMod p)) j : Type u)) =
+        (p : ℤ) * gradedEulerChar (ZMod p) (fun j =&gt; (cohomology PUnit.{1}
+          (orbitRel.Quotient G X) (Quotient.mk (orbitRel G X) &#39;&#39; A)
+            (Smith.fieldCoeff.{0, u} (ZMod p)) j : Type u))</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-880004e713337887/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterIII/Section6.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterIIISection6.lean#L15">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-820c60759da76a19">
+<h3><a href="#d-820c60759da76a19">TomDieck.theorem_III_6_7_ii</a></h3>
+<p>Theorem (6.7)(ii) (p. 220), <code>p = 0</code>: for <code>G = S¹</code> with finitely many orbit types and <code>K = ℚ</code>, if <code>H*(X, A; ℚ)</code> is finite-dimensional, then <code>χ(X, A) = χ(X^G, A^G)</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_III_6_7_ii {A : Set X} (hA : ∀ g : Circle, g • A ⊆ A) (hAc : IsClosed A)
+    (h : CohomologyFG X A (Smith.fieldCoeff.{0, u} ℚ)) :
+    gradedEulerChar ℚ (fun i =&gt; cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} ℚ) i) =
+      gradedEulerChar ℚ (fun i =&gt; cohomology PUnit.{1} (fixedPoints Circle X)
+        (Subtype.val ⁻¹&#39; A) (Smith.fieldCoeff.{0, u} ℚ) i)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-820c60759da76a19/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterIII/Section6.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterIIISection6.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ad1a9f142b320477">
+<h3><a href="#d-ad1a9f142b320477">TomDieck.display_III_6_10</a></h3>
+<p>Display (6.10) (p. 220): additivity of Euler characteristics along the long exact sequence <code>⋯ → bⁱ(M₁) → bⁱ(M₂) → bⁱ(M₃) → bⁱ⁺¹(M₁) → ⋯</code> of a short exact coefficient sequence. Stated for every long exact sequence <code>U⁰ → V⁰ → W⁰ → U¹ → ⋯</code> of <code>K</code>-vector spaces starting with an injection: if <code>χ(U)</code> and <code>χ(W)</code> are defined (finite total dimension), then <code>χ(V)</code> is defined and <code>χ(V) = χ(U) + χ(W)</code>.</p><pre class="source" tabindex="0"><code>theorem display_III_6_10 (f : ∀ i, U i →ₗ[K] V i) (g : ∀ i, V i →ₗ[K] W i)
+    (d : ∀ i, W i →ₗ[K] U (i + 1)) (hfg : ∀ i, Function.Exact (f i) (g i))
+    (hgd : ∀ i, Function.Exact (g i) (d i)) (hdf : ∀ i, Function.Exact (d i) (f (i + 1)))
+    (hf0 : Function.Injective (f 0)) (hU : GradedFG K U) (hW : GradedFG K W) :
+    GradedFG K V ∧ gradedEulerChar K V =
+      gradedEulerChar K U + gradedEulerChar K W</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-ad1a9f142b320477/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterIII/Section6.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterIIISection6.lean#L31">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-54d44c016ddd6f8a">
+<h3><a href="#d-54d44c016ddd6f8a">TomDieck.lemma_III_6_11</a></h3>
+<p>Lemma (6.11) (p. 220): the group ring <code>K[G]</code>, <code>K = 𝔽_p</code>, <code>G = ℤ/p</code>, has a filtration by <code>K[G]</code>-submodules <code>0 = M₀ ⊆ M₁ ⊆ ⋯ ⊆ M_p = K[G]</code> with <code>M_{i+1}/M_i ≅ K</code> the trivial module: <code>M_{i+1} = M_i + K v</code> with <code>v ∉ M_i</code> and <code>g v − v ∈ M_i</code>. The group ring is the regular representation <code>Representation.ofMulAction</code> on <code>MonoidAlgebra K G</code>.</p><pre class="source" tabindex="0"><code>theorem lemma_III_6_11 :
+    ∃ M : ℕ → Submodule (ZMod p) (MonoidAlgebra (ZMod p) (Multiplicative (ZMod p))),
+      IsTrivialFiltration
+        (Representation.ofMulAction (ZMod p) (Multiplicative (ZMod p)) (Multiplicative (ZMod p)))
+        ⊥ p M</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-54d44c016ddd6f8a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterIII/Section6.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterIIISection6.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4561a49575364da9">
+<h3><a href="#d-4561a49575364da9">TomDieck.theorem_III_6_12</a></h3>
+<p>Theorem (6.12) (p. 222): for a finite group <code>G</code> acting on a finite-dimensional <code>G</code>-complex <code>X</code> with <code>H̃*(X; ℤ) = 0</code>, also <code>H̃*(X/G; ℤ) = 0</code>. Here <code>X</code> is a finitistic paracompact Hausdorff space and <code>H̃*</code> is reduced integral Čech cohomology (<code>TopComb.Cech.IsAcyclic</code>: <code>X</code> is nonempty and <code>Ȟ*(pt) → Ȟ*(X)</code> is an isomorphism).</p><pre class="source" tabindex="0"><code>theorem theorem_III_6_12 {G : Type*} [Group G] [Finite G] {X : Type u} [TopologicalSpace X]
+    [T2Space X] [ParacompactSpace X] [MulAction G X] [ContinuousConstSMul G X]
+    (hX : Finitistic X) (hac : IsAcyclic X) : IsAcyclic (orbitRel.Quotient G X)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-4561a49575364da9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterIII/Section6.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterIIISection6.lean#L47">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-39763bb4fd953499">
+<h3><a href="#d-39763bb4fd953499">TomDieck.theorem_III_6_13</a></h3>
+<p>Theorem (6.13) (p. 222): for a compact Lie group <code>G</code> and a <code>G</code>-space <code>X</code>, every path <code>f : [0, 1] → X/G</code> lifts along the orbit map to a path <code>F : [0, 1] → X</code>. Stated for Hausdorff <code>X</code>; a compact Lie group is a compact group with <code>TopologicalGroup.IsFiniteDimRealLieGroup</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_III_6_13 (f : C(unitInterval, orbitRel.Quotient G X)) :
+    ∃ F : C(unitInterval, X), ∀ t, Quotient.mk (orbitRel G X) (F t) = f t</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-39763bb4fd953499/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterIII/Section6.lean#L164">Source · L164 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterIIISection6.lean#L55">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8648589221476fc1">
+<h3><a href="#d-8648589221476fc1">TomDieck.corollary_III_6_14</a></h3>
+<p>Corollary (6.14) (p. 222): if <code>X</code> is arcwise connected and some orbit is connected, then the orbit map induces a surjection <code>π₁(X) → π₁(X/G)</code>. Stated for Hausdorff <code>X</code>.</p><pre class="source" tabindex="0"><code>theorem corollary_III_6_14 [PathConnectedSpace X] (h : ∃ x : X, IsConnected (orbit G x))
+    (x : X) : Function.Surjective (FundamentalGroup.map (orbitMap G X) x)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-8648589221476fc1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/TomDieck/ChapterIII/Section6.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/books/transformation-groups/AuditChapterIIISection6.lean#L63">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2>Package</h2><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">Papers whose result tables name a declaration of this module.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (8)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.RepresentationTheory.Basic</span><a class="ref" href="../../modules/TopComb.Cech.Acyclic/">TopComb.Cech.Acyclic</a><a class="ref" href="../../modules/TopComb.Cech.FloydCircle/">TopComb.Cech.FloydCircle</a><a class="ref" href="../../modules/TopComb.Cech.FloydEuler/">TopComb.Cech.FloydEuler</a><a class="ref" href="../../modules/TopComb.Cech.GradedFinite/">TopComb.Cech.GradedFinite</a><a class="ref" href="../../modules/TopComb.GroupTheory.PGroupTrivialFiltration/">TopComb.GroupTheory.PGroupTrivialFiltration</a><a class="ref" href="../../modules/TopComb.TransformationGroups.OrbitFundamentalGroup/">TopComb.TransformationGroups.OrbitFundamentalGroup</a><a class="ref" href="../../modules/TopComb.TransformationGroups.PathLifting/">TopComb.TransformationGroups.PathLifting</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/91cffc8e465f71c598e307ce73aff00cf086fde5">91cffc8</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

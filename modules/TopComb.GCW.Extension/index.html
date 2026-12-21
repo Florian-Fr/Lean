@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GCW.Extension · TopComb</title>
+<meta name="description" content="Lean module TopComb.GCW.Extension of TopComb. Extending homotopies and lifts over relative G-CW complexes. T. tom Dieck, *Transformation Groups*, II(2.5), in a form general enough for cellular approximation (2.1) as well.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GCW.Extension/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GCW.Extension">
+<meta property="og:description" content="Lean module TopComb.GCW.Extension of TopComb. Extending homotopies and lifts over relative G-CW complexes. T. tom Dieck, *Transformation Groups*, II(2.5), in a form general enough for cellular approximation (2.1) as well.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GCW.Extension/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GCW.Extension">
+<meta name="twitter:description" content="Lean module TopComb.GCW.Extension of TopComb. Extending homotopies and lifts over relative G-CW complexes. T. tom Dieck, *Transformation Groups*, II(2.5), in a form general enough for cellular approximation (2.1) as well.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Extension</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Extending homotopies and lifts over relative <code>G</code>-CW complexes</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Cohomological index and obstruction theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>T. tom Dieck, *Transformation Groups*, II(2.5), in a form general enough for cellular approximation (2.1) as well. Let <code>f : Y → Z</code> be a <code>G</code>-map and <code>(C, D)</code> a relative <code>G</code>-complex. Given a <code>G</code>-homotopy <code>h</code> on <code>C × 0 ∪ D × I</code> with values in <code>Z</code> and a <code>G</code>-map <code>κ : D → Y</code> lifting its end through <code>f</code>, we extend <code>h</code> to a <code>G</code>-homotopy <code>H</code> on <code>C × I</code> and <code>κ</code> to a <code>G</code>-map <code>K</code> on <code>C</code> with <code>f ∘ K = H(·, 1)</code>, provided that for every <code>n</code>-cell <code>G/H_j × Dⁿ</code> the map <code>f^{H_j} : S_n^{H_j} → Z^{H_j}</code> has the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GCW.Extension</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Extension.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-76d7e0c8e3da2eb7">
+<h3><a href="#d-76d7e0c8e3da2eb7">TopComb.fixedRestrict</a></h3>
+<p>The map <code>f^K : S ∩ Y^K → Z^K</code> of fixed point sets induced by a <code>G</code>-map <code>f</code>.</p><pre class="source" tabindex="0"><code>def fixedRestrict (f : C(Y, Z)) (hfG : ∀ (g : G) y, f (g • y) = g • f y) (S : Set Y)
+    (K : Subgroup G) :
+    C(↥(S ∩ MulAction.fixedPoints K Y), ↥(MulAction.fixedPoints K Z)) :=
+  ⟨fun y ↦ ⟨f y, fun k ↦ by
+    change (k : G) • f y = f y
+    rw [← hfG]
+    exact congrArg f (y.2.2 k)⟩, (f.continuous.comp continuous_subtype_val).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Extension.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b331f4e1328a18c">
+<h3><a href="#d-9b331f4e1328a18c">TopComb.coe_fixedRestrict</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem coe_fixedRestrict (f : C(Y, Z)) (hfG : ∀ (g : G) y, f (g • y) = g • f y)
+    (S : Set Y) (K : Subgroup G) (y : ↥(S ∩ MulAction.fixedPoints K Y)) :
+    (fixedRestrict f hfG S K y : Z) = f y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Extension.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21f98e1fe332f970">
+<h3><a href="#d-21f98e1fe332f970">TopComb.GCellAttachment.exists_extend_lift</a></h3>
+<p>Extending a homotopy and a lift over one family of cells (the step of tom Dieck II(2.5)). Let <code>B</code> be obtained from the closed set <code>A</code> by attaching cells <code>G/H_j × Dⁿ</code>, and let <code>f : Y → Z</code> be a <code>G</code>-map such that each <code>f^{H_j} : S^{H_j} → Z^{H_j}</code> has the disk lifting property in dimension <code>n</code>. A <code>G</code>-homotopy <code>h</code> on <code>B × 0 ∪ A × I</code> and a <code>G</code>-map <code>κ : A → S</code> with <code>f ∘ κ = h(1, ·)</code> extend to a <code>G</code>-homotopy <code>H</code> on <code>B × I</code> and a <code>G</code>-map <code>K : B → S</code> with <code>f ∘ K = H(1, ·)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_extend_lift (hA : IsClosed A) (f : C(Y, Z))
+    (hfG : ∀ (g : G) y, f (g • y) = g • f y) {S : Set Y} (hS : ∀ (g : G), ∀ y ∈ S, g • y ∈ S)
+    (hdl : ∀ j, HasDiskLifting (fixedRestrict f hfG S (c.isotropy j)) n)
+    (h : I × X → Z) (hh : ContinuousOn h ({0} ×ˢ B ∪ univ ×ˢ A))
+    (hhG : ∀ (g : G) t x, (t, x) ∈ ({0} ×ˢ B ∪ univ ×ˢ A : Set (I × X)) →
+      h (t, g • x) = g • h (t, x))
+    (κ : X → Y) (hκ : ContinuousOn κ A) (hκG : ∀ (g : G), ∀ a ∈ A, κ (g • a) = g • κ a)
+    (hκS : ∀ a ∈ A, κ a ∈ S) (hfκ : ∀ a ∈ A, f (κ a) = h (1, a)) :
+    ∃ H : I × X → Z, ∃ K : X → Y, ContinuousOn H (univ ×ˢ B) ∧
+      (∀ (g : G) t, ∀ b ∈ B, H (t, g • b) = g • H (t, b)) ∧
+      (∀ p ∈ ({0} ×ˢ B ∪ univ ×ˢ A : Set (I × X)), H p = h p) ∧
+      ContinuousOn K B ∧ (∀ (g : G), ∀ b ∈ B, K (g • b) = g • K b) ∧ (∀ a ∈ A, K a = κ a) ∧
+      (∀ b ∈ B, K b ∈ S) ∧ ∀ b ∈ B, f (K b) = H (1, b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Extension.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4d4d6aa311af519">
+<h3><a href="#d-f4d4d6aa311af519">TopComb.RelGCWComplex.exists_extend_lift</a></h3>
+<p>Extending a homotopy and a lift over a relative <code>G</code>-complex (tom Dieck II(2.5), and the inductive step of (2.1)). Let <code>f : Y → Z</code> be a <code>G</code>-map and <code>S_0 ⊆ S_1 ⊆ ⋯</code> invariant subsets of <code>Y</code> such that for each <code>n</code>-cell <code>G/H_j × Dⁿ</code> of <code>(C, D)</code> the map <code>f^{H_j} : S_n^{H_j} → Z^{H_j}</code> has the disk lifting property in dimension <code>n</code>. A <code>G</code>-homotopy <code>h</code> on <code>C × 0 ∪ D × I</code> and a <code>G</code>-map <code>κ : D → S_0</code> with <code>f ∘ κ = h(1, ·)</code> extend to a <code>G</code>-homotopy <code>H</code> on <code>C × I</code> and a <code>G</code>-map <code>K : C → Y</code> with <code>K(X_n) ⊆ S_n</code> and <code>f ∘ K = H(1, ·)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_extend_lift (f : C(Y, Z)) (hfG : ∀ (g : G) y, f (g • y) = g • f y)
+    {S : ℕ → Set Y} (hSmono : Monotone S) (hS : ∀ n (g : G), ∀ y ∈ S n, g • y ∈ S n)
+    (hdl : ∀ n (j : K.cell n), HasDiskLifting (fixedRestrict f hfG (S n) (K.isotropy n j)) n)
+    (h : I × X → Z) (hh : ContinuousOn h ({0} ×ˢ C ∪ univ ×ˢ D))
+    (hhG : ∀ (g : G) t x, (t, x) ∈ ({0} ×ˢ C ∪ univ ×ˢ D : Set (I × X)) →
+      h (t, g • x) = g • h (t, x))
+    (κ : X → Y) (hκ : ContinuousOn κ D) (hκG : ∀ (g : G), ∀ a ∈ D, κ (g • a) = g • κ a)
+    (hκS : ∀ a ∈ D, κ a ∈ S 0) (hfκ : ∀ a ∈ D, f (κ a) = h (1, a)) :
+    ∃ H : I × X → Z, ∃ L : X → Y, ContinuousOn H (univ ×ˢ C) ∧
+      (∀ (g : G) t, ∀ x ∈ C, H (t, g • x) = g • H (t, x)) ∧
+      (∀ p ∈ ({0} ×ˢ C ∪ univ ×ˢ D : Set (I × X)), H p = h p) ∧
+      ContinuousOn L C ∧ (∀ (g : G), ∀ x ∈ C, L (g • x) = g • L x) ∧ (∀ a ∈ D, L a = κ a) ∧
+      (∀ n, ∀ x ∈ K.skeletonLT (n + 1), L x ∈ S n) ∧ ∀ x ∈ C, f (L x) = H (1, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Extension.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/GCW.lean#L388">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.GCW.Colimit/">TopComb.GCW.Colimit</a><a class="ref" href="../../modules/TopComb.GCW.Lifting/">TopComb.GCW.Lifting</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GCW.Whitehead/">TopComb.GCW.Whitehead</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/91cffc8e465f71c598e307ce73aff00cf086fde5">91cffc8</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.HW.FKTScaffold · TopComb</title>
+<meta name="description" content="Lean module TopComb.HW.FKTScaffold of TopComb. Step B of Weber&#39;s theorem: the induction over simplices (W0). Weber&#39;s §6 (C. Weber, Comment.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.HW.FKTScaffold/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.HW.FKTScaffold">
+<meta property="og:description" content="Lean module TopComb.HW.FKTScaffold of TopComb. Step B of Weber&#39;s theorem: the induction over simplices (W0). Weber&#39;s §6 (C. Weber, Comment.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.HW.FKTScaffold/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.HW.FKTScaffold">
+<meta name="twitter:description" content="Lean module TopComb.HW.FKTScaffold of TopComb. Step B of Weber&#39;s theorem: the induction over simplices (W0). Weber&#39;s §6 (C. Weber, Comment.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FKTScaffold</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Step B of Weber's theorem: the induction over simplices (W0)</h1>
+<div class="chips"><a href="../../topics/pl-topology/" class="method">Combinatorial and PL topology</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>Weber's §6 (C. Weber, Comment. Math. Helv. 42 (1967) 1–27) proves Step B (<code>FKTStmt</code>) by adding the simplices of <code>K</code> in order of increasing dimension, keeping the union <code>|L|</code> of the earlier ones embedded. For a new simplex <code>σ</code>, the simplices <code>τ</code> of <code>L</code> are treated in a fixed order: if <code>τ</code> is the first one with <code>f(σ) ∩ f(τ) ≠ f(σ ∩ τ)</code>, Weber's Prop. 7 changes <code>f</code> so that the first such simplex comes later.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.HW.FKTScaffold</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9fcf267002a6fea0">
+<h3><a href="#d-9fcf267002a6fea0">TopComb.HW.Clean</a></h3>
+<p><code>σ</code> and <code>τ</code> meet cleanly under <code>f</code>: <code>f(σ) ∩ f(τ) ⊆ f(σ ∩ τ)</code>.</p><pre class="source" tabindex="0"><code>def Clean (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (σ τ : Finset (Fin (N + 1))) : Prop :=
+  f &#39;&#39; face σ ∩ f &#39;&#39; face τ ⊆ f &#39;&#39; face (σ ∩ τ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1399eb45b71eabfd">
+<h3><a href="#d-1399eb45b71eabfd">TopComb.HW.WInv</a></h3>
+<p>Weber's invariant for Step B: <code>f</code> is PL on <code>|K|</code>, nondegenerate (injective on every face) and an almost embedding (disjoint faces have disjoint images).</p><pre class="source" tabindex="0"><code>def WInv (K : Cx N) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) : Prop :=
+  IsPLOn K f ∧ (∀ σ ∈ K.faces, InjOn f (face σ)) ∧
+    ∀ σ ∈ K.faces, ∀ τ ∈ K.faces, Disjoint σ τ → Disjoint (f &#39;&#39; face σ) (f &#39;&#39; face τ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37e3b931be005e4f">
+<h3><a href="#d-37e3b931be005e4f">TopComb.HW.spaceOf</a></h3>
+<p>The union of the closed faces in <code>S</code>.</p><pre class="source" tabindex="0"><code>def spaceOf (S : Set (Finset (Fin (N + 1)))) : Set (Fin (N + 1) → ℝ) :=
+  ⋃ τ ∈ S, face τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71ee8cbc3b8705a0">
+<h3><a href="#d-71ee8cbc3b8705a0">TopComb.HW.injOn_union_of_clean</a></h3>
+<p>R1. If <code>f</code> is injective on <code>|L|</code> and on <code>σ</code>, and <code>σ</code> meets every face of <code>L</code> cleanly, then <code>f</code> is injective on <code>|L| ∪ σ</code>.</p><pre class="source" tabindex="0"><code>theorem injOn_union_of_clean {S : Set (Finset (Fin (N + 1)))} {σ : Finset (Fin (N + 1))}
+    {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (hσ : InjOn f (face σ)) (hS : InjOn f (spaceOf S))
+    (hc : ∀ τ ∈ S, Clean f σ τ) : InjOn f (spaceOf S ∪ face σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/HWM4b.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eddf05787f1c7e22">
+<h3><a href="#d-eddf05787f1c7e22">TopComb.HW.WeberProp7Stmt</a></h3>
+<p>Weber's Prop. 7 (one step of Step B, [We67, §6]). Let <code>K</code> be a complex of dimension <code>≤ n</code>, <code>S</code> the faces of a subcomplex <code>L</code> that contains all faces of <code>K</code> of smaller cardinality than a face <code>σ ∉ S</code> (so <code>L ∪ {σ}</code> is a subcomplex), and <code>rank</code> an order of the faces of <code>L</code> (injective, increasing along proper inclusion). Let <code>f</code> satisfy Weber's invariant and be injective on <code>|L|</code>, and let <code>τ ∈ S</code> be the first face, in the order <code>rank</code>, that does not meet <code>σ</code> cleanly. Then <code>f</code> can be changed, keeping the invariant and the injectivity on <code>|L|</code>, so that every face of rank at most <code>rank τ</code> meets <code>σ</code> cleanly.</p><pre class="source" tabindex="0"><code>def WeberProp7Stmt (n d : ℕ) : Prop :=
+  ∀ (N : ℕ) (K : Cx N), (∀ τ ∈ K.faces, #τ ≤ n + 1) →
+  ∀ (S : Set (Finset (Fin (N + 1)))) (σ : Finset (Fin (N + 1))), S ⊆ K.faces → σ ∈ K.faces →
+    σ ∉ S → (∀ τ ∈ K.faces, #τ &lt; #σ → τ ∈ S) → (∀ τ ∈ S, ∀ τ&#39; ⊆ τ, τ&#39;.Nonempty → τ&#39; ∈ S) →
+  ∀ rank : Finset (Fin (N + 1)) → ℕ, InjOn rank S →
+    (∀ τ ∈ S, ∀ τ&#39; ∈ S, τ&#39; ⊂ τ → rank τ&#39; &lt; rank τ) →
+  ∀ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, WInv K f → InjOn f (spaceOf S) →
+  ∀ τ ∈ S, ¬ Clean f σ τ → (∀ τ&#39; ∈ S, rank τ&#39; &lt; rank τ → Clean f σ τ&#39;) →
+    ∃ f&#39; : (Fin (N + 1) → ℝ) → Fin d → ℝ, WInv K f&#39; ∧ InjOn f&#39; (spaceOf S) ∧
+      ∀ τ&#39; ∈ S, rank τ&#39; ≤ rank τ → Clean f&#39; σ τ&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0f5f1b3b6388382">
+<h3><a href="#d-f0f5f1b3b6388382">TopComb.HW.WeberAddStmt</a></h3>
+<p>Adding one simplex (Weber's induction step). With <code>S</code> and <code>σ</code> as in <code>WeberProp7Stmt</code>, a map with Weber's invariant, injective on <code>|L|</code>, can be changed to one injective on <code>|L| ∪ σ</code>.</p><pre class="source" tabindex="0"><code>def WeberAddStmt (n d : ℕ) : Prop :=
+  ∀ (N : ℕ) (K : Cx N), (∀ τ ∈ K.faces, #τ ≤ n + 1) →
+  ∀ (S : Set (Finset (Fin (N + 1)))) (σ : Finset (Fin (N + 1))), S ⊆ K.faces → σ ∈ K.faces →
+    σ ∉ S → (∀ τ ∈ K.faces, #τ &lt; #σ → τ ∈ S) → (∀ τ ∈ S, ∀ τ&#39; ⊆ τ, τ&#39;.Nonempty → τ&#39; ∈ S) →
+  ∀ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, WInv K f → InjOn f (spaceOf S) →
+    ∃ f&#39; : (Fin (N + 1) → ℝ) → Fin d → ℝ, WInv K f&#39; ∧ InjOn f&#39; (spaceOf S ∪ face σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93216ca2be750c5e">
+<h3><a href="#d-93216ca2be750c5e">TopComb.HW.cardRank</a></h3>
+<p>A rank of the finsets of <code>Fin (N + 1)</code>, increasing with the cardinality and injective.</p><pre class="source" tabindex="0"><code>def cardRank (τ : Finset (Fin (N + 1))) : ℕ :=
+  #τ * Fintype.card (Finset (Fin (N + 1))) + (Fintype.equivFin (Finset (Fin (N + 1))) τ : ℕ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa336dbb17ef7b1e">
+<h3><a href="#d-aa336dbb17ef7b1e">TopComb.HW.cardRank_lt_of_card_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem cardRank_lt_of_card_lt {τ τ&#39; : Finset (Fin (N + 1))} (h : #τ&#39; &lt; #τ) :
+    cardRank τ&#39; &lt; cardRank τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-66b565a66020fecb">
+<h3><a href="#d-66b565a66020fecb">TopComb.HW.cardRank_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem cardRank_injective : Function.Injective (cardRank (N := N))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1d58c6435827f88">
+<h3><a href="#d-c1d58c6435827f88">TopComb.HW.cardRank_lt_bound</a></h3>
+<pre class="source" tabindex="0"><code>theorem cardRank_lt_bound (τ : Finset (Fin (N + 1))) :
+    cardRank τ &lt; (N + 2) * Fintype.card (Finset (Fin (N + 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a13fefb790eb6b8">
+<h3><a href="#d-6a13fefb790eb6b8">TopComb.HW.weberAdd_of_prop7</a></h3>
+<p>Prop. 7 gives the addition of one simplex.</p><pre class="source" tabindex="0"><code>theorem weberAdd_of_prop7 {n d : ℕ} (h7 : WeberProp7Stmt n d) : WeberAddStmt n d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L140">Source · L140 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/HWM4b.lean#L58">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3a7cb89b8baa2782">
+<h3><a href="#d-3a7cb89b8baa2782">TopComb.HW.exists_plEmb_of_weberAdd</a></h3>
+<p>Step B from the addition step. The conclusion of <code>FKTStmt n d</code> follows from <code>WeberAddStmt n d</code>: add the faces of <code>K</code> in order of increasing cardinality.</p><pre class="source" tabindex="0"><code>theorem exists_plEmb_of_weberAdd {n d : ℕ} (hadd : WeberAddStmt n d) {N : ℕ} (K : Cx N)
+    (hK : ∀ τ ∈ K.faces, #τ ≤ n + 1) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hfPL : IsPLOn K f)
+    (hnd : ∀ σ ∈ K.faces, InjOn f (face σ))
+    (hae : ∀ σ ∈ K.faces, ∀ τ ∈ K.faces, Disjoint σ τ → Disjoint (f &#39;&#39; face σ) (f &#39;&#39; face τ)) :
+    ∃ f&#39; : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsPLOn K f&#39; ∧ InjOn f&#39; K.space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/HWM4b.lean#L63">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-82ed61ec7fd1ca9a">
+<h3><a href="#d-82ed61ec7fd1ca9a">TopComb.HW.exists_plEmb_of_prop7</a></h3>
+<p>Step B from Weber's Prop. 7. The conclusion of <code>FKTStmt n d</code> follows from <code>WeberProp7Stmt n d</code>.</p><pre class="source" tabindex="0"><code>theorem exists_plEmb_of_prop7 {n d : ℕ} (h7 : WeberProp7Stmt n d) {N : ℕ} (K : Cx N)
+    (hK : ∀ τ ∈ K.faces, #τ ≤ n + 1) (f : (Fin (N + 1) → ℝ) → Fin d → ℝ) (hfPL : IsPLOn K f)
+    (hnd : ∀ σ ∈ K.faces, InjOn f (face σ))
+    (hae : ∀ σ ∈ K.faces, ∀ τ ∈ K.faces, Disjoint σ τ → Disjoint (f &#39;&#39; face σ) (f &#39;&#39; face τ)) :
+    ∃ f&#39; : (Fin (N + 1) → ℝ) → Fin d → ℝ, IsPLOn K f&#39; ∧ InjOn f&#39; K.space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L236">Source · L236 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/HWM4b.lean#L70">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-90dd261bae523cac">
+<h3><a href="#d-90dd261bae523cac">TopComb.HW.mem_openFace_of_double</a></h3>
+<p>Clean faces (Weber, §6): under the hypotheses of <code>WeberProp7Stmt</code> (<code>τ</code> the first face of <code>L</code> in the order <code>rank</code> that meets <code>σ</code> badly), every double pair <code>x ∈ σ</code>, <code>y ∈ τ</code>, <code>x ≠ y</code>, <code>f x = f y</code>, lies in the open faces, and <code>σ ∩ τ ≠ ∅</code>. So the double set of <code>(σ, τ)</code> accumulates only on the common face.</p><pre class="source" tabindex="0"><code>theorem mem_openFace_of_double {K : Cx N} {S : Set (Finset (Fin (N + 1)))}
+    {σ τ : Finset (Fin (N + 1))} (hSK : S ⊆ K.faces) (hσK : σ ∈ K.faces) (hσS : σ ∉ S)
+    (hlow : ∀ τ ∈ K.faces, #τ &lt; #σ → τ ∈ S) (hdown : ∀ τ ∈ S, ∀ τ&#39; ⊆ τ, τ&#39;.Nonempty → τ&#39; ∈ S)
+    {rank : Finset (Fin (N + 1)) → ℕ} (hmono : ∀ τ ∈ S, ∀ τ&#39; ∈ S, τ&#39; ⊂ τ → rank τ&#39; &lt; rank τ)
+    {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (hf : WInv K f) (hfS : InjOn f (spaceOf S))
+    (hτS : τ ∈ S) (hfirst : ∀ τ&#39; ∈ S, rank τ&#39; &lt; rank τ → Clean f σ τ&#39;)
+    {x y : Fin (N + 1) → ℝ} (hx : x ∈ face σ) (hy : y ∈ face τ) (hxy : f x = f y) (hne : x ≠ y) :
+    x ∈ openFace σ ∧ y ∈ openFace τ ∧ (σ ∩ τ).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/HW/FKTScaffold.lean#L250">Source · L250 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/HWM4b.lean#L75">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../papers/2511.07636/">Quantifying discontinuity</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.HW.FKTGeneric/">TopComb.HW.FKTGeneric</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.HW.FKTConeNbhd/">TopComb.HW.FKTConeNbhd</a><a class="ref" href="../../modules/TopComb.HW.SBGenPosSit/">TopComb.HW.SBGenPosSit</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/91cffc8e465f71c598e307ce73aff00cf086fde5">91cffc8</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

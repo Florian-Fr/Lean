@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GCW.Obstruction · TopComb</title>
+<meta name="description" content="Lean module TopComb.GCW.Obstruction of TopComb. The obstruction cocycle of an equivariant map on a skeleton. T. tom Dieck, *Transformation Groups*, II(3.11), (3.12), for a discrete group G, in the homological form: for a relative G-complex (X, A) …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GCW.Obstruction/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GCW.Obstruction">
+<meta property="og:description" content="Lean module TopComb.GCW.Obstruction of TopComb. The obstruction cocycle of an equivariant map on a skeleton. T. tom Dieck, *Transformation Groups*, II(3.11), (3.12), for a discrete group G, in the homological form: for a relative G-complex (X, A) …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GCW.Obstruction/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GCW.Obstruction">
+<meta name="twitter:description" content="Lean module TopComb.GCW.Obstruction of TopComb. The obstruction cocycle of an equivariant map on a skeleton. T. tom Dieck, *Transformation Groups*, II(3.11), (3.12), for a discrete group G, in the homological form: for a relative G-complex (X, A) …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Obstruction</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The obstruction cocycle of an equivariant map on a skeleton</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Cohomological index and obstruction theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>T. tom Dieck, *Transformation Groups*, II(3.11), (3.12), for a discrete group <code>G</code>, in the homological form: for a relative <code>G</code>-complex <code>(X, A)</code> and a <code>G</code>-map <code>h : Xₙ → Y</code> the obstruction cochain is the composite <code>c^{n+1}(h) = h_* ∘ ∂ : Hₙ₊₁(Xₙ₊₁, Xₙ) → Hₙ(Xₙ) → Hₙ(Y)</code>, an equivariant cochain with values in the representation <code>Hₙ(Y; R)</code> (<code>TopComb.RelGCWComplex.obstructionCochain</code>). For an <code>(n − 1)</code>-connected <code>n</code>-simple <code>Y</code> the Hurewicz isomorphism identifies <code>Hₙ(Y; ℤ)</code> with the book's…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GCW.Obstruction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-78e826a9dee33cda">
+<h3><a href="#d-78e826a9dee33cda">TopComb.smulTop</a></h3>
+<p>Translation by <code>g</code> on <code>Y</code>.</p><pre class="source" tabindex="0"><code>def smulTop (g : G) : TopCat.of Y ⟶ TopCat.of Y :=
+  TopCat.ofHom ⟨fun y ↦ g • y, continuous_const_smul g⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e956977ad0720290">
+<h3><a href="#d-e956977ad0720290">TopComb.homologyRep</a></h3>
+<p>The singular homology <code>Hₙ(Y; R)</code> of a <code>G</code>-space, as a representation of <code>G</code>.</p><pre class="source" tabindex="0"><code>def homologyRep (n : ℕ) : Rep R G :=
+  Rep.of (X := ((TopCat.toSSet.obj (TopCat.of Y)).homology (ModuleCat.of R R) n : ModuleCat R))
+    { toFun g := (SSet.homologyMap (TopCat.toSSet.map (smulTop G Y g)) (ModuleCat.of R R) n).hom
+      map_one&#39; := by
+        have : smulTop G Y 1 = 𝟙 _ := by
+          ext y
+          exact one_smul G y
+        rw [this, CategoryTheory.Functor.map_id, SSet.homologyMap_id]
+        rfl
+      map_mul&#39; g h := by
+        have : smulTop G Y (g * h) = smulTop G Y h ≫ smulTop G Y g := by
+          ext y
+          exact mul_smul g h y
+        rw [this, CategoryTheory.Functor.map_comp, SSet.homologyMap_comp]
+        rfl }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2db526dbfd026242">
+<h3><a href="#d-2db526dbfd026242">TopComb.homologyRep_ρ</a></h3>
+<pre class="source" tabindex="0"><code>theorem homologyRep_ρ (n : ℕ) (g : G) :
+    (homologyRep G R Y n).ρ g =
+      (SSet.homologyMap (TopCat.toSSet.map (smulTop G Y g)) (ModuleCat.of R R) n).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb9570315a35c9ee">
+<h3><a href="#d-fb9570315a35c9ee">TopComb.RelGCWComplex.SkeletonGMap</a></h3>
+<p>An equivariant map <code>h : Xₙ → Y</code> on the <code>n</code>-skeleton <code>Xₙ = skeletonLT (n + 1)</code>.</p><pre class="source" tabindex="0"><code>structure SkeletonGMap (n : ℕ) where
+   
+  toFun : C(K.skeletonLT (n + 1), Y)
+  map_smul : ∀ (g : G) (x : K.skeletonLT (n + 1)),
+    toFun ⟨g • (x : X), K.smul_mem_skeletonLT g x.2⟩ = g • toFun x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd0074377c44c655">
+<h3><a href="#d-cd0074377c44c655">TopComb.RelGCWComplex.SkeletonGMap.top</a></h3>
+<p>The map <code>h</code> on the classical <code>n</code>-skeleton, as a morphism of <code>TopCat</code>.</p><pre class="source" tabindex="0"><code>def SkeletonGMap.top {n : ℕ} (h : SkeletonGMap K (Y := Y) n) :
+    letI := K.toRelCWComplex
+    TauCeti.skeletonObj C (n + 1) ⟶ TopCat.of Y :=
+  letI := K.toRelCWComplex
+  TopCat.ofHom (h.toFun.comp ⟨Set.inclusion (by
+    rw [show ((n + 1 : ℕ) : ℕ∞) = ((n + 1 : ℕ) : ℕ∞) from rfl,
+      K.coe_skeletonLT_toRelCWComplex (n + 1)]), continuous_inclusion _⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a07e22c54c486ef3">
+<h3><a href="#d-a07e22c54c486ef3">TopComb.RelGCWComplex.SkeletonGMap.top_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem SkeletonGMap.top_apply {n : ℕ} (h : SkeletonGMap K (Y := Y) n) (x) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83b51eef61a08895">
+<h3><a href="#d-83b51eef61a08895">TopComb.RelGCWComplex.SkeletonGMap.skeletonMap_comp_top</a></h3>
+<p>Translation commutes with <code>h</code>, as morphisms of <code>TopCat</code> on the classical skeleton.</p><pre class="source" tabindex="0"><code>theorem SkeletonGMap.skeletonMap_comp_top {n : ℕ} (h : SkeletonGMap K (Y := Y) n) (g : G) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d9ad6ece5f630bb">
+<h3><a href="#d-5d9ad6ece5f630bb">TopComb.RelGCWComplex.obstructionCochain</a></h3>
+<p>tom Dieck II(3.11). The obstruction cochain <code>c^{n+1}(h) : Hₙ₊₁(Xₙ₊₁, Xₙ) → Hₙ(Y)</code>, <code>h_* ∘ ∂</code>, as a morphism of representations.</p><pre class="source" tabindex="0"><code>def obstructionCochain {n : ℕ} (h : SkeletonGMap K (Y := Y) n) :
+    (K.cellularChains R).X (n + 1) ⟶ homologyRep G R Y n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-666396901ce6d323">
+<h3><a href="#d-666396901ce6d323">TopComb.RelGCWComplex.obstructionCochain_hom</a></h3>
+<pre class="source" tabindex="0"><code>theorem obstructionCochain_hom {n : ℕ} (h : SkeletonGMap K (Y := Y) n) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf86278a48845080">
+<h3><a href="#d-cf86278a48845080">TopComb.RelGCWComplex.obstructionCochain_basis</a></h3>
+<p>tom Dieck II(3.11), cellular description. On the basis vector of an ordinary <code>(n + 1)</code>-cell, the obstruction cochain is the image of the generator of <code>Hₙ(Sⁿ)</code> under the attaching map of the cell followed by <code>h</code>.</p><pre class="source" tabindex="0"><code>theorem obstructionCochain_basis {n : ℕ} (h : SkeletonGMap K (Y := Y) n)
+    (i : K.OrdCell (n + 1)) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L155">Source · L155 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/GCW.lean#L529">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7639d87d469488c3">
+<h3><a href="#d-7639d87d469488c3">TopComb.RelGCWComplex.obstructionCochain_isCocycle</a></h3>
+<p>tom Dieck II(3.12). The obstruction cochain is a cocycle: <code>c^{n+1}(h) ∘ d = 0</code>.</p><pre class="source" tabindex="0"><code>theorem obstructionCochain_isCocycle {n : ℕ} (h : SkeletonGMap K (Y := Y) n) :
+    (K.cellularChains R).d (n + 2) (n + 1) ≫ K.obstructionCochain R h = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L173">Source · L173 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/GCW.lean#L509">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b99c3c19381368a8">
+<h3><a href="#d-b99c3c19381368a8">TopComb.RelGCWComplex.obstructionCochain_mem_cycles</a></h3>
+<p>tom Dieck II(3.12), as a statement about the cochain complex <code>C_G(X, A; Hₙ Y)</code>: the obstruction cochain is a cocycle.</p><pre class="source" tabindex="0"><code>theorem obstructionCochain_mem_cycles {n : ℕ} (h : SkeletonGMap K (Y := Y) n) :
+    (K.cellularCochains R (homologyRep G R Y n)).d (n + 1) (n + 2)
+      (K.obstructionCochain R h) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1984047f44226da5">
+<h3><a href="#d-1984047f44226da5">TopComb.RelGCWComplex.obstructionCochain_eq_zero_of_extends</a></h3>
+<p>tom Dieck II(3.11), the easy half of exactness: if <code>h</code> is the restriction of a map <code>h' : Xₙ₊₁ → Y</code>, then <code>c^{n+1}(h) = 0</code>.</p><pre class="source" tabindex="0"><code>theorem obstructionCochain_eq_zero_of_extends {n : ℕ} (h : SkeletonGMap K (Y := Y) n)
+    (h&#39; : C(K.skeletonLT (n + 2), Y))
+    (hext : ∀ x : K.skeletonLT (n + 1),
+      h&#39; ⟨x.1, K.skeletonLT_subset_succ (n + 1) x.2⟩ = h.toFun x) :
+    K.obstructionCochain R h = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L197">Source · L197 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/GCW.lean#L519">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ac8e56fb19981192">
+<h3><a href="#d-ac8e56fb19981192">TopComb.RelGCWComplex.SkeletonGMap.postcomp</a></h3>
+<p>The composite of an equivariant map on the <code>n</code>-skeleton with a <code>G</code>-map <code>k : Y → Y'</code>.</p><pre class="source" tabindex="0"><code>def SkeletonGMap.postcomp {Y&#39; : Type u} [TopologicalSpace Y&#39;] [MulAction G Y&#39;] {n : ℕ}
+    (h : SkeletonGMap K (Y := Y) n) (k : C(Y, Y&#39;)) (hk : ∀ (g : G) y, k (g • y) = g • k y) :
+    SkeletonGMap K (Y := Y&#39;) n :=
+  ⟨k.comp h.toFun, fun g x ↦ by simp [h.map_smul, hk]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1195dcbd8e1526dd">
+<h3><a href="#d-1195dcbd8e1526dd">TopComb.RelGCWComplex.obstructionCochain_comp</a></h3>
+<p>tom Dieck p. 116, naturality in <code>Y</code>: for a <code>G</code>-map <code>k : Y → Y'</code>, <code>c^{n+1}(k h) = k_* c^{n+1}(h)</code>.</p><pre class="source" tabindex="0"><code>theorem obstructionCochain_comp {Y&#39; : Type u} [TopologicalSpace Y&#39;] [MulAction G Y&#39;]
+    [ContinuousConstSMul G Y&#39;] {n : ℕ} (h : SkeletonGMap K (Y := Y) n) (k : C(Y, Y&#39;))
+    (hk : ∀ (g : G) y, k (g • y) = g • k y) :
+    (K.obstructionCochain R (SkeletonGMap.postcomp K h k hk)).hom.toLinearMap =
+      (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom k)) (ModuleCat.of R R) n).hom ∘ₗ
+        (K.obstructionCochain R h).hom.toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Obstruction.lean#L231">Source · L231 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.GCW.CellularChains/">TopComb.GCW.CellularChains</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TomDieck.ChapterII.Section3/">TomDieck.ChapterII.Section3</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/91cffc8e465f71c598e307ce73aff00cf086fde5">91cffc8</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

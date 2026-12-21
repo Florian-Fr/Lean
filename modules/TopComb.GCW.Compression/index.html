@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GCW.Compression · TopComb</title>
+<meta name="description" content="Lean module TopComb.GCW.Compression of TopComb. Compressing maps of disks into skeleta of fixed point sets. T. tom Dieck, *Transformation Groups*, II(2.4): for a relative G-complex (Y, B) and a closed subgroup H, the pair (Y^H, Y_n^H) is n-connected ( …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GCW.Compression/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GCW.Compression">
+<meta property="og:description" content="Lean module TopComb.GCW.Compression of TopComb. Compressing maps of disks into skeleta of fixed point sets. T. tom Dieck, *Transformation Groups*, II(2.4): for a relative G-complex (Y, B) and a closed subgroup H, the pair (Y^H, Y_n^H) is n-connected ( …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GCW.Compression/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GCW.Compression">
+<meta name="twitter:description" content="Lean module TopComb.GCW.Compression of TopComb. Compressing maps of disks into skeleta of fixed point sets. T. tom Dieck, *Transformation Groups*, II(2.4): for a relative G-complex (Y, B) and a closed subgroup H, the pair (Y^H, Y_n^H) is n-connected ( …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Compression</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Compressing maps of disks into skeleta of fixed point sets</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Cohomological index and obstruction theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>T. tom Dieck, *Transformation Groups*, II(2.4): for a relative <code>G</code>-complex <code>(Y, B)</code> and a closed subgroup <code>H</code>, the pair <code>(Y^H, Y_n^H)</code> is <code>n</code>-connected (<code>TopComb.RelGCWComplex.isNConnectedPair_fixedPoints</code>). The book derives this from the Blakers–Massey excision theorem (2.3), applied to the pushouts of the cells of <code>Y^H</code>, which are product cells <code>WH/L × Dᵏ</code> (II(1.14)). We compress maps directly, cell by cell, as in the proof of cellular approximation for CW complexes:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GCW.Compression</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Compression.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-03cb6ac5169e3163">
+<h3><a href="#d-03cb6ac5169e3163">TopComb.CubeDisk.boundary</a></h3>
+<p>The boundary sphere <code>S^{q-1}</code> of the cube <code>Dᵠ = [-1, 1]ᵠ</code>.</p><pre class="source" tabindex="0"><code>def CubeDisk.boundary (q : ℕ) : Set (CubeDisk q) := {x | ‖(x : Fin q → ℝ)‖ = 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Compression.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fcae2c2088179050">
+<h3><a href="#d-fcae2c2088179050">TopComb.IsNConnectedPair</a></h3>
+<p>A pair <code>(Y, B)</code> of subsets of <code>X</code> is <code>n</code>-connected (tom Dieck, p. 104): for <code>q ≤ n</code>, every map <code>f : (Dᵠ, S^{q-1}) → (Y, B)</code> is homotopic relative to <code>S^{q-1}</code>, through maps into <code>Y</code>, to a map into <code>B</code>.</p><pre class="source" tabindex="0"><code>def IsNConnectedPair {X : Type*} [TopologicalSpace X] (Y B : Set X) (n : ℕ) : Prop :=
+  ∀ q ≤ n, ∀ f : C(CubeDisk q, X), (∀ x, f x ∈ Y) → (∀ x ∈ CubeDisk.boundary q, f x ∈ B) →
+    ∃ f&#39; : C(CubeDisk q, X), ∃ F : f.Homotopy f&#39;, (∀ t x, F (t, x) ∈ Y) ∧
+      (∀ t, ∀ x ∈ CubeDisk.boundary q, F (t, x) = f x) ∧ ∀ x, f&#39; x ∈ B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Compression.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93808f95c85ba6e9">
+<h3><a href="#d-93808f95c85ba6e9">TopComb.ContinuousMap.Homotopy.trans_mem</a></h3>
+<p>A pointwise property of the values of two homotopies holds for their concatenation.</p><pre class="source" tabindex="0"><code>theorem ContinuousMap.Homotopy.trans_mem {Z W : Type*} [TopologicalSpace Z] [TopologicalSpace W]
+    {f₀ f₁ f₂ : C(Z, W)} (F : f₀.Homotopy f₁) (F&#39; : f₁.Homotopy f₂) {P : Z → W → Prop}
+    (hF : ∀ t x, P x (F (t, x))) (hF&#39; : ∀ t x, P x (F&#39; (t, x))) (t : I) (x : Z) :
+    P x (F.trans F&#39; (t, x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Compression.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c5770f5691badca">
+<h3><a href="#d-4c5770f5691badca">TopComb.GCellAttachment.exists_smul_charMap_openCellCoord</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_smul_charMap_openCellCoord {j : c.ι} {y : X} (hy : y ∈ c.openCell j) :
+    ∃ g : G, g • c.charMap j (c.openCellCoord j y).2 = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Compression.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7953656a5b8ad0f6">
+<h3><a href="#d-7953656a5b8ad0f6">TopComb.GCellAttachment.exists_homotopy_pushOff</a></h3>
+<p>Pushing a map off an open cell. Let <code>B</code> be obtained from the closed set <code>A</code> by attaching cells <code>G/K_j × Dⁿ</code> and <code>q &lt; n</code>. A map <code>f : D^q → B</code> is homotopic in <code>B</code>, relative to the points not sent into the open cell <code>j</code>, to a map sending the points sent into the open cell <code>j</code> into <code>A</code>; an element of <code>G</code> fixing <code>f x</code> fixes every point of the path of <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem exists_homotopy_pushOff (hA : IsClosed A) (j : c.ι) {q : ℕ} (hq : q &lt; n)
+    (f : C(CubeDisk q, X)) (hf : ∀ x, f x ∈ B) :
+    ∃ f&#39; : C(CubeDisk q, X), ∃ F : f.Homotopy f&#39;,
+      (∀ t x, f x ∉ c.openCell j → F (t, x) = f x) ∧ (∀ t x, F (t, x) ∈ B) ∧
+      (∀ x, f x ∈ c.openCell j → f&#39; x ∈ A) ∧
+      ∀ t x (g : G), g • f x = f x → g • F (t, x) = F (t, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Compression.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/GCW.lean#L338">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0bae7e490d4f35ec">
+<h3><a href="#d-0bae7e490d4f35ec">TopComb.RelGCWComplex.exists_homotopy_skeletonLT</a></h3>
+<p>Compressing a map of a disk one skeleton down. For <code>q &lt; m</code>, a map <code>f : D^q → X_m</code> is homotopic in <code>X_m</code>, relative to the points sent into <code>X_{m-1}</code>, to a map into <code>X_{m-1}</code>; an element of <code>G</code> fixing <code>f x</code> fixes the whole path of <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem exists_homotopy_skeletonLT {q m : ℕ} (hq : q &lt; m) (f : C(CubeDisk q, X))
+    (hf : ∀ x, f x ∈ K.skeletonLT (m + 1)) :
+    ∃ f&#39; : C(CubeDisk q, X), ∃ F : f.Homotopy f&#39;,
+      (∀ t x, f x ∈ K.skeletonLT m → F (t, x) = f x) ∧
+      (∀ t x, F (t, x) ∈ K.skeletonLT (m + 1)) ∧ (∀ x, f&#39; x ∈ K.skeletonLT m) ∧
+      ∀ t x (g : G), g • f x = f x → g • F (t, x) = F (t, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Compression.lean#L355">Source · L355 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/GCW.lean#L348">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-20bf03657748b7e3">
+<h3><a href="#d-20bf03657748b7e3">TopComb.RelGCWComplex.exists_subset_skeletonLT_of_isCompact</a></h3>
+<p>A compact subset of <code>C</code> lies in some skeleton.</p><pre class="source" tabindex="0"><code>theorem exists_subset_skeletonLT_of_isCompact {S : Set X} (hS : IsCompact S) (hSC : S ⊆ C) :
+    ∃ M, S ⊆ K.skeletonLT M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Compression.lean#L417">Source · L417 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-476375166b0a2c0b">
+<h3><a href="#d-476375166b0a2c0b">TopComb.RelGCWComplex.isNConnectedPair_fixedPoints</a></h3>
+<p>tom Dieck II(2.4). For a relative <code>G</code>-complex <code>(C, D)</code> and a subgroup <code>H</code>, the pair <code>(C^H, X_n^H)</code> is <code>n</code>-connected.</p><pre class="source" tabindex="0"><code>theorem isNConnectedPair_fixedPoints (H : Subgroup G) (n : ℕ) :
+    IsNConnectedPair (C ∩ MulAction.fixedPoints H X)
+      (K.skeletonLT (n + 1) ∩ MulAction.fixedPoints H X) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/Compression.lean#L430">Source · L430 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/GCW.lean#L358">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.GCW.OpenCell/">TopComb.GCW.OpenCell</a><a class="ref" href="../../modules/TopComb.GCW.Topology/">TopComb.GCW.Topology</a><span class="ref muted">TauCeti.Topology.Homotopy.AvoidPoint</span><span class="ref muted">TauCeti.Analysis.Convex.RadialPush</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GCW.Lifting/">TopComb.GCW.Lifting</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/91cffc8e465f71c598e307ce73aff00cf086fde5">91cffc8</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

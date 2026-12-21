@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GCW.FixedPoints · TopComb</title>
+<meta name="description" content="Lean module TopComb.GCW.FixedPoints of TopComb. Fixed point sets of G-CW complexes. T. tom Dieck, *Transformation Groups*, Section II.1.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GCW.FixedPoints/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GCW.FixedPoints">
+<meta property="og:description" content="Lean module TopComb.GCW.FixedPoints of TopComb. Fixed point sets of G-CW complexes. T. tom Dieck, *Transformation Groups*, Section II.1.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GCW.FixedPoints/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GCW.FixedPoints">
+<meta name="twitter:description" content="Lean module TopComb.GCW.FixedPoints of TopComb. Fixed point sets of G-CW complexes. T. tom Dieck, *Transformation Groups*, Section II.1.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FixedPoints</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Fixed point sets of <code>G</code>-CW complexes</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Cohomological index and obstruction theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs of 1 paper ↓</a></p><p>T. tom Dieck, *Transformation Groups*, Section II.1:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GCW.FixedPoints</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-7dd6ecc90d30cc4f">
+<h3><a href="#d-7dd6ecc90d30cc4f">TopComb.AdjunctionSpace.fixedBase</a></h3>
+<p>The subset <code>A^H = A ∩ X^H</code> of <code>X^H</code>.</p><pre class="source" tabindex="0"><code>def fixedBase {X : Type u} (H : Type w) [Group H] [MulAction H X] (A : Set X) :
+    Set (fixedPoints H X) :=
+  {x | (x : X) ∈ A}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7342eb79e9f4ad9">
+<h3><a href="#d-f7342eb79e9f4ad9">TopComb.AdjunctionSpace.fixedGluing</a></h3>
+<p>The map <code>f^H : A^H → Y^H</code>.</p><pre class="source" tabindex="0"><code>def fixedGluing (h : IsEquivariantGluing H A f) : fixedBase H A → fixedPoints H Y :=
+  fun a ↦ ⟨f ⟨a.1.1, a.2⟩, fun k ↦ by
+    have := h.map_smul k ⟨a.1.1, a.2⟩
+    rw [← this]
+    congr 2
+    exact a.1.2 k⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8bfb4ea9ad652d2">
+<h3><a href="#d-f8bfb4ea9ad652d2">TopComb.AdjunctionSpace.fixedMap</a></h3>
+<p>The canonical map <code>Y^H ∪_{f^H} X^H → Y ∪_f X</code>.</p><pre class="source" tabindex="0"><code>def fixedMap : AdjunctionSpace (fixedBase H A) (fixedGluing h) → AdjunctionSpace A f :=
+  Quot.lift (Sum.elim (fun x ↦ inl (x : X)) fun y ↦ inr (y : Y)) (by
+    rintro _ _ ⟨a⟩
+    exact inl_coe (f := f) ⟨a.1.1, a.2⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc3a2a6cadcf96fe">
+<h3><a href="#d-bc3a2a6cadcf96fe">TopComb.AdjunctionSpace.fixedMap_inl</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem fixedMap_inl (x : fixedPoints H X) :
+    fixedMap h (inl x) = inl (x : X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1cb21d4603c892f9">
+<h3><a href="#d-1cb21d4603c892f9">TopComb.AdjunctionSpace.fixedMap_inr</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem fixedMap_inr (y : fixedPoints H Y) :
+    fixedMap h (inr y) = inr (y : Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41898e033d2393c3">
+<h3><a href="#d-41898e033d2393c3">TopComb.AdjunctionSpace.fixed_inl_or_inr</a></h3>
+<p>Every point of <code>Y^H ∪_{f^H} X^H</code> is the image of a point of <code>X^H ∖ A</code> or of <code>Y^H</code>.</p><pre class="source" tabindex="0"><code>theorem fixed_inl_or_inr (z : AdjunctionSpace (fixedBase H A) (fixedGluing h)) :
+    (∃ x : fixedPoints H X, (x : X) ∉ A ∧ inl x = z) ∨ ∃ y, inr y = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-114b8c95d5a04114">
+<h3><a href="#d-114b8c95d5a04114">TopComb.AdjunctionSpace.fixedMap_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem fixedMap_injective : Function.Injective (fixedMap h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43b6a66ca5464aad">
+<h3><a href="#d-43b6a66ca5464aad">TopComb.AdjunctionSpace.range_fixedMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem range_fixedMap :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/GCW.lean#L298">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9e6b1db55bbe0dc3">
+<h3><a href="#d-9e6b1db55bbe0dc3">TopComb.AdjunctionSpace.continuous_fixedMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_fixedMap : Continuous (fixedMap h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-adaa5f67c5e3b0b9">
+<h3><a href="#d-adaa5f67c5e3b0b9">TopComb.AdjunctionSpace.isClosedEmbedding_fixedMap</a></h3>
+<p>Exercise II.1.17.5. For closed <code>A</code>, <code>X^H</code>, <code>Y^H</code> and continuous <code>f</code>, the canonical map <code>Y^H ∪_{f^H} X^H → Y ∪_f X</code> is a closed embedding; its range is <code>(Y ∪_f X)^H</code> (<code>range_fixedMap</code>).</p><pre class="source" tabindex="0"><code>theorem isClosedEmbedding_fixedMap (hA : IsClosed A) (hf : Continuous f)
+    (hX : IsClosed (fixedPoints H X)) (hY : IsClosed (fixedPoints H Y)) :
+    IsClosedEmbedding (fixedMap h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L130">Source · L130 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/GCW.lean#L288">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c570bd55bbde28da">
+<h3><a href="#d-c570bd55bbde28da">TopComb.smul_mem_fixedPoints_subgroup_of_mem_normalizer</a></h3>
+<p>The fixed point set <code>X^H</code> is invariant under the normalizer of <code>H</code>.</p><pre class="source" tabindex="0"><code>theorem smul_mem_fixedPoints_subgroup_of_mem_normalizer {H : Subgroup G} {m : G}
+    (hm : m ∈ Subgroup.normalizer (H : Set G)) {x : X} (hx : x ∈ fixedPoints H X) :
+    m • x ∈ fixedPoints H X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L178">Source · L178 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-101bc7d2604a2508">
+<h3><a href="#d-101bc7d2604a2508">TopComb.isClosed_fixedPoints_of_subgroup</a></h3>
+<p>The fixed point set of a subgroup acting continuously on a Hausdorff space is closed.</p><pre class="source" tabindex="0"><code>theorem isClosed_fixedPoints_of_subgroup [ContinuousSMul G X] [T2Space X] (H : Subgroup G) :
+    IsClosed (fixedPoints H X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L189">Source · L189 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d5719871828b56cc">
+<h3><a href="#d-d5719871828b56cc">TopComb.GCellAttachment.FixedOrbit</a></h3>
+<p>The orbits of the normalizer <code>NH</code> on <code>(G/K_j)^H</code>, for the cell <code>G/K_j × Dⁿ</code>.</p><pre class="source" tabindex="0"><code>abbrev FixedOrbit (j : c.ι) : Type v :=
+  orbitRel.Quotient (Subgroup.normalizer (H : Set G)) (fixedPointsNormalizer H (c.isotropy j))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-543df6be87b22c1e">
+<h3><a href="#d-543df6be87b22c1e">TopComb.GCellAttachment.fixedRep</a></h3>
+<p>A representative <code>g ∈ G</code> of an orbit of <code>NH</code> on <code>(G/K_j)^H</code>: <code>g K_j</code> lies in the orbit.</p><pre class="source" tabindex="0"><code>def fixedRep {j : c.ι} (o : c.FixedOrbit H j) : G :=
+  ((Quotient.out o : fixedPointsNormalizer H (c.isotropy j)) : G ⧸ c.isotropy j).out</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b515ea7cbb69f88">
+<h3><a href="#d-4b515ea7cbb69f88">TopComb.GCellAttachment.mk_fixedRep</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk_fixedRep {j : c.ι} (o : c.FixedOrbit H j) :
+    (c.fixedRep H o : G ⧸ c.isotropy j) = (Quotient.out o : fixedPointsNormalizer H _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-997a4e46d1c6f80e">
+<h3><a href="#d-997a4e46d1c6f80e">TopComb.GCellAttachment.fixedRep_conj_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem fixedRep_conj_mem {j : c.ι} (o : c.FixedOrbit H j) {k : G} (hk : k ∈ H) :
+    (c.fixedRep H o)⁻¹ * k * c.fixedRep H o ∈ c.isotropy j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c74cf290c9497c3">
+<h3><a href="#d-4c74cf290c9497c3">TopComb.GCellAttachment.exists_eq_mul_fixedRep_mul</a></h3>
+<p>A coset <code>g K_j</code> fixed by <code>H</code> is <code>m g_o k</code> for the representative <code>g_o</code> of its orbit.</p><pre class="source" tabindex="0"><code>theorem exists_eq_mul_fixedRep_mul {j : c.ι} {g : G}
+    (hg : (g : G ⧸ c.isotropy j) ∈ fixedPointsNormalizer H (c.isotropy j)) :
+    ∃ o : c.FixedOrbit H j, ∃ m : Subgroup.normalizer (H : Set G), ∃ k ∈ c.isotropy j,
+      g = m * c.fixedRep H o * k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L220">Source · L220 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c52880c2b7c13fd">
+<h3><a href="#d-2c52880c2b7c13fd">TopComb.GCellAttachment.fixedRep_smul_charMap_mem</a></h3>
+<p><code>g • φ_j x</code> is fixed by <code>H</code> for the representatives <code>g</code> of the orbits on <code>(G/K_j)^H</code>.</p><pre class="source" tabindex="0"><code>theorem fixedRep_smul_charMap_mem {j : c.ι} (o : c.FixedOrbit H j) (x : CubeDisk n) :
+    c.fixedRep H o • c.charMap j x ∈ fixedPoints H X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L238">Source · L238 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8611cc8d426643f7">
+<h3><a href="#d-8611cc8d426643f7">TopComb.GCellAttachment.mem_fixedPointsNormalizer_of_smul_charMap_mem</a></h3>
+<p>A point <code>g • φ_j x</code> of an open cell is fixed by <code>H</code> exactly when <code>g K_j ∈ (G/K_j)^H</code>.</p><pre class="source" tabindex="0"><code>theorem mem_fixedPointsNormalizer_of_smul_charMap_mem {j : c.ι} {g : G} {x : CubeDisk n}
+    (hx : ‖(x : Fin n → ℝ)‖ &lt; 1) (h : g • c.charMap j x ∈ fixedPoints H X) :
+    (g : G ⧸ c.isotropy j) ∈ fixedPointsNormalizer H (c.isotropy j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L248">Source · L248 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ca97c76121ffca8">
+<h3><a href="#d-3ca97c76121ffca8">TopComb.GCellAttachment.fixedPoints</a></h3>
+<p>The cells of the fixed point set. If <code>B</code> is obtained from <code>A</code> by attaching cells <code>G/K_j × Dⁿ</code> and the normalizer <code>NH</code> has finitely many orbits on each <code>(G/K_j)^H</code>, then for a compact group <code>G</code>, <code>B^H</code> is obtained from <code>A^H</code> by attaching the cells <code>NH/(NH ∩ g K_j g⁻¹) × Dⁿ</code>, one for each orbit <code>NH • g K_j</code> in <code>(G/K_j)^H</code>, with characteristic maps <code>x ↦ g • φ_j x</code> (tom Dieck, proof of II(1.14)).</p><pre class="source" tabindex="0"><code>def fixedPoints [CompactSpace G] [T2Space G] (hH : IsClosed (H : Set G))
+    (hfin : ∀ j, Finite (c.FixedOrbit H j)) :
+    GCellAttachment.{u, v, max v w} (Subgroup.normalizer (H : Set G))
+      (A ∩ MulAction.fixedPoints H X) (B ∩ MulAction.fixedPoints H X) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L265">Source · L265 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1cdaaca4f69f2e0b">
+<h3><a href="#d-1cdaaca4f69f2e0b">TopComb.RelGCWComplex.fixedPoints</a></h3>
+<p>tom Dieck II(1.14), for a compact group <code>G</code> whose closed subgroup <code>H</code> has the property that its normalizer <code>NH</code> has finitely many orbits on <code>(G/L)^H</code> for every closed subgroup <code>L</code> (true for compact Lie groups, <code>fixedPointsOfLieGroup</code>): <code>(C^H, D^H)</code> is a relative <code>NH</code>-complex with skeleta <code>X_n^H</code>. The subgroup <code>H</code> acts trivially on <code>C^H</code>; this is the book's <code>WH</code>-complex.</p><pre class="source" tabindex="0"><code>def fixedPoints (hH : IsClosed (H : Set G))
+    (hfin : ∀ L : Subgroup G, IsClosed (L : Set G) →
+      Finite (orbitRel.Quotient (Subgroup.normalizer (H : Set G)) (fixedPointsNormalizer H L))) :
+    RelGCWComplex (Subgroup.normalizer (H : Set G)) (C ∩ MulAction.fixedPoints H X)
+      (D ∩ MulAction.fixedPoints H X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L379">Source · L379 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/GCW.lean#L308">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f18f184bdb80d0dc">
+<h3><a href="#d-f18f184bdb80d0dc">TopComb.RelGCWComplex.fixedPointsOfLieGroup</a></h3>
+<p>tom Dieck II(1.14). For a compact Lie group <code>G</code>, a closed subgroup <code>H</code> and a relative <code>G</code>-complex <code>(C, D)</code> in a Hausdorff <code>G</code>-space, <code>(C^H, D^H)</code> is a relative <code>NH</code>-complex with skeleta <code>X_n^H</code> (<code>H</code> acting trivially: a <code>WH</code>-complex).</p><pre class="source" tabindex="0"><code>def RelGCWComplex.fixedPointsOfLieGroup {C D : Set X} (K : RelGCWComplex G C D) {H : Subgroup G}
+    (hH : IsClosed (H : Set G)) :
+    RelGCWComplex (Subgroup.normalizer (H : Set G)) (C ∩ MulAction.fixedPoints H X)
+      (D ∩ MulAction.fixedPoints H X) :=
+  have : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
+  have : T2Space G := I.t2Space_of_lieGroup ∞
+  K.fixedPoints H hH fun _ hL ↦ finite_orbitRel_fixedPointsNormalizer_of_lieGroup I hH hL</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L409">Source · L409 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/Audit/GCW.lean#L318">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eedce1fed6820030">
+<h3><a href="#d-eedce1fed6820030">TopComb.RelGCWComplex.fixedPointsOfLieGroup_skeletonLT</a></h3>
+<pre class="source" tabindex="0"><code>theorem RelGCWComplex.fixedPointsOfLieGroup_skeletonLT {C D : Set X} (K : RelGCWComplex G C D)
+    {H : Subgroup G} (hH : IsClosed (H : Set G)) (n : ℕ) :
+    (K.fixedPointsOfLieGroup I hH).skeletonLT n = K.skeletonLT n ∩ MulAction.fixedPoints H X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/lib/TopComb/GCW/FixedPoints.lean#L417">Source · L417 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">Papers with an audited theorem whose proof uses a declaration of this module, directly or through other declarations.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a>
+<h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.GCW.Basic/">TopComb.GCW.Basic</a><a class="ref" href="../../modules/TopComb.GCW.Adjunction/">TopComb.GCW.Adjunction</a><a class="ref" href="../../modules/TopComb.TransformationGroups.SliceTheorem/">TopComb.TransformationGroups.SliceTheorem</a><span class="ref muted">TauCeti.Topology.Algebra.Group.Subgroup</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GCW.Weyl/">TopComb.GCW.Weyl</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/91cffc8e465f71c598e307ce73aff00cf086fde5">91cffc8</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/91cffc8e465f71c598e307ce73aff00cf086fde5/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
