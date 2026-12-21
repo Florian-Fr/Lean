@@ -81,6 +81,7 @@ explains where the formal statements differ from the printed ones.
 | --- | --- | --- | --- |
 | [`books/using-borsuk-ulam`](books/using-borsuk-ulam/) | J. Matoušek, *Using the Borsuk–Ulam Theorem. Lectures on Topological Methods in Combinatorics and Geometry*, written in cooperation with A. Björner and G. M. Ziegler, Universitext, Springer, 2003; corrected 2nd printing 2008, ISBN 978-3-540-00362-5 | `usingBorsukUlam` | `lib/` |
 | [`books/compact-transformation-groups`](books/compact-transformation-groups/) | G. E. Bredon, *Introduction to Compact Transformation Groups*, Pure and Applied Mathematics 46, Academic Press, New York and London, 1972; Library of Congress Catalog Card Number 75-180794 | `compactTransformationGroups` | `lib/` |
+| [`books/transformation-groups`](books/transformation-groups/) | T. tom Dieck, *Transformation Groups*, de Gruyter Studies in Mathematics 8, Walter de Gruyter, Berlin and New York, 1987; ISBN 3-11-009745-1 | `transformationGroupsTomDieck` | `lib/` |
 
 ## The library
 
@@ -89,7 +90,7 @@ everything that is not specific to one package, such as equivariant topology and
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
 intersections. This release contains the part of the library that the papers and books above and the
-catalogue use, and a few further modules: 2,374 modules, about 601,000 lines, plus 199 modules
+catalogue use, and a few further modules: 2,586 modules, about 669,000 lines, plus 199 modules
 vendored from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`), 291 modules vendored from

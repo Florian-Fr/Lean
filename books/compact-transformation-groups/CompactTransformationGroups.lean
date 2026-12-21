@@ -58,3 +58,6 @@ public import CompactTransformationGroups.ChapterIV.CodimensionOneCompact
 public import CompactTransformationGroups.ChapterIV.CodimensionTwo
 public import CompactTransformationGroups.ChapterIV.CodimensionTwoCorners
 public import CompactTransformationGroups.ChapterIV.ActionsOnTori
+public import CompactTransformationGroups.ChapterIV.TopDegree
+public import CompactTransformationGroups.ChapterIV.NonprincipalOrbits
+public import CompactTransformationGroups.ChapterIV.OrbitTypeFiniteness

@@ -1,5 +1,6 @@
 import TopComb.PLMfd.Absorb
 import TopComb.PLMfd.Ball
+import TopComb.PLMfd.BallAlexander
 import TopComb.PLMfd.BallBoundary
 import TopComb.PLMfd.BallLink
 import TopComb.PLMfd.CellFrontier
@@ -32,7 +33,7 @@ import TopComb.PLMfd.SpherePathConnected
 
 Axiom audit of PL polyhedra, cones, joins, links, PL manifolds, balls and spheres, collapses and
 derived neighbourhoods (`TopComb/PLMfd/`), from the MWPos program. For each main
-result (59 here), a `#guard_msgs` check that its axioms are only `propext`, `Classical.choice` and
+result (61 here), a `#guard_msgs` check that its axioms are only `propext`, `Classical.choice` and
 `Quot.sound`. Run by `scripts/verify.sh` as `lake env lean -DwarningAsError=true Audit/PLMfd.lean`. -/
 
 -- PL foundations: polyhedra, triangulations, PL equivalences, PL balls.
@@ -422,3 +423,15 @@ info: 'TopComb.IsCompactPolyhedron.exists_triangulation_simplicial_of_affine' de
 #print axioms TopComb.IsPLSphere.joinedArc_diff
 
 -- Alexander's trick rel boundary; cube × ball.
+
+#check TopComb.exists_plEquiv_rel_plBoundary
+
+/-- info: 'TopComb.exists_plEquiv_rel_plBoundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_plEquiv_rel_plBoundary
+
+#check TopComb.IsPLBallE.unitCube_prod
+
+/-- info: 'TopComb.IsPLBallE.unitCube_prod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.IsPLBallE.unitCube_prod

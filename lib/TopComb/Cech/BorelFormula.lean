@@ -32,7 +32,8 @@ the decomposition of `(Z/S)^{Tᵏ}` into the disjoint closed sets `Z^H/S`
 * `TopComb.Cech.stabilizer_orbitMk`, `TopComb.Cech.quotientSupHomeomorph`,
   `TopComb.Cech.torusFinitistic_quotient`: `Tᵏ` acting on `Z/S` has finitely many isotropy groups
   `G_z S`, and `Z/S` is `Tᵏ`-finitistic, `(Z/S)/K ≅ Z/(S K)`.
-* `TopComb.Cech.borel_formula`: Theorem III.10.12.
+* `TopComb.Cech.borel_formula`: Theorem III.10.12, with `r(H)` odd for every `H` with
+  `Z^H ≠ ∅`.
 -/
 
 @[expose] public section
@@ -44,6 +45,8 @@ open Set MulAction Topology CategoryTheory
 universe u
 
 namespace TopComb.Cech
+
+open scoped QuotientAction
 
 variable {k : ℕ}
 
@@ -416,13 +419,14 @@ For a subtorus `H` of dimension `k − 1` let `r(H)` be the integer, between `�
 `Z^H` is a rational Čech cohomology `r(H)`-sphere. Then `n + 1 = ∑_H (r(H) + 1)`. Here the
 subtori of dimension `k − 1` are the kernels of the characters with primitive weights
 (`TopComb.Cech.codimOneSubtori`); only the finitely many `H` with `Z^H ≠ ∅` (those in `𝓗`)
-contribute, the others having `r(H) = −1`. -/
+contribute, the others having `r(H) = −1`. As in the proof of the book, `r(H)` is odd for
+`H ∈ 𝓗` (`TopComb.Cech.odd_and_rankENat_orbit_fixedPoints`). -/
 theorem borel_formula (hX : TorusFinitistic k Z)
     (hfin : (range fun z : Z => stabilizer (Fin k → Circle) z).Finite)
     (hfree : fixedPoints (Fin k → Circle) Z = ∅) {n : ℕ} (hS : IsRatCohomologySphere Z n) :
     ∃ (𝓗 : Finset (Subgroup (Fin k → Circle))) (r : Subgroup (Fin k → Circle) → ℕ),
       (∀ H, H ∈ 𝓗 ↔ H ∈ codimOneSubtori k ∧ (fixedPoints H Z).Nonempty) ∧
-      (∀ H ∈ 𝓗, r H ≤ n ∧ IsRatCohomologySphere (fixedPoints H Z) (r H)) ∧
+      (∀ H ∈ 𝓗, r H ≤ n ∧ IsRatCohomologySphere (fixedPoints H Z) (r H) ∧ Odd (r H)) ∧
       n + 1 = ∑ H ∈ 𝓗, (r H + 1) := by
   classical
   obtain ⟨c, hc⟩ := exists_torusCircle_fixedPoints_eq_empty hfin hfree
@@ -437,13 +441,14 @@ theorem borel_formula (hX : TorusFinitistic k Z)
   choose! r hr hrS using hsph
   have h𝓗 : ∀ H, H ∈ hf.toFinset ↔ H ∈ codimOneSubtori k ∧ (fixedPoints H Z).Nonempty :=
     fun H => hf.mem_toFinset
-  refine ⟨hf.toFinset, r, h𝓗, fun H hH => ⟨hr H ((h𝓗 H).1 hH), hrS H ((h𝓗 H).1 hH)⟩, ?_⟩
   have hB : Finitistic (orbitRel.Quotient (torusCircle c).range Z) :=
     hX _ (isCompact_range_torusCircle c).isClosed (isConnected_range_torusCircle c)
   obtain ⟨hn, hZS⟩ := odd_and_rankENat_orbit_of_sphere_range (torusCircle c)
     (continuous_torusCircle c) hfin hB hc hS
   have hHS := fun H (hH : H ∈ hf.toFinset) =>
     odd_and_rankENat_orbit_fixedPoints c hc hfin hB H (hrS H ((h𝓗 H).1 hH))
+  refine ⟨hf.toFinset, r, h𝓗,
+    fun H hH => ⟨hr H ((h𝓗 H).1 hH), hrS H ((h𝓗 H).1 hH), (hHS H hH).1⟩, ?_⟩
   have : T2Space (orbitRel.Quotient (torusCircle c).range Z) := t2Space_orbitRel_quotient
   have : ParacompactSpace (orbitRel.Quotient (torusCircle c).range Z) :=
     paracompactSpace_orbitRel_quotient

@@ -5,15 +5,16 @@
 
 The formalization follows version 3 of the paper and covers Theorems 1.1–1.5, the supporting
 embedding and continuity results of Section 3, the equivariant obstructions, existence results
-and thickness bounds of Section 4, and the critical-scale results of Section 2 listed below.
+and thickness bounds of Section 4, Theorem 3.1 and Corollary 3.4 for simplicial complexes (with
+PL embeddings), and the critical-scale results of Section 2 listed below.
 For prime powers, Lemma 4.8 identifies the infimum with the regular-simplex angle. For other
 `r ≥ 2`, it proves that the infimum is zero and attained. Both conclusions hold for every
 `d ≥ 1`, as do both directions of Proposition 4.7. Theorem 3.3 is proved for metrizable spaces.
 
 Every result is proved without `sorry` and depends only on the axioms `propext`,
-`Classical.choice` and `Quot.sound`. No result uses a literature hypothesis, except the two
-statements under "Beyond the paper" that derive Theorem 3.1 and Corollary 3.4 from Weber's
-theorem. Names without a namespace are in
+`Classical.choice` and `Quot.sound`. No result uses a literature hypothesis; Weber's theorem,
+which Theorem 3.1 and Corollary 3.4 cite, is proved in the library (`TopComb.HW.weberStmt`).
+Names without a namespace are in
 `QuantifyingDiscontinuity`. [`formalization.yaml`](formalization.yaml) records the same information
 in machine-readable form.
 
@@ -34,7 +35,9 @@ in machine-readable form.
 | Section 2, regular-simplex scales | `critical_scales_simplex` | [`Background.lean`](QuantifyingDiscontinuity/Background.lean) |
 | Section 2, circle scales | `critical_scales_circle` | [`Background.lean`](QuantifyingDiscontinuity/Background.lean) |
 | Section 2, monotonicity of critical scales | `critical_scale_mono` | [`Background.lean`](QuantifyingDiscontinuity/Background.lean) |
+| Theorem 3.1 for simplicial complexes (PL embeddings): embedding iff an odd map `Conf₂ → S^{d−1}` | `theorem_3_1` | [`HaefligerWeber.lean`](QuantifyingDiscontinuity/HaefligerWeber.lean) |
 | Theorem 3.3, equivariant nonexistence bound | `theorem_3_3` | [`Embedding.lean`](QuantifyingDiscontinuity/Embedding.lean) |
+| Corollary 3.4 for simplicial complexes (PL embeddings) | `corollary_3_4` | [`HaefligerWeber.lean`](QuantifyingDiscontinuity/HaefligerWeber.lean) |
 | Theorem 3.5, configuration-space coindex bound | `theorem_3_5` | [`Coindex.lean`](QuantifyingDiscontinuity/Coindex.lean) |
 | Corollary 3.6, Euclidean spaces and spheres | `corollary_3_6_euclidean`, `corollary_3_6_sphere` | [`Coindex.lean`](QuantifyingDiscontinuity/Coindex.lean) |
 | Before Theorem 3.7, continuous injections | `alpha_eq_zero_of_continuous` | [`Defs.lean`](QuantifyingDiscontinuity/Defs.lean) |
@@ -63,14 +66,24 @@ in machine-readable form.
 | Proposition 4.14, angular modulus and thickness | `proposition_4_14` | [`Thickness.lean`](QuantifyingDiscontinuity/Thickness.lean) |
 | Theorem 4.15, thickness lower bound | `theorem_4_15` | [`Thickness.lean`](QuantifyingDiscontinuity/Thickness.lean) |
 
-**Not formalized.** Theorem 3.1 and Corollary 3.4 need the Haefliger–Weber embedding theorem (for
-simplicial complexes, Weber's theorem in the PL category, stated in the library as
-`TopComb.HW.WeberStmt` and not proved there; for smooth manifolds, Haefliger's theorem). The
-direction of Theorem 3.1 from embeddings to odd maps, and the derivation of Theorem 3.1 and
-Corollary 3.4 from `TopComb.HW.WeberStmt`, are listed under "Beyond the paper". Other cited
+**Not formalized.** Theorem 3.1 and Corollary 3.4 for smooth manifolds need Haefliger's theorem;
+for simplicial complexes they are proved with PL embeddings, from Weber's theorem in the PL
+category, which the library proves (`TopComb.HW.weberStmt`). Other cited
 background in Section 2, including Gillespie's weak equivalence, the general homotopy types of
 spherical thickenings, the equality between the two critical scale definitions, and the covering
 bound, needs the corresponding comparison and classification results.
+
+**The proof of Weber's theorem.** Step A (`TopComb.HW.nondegAEStmt_of_le`) gives a nondegenerate PL
+almost embedding of `K` from an equivariant map of its simplicial deleted product to `S^{d−1}`. Step
+B (`TopComb.HW.fktStmt`) changes it into a PL embedding by adding the original faces in increasing
+dimension, without Weber's §6. For each bad pair of original faces `σ`, `τ`, whose images meet
+outside the image of `ρ = σ ∩ τ`, one PL ball, cut out by a signed PL function, contains the double
+locus. On the ball's boundary lies a collapsible contact set of dimension at most
+`dim σ + dim τ − d` in the image of `ρ`, containing the points where the double locus reaches that
+image. Inside the ball the sheet of `σ` is re-embedded relative to its boundary so that it meets the
+sheet of `τ` exactly in the contact set, and relative unknotting of proper PL balls realizes this by
+a PL homeomorphism of the ball fixing its boundary. Each move keeps the embedded faces and raises
+the first bad face.
 
 ## Definitions
 
@@ -133,8 +146,8 @@ statements use nonempty deleted products. The definition is available for every 
 ## Differences from the paper
 
 **Theorem 3.1 and Corollary 3.4, simplicial complexes.** The paper speaks of linear embeddings of
-a simplicial complex of dimension `n`. `theorem_3_1_easy`, `theorem_3_1_of_weber` and
-`corollary_3_4_of_weber` use PL embeddings (`TopComb.HW.PLEmbeds`: a map that is affine on the
+a simplicial complex of dimension `n`. `theorem_3_1`, `corollary_3_4`, `theorem_3_1_easy`,
+`theorem_3_1_of_weber` and `corollary_3_4_of_weber` use PL embeddings (`TopComb.HW.PLEmbeds`: a map that is affine on the
 simplices of a subdivision and injective on `|K|`), the embeddings of Weber's theorem; for a fixed
 triangulation, linear embeddability is a stronger condition. A complex is `K : TopComb.Cx N` on
 the vertices of `Δ_N`, and dimension `n` is written as "every face has at most `n + 1`
@@ -184,8 +197,9 @@ as in the subsequent thickness estimates. This reading is confirmed by the autho
 | No odd map `Conf₂(ℝP^{2ᵏ}) → S^{2^{k+1}−2}` | `TopComb.ProjectiveConf.not_exists_odd_conf₂_rp` | [`ProjectiveConf/Height.lean`](../../lib/TopComb/ProjectiveConf/Height.lean) |
 | `(x₁ + x₂)^{2n−2} ≠ 0` on orthogonal line pairs, `n = 2ᵏ` | `TopComb.ProjectiveConf.power_ne_zero_fl` | [`ProjectiveConf/Flag.lean`](../../lib/TopComb/ProjectiveConf/Flag.lean) |
 | Theorem 3.1 for complexes, PL embeddings give odd maps `Conf₂ → S^{d−1}` (every `n`, `d`) | `theorem_3_1_easy` | [`HaefligerWeber.lean`](QuantifyingDiscontinuity/HaefligerWeber.lean) |
-| Theorem 3.1 and Corollary 3.4 for complexes, with Weber's theorem `TopComb.HW.WeberStmt` (not proved) as a hypothesis | `theorem_3_1_of_weber`, `corollary_3_4_of_weber` | [`HaefligerWeber.lean`](QuantifyingDiscontinuity/HaefligerWeber.lean) |
-| Weber's theorem from its two steps (nondegenerate almost embedding, then embedding; both stated, not proved) and for `2n + 1 ≤ d` | `TopComb.HW.weber_of`, `TopComb.HW.plEmbeds_of_two_mul_add_one_le` | [`HW/Statement.lean`](../../lib/TopComb/HW/Statement.lean) |
+| Theorem 3.1 and Corollary 3.4 for complexes from Weber's theorem `TopComb.HW.WeberStmt` alone | `theorem_3_1_of_weber`, `corollary_3_4_of_weber` | [`HaefligerWeber.lean`](QuantifyingDiscontinuity/HaefligerWeber.lean) |
+| Weber's theorem from its two steps (nondegenerate almost embedding, then embedding) and for `2n + 1 ≤ d` | `TopComb.HW.weber_of`, `TopComb.HW.plEmbeds_of_two_mul_add_one_le` | [`HW/Statement.lean`](../../lib/TopComb/HW/Statement.lean) |
+| Weber's theorem in the PL category (`3n + 3 ≤ 2d`): Step A and Step B, the latter by a single-ball argument | `TopComb.HW.weberStmt`, `TopComb.HW.fktStmt`, `TopComb.HW.nondegAEStmt_of_le` | [`HW/SBFinal.lean`](../../lib/TopComb/HW/SBFinal.lean) |
 | Odd maps on the configuration space of a complex restrict to `𝔖₂`-maps on the simplicial deleted product | `TopComb.HW.exists_srMap_PiK_of_oddSphereMap` | [`HW/Statement.lean`](../../lib/TopComb/HW/Statement.lean) |
 | Thom isomorphism for real line bundles | `TopComb.ThomLine.bijective_thomMap` | [`Cohomology/ThomLine.lean`](../../lib/TopComb/Cohomology/ThomLine.lean) |
 | Özaydin's existence theorem in the top dimension (Theorem 3.3 of arXiv:1605.05141) | `TopComb.TopObstruction.exists_equivariant_ne_zero_of_sylow_fixed` | [`TopObstruction/Ozaydin.lean`](../../lib/TopComb/TopObstruction/Ozaydin.lean) |
@@ -272,7 +286,7 @@ QuantifyingDiscontinuity/Configuration.lean     configuration spaces and Euclide
 QuantifyingDiscontinuity/Defs.lean              normalized differences and the modulus α
 QuantifyingDiscontinuity/Background.lean        critical-scale results of Section 2
 QuantifyingDiscontinuity/Embedding.lean         Theorem 3.3
-QuantifyingDiscontinuity/HaefligerWeber.lean    Theorem 3.1 for complexes, from Weber's theorem
+QuantifyingDiscontinuity/HaefligerWeber.lean    Theorem 3.1 and Corollary 3.4 for complexes
 QuantifyingDiscontinuity/ProjectiveSpace.lean   Theorem 1.1
 QuantifyingDiscontinuity/Coindex.lean           Theorems 1.2 and 3.5, Corollary 3.6
 QuantifyingDiscontinuity/Detection.lean         Theorem 3.7, Corollary 3.8 and Lemma 3.9

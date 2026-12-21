@@ -16,7 +16,9 @@ Here `Tᵏ = Fin k → Circle` acts continuously on a Hausdorff space `Z`, `S` i
 `TopComb.Cech.torusCircle c` (its range) and has no fixed points, and the subtori of dimension
 `k − 1` are the kernels `H` of the characters with primitive weights
 (`TopComb.Cech.codimOneSubtori`). The torus `Tᵏ` acts on `Z/S` through `Tᵏ → Tᵏ/S`
-(`TopComb.Cech.quotientGroupMulAction`).
+(`TopComb.Cech.quotientGroupMulAction`), and on `Z^H` by restriction
+(`TopComb.Cech.fixedPointsMulAction`); both are scoped instances, available after
+`open scoped TopComb.Cech.QuotientAction`.
 
 * `TopComb.Cech.exists_stabilizer_eq_ker_torusChar`: if `S z` is fixed by `Tᵏ`, the isotropy group
   of `z` is the kernel of a character `torusChar b` with `b ≠ 0`: `t ↦ w^m`, where `t z = w z`
@@ -42,23 +44,49 @@ universe u
 
 namespace TopComb.Cech
 
-section Action
+namespace QuotientAction
 
 variable {G : Type*} [CommGroup G] {X : Type u} [MulAction G X]
 
 /-- **`G` acts on `X/H`** through `G → G/H`, for a subgroup `H` of a commutative group `G`
-(Bredon, p. 165, the action of `Tᵏ/S` on `Σ/S`). -/
-instance quotientGroupMulAction (H : Subgroup G) : MulAction G (orbitRel.Quotient H X) :=
+(Bredon, p. 165, the action of `Tᵏ/S` on `Σ/S`). Scoped instance, available after
+`open scoped TopComb.Cech.QuotientAction`. -/
+scoped instance _root_.TopComb.Cech.quotientGroupMulAction (H : Subgroup G) :
+    MulAction G (orbitRel.Quotient H X) :=
   MulAction.compHom _ (QuotientGroup.mk' H)
 
-/-- **`G` acts on `X^K`** for a subgroup `K` of a commutative group `G`. -/
-instance fixedPointsMulAction (K : Subgroup G) : MulAction G (fixedPoints K X) where
+/-- **`G` acts on `X^K`** for a subgroup `K` of a commutative group `G`. Scoped instance,
+available after `open scoped TopComb.Cech.QuotientAction`. -/
+scoped instance _root_.TopComb.Cech.fixedPointsMulAction (K : Subgroup G) :
+    MulAction G (fixedPoints K X) where
   smul g x := ⟨g • x.1, fun k => by
     change (k : G) • g • x.1 = g • x.1
     rw [smul_smul, mul_comm, ← smul_smul]
     exact congrArg (g • ·) (x.2 k)⟩
   one_smul x := Subtype.ext (one_smul G x.1)
   mul_smul g g' x := Subtype.ext (mul_smul g g' x.1)
+
+variable [TopologicalSpace X] [TopologicalSpace G] [IsTopologicalGroup G] [ContinuousSMul G X]
+
+/-- The action of `G` on `X/H` is continuous. -/
+scoped instance _root_.TopComb.Cech.continuousSMul_quotientGroup (H : Subgroup G) :
+    ContinuousSMul G (orbitRel.Quotient H X) :=
+  ⟨(continuous_smul : Continuous fun p : (G ⧸ H) × orbitRel.Quotient H X => p.1 • p.2).comp
+    (QuotientGroup.continuous_mk.prodMap continuous_id)⟩
+
+/-- The action of `G` on `X^K` is continuous. -/
+scoped instance _root_.TopComb.Cech.continuousSMul_fixedPoints (K : Subgroup G) :
+    ContinuousSMul G (fixedPoints K X) :=
+  ⟨(continuous_smul.comp (continuous_fst.prodMk (continuous_subtype_val.comp
+    continuous_snd))).subtype_mk _⟩
+
+end QuotientAction
+
+open scoped QuotientAction
+
+section Action
+
+variable {G : Type*} [CommGroup G] {X : Type u} [MulAction G X]
 
 /-- The action on `X^K` is the restriction of the action on `X`. -/
 theorem coe_smul_fixedPoints (K : Subgroup G) (g : G) (x : fixedPoints K X) :
@@ -89,19 +117,6 @@ theorem orbitMk_mem_fixedPoints_iff_forall (H : Subgroup G) {x : X} :
   forall_congr' fun g => by
     change orbitMk H X (g • x) = orbitMk H X x ↔ _
     exact orbitMk_eq_orbitMk_iff H
-
-variable [TopologicalSpace G] [IsTopologicalGroup G] [ContinuousSMul G X]
-
-/-- The action of `G` on `X/H` is continuous. -/
-instance continuousSMul_quotientGroup (H : Subgroup G) :
-    ContinuousSMul G (orbitRel.Quotient H X) :=
-  ⟨(continuous_smul : Continuous fun p : (G ⧸ H) × orbitRel.Quotient H X => p.1 • p.2).comp
-    (QuotientGroup.continuous_mk.prodMap continuous_id)⟩
-
-/-- The action of `G` on `X^K` is continuous. -/
-instance continuousSMul_fixedPoints (K : Subgroup G) : ContinuousSMul G (fixedPoints K X) :=
-  ⟨(continuous_smul.comp (continuous_fst.prodMk (continuous_subtype_val.comp
-    continuous_snd))).subtype_mk _⟩
 
 end Action
 

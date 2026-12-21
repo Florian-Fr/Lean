@@ -23,6 +23,7 @@ import TopComb.MW.LinearFrame.Bridge.LevelShift
 import TopComb.MW.LinearFrame.Bridge.NewSheet
 import TopComb.MW.LinearFrame.Bridge.SwapModel
 import TopComb.MW.LinearFrame.Bridge.Transport
+import TopComb.MW.LinearFrame.ConeBall
 import TopComb.MW.LinearFrame.Extension
 import TopComb.MW.LinearFrame.GLStab
 import TopComb.MW.LinearFrame.Model
@@ -75,7 +76,7 @@ position and push-offs, the `r = 2` removal, the PL route for `r ≥ 3` (`MW/PLB
 linear frame, the globalization, and the endpoints `mwPosInput_two` (unconditional) and
 `mwPosInput_all_of_lml` (from `∀ k, LMLInput k`), from the MWPos program. LML itself (`lmlInput`)
 and the unconditional `TopComb.mwPosInput` are audited in `Audit/LML.lean`. It imports only the
-modules it checks. For each main result (124 here), a `#guard_msgs` check that its axioms are only
+modules it checks. For each main result (128 here), a `#guard_msgs` check that its axioms are only
 `propext`, `Classical.choice` and `Quot.sound`. Run by `scripts/verify.sh` as
 `lake env lean -DwarningAsError=true Audit/MW.lean`. -/
 
@@ -643,6 +644,34 @@ example : (∀ k, TopComb.MW.L4.SurgStepStmt k) →
 #print axioms TopComb.MW.L4.wp8_numerics
 
 -- Linear frames, D̄ geometry: the cone map over the sup-norm sphere, generic cones over PL spheres are PL balls (any dimension).
+
+#check TopComb.MW.LinearFrame.isPiecewiseAffineOn_coneMap
+
+/-- info: 'TopComb.MW.LinearFrame.isPiecewiseAffineOn_coneMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.MW.LinearFrame.isPiecewiseAffineOn_coneMap
+
+#check TopComb.MW.LinearFrame.injOn_coneMap
+
+/-- info: 'TopComb.MW.LinearFrame.injOn_coneMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.MW.LinearFrame.injOn_coneMap
+
+#check TopComb.MW.LinearFrame.isPLBallIn_coneOver_of_sphere
+
+/-- info: 'TopComb.MW.LinearFrame.isPLBallIn_coneOver_of_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.MW.LinearFrame.isPLBallIn_coneOver_of_sphere
+
+#check TopComb.MW.LinearFrame.eventually_generic_isPLBallIn_coneOver_sphere
+
+/--
+info: 'TopComb.MW.LinearFrame.eventually_generic_isPLBallIn_coneOver_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms TopComb.MW.LinearFrame.eventually_generic_isPLBallIn_coneOver_sphere
 
 #check TopComb.MW.L4.collapsibleSublevelBallStmt_of
 

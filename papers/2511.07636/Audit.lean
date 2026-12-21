@@ -377,3 +377,19 @@ info: 'QuantifyingDiscontinuity.corollary_3_4_of_weber' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms QuantifyingDiscontinuity.corollary_3_4_of_weber
+
+#check QuantifyingDiscontinuity.theorem_3_1
+/--
+info: 'QuantifyingDiscontinuity.theorem_3_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.theorem_3_1
+
+#check QuantifyingDiscontinuity.corollary_3_4
+/--
+info: 'QuantifyingDiscontinuity.corollary_3_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms QuantifyingDiscontinuity.corollary_3_4

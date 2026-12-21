@@ -69,6 +69,7 @@ import TopComb.Unknot.VerticalGP
 import TopComb.Unknot.Wedge
 import TopComb.Unknot.WedgeLemma
 import TopComb.Unknot.ZeemanStep
+import TopComb.Unknot.FaceGlue
 
 /-! # Axiom audit: Unknot
 
@@ -969,3 +970,21 @@ info: 'TopComb.UKCollar.exists_plEquiv_union_collar' depends on axioms: [propext
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.UKCollar.exists_plEquiv_union_collar
+
+#check TopComb.plBoundary_halfCrossBall
+
+/-- info: 'TopComb.plBoundary_halfCrossBall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.plBoundary_halfCrossBall
+
+#check TopComb.exists_halfChart
+
+/-- info: 'TopComb.exists_halfChart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_halfChart
+
+#check TopComb.IsPLBallE.union_of_face
+
+/-- info: 'TopComb.IsPLBallE.union_of_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.IsPLBallE.union_of_face

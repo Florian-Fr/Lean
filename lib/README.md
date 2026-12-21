@@ -13,7 +13,7 @@ this library.
 * Lake package `topcomb` (this directory), library `TopComb`, namespace `TopComb`;
 * Lean `v4.36.0`, Mathlib `fc4f59e5`, [TauCeti](https://github.com/TauCetiProject/TauCeti)
   `d91980bd` (the revisions used by `google-deepmind/formal-papers`);
-* 2,374 modules, about 601,000 lines, plus 199 vendored PaperLib modules;
+* 2,586 modules, about 669,000 lines, plus 199 vendored PaperLib modules;
 * one vendored TopCombDG module (from DifferentialGeometry) for equivariant triangulations;
 * no `sorry`, no `axiom`: every result depends only on `propext`, `Classical.choice` and
   `Quot.sound` (the files `Audit/*.lean` check the main results; `scripts/verify.sh` replays every
@@ -1265,7 +1265,34 @@ checks their main results, `Audit/PolytopeSphere.lean` those of `Sphere.lean` an
   mesh bounds after radial projection.
 * `Unknot/`: Zeeman's unknotting of ball pairs in codimension `≥ 3` in all dimensions
   (`TopComb.MW.unknotBallStmt_all'` assembles it), collars, the PL annulus theorem, the complement
-  of a ball in a sphere, and Zeeman's Lemma 23.
+  of a ball in a sphere, and Zeeman's Lemma 23; `Unknot/FaceGlue.lean`: two PL balls meeting in
+  a common face of their boundaries form a PL ball (`TopComb.IsPLBallE.union_of_face`, with its
+  boundary; `exists_halfChart`, `plBoundary_halfCrossBall`).
+* `Unknot/SignedCut.lean`, `Unknot/SignedCutBase.lean`, `Unknot/SignedCutBall.lean`: signed cuts,
+  Lemma 1 of the single-ball proof of Step B of the Haefliger–Weber theorem (first part). Embedded
+  cones `IsPLCone`, full subcomplexes `IsFullSub`, signed functions `IsSignedFn` and their facts
+  on simplices (`IsSignedFn.inter_nonneg`, `IsSignedFn.restrict`); the statements
+  `SignedCutSphereStmt m` and `SignedCutBallStmt`; the case without zero vertices
+  (`signedCutSphere_of_noZero`, through the level comparison `IsSublevelBall.of_level`); the ball
+  case from the sphere case (`signedCutBallStmt_of_sphere`, by coning off the boundary).
+  `Unknot/SignedCutInduct.lean`: the induction on the zero vertices
+  (`signedCutSphereStmt_of_exchange`, `signedCutSphereStmt_all`, `signedCutBallStmt_of_exchange`),
+  from the star exchange at one zero vertex, the statement `SignedCutExchangeStmt`; spans of
+  vertex sets are full (`isFullSub_restrict`). `Unknot/SignedCutStar.lean`: the star exchange
+  (`isSublevelBall_of_starExchange`, from the model `exists_plEquiv_coneExchange` in a cone; the
+  boundary of a cone on a ball, `plBoundary_coneSet_of_isPLBall`). `Unknot/SignedCutLink.lean`:
+  links of cone complexes (`space_faceLink_cone`), full triangulations on which a PL map is affine
+  (`exists_triangulation_full_affine`), cone neighbourhoods along such maps
+  (`isConeNbhd_image_faceLink`), and the dimension of a link (`dimLE_inter_faceLink`).
+  `Unknot/SignedCutExchange.lean`: the link of an embedded cone at a base vertex is an embedded
+  cone (`exists_isPLCone_inter_faceLink`), the exchange `signedCutExchangeStmt_succ`, and Lemma 1
+  in full: `signedCutSphereStmt`, `signedCutBallStmt`. `Unknot/SignedCutFamily.lean`: one
+  triangulation with a finite family of subpolyhedra as full subcomplexes
+  (`exists_triangulation_full_family`, `triangFullFamily`). `Unknot/SignedCutPullback.lean`:
+  the pullback of a signed function along a map injective and affine on simplices, with full
+  preimages (`signedPullback`, `isFullSub_preimage`), and triangulations of a source complex and
+  a target for which such a map is simplicial, with given subpolyhedra as (full) subcomplexes
+  (`simplicialTri`; `exists_isFullIn_derived`). `Audit/HWSB1.lean` guards them.
 * `Homotopy/`: Freudenthal's suspension theorem for spheres (`Homotopy/Freudenthal/`), join
   suspensions, cubes and slabs, low connectivity of products, maps to the off-diagonal
   `OffDiag`; `Homotopy/Triad.lean`: `0`- and `1`-connected maps (`IsZeroConnected`,
@@ -1768,7 +1795,8 @@ results of J. Matoušek, *Using the Borsuk–Ulam Theorem*, `TransformationGroup
 `SmithPairSequence`, `SmithSequence`, `SmithFloyd`, `SmithSpheres`, `SmithAcyclic`,
 `SmithQuotientVanishing`, `SmithTopVanishing` and `SmithSingular` for the results of G. E. Bredon,
 *Introduction to
-Compact Transformation Groups*, and `Garland`,
+Compact Transformation Groups*, `TransformationGroupsTomDieck` for those of T. tom Dieck,
+*Transformation Groups*, and `Garland`,
 `RandomGraph`, `RandomGraphSpectral`, `BiluLinial`, `NerveConnectivity`, `JoinChains`,
 `FlagVanishing` and `RationalHurewicz` for the part from arXiv:2210.11316, `BjornerNerve` for
 Björner's connectivity nerve lemma, `Hausmann` for contractibility from compact subsets and
@@ -1796,12 +1824,645 @@ namespace `TopComb.MW.LML` of the rest of LML.
   use LML).
 * `TopComb.MW.mwPosInput_all_of_lml` (`MWPosInput r d` for all `r`, `d` from `∀ k, LMLInput k`,
   `MW/Main/Final.lean`), the reduction to LML.
+* `HW/` (namespace `TopComb.HW`): Step A of Weber's PL embedding theorem for
+  arXiv:2511.07636. `HW/LocalEmb.lean`: the `r = 2` local disjunction and local
+  realization theorems in the embedded pairing `TopComb.MW.FamilyClass.emb` (both disks PL
+  embedded; `localDisjunctionEmb`, `localRealizationEmb`, for disks of dimension `≤ k` with
+  `3k + 3 ≤ 2d`), from the PWZ embedding step in that range, `TopComb.HW.PWZStdWRStmt`
+  (`HW/PWZ.lean`; `PWZStdStmt` in `HW/PWZStmt.lean` is the statement without the range), an
+  explicit hypothesis.
+  Audit: `Audit/HWM2.lean`.
+  The nondegenerate globalization: `TopComb.HW.nondegAE` (`HW/Global.lean`) proves
+  `NondegAEStmt n d` (`HW/Statement.lean`: nondegenerate almost embeddings for
+  `3 ≤ n`, `3n + 3 ≤ 2d`), from `PWZStdWRStmt` (an explicit hypothesis). It uses
+  `ReapproxNDStmt` (`HW/ReapproxND.lean`: PL re-approximation keeping injectivity on every face),
+  proved as `reapproxND` (`HW/ReapproxProof.lean`; triangulation `HW/ReapproxTri.lean`, linear
+  estimates `HW/ReapproxLin.lean`, local signs `HW/ReapproxGP.lean`, general position through the
+  triangulation `HW/ReapproxComp.lean`). Pieces: relative PL unknotting in the cube (`HW/GlobalRelUnknot.lean`), the Ball
+  Lemma with PL charts (`HW/GlobalBall.lean`), the ambient move of the faces through the moved
+  disks (`HW/GlobalMove.lean`), the embedded local step and the completion with a prescribed final
+  map (`HW/GlobalLocal.lean`), and the nondegenerate cell step `HInv.stepND`
+  (`HW/GlobalStep.lean`). Audit: `Audit/HWM3.lean`.
 
 The bridge to 2612.02152's own statements (`MWInput` through its split, and its codimension-3
 theorems) is in that paper's package, `papers/2612.02152/AdmissiblePrescribable/MWPos/`; the
 later strengthenings of the counterexample to the topological Tverberg conjecture (AMSW, AKS) are
 in `papers/1502.00947`. The audits are
 `Audit/{MW,LML,Unknot,PLMfd,Homotopy,Tverberg}.lean`.
+
+### Weber's theorem: the embedding step in a ball minus a disk
+
+`HW/Trace.lean`, `HW/PWZStmt.lean`, `HW/PWZPrep.lean`, `HW/PWZ.lean` (namespace `TopComb.HW`),
+the embedding step for the PL Haefliger–Weber theorem (arXiv:2511.07636, Theorem 3.1):
+
+* `TopComb.HW.PWZStdStmt` (`HW/PWZStmt.lean`): the statement of the embedding step. In
+  `[-1,1]^p × [-1,1]^c`, a proper map of `[-1,1]^q` into the complement of the disk
+  `[-1,1]^p × 0`, a PL embedding on the boundary, is homotopic rel `∂` in the complement to a
+  proper PL embedding, for `q + 3 ≤ p + c` and `p + 2q + 3 ≤ 2(p + c)`;
+* `TopComb.HW.pwzStdWR : PWZStdWRStmt`: that statement with the additional hypothesis
+  `3q + 3 ≤ 2(p + c)` (Penrose–Whitehead–Zeeman, Zeeman's form with cones from generic apexes);
+  `TopComb.HW.pwz_core` is the form in `ℝ^d` minus a linear subspace;
+* `TopComb.HW.traceGP : TraceGPStmt`: a cone over a compact polyhedron from a generic apex is
+  cone-injective, collapsible, of dimension one more, and meets given sets of complementary
+  dimension only in its base.
+
+Audit: `Audit/HWM1.lean`.
+
+### Weber's theorem, Step B by a single ball: the filling map
+
+`HW/SBFillInterp.lean`, `HW/SBFillData.lean`, `HW/SBFill.lean`, `HW/SBFillChart.lean` (namespace
+`TopComb.HW`), for the single-ball proof of Step B:
+
+* `TopComb.HW.joinFillStmt : JoinFillStmt` (`exists_joinFill`): a PL map
+  `b : ∂[-1,1]^p → ∂[-1,1]^d` whose contact set `A₀ = b⁻¹(W)` with the straight disk
+  `W = wDisk d q` collapses to a point extends to a proper PL map `F` of the cube with `F = b` on
+  the boundary sphere and `F⁻¹(W) = A₀` (the far part `J` is contracted in the ball complementary
+  to a regular neighbourhood of `A₀`, `exists_fillCore`; then the affine join with `b` on `A₀`);
+* `TopComb.HW.exists_wDiskChart`: the cube chart of a proper ball pair `(D, D_Q)` of codimension
+  `≥ 3`, carrying `D_Q` onto `wDisk d q` (Zeeman's straightening);
+* tools: `exists_interp`, `interp_apply` (vertex interpolation on a finite complex), `radExt`,
+  `isPLOn_radExt` (radial extension from the sup-norm sphere), `clampAt`, and `exists_joinData`
+  (the join decomposition of a triangulated polyhedron along a subcomplex).
+
+Audit: `Audit/HWSB6.lean`.
+
+### Weber's theorem, Step B by a single ball: the injective filling
+
+`HW/SBInjFill.lean`, `HW/SBInjFillGP.lean`, `HW/SBInjFillMain.lean` (namespace `TopComb.HW`),
+for the single-ball proof of Step B:
+
+* `TopComb.HW.injFillStmt_of : SignedCutBallStmt → SignedPullbackStmt → SimplicialTriStmt →
+  InjFillStmt`: a proper PL map of `[-1,1]^p` into `[-1,1]^d`, injective on the boundary sphere
+  and meeting the straight disk `W = wDisk d q` only there, is replaced rel the boundary by a
+  proper PL embedding meeting `W` in the same points (`p + 3 ≤ d`, `q + 3 ≤ d`, `3p + 3 ≤ 2d`,
+  `2p + q + 3 ≤ 2d`). Lemma 1 for balls and the two facts (pullback of a signed function
+  along a map simplicial and injective on simplices; the simplicial triangulations) are explicit
+  hypotheses;
+* `TopComb.HW.exists_injFill_gp`: relative general position fixing the boundary sphere, keeping
+  the contact with `W` (normal-component argument), with the singular set in a compact
+  polyhedron of dimension `≤ 2p - d`; `exists_injFill_cones`: the two cones;
+  `exists_emb_of_signedCut`: the replacement by a cone on the signed-cut balls;
+* `TopComb.HW.fillEmbStmt_of_signedCut : … → FillEmbStmt` (with `joinFillStmt`): Lemma 4 in
+  the cube model;
+* tools: `exists_derived_full_subdiv`, `dimLE_convexHull_inter_preimage`, `dimLE_wDisk`,
+  `isPLCone_coneSet_of_isConeInjective`.
+
+Audit: `Audit/HWSB8.lean`.
+
+`HW/FKTGeneric.lean` (Step B: subdivision and vertex genericity):
+
+* `TopComb.HW.exists_subdiv_affOn`: a PL map on `|K|` is affine on the simplices of a
+  subdivision (`IsSubdiv`, `AffOn`);
+* `TopComb.HW.exists_vertexGeneric_approx`, `TopComb.HW.exists_generic_nondegAE`: vertex-generic
+  perturbation (`VertexGeneric`), keeping nondegeneracy and the almost embedding property for
+  `2n ≤ d`;
+* `TopComb.HW.eq_of_vertexGeneric`, `TopComb.HW.eq_of_vertexGeneric_of_disjoint`: injectivity on
+  two simplices with at most `d + 1` vertices, at most one coincidence for `d + 2`;
+* `TopComb.HW.exists_plEmb_of_two_mul_add_one_le`: Step B for `2n + 1 ≤ d`.
+
+`HW/FKTScaffold.lean`, `HW/FKTTrace.lean`, `HW/FKTConeNbhd.lean`, `HW/FKTW12.lean` (Step B by
+Weber's §6: the scaffold, the traces, the conical neighbourhood and the ball `N`):
+
+* `TopComb.HW.exists_plEmb_of_prop7`: the conclusion of `FKTStmt` from Weber's Prop. 7
+  (`WeberProp7Stmt`, a hypothesis), by adding simplices in order of increasing dimension
+  (`exists_plEmb_of_weberAdd`, `weberAdd_of_prop7`); `injOn_union_of_clean` (embedding test),
+  `mem_openFace_of_double` (double pairs of the first bad pair lie in the open faces);
+* `TopComb.HW.exists_trace_in_convex`: a collapsible cone over a compact polyhedron in a convex
+  cell, meeting the boundary only in the polyhedron (Weber's Lemmas 3–4 in a convex cell);
+* `TopComb.HW.exists_cone_nbhd_vertex`, `TopComb.HW.exists_cone_nbhd_of_weber`
+  (`HW/FKTConeNbhd.lean`): the part of `|L| ∪ σ` mapped into a small cube around `f(v)`, `v` a
+  vertex of `σ`, is a cone from `v` (W1 for a common vertex);
+* `TopComb.HW.exists_tube_nbhd`, `TopComb.HW.exists_tube_nbhd_of_weber` (`HW/FKTW12.lean`): W1 at
+  a simplex `γ` of a triangulation on which `f` is affine. Weber's neighbourhood
+  `N = {TubeFrame.gauge λ δ ≤ 1}` of `f(γ)` (free sum of the shrunken image simplex and a small
+  cube, `TubeFrame`, `exists_tubeFrame`), with `∂N` the join of `f(∂γ_λ)` and a cube sphere
+  (`TubeFrame.gauge_eq_one_iff`, `TubeFrame.bijOn_link`, `gauge_eq_one_iff_mem_homothety`); for
+  small `δ` the part of `|L| ∪ σ` mapped into `N` is the cone from the barycentre of `γ`
+  (`exists_cone_of_gauge`), and so is Weber's slice (`slice_cone`);
+* `TopComb.HW.join_form`, `TopComb.HW.join_form_of_mem`, `TopComb.HW.bijOn_linkMap`
+  (`HW/FKTW12.lean`, W2): the star of `γ` meets `∂N` in the join of `f(∂γ_λ)` and the radial
+  lift of the link of `γ` (Weber's join form, here without Lickorish's cone unknotting).
+
+Audit: `Audit/HWM4b.lean`.
+
+`HW/FKTW8GP.lean`, `HW/FKTW8Rel.lean`, `HW/FKTW8RelMoved.lean`, `HW/FKTW8Perturb.lean`,
+`HW/FKTW8PerturbMain.lean` (Step B by the single-ball proof:
+general position):
+
+* `TopComb.HW.GenPos`, `TopComb.HW.genPos_of_vertexGeneric`: general position of `f` on a pair of
+  faces, for vertex-generic maps affine on a subdivision;
+* `TopComb.HW.RelGeneric`, `TopComb.HW.relGeneric_cases`,
+  `TopComb.HW.finrank_inf_le_of_relGeneric`: values generic relative to fixed values on a vertex
+  set, and the dimension count of the coincidences of two simplices;
+* `TopComb.HW.dense_relGeneric`, `TopComb.HW.eventually_injPair`,
+  `TopComb.HW.exists_relGeneric_perturb_union`, `TopComb.HW.exists_relGeneric_perturb`: the
+  relatively generic perturbation, keeping injectivity on unions of closed simplices and disjoint
+  images of faces.
+
+`HW/SBGenPosSit.lean` (Step B by the single-ball proof: the situation of one step):
+
+* `TopComb.HW.GenPosAll`: general position on all pairs of faces; `TopComb.HW.Prop7Sit`: the
+  hypotheses of `WeberProp7Stmt` for one step, with general position;
+  `TopComb.HW.Prop7Sit.weberProp7Stmt_of`: the step for every such situation and a perturbation
+  into general position give `WeberProp7Stmt`.
+
+`HW/SBGenPos.lean`, `HW/SBGenPosDouble.lean` (general position):
+
+* `TopComb.HW.injTest : InjTestStmt`: on a complex on whose simplices `f` is affine, injectivity
+  on a union of closed simplices iff disjoint images of vertex-disjoint simplices;
+* `TopComb.HW.relCoincDim : RelCoincDimStmt`: with the values on `V₀` fixed and `f` injective on
+  the simplices spanned by `V₀`, relatively generic other values, the values of the unequal
+  coincidences of `α`, `β` have dimension `≤ #α + #β - 2 - d`;
+* `TopComb.HW.gpPerturb : GPPerturbStmt`: a perturbation into general position keeping Weber's
+  invariant and finitely many embedded unions of faces; `clean_iff_injOn_union`;
+* `TopComb.HW.exists_doubleSet`: in the situation `Prop7Sit`, the double set `Σ` of the bad pair
+  is a compact polyhedron of dimension `≤ k = #σ + #τ - 2 - d`, `k ≥ 0`, lying off `f(σ ∩ τ)` in
+  the open sheets, and its end `Σ ∩ f(σ ∩ τ)` has dimension `≤ k - 1`
+  (`dimLE_of_convex_inter_face`; `Convex.exists_subset_of_subset_biUnion`: a convex set covered
+  by finitely many affine subspaces lies in one).
+
+`HW/SBProtect.lean` (the protected faces):
+
+* `TopComb.HW.protFaces`, `TopComb.HW.protSet`: the faces disjoint from `σ`, the earlier faces of
+  `S`, and the faces of a coface of `σ` not containing `σ`, and the union `X` of their images;
+* `TopComb.HW.disjoint_protSet_openFace`, `disjoint_protSet_double`: `X` misses `f(σ̊)` and the
+  double points; `not_subset_of_mem_protFaces`: no protected face contains `τ`;
+* `TopComb.HW.dimLE_openFace_inter_protSet`: estimate (2), `dim (f(τ̊) ∩ X) ≤ dim τ + n - d`;
+  `isCompactPolyhedron_protSet`.
+
+Audit: `Audit/HWSB4.lean`.
+
+`HW/FKTProp5.lean` (Step B by Weber's §6, piece W6: Weber's Prop. 5):
+
+* `TopComb.HW.normal_suspCompl`: in the model `Sᵏ − Sⁱ ⊆ S(U × W)` (sup norm, `Sⁱ` in `U × 0`),
+  the normal part of the `r`-fold suspension `suspCompl r f` of `f : S(V) → Sᵏ − Sⁱ` is the
+  product suspension of the normal part of `f` (Prop. 5); `homotopic_iff_normal` (the normal part
+  is a homotopy equivalence `Sᵏ − Sⁱ ≃ W − 0`);
+* `TopComb.HW.homotopic_suspCompl`, `homotopic_of_homotopic_suspCompl`,
+  `exists_homotopic_suspCompl`: with Freudenthal, the suspension is a bijection on homotopy
+  classes of maps into the complements in the stable range;
+* `TopComb.HW.weberProp5_rel`: the relative form in the cube model used in Lemma 6.
+
+`HW/FKTProp4Model.lean`, `HW/FKTProp4.lean` (piece W5: Weber's Prop. 4, the reflection trick):
+
+* `TopComb.HW.weberProp4`: for PL spheres `Sᵃ, Sᵇ` in a PL sphere `Sᵈ` (`a ≥ 1`,
+  `d − 3 ≥ max (a, b)`) and a PL ball `Bᵈ ⊆ Sᵈ` meeting them in proper balls, with `Sᵃ ∩ Sᵇ` in
+  the interior of `Bᵈ`: a PL self-homeomorphism of `Bᵈ` fixing `∂Bᵈ` disjoins `Bᵈ ∩ Sᵃ` from
+  `Sᵇ`, and the new sphere `S*ᵃ` bounds, in every ball `J` with `∂J = Sᵈ`, a proper ball disjoint
+  from any given proper ball bounded by `Sᵇ`;
+* the model (`crossSphere (d+1)`, hemispheres, the mirror `x₀ ↦ −x₀`):
+  `exists_relMove_model`, `exists_disjoint_balls_model` (the swept ball `exists_sweep`, by a
+  fibrewise PL stretch), `exists_le_mul_of_isPLOn` (PL functions with the same zero set on a
+  convex cell are comparable), `exists_relBoundary_homeo` (Alexander trick rel boundary).
+
+`HW/FKTLemma4.lean` (part of piece W4: Weber's Lemma 4 in a convex cell with a face):
+
+* `TopComb.HW.exists_trace_with_face`: in a convex cell `D` with a convex face `F`, a compact
+  polyhedron `X` of dimension `≤ k` meeting the complement of the interior of `D` only in `F` lies
+  in the cone `C` from a generic apex in `F`, which collapses onto the apex, has dimension
+  `≤ k + 1`, meets the complement of the interior only in `F` (in the cone over that part of `X`),
+  and meets given polyhedra of dimension `≤ mⱼ` only in `X` (`2k + 2`, `k + mⱼ + 2 ≤ dim F`);
+  `DimLE.preimage_affine`.
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTCollar.lean` (piece W4, step 1: the collar of `∂N` for Weber's Lemma 5):
+
+* `TopComb.HW.IsGaugeAt.isCompactPolyhedron_level`: the level sets of a PL gauge are compact
+  polyhedra; `TubeFrame.isPiecewiseAffineOn_gauge`: Weber's gauge is PL;
+  `isCompactPolyhedron_image_of_isSubOf`: images of unions of simplices are compact polyhedra.
+* `TopComb.HW.eventually_radial_shell`: for small `δ`, the part of `f(X)` in the shell
+  `{(1+θ)⁻¹ ≤ G ≤ (1-θ)⁻¹}` around `∂N` is the projective image of `(f(X) ∩ ∂N) × [-1,1]`.
+* `TopComb.HW.eventually_weberCollar`: for small `δ`, `∂N` has a two-sided product collar with
+  outer side `{G ≥ 1}` and top `{G = (1-θ)⁻¹}` in which the images of finitely many unions of
+  simplices are products, agreeing as a map of sets with the projective collar over given
+  subpolyhedra of `∂N`.
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTChart.lean` (piece W4, step 2: Weber's Lemma 4 in the outer part `B₂ᵖ` of a simplex):
+
+* `TopComb.HW.exists_trace_star`: the generic cone in a region star-shaped from an affinely
+  parametrized open family of apexes.
+* `TopComb.HW.exists_trace_far`: a compact polyhedron `X` of dimension `≤ k` in
+  `conv s ∩ {G ≥ 1}` (`G` PL, homogeneous about a centre of a face `γ`, `> 1` on the facets
+  opposite `γ`; `2k + 2 ≤ #(s ∖ γ)`) lies in a collapsible compact polyhedron of dimension `≤ k + 1`
+  in that set, meeting `{G = 1}` and the facets of `conv s` only in `X`. Proof: an explicit PL
+  chart onto (far facets) `× [0,1]` (projective collar and a fibrewise PL lift).
+* `TopComb.HW.exists_farChart`: that chart, with the rays through a given subpolyhedron of the
+  far facets; `TopComb.HW.exists_trace_of_chart`: the generic cone through a PL chart of a model
+  star-shaped from an open family of apexes.
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTFace.lean` (piece W4: Weber's Lemma 4 in the outer part `B₂ᵖ = σ ∩ {G ∘ f ≥ 1}` of a face
+`σ` of `K`):
+
+* `TopComb.HW.homExt`, `TopComb.HW.one_le_homExt_iff`, `TopComb.HW.homExt_lineMap`: the
+  homogeneous extension `x ↦ G (f (b + ε (x - b))) / ε` of `G ∘ f` from the centre `b`; for small
+  `ε` it is homogeneous along the segments from `b` and has the level sets of `G ∘ f`.
+* `TopComb.HW.exists_trace_face`: for `f` PL and injective on `face σ`, radial from `b` on
+  `f⁻¹ N`, a compact polyhedron `X ⊆ f(σ) ∩ {G ≥ 1}` of dimension `≤ k`
+  (`2k + 2 ≤ #{i ∈ σ | b i = 0}`) lies in a collapsible compact polyhedron of dimension `≤ k + 1`
+  in `f(σ) ∩ {G ≥ 1}`, meeting `{G = 1}` and the images of the facets of `σ` only in `X`.
+  `TopComb.HW.exists_trace_far` (`HW/FKTChart.lean`) now takes any centre `b` of `γ`
+  (`TopComb.HW.IsCentre`).
+* `TopComb.HW.weberSlice`, `TopComb.HW.image_weberSlice_inter_subset`: Weber's slice of a face
+  `τ` of `K`, the rays in `τ` from `b` through the link part `τ ∩ f⁻¹ S`; it meets `∂N` inside
+  the link sphere `S`.
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTSlice.lean` (piece W4: Weber's `C₁`, Lemma 4 in the outer part `τ₂` of Weber's slice):
+
+* `TopComb.HW.projMap`, `TopComb.HW.exists_pwProj_interp`: projective maps `x ↦ (ℓ x)⁻¹ • A x`
+  carry simplices onto the convex hulls of the vertex images, so the vertex interpolation of an
+  injective piecewise projective map is an injective PL map with the same images of chosen
+  subpolyhedra.
+* `TopComb.HW.oppProj`, `TopComb.HW.radFar`: the projection from the carrier face of `b` onto the
+  opposite face, and the radial projection from `b` onto the far facets.
+* `TopComb.HW.exists_trace_slice`, `TopComb.HW.exists_trace_slice_face`: for a link part `Λ`
+  mapped bijectively onto the opposite face by `oppProj`, a compact polyhedron `X` of dimension
+  `≤ k` in the outer part of the slice through `Λ` (`2k + 2 ≤ #{i ∈ τ | b i = 0}`) lies in a
+  collapsible compact polyhedron of dimension `≤ k + 1` in that part, meeting `∂N` and the
+  (images of the) facets of `τ` only in `X`. Proof: the chart of `HW/FKTChart.lean` composed with
+  the PL inverse of the interpolated `oppProj`, onto the convex cell `face (τ ∖ γ) × [0,1]`.
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTSliceWeber.lean` (piece W4: Weber's `C₁` in the situation of Lemma 5):
+
+* `TopComb.HW.face_subset_affineSpan`, `TopComb.HW.exists_add_smul_mem_convexHull`,
+  `TopComb.HW.bary_ne_zero_iff`: a simplex `γ ⊆ face ρ` with `#γ = #ρ` spans the plane of `ρ`
+  and is a neighbourhood of its barycentre there, so the carrier of the barycentre is `ρ`.
+* `TopComb.HW.exists_wedge`, `TopComb.HW.sum_sdiff_pos_of_link`,
+  `TopComb.HW.injOn_oppProj_link`, `TopComb.HW.subset_image_oppProj_link`: the link part
+  `face τ ∩ f⁻¹ S` of Weber's neighbourhood misses `face ρ` and is mapped bijectively onto the
+  opposite face `face (τ ∖ ρ)` by `oppProj`; `TubeFrame.isCompactPolyhedron_link`.
+* `TopComb.HW.exists_trace_slice_weber`: Weber's `C₁` for `f` affine on a subdivision of `K` with
+  Weber's invariant, `γ` top-dimensional in a face `ρ ⊆ τ` of `K`, and all small `δ`, without
+  hypotheses on the link part.
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTCubeSphere.lean` (piece W4: Weber's Lemma 3 in the link sphere, the trace `C₃`):
+
+* `TopComb.HW.cubeRad`, `TopComb.HW.exists_pl_cubeRad`: the radial projection onto a cube sphere
+  `sphere c R` (sup norm) is projective on the cones over the facets; on a compact polyhedron
+  where it is injective it has an injective PL interpolation with the same images.
+* `TopComb.HW.exists_trace_cubeSphere` (Lemma 3 with general position): a compact polyhedron
+  `Y ⊆ sphere c R` of dimension `≤ k`, `2k + 3 ≤ M`, lies in a collapsible compact polyhedron
+  `C ⊆ sphere c R` of dimension `≤ k + 1` with `C ∩ Zⱼ ⊆ Y` for sets `Zⱼ` of dimension `≤ mⱼ`,
+  `k + mⱼ + 3 ≤ M` (the radial projection of the cone from a generic apex).
+* `TopComb.HW.TubeFrame.sec`, `TopComb.HW.TubeFrame.exists_trace_link`: the affine section of
+  the transversal coordinates, and Weber's `C₃` with (vi) in the link sphere `Φ.link δ`.
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTExterior.lean` (piece W4: Weber's Lemma 4 in `ℝ^m − N̊`, the trace `C₄`):
+
+* `TopComb.HW.sweepMap`, `TopComb.HW.sweepMap_eq_projMap`: the sweep
+  `(x, u) ↦ c + D⁻¹ (x - c)`, `D = max u (‖x - c‖ / R + u / 2)`, from `x` (`u = 1`) out along the
+  ray from `c` to the cube sphere `sphere c R` (`u = 0`); projective on polyhedral pieces.
+* `TopComb.HW.exists_trace_exterior` (Lemma 4 outside a convex body, with general position): for
+  a bounded convex `N` with interior points and a compact polyhedron `X` of dimension `≤ k`,
+  `2k + 3 ≤ d`, missing the interior of `N`, a collapsible compact polyhedron `C ⊇ X` of dimension
+  `≤ k + 1` meeting `N` and given bounded sets `Zⱼ` (dimension `≤ mⱼ`, `k + mⱼ + 2 ≤ d`) only in
+  `X`. Proof: the sweep of `X` from a generic interior point (it collapses onto its far end, by
+  the PL interpolation of the sweep and the collapse of `X × [0, 1]`), and Lemma 3 in the cube
+  sphere for the far end.
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTWeberGP.lean` (piece W4: the general position (vi)–(vii) of Weber's Lemma 5 in Weber's
+situation):
+
+* `TopComb.HW.TubeFrame.dimLE_inter_link`, `TopComb.HW.dimLE_image_face_link`: a plane through
+  the vertices of the frame meets the link sphere in dimension `≤ dim - #γ`; the link part of a
+  face `T` of `K` has dimension `≤ #T - #γ - 1` (Weber's `dim V ≤ q - r - 1`).
+* `TopComb.HW.TubeFrame.convex_gauge_le`, `TopComb.HW.IsGaugeAt.inter_interior_eq_empty`:
+  Weber's `N` is a bounded convex body, and `{G ≥ 1}` misses its interior.
+* `TopComb.HW.exists_trace_link_weber`, `TopComb.HW.weber_vi`: Weber's `C₃` with (vi)
+  (`C₃ ∩ f(σ) = C₂ ∩ S`, `C₃ ∩ f(τ) = C₁ ∩ S`, `C₃` meets the link parts of given faces only in
+  `Y`); `TopComb.HW.exists_trace_exterior_weber`, `TopComb.HW.weber_vii`: Weber's `C₄` with (vii)
+  (`C₄ ∩ N ⊆ X`, `C₄ ∩ f(τ₂) = C₁`, `C₄ ∩ f(B₂ᵖ) = C₂`, `C₄` meets the images of given faces
+  only in `X`); `TopComb.HW.weber_gp_arith`: the dimension conditions from `3n + 3 ≤ 2d`.
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTProduct.lean` (piece W4: the traces `C₁`, `C₂` of Weber's Lemma 5 as products along the
+collar of `∂N`):
+
+* `TopComb.HW.cylCap`, `TopComb.HW.cylCap_props`: in a two-sided collar of `L`, a cylinder
+  `κ (A × [0,1])` over `A ⊆ L` with a cap `C' ⊆ {g ≥ 1}` meeting the top in `κ (A × 1)` collapses
+  when `C'` does, is a product along the collar lines and meets `L` in `A`.
+* `TopComb.HW.SliceRadial.slice_rescale_subset`, `TopComb.HW.SliceRadial.subset_slice_rescale`:
+  beyond the top `{G = (1-θ)⁻¹}` of the collar, the outer part of Weber's slice is the outer
+  slice for the rescaled gauge `Φ.gauge (λ (1-θ)⁻¹) (δ (1-θ)⁻¹)`.
+* `TopComb.HW.exists_trace_face_product`, `TopComb.HW.exists_trace_slice_product`: Weber's `C₂`
+  (in `f(B₂ᵖ)`) and `C₁` (in `f(τ₂)`) as a collar cylinder over a given base `A ⊆ ∂N` plus the
+  trace (Lemma 4) of the part beyond the collar: collapsible, of dimension `≤ k + 1`, products
+  along the collar with base `A`, meeting `∂N` in `A` and the facets only in
+  `X ∪ κ (A × [0,1])`.
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTNbhdFn.lean` (piece W4: the neighbourhood function along the collar of `∂N`):
+
+* `TopComb.RelRegNbhd.IsTwoSidedCollar.half`: the half `κ (y, t / 2)` of a two-sided collar is
+  again a two-sided collar.
+* `TopComb.HW.isNbhdFn_collarFn`: for a zero set `C` that is a product along the collar lines on
+  `[0,1]`, a PL neighbourhood function constant along the lines of the half collar (pulled back
+  from the level `1/2`, with a ramp to a constant below the collar), with zero set `C` on the
+  outer side.
+* `TopComb.HW.isPLInteriorPoint_of_mem_interior`, `TopComb.HW.isPLManifold_closedBall`: interior
+  points of a region of `ℝ^m` are PL interior points; a cube is a PL `m`-manifold (the region `Q`,
+  reaching below the collar).
+* `TopComb.HW.eventually_relSublevel_ball_of_product`: the relative sublevel ball
+  `{g ≥ 0, ψ ≤ ε}` for a collapsible zero set that is a product along the collar is a PL ball
+  with boundary the level set together with its trace on `L`.
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTWeberDisj.lean` (piece W4: the disjointness of (vi)–(vii) of Weber's Lemma 5 as stated):
+
+* `TopComb.HW.image_inter_inter_subset`, `TopComb.HW.prop7_face_hyps`: in the situation of
+  Prop. 7, a face `T` of `L` that meets `σ` cleanly and does not contain `τ` (the faces of `Q`,
+  and those not adjacent to `σ`) has `f(T) ∩ f(σ) ∩ f(τ) ⊆ f(σ ∩ τ)`.
+* `TopComb.HW.image_face_inter_link_eq_empty`, `TopComb.HW.disjoint_image_outerSlice`: the
+  common face misses the link sphere and the outer slice `f(τ₂)`.
+* `TopComb.HW.disjoint_link_of_inter`, `TopComb.HW.disjoint_union_of_inter`: `Y` and
+  `X = C₁ ∪ C₂ ∪ C₃` miss `f(T)`.
+* `TopComb.HW.weber_vi_disjoint`, `TopComb.HW.weber_vii_disjoint`: Weber's `C₃ ∩ f₁(V) = ∅` and
+  `C₄ ∩ f₁(Q) = ∅` (and `C₄` misses the images of the faces not adjacent to `σ^p`).
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTLemma6.lean` (piece W7: the parts of Weber's Lemma 6 that do not use the ball `J`):
+
+* `TopComb.HW.WeberLemma5Concl`: the conclusion a)–f) of Weber's Lemma 5 as a statement (the
+  interface for Lemma 6, used only as a hypothesis); d) read as "`J` meets `f(T)` only in
+  `f(σ ∩ T)`".
+* `TopComb.HW.starMove`, `TopComb.HW.winv_starMove`, `TopComb.HW.injOn_starMove`,
+  `TopComb.HW.clean_starMove`: the move `Ψ ∘ f` on the closed star of `σ` keeps Weber's
+  invariant, the injectivity on `|L|` and the clean pairs, under explicit support conditions on
+  `Ψ`; `TopComb.HW.support_inter_subset`: Weber's support `J ∪ (J' * c)` satisfies them.
+* `TopComb.HW.inter_coneSet`, `TopComb.HW.TubeFrame.inter_joinSet_base`: cones over a level set
+  of a gauge, and joins `∂Δ_λ * A` in `∂N`, meet in the cone (join) over the intersection.
+* `TopComb.HW.TubeFrame.weber_lemma6_one`, `TopComb.HW.weber_lemma6_two`,
+  `TopComb.HW.weber_lemma6_two_of_concl`: 1) and 2) of Lemma 6 from the cone and join structure
+  and from the disjoint ball of Prop. 4.
+
+Audit: `Audit/HWW45.lean`.
+
+`HW/FKTL6Emb.lean`, `HW/FKTL6Join.lean`, `HW/FKTL6JoinBd.lean`, `HW/FKTL6Move.lean`,
+`HW/FKTL6Cone.lean`, `HW/FKTL6Span.lean`, `HW/FKTL6DM.lean`, `HW/FKTL6DMSucc.lean`,
+`HW/FKTL6Base.lean`, `HW/FKTLemma6Main.lean` (piece W7, the input of Lemma 6 proved, not cited,
+and Lemma 6 assembled):
+
+* `TopComb.HW.exists_relEmb_of_isProperBallPair`: the PWZ step in a proper ball pair `(B, D)` of
+  codimension `≥ 3`: a proper map `[-1,1]^j → B ∖ D`, a PL embedding on the boundary, is
+  homotopic rel `∂` in `B ∖ D` to a proper PL embedding (`j + 3 ≤ dim B`,
+  `dim D + 2j + 3 ≤ 2 dim B`, `3j + 3 ≤ 2 dim B`; Zeeman's unknotting and `pwzStdWR`);
+  `IsStdBallPair.exists_cubeChart`.
+* `TopComb.HW.joinSet_eq_image`, `TopComb.HW.joinIntEquiv` (`HW/FKTL6Join.lean`): the internal
+  join `A * B` (as in `∂N = f(∂γ_λ) * S`) is the image of the external join of `PLMfd/Join.lean`
+  under `(u, v, t) ↦ u + v`, and PL homeomorphic to it when the join coordinates are unique;
+  `IsPLSphere.joinInt_ball`, `IsPLBallE.joinInt`: such joins of PL spheres and balls are PL balls.
+* `TopComb.HW.plBoundary_joinSet_sphere`, `TopComb.HW.IsProperBallPair.joinSet_sphere`
+  (`HW/FKTL6JoinBd.lean`): for a PL sphere `S` and a PL ball `T` with unique join coordinates,
+  `∂(S * T) = S * ∂T`, and `(S * T, S * A)` is a proper ball pair if `(T, A)` is (standard in
+  codimension `≥ 3`, `…_std`); through the join chart `exists_joinChart`
+  (`crossBall (n + c) = crossBall n * crossSphere c`); `TubeFrame.isJoinInj_base`: `∂Δ_λ * A` has
+  unique join coordinates for `A` in the link sphere.
+* `TopComb.HW.exists_relMove` (`HW/FKTL6Move.lean`): the move rel `∂` from two ball pairs: for
+  a PL ball `J`, a ball `Bd ⊆ ∂J`, proper pairs `(Bd, Q)`, `(Bd, Q')` with `∂Q = ∂Q'` and
+  `(J, P₀)`, `(J, P₁)` with `∂P₀ ∩ Bd = Q`, `∂P₁ = (∂P₀ ∖ Bd) ∪ Q'` (codimension `≥ 3`), a PL
+  self-homeomorphism of `J`, the identity on `∂J ∖ Bd`, carries `Bd, Q, P₀` onto `Bd, Q', P₁`.
+* `TopComb.HW.exists_coneMove` (`HW/FKTL6Cone.lean`): the conical extension of such a move from
+  `J` to `W = J ∪ coneSet c J'` (`J'` mapped onto itself), the identity outside `W`: injective,
+  PL on `W`, with an inverse of the same form; `isPLOn_union_of_eq_id`: it is PL beyond `W` where
+  it fixes `W ∩ closure (Y ∖ W)`; `exists_weberMove`: both steps in Weber's situation
+  (`J ⊆ {G ≥ 1}`, `J' = J ∩ {G = 1} ⊆ ∂J`, `Bd ⊆ J'`, `G` a gauge about `c`).
+* `TopComb.HW.exists_properBall_of_relMap`, `TopComb.HW.exists_properBall_of_homotopy`
+  (`HW/FKTL6Span.lean`): the PWZ step in a proper ball pair `(B, D)` of codimension `≥ 3` gives a
+  proper ball of `B` missing `D` bounded by `g(∂[-1,1]^j)`; a PL sphere `γ(∂[-1,1]^p)` in
+  `∂J ∖ D` homotopic in `∂J ∖ D` to the boundary of a disk `κ : [-1,1]^p → J ∖ D` bounds a proper
+  ball of `J` missing `D` (radial collar in the cube chart of `(J, D)`);
+  `exists_newBall_of_linkHomotopy`: with the ball `Dₐ` of Prop. 4 and a homotopy rel `∂Q` in
+  `Bd ∖ ∂Dᵇ` from `H|Q` to a PL embedding onto `Q'`, `(∂P₀ ∖ Bd) ∪ Q'` bounds a proper ball of
+  `J` missing `Dᵇ`.
+* `TopComb.HW.exists_disjoiningMove_zero` (`HW/FKTL6DM.lean`): the disjoining move of Weber's
+  Lemma 6 when the common face is a vertex (`r = 0`, `Bd = B`): Prop. 4, the PWZ step in
+  `(Bd, Bd ∩ ∂Dᵇ)` and the step above give `Q'` with `∂Q' = ∂Q` missing `∂Dᵇ`, and `P₁` missing
+  `Dᵇ` with `∂P₁ = (∂P₀ ∖ Bd) ∪ Q'`.
+* `TopComb.HW.exists_disjoiningMove_succ` (`HW/FKTL6DMSucc.lean`, with `HW/FKTL6Desc.lean`,
+  `HW/FKTL6Model.lean`, `HW/FKTL6Link.lean`, `HW/FKTL6Desusp.lean`, `HW/FKTL6LinkMove.lean`): the
+  disjoining move for `r ≥ 1` (`Bd = Δ * B`, `Q = Δ * A`): `exists_linkMove`, the link step, makes
+  `H|Q` homotopic rel `∂Q` in `Bd ∖ A_q` to a PL embedding onto `Δ * A'` (the collapse
+  `joinModel` of the cube of `ℝᵘ × (ℝʳ × ℝᶜ)` onto `Δ * B`, `exists_linkTheta`, Freudenthal
+  injectivity, `weberProp5_rel`, a radial correction and the PWZ step in `(B, A_q)`; the homotopy
+  descends from the product cube by `continuousOn_of_comp_image`).
+* `TopComb.HW.weber_lemma6` (`HW/FKTLemma6Main.lean`, with `HW/FKTL6Base.lean`): Weber's Lemma 6
+  from a)–f) of Lemma 5 for given `J, J', B` (`WeberLemma5Props`), the structure of `f` near `N`
+  (`WeberTubeForm`, the form of W1, W2) and three further properties of `J` (`WeberLemma5Extra`:
+  the double points on `∂J` lie in `∂N`; the images of the faces of the star of `σ` not
+  containing `σ`, and the frontier of `W = J ∪ (J' * c)` in the image of the star, meet `J` only
+  in `∂J` off the interior of `Δ * B`): a move `Ψ` with `IsStarMove` (`exists_lemma6Move`: (DM)
+  for `r = 0` and `r ≥ 1`, then `exists_weberMove`; `TubeFrame.isPLSphere_base`: `∂Δ_λ` is a PL
+  sphere) whose `starMove` keeps Weber's invariant and the clean pairs `(σ, Tⱼ)` and has 1)
+  (`f₂'(B₁ᵖ) ∩ f₂'(B₁^q) ⊆ Δ_λ`) and 2) (`f₂'(B₂ᵖ) ∩ f₂'(τ₂) = ∅`).
+* `TopComb.HW.exists_weberTubeForm`, `TopComb.HW.weber_lemma6_of_subdiv`
+  (`HW/FKTTubeForm.lean`): `WeberTubeForm` from W1, W2 for `f` affine on a subdivision with
+  Weber's invariant and `γ` in `σ ∩ τ`, for all small `δ` (cones for the faces that meet `σ`
+  cleanly or contain `σ ∩ τ`), and Weber's Lemma 6 without that hypothesis.
+* `TopComb.HW.exists_trace_exterior_product` (`HW/FKTExteriorProduct.lean`): Weber's `C₄` as a
+  collar cylinder over `C₃` with a cap beyond the collar (the exterior trace for the rescaled
+  gauge; `exists_trace_exterior_bdd`, `HW/FKTExterior.lean`, bounds the trace, so that the cap
+  lies in a cube `Q` chosen before the collar), a product along the collar of `∂N`.
+* `TopComb.HW.exists_weberE`, `TopComb.HW.TubeFrame.exists_weberB` (`HW/FKTLemma5Balls.lean`):
+  the two balls of Weber's `J` (collar-ball form): `E`, the
+  relative sublevel ball of `C₄` (a PL `m`-ball with explicit boundary, a product along the half
+  collar, inside any neighbourhood of `C₄`), and `B`, a sublevel ball of `C₃` in the link sphere
+  (`TubeFrame.isPLSphere_link`) meeting given submanifolds in proper balls when `C₃` meets them
+  collapsibly (`eventually_sublevel_properPair`, `IsPLSphere.isPLInteriorPoint`).
+* `TopComb.HW.exists_linkBall_weber` (`HW/FKTLinkBall.lean`): the link part `f(Λ_σ)` of a face
+  is a PL `(#(σ ∖ ρ) - 1)`-ball whose boundary lies in the images of the facets `σ ∖ {i}`,
+  `i ∈ σ ∖ ρ` (chart `oppProj` onto `face (σ ∖ ρ)`; `isPLBallE_face`, `notMem_plBoundary_face`),
+  and Lemma 3 in it: Weber's traces `C_σ`, `C_τ` of the link double set (Weber's "admissibly
+  collapsible" read as `C₂ ∩ ∂N = C_σ`, `C₁ ∩ ∂N = C_τ`); `TopComb.HW.exists_linkBall_point`: a point of `f(Λ_σ)`
+  off the images of the facets (the traces for `k = 0`).
+* `TopComb.HW.exists_weberTraces` (`HW/FKTLemma5Traces.lean`): Weber's `C_σ`, `C_τ`, `C₁`, `C₂`,
+  `C₃` with this reading: `C₂ ⊆ f(B₂ᵖ)`, `C₁ ⊆ f(τ₂)` products along the
+  collar over `C_σ`, `C_τ` (the double set is a product over `Y` in the shell,
+  `SliceRadial.mem_projR`), `C₃ ⊆ S` with `C₃ ∩ f(Λ_σ) = C_σ`, `C₃ ∩ f(Λ_τ) = C_τ` and (vi);
+  `IsTwoSidedCollar.mem_cyl_of_product` gives the base hypothesis of `exists_weberE` ((vii)).
+* `TopComb.HW.TubeFrame.isPLSphere_level`, `TopComb.HW.TubeFrame.eventually_bottom_ball`
+  (`HW/FKTLemma5Bottom.lean`): `∂N = ∂Δ_λ * S` is a PL `(m - 1)`-sphere, and the bottom
+  `E ∩ ∂N` of Weber's ball `E` is a PL `(m - 1)`-ball around `C₃` for small `ε`.
+* `TopComb.HW.isPLBallE_union_collar` (`HW/FKTLemma5J.lean`): the collar ball taken for Weber's
+  `J`: for a PL ball `E` on the outer side of a two-sided collar, a product along
+  the half collar, and a PL ball `D ⊆ L` containing `E ∩ L`, `J = E ∪ κ (D × [0, η])` is a PL
+  ball with `J ∩ L = D ⊆ ∂J` (the collar shift and `IsPLBallE.union_of_face`).
+* `TopComb.HW.isProperBallPair_union_collar`, `TopComb.HW.eventually_weberE_properPair`,
+  `TopComb.HW.weberSlice_ball` (`HW/FKTLemma5Pairs.lean`, `HW/FKTLemma5Sub.lean`,
+  `HW/FKTSliceBall.lean`, `HW/FKTSliceImage.lean`): b), c) of Lemma 5 for collared submanifolds `V`: the ball `E` meets
+  `V` in a proper ball, and so does `J` (the slab pair, Lemma 19 along the face `κ ((E ∩ L) × η)`);
+  collars restrict to `V`; `f(face σ)` and Weber's slice (the cone from `b` over its far end) are
+  PL balls with known interior points.
+* `TopComb.HW.exists_sliceV_weber`, `TopComb.HW.faceV_collar` (`HW/FKTSliceV.lean`): in Weber's
+  situation, for small `δ`, the image `V` of Weber's slice of `τ` is a PL ball meeting `∂N` in
+  `f(Λ_τ)` and `{G ≥ 1}` in `f(τ₂)`, and the collar of `∂N` restricts to collars of `∂N ∩ V` in
+  `V` and in `f(face σ)` (the manifolds of b), c) of Lemma 5).
+* `TopComb.HW.TubeFrame.joinSet_base_ball`, `TopComb.HW.eventually_weberLemma5Props`
+  (`HW/FKTLemma5Props.lean`): `Δ * B` is a PL ball with boundary `Δ * ∂B`; a), d), e), f) of
+  Lemma 5 for the collar ball `J = E ∪ κ ((Δ * B) × [0, η])` and `J' = Δ * B` (with `E` inside
+  the complement of the closure of `∂N ∖ Δ * B`, so `E ∩ ∂N ⊆ Δ * B`), and `WeberLemma5Props`
+  once b), c) hold; the properties `double` and `star` of `WeberLemma5Extra` for this `J`
+  (`notMem_plBoundary_of_subset`, `mem_plBoundary_union_collar_side`: the side
+  `κ (Δ × [0, η])` of the collar lies in `∂J`, `TubeFrame.base_subset_closure_compl`).
+* `TopComb.HW.isPLBallE_union_coneSet`, `TopComb.HW.weberLemma5Extra_frontier`
+  (`HW/FKTLemma5Frontier.lean`): `W = J ∪ (J' * c)` is a PL ball whose boundary lies off the
+  interior of `J'` and the cone over it, for every `J` with a) of Lemma 5; hence the property
+  `frontier` of `WeberLemma5Extra` when `J' = Δ * B`.
+* `TopComb.HW.eventually_unionCollar_properPair` (`HW/FKTLemma5BC.lean`): b), c) of Lemma 5 for
+  the collar ball: `(J, J ∩ V)` is a proper ball pair for every collared PL manifold `V` with
+  collapsible traces of `C₄` and interior zero points, given the pair `(Δ * B, (Δ * B) ∩ V)`;
+  these pairs for the image of Weber's slice (`(Δ * B) ∩ V = B ∩ f(Λ_τ)`) and for `f(face σ)`
+  (`Δ * (B ∩ f(Λ_σ))`); `TopComb.HW.eventually_weberLemma5_collar`: a)–f) of Lemma 5
+  (`WeberLemma5Props`) and `WeberLemma5Extra` for the collar ball, for all small `ε` and all
+  `0 < η < 1/2`, from the data of `C₄`, `B`, the collar and the two manifolds `V`.
+* `TopComb.HW.eventually_weberLemma5_prop7`, `TopComb.HW.weber_lemma6_prop7`
+  (`HW/FKTLemma5Prop7.lean`): Lemma 5 (`WeberLemma5Props`, `WeberLemma5Extra`) in the situation
+  of Prop. 7 for all small `δ`, from general position (i) (the dimension bounds of the double
+  sets `X`, `Y`; `X` is shown to be a compact polyhedron), with `σ` maximal and, for each face
+  `T` disjoint from `σ`, `f(T) ∩ f(τ)` in the images of the facets of `τ` up to a set of
+  dimension `≤ dim T + dim τ - d` (missed by the trace `C₁`; `exists_tgp_of_mem` for `T ∈ S`);
+  the double points of `(σ, τ)` miss the images of the facets (`notMem_facet_of_double`);
+  `Δ * A` a PL ball for a ball `A` of any dimension in the link sphere
+  (`TubeFrame.joinSet_base_ball_of_link`); Lemma 6 with Lemma 5 discharged, in Weber's range
+  `3n + 3 ≤ 2d` for `0 ≤ k ≤ p + q - r - d`. The traces of Lemma 4 in charts and in Weber's
+  slice (`exists_trace_of_chart_gp`, `exists_trace_slice`, `exists_trace_slice_product`,
+  `exists_weberTraces`) miss given sets of small dimension except in the double set.
+
+Audit: `Audit/HWW45.lean`.
+
+`PLTop/RelRegNbhd.lean` (namespace `TopComb.RelRegNbhd`; neutral, for piece W4: the ball `J` of
+Weber's Lemma 5 is a regular neighbourhood meeting the boundary `∂N`):
+
+* `TopComb.RelRegNbhd.IsTwoSidedCollar Q L κ ρ g`: a two-sided product collar of `L` in `Q`
+  (`κ : L × [-1,1] → Q`, PL height `g` with `g ∘ κ = t`, PL inverse `ρ` on the slab).
+* `TopComb.RelRegNbhd.eventually_relSublevel_ball` (RS 3.27 relative to a collared hypersurface):
+  if `ψ ≥ 0` is PL on a compact PL `m`-manifold `Q`, constant along the collar lines, with
+  collapsible zero set `C` on the outer side `{g ≥ 0}` and zero points in the interior of `Q`, then
+  for small `ε > 0` the outer sublevel set `J = {0 ≤ g, ψ ≤ ε}` is a PL `m`-ball with boundary
+  `{0 ≤ g, ψ = ε} ∪ {y ∈ L | ψ y ≤ ε}`. Proof: extend `C` along the collar into the inner side,
+  apply `collapsibleSublevelBallStmt`, and squeeze the collar lines back by a PL homeomorphism.
+* `TopComb.RelRegNbhd.eventually_relSublevel_properPair`: the same in a submanifold `V` gives a
+  proper ball pair.
+
+Audit: `Audit/RelRegNbhd.lean`.
+
+`PLTop/ProjCollar.lean` (namespace `TopComb.ProjCollar`; neutral, for W1/W4: the collar of `∂N` in
+which the radial cones of `HW/FKTW12.lean` are products):
+
+* `TopComb.ProjCollar.projR c θ (y, t) = c + (1 - θ t)⁻¹ • (y - c)` is projective;
+  `projR_sum`: it carries convex combinations to convex combinations (reweighted);
+  `image_convexHull`, `injOn_convexHull`: an affine map agreeing with `projR` on the vertices of a
+  simplex has the same image of the simplex and is injective on it.
+* `TopComb.ProjCollar.exists_projCollar`: the vertex interpolation of `projR` on a triangulation
+  of `X` (with given subpolyhedra `Yᵢ` as subcomplexes) is an injective PL map `κ` with
+  `κ '' X = projR '' X`, `κ '' Yᵢ = projR '' Yᵢ` and `κ (y, 0) = y`.
+* `TopComb.ProjCollar.exists_gaugeCollar`: for a PL gauge `G` about `c` with compact polyhedral
+  unit sphere `L`, a two-sided product collar (`RelRegNbhd.IsTwoSidedCollar`) of `L` on the shell
+  `{(1+θ)⁻¹ ≤ G ≤ (1-θ)⁻¹}`, in which cones from `c` over subpolyhedra of `L` are products, with
+  outer side `{g ≥ 0} = {G ≥ 1}` and top `{g = 1} = {G = (1-θ)⁻¹}`.
+
+Audit: `Audit/ProjCollar.lean`.
+
+`HW/SBContact.lean`, `HW/SBContactStar.lean` (single-ball proof of Step B:
+Lemma 2, the collapsible contact set):
+
+* `TopComb.HW.CollapsibleContactStmt`: a compact polyhedron `L₀ ⊆ face ρ` of dimension `≤ k - 1`
+  lies in a collapsible compact polyhedron `A ⊆ face ρ` of dimension `≤ k`.
+* `TopComb.HW.collapsibleContact : CollapsibleContactStmt`. `collapsibleContact_of_cases` treats
+  `L₀ = ∅` (a point), `dim ρ ≤ k` (the face, `exists_collapses_face`) and `2k ≤ dim ρ` (a
+  cone-injective cone from a generic apex in the open face); `exists_contact_of_lt` treats
+  `k < dim ρ` with the star from a generic apex (`starCollapse`).
+
+`PLTop/StarCollapse.lean` (namespace `TopComb`; neutral, for Lemma 2):
+
+* `TopComb.starCollapse : StarCollapseStmt`: if `a` lies off the affine span of every simplex of a
+  finite complex `T` in `ℝ^M`, then `{a} ∪ coneSet a |T|` collapses onto `a`; the cone need not be
+  injective. Proof by direction simplices on the boundary of a cube about `a`, the farthest sheet
+  over each (`exists_dominating`), and the cells `conv (a, lift δ)` removed in order of decreasing
+  dimension (`StarCollapse.collapses_insert_coneSet_zero`).
+
+Audit: `Audit/HWSB5.lean`.
+
+`HW/SBBallPrelim.lean`, `HW/SBBallCone.lean`, `HW/SBBall.lean` (single-ball proof of Step B:
+Lemma 3, one ball):
+
+* `TopComb.HW.exists_oneBall`: in the situation `Prop7Sit` of one step, with `P = f(σ)`,
+  `Q = f(τ)`, `R = f(σ ∩ τ)` and the protected set `X`, a collapsible compact polyhedron `A ⊆ R`
+  and a PL `d`-ball `D` with `(P ∩ Q) \ R ⊆ int D`, `D ∩ R = A`, `D ∩ X ⊆ A`, `D ∩ P` and `D ∩ Q`
+  proper balls in `D`, and `∂(D ∩ P) ∩ ∂(D ∩ Q) = A`. Lemma 1 (`SignedCutBallStmt`) and
+  `TriangFullFamilyStmt` (full triangulations of a finite family of subpolyhedra)
+  are hypotheses.
+* The cones: `exists_sheetCone` (the cone in a sheet from a generic point of the open face,
+  missing a set of small dimension off its base) and `exists_ambientCone` (from `traceGP`).
+* The pieces: `exists_contact_image` (Lemma 2 carried to `R`), `properBall_section` (the section
+  of a signed ball by a sheet, Lemma 1 in the sheet), `plBoundary_image_face`,
+  `dimLE_inter_preimage`, `coneSet_diff_subset_openFace`, `isPLCone_coneSet`,
+  `TopComb.IsPLCone.image`, `triangulates_subcomplexIn`, and the cube `closedBall 0 r` as a PL
+  ball (`isPLBallE_closedBall_of_pos`, `plBoundary_closedBall_of_pos`).
+
+Audit: `Audit/HWSB7.lean`.
+
+`HW/SBMoveBall.lean` (single-ball proof of Step B:
+Lemma 4 for the balls of Lemma 3):
+
+* `TopComb.HW.exists_ballFill : FillEmbStmt → …`: Lemma 4 in ball-pair form. For proper ball
+  pairs `(D, D_P)`, `(D, D_Q)` in the range of Lemma 4 whose boundary spheres meet in a
+  collapsible set `A`, a proper PL embedding of `D_P` in `D`, the identity on `∂D_P`, meets `D_Q`
+  exactly in `A` (Lemma 4 in the cube model through the cube chart of `(D, D_Q)`);
+* `TopComb.HW.triangFullFamilyStmt`: the hypothesis `TriangFullFamilyStmt` of `exists_oneBall`,
+  from `TopComb.triangFullFamily`;
+* tools: `exists_cubeChart` (a PL ball as the image of `[-1,1]^p`), `plBoundary_inter_eq`.
+
+`HW/SBMove.lean` (the move):
+
+* `TopComb.HW.ballMoveStmt_of : FillEmbStmt → BallMoveStmt`: for the ball pairs of
+  `exists_ballFill`, an injective PL map `H` of `ℝ^d`, the identity off `D \ ∂D`, mapping `D`
+  into `D`, with `H(D_P) ∩ D_Q = A` (relative unknotting rel the whole boundary,
+  `exists_cubeMove`, in the cube chart of `D`);
+* `TopComb.HW.isPiecewiseAffineOn_of_eq_id`: a map piecewise affine on `Y ∩ D` and the identity
+  at the points of `Y` outside `int D` is piecewise affine on the compact polyhedron `Y`.
+
+`HW/SBStep.lean` (the induction step):
+
+* `TopComb.HW.prop7_core : BallMoveStmt → Prop7Sit n d K S σ τ rank f → …`: the first bad pair
+  `(σ, τ)` is cleaned by `starMove K σ H f` (`H ∘ f` on the faces containing `σ`, `f` elsewhere,
+  with `H` the move of the ball of `exists_oneBall`), keeping Weber's invariant, the injectivity
+  on `|L|` and the earlier clean pairs.
+
+`HW/SBMain.lean` (the assembly), with the two statements
+`SignedPullbackStmt` and `SimplicialTriStmt`, as the only hypotheses:
+
+* `TopComb.HW.weberProp7Stmt_of_pullback`: `WeberProp7Stmt n d` for `3 ≤ n`, `3n + 3 ≤ 2d`
+  (`Prop7Sit.weberProp7Stmt_of` with `prop7_core` and the perturbation `exists_genPos_clean`);
+* `TopComb.HW.fktStmt_of_pullback`: Step B, `FKTStmt n d`, in the same range
+  (`fktStmt_of_prop7`, from `exists_plEmb_of_prop7`);
+* `TopComb.HW.weberStmt_of_pullback`: `WeberStmt` (`weber_of` with `nondegAEStmt_of_le`).
+
+`HW/SBFinal.lean`: the two statements are proved (`TopComb.signedPullback`,
+`TopComb.simplicialTri`, `Unknot/SignedCutPullback.lean`), so the theorems hold outright:
+
+* `TopComb.HW.weberProp7Stmt`: `WeberProp7Stmt n d` for `3 ≤ n`, `3n + 3 ≤ 2d`;
+* `TopComb.HW.fktStmt`: Step B, `FKTStmt n d`, in the same range;
+* `TopComb.HW.weberStmt`: the PL Haefliger–Weber theorem, `WeberStmt`.
+
+Audit: `Audit/HWSB9.lean`.
 
 ## Vendored code
 
@@ -3840,6 +4501,83 @@ Dold's theorem, the topological Tverberg theorem and Lovász's bound,
 | 6.7.3 (both parts) | `KneserHypergraph.exists_disjoint_eq_of_familyColorable` | `Index/KneserHypergraphIndex.lean` |
 | 6.8.1 | `colored_tverberg_affine` (with `t = 2r − 2`), `exists_rainbow_completion` | `Tverberg/AffineColored.lean` |
 
+## Transformation groups (T. tom Dieck, *Transformation Groups*), Chapter III
+
+The library results behind Chapter III of T. tom Dieck, *Transformation Groups* (de Gruyter
+Studies in Mathematics 8, 1987), stated in the book's form by the package
+`books/transformation-groups`; the Lean names here carry no book numbers. Namespace `TopComb`.
+Checked in `Audit/BorelCohomologyBasics.lean`, `Audit/BorelCohomologyPairsRings.lean`,
+`Audit/PGroupTrivialFiltration.lean` and `Audit/BorelThomGysin.lean` (fourteen modules).
+
+* `Cohomology/BorelBasics.lean`: for the Borel construction `X_G = EG ×_G X` of a discrete group
+  (vendored PaperLib), the change-of-group maps `X_H → X_G` and their composition
+  (`borelChangeMap`, `borelChangeMap_comp`), the induced maps on Borel cohomology
+  (`borelCohomologyChange`, `borelCohomologyChange_comp`) and their compatibility with the
+  `H*(BG)`-module structure (`borelCohomologyChange_borelCupAction`); `H*(B; k) ≅ H*_G(X; k)` for
+  a free action with quotient covering map `X → B` and a field `k`
+  (`bijective_borelCohomology_of_quotientCovering`); `j ∘ l_g ≃ j` for the fibre inclusion
+  `j : X → X_G` (`borelFiberIncl_comp_smul_homotopic`), so `G` acts trivially on `H*(X)` when `j*`
+  is surjective (`singularCohomologyMap_smulMap_eq_id_of_surjective`); right inverses of
+  surjections onto projective modules (`exists_rightInverse_of_surjective_projective`).
+* `Cohomology/CyclicClassifyingSpace.lean`: `H⁰(BG; M) ≅ M`
+  (`classifyingSpaceSingularCohomologyZeroLinearEquiv`); for finite cyclic `G` of order `m`, the
+  reduced cohomology `H̃*(BG; M)` vanishes iff multiplication by `m` is bijective on `M`
+  (`subsingleton_classifyingSpace_singularCohomology_pos_iff`, with the odd and even halves);
+  `Hⁱ(Bℤ/p; 𝔽_p) ≅ 𝔽_p` for all `i` (`nonempty_linearEquiv_classifyingSpace_singularCohomology_zmod`,
+  `finrank_classifyingSpace_singularCohomology_zmod`).
+* `Cohomology/BorelPairs.lean`: the Borel construction `A_G` of a `G`-invariant subset `A ⊆ Y` is
+  a subspace of `Y_G` (`isEmbedding_borelMap_subMulActionIncl`), the pair `(Y_G, A_G)`
+  (`borelPair`) and the exact sequence `⋯ → Hⁿ_G(Y, A) → Hⁿ_G(Y) → Hⁿ_G(A) → Hⁿ⁺¹_G(Y, A) → ⋯`
+  (`borelPair_exact_space`, `borelPair_exact_subspace`, `borelPair_exact_relative`).
+* `Cohomology/BorelTrivialAction.lean`: for a finite group acting trivially on `X` and a field
+  `k`, the Künneth map `⨁_{p + q = n} Hᵖ(BG; k) ⊗ H^q(X; k) → Hⁿ_G(X; k)` is bijective
+  (`bijective_borelTrivialKunneth`); for `G = ℤ/p`, `dim Hⁿ_G(X; 𝔽_p) = ∑_{i ≤ n} dim Hⁱ(X; 𝔽_p)`
+  (`finrank_borelCohomology_trivial_zmod`).
+* `Cohomology/CyclicCohomologyRing.lean`: the ring `H*(Bℤ/p; 𝔽_p)`: `t ⌣ −` is bijective for
+  nonzero `t ∈ H²` (`CyclicCohomologyRing.bijective_cup_of_ne_zero_two`), `H²ⁱ` is spanned by
+  `tⁱ` and `H²ⁱ⁺¹` by `tⁱ ⌣ s`, with `s ⌣ s = 0` for `p` odd (`exists_smul_tPow`,
+  `exists_smul_tPow_cup`, `cup_self_eq_zero_of_odd`), and `Hⁿ(Bℤ/2; 𝔽₂)` is spanned by `sⁿ`
+  (`exists_smul_sPow`).
+* `Cohomology/QuaternionSphere.lean`: the generalized quaternion group `Q(4n)` embeds into the unit
+  quaternions, `a 1 ↦ e^{2πi/2n}`, `xa 0 ↦ j` (`QuaternionSphere.toUnitary`,
+  `toUnitary_injective`), so it acts freely on `S³` (`toUnitary_mul_eq_self`).
+* `Cohomology/RotationCircle.lean`: `ℤ/m` acting freely on the unit circle by `m`-th roots of
+  unity (`RotationCircle`); for a locally compact Hausdorff `ℤ/m`-space `X`, the orbit map of
+  `X × S¹` is a quotient covering map and `H*_G(X × S¹; k) ≅ H*((X × S¹)/G; k)`
+  (`RotationCircle.bijective_borelCohomology_prod`).
+* `Cohomology/LocalizationColimit.lean`: localization commutes with direct limits: for a directed
+  system of modules `Gᵢ`, `lim S⁻¹Gᵢ → S⁻¹(lim Gᵢ)` is bijective
+  (`bijective_localizedModuleDirectLimitMap`).
+* `Cohomology/FieldDirectedUnion.lean`: over a field `k`, compatible classes on the members of a
+  compact-absorbing filtered diagram of pairs, or of spaces, extend uniquely to the apex, in every
+  degree and for every `k`-module of values
+  (`existsUnique_singularCohomology_of_directedUnion_field`,
+  `existsUnique_singularCohomology_of_directedUnion_field'`).
+* `Cohomology/ThomArbitraryBase.lean`: if `a ↦ π^*a ⌣ u` is bijective over every finite union of
+  members of an open cover of the base, it is bijective over the base, field coefficients
+  (`bijective_pullbackCup_of_iUnion_field`); hence **the Thom isomorphism over an arbitrary base**
+  for a real vector bundle of rank `≥ 2` and a Thom class with coefficients in a field
+  (`IsThomClass.bijective_thomMap_of_field`).
+* `Cohomology/BorelVectorBundle.lean`: `EG × X → X_G` is a quotient covering map
+  (`isQuotientCoveringMap_borelMk`); for a linear action of `G` on a finite-dimensional complex
+  vector space `V`, the associated vector bundle over `X_G` (`borelCore`) has total space
+  homeomorphic to the Borel construction of `V × X` over `X_G` (`borelTotalHomeomorph`), so
+  `((V × X)_G, (V₀ × X)_G)` is its Thom pair (`borelThomPairIso`); it has a Thom class
+  (`exists_isThomClass_borelCore`, complex orientation) and the Thom isomorphism
+  `Hᵖ_G(X; M) ≅ Hᵖ⁺²ⁿ_G(V × X, V₀ × X; M)` holds over a field (`exists_bijective_borelThom`).
+* `Cohomology/BorelGysin.lean`: the zero section is a homotopy inverse of `(V × X)_G → X_G`
+  (`borelZero_borelProj`, `borelProj_borelZero`); the Euler class `borelEuler`, the Gysin map
+  `borelGysinMap`, and exactness of the Gysin sequence
+  `Hᵖ_G(X) → Hᵖ⁺ʳ_G(X) → Hᵖ⁺ʳ_G(V₀ × X) → Hᵖ⁺¹_G(X)` at its three terms
+  (`exact_borelEulerCup_borelGysinRestrict`, `exact_borelGysinRestrict_borelGysinMap`,
+  `exact_borelGysinMap_borelEulerCup`).
+* `GroupTheory/NoncyclicPGroupQuotient.lean`: a non-cyclic finite `p`-group has a quotient
+  isomorphic to `ℤ/p × ℤ/p` (`exists_quotient_mulEquiv_zmod_prod_of_not_isCyclic`), via two
+  distinct subgroups of index `p` whose intersection has index `p²` (`index_inf_eq_sq_of_ne`).
+* `GroupTheory/PGroupTrivialFiltration.lean`: a finite-dimensional representation of a finite
+  `p`-group over a field of characteristic `p` has a filtration by invariant subspaces with trivial
+  one-dimensional quotients (`exists_trivialFiltration_of_isPGroup`, `IsTrivialFiltration`).
+
 ## Compact transformation groups (G. E. Bredon, *Introduction to Compact Transformation Groups*)
 
 The library results behind Chapter 0, Sections 1–6, Chapter I, Sections 1–4 and 9, and Chapter II,
@@ -4427,6 +5165,108 @@ vendored embedding theorems), `Audit/Mostow.lean`, `Audit/CoveringAction.lean`,
 `Audit/CoveringLifts.lean`, `Audit/Centralizer.lean` (`MaximalTori.lean`, `SectionNaturality.lean`),
 `Audit/KernelSpectrum.lean`, `Audit/WeylEuler.lean` (`WeylMorse.lean`, `WeylEuler.lean`) and
 `Audit/OrientationCover.lean` (`OrientationCover.lean`, `OrientationLift.lean`).
+
+## Transformation groups (T. tom Dieck, *Transformation Groups*), Chapter I
+
+The library results behind Chapter I, Sections 1–8, 10 and 11, of T. tom Dieck, *Transformation
+Groups* (de Gruyter Studies in Mathematics 8, 1987) that are not already in the Bredon part above.
+The book package `books/transformation-groups` states them in the book's form, by its numbering.
+Namespace `TopComb`; audit `Audit/TransformationGroupsTomDieck.lean`.
+
+* `TransformationGroups/ProperActions.lean`: proper actions in the book's form, through the map
+  `θ(g, x) = (x, g x)` (`actionGraphMap`, `properSMul_iff_isProperMap_actionGraphMap`); orbit maps
+  of proper actions are proper, isotropy groups compact, orbits closed, and `G ⧸ G_x → X` a closed
+  embedding (`ProperSMul.isProperMap_smul_const`, `ProperSMul.isCompact_stabilizer`,
+  `ProperSMul.isClosed_orbit`, `ProperSMul.isClosedEmbedding_ofQuotientStabilizer`); the criterion
+  for free actions (`properSMul_iff_isClosed_range_and_continuous`); the neighbourhood criterion
+  for locally compact Hausdorff groups and its discrete case
+  (`properSMul_iff_forall_nhds_isCompact_closure`, `properSMul_iff_forall_nhds_finite`); for
+  discrete groups, finite isotropy, `G_x`-invariant neighbourhoods disjoint from their other
+  translates, open embeddings `U / G_x → X / G` and covering maps for free proper actions on
+  Hausdorff spaces without local compactness (`ProperSMul.exists_isOpen_disjoint_smul`,
+  `isOpenEmbedding_subOrbitMap`, `ProperSMul.isCoveringMap_quotientMk`).
+* `TransformationGroups/FixedPointSets.lean`: points with larger isotropy as a union of fixed sets
+  (`setOf_lt_stabilizer_eq_iUnion`), freeness of the Weyl group action on `G ⧸ H`
+  (`rightTranslate_eq_self_iff`), `X^H ∩ X^K = X^{⟨H, K⟩}` (`fixedPoints_inter_fixedPoints`), and
+  the continuous action of `G ⧸ N` on `X / N` for normal `N` (`normalQuotientMulAction`,
+  `continuousSMul_normalQuotient`).
+* `TransformationGroups/InductionAdjunction.lean`: induction `G ×_H −` is left adjoint to
+  restriction, on equivariant maps (`TwistedProduct.inductionEquiv`) and on equivariant homotopy
+  classes (`TwistedProduct.inductionHomotopyEquiv`).
+* `GroupTheory/DoubleCosetOrbits.lean`: `G`-orbits on `G ⧸ H × G ⧸ K`, `H`-orbits on `G ⧸ K` and
+  double cosets `H g K` correspond (`orbitProdQuotientEquiv`, `orbitQuotientEquivDoubleCoset`).
+* `TransformationGroups/PrincipalBundleMaps.lean`: the translation function `τ_E` of a free action
+  (`translationFunction`) and its continuity for principal bundles
+  (`HasEquivariantCharts.continuous_translationFunction`); equivariant maps over a base between
+  free spaces with continuous `τ` are homeomorphisms
+  (`isHomeomorph_of_continuous_translationFunction`);
+  induced bundles are principal and bundle maps are induced (`InducedBundle`,
+  `HasEquivariantCharts.inducedBundle`, `HasEquivariantCharts.isHomeomorph_toInducedBundle`).
+* `TransformationGroups/AdmissiblePairs.lean`: `I(X, Y) = {(x, y) | G_x ⊆ G_y}`, the map
+  `q : I(X, Y)/G → X/G` and admissible pairs (`isotropyPairs`, `IsAdmissible`); equivariant maps and
+  equivariant homotopies as sections and homotopies of sections
+  (`IsAdmissible.bijective_isotropyPairsSection`, `IsAdmissible.equivariantHomotopic_iff`);
+  admissibility for compact groups, for principal bundles and for products with a trivial space
+  (`isAdmissible_of_compactSpace`, `HasEquivariantCharts.isAdmissible`,
+  `IsAdmissible.prod_trivial`).
+* `TransformationGroups/FamilyExtension.lean`: extension of equivariant maps over one orbit type
+  from `X(𝔉)` to `X(𝔉')` through the `H`-fixed points (`exists_extension_of_fixedPoints`,
+  `eqOn_of_eqOn_fixedPoints`).
+* `TransformationGroups/OrbitCategories.lean`: the orbit categories `Or(G)`, `Or(G, X)`, `π₀(G, X)`,
+  `Tr(G, X)`, `Tr₀(G, X)`, `Q₀(G, X)` (`OrbitCat`, `OrbitOver`, `OrbitComponent`, `Transport`,
+  `ComponentTransport`, `ComponentQuotient`); `G`-maps `G ⧸ H → X` and their homotopy classes as
+  points and path components of `X^H` (`fixedPointEquiv`, `homotopyClassesEquiv`).
+* `Algebra/CategoryModules/Tensor.lean`: the tensor product `M ⊗_Γ N` of modules over a small
+  category and its universal property (`CatTensor`, `CatTensor.liftEquiv`); the adjunction
+  isomorphism `Hom_Λ(A ⊗_Γ B, C) ≅ Hom_Γ(A, Hom_Λ(B, C))` (`CatTensor.homEquiv`).
+* `TransformationGroups/MappingSpaces.lean`: the adjoint map `C(X × Y, Z) → C(X, C(Y, Z))` is
+  continuous for Hausdorff `X`, an embedding for Hausdorff `X` and `Y`, and a homeomorphism if
+  moreover `Y` is locally compact (`continuous_curry_of_t2Space`, `isEmbedding_curry`,
+  `isHomeomorph_curry`); the homeomorphism group with the compact-open topology
+  (`CompactOpenHomeo`), continuity of composition, evaluation and `G → Homeo(X)`, and its
+  topological group structure for compact Hausdorff `X`; the action of `G` on `C(X, Y)`
+  (`conjMap`, `continuous_conjMap`); `X^H ≅ C_G(G/H, X)` (`fixedPointHomeomorph`).
+* `TransformationGroups/InvariantPartitions.lean`: Haar averages of functions and of partitions of
+  unity (`invariantAverage`, `averagePartitionOfUnity`); invariant partitions of unity subordinate
+  to invariant open covers of paracompact Hausdorff spaces
+  (`exists_invariant_partitionOfUnity_isSubordinate`).
+* `TransformationGroups/InductionFormulas.lean`: spaces over `G/H` are induced when `G → G/H` has a
+  local section (`isHomeomorph_twistedSMul_fiber_of_hasLocalSection`); the fibre of
+  `G ×_H A → G/H` (`twistedProj`, `isEmbedding_mk_one_fiber`) and `G`-maps over `G/H` as `H`-maps
+  of fibres (`bijective_restrictFiber`); the double coset formula for discrete groups
+  (`doubleCosetMap`, `isOpenEmbedding_doubleCosetMap`, `range_doubleCosetMap`).
+* `TransformationGroups/RankCovers.lean`: the numerable cover `U_n = ⋃_{|S| = n} U(S)` of a locally
+  finite partition of unity (`rankSet`, `rankFun`, `rankPartition`,
+  `support_rankPartition_subset`).
+* `TransformationGroups/Coinduction.lean`: coinduction `m_H^G X` (`Coinduced`,
+  `Coinduced.continuousSMul`) and its adjunction with restriction (`Coinduced.equiv`); pull-backs
+  of `G`-spaces and `p^* f_* = F_* P^*` (`fiberProduct`, `pullbackPushforwardHomeomorph`).
+* `Algebra/CategoryModules/Induction.lean`: free modules on `Γ`-sets and `R Hom(?, y)`, their
+  universal properties and projectivity (`freeModule`, `freeModuleHomEquiv`, `freeYonedaHomEquiv`,
+  `projective_freeModule`); restriction and induction along functors and the adjunction
+  `Ind_F ⊣ Res_F` (`restrictionFunctor`, `inductionFunctor`, `indAdjunction`, `indCompIso`).
+* `TransformationGroups/SmashProduct.lean`: pointed `G`-maps, pointed `G`-homotopy and the sets
+  `[X, Y]^G_0` (`PointedEquivariantMap`, `PointedEquivariantHomotopyClasses`); the descent of
+  equivariant maps and homotopies along `X → X/A` (`Collapse` of `GCW/Quotient.lean`) when they
+  send `A` to a fixed point (`Collapse.descendEquivariant`, `Collapse.descendHomotopy`); smash
+  products `X ∧ Y` and `Z₊` (`Smash`, `AddBasepoint`).
+* `TransformationGroups/PointedInduction.lean`: `G₊ ∧_H X` as `G ×_H X` with `G ×_H {x₀}`
+  collapsed (`PointedInduced`) and the pointed induction adjunction
+  `[G₊ ∧_H X, Y]^G_0 ≅ [X, res Y]^H_0` (`PointedInduced.homotopyEquiv`).
+* `TransformationGroups/RepresentationSpheres.lean`: for a linear isometric action, the fixed set
+  `V^H` is a subspace and `S(V)^H` is homeomorphic to a unit sphere (`fixedSubspace`,
+  `fixedSphereHomeomorph`); a `G`-space embedding equivariantly in an orthogonal representation of
+  a compact Lie group is separable metrizable, finite-dimensional, with finitely many orbit types
+  (`necessary_of_isEmbedding_orthogonal`).
+* `TransformationGroups/NumerableFamilies.lean`: Dold's lemma, a locally finite (and invariant)
+  partition of unity with smaller supports from any partition of unity (`doldPartition`,
+  `doldPartition_ne_zero`, `doldPartition_smul`); `𝔉`-numerable `G`-spaces and their pull-backs
+  (`IsFamilyNumerable`, `IsFamilyNumerable.of_equivariant`).
+* `Algebra/CategoryModules/Splitting.lean`: EI-categories (`IsEICategory`), the singular part
+  and the splitting functor `S_x M = M(x)/M(x)_s` to modules over the full subcategory on `x`
+  (`singularPart`, `splitting`); `S_x R Hom(?, y)` is zero for `y ≇ x` and `R[x]` for `y ≅ x`
+  (`splitting_freeYoneda_isZero`, `splittingFreeYonedaIso`); induction of free modules
+  (`inductionFreeYonedaIso`) and `S_y E_x = 0` for `x ≇ y` (`splitting_extension_subsingleton`).
 
 ## Manifolds with boundary and one-manifolds
 
@@ -5845,7 +6685,9 @@ cohomology `r`-sphere. For a primitive weight `a`, the kernel of `torusChar a` i
 continuous endomorphism `t ↦ t · (χ_a t)^{-x}` with `a · x = 1` (Bézout), so Corollary III.10.10
 applies to it and `Z^H` is a rational sphere or empty. `Tᵏ` acts on `Z/S` with isotropy groups
 `G_z S`, and `(Z/S)/K ≅ Z/(S K)` with `S K` a subtorus, so `Z/S` is `Tᵏ`-finitistic. Corollary
-III.10.11 for `Tᵏ` on `Z/S` then gives `n + 1 = ∑_H (r(H) + 1)`.
+III.10.11 for `Tᵏ` on `Z/S` then gives `n + 1 = ∑_H (r(H) + 1)`. `Tᵏ` acts on `Z/S` and on `Z^H`
+through the scoped instances `Cech.quotientGroupMulAction` and `Cech.fixedPointsMulAction`
+(`open scoped TopComb.Cech.QuotientAction`).
 
 | Result | Lean | File |
 | --- | --- | --- |
@@ -5860,7 +6702,7 @@ III.10.11 for `Tᵏ` on `Z/S` then gives `n + 1 = ∑_H (r(H) + 1)`.
 | III.10.10 for the image of a torus, `Z^H` a rational sphere | `Cech.fixed_range_isRatCohomologySphere`, `Cech.fixedPoints_codimOneSubtori_isRatCohomologySphere` | `Cech/BorelFormula.lean` |
 | `Z/S` is `Tᵏ`-finitistic | `Cech.quotientSupHomeomorph`, `Cech.torusFinitistic_quotient` | `Cech/BorelFormula.lean` |
 | `rk Ȟ((Z/S)^{Tᵏ}) = ∑_H rk Ȟ(Z^H/S)` | `Cech.rankENat_fixedPoints_torus_quotient` | `Cech/BorelFormula.lean` |
-| III.10.12 | `Cech.borel_formula` | `Cech/BorelFormula.lean` |
+| III.10.12, with `r(H)` odd | `Cech.borel_formula` | `Cech/BorelFormula.lean` |
 
 The audit is `Audit/CechBorel.lean`.
 
@@ -6097,6 +6939,217 @@ with bounded orbits, so a loop in an orbit that is null-homotopic in `Tᵏ` lift
 | Lemma IV.9.4 | `Torus.injective_fundamentalGroup_map_orbit` | `TransformationGroups/TorusCircleActions.lean` |
 
 The audit is `Audit/TorusActions.lean`.
+
+## Top-degree Čech cohomology and fixed sets of codimension one (G. E. Bredon, Theorems IV.2.6 and IV.3.12)
+
+Theorems IV.2.6 (p. 179) and IV.3.12 (p. 185) by top-degree Čech cohomology. For a connected space
+`X` that is locally Euclidean of dimension `k + 1` and a closed set `D`, the sequence of the triple
+`(X⁺, D⁺, ∞)` and `Ȟᵏ⁺¹(V⁺, ∞; 𝔽₂) ≅ 𝔽₂` for connected `V` show that `X − D` is not connected when
+`Ȟᵏ(X⁺, ∞; 𝔽₂) → Ȟᵏ(D⁺, ∞; 𝔽₂)` is not onto; on a compact connected `n`-manifold the restriction of
+`Ȟⁿ` to a proper closed set vanishes. For IV.3.12, Proposition IV.3.9 gives
+`Ȟⁿ⁻¹(G(M^K)⁺, ∞; ℤ₂) ≠ 0` at a special exceptional orbit, so `M − G(M^K)` would be disconnected,
+while it is a union of connected orbits over the connected dense set of principal orbits. For
+IV.2.6, `Σ^G` is a mod 2 cohomology `(n − 1)`-sphere (III.7.11), so `Σ − Σ^G` is not connected; the
+involution acts on linear slices at fixed points by reflections and exchanges the two sides,
+`M₁ = C ∪ Σ^G` maps homeomorphically onto `Σ*` (the cross section), the halves `M₁`, `M₂` and `Σ*`
+are acyclic (a section with values in a proper closed set kills the top class), and the
+Mayer–Vietoris sequence of `Σ = M₁ ∪ M₂` makes `Σ^G = M₁ ∩ M₂` an integral cohomology
+`(n − 1)`-sphere (the book uses Poincaré–Lefschetz duality there).
+
+| Result | Lean | File |
+| --- | --- | --- |
+| non-surjectivity in top degree disconnects the complement | `Cech.not_isPreconnected_compl_of_not_surjective`, `Cech.not_isPreconnected_compl_of_not_surjective_of_compactSpace` | `Cech/TopDegreeComponents.lean` |
+| top classes vanish on proper closed subsets | `Cech.cohomologyRestriction_eq_zero_of_ne_univ` | `Cech/TopDegreeComponents.lean` |
+| acyclicity from a section into a proper closed set | `Cech.isAcyclic_of_section` | `Cech/SphereHalves.lean` |
+| the intersection of acyclic halves of a sphere is a sphere | `Cech.isIntCohomologySphere_inter` | `Cech/SphereHalves.lean` |
+| a connected principal orbit makes all orbits connected | `isPreconnected_orbit_of_isPrincipalOrbit`, `preconnectedSpace_of_isPreconnected_orbit` | `TransformationGroups/SpecialExceptionalAbsent.lean` |
+| IV.3.12 | `not_isSpecialExceptionalOrbit`, `coveringDim_exceptionalSet_add_two_le` | `TransformationGroups/SpecialExceptionalAbsent.lean` |
+| the two sides of the fixed set of an involution | `exists_two_sides_of_involution`, `exists_halfSpace_of_isLocallySmooth` | `TransformationGroups/ReflectionFixed.lean` |
+| IV.2.6 | `isIntCohomologySphere_fixedPoints_of_card_eq_two` | `TransformationGroups/ReflectionFixed.lean` |
+
+The audit is `Audit/TopDegreeComponents.lean`.
+
+## Nonprincipal orbits on acyclic manifolds (G. E. Bredon, Lemma IV.7.1 and Theorem IV.7.2)
+
+Lemma IV.7.1 and Theorem IV.7.2 (p. 201). `Cech/FloydPGroup` proves Floyd's congruence
+`χ(X^P) ≡ χ(X)` mod `p` for finite `p`-groups and for extensions of finite `p`-groups, with the
+matching form of Theorem III.7.11. `TransformationGroups/PGroupNormalizer` proves Lemma IV.7.1 for
+extensions `Q` of finite `p`-groups by tori: some conjugate of `Q` lies in `N(T′)`; the congruence
+`χ(G/N(T′)) ≡ χ((G/N(T′))^{T′}) = 1` mod `p` comes from Floyd's theorem for a finite `p`-subgroup of
+`T′` with the same fixed points. `TransformationGroups/NonprincipalConnected` shows that every
+nonprincipal isotropy group contains such a `Q` that is not conjugate into a principal isotropy
+group, so that `M^Q` is a mod `p` acyclic set of nonprincipal points, and proves Theorem IV.7.2.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Floyd's congruence for `p`-groups and their extensions | `Cech.floyd_pGroup`, `Cech.floyd_extension` | `Cech/FloydPGroup.lean` |
+| IV.7.1 | `exists_map_conj_le_normalizer`, `exists_map_conj_le_normalizer_of_isPGroup` | `TransformationGroups/PGroupNormalizer.lean` |
+| IV.7.2 | `isPreconnected_singular_union_exceptional`, `isPreconnected_nonprincipal_of_stationary`, `isPreconnected_nonprincipal_of_lieRank_lt` | `TransformationGroups/NonprincipalConnected.lean` |
+
+The audit is `Audit/NonprincipalConnected.lean`.
+
+## Clc at infinity (G. E. Bredon, Lemma IV.10.1 and Corollary IV.10.2)
+
+Lemma IV.10.1 (p. 218) and Corollary IV.10.2 (p. 219). `Cech/ClosedUnionSequence` gives the
+Mayer–Vietoris sequence of a union of two closed subsets relative to a closed set, with natural
+connecting map. `Cech/ConvexUnions` shows that finite unions of compact convex sets, embedded in a
+space away from `A`, have finitely generated Čech cohomology. `Cech/LocalFiniteness` proves that a
+locally Euclidean space is cohomologically locally connected in the form "the images `Ȟⁱ(L) → Ȟⁱ(K)`
+are finitely generated for compact `K ⊆ int L`", and that a compact space locally Euclidean of
+dimension `n` has finitely generated `Ȟⁱ(X; M)`, zero above `n`. `Cech/ClcInfinity` defines finite
+type in the Čech form (`Ȟⁱ(X⁺, ∞; ℤ)` finitely generated) and proves that `X⁺` is clc at `∞` with
+integral and mod `p` coefficients, uniformly in `p`, with neighbourhoods invariant under a compact
+group.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Mayer–Vietoris of closed `P ∪ Q` | `Cech.exact_unionToProd_prodToInter`, `Cech.exact_unionConnecting_unionToProd`, `Cech.unionConnecting_naturality` | `Cech/ClosedUnionSequence.lean` |
+| finite unions of compact convex sets | `Cech.module_finite_cohomology_biUnion_image_convex` | `Cech/ConvexUnions.lean` |
+| locally Euclidean spaces are clc | `Cech.hasFiniteImages_of_isCompact` | `Cech/LocalFiniteness.lean` |
+| compact locally Euclidean spaces: finitely generated, zero above `n` | `Cech.module_finite_cohomology_of_isLocallyEuclidean`, `Cech.subsingleton_cohomology_of_isLocallyEuclidean_of_compactSpace`, `Cech.rankENat_cohomology_fieldCoeff_lt_top` | `Cech/LocalFiniteness.lean` |
+| naturality of the Bockstein | `Cech.cohomologyMap_comp_bockstein` | `Cech/ClcInfinity.lean` |
+| `X⁺` is clc at `∞` (over `ℤ`, over `ℤ_p`, invariant) | `Cech.exists_subsetRestrict_eq_zero`, `Cech.exists_subsetRestrict_mod_eq_zero`, `Cech.exists_smul_subset_subsetRestrict_eq_zero` | `Cech/ClcInfinity.lean` |
+
+The audit is `Audit/CechClc.lean`.
+
+## Finiteness of the number of orbit types (G. E. Bredon, Section IV.10)
+
+Lemma IV.10.3 and Theorems IV.10.4 and IV.10.5 (pp. 219–221). `Cech/SmithFixedNaturality` shows that
+the fixed-set terms of the Smith sequence are natural in equivariant maps. `Cech/SmithNeighborhoods`
+proves Lemma IV.10.3 for decreasing invariant closed sets of a compact space by the book's chase
+through the Smith sequences for `σ` and `τ`. `TransformationGroups/PGroupFixedComponents` proves
+Lemma IV.10.3 on manifolds and Theorem IV.10.4, by an induction along a normal series of a finite
+`p`-group that works on `F⁺ = F ∪ {∞}` for the components `F` of the fixed sets.
+`TransformationGroups/OrbitTypeFiniteness` proves Theorem IV.10.5 for compact commutative Lie groups
+from Theorem IV.10.4 and the local finiteness of isotropy groups (Proposition IV.1.2), without
+Theorem III.10.13: the fixed sets of the subgroups whose fixed components all meet the compact set
+of Theorem IV.10.4 are finitely many, and the fixed set of every isotropy group is an intersection
+of such sets.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Lemma IV.10.3 (compact spaces) | `Cech.restrict_inter_fixedPoints_eq_zero` | `Cech/SmithNeighborhoods.lean` |
+| Lemma IV.10.3 (manifolds) | `subsetRestrict_inter_fixedPoints_onePoint_eq_zero` | `TransformationGroups/PGroupFixedComponents.lean` |
+| Theorem IV.10.4 | `exists_isCompact_inter_connectedComponentIn_fixedPoints_nonempty` | `TransformationGroups/PGroupFixedComponents.lean` |
+| the components of `F(S, M)` meet `K` (proof of IV.10.5) | `inter_connectedComponentIn_fixedPoints_sup_nonempty` | `TransformationGroups/OrbitTypeFiniteness.lean` |
+| Theorem IV.10.5 | `finite_image_orbitTypeOf_of_isFiniteType` | `TransformationGroups/OrbitTypeFiniteness.lean` |
+
+The audit is `Audit/OrbitTypeFiniteness.lean`.
+
+## The Burnside ring of a finite group (T. tom Dieck, *Transformation Groups*, I(2.18), IV)
+
+General results for T. tom Dieck, *Transformation Groups* (de Gruyter 1987), I(2.18) and Chapter IV
+for finite groups (the book package `books/transformation-groups` states them by the book's
+numbering). Namespace `TopComb.BurnsideRing` (`TopComb` for `GSet.lean`, `DoubleCoset.lean` and
+`GroupTheory/PResidual.lean`, `TopComb.LocallyConstantSpectrum` for
+`LocallyConstantSpectrum.lean`).
+
+* `BurnsideRing/GSet.lean`: `G`-equivariant bijections (`GSetEquiv`), cardinalities of fixed point
+  sets `S^H` (vendored PaperLib `MulAction.fixedPointsSet`) under bijections, conjugation, sums,
+  products and sigma types, the orbit decomposition `S ≅ ⊔_ω G/G_x` (`orbitDecomposition`),
+  `G/K ≅ G/gKg⁻¹` (`quotientConjEquiv`), `(G/K)^H ≠ ∅ ↔ (H) ≤ (K)` and `|(G/H)^H| = |WH|`.
+* `BurnsideRing/Basic.lean`: `BurnsideRing G`, the free abelian group on the orbit types
+  (vendored `OrbitType G`) with the ring structure pulled back along the marks; classes `classOf S`
+  of finite `G`-sets with `[S ⊔ T] = [S] + [T]`, `[S × T] = [S][T]`, `[S] = [T] ↔ S ≅ T`
+  (`classOf_eq_classOf_iff`) and `x = [S] - [T]` (`eq_classOf_sub_classOf`); the marks
+  `mark H : A(G) →+* ℤ` with `mark H [S] = |S^H|`, the injective ghost map `ghostHom` (triangular
+  table of marks with diagonal `|WH|`), the basis `[G/H]` (`basis`), additive maps given on the
+  basis (`lift`) and ring homomorphisms detected by marks (`ringHomOfMarks`).
+* `BurnsideRing/DoubleCoset.lean`: orbits of `G/H × G/K` ↔ `H`-orbits of `G/K` ↔ double cosets.
+* `BurnsideRing/Functoriality.lean`: restriction `res α` along `α : G₁ →* G₂` and the fixed point
+  homomorphism `fixedPointHom H : A(G) →+* A(WH)` (`WeylFixed H S` is `S^H` as a `WH`-set).
+* `BurnsideRing/Induction.lean`: the induced `G`-set `IndGSet H X = G ×_H X`, the fixed point
+  formula `|(G ×_H X)^K| = Σ_{gH ∈ (G/H)^K} |X^{g⁻¹Kg}|` (`card_fixedPointsSet_indGSet`) and
+  induction `ind H : A(H) →+ A(G)` with `ind H [X] = [G ×_H X]` (`ind_classOf`).
+* `GroupTheory/PResidual.lean`: `pResidual p H = O^p(H)`, generated by the elements of order prime
+  to `p`: normal in `H` with `p`-group quotient, minimal, monotone, conjugation invariant.
+* `BurnsideRing/Primes.lean`: the prime ideals `primeIdeal H p = q(H, p)`, `[G/H]x ≡ φ_H(x)[G/H]`
+  modulo lower terms (`orbitClass_mul_eq`), the classification of the primes
+  (`existsUnique_primeIdeal_eq`), ring homomorphisms into domains (`exists_eq_mark_of_isDomain`),
+  `φ_H ≡ φ_K mod p` along `p`-extensions (`mark_sub_mark_dvd`) and `q(H, p) = q(K, p) ↔
+  (O^p H) ≤ (K) ≤ (H)` for `p ∤ |WH|` (`primeIdeal_eq_iff`).
+* `BurnsideRing/Congruences.lean`: `Σ_g φ_⟨g⟩(x) ≡ 0 mod |G|`, free actions and `|WH| ∣ |(G/H)^K|`,
+  the basis `|WH|⁻¹ φ(G/H)` of the ghost ring (`ghostBasis`), Dress's characterization of the image
+  of the marks (`mem_range_ghostHom_iff`), the downward induction over supports
+  (`mem_of_downward`) and the Möbius congruence `Σ_H μ(1, H) φ_H(x) ≡ 0 mod |G|`
+  (`card_dvd_sum_mu_mark`).
+* `BurnsideRing/Idempotents.lean`: derived series of subgroups and the solvable residual `H_s`
+  (`solvableResidual`), `φ_H(e) = φ_{H_s}(e)` for idempotents, the idempotents of the ghost ring
+  that lie in `A(G)` (`idempotent_mem_range_iff`), the indecomposable idempotents `e_P` for the
+  perfect subgroups (`bijective_primitiveIdempotent`) and Dress's criterion for solvability
+  (`isSolvable_iff_idempotents`).
+* `BurnsideRing/LocallyConstantSpectrum.lean`: IV (4.11), (4.13)(i): for a compact, totally
+  disconnected Hausdorff space `X` and a field `K`, `x ↦ {f | f(x) = 0}` is a homeomorphism
+  `X ≅ Spec C(X, K)` (`LocallyConstantSpectrum.pointPrimeHomeomorph`, `C(X, K)` the ring of
+  locally constant functions).
+* `BurnsideRing/Rational.lean`: IV (4.9), (4.10), (4.12), (4.13)(ii), (iii): the rational
+  Burnside ring `ℚ ⊗ A(G)`, the isomorphism `φ ⊗ ℚ` onto the functions on conjugacy classes
+  (`bijective_rationalGhost`), the primes `ker(φ_H ⊗ ℚ)` (`bijective_rationalPrime`) and the
+  discreteness of `Spec(ℚ ⊗ A(G))`.
+* `BurnsideRing/CongruenceCoefficients.lean`: IV (5.5): the coefficients `n(H, K)`
+  (`congruenceCoeff`, `n(H, H) = 1`) of the congruences `Σ n(H, K) φ_K(x) ≡ 0 mod |WH|`
+  (`card_dvd_sum_congruenceCoeff_mark`).
+* `BurnsideRing/Localization.lean`: Frobenius reciprocity `e(y · r x) = e(y) · x`
+  (`ind_mul_res`), `G ×_K (K/D) ≅ G/D` (`ind_classOf_quotient`), prime ideals containing
+  `ker φ_L` or the kernel of a restriction (going up), the localizations `ℤ(L)_{q(K,p)}` and
+  `A(H)_{q(K,p)}` of IV (10.8) (`nontrivial_localizedModule_markModule_iff`,
+  `nontrivial_localizedModule_resBurnside_iff`) and IV (9.8) (`exists_intCast_eq_add_sum_ind`).
+* `BurnsideRing/Over.lean` (namespace `TopComb.BurnsideOver`): the Burnside group
+  `A(G; X) = BurnsideOver G X` of finite `G`-sets over a `G`-set `X` (tom Dieck's `U(G; X)` for
+  finite `G`), free on the conjugacy classes of pairs `(L, x)` with `x ∈ X^L` (`basis`); classes
+  `classOver Y f` of finite `G`-sets over `X`, the marks `markOver K x` (numbers of `K`-fixed
+  points over `x`, `markOver_classOver`), which detect elements for finite `G` (`ext_markOver`);
+  push-forward `push f`, pullback `pull f` and the fibre product over `X`, a commutative ring for
+  finite `G` and `X` (`markOver_push`, `markOver_pull`, `markOver_mul`, `classOver_mul`).
+
+## Chapter II of T. tom Dieck, *Transformation Groups*: Mackey functors, (6.1), (8.6)
+
+General results for T. tom Dieck, *Transformation Groups* (de Gruyter 1987), Chapter II §§6, 8, 9
+(the book package `books/transformation-groups` states them by the book's numbering). Namespace
+`TopComb` (`TopComb.MackeyFunctor`, `TopComb.OrbitFunction`, `TopComb.GreenModule`);
+`Mackey/Green.lean` serves Chapter IV §§8–9.
+
+* `Mackey/Basic.lean`: Mackey functors on finite `G`-sets (`Action FintypeCat G`), II (9.2), (9.3):
+  `MackeyFunctor G` with `push f = f_*`, `pull f = f^*`, the Mackey axiom for pullback squares
+  and additivity for coproducts; the functors `covariant`, `contravariant`; `f^* f_* = id` for
+  monomorphisms and `f_* f^* = id` for isomorphisms (`pull_push_of_mono`, `push_pull_of_isIso`).
+* `Mackey/OrbitFunctions.lean`: II (9.8), the Mackey functor `MackeyFunctor.orbitFunctions G K`
+  of functions on orbits, `f_* a (D) = Σ_{f C = D} a(C)`, `f^* b (C) = (|C| / |f C|) b(f C)`; the
+  fibres of `C → f C` have `|C| / |f C|` points (`OrbitFunction.fiberCard_mul_card`), the Mackey
+  axiom for pullbacks of sets (`OrbitFunction.push_pull_of_isPullback`) and additivity
+  (`OrbitFunction.bijective_pull_pull`).
+* `Mackey/Green.lean`: IV (8.9) and §9: pairings of Mackey functors (`MackeyPairing`), Green
+  functors (`GreenFunctor`) and their modules (`GreenModule`); for an induction system `T` with
+  `π_* : U(T) → U(pt)` onto, `pr_* : M(T × S) → M(S)` is split surjective and `pr^*` split
+  injective (`GreenModule.exists_splitting`, (9.5)), and `M(T × T) → M(T) → M(pt) → 0` is exact
+  (`GreenModule.exact_push`, (9.7)).
+* `Mackey/BurnsideCategory.lean`: the Burnside category `Ω(G)` (`BurnsideCat G`, IV §8): objects
+  the finite `G`-sets, morphisms `A(G; S × T)`, composition `pr₁₃_*(pr₁₂^* a · pr₂₃^* b)`
+  (`BurnsideOver.spanComp`, a matrix product of marks, `markOver_spanComp`; the pullback of spans,
+  `spanComp_classOver`), preadditive; ordinary and transfer morphisms with their functors, every
+  span is `α^! ≫ β` (`classOver_eq_transfer_comp_ordinary`), and the duality `Ω(G) → Ω(G)ᵒᵖ`.
+* `Mackey/SpanAction.lean`: Mackey functors on finite `G`-sets and additive functors on `Ω(G)`
+  (IV pp. 277–278): `M(∅) = 0` and the decomposition `x = i_* i^* x + j_* j^* x` along a
+  coproduct; the action `MackeyFunctor.spanAct` of spans, `S ←α Y →β T` acting as `α_* β^*`
+  (`spanAct_classOver`, by induction over the orbits of `Y`), compatible with composition
+  (`spanAct_spanComp`); the functors `MackeyFunctor.toBurnside` and `BurnsideCat.toMackey`.
+* `Mackey/BurnsideGreen.lean`: IV (8.10)–(8.13): the universal Green functor `burnsideGreen G`,
+  `S ↦ A(G; S)`; `δ : A(G; S) → End_Ω(S)` (`BurnsideCat.deltaRingHom`); every Mackey functor is a
+  module over it (`MackeyFunctor.burnsideModule`); for a Green functor `U` the maps
+  `h_S[f : X → S] = f_*(1)` (`GreenFunctor.unitMap`), ring homomorphisms natural for push-forwards
+  and pullbacks.
+* `LinAlg/EquivariantIsomorphismHomotopy.lean`: II (6.1), two equivariant isomorphisms of
+  finite-dimensional complex representations of any monoid are homotopic through equivariant
+  isomorphisms (`exists_equivariant_linearEquiv_homotopy`), by a path in `ℂ` avoiding the roots
+  of `z ↦ det(1 + z(f₀⁻¹ f₁ - 1))`.
+* `TransformationGroups/NeighborhoodRetractEmbedding.lean`: II (8.6) for compact `G`: a `G`-ENR
+  (`IsOrthogonalNeighborhoodRetract`) is locally compact, its embedded images are locally closed,
+  and its image under any equivariant embedding into an orthogonal representation is an
+  equivariant retract of an invariant open neighbourhood
+  (`exists_equivariant_retraction_of_isOrthogonalNeighborhoodRetract`).
+
+The audits are `Audit/Mackey.lean`, `Audit/EquivariantIsomorphismHomotopy.lean` and
+`Audit/NeighborhoodRetractEmbedding.lean`.
 
 ## Hausdorff and Gromov–Hausdorff distances (arXiv:2309.16648)
 
@@ -7030,6 +8083,98 @@ results and guard their axioms; `Audit/StandardDegree.lean` checks those of
 `OrientationCalculus.lean`, `BallSphereCharts.lean` and of
 `MassPartition/MomentCurve/Standard.lean` and `StandardDegree.lean`; `Audit/EquivHopf.lean`
 checks those of `Index/EquivHopf/` and `MassPartition/WkDegree.lean`.
+
+## Equivariant CW complexes (T. tom Dieck, *Transformation Groups*, Sections II.1–II.3)
+
+`GCW/` (26 modules, about 7,800 lines): relative `G`-CW complexes for a topological group `G`
+(locally compact where adjunction spaces are formed), the foundation of the formalization of
+tom Dieck's book (`books/transformation-groups`). The design is described in the docstring of
+`GCW/Basic.lean`: a relative `G`-complex `RelGCWComplex G C D` is a pair of subsets of an ambient
+`G`-space with skeleta `skeletonLT n = X_{n-1}` as data and, for each `n`, the proposition that
+`X_n` is obtained from `X_{n-1}` by attaching equivariant cells `G/H × Dⁿ` (`IsGCellAttachment`); a
+presentation (`GCellAttachment`) gives closed isotropy groups `H_j` and maps `φ_j : Dⁿ → X^{H_j}`
+adjoint to the characteristic maps, with the disk modelled by the cube `[-1, 1]ⁿ` (`CubeDisk`) as
+in Mathlib's `Topology.RelCWComplex`; closedness refers to the ambient space.
+
+* `Adjunction.lean`: adjunction spaces `Y ∪_f X` (`AdjunctionSpace`), the closed embedding of `Y`
+  and the open embedding of `X ∖ A` (II(1.1)), the action of `G` (continuous for locally compact
+  `G`), the pushout property, `G`-cofibrations (`IsGCofibration`) and their cobase change (II(1.2)).
+* `CellAttachment.lean`: `GCellAttachment`, open and closed cells, the pushout topology
+  (`isQuotientMap_total`), continuity of maps and homotopies out of `B` (`continuousOn_of`,
+  `continuousOn_prod_of`), no cells, one fixed point, unions, smaller bases.
+* `CellAttachmentHausdorff.lean`: radial thickenings and the Hausdorff property (II(1.4),
+  `GCellAttachment.t2Space`). `CellAttachmentHomotopy.lean`: extension of maps and homotopies over
+  the cells (`exists_extend_prod`, II(1.5) `exists_homotopy_rel`). `AttachCells.lean`: existence of
+  cell attachments to a `G`-space (II(1.3), `exists_gCellAttachment_adjunction`).
+* `Basic.lean`: `RelGCWComplex`, `GCWComplex`, skeleta, chosen cells. `Topology.lean`: II(1.6), the
+  Hausdorff property (`t2Space`), closedness on closed cells (`isClosed_iff_closedCell`), compact
+  subsets (`exists_finset_of_isCompact`).
+* `Subcomplex.lean`: subcomplexes (`IsSubcomplex`, II(1.7)–(1.9)), points with isotropy in a closed
+  family (II(1.12), `isSubcomplex_isotropyIn`). `Constructions.lean`: attaching cells (II(1.10),
+  `attachCells`), a fixed base point as a `0`-cell (`ofPoint`). `Quotient.lean`: `X/E`
+  (`Collapse`) and quotients by subcomplexes (II(1.11), `quotient`).
+* `Discrete.lean`: discrete groups: CW complexes with cellular actions (`IsCellularAction`,
+  II(1.15), `toGCWComplex`) and restriction to subgroups (II(1.16), `RelGCWComplex.restrict`).
+* `Colimit.lean`: products with locally compact spaces (closed sets and continuity on `W × B` and
+  `W × C` from the cells and the skeleta). `Induced.lean`: induced complexes `G ×_H Y` (II(1.13),
+  `RelGCWComplex.induce`); `InducedPushout.lean`: induction preserves attaching spaces (Exercise
+  II.1.17.6, `TwistedProduct.exists_adjunctionHomeomorph`).
+* `FixedPoints.lean`: fixed points of attaching spaces (Exercise II.1.17.5,
+  `AdjunctionSpace.isClosedEmbedding_fixedMap`) and of complexes, as `NH`-complexes for compact
+  (Lie) groups (II(1.14), `RelGCWComplex.fixedPoints`, `fixedPointsOfLieGroup`, from Bredon's
+  Corollary II.5.7); `Weyl.lean`: the `WH`-action on `X^H` and `RelGCWComplex.toWeyl`.
+* `OpenCell.lean`: coordinates `G/K_j × int Dⁿ` on the open cells, deformations of one cell;
+  `Compression.lean`: pushing maps of disks off open cells and compressing into skeleta, the
+  `n`-connectedness of `(Y^H, Y_n^H)` (II(2.4), `isNConnectedPair_fixedPoints`,
+  `IsNConnectedPair`).
+* `Lifting.lean`: the disk lifting property `HasDiskLifting` (for `n`-connected maps,
+  Exercise II.2.11.1, and for `n`-connected pairs) and the relative lifting problem for one disk;
+  `Extension.lean`: extending homotopies and lifts over relative `G`-complexes cell by cell
+  (`exists_extend_lift`); `Whitehead.lean`: `ν`-equivalences (`IsNuEquivalence`), the cellular
+  dimension (`DimLE`, `DimLT`), II(2.5) and cellular approximation II(2.1)
+  (`exists_cellular_homotopy`); `Cylinder.lean`: the cylinder `(C × I, C × ∂I ∪ D × I)`;
+  `WhiteheadSets.lean`: `G`-homotopy sets (`GHomotopySet`), II(2.6) and the equivariant Whitehead
+  theorem II(2.7) (`exists_gHomotopyEquiv`).
+* `ClassicalCW.lean`: for a discrete group, a relative `G`-complex is a classical relative CW
+  complex (`RelGCWComplex.toRelCWComplex`) with the ordinary cells `(j, gH_j)`, the same skeleta
+  (`coe_skeletonLT_toRelCWComplex`) and translations permuting the characteristic maps
+  (`GCellAttachment.smul_ordMap`); closure finiteness for ordinary cells
+  (`exists_finset_ordCell_of_isCompact`).
+* `CellularChains.lean`: for a discrete group, the cellular chain complex as a complex of
+  representations (II(3.1), `RelGCWComplex.cellularChains`, built on TauCeti's cellular homology),
+  the permutation of the cellular basis (`cellularChains_basis`), freeness over `R[G]` for free
+  cells (`cellularChainsIsoFree`), equivariant cochains and cohomology (II(3.2), (3.3),
+  `cellularCochains`, `cellularCohomology`), cochains as functions on cells
+  (`cellularCochainsEquiv`), vanishing without cells, and functoriality for cellular `G`-maps
+  (II(3.5), `cellularChainsMap`, `cellularCohomologyMap`).
+* `Obstruction.lean`: the obstruction cochain `h_* ∂` of a `G`-map on a skeleton with values in
+  `Hₙ(Y; R)` (II(3.11), `RelGCWComplex.obstructionCochain`), its cellular description, its
+  vanishing for extendable maps, naturality in `Y`, and the cocycle property (II(3.12),
+  `obstructionCochain_isCocycle`).
+
+The audit is `Audit/GCW.lean`.
+
+## Equivariant homotopy and degree theory (T. tom Dieck, *Transformation Groups*, II §§4–6)
+
+`EquivariantHomotopy/` (4 modules, about 600 lines), for the formalization of tom Dieck's book
+(`books/transformation-groups`):
+
+* `NormMap.lean`: the norm `N f = Σ_w w f w⁻¹` from additive to `W`-equivariant maps of
+  `ℤW`-modules, `N(u f v) = u N(f) v` and surjectivity for free modules (II(4.5), `normMap`,
+  `normMap_comp_comp`, `normMap_surjective`).
+* `CyclicSubgroupSums.lean`: `Σ_g a(g) = Σ_(C) [G : NC] a*(C)` for class functions on a finite
+  group, over conjugacy classes of subgroups with `a*(C)` the sum over the generators of `C`
+  (II(5.8), `sum_eq_sum_conjClasses_index_smul_genSum`); the conjugacy class of `C` has
+  `[G : NC]` members (`card_orbit_conjAct`).
+* `CyclotomicDegreeSums.lean`: the numbers `n(V − W, C) = Σ_{k ∈ (ℤ/c)ˣ} λ₋₁(W_C − V_C)(γ^k)`
+  (`degreeSum`) are traces from `ℚ(ζ)` to `ℚ` (`degreeSum_eq_trace`), hence rational, integers
+  when each `V_i` has a power among the `W_j` (`exists_int_degreeSum`), and `1` for `c = 1`
+  (II(5.10)).
+* `PointedCoinduction.lean`: pointed `G`-homotopy sets `PointedGHomotopySet G A a₀ B b₀`
+  (`[A, B]^G_0`) and the bijection `[res_H A, C]^H_0 ≅ [A, Top_H(G, C)]^G_0` (II(6.10),
+  `exists_coinducedPointedHomotopyEquiv`).
+
+The audit is `Audit/EquivariantHomotopy.lean`.
 
 ## Moduli of discontinuity and equivariant sphere maps (arXiv:2511.07636)
 
